@@ -27,3 +27,4 @@
 ## Language migrations
 
 - 2026-11-24, Chord 4.2.0 (ADR-409, session ce3248): every thing and door in the story is declared `singular` or `plural`, as the language now requires. Each block keeps the number it read as before: an undeclared one is now `singular`, and one already `plural` stays `plural`. No obligation moves.
+- 2026-11-28, Chord 4.2.0 (ADR-410, session 2eb181): each block's aka words move from its `aka` line onto its `create` line (`create the jars aka crocks`), as the language now requires. The words are unchanged, so no obligation moves.

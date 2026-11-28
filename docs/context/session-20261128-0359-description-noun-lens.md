@@ -142,3 +142,98 @@ The aka-parser finding is deliberately not filed as an issue: filing it is optio
 ---
 
 **Progressive update**: session completed 2026-11-28 07:31 — terminal write: Phase 5 lens/protocol/devkit halves recorded, INCOMPLETE on the open aka-parser decision, finalize test counts inline.
+
+## Activity Log (auto-captured)
+```
+[10:00:37] BUILD: Build passed — grep -n -E "^\*\*Status\*\*|Status\*\*:.*CURRENT|CURRENT \(since" docs/work/thin
+[10:00:52] EDIT: File written — docs/context/session-20261128-0400-description-noun-lens.md
+[10:00:55] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[10:00:58] EDIT: File changed via Bash — docs/context/session-20261128-0400-description-noun-lens.md
+[10:00:58] EDIT: File changed via Bash — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[10:06:52] EDIT: File changed via Bash — packages/ide-protocol/src/lens-output.ts
+[10:07:00] EDIT: File edited — packages/ide-protocol/src/index.ts
+[10:07:01] EDIT: File edited — packages/ide-protocol/src/compose-diagnostics.ts
+[10:07:12] EDIT: File edited — packages/ide-protocol/src/compose-diagnostics.ts
+[10:07:13] EDIT: File edited — packages/ide-protocol/src/run-events.ts
+[10:07:13] EDIT: File edited — packages/ide-protocol/src/run-events.ts
+[10:07:13] EDIT: File edited — packages/ide-protocol/src/run-events.ts
+[10:07:13] EDIT: File edited — packages/ide-protocol/src/run-events.ts
+[10:07:18] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/ide-protocol && npx tsc --noEmit -p . && 
+[10:07:18] EDIT: File changed via Bash — packages/ide-protocol/src/compose-diagnostics.ts
+[10:07:18] EDIT: File changed via Bash — packages/ide-protocol/src/index.ts
+[10:07:18] EDIT: File changed via Bash — packages/ide-protocol/src/run-events.ts
+[10:07:21] BUILD: Build passed — ../../node_modules/.bin/tsc --noEmit -p . && echo TSC-OK; sed -n 85,100p tests/r
+[10:07:35] EDIT: File edited — packages/ide-protocol/tests/run-events-lens.test.ts
+[10:07:35] EDIT: File edited — packages/ide-protocol/tests/run-events-lens.test.ts
+[10:07:40] TEST: Tests passed — 7 passed 71 passed
+[10:07:40] EDIT: File changed via Bash — packages/ide-protocol/tests/run-events-lens.test.ts
+[10:08:32] EDIT: File edited — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:32] EDIT: File edited — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:32] EDIT: File edited — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:32] EDIT: File edited — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:33] EDIT: File edited — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:33] EDIT: File edited — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:33] EDIT: File edited — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:33] EDIT: File edited — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:41] EDIT: File edited — packages/branch-tester/src/lens/examinable-lens.ts
+[10:08:42] EDIT: File edited — packages/branch-tester/src/lens/examinable-lens.ts
+[10:08:42] EDIT: File changed via Bash — packages/branch-tester/src/lens/examinable-classify.ts
+[10:08:42] EDIT: File changed via Bash — packages/branch-tester/src/lens/examinable-lens.ts
+[10:08:53] EDIT: File edited — packages/branch-tester/src/lens/lens-words.ts
+[10:08:53] EDIT: File edited — packages/branch-tester/src/lens/lens-words.ts
+[10:08:53] EDIT: File edited — packages/branch-tester/src/lens/lens-words.ts
+[10:08:54] EDIT: File edited — packages/branch-tester/src/lens/lens-words.ts
+[10:08:56] EDIT: File changed via Bash — packages/branch-tester/src/lens/lens-words.ts
+[10:09:05] EDIT: File edited — packages/branch-tester/src/lens/examinable-report.ts
+[10:09:05] EDIT: File edited — packages/branch-tester/src/lens/examinable-report.ts
+[10:09:05] EDIT: File edited — packages/branch-tester/src/lens/examinable-report.ts
+[10:09:06] BUILD: Build passed — grep -n "lens-words\|examinable-classify\|singularPlural\|classifyCandidates" sr
+[10:09:06] EDIT: File changed via Bash — packages/branch-tester/src/lens/examinable-report.ts
+[10:09:14] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/ide-protocol && ../../node_modules/.bin/t
+[10:09:23] BUILD: Build passed — python3 - <<'EOF'
+p='src/index.ts'
+s=open(p).read()
+a="""  unionSources,
+  type 
+[10:09:23] EDIT: File changed via Bash — packages/branch-tester/src/index.ts
+[10:10:12] EDIT: File changed via Bash — packages/branch-tester/tests/examinable-classify.test.ts
+[10:10:31] TEST: Tests passed — 2 passed 35 passed
+[10:10:31] EDIT: File changed via Bash — packages/branch-tester/tests/examinable-lens-real-path.test.ts
+[10:10:31] EDIT: File changed via Bash — packages/branch-tester/tests/lens-words.test.ts
+[10:11:19] EDIT: File changed via Bash — test-stories/scullery/scullery.test-set.md
+[10:11:24] EDIT: File edited — test-stories/scullery/scullery.story
+[10:11:24] EDIT: File changed via Bash — test-stories/scullery/scullery.story
+[10:11:30] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/branch-tester && grep -n '"build"' packag
+[10:12:50] EDIT: File written — packages/devkit/src/commands/lens-fix.ts
+[10:13:00] EDIT: File edited — packages/devkit/src/commands/test-lens.ts
+[10:13:00] EDIT: File edited — packages/devkit/src/commands/test-lens.ts
+[10:13:00] EDIT: File edited — packages/devkit/src/commands/test-lens.ts
+[10:13:00] EDIT: File edited — packages/devkit/src/commands/test-lens.ts
+[10:13:01] BUILD: Build passed — sed -n 90,110p packages/devkit/src/commands/lens-sources.ts; cd packages/devkit 
+[10:13:01] EDIT: File changed via Bash — packages/devkit/src/commands/lens-fix.ts
+[10:13:01] EDIT: File changed via Bash — packages/devkit/src/commands/test-lens.ts
+[10:13:07] EDIT: File edited — packages/devkit/src/commands/lens-sources.ts
+[10:13:08] BUILD: Build passed — ../../node_modules/.bin/tsc --noEmit -p . && echo TSC-OK && grep -n '"build"' pa
+[10:13:08] EDIT: File changed via Bash — packages/devkit/src/commands/lens-sources.ts
+[10:13:44] EDIT: File written — packages/devkit/src/commands/lens-fix.test.ts
+[10:13:45] TEST: Tests failed — 1 failed 5 failed 1 passed
+[10:13:46] EDIT: File changed via Bash — packages/devkit/src/commands/lens-fix.test.ts
+[10:13:52] TEST: Tests failed — ../../node_modules/.bin/vitest run src/commands/lens-fix.test.ts 2>&1 | grep -B2
+[10:14:22] EDIT: File edited — packages/devkit/src/commands/lens-fix.ts
+[10:14:22] EDIT: File edited — packages/devkit/src/commands/lens-fix.ts
+[10:14:22] EDIT: File edited — packages/devkit/src/commands/lens-fix.ts
+[10:15:48] EDIT: File edited — packages/devkit/src/commands/lens-fix.ts
+[10:15:48] EDIT: File edited — packages/devkit/src/commands/lens-fix.ts
+[10:16:02] TEST: Tests passed — 6 passed
+[13:14:43] EDIT: File changed via Bash — docs/context/session-20261128-0359-description-noun-lens.md
+[13:14:59] TEST: Tests failed — 1 failed 43 passed 5 failed 537 passed
+[13:15:43] BUILD: Build failed — cd /Users/david/repos/sharpee/packages/devkit && ../../node_modules/.bin/tsc && 
+[13:15:48] TEST: Tests failed — 2 failed 26 passed 2 failed 278 passed
+[13:31:04] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee/packages/branch-tester && ../../node_modules/.bin/
+[14:43:38] EDIT: File written — docs/context/session-20261128-0359-description-noun-lens.md
+[15:44:18] TEST: Tests failed — 151 passed 1974 passed
+[15:47:27] TEST: Tests failed — 1 failed 1 failed 1 failed 3 failed 19 passed 3 failed 261 passed
+[15:47:37] TEST: Tests passed — 44 passed
+[20:28:30] EDIT: File written — .commit-msg
+[20:28:34] GIT: Git operation — bash ~/.claude/scripts/git-commit.sh --push 2>&1 | tail -15
+```

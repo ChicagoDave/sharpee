@@ -326,7 +326,13 @@
   - The dated notes on other records are written.
 - **Entry state**: Phase 4 DONE and David's go for this phase recorded.
   - David's go: "start Phase 5" (2026-11-28 04:00 CST, session e72126).
+  - David's ruling on the aka line (2026-11-28, session e72126): "aka line must be the second line or as a part of the create line with a comma". chord's parser did not hold it, and David chose "b", so the parser change folds into this phase (2026-11-28 14:32 CST, session 2eb181).
 - **Deliverable**:
+  - **The aka rule (ADR-410, added 2026-11-28 at David's "b").** The `create` line holds the name and its aka words only (`create the jars aka crocks`). The `aka` body line and the folded kind are removed forms.
+    - chord's parser, `chord.ebnf`, `removed-forms.ts` and `tests/aka-placement.test.ts` change.
+    - Every in-repo story and inline test story migrates by hand (David: "b"): 3,247 aka lines in 218 `.story` files and 6 folded heads, plus the inline text. Each edit is hand-written, exact and pinned to its line, and applied by an all-or-nothing checker.
+    - devkit's aka fix appends to the head (ADR-410 D8).
+    - This grows the phase well past its Medium budget; the migration is expected to take several sessions.
   - **The lens card's edit (ADR-409 D7.4).** A Singular/plural card offers the edit its wording names, using Phase 3's edit shape, in the Testing tab both heads host (AC-12).
   - **The lens.**
     - `packages/branch-tester/src/lens/lens-words.ts` and `examinable-classify.ts` change as D5 describes. The suggestion reads lang-en-us's `singularize`/`pluralize`, and its wording names `singular of …`, `plural of …` or "add … to aka".
@@ -342,7 +348,7 @@
     - #836 and #839 are closed with evidence inline.
     - #842 stays open as the rendering fallback's fix.
     - The plan is archived by hand (`git mv` to `docs/work/archive/`, then remove `docs/context/.current-plan`), because `plan-archive.sh` requires `plan.md` (#539).
-- **Files**: `tools/ide/SharpeeIDE/`, `tools/ide/SharpeeIDETests/`, `tools/ide/PaneHost/`, `tools/ide/PaneHost.Tests/`, `tools/ide/web/testing-surface/`, `packages/branch-tester/`, `packages/ide-protocol/`, `packages/devkit/`, `docs/architecture/adrs/`, `packages/parser-en-us/CLAUDE.md`, `packages/lang-en-us/CLAUDE.md`, `test-stories/README.md`, `docs/work/thing-answers-both-numbers/`, `docs/work/archive/`
+- **Files**: `packages/chord/`, `packages/story-loader/`, `packages/world-index/`, `packages/platform-browser/`, `stories/`, `branch-stories/`, `test-stories/`, `website/src/`, `scripts/`, `docs/work/create-patterns/` (ADR-410's rule and migration), `tools/ide/SharpeeIDE/`, `tools/ide/SharpeeIDETests/`, `tools/ide/PaneHost/`, `tools/ide/PaneHost.Tests/`, `tools/ide/web/testing-surface/`, `packages/branch-tester/`, `packages/ide-protocol/`, `packages/devkit/`, `docs/architecture/adrs/`, `packages/parser-en-us/CLAUDE.md`, `packages/lang-en-us/CLAUDE.md`, `test-stories/README.md`, `docs/work/thing-answers-both-numbers/`, `docs/work/archive/`
 - **Exit state**:
   - The lens finding matches ADR-409 D5 in code, protocol and both heads.
   - AC-12 holds: an applied card edit clears the finding on the next lens run.

@@ -30,9 +30,8 @@ create Alex
 
   You.
 
-create the Witness
+create the Witness aka witness, clerk
   a person, honest, cowardly
-  aka witness, clerk
   in the Interview Room
   knows the-secret, witnessed, certain, confided
   temperament duty over fear

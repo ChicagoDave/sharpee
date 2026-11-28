@@ -20,9 +20,8 @@ create the Tiring-House
 
   A room of hooks and hurry, and two men who talk for a living.
 
-create Will Kemp
+create Will Kemp aka kemp, the clown
   a person, proper, very impulsive
-  aka kemp, the clown
   in the Tiring-House
   mood cheerful
   states: settled, sworn
@@ -30,9 +29,8 @@ create Will Kemp
 
   The clown, who reads a room the way other men read a page.
 
-create William Shakespeare
+create William Shakespeare aka shakespeare, the poet
   a person, proper, slightly honest
-  aka shakespeare, the poet
   in the Tiring-House
   mood calm
 

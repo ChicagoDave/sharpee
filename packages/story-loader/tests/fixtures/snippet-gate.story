@@ -20,9 +20,8 @@ create the Annex
 
   south to the Lab
 
-create the brass bell
+create the brass bell aka bell
   a thing, singular
-  aka bell
   in the Annex
 
   A small brass bell.

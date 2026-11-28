@@ -84,10 +84,9 @@ create the tram car
 
   An open tram car with a brake lever.
 
-create the brake
+create the brake aka lever, brake lever
   a thing, singular, pushable
   in the tram car
-  aka lever, brake lever
 
   A brake lever.
 
@@ -132,10 +131,9 @@ create the funicular
 
   A funicular car.
 
-create the cable switch
+create the cable switch aka switch
   a thing, singular, pushable
   in the funicular
-  aka switch
 
   A switch marked UP.
 

@@ -11,7 +11,8 @@ story
   id: lexer-golden-folds
   story-version: 4.0.0
 
-create the Mine Entrance 24, a room
+create the Mine Entrance 24
+  a room
   room name:
     Mine enterance
   exits, one-way: northeast to the Tunnel 22, southeast to the Tunnel 21, up to the Mine 25
@@ -20,25 +21,30 @@ create the Mine Entrance 24, a room
   You are at the enterance to an abandoned mine. Exits go NW and SW,
   and a dark mine corridor is below.
 
-create the Tunnel 22, a room, dark
+create the Tunnel 22
+  a room, dark
   exits: south to the Tunnel 21
 
   A tunnel, going down.
 
-create the Tunnel 21, a room
+create the Tunnel 21
+  a room
 
   A tunnel, going nowhere.
 
-create the Mine 25, a room
+create the Mine 25
+  a room
 
   The mine proper: timber, damp, and silence.
 
-create the brass lamp, a thing, singular, portable
+create the brass lamp
+  a thing, singular, portable
   in the Mine Entrance 24
 
   A brass lamp, cold to the touch.
 
-create Alex, a person
+create Alex
+  a person
   playable
   starts in the Mine Entrance 24
 

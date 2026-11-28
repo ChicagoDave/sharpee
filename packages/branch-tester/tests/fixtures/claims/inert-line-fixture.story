@@ -24,8 +24,7 @@ create the Landing
 
   A landing at the top of a short stair.
 
-create the note
-  aka paper
+create the note aka paper
   a thing, singular, scenery, readable
   in the Hall
 

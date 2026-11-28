@@ -41,15 +41,13 @@ create the guards
 
   Two guards lean on the door frame.
 
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural, light-source
   in the Greenhouse
 
   A row of candles on iron prickets.
 
-create the cacti
-  aka succulents
+create the cacti aka succulents
   a thing, scenery, plural of cactus
   in the Greenhouse
 

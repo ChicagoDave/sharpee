@@ -102,23 +102,20 @@ create Keeper
 
   You.
 
-create the wax taper
+create the wax taper aka taper
   a thing, singular
-  aka taper
 
   A taper.
 
-create the hand lamp
+create the hand lamp aka lamp
   a thing, singular, light-source, wick, starts unlit
   in the Lamp Room
-  aka lamp
 
   A lamp.
 
-create the great lantern
+create the great lantern aka lantern
   a container, singular, scenery, light-source, starts unlit, lens-seat, wick
   in the Lamp Room
-  aka lantern
 
   A lantern.
 
@@ -128,10 +125,9 @@ create the glass lens
 
   A lens for the lantern.
 
-create the cracked lens
+create the cracked lens aka lens
   a thing, singular, breakable, starts broken
   in the Lamp Room
-  aka lens
 
   A lens.
 
@@ -140,10 +136,9 @@ create the cracked lens
     phrase lens-mends
   end on
 
-create the tower bell
+create the tower bell aka bell
   a thing, singular, scenery
   in the Lamp Room
-  aka bell
   states, reversible: unrung, tolling
 
   A bell.

@@ -83,15 +83,13 @@ create the valve
     phrase valve-turns
   end on
 
-create the brandy
-  aka bottle
+create the brandy aka bottle
   a thing, singular
   in the Pantry
 
   A bottle of brandy, nearly full.
 
-create the hand bell
-  aka bell
+create the hand bell aka bell
   a thing, singular
   in the Pantry
 
@@ -109,8 +107,7 @@ create the ledger
     phrase ledger-text
   end on
 
-create the strongbox
-  aka box
+create the strongbox aka box
   a container, singular, openable
   in the Vault
 

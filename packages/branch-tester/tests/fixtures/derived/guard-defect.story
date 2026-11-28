@@ -41,16 +41,14 @@ create the vine
     award fruited
   end after
 
-create the garden shears
+create the garden shears aka shears
   a thing, singular
-  aka shears
   in the Shed
 
   Shears.
 
-create the silver locket
+create the silver locket aka locket
   a thing, singular
-  aka locket
   in the Shed
 
   A locket.

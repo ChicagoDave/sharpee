@@ -43,9 +43,8 @@ define fact the ledger
   doctored, clean
 end fact
 
-create the Steward
+create the Steward aka steward
   a person, stubborn
-  aka steward
   in the Parlor
   thinks the ledger is doctored, certain, witnessed
 

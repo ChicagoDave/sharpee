@@ -415,7 +415,7 @@ function isEndLine(line: Line): boolean {
  * prose line that merely begins with `rooms` is not taken for a group.
  */
 function isRoomGroupHead(line: Line): boolean {
-  const t = line.tokens;
+  const t = beforeAka(line.tokens);
   const n = t.length;
   return (
     n >= 5 &&
@@ -425,6 +425,17 @@ function isRoomGroupHead(line: Line): boolean {
     t[n - 1].kind === 'number' &&
     t.slice(1, n - 3).every((tok) => tok.kind === 'word' || tok.kind === 'number')
   );
+}
+
+/** True for the word `aka`, which ends a `create` or `rooms` line's name. */
+function isAkaWord(t: Token): boolean {
+  return t.kind === 'word' && t.text === 'aka';
+}
+
+/** The tokens of a head line before its first `aka`: the whole line when it has none. */
+function beforeAka(tokens: Token[]): Token[] {
+  const at = tokens.findIndex(isAkaWord);
+  return at < 0 ? tokens : tokens.slice(0, at);
 }
 
 /**
@@ -2459,23 +2470,25 @@ class Parser {
     const headLine = this.lines[this.pos++];
     const c = new Cursor(headLine.tokens, headLine);
     c.matchWord('create');
-    const name = this.parseNameRef(c, () => false);
+    const name = this.parseNameRef(c, isAkaWord);
     const decl = newCreateDecl(name, lineSpan(headLine));
     if (name.words.length === 0) {
       this.diagnostics.error('parse.create-name', 'Expected an entity name after `create`.', lineSpan(headLine));
+    } else if (c.isWord('aka')) {
+      // A block's aka words are part of its `create` line (David,
+      // 2026-11-28): `create the jars aka crocks, pots`. Every word to the
+      // end of the line is an aka word, so the kind leads the block's lines.
+      this.parseHeadAka(c, headLine, decl);
     } else if (c.peek()?.kind === 'comma') {
-      // ADR-362 D1: the kind line folds onto the head. `create the Den, a
-      // room` is `create the Den` followed by `a room` as the block's first
-      // composition line, so the kind still leads the block (ADR-359 D1).
-      // A name holds no comma, so the first comma ends it.
+      // The `create` line holds the name and its aka words only (David,
+      // 2026-11-28), so ADR-362 D1's folded kind is a removed form. What
+      // follows the comma is still read — aka words, or the composition line
+      // — so the block reports only the removal, not a missing kind too.
       c.next();
-      if (c.atEnd()) {
-        this.diagnostics.error(
-          'parse.composition',
-          'Expected a kind or trait name after the comma (`create the Den, a room`).',
-          lineSpan(headLine),
-        );
-      } else {
+      this.diagnostics.error('parse.removed-folded-kind', removedFormMessage('parse.removed-folded-kind'), lineSpan(headLine));
+      if (c.isWord('aka')) {
+        this.parseHeadAka(c, headLine, decl);
+      } else if (!c.atEnd()) {
         decl.compositions.push(...this.parseCompositionLine(c, headLine, decl.startsStates, 'folded-head'));
       }
     } else if (!c.atEnd()) {
@@ -2493,19 +2506,49 @@ class Parser {
       );
     }
 
-    this.parseCreateBody(decl, headLine.indent);
+    this.parseCreateBody(decl, headLine.indent, 'create');
     return decl;
   }
 
   /**
+   * The aka words of a `create` or `rooms` line, the cursor at `aka`: every
+   * comma-separated word group to the end of the line, appended to `decl`.
+   * `parse.aka-words` when `aka` ends the line.
+   * @param c the cursor, at the `aka` word
+   * @param headLine the head line, for the diagnostic's span
+   * @param decl the declaration the words are written into
+   */
+  private parseHeadAka(c: Cursor, headLine: Line, decl: CreateDecl): void {
+    c.matchWord('aka');
+    const words = this.parseCommaWords(c);
+    if (words.length === 0) {
+      this.diagnostics.error('parse.aka-words', 'Expected at least one word after `aka` (`create the jars aka crocks`).', lineSpan(headLine));
+    }
+    decl.aka.push(...words);
+  }
+
+  /**
+   * `parse.removed-aka-line`: an `aka` line in a block's body. The aka words
+   * are part of the head line (David, 2026-11-28). Reports only; the caller
+   * still collects the words, so the analyzer does not report the same names
+   * again as unknown.
+   * @param line the `aka` line
+   * @param head the word that opens the block: `create`, or `rooms` for a group
+   */
+  private reportAkaLine(line: Line, head: 'create' | 'rooms'): void {
+    const example = head === 'create' ? 'create the jars aka crocks, pots' : 'rooms Cell 1 to 3 aka cell';
+    this.diagnostics.error('parse.removed-aka-line', removedFormMessage('parse.removed-aka-line', head, example), lineSpan(line));
+  }
+
+  /**
    * `parse.create-trailing` (ADR-362 D5): the words the cursor has left on a
-   * `create` head, after the name or after the one folded composition line.
+   * `create` head, after the name.
    * @param c the cursor, at the first leftover token
    */
   private createTrailing(c: Cursor): void {
     this.diagnostics.error(
       'parse.create-trailing',
-      `Unexpected words at the end of this \`create\` line: \`${restText(c)}\`. A \`create\` line holds the name and, after a comma, one composition line (\`create the Den, a room\`); every other line goes on its own line in the block.`,
+      `Unexpected words at the end of this \`create\` line: \`${restText(c)}\`. A \`create\` line holds the name and, after \`aka\`, its aka words (\`create the jars aka crocks\`); every other line goes on its own line in the block.`,
       c.restSpan(),
     );
   }
@@ -2515,10 +2558,13 @@ class Parser {
    * indented deeper than `baseIndent`. A `create` block's base is its head
    * line's indent; a `rooms` group's body (ADR-360 D2) is parsed with the
    * group line's indent, so a group body is an ordinary create body.
+   * The block's aka words are part of its head line (David, 2026-11-28), so
+   * an `aka` line in the body is `parse.removed-aka-line`.
    * @param decl the declaration the lines are written into
    * @param baseIndent the indent of the line that opened the block
+   * @param head the word that opened the block, named by the aka refusal
    */
-  private parseCreateBody(decl: CreateDecl, baseIndent: number): void {
+  private parseCreateBody(decl: CreateDecl, baseIndent: number, head: 'create' | 'rooms'): void {
     let sawBlank = false;
     while (this.pos < this.lines.length && this.lines[this.pos].indent > baseIndent) {
       const line = this.lines[this.pos];
@@ -2535,6 +2581,7 @@ class Parser {
         this.pos++;
       } else if (word === 'aka') {
         this.pos++;
+        this.reportAkaLine(line, head);
         cur.matchWord('aka');
         decl.aka.push(...this.parseCommaWords(cur));
       } else if (word === 'rooms' && isRoomGroupHead(line)) {
@@ -3471,7 +3518,7 @@ class Parser {
    */
   private parseRoomGroup(line: Line): RoomGroupDecl {
     this.pos++;
-    const tokens = line.tokens;
+    const tokens = beforeAka(line.tokens);
     const firstTok = tokens[tokens.length - 3];
     const lastTok = tokens[tokens.length - 1];
     const stemTokens = tokens.slice(1, tokens.length - 3);
@@ -3479,7 +3526,13 @@ class Parser {
     const stem = stemTokens.map((t) => t.text);
     const headSpan = lineSpan(line);
     const body = newCreateDecl({ kind: 'name', article: null, words: stem, span: stemSpan }, headSpan);
-    this.parseCreateBody(body, line.indent);
+    if (tokens.length < line.tokens.length) {
+      // `rooms Cell 1 to 3 aka cell`: the group's aka words are part of its
+      // line, as a create block's are (David, 2026-11-28).
+      const c = new Cursor(line.tokens.slice(tokens.length), line);
+      this.parseHeadAka(c, line, body);
+    }
+    this.parseCreateBody(body, line.indent, 'rooms');
     const bound = (t: Token): RoomGroupBound => ({ text: t.text, value: Number(t.text), span: t.span });
     return {
       kind: 'room-group',

@@ -16,8 +16,7 @@ create the Refectory
   A long table runs the length of the room under a row of candles. A
   mouse watches from the corner by the hearth.
 
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural
   in the Refectory
 

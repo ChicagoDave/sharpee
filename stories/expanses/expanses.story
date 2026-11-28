@@ -14,12 +14,11 @@ story
 ## and examines it from afar, stops at the ice and will not steer into it.
 ## The cask drifts on the manifest's pinned seed.
 
-create the Belt
+create the Belt aka belt, void
   an expanse
   size: 20 by 8
   drift: 1 unit every 50 turns
   north is blocked: ice-fields
-  aka belt, void
 
   Black, and the slow tumble of rock against it.
 
@@ -45,7 +44,7 @@ create the Derelict
 
   The inside of a hull that has not held air in a hundred years.
 
-create the skiff
+create the skiff aka craft
   a vehicle, singular of skiffs
   in the Belt at 3, 3
   movement: open
@@ -56,22 +55,19 @@ create the skiff
   stride: 1 unit
   sight: 6
   seen from afar: a glint of hull against the dark
-  aka craft
 
   A skiff: one seat, one console, a hull you can see through.
 
-create the telescope
+create the telescope aka scope
   a thing, singular
   in the skiff
   sight: 12
-  aka scope
 
   A brass telescope, older than the skiff.
 
-create the cask
+create the cask aka barrel
   a thing, singular, floats
   in the Belt at 5, 3
-  aka barrel
 
   A tarred cask, riding low.
 

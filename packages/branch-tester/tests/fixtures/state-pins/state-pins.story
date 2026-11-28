@@ -19,9 +19,8 @@ create the Hall
 
   A bare hall with a bell on the wall.
 
-create the brass bell
+create the brass bell aka bell
   a thing, singular, scenery
-  aka bell
   states, reversible: still, ringing
   in the Hall
 

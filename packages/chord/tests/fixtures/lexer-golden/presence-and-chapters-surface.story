@@ -109,8 +109,7 @@ create the wandering mercenaries
     interrupt search
   end after
 
-create Tobias
-  aka the grocer, groundskeeper
+create Tobias aka the grocer, groundskeeper
   a person, proper
   pronouns he
   in the Market Square

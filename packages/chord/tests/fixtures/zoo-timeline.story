@@ -89,9 +89,8 @@ create the Staff Gate
 
   Staff only beyond this point.
 
-create Sam the zookeeper
+create Sam the zookeeper aka Sam, zookeeper
   a person
-  aka Sam, zookeeper
   in the Aviary
 
   Sam wrangles feed buckets with practiced ease.

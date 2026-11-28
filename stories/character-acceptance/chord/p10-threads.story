@@ -49,9 +49,8 @@ create Alex
 
   You.
 
-create the Prompter
+create the Prompter aka prompter, clerk
   a person, proper
-  aka prompter, clerk
   in the Counting Room
   mood calm
   spreads nothing

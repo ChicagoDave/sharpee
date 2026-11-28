@@ -22,6 +22,8 @@
 
 ## Decision
 
+> **Superseded 2026-11-28 by ADR-410 D3.** The `create` line now holds the name and its aka words only (`create the jars aka crocks`), and `create <name>, …` is `parse.removed-folded-kind`. D2 to D5 stand.
+
 **D1 — The kind line may fold onto the `create` line.** `create <name>, <composition line>` means exactly `create <name>` followed by that composition line as the block's first line: `create the Mine 25, a room`, `create the brass lamp, a thing, lightable`, `create the Maze, a region`. Only one composition line folds, and it becomes the block's first composition line, which ADR-359 D1 requires to open with the kind (other lines, such as `aka`, may come before the kind line in an unfolded block; folded, the kind line simply comes first). It applies to every kind. A name cannot contain a comma (a quoted name is already `parse.create-name`), so the first comma ends the name.
 
 ```ebnf

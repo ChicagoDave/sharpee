@@ -38,32 +38,28 @@ end before
 
 ## Row 6 — two hats on one head (wearable on the <part>)
 
-create the straw hat
+create the straw hat aka hat
   a thing, singular, wearable on the head
   in the Hall
-  aka hat
 
   A wide straw hat.
 
-create the felt cap
+create the felt cap aka cap
   a thing, singular, wearable on the head
   in the Hall
-  aka cap
 
   A soft felt cap.
 
-create the wool scarf
+create the wool scarf aka scarf
   a thing, singular of wool scarves, wearable on the neck
   in the Hall
-  aka scarf
 
   A long wool scarf.
 
 ## Row 3 — a wearable that will not come off (the refusing clause is the idiom)
 
-create the iron ring
+create the iron ring aka ring
   a thing, singular, wearable
-  aka ring
 
   A plain iron ring, cold to the touch.
 
@@ -77,34 +73,30 @@ end phrase
 
 ## Row 7 — a door that opens when unlocked; a case that closes when switched off
 
-create the iron key
+create the iron key aka key
   a thing, singular
   in the Hall
-  aka key
 
   A heavy iron key.
 
-create the cellar door
+create the cellar door aka door
   a door, singular, lockable with the iron key
   opens when unlocked
-  aka door
 
   A heavy grey door. Its latch springs when the lock turns.
 
-create the display case
+create the display case aka case
   a container, singular, openable, switchable, starts open, starts on
   closes when switched off
   in the Hall
-  aka case
 
   A lit glass case. Its lid drops shut when the light goes out.
 
 ## Row 1 — a light switched on and off, in the dark cellar and again in the lit hall
 
-create the oil lamp
+create the oil lamp aka lamp
   a thing, singular, light-source, switchable
   in the Hall
-  aka lamp
 
   A brass oil lamp.
 
@@ -118,71 +110,62 @@ create the cordial
 
 ## Row 8 — a strong scent escapes a closed box; a plain edible does not
 
-create the tin box
+create the tin box aka box
   a container, singular, openable
   in the Hall
-  aka box
 
   A dented tin box.
 
-create the ripe cheese
+create the ripe cheese aka cheese
   a thing, singular, edible, smelly
   in the tin box
-  aka cheese
 
   A wedge of very ripe cheese.
 
-create the plain bread
+create the plain bread aka bread
   a thing, singular, edible
   in the tin box
-  aka bread
 
   A plain roll.
 
 ## Row 8 — a loud thing is heard through a closed crate and through the cellar door
 
-create the bell crate
+create the bell crate aka crate
   a container, singular, openable
   in the Hall
-  aka crate
 
   A slatted crate, lid shut.
 
-create the brass bell
+create the brass bell aka bell
   a thing, singular, loud
   in the bell crate
-  aka bell
 
   A brass bell that rings at the slightest touch.
 
-create the wooden rattle
+create the wooden rattle aka rattle
   a thing, singular
   in the bell crate
-  aka rattle
 
   A child's rattle.
 
 ## Row 8 — a declared scent on a thing that is not food: smelled in the dark, and `smell` names it
 
-create the bundle of lavender
+create the bundle of lavender aka lavender
   a thing, singular of bundles of lavender, smelly
   in the Cellar
-  aka lavender
 
   A bundle of dried lavender hung from a nail.
 
-create the wind chime
+create the wind chime aka chime
   a thing, singular, loud
   in the Cellar
-  aka chime
 
   A wind chime that never quite stops.
 
 ## Rows 4 and 5 — a farmhand who refuses a gift, with a topic table; a quiet one without
 
-create the withered apple
+create the withered apple aka apple
   a thing, singular, edible
-  aka apple
 
   A withered apple.
 

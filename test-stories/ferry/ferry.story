@@ -64,8 +64,7 @@ create the lever
     phrase lever-pulled
   end on
 
-create the biscuit
-  aka biscuits, sack
+create the biscuit aka biscuits, sack
   a thing, singular, edible
   servings 100
   in the Ticket Hut

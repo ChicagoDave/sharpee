@@ -15,3 +15,7 @@
 - The candles, also called prickets: the plural thing whose singular and whose alias's singular are worked out (OB-62, OB-64).
 - The mouse: the singular thing whose plural is written, because no rule gives `mice` (OB-63, OB-64).
 - One room, because nothing here needs a second.
+
+## Language migrations
+
+- 2026-11-28, Chord 4.2.0 (ADR-410, session 2eb181): each block's aka words move from its `aka` line onto its `create` line (`create the jars aka crocks`), as the language now requires. The words are unchanged, so no obligation moves.

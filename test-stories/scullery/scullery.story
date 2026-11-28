@@ -25,8 +25,7 @@ create the Larder
   A cold larder. A wheel of cheese sits on a slate, and hams hang
   from hooks in the beams.
 
-create the jars
-  aka crocks
+create the jars aka crocks
   a thing, scenery, plural
   in the Scullery
 
@@ -48,15 +47,13 @@ create the mouse
 
   The mouse is grey. Mice are never alone for long.
 
-create the onions
-  aka bunches
+create the onions aka bunches
   a thing, scenery, plural
   in the Larder
 
   The onions are tied up in bunches. A bunch has gone soft.
 
-create the chore list
-  aka list
+create the chore list aka list
   a thing, singular
 
   Scour the kettles. Mend the bellows.

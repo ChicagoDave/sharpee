@@ -12,9 +12,9 @@
  * thing's file, never by matching text:
  *   - `declaration`: the `singular` or `plural` composition, with any
  *     `of <form>` it carries, is replaced by the suggestion;
- *   - `aka`: the suggestion is appended to the block's `aka` line, its
- *     second line, or, in a block with none, written as a new `aka` line
- *     there, indented as the block is.
+ *   - `aka`: the suggestion is appended to the aka words on the block's
+ *     `create` line, or, on a head with none, written there as `aka <word>`
+ *     (ADR-410 D1, D8).
  * A finding whose thing, file or place is not found has no edit: the card
  * shows the words and offers nothing it could not apply.
  *
@@ -72,26 +72,17 @@ function isNumberDeclaration(composition: CompositionItem): boolean {
 }
 
 /**
- * The suggestion added to the block's aka words. A block's aka words are on
- * its second line, the one right under `create` (David, 2026-11-28): when
- * that line is an `aka` line the word is appended to it, and otherwise a new
- * `aka` line is written there, indented as the block's next line is.
+ * The suggestion added to the block's aka words, which are part of its
+ * `create` line (ADR-410 D1): appended after the last one as `, <word>`, or,
+ * on a head with none, written after the name as ` aka <word>`.
  */
 function akaEdit(decl: CreateDecl, text: string, word: string, chord: typeof import('@sharpee/chord')): PlacedEdit | undefined {
   const lines = chord.lex(text, new chord.DiagnosticBag());
-  const headIndex = lines.findIndex((line) => line.lineNo === decl.span.line);
-  if (headIndex < 0) return undefined;
-  const head = lines[headIndex];
-  const second = lines[headIndex + 1];
-  const inBlock = second !== undefined && second.indent > head.indent && !second.afterBlank;
-  if (inBlock && second.tokens[0]?.text === 'aka') {
-    const last = second.tokens[second.tokens.length - 1].span;
-    return { span: atEndOf(last), text: `, ${word}` };
-  }
-  const headEnd = head.tokens[head.tokens.length - 1]?.span;
-  if (headEnd === undefined) return undefined;
-  const indent = ' '.repeat(inBlock ? second.indent : head.indent + 2);
-  return { span: atEndOf(headEnd), text: `\n${indent}aka ${word}` };
+  const head = lines.find((line) => line.lineNo === decl.span.line);
+  const headEnd = head?.tokens[head.tokens.length - 1]?.span;
+  if (head === undefined || headEnd === undefined) return undefined;
+  const hasAka = head.tokens.some((token) => token.kind === 'word' && token.text === 'aka');
+  return { span: atEndOf(headEnd), text: hasAka ? `, ${word}` : ` aka ${word}` };
 }
 
 /** A zero-width span just past `span`'s last character: an insertion point. */

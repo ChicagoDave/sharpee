@@ -14,13 +14,11 @@ create the Closet
     move the hook to the Closet
   end after
 
-create the brass hook
-  aka hook
+create the brass hook aka hook
   a thing, singular, scenery
   in the Closet
 
-create the iron hook
-  aka hook
+create the iron hook aka hook
   a thing, singular, scenery
   in the Closet
 

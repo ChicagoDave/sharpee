@@ -110,8 +110,7 @@ create the sign
     phrase sign-text
   end on
 
-create the apple tree
-  aka tree
+create the apple tree aka tree
   a thing, singular, scenery, shakeable
   in the Rows
   states: budding, laden, picked
@@ -122,28 +121,24 @@ create the apple tree
     phrase tree-rests
   end after
 
-create the windfall
+create the windfall aka apple
   a thing, singular
-  aka apple
 
   One perfect apple, red on the side the sun reached.
 
-create the long pole
-  aka pole
+create the long pole aka pole
   a thing, singular
   in the Press House
 
   A long ash pole with a hook at the end.
 
-create the bee smoker
-  aka smoker
+create the bee smoker aka smoker
   a thing, singular, wearable
   in the Press House
 
   A bee smoker on a leather strap.
 
-create the water valve
-  aka valve
+create the water valve aka valve
   a thing, singular, scenery
   in the Press House
   states: shut, running
@@ -156,8 +151,7 @@ create the water valve
     phrase valve-turns
   end on
 
-create the cider press
-  aka press
+create the cider press aka press
   a thing, singular, scenery, crankable
   in the Press House
   states: idle, running, seized
@@ -170,15 +164,13 @@ create the keeper
 
   The orchard keeper, sleeves rolled, watching the press.
 
-create the crank handle
-  aka handle
+create the crank handle aka handle
   a thing, singular
   in the Cellar
 
   An iron crank handle, cold from the cellar.
 
-create the old hive
-  aka hive
+create the old hive aka hive
   a thing, singular, scenery
   in the Hive Yard
   states: calm, stirring, angry
@@ -207,8 +199,7 @@ create the green apple
     lose bellyache
   end after
 
-create the honeycomb
-  aka comb
+create the honeycomb aka comb
   a thing, singular
   in the Hive Yard
 

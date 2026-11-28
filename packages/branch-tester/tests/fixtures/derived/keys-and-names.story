@@ -62,16 +62,14 @@ create the padlock
     refuse padlock-rusted
   end on
 
-create the display of pears
+create the display of pears aka pears, pear
   a thing, singular of displays of pears, scenery
-  aka pears, pear
   in the Hall
 
   A display of pears.
 
-create the pear
+create the pear aka green pear
   a thing, singular
-  aka green pear
   in the Hall
 
   A pear.
@@ -80,9 +78,8 @@ create the pear
     refuse pear-bruised
   end on
 
-create the shadow
+create the shadow aka figure
   a thing, singular, scenery
-  aka figure
   in the Hall
 
   A shadow.
@@ -91,9 +88,8 @@ create the shadow
     refuse shadow-shifts
   end on
 
-create the figure
+create the figure aka shadow
   a thing, singular, scenery
-  aka shadow
   in the Hall
 
   A figure.
