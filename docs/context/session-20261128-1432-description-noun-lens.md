@@ -125,3 +125,151 @@ David chose (b): no rewrite script edits the corpus; each row is written by hand
 **Progressive update**: checkpoint 2026-11-28 15:17 — ADR-410 accepted, chord parser and removed forms, four hand-migration batches (808 rows), devkit lens-fix on the head; chord suite still red pending the remaining migration.
 
 **Progressive update**: checkpoint 2026-11-28 15:29 — `aca0031b4` landed directly after the commit-local gate refusal (David accepted the red suite); pre-push revision; next is UPPS in a fresh session.
+
+## Activity Log (auto-captured)
+```
+[20:35:03] GIT: Git operation — git tag --list 'chord*' | tail -5; npm view @sharpee/chord version 2>/dev/null; 
+[20:35:23] EDIT: File written — docs/context/session-20261128-1432-description-noun-lens.md
+[20:35:23] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[20:37:08] EDIT: File changed via Bash — docs/context/session-20261128-1432-description-noun-lens.md
+[20:37:08] EDIT: File changed via Bash — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[20:38:15] EDIT: File edited — packages/chord/src/parser.ts
+[20:38:15] EDIT: File edited — packages/chord/src/parser.ts
+[20:38:15] EDIT: File edited — packages/chord/src/parser.ts
+[20:38:15] EDIT: File edited — packages/chord/src/parser.ts
+[20:38:19] EDIT: File changed via Bash — packages/chord/src/parser.ts
+[20:38:38] EDIT: File written — packages/chord/tests/aka-placement.test.ts
+[20:38:45] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/chord && ../../node_modules/.bin/tsc --no
+[20:38:45] EDIT: File changed via Bash — packages/chord/tests/aka-placement.test.ts
+[20:38:52] TEST: Tests failed — 6 failed 2 passed
+[20:39:01] EDIT: File edited — packages/chord/chord.ebnf
+[20:39:01] EDIT: File edited — packages/chord/chord.ebnf
+[20:39:01] EDIT: File edited — packages/chord/chord.ebnf
+[20:39:09] TEST: Tests failed — 21 failed 107 passed 54 failed 1910 passed
+[20:39:09] EDIT: File changed via Bash — packages/chord/chord.ebnf
+[20:39:26] BUILD: Build passed — grep -n '"build"' package.json && ../../node_modules/.bin/tsc -p . && ls dist/in
+[20:45:44] EDIT: File written — docs/work/create-patterns/aka-placement-scenarios.md
+[20:58:25] EDIT: File changed via Bash — docs/work/create-patterns/aka-placement-scenarios.md
+[20:59:07] EDIT: File edited — packages/chord/src/parser.ts
+[20:59:07] EDIT: File edited — packages/chord/src/parser.ts
+[20:59:07] EDIT: File edited — packages/chord/src/parser.ts
+[20:59:07] EDIT: File edited — packages/chord/src/parser.ts
+[20:59:18] EDIT: File edited — packages/chord/src/parser.ts
+[20:59:19] EDIT: File edited — packages/chord/src/parser.ts
+[20:59:19] EDIT: File edited — packages/chord/src/parser.ts
+[20:59:25] EDIT: File edited — packages/chord/src/parser.ts
+[20:59:26] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/chord && ../../node_modules/.bin/tsc --no
+[20:59:45] EDIT: File written — packages/chord/tests/aka-placement.test.ts
+[20:59:46] TEST: Tests passed — 8 passed
+[20:59:53] TEST: Tests failed — 8 failed
+[21:00:03] EDIT: File edited — packages/chord/chord.ebnf
+[21:00:03] EDIT: File edited — packages/chord/chord.ebnf
+[21:00:03] EDIT: File edited — packages/chord/chord.ebnf
+[21:00:28] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/chord && ../../node_modules/.bin/tsc -p .
+[21:00:37] EDIT: File edited — packages/chord/src/parser.ts
+[21:00:39] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/chord && ../../node_modules/.bin/tsc -p .
+[21:01:10] EDIT: File written — docs/work/create-patterns/aka-placement-scenarios.md
+[21:03:17] EDIT: File edited — packages/chord/src/removed-forms.ts
+[21:03:20] EDIT: File changed via Bash — packages/chord/src/removed-forms.ts
+[21:03:40] BUILD: Build passed — python3 -I - <<'EOF'
+p='packages/chord/src/parser.ts'; s=open(p).read()
+a="   * 
+[21:03:56] TEST: Tests passed — 46 passed
+[21:04:12] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/chord && ../../node_modules/.bin/tsc -p .
+[21:04:21] TEST: Tests failed — 26 failed 102 passed 97 failed 1870 passed
+[21:04:58] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:09:46] EDIT: File written — docs/architecture/adrs/adr-410-create-line-holds-name-and-aka.md
+[21:09:52] EDIT: File edited — docs/architecture/adrs/adr-362-room-blocks-fold-for-density.md
+[21:09:55] EDIT: File changed via Bash — docs/architecture/adrs/INDEX.md
+[21:09:55] EDIT: File changed via Bash — docs/architecture/adrs/adr-362-room-blocks-fold-for-density.md
+[21:09:55] EDIT: File changed via Bash — docs/architecture/adrs/adr-410-create-line-holds-name-and-aka.md
+[21:10:09] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[21:11:35] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/0ff34c7e-4868-413e-9981-679e381ba896/scratchpad/aka/rows-01-packages.txt
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/claims/claim-bits-fixture.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/claims/inert-line-fixture.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/counterpart.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/guard-defect.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/keys-and-names.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/physical-state.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/platform-words.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/skip.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/vine-defect.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/derived/vine.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/end-state/end-state.story
+[21:11:44] EDIT: File changed via Bash — packages/branch-tester/tests/fixtures/state-pins/state-pins.story
+[21:11:44] EDIT: File changed via Bash — packages/chord/tests/fixtures/cloak.story
+[21:11:44] EDIT: File changed via Bash — packages/chord/tests/fixtures/comments-golden.story
+[21:11:44] EDIT: File changed via Bash — packages/chord/tests/fixtures/door-vignette.story
+[21:11:44] EDIT: File changed via Bash — packages/chord/tests/fixtures/drawbridge.story
+[21:11:44] EDIT: File changed via Bash — packages/chord/tests/fixtures/gatehouse.story
+[21:11:44] EDIT: File changed via Bash — packages/chord/tests/fixtures/gates/ambiguous-ref.story
+[21:11:44] EDIT: File changed via Bash — packages/chord/tests/fixtures/lexer-golden/chord-4-2-0-surface.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/lexer-golden/conversation-surface.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/lexer-golden/folds-surface.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/lexer-golden/presence-and-chapters-surface.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/lexer-golden/regions-surface.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/region-nesting.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/traits-basic.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/use-combat.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/zoo-actions.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/zoo-phase-c.story
+[21:11:45] EDIT: File changed via Bash — packages/chord/tests/fixtures/zoo-timeline.story
+[21:11:45] EDIT: File changed via Bash — packages/devkit/tests/fixtures/claims-tier/claims-tier.story
+[21:11:45] EDIT: File changed via Bash — packages/devkit/tests/fixtures/derived-pass/derived-skip.story
+[21:11:45] EDIT: File changed via Bash — packages/platform-browser/tests/fixtures/capture-parity.story
+[21:11:45] EDIT: File changed via Bash — packages/platform-browser/tests/visual/fixtures/slot-visibility.story
+[21:11:45] EDIT: File changed via Bash — packages/story-loader/tests/fixtures/snippet-gate.story
+[21:11:45] EDIT: File changed via Bash — tools/ide/test-fixtures/fernhill-frozen/fernhill.story
+[21:13:07] EDIT: File changed via Bash — test-stories/ferry/ferry.test-set.md
+[21:13:07] EDIT: File changed via Bash — test-stories/lodge/lodge.test-set.md
+[21:13:07] EDIT: File changed via Bash — test-stories/orchard/orchard.test-set.md
+[21:13:07] EDIT: File changed via Bash — test-stories/refectory/refectory.test-set.md
+[21:13:07] EDIT: File changed via Bash — test-stories/scullery/scullery.test-set.md
+[21:13:25] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/0ff34c7e-4868-413e-9981-679e381ba896/scratchpad/aka/rows-02-test-stories.txt
+[21:13:27] EDIT: File changed via Bash — test-stories/ferry/ferry.story
+[21:13:27] EDIT: File changed via Bash — test-stories/lodge/lodge.story
+[21:13:27] EDIT: File changed via Bash — test-stories/orchard/orchard.story
+[21:13:27] EDIT: File changed via Bash — test-stories/orchard/seeded/orchard-T.story
+[21:13:27] EDIT: File changed via Bash — test-stories/orchard/seeded/orchard-U.story
+[21:13:27] EDIT: File changed via Bash — test-stories/orchard/seeded/orchard-Z.story
+[21:13:27] EDIT: File changed via Bash — test-stories/refectory/refectory.story
+[21:13:27] EDIT: File changed via Bash — test-stories/scullery/scullery.story
+[21:13:43] EDIT: File changed via Bash — packages/devkit/src/commands/lens-fix.ts
+[21:14:01] BUILD: Build passed — python3 -I - <<'EOF'
+p='packages/devkit/src/commands/lens-fix.test.ts'; s=open(p
+[21:14:01] EDIT: File changed via Bash — packages/devkit/src/commands/lens-fix.test.ts
+[21:14:08] BUILD: Build passed — cd /Users/david/repos/sharpee/packages/chord && ../../node_modules/.bin/tsc -p t
+[21:14:55] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/0ff34c7e-4868-413e-9981-679e381ba896/scratchpad/aka/rows-03-stories.txt
+[21:15:04] EDIT: File changed via Bash — stories/character-acceptance/chord/b1-no-principle.story
+[21:15:04] EDIT: File changed via Bash — stories/character-acceptance/chord/b1-no-temperament.story
+[21:15:04] EDIT: File changed via Bash — stories/character-acceptance/chord/b3-conscience.story
+[21:15:04] EDIT: File changed via Bash — stories/character-acceptance/chord/character-acceptance.story
+[21:15:04] EDIT: File changed via Bash — stories/character-acceptance/chord/p10-threads.story
+[21:15:04] EDIT: File changed via Bash — stories/cloak-of-darkness/cloak.story
+[21:15:04] EDIT: File changed via Bash — stories/expanses/expanses.story
+[21:15:04] EDIT: File changed via Bash — stories/friendly-zoo/zoo.story
+[21:15:04] EDIT: File changed via Bash — stories/hunger-demo/hunger-demo.story
+[21:15:04] EDIT: File changed via Bash — stories/presence-test/presence-test.story
+[21:15:04] EDIT: File changed via Bash — stories/sailing/sailing.story
+[21:15:04] EDIT: File changed via Bash — stories/thealderman/chord/thealderman.story
+[21:15:04] EDIT: File changed via Bash — stories/trait-field-test/trait-field-test.story
+[21:15:04] EDIT: File changed via Bash — stories/vehicles/vehicles.story
+[21:15:33] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/0ff34c7e-4868-413e-9981-679e381ba896/scratchpad/aka/rows-04-fernhill-ides-wumpus.txt
+[21:15:50] EDIT: File changed via Bash — branch-stories/fernhill/fernhill.story
+[21:15:50] EDIT: File changed via Bash — branch-stories/ides-of-march/ides-of-march.story
+[21:15:50] EDIT: File changed via Bash — branch-stories/wumpus/wumpus.story
+[21:15:50] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[21:15:50] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:17:14] TEST: Tests failed — 21 failed 107 passed 94 failed 1924 passed
+[21:18:58] EDIT: File written — docs/context/session-20261128-1432-description-noun-lens.md
+[21:19:06] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:19:46] TEST: Tests failed — 2 passed 102 passed
+[21:29:59] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:29:59] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:30:00] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:30:00] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:30:00] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:30:05] EDIT: File edited — docs/context/session-20261128-1432-description-noun-lens.md
+[21:30:08] EDIT: File changed via Bash — docs/context/session-20261128-1432-description-noun-lens.md
+[21:30:23] GIT: Git operation — git status --short && git add -A && git commit -q -m "docs(context): session 2eb
+```

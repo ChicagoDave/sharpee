@@ -12,9 +12,8 @@ end before
 
 ## Room 1 — the depot, where the shift begins.
 
-create the Sorting Room
+create the Sorting Room aka depot, sorting
   a room
-  aka depot, sorting
   east is blocked: dock-sealed
 
   Pigeonholes climb every wall of the depot, each one stencilled with
@@ -37,18 +36,16 @@ create the sorting machine
   A squat steel cabinet the size of a shuttle engine, chuckling to
   itself as it reads addresses. Its out tray is empty for now.
 
-create the mail satchel
+create the mail satchel aka satchel, bag
   a container, singular, wearable
   in the Sorting Room
-  aka satchel, bag
 
   A canvas satchel with the UPPS wing-and-planet badge stitched on the
   flap, worn soft at the strap.
 
-create the route card
+create the route card aka card, route
   a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
   in the Sorting Room
-  aka card, route
 
   A laminated card printed with today's route.
 
