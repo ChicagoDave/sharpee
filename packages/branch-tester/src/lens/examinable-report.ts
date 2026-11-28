@@ -11,7 +11,8 @@
  * not proof (ADR-322 D7).
  *
  * Every word it prints — each class's title, a source's owner and kind
- * (`Scullery description`), the footer — comes from `lens-words.ts`, the
+ * (`Scullery description`), a singular-plural finding's fix line, the
+ * footer — comes from `lens-words.ts`, the
  * browser-safe module the Testing tab reads too. A source is followed by its
  * file and line when the caller supplies a locator. The lens never resolves spans; the caller is the
  * consumer that does (ADR-333 D2, ADR-408 D4).
@@ -23,7 +24,7 @@
 
 import type { ExaminableFinding, ExaminableLensReport, ExaminableRow, LensSource } from '@sharpee/ide-protocol';
 import { isFinding } from './examinable-classify.js';
-import { examinableClassTitle, lensSourceWords, LENS_SOUNDNESS_FOOTER } from './lens-words.js';
+import { examinableClassTitle, lensSourceWords, singularPluralFixWords, LENS_SOUNDNESS_FOOTER } from './lens-words.js';
 
 /** Where a source's passage sits: a file as the author names it, and a 1-based line. */
 export interface LensSourcePlace {
@@ -48,6 +49,7 @@ function rowLines(row: ExaminableRow | ExaminableFinding, locate: LensSourceLoca
   return [
     `   ${examinableClassTitle(row.kind).padEnd(19)} ${JSON.stringify(row.phrase)}${resolved}${target}${flag}`,
     `   ${''.padEnd(19)}   from: ${row.sources.map((source) => sourceWords(source, locate)).join(', ')}   [${row.detail}]`,
+    ...(row.suggestion !== undefined ? [`   ${''.padEnd(19)}   fix: ${singularPluralFixWords(row.phrase, row.suggestion)}`] : []),
   ];
 }
 

@@ -95,7 +95,7 @@ export function lensSourceReader(storyFile: string): SourceReader {
 /**
  * Where a source's phrase sits inside its passage.
  *
- * Each form is tried in order, and the first found wins: a number-form
+ * Each form is tried in order, and the first found wins: a singular-plural
  * finding's `phrase` is the number the prose did not write, its
  * `resolvedForm` the one it did.
  *

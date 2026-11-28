@@ -7,7 +7,7 @@
  *   and the mode emits IR, the Story IR the IDE's project tree is built from
  *   (ADR-258 D6). Gates + IR, never the load-proof.
  * Public interface: COMPOSE_JSON_SCHEMA_VERSION, ComposeDiagnosticRecord, ComposeFix, ComposeFixEdit,
- *   ComposeJsonPayload, isComposeDiagnosticRecord, isComposeJsonPayload.
+ *   ComposeJsonPayload, isComposeDiagnosticRecord, isComposeJsonPayload, isComposeFix.
  * Owner context: @sharpee/ide-protocol (ADR-258 D5) — the TS emitter (devkit
  *   `compose.ts`) imports these types directly (DEVARCH 8b); the Swift decoder
  *   checks `schemaVersion` and rejects unknown versions loudly (its side of
@@ -97,8 +97,14 @@ function isSpan(v: unknown): v is Span {
   );
 }
 
-/** Narrow a value to a valid {@link ComposeFix}: a label and at least one edit. */
-function isComposeFix(v: unknown): v is ComposeFix {
+/**
+ * Narrow a value to a valid {@link ComposeFix}: a label and at least one edit.
+ * The lens card's edit (`LensFindingEvent.fix`, ADR-409 D7.4) has the same shape, so the run-event decoder reads it with this.
+ *
+ * @param v the decoded value
+ * @returns true when it is a fix
+ */
+export function isComposeFix(v: unknown): v is ComposeFix {
   if (!isObject(v)) return false;
   return (
     typeof v.label === 'string' &&

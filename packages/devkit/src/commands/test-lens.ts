@@ -9,7 +9,9 @@
  *     `lens-summary`, before `run-end`, with every source key and the
  *     target's declaration resolved to spans here, as the consumer
  *     (ADR-333 D2, ADR-408 D8, D10), and each phrase found inside its
- *     keyed passage (`at` and `length`, ADR-408 D9);
+ *     keyed passage (`at` and `length`, ADR-408 D9), and each
+ *     singular-plural finding's suggestion placed as the card's edit
+ *     (`lens-fix.ts`, ADR-409 D7.4);
  *   - prints the lens's own report (to stderr under `--json`, like the
  *     derived and claims reports; to stdout otherwise), each source with its
  *     file and line.
@@ -29,6 +31,7 @@ import type { NounExtractorLookup } from '@sharpee/if-domain/nouns';
 import type { ExaminableFinding, LensFindingEvent, LensSummaryEvent, RunEventEnvelope } from '@sharpee/ide-protocol';
 import { loadAuthorGame } from '../standalone/author-game.js';
 import type { SourceReader } from '@sharpee/world-index';
+import { lensFindingFixOf } from './lens-fix.js';
 import { lensSourceLocator, lensSourceReader, locateSourcePhrase, resolveSourceSpan } from './lens-sources.js';
 import { nounExtractorLookup } from './world-index.js';
 
@@ -83,6 +86,7 @@ export function lensFindingEventOf(finding: ExaminableFinding, ir: StoryIR, read
   const declaration = finding.targetId === undefined
     ? undefined
     : ir.entities.find((entity) => entity.id === finding.targetId)?.span ?? null;
+  const fix = lensFindingFixOf(finding, ir, read);
   return {
     lens: 'examinable',
     phrase: finding.phrase,
@@ -92,6 +96,8 @@ export function lensFindingEventOf(finding: ExaminableFinding, ir: StoryIR, read
     ...(finding.target !== undefined ? { target: finding.target } : {}),
     ...(finding.targetId !== undefined ? { targetId: finding.targetId, targetSpan: declaration ?? null } : {}),
     ...(finding.resolvedForm !== undefined ? { resolvedForm: finding.resolvedForm } : {}),
+    ...(finding.suggestion !== undefined ? { suggestion: finding.suggestion } : {}),
+    ...(fix !== undefined ? { fix } : {}),
     sources: finding.sources.map((source) => {
       const span = resolveSourceSpan(ir, source);
       const place = locateSourcePhrase(source, span, [finding.phrase, finding.resolvedForm], read);

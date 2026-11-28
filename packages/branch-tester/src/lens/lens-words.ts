@@ -11,11 +11,12 @@
  * `fs`, Node types or the DOM.
  *
  * Public interface: `EXAMINABLE_CLASS_TITLES`, `examinableClassTitle`,
- *   `LENS_SOURCE_KIND_WORDS`, `lensSourceWords`, `LENS_SOUNDNESS_FOOTER`.
+ *   `LENS_SOURCE_KIND_WORDS`, `lensSourceWords`, `singularPluralFixWords`,
+ *   `singularPluralFixLabel`, `LENS_SOUNDNESS_FOOTER`.
  * Owner context: @sharpee/branch-tester — the lenses (ADR-408 D3).
  */
 
-import type { ExaminableKind, LensSource, LensSourceKind } from '@sharpee/ide-protocol';
+import type { ExaminableKind, LensSource, LensSourceKind, SingularPluralSuggestion } from '@sharpee/ide-protocol';
 
 /**
  * Each class's title, as an author reads it. `resolved-described` is the one
@@ -24,7 +25,7 @@ import type { ExaminableKind, LensSource, LensSourceKind } from '@sharpee/ide-pr
 export const EXAMINABLE_CLASS_TITLES: Readonly<Record<ExaminableKind, string>> = {
   'resolved-default': 'No text',
   'not-in-scope': 'Not answered',
-  'number-form': 'Number form',
+  'singular-plural': 'Singular/plural',
   ambiguous: 'Ambiguous',
   unclassified: 'Unclassified',
   'resolved-described': 'Described',
@@ -56,6 +57,35 @@ export const LENS_SOURCE_KIND_WORDS: Readonly<Record<LensSourceKind, string>> = 
  */
 export function lensSourceWords(source: LensSource): string {
   return `${source.ownerName} ${LENS_SOURCE_KIND_WORDS[source.kind]}`;
+}
+
+/**
+ * A singular-plural finding's fix, as an author reads it (ADR-409 D5): what
+ * the prose says, then what to write.
+ *
+ * @param phrase the prose's phrase, which nothing answered
+ * @param suggestion what the lens read from the answering thing's declaration
+ * @returns `the prose says "mice"; write \`singular of mice\`` or
+ *   `the prose says "pricket"; add \`pricket\` to aka`
+ */
+export function singularPluralFixWords(phrase: string, suggestion: SingularPluralSuggestion): string {
+  return `the prose says ${JSON.stringify(phrase)}; ${singularPluralFixAction(suggestion)}`;
+}
+
+/**
+ * A singular-plural fix's label: the edit's own words, which the Testing
+ * tab's card and the edit it applies both carry (ADR-409 D7.4).
+ *
+ * @param suggestion what the lens read from the answering thing's declaration
+ * @returns `Write \`singular of mice\`` or `Add \`pricket\` to aka`
+ */
+export function singularPluralFixLabel(suggestion: SingularPluralSuggestion): string {
+  const action = singularPluralFixAction(suggestion);
+  return action.charAt(0).toUpperCase() + action.slice(1);
+}
+
+function singularPluralFixAction(suggestion: SingularPluralSuggestion): string {
+  return suggestion.where === 'declaration' ? `write \`${suggestion.text}\`` : `add \`${suggestion.text}\` to aka`;
 }
 
 /** The soundness footer (ADR-322 D7): findings are real, absence is not proof. */

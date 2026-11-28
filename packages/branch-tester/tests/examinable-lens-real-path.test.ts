@@ -75,7 +75,7 @@ describeWith(ORCHARD)('REAL-PATH — orchard at seed 42 / 600 states on the shar
   // Re-recorded 2026-11-28 (thing-answers-both-numbers Phase 4): a thing now
   // answers to both numbers, so the 6 plurals that were number-form findings
   // resolve and leave no row. The forms typed stay 92: both numbers are still tried.
-  it('executes 92 forms: 40 not-in-scope, 6 described, no number-form', () => {
+  it('executes 92 forms: 40 not-in-scope, 6 described, no singular-plural', () => {
     expect(report.phrasesExecuted).toBe(92);
     expect(report.counts).toEqual({ 'not-in-scope': 40, 'resolved-described': 6 });
   });
@@ -98,7 +98,7 @@ describeWith(ORCHARD)('REAL-PATH — orchard at seed 42 / 600 states on the shar
     const plurals = ['bee smokers', 'cider presses', 'honeycombs', 'presses', 'trees', 'water valves'];
     const rowPhrases = report.rooms.flatMap((room) => room.rows.map((row) => row.phrase));
     expect(plurals.filter((phrase) => rowPhrases.includes(phrase))).toEqual([]);
-    expect(report.findings.filter((finding) => finding.kind === 'number-form')).toEqual([]);
+    expect(report.findings.filter((finding) => finding.kind === 'singular-plural')).toEqual([]);
   });
 
   it('a phrase found in two rooms is one finding naming both rooms, by IR id, and the union of its passages by key', () => {

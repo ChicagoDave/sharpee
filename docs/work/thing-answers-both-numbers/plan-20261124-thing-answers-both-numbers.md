@@ -325,6 +325,7 @@
   - The card offers the edit (D7.4).
   - The dated notes on other records are written.
 - **Entry state**: Phase 4 DONE and David's go for this phase recorded.
+  - David's go: "start Phase 5" (2026-11-28 04:00 CST, session e72126).
 - **Deliverable**:
   - **The lens card's edit (ADR-409 D7.4).** A Singular/plural card offers the edit its wording names, using Phase 3's edit shape, in the Testing tab both heads host (AC-12).
   - **The lens.**

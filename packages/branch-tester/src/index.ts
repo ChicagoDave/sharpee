@@ -177,9 +177,12 @@ export {
   isFinding,
   sourceIdentity,
   unionSources,
+  singularPluralSuggestion,
   type ExamineTurn,
   type ExamineVerdict,
   type IrIdOf,
+  type SuggestionEntity,
+  type SuggestionEntityOf,
 } from './lens/examinable-classify.js';
 export { formatExaminableReport, type LensSourceLocator, type LensSourcePlace } from './lens/examinable-report.js';
 // The lens's words, browser-safe: the console form above and the Testing tab
@@ -189,6 +192,8 @@ export {
   examinableClassTitle,
   LENS_SOURCE_KIND_WORDS,
   lensSourceWords,
+  singularPluralFixWords,
+  singularPluralFixLabel,
   LENS_SOUNDNESS_FOOTER,
 } from './lens/lens-words.js';
 export { necessaryIdentity, IDENTITY_IGNORES, type IdentityIgnore } from './claims/claim-identity.js';

@@ -42,6 +42,19 @@ create the cheese
 
   Its rind is waxed against the damp.
 
+create the mouse
+  a thing, singular
+  in the Larder
+
+  The mouse is grey. Mice are never alone for long.
+
+create the onions
+  aka bunches
+  a thing, scenery, plural
+  in the Larder
+
+  The onions are tied up in bunches. A bunch has gone soft.
+
 create the chore list
   aka list
   a thing, singular

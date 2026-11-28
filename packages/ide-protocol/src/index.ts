@@ -148,6 +148,7 @@ export type {
   ExaminableRow,
   ExaminableFinding,
   ExaminableKind,
+  SingularPluralSuggestion,
   LensRoomRef,
 } from './lens-output.js';
 export { LENS_OUTPUT_FORMAT } from './lens-output.js';

@@ -14,7 +14,7 @@
 import { describe, expect, it } from 'vitest';
 import type { NounExtractor } from '@sharpee/if-domain/nouns';
 import type { ExaminableRow, LensSource } from '@sharpee/ide-protocol';
-import { classifyCandidates, classifyExamine, foldFindings, type IrIdOf } from '../src/lens/examinable-classify.js';
+import { classifyCandidates, classifyExamine, foldFindings, singularPluralSuggestion, type IrIdOf, type SuggestionEntity } from '../src/lens/examinable-classify.js';
 
 const examined = (data: Record<string, string | boolean>) => ({ type: 'if.event.examined', data });
 
@@ -115,16 +115,73 @@ describe('the extractor never decides a verdict (ADR-407 AC-6)', () => {
     for (const phrase of shared) expect(a.get(phrase)).toEqual(b.get(phrase));
   });
 
-  it('classes come from the events: described, number-form against what resolved, not-in-scope', async () => {
+  it('classes come from the events: described, singular-plural against what resolved, not-in-scope', async () => {
     const rows = await classifyCandidates(foldedOf(wide), runForm, wide);
     expect(rows.map((row) => [row.phrase, row.kind, row.resolvedForm])).toEqual([
       ['candles', 'resolved-described', undefined],
-      ['candle', 'number-form', 'candles'],
+      ['candle', 'singular-plural', 'candles'],
       ['pebble', 'resolved-default', undefined],
-      ['pebbles', 'number-form', 'pebble'],
+      ['pebbles', 'singular-plural', 'pebble'],
       ['crack', 'not-in-scope', undefined],
       ['rows of candles', 'not-in-scope', undefined],
     ]);
+  });
+});
+
+describe('singularPluralSuggestion — what a singular-plural finding asks the author to write (ADR-409 D5)', () => {
+  const thing = (name: string, aka: string[], forms?: SuggestionEntity['forms']): SuggestionEntity => ({ name, aka, ...(forms ? { forms } : {}) });
+  const workedOut = (singular: string, plural: string) => ({ singular, plural, origin: 'worked-out' as const, aka: [] });
+
+  it('an irregular the rule got wrong rewrites the declaration with the prose\'s form', () => {
+    expect(singularPluralSuggestion('mice', 'mouse', thing('mouse', [], workedOut('mouse', 'mouses')))).toEqual({ where: 'declaration', text: 'singular of mice' });
+  });
+
+  it('a several-word name keeps its other words and swaps its head', () => {
+    expect(singularPluralSuggestion('mice', 'mouse', thing('field mouse', [], workedOut('field mouse', 'field mouses')))).toEqual({ where: 'declaration', text: 'singular of field mice' });
+  });
+
+  it('a third form of a plural name, beside its worked-out singular, goes to aka', () => {
+    expect(singularPluralSuggestion('staves', 'staff', thing('staffs', [], workedOut('staff', 'staffs')))).toEqual({ where: 'aka', text: 'staves' });
+  });
+
+  it('a name whose other form the author wrote keeps it, and the prose\'s form goes to aka', () => {
+    const cacti = thing('cacti', [], { singular: 'cactus', plural: 'cacti', origin: 'written', aka: [] });
+    expect(singularPluralSuggestion('cactuses', 'cactus', cacti)).toEqual({ where: 'aka', text: 'cactuses' });
+  });
+
+  it('an unsafe aka word in its other form adds that form, keeping the aka word\'s other words', () => {
+    expect(singularPluralSuggestion('shelf', 'shelves', thing('rack', ['shelves'], workedOut('rack', 'racks')))).toEqual({ where: 'aka', text: 'shelf' });
+    expect(singularPluralSuggestion('iron shelf', 'iron shelves', thing('rack', ['iron shelves'], workedOut('rack', 'racks')))).toEqual({ where: 'aka', text: 'iron shelf' });
+  });
+
+  it('an undeclared person, which has no forms, takes the prose\'s form as an aka word', () => {
+    expect(singularPluralSuggestion('wardens', 'warden', thing('warden', []))).toEqual({ where: 'aka', text: 'wardens' });
+  });
+
+  it('names nothing when the form it would add is already an aka word', () => {
+    expect(singularPluralSuggestion('shelf', 'shelves', thing('rack', ['shelves', 'shelf'], workedOut('rack', 'racks')))).toBeUndefined();
+  });
+
+  it('a singular-plural row carries the suggestion read from the answering thing, and its finding keeps it', async () => {
+    const ids: IrIdOf = (entityId) => (entityId === 'o01' ? 'mouse' : undefined);
+    const NOT_FOUND = 'Validation failed: ENTITY_NOT_FOUND';
+    const events = new Map([['mouse', [examined({ messageId: 'if.action.examining.examined', targetId: 'o01', targetName: 'mouse' })]]]);
+    const runForm = async (form: string) => classifyExamine({ events: events.get(form) ?? [{ type: 'command.failed', data: { reason: NOT_FOUND } }], success: events.has(form) }, ids);
+    const extractor: NounExtractor = {
+      languageCode: 'en-US',
+      filters: { headStopwords: [], minHeadLength: 1, maxPhraseWords: 6 },
+      extract: () => [{ text: 'mice', words: ['mice'], head: 'mice', offset: 0 }],
+      tokenize: (text) => text.split(/\s+/),
+      numberForms: (noun) => (noun === 'mice' || noun === 'mouse' ? { singular: 'mouse', plural: 'mice' } : { singular: noun, plural: noun }),
+    };
+    const mouse = thing('mouse', [], workedOut('mouse', 'mouses'));
+    const rows = await classifyCandidates(new Map([['mice', { words: ['mice'], sources: [ROOM] }]]), runForm, extractor, (irId) => (irId === 'mouse' ? mouse : undefined));
+    expect(rows).toEqual([expect.objectContaining({ phrase: 'mice', kind: 'singular-plural', resolvedForm: 'mouse', targetId: 'mouse', suggestion: { where: 'declaration', text: 'singular of mice' } })]);
+    const [finding] = foldFindings([{ roomId: 'shed', room: 'Shed', rows }]);
+    expect(finding.suggestion).toEqual({ where: 'declaration', text: 'singular of mice' });
+    const unknown = await classifyCandidates(new Map([['mice', { words: ['mice'], sources: [ROOM] }]]), runForm, extractor, () => undefined);
+    expect(unknown[0].kind).toBe('singular-plural');
+    expect('suggestion' in unknown[0]).toBe(false);
   });
 });
 

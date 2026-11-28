@@ -255,6 +255,9 @@ export async function runExaminableLens(ir: StoryIR, loadGame: () => Promise<Len
     if (irId !== undefined) { nameByIrId.set(irId, entity.name); entityByIrId.set(irId, entity); }
   }
   const nameOf = (irId: string): string => nameByIrId.get(irId) ?? irId;
+  // The IR declaration a singular-plural suggestion is read from (ADR-409 D5).
+  const declarationById = new Map(ir.entities.map((entity) => [entity.id, entity] as const));
+  const declarationOf = (irId: string) => declarationById.get(irId);
 
   const plan = planRoomRoutes(ir, deriveReach(ir));
   const unreached: UnreachedRoom[] = plan.unrouted.map((room) => ({ roomId: room.roomId, room: nameOf(room.roomId), reason: room.reason }));
@@ -296,7 +299,7 @@ export async function runExaminableLens(ir: StoryIR, loadGame: () => Promise<Len
     }
     const arrival = await saveOrThrow(engine, `"${path.join(', ')}"`);
     const prose = visibleProse(world, room as LensEntity, language);
-    const rows = await classifyCandidates(phrasesIn(prose, extractor), examineFrom(() => restoreOrThrow(engine, arrival, `"${path.join(', ')}"`)), extractor);
+    const rows = await classifyCandidates(phrasesIn(prose, extractor), examineFrom(() => restoreOrThrow(engine, arrival, `"${path.join(', ')}"`)), extractor, declarationOf);
     rooms.push({ roomId: route.roomId, room: room.name, path, prose, rows });
   }
 

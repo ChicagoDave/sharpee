@@ -24,22 +24,23 @@
  * Public interface: LENS_OUTPUT_FORMAT, LensOutput, LensRefusal,
  *   ExaminableLensReport, LensReach, UnreachedRoom, ExaminableRoom,
  *   LensPassage, LensSource, LensSourceKind, ExaminableRow, ExaminableFinding,
- *   ExaminableKind, LensRoomRef.
+ *   ExaminableKind, SingularPluralSuggestion, LensRoomRef.
  * Owner context: @sharpee/ide-protocol — the shared wire contract.
  */
 
 /**
- * The document's format. 3 is the first with sources as keys and IR ids
- * (ADR-408 D4); 2 named sources by display name.
+ * The document's format. 4 renames the `number-form` class `singular-plural`
+ * and gives its findings a suggestion (ADR-409 D5); 3 is the first with
+ * sources as keys and IR ids (ADR-408 D4); 2 named sources by display name.
  */
-export const LENS_OUTPUT_FORMAT = 3;
+export const LENS_OUTPUT_FORMAT = 4;
 
 /** One class per executed phrase. Every class but `resolved-described` is a finding. */
 export type ExaminableKind =
   | 'resolved-described'
   | 'resolved-default'
   | 'not-in-scope'
-  | 'number-form'
+  | 'singular-plural'
   | 'ambiguous'
   | 'unclassified';
 
@@ -67,6 +68,22 @@ export interface LensSource {
   ownerName: string;
 }
 
+/**
+ * What a `singular-plural` finding asks the author to write (ADR-409 D5): the
+ * fix its wording names, read from the answering thing's declaration. It
+ * carries no span; a consumer places it (ADR-333 D2): devkit's test command
+ * turns it into the card's edit.
+ *
+ * `declaration`: rewrite the thing's bare `singular` or `plural` as `text`
+ * (`singular of mice`), because the name's other form was worked out and the
+ * prose uses another. `aka`: add `text` (`pricket`) to the thing's aka words.
+ */
+export interface SingularPluralSuggestion {
+  where: 'declaration' | 'aka';
+  /** The words to write: the whole declaration, or the one aka word. */
+  text: string;
+}
+
 /** One passage a player reads in a room. */
 export interface LensPassage {
   source: LensSource;
@@ -83,8 +100,10 @@ export interface ExaminableRow {
   target?: string;
   /** The IR id of the thing that answered, from the examined event's target. */
   targetId?: string;
-  /** For a number-form row: the form that did resolve. */
+  /** For a singular-plural row: the form that did resolve. */
   resolvedForm?: string;
+  /** For a singular-plural row: what to write, when the answering thing's declaration is known. */
+  suggestion?: SingularPluralSuggestion;
   /** Every passage in the room the phrase was read from, in prose order. */
   sources: LensSource[];
   /** False only for a non-resolution whose head noun is not a thing an author could implement. */
@@ -108,6 +127,7 @@ export interface ExaminableFinding {
   target?: string;
   targetId?: string;
   resolvedForm?: string;
+  suggestion?: SingularPluralSuggestion;
   thing: boolean;
   sources: LensSource[];
   /** The rooms it was seen in, in the order the lens reached them. */

@@ -16,6 +16,8 @@ import {
   examinableClassTitle,
   formatExaminableReport,
   lensSourceWords,
+  singularPluralFixLabel,
+  singularPluralFixWords,
   LENS_SOUNDNESS_FOOTER,
 } from '../src/index.js';
 
@@ -27,7 +29,7 @@ const report: ExaminableLensReport = {
   seed: 42,
   reach: { roomsReached: 1, roomsDeclared: 1, unreached: [], commandsTyped: 0, ms: 50, maxSeconds: 30, stoppedBy: 'every-route' },
   phrasesExecuted: 3,
-  counts: { 'resolved-default': 1, 'not-in-scope': 1, 'number-form': 1 },
+  counts: { 'resolved-default': 1, 'not-in-scope': 1, 'singular-plural': 1 },
   findings: [],
   rooms: [{
     roomId: 'scullery',
@@ -37,7 +39,7 @@ const report: ExaminableLensReport = {
     rows: [
       { phrase: 'whetstone', kind: 'resolved-default', detail: 'if.action.examining.default_description', target: 'whetstone', targetId: 'whetstone', sources: [scullery], thing: true },
       { phrase: 'corks', kind: 'not-in-scope', detail: 'entity_not_found', sources: [corksState], thing: true },
-      { phrase: 'crock', kind: 'number-form', detail: 'entity_not_found', resolvedForm: 'crocks', sources: [scullery], thing: true },
+      { phrase: 'crock', kind: 'singular-plural', detail: 'entity_not_found', resolvedForm: 'crocks', suggestion: { where: 'aka', text: 'crock' }, sources: [scullery], thing: true },
     ],
   }],
 };
@@ -49,12 +51,17 @@ describe('the console form reads lens-words', () => {
   it('prints each row\'s class title in the class column, never its id', () => {
     expect(lines).toContain(`   ${'No text'.padEnd(19)} "whetstone"  -> whetstone`);
     expect(lines).toContain(`   ${'Not answered'.padEnd(19)} "corks"`);
-    expect(lines).toContain(`   ${'Number form'.padEnd(19)} "crock"  ("crocks" resolves)`);
-    expect(text).not.toMatch(/^ {3}(resolved-default|not-in-scope|number-form) /m);
+    expect(lines).toContain(`   ${'Singular/plural'.padEnd(19)} "crock"  ("crocks" resolves)`);
+    expect(text).not.toMatch(/^ {3}(resolved-default|not-in-scope|singular-plural) /m);
   });
 
   it('prints the counts by title', () => {
-    expect(lines).toContain('by class          No text 1, Not answered 1, Number form 1');
+    expect(lines).toContain('by class          No text 1, Not answered 1, Singular/plural 1');
+  });
+
+  it('prints a singular-plural row\'s fix under its sources, and no fix line for a row with no suggestion (ADR-409 D5)', () => {
+    expect(lines).toContain(`   ${''.padEnd(19)}   fix: the prose says "crock"; add \`crock\` to aka`);
+    expect(lines.filter((line) => line.includes('fix:'))).toHaveLength(1);
   });
 
   it('prints each source as its owner and kind, with its place when the caller has one', () => {
@@ -70,7 +77,8 @@ describe('the console form reads lens-words', () => {
 
 describe('lens-words', () => {
   it('titles all six classes, and shows a class it does not know by its id rather than dropping it', () => {
-    expect(Object.keys(EXAMINABLE_CLASS_TITLES).sort()).toEqual(['ambiguous', 'not-in-scope', 'number-form', 'resolved-default', 'resolved-described', 'unclassified']);
+    expect(Object.keys(EXAMINABLE_CLASS_TITLES).sort()).toEqual(['ambiguous', 'not-in-scope', 'resolved-default', 'resolved-described', 'singular-plural', 'unclassified']);
+    expect(examinableClassTitle('singular-plural')).toBe('Singular/plural');
     expect(examinableClassTitle('resolved-default')).toBe('No text');
     expect(examinableClassTitle('unclassified')).toBe('Unclassified');
     expect(examinableClassTitle('some-later-class')).toBe('some-later-class');
@@ -80,6 +88,15 @@ describe('lens-words', () => {
     expect(lensSourceWords(scullery)).toBe('Scullery description');
     expect(lensSourceWords({ ...scullery, kind: 'first-visit' })).toBe('Scullery first-visit text');
     expect(lensSourceWords(corksState)).toBe('jars state text');
+  });
+
+  it('words a singular-plural fix as what the prose says and what to write, and labels the edit with the same words (ADR-409 D5, D7.4)', () => {
+    const declaration = { where: 'declaration' as const, text: 'singular of mice' };
+    const aka = { where: 'aka' as const, text: 'pricket' };
+    expect(singularPluralFixWords('mice', declaration)).toBe('the prose says "mice"; write `singular of mice`');
+    expect(singularPluralFixWords('pricket', aka)).toBe('the prose says "pricket"; add `pricket` to aka');
+    expect(singularPluralFixLabel(declaration)).toBe('Write `singular of mice`');
+    expect(singularPluralFixLabel(aka)).toBe('Add `pricket` to aka');
   });
 
   it('is browser-safe: every import is type-only, so it never pulls world-index, fs or the engine into the Testing tab', () => {

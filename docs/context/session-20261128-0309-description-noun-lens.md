@@ -158,3 +158,94 @@ The orchard case had no number-form rows left, so it now places all 38 orchard f
 **Progressive update**: checkpoint 2026-11-28 03:11 — first write: recap and audit, commit of a1ecea's Phase 4 runtime half requested, and a1ecea's "staged by finalize's commit" claim corrected.
 **Progressive update**: checkpoint 2026-11-28 03:24 — d4587b940 recorded; scullery test set rewritten; lens pins re-recorded (David "a" on phrase-place); turbo 73/73 reported; 839 closed.
 **Progressive update**: checkpoint 2026-11-28 03:57 — moved to full form: AC-11 built in both heads; Phase 4 demonstrated, flipped DONE and its line marked; Phase 5 CURRENT; #848 recorded and #849 filed; protocol --check re-run.
+
+## Activity Log (auto-captured)
+```
+[09:10:53] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20 | head -20; ls docs/context/*.log docs/context/
+[09:11:46] EDIT: File written — docs/context/session-20261128-0309-description-noun-lens.md
+[09:11:52] EDIT: File changed via Bash — docs/context/session-20261128-0309-description-noun-lens.md
+[09:12:27] TEST: Tests failed — 1 failed 43 passed 10 failed 522 passed
+[09:12:42] EDIT: File written — .commit-files
+[09:12:43] EDIT: File written — .commit-msg
+[09:12:45] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[09:14:28] TEST: Tests failed — cd /Users/david/repos/sharpee/packages/branch-tester && ../../node_modules/.bin/
+[09:14:35] TEST: Tests failed — ../../node_modules/.bin/vitest run tests/examinable-lens-real-path.test.ts -t sc
+[09:14:41] TEST: Tests failed — ../../node_modules/.bin/vitest run tests/examinable-lens-real-path.test.ts -t sc
+[09:15:09] EDIT: File edited — test-stories/scullery/scullery.test-set.md
+[09:15:10] EDIT: File edited — test-stories/scullery/scullery.test-set.md
+[09:15:10] EDIT: File edited — test-stories/scullery/scullery.test-set.md
+[09:15:14] EDIT: File edited — test-stories/scullery/scullery.test-set.md
+[09:15:58] TEST: Tests failed — cd /Users/david/repos/sharpee/packages/branch-tester && ../../node_modules/.bin/
+[09:15:58] EDIT: File changed via Bash — test-stories/scullery/scullery.test-set.md
+[09:16:45] EDIT: File edited — packages/branch-tester/tests/examinable-lens-real-path.test.ts
+[09:16:45] EDIT: File edited — packages/branch-tester/tests/examinable-lens-real-path.test.ts
+[09:16:45] EDIT: File edited — packages/branch-tester/tests/examinable-lens-real-path.test.ts
+[09:16:45] EDIT: File edited — packages/branch-tester/tests/examinable-lens-real-path.test.ts
+[09:16:46] EDIT: File edited — packages/branch-tester/tests/examinable-lens-real-path.test.ts
+[09:17:02] EDIT: File changed via Bash — packages/branch-tester/tests/examinable-lens-real-path.test.ts
+[09:17:22] EDIT: File edited — packages/devkit/src/commands/lens.test.ts
+[09:17:22] EDIT: File edited — packages/devkit/src/commands/lens.test.ts
+[09:17:23] EDIT: File edited — packages/devkit/tests/test-lens.test.ts
+[09:17:30] TEST: Tests passed — 2 passed 10 passed
+[09:17:30] EDIT: File changed via Bash — packages/devkit/src/commands/lens.test.ts
+[09:17:30] EDIT: File changed via Bash — packages/devkit/tests/test-lens.test.ts
+[09:17:43] EDIT: File edited — tools/ide/web/testing-surface/tests/lens-real-path.test.ts
+[09:17:44] TEST: Tests passed — 1 passed 1 passed
+[09:17:44] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/lens-real-path.test.ts
+[09:19:24] EDIT: File edited — packages/devkit/tests/lens-phrase-place.test.ts
+[09:19:26] TEST: Tests passed — 1 passed 5 passed
+[09:19:26] EDIT: File changed via Bash — packages/devkit/tests/lens-phrase-place.test.ts
+[09:20:32] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[09:24:38] EDIT: File changed via Bash — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[09:25:47] EDIT: File written — docs/context/session-20261128-0309-description-noun-lens.md
+[09:25:52] EDIT: File changed via Bash — docs/context/session-20261128-0309-description-noun-lens.md
+[09:26:21] TEST: Tests passed — 14 passed 143 passed
+[09:26:25] EDIT: File written — .commit-files
+[09:26:26] EDIT: File written — .commit-msg
+[09:26:30] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+[09:30:08] EDIT: File edited — tools/repokit/src/commands/protocol-projection.ts
+[09:30:09] EDIT: File edited — tools/repokit/src/commands/protocol-projection.ts
+[09:30:09] EDIT: File edited — tools/repokit/src/commands/protocol-spec.ts
+[09:30:16] EDIT: File changed via Bash — tools/repokit/src/commands/protocol-projection.ts
+[09:30:16] EDIT: File changed via Bash — tools/repokit/src/commands/protocol-spec.ts
+[09:30:20] EDIT: File changed via Bash — tools/ide/PaneHost/Generated/SharpeeProtocol.cs
+[09:30:20] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Generated/SharpeeProtocol.swift
+[09:30:41] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ProtocolTypeTests.cs
+[09:30:41] EDIT: File changed via Bash — tools/ide/SharpeeIDETests/ComposeDiagnosticsTests.swift
+[09:30:59] EDIT: File edited — tools/ide/SharpeeIDE/Compose/StoryIndex.swift
+[09:31:02] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Compose/StoryIndex.swift
+[09:31:11] EDIT: File edited — tools/ide/SharpeeIDE/Compose/StoryIndex.swift
+[09:31:27] EDIT: File edited — tools/ide/SharpeeIDE/Compose/StoryIndex.swift
+[09:31:27] EDIT: File edited — tools/ide/SharpeeIDE/Compose/StoryIndex.swift
+[09:31:27] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[09:31:27] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[09:31:28] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[09:31:33] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[09:31:33] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryIndex.cs
+[09:31:42] EDIT: File edited — tools/ide/SharpeeIDE/Compose/StoryIndex.swift
+[09:32:18] EDIT: File edited — tools/ide/SharpeeIDETests/SplitDividerTests.swift
+[09:32:18] EDIT: File edited — tools/ide/SharpeeIDETests/StoryIndexTests.swift
+[09:32:24] EDIT: File changed via Bash — tools/ide/SharpeeIDETests/SplitDividerTests.swift
+[09:32:24] EDIT: File changed via Bash — tools/ide/SharpeeIDETests/StoryIndexTests.swift
+[09:32:41] EDIT: File written — tools/ide/SharpeeIDETests/IndexNamingRealPathTests.swift
+[09:32:48] EDIT: File edited — tools/ide/SharpeeIDETests/IndexNamingRealPathTests.swift
+[09:32:48] EDIT: File changed via Bash — tools/ide/SharpeeIDETests/IndexNamingRealPathTests.swift
+[09:33:24] EDIT: File written — tools/ide/PaneHost.Tests/IndexNamingRealPathTests.cs
+[09:33:24] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/IndexNamingRealPathTests.cs
+[09:33:33] TEST: Tests ran (status unverified) — dotnet test PaneHost.Tests --filter "FullyQualifiedName~IndexNamingRealPathTests
+[09:34:00] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee/tools/ide && dotnet test PaneHost.Tests 2>&1 | gre
+[09:36:12] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[09:38:57] EDIT: File changed via Bash — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[09:38:57] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[09:38:57] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[09:41:01] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[09:48:12] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[09:48:12] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[09:57:19] EDIT: File edited — docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md
+[09:58:02] EDIT: File written — docs/context/session-20261128-0309-description-noun-lens.md
+[09:58:07] EDIT: File changed via Bash — docs/context/session-20261128-0309-description-noun-lens.md
+[09:58:33] TEST: Tests passed — 14 passed 143 passed
+[09:58:39] EDIT: File written — .commit-files
+[09:58:40] EDIT: File written — .commit-msg
+[09:58:44] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

@@ -80,6 +80,33 @@ describe('lens-finding', () => {
   it('refuses a room without its IR id', () => {
     expect(isLensFindingEvent({ ...whetstone, rooms: [{ room: 'Scullery' }] })).toBe(false);
   });
+
+  // ADR-409 D5, D7.4: the class is `singular-plural`, its suggestion names what
+  // to write, and the card's edit is a compose fix.
+  const mice: LensFindingEvent = {
+    ...whetstone,
+    phrase: 'mice',
+    kind: 'singular-plural',
+    detail: 'not_found',
+    target: 'mouse',
+    targetId: 'mouse',
+    resolvedForm: 'mouse',
+    suggestion: { where: 'declaration', text: 'singular of mice' },
+    fix: { label: 'Write `singular of mice`', edits: [{ span: { line: 36, column: 12, endLine: 36, endColumn: 20 }, text: 'singular of mice' }] },
+  };
+
+  it('accepts a singular-plural finding with its suggestion and its edit', () => {
+    expect(isLensFindingEvent(mice)).toBe(true);
+    const aka = { ...mice, suggestion: { where: 'aka', text: 'pricket' }, fix: undefined };
+    expect(isLensFindingEvent(aka)).toBe(true);
+  });
+
+  it('refuses the retired number-form class, a suggestion with no text or an unknown place, and a fix with no edits', () => {
+    expect(isLensFindingEvent({ ...mice, kind: 'number-form' })).toBe(false);
+    expect(isLensFindingEvent({ ...mice, suggestion: { where: 'declaration', text: '' } })).toBe(false);
+    expect(isLensFindingEvent({ ...mice, suggestion: { where: 'name', text: 'singular of mice' } })).toBe(false);
+    expect(isLensFindingEvent({ ...mice, fix: { label: 'Write `singular of mice`', edits: [] } })).toBe(false);
+  });
 });
 
 describe('lens-summary', () => {
@@ -92,7 +119,7 @@ describe('lens-summary', () => {
     maxSeconds: 30,
     reach,
     phrasesExecuted: 42,
-    counts: { 'resolved-described': 3, 'number-form': 4, 'not-in-scope': 18, 'resolved-default': 1 },
+    counts: { 'resolved-described': 3, 'singular-plural': 4, 'not-in-scope': 18, 'resolved-default': 1 },
   };
   const refused: LensSummaryEvent = {
     ...envelope,

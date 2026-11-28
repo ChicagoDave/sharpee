@@ -43,7 +43,8 @@
  */
 
 import type { Span } from '@sharpee/chord';
-import type { ExaminableKind, LensReach, LensRoomRef, LensSource, UnreachedRoom } from './lens-output.js';
+import type { ExaminableKind, LensReach, LensRoomRef, LensSource, SingularPluralSuggestion, UnreachedRoom } from './lens-output.js';
+import { isComposeFix, type ComposeFix } from './compose-diagnostics.js';
 
 /**
  * Version of the run-event shapes. Distinct from `COMPOSE_JSON_SCHEMA_VERSION`
@@ -622,8 +623,17 @@ export interface LensFindingEvent extends RunEventEnvelope {
   targetId?: string;
   /** The answering thing's declaration span; present with `targetId`, null when the IR carries none. */
   targetSpan?: Span | null;
-  /** For a number-form finding: the form that did resolve. */
+  /** For a singular-plural finding: the form that did resolve. */
   resolvedForm?: string;
+  /** For a singular-plural finding: what to write, as the lens document carries it. */
+  suggestion?: SingularPluralSuggestion;
+  /**
+   * The card's edit (ADR-409 D7.4): the suggestion placed in the source by
+   * devkit's test command, in the compose fix's shape, so a host applies it
+   * as it applies a diagnostic's fix. Absent when the finding has no
+   * suggestion or its place in the source was not found.
+   */
+  fix?: ComposeFix;
   sources: LensFindingSource[];
   /** The rooms it was seen in, by IR id, in the order the lens reached them. */
   rooms: LensRoomRef[];
@@ -1031,7 +1041,11 @@ export function isClaimsSummaryEvent(value: unknown): value is ClaimsSummaryEven
   );
 }
 
-const EXAMINABLE_KINDS: readonly ExaminableKind[] = ['resolved-described', 'resolved-default', 'not-in-scope', 'number-form', 'ambiguous', 'unclassified'];
+const EXAMINABLE_KINDS: readonly ExaminableKind[] = ['resolved-described', 'resolved-default', 'not-in-scope', 'singular-plural', 'ambiguous', 'unclassified'];
+
+function isSingularPluralSuggestion(value: unknown): value is SingularPluralSuggestion {
+  return isObject(value) && (value.where === 'declaration' || value.where === 'aka') && typeof value.text === 'string' && value.text.length > 0;
+}
 
 function isExaminableKind(value: unknown): value is ExaminableKind {
   return typeof value === 'string' && (EXAMINABLE_KINDS as readonly string[]).includes(value);
@@ -1100,6 +1114,8 @@ export function isLensFindingEvent(value: unknown): value is LensFindingEvent {
     (value.targetId === undefined || typeof value.targetId === 'string') &&
     (value.targetSpan === undefined || isSpanOrNull(value.targetSpan)) &&
     (value.resolvedForm === undefined || typeof value.resolvedForm === 'string') &&
+    (value.suggestion === undefined || isSingularPluralSuggestion(value.suggestion)) &&
+    (value.fix === undefined || isComposeFix(value.fix)) &&
     Array.isArray(value.sources) &&
     value.sources.every(isLensFindingSource) &&
     Array.isArray(value.rooms) &&

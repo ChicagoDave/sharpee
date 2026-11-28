@@ -17,20 +17,27 @@
  * D4): a row names each passage it was read from by key and owner IR id, and
  * the IR id of the thing that answered.
  *
+ * A singular-plural row also names what the author should write
+ * (`singularPluralSuggestion`, ADR-409 D5), read from the answering thing's
+ * IR declaration: the lens guesses the prose's other form with the
+ * language's full `numberForms`, a suggestion the runtime never reads.
+ *
  * Public interface: `classifyExamine`, `classifyCandidates`,
- *   `foldFindings`, `isFinding`, `ExamineVerdict`, `ExamineTurn`,
- *   `FoldedCandidates`, `ExaminableRoomRows`.
+ *   `foldFindings`, `isFinding`, `singularPluralSuggestion`, `ExamineVerdict`,
+ *   `ExamineTurn`, `FoldedCandidates`, `ExaminableRoomRows`,
+ *   `SuggestionEntity`, `SuggestionEntityOf`.
  * Owner context: @sharpee/branch-tester — the lenses (ADR-294 D23, ADR-408 D3).
  */
 
+import type { IREntity } from '@sharpee/chord';
 import type { NounExtractor } from '@sharpee/if-domain/nouns';
-import type { ExaminableFinding, ExaminableKind, ExaminableRow, LensRoomRef, LensSource } from '@sharpee/ide-protocol';
+import type { ExaminableFinding, ExaminableKind, ExaminableRow, LensRoomRef, LensSource, SingularPluralSuggestion } from '@sharpee/ide-protocol';
 import { readsAsThing } from '@sharpee/world-index';
 import type { ClaimsTurnEvent } from '../claims/claims-game.js';
 
 /** The engine's answer to one `examine <form>`. */
 export interface ExamineVerdict {
-  readonly kind: Exclude<ExaminableKind, 'number-form'>;
+  readonly kind: Exclude<ExaminableKind, 'singular-plural'>;
   readonly detail: string;
   /** The display name of the thing that answered, when one did. */
   readonly target?: string;
@@ -151,13 +158,65 @@ function answeredBy(verdict: ExamineVerdict): Pick<ExaminableRow, 'target' | 'ta
   return { ...(verdict.target !== undefined ? { target: verdict.target } : {}), ...(verdict.targetId !== undefined ? { targetId: verdict.targetId } : {}) };
 }
 
-function numberFormRow(phrase: string, failed: ExamineVerdict, resolvedForm: string, resolved: ExamineVerdict, sources: readonly LensSource[]): ExaminableRow {
+/** The parts of the answering thing's IR declaration a suggestion reads. */
+export type SuggestionEntity = Pick<IREntity, 'name' | 'aka' | 'forms'>;
+
+/** The answering thing's declaration by its IR id, or undefined for one the IR does not declare. */
+export type SuggestionEntityOf = (irId: string) => SuggestionEntity | undefined;
+
+const lastWordOf = (phrase: string): string => phrase.split(/\s+/).filter((word) => word.length > 0).pop() ?? phrase;
+const sameWord = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+
+/**
+ * What a singular-plural finding asks the author to write (ADR-409 D5), read
+ * from the thing that answered the other form.
+ *
+ * When the form that resolved is the name's head, and the name's other form
+ * was worked out by a rule, the rule got it wrong (an irregular: `mouse` gave
+ * `mouses`), so the declaration is rewritten with the prose's form:
+ * `singular of mice`. Otherwise the prose's form joins the aka words: the
+ * aka word that resolved with its head swapped for the prose's (`prickets`
+ * gives `pricket`), or the prose's head alone when no aka word resolved. A
+ * name whose other form the author wrote keeps it, and the third form the
+ * prose uses goes to aka.
+ *
+ * @param phrase the prose's phrase, which nothing answered
+ * @param resolvedForm its other number, which did resolve
+ * @param entity the answering thing's declaration
+ * @returns the suggestion; undefined when the prose's head is already an aka word
+ */
+export function singularPluralSuggestion(phrase: string, resolvedForm: string, entity: SuggestionEntity): SingularPluralSuggestion | undefined {
+  const proseHead = lastWordOf(phrase);
+  const resolvedHead = lastWordOf(resolvedForm);
+  const nameWords = entity.name.split(/\s+/).filter((word) => word.length > 0);
+  const forms = entity.forms;
+  if (forms && forms.origin === 'worked-out' && nameWords.length > 0 && sameWord(nameWords[nameWords.length - 1], resolvedHead)) {
+    const declared = forms.plural === entity.name ? 'plural' : 'singular';
+    return { where: 'declaration', text: `${declared} of ${[...nameWords.slice(0, -1), proseHead].join(' ')}` };
+  }
+  const akaWord = entity.aka.find((word) => sameWord(lastWordOf(word), resolvedHead));
+  const text = akaWord === undefined ? proseHead : [...akaWord.split(/\s+/).slice(0, -1), proseHead].join(' ');
+  if (entity.aka.some((word) => sameWord(word, text))) return undefined;
+  return { where: 'aka', text };
+}
+
+function singularPluralRow(
+  phrase: string,
+  failed: ExamineVerdict,
+  resolvedForm: string,
+  resolved: ExamineVerdict,
+  sources: readonly LensSource[],
+  entityOf: SuggestionEntityOf | undefined,
+): ExaminableRow {
+  const entity = resolved.targetId === undefined ? undefined : entityOf?.(resolved.targetId);
+  const suggestion = entity === undefined ? undefined : singularPluralSuggestion(phrase, resolvedForm, entity);
   return {
     phrase,
-    kind: 'number-form',
+    kind: 'singular-plural',
     detail: failed.detail,
     ...answeredBy(resolved),
     resolvedForm,
+    ...(suggestion !== undefined ? { suggestion } : {}),
     sources: [...sources],
     thing: true,
   };
@@ -166,22 +225,25 @@ function numberFormRow(phrase: string, failed: ExamineVerdict, resolvedForm: str
 /**
  * Classify a room's candidates, each in both grammatical numbers (ADR-407 D5, D7).
  *
- * A written phrase is a number-form finding when nothing answers it and its
- * other number resolves; otherwise it keeps its own verdict. The other number
- * of a phrase that resolves is added as a number-form row when nothing
- * answers it, unless the prose wrote that form too. Each distinct form is
- * typed once.
+ * A written phrase is a singular-plural finding when nothing answers it and
+ * its other number resolves; otherwise it keeps its own verdict. The other
+ * number of a phrase that resolves is added as a singular-plural row when
+ * nothing answers it, unless the prose wrote that form too. Each distinct
+ * form is typed once. A singular-plural row names what to write when the
+ * answering thing's declaration is known (ADR-409 D5).
  *
  * @param folded the room's candidates, in prose order
  * @param runForm types `examine <form>` and returns the engine's verdict
  * @param extractor the story language's extractor
+ * @param entityOf the answering thing's IR declaration, which a suggestion is read from
  * @returns the room's rows: each written phrase in prose order, followed by
- *   any number-form row for its other number
+ *   any singular-plural row for its other number
  */
 export async function classifyCandidates(
   folded: FoldedCandidates,
   runForm: (form: string) => Promise<ExamineVerdict>,
   extractor: NounExtractor,
+  entityOf?: SuggestionEntityOf,
 ): Promise<ExaminableRow[]> {
   const verdicts = new Map<string, ExamineVerdict>();
   const verdictOf = async (form: string): Promise<ExamineVerdict> => {
@@ -198,7 +260,7 @@ export async function classifyCandidates(
     const otherPhrase = otherNumber(words, extractor);
     const other = otherPhrase === null ? null : await verdictOf(otherPhrase);
     if (other && otherPhrase !== null && nothingAnswered(written) && resolves(other)) {
-      rows.push(numberFormRow(phrase, written, otherPhrase, other, sources));
+      rows.push(singularPluralRow(phrase, written, otherPhrase, other, sources, entityOf));
     } else {
       rows.push({
         phrase,
@@ -213,7 +275,7 @@ export async function classifyCandidates(
     }
     rowed.add(phrase);
     if (other && otherPhrase !== null && !folded.has(otherPhrase) && !rowed.has(otherPhrase) && nothingAnswered(other) && resolves(written)) {
-      rows.push(numberFormRow(otherPhrase, other, phrase, written, sources));
+      rows.push(singularPluralRow(otherPhrase, other, phrase, written, sources, entityOf));
       rowed.add(otherPhrase);
     }
   }
@@ -276,6 +338,7 @@ export function foldFindings(rooms: readonly ExaminableRoomRows[]): ExaminableFi
             ...(row.target !== undefined ? { target: row.target } : {}),
             ...(row.targetId !== undefined ? { targetId: row.targetId } : {}),
             ...(row.resolvedForm !== undefined ? { resolvedForm: row.resolvedForm } : {}),
+            ...(row.suggestion !== undefined ? { suggestion: row.suggestion } : {}),
           },
           sources: [],
           rooms: [],
