@@ -7,7 +7,7 @@
 ## Phase Context
 - **Plan**: A thing answers to both grammatical numbers (GH #836).
 - **Phase executed**: Phase 5 — "The lens names what to write and offers the edit, and the records close" (Medium); stays CURRENT.
-- **Tool calls used**: 157 / 300.
+- **Tool calls used**: 183 / 300.
 - **Phase outcome**: Partially completed — the ADR-410 parser half and four migration batches landed; the rest of the migration and Phase 5's original remainder are open.
 
 ## Completed
@@ -46,7 +46,7 @@ The rule passed through three readings to David's final: "no more kinds on first
 David chose (b): no rewrite script edits the corpus; each row is written by hand and the checker refuses the whole batch if any line's text does not match.
 
 ## Next Phase
-- **Phase 5 continues** (CURRENT since 2026-11-28): migrate UPPS (142 files, about 2,300 lines), familyzoo (17 versions), inline test story text (about 49 sources, including story-loader `adr-362-folds-load`, `docs-adr-362-folds-load`, chord's adr-362-folds and d5 tests, `scripts/check-chord-snippets`), IDE `WorldSourceEdit.swift` (writes aka lines) and the story template, `website/src` guide pages plus the docs-tab regen, grammar docs, `chord-grammar-changes.md`.
+- **Phase 5 continues** (CURRENT since 2026-11-28): next is the UPPS hand migration, best started in a fresh session given its size; then migrate UPPS (142 files, about 2,300 lines), familyzoo (17 versions), inline test story text (about 49 sources, including story-loader `adr-362-folds-load`, `docs-adr-362-folds-load`, chord's adr-362-folds and d5 tests, `scripts/check-chord-snippets`), IDE `WorldSourceEdit.swift` (writes aka lines) and the story template, `website/src` guide pages plus the docs-tab regen, grammar docs, `chord-grammar-changes.md`.
 - Then Phase 5's original remainder: Testing tab rename and Apply, both heads' `applyFix` with real-path tests, pins, records, the floor, closing #836, and archiving the plan.
 - **Entry state**: chord's suite is red until the inline text, the ADR-362 fold tests and the moved goldens are migrated.
 
@@ -85,6 +85,7 @@ David chose (b): no rewrite script edits the corpus; each row is written by hand
 
 - session-checkpoint ran at 15:14 CST (event: agent completed, 2026-11-28T21:14:23Z): scope drift MINOR, no orphans.
 - David committed knowing chord's suite fails; the failures are unmigrated inline test text, the ADR-362 fold tests now exercising a removed form, and goldens and snapshots whose lines moved.
+- The commit-local agent refused at its test gate because chord's `test:ci` fails (event: test run "Tests failed", 2026-11-28T21:19:46Z, from commit-local); David had already accepted that state ("yes, accept and commit"), so the main session made `aca0031b4` (78 files) with git directly, and David then said "push it".
 
 ---
 
@@ -96,7 +97,7 @@ David chose (b): no rewrite script edits the corpus; each row is written by hand
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: none before this write — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261128-1432-description-noun-lens.md`
+- **Commits**: `aca0031b4` (ADR-410 and the first four migration batches, 78 files, made directly with git after the commit-local gate refusal) — this write is staged by the next commit (rule 18), which is then pushed; its hash is in `git log -- docs/context/session-20261128-1432-description-noun-lens.md`
 
 ## Dependency/Prerequisite Check
 
@@ -122,3 +123,5 @@ David chose (b): no rewrite script edits the corpus; each row is written by hand
 ---
 
 **Progressive update**: checkpoint 2026-11-28 15:17 — ADR-410 accepted, chord parser and removed forms, four hand-migration batches (808 rows), devkit lens-fix on the head; chord suite still red pending the remaining migration.
+
+**Progressive update**: checkpoint 2026-11-28 15:29 — `aca0031b4` landed directly after the commit-local gate refusal (David accepted the red suite); pre-push revision; next is UPPS in a fresh session.
