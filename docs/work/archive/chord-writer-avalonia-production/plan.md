@@ -1,8 +1,8 @@
 # Session Plan: Production Chord Writer on Avalonia + Velopack (Windows, macOS, Linux)
 
 **Created**: 2026-09-16
-**Plan Status**: ACTIVE
-**Superseded by**: docs/work/testing-explorer/plan-20260922-examinable-lens.md — still live (2026-09-22, session 760fe6): the lens plan grew out of this plan's channel-IO/testing work and runs first; every phase here is left as it stands and resumes once the testing approach is settled.
+**Plan Status**: ABANDONED (2026-11-29, session 2d0adf, David's Q6 ruling): every phase is DONE, SUPERSEDED or ABANDONED. The remaining macOS and Windows work is carried into `docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md`. Linux and the platform findings return as their own plans.
+**Superseded by (earlier)**: docs/work/testing-explorer/plan-20260922-examinable-lens.md — still live (2026-09-22, session 760fe6): the lens plan grew out of this plan's channel-IO/testing work and runs first; every phase here is left as it stands and resumes once the testing approach is settled.
 **Overall scope**: Turn the Avalonia + Velopack spike (`/Users/david/repos/spikes/avalonia-ide/`, outside the repo) into a shipping, cross-platform Chord Writer — one codebase, natively rendered, reaching Windows, macOS and Linux — carried forward on ADR-351 D2. The macOS Swift app (`tools/ide/SharpeeIDE`, 18,921 lines, shipping at 1.4.0) is not retired by this plan; the plan reaches a gated evidence point and stops there (Phase 12), per the framing instruction this plan was given.
 **Bounded contexts touched**: N/A — this is infrastructure/tooling work (a native shell, a packaging/signing pipeline, a subprocess toolchain). It does not change `packages/` domain behavior except where named explicitly (GH #448, GH #457, GH #463, GH #465), each of which is flagged as a platform change requiring David's discussion first per CLAUDE.md.
 **Key domain language**: N/A (see above). The technical vocabulary this plan uses throughout: **the pane door** (D3's per-platform contract for serving the three web panes to a native `WebView`/`WebView2`/WebKitGTK host), **the toolchain** (the vendored Node runtime + `bin/sharpee` shim `tools/ide/vendor-toolchain.sh` produces), **the shell** (the native chrome: tab strip, menu bar, project tree, editor — everything that is not a pane), **felt comparison** (Q-3 — David's subjective judgment of the Avalonia shell against the shipping Mac app, unmeasurable by any spike).
@@ -209,7 +209,8 @@ a phase of their own.
   passed 24 of 24 with nothing stubbed. Still open: the Windows and Linux REAL-PATH TESTS,
   which have never executed, and PaneHost's batch-shim spawn path, which is unreachable
   outside Windows. Record: `evidence/phase-3b-toolchain-portability.md`.
-- **Status**: **BLOCKED (2026-09-16, session 9dd6ac) — hardware, not design.** Everything
+- **Status**: ABANDONED here (2026-11-29, session 2d0adf, David's Q6 ruling). The Windows half is carried into the feature-complete plan's Windows phase (parity row 54), run on David's PC over SSH; the Linux half returns with Linux's own plan. The record below is kept as written.
+- **Status (as of 2026-09-16)**: **BLOCKED (2026-09-16, session 9dd6ac) — hardware, not design.** Everything
   authorable on the macOS build host is done and verified; what remains is the exit state's
   REAL-PATH TEST, which needs a physical Windows machine and a physical Linux machine. David
   is out of town and has neither in hand. Resume the moment he does — the resume point is one
@@ -358,8 +359,7 @@ a phase of their own.
   `IPaneDoor` contract that now stands.
 - **Open product question, not decided here**: an installed app opens empty. What it *should*
   open — a welcome state, the last document, a Documents folder per ADR-280 D6 — is David's.
-- **Status**: macOS portion **DONE** (2026-09-22, session 0b21a9). The phase stays open for the
-  Windows and Linux backends, which belong to slices 3 and 2 respectively — see Slice ordering.
+- **Status**: DONE for macOS (2026-09-22, session 0b21a9). The rest was ABANDONED here on 2026-11-29 (session 2d0adf, David's Q6 ruling): the Windows backend is carried into the feature-complete plan's Windows phase (parity row 55), and the Linux backend returns with Linux's own plan. Before that ruling, the phase stayed open for the Windows and Linux backends, which belonged to slices 3 and 2 respectively (see Slice ordering).
   The macOS slice's next phase is Phase 5.
 
 ### Phase 5: macOS shipping integration — the relocation recipe, the x86_64 slice, GH #474
@@ -565,7 +565,7 @@ a phase of their own.
 - **Entry state**: Phases 3b and 4's Windows backends done. **Needs David's Azure Trusted Signing identity and his Windows machine** — this is the single most keyboard-time-bound phase in the plan besides Phase 1; name it up front rather than discovering it at the wall. `vpk` 1.2.0's `--azureTrustedSignFile` flag exists and the code-sign step already runs as its own phase (proven in Phase 7 of the spike, unsigned).
 - **Deliverable**: A signed `Setup.exe` built with `--azureTrustedSignFile` against David's identity, installed on a clean Windows machine (not the dev box that built it), and a parity check in the AC-4 shape — a story created and saved on macOS opens, composes, and plays unchanged on the installed Windows app.
 - **Exit state — rule 13a applies ("deploy" class)**: OWNED = the Windows signing and install path. REAL-PATH TEST: the actual signed installer, actually run on a clean machine — not a dry-run pack, per the GH #435 recurrence risk the goal names.
-- **Status**: PENDING
+- **Status**: ABANDONED here, carried forward (2026-11-29, session 2d0adf, David's Q6 ruling): the work continues as `docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md`'s Windows phase (parity row 56).
 
 ### Phase 7: Linux signing, update round trip, real panes served
 - **Tier**: Medium
@@ -574,7 +574,7 @@ a phase of their own.
 - **Entry state**: Phases 3b and 4's Linux backends done.
 - **Deliverable**: Decide with David whether Linux needs a signing identity at all (AppImages commonly ship unsigned with a detached GPG signature as the convention, unlike Windows/macOS's OS-enforced code signing) — this is a real open scoping question, not a default to assume either way. Prove the Velopack delta-update round trip on Linux the way Phase 2 of the velopack-macos-bundle-layout plan proved it on macOS (apply a delta, verify the result runs). Serve the real, unmodified Docs/Play/Testing panes over the Phase 4 Linux door end-to-end (Phase 8 of the spike only proved the AppImage executed, not that the panes worked over the scheme).
 - **Exit state — rule 13a applies ("deploy," "runtime" class)**: OWNED = the Linux packaging, update, and pane-serving path. REAL-PATH TEST: a real AppImage, a real delta apply, and the real panes served and exercised (not launched-and-quit) over the custom URI scheme.
-- **Status**: PENDING
+- **Status**: ABANDONED (2026-11-29, session 2d0adf, David's Q6 ruling): Linux is outside the feature-complete plan and returns as its own plan.
 
 ### Phase 8: Editor productionization — light palette, transport and indexing cost
 - **Tier**: Medium
@@ -583,7 +583,7 @@ a phase of their own.
 - **Entry state**: Phase 2 done (does not depend on Phase 3b/4 — this is shell-only work).
 - **Deliverable**: **GH #462 item (3)** — `ChordColorizer` currently holds its own brush constants instead of reading `ThemeTokens` (per `project_ide_decoder_follows_ir_fields` and ADR-297's token model), so the light palette's syntax colors don't flip; fix is named in the spike record as a one-edit change. Attack the two costs the 7.41 ms/keystroke figure attributed away from rendering: the unoptimized JSON-over-pipe transport to the vendored-Node lexer bridge (3.93 ms of the 7.41 ms) — move to a binary/length-prefixed frame instead of line-delimited JSON; the unoptimized whole-document C# index rebuild (3.86 ms, walking all 8,545 tokens on every keystroke) — rebuild only the changed line range. Target: get materially closer to the lexer's own 0.49 ms cost, not a specific number (this is optimization, not a scenario with a pass/fail bar).
 - **Exit state**: Light palette flips correctly (screenshot evidence, mirroring `phase-4-shell-light.png`'s dark counterpart). Style-pass timing re-measured on the same 1755-line file used throughout this evaluation, with the new number and its attribution recorded the same way the original 7.96 ms/7.41 ms were.
-- **Status**: PENDING
+- **Status**: ABANDONED here, carried forward (2026-11-29, session 2d0adf, David's Q6 ruling): the work continues in the feature-complete plan's editor phase (parity row 23, plus the transport and indexing cost).
 
 ### Phase 9: Platform findings — GH #463, GH #465, GH #462 items (2) and (4)
 - **Tier**: Large
@@ -592,7 +592,7 @@ a phase of their own.
 - **Entry state**: Phase 2 done. **Confirmed with David before any `packages/` edit begins** (CLAUDE.md platform-change rule) — GH #463 (testing harness has no browser entry point; browser-clean logic sits behind node-bound barrels — locate the package this touches before scoping, likely `packages/branch-tester` or the testing-surface's bridge to it) and GH #465 (`story-loader` statically imports four `@sharpee/ext-*` packages regardless of a story's `use` declaration — `packages/story-loader`) are both `packages/` changes.
 - **Deliverable**: Fix GH #463 (a browser-reachable entry point for the testing harness, so the testing surface doesn't depend on a node-bound barrel it can't actually import from a `WebView`/browser context). Fix GH #465 (conditional import of `@sharpee/ext-*` packages based on the story's `use` declaration, so every bundle doesn't carry all four regardless). Investigate and close **GH #462 item (2)** — the ADR-307 replay over-run (274 turn records / 12 `forkBoot`s against OpenSilver's 31/1 on the same document; relay ordering, boot payload, persisted state, and client double-delivery were each ruled out in the spike, so this needs a fresh angle, not a repeat of what already came back negative) and **item (4)** — `localStorage` persistence across an actual app restart (never exercised; the spike's probe closes its window without relaunching).
 - **Exit state — rule 13a applies to GH #463's browser-entry-point fix ("integration" class)**: OWNED = the testing harness's browser reachability. REAL-PATH TEST: the testing surface actually running the branch-tester's tree/coverage/assertion logic from inside a `WebView` (or browser) context, not a Node-side stub of it. The replay over-run and localStorage items get ordinary behavioral tests per rules 12/13, not 13a (they are not subprocess/runtime integrations).
-- **Status**: PENDING
+- **Status**: ABANDONED (2026-11-29, session 2d0adf, David's Q6 ruling): the platform findings return as their own plan.
 
 ### Phase 10: Shell parity audit
 - **Tier**: Medium
@@ -601,7 +601,7 @@ a phase of their own.
 - **Entry state**: Phases 4 and 8 done (the pane door and the editor are both settled enough that the remaining shell surface can be judged against a stable baseline).
 - **Deliverable**: A parity table in the shape of ADR-341 AC-1 — one row per `tools/ide/SharpeeIDE` feature folder (`Build`, `Compose`, `Docs`, `Editor`, `Launch`, `Menus`, `Persistence`, `Play`, `Project`, `Publish`, `Settings`, `Test`, `TestingSurface`, `UI`, `Updates`, `Workspace`, `World` — 17 folders, 18,921 lines total) against the Avalonia shell's current coverage. Per `docs/work/avalonia-ide-evaluation/decision.md` §8, the known gaps already on record: the project tree lacks expand/collapse, keyboard navigation, and Assets recursion (a painted list; `TreeView` shipped but unused); the right-panel tabs are four against the Swift app's eight (no Index, no Reach, no Incomplete, no compose scheduler, no test relay, no auto-indent); the menu bar has two of seven menus built (File, Story). Each row gets a status (shipped / gap / not attempted) and an owner-and-reason the way ADR-341's AC-1 requires, plus a rough size estimate. This phase's exit state is a proposed set of follow-on phases (names, tiers, dependency order) to append to this plan — not the phases themselves, since appending them now would be planning from a guess rather than from the audit this phase produces.
 - **Exit state**: The parity table exists, reviewed with David, and this plan is amended (new phases inserted after this one, PENDING) to cover the surface it names, sequenced by the same risk/independence logic used for Phases 1–9.
-- **Status**: PENDING
+- **Status**: ABANDONED here, carried forward (2026-11-29, session 2d0adf): done as Phase 1 of the feature-complete plan, in `docs/work/avalonia-feature-complete/parity.md`.
 
 ### Phase 11 onward: Shell parity implementation — intentionally unscoped here
 - **Tier**: Unknown — set per-phase when inserted
@@ -610,7 +610,7 @@ a phase of their own.
 - **Entry state**: Phase 10's parity table and follow-on phase proposal exist and are reviewed with David.
 - **Deliverable**: Not defined by this document. This is a placeholder marking where Phase 10's output gets inserted as real phases — doing that here would be citing a fact (the size and shape of the remaining Swift surface) this plan has not yet gathered.
 - **Exit state**: All inserted phases DONE; the Avalonia shell reaches the same acceptance bar ADR-341's AC-1 through AC-7 set for the Windows mirror, now applied to all three platforms.
-- **Status**: PENDING (unscoped)
+- **Status**: ABANDONED here, carried forward (2026-11-29, session 2d0adf): the feature-complete plan's build phases.
 
 ### Phase 12: Parity evidence and the Q-4 recommendation to David
 - **Tier**: Small
@@ -619,7 +619,7 @@ a phase of their own.
 - **Entry state**: Phase 11's inserted phases are DONE (or David decides to gate this phase on partial parity — his call, not this plan's).
 - **Deliverable**: Assemble the parity table (Phase 10, updated), the felt-comparison evidence (Phase 1), the cost actually spent across Phases 2–11, and every AC-4-shaped cross-platform check this plan ran (Phases 6, 7) into one record. Present it to David as the evidence for **Q-4** — when the macOS Swift app retires, and how ADR-341's D1 ("mirror") and D4 (editor) get amended in place versus superseded. State a recommendation; do not decide it.
 - **Exit state**: David rules on Q-4. This plan ends here regardless of which way he rules — the retirement itself, if ordered, is its own plan.
-- **Status**: PENDING
+- **Status**: ABANDONED here, carried forward (2026-11-29, session 2d0adf): David ruled on Q-4 in the feature-complete plan's Phase 1, and its final phase holds the parity evidence.
 
 ## Phases 13-17 — added 2026-09-18 (session 04d4dd): Index tab, World sub-panes, testing-pane concurrency
 
@@ -721,7 +721,7 @@ actually independent.
 - **Exit state**: The Incomplete sub-pane lists real findings for a reference story with a nonzero
   incomplete count; supports viewing candidate fixes; applying or ignoring a finding, with the
   ignore persisted across a reload; and jumping to the source location of a finding.
-- **Status**: PENDING
+- **Status**: ABANDONED here, carried forward (2026-11-29, session 2d0adf): the feature-complete plan's World ▸ Incomplete phase (parity row 53).
 
 ### Phase 16: Testing pane — resolve the story-ending seam (design decision)
 - **Tier**: Small

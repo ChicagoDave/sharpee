@@ -22,6 +22,10 @@ release/
 # past GitHub's per-file limit, and it is a build output.
 release-avalonia/
 
+# `dotnet publish` output for the Avalonia head (win-x64 and any other runtime):
+# ~200MB of binaries and symbols, a build output like release-avalonia/.
+publish/
+
 # Signing material must never be committed. package.sh reads the identity from
 # the keychain and the notary credential from a notarytool profile, so nothing
 # here should ever appear — this is the backstop for a stray manual copy.
