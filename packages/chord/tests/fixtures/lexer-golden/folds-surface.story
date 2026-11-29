@@ -1,5 +1,4 @@
-## ADR-362 lexer-golden corpus — the folds (Chord 4.0.0): a kind line on the
-## `create` head, with a trait after it; a room's exits on an `exits:` line
+## ADR-362 lexer-golden corpus — the folds (Chord 4.0.0): a room's exits on an `exits:` line
 ## and an `exits, one-way:` line, with a blocked line beside them. `exits`
 ## stays an ordinary word token (ADR-362 D2, AC-6). Edit only alongside the
 ## golden file.

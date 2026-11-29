@@ -233,8 +233,8 @@ describe('`match` is a reserved declaration name (David, 2026-07-12)', () => {
   });
 
   it('rejects an alias match', () => {
-    const errors = errorsOf(`${HEADER}create the lighter
-  a thing, singular\n  aka match\n`);
+    const errors = errorsOf(`${HEADER}create the lighter aka match
+  a thing, singular\n`);
     expect(errors).toHaveLength(1);
     expect(errors[0].code).toBe('analysis.reserved-name');
   });

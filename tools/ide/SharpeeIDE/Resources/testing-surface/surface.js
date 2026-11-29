@@ -1159,7 +1159,7 @@
   var EXAMINABLE_CLASS_TITLES = {
     "resolved-default": "No text",
     "not-in-scope": "Not answered",
-    "number-form": "Number form",
+    "singular-plural": "Singular/plural",
     ambiguous: "Ambiguous",
     unclassified: "Unclassified",
     "resolved-described": "Described"
@@ -1271,9 +1271,22 @@
     };
   }
 
+  // packages/ide-protocol/src/compose-diagnostics.ts
+  function isObject(v) {
+    return typeof v === "object" && v !== null;
+  }
+  function isSpan(v) {
+    if (!isObject(v)) return false;
+    return typeof v.line === "number" && typeof v.column === "number" && typeof v.endLine === "number" && typeof v.endColumn === "number";
+  }
+  function isComposeFix(v) {
+    if (!isObject(v)) return false;
+    return typeof v.label === "string" && Array.isArray(v.edits) && v.edits.length > 0 && v.edits.every((e) => isObject(e) && isSpan(e.span) && typeof e.text === "string");
+  }
+
   // packages/ide-protocol/src/run-events.ts
   var RUN_EVENT_SCHEMA_VERSION = 2;
-  function isObject(v) {
+  function isObject2(v) {
     return typeof v === "object" && v !== null;
   }
   function isStringArray(v) {
@@ -1283,139 +1296,142 @@
     return v.schemaVersion === RUN_EVENT_SCHEMA_VERSION && v.type === type && typeof v.seq === "number" && typeof v.elapsedMs === "number";
   }
   function isRunStartEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "run-start") && (value.mode === "tests" || value.mode === "chain" || value.mode === "tree" || value.mode === "explore") && (value.transcriptCount === void 0 || typeof value.transcriptCount === "number");
   }
   function isPhaseEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "phase") && (value.name === "compile" || value.name === "load" || value.name === "assemble" || value.name === "execute") && (value.status === "started" || value.status === "finished") && (value.detail === void 0 || typeof value.detail === "string");
   }
   function isTranscriptStartEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "transcript-start") && typeof value.file === "string" && (value.label === void 0 || typeof value.label === "string") && typeof value.index === "number" && (value.commandCount === void 0 || typeof value.commandCount === "number") && (value.parent === void 0 || typeof value.parent === "string") && (value.replayed === void 0 || typeof value.replayed === "boolean") && (value.world === void 0 || isWorldSnapshot(value.world));
   }
   function isCommandResultEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "command-result") && typeof value.file === "string" && typeof value.line === "number" && typeof value.input === "string" && typeof value.passed === "boolean" && typeof value.expectedFailure === "boolean" && typeof value.skipped === "boolean" && (value.cardId === void 0 || typeof value.cardId === "string") && (value.error === void 0 || typeof value.error === "string") && (value.actualOutput === void 0 || typeof value.actualOutput === "string") && (value.turn === void 0 || typeof value.turn === "number") && (value.ending === void 0 || value.ending === "victory" || value.ending === "defeat" || value.ending === "quit") && (value.failure === void 0 || typeof value.failure === "string") && (value.world === void 0 || isWorldSnapshot(value.world)) && (value.assertionResults === void 0 || isAssertionOutcomeArray(value.assertionResults)) && (value.cause === void 0 || isCommandCause(value.cause));
   }
   function isCommandCause(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.kind === "placed-nowhere" || value.kind === "not-wearable") && typeof value.entity === "string" && typeof value.name === "string" && typeof value.word === "string" && typeof value.says === "string" && typeof value.fix === "string";
   }
   function isAssertionOutcomeArray(value) {
     return Array.isArray(value) && value.every(
-      (entry) => isObject(entry) && typeof entry.description === "string" && typeof entry.passed === "boolean" && (entry.message === void 0 || typeof entry.message === "string")
+      (entry) => isObject2(entry) && typeof entry.description === "string" && typeof entry.passed === "boolean" && (entry.message === void 0 || typeof entry.message === "string")
     );
   }
   function isWorldEntityRef(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.name === "string" && typeof value.token === "string";
   }
   function isWorldSnapshot(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.location === void 0 || isWorldEntityRef(value.location)) && Array.isArray(value.inventory) && value.inventory.every(isWorldEntityRef);
   }
   function isTranscriptEndEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "transcript-end") && typeof value.file === "string" && (value.status === "passed" || value.status === "failed" || value.status === "error" || value.status === "unreached" || value.status === "skipped") && typeof value.passed === "number" && typeof value.failed === "number" && typeof value.expectedFailures === "number" && typeof value.skipped === "number" && typeof value.duration === "number" && (value.errorMessage === void 0 || typeof value.errorMessage === "string") && (value.blockedBy === void 0 || typeof value.blockedBy === "string");
   }
   function isBudgetUse(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.unit === "states" || value.unit === "seconds" || value.unit === "depth" || value.unit === "commands") && typeof value.spent === "number" && typeof value.limit === "number";
   }
   function isProgressEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "progress") && (value.scope === "commands" || value.scope === "transcripts" || value.scope === "nodes" || value.scope === "states") && typeof value.done === "number" && (value.total === void 0 || typeof value.total === "number") && (value.budgets === void 0 || Array.isArray(value.budgets) && value.budgets.every(isBudgetUse));
   }
   function isCoveragePoint(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.name === "string" && typeof value.fired === "number" && (value.classes === void 0 || isStringArray(value.classes)) && (value.observed === void 0 || isStringArray(value.observed)) && (value.unobserved === void 0 || isStringArray(value.unobserved));
   }
   function isCoverageEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "coverage") && Array.isArray(value.points) && value.points.every(isCoveragePoint) && typeof value.pointsFired === "number" && typeof value.pointsNeverFired === "number" && typeof value.classesUnobserved === "number";
   }
-  function isSpan(value) {
-    if (!isObject(value)) return false;
+  function isSpan2(value) {
+    if (!isObject2(value)) return false;
     return (value.file === void 0 || typeof value.file === "string") && typeof value.line === "number" && typeof value.column === "number" && typeof value.endLine === "number" && typeof value.endColumn === "number";
   }
   function isSpanOrNull(value) {
-    return value === null || isSpan(value);
+    return value === null || isSpan2(value);
   }
   function isDerivedBranchStatus(value) {
     return value === "passed" || value === "failed" || value === "skipped" || value === "error";
   }
   function isDerivedBranchEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "derived-branch") && typeof value.label === "string" && "span" in value && isSpanOrNull(value.span) && isDerivedBranchStatus(value.status) && (value.shape === void 0 || typeof value.shape === "string") && (value.detail === void 0 || typeof value.detail === "string") && (value.failure === void 0 || typeof value.failure === "string") && (value.command === void 0 || typeof value.command === "string") && (value.arranged === void 0 || isStringArray(value.arranged));
   }
   function isDerivedBranchGap(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.label === "string" && (value.status === "skipped" || value.status === "error") && (value.shape === void 0 || typeof value.shape === "string") && (value.detail === void 0 || typeof value.detail === "string") && "span" in value && isSpanOrNull(value.span);
   }
   function isDerivedEndingGap(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.id === null || typeof value.id === "string") && (value.statement === "win" || value.statement === "lose" || value.statement === "kill") && (value.line === null || typeof value.line === "number") && (value.file === null || typeof value.file === "string");
   }
   function isDerivedRunSummaryEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     if (!hasEnvelopeAndType(value, "derived-summary")) return false;
     const { branches, endings, rooms } = value;
-    if (!isObject(branches) || !isObject(endings) || !isObject(rooms)) return false;
+    if (!isObject2(branches) || !isObject2(endings) || !isObject2(rooms)) return false;
     return typeof branches.declared === "number" && typeof branches.exercised === "number" && typeof branches.passed === "number" && typeof branches.failed === "number" && Array.isArray(branches.gaps) && branches.gaps.every(isDerivedBranchGap) && typeof endings.declared === "number" && typeof endings.reached === "number" && Array.isArray(endings.unreached) && endings.unreached.every(isDerivedEndingGap) && Array.isArray(endings.unnamed) && endings.unnamed.every(isDerivedEndingGap) && typeof rooms.declared === "number" && typeof rooms.entered === "number" && isStringArray(rooms.unentered);
   }
   function isClaimLock(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.lineId === "string" && typeof value.label === "string" && typeof value.turn === "number" && (value.cardId === void 0 || typeof value.cardId === "string") && (value.outcome === "held" || value.outcome === "not-held" || value.outcome === "unknown-claim") && (value.message === void 0 || typeof value.message === "string");
   }
   function isClaimResultEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     const line = value.line;
     const stopped = value.stopped;
-    return hasEnvelopeAndType(value, "claim-result") && typeof value.name === "string" && typeof value.kind === "string" && (value.verdict === "held" || value.verdict === "unproven") && (value.settledBy === "line" || value.settledBy === "witness" || value.settledBy === "exhaustion" || value.settledBy === "budget") && typeof value.set === "string" && typeof value.thingsInSet === "number" && typeof value.inertInSet === "number" && (line === void 0 || isObject(line) && typeof line.id === "string" && typeof line.label === "string" && typeof line.turn === "number") && (value.witness === void 0 || isStringArray(value.witness)) && (value.depth === void 0 || typeof value.depth === "number") && (stopped === void 0 || isObject(stopped) && typeof stopped.reason === "string" && typeof stopped.states === "number") && typeof value.floored === "boolean" && (value.locks === void 0 || Array.isArray(value.locks) && value.locks.every(isClaimLock));
+    return hasEnvelopeAndType(value, "claim-result") && typeof value.name === "string" && typeof value.kind === "string" && (value.verdict === "held" || value.verdict === "unproven") && (value.settledBy === "line" || value.settledBy === "witness" || value.settledBy === "exhaustion" || value.settledBy === "budget") && typeof value.set === "string" && typeof value.thingsInSet === "number" && typeof value.inertInSet === "number" && (line === void 0 || isObject2(line) && typeof line.id === "string" && typeof line.label === "string" && typeof line.turn === "number") && (value.witness === void 0 || isStringArray(value.witness)) && (value.depth === void 0 || typeof value.depth === "number") && (stopped === void 0 || isObject2(stopped) && typeof stopped.reason === "string" && typeof stopped.states === "number") && typeof value.floored === "boolean" && (value.locks === void 0 || Array.isArray(value.locks) && value.locks.every(isClaimLock));
   }
   function isClaimsSummaryEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "claims-summary") && typeof value.source === "string" && typeof value.declared === "number" && typeof value.held === "number" && typeof value.unproven === "number" && typeof value.walks === "number" && typeof value.totalWalkMs === "number" && (value.seed === void 0 || typeof value.seed === "number") && typeof value.floored === "boolean";
   }
-  var EXAMINABLE_KINDS = ["resolved-described", "resolved-default", "not-in-scope", "number-form", "ambiguous", "unclassified"];
+  var EXAMINABLE_KINDS = ["resolved-described", "resolved-default", "not-in-scope", "singular-plural", "ambiguous", "unclassified"];
+  function isSingularPluralSuggestion(value) {
+    return isObject2(value) && (value.where === "declaration" || value.where === "aka") && typeof value.text === "string" && value.text.length > 0;
+  }
   function isExaminableKind(value) {
     return typeof value === "string" && EXAMINABLE_KINDS.includes(value);
   }
   function isLensFindingSource(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.key === null || typeof value.key === "string") && (value.kind === "description" || value.kind === "first-visit" || value.kind === "state") && (value.ownerId === null || typeof value.ownerId === "string") && typeof value.ownerName === "string" && "span" in value && isSpanOrNull(value.span) && isPhrasePlace(value.at, value.length);
   }
   function isPhrasePlace(at, length) {
     if (at === void 0 && length === void 0) return true;
-    return isSpan(at) && typeof length === "number" && Number.isInteger(length) && length > 0;
+    return isSpan2(at) && typeof length === "number" && Number.isInteger(length) && length > 0;
   }
   function isLensRoomRef(value) {
-    return isObject(value) && typeof value.roomId === "string" && typeof value.room === "string";
+    return isObject2(value) && typeof value.roomId === "string" && typeof value.room === "string";
   }
   function isUnreachedRoom(value) {
-    return isObject(value) && typeof value.roomId === "string" && typeof value.room === "string" && typeof value.reason === "string";
+    return isObject2(value) && typeof value.roomId === "string" && typeof value.room === "string" && typeof value.reason === "string";
   }
   function isLensReach(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.roomsReached === "number" && typeof value.roomsDeclared === "number" && Array.isArray(value.unreached) && value.unreached.every(isUnreachedRoom) && typeof value.commandsTyped === "number" && typeof value.ms === "number" && typeof value.maxSeconds === "number" && (value.stoppedBy === "every-route" || value.stoppedBy === "budget");
   }
   function isCountMap(value) {
-    return isObject(value) && Object.values(value).every((count) => typeof count === "number");
+    return isObject2(value) && Object.values(value).every((count) => typeof count === "number");
   }
   function isLensFindingEvent(value) {
-    if (!isObject(value)) return false;
-    return hasEnvelopeAndType(value, "lens-finding") && value.lens === "examinable" && typeof value.phrase === "string" && isExaminableKind(value.kind) && typeof value.detail === "string" && typeof value.thing === "boolean" && (value.target === void 0 || typeof value.target === "string") && (value.targetId === void 0 || typeof value.targetId === "string") && (value.targetSpan === void 0 || isSpanOrNull(value.targetSpan)) && (value.resolvedForm === void 0 || typeof value.resolvedForm === "string") && Array.isArray(value.sources) && value.sources.every(isLensFindingSource) && Array.isArray(value.rooms) && value.rooms.every(isLensRoomRef);
+    if (!isObject2(value)) return false;
+    return hasEnvelopeAndType(value, "lens-finding") && value.lens === "examinable" && typeof value.phrase === "string" && isExaminableKind(value.kind) && typeof value.detail === "string" && typeof value.thing === "boolean" && (value.target === void 0 || typeof value.target === "string") && (value.targetId === void 0 || typeof value.targetId === "string") && (value.targetSpan === void 0 || isSpanOrNull(value.targetSpan)) && (value.resolvedForm === void 0 || typeof value.resolvedForm === "string") && (value.suggestion === void 0 || isSingularPluralSuggestion(value.suggestion)) && (value.fix === void 0 || isComposeFix(value.fix)) && Array.isArray(value.sources) && value.sources.every(isLensFindingSource) && Array.isArray(value.rooms) && value.rooms.every(isLensRoomRef);
   }
   function isLensSummaryEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     if (!(hasEnvelopeAndType(value, "lens-summary") && value.lens === "examinable" && typeof value.seed === "number" && typeof value.maxSeconds === "number")) return false;
     const measured = value.reach !== void 0 || value.phrasesExecuted !== void 0 || value.counts !== void 0;
     if (value.refusal !== void 0) return typeof value.refusal === "string" && !measured;
     return isLensReach(value.reach) && typeof value.phrasesExecuted === "number" && isCountMap(value.counts);
   }
   function isRunEndEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "run-end") && typeof value.totalPassed === "number" && typeof value.totalFailed === "number" && typeof value.totalExpectedFailures === "number" && typeof value.totalSkipped === "number" && typeof value.totalErrors === "number" && typeof value.totalUnreached === "number" && typeof value.totalDuration === "number" && typeof value.exitCode === "number";
   }
   function isRunEvent(value) {
@@ -4364,7 +4380,7 @@
   }
 
   // packages/ide-protocol/src/claim-output.ts
-  function isObject2(v) {
+  function isObject3(v) {
     return typeof v === "object" && v !== null;
   }
   function isStringArray2(v) {
@@ -4372,10 +4388,10 @@
   }
   function hasWhere(v) {
     const line = v.line;
-    return isObject2(line) && typeof line.id === "string" && typeof line.label === "string" && typeof v.turn === "number" && (v.cardId === void 0 || typeof v.cardId === "string");
+    return isObject3(line) && typeof line.id === "string" && typeof line.label === "string" && typeof v.turn === "number" && (v.cardId === void 0 || typeof v.cardId === "string");
   }
   function isClaimJsonOutput(value) {
-    if (!isObject2(value)) return false;
+    if (!isObject3(value)) return false;
     switch (value.kind) {
       case "offer":
         return hasWhere(value) && isStringArray2(value.offer);

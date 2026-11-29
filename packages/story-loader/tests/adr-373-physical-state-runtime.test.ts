@@ -101,10 +101,9 @@ create the crate
 
   A crate.
 
-create the mooring line
+create the mooring line aka line
   a thing, singular
   in the Specimen Room
-  aka line
 
   A line.
 

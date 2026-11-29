@@ -42,17 +42,15 @@ create the wall clock
 
   A wall clock.
 
-create the brass key
+create the brass key aka key
   a thing, singular
   in the Workshop
-  aka key
 
   A brass key.
 
-create the silver key
+create the silver key aka key
   a thing, singular
   in the Workshop
-  aka key
 
   A silver key.
 

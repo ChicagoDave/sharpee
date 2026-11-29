@@ -252,8 +252,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 103,
-            "line": 103,
+            "endLine": 102,
+            "line": 102,
           },
         },
       ],
@@ -264,8 +264,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "actionSpan": {
             "column": 20,
             "endColumn": 27,
-            "endLine": 111,
-            "line": 111,
+            "endLine": 110,
+            "line": 110,
           },
           "actor": {
             "kind": "player",
@@ -281,8 +281,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
               "span": {
                 "column": 5,
                 "endColumn": 14,
-                "endLine": 112,
-                "line": 112,
+                "endLine": 111,
+                "line": 111,
               },
               "stmtWhen": null,
             },
@@ -298,8 +298,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 113,
-            "line": 111,
+            "endLine": 112,
+            "line": 110,
           },
         },
       ],
@@ -309,14 +309,14 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 104,
-          "line": 104,
+          "endLine": 103,
+          "line": 103,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 27,
-        "endLine": 111,
+        "endLine": 110,
         "line": 101,
       },
       "startsStates": [],
@@ -334,8 +334,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 12,
             "endColumn": 18,
-            "endLine": 103,
-            "line": 103,
+            "endLine": 102,
+            "line": 102,
           },
         },
         {
@@ -351,8 +351,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 105,
-            "line": 105,
+            "endLine": 104,
+            "line": 104,
           },
         },
         {
@@ -368,8 +368,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 41,
-            "endLine": 106,
-            "line": 106,
+            "endLine": 105,
+            "line": 105,
           },
         },
       ],
@@ -410,8 +410,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 116,
-            "line": 116,
+            "endLine": 115,
+            "line": 115,
           },
         },
       ],
@@ -423,15 +423,15 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 118,
-          "line": 118,
+          "endLine": 116,
+          "line": 116,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 32,
-        "endLine": 120,
-        "line": 115,
+        "endLine": 118,
+        "line": 114,
       },
       "startsStates": [],
       "states": [],
@@ -451,8 +451,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 12,
             "endColumn": 40,
-            "endLine": 116,
-            "line": 116,
+            "endLine": 115,
+            "line": 115,
           },
         },
       ],
@@ -493,8 +493,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 125,
-            "line": 125,
+            "endLine": 122,
+            "line": 122,
           },
         },
       ],
@@ -506,15 +506,15 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 124,
-          "line": 124,
+          "endLine": 121,
+          "line": 121,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 42,
-        "endLine": 127,
-        "line": 122,
+        "endLine": 124,
+        "line": 120,
       },
       "startsStates": [],
       "states": [],
@@ -528,8 +528,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 125,
-            "line": 125,
+            "endLine": 122,
+            "line": 122,
           },
         },
         {
@@ -545,8 +545,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 22,
             "endColumn": 46,
-            "endLine": 125,
-            "line": 125,
+            "endLine": 122,
+            "line": 122,
           },
         },
       ],
@@ -727,8 +727,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 42,
-            "endLine": 127,
-            "line": 127,
+            "endLine": 124,
+            "line": 124,
           },
           "strategy": null,
           "variants": [
@@ -757,8 +757,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 32,
-            "endLine": 120,
-            "line": 120,
+            "endLine": 118,
+            "line": 118,
           },
           "strategy": null,
           "variants": [
@@ -882,8 +882,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "span": {
             "column": 3,
             "endColumn": 78,
-            "endLine": 109,
-            "line": 108,
+            "endLine": 108,
+            "line": 107,
           },
           "strategy": null,
           "variants": [
@@ -914,8 +914,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
       "span": {
         "column": 3,
         "endColumn": 21,
-        "endLine": 107,
-        "line": 107,
+        "endLine": 106,
+        "line": 106,
       },
       "worth": 10,
     },
@@ -932,8 +932,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
         "span": {
           "column": 3,
           "endColumn": 28,
-          "endLine": 130,
-          "line": 130,
+          "endLine": 127,
+          "line": 127,
         },
         "stmtWhen": null,
       },
@@ -941,8 +941,8 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
     "span": {
       "column": 1,
       "endColumn": 11,
-      "endLine": 131,
-      "line": 129,
+      "endLine": 128,
+      "line": 126,
     },
   },
   "story": {

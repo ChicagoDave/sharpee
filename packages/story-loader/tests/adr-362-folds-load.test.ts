@@ -21,23 +21,28 @@ const story = (hall: string, extra = '') => `story
   id: folds
   story-version: 0.0.1
 
-create the Hall, a room
+create the Hall
+  a room
 ${hall}
   A hall.
 
-create the B, a room
+create the B
+  a room
 
   B.
 
-create the C, a room
+create the C
+  a room
 
   C.
 
-create the D, a room
+create the D
+  a room
 
   D.
 ${extra}
-create Alex, a person
+create Alex
+  a person
   playable
   starts in the Hall
 
@@ -80,7 +85,8 @@ describe('ADR-362 AC-4 — a blocked line beside an `exits:` line (the positive 
   const GUARDED = story(
     '  exits: north to the B, east to the C\n  north is blocked while the lamp is here: too-dark\n',
     `
-create the lamp, a thing, singular
+create the lamp
+  a thing, singular
   in the Hall
 
   A lamp.

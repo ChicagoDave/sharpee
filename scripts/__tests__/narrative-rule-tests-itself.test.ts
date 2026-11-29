@@ -46,7 +46,7 @@ const LADEN = 'apple tree · on shaking · when laden';
 const PRESS_NEGATION = 'cider press · on cranking · refused press-already-running';
 
 /** The windfall's `aka` line — unique in the story; the planted clause goes inside its block, right after it. */
-const WINDFALL_ANCHOR = 'aka apple';
+const WINDFALL_ANCHOR = 'One perfect apple, red on the side the sun reached.';
 const FIGHTING_RULE = [
   '',
   '  on every turn while the apple tree is picked',

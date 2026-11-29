@@ -33,10 +33,9 @@ create the brass lantern
 
   A brass lantern.
 
-create the gold coin
+create the gold coin aka coin
   a thing, singular
   in the Workshop
-  aka coin
 
   A gold coin.
 ${salt ? `
@@ -46,10 +45,9 @@ create the salt
 
   A pinch of salt.
 ` : ''}
-create the salt and pepper shaker
+create the salt and pepper shaker aka shaker
   a thing, singular
   in the Workshop
-  aka shaker
 
   A salt and pepper shaker.
 

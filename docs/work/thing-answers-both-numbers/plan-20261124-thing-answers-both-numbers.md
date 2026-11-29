@@ -333,6 +333,7 @@
     - Every in-repo story and inline test story migrates by hand (David: "b"): 3,247 aka lines in 218 `.story` files and 6 folded heads, plus the inline text. Each edit is hand-written, exact and pinned to its line, and applied by an all-or-nothing checker.
     - devkit's aka fix appends to the head (ADR-410 D8).
     - This grows the phase well past its Medium budget; the migration is expected to take several sessions.
+    - **Deferred (David, 2026-11-28, session 0e1f3d): "not worried about the website or book or guide until the IDE is working with my approval".** The `website/src` guide pages (141 sites in 69 files: 135 aka lines and 6 folded heads, plus the guide prose that teaches them), the book, and the guide are not migrated in this phase. Until they are, story-loader's `docs-adr-327-spelling` (68) and `docs-adr-362-folds-load` (2), which read those pages, are accepted red, and the floor counts them as recorded moves.
   - **The lens card's edit (ADR-409 D7.4).** A Singular/plural card offers the edit its wording names, using Phase 3's edit shape, in the Testing tab both heads host (AC-12).
   - **The lens.**
     - `packages/branch-tester/src/lens/lens-words.ts` and `examinable-classify.ts` change as D5 describes. The suggestion reads lang-en-us's `singularize`/`pluralize`, and its wording names `singular of …`, `plural of …` or "add … to aka".

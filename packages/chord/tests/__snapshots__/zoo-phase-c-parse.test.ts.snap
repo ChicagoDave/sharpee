@@ -50,8 +50,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 34,
-            "endLine": 511,
-            "line": 511,
+            "endLine": 468,
+            "line": 468,
           },
         },
       ],
@@ -59,8 +59,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 16,
-        "endLine": 514,
-        "line": 506,
+        "endLine": 471,
+        "line": 463,
       },
     },
     {
@@ -97,8 +97,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 39,
-            "endLine": 522,
-            "line": 522,
+            "endLine": 479,
+            "line": 479,
           },
         },
       ],
@@ -106,8 +106,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 16,
-        "endLine": 525,
-        "line": 518,
+        "endLine": 482,
+        "line": 475,
       },
     },
     {
@@ -121,8 +121,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 17,
-            "endLine": 536,
-            "line": 536,
+            "endLine": 493,
+            "line": 493,
           },
           "stmtWhen": null,
         },
@@ -133,8 +133,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 20,
-            "endLine": 537,
-            "line": 537,
+            "endLine": 494,
+            "line": 494,
           },
           "stmtWhen": null,
         },
@@ -158,8 +158,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 56,
-            "endLine": 535,
-            "line": 535,
+            "endLine": 492,
+            "line": 492,
           },
         },
       ],
@@ -213,8 +213,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 25,
-            "endLine": 534,
-            "line": 534,
+            "endLine": 491,
+            "line": 491,
           },
           "worth": 5,
         },
@@ -222,8 +222,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 16,
-        "endLine": 539,
-        "line": 529,
+        "endLine": 496,
+        "line": 486,
       },
     },
   ],
@@ -255,8 +255,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 25,
-            "endLine": 14,
-            "line": 14,
+            "endLine": 13,
+            "line": 13,
           },
           "to": {
             "id": "main-path",
@@ -290,7 +290,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 75,
-        "endLine": 16,
+        "endLine": 15,
         "line": 11,
       },
       "startsStates": [],
@@ -326,8 +326,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 70,
-            "endLine": 27,
-            "line": 27,
+            "endLine": 25,
+            "line": 25,
           },
         },
       ],
@@ -346,8 +346,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 26,
-            "endLine": 24,
-            "line": 24,
+            "endLine": 22,
+            "line": 22,
           },
           "to": {
             "id": "petting-zoo",
@@ -360,8 +360,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 21,
-            "endLine": 25,
-            "line": 25,
+            "endLine": 23,
+            "line": 23,
           },
           "to": {
             "id": "aviary",
@@ -374,8 +374,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 26,
-            "line": 26,
+            "endLine": 24,
+            "line": 24,
           },
           "to": {
             "id": "supply-room",
@@ -395,8 +395,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 22,
-            "line": 22,
+            "endLine": 21,
+            "line": 21,
           },
         },
       ],
@@ -409,8 +409,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 76,
-        "endLine": 29,
-        "line": 21,
+        "endLine": 27,
+        "line": 20,
       },
       "startsStates": [],
       "states": [],
@@ -447,8 +447,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 35,
-            "line": 35,
+            "endLine": 33,
+            "line": 33,
           },
         },
       ],
@@ -459,8 +459,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 43,
-            "line": 43,
+            "endLine": 40,
+            "line": 40,
           },
           "actor": {
             "kind": "player",
@@ -476,8 +476,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 16,
-                "endLine": 44,
-                "line": 44,
+                "endLine": 41,
+                "line": 41,
               },
               "stmtWhen": null,
             },
@@ -493,8 +493,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 45,
-            "line": 43,
+            "endLine": 42,
+            "line": 40,
           },
         },
       ],
@@ -505,8 +505,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 43,
-        "line": 34,
+        "endLine": 40,
+        "line": 32,
       },
       "startsStates": [],
       "states": [],
@@ -537,8 +537,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 24,
-            "endLine": 50,
-            "line": 50,
+            "endLine": 46,
+            "line": 46,
           },
           "to": {
             "id": "gift-shop",
@@ -558,8 +558,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 48,
-            "line": 48,
+            "endLine": 45,
+            "line": 45,
           },
         },
       ],
@@ -570,8 +570,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 59,
-            "line": 59,
+            "endLine": 55,
+            "line": 55,
           },
           "actor": {
             "kind": "player",
@@ -587,8 +587,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 16,
-                "endLine": 60,
-                "line": 60,
+                "endLine": 56,
+                "line": 56,
               },
               "stmtWhen": null,
             },
@@ -604,8 +604,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 61,
-            "line": 59,
+            "endLine": 57,
+            "line": 55,
           },
         },
         {
@@ -613,8 +613,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 63,
-            "line": 63,
+            "endLine": 59,
+            "line": 59,
           },
           "actor": {
             "kind": "player",
@@ -628,8 +628,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 66,
-                "endLine": 65,
-                "line": 64,
+                "endLine": 61,
+                "line": 60,
               },
               "stmtWhen": null,
             },
@@ -651,8 +651,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 66,
-            "line": 63,
+            "endLine": 62,
+            "line": 59,
           },
         },
         {
@@ -660,8 +660,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 68,
-            "line": 68,
+            "endLine": 64,
+            "line": 64,
           },
           "actor": {
             "kind": "player",
@@ -675,8 +675,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 27,
-                "endLine": 71,
-                "line": 69,
+                "endLine": 67,
+                "line": 65,
               },
               "stmtWhen": null,
             },
@@ -695,8 +695,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 72,
-            "line": 68,
+            "endLine": 68,
+            "line": 64,
           },
         },
       ],
@@ -707,8 +707,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 46,
-        "endLine": 68,
-        "line": 47,
+        "endLine": 64,
+        "line": 44,
       },
       "startsStates": [],
       "states": [],
@@ -743,8 +743,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 70,
-            "endLine": 78,
-            "line": 78,
+            "endLine": 73,
+            "line": 73,
           },
         },
       ],
@@ -763,8 +763,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 41,
-            "endLine": 77,
-            "line": 77,
+            "endLine": 72,
+            "line": 72,
           },
           "to": {
             "id": "nocturnal-animals-exhibit",
@@ -784,8 +784,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 75,
-            "line": 75,
+            "endLine": 71,
+            "line": 71,
           },
         },
       ],
@@ -796,8 +796,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 86,
-            "line": 86,
+            "endLine": 81,
+            "line": 81,
           },
           "actor": {
             "kind": "player",
@@ -813,8 +813,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 16,
-                "endLine": 87,
-                "line": 87,
+                "endLine": 82,
+                "line": 82,
               },
               "stmtWhen": null,
             },
@@ -830,8 +830,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 88,
-            "line": 86,
+            "endLine": 83,
+            "line": 81,
           },
         },
       ],
@@ -842,8 +842,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 86,
-        "line": 74,
+        "endLine": 81,
+        "line": 70,
       },
       "startsStates": [],
       "states": [],
@@ -881,8 +881,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 91,
-            "line": 91,
+            "endLine": 86,
+            "line": 86,
           },
         },
       ],
@@ -893,8 +893,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 100,
-            "line": 100,
+            "endLine": 94,
+            "line": 94,
           },
           "actor": {
             "kind": "player",
@@ -910,8 +910,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 16,
-                "endLine": 101,
-                "line": 101,
+                "endLine": 95,
+                "line": 95,
               },
               "stmtWhen": null,
             },
@@ -927,8 +927,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 102,
-            "line": 100,
+            "endLine": 96,
+            "line": 94,
           },
         },
       ],
@@ -939,8 +939,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 100,
-        "line": 90,
+        "endLine": 94,
+        "line": 85,
       },
       "startsStates": [],
       "states": [],
@@ -954,8 +954,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 11,
             "endColumn": 15,
-            "endLine": 91,
-            "line": 91,
+            "endLine": 86,
+            "line": 86,
           },
         },
       ],
@@ -989,8 +989,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 105,
-            "line": 105,
+            "endLine": 99,
+            "line": 99,
           },
         },
       ],
@@ -1001,8 +1001,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 28,
-            "endLine": 113,
-            "line": 113,
+            "endLine": 106,
+            "line": 106,
           },
           "actor": {
             "kind": "player",
@@ -1018,8 +1018,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 16,
-                "endLine": 114,
-                "line": 114,
+                "endLine": 107,
+                "line": 107,
               },
               "stmtWhen": null,
             },
@@ -1035,8 +1035,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 115,
-            "line": 113,
+            "endLine": 108,
+            "line": 106,
           },
         },
       ],
@@ -1047,8 +1047,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 28,
-        "endLine": 113,
-        "line": 104,
+        "endLine": 106,
+        "line": 98,
       },
       "startsStates": [],
       "states": [],
@@ -1082,8 +1082,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 118,
-            "line": 118,
+            "endLine": 111,
+            "line": 111,
           },
         },
       ],
@@ -1096,8 +1096,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 74,
-        "endLine": 120,
-        "line": 117,
+        "endLine": 113,
+        "line": 110,
       },
       "startsStates": [],
       "states": [],
@@ -1128,8 +1128,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 123,
-            "line": 123,
+            "endLine": 116,
+            "line": 116,
           },
         },
       ],
@@ -1141,15 +1141,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 29,
-          "endLine": 125,
-          "line": 125,
+          "endLine": 118,
+          "line": 118,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 39,
-        "endLine": 127,
-        "line": 122,
+        "endLine": 120,
+        "line": 115,
       },
       "startsStates": [],
       "states": [],
@@ -1208,8 +1208,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 130,
-            "line": 130,
+            "endLine": 123,
+            "line": 123,
           },
         },
       ],
@@ -1221,15 +1221,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 132,
-          "line": 132,
+          "endLine": 124,
+          "line": 124,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 73,
-        "endLine": 134,
-        "line": 129,
+        "endLine": 126,
+        "line": 122,
       },
       "startsStates": [],
       "states": [],
@@ -1243,8 +1243,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 130,
-            "line": 130,
+            "endLine": 123,
+            "line": 123,
           },
         },
       ],
@@ -1295,8 +1295,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 139,
-            "line": 139,
+            "endLine": 130,
+            "line": 130,
           },
         },
       ],
@@ -1307,8 +1307,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 17,
             "endColumn": 26,
-            "endLine": 144,
-            "line": 144,
+            "endLine": 135,
+            "line": 135,
           },
           "actor": {
             "kind": "player",
@@ -1322,8 +1322,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 52,
-                "endLine": 146,
-                "line": 145,
+                "endLine": 137,
+                "line": 136,
               },
               "stmtWhen": null,
             },
@@ -1334,8 +1334,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 44,
-                "endLine": 148,
-                "line": 147,
+                "endLine": 139,
+                "line": 138,
               },
               "stmtWhen": {
                 "kind": "predicate",
@@ -1358,8 +1358,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 64,
-                "endLine": 150,
-                "line": 149,
+                "endLine": 141,
+                "line": 140,
               },
               "stmtWhen": {
                 "kind": "predicate",
@@ -1387,8 +1387,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 151,
-            "line": 144,
+            "endLine": 142,
+            "line": 135,
           },
         },
       ],
@@ -1398,15 +1398,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 140,
-          "line": 140,
+          "endLine": 131,
+          "line": 131,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 26,
-        "endLine": 144,
-        "line": 137,
+        "endLine": 135,
+        "line": 129,
       },
       "startsStates": [],
       "states": [],
@@ -1420,8 +1420,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 139,
-            "line": 139,
+            "endLine": 130,
+            "line": 130,
           },
         },
         {
@@ -1431,8 +1431,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 139,
-            "line": 139,
+            "endLine": 130,
+            "line": 130,
           },
         },
         {
@@ -1442,8 +1442,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 31,
             "endColumn": 39,
-            "endLine": 139,
-            "line": 139,
+            "endLine": 130,
+            "line": 130,
           },
         },
         {
@@ -1459,8 +1459,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 41,
             "endColumn": 72,
-            "endLine": 139,
-            "line": 139,
+            "endLine": 130,
+            "line": 130,
           },
         },
       ],
@@ -1501,8 +1501,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 155,
-            "line": 155,
+            "endLine": 145,
+            "line": 145,
           },
         },
       ],
@@ -1514,15 +1514,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 156,
-          "line": 156,
+          "endLine": 146,
+          "line": 146,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 77,
-        "endLine": 158,
-        "line": 153,
+        "endLine": 148,
+        "line": 144,
       },
       "startsStates": [],
       "states": [],
@@ -1536,8 +1536,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 155,
-            "line": 155,
+            "endLine": 145,
+            "line": 145,
           },
         },
         {
@@ -1547,8 +1547,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 155,
-            "line": 155,
+            "endLine": 145,
+            "line": 145,
           },
         },
       ],
@@ -1589,8 +1589,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 162,
-            "line": 162,
+            "endLine": 151,
+            "line": 151,
           },
         },
       ],
@@ -1602,15 +1602,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 163,
-          "line": 163,
+          "endLine": 152,
+          "line": 152,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 56,
-        "endLine": 165,
-        "line": 160,
+        "endLine": 154,
+        "line": 150,
       },
       "startsStates": [],
       "states": [],
@@ -1624,8 +1624,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 162,
-            "line": 162,
+            "endLine": 151,
+            "line": 151,
           },
         },
         {
@@ -1635,8 +1635,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 162,
-            "line": 162,
+            "endLine": 151,
+            "line": 151,
           },
         },
       ],
@@ -1682,8 +1682,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 169,
-            "line": 169,
+            "endLine": 157,
+            "line": 157,
           },
         },
       ],
@@ -1695,15 +1695,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 170,
-          "line": 170,
+          "endLine": 158,
+          "line": 158,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 53,
-        "endLine": 172,
-        "line": 167,
+        "endLine": 160,
+        "line": 156,
       },
       "startsStates": [],
       "states": [],
@@ -1717,8 +1717,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 169,
-            "line": 169,
+            "endLine": 157,
+            "line": 157,
           },
         },
         {
@@ -1728,8 +1728,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 169,
-            "line": 169,
+            "endLine": 157,
+            "line": 157,
           },
         },
       ],
@@ -1775,8 +1775,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 176,
-            "line": 176,
+            "endLine": 163,
+            "line": 163,
           },
         },
       ],
@@ -1788,15 +1788,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 177,
-          "line": 177,
+          "endLine": 164,
+          "line": 164,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 64,
-        "endLine": 179,
-        "line": 174,
+        "endLine": 166,
+        "line": 162,
       },
       "startsStates": [],
       "states": [],
@@ -1810,8 +1810,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 176,
-            "line": 176,
+            "endLine": 163,
+            "line": 163,
           },
         },
         {
@@ -1821,8 +1821,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 176,
-            "line": 176,
+            "endLine": 163,
+            "line": 163,
           },
         },
       ],
@@ -1863,8 +1863,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 183,
-            "line": 183,
+            "endLine": 169,
+            "line": 169,
           },
         },
       ],
@@ -1876,15 +1876,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 184,
-          "line": 184,
+          "endLine": 170,
+          "line": 170,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 39,
-        "endLine": 186,
-        "line": 181,
+        "endLine": 172,
+        "line": 168,
       },
       "startsStates": [],
       "states": [],
@@ -1898,8 +1898,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 183,
-            "line": 183,
+            "endLine": 169,
+            "line": 169,
           },
         },
         {
@@ -1909,8 +1909,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 183,
-            "line": 183,
+            "endLine": 169,
+            "line": 169,
           },
         },
       ],
@@ -1956,8 +1956,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 190,
-            "line": 190,
+            "endLine": 175,
+            "line": 175,
           },
         },
       ],
@@ -1969,15 +1969,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 191,
-          "line": 191,
+          "endLine": 176,
+          "line": 176,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 36,
-        "endLine": 193,
-        "line": 188,
+        "endLine": 178,
+        "line": 174,
       },
       "startsStates": [],
       "states": [],
@@ -1991,8 +1991,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 190,
-            "line": 190,
+            "endLine": 175,
+            "line": 175,
           },
         },
         {
@@ -2002,8 +2002,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 190,
-            "line": 190,
+            "endLine": 175,
+            "line": 175,
           },
         },
       ],
@@ -2044,8 +2044,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 197,
-            "line": 197,
+            "endLine": 181,
+            "line": 181,
           },
         },
       ],
@@ -2057,15 +2057,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 16,
-          "endLine": 198,
-          "line": 198,
+          "endLine": 182,
+          "line": 182,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 56,
-        "endLine": 200,
-        "line": 195,
+        "endLine": 184,
+        "line": 180,
       },
       "startsStates": [],
       "states": [],
@@ -2079,8 +2079,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 197,
-            "line": 197,
+            "endLine": 181,
+            "line": 181,
           },
         },
         {
@@ -2090,8 +2090,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 197,
-            "line": 197,
+            "endLine": 181,
+            "line": 181,
           },
         },
       ],
@@ -2137,8 +2137,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 204,
-            "line": 204,
+            "endLine": 187,
+            "line": 187,
           },
         },
       ],
@@ -2150,15 +2150,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 16,
-          "endLine": 205,
-          "line": 205,
+          "endLine": 188,
+          "line": 188,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 62,
-        "endLine": 207,
-        "line": 202,
+        "endLine": 190,
+        "line": 186,
       },
       "startsStates": [],
       "states": [],
@@ -2172,8 +2172,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 204,
-            "line": 204,
+            "endLine": 187,
+            "line": 187,
           },
         },
         {
@@ -2183,8 +2183,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 204,
-            "line": 204,
+            "endLine": 187,
+            "line": 187,
           },
         },
       ],
@@ -2226,8 +2226,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 211,
-            "line": 211,
+            "endLine": 193,
+            "line": 193,
           },
         },
       ],
@@ -2239,15 +2239,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 16,
-          "endLine": 212,
-          "line": 212,
+          "endLine": 194,
+          "line": 194,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 49,
-        "endLine": 214,
-        "line": 209,
+        "endLine": 196,
+        "line": 192,
       },
       "startsStates": [],
       "states": [],
@@ -2261,8 +2261,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 211,
-            "line": 211,
+            "endLine": 193,
+            "line": 193,
           },
         },
         {
@@ -2278,8 +2278,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 41,
-            "endLine": 211,
-            "line": 211,
+            "endLine": 193,
+            "line": 193,
           },
         },
       ],
@@ -2316,8 +2316,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 218,
-            "line": 218,
+            "endLine": 199,
+            "line": 199,
           },
         },
       ],
@@ -2329,15 +2329,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 219,
-          "line": 219,
+          "endLine": 200,
+          "line": 200,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 57,
-        "endLine": 221,
-        "line": 216,
+        "endLine": 202,
+        "line": 198,
       },
       "startsStates": [],
       "states": [],
@@ -2351,8 +2351,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 218,
-            "line": 218,
+            "endLine": 199,
+            "line": 199,
           },
         },
         {
@@ -2368,8 +2368,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 42,
-            "endLine": 218,
-            "line": 218,
+            "endLine": 199,
+            "line": 199,
           },
         },
       ],
@@ -2410,8 +2410,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 225,
-            "line": 225,
+            "endLine": 205,
+            "line": 205,
           },
         },
       ],
@@ -2423,15 +2423,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 35,
-          "endLine": 226,
-          "line": 226,
+          "endLine": 206,
+          "line": 206,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 58,
-        "endLine": 228,
-        "line": 223,
+        "endLine": 208,
+        "line": 204,
       },
       "startsStates": [],
       "states": [],
@@ -2445,8 +2445,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 225,
-            "line": 225,
+            "endLine": 205,
+            "line": 205,
           },
         },
         {
@@ -2456,8 +2456,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 225,
-            "line": 225,
+            "endLine": 205,
+            "line": 205,
           },
         },
       ],
@@ -2498,8 +2498,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 232,
-            "line": 232,
+            "endLine": 211,
+            "line": 211,
           },
         },
       ],
@@ -2511,15 +2511,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 35,
-          "endLine": 233,
-          "line": 233,
+          "endLine": 212,
+          "line": 212,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 52,
-        "endLine": 235,
-        "line": 230,
+        "endLine": 214,
+        "line": 210,
       },
       "startsStates": [],
       "states": [],
@@ -2533,8 +2533,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 232,
-            "line": 232,
+            "endLine": 211,
+            "line": 211,
           },
         },
         {
@@ -2550,8 +2550,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 40,
-            "endLine": 232,
-            "line": 232,
+            "endLine": 211,
+            "line": 211,
           },
         },
       ],
@@ -2592,8 +2592,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 239,
-            "line": 239,
+            "endLine": 217,
+            "line": 217,
           },
         },
       ],
@@ -2605,15 +2605,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 35,
-          "endLine": 240,
-          "line": 240,
+          "endLine": 218,
+          "line": 218,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 55,
-        "endLine": 242,
-        "line": 237,
+        "endLine": 220,
+        "line": 216,
       },
       "startsStates": [],
       "states": [],
@@ -2627,8 +2627,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 239,
-            "line": 239,
+            "endLine": 217,
+            "line": 217,
           },
         },
         {
@@ -2638,8 +2638,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 239,
-            "line": 239,
+            "endLine": 217,
+            "line": 217,
           },
         },
       ],
@@ -2685,8 +2685,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 246,
-            "line": 246,
+            "endLine": 223,
+            "line": 223,
           },
         },
       ],
@@ -2697,8 +2697,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 3,
             "endColumn": 40,
-            "endLine": 253,
-            "line": 253,
+            "endLine": 230,
+            "line": 230,
           },
           "actor": null,
           "binding": "every-turn",
@@ -2712,8 +2712,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 21,
-                "endLine": 254,
-                "line": 254,
+                "endLine": 231,
+                "line": 231,
               },
               "stmtWhen": null,
             },
@@ -2724,8 +2724,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 14,
-                "endLine": 260,
-                "line": 255,
+                "endLine": 237,
+                "line": 232,
               },
               "stmtWhen": null,
             },
@@ -2744,8 +2744,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 261,
-            "line": 253,
+            "endLine": 238,
+            "line": 230,
           },
         },
       ],
@@ -2755,15 +2755,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 35,
-          "endLine": 247,
-          "line": 247,
+          "endLine": 224,
+          "line": 224,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 40,
-        "endLine": 253,
-        "line": 244,
+        "endLine": 230,
+        "line": 222,
       },
       "startsStates": [],
       "states": [],
@@ -2777,8 +2777,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 246,
-            "line": 246,
+            "endLine": 223,
+            "line": 223,
           },
         },
         {
@@ -2788,8 +2788,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 246,
-            "line": 246,
+            "endLine": 223,
+            "line": 223,
           },
         },
       ],
@@ -2831,8 +2831,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 265,
-            "line": 265,
+            "endLine": 241,
+            "line": 241,
           },
         },
       ],
@@ -2844,15 +2844,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 266,
-          "line": 266,
+          "endLine": 242,
+          "line": 242,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 49,
-        "endLine": 268,
-        "line": 263,
+        "endLine": 244,
+        "line": 240,
       },
       "startsStates": [],
       "states": [],
@@ -2866,8 +2866,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 265,
-            "line": 265,
+            "endLine": 241,
+            "line": 241,
           },
         },
         {
@@ -2877,8 +2877,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 265,
-            "line": 265,
+            "endLine": 241,
+            "line": 241,
           },
         },
       ],
@@ -2920,8 +2920,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 272,
-            "line": 272,
+            "endLine": 247,
+            "line": 247,
           },
         },
       ],
@@ -2933,15 +2933,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 273,
-          "line": 273,
+          "endLine": 248,
+          "line": 248,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 64,
-        "endLine": 275,
-        "line": 270,
+        "endLine": 250,
+        "line": 246,
       },
       "startsStates": [],
       "states": [],
@@ -2955,8 +2955,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 272,
-            "line": 272,
+            "endLine": 247,
+            "line": 247,
           },
         },
         {
@@ -2966,8 +2966,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 272,
-            "line": 272,
+            "endLine": 247,
+            "line": 247,
           },
         },
       ],
@@ -3006,8 +3006,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 279,
-            "line": 279,
+            "endLine": 253,
+            "line": 253,
           },
         },
       ],
@@ -3019,15 +3019,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 280,
-          "line": 280,
+          "endLine": 254,
+          "line": 254,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 74,
-        "endLine": 282,
-        "line": 277,
+        "endLine": 256,
+        "line": 252,
       },
       "startsStates": [],
       "states": [],
@@ -3041,8 +3041,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 279,
-            "line": 279,
+            "endLine": 253,
+            "line": 253,
           },
         },
         {
@@ -3052,8 +3052,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 279,
-            "line": 279,
+            "endLine": 253,
+            "line": 253,
           },
         },
       ],
@@ -3099,8 +3099,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 287,
-            "line": 287,
+            "endLine": 260,
+            "line": 260,
           },
         },
       ],
@@ -3112,15 +3112,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 288,
-          "line": 288,
+          "endLine": 261,
+          "line": 261,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 74,
-        "endLine": 290,
-        "line": 285,
+        "endLine": 263,
+        "line": 259,
       },
       "startsStates": [],
       "states": [],
@@ -3134,8 +3134,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 287,
-            "line": 287,
+            "endLine": 260,
+            "line": 260,
           },
         },
         {
@@ -3145,8 +3145,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 287,
-            "line": 287,
+            "endLine": 260,
+            "line": 260,
           },
         },
       ],
@@ -3192,8 +3192,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 295,
-            "line": 295,
+            "endLine": 267,
+            "line": 267,
           },
         },
       ],
@@ -3204,8 +3204,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 300,
-            "line": 300,
+            "endLine": 272,
+            "line": 272,
           },
           "actor": {
             "kind": "player",
@@ -3219,8 +3219,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 41,
-                "endLine": 306,
-                "line": 301,
+                "endLine": 278,
+                "line": 273,
               },
               "stmtWhen": null,
             },
@@ -3236,8 +3236,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 307,
-            "line": 300,
+            "endLine": 279,
+            "line": 272,
           },
         },
       ],
@@ -3247,15 +3247,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 296,
-          "line": 296,
+          "endLine": 268,
+          "line": 268,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 24,
-        "endLine": 300,
-        "line": 293,
+        "endLine": 272,
+        "line": 266,
       },
       "startsStates": [],
       "states": [],
@@ -3269,8 +3269,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 295,
-            "line": 295,
+            "endLine": 267,
+            "line": 267,
           },
         },
         {
@@ -3280,8 +3280,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 295,
-            "line": 295,
+            "endLine": 267,
+            "line": 267,
           },
         },
         {
@@ -3291,8 +3291,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 31,
             "endColumn": 39,
-            "endLine": 295,
-            "line": 295,
+            "endLine": 267,
+            "line": 267,
           },
         },
       ],
@@ -3333,8 +3333,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 311,
-            "line": 311,
+            "endLine": 282,
+            "line": 282,
           },
         },
       ],
@@ -3345,8 +3345,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 316,
-            "line": 316,
+            "endLine": 287,
+            "line": 287,
           },
           "actor": {
             "kind": "player",
@@ -3360,8 +3360,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 74,
-                "endLine": 322,
-                "line": 317,
+                "endLine": 293,
+                "line": 288,
               },
               "stmtWhen": null,
             },
@@ -3377,8 +3377,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 323,
-            "line": 316,
+            "endLine": 294,
+            "line": 287,
           },
         },
       ],
@@ -3388,15 +3388,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 16,
-          "endLine": 312,
-          "line": 312,
+          "endLine": 283,
+          "line": 283,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 24,
-        "endLine": 316,
-        "line": 309,
+        "endLine": 287,
+        "line": 281,
       },
       "startsStates": [],
       "states": [],
@@ -3410,8 +3410,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 311,
-            "line": 311,
+            "endLine": 282,
+            "line": 282,
           },
         },
         {
@@ -3421,8 +3421,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 311,
-            "line": 311,
+            "endLine": 282,
+            "line": 282,
           },
         },
         {
@@ -3432,8 +3432,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 31,
             "endColumn": 39,
-            "endLine": 311,
-            "line": 311,
+            "endLine": 282,
+            "line": 282,
           },
         },
       ],
@@ -3479,8 +3479,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 327,
-            "line": 327,
+            "endLine": 297,
+            "line": 297,
           },
         },
       ],
@@ -3491,8 +3491,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 332,
-            "line": 332,
+            "endLine": 302,
+            "line": 302,
           },
           "actor": {
             "kind": "player",
@@ -3506,8 +3506,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 25,
-                "endLine": 336,
-                "line": 333,
+                "endLine": 306,
+                "line": 303,
               },
               "stmtWhen": null,
             },
@@ -3523,8 +3523,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 337,
-            "line": 332,
+            "endLine": 307,
+            "line": 302,
           },
         },
       ],
@@ -3534,15 +3534,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 328,
-          "line": 328,
+          "endLine": 298,
+          "line": 298,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 24,
-        "endLine": 332,
-        "line": 325,
+        "endLine": 302,
+        "line": 296,
       },
       "startsStates": [],
       "states": [],
@@ -3556,8 +3556,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 327,
-            "line": 327,
+            "endLine": 297,
+            "line": 297,
           },
         },
         {
@@ -3567,8 +3567,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 29,
-            "endLine": 327,
-            "line": 327,
+            "endLine": 297,
+            "line": 297,
           },
         },
         {
@@ -3578,8 +3578,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 31,
             "endColumn": 39,
-            "endLine": 327,
-            "line": 327,
+            "endLine": 297,
+            "line": 297,
           },
         },
       ],
@@ -3630,8 +3630,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 341,
-            "line": 341,
+            "endLine": 310,
+            "line": 310,
           },
         },
       ],
@@ -3642,8 +3642,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 347,
-            "line": 347,
+            "endLine": 316,
+            "line": 316,
           },
           "actor": {
             "kind": "player",
@@ -3659,8 +3659,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 15,
-                "endLine": 348,
-                "line": 348,
+                "endLine": 317,
+                "line": 317,
               },
               "stmtWhen": null,
             },
@@ -3671,8 +3671,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 25,
-                "endLine": 349,
-                "line": 349,
+                "endLine": 318,
+                "line": 318,
               },
               "stmtWhen": null,
             },
@@ -3688,8 +3688,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 350,
-            "line": 347,
+            "endLine": 319,
+            "line": 316,
           },
         },
       ],
@@ -3699,15 +3699,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 342,
-          "line": 342,
+          "endLine": 311,
+          "line": 311,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 24,
-        "endLine": 347,
-        "line": 339,
+        "endLine": 316,
+        "line": 309,
       },
       "startsStates": [],
       "states": [],
@@ -3721,8 +3721,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 341,
-            "line": 341,
+            "endLine": 310,
+            "line": 310,
           },
         },
         {
@@ -3732,8 +3732,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 30,
-            "endLine": 341,
-            "line": 341,
+            "endLine": 310,
+            "line": 310,
           },
         },
       ],
@@ -3779,8 +3779,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 353,
-            "line": 353,
+            "endLine": 322,
+            "line": 322,
           },
         },
       ],
@@ -3791,8 +3791,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 26,
-            "endLine": 360,
-            "line": 360,
+            "endLine": 328,
+            "line": 328,
           },
           "actor": {
             "kind": "player",
@@ -3808,8 +3808,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 20,
-                "endLine": 361,
-                "line": 361,
+                "endLine": 329,
+                "line": 329,
               },
               "stmtWhen": null,
             },
@@ -3825,8 +3825,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 362,
-            "line": 360,
+            "endLine": 330,
+            "line": 328,
           },
         },
       ],
@@ -3836,15 +3836,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 355,
-          "line": 355,
+          "endLine": 323,
+          "line": 323,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 26,
-        "endLine": 360,
-        "line": 352,
+        "endLine": 328,
+        "line": 321,
       },
       "startsStates": [],
       "states": [],
@@ -3858,8 +3858,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 353,
-            "line": 353,
+            "endLine": 322,
+            "line": 322,
           },
         },
       ],
@@ -3905,8 +3905,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 366,
-            "line": 366,
+            "endLine": 333,
+            "line": 333,
           },
         },
       ],
@@ -3918,15 +3918,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 22,
-          "endLine": 367,
-          "line": 367,
+          "endLine": 334,
+          "line": 334,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 31,
-        "endLine": 369,
-        "line": 364,
+        "endLine": 336,
+        "line": 332,
       },
       "startsStates": [],
       "states": [],
@@ -3940,8 +3940,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 16,
             "endColumn": 24,
-            "endLine": 366,
-            "line": 366,
+            "endLine": 333,
+            "line": 333,
           },
         },
       ],
@@ -3993,8 +3993,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 372,
-            "line": 372,
+            "endLine": 339,
+            "line": 339,
           },
         },
       ],
@@ -4006,15 +4006,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 374,
-          "line": 374,
+          "endLine": 340,
+          "line": 340,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 62,
-        "endLine": 376,
-        "line": 371,
+        "endLine": 342,
+        "line": 338,
       },
       "startsStates": [],
       "states": [],
@@ -4034,8 +4034,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 43,
-            "endLine": 372,
-            "line": 372,
+            "endLine": 339,
+            "line": 339,
           },
         },
       ],
@@ -4081,8 +4081,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 379,
-            "line": 379,
+            "endLine": 345,
+            "line": 345,
           },
         },
       ],
@@ -4094,15 +4094,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 381,
-          "line": 381,
+          "endLine": 346,
+          "line": 346,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 24,
-        "endLine": 383,
-        "line": 378,
+        "endLine": 348,
+        "line": 344,
       },
       "startsStates": [],
       "states": [],
@@ -4116,8 +4116,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 379,
-            "line": 379,
+            "endLine": 345,
+            "line": 345,
           },
         },
       ],
@@ -4165,8 +4165,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 387,
-            "line": 387,
+            "endLine": 351,
+            "line": 351,
           },
         },
       ],
@@ -4178,15 +4178,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 389,
-          "line": 389,
+          "endLine": 353,
+          "line": 353,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 44,
-        "endLine": 391,
-        "line": 385,
+        "endLine": 355,
+        "line": 350,
       },
       "startsStates": [],
       "states": [],
@@ -4200,8 +4200,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 16,
             "endColumn": 24,
-            "endLine": 387,
-            "line": 387,
+            "endLine": 351,
+            "line": 351,
           },
         },
         {
@@ -4211,8 +4211,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 26,
             "endColumn": 33,
-            "endLine": 387,
-            "line": 387,
+            "endLine": 351,
+            "line": 351,
           },
         },
       ],
@@ -4258,8 +4258,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 395,
-            "line": 395,
+            "endLine": 358,
+            "line": 358,
           },
         },
       ],
@@ -4271,15 +4271,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 396,
-          "line": 396,
+          "endLine": 359,
+          "line": 359,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 62,
-        "endLine": 398,
-        "line": 393,
+        "endLine": 361,
+        "line": 357,
       },
       "startsStates": [],
       "states": [],
@@ -4293,8 +4293,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 16,
             "endColumn": 24,
-            "endLine": 395,
-            "line": 395,
+            "endLine": 358,
+            "line": 358,
           },
         },
         {
@@ -4304,8 +4304,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 26,
             "endColumn": 34,
-            "endLine": 395,
-            "line": 395,
+            "endLine": 358,
+            "line": 358,
           },
         },
       ],
@@ -4351,8 +4351,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 401,
-            "line": 401,
+            "endLine": 364,
+            "line": 364,
           },
         },
       ],
@@ -4364,15 +4364,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 18,
-          "endLine": 403,
-          "line": 403,
+          "endLine": 365,
+          "line": 365,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 56,
-        "endLine": 405,
-        "line": 400,
+        "endLine": 367,
+        "line": 363,
       },
       "startsStates": [],
       "states": [],
@@ -4386,8 +4386,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 401,
-            "line": 401,
+            "endLine": 364,
+            "line": 364,
           },
         },
       ],
@@ -4428,8 +4428,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 409,
-            "line": 409,
+            "endLine": 370,
+            "line": 370,
           },
         },
       ],
@@ -4441,15 +4441,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 410,
-          "line": 410,
+          "endLine": 371,
+          "line": 371,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 73,
-        "endLine": 412,
-        "line": 407,
+        "endLine": 373,
+        "line": 369,
       },
       "startsStates": [],
       "states": [],
@@ -4463,8 +4463,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 16,
             "endColumn": 24,
-            "endLine": 409,
-            "line": 409,
+            "endLine": 370,
+            "line": 370,
           },
         },
         {
@@ -4474,8 +4474,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 26,
             "endColumn": 34,
-            "endLine": 409,
-            "line": 409,
+            "endLine": 370,
+            "line": 370,
           },
         },
         {
@@ -4485,8 +4485,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 36,
             "endColumn": 43,
-            "endLine": 409,
-            "line": 409,
+            "endLine": 370,
+            "line": 370,
           },
         },
       ],
@@ -4537,8 +4537,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 417,
-            "line": 417,
+            "endLine": 377,
+            "line": 377,
           },
         },
       ],
@@ -4550,15 +4550,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 418,
-          "line": 418,
+          "endLine": 378,
+          "line": 378,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 75,
-        "endLine": 420,
-        "line": 415,
+        "endLine": 380,
+        "line": 376,
       },
       "startsStates": [],
       "states": [],
@@ -4572,8 +4572,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 16,
             "endColumn": 24,
-            "endLine": 417,
-            "line": 417,
+            "endLine": 377,
+            "line": 377,
           },
         },
         {
@@ -4583,8 +4583,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 26,
             "endColumn": 33,
-            "endLine": 417,
-            "line": 417,
+            "endLine": 377,
+            "line": 377,
           },
         },
       ],
@@ -4635,8 +4635,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 426,
-            "line": 426,
+            "endLine": 385,
+            "line": 385,
           },
         },
       ],
@@ -4648,15 +4648,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 427,
-          "line": 427,
+          "endLine": 386,
+          "line": 386,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 34,
-        "endLine": 429,
-        "line": 424,
+        "endLine": 388,
+        "line": 384,
       },
       "startsStates": [],
       "states": [],
@@ -4670,8 +4670,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 426,
-            "line": 426,
+            "endLine": 385,
+            "line": 385,
           },
         },
         {
@@ -4681,8 +4681,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 22,
             "endColumn": 34,
-            "endLine": 426,
-            "line": 426,
+            "endLine": 385,
+            "line": 385,
           },
         },
         {
@@ -4692,8 +4692,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 36,
             "endColumn": 46,
-            "endLine": 426,
-            "line": 426,
+            "endLine": 385,
+            "line": 385,
           },
         },
       ],
@@ -4729,8 +4729,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 433,
-            "line": 433,
+            "endLine": 391,
+            "line": 391,
           },
         },
       ],
@@ -4742,15 +4742,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 434,
-          "line": 434,
+          "endLine": 392,
+          "line": 392,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 73,
-        "endLine": 436,
-        "line": 431,
+        "endLine": 394,
+        "line": 390,
       },
       "startsStates": [],
       "states": [],
@@ -4770,8 +4770,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 30,
-            "endLine": 433,
-            "line": 433,
+            "endLine": 391,
+            "line": 391,
           },
         },
         {
@@ -4781,8 +4781,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 32,
             "endColumn": 39,
-            "endLine": 433,
-            "line": 433,
+            "endLine": 391,
+            "line": 391,
           },
         },
         {
@@ -4792,8 +4792,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 41,
             "endColumn": 51,
-            "endLine": 433,
-            "line": 433,
+            "endLine": 391,
+            "line": 391,
           },
         },
       ],
@@ -4834,8 +4834,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 441,
-            "line": 441,
+            "endLine": 399,
+            "line": 399,
           },
         },
       ],
@@ -4847,15 +4847,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 443,
-          "line": 443,
+          "endLine": 400,
+          "line": 400,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 76,
-        "endLine": 445,
-        "line": 440,
+        "endLine": 402,
+        "line": 398,
       },
       "startsStates": [],
       "states": [],
@@ -4869,8 +4869,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 20,
-            "endLine": 441,
-            "line": 441,
+            "endLine": 399,
+            "line": 399,
           },
         },
       ],
@@ -4901,8 +4901,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 547,
-            "line": 547,
+            "endLine": 504,
+            "line": 504,
           },
         },
       ],
@@ -4913,8 +4913,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 3,
             "endColumn": 40,
-            "endLine": 557,
-            "line": 557,
+            "endLine": 513,
+            "line": 513,
           },
           "actor": null,
           "binding": "every-turn",
@@ -4928,8 +4928,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 19,
-                "endLine": 558,
-                "line": 558,
+                "endLine": 514,
+                "line": 514,
               },
               "stmtWhen": null,
             },
@@ -4940,8 +4940,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 16,
-                "endLine": 564,
-                "line": 559,
+                "endLine": 520,
+                "line": 515,
               },
               "stmtWhen": null,
             },
@@ -4958,8 +4958,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 48,
-                "endLine": 565,
-                "line": 565,
+                "endLine": 521,
+                "line": 521,
               },
               "stmtWhen": null,
             },
@@ -4978,8 +4978,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 566,
-            "line": 557,
+            "endLine": 522,
+            "line": 513,
           },
         },
       ],
@@ -4989,15 +4989,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 19,
-          "endLine": 549,
-          "line": 549,
+          "endLine": 505,
+          "line": 505,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 40,
-        "endLine": 557,
-        "line": 546,
+        "endLine": 513,
+        "line": 503,
       },
       "startsStates": [],
       "states": [],
@@ -5031,8 +5031,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 569,
-            "line": 569,
+            "endLine": 525,
+            "line": 525,
           },
         },
       ],
@@ -5043,8 +5043,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 17,
             "endColumn": 26,
-            "endLine": 586,
-            "line": 586,
+            "endLine": 541,
+            "line": 541,
           },
           "actor": {
             "kind": "player",
@@ -5058,8 +5058,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 39,
-                "endLine": 589,
-                "line": 587,
+                "endLine": 544,
+                "line": 542,
               },
               "stmtWhen": null,
             },
@@ -5070,8 +5070,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 18,
-                "endLine": 590,
-                "line": 590,
+                "endLine": 545,
+                "line": 545,
               },
               "stmtWhen": null,
             },
@@ -5082,8 +5082,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 17,
-                "endLine": 591,
-                "line": 591,
+                "endLine": 546,
+                "line": 546,
               },
               "stmtWhen": null,
             },
@@ -5099,8 +5099,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 592,
-            "line": 586,
+            "endLine": 547,
+            "line": 541,
           },
         },
         {
@@ -5108,8 +5108,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 3,
             "endColumn": 40,
-            "endLine": 594,
-            "line": 594,
+            "endLine": 549,
+            "line": 549,
           },
           "actor": null,
           "binding": "every-turn",
@@ -5123,8 +5123,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 21,
-                "endLine": 595,
-                "line": 595,
+                "endLine": 550,
+                "line": 550,
               },
               "stmtWhen": null,
             },
@@ -5135,8 +5135,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 25,
-                "endLine": 601,
-                "line": 596,
+                "endLine": 556,
+                "line": 551,
               },
               "stmtWhen": null,
             },
@@ -5155,8 +5155,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 602,
-            "line": 594,
+            "endLine": 557,
+            "line": 549,
           },
         },
       ],
@@ -5166,15 +5166,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 16,
-          "endLine": 571,
-          "line": 571,
+          "endLine": 526,
+          "line": 526,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 40,
-        "endLine": 594,
-        "line": 568,
+        "endLine": 549,
+        "line": 524,
       },
       "startsStates": [],
       "states": [],
@@ -5188,8 +5188,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 572,
-            "line": 572,
+            "endLine": 527,
+            "line": 527,
           },
         },
         {
@@ -5205,8 +5205,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 31,
-            "endLine": 573,
-            "line": 573,
+            "endLine": 528,
+            "line": 528,
           },
         },
         {
@@ -5219,8 +5219,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 27,
-            "endLine": 574,
-            "line": 574,
+            "endLine": 529,
+            "line": 529,
           },
         },
       ],
@@ -5257,8 +5257,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 606,
-            "line": 606,
+            "endLine": 560,
+            "line": 560,
           },
         },
       ],
@@ -5269,8 +5269,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 27,
-            "endLine": 626,
-            "line": 626,
+            "endLine": 580,
+            "line": 580,
           },
           "actor": {
             "kind": "player",
@@ -5286,8 +5286,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 14,
-                "endLine": 627,
-                "line": 627,
+                "endLine": 581,
+                "line": 581,
               },
               "stmtWhen": null,
             },
@@ -5303,8 +5303,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 628,
-            "line": 626,
+            "endLine": 582,
+            "line": 580,
           },
         },
         {
@@ -5312,8 +5312,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 3,
             "endColumn": 40,
-            "endLine": 630,
-            "line": 630,
+            "endLine": 584,
+            "line": 584,
           },
           "actor": null,
           "binding": "every-turn",
@@ -5327,8 +5327,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 21,
-                "endLine": 631,
-                "line": 631,
+                "endLine": 585,
+                "line": 585,
               },
               "stmtWhen": null,
             },
@@ -5339,8 +5339,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 56,
-                "endLine": 636,
-                "line": 632,
+                "endLine": 590,
+                "line": 586,
               },
               "stmtWhen": null,
             },
@@ -5359,8 +5359,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 637,
-            "line": 630,
+            "endLine": 591,
+            "line": 584,
           },
         },
       ],
@@ -5370,15 +5370,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 607,
-          "line": 607,
+          "endLine": 561,
+          "line": 561,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 40,
-        "endLine": 630,
-        "line": 604,
+        "endLine": 584,
+        "line": 559,
       },
       "startsStates": [],
       "states": [
@@ -5395,8 +5395,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 606,
-            "line": 606,
+            "endLine": 560,
+            "line": 560,
           },
         },
         {
@@ -5406,8 +5406,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 606,
-            "line": 606,
+            "endLine": 560,
+            "line": 560,
           },
         },
         {
@@ -5417,8 +5417,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 608,
-            "line": 608,
+            "endLine": 562,
+            "line": 562,
           },
         },
         {
@@ -5434,8 +5434,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 44,
-            "endLine": 609,
-            "line": 609,
+            "endLine": 563,
+            "line": 563,
           },
         },
         {
@@ -5445,8 +5445,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 610,
-            "line": 610,
+            "endLine": 564,
+            "line": 564,
           },
         },
       ],
@@ -5483,8 +5483,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 641,
-            "line": 641,
+            "endLine": 594,
+            "line": 594,
           },
         },
       ],
@@ -5495,8 +5495,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 20,
             "endColumn": 27,
-            "endLine": 659,
-            "line": 659,
+            "endLine": 612,
+            "line": 612,
           },
           "actor": {
             "kind": "player",
@@ -5512,8 +5512,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 14,
-                "endLine": 660,
-                "line": 660,
+                "endLine": 613,
+                "line": 613,
               },
               "stmtWhen": null,
             },
@@ -5529,8 +5529,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 661,
-            "line": 659,
+            "endLine": 614,
+            "line": 612,
           },
         },
         {
@@ -5538,8 +5538,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "actionSpan": {
             "column": 3,
             "endColumn": 40,
-            "endLine": 663,
-            "line": 663,
+            "endLine": 616,
+            "line": 616,
           },
           "actor": null,
           "binding": "every-turn",
@@ -5553,8 +5553,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 21,
-                "endLine": 664,
-                "line": 664,
+                "endLine": 617,
+                "line": 617,
               },
               "stmtWhen": null,
             },
@@ -5565,8 +5565,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
               "span": {
                 "column": 5,
                 "endColumn": 21,
-                "endLine": 670,
-                "line": 665,
+                "endLine": 623,
+                "line": 618,
               },
               "stmtWhen": null,
             },
@@ -5585,8 +5585,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 671,
-            "line": 663,
+            "endLine": 624,
+            "line": 616,
           },
         },
       ],
@@ -5596,15 +5596,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 21,
-          "endLine": 642,
-          "line": 642,
+          "endLine": 595,
+          "line": 595,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 40,
-        "endLine": 663,
-        "line": 639,
+        "endLine": 616,
+        "line": 593,
       },
       "startsStates": [],
       "states": [
@@ -5621,8 +5621,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 641,
-            "line": 641,
+            "endLine": 594,
+            "line": 594,
           },
         },
         {
@@ -5632,8 +5632,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 641,
-            "line": 641,
+            "endLine": 594,
+            "line": 594,
           },
         },
         {
@@ -5643,8 +5643,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 11,
-            "endLine": 643,
-            "line": 643,
+            "endLine": 596,
+            "line": 596,
           },
         },
         {
@@ -5660,8 +5660,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 44,
-            "endLine": 644,
-            "line": 644,
+            "endLine": 597,
+            "line": 597,
           },
         },
       ],
@@ -5707,8 +5707,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 10,
-            "endLine": 675,
-            "line": 675,
+            "endLine": 627,
+            "line": 627,
           },
         },
       ],
@@ -5720,15 +5720,15 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
         "span": {
           "column": 3,
           "endColumn": 16,
-          "endLine": 676,
-          "line": 676,
+          "endLine": 628,
+          "line": 628,
         },
       },
       "span": {
         "column": 1,
         "endColumn": 62,
-        "endLine": 678,
-        "line": 673,
+        "endLine": 630,
+        "line": 626,
       },
       "startsStates": [],
       "states": [],
@@ -5742,8 +5742,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 12,
             "endColumn": 19,
-            "endLine": 675,
-            "line": 675,
+            "endLine": 627,
+            "line": 627,
           },
         },
         {
@@ -5753,8 +5753,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 21,
             "endColumn": 27,
-            "endLine": 675,
-            "line": 675,
+            "endLine": 627,
+            "line": 627,
           },
         },
       ],
@@ -5783,8 +5783,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "span": {
         "column": 1,
         "endColumn": 19,
-        "endLine": 504,
-        "line": 503,
+        "endLine": 461,
+        "line": 460,
       },
     },
   ],
@@ -6274,8 +6274,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 39,
-            "endLine": 127,
-            "line": 127,
+            "endLine": 120,
+            "line": 120,
           },
           "strategy": null,
           "variants": [
@@ -6289,8 +6289,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 5,
             "endColumn": 59,
-            "endLine": 467,
-            "line": 466,
+            "endLine": 424,
+            "line": 423,
           },
           "strategy": null,
           "variants": [
@@ -6304,8 +6304,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 1,
             "endColumn": 11,
-            "endLine": 782,
-            "line": 778,
+            "endLine": 734,
+            "line": 730,
           },
           "strategy": "first-time",
           "variants": [
@@ -6323,8 +6323,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 3,
             "endColumn": 57,
-            "endLine": 314,
-            "line": 314,
+            "endLine": 285,
+            "line": 285,
           },
           "strategy": null,
           "variants": [
@@ -6338,8 +6338,8 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "span": {
             "column": 7,
             "endColumn": 74,
-            "endLine": 322,
-            "line": 318,
+            "endLine": 293,
+            "line": 289,
           },
           "strategy": null,
           "variants": [
@@ -6357,8 +6357,8 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "span": {
             "column": 3,
             "endColumn": 8,
-            "endLine": 57,
-            "line": 53,
+            "endLine": 53,
+            "line": 49,
           },
           "strategy": null,
           "variants": [
@@ -6372,8 +6372,8 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "span": {
             "column": 7,
             "endColumn": 27,
-            "endLine": 71,
-            "line": 70,
+            "endLine": 67,
+            "line": 66,
           },
           "strategy": null,
           "variants": [
@@ -6387,8 +6387,8 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "span": {
             "column": 7,
             "endColumn": 66,
-            "endLine": 65,
-            "line": 65,
+            "endLine": 61,
+            "line": 61,
           },
           "strategy": null,
           "variants": [
@@ -6402,8 +6402,8 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "span": {
             "column": 3,
             "endColumn": 31,
-            "endLine": 369,
-            "line": 369,
+            "endLine": 336,
+            "line": 336,
           },
           "strategy": null,
           "variants": [
@@ -6417,8 +6417,8 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "span": {
             "column": 3,
             "endColumn": 62,
-            "endLine": 376,
-            "line": 376,
+            "endLine": 342,
+            "line": 342,
           },
           "strategy": null,
           "variants": [
@@ -6432,8 +6432,8 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "span": {
             "column": 3,
             "endColumn": 55,
-            "endLine": 242,
-            "line": 242,
+            "endLine": 220,
+            "line": 220,
           },
           "strategy": null,
           "variants": [
@@ -6447,8 +6447,8 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "span": {
             "column": 5,
             "endColumn": 19,
-            "endLine": 496,
-            "line": 494,
+            "endLine": 453,
+            "line": 451,
           },
           "strategy": null,
           "variants": [
@@ -6462,8 +6462,8 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "span": {
             "column": 1,
             "endColumn": 11,
-            "endLine": 757,
-            "line": 747,
+            "endLine": 709,
+            "line": 699,
           },
           "strategy": null,
           "variants": [
@@ -6486,8 +6486,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 52,
-            "endLine": 235,
-            "line": 235,
+            "endLine": 214,
+            "line": 214,
           },
           "strategy": null,
           "variants": [
@@ -6501,8 +6501,8 @@ EXHIBITS:
           "span": {
             "column": 5,
             "endColumn": 26,
-            "endLine": 516,
-            "line": 515,
+            "endLine": 473,
+            "line": 472,
           },
           "strategy": null,
           "variants": [
@@ -6516,8 +6516,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 48,
-            "endLine": 291,
-            "line": 290,
+            "endLine": 264,
+            "line": 263,
           },
           "strategy": null,
           "variants": [
@@ -6531,8 +6531,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 64,
-            "endLine": 179,
-            "line": 179,
+            "endLine": 166,
+            "line": 166,
           },
           "strategy": null,
           "variants": [
@@ -6546,8 +6546,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 76,
-            "endLine": 445,
-            "line": 445,
+            "endLine": 402,
+            "line": 402,
           },
           "strategy": null,
           "variants": [
@@ -6561,8 +6561,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 47,
-            "endLine": 283,
-            "line": 282,
+            "endLine": 257,
+            "line": 256,
           },
           "strategy": null,
           "variants": [
@@ -6576,8 +6576,8 @@ EXHIBITS:
           "span": {
             "column": 5,
             "endColumn": 58,
-            "endLine": 469,
-            "line": 468,
+            "endLine": 426,
+            "line": 425,
           },
           "strategy": null,
           "variants": [
@@ -6591,8 +6591,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 14,
-            "endLine": 413,
-            "line": 412,
+            "endLine": 374,
+            "line": 373,
           },
           "strategy": null,
           "variants": [
@@ -6606,8 +6606,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 34,
-            "endLine": 429,
-            "line": 429,
+            "endLine": 388,
+            "line": 388,
           },
           "strategy": null,
           "variants": [
@@ -6621,8 +6621,8 @@ EXHIBITS:
           "span": {
             "column": 1,
             "endColumn": 11,
-            "endLine": 776,
-            "line": 770,
+            "endLine": 728,
+            "line": 722,
           },
           "strategy": "cycling",
           "variants": [
@@ -6644,8 +6644,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 39,
-            "endLine": 186,
-            "line": 186,
+            "endLine": 172,
+            "line": 172,
           },
           "strategy": null,
           "variants": [
@@ -6659,8 +6659,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 55,
-            "endLine": 111,
-            "line": 109,
+            "endLine": 104,
+            "line": 102,
           },
           "strategy": null,
           "variants": [
@@ -6674,8 +6674,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 36,
-            "endLine": 193,
-            "line": 193,
+            "endLine": 178,
+            "line": 178,
           },
           "strategy": null,
           "variants": [
@@ -6689,8 +6689,8 @@ EXHIBITS:
           "span": {
             "column": 3,
             "endColumn": 69,
-            "endLine": 298,
-            "line": 298,
+            "endLine": 270,
+            "line": 270,
           },
           "strategy": null,
           "variants": [
@@ -6704,8 +6704,8 @@ EXHIBITS:
           "span": {
             "column": 7,
             "endColumn": 41,
-            "endLine": 306,
-            "line": 302,
+            "endLine": 278,
+            "line": 274,
           },
           "strategy": null,
           "variants": [
@@ -6721,8 +6721,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 53,
-            "endLine": 172,
-            "line": 172,
+            "endLine": 160,
+            "line": 160,
           },
           "strategy": null,
           "variants": [
@@ -6736,8 +6736,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 56,
-            "endLine": 405,
-            "line": 405,
+            "endLine": 367,
+            "line": 367,
           },
           "strategy": null,
           "variants": [
@@ -6751,8 +6751,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 62,
-            "endLine": 398,
-            "line": 398,
+            "endLine": 361,
+            "line": 361,
           },
           "strategy": null,
           "variants": [
@@ -6766,8 +6766,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 56,
-            "endLine": 32,
-            "line": 29,
+            "endLine": 30,
+            "line": 27,
           },
           "strategy": null,
           "variants": [
@@ -6781,8 +6781,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 57,
-            "endLine": 221,
-            "line": 221,
+            "endLine": 202,
+            "line": 202,
           },
           "strategy": null,
           "variants": [
@@ -6796,8 +6796,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 5,
             "endColumn": 61,
-            "endLine": 541,
-            "line": 540,
+            "endLine": 498,
+            "line": 497,
           },
           "strategy": null,
           "variants": [
@@ -6811,8 +6811,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 5,
             "endColumn": 38,
-            "endLine": 465,
-            "line": 464,
+            "endLine": 422,
+            "line": 421,
           },
           "strategy": null,
           "variants": [
@@ -6826,8 +6826,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 44,
-            "endLine": 98,
-            "line": 95,
+            "endLine": 92,
+            "line": 89,
           },
           "strategy": null,
           "variants": [
@@ -6841,8 +6841,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 5,
             "endColumn": 41,
-            "endLine": 527,
-            "line": 526,
+            "endLine": 484,
+            "line": 483,
           },
           "strategy": null,
           "variants": [
@@ -6856,8 +6856,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 44,
-            "endLine": 391,
-            "line": 391,
+            "endLine": 355,
+            "line": 355,
           },
           "strategy": null,
           "variants": [
@@ -6871,8 +6871,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 1,
             "endColumn": 11,
-            "endLine": 745,
-            "line": 730,
+            "endLine": 697,
+            "line": 682,
           },
           "strategy": "randomly",
           "variants": [
@@ -6902,8 +6902,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 1,
             "endColumn": 11,
-            "endLine": 728,
-            "line": 718,
+            "endLine": 680,
+            "line": 670,
           },
           "strategy": "randomly",
           "variants": [
@@ -6933,8 +6933,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 25,
-            "endLine": 601,
-            "line": 597,
+            "endLine": 556,
+            "line": 552,
           },
           "strategy": null,
           "variants": [
@@ -6948,8 +6948,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 35,
-            "endLine": 578,
-            "line": 577,
+            "endLine": 533,
+            "line": 532,
           },
           "strategy": null,
           "variants": [
@@ -6963,8 +6963,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 39,
-            "endLine": 589,
-            "line": 588,
+            "endLine": 544,
+            "line": 543,
           },
           "strategy": null,
           "variants": [
@@ -6978,8 +6978,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 43,
-            "endLine": 582,
-            "line": 580,
+            "endLine": 537,
+            "line": 535,
           },
           "strategy": null,
           "variants": [
@@ -6993,8 +6993,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 62,
-            "endLine": 584,
-            "line": 583,
+            "endLine": 539,
+            "line": 538,
           },
           "strategy": null,
           "variants": [
@@ -7008,8 +7008,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 62,
-            "endLine": 678,
-            "line": 678,
+            "endLine": 630,
+            "line": 630,
           },
           "strategy": null,
           "variants": [
@@ -7023,8 +7023,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 5,
             "endColumn": 44,
-            "endLine": 450,
-            "line": 449,
+            "endLine": 407,
+            "line": 406,
           },
           "strategy": null,
           "variants": [
@@ -7038,8 +7038,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 37,
-            "endLine": 41,
-            "line": 39,
+            "endLine": 38,
+            "line": 36,
           },
           "strategy": null,
           "variants": [
@@ -7053,8 +7053,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 64,
-            "endLine": 275,
-            "line": 275,
+            "endLine": 250,
+            "line": 250,
           },
           "strategy": null,
           "variants": [
@@ -7068,8 +7068,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 56,
-            "endLine": 636,
-            "line": 633,
+            "endLine": 590,
+            "line": 587,
           },
           "strategy": null,
           "variants": [
@@ -7083,8 +7083,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 42,
-            "endLine": 614,
-            "line": 614,
+            "endLine": 568,
+            "line": 568,
           },
           "strategy": null,
           "variants": [
@@ -7098,8 +7098,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 44,
-            "endLine": 622,
-            "line": 619,
+            "endLine": 576,
+            "line": 573,
           },
           "strategy": null,
           "variants": [
@@ -7113,8 +7113,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 72,
-            "endLine": 618,
-            "line": 616,
+            "endLine": 572,
+            "line": 570,
           },
           "strategy": null,
           "variants": [
@@ -7128,8 +7128,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 76,
-            "endLine": 624,
-            "line": 623,
+            "endLine": 578,
+            "line": 577,
           },
           "strategy": null,
           "variants": [
@@ -7143,8 +7143,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 21,
-            "endLine": 670,
-            "line": 666,
+            "endLine": 623,
+            "line": 619,
           },
           "strategy": null,
           "variants": [
@@ -7158,8 +7158,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 50,
-            "endLine": 648,
-            "line": 648,
+            "endLine": 601,
+            "line": 601,
           },
           "strategy": null,
           "variants": [
@@ -7173,8 +7173,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 46,
-            "endLine": 655,
-            "line": 653,
+            "endLine": 608,
+            "line": 606,
           },
           "strategy": null,
           "variants": [
@@ -7188,8 +7188,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 42,
-            "endLine": 652,
-            "line": 650,
+            "endLine": 605,
+            "line": 603,
           },
           "strategy": null,
           "variants": [
@@ -7203,8 +7203,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 75,
-            "endLine": 657,
-            "line": 656,
+            "endLine": 610,
+            "line": 609,
           },
           "strategy": null,
           "variants": [
@@ -7218,8 +7218,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 26,
-            "endLine": 438,
-            "line": 436,
+            "endLine": 396,
+            "line": 394,
           },
           "strategy": null,
           "variants": [
@@ -7233,8 +7233,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 49,
-            "endLine": 214,
-            "line": 214,
+            "endLine": 196,
+            "line": 196,
           },
           "strategy": null,
           "variants": [
@@ -7248,8 +7248,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 14,
-            "endLine": 260,
-            "line": 256,
+            "endLine": 237,
+            "line": 233,
           },
           "strategy": null,
           "variants": [
@@ -7263,8 +7263,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 13,
-            "endLine": 251,
-            "line": 250,
+            "endLine": 228,
+            "line": 227,
           },
           "strategy": null,
           "variants": [
@@ -7278,8 +7278,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 24,
-            "endLine": 383,
-            "line": 383,
+            "endLine": 348,
+            "line": 348,
           },
           "strategy": null,
           "variants": [
@@ -7293,8 +7293,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 52,
-            "endLine": 422,
-            "line": 420,
+            "endLine": 382,
+            "line": 380,
           },
           "strategy": null,
           "variants": [
@@ -7308,8 +7308,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 30,
-            "endLine": 761,
-            "line": 760,
+            "endLine": 713,
+            "line": 712,
           },
           "strategy": null,
           "variants": [
@@ -7323,8 +7323,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 48,
-            "endLine": 142,
-            "line": 142,
+            "endLine": 133,
+            "line": 133,
           },
           "strategy": null,
           "variants": [
@@ -7338,8 +7338,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 52,
-            "endLine": 146,
-            "line": 146,
+            "endLine": 137,
+            "line": 137,
           },
           "strategy": null,
           "variants": [
@@ -7353,8 +7353,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 44,
-            "endLine": 148,
-            "line": 148,
+            "endLine": 139,
+            "line": 139,
           },
           "strategy": null,
           "variants": [
@@ -7368,8 +7368,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 64,
-            "endLine": 150,
-            "line": 150,
+            "endLine": 141,
+            "line": 141,
           },
           "strategy": null,
           "variants": [
@@ -7383,8 +7383,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 8,
-            "endLine": 135,
-            "line": 134,
+            "endLine": 127,
+            "line": 126,
           },
           "strategy": null,
           "variants": [
@@ -7398,8 +7398,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 74,
-            "endLine": 120,
-            "line": 120,
+            "endLine": 113,
+            "line": 113,
           },
           "strategy": null,
           "variants": [
@@ -7413,8 +7413,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 49,
-            "endLine": 268,
-            "line": 268,
+            "endLine": 244,
+            "line": 244,
           },
           "strategy": null,
           "variants": [
@@ -7428,8 +7428,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 58,
-            "endLine": 228,
-            "line": 228,
+            "endLine": 208,
+            "line": 208,
           },
           "strategy": null,
           "variants": [
@@ -7443,8 +7443,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 84,
-            "line": 81,
+            "endLine": 79,
+            "line": 76,
           },
           "strategy": null,
           "variants": [
@@ -7458,8 +7458,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 56,
-            "endLine": 165,
-            "line": 165,
+            "endLine": 154,
+            "line": 154,
           },
           "strategy": null,
           "variants": [
@@ -7473,8 +7473,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 5,
             "endColumn": 14,
-            "endLine": 544,
-            "line": 542,
+            "endLine": 501,
+            "line": 499,
           },
           "strategy": null,
           "variants": [
@@ -7490,8 +7490,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 56,
-            "endLine": 200,
-            "line": 200,
+            "endLine": 184,
+            "line": 184,
           },
           "strategy": null,
           "variants": [
@@ -7505,8 +7505,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 25,
-            "endLine": 768,
-            "line": 762,
+            "endLine": 720,
+            "line": 714,
           },
           "strategy": null,
           "variants": [
@@ -7522,8 +7522,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 61,
-            "endLine": 330,
-            "line": 330,
+            "endLine": 300,
+            "line": 300,
           },
           "strategy": null,
           "variants": [
@@ -7537,8 +7537,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 25,
-            "endLine": 336,
-            "line": 334,
+            "endLine": 306,
+            "line": 304,
           },
           "strategy": null,
           "variants": [
@@ -7552,8 +7552,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 62,
-            "endLine": 207,
-            "line": 207,
+            "endLine": 190,
+            "line": 190,
           },
           "strategy": null,
           "variants": [
@@ -7567,8 +7567,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 77,
-            "endLine": 158,
-            "line": 158,
+            "endLine": 148,
+            "line": 148,
           },
           "strategy": null,
           "variants": [
@@ -7582,8 +7582,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 73,
-            "endLine": 345,
-            "line": 345,
+            "endLine": 314,
+            "line": 314,
           },
           "strategy": null,
           "variants": [
@@ -7597,8 +7597,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 50,
-            "endLine": 19,
-            "line": 16,
+            "endLine": 18,
+            "line": 15,
           },
           "strategy": null,
           "variants": [
@@ -7612,8 +7612,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 54,
-            "endLine": 706,
-            "line": 705,
+            "endLine": 658,
+            "line": 657,
           },
           "strategy": null,
           "variants": [
@@ -7627,8 +7627,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 56,
-            "endLine": 358,
-            "line": 358,
+            "endLine": 326,
+            "line": 326,
           },
           "strategy": null,
           "variants": [
@@ -7642,8 +7642,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 48,
-            "endLine": 697,
-            "line": 696,
+            "endLine": 649,
+            "line": 648,
           },
           "strategy": null,
           "variants": [
@@ -7657,8 +7657,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 40,
-            "endLine": 693,
-            "line": 692,
+            "endLine": 645,
+            "line": 644,
           },
           "strategy": null,
           "variants": [
@@ -7672,8 +7672,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 47,
-            "endLine": 689,
-            "line": 688,
+            "endLine": 641,
+            "line": 640,
           },
           "strategy": null,
           "variants": [
@@ -7687,8 +7687,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 21,
-            "endLine": 685,
-            "line": 683,
+            "endLine": 637,
+            "line": 635,
           },
           "strategy": null,
           "variants": [
@@ -7702,8 +7702,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 7,
             "endColumn": 16,
-            "endLine": 564,
-            "line": 560,
+            "endLine": 520,
+            "line": 516,
           },
           "strategy": null,
           "variants": [
@@ -7717,8 +7717,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 66,
-            "endLine": 552,
-            "line": 552,
+            "endLine": 508,
+            "line": 508,
           },
           "strategy": null,
           "variants": [
@@ -7732,8 +7732,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 56,
-            "endLine": 555,
-            "line": 554,
+            "endLine": 511,
+            "line": 510,
           },
           "strategy": null,
           "variants": [
@@ -7754,8 +7754,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 22,
-        "endLine": 37,
-        "line": 37,
+        "endLine": 34,
+        "line": 34,
       },
       "worth": 5,
     },
@@ -7764,8 +7764,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 22,
-        "endLine": 51,
-        "line": 51,
+        "endLine": 47,
+        "line": 47,
       },
       "worth": 5,
     },
@@ -7774,8 +7774,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 22,
-        "endLine": 79,
-        "line": 79,
+        "endLine": 74,
+        "line": 74,
       },
       "worth": 5,
     },
@@ -7784,8 +7784,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 22,
-        "endLine": 93,
-        "line": 93,
+        "endLine": 87,
+        "line": 87,
       },
       "worth": 5,
     },
@@ -7794,8 +7794,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 22,
-        "endLine": 107,
-        "line": 107,
+        "endLine": 100,
+        "line": 100,
       },
       "worth": 5,
     },
@@ -7804,8 +7804,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 27,
-        "endLine": 248,
-        "line": 248,
+        "endLine": 225,
+        "line": 225,
       },
       "worth": 5,
     },
@@ -7814,8 +7814,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 21,
-        "endLine": 343,
-        "line": 343,
+        "endLine": 312,
+        "line": 312,
       },
       "worth": 5,
     },
@@ -7824,8 +7824,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 26,
-        "endLine": 356,
-        "line": 356,
+        "endLine": 324,
+        "line": 324,
       },
       "worth": 5,
     },
@@ -7834,8 +7834,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 25,
-        "endLine": 534,
-        "line": 534,
+        "endLine": 491,
+        "line": 491,
       },
       "worth": 5,
     },
@@ -7844,8 +7844,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 25,
-        "endLine": 550,
-        "line": 550,
+        "endLine": 506,
+        "line": 506,
       },
       "worth": 5,
     },
@@ -7854,8 +7854,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 27,
-        "endLine": 575,
-        "line": 575,
+        "endLine": 530,
+        "line": 530,
       },
       "worth": 5,
     },
@@ -7864,8 +7864,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 21,
-        "endLine": 611,
-        "line": 611,
+        "endLine": 565,
+        "line": 565,
       },
       "worth": 10,
     },
@@ -7874,8 +7874,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 27,
-        "endLine": 612,
-        "line": 612,
+        "endLine": 566,
+        "line": 566,
       },
       "worth": 5,
     },
@@ -7884,8 +7884,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 21,
-        "endLine": 645,
-        "line": 645,
+        "endLine": 598,
+        "line": 598,
       },
       "worth": 10,
     },
@@ -7894,8 +7894,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 3,
         "endColumn": 27,
-        "endLine": 646,
-        "line": 646,
+        "endLine": 599,
+        "line": 599,
       },
       "worth": 5,
     },
@@ -7907,8 +7907,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 1,
         "endColumn": 13,
-        "endLine": 699,
-        "line": 680,
+        "endLine": 651,
+        "line": 632,
       },
       "steps": [
         {
@@ -7921,8 +7921,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 21,
-                "endLine": 685,
-                "line": 682,
+                "endLine": 637,
+                "line": 634,
               },
               "stmtWhen": null,
             },
@@ -7930,8 +7930,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 12,
-            "endLine": 681,
-            "line": 681,
+            "endLine": 633,
+            "line": 633,
           },
           "timing": "at-turn",
           "turns": 5,
@@ -7946,8 +7946,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 47,
-                "endLine": 689,
-                "line": 687,
+                "endLine": 641,
+                "line": 639,
               },
               "stmtWhen": null,
             },
@@ -7955,8 +7955,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 16,
-            "endLine": 686,
-            "line": 686,
+            "endLine": 638,
+            "line": 638,
           },
           "timing": "later",
           "turns": 5,
@@ -7971,8 +7971,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 40,
-                "endLine": 693,
-                "line": 691,
+                "endLine": 645,
+                "line": 643,
               },
               "stmtWhen": null,
             },
@@ -7980,8 +7980,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 16,
-            "endLine": 690,
-            "line": 690,
+            "endLine": 642,
+            "line": 642,
           },
           "timing": "later",
           "turns": 5,
@@ -7996,8 +7996,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 48,
-                "endLine": 697,
-                "line": 695,
+                "endLine": 649,
+                "line": 647,
               },
               "stmtWhen": null,
             },
@@ -8009,8 +8009,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 36,
-                "endLine": 698,
-                "line": 698,
+                "endLine": 650,
+                "line": 650,
               },
               "state": "after-hours",
               "stmtWhen": null,
@@ -8019,8 +8019,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 16,
-            "endLine": 694,
-            "line": 694,
+            "endLine": 646,
+            "line": 646,
           },
           "timing": "later",
           "turns": 5,
@@ -8033,8 +8033,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 1,
         "endColumn": 13,
-        "endLine": 716,
-        "line": 701,
+        "endLine": 668,
+        "line": 653,
       },
       "steps": [
         {
@@ -8049,8 +8049,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 37,
-                "endLine": 703,
-                "line": 703,
+                "endLine": 655,
+                "line": 655,
               },
               "state": "hungry",
               "stmtWhen": null,
@@ -8062,8 +8062,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 54,
-                "endLine": 706,
-                "line": 704,
+                "endLine": 658,
+                "line": 656,
               },
               "stmtWhen": null,
             },
@@ -8071,8 +8071,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 13,
-            "endLine": 702,
-            "line": 702,
+            "endLine": 654,
+            "line": 654,
           },
           "timing": "at-turn",
           "turns": 11,
@@ -8089,8 +8089,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 37,
-                "endLine": 708,
-                "line": 708,
+                "endLine": 660,
+                "line": 660,
               },
               "state": "hungry",
               "stmtWhen": null,
@@ -8102,8 +8102,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 38,
-                "endLine": 709,
-                "line": 709,
+                "endLine": 661,
+                "line": 661,
               },
               "stmtWhen": null,
             },
@@ -8111,8 +8111,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 16,
-            "endLine": 707,
-            "line": 707,
+            "endLine": 659,
+            "line": 659,
           },
           "timing": "later",
           "turns": 8,
@@ -8129,8 +8129,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 37,
-                "endLine": 711,
-                "line": 711,
+                "endLine": 663,
+                "line": 663,
               },
               "state": "hungry",
               "stmtWhen": null,
@@ -8142,8 +8142,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 38,
-                "endLine": 712,
-                "line": 712,
+                "endLine": 664,
+                "line": 664,
               },
               "stmtWhen": null,
             },
@@ -8151,8 +8151,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 16,
-            "endLine": 710,
-            "line": 710,
+            "endLine": 662,
+            "line": 662,
           },
           "timing": "later",
           "turns": 8,
@@ -8169,8 +8169,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 37,
-                "endLine": 714,
-                "line": 714,
+                "endLine": 666,
+                "line": 666,
               },
               "state": "hungry",
               "stmtWhen": null,
@@ -8182,8 +8182,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 38,
-                "endLine": 715,
-                "line": 715,
+                "endLine": 667,
+                "line": 667,
               },
               "stmtWhen": null,
             },
@@ -8191,8 +8191,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 16,
-            "endLine": 713,
-            "line": 713,
+            "endLine": 665,
+            "line": 665,
           },
           "timing": "later",
           "turns": 8,
@@ -8211,8 +8211,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
         "span": {
           "column": 3,
           "endColumn": 28,
-          "endLine": 785,
-          "line": 785,
+          "endLine": 737,
+          "line": 737,
         },
         "stmtWhen": null,
       },
@@ -8220,8 +8220,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
     "span": {
       "column": 1,
       "endColumn": 11,
-      "endLine": 786,
-      "line": 784,
+      "endLine": 738,
+      "line": 736,
     },
   },
   "story": {
@@ -8247,8 +8247,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 452,
-            "line": 452,
+            "endLine": 409,
+            "line": 409,
           },
           "actor": {
             "kind": "player",
@@ -8261,8 +8261,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 16,
-                "endLine": 453,
-                "line": 453,
+                "endLine": 410,
+                "line": 410,
               },
               "stmtWhen": null,
             },
@@ -8273,8 +8273,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 18,
-                "endLine": 454,
-                "line": 454,
+                "endLine": 411,
+                "line": 411,
               },
               "stmtWhen": null,
             },
@@ -8290,8 +8290,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 455,
-            "line": 452,
+            "endLine": 412,
+            "line": 409,
           },
         },
       ],
@@ -8299,8 +8299,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 1,
         "endColumn": 10,
-        "endLine": 456,
-        "line": 447,
+        "endLine": 413,
+        "line": 404,
       },
       "states": [],
       "statesReversible": false,
@@ -8322,8 +8322,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "actionSpan": {
             "column": 17,
             "endColumn": 24,
-            "endLine": 471,
-            "line": 471,
+            "endLine": 428,
+            "line": 428,
           },
           "actor": {
             "kind": "player",
@@ -8352,8 +8352,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 42,
-                "endLine": 472,
-                "line": 472,
+                "endLine": 429,
+                "line": 429,
               },
             },
             {
@@ -8374,8 +8374,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 35,
-                "endLine": 473,
-                "line": 473,
+                "endLine": 430,
+                "line": 430,
               },
             },
             {
@@ -8386,8 +8386,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 25,
-                "endLine": 474,
-                "line": 474,
+                "endLine": 431,
+                "line": 431,
               },
               "state": "content",
               "stmtWhen": null,
@@ -8398,8 +8398,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 13,
-                "endLine": 475,
-                "line": 475,
+                "endLine": 432,
+                "line": 432,
               },
               "stmtWhen": null,
             },
@@ -8410,8 +8410,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 15,
-                "endLine": 476,
-                "line": 476,
+                "endLine": 433,
+                "line": 433,
               },
               "stmtWhen": null,
             },
@@ -8427,8 +8427,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 477,
-            "line": 471,
+            "endLine": 434,
+            "line": 428,
           },
         },
       ],
@@ -8436,8 +8436,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 1,
         "endColumn": 10,
-        "endLine": 478,
-        "line": 458,
+        "endLine": 435,
+        "line": 415,
       },
       "states": [
         "hungry",
@@ -8454,8 +8454,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "actionSpan": {
             "column": 3,
             "endColumn": 38,
-            "endLine": 481,
-            "line": 481,
+            "endLine": 438,
+            "line": 438,
           },
           "actor": null,
           "binding": "every-turn",
@@ -8467,8 +8467,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 26,
-                "endLine": 482,
-                "line": 482,
+                "endLine": 439,
+                "line": 439,
               },
               "stmtWhen": null,
             },
@@ -8487,8 +8487,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 483,
-            "line": 481,
+            "endLine": 440,
+            "line": 438,
           },
         },
       ],
@@ -8496,8 +8496,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 1,
         "endColumn": 10,
-        "endLine": 484,
-        "line": 480,
+        "endLine": 441,
+        "line": 437,
       },
       "states": [],
       "statesReversible": false,
@@ -8511,8 +8511,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "actionSpan": {
             "column": 3,
             "endColumn": 38,
-            "endLine": 487,
-            "line": 487,
+            "endLine": 444,
+            "line": 444,
           },
           "actor": null,
           "binding": "every-turn",
@@ -8524,8 +8524,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 25,
-                "endLine": 488,
-                "line": 488,
+                "endLine": 445,
+                "line": 445,
               },
               "stmtWhen": null,
             },
@@ -8544,8 +8544,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 489,
-            "line": 487,
+            "endLine": 446,
+            "line": 444,
           },
         },
       ],
@@ -8553,8 +8553,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 1,
         "endColumn": 10,
-        "endLine": 490,
-        "line": 486,
+        "endLine": 447,
+        "line": 443,
       },
       "states": [],
       "statesReversible": false,
@@ -8568,8 +8568,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "actionSpan": {
             "column": 3,
             "endColumn": 35,
-            "endLine": 498,
-            "line": 498,
+            "endLine": 455,
+            "line": 455,
           },
           "actor": null,
           "binding": "every-turn",
@@ -8581,8 +8581,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "span": {
                 "column": 5,
                 "endColumn": 20,
-                "endLine": 499,
-                "line": 499,
+                "endLine": 456,
+                "line": 456,
               },
               "stmtWhen": null,
             },
@@ -8609,8 +8609,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "span": {
             "column": 3,
             "endColumn": 9,
-            "endLine": 500,
-            "line": 498,
+            "endLine": 457,
+            "line": 455,
           },
         },
       ],
@@ -8618,8 +8618,8 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
       "span": {
         "column": 1,
         "endColumn": 10,
-        "endLine": 501,
-        "line": 492,
+        "endLine": 458,
+        "line": 449,
       },
       "states": [],
       "statesReversible": false,

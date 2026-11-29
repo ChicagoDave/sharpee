@@ -109,8 +109,8 @@ describe('ADR-359 D1 — the kind leads the block', () => {
     expect(found[0].span.line).toBe(26);
   });
 
-  it('a kind line below an `aka` line still leads the block: aka is not a composition', () => {
-    expect(errors(story('create the doormat\n  aka mat\n  a supporter, singular, scenery\n  in the Vault\n\n  A mat.'))).toEqual([]);
+  it('a kind line under a head with aka words leads the block: aka is not a composition', () => {
+    expect(errors(story('create the doormat aka mat\n  a supporter, singular, scenery\n  in the Vault\n\n  A mat.'))).toEqual([]);
   });
 });
 

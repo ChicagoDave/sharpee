@@ -31,8 +31,7 @@ create the Refectory
 
   A long room.
 
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural
   in the Refectory
 

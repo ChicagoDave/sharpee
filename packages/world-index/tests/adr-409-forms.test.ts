@@ -27,8 +27,7 @@ create the Refectory
 
   A long room.
 
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural
   in the Refectory
 
@@ -52,8 +51,7 @@ create the blue button
 
   A blue button.
 
-create the control panel
-  aka brass buttons
+create the control panel aka brass buttons
   a thing, singular
   in the Refectory
 

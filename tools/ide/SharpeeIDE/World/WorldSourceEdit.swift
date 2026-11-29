@@ -7,7 +7,7 @@
 // the author can ⌘Z, see in a diff, and save when they choose — the same path the
 // Problems panel's IFID fix already takes.
 //
-// IT NEVER WRITES PROSE. Adding `stout` to a door's `aka` line uses a word the
+// IT NEVER WRITES PROSE. Adding `stout` to a door's aka words uses a word the
 // author already wrote about that door; defining scenery writes the declaration and
 // stops at the description, which is the author's to write. A tool that invents
 // story text is a tool that has to be read suspiciously afterwards.
@@ -46,8 +46,10 @@ extension WorldSourceEdit {
 
     /// Teach an existing thing one more word the prose already calls it.
     ///
-    /// Appends to the entity's `aka` line when it has one, and opens one under the
-    /// kind line when it does not — matching the indentation that block actually uses.
+    /// Writes the word on the block's `create` line, the one place a thing's aka
+    /// words go (ADR-410): appended to its aka words when it has some
+    /// (`create the stopcock aka cock, water valve, quarter-turn`), and opening them
+    /// after the name when it has none (`create the plunger aka primer`).
     ///
     /// FOUND BY ITS `create` LINE, NOT BY LINE NUMBER. The analysis describes the story
     /// as it was BUILT; the text being edited is the author's buffer, which moves the
@@ -63,39 +65,28 @@ extension WorldSourceEdit {
     static func addingWord(_ word: String, toThingNamed name: String, in text: String) -> WorldSourceEdit? {
         let lines = text.components(separatedBy: "\n")
         guard let start = indexOfCreateLine(named: name, in: lines) else { return nil }
-        let end = indexOfBlockEnd(from: start, in: lines)
+        let head = lines[start]
 
-        for index in (start + 1)..<end {
-            let trimmed = lines[index].trimmingCharacters(in: .whitespaces)
-            guard trimmed.hasPrefix("aka ") else { continue }
-            // Already answers to it, WORD by word: `aka cock, water valve` is two
-            // aliases and four words, and the parser resolves on the words — so adding
-            // `water` would write a line that changes nothing.
-            let known = Set((lines[start] + " " + trimmed.dropFirst(4))
-                .lowercased()
-                .split(whereSeparator: { !$0.isLetter && $0 != "-" && $0 != "'" })
-                .map(String.init))
-            if known.contains(word.lowercased()) { return nil }
+        // Already answers to it, WORD by word: `aka cock, water valve` is two aliases
+        // and four words, and the parser resolves on the words — so adding `water`
+        // would write a head that changes nothing. The name's own words count too.
+        let known = Set(head
+            .lowercased()
+            .split(whereSeparator: { !$0.isLetter && $0 != "-" && $0 != "'" })
+            .map(String.init))
+        if known.contains(word.lowercased()) { return nil }
 
-            let offset = utf16Offset(ofLine: index, in: lines) + (lines[index] as NSString).length
+        let offset = utf16Offset(ofLine: start, in: lines) + (head as NSString).length
+        if head.range(of: " aka ") != nil {
             return WorldSourceEdit(range: NSRange(location: offset, length: 0),
                                    text: ", \(word)",
-                                   line: index + 1,
-                                   summary: "add “\(word)” to its aka line")
+                                   line: start + 1,
+                                   summary: "add “\(word)” to its aka words")
         }
-
-        // No aka line: open one AFTER THE KIND LINE, not under `create`. The parser
-        // takes it either way, but every block in every corpus story reads
-        // `create the Iron Gates / a room / aka gates, gate` — shape, then aliases.
-        let firstClause = start + 1
-        let hasClause = firstClause < lines.count && isClauseLine(lines[firstClause])
-        let anchor = hasClause ? firstClause : start
-        let indent = hasClause ? leadingWhitespace(of: lines[anchor]) : "  "
-        let offset = utf16Offset(ofLine: anchor, in: lines) + (lines[anchor] as NSString).length
         return WorldSourceEdit(range: NSRange(location: offset, length: 0),
-                               text: "\n\(indent)aka \(word)",
-                               line: anchor + 2,
-                               summary: "give it an aka line naming “\(word)”")
+                               text: " aka \(word)",
+                               line: start + 1,
+                               summary: "give it the aka word “\(word)”")
     }
 
     /// A NEW THING GOES NEXT TO WHAT NAMED IT, not at the end of the file (David's
@@ -173,7 +164,8 @@ extension WorldSourceEdit {
     /// Where a thing of this name is declared.
     ///
     /// Matches `create the Tavern`, `create Will Kemp` and `create the plot-board`
-    /// alike — Chord's article is optional and the corpus uses both.
+    /// alike — Chord's article is optional and the corpus uses both. The name ends
+    /// at ` aka `, so `create the stopcock aka cock, water valve` is the stopcock.
     ///
     /// - Parameters:
     ///   - name: the authored name
@@ -187,6 +179,7 @@ extension WorldSourceEdit {
             guard trimmed.hasPrefix("create ") else { continue }
             trimmed = String(trimmed.dropFirst("create ".count))
             if trimmed.hasPrefix("the ") { trimmed = String(trimmed.dropFirst(4)) }
+            if let aka = trimmed.range(of: " aka ") { trimmed = String(trimmed[..<aka.lowerBound]) }
             if trimmed == wanted { return index }
         }
         return nil
@@ -223,18 +216,6 @@ extension WorldSourceEdit {
         var offset = 0
         for line in lines.prefix(index) { offset += (line as NSString).length + 1 }
         return offset
-    }
-
-    /// Whether a line is one of a block's clause lines — indented, and not blank.
-    ///
-    /// Description prose is indented too, but it follows a blank line, and this is
-    /// only ever asked of the line directly under `create`.
-    ///
-    /// - Parameter line: the line to test
-    /// - Returns: true when it belongs to the declaration's clauses
-    private static func isClauseLine(_ line: String) -> Bool {
-        let trimmed = line.trimmingCharacters(in: .whitespaces)
-        return !trimmed.isEmpty && (line.hasPrefix(" ") || line.hasPrefix("\t"))
     }
 
     /// The indentation a line opens with.

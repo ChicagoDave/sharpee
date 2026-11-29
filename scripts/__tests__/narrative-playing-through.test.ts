@@ -87,6 +87,8 @@ describe('a replay at the pinned seed is the line that would run', () => {
         delete copy.totalDuration;
         // A claims summary carries its walks' wall-clock time (a story with a claims fragment).
         delete copy.totalWalkMs;
+        // The lens tier's reach carries its walk's wall-clock time.
+        if ('reach' in event && event.reach) copy.reach = { ...event.reach, ms: 0 };
         return copy;
       });
     expect(first.events.length).toBeGreaterThan(40);

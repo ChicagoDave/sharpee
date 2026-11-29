@@ -59,10 +59,9 @@ create the dome glass
 
   The dome.
 
-create the dust ball
+create the dust ball aka ball
   a thing, singular
   in the Market Row
-  aka ball
 
   A ball.
 
@@ -70,10 +69,9 @@ create the dust ball
     change the dome glass to chipped
   end on
 
-create the old boot
+create the old boot aka boot
   a thing, singular
   in the Market Row
-  aka boot
 
   A boot.
 `;

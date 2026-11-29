@@ -32,8 +32,7 @@ create the Bell Stair
 
   A stair.
 
-create the tower bell
-  aka bell
+create the tower bell aka bell
   a thing, singular, scenery, hushable
   in the Bell Stair
   states, reversible: silent, tolling

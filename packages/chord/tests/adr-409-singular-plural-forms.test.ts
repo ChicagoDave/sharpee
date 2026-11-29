@@ -186,31 +186,30 @@ describe('ADR-409 AC-2: the analyzer writes every form into the IR with its orig
   }
 
   it('works out an aka word\'s other form: `aka prickets` answers to `pricket`', () => {
-    const found = entity(thing('candles', 'scenery, plural', '  aka prickets\n'), 'candles');
+    const found = entity(thing('candles aka prickets', 'scenery, plural'), 'candles');
     expect(found.forms).toEqual({ singular: 'candle', plural: 'candles', origin: 'worked-out', aka: [{ word: 'prickets', form: 'pricket' }] });
   });
 
   it('marks a written `of` form as written', () => {
-    const cacti = entity(thing('cacti', 'scenery, plural of cactus', '  aka succulents\n'), 'cacti');
+    const cacti = entity(thing('cacti aka succulents', 'scenery, plural of cactus'), 'cacti');
     expect(cacti.forms).toEqual({ singular: 'cactus', plural: 'cacti', origin: 'written', aka: [{ word: 'succulents', form: 'succulent' }] });
     const mouse = entity(thing('mouse', 'singular of mice'), 'mouse');
     expect(mouse.forms).toEqual({ singular: 'mouse', plural: 'mice', origin: 'written', aka: [] });
   });
 
   it('gives an unsafe aka word, and an aka word with a stopword inside it, no form', () => {
-    const found = entity(thing('coins', 'plural', '  aka bag of coins, shelves, crocks\n'), 'coins');
+    const found = entity(thing('coins aka bag of coins, shelves, crocks', 'plural'), 'coins');
     expect(found.forms).toEqual({ singular: 'coin', plural: 'coins', origin: 'worked-out', aka: [{ word: 'crocks', form: 'crock' }] });
   });
 
   it('works out no aka form the entity already writes', () => {
-    const found = entity(thing('jars', 'scenery, plural', '  aka jar, crocks\n'), 'jars');
+    const found = entity(thing('jars aka jar, crocks', 'scenery, plural'), 'jars');
     expect(found.forms).toEqual({ singular: 'jar', plural: 'jars', origin: 'worked-out', aka: [{ word: 'crocks', form: 'crock' }] });
   });
 
   it('gives a proper person only the written form', () => {
-    const body = `create Wren
+    const body = `create Wren aka the herbalist
   a person, proper, singular of Wrens
-  aka the herbalist
   in the Hall
 
   Wren.

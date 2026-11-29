@@ -2,9 +2,9 @@
  * adr-362-folds.test.ts — the two folds (ADR-362 D1, D2) and what does not
  * fold (D3), through the real parse → analyze pipeline.
  *
- * A folded `create` head is the unfolded block's first composition line;
- * an `exits:` line is the same exits one per line, each with a span of its
- * own (D4). Each refusal asserts its code and span; the same-IR guarantee
+ * An `exits:` line is the same exits one per line, each with a span of its
+ * own (D4). D1's folded kind is a removed form since ADR-410 D3; its
+ * refusal, `parse.removed-folded-kind`, is tested in `aka-placement.test.ts`. Each refusal asserts its code and span; the same-IR guarantee
  * over the corpus is `adr-362-corpus-fold.test.ts`, and the loaded-world
  * halves (AC-3, AC-4's positive, AC-8's three exits) live in story-loader.
  */
@@ -56,98 +56,12 @@ function withoutSpans(value: unknown): unknown {
   return value;
 }
 
-describe('the kind line folds onto the head (D1, AC-2)', () => {
-  it('`create the brass lamp, a thing, switchable` is the two-line block', () => {
-    const folded = compileStory(`create the Hall
-  a room
-
-  A hall.
-
-create the brass lamp, a thing, singular, switchable
-  in the Hall
-
-  A lamp.
-
-`);
-    const unfolded = compileStory(`create the Hall
-  a room
-
-  A hall.
-
-create the brass lamp
-  a thing, singular, switchable
-  in the Hall
-
-  A lamp.
-
-`);
-    expect(errors(folded)).toEqual([]);
-    expect(withoutSpans(entity(folded, 'brass-lamp'))).toEqual(withoutSpans(entity(unfolded, 'brass-lamp')));
-    expect(entity(folded, 'brass-lamp').kinds.map((k) => k.name)).toEqual(['thing']);
-  });
-
-  it('folds every kind, with a `with` setting kept', () => {
-    const r = compileStory(`create the Hall, a room
-
-  A hall.
-
-create the Maze, a region
-
-  rooms Cell 1 to 2
-
-    A cell.
-
-create the chest, a container, singular, readable with text "KEEP OUT"
-  in the Hall
-
-  A chest.
-
-`);
-    expect(errors(r)).toEqual([]);
-    expect(entity(r, 'maze').kinds.map((k) => k.name)).toEqual(['region']);
-    expect(entity(r, 'chest').kinds.map((k) => k.name)).toEqual(['container']);
-  });
-
-  it('`create the brass lamp, switchable` names no kind → analysis.missing-kind-noun, as the unfolded form does', () => {
-    const world = (head: string, body: string) => `create the Hall
-  a room
-
-  A hall.
-
-${head}
-${body}  in the Hall
-
-  A lamp.
-
-`;
-    expect(codes(world('create the brass lamp, switchable', ''))).toEqual(['analysis.missing-kind-noun']);
-    expect(codes(world('create the brass lamp', '  switchable\n'))).toEqual(['analysis.missing-kind-noun']);
-  });
-
-  it('the folded line is the first composition line: a trait line after it is legal, a kind there is not', () => {
-    const base = `create the Hall
-  a room
-
-  A hall.
-
-`;
-    expect(codes(base + 'create the lamp, a thing, singular\n  switchable\n  in the Hall\n\n  A lamp.\n\n')).toEqual([]);
-    expect(codes(base + 'create the lamp, switchable\n  a thing, singular\n  in the Hall\n\n  A lamp.\n\n')).toEqual(['analysis.kind-not-first']);
-  });
-
-  it('a comma with nothing after it → parse.composition on the head', () => {
-    const found = errors(compileStory('create the Hall,\n  a room\n\n  A hall.\n\n'));
-    expect(found.map((d) => d.code)).toEqual(['parse.composition']);
-    expect(found[0].span.line).toBe(8);
-  });
-});
-
 describe('a `create` head ends where its form ends (D5, AC-8)', () => {
-  it('`create the Den, a room by the sea` → parse.create-trailing quoting `by the sea`', () => {
-    const found = errors(compileStory('create the Hall\n  a room\n\n  A hall.\n\ncreate the Den, a room by the sea\n\n  A den.\n\n'));
+  it('`create the Den: a room` → parse.create-trailing quoting `: a room`', () => {
+    const found = errors(compileStory('create the Hall\n  a room\n\n  A hall.\n\ncreate the Den: a room\n  a room\n\n  A den.\n\n'));
     expect(found.map((d) => d.code)).toEqual(['parse.create-trailing']);
-    expect(found[0].message).toContain('`by the sea`');
-    expect(found[0].span.column).toBe('create the Den, a room '.length + 1);
+    expect(found[0].message).toContain('`: a room`');
+    expect(found[0].span.column).toBe('create the Den'.length + 1);
   });
 
   it('`create "the Den"` stays parse.create-name', () => {

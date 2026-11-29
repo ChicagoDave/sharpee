@@ -21,12 +21,11 @@ const SOURCE = `story
   story-version: 0.0.1
   use expanses
 
-create the Belt
+create the Belt aka belt, void
   an expanse
   size: 20 by 8
   drift: 1 unit every 50 turns
   north is blocked: ice-fields
-  aka belt, void
 
   Black, and the slow tumble of rock against it.
 
@@ -52,7 +51,7 @@ create the Derelict
 
   A hull.
 
-create the skiff
+create the skiff aka craft
   a vehicle, singular of skiffs
   in the Belt at 3, 3
   movement: open
@@ -63,7 +62,6 @@ create the skiff
   stride: 1 unit
   sight: 6
   seen from afar: a glint of hull against the dark
-  aka craft
 
   A skiff.
 
@@ -100,10 +98,9 @@ create the buoy
 
   A buoy.
 
-create the cask
+create the cask aka cask
   a thing, singular, floats
   in the Belt at 5, 3
-  aka cask
 
   A tarred cask, riding low.
 

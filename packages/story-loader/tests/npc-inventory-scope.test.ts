@@ -26,10 +26,9 @@ create the Tent
 
   A tent.
 
-create the monkey
+create the monkey aka little monkey
   a person
-  ${holderLine}
-  in the Tent
+${holderLine ? `  ${holderLine}\n` : ''}  in the Tent
   carries the necklace
   carries the peanut
 
@@ -88,7 +87,7 @@ end before
 
 describe('GH #313: NPC-carried items are in scope', () => {
   it('examines the carried item and lets the authored take-refusal fire; without one the reach refusal speaks', async () => {
-    const b = await bootTurns(SOURCE('aka little monkey'));
+    const b = await bootTurns(SOURCE(''));
 
     const looked = await b.turnText('x necklace');
     expect(looked.text).toContain('clear blue with an indigo star');
@@ -114,7 +113,7 @@ describe('GH #313: NPC-carried items are in scope', () => {
 
 describe('GH #312: a `must be reachable` slot resolves the player', () => {
   it('`kick me` and `kick myself` dispatch to the action', async () => {
-    const b = await bootTurns(SOURCE('aka little monkey'));
+    const b = await bootTurns(SOURCE(''));
 
     const me = await b.turnText('kick me');
     expect(me.text).toContain('Not so hard really, was it?');

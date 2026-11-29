@@ -84,10 +84,9 @@ create the lever
     play sound klaxon
   end after
 
-create the loader robot
+create the loader robot aka robot
   a person, listener
   in the Hall
-  aka robot
   states, reversible: idle, alerted, chimed
 
   A robot.

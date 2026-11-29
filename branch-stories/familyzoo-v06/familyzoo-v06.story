@@ -7,9 +7,8 @@ story
   story-version: 0.0.2
   description: Sharpee tutorial step 6 — `openable`, and rooms reached through them.
 
-create the Zoo Entrance
+create the Zoo Entrance aka entrance, gates, gate
   a room
-  aka entrance, gates, gate
   south to the Main Path
 
   first time
@@ -26,9 +25,8 @@ create the Zoo Entrance
   booth sits to one side. A sturdy iron fence runs along either side of
   the gates. The main path leads south into the zoo grounds.
 
-create the Main Path
+create the Main Path aka path, gravel path
   a room
-  aka path, gravel path
   east to the Petting Zoo
   west to the Aviary
   south to the Supply Room
@@ -38,24 +36,21 @@ create the Main Path
   path. To the east, the petting zoo. To the west, the aviary. The
   entrance is back to the north.
 
-create the Petting Zoo
+create the Petting Zoo aka petting area, pen
   a room
-  aka petting area, pen
 
   A cheerful open-air enclosure that smells of warm hay and fur. The
   main path is back to the west.
 
-create the Aviary
+create the Aviary aka bird house, dome
   a room
-  aka bird house, dome
 
   You step inside a soaring mesh dome. A toucan eyes you curiously from a
   branch overhead, and rope perches crisscross the space. A small
   waterfall splashes into a stone basin. The main path is back to the east.
 
-create the Supply Room
+create the Supply Room aka storage room, storeroom
   a room
-  aka storage room, storeroom
 
   A cluttered storage room at the south end of the path. Metal shelves
   line the walls. A cork board on the wall is covered with staff
@@ -69,99 +64,87 @@ create Alex
 
   Just an ordinary visitor to the zoo.
 
-create the welcome sign
+create the welcome sign aka sign
   a thing, singular
-  aka sign
   scenery
   in the Zoo Entrance
 
   A brightly painted wooden sign reads: "WELCOME TO WILLOWBROOK FAMILY
   ZOO."
 
-create the ticket booth
+create the ticket booth aka booth
   a thing, singular
-  aka booth
   scenery
   in the Zoo Entrance
 
   A small wooden booth with a "Self-Guided Tours" sign.
 
-create the iron fence
+create the iron fence aka fence, railing
   a thing, singular
-  aka fence, railing
   scenery
   in the Zoo Entrance
 
   A tall wrought-iron fence with animal silhouettes.
 
-create the direction signs
+create the direction signs aka signs, arrow signs
   a thing
-  aka signs, arrow signs
   scenery, plural
   in the Main Path
 
   Arrow signs: PETTING ZOO (east), AVIARY (west), EXIT (north).
 
-create the flower beds
+create the flower beds aka flowers
   a thing
-  aka flowers
   scenery, plural
   in the Main Path
 
   Tidy beds of marigolds and petunias.
 
-create the hay bale
+create the hay bale aka hay, bale
   a thing, singular
-  aka hay, bale
   scenery
   in the Petting Zoo
 
   A large round bale of golden hay.
 
-create the toucan
+create the toucan aka toco toucan
   a thing, singular
-  aka toco toucan
   scenery
   in the Aviary
 
   A Toco toucan with an enormous orange-and-black bill.
 
-create the waterfall
+create the waterfall aka water, basin
   a thing, singular
-  aka water, basin
   scenery
   in the Aviary
 
   A gentle artificial waterfall cascading into a stone basin.
 
-create the rope perches
+create the rope perches aka perches, ropes
   a thing
-  aka perches, ropes
   scenery, plural of rope perch
   in the Aviary
 
   Thick sisal ropes strung between wooden posts.
 
-create the metal shelves
+create the metal shelves aka shelves, shelf
   a thing
-  aka shelves, shelf
   scenery, plural of metal shelf
   in the Supply Room
 
   Industrial metal shelving units stacked with supplies.
 
-create the cork board
+create the cork board aka board, notices
   a thing, singular
-  aka board, notices
   scenery
   in the Supply Room
 
   A cork board with staff schedules. A note in red marker: "DON'T
   FORGET: nocturnal exhibit lights need new batteries!"
 
-create the zoo brochure
+create the zoo brochure aka brochure, pamphlet, leaflet
   a thing, singular
-  aka brochure, pamphlet, leaflet
   readable
   in the Zoo Entrance
 
@@ -171,47 +154,41 @@ create the zoo brochure
     phrase brochure-text
   end on
 
-create the zoo map
+create the zoo map aka map, folding map
   a thing, singular
-  aka map, folding map
   in the Zoo Entrance
 
   A colorful folding map of the Willowbrook Family Zoo.
 
-create the backpack
+create the backpack aka rucksack, pack
   a container, singular
-  aka rucksack, pack
   in the Zoo Entrance
 
   A small red canvas backpack.
 
-create the souvenir penny
+create the souvenir penny aka penny, coin
   a thing, singular
-  aka penny, coin
   in the Main Path
 
   A shiny copper penny.
 
-create the park bench
+create the park bench aka bench, benches, seat
   a supporter, singular
-  aka bench, benches, seat
   scenery
   holds 3
   in the Main Path
 
   A sturdy park bench painted forest green.
 
-create the lunchbox
+create the lunchbox aka lunch box, box
   a container, singular
-  aka lunch box, box
   openable
   in the Main Path
 
   A dented metal lunchbox decorated with cartoon zoo animals.
 
-create the juice box
+create the juice box aka juice, drink
   a thing, singular
-  aka juice, drink
   in the lunchbox
 
   A small juice box with a picture of a happy elephant.

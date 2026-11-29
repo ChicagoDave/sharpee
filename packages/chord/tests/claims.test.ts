@@ -33,8 +33,7 @@ create the Landing
 
   A landing.
 
-create the note
-  aka paper
+create the note aka paper
   a thing, singular, scenery, readable
   in the Hall
 

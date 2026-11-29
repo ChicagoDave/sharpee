@@ -53,17 +53,15 @@ create the sword
 
   A sword.
 
-create the gold coin
+create the gold coin aka coin
   a thing, singular
   in the Workshop
-  aka coin
 
   A gold coin.
 
-create the pair of dice
+create the pair of dice aka dice
   a thing, singular of pairs of dice
   in the Workshop
-  aka dice
 
   Two dice.
 
@@ -81,23 +79,20 @@ create the chest
 
   A wooden chest.
 
-create the jack in the box
+create the jack in the box aka jack
   a thing, singular of jacks in the box
   in the Workshop
-  aka jack
 
   A jack in the box.
 
-create the door
+create the door aka door
   a door, singular, openable, lockable with the iron key
-  aka door
 
   An iron door.
 
-create the iron key
+create the iron key aka key
   a thing, singular
   in the Workshop
-  aka key
 
   An iron key.
 

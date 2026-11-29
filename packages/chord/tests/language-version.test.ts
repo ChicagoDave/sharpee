@@ -299,7 +299,12 @@ const PINNED = {
   // plural (a person may be). A required declaration stops existing stories compiling, which
   // ADR-257 D2 makes a major; it ships as a minor, a recorded one-time
   // override of D2 (as 1.1.0 was).
-  ebnfSha256: '904cc5384de4bc94699cdb28dbe78a29d63270f8fe44c5974a60a59b52f9fc52',
+  // Re-pinned 2026-11-28 (session 0e1f3d, ADR-410): the `create` head holds
+  // the name and its aka words (`create the jars aka crocks`, and `rooms Cell
+  // 1 to 3 aka cell`); the `aka` body line and ADR-362 D1's folded kind are
+  // removed forms. Breaking, and it rides the unpublished 4.2.0 (ADR-410 D6)
+  // under the same recorded override.
+  ebnfSha256: '5b59b48ee2fa69bc7c059aade9fd150f98d871dcb43832c18341cb2adb8ba000',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

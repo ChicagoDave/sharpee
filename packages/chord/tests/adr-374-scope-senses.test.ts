@@ -136,10 +136,9 @@ create the view of Ceres
   });
 
   it('places into a thing whose name contains `and` by its alias, as every name list does', () => {
-    const lid = ir(story(`create the pots and pans
+    const lid = ir(story(`create the pots and pans aka cookware
   a container, singular
   in the Hold
-  aka cookware
 
   Pots.
 

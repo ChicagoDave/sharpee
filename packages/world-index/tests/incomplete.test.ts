@@ -226,9 +226,8 @@ create the brass key
 
   A brass key.
 
-create the ring
+create the ring aka key
   a thing, singular
-  aka key
   in the Hall
 
   A ring.
@@ -309,9 +308,8 @@ create the oil lamp
 
   it('goes quiet once the object answers to the word', () => {
     const fixed = compileSource(`${ROOMS.replace('  A hall.', '  A hall. The hurricane lamp stands here.')}
-create the oil lamp
+create the oil lamp aka hurricane lamp
   a thing, singular
-  aka hurricane lamp
   in the Hall
 
   An oil lamp.

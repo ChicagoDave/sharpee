@@ -53,9 +53,8 @@ create the vine
 
   A vine.
 
-create the garden shears
+create the garden shears aka shears
   a thing, singular
-  aka shears
   in the Shed
 
   Shears.

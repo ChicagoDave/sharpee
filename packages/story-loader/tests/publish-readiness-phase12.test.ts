@@ -45,8 +45,7 @@ create the warped door
     refuse door-jammed
   end on
 
-create the deed box
-  aka box
+create the deed box aka box
   a container, singular, openable
   in the Hall
 

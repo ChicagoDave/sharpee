@@ -118,14 +118,14 @@ describe('check-chord-snippets', () => {
       const result = await check();
       const broken = result.failures.find((failure) => failure.fence === 4);
       expect(broken).toBeDefined();
-      expect(broken?.where).toBe(`${CHAPTER}:33`);
+      expect(broken?.where).toBe(`${CHAPTER}:35`);
       expect(broken?.detail.join('\n')).toContain('[analysis.unknown-kind-noun]');
     });
 
     it('fails a fence that matches the snapshot only when its indentation is ignored', async () => {
       const result = await check();
       const pulledOut = result.failures.find((failure) => failure.fence === 5);
-      expect(pulledOut?.where).toBe(`${CHAPTER}:42`);
+      expect(pulledOut?.where).toBe(`${CHAPTER}:45`);
       expect(pulledOut?.detail.join('\n')).toContain('[parse.unknown-declaration]');
     });
 
@@ -197,7 +197,7 @@ describe('check-chord-snippets', () => {
     it('exits 1 on the fixture and names the broken fence', () => {
       const run = spawnSync('node', [SCRIPT, EDITION, '--snapshots', SNAPSHOTS], { encoding: 'utf8' });
       expect(run.status).toBe(1);
-      expect(run.stdout).toContain(`FAILED ${CHAPTER}:33 (fragment, fence 4)`);
+      expect(run.stdout).toContain(`FAILED ${CHAPTER}:35 (fragment, fence 4)`);
       expect(run.stdout).toContain('2 failure(s)');
     });
 

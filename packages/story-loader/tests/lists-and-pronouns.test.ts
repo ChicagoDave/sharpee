@@ -28,9 +28,8 @@ create the Store
 
   A bare store room.
 
-create the oak door
+create the oak door aka door
   a door, singular, openable, lockable with the latchkey
-  aka door
 
   A heavy oak door.
 
@@ -52,17 +51,15 @@ create the latchkey
 
   An iron latchkey.
 
-create the brass key
+create the brass key aka key
   a thing, singular
   in the Workshop
-  aka key
 
   A brass key.
 
-create the silver key
+create the silver key aka key
   a thing, singular
   in the Workshop
-  aka key
 
   A silver key.
 

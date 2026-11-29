@@ -125,10 +125,9 @@ create the lever
     change the seal to broken
   end on
 
-create the trolley
+create the trolley aka cart
   a thing, singular, pushable
   in the Sorting Room
-  aka cart
 
   A flat-bed trolley.
 

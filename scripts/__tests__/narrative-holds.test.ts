@@ -162,6 +162,8 @@ describe.each(storiesUnderTest().map((story) => [story.id, story] as const))('%s
           delete copy.totalDuration;
           // A claims summary carries its walks' wall-clock time (a story with a claims fragment).
           delete copy.totalWalkMs;
+          // The lens tier's reach carries its walk's wall-clock time.
+          if ('reach' in event && event.reach) copy.reach = { ...event.reach, ms: 0 };
           return copy;
         });
       expect(strip(again.events)).toEqual(strip(run.events));

@@ -123,7 +123,7 @@ describe('census 6 — entity-ref settings resolve (analysis.setting-names-no-en
   it('accepts a declared-trait name value that resolves via aka', () => {
     const src =
       story(
-        'create the goat\n  a thing, singular, feedable with food the snack\n  in the Vault\n\n  A goat.\n\ncreate the handful of feed\n  a thing, singular of handfuls of feed\n  aka snack\n  in the Vault\n\n  Feed.',
+        'create the goat\n  a thing, singular, feedable with food the snack\n  in the Vault\n\n  A goat.\n\ncreate the handful of feed aka snack\n  a thing, singular of handfuls of feed\n  in the Vault\n\n  Feed.',
       ) + '\ndefine trait feedable\n  data\n    food: entity\nend trait\n';
     expect(errorCodes(src)).toEqual([]);
   });

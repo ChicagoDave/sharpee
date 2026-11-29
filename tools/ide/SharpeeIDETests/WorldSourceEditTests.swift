@@ -1,7 +1,8 @@
 // WorldSourceEditTests.swift
 // A card's offer becomes text in the author's story, so the text is pinned here
 // against the REAL Fernhill source — the shape of a `create` block, its indentation,
-// and where an `aka` line sits are facts about that file, not about a fixture.
+// and where its aka words sit (on the `create` line, ADR-410) are facts about that
+// file, not about a fixture.
 
 import XCTest
 @testable import SharpeeIDE
@@ -9,16 +10,14 @@ import XCTest
 @MainActor
 final class WorldSourceEditTests: XCTestCase {
 
-    /// The stopcock's block, as Fernhill actually writes it (lines 272-276).
+    /// The stopcock's block, as Fernhill actually writes it (lines 269-271).
     private let source = """
-    create the doormat
-      aka mat
-      a supporter, scenery
+    create the doormat aka mat
+      a supporter, singular, scenery
       in the Fountain Court
 
-    create the stopcock
-      aka cock, water valve
-      a thing, scenery
+    create the stopcock aka cock, water valve
+      a thing, singular, scenery
       in the Boiler Shed
 
     create the plunger
@@ -30,34 +29,36 @@ final class WorldSourceEditTests: XCTestCase {
         (text as NSString).replacingCharacters(in: edit.range, with: edit.text)
     }
 
-    /// Adding a word the prose already uses extends the aka line in place.
-    func testAddingAWordExtendsTheExistingAkaLine() throws {
+    /// Adding a word the prose already uses extends the head's aka words in place.
+    func testAddingAWordExtendsTheHeadsAkaWords() throws {
         let edit = try XCTUnwrap(WorldSourceEdit.addingWord("quarter-turn", toThingNamed: "stopcock", in: source))
         let after = apply(edit, to: source)
 
-        XCTAssertTrue(after.contains("  aka cock, water valve, quarter-turn"), after)
-        XCTAssertTrue(after.contains("  aka mat\n"), "the doormat above is untouched")
-        XCTAssertEqual(edit.line, 7, "the author lands on the line that changed")
+        XCTAssertTrue(after.contains("create the stopcock aka cock, water valve, quarter-turn\n  a thing, singular, scenery"), after)
+        XCTAssertTrue(after.contains("create the doormat aka mat\n"), "the doormat above is untouched")
+        XCTAssertEqual(edit.line, 5, "the author lands on the line that changed")
+        XCTAssertEqual(edit.summary, "add “quarter-turn” to its aka words")
         XCTAssertEqual(after.components(separatedBy: "\n").count,
                        source.components(separatedBy: "\n").count,
                        "extending a line adds no lines")
     }
 
-    /// A thing with no aka line gets one UNDER THE KIND LINE, in house style.
+    /// A thing with no aka words gets them ON ITS `create` LINE, after the name.
     ///
-    /// Every block in every corpus story reads shape-then-aliases — `create the Iron
-    /// Gates / a room / aka gates, gate`. Writing `aka` above `a room` parses and
-    /// looks like a mistake, which is worse than either.
-    func testAddingAWordOpensAnAkaLineUnderTheKindLine() throws {
+    /// The head is the one place aka words go (ADR-410); an `aka` line under the
+    /// block is a removed form that no longer compiles.
+    func testAddingAWordGivesTheHeadItsAkaWords() throws {
         let edit = try XCTUnwrap(WorldSourceEdit.addingWord("primer", toThingNamed: "plunger", in: source))
         let after = apply(edit, to: source)
 
-        XCTAssertTrue(after.contains("create the plunger\n  a thing, scenery\n  aka primer\n  in the Boiler Shed"), after)
-        XCTAssertEqual(edit.line, 13, "the author lands on the line that was written")
+        XCTAssertTrue(after.contains("create the plunger aka primer\n  a thing, scenery\n  in the Boiler Shed"), after)
+        XCTAssertFalse(after.contains("\n  aka "), "no aka body line is written")
+        XCTAssertEqual(edit.line, 9, "the author lands on the line that was written")
+        XCTAssertEqual(edit.summary, "give it the aka word “primer”")
     }
 
-    /// The case that showed the bug: a room, whose first clause is its kind.
-    func testAddingAWordToARoomFollowsItsKindLine() throws {
+    /// The case that showed the old bug: a room, whose first clause is its kind.
+    func testAddingAWordToARoomWritesItOnTheHead() throws {
         let tavern = """
         create the Tavern
           a room
@@ -68,9 +69,8 @@ final class WorldSourceEditTests: XCTestCase {
 
         XCTAssertEqual((tavern as NSString).replacingCharacters(in: edit.range, with: edit.text),
                        """
-                       create the Tavern
+                       create the Tavern aka bankside
                          a room
-                         aka bankside
                          north to the Yard
                          east to Your Lodging
                        """)
@@ -81,6 +81,16 @@ final class WorldSourceEditTests: XCTestCase {
         XCTAssertNil(WorldSourceEdit.addingWord("cock", toThingNamed: "stopcock", in: source))
         XCTAssertNil(WorldSourceEdit.addingWord("WATER", toThingNamed: "stopcock", in: source),
                      "case is not a difference in what a thing answers to")
+        XCTAssertNil(WorldSourceEdit.addingWord("plunger", toThingNamed: "plunger", in: source),
+                     "a word of the name itself is already answered to")
+    }
+
+    /// A head that carries aka words is still found by its name (ADR-410).
+    func testAHeadWithAkaWordsIsFoundByItsName() {
+        let lines = source.components(separatedBy: "\n")
+        XCTAssertEqual(WorldSourceEdit.indexOfCreateLine(named: "stopcock", in: lines), 4)
+        XCTAssertEqual(WorldSourceEdit.indexOfCreateLine(named: "doormat", in: lines), 0)
+        XCTAssertNil(WorldSourceEdit.indexOfCreateLine(named: "cock", in: lines), "an aka word is not the name")
     }
 
     /// A NEW THING GOES NEXT TO ITS ROOM, not at the end of the file (David's ruling).
@@ -126,9 +136,8 @@ final class WorldSourceEditTests: XCTestCase {
     /// end of the file.
     func testDefiningSceneryFromATopicLandsBesideTheSpeaker() {
         let story = """
-        create William Shakespeare
+        create William Shakespeare aka shakespeare, the poet
           a person, proper, cunning
-          aka shakespeare, the poet
           in the Tiring-House
 
           topic quill
@@ -146,9 +155,8 @@ final class WorldSourceEditTests: XCTestCase {
         let after = (story as NSString).replacingCharacters(in: edit.range, with: edit.text)
 
         XCTAssertEqual(after, """
-        create William Shakespeare
+        create William Shakespeare aka shakespeare, the poet
           a person, proper, cunning
-          aka shakespeare, the poet
           in the Tiring-House
 
           topic quill
@@ -234,9 +242,8 @@ final class WorldSourceEditTests: XCTestCase {
         let after = (buffer as NSString).replacingCharacters(in: second.range, with: second.text)
 
         XCTAssertEqual(after, """
-        create the Tavern
+        create the Tavern aka bankside
           a room
-          aka bankside
 
         create the long bar
           a thing, singular, scenery

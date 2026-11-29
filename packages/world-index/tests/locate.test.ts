@@ -233,7 +233,7 @@ const TEST_STORY_CENSUS: ReadonlyArray<[story: string, records: number]> = [
   ['lodge', 55],
   ['orchard', 83], // 82 before ADR-409 (David's ruling "a", 2026-11-28, session a1ecea): `old apple trees` now names the apple tree, a missing-word record
   ['quay', 12],
-  ['scullery', 19],
+  ['scullery', 24], // 19 before 6454d1937 (2026-11-28) added the mouse and the onions to scullery
 ];
 
 describe('every phrase in every test story is located', () => {

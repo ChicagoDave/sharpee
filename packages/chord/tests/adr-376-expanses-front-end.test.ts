@@ -37,10 +37,9 @@ end before
 `;
 
 const BELT = `
-create the Belt
+create the Belt aka belt, void
   an expanse
   size: 20 by 20
-  aka belt, void
 
   Black, and the slow tumble of rock against it.
 
@@ -51,7 +50,7 @@ create the Belt
 `;
 
 const SKIFF = `
-create the skiff
+create the skiff aka craft
   a vehicle, singular of skiffs, openable
   in the Belt at 3, 4
   movement: open
@@ -62,7 +61,6 @@ create the skiff
   stride: 1 unit
   sight: 6
   seen from afar: a glint of hull against the dark
-  aka craft
 
   A skiff.
 `;
@@ -194,10 +192,9 @@ create the brass telescope
 
   A telescope.
 
-create the cask of rum
+create the cask of rum aka cask, rum
   a thing, singular of casks of rum, floats
   in the Western Ocean at 300, 260
-  aka cask, rum
 
   A tarred cask, riding low.
 
@@ -289,9 +286,9 @@ describe('the expanse\'s own diagnostics (D2, D8)', () => {
   });
 
   it('`while` on an edge is analysis.edge-while; an exit or a non-side blocked line is analysis.expanse-exit', () => {
-    expect(errorCodes(story(BELT.replace('  aka belt, void\n', '  aka belt, void\n  north is blocked while the skiff is under way: no-north\n'), SKIFF, LANDMARKS, '\ndefine phrase no-north\n  No.\nend phrase\n'))).toContain('analysis.edge-while');
-    expect(errorCodes(story(BELT.replace('  aka belt, void\n', '  aka belt, void\n  up to the Derelict\n'), SKIFF, LANDMARKS))).toContain('analysis.expanse-exit');
-    expect(errorCodes(story(BELT.replace('  aka belt, void\n', '  aka belt, void\n  up is blocked: no-up\n'), SKIFF, LANDMARKS, '\ndefine phrase no-up\n  No.\nend phrase\n'))).toContain('analysis.expanse-exit');
+    expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  north is blocked while the skiff is under way: no-north\n'), SKIFF, LANDMARKS, '\ndefine phrase no-north\n  No.\nend phrase\n'))).toContain('analysis.edge-while');
+    expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  up to the Derelict\n'), SKIFF, LANDMARKS))).toContain('analysis.expanse-exit');
+    expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  up is blocked: no-up\n'), SKIFF, LANDMARKS, '\ndefine phrase no-up\n  No.\nend phrase\n'))).toContain('analysis.expanse-exit');
   });
 
   it('`size:`, `drift:` or a `landmarks` block off an expanse name the owner', () => {
@@ -300,7 +297,7 @@ describe('the expanse\'s own diagnostics (D2, D8)', () => {
   });
 
   it('a `drift:` line of another shape is parse.vehicle-line', () => {
-    expect(errorCodes(story(BELT.replace('  aka belt, void\n', '  aka belt, void\n  drift: 2 units every 3 turns\n'), SKIFF, LANDMARKS))).toContain('parse.vehicle-line');
+    expect(errorCodes(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  drift: 2 units every 3 turns\n'), SKIFF, LANDMARKS))).toContain('parse.vehicle-line');
   });
 });
 
@@ -329,7 +326,7 @@ describe('the open vehicle\'s diagnostics (D3)', () => {
 
   it('`destinations` is not a set of an open vehicle; `stops:` is not its line', () => {
     expect(errorCodes(story(BELT, SKIFF.replace('commands: compass, coordinates', 'commands: destinations'), LANDMARKS))).toContain('analysis.commands-not-for-movement');
-    expect(errorCodes(story(BELT, SKIFF.replace('  aka craft\n', '  aka craft\n  stops: the Derelict, the Mining Platform\n'), LANDMARKS))).toContain('analysis.vehicle-line-not-for-movement');
+    expect(errorCodes(story(BELT, SKIFF.replace('  seen from afar: a glint of hull against the dark\n', '  seen from afar: a glint of hull against the dark\n  stops: the Derelict, the Mining Platform\n'), LANDMARKS))).toContain('analysis.vehicle-line-not-for-movement');
   });
 });
 
@@ -353,7 +350,7 @@ describe('placements in an expanse (D2, D3, D10)', () => {
 
   it('a floating thing in an expanse that does not drift is analysis.floats-without-drift', () => {
     expect(errorCodes(story(BELT, SKIFF, LANDMARKS, '\ncreate the cask\n  a thing, singular, floats\n  in the Belt at 5, 5\n\n  A cask.\n'))).toContain('analysis.floats-without-drift');
-    const drifting = compiled(story(BELT.replace('  aka belt, void\n', '  aka belt, void\n  drift: 1 unit every 2 turns\n'), SKIFF, LANDMARKS, '\ncreate the cask\n  a thing, singular, floats\n  in the Belt at 5, 5\n\n  A cask.\n'));
+    const drifting = compiled(story(BELT.replace('  size: 20 by 20\n', '  size: 20 by 20\n  drift: 1 unit every 2 turns\n'), SKIFF, LANDMARKS, '\ncreate the cask\n  a thing, singular, floats\n  in the Belt at 5, 5\n\n  A cask.\n'));
     expect(entityOf(drifting, 'cask').placement).toMatchObject({ place: 'belt', at: { x: 5, y: 5 } });
   });
 

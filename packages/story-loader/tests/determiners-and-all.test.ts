@@ -56,17 +56,15 @@ create the wall clock
 
   A wall clock.
 
-create the gold coins
+create the gold coins aka coins
   a thing, singular
   in the Workshop
-  aka coins
 
   Some gold coins.
 
-create the copper coins
+create the copper coins aka coins
   a thing, singular
   in the Workshop
-  aka coins
 
   Some copper coins.
 

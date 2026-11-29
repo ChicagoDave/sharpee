@@ -70,14 +70,12 @@ create the Lamp Room
 
   A room of unlit lamps.
 
-create the hand lamp
-  aka lamp
+create the hand lamp aka lamp
   a thing, singular, light-source, wick, starts unlit
 
   A lamp.
 
-create the cracked lens
-  aka lens
+create the cracked lens aka lens
   a thing, singular, breakable, starts broken
   in the Lamp Room
 
@@ -93,8 +91,7 @@ create the brass key
 
   A key.
 
-create the strongbox
-  aka box
+create the strongbox aka box
   a container, singular, openable, lockable with the brass key, starts locked
   in the Lamp Room
 
@@ -150,8 +147,7 @@ create the brazier
 
   A brazier.
 
-create the electric torch
-  aka torch
+create the electric torch aka torch
   a thing, singular, light-source, switchable, starts unlit
   in the Lamp Room
 

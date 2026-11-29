@@ -7,9 +7,8 @@ story
   story-version: 0.0.2
   description: Sharpee tutorial step 13 — `define trait` and the `define action` that dispatches on it — in Chord they are one lesson.
 
-create the Zoo Entrance
+create the Zoo Entrance aka entrance, gates, gate
   a room
-  aka entrance, gates, gate
   south to the Main Path
 
   first time
@@ -26,9 +25,8 @@ create the Zoo Entrance
   booth sits to one side. A sturdy iron fence runs along either side of
   the gates. The main path leads south into the zoo grounds.
 
-create the Main Path
+create the Main Path aka path, gravel path
   a room
-  aka path, gravel path
   east to the Petting Zoo
   west to the Aviary
   south to the Supply Room
@@ -39,17 +37,15 @@ create the Main Path
   path. To the east, the petting zoo. To the west, the aviary. A staff
   gate blocks the path to the south. The entrance is back to the north.
 
-create the Petting Zoo
+create the Petting Zoo aka petting area, pen
   a room
-  aka petting area, pen
 
   A cheerful open-air enclosure that smells of warm hay and fur. A feed
   dispenser is mounted on a post, and an info plaque is posted by the
   gate. The main path is back to the west.
 
-create the Aviary
+create the Aviary aka bird house, dome
   a room
-  aka bird house, dome
   west to the Gift Shop
 
   You step inside a soaring mesh dome. A toucan eyes you curiously from a
@@ -57,9 +53,8 @@ create the Aviary
   waterfall splashes into a stone basin. A plaque hangs near the
   entrance. The gift shop is to the west. The main path is back to the east.
 
-create the Supply Room
+create the Supply Room aka storage room, storeroom
   a room
-  aka storage room, storeroom
   south to the Nocturnal Animals Exhibit
   north is blocked while the staff gate is closed: staff-gate-blocked
 
@@ -68,19 +63,17 @@ create the Supply Room
   battered radio sits on one of the shelves. The staff gate leads back
   north.
 
-create the Nocturnal Animals Exhibit
+create the Nocturnal Animals Exhibit aka nocturnal exhibit, nocturnal animals, exhibit
   a room
   dark
-  aka nocturnal exhibit, nocturnal animals, exhibit
 
   A cool, dimly lit cavern designed to simulate nighttime. Glass
   enclosures line both walls with soft red lights. You can see sugar
   gliders, bush babies, and a barn owl. A warning sign is posted near
   the entrance. The exit leads back north to the supply room.
 
-create the Gift Shop
+create the Gift Shop aka shop, store
   a room
-  aka shop, store
 
   A small zoo gift shop crammed with stuffed animals and
   postcards{pins}. A large souvenir penny press machine stands near the
@@ -100,17 +93,15 @@ create Alex
 
   Just an ordinary visitor to the zoo.
 
-create the staff keycard
+create the staff keycard aka keycard, key card, card, key
   a thing, singular
-  aka keycard, key card, card, key
   in the Zoo Entrance
 
   A white plastic keycard with "WILLOWBROOK ZOO — STAFF ONLY" printed in
   blue.
 
-create the staff gate
+create the staff gate aka gate, metal gate, staff door
   a thing, singular
-  aka gate, metal gate, staff door
   scenery, openable, lockable with the staff keycard
   in the Main Path
 
@@ -125,157 +116,138 @@ create the staff gate
       The staff gate is set into the fence, standing wide open.
   end on
 
-create the welcome sign
+create the welcome sign aka sign
   a thing, singular
-  aka sign
   scenery
   in the Zoo Entrance
 
   A brightly painted wooden sign reads: "WELCOME TO WILLOWBROOK FAMILY
   ZOO."
 
-create the ticket booth
+create the ticket booth aka booth
   a thing, singular
-  aka booth
   scenery
   in the Zoo Entrance
 
   A small wooden booth with a "Self-Guided Tours" sign.
 
-create the iron fence
+create the iron fence aka fence, railing
   a thing, singular
-  aka fence, railing
   scenery
   in the Zoo Entrance
 
   A tall wrought-iron fence with animal silhouettes.
 
-create the direction signs
+create the direction signs aka signs, arrow signs
   a thing
-  aka signs, arrow signs
   scenery, plural
   in the Main Path
 
   Arrow signs: PETTING ZOO (east), AVIARY (west), EXIT (north).
 
-create the flower beds
+create the flower beds aka flowers
   a thing
-  aka flowers
   scenery, plural
   in the Main Path
 
   Tidy beds of marigolds and petunias.
 
-create the hay bale
+create the hay bale aka hay, bale
   a thing, singular
-  aka hay, bale
   scenery
   in the Petting Zoo
 
   A large round bale of golden hay.
 
-create the toucan
+create the toucan aka toco toucan
   a thing, singular
-  aka toco toucan
   scenery
   in the Aviary
 
   A Toco toucan with an enormous orange-and-black bill.
 
-create the waterfall
+create the waterfall aka water, basin
   a thing, singular
-  aka water, basin
   scenery
   in the Aviary
 
   A gentle artificial waterfall cascading into a stone basin.
 
-create the rope perches
+create the rope perches aka perches, ropes
   a thing
-  aka perches, ropes
   scenery, plural of rope perch
   in the Aviary
 
   Thick sisal ropes strung between wooden posts.
 
-create the metal shelves
+create the metal shelves aka shelves, shelf
   a thing
-  aka shelves, shelf
   scenery, plural of metal shelf
   in the Supply Room
 
   Industrial metal shelving units stacked with supplies.
 
-create the sugar gliders
+create the sugar gliders aka gliders
   a thing
-  aka gliders
   scenery, plural
   in the Nocturnal Animals Exhibit
 
   A family of tiny sugar gliders with enormous dark eyes.
 
-create the bush babies
+create the bush babies aka galagos
   a thing
-  aka galagos
   scenery, plural of bush baby
   in the Nocturnal Animals Exhibit
 
   Two bush babies with impossibly large round eyes.
 
-create the barn owl
+create the barn owl aka owl
   a thing, singular
-  aka owl
   scenery
   in the Nocturnal Animals Exhibit
 
   An enormous barn owl with a heart-shaped white face.
 
-create the snake
+create the snake aka python, snake enclosure
   a thing, singular
-  aka python, snake enclosure
   scenery
   in the Nocturnal Animals Exhibit
 
   A thick-bodied python coiled behind glass, nearly invisible in the dim
   red light.
 
-create the stuffed animals
+create the stuffed animals aka plush, toys
   a thing
-  aka plush, toys
   scenery, plural
   in the Gift Shop
 
   Shelves of plush tigers, pandas, and penguins.
 
-create the postcards
+create the postcards aka cards, postcard rack
   a thing
-  aka cards, postcard rack
   scenery, plural
   in the Gift Shop
 
   A spinning rack of postcards showing the zoo's greatest hits.
 
-create the enamel pins
+create the enamel pins aka pins, pin, rack, pin rack
   a thing
-  aka pins, pin, rack, pin rack
   scenery, plural
   in the Gift Shop
 
   A spinning rack of enamel pins: parrots, pygmy goats, a grinning
   snake. Every one of them costs more than it should.
 
-create the cork board
+create the cork board aka board, notices
   a thing, singular
-  aka board, notices
   scenery
   in the Supply Room
 
   A cork board with staff schedules. A note in red marker: "DON'T
   FORGET: nocturnal exhibit lights need new batteries!"
 
-create the info plaque
+create the info plaque aka plaque, brass plaque
   a thing, singular
-  aka plaque, brass plaque
   scenery, readable
   in the Petting Zoo
 
@@ -290,9 +262,8 @@ create the info plaque
       Biscuit and Marmalade, were born here in 2023.
   end on
 
-create the aviary plaque
+create the aviary plaque aka information board
   a thing, singular
-  aka information board
   scenery, readable
   in the Aviary
 
@@ -308,9 +279,8 @@ create the aviary plaque
       42.
   end on
 
-create the warning sign
+create the warning sign aka warning, yellow sign
   a thing, singular
-  aka warning, yellow sign
   scenery, readable
   in the Supply Room
 
@@ -323,9 +293,8 @@ create the warning sign
       Great Owl Incident of 2022.)
   end on
 
-create the zoo brochure
+create the zoo brochure aka brochure, pamphlet, leaflet
   a thing, singular
-  aka brochure, pamphlet, leaflet
   readable
   in the Zoo Entrance
 
@@ -335,70 +304,61 @@ create the zoo brochure
     phrase brochure-text
   end on
 
-create the zoo map
+create the zoo map aka map, folding map
   a thing, singular
-  aka map, folding map
   in the Zoo Entrance
 
   A colorful folding map of the Willowbrook Family Zoo.
 
-create the backpack
+create the backpack aka rucksack, pack
   a container, singular
-  aka rucksack, pack
   in the Zoo Entrance
 
   A small red canvas backpack.
 
-create the bag of animal feed
+create the bag of animal feed aka feed, animal feed, bag of feed, corn
   a thing, singular of bags of animal feed
-  aka feed, animal feed, bag of feed, corn
   in the Petting Zoo
 
   A small brown paper bag filled with dried corn and pellets.
 
-create the souvenir penny
+create the souvenir penny aka penny, coin
   a thing, singular
-  aka penny, coin
   in the Main Path
 
   A shiny copper penny.
 
-create the park bench
+create the park bench aka bench, benches, seat
   a supporter, singular
-  aka bench, benches, seat
   scenery
   holds 3
   in the Main Path
 
   A sturdy park bench painted forest green.
 
-create the lunchbox
+create the lunchbox aka lunch box, box
   a container, singular
-  aka lunch box, box
   openable
   in the Main Path
 
   A dented metal lunchbox decorated with cartoon zoo animals.
 
-create the juice box
+create the juice box aka juice, drink
   a thing, singular
-  aka juice, drink
   in the lunchbox
 
   A small juice box with a picture of a happy elephant.
 
-create the feed dispenser
+create the feed dispenser aka dispenser
   a container, singular
-  aka dispenser
   openable, scenery
   in the Petting Zoo
 
   A coin-operated feed dispenser mounted on a wooden post. Sign: "FREE —
   Just Turn!"
 
-create the souvenir press
+create the souvenir press aka press, penny press, machine
   a container, singular
-  aka press, penny press, machine
   scenery
   in the Gift Shop
 
@@ -406,9 +366,8 @@ create the souvenir press
   accepts pennies, and the mechanism stamps them with a zoo animal
   design. A sign reads: "INSERT PENNY, TURN HANDLE, KEEP FOREVER!"
 
-create the flashlight
+create the flashlight aka torch, light, lamp
   a thing, singular
-  aka torch, light, lamp
   light-source, switchable
   in the Supply Room
 
@@ -420,9 +379,8 @@ create the flashlight
   phrase detail while the flashlight is lit:
     A thin beam plays across the floor.
 
-create the radio
+create the radio aka portable radio
   a thing, singular of radios
-  aka portable radio
   scenery, switchable
   in the Supply Room
 
@@ -433,9 +391,8 @@ create the radio
   phrase detail while the radio is on:
     It hums softly.
 
-create the disposable camera
+create the disposable camera aka camera
   a thing, singular
-  aka camera
   in the Gift Shop
 
   A cheap yellow disposable camera with "ZOO MEMORIES" printed on the
@@ -538,9 +495,8 @@ define action photographing
       Click! You snap a photo of {the target}. That one's going on the
       fridge.
 
-create the zookeeper
+create the zookeeper aka keeper, sam
   a person
-  aka keeper, sam
   in the Main Path
 
   A friendly zookeeper in khaki overalls. A name tag reads "Sam."
@@ -548,9 +504,8 @@ create the zookeeper
   phrase present:
     Sam the zookeeper is here, jingling a ring of keys.
 
-create the pygmy goats
+create the pygmy goats aka goats, goat
   a thing
-  aka goats, goat
   scenery, plural
   in the Petting Zoo
   pettable
@@ -570,9 +525,8 @@ create the pygmy goats
     Three pygmy goats mill about hopefully, eyeing your pockets for
     snacks.
 
-create the rabbits
+create the rabbits aka rabbit, bunnies
   a thing
-  aka rabbit, bunnies
   scenery, plural
   in the Petting Zoo
   pettable

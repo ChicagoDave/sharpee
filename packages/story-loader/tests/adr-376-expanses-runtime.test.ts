@@ -21,13 +21,12 @@ const SOURCE = `story
   story-version: 0.0.1
   use expanses
 
-create the Belt
+create the Belt aka belt, void
   an expanse
   size: 20 by 8
   visibility: 10
   drift: 1 unit every 4 turns
   north is blocked: ice-fields
-  aka belt, void
 
   Black, and the slow tumble of rock against it.
 
@@ -53,7 +52,7 @@ create the Derelict
 
   A hull.
 
-create the skiff
+create the skiff aka craft
   a vehicle, singular of skiffs
   in the Belt at 3, 3
   movement: open
@@ -63,7 +62,6 @@ create the skiff
   stride: 1 unit
   sight: 6
   seen from afar: a glint of hull against the dark
-  aka craft
 
   A skiff.
 
@@ -140,10 +138,9 @@ create the brake
     stop the skiff
   end on
 
-create the fog horn
+create the fog horn aka horn
   a thing, singular, pushable
   in the skiff
-  aka horn
 
   A horn.
 
@@ -151,10 +148,9 @@ create the fog horn
     set the Belt's visibility to 2
   end on
 
-create the lookout bell
+create the lookout bell aka bell
   a thing, singular, pushable
   in the skiff
-  aka bell
 
   A bell.
 
@@ -225,10 +221,9 @@ create the telescope
 
   A telescope.
 
-create the cask
+create the cask aka cask
   a thing, singular, floats
   in the Belt at 5, 3
-  aka cask
 
   A tarred cask.
 

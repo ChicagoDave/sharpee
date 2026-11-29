@@ -70,9 +70,8 @@ create the grocer
     phrase grocer-hands-bar
   end on
 
-create the ration bar
+create the ration bar aka bar
   a thing, singular
-  aka bar
 
   A bar.
 
@@ -124,10 +123,9 @@ create the crate
 
   A crate.
 
-create the station directory
+create the station directory aka directory
   a thing, singular, readable with text "KEPLER STATION"
   in the Market Row
-  aka directory
   states, reversible: unread, consulted
 
   A directory.

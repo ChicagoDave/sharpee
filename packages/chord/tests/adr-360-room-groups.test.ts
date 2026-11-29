@@ -111,9 +111,8 @@ describe('a group creates its rooms (D1, AC-1 compile half)', () => {
   });
 
   it('gives the rooms the trait adjectives, aka and `first time` prose of the body (D2)', () => {
-    const result = compile(groupStory('rooms Cell 1 to 2', `
+    const result = compile(groupStory('rooms Cell 1 to 2 aka cell', `
     dark
-    aka cell
     room name while the player is in the Maze:
       A cell, in the maze
     room name:
