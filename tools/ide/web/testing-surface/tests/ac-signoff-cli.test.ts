@@ -379,7 +379,7 @@ describe('AC-2 — one document, two consumers (tab-authored suite through the r
     // (ADR-355 D5), and its derived labels are the ones the wire announces.
     const tabLines = [model.mainLine, branchId];
     const tabLabels = [model.labelOf(model.mainLine), model.labelOf(branchId)];
-    expect(tabLabels).toEqual(['opening-den', 'den · look']);
+    expect(tabLabels).toEqual(['main line', 'look']);
     expect(cliLines(run.events)).toEqual(tabLines);
     expect(cliLabels(run.events)).toEqual(tabLabels);
     expect([...run.state.results.keys()]).toEqual(tabLines);
@@ -426,8 +426,8 @@ describe('AC-2 — one document, two consumers (tab-authored suite through the r
     // The human report shows the same lines by the same labels.
     const { exitCode, report } = runCliReport();
     expect(exitCode).toBe(0);
-    expect(report).toContain('✓ opening-den');
-    expect(report).toContain('✓ den · look');
+    expect(report).toContain('✓ main line');
+    expect(report).toContain('✓ look');
     expect(report).toContain('4 cards passing, 12 assertions passing');
   }, 600_000);
 
@@ -470,7 +470,7 @@ describe('AC-2 — one document, two consumers (tab-authored suite through the r
     // …and the human report cites the same message on the same label.
     const { exitCode, report } = runCliReport();
     expect(exitCode).toBe(1);
-    const failLine = report.split('\n').find((line) => line.startsWith('✗ opening-den'));
+    const failLine = report.split('\n').find((line) => line.startsWith('✗ main line'));
     expect(failLine).toBeDefined();
     expect(failLine).toContain(message);
     expect(report).toContain('3 cards passing, 12 assertions passing, 1 card failing, 1 assertion failing');
@@ -497,7 +497,7 @@ describe('AC-2 — the fresh-start session (no header, nothing hand-authored)', 
     const run = runCliJson();
     expect(run.exitCode).toBe(0);
     expect(cliLines(run.events)).toEqual([model.mainLine]);
-    expect(cliLabels(run.events)).toEqual(['opening-den']);
+    expect(cliLabels(run.events)).toEqual(['main line']);
     expect(run.state.results.get(model.mainLine)?.status).toBe('passed');
     expect(run.state.tally).toEqual({
       cardsPassed: 2,
@@ -521,7 +521,7 @@ describe('AC-3 — each gesture, then a whole-path replay through the real CLI',
     const run = runCliJson();
     expect(run.exitCode).toBe(0);
     expect(cliLines(run.events)).toEqual([model.mainLine, branchId]);
-    expect(cliLabels(run.events)).toEqual(['opening-den', 'den · look']);
+    expect(cliLabels(run.events)).toEqual(['main line', 'look']);
     for (const result of run.state.results.values()) expect(result.status).toBe('passed');
   }, 600_000);
 

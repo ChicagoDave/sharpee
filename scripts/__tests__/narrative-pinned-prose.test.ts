@@ -27,7 +27,7 @@ beforeAll(() => {
 
 /** The main line's command-results, in order — the line the tree's own cards are. */
 function mainLine() {
-  return commandResults(run).filter((result) => lineLabel(run, result.file) === 'opening-gate');
+  return commandResults(run).filter((result) => lineLabel(run, result.file) === 'main line');
 }
 
 describe('the opening card pins the room name and its description', () => {

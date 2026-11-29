@@ -216,6 +216,44 @@ cat > "$WORK/Info.plist" <<PLIST
     <string>NSApplication</string>
     <key>NSHighResolutionCapable</key>
     <true />
+    <!-- .story documents (T-1, GH #850): the same type the Swift head declares in
+         project.yml, so Finder, "Open With" and open -a route a story here.
+         App.axaml.cs receives it as a File activation. -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+      <dict>
+        <key>CFBundleTypeName</key>
+        <string>Chord Story</string>
+        <key>CFBundleTypeRole</key>
+        <string>Editor</string>
+        <key>LSHandlerRank</key>
+        <string>Owner</string>
+        <key>LSItemContentTypes</key>
+        <array>
+          <string>net.sharpee.chord-story</string>
+        </array>
+      </dict>
+    </array>
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+      <dict>
+        <key>UTTypeIdentifier</key>
+        <string>net.sharpee.chord-story</string>
+        <key>UTTypeDescription</key>
+        <string>Chord Story</string>
+        <key>UTTypeConformsTo</key>
+        <array>
+          <string>public.plain-text</string>
+        </array>
+        <key>UTTypeTagSpecification</key>
+        <dict>
+          <key>public.filename-extension</key>
+          <array>
+            <string>story</string>
+          </array>
+        </dict>
+      </dict>
+    </array>
   </dict>
 </plist>
 PLIST

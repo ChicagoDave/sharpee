@@ -8,21 +8,16 @@
  * at their fork points the same tree is 19 headings with a median of two
  * lines each.
  *
- * NAMING A LINE is the hard part, and two obvious answers are both wrong on
- * real data. Its FIRST command names nothing: only 31 of 60 branches differ
- * from a sibling there, and one fork has nine siblings all starting `se`. The
- * command where it first DIVERGES from its siblings is accurate and often
- * useless — branch 2 of the `d` fork is `se › wait ×7`, and the first command
- * no sibling shares is its seventh wait, so it comes out named "wait".
- *
- * So a line is named by the command its siblings are least likely to have:
- * the rarest command it contains, latest occurrence winning because later is
- * more specific. That yields `attack mercenaries` and `kick mercenaries` for
- * the two branches that are otherwise identical for seven commands. When even
- * the rarest command is shared by more than a third of its siblings the line
- * has nothing distinctive in it, and rather than print a filler word the
- * manifest describes its SHAPE instead — `se › wait ×7`. Measured over
+ * NAMES are branch-tester's `lineNamesOf` (tree-document.ts), never this
+ * file's own: the rarest command a line's siblings lack, or its shape when
+ * nothing is rare, and `main line` for the root. The run column, the claims
+ * and every CLI report read the same function, so a line has one name
+ * everywhere (finding C-1). Measured when the rule lived here, over
  * `secret-letter`: 52 of 60 lines get a distinctive command, 8 get a shape.
+ *
+ * TURNS: each fork records the turn its card is, counted as the player and
+ * the claims count it — typed turns from the start, the opening being turn
+ * 0 — so a heading can say where it is ("fork at turn 15", finding C-2).
  *
  * DESTINATIONS are reported only where a line asserts one. An earlier version
  * inherited the fork's location and marked it; that still printed `Alley`
@@ -40,10 +35,12 @@
  * Owner context: tools/ide — the testing play surface's web bundle.
  */
 
-import type { TreeCard, TreeDocument } from '@sharpee/branch-tester/tree-document';
+import { lineNamesOf, type LineName, type TreeCard, type TreeDocument } from '@sharpee/branch-tester/tree-document';
 
 /** How a line's name was arrived at. */
 export type OutlineNameKind =
+  /** The main line. */
+  | 'main'
   /** A command few or none of its siblings contain. */
   | 'distinctive'
   /** Nothing in it is rare, so the name describes its shape instead. */
@@ -75,6 +72,8 @@ export interface OutlineLine {
 export interface OutlineFork {
   /** How many forks deep this card sits; the main line's own forks are 0. */
   depth: number;
+  /** The turn the fork card is, counted from the start: 0 is the opening. */
+  turn: number;
   /** The command on the card the branches fork from. */
   command?: string;
   /** The location in force at that card, asserted or carried down the path. */
@@ -135,12 +134,6 @@ export function narrowOutline(outline: Outline, keep: ReadonlySet<string>): { ou
 /** `player.location = Northwest Junction` → `Northwest Junction`. */
 const PLAYER_LOCATION = /^\s*player\.location\s*=\s*(.+?)\s*$/;
 
-/** A command is distinctive when at most this share of siblings contain it. */
-const DISTINCTIVE_SHARE = 1 / 3;
-
-/** How many runs a shape summary shows before it elides. */
-const SHAPE_RUNS = 5;
-
 /** The location a card asserts for the player, if it asserts one. */
 function assertedLocation(card: TreeCard): string | undefined {
   for (const state of card.assertions?.states ?? []) {
@@ -155,57 +148,17 @@ function turnsOf(cards: readonly TreeCard[]): TreeCard[] {
   return cards.filter((card) => card.type === 'turn');
 }
 
-/** `se wait wait wait` → `se › wait ×3`, elided past {@link SHAPE_RUNS}. */
-function shapeOf(commands: readonly string[]): string {
-  const runs: string[] = [];
-  for (let i = 0; i < commands.length; ) {
-    let j = i;
-    while (j < commands.length && commands[j] === commands[i]) j += 1;
-    runs.push(j - i === 1 ? commands[i] : `${commands[i]} ×${j - i}`);
-    i = j;
-  }
-  return runs.slice(0, SHAPE_RUNS).join(' › ') + (runs.length > SHAPE_RUNS ? ' …' : '');
-}
-
-/**
- * Name a line against its siblings.
- *
- * @param own      this line's commands in order
- * @param siblings every other line's commands at the same fork
- * @returns the name and how it was arrived at
- */
-function nameOf(
-  own: readonly string[],
-  siblings: readonly (readonly string[])[],
-): { name: string; nameKind: OutlineNameKind } {
-  if (own.length === 0) return { name: '(no turns yet)', nameKind: 'empty' };
-  if (siblings.length === 0) return { name: own[0], nameKind: 'distinctive' };
-
-  const share = new Map<string, number>();
-  for (const command of new Set(own)) {
-    share.set(command, siblings.filter((sibling) => sibling.includes(command)).length);
-  }
-  const rarest = Math.min(...share.values());
-  if (rarest <= siblings.length * DISTINCTIVE_SHARE) {
-    // Latest wins: a distinctive command late in the line describes it more
-    // sharply than the same rarity early, where siblings are still together.
-    const candidates = own.filter((command) => share.get(command) === rarest);
-    return { name: candidates[candidates.length - 1], nameKind: 'distinctive' };
-  }
-  return { name: shapeOf(own), nameKind: 'shape' };
-}
-
 /**
  * Read one line's manifest row from its cards.
  *
- * @param cards    the line's own cards (not its prefix)
- * @param lineId   the line's id (the branch's, or the document's root id)
- * @param siblings every other line at the same fork, as command lists
+ * @param cards  the line's own cards (not its prefix)
+ * @param lineId the line's id (the branch's, or the document's root id)
+ * @param names  every line's derived name, from {@link lineNamesOf}
  */
 function lineOf(
   cards: readonly TreeCard[],
   lineId: string,
-  siblings: readonly (readonly string[])[],
+  names: ReadonlyMap<string, LineName>,
 ): OutlineLine {
   const turns = turnsOf(cards);
   const commands = turns.map((turn) => turn.command ?? '');
@@ -216,8 +169,8 @@ function lineOf(
     if (here !== undefined) destination = here;
   }
 
-  const { name, nameKind } = nameOf(commands, siblings);
-  const line: OutlineLine = { lineId, name, nameKind, turns: turns.length };
+  const derived = names.get(lineId) ?? { name: lineId, kind: 'distinctive' as const };
+  const line: OutlineLine = { lineId, name: derived.name, nameKind: derived.kind, turns: turns.length };
   if (turns.length > 0) {
     line.start = commands[0];
     line.end = commands[commands.length - 1];
@@ -239,35 +192,36 @@ export function outlineOf(doc: TreeDocument): Outline {
     cards: readonly TreeCard[],
     lineId: string,
     depth: number,
+    turnsBefore: number,
     entering?: string,
   ): void => {
     let here = entering;
+    let turn = turnsBefore;
     for (const card of cards) {
+      if (card.type === 'turn') turn += 1;
       const asserted = assertedLocation(card);
       if (asserted !== undefined) here = asserted;
       const branches = card.branches ?? [];
       if (branches.length === 0) continue;
 
-      const sequences = branches.map((branch) =>
-        turnsOf(branch.cards).map((turn) => turn.command ?? ''));
-
       const fork: OutlineFork = {
         depth,
+        turn,
         locationAsserted: asserted !== undefined,
         parentLineId: lineId,
-        lines: branches.map((branch, index) =>
-          lineOf(branch.cards, branch.id, sequences.filter((_, i) => i !== index))),
+        lines: branches.map((branch) => lineOf(branch.cards, branch.id, names)),
       };
       if (card.command !== undefined) fork.command = card.command;
       if (here !== undefined) fork.location = here;
       forks.push(fork);
 
-      for (const branch of branches) walk(branch.cards, branch.id, depth + 1, here);
+      for (const branch of branches) walk(branch.cards, branch.id, depth + 1, turn, here);
     }
   };
 
-  const root = lineOf(doc.cards, doc.id, []);
-  walk(doc.cards, doc.id, 0, undefined);
+  const names = lineNamesOf(doc);
+  const root = lineOf(doc.cards, doc.id, names);
+  walk(doc.cards, doc.id, 0, 0, undefined);
 
   const lineCount = 1 + forks.reduce((total, fork) => total + fork.lines.length, 0);
   return { root, forks, lineCount };

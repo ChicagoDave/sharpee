@@ -113,8 +113,8 @@ Standing constraints for every phase:
   - **T-5 (#581):** watched only. If it recurs in any run in this plan, it is fixed here.
 - **Exit state**: T-1 and T-3 are fixed and pinned in both heads. David's T-2 result is recorded.
 - **Demonstration**: One run of the full SharpeeIDE scheme, and one of PaneHost.Tests, shows the new T-1 and T-3 cases passing. `findings.md` records each finding's before and after evidence (command and result, dated) and David's T-2 note.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-28)
+- **Demonstrated**: 2026-11-28, sessions 568216 and 73c1cd. T-1 (#850) and T-3 (#782) are built in both heads and pinned. In the Swift head the pins are `StoryTargetTests`, `LaunchFlowTests`, `StoryDocumentTypeRealPathTests` (which reads the built plist and registers the bundle with Launch Services) and `testALockStepThatNeverAnswersIsStoppedAndNamed`. In the Avalonia head they are `StoryOpenRequestsTests` and `LockStepTests`. Session 568216 reported `Executed 29 tests, with 0 failures (0 unexpected)`, `** TEST SUCCEEDED **` for the new and touched Swift cases, and `Failed: 8, Passed: 174, Total: 182` for PaneHost.Tests; the 8 failures are the env-gated ones that fail by design. Both runs were at 2026-11-29T02:58Z, after the last code edit. `findings.md` records David's T-2 result: all passed in both heads (Finder cold and warm, Open With, `open -a`, menus and chrome). #782 stays open with evidence, by David's ruling "a". [reported by session, unverified: the two test runs are quoted from session 568216's summary; neither has a passing event row]
+- **Status**: DONE
 
 ### Phase 3: Testing tab clarity: one name per line, an outline that shows the tree, and the small wording fixes
 - **Tier**: Medium
@@ -132,8 +132,8 @@ Standing constraints for every phase:
   - Each change gets a vitest case. A change that crosses the bridge also gets a case in `TestingSurfaceRealPathTests.swift`.
 - **Exit state**: The six findings read clearly in fresh captures, as David judges from the captures. The surface suites pass.
 - **Demonstration**: Phase 1's capture harness is re-run on the same stories, and `findings.md` shows each finding's before and after capture side by side. `npx vitest run --root tools/ide/web/testing-surface` and `TestingSurfaceRealPathTests` each pass in a single run, apart from any lens pin that Phase 4 still owns, which is named.
-- **Demonstrated**: 
-- **Status**: PENDING
+- **Demonstrated**: 2026-11-28, session 73c1cd. David judged the fresh captures with "a" ("They read clearly"). The capture harness was re-run on the same stories into `captures-phase3/`: `Executed 7 tests, with 0 failures (0 unexpected) in 27.126 (27.128) seconds`. `findings.md` (under C-9) sets each finding's before and after side by side: `main line` and `by line "west" at turn 15` against `root` and `by line weefpbmr "opening-iron-gates"`; `fork at turn 21 · 3 lines` against `north — ⌁ 2`; the main chip's `> east` against `> west`; `Rule paths 37 / 63` and `37 PASS 26 SKIPPED` against `Branches` and `DERIVED RULES · 63`; `ended` against the player's end prompt; and leading `✓`/`✗` marks. In one run each, `npx vitest run --root tools/ide/web/testing-surface` reported `Tests  2 failed | 287 passed (289)` and `TestingSurfaceRealPathTests` reported `Executed 30 tests, with 1 failure (0 unexpected)`. Every remaining red is a lens pin Phase 4 owns: `lens.test.ts`, `lens-real-path.test.ts` and `testRealSculleryRunsWhetstoneCardSelectsThePhraseInTheEditor` (34 vs 35). The branch-tester change is David's ruling "a" on C-1. [reported by session, unverified: the run counts are quoted from this session's tool output; no event-log row was checked]
+- **Status**: DONE
 
 ### Phase 4: Testing tab clarity: the Run column answers "do my tests pass?", the lens shows the missing descriptions, and cards stop shouting
 - **Tier**: Large
@@ -149,7 +149,7 @@ Standing constraints for every phase:
 - **Exit state**: C-4, C-5 and C-7 match the approved mock in fresh captures. The lens pins are green. The surface suites pass.
 - **Demonstration**: The capture harness is re-run, and `findings.md` shows fernhill's Run column before (848 lines) and after, with the new count quoted. `npx vitest run --root tools/ide/web/testing-surface`, the full SharpeeIDE scheme, and the outgoing plan's lens pins each pass in a single run.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-11-29)
 
 ### Phase 5: Suite health: every IDE suite in both heads passes, or each red is named
 - **Tier**: Medium

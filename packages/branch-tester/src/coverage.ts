@@ -194,7 +194,7 @@ export function branchCoverageOf(run: DerivedSuiteResult): BranchCoverage {
 export function formatDerivedRun(run: DerivedSuiteResult, storyFile?: string): string[] {
   const coverage = branchCoverageOf(run);
   const rows: string[] = [];
-  rows.push(`Derived rule tests (ADR-356): ${run.total} branch${run.total === 1 ? '' : 'es'}`);
+  rows.push(`Derived rule tests (ADR-356): ${run.total} rule path${run.total === 1 ? '' : 's'}`);
   for (const outcome of run.outcomes) {
     const site = siteOf(outcome.span, storyFile);
     switch (outcome.status) {
@@ -215,7 +215,7 @@ export function formatDerivedRun(run: DerivedSuiteResult, storyFile?: string): s
     }
   }
   rows.push('');
-  rows.push(`Branches exercised: ${coverage.exercised} / ${coverage.declared}`);
+  rows.push(`Rule paths exercised: ${coverage.exercised} / ${coverage.declared}`);
   if (coverage.failed > 0) {
     rows.push(`Derived failures: ${coverage.failed}`);
   }

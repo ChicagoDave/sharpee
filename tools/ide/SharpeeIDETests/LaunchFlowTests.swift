@@ -310,6 +310,61 @@ final class LaunchFlowTests: XCTestCase {
                      "a first launch has nothing to restore")
     }
 
+    // MARK: - A story opened from outside (T-1, GH #850)
+
+    func testLaunchedToOpenAStorySkipsTheLandingPage() throws {
+        let folly = try makeStoryProject("the-folly")
+        let story = folly.appendingPathComponent("the-folly.story")
+        let recorder = Recorder()
+        controller = MainWindowController()
+        window = try XCTUnwrap(controller.window)
+        window.makeKeyAndOrderFront(nil)
+        pump(0.05)
+        let coordinator = LaunchCoordinator(
+            window: window,
+            actions: LaunchCoordinator.Actions(
+                openProject: { recorder.opened.append($0) },
+                createStory: { _ in throw StoryHome.HomeError.projectAlreadyExists(folly) },
+                quit: { recorder.quitCount += 1 }),
+            storyRoot: tmp)
+
+        coordinator.begin(lastProject: nil, reopenDirectly: false, opening: story)
+        pump()
+
+        XCTAssertNil(coordinator.landingPage, "the author already chose; no modal asks again")
+        XCTAssertNil(window.attachedSheet)
+        XCTAssertTrue(coordinator.isFinished)
+        XCTAssertEqual(recorder.opened, [story])
+    }
+
+    func testOpeningAStoryWhileTheLandingPageIsUpTakesItDown() throws {
+        let folly = try makeStoryProject("the-folly")
+        let story = folly.appendingPathComponent("the-folly.story")
+        let (coordinator, recorder) = try launch()
+        XCTAssertNotNil(coordinator.landingPage, "precondition: the modal is on screen")
+
+        coordinator.open(story)
+        pump()
+
+        XCTAssertNil(coordinator.landingPage)
+        XCTAssertNil(window.attachedSheet, "no sheet is left asking a question already answered")
+        XCTAssertTrue(coordinator.isFinished)
+        XCTAssertEqual(recorder.opened, [story])
+    }
+
+    func testOpeningAStoryAfterLaunchOpensItDirectly() throws {
+        let first = try makeStoryProject("the-folly")
+        let second = try makeStoryProject("the-annex")
+        let (coordinator, recorder) = try launch(lastProject: first, reopenDirectly: true)
+        XCTAssertEqual(recorder.opened, [first], "precondition: launch finished on the last project")
+
+        coordinator.open(second.appendingPathComponent("the-annex.story"))
+        pump()
+
+        XCTAssertEqual(recorder.opened, [first, second.appendingPathComponent("the-annex.story")])
+        XCTAssertNil(coordinator.landingPage, "a finished launch never brings the modal back")
+    }
+
     // MARK: - Documented gap
     //
     // The Open… branch runs a real NSOpenPanel. Driving it would mean stubbing

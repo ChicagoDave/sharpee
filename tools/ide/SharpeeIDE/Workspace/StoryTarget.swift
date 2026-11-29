@@ -3,7 +3,7 @@
 // or a folder holding one at its top level. Recents filtering, session
 // restoration, and project loading all gate on this — a stale TypeScript
 // project is dropped rather than offered and failing at open time.
-// Public interface: StoryTarget.storyFile(in:), isStoryProject(_:).
+// Public interface: StoryTarget.storyFile(in:), isStoryProject(_:), openTarget(for:).
 // Owner context: tools/ide — Workspace.
 
 import Foundation
@@ -31,5 +31,36 @@ enum StoryTarget {
         guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir) else { return false }
         if !isDir.boolValue { return url.pathExtension == "story" }
         return storyFile(in: url) != nil
+    }
+
+    /// What opening `url` means: the project folder to load and the `.story`
+    /// file that is its Build target.
+    struct OpenTarget: Equatable {
+        /// The folder around the story (ADR-258 D2) — the project root.
+        let projectFolder: URL
+        /// The story the project is organized around.
+        let story: URL
+    }
+
+    /// Resolves anything the IDE can be asked to open — a `.story` file from
+    /// Finder or "Open With", or a project folder from the landing page — to
+    /// the project it belongs to.
+    ///
+    /// A `.story` file opens its parent folder with THAT file as the target,
+    /// even when the folder holds another story `storyFile(in:)` would prefer:
+    /// the author asked for this one. A folder opens with `storyFile(in:)`.
+    ///
+    /// - Parameter url: a file or folder URL.
+    /// - Returns: the target, or nil when `url` is missing or is neither a
+    ///   `.story` file nor a folder holding one.
+    static func openTarget(for url: URL) -> OpenTarget? {
+        guard isStoryProject(url) else { return nil }
+        var isDir: ObjCBool = false
+        _ = FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir)
+        if isDir.boolValue {
+            guard let story = storyFile(in: url) else { return nil }
+            return OpenTarget(projectFolder: url, story: story)
+        }
+        return OpenTarget(projectFolder: url.deletingLastPathComponent(), story: url)
     }
 }

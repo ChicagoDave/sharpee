@@ -68,7 +68,7 @@ describe('the offer (D1) — facts true at the card and not at boot', () => {
     const proposal = await request('mainline');
     expect(proposal.turn).toBe(2);
     expect(proposal.cardId).toBe('card0003');
-    expect(proposal.line).toEqual({ id: 'mainline', label: 'opening-hall' });
+    expect(proposal.line).toEqual({ id: 'mainline', label: 'main line' });
     expect(proposal.offer.map((o) => o.sentence)).toEqual(['the player is in the Landing', 'the note is read', 'the note has been read']);
     expect(proposal.block).toBeUndefined();
   });
@@ -140,7 +140,7 @@ describe('the set from the line (D2, D8) and the block (D4)', () => {
 
   it('a branch line reads its prefix too: the note was read before the fork', async () => {
     const proposal = await request('branch01', { turn: 3, fact: 'the player is in the Hall' });
-    expect(proposal.line).toEqual({ id: 'branch01', label: 'hall · north' });
+    expect(proposal.line).toEqual({ id: 'branch01', label: 'north' });
     expect(proposal.cardId).toBe('card0011');
     expect(proposal.rooms).toEqual(['the Hall', 'the Landing']);
     expect(proposal.verbs).toEqual(['read']);

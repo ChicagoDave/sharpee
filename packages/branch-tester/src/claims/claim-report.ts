@@ -147,9 +147,9 @@ export function claimSentence(row: ClaimResultRow): string {
     case 'line': {
       const broken = (row.locks ?? [])
         .filter((lock) => lock.outcome !== 'held')
-        .map((lock) => `; its lock at line ${lock.lineId} "${lock.label}" turn ${lock.turn} is NOT held there`)
+        .map((lock) => `; its lock on line "${lock.label}" at turn ${lock.turn} is NOT held there`)
         .join('');
-      return `by line ${row.line?.id} "${row.line?.label}" at turn ${row.line?.turn}${broken}`;
+      return `by line "${row.line?.label}" at turn ${row.line?.turn}${broken}`;
     }
     case 'witness':
       return `${unreached}${row.floored ? 'by walk ' : ''}at depth ${row.depth}: ${row.witness?.join(' / ')}`;
@@ -178,7 +178,7 @@ export function claimSentence(row: ClaimResultRow): string {
  * @returns the line, indented as the report prints it
  */
 export function claimLockLine(name: string, lock: ClaimLock): string {
-  const where = `line ${lock.lineId} "${lock.label}" at turn ${lock.turn}`;
+  const where = `line "${lock.label}" at turn ${lock.turn}`;
   if (lock.outcome === 'held') return `  lock "${name}" at ${where} — held there`;
   if (lock.outcome === 'not-held') return `  lock "${name}" at ${where} — NOT held there: ${lock.message}`;
   return `  lock "${name}" at ${where} — lock-unknown-claim: the fragment declares no claim of that name`;

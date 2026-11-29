@@ -1,0 +1,252 @@
+LINES
+2 lines · 1 fork point
+?
+main line
+north → open lantern
+6
+?
+▸
+fork at turn 4
+1 line
+main line
+OPENING
+
+The Ferry
+
+Story v0.0.1
+
+By Test Story
+
+Landing
+
+A river landing. A timetable is posted on a pole, and an iron lever stands by the ramp.
+
+contains "A river landing."
+Not contains…
+State…
+Event…
+Channel…
+Branch…
+TURN 2
+> north
+
+Ticket Hut
+
+A hut with a ticket window.
+
+You can see a biscuit and a ticket here.
+
+contains "A hut with a ticket window."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 3
+> take ticket
+
+Taken.
+
+contains "Taken."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 4
+> south
+
+Landing
+
+A river landing. A timetable is posted on a pole, and an iron lever stands by the ramp.
+
+contains "A river landing."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 5
+> pull lever
+
+The chain rattles and the ferry noses in to the landing.
+
+contains "the ferry noses in to the landing"
+state the ferry is docked
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+main line
+> east
+BRANCH
+wait
+> wait
+TURN 6
+> east
+
+Deck
+
+The deck of a flat ferry, riding low at the landing.
+
+You can see a lantern here.
+
+contains "The deck of a flat ferry"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 7
+> open lantern
+
+You open the lantern.
+
+contains "You open the lantern."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+COVERAGE
+story rebuilt since this run — unverified
+▾
+Rule paths
+3 / 3
+exercised 3 · 3 pass
+every declared rule path exercised
+Endings
+0 / 0
+▾
+Rooms
+3 / 4
+◌ far-bank
+TREE · 2 LINES
+2 PASS
+PASS
+main line
+edited since this run — unverified
+(opening)
+✓ contains "A river landing."
+> north
+✓ contains "A hut with a ticket window."
+> take ticket
+✓ contains "Taken."
+> south
+✓ contains "A river landing."
+> pull lever
+✓ contains "the ferry noses in to the landing"
+✓ state the ferry is docked
+> east
+✓ contains "The deck of a flat ferry"
+> open lantern
+✓ contains "You open the lantern."
+PASS
+wait
+edited since this run — unverified
+> wait
+✓ contains "Time passes"
+> east
+✓ contains "The deck of a flat ferry"
+> open lantern
+✓ contains "You open the lantern."
+✓ lock "the lantern is open"
+DERIVED RULES
+3 PASS STORY REBUILT SINCE — UNVERIFIED
+▸
+timetable
+1 ✓
+▸
+lever
+1 ✓
+▸
+story
+1 ✓
+CLAIMS: 4 OF 4 HELD (SEED 42)
+4 HELD
+the passenger is aboard
+HELD
+by line "main line" at turn 5
+the ticket is in hand
+HELD
+by line "main line" at turn 2
+the timetable has been read
+HELD
+not reached by any line; by walk at depth 1: read timetable
+the lantern is open
+HELD
+by line "main line" at turn 6
+lock "the lantern is open" at line "wait" at turn 7 — held there
+EXAMINABLE LENS · 11 FINDINGS
+11 NOT ANSWERED
+seed 42 · budget 30 s · every route typed
+rooms reached 2 of 4 declared
+not reached: Deck — the east way from Landing is guarded until the player deals with ferry
+not reached: Far Bank — no exit from any room leads here
+Findings are real: each phrase was executed through the engine in the state a route first reached its room in. Absence is not proof: rooms no route reached, and prose only shown in other states, were not examined.
+Not answered · 11
+"chain"
+Not answered
+in Landing
+ferry description · line 55
+"crossing"
+Not answered
+in Ticket Hut
+biscuit description · line 73
+"ferry ticket"
+Not answered
+in Ticket Hut
+ticket description · line 79
+"flat ferry"
+Not answered
+in Landing
+ferry description · line 55
+"hut"
+Not answered
+in Ticket Hut
+Ticket Hut description · line 27
+"iron lever"
+Not answered
+in Landing
+Landing description · line 20 · lever description · line 61
+"pole"
+Not answered
+in Landing
+Landing description · line 20
+"ramp"
+Not answered
+in Landing
+Landing description · line 21
+"river landing"
+Not answered
+in Landing
+Landing description · line 20
+"ticket window"
+Not answered
+in Ticket Hut
+Ticket Hut description · line 27
+"under cracked glass"
+Not answered
+in Landing
+timetable description · line 44
+10 cards passing, 12 assertions passing, 3 rules passing

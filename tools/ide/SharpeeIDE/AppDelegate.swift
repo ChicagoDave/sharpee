@@ -33,12 +33,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     private var hasFetchedToolchainVersions = false
 
     /// Root folder of the currently loaded project (the folder around the story,
-    /// ADR-258 D2). Nil when no project is loaded.
-    private var currentRepoRoot: URL?
+    /// ADR-258 D2). Nil when no project is loaded. Readable so a test can see
+    /// which project an open landed on.
+    private(set) var currentRepoRoot: URL?
 
     /// The `.story` file the open project is organized around (ADR-258 D2) —
     /// the Build target. Nil for a non-Chord folder; Build is disabled then.
-    private var currentStoryURL: URL?
+    private(set) var currentStoryURL: URL?
+
+    /// Stories AppKit asked us to open before the window existed. A cold
+    /// launch from Finder delivers `application(_:open:)` before
+    /// `applicationDidFinishLaunching`, so the request waits here and the
+    /// launch flow opens it instead of showing the landing page.
+    private var pendingOpenURL: URL?
 
     /// Versions reported by the resolved toolchain, displayed (not encoded) in
     /// the status bar and About panel per ADR-279 D1. Empty until the launch
@@ -105,8 +112,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
             })
         let coordinator = LaunchCoordinator(window: window, actions: actions)
         launchCoordinator = coordinator
+        let opening = pendingOpenURL
+        pendingOpenURL = nil
         coordinator.begin(lastProject: SessionStateStore.load()?.projectURL,
-                          reopenDirectly: ReopenLastStoryPreference.isEnabled)
+                          reopenDirectly: ReopenLastStoryPreference.isEnabled,
+                          opening: opening)
+    }
+
+    /// AppKit's open-documents entry: a `.story` double-clicked in Finder,
+    /// chosen with "Open With", dropped on the Dock icon, or passed to
+    /// `open -a`. Info.plist's `CFBundleDocumentTypes` is what makes macOS
+    /// send these here.
+    ///
+    /// The window holds one project, so of several URLs the first that is a
+    /// story opens and the rest are ignored. Before launch has finished the
+    /// URL is held for the launch flow; after, it goes through the launch
+    /// coordinator, the same path the landing page's choices take.
+    ///
+    /// - Parameters:
+    ///   - application: the app.
+    ///   - urls: the files or folders to open; anything that is not a story
+    ///     or a folder holding one is ignored.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard let url = urls.first(where: { StoryTarget.openTarget(for: $0) != nil }) else { return }
+        guard let coordinator = launchCoordinator else {
+            pendingOpenURL = url
+            return
+        }
+        coordinator.open(url)
     }
 
     /// One `sharpee --version` serves two consumers: ADR-279 D1's status-bar
@@ -174,19 +207,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     /// opens the empty state with a one-line explanation instead (ADR-258 D8).
     /// Recents and the landing page already filter those out; the Open panel
     /// cannot.
+    ///
+    /// `url` may be a `.story` file (Finder, "Open With") as well as a folder:
+    /// a file opens its folder with that file as the Build target, and comes
+    /// to the front in the editor, since it is what the author asked to see.
     func openProjectFromLaunch(_ url: URL) {
         guard let controller = mainWindowController else { return }
 
-        guard StoryTarget.isStoryProject(url) else {
+        guard let target = StoryTarget.openTarget(for: url) else {
             controller.showEmptyStateExplanation(
                 "“\(url.lastPathComponent)” is not a Chord story — the IDE opens .story files (the TypeScript author path was retired)")
             return
         }
 
-        let restored = SessionState.restorable(SessionStateStore.load(), opening: url)
-        loadProject(at: url, expandedFolderURLs: restored?.expandedFolderURLs ?? [])
+        let folder = target.projectFolder
+        let restored = SessionState.restorable(SessionStateStore.load(), opening: folder)
+        loadProject(at: folder, story: target.story,
+                    expandedFolderURLs: restored?.expandedFolderURLs ?? [])
         if let restored {
             replaySession(restored, into: controller)
+        }
+        if target.story == url {
+            controller.openDocument(at: target.story)
         }
         fetchToolchainVersionsOnce()
     }
@@ -358,10 +400,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
     /// Opens the project rooted at `url`. Centralized so that the Open Project panel,
     /// restore-session, and Open Recent all share the same path.
     /// `expandedFolderURLs` is honoured by restore-session; the menu paths leave it empty.
+    /// `story` names the Build target when the author opened a particular
+    /// `.story` file; otherwise the folder's own (`StoryTarget.storyFile(in:)`).
     ///
     /// Deliberately does NOT retitle the window: the title stays the product name
     /// (ADR-279 D1), and the open project is identified by the tree and status bar.
-    private func loadProject(at url: URL, expandedFolderURLs: [URL] = []) {
+    private func loadProject(at url: URL, story: URL? = nil, expandedFolderURLs: [URL] = []) {
         let project = Project(rootURL: url)
         mainWindowController?.loadProject(project, expandedFolderURLs: expandedFolderURLs)
         currentRepoRoot = url
@@ -369,7 +413,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSMenu
         // The open target is the folder's `.story` file (ADR-258 D2). Composing
         // it populates the tree and Problems straight from source — the IDE
         // never prompts for or runs npm/node_modules/init-browser.
-        currentStoryURL = StoryTarget.storyFile(in: url)
+        currentStoryURL = story ?? StoryTarget.storyFile(in: url)
 
         // The Testing tab binds the surface lazily on first visit (the D8
         // sidecar needs the composed story id); loadProject already cleared

@@ -78,9 +78,39 @@ See `fernhill/02-run.png`. *Size: S.*
 
 **C-9. Pass and fail line tints differ only by colour (#557).** *Size: S.*
 
+*Phase 3, 2026-11-28 (session 73c1cd) — after.* David ruled "a" on C-1: the outline's naming moves into `@sharpee/branch-tester` (`lineNamesOf` in `tree-document.ts`), so the tab and every CLI report share one name per line, and Coverage's "Branches" becomes "Rule paths" in both. Fresh captures are in `captures-phase3/`, from one run of the same harness: `TEST_RUNNER_SHARPEE_DIAGNOSIS_OUT=…/captures-phase3 xcodebuild test … -only-testing:SharpeeIDETests/TestingSurfaceDiagnosisTests` → `Executed 7 tests, with 0 failures (0 unexpected) in 27.126 (27.128) seconds`.
+
+| Finding | Before (`captures/`) | After (`captures-phase3/`) |
+|---|---|---|
+| C-1 | fernhill `02-run.txt`: outline `root`, header `main line`, claims `by line weefpbmr "opening-iron-gates" at turn 29` | `main line` in the outline, the header, the chips and the claims: `by line "main line" at turn 29`, `by line "west" at turn 15`. No old label or raw id in any `02-run.txt` or `01-boot.txt`. |
+| C-2 | fernhill `01-boot.txt`: `east — ⌁ 1`, `north — ⌁ 2` | `fork at turn 4 · 1 line` … `fork at turn 21 · 3 lines`. The room follows the turn when the tests assert one. The fork command is in the hover. `⌁` is gone, and the heading is outlined rather than filled grey. Same-named siblings get their position: `east (1)`, `east (2)` (#551). |
+| C-3 | orchard `01-boot.txt` line 243: main chip `opening-gate` / `> west` | main chip `main line` / `> east`, which is what turn 15 plays. A main line that ends at the fork reads `ends here`. |
+| C-6 | fernhill `02-run.txt` line 822: `Branches 37 / 63` and `DERIVED RULES · 63` / `37 PASS 26 ◌` | `Rule paths 37 / 63` and `DERIVED RULES` / `37 PASS 26 SKIPPED`. The CLI prints `Rule paths exercised: 37 / 63`. |
+| C-8 | orchard `02-run.txt` line 285: `[The story has ended. RESTART, RESTORE or UNDO]` | `ended` in the prompt label, with the placeholder "the story ended on this line — branch from an earlier card to play on". |
+| C-9 | outline pills: a 4-px tint stripe only | each tinted pill leads with `✓`, `✗`, `–` (unreached) or `?` (stale). See the `✓` beside `main line` in orchard `02-run.txt` line 3. |
+
+Changes outside the surface (David's "a", 2026-11-28): in `packages/branch-tester`, `lineNamesOf`/`lineNameOf`/`MAIN_LINE_NAME` replace `roomSlugOf`/`mainLineLabelOf`/`branchLineLabelOf`, and the walker, `claim-lock`, `claimSentence` and `claimLockLine` (now without the raw id) and `coverage.ts` ("Rule paths") all read them. In `packages/devkit`, `sharpee claim` names the line without its id; the id stays only in the command to type.
+
+Test runs, one each, 2026-11-28 (a re-run is named as one):
+- `pnpm --filter '@sharpee/branch-tester' test`: 5 failures remain, all in `examinable-lens-real-path.test.ts`. They expect lens format 3 and get 4, which is the outgoing lens step and unchanged by this phase; the rest pass.
+- `pnpm --filter '@sharpee/devkit' test test-tree-document claim` → `Tests  38 passed (38)` (after re-pinning one missed label).
+- `npx vitest run --root tools/ide/web/testing-surface` → `Tests  2 failed | 287 passed (289)`. The 2 are the baseline's lens pins, `lens.test.ts` and `lens-real-path.test.ts`.
+- `pnpm test:scripts` → `Tests  5 failed | 156 passed (161)`.
+  - Three were label pins. They were re-pinned, and `narrative-endings`/`narrative-names-the-cause` then read `Tests  9 passed (9)`.
+  - The other two are the "two processes produce the same events, timing aside" checks in `narrative-holds` and `narrative-playing-through`. `narrative-playing-through` passed alone (`Tests  4 passed (4)`), on a run made to check its re-pin. Not re-run for flakiness; open as a question below.
+- `xcodebuild test … -only-testing:SharpeeIDETests/TestingSurfaceRealPathTests` → `Executed 30 tests, with 1 failure (0 unexpected)`. That failure is the baseline scullery lens pin, `testRealSculleryRunsWhetstoneCardSelectsThePhraseInTheEditor` (34 vs 35), which Phase 4 owns. Getting there took one earlier run that had 4 failures, 3 of them label and derived-header pins, which were then re-pinned.
+
 ## Stability
 
 **T-1. A `.story` file can't be opened from Finder or with "Open With".** `open -a "…/Chord Writer.app" orchard.story` showed: "The document "orchard.story" could not be opened. Chord Writer cannot open files of this type." The built app's Info.plist has no `CFBundleDocumentTypes` (`PlistBuddy -c 'Print :CFBundleDocumentTypes'` gives "Does Not Exist"), and `project.yml` declares none. File › Open Project… is the only way in. *Size: S.*
+
+*After (Phase 2, 2026-11-28):*
+- *Swift head:* `project.yml` declares the `Chord Story` document type (`net.sharpee.chord-story`, extension `story`, exported, Editor/Owner). After `xcodegen generate`, `PlistBuddy -c 'Print :CFBundleDocumentTypes' SharpeeIDE/Info.plist` prints the entry instead of "Does Not Exist". `AppDelegate.application(_:open:)` routes the file through `LaunchCoordinator.open` (or, on a cold launch, `begin(opening:)` in place of the landing page). The opened `.story` becomes the Build target and comes to the front in the editor.
+- *Avalonia head:* `package-avalonia.sh` writes the same two keys. `StoryOpenRequests` carries the macOS File activation and the argv story to `ShellWindow`, which opens a held story before the last one.
+- *Evidence:*
+  - `xcodebuild test … -only-testing:SharpeeIDETests/StoryTargetTests -only-testing:SharpeeIDETests/LaunchFlowTests -only-testing:SharpeeIDETests/StoryDocumentTypeRealPathTests` → `Executed 27 tests, with 0 failures (0 unexpected) in 14.021 (14.031) seconds`, `** TEST SUCCEEDED **`. `StoryDocumentTypeRealPathTests` reads the built bundle's plist, asks Launch Services for the apps that open a `.story` (this build is listed), and hands the running host's own delegate a `.story`.
+  - `dotnet test PaneHost.Tests --filter "StoryOpenRequestsTests|StoryProjectTests"` → `Passed! - Failed: 0, Passed: 16, Skipped: 0, Total: 16`.
+- *Not automated:* AppKit and Avalonia turning a real Finder double-click into those calls. That goes on David's T-2 checklist.
 
 **T-2. The in-app walk wasn't finished.** I launched the debug build (it reads "Chord Writer 1.4.0" and restored the last project, UPPS) on a scratch orchard copy outside the repo. I drove it with System Events keystrokes, which went to the window you were using. I stopped and terminated the debug app. Two things I could see:
 - Outside the repo, the debug build resolves no `sharpee`: no workspace shim, none on the login PATH, and no vendored toolchain unless `SHARPEE_VENDOR_TOOLCHAIN=1`. That is the environment, not a defect.
@@ -88,7 +118,43 @@ See `fernhill/02-run.png`. *Size: S.*
 
 Question 3 below asks how to finish this.
 
+*T-2 checklist for David (Phase 2, 2026-11-28).* Claude does not drive the desktop (ruling 3), so these are yours.
+- **Before you start:** build the Swift head in Xcode, and the Avalonia head with `package-avalonia.sh --no-sign` (or use its last bundle under `tools/ide/release-avalonia/`). Use a scratch copy of a test story outside the repo, for example `test-stories/orchard`.
+- **Swift head (Chord Writer):**
+  1. With the app quit, double-click `orchard.story` in Finder. The app should open straight onto orchard, with `orchard.story` in the editor and no landing page.
+  2. With the app running on the landing page, double-click it again. The landing page should go away, and orchard should open.
+  3. With another story open, right-click `orchard.story`, choose Open With › Chord Writer, and check that orchard replaces it.
+  4. Run `open -a "Chord Writer" orchard.story` and check that it opens.
+  5. Menus and window chrome: File, Edit, View, Build, Test, Window. Do the items show and enable as you expect? Do the title strip and traffic lights look right in Light and Dark?
+- **Avalonia head:** do steps 1, 3 and 4 with "Chord Writer (Avalonia)", and step 5 on its menu bar.
+- **Lock… (either head):** a lock that answers looks as before. A hung lock now ends after 60 seconds with "The lock did not answer within 60 seconds…". You can only see that by luck, since nothing on the test stories hangs.
+- **Your result (2026-11-28, session 73c1cd):** all passed in both heads. David answered "a" to "All passed in both heads" for the Swift head's steps 1 to 5 and the Avalonia head's steps 1, 3, 4 and 5.
+
 **T-3. #782: `sharpee claim` hangs at or after a line's first `put`.** The Testing tab's Lock… gesture spawns `sharpee claim`, so a hang there leaves the tab waiting. I didn't reproduce it this session. *Size: M; cause not traced.*
+
+*Phase 2, 2026-11-28 — reproduction:*
+- **Where it was found, it no longer loads.** The story is the relighting snapshot (now `tutorials/relighting/chord-v4.1.0/chapter-38`, copied to scratch). `sharpee claim thelodge "the cistern is running" --at 104 --name probe-a --propose` stops at the load-time gate: "Chord load-time gate failed (77 error(s))" (ADR-410's removed folded kinds and `aka` lines, and missing `singular`/`plural`). Neither turn 104 nor 105 can be tried until the snapshot is migrated.
+- **On a test story it does not reproduce.** I used a scratch copy of `test-stories/lodge` with `put deed in strongbox` and `take deed` inserted after turn 7 of `ldgmain1` (Sharpee 5.7.1 · Chord 4.2.0):
+  - `timeout 60 sharpee claim ldgmain1 "the player has the deed" --at 9 --name probe-9 --propose` returned within the same second, with `needs verbs: turn, open, take, put`.
+  - The real write (no `--propose`, the path Lock… runs) printed "Written: appended to lodge.claims.chord … Pinned "the deed went back in the box" on card ldgtake2."
+  - `sharpee test lodge.story` then finished in about a second (exit 0), with a claim whose verbs list `put`.
+  - No `packages/chord` change touched `claims-cone.ts` or `claims-cone-rules.ts` since the issue was filed (`git log --since=2026-11-16` is empty).
+- **Cause:** still not traced. The hang either needs relighting's own world (the hoist), or it went away with an earlier change.
+- **Ruling (David, 2026-11-28, "a"):** #782 stays open with this evidence (posted as a comment on #782). The bounded wait is Phase 2's deliverable. Tracing the cause waits for whoever migrates the relighting snapshot under the outgoing plan's ADR-410 work.
+
+*After — the bounded wait (both heads):*
+- **Swift head:** `TestingSurfaceViewController.startLock` arms a `lockTimeout` (60 s) deadline. A step still running then is cancelled (SIGTERM, then SIGKILL), and the page is handed `{"kind":"error","message":"The lock did not answer within 60 seconds, so it was stopped. Check the claims file before trying again, or try an earlier turn."}`.
+- **Avalonia head:** `LockStep.RunAsync` does the same with a linked deadline token, killing the process tree. An author's own cancel still reads "The lock was cancelled.", and the shell's `_running` flag is released either way.
+- *Evidence:*
+  - `xcodebuild test … -only-testing:…/testALockStepThatNeverAnswersIsStoppedAndNamed -only-testing:…/testLockPostsSpawnTheRealClaimCommandAndHandBackItsObject` → `Executed 2 tests, with 0 failures (0 unexpected) in 2.077 (2.078) seconds`.
+  - `dotnet test PaneHost.Tests --filter "LockStepTests|StoryOpenRequestsTests"` → `Passed! - Failed: 0, Passed: 9, Skipped: 0, Total: 9`.
+  - The hung step in both is a stand-in process (a node script and `/bin/sh … exec sleep 30`), with each stub's justification in its test file. The real CLI on the Swift lock path is the existing `testLockPostsSpawnTheRealClaimCommandAndHandBackItsObject`.
+
+*Phase 2 full-suite runs (2026-11-28, one each):*
+- **SharpeeIDE scheme:** `Executed 659 tests, with 7 tests skipped and 1 failure (0 unexpected) in 71.128 (71.287) seconds`.
+  - The one failure is the baseline's scullery lens pin: `testRealSculleryRunsWhetstoneCardSelectsThePhraseInTheEditor`, "XCTAssertEqual failed: ("Optional(34)") is not equal to ("Optional(35)")". Phase 4 owns it.
+  - 659 is 641 plus the 11 new T-1/T-3 tests plus the 7 `TestingSurfaceDiagnosisTests`, which skip without their env var. Those 7 are counted now because `xcodegen generate` added the harness file to the project.
+- **PaneHost.Tests:** `Failed: 8, Passed: 174, Skipped: 0, Total: 182`. The 8 are the baseline's env-gated `SubprocessTests`, `ToolchainResolutionTests` and `DocumentsFolderTests`. The 9 new tests pass.
 
 **T-4. #550 (slow boot on secret-letter)** doesn't reproduce on any story that compiles today. Fernhill boots in 0.5 s and runs in 1.8 s. secret-letter doesn't compile under 4.2.0 (#847). My recommendation is to close #550 as not reproduced, or keep it until a large tree exists again.
 

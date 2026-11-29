@@ -688,7 +688,9 @@ body.ts-active .sharpee-window { display: none; }
   cursor: pointer;
 }
 .ts-outline-pill:hover { filter: brightness(1.12); }
-.ts-outline-fork { background: var(--ts-border); font-weight: 600; }
+/* A fork heading is a live control, not a disabled bar (finding C-2): an
+   outline, not a grey fill, and the same text colour as a line. */
+.ts-outline-fork { background: transparent; border: 1px solid var(--ts-border); font-weight: 600; color: var(--ts-fg); }
 .ts-outline-line { flex-direction: column; align-items: stretch; gap: 3px; }
 .ts-outline-here { outline: 1px solid var(--ts-accent); }
 /* Last-run verdicts (ADR-357 D4): a stripe on the pill's leading edge.
@@ -698,6 +700,12 @@ body.ts-active .sharpee-window { display: none; }
 .ts-outline-pill.ts-verdict-fail      { box-shadow: inset 4px 0 0 var(--ts-fail); }
 .ts-outline-pill.ts-verdict-unreached { border-left: 4px dashed var(--ts-warn); }
 .ts-outline-pill.ts-verdict-stale     { border-left: 4px dotted var(--ts-fg-faint); }
+/* The verdict's glyph (#557): pass and fail differ by shape, not colour alone. */
+.ts-verdict-mark { flex: none; width: 1em; text-align: center; font-weight: 700; }
+.ts-verdict-mark-pass { color: var(--ts-assert); }
+.ts-verdict-mark-fail { color: var(--ts-fail); }
+.ts-verdict-mark-unreached { color: var(--ts-warn); }
+.ts-verdict-mark-stale { color: var(--ts-fg-faint); }
 /* The position indicator (ADR-357 D7): where the visited line sits. */
 .ts-position {
   display: flex;

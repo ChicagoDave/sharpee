@@ -149,8 +149,8 @@ describe('a broken lock is a failed card (D6)', () => {
     const floor = createClaimFloor(IR, CLAIMS);
     const run = await runTreeDocument(tree(), loadGame, { lineObserver: { onCard: floor.onCard } });
     const rows = formatTreeDocumentRun(run);
-    expect(rows[0]).toBe('✓ opening-hall');
-    expect(rows[1]).toBe('✗ hall · north — north: lock "the note is in the Landing" not held here: the note is in the Hall');
+    expect(rows[0]).toBe('✓ main line');
+    expect(rows[1]).toBe('✗ north — north: lock "the note is in the Landing" not held here: the note is in the Hall');
     // The output of the `north` turn, indented four spaces, line by line.
     const output = rows.slice(2).filter((row) => row.startsWith('    '));
     expect(output.length).toBeGreaterThan(0);
@@ -171,12 +171,12 @@ describe('a broken lock is a failed card (D6)', () => {
     await runTreeDocument(tree(), loadGame, { lineObserver: { onCard: floor.onCard } });
     const result = await runClaims(IR, CLAIMS, loadGame, { seed: SEED, floor: floor.reading(), maxStates: 500, maxSeconds: 30, maxDepth: 20 });
     const report = formatClaimsRun(result);
-    expect(report).toContain('HELD  the Landing is reached — by line mainline "opening-hall" at turn 2; its lock at line branch01 "hall · north" turn 3 is NOT held there');
-    expect(report).toContain('HELD  the note has been read — by line mainline "opening-hall" at turn 1');
+    expect(report).toContain('HELD  the Landing is reached — by line "main line" at turn 2; its lock on line "north" at turn 3 is NOT held there');
+    expect(report).toContain('HELD  the note has been read — by line "main line" at turn 1');
     expect(report).toContain('UNPROVEN  the note is in the Landing — not reached by any line; no reachable state under its set satisfies it');
-    expect(report).toContain('  lock "the note is in the Landing" at line branch01 "hall · north" at turn 2 — NOT held there: the note is in the Hall');
-    expect(report).toContain('  lock "the Landing is reached" at line branch01 "hall · north" at turn 3 — NOT held there: the player is in the Hall');
-    expect(report).toContain('  lock "the note is in the Landing" at line branch01 "hall · north" at turn 5 — NOT held there: the note is in the Hall');
+    expect(report).toContain('  lock "the note is in the Landing" at line "north" at turn 2 — NOT held there: the note is in the Hall');
+    expect(report).toContain('  lock "the Landing is reached" at line "north" at turn 3 — NOT held there: the player is in the Hall');
+    expect(report).toContain('  lock "the note is in the Landing" at line "north" at turn 5 — NOT held there: the note is in the Hall');
     // Verdicts never gate (ADR-365 D9): the broken pins change no verdict count.
     expect([result.held, result.unproven]).toEqual([2, 1]);
 

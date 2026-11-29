@@ -57,9 +57,10 @@ describe('always recording (D3) — every turn is a card, the document is live',
     expect(model.cardAt(0)?.type).toBe('opening');
     // The record's own feed ordinal binds nothing: the opening is ordinal 0.
     expect(model.cardAt(1)).toBeUndefined();
-    // The room the opening left the player in labels the main line.
+    // The room the opening left the player in is recorded; the main line's
+    // name is "main line" whatever room it opens in (finding C-1).
     expect(model.roomOf(0)).toBe('Den');
-    expect(model.labelOf(model.mainLine)).toBe('opening-den');
+    expect(model.labelOf(model.mainLine)).toBe('main line');
   });
 
   it('a fresh opening card records the claims its record carries; a second opening record changes nothing', () => {
@@ -395,7 +396,7 @@ describe('branching (D2/D5) — the fork lives ON the card', () => {
     expect(model.prefixCommandsOf(id)).toEqual([]);
     play(model, 'north', 'Garden');
     expect(model.document.cards[0].branches![0].cards).toEqual([{ type: 'turn', command: 'north' }]);
-    expect(model.labelOf(id)).toBe('den · north');
+    expect(model.labelOf(id)).toBe('north');
   });
 
   it('forks on a mid-path card; the alternative records into its own line', () => {
@@ -433,6 +434,35 @@ describe('branching (D2/D5) — the fork lives ON the card', () => {
     expect(model.branchPointsOnPath()).toEqual([
       { ordinal: took, lineId: model.mainLine, siblings: [id] },
     ]);
+  });
+
+  it('the main chip reads what the main line plays next after the fork, not the fork card\'s own command (finding C-3)', () => {
+    const model = bootedModel();
+    const took = play(model, 'take lamp');
+    play(model, 'north', 'Garden');
+    play(model, 'wait', 'Garden');
+    model.branch(took, 'east')!;
+    play(model, 'east', 'Shed');
+
+    model.activateLine(model.mainLine);
+    const [point] = model.branchPointsOnPath();
+    expect(model.cardAt(point.ordinal)?.command).toBe('take lamp');
+    expect(model.continuationCommandOf(point)).toBe('north');
+  });
+
+  it('the main chip has no next command when the main line ends at the fork card', () => {
+    const model = bootedModel();
+    const took = play(model, 'take lamp');
+    const north = play(model, 'north', 'Garden');
+    model.branch(took, 'east')!;
+    play(model, 'east', 'Shed');
+    model.activateLine(model.mainLine);
+    // The tip cannot fork, so the main line is cut back to its fork card.
+    expect(model.tailCut(north)).not.toBeNull();
+
+    const [point] = model.branchPointsOnPath();
+    expect(point.ordinal).toBe(took);
+    expect(model.continuationCommandOf(point)).toBeUndefined();
   });
 
   it('ordinalOfCardId finds a card on the active path by its stable id and nothing off it (ADR-357 D9)', () => {
@@ -475,16 +505,18 @@ describe('branching (D2/D5) — the fork lives ON the card', () => {
 });
 
 describe('derived labels (Q-8) — computed, never persisted', () => {
-  it('labels the main line from its opening room and a branch from fork room + first command', () => {
+  it('names the main line "main line" and a branch by its derived name, the forked command while pending', () => {
     const model = bootedModel();
     const took = play(model, 'take lamp');
     play(model, 'north', 'Garden');
     const id = model.branch(took, 'east')!;
-    expect(model.labelOf(id)).toBe('den · east');   // pending command names it
+    expect(model.labelOf(id)).toBe('east');   // pending command names it
     play(model, 'east', 'Shed');
-    expect(model.labelOf(model.mainLine)).toBe('opening-den');
-    expect(model.labelOf(id)).toBe('den · east');
-    expect(treeText(model)).not.toContain('opening-den');
+    play(model, 'dig', 'Shed');
+    expect(model.labelOf(model.mainLine)).toBe('main line');
+    // An only branch is named by its first command — branch-tester's lineNamesOf.
+    expect(model.labelOf(id)).toBe('east');
+    expect(treeText(model)).not.toContain('main line');
   });
 
   it('two lines sharing a derived label keep distinct ids (GH #494)', () => {
@@ -497,13 +529,16 @@ describe('derived labels (Q-8) — computed, never persisted', () => {
     const second = model.branch(took, 'east')!;
     play(model, 'east', 'Shed');
 
-    expect(model.labelOf(first)).toBe(model.labelOf(second));
+    // Same command at one fork: the sibling position tells the names apart,
+    // and the ids were never the names.
+    expect(model.labelOf(first)).toBe('east (1)');
+    expect(model.labelOf(second)).toBe('east (2)');
     expect(first).not.toBe(second);
     expect(model.lineIds()).toEqual([model.mainLine, first, second]);
   });
 
-  it('a room-less branch label falls back to its sibling position, not its id', () => {
-    // No delivery carries a room, so no fork room is known.
+  it('a branch name needs no room: a room-less session names its lines all the same', () => {
+    // No delivery carries a room.
     const model = new TreeSessionModel('mini', 42);
     model.addTurn({ ordinal: 1, command: '', boot: true });
     model.addTurn({ ordinal: 2, command: 'take lamp', boot: false });
@@ -513,7 +548,7 @@ describe('derived labels (Q-8) — computed, never persisted', () => {
     model.activateLine(model.mainLine);
     const second = model.branch(2, 'west')!;
 
-    expect(model.labelOf(second)).toBe('branch-2 · west');
+    expect(model.labelOf(second)).toBe('west');
   });
 
   it('re-visiting a line rebinds its own cards instead of appending a second copy (GH #541)', () => {
@@ -745,7 +780,7 @@ describe('binding replay — restore re-derives the board from the document', ()
     model.activateLine(model.mainLine);
     model.addTurn({ ordinal: 9, command: 'south', boot: false, room: 'Den' });
     expect(model.document.cards).toHaveLength(4);
-    expect(model.labelOf('branch01')).toBe('garden · east');
+    expect(model.labelOf('branch01')).toBe('east');
   });
 
   it('a loaded tree keeps its persisted ids: the root is the main line, each branch its own line', () => {

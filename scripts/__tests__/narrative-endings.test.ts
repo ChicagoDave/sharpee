@@ -51,12 +51,12 @@ afterAll(() => {
   stopsShort?.cleanup();
 });
 
-const mainLine = (run: TestRun) => commandResults(run).filter((result) => lineLabel(run, result.file) === 'opening-gate');
+const mainLine = (run: TestRun) => commandResults(run).filter((result) => lineLabel(run, result.file) === 'main line');
 
 describe('END STATE cards prove their endings', () => {
   it('the main line ends at the gate with harvest-home, asserted from the engine\'s ending record', () => {
     const victory = commandResults(real).find((result) => result.ending === 'victory')!;
-    expect(lineLabel(real, victory.file)).toBe('opening-gate');
+    expect(lineLabel(real, victory.file)).toBe('main line');
     expect(victory.input).toBe('south');
     expect(victory.assertionResults).toContainEqual({ description: 'ending harvest-home', passed: true });
     expect(mainLine(real).at(-1)).toBe(victory);
@@ -64,7 +64,7 @@ describe('END STATE cards prove their endings', () => {
 
   it('the wait branch at the Hive Yard ends with stung', () => {
     const defeat = commandResults(real).find((result) => result.ending === 'defeat')!;
-    expect(lineLabel(real, defeat.file)).toBe('hive-yard · wait');
+    expect(lineLabel(real, defeat.file)).toBe('wait');
     expect(defeat.input).toBe('wait');
     expect(defeat.assertionResults).toContainEqual({ description: 'ending stung', passed: true });
   });

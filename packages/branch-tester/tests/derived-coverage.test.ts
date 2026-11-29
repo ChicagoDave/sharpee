@@ -63,7 +63,7 @@ describe('AC-8 — the report names unexercised branches by span', () => {
     expect(gap.span?.line).toBe(lineOf(source, 'on the player smelling while flicker is turning'));
 
     const report = formatDerivedRun(run, 'skip.story');
-    expect(report).toContain('Branches exercised: 3 / 4');
+    expect(report).toContain('Rule paths exercised: 3 / 4');
     expect(report).toContain('Not exercised (1):');
     expect(report.at(-1)).toBe(`  skip.story:${gap.span!.line} · brass bell · on smelling — predicate-is (a predicate over something other than a named entity)`);
     expect(report.some((line) => line.startsWith('✓ brass bell · on touching'))).toBe(true);
@@ -82,7 +82,7 @@ describe('AC-8 — the report names unexercised branches by span', () => {
     expect(coverage.gaps.map((gap) => gap.shape)).toEqual(['no-claims']);
 
     const report = formatDerivedRun(run, 'vine.story');
-    expect(report).toContain('Branches exercised: 7 / 8');
+    expect(report).toContain('Rule paths exercised: 7 / 8');
     expect(report).toContain('Derived failures: 1');
     const failure = report.find((line) => line.startsWith('✗ vine · on pruning · when flowering'));
     expect(failure).toMatch(/— silver-locket\.location = greenhouse: silver-locket\.location is /);

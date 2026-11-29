@@ -153,8 +153,8 @@ describe('sharpee test --tree over a tree document (ADR-307 Phase 2, REAL-PATH)'
     expect(out).toContain('Test tree: mini.tests/ (seed 42, 2 line(s))');
     // Derived labels (D2/Q-8): the main line from its opening room, the
     // branch from its fork room and first command.
-    expect(out).toContain('✓ opening-den');
-    expect(out).toContain('✓ den · look');
+    expect(out).toContain('✓ main line');
+    expect(out).toContain('✓ look');
     // Every assertion counts (David 2026-08-10): opening + examine + north on
     // the main line and the branch's look = 4 cards; their claims (incl. the
     // north card's contains + channel pair) = 5 assertions.
@@ -172,11 +172,11 @@ describe('sharpee test --tree over a tree document (ADR-307 Phase 2, REAL-PATH)'
       const { code, out } = await muted(() => runTestCommand(['--tree', projectDir]));
       expect(code).toBe(1);
       // The seam: exactly the examine claim, cited on its row.
-      expect(out).toContain('✗ opening-den');
+      expect(out).toContain('✗ main line');
       expect(out).toContain('gleams dully');
       // The branch forks BEFORE the seam card's claims broke anything
       // structural — it still runs and still passes (seams never block).
-      expect(out).toContain('✓ den · look');
+      expect(out).toContain('✓ look');
       expect(out).toContain('3 cards passing, 4 assertions passing, 1 card failing, 1 assertion failing');
     } finally {
       writeFileSync(join(projectDir, 'mini.story'), STORY);
@@ -314,7 +314,7 @@ describe('sharpee test --tree over a tree document (ADR-307 Phase 2, REAL-PATH)'
       );
       const { code, out } = await muted(() => runTestCommand(['--tree', bareDir]));
       expect(code).toBe(1);
-      expect(out).toContain('✗ opening-den');
+      expect(out).toContain('✗ main line');
       expect(out).toContain('has no assertion');
     } finally {
       rmSync(bareDir, { recursive: true, force: true });

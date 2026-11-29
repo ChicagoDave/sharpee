@@ -533,14 +533,14 @@ final class TestingSurfaceRealPathTests: XCTestCase {
 
         // The lineage cut: main's turn 3 hides while the branch is viewed;
         // the shared prefix stays visible. The chip row derives its labels
-        // (Q-8) — nothing persisted.
+        // (Q-8) — nothing persisted: "main line", and an only branch by its command.
         try await waitFor("""
         (function () {
           var main = document.querySelector('[data-ts-ordinal="3"]');
           var chips = document.querySelectorAll('.ts-branch-chip');
           if (!main || main.style.display !== 'none' || chips.length !== 2) return false;
-          return chips[0].textContent.indexOf('opening-iron-gates') !== -1 &&
-                 chips[1].textContent.indexOf('gravel-drive · east') !== -1 &&
+          return chips[0].textContent.indexOf('main line') !== -1 &&
+                 chips[1].querySelector('.ts-chip-title').textContent === 'east' &&
                  !!chips[1].className.match('ts-chip-selected');
         })()
         """, "the lineage cut and the derived chip labels")
@@ -1087,14 +1087,14 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         """) as? String
         let lines = (rows ?? "").split(separator: "\n").map(String.init)
         XCTAssertEqual(lines.count, 2, "one badged row per line; got: \(rows ?? "")")
-        XCTAssertTrue(lines.first?.hasPrefix("FAIL|opening-den|") == true,
-                      "the main line fails by its derived label; got: \(lines.first ?? "")")
+        XCTAssertTrue(lines.first?.hasPrefix("FAIL|main line|") == true,
+                      "the main line fails by its derived name; got: \(lines.first ?? "")")
         XCTAssertTrue(lines.first?.contains("does not contain \"no such text anywhere\"") == true,
                       "the first failure rides the row; got: \(lines.first ?? "")")
         // No turn count on the row: turns have no meaning unless the author
         // gives them meaning (David 2026-08-10).
-        XCTAssertEqual(lines.last, "PASS|den · look|",
-                       "the branch passes by its derived label, count-free")
+        XCTAssertEqual(lines.last, "PASS|look|",
+                       "the branch passes by its derived name, count-free")
 
         let buttonLabel = try await surface.evaluateInSurface(
             "document.getElementById('ts-run-btn').textContent") as? String
@@ -1380,13 +1380,14 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         }
         XCTAssertGreaterThan(branchesDeclared, 0, "fernhill declares rules")
 
-        // The derived section names the same count the ratio's denominator does,
-        // and its rows and groups account for every branch.
+        // The derived section is headed once, without a second copy of the
+        // Coverage total (finding C-6); its rows and groups account for every
+        // rule path the ratio's denominator counts.
         let sections = try await surface.evaluateInSurface(
             "Array.from(document.querySelectorAll('.ts-run-section')).map(function (e) { return e.firstChild.textContent; }).join('|')") as? String
         XCTAssertEqual(sections?.hasPrefix("tree · "), true, "the tree section heads the rows; got: \(sections ?? "nil")")
-        XCTAssertTrue(sections?.contains("derived rules · \(branchesDeclared)") == true,
-                      "the derived section counts every declared branch; got: \(sections ?? "nil")")
+        XCTAssertTrue(sections?.split(separator: "|").contains("derived rules") == true,
+                      "the derived section is headed without repeating the total; got: \(sections ?? "nil")")
         let accounted = try await surface.evaluateInSurface("""
         (function () {
           var open = document.querySelectorAll('.ts-derived-row').length;
@@ -1521,7 +1522,7 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         Array.from(document.querySelectorAll('.ts-claim-lock.ts-broken')).map(function (e) { return e.textContent; }).join('|')
         """) as? String
         XCTAssertEqual(broken,
-                       "lock \"the player is in the Landing\" at line k2m8w1cl \"opening-hall\" at turn 1 — NOT held there: the player is in the Hall",
+                       "lock \"the player is in the Landing\" at line \"main line\" at turn 1 — NOT held there: the player is in the Hall",
                        "the broken lock's line is the report's, and it is the only broken one")
     }
 
@@ -1609,6 +1610,48 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         XCTAssertTrue((refused["message"] as? String ?? "").contains("nowhere0"))
     }
 
+    /// T-3 (GH #782): a lock step that never answers is stopped at the
+    /// deadline and named in the tab, instead of leaving it waiting.
+    ///
+    /// STUB JUSTIFICATION (rule 13a): the step is a node script that records
+    /// its pid and never exits — a stand-in for a hung `sharpee claim`. The
+    /// hang does not reproduce on the real CLI today (lodge with `put`,
+    /// 2026-11-28), and this test is about the host's deadline, not the claim
+    /// walk. The real CLI on this same `startLock` path is
+    /// `testLockPostsSpawnTheRealClaimCommandAndHandBackItsObject` above.
+    func testALockStepThatNeverAnswersIsStoppedAndNamed() async throws {
+        let pidFile = tmp.appendingPathComponent("hung-claim.pid")
+        let hung = tmp.appendingPathComponent("hung-claim.js")
+        try """
+        require('fs').writeFileSync(\(jsString(pidFile.path)), String(process.pid));
+        setInterval(function () {}, 1000);
+        """.write(to: hung, atomically: true, encoding: .utf8)
+        let story = tmp.appendingPathComponent("probe.story")
+        try "story \"probe\"\n".write(to: story, atomically: true, encoding: .utf8)
+
+        try await boot()
+        surface.storyFile = story
+        surface.sharpeeExecutableOverride = hung
+        surface.saveDocuments = { true }
+        surface.lockTimeout = 1
+        _ = try await surface.evaluateInSurface("""
+        window.lockProbe = [];
+        window.__sharpeeTestingSurface.lockResult = function (text) { window.lockProbe.push(text); }; true
+        """)
+
+        surface.startLock(arguments: ["claim", "line0001", "--at", "1", "--json"])
+        XCTAssertTrue(surface.isLockRunning, "precondition: the step is running")
+        try await waitFor("window.lockProbe.length > 0", "the timed-out step's hand-back")
+
+        let text = try await surface.evaluateInSurface("window.lockProbe[0]") as? String
+        let object = try JSONSerialization.jsonObject(with: Data((text ?? "{}").utf8)) as? [String: Any]
+        XCTAssertEqual(object?["kind"] as? String, "error")
+        XCTAssertEqual(object?["message"] as? String, TestingSurfaceViewController.lockTimedOutMessage(1))
+        XCTAssertFalse(surface.isLockRunning, "the runner is free for the next step")
+        let pid = try XCTUnwrap(Int32(String(contentsOf: pidFile, encoding: .utf8)))
+        XCTAssertNotEqual(kill(pid, 0), 0, "the hung process is gone, not orphaned")
+    }
+
     // MARK: - The real client (rule 13a: no stand-ins anywhere on this path)
 
     /// Fernhill's REAL devkit-built bundle: the actual `index-testing.html`
@@ -1686,15 +1729,15 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         }
         XCTAssertTrue(landed, "the real branch's alternate must land as an ordinary feed turn")
 
-        // Exactly one coherent lineage, chips labelled off the REAL rooms.
+        // Exactly one coherent lineage, chips named by branch-tester's lineNamesOf.
         let coherent = try await surface.evaluateInSurface("""
         (function () {
           var chips = document.querySelectorAll('.ts-branch-chip');
           return document.querySelector('[data-ts-ordinal="4"]').style.display === 'none' &&
                  document.querySelector('[data-ts-ordinal="2"]').style.display !== 'none' &&
                  chips.length === 2 &&
-                 chips[0].textContent.indexOf('opening-iron-gates') !== -1 &&
-                 chips[1].textContent.indexOf('fountain-court · east') !== -1;
+                 chips[0].textContent.indexOf('main line') !== -1 &&
+                 chips[1].querySelector('.ts-chip-title').textContent === 'east';
         })()
         """)
         XCTAssertEqual(coherent as? Bool, true)

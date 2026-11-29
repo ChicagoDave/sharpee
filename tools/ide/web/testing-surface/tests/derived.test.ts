@@ -138,7 +138,7 @@ describe('derivedReportLines — golden against the CLI report', () => {
 
   it('renders the summary exactly as formatDerivedRun\'s tail and formatCoverageSummary print it, for the same run', () => {
     const summary = streamableDerivedSummary(branchCoverageOf(run), endings, rooms);
-    // The CLI's tail: from the blank line before `Branches exercised:`.
+    // The CLI's tail: from the blank line before `Rule paths exercised:`.
     const cliRun = formatDerivedRun(run, 'fernhill.story');
     const tail = cliRun.slice(cliRun.indexOf(''));
     const expected = [...tail, ...formatCoverageSummary(endings, rooms, 'fernhill.story')];
@@ -166,7 +166,7 @@ describe('derivedReportLines — golden against the CLI report', () => {
       ...formatCoverageSummary(fullEndings, fullRooms, 's.story'),
     ]);
     expect(derivedReportLines(summary, 's.story')).toEqual([
-      '', 'Branches exercised: 2 / 2', '', 'Endings reached: 1 / 1', 'Rooms entered: 2 / 2',
+      '', 'Rule paths exercised: 2 / 2', '', 'Endings reached: 1 / 1', 'Rooms entered: 2 / 2',
     ]);
   });
 

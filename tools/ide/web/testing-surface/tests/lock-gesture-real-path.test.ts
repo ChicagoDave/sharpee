@@ -138,7 +138,7 @@ describe.skipIf(!available)('the lock gesture through the real CLI (AC-6)', () =
     // And the next run holds the lock by line (AC-1 on the page's files).
     const test = await spawnCli([devkitCli, 'test', page], page);
     expect(test.status).toBe(0);
-    expect(test.stdout).toContain(`  lock "${fact}" at line mainline "opening-hall" at turn 2 — held there`);
+    expect(test.stdout).toContain(`  lock "${fact}" at line "main line" at turn 2 — held there`);
   }, 120_000);
 
   it('a refused step decodes as an error the page can say', async () => {

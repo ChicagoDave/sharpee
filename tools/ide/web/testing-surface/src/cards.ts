@@ -896,15 +896,18 @@ export class CardsView {
 
     // No turn counts on chips: turns have no meaning unless the author
     // gives them meaning (David 2026-08-10) — the fork command is the
-    // navigation cue, the count was noise.
-    const forkCommand = this.model.cardAt(point.ordinal)?.command ?? '';
+    // navigation cue, the count was noise. The main chip shows what its line
+    // plays NEXT, as each sibling shows what it plays first; the fork card's
+    // own command is shared by all of them and told nothing (finding C-3).
+    const next = this.model.continuationCommandOf(point);
+    const mainSpan = next === undefined ? 'ends here' : `&gt; ${escapeHtml(next)}`;
     const mainChip = document.createElement('div');
     mainChip.className = 'ts-branch-chip' +
       (selectedSibling === undefined ? ' ts-chip-selected' : '');
     mainChip.innerHTML =
       `<div class="ts-meta">branch</div>
        <div class="ts-chip-title">${escapeHtml(this.model.labelOf(point.lineId))}</div>
-       <div class="ts-chip-span">&gt; ${escapeHtml(forkCommand)}</div>`;
+       <div class="ts-chip-span">${mainSpan}</div>`;
     mainChip.addEventListener('click', () =>
       this.delegate.onSelectLine(point.lineId));
     container.appendChild(mainChip);
@@ -1440,9 +1443,10 @@ export class CardsView {
       return span;
     };
 
-    // Branches: exercised over declared; the bar splits pass from fail.
+    // Rule paths (the story's rule branches — not the tree's forks, finding
+    // C-6): exercised over declared; the bar splits pass from fail.
     const b = summary.branches;
-    const branchesOpen = ratioRow('branches', 'Branches', b.exercised, b.declared, b.failed, true);
+    const branchesOpen = ratioRow('branches', 'Rule paths', b.exercised, b.declared, b.failed, true);
     if (branchesOpen) {
       const block = detailBlock();
       const line = document.createElement('div');
@@ -1458,7 +1462,7 @@ export class CardsView {
       if (b.gaps.length === 0 && b.declared > 0) {
         const hint = document.createElement('div');
         hint.className = 'ts-hint';
-        hint.textContent = 'every declared branch exercised';
+        hint.textContent = 'every declared rule path exercised';
         block.appendChild(hint);
       }
     }
@@ -1615,13 +1619,15 @@ export class CardsView {
   private renderDerivedRows(results: HTMLElement, rows: DerivedBranchRow[], stale = false): void {
     const groups = groupDerivedRows(rows);
     const counts: Array<[string, string]> = groups.passed > 0 ? [[`${groups.passed} pass`, 'ts-count-pass']] : [];
-    if (groups.failed > 0) counts.push([`${groups.failed} ✗`, 'ts-count-fail']);
+    // Counts in words, not glyphs, and no total: Coverage's "Rule paths" row
+    // already gives it, and a second copy read as a different number (C-6).
+    if (groups.failed > 0) counts.push([`${groups.failed} fail`, 'ts-count-fail']);
     if (groups.errors > 0) counts.push([`${groups.errors} error${groups.errors === 1 ? '' : 's'}`, 'ts-count-fail']);
-    if (groups.skipped > 0) counts.push([`${groups.skipped} ◌`, 'ts-count-skip']);
+    if (groups.skipped > 0) counts.push([`${groups.skipped} skipped`, 'ts-count-skip']);
     // The derived tier reads the story, so only a build change makes its
     // results stale (ADR-357 D11); the header says so once, not per row.
     if (stale) counts.push(['story rebuilt since — unverified', 'ts-count-skip']);
-    results.appendChild(this.sectionHeader(`derived rules · ${rows.length}`, counts));
+    results.appendChild(this.sectionHeader('derived rules', counts));
 
     for (const failure of groups.failures) {
       const rowEl = document.createElement('div');

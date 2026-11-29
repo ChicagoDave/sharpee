@@ -217,6 +217,30 @@ targets:
         LSApplicationCategoryType: public.app-category.developer-tools
         NSSupportsAutomaticTermination: true
         NSSupportsSuddenTermination: true
+        # --- .story documents (T-1, GH #850) ------------------------------
+        # Without these two keys Launch Services knows no app for `.story`:
+        # Finder's double-click, "Open With" and `open -a` all answered "Chord
+        # Writer cannot open files of this type", and File › Open Project… was
+        # the only way in. The type is exported because Chord Writer owns the
+        # format; it conforms to plain text so Quick Look and other editors can
+        # still read the source. The Avalonia head declares the identical type
+        # (the Info.plist package-avalonia.sh writes) so either head can be the
+        # handler.
+        # AppDelegate.application(_:open:) receives what these route here.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Chord Story
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Owner
+            LSItemContentTypes:
+              - net.sharpee.chord-story
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: net.sharpee.chord-story
+            UTTypeDescription: Chord Story
+            UTTypeConformsTo:
+              - public.plain-text
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - story
         # --- Sparkle auto-update (ADR-279 D7) ---------------------------
         # These two are a pair, and both are effectively permanent once a
         # Sparkle-carrying build is in an author's hands: the running app polls

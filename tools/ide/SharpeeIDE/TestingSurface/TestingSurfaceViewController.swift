@@ -154,6 +154,22 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
     private let lockRunner = TestRunner()
     private var lockRelay: LockRelay?
 
+    /// How long one lock step may run before the host stops it (T-3, GH
+    /// #782: `sharpee claim` has been seen never to return, and the page
+    /// waits on its one object). A claim on the test stories answers in
+    /// about a second. Settable so a test can bound a hung step quickly.
+    var lockTimeout: TimeInterval = 60
+
+    /// Fires `lockTimeout` after a step starts; invalidated when it exits.
+    private var lockDeadline: Timer?
+
+    /// Set when the deadline, not the CLI, ended the step, so its exit is
+    /// reported as a timeout rather than as whatever the killed process left.
+    private var lockTimedOut = false
+
+    /// True while a lock step's process is alive.
+    var isLockRunning: Bool { lockRunner.isRunning }
+
     /// The run in flight's stderr, kept for its exit note: the walker's
     /// refusal reasons (a malformed document, a missing CLI) exist only
     /// there, and a non-zero exit with nothing on the stream would
@@ -469,7 +485,8 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
     /// same executable resolution and spawn path as a run. The CLI's stdout
     /// — one JSON object — goes back to the page whole; a step that cannot
     /// start goes back as an `error` object in the same shape, so the page
-    /// says why where the author clicked.
+    /// says why where the author clicked. A step still running after
+    /// `lockTimeout` is stopped and goes back as an `error` saying so.
     func startLock(arguments: [String]) {
         guard let storyFile else {
             relayLockResult(Self.lockErrorObject("No story is wired to this surface, so nothing can be locked."))
@@ -486,8 +503,13 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
         }
         let relay = LockRelay { [weak self] stdout, stderr, exitCode in
             guard let self else { return }
+            self.lockDeadline?.invalidate()
+            self.lockDeadline = nil
             let trimmed = stdout.trimmingCharacters(in: .whitespacesAndNewlines)
-            if trimmed.isEmpty {
+            if self.lockTimedOut {
+                self.lockTimedOut = false
+                self.relayLockResult(Self.lockErrorObject(Self.lockTimedOutMessage(self.lockTimeout)))
+            } else if trimmed.isEmpty {
                 let reason = stderr.trimmingCharacters(in: .whitespacesAndNewlines)
                 self.relayLockResult(Self.lockErrorObject(reason.isEmpty ? "The lock command exited \(exitCode) and printed nothing." : reason))
             } else {
@@ -504,14 +526,38 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
                              arguments: ["node", executable.path] + full,
                              workingDirectory: directory,
                              environment: ShellEnvironment.buildEnvironment())
+            armLockDeadline()
         } else if let sharpee = ComposeRunner.resolveSharpee(near: storyFile) {
             lockRunner.start(executable: sharpee, arguments: full,
                              workingDirectory: directory,
                              environment: ShellEnvironment.buildEnvironment())
+            armLockDeadline()
         } else {
             lockRelay = nil
             relayLockResult(Self.lockErrorObject("sharpee not found — install the Sharpee CLI (or open a story inside a Sharpee checkout) to lock a claim."))
         }
+    }
+
+    /// Starts the step's deadline: past `lockTimeout`, a step still running
+    /// is cancelled (SIGTERM, then SIGKILL — TestRunner.cancel), and its exit
+    /// reaches the relay marked as a timeout.
+    private func armLockDeadline() {
+        precondition(lockTimeout > 0, "a lock step needs a positive limit")
+        lockDeadline?.invalidate()
+        lockDeadline = Timer.scheduledTimer(withTimeInterval: lockTimeout, repeats: false) { _ in
+            Task { @MainActor [weak self] in
+                guard let self, self.lockRunner.isRunning else { return }
+                self.lockTimedOut = true
+                self.lockRunner.cancel()
+            }
+        }
+    }
+
+    /// What the author is told when a step outlives `limit`. Matches the
+    /// Avalonia head's LockStep.TimedOutMessage word for word.
+    static func lockTimedOutMessage(_ limit: TimeInterval) -> String {
+        "The lock did not answer within \(Int(limit)) seconds, so it was stopped. "
+            + "Check the claims file before trying again, or try an earlier turn."
     }
 
     /// The `error` object the page decodes like the CLI's own.

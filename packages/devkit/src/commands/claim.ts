@@ -207,7 +207,9 @@ export async function runClaimCommand(rest: string[]): Promise<number> {
   }
 
   const where: ClaimJsonWhere = { line: proposal.line, turn: proposal.turn, ...(proposal.cardId !== undefined ? { cardId: proposal.cardId } : {}) };
-  const whereText = `turn ${proposal.turn} of line ${proposal.line.id} "${proposal.line.label}"`;
+  // The line by name, as every report names it; the id stays only in the
+  // command to type below, where it is the line's address.
+  const whereText = `turn ${proposal.turn} of line "${proposal.line.label}"`;
   if (proposal.fact === undefined) {
     return emit({ kind: 'offer', ...where, offer: proposal.offer.map((offer: LockOffer) => offer.sentence) }, () => [
       `At ${whereText}, true now and not at boot:`,

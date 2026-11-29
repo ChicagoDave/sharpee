@@ -72,7 +72,7 @@ describe('seed T — the smoker is never placed', () => {
     const report = spawnCli(['test', unplaced.dir]);
     expect(report.status).toBe(1);
     const lines = report.stdout.split('\n');
-    const failedLine = lines.findIndex((line) => line.startsWith('✗ opening-gate'));
+    const failedLine = lines.findIndex((line) => line.startsWith('✗ main line'));
     expect(failedLine).toBeGreaterThan(-1);
     expect(lines[failedLine + 1]).toBe('  "smoker" is the bee smoker, which is placed nowhere and never moved into play.');
     expect(lines[failedLine + 2]).toBe('  Give it a place (in the Press House) or move it into play.');

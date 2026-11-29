@@ -14,7 +14,6 @@ import {
   TREE_DOCUMENT_VERSION,
   TREE_MANIFEST_FILE_NAME,
   assembleTree,
-  branchLineLabelOf,
   checkCanonicalTree,
   channelIdsReferencedBy,
   createSegmentId,
@@ -22,8 +21,9 @@ import {
   emptyTreeDocument,
   endingIdsDeclaredBy,
   ensureSegmentIds,
-  mainLineLabelOf,
-  roomSlugOf,
+  lineNameOf,
+  lineNamesOf,
+  MAIN_LINE_NAME,
   segmentTree,
   splitChannelClaimId,
   treeDirectoryNameFor,
@@ -483,8 +483,8 @@ describe('edits touch only what they change (AC-1, AC-4)', () => {
 
 describe('equal labels never share an identity (AC-5, GH #494)', () => {
   it('two branches whose derived labels are equal carry distinct ids, and no lookup crosses', () => {
-    // Two forks from the same room, each branch typing the same first command:
-    // both derive the label `<room> · east`.
+    // Two forks, each with one branch typing the same command: both lines
+    // derive the name `east` — one per fork, so neither is suffixed.
     const document: TreeDocument = withCardIds({
       ...emptyTreeDocument('s', 1, 'root0000'),
       cards: [
@@ -495,10 +495,7 @@ describe('equal labels never share an identity (AC-5, GH #494)', () => {
     const reread = assembled(segmentTree(document));
     const { lines } = flattenTreeLines(reread);
     const branches = lines.filter((line) => line.parentId !== undefined);
-    expect(branches.map((line) => branchLineLabelOf('den', line.ordinal!, line.firstCommand))).toEqual([
-      'den · east',
-      'den · east',
-    ]);
+    expect(branches.map((line) => lineNameOf(reread, line.id))).toEqual(['east', 'east']);
     expect(branches.map((line) => line.id)).toEqual(['first000', 'second00']);
     const byId = new Map(lines.map((line) => [line.id, line]));
     expect(byId.size).toBe(lines.length);
@@ -853,24 +850,78 @@ describe('splitChannelClaimId — the longest captured channel that prefixes the
   });
 });
 
-describe('derived-label helpers — one formatting for both consumers (D2/Q-8)', () => {
-  it('slugs a room name the way labels carry it', () => {
-    expect(roomSlugOf('Iron Gates')).toBe('iron-gates');
-    expect(roomSlugOf("The Butler's Pantry")).toBe('the-butler-s-pantry');
-    expect(roomSlugOf('   ')).toBeUndefined();
-    expect(roomSlugOf(undefined)).toBeUndefined();
+describe('line names — one name per line, read off the document (D2/Q-8, finding C-1)', () => {
+  const fork = (branches: string[][]): TreeDocument => ({
+    ...emptyTreeDocument('s', 1, 'root0000'),
+    cards: [
+      { type: 'opening' },
+      turn('look', {
+        continuation: 'maincont',
+        branches: branches.map((commands, index) => ({ id: `branch0${index}`, cards: commands.map((command) => turn(command)) })),
+      }),
+      turn('wait'),
+    ],
   });
 
-  it('labels the main line from its opening room, with a roomless fallback', () => {
-    expect(mainLineLabelOf('den')).toBe('opening-den');
-    expect(mainLineLabelOf(undefined)).toBe('opening-start');
+  it('names the main line "main line", whatever it plays', () => {
+    const doc = fork([['east']]);
+    expect(lineNamesOf(doc).get('root0000')).toEqual({ name: MAIN_LINE_NAME, kind: 'main' });
+    expect(MAIN_LINE_NAME).toBe('main line');
   });
 
-  it('labels a branch from fork room and first command, degrading by piece', () => {
-    expect(branchLineLabelOf('den', 1, 'look')).toBe('den · look');
-    // The room-less fallback is the branch's sibling position — display only.
-    expect(branchLineLabelOf(undefined, 3, 'east')).toBe('branch-3 · east');
-    expect(branchLineLabelOf('den', 1, undefined)).toBe('den · (empty)');
+  it('names a branch by the command its siblings lack, the latest rare one winning', () => {
+    // Three lines that all start `se`: the first command names none of them.
+    const doc = fork([
+      ['se', 'wait', 'attack mercenaries'],
+      ['se', 'wait', 'kick mercenaries'],
+      ['se', 'north', 'wait'],
+      ['se', 'wait', 'wait'],
+    ]);
+    const names = lineNamesOf(doc);
+    expect(names.get('branch00')).toEqual({ name: 'attack mercenaries', kind: 'distinctive' });
+    expect(names.get('branch01')).toEqual({ name: 'kick mercenaries', kind: 'distinctive' });
+    expect(names.get('branch02')).toEqual({ name: 'north', kind: 'distinctive' });
+  });
+
+  it('names a branch with nothing rare in it by its shape', () => {
+    const doc = fork([
+      ['se', 'wait', 'wait', 'wait'],
+      ['se', 'wait', 'north'],
+      ['se', 'wait', 'south'],
+    ]);
+    expect(lineNamesOf(doc).get('branch00')).toEqual({ name: 'se › wait ×3', kind: 'shape' });
+  });
+
+  it('names a branch with no turns yet, and an only branch by its first command', () => {
+    expect(lineNamesOf(fork([[]])).get('branch00')).toEqual({ name: '(no turns yet)', kind: 'empty' });
+    expect(lineNamesOf(fork([['east', 'north']])).get('branch00')).toEqual({ name: 'east', kind: 'distinctive' });
+  });
+
+  it('tells apart two siblings that come out with the same name by their sibling position', () => {
+    // Each line's rarest command is `east`, which no other line holds twice.
+    const doc = fork([['east'], ['east'], ['north'], ['south'], ['west'], ['up'], ['down']]);
+    const names = lineNamesOf(doc);
+    expect(names.get('branch00')?.name).toBe('east (1)');
+    expect(names.get('branch01')?.name).toBe('east (2)');
+    expect(names.get('branch02')?.name).toBe('north');
+  });
+
+  it('names a nested branch against its own fork, and falls back to the id for a line it does not hold', () => {
+    const doc: TreeDocument = {
+      ...emptyTreeDocument('s', 1, 'root0000'),
+      cards: [
+        turn('look', {
+          branches: [{
+            id: 'outer000',
+            cards: [turn('east', { branches: [{ id: 'inner000', cards: [turn('dig')] }, { id: 'inner001', cards: [turn('climb')] }] })],
+          }],
+        }),
+      ],
+    };
+    const names = lineNamesOf(doc);
+    expect(names.get('inner000')?.name).toBe('dig');
+    expect(names.get('inner001')?.name).toBe('climb');
+    expect(lineNameOf(doc, 'missing0')).toBe('missing0');
   });
 });
 

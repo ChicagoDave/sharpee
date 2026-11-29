@@ -9,7 +9,7 @@
  * that would reintroduce the walk.
  */
 import { describe, expect, it } from 'vitest';
-import { endingOf, endingIdOf, blocksCommand } from '../src/ending.js';
+import { endingOf, endingIdOf, blocksCommand, endedPromptOf, ENDED_PROMPT_LABEL, ENDED_PROMPT_HINT } from '../src/ending.js';
 
 const ending = (kind: string) => [{
   channel: 'story-ending',
@@ -103,5 +103,21 @@ describe('endingIdOf — the id an END STATE card declares (ADR-356 D4)', () => 
     expect(endingIdOf(record(null))).toBeUndefined();
     expect(endingIdOf([])).toBeUndefined();
     expect(endingIdOf(undefined)).toBeUndefined();
+  });
+});
+
+describe('endedPromptOf — the input row once the story has ended (finding C-8)', () => {
+  const platform = { label: '[The story has ended. RESTART, RESTORE or UNDO]', placeholder: '' };
+
+  it('replaces the player\'s end-of-story prompt with what the Testing tab can do', () => {
+    const shown = endedPromptOf(true, platform);
+    expect(shown).toEqual({ label: ENDED_PROMPT_LABEL, placeholder: ENDED_PROMPT_HINT });
+    expect(shown.label).toBe('ended');
+    expect(shown.placeholder).toContain('branch from an earlier card');
+    expect(`${shown.label} ${shown.placeholder}`).not.toMatch(/RESTART|RESTORE|UNDO/);
+  });
+
+  it('hands the row back to the platform\'s own prompt while the story is live', () => {
+    expect(endedPromptOf(false, { label: '>', placeholder: '' })).toEqual({ label: '>', placeholder: '' });
   });
 });

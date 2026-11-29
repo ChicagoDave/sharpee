@@ -70,8 +70,8 @@
  * createSegmentId, emptyTreeDocument, ensureSegmentIds, segmentTree,
  * assembleTree, diffTreeFiles, checkCanonicalTree, TreeCanonicalCheck,
  * channelIdsReferencedBy, splitChannelClaimId,
- * endingIdsDeclaredBy, roomSlugOf, mainLineLabelOf, branchLineLabelOf,
- * turnOfCard.
+ * endingIdsDeclaredBy, MAIN_LINE_NAME, LineNameKind, LineName, lineNamesOf,
+ * lineNameOf, turnOfCard.
  * Owner context: @sharpee/branch-tester — the Chord/IDE testing world's
  * harness (transcript-tester's text world is a different format and is
  * untouched by this module).
@@ -614,53 +614,137 @@ export function checkCanonicalTree(files: TreeFiles): TreeCanonicalCheck {
 }
 
 // ---------------------------------------------------------------------------
-// Derived labels (ADR-307 D2/Q-8, ADR-355 D5) — shared formatting, never persisted.
+// Line names (ADR-307 D2/Q-8, ADR-355 D5) — derived, shared, never persisted.
 // ---------------------------------------------------------------------------
+//
+// ONE name per line, read off the document alone, so the Testing tab's
+// outline, its position header, its run column and claims, and every CLI
+// report call a line the same thing — before anything is played (ide-stable
+// finding C-1; David, 2026-11-28, ruling "a").
+//
+// Naming against siblings is the hard part, and the two obvious answers are
+// wrong on real data. A line's FIRST command names nothing: one secret-letter
+// fork had nine siblings all starting `se`. The command where it first
+// DIVERGES is accurate and often useless: a line of `se › wait ×7` diverges
+// on its seventh wait and comes out named "wait". So a line is named by the
+// command its siblings are least likely to contain — the rarest, latest
+// occurrence winning, because later is more specific. When even the rarest
+// is shared by more than a third of its siblings, nothing in the line is
+// distinctive, and the name describes its SHAPE instead (`se › wait ×7`).
+// Two siblings that still come out with the same name are told apart by
+// their sibling position (`east (1)`, `east (2)`).
 
-/**
- * A room name as labels carry it: lowercased, non-alphanumerics collapsed to
- * single hyphens (`Iron Gates` → `iron-gates`). Undefined in, undefined out.
- *
- * @param name the room's display name, if known.
- * @returns the slug, or undefined when nothing usable remains.
- */
-export function roomSlugOf(name: string | undefined): string | undefined {
-  if (name === undefined) return undefined;
-  const slug = name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return slug.length > 0 ? slug : undefined;
+/** The main line's name, wherever a line is named. */
+export const MAIN_LINE_NAME = 'main line';
+
+/** How a line's name was arrived at. */
+export type LineNameKind =
+  /** The document's root line: always {@link MAIN_LINE_NAME}. */
+  | 'main'
+  /** A command few or none of its siblings contain. */
+  | 'distinctive'
+  /** Nothing in it is rare, so the name describes its shape. */
+  | 'shape'
+  /** The line has no typed turns yet. */
+  | 'empty';
+
+/** One line's derived name. */
+export interface LineName {
+  readonly name: string;
+  readonly kind: LineNameKind;
+}
+
+/** A command is distinctive when at most this share of siblings contain it. */
+const DISTINCTIVE_SHARE = 1 / 3;
+
+/** How many runs a shape name shows before it elides. */
+const SHAPE_RUNS = 5;
+
+/** The name of a line with no typed turns yet. */
+const EMPTY_LINE_NAME = '(no turns yet)';
+
+/** `se wait wait wait` → `se › wait ×3`, elided past {@link SHAPE_RUNS} runs. */
+function shapeOf(commands: readonly string[]): string {
+  const runs: string[] = [];
+  for (let i = 0; i < commands.length; ) {
+    let j = i;
+    while (j < commands.length && commands[j] === commands[i]) j += 1;
+    runs.push(j - i === 1 ? commands[i] : `${commands[i]} ×${j - i}`);
+    i = j;
+  }
+  return runs.slice(0, SHAPE_RUNS).join(' › ') + (runs.length > SHAPE_RUNS ? ' …' : '');
+}
+
+/** A branch's own typed commands, in card order. */
+function typedCommandsOf(cards: readonly TreeCard[]): string[] {
+  return cards
+    .filter((card) => card.type === 'turn' && card.command !== undefined)
+    .map((card) => card.command!);
 }
 
 /**
- * The main line's derived label: `opening-<room>` from the room the game
- * opens in, `opening-start` when no room is known.
+ * Name one branch against the other branches at its fork.
  *
- * @param roomSlug the opening room's slug ({@link roomSlugOf}).
- * @returns the label.
+ * @param own this branch's typed commands, in order.
+ * @param siblings every other branch's typed commands at the same fork.
+ * @returns the name and how it was arrived at.
  */
-export function mainLineLabelOf(roomSlug: string | undefined): string {
-  return `opening-${roomSlug ?? 'start'}`;
+function branchNameOf(own: readonly string[], siblings: readonly (readonly string[])[]): LineName {
+  if (own.length === 0) return { name: EMPTY_LINE_NAME, kind: 'empty' };
+  if (siblings.length === 0) return { name: own[0], kind: 'distinctive' };
+
+  const share = new Map<string, number>();
+  for (const command of new Set(own)) {
+    share.set(command, siblings.filter((sibling) => sibling.includes(command)).length);
+  }
+  const rarest = Math.min(...share.values());
+  if (rarest <= siblings.length * DISTINCTIVE_SHARE) {
+    const candidates = own.filter((command) => share.get(command) === rarest);
+    return { name: candidates[candidates.length - 1], kind: 'distinctive' };
+  }
+  return { name: shapeOf(own), kind: 'shape' };
 }
 
 /**
- * A branch line's derived label: `<fork room> · <first command>`, degrading
- * to `branch-<ordinal>` when no fork room is known and `(empty)` when the
- * line has no typed command yet.
+ * Every line's derived name, keyed by line id: the root's id (the main line)
+ * and each branch's id. Pure — a function of the document's cards alone, so
+ * the same tree names the same lines in the tab and in every CLI report.
  *
- * @param roomSlug the fork card's room slug ({@link roomSlugOf}).
- * @param ordinal the branch's 1-based position among its fork's branches
- *   (the room-less fallback — display only, never an identity).
- * @param firstCommand the line's first typed command, if any.
- * @returns the label.
+ * @param doc the tree document.
+ * @returns one name per line in the document; the main line is always
+ *   {@link MAIN_LINE_NAME}, and no two branches of one fork share a name.
  */
-export function branchLineLabelOf(
-  roomSlug: string | undefined,
-  ordinal: number,
-  firstCommand: string | undefined,
-): string {
-  return `${roomSlug ?? `branch-${ordinal}`} · ${firstCommand ?? '(empty)'}`;
+export function lineNamesOf(doc: Pick<TreeDocument, 'id' | 'cards'>): Map<string, LineName> {
+  const names = new Map<string, LineName>([[doc.id, { name: MAIN_LINE_NAME, kind: 'main' }]]);
+  const walk = (cards: readonly TreeCard[]): void => {
+    for (const card of cards) {
+      const branches = card.branches ?? [];
+      if (branches.length === 0) continue;
+      const sequences = branches.map((branch) => typedCommandsOf(branch.cards));
+      const named = branches.map((_, index) =>
+        branchNameOf(sequences[index], sequences.filter((_, other) => other !== index)));
+      const uses = new Map<string, number>();
+      for (const { name } of named) uses.set(name, (uses.get(name) ?? 0) + 1);
+      branches.forEach((branch, index) => {
+        const { name, kind } = named[index];
+        names.set(branch.id, (uses.get(name) ?? 0) > 1 ? { name: `${name} (${index + 1})`, kind } : { name, kind });
+      });
+      for (const branch of branches) walk(branch.cards);
+    }
+  };
+  walk(doc.cards);
+  return names;
+}
+
+/**
+ * One line's derived name, or its id when the document holds no such line.
+ *
+ * @param doc the tree document.
+ * @param lineId the line's id.
+ * @returns the name {@link lineNamesOf} gives it.
+ */
+export function lineNameOf(doc: Pick<TreeDocument, 'id' | 'cards'>, lineId: string): string {
+  return lineNamesOf(doc).get(lineId)?.name ?? lineId;
 }
 
 

@@ -451,6 +451,10 @@ public partial class ShellWindow : Window
             if (AppExitStateStory is not null) await RunAppExitStateAsync();
             else await OpenStartupStoryAsync();
 
+            // Every later Finder double-click or "Open With" lands here (T-1, GH #850).
+            StoryOpenRequests.Shared.Attach(project =>
+                Dispatcher.UIThread.Post(() => _ = OpenProjectAsync(project)));
+
             if (IsPaneExitStateRun) await RunPaneExitStateAsync();
 
             if (IsProbeRun)
@@ -499,7 +503,8 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Opens whatever this launch should start with: the story open when the app last
+    /// Opens whatever this launch should start with: a story the OS launched the app to
+    /// open (Finder, "Open With", the command line), else the story open when the app last
     /// closed, else the development story when running from a checkout, else nothing.
     ///
     /// A bundle never reaches the second case — `RepoPaths` returns null for the
@@ -509,6 +514,13 @@ public partial class ShellWindow : Window
     /// </summary>
     private async Task OpenStartupStoryAsync()
     {
+        if (StoryOpenRequests.Shared.TakePending() is { } requested)
+        {
+            _log.Line($"startup: opening the story the app was launched with — {requested.Id}");
+            await OpenProjectAsync(requested);
+            return;
+        }
+
         var remembered = StoryProject.Resolve(ShellState.LastStoryFile);
         if (remembered is not null)
         {
@@ -1531,22 +1543,19 @@ public partial class ShellWindow : Window
         await SaveAsync();
         _running = true;
         _commandCts = new CancellationTokenSource();
-        var stdout = new System.Text.StringBuilder();
         try
         {
+            // Bounded (T-3, GH #782): a claim that never returns is stopped and named in
+            // the tab, rather than leaving it waiting and the shell refusing other commands.
             var args = new List<string>(arguments) { project.StoryFile };
-            await HostServices.Current.RunAsync(
+            await HandBack(await LockStep.RunAsync(
+                HostServices.Current,
                 shim,
                 args,
                 project.Folder,
-                line => stdout.AppendLine(line),
                 line => Dispatcher.UIThread.Post(() => Report(line)),
-                _commandCts.Token);
-            await HandBack(stdout.ToString());
-        }
-        catch (OperationCanceledException)
-        {
-            await HandBack(ErrorObject("The lock was cancelled."));
+                _commandCts.Token,
+                LockStep.DefaultLimit));
         }
         catch (Exception ex)
         {

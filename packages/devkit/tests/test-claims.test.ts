@@ -245,8 +245,8 @@ describeFerry('REAL-PATH: the ferry\'s claims through sharpee test (ADR-365 end-
     expect(held).toHaveLength(4);
     expect(held.filter((line) => line.includes(' — by line ')).length).toBe(3);
     // The main line reaches the locked claim a turn before the branch's lock card does.
-    expect(withClaims.stdout).toContain('HELD  the lantern is open — by line frymain1 "opening-landing" at turn 6');
-    expect(withClaims.stdout).toContain('  lock "the lantern is open" at line frywait1 "landing · wait" at turn 7 — held there');
+    expect(withClaims.stdout).toContain('HELD  the lantern is open — by line "main line" at turn 6');
+    expect(withClaims.stdout).toContain('  lock "the lantern is open" at line "wait" at turn 7 — held there');
   });
 
   it('exits as the same run exits without the manifest line, and prints the same report up to the claims', async () => {
