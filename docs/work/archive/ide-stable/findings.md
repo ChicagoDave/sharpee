@@ -233,7 +233,57 @@ Question 3 below asks how to finish this.
   - The real path took two `dotnet run --project PaneHost -- --app-exit-state` runs on a scratch copy of lodge. Run 1 wrote `~/Library/Application Support/ChordWriterAvalonia/testing-sessions/lodge-506930e0.json` (version 3, view keys `active, collapsed, dialogs, lastRun`). In run 2 the page's first post, at 0.856s and before Run was pressed, already carried `lastRun` with its baseline build: `{"state":{"active":"ldgmain1","dialogs":[],"collapsed":[],"lastRun":{"version":1,"baseline":{"build":"9fe983ab…`. The run-1 post had no `lastRun`.
   - Not covered by a unit test: ShellWindow's route from a post to the store. It needs a headless Avalonia harness, the same gap as Phase 4's post-to-document route. The two runs above are its evidence. Also unasserted: a late `state` post from the previous story's page, arriving after the panes reload for another story, would land in the new story's store.
 - **Known gaps after mutation-verification, 2026-11-29.** No headless Avalonia harness exists, so nothing automated covers the two ShellWindow routes above. No automated test drives `package-avalonia.sh --no-sign`. The script's own `codesign --verify --deep --strict` stops on the regression that matters, and the dated run above is its evidence.
-- **No IDE suite has a remaining failure.** Outside the IDE, the commit `89c70dd8b` named two known reds. One is devkit's `test-derived.test.ts`: 2 failures, #853. The other is story-loader's `docs-adr-327-spelling`: 40 failures, accepted red by David's 2026-11-28 ruling.
+- **No IDE suite has a remaining failure.** Outside the IDE, the commit `89c70dd8b` named two known reds. One is devkit's `test-derived.test.ts`: 2 failures, #853. The other is story-loader's website-page tests, accepted red by David's 2026-11-28 ruling. `pnpm --filter '@sharpee/story-loader' test:ci` → `Tests  70 failed | 1673 passed | 1 skipped (1744)`: 68 in `docs-adr-327-spelling` and 2 in `docs-adr-362-folds-load`. Commits `89c70dd8b` and `653502e95` say "40". That number came from a `head -40` cutting a failure list short, and it is wrong. The same 70 is the unattributed "70 failed 1673 passed" run in session f11056's activity log at 08:55.
+
+## Phase 6: after, and David's review
+
+*2026-11-29, session 2d0adf, on `description-noun-lens` at `653502e95` (the two working-tree edits are docs only).*
+
+**Phase 1's baseline, re-run once each:**
+
+| Suite | Phase 1 (2026-11-28) | Phase 6 (2026-11-29) |
+|---|---|---|
+| SharpeeIDE scheme (pinned invocation) | `Executed 641 tests, with 1 failure (0 unexpected)` | `Executed 665 tests, with 7 tests skipped and 0 failures (0 unexpected) in 72.393 (72.539) seconds`, `** TEST SUCCEEDED **`. The 7 skips are the opt-in capture harness. |
+| Testing surface vitest | `Tests  2 failed \| 278 passed (280)` | `Test Files  28 passed (28)`, `Tests  296 passed (296)` |
+| PaneHost.Tests | `Failed: 8, Passed: 165, Total: 173` (variables unset) | `Passed!  - Failed: 0, Passed: 229, Skipped: 0, Total: 229` (the three `SHARPEE_IDE_*` variables set) |
+| Capture harness | `Executed 7 tests, with 0 failures` | `Executed 7 tests, with 0 failures (0 unexpected) in 27.027 (27.030) seconds`, into `captures-phase6/` |
+| Chord pin | 4.2.0 both | 4.2.0 both (`ChordVersionCheck.swift:106`, `version.ts:418`) |
+
+**Captures.** `captures-phase6/` has the same seven stories. All 28 text dumps (`01-boot` to `04-stale-after-edit` × 7) are byte-identical to `captures-phase4/`, so what David is shown in Phase 4's PNGs is what the IDE shows today. fernhill's timings: boot 0.5 s, Run 1.8 s, F8 1.5 s, the same as Phase 1.
+
+**Every ranked finding, after:**
+
+| Finding | Rank | After | Where to see it |
+|---|---|---|---|
+| C-1 three names for one line | now | Fixed (Phase 3): one name per line, from branch-tester's `lineNamesOf`, in the tab and the CLI. | `captures-phase6/fernhill/02-run.png` |
+| C-2 fork headings hide the tree | now | Fixed (Phase 3): `fork at turn 4 · 1 line` … `fork at turn 21 · 3 lines`, outlined, same-named siblings numbered. | fernhill `01-boot.txt` lines 7, 10, 25 |
+| C-3 main chip shows the wrong command | now | Fixed (Phase 3): the main chip shows what the main line plays next. | orchard `01-boot.png` |
+| C-4 Run column is five reports | now | Fixed (Phase 4, mock approved): verdict, one row per line, then folded Claims, Derived rules, Coverage, Lens. fernhill 850 lines → 54. | fernhill `02-run.txt` 394 (`✓ All 11 lines pass`), 432 (`8 of 8 held (seed 42)`), 435 (`37 pass · 26 skipped`), 438 (`endings 2/3 · rooms 13/13`) |
+| C-5 lens fills the column | now | Fixed (Phase 4): the lens leads with findings to write; the rest is folded. The lens still runs on every Run (a separate platform discussion, not taken up). | scullery `02-run.txt` 62 (`3 to write`) |
+| C-6 "Branch" means two things | now | Fixed (Phase 3): "Rule paths" in Coverage and Derived rules; `◌` became `SKIPPED`. | fernhill `02-run.txt` 435 |
+| C-7 seven buttons on every card | now | Fixed (Phase 4, mock approved): only the selected card shows controls. fernhill's control rows 30 → 1. | any `01-boot.png` |
+| C-8 player's end prompt | now | Fixed (Phase 3): `ended`, with the author's placeholder. | orchard `02-run.txt` 177 |
+| C-9 pass/fail by colour only | now | Fixed (Phase 3): pills lead with `✓` `✗` `–` `?`. | orchard `02-run.txt` line 3 |
+| T-1 `.story` won't open from Finder | now | Fixed (Phase 2) in both heads; David's T-2 check passed 2026-11-28. | `StoryDocumentTypeRealPathTests`, in today's 665 |
+| T-2 in-app walk unfinished | now | Done by David's own check, 2026-11-28 ("a", all passed in both heads). | T-2 above |
+| T-3 #782 claim hang | now | The bounded wait shipped in both heads (60 s, then named). The hang's cause stays open on #782 by David's ruling. | `LockStepTests`, `testALockStepThatNeverAnswersIsStoppedAndNamed` |
+| T-4 #550 slow boot | not now | Closed as not reproduced. | — |
+| T-5 #581 cancel-timeout flake | later | Did not recur in any Phase 2 to 6 scheme run. Still open, fixed on recurrence. | today's scheme run |
+| S-1 lens pins red | settled by ruling 4 | Green: the scheme and vitest have no failures. | the table above |
+| S-2 #809 | now | Fixed (Phase 5); closed. | `TestingSurfaceRealPathTests` |
+| S-3 #662 | now | Fixed (Phase 5); closed. | `ChordLexerServiceRealPathTests`, `ProtocolRealPathTests` |
+| S-4 #846 | now | Fixed (Phase 5); closed. Toolchain stage at `Sharpee 5.7.1 · Chord 4.2.0`. | PaneHost 229/0 above |
+
+Also in by ruling "d" and closed: #702, #657, #586.
+
+**Still open from this plan's work** (filed, not in any phase): #852 (lens false positives on fernhill's aka plurals, a `packages/` fix), #853 (devkit `test-derived.test.ts`, 2 failures), #854 (no headless Avalonia harness for ShellWindow's post routes), #855 (a late state post can land in the next story's sidecar).
+
+**App boot** (David's go-ahead "a", 2026-11-29). Each head ran on a fresh scratch copy of `test-stories/lodge` in the session scratchpad, outside the repository (the author's path). No keystroke was sent to any window.
+- **Avalonia head**, `SHARPEE_IDE_TOOLCHAIN=<stage>/toolchain dotnet run --project PaneHost -- --app-exit-state <scratch>/lodge/lodge.story` → exit 0. Log `logs/ide-stable-phase6-avalonia-boot-2.log`: `toolchain: …/stage/toolchain/bin/sharpee`; `after build: built=True`; testing round trip `boot replay posted 1 turn record(s)`, `type 'inventory' → typed`, `{"cards":22,"anchors":38}`; `tests: status=tests passed`; `map still holds 5 room(s)`; run column `✓ The 1 line passes` … `CLAIMS 8 of 8 held (seed 42)` … `DERIVED RULES 5 pass · 2 skipped` … `COVERAGE endings 1/1 · rooms 5/5` … `LENS 1 to wr…`; `app exit state: done`.
+  - *Environment finding, mine:* the first run of the same command without `SHARPEE_IDE_TOOLCHAIN` also exited 0, but reported `toolchain: <none>` and `build: this build carries no toolchain, so it cannot run \`sharpee\``. With no build, the testing pane got no page (`ping DID NOT arrive`) and the run column was empty (`logs/ide-stable-phase6-avalonia-boot.log`). A `dotnet run` build has no bundled toolchain by design (`RepoPaths.ToolchainRoot`). The packaged bundle ships one, and Phase 5's #702 run used it.
+- **Swift head**, `open -a "tools/ide/DerivedData/Build/Products/Debug/Chord Writer.app" <scratch>/lodge-swift/lodge.story` on a cold launch, with no other Chord Writer running. The window, captured alone (`screencapture -l`), is `captures-phase6/app-boot/swift-lodge-open.png`. It opened straight onto `lodge.story` in the editor, with no landing page and the project pane holding `lodge.claims.chord` and `lodge.story` (T-1's cold-launch path). The status bar reads `Chord Writer 1.4.0`. The Problems pane reads "sharpee not found — install the Sharpee CLI (or open a story inside a Sharpee checkout) to see problems". That is the environment fact Phase 1 recorded under T-2: outside a checkout, a debug build resolves no `sharpee` on any tier (workspace shim, login PATH, bundled), because it vendors no toolchain unless built with `SHARPEE_VENDOR_TOOLCHAIN=1`. So Build, Play and Testing were not walked in the app. The Swift head's build, play and testing paths with the real devkit CLI are today's scheme run (`TestingSurfaceRealPathTests`, inside the 665). The app was then quit by AppleScript `quit`, and `pgrep` found no Chord Writer process.
+
+**David's approval, 2026-11-29: "a".** He was offered: "Approve it. I record your words and the date in `findings.md`, fill in Phase 6's Demonstrated line, close the phase and archive the plan. That releases the website, book and guide work, and the Chord Writer release (#653, #703, #762)." He chose that over pulling #852 to #855 into a new phase, or naming findings he still wants fixed. No finding reopens. #852, #853, #854 and #855 stay open as filed, outside this plan.
 
 ## The other open IDE issues
 

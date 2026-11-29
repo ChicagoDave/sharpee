@@ -124,3 +124,101 @@ mutation-verification asked for the post-to-disk gate to be testable without a h
 **Progressive update**: checkpoint 2026-11-29 03:10 — first write: session start, the pre-commit suite results, #853 filed by David's ruling, and the Phase 4 work handed to the next commit.
 **Progressive update**: checkpoint 2026-11-29 05:45 — full form: Phase 4 landed as 89c70dd8b, Phase 5 built and DONE, Phase 6 CURRENT; filed 854 and 855; marked Phase 5's Demonstrated line.
 **Progressive update**: session completed 2026-11-29 05:49 — terminal: promoted IN-FLIGHT to COMPLETE (unverified), no code change since the checkpoint; Phase 6 left CURRENT and not started for David's review.
+
+## Activity Log (auto-captured)
+```
+[09:07:58] BUILD: Build passed — sed -n 160,170p docs/work/ide-stable/plan-20261128-ide-stable.md; grep -n "Statu
+[09:08:04] TEST: Tests passed — 28 passed 296 passed
+[09:08:36] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee/packages/devkit && npx vitest run tests/test-deriv
+[09:11:05] EDIT: File written — docs/context/session-20261129-0303-description-noun-lens.md
+[09:11:11] EDIT: File changed via Bash — docs/context/session-20261129-0303-description-noun-lens.md
+[09:11:49] TEST: Tests failed — 25 passed 228 passed
+[09:12:48] EDIT: File written — .commit-files
+[09:12:48] EDIT: File written — .commit-msg
+[09:12:51] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[09:15:53] EDIT: File edited — tools/ide/SharpeeIDETests/TestingSurfaceRealPathTests.swift
+[09:15:54] EDIT: File edited — tools/ide/SharpeeIDETests/TestingSurfaceRealPathTests.swift
+[09:15:59] EDIT: File changed via Bash — tools/ide/SharpeeIDETests/TestingSurfaceRealPathTests.swift
+[11:21:25] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:21:32] EDIT: File changed via Bash — docs/work/ide-stable/findings.md
+[11:22:33] EDIT: File written — tools/ide/PaneHost.Tests/ChordLexerServiceRealPathTests.cs
+[11:22:43] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee/tools/ide/PaneHost.Tests && dotnet test --filter "
+[11:22:43] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ChordLexerServiceRealPathTests.cs
+[11:22:55] EDIT: File edited — tools/ide/editor-bridge/src/lexer-server.ts
+[11:22:57] TEST: Tests ran (status unverified) — dotnet test --filter "FullyQualifiedName~ChordLexerServiceRealPathTests" 2>&1 | 
+[11:22:57] EDIT: File changed via Bash — tools/ide/editor-bridge/src/lexer-server.ts
+[11:22:57] EDIT: File edited — tools/ide/editor-bridge/src/lexer-server.ts
+[11:23:04] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee && git diff --stat tools/ide/editor-bridge; cd too
+[11:24:05] EDIT: File written — tools/ide/PaneHost.Tests/ProtocolRealPathTests.cs
+[11:24:13] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee/tools/ide/PaneHost.Tests && dotnet test --filter "
+[11:24:13] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ProtocolRealPathTests.cs
+[11:27:24] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:28:25] EDIT: File edited — docs/work/ide-stable/plan-20261128-ide-stable.md
+[11:28:26] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:28:28] EDIT: File changed via Bash — docs/work/ide-stable/plan-20261128-ide-stable.md
+[11:28:46] EDIT: File edited — tools/ide/package-avalonia.sh
+[11:28:46] EDIT: File changed via Bash — tools/ide/package-avalonia.sh
+[11:28:57] EDIT: File edited — tools/ide/README.md
+[11:29:57] TEST: Tests passed — cd /Users/david/repos/sharpee && bash tools/ide/package-avalonia.sh --arch arm64
+[11:29:57] EDIT: File changed via Bash — tools/ide/README.md
+[11:32:50] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[11:32:50] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[11:32:51] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[11:32:51] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[11:32:51] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[11:32:51] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[11:33:08] EDIT: File edited — tools/ide/PaneHost.Tests/IndexNamingRealPathTests.cs
+[11:33:08] EDIT: File written — tools/ide/PaneHost/Shell/WorldIndexSchema.cs
+[11:33:08] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:33:15] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/IndexNamingRealPathTests.cs
+[11:33:15] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryIndex.cs
+[11:33:15] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldIndexSchema.cs
+[11:33:15] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:33:38] EDIT: File written — tools/ide/PaneHost.Tests/WorldIndexSchemaTests.cs
+[11:33:38] EDIT: File edited — tools/ide/PaneHost.Tests/StoryIndexTests.cs
+[11:33:43] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/StoryIndexTests.cs
+[11:33:43] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldIndexSchemaTests.cs
+[11:37:57] EDIT: File edited — tools/ide/PaneHost/Shell/WorldIndexSchema.cs
+[11:39:50] EDIT: File written — tools/ide/PaneHost.Tests/StoryBuildReportTests.cs
+[11:40:02] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/StoryBuildReportTests.cs
+[11:40:15] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:40:59] EDIT: File edited — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[11:41:00] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[11:41:00] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[11:41:00] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellState.cs
+[11:41:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[11:41:21] EDIT: File written — tools/ide/PaneHost/Shell/TestingSessionStore.cs
+[11:41:37] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSession.cs
+[11:41:38] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSession.cs
+[11:41:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:41:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:41:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:41:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:42:08] EDIT: File written — tools/ide/PaneHost.Tests/TestingSessionStoreTests.cs
+[11:42:12] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/TestingSessionStoreTests.cs
+[11:42:12] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:42:12] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/TestingSession.cs
+[11:42:12] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/TestingSessionStore.cs
+[11:43:34] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:44:34] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSurfacePosts.cs
+[11:44:44] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSurfacePosts.cs
+[11:44:44] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSurfacePosts.cs
+[11:44:44] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/TestingSurfacePosts.cs
+[11:44:58] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:44:58] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:44:58] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSurfacePosts.cs
+[11:44:59] EDIT: File edited — tools/ide/PaneHost.Tests/TestingSessionStoreTests.cs
+[11:45:18] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:45:18] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:45:18] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:45:29] EDIT: File edited — docs/work/ide-stable/plan-20261128-ide-stable.md
+[11:47:05] EDIT: File edited — docs/work/ide-stable/plan-20261128-ide-stable.md
+[11:47:51] EDIT: File written — docs/context/session-20261129-0303-description-noun-lens.md
+[11:47:59] EDIT: File changed via Bash — docs/context/session-20261129-0303-description-noun-lens.md
+[11:49:27] TEST: Tests passed — 296 passed 28 passed 296 passed
+[11:51:03] EDIT: File written — .commit-files
+[11:51:03] EDIT: File written — .commit-msg
+[11:51:09] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+[11:52:01] EDIT: File edited — docs/work/ide-stable/findings.md
+[11:52:15] EDIT: File changed via Bash — docs/work/ide-stable/findings.md
+```

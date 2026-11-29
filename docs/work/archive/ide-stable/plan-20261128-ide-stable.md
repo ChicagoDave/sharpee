@@ -1,7 +1,7 @@
 # Session Plan: Chord Writer reaches a stable state, with a Testing tab that works without its current confusion
 
 **Created**: 2026-11-28
-**Plan Status**: ACTIVE
+**Plan Status**: DONE
 **Overall scope**: Find out, with evidence, what is unstable in Chord Writer and what makes the Testing tab confusing, have David rank the findings, fix what he ranks in, and end at his approval of the IDE's state. Nothing is fixed before the ranked list exists.
 **Bounded contexts touched**: Chord Writer (`tools/ide/`): the macOS head, the Testing surface shared by both heads, and the Avalonia head if David rules it in. Platform packages are touched only after a discussion with David.
 **Key domain language**: test tree, line, card, run column, tier (claims, derived, lens), staleness
@@ -185,5 +185,5 @@ Standing constraints for every phase:
   - The approval releases the website, book and guide work held behind it, and the Chord Writer release that pairs with the current toolchain (#653, #703, #762). That release is outside this plan (ruling 2: "not important until the IDEs are stable").
 - **Exit state**: David's approval of the IDE's state is recorded in `docs/work/ide-stable/findings.md`, and the plan is ready to archive.
 - **Demonstration**: The findings doc carries David's dated approval beside the final counts from one run of each suite and the final captures for each test story.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-29)
+- **Demonstrated**: 2026-11-29, session 2d0adf. David approved the IDE's state with "a" on 2026-11-29, recorded in `findings.md` under "Phase 6: after, and David's review", beside the final counts from one run each: the SharpeeIDE scheme (pinned invocation) `Executed 665 tests, with 7 tests skipped and 0 failures (0 unexpected) in 72.393 (72.539) seconds`; the surface vitest `Tests  296 passed (296)`; PaneHost.Tests, variables set, `Passed!  - Failed: 0, Passed: 229, Skipped: 0, Total: 229`; the capture harness `Executed 7 tests, with 0 failures (0 unexpected) in 27.027 (27.030) seconds`. Final captures for each test story are in `captures-phase6/` (bazaar, fernhill, ferry, lodge, orchard, quay, scullery), and their 28 text dumps are byte-identical to `captures-phase4/`. App boot: the Avalonia `--app-exit-state` on a scratch lodge read `✓ The 1 line passes` and `app exit state: done`. The Swift cold launch opened onto `lodge.story` (`captures-phase6/app-boot/swift-lodge-open.png`), and Build was not walked because a debug build outside a checkout resolves no `sharpee` (environment, as in Phase 1). Every ranked finding has an "after" entry. [verified: surface vitest, event "Tests passed — 28 passed 296 passed", 2026-11-29T11:56:21Z, no source edited this session; the 28 text dumps, `diff -rq` of `captures-phase4/` against `captures-phase6/` run by the summary writer at 2026-11-29 06:06 CST, no `01`–`04` dump differs] [reported by session, unverified: the scheme's 665/7 skipped/0, the harness's 7/0 and the Avalonia boot have no event row (their lines are in `logs/ide-stable-phase6-scheme.log`, `-harness.log` and `-avalonia-boot-2.log`); PaneHost's 229/229 has no event row and no log]
+- **Status**: DONE

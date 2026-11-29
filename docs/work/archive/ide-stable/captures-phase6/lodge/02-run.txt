@@ -1,0 +1,133 @@
+LINES
+1 line · 0 fork points
+✓
+main line
+north → south
+9
+main line
+OPENING
+
+The Lodge
+
+Story v0.0.1
+
+By Test Story
+
+Porch
+
+A porch under a tin roof. A notice is nailed beside the door.
+
+contains "A porch under a tin roof."
+TURN 2
+> north
+
+Hall
+
+A long hall. The warden's desk stands before the study door, and stone steps go down to the vault at the north end.
+
+You can see a warden here.
+
+contains "A long hall."
+TURN 3
+> east
+
+Pantry
+
+Shelves of jars. A brass valve juts from the wall.
+
+You can see a brandy and a hand bell here.
+
+contains "Shelves of jars."
+TURN 4
+> turn valve
+
+The wheel squeals round. Somewhere below, water starts to drain.
+
+contains "The wheel squeals round."
+state the valve is running
+TURN 5
+> west
+
+Hall
+
+A long hall. The warden's desk stands before the study door, and stone steps go down to the vault at the north end.
+
+You can see a warden here.
+
+contains "A long hall."
+TURN 6
+> north
+
+Vault
+
+A cold stone vault, its floor still wet.
+
+You can see a strongbox here.
+
+contains "A cold stone vault"
+TURN 7· LOCK · THE STRONGBOX IS OPEN
+> open strongbox
+
+You open the strongbox.
+
+In the strongbox you see a deed.
+
+contains "In the strongbox you see a deed."
+TURN 8
+> take deed
+
+You take the deed from the strongbox.
+
+contains "You take the deed"
+TURN 9
+> south
+
+Hall
+
+A long hall. The warden's desk stands before the study door, and stone steps go down to the vault at the north end.
+
+You can see a warden here.
+
+contains "A long hall."
+TURN 10· END STATE · LODGE-KEPT
+> south
+
+Porch
+
+A porch under a tin roof. A notice is nailed beside the door.
+
+The deed is yours, and the lodge with it.
+
+contains "The deed is yours, and the lodge with it."
+ASSERT
+Not contains…
+Exact
+State…
+Event…
+Channel…
+Lock…
+ended
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+✓ The 1 line passes
+seed 42
+LINES
+✓
+main line
+9
+▸
+CLAIMS
+8 of 8 held (seed 42)
+▸
+DERIVED RULES
+5 pass · 2 skipped
+▸
+COVERAGE
+endings 1/1 · rooms 5/5
+▸
+LENS
+1 to write
