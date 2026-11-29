@@ -2,6 +2,7 @@
 
 **Created**: 2026-11-24
 **Plan Status**: ACTIVE
+**Superseded by**: docs/work/ide-stable/plan-20261128-ide-stable.md
 **Overall scope**: A thing's name and aka words are matched only in the number they are written in: `examine candle` fails on a thing named "candles", and `examine support posts` fails on a "support post". This plan measures the gap, records the decision on where the other number comes from (ADR-409, with David, before any `packages/` edit), then teaches the one noun matcher both numbers and brings the lens, the World Index and the records into line with it.
 **Bounded contexts touched**: Naming (world-model identity: the naming surface and the one noun matcher), Language (lang-en-us's word table and English number), Parsing (parser-en-us's noun rank, stdlib's validator), World Index (world-index and Chord Writer's Incomplete view), Testing Intelligence (the examinable lens and `test-stories/`)
 **Key domain language**: naming surface, the one noun matcher (`matchNoun`), number forms (singular and plural of one noun), aka (an alias), language words (the roles the world learns at install), written form against derived form

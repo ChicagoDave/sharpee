@@ -1,0 +1,555 @@
+LINES
+4 lines · 1 fork point
+root
+north → south
+16
+▸
+west
+— ⌁
+3
+main line
+OPENING
+
+The Orchard
+
+Story v0.0.1
+
+By Test Story
+
+Gate
+
+The orchard gate stands open on the lane. A painted sign hangs from the top bar.
+
+contains "Gate"
+contains "The orchard gate stands open on the lane."
+Not contains…
+State…
+Event…
+Channel…
+Branch…
+TURN 2
+> north
+
+Rows
+
+Rows of old apple trees run up the slope. One tree stands apart, taller than the rest.
+
+contains "Rows"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 3
+> east
+
+Press House
+
+A cider press fills the middle of the room. Steps go down to the cellar, and a water valve sits by the door.
+
+You can see a long pole, a bee smoker, and a keeper here.
+
+contains "Press House"
+contains "A cider press fills the middle of the room."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 4
+> take pole
+
+Taken.
+
+contains "Taken."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 5
+> wear smoker
+
+(first taking the bee smoker)
+
+Taken.
+
+You put on the bee smoker.
+
+contains "You put on the bee smoker."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 6
+> turn valve
+
+Water runs along the rows, and the old tree drinks.
+
+contains "Water runs along the rows"
+state the apple tree is laden
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 7
+> ask keeper about press
+
+"She wants a handle," says the keeper. "It's below."
+
+contains ""She wants a handle," says the keeper."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 8
+> down
+
+Cellar
+
+A cool cellar of barrels, stacked three high.
+
+You can see a crank handle and a green apple here.
+
+contains "Cellar"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 9
+> take handle
+
+Taken.
+
+contains "Taken."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 10
+> up
+
+Press House
+
+A cider press fills the middle of the room. Steps go down to the cellar, and a water valve sits by the door.
+
+You can see a keeper here.
+
+contains "Press House"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 11
+> crank press
+
+You fit the handle and lean on it. The screw begins to turn.
+
+contains "The screw begins to turn."
+state the cider press is running
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 12
+> west
+
+Rows
+
+Rows of old apple trees run up the slope. One tree stands apart, taller than the rest.
+
+contains "Rows"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 13
+> shake tree
+
+You hook a high branch and shake. One apple drops and rolls to a stop in the grass.
+
+The old tree settles, lighter by one apple.
+
+contains "One apple drops and rolls to a stop in the grass."
+state the apple tree is picked
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 14
+> take windfall
+
+Taken.
+
+contains "Taken."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 15
+> west
+
+Hive Yard
+
+Straw hives hum in the sun behind a low wall.
+
+You can see a honeycomb here.
+
+contains "Hive Yard"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+opening-gate
+> west
+BRANCH
+hive-yard · take honeycomb
+> take honeycomb
+BRANCH
+hive-yard · examine hive
+> examine hive
+BRANCH
+hive-yard · wait
+> wait
+TURN 16
+> east
+
+Rows
+
+Rows of old apple trees run up the slope. One tree stands apart, taller than the rest.
+
+contains "Rows"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 17· END STATE · HARVEST-HOME
+> south
+
+Gate
+
+The orchard gate stands open on the lane. A painted sign hangs from the top bar.
+
+You carry the apple out through the gate.
+
+contains "You carry the apple out through the gate."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+[The story has ended. RESTART, RESTORE or UNDO]
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+COVERAGE
+▾
+Branches
+16 / 20
+exercised 16 · 16 pass · 4 skipped
+▾
+Endings
+2 / 3
+◌ bellyache (lose) · line 196
+no line reaches it — play one and its last card becomes the END STATE card
+Rooms
+5 / 5
+every declared room entered
+TREE · 4 LINES
+4 PASS
+PASS
+opening-gate
+(opening)
+✓ contains "Gate"
+✓ contains "The orchard gate stands open on the lane."
+> north
+✓ contains "Rows"
+> east
+✓ contains "Press House"
+✓ contains "A cider press fills the middle of the room."
+> take pole
+✓ contains "Taken."
+> wear smoker
+✓ contains "You put on the bee smoker."
+> turn valve
+✓ contains "Water runs along the rows"
+✓ state the apple tree is laden
+> ask keeper about press
+✓ contains ""She wants a handle," says the keeper."
+> down
+✓ contains "Cellar"
+> take handle
+✓ contains "Taken."
+> up
+✓ contains "Press House"
+> crank press
+✓ contains "The screw begins to turn."
+✓ state the cider press is running
+> west
+✓ contains "Rows"
+> shake tree
+✓ contains "One apple drops and rolls to a stop in the grass."
+✓ state the apple tree is picked
+> take windfall
+✓ contains "Taken."
+> west
+✓ contains "Hive Yard"
+> east
+✓ contains "Rows"
+> south
+✓ ending harvest-home
+✓ contains "You carry the apple out through the gate."
+PASS
+hive-yard · take honeycomb
+> take honeycomb
+✓ contains "Taken."
+PASS
+hive-yard · examine hive
+> examine hive
+✓ contains "The oldest hive, straw gone grey"
+PASS
+hive-yard · wait
+> wait
+✓ contains "Time passes"
+> wait
+✓ ending stung
+✓ contains "You stand too long among the hives."
+DERIVED RULES · 20
+16 PASS 4 ◌
+▸
+sign
+1 ✓
+▸
+apple tree
+5 ✓
+▸
+water valve
+1 ✓
+▸
+keeper
+2 ✓
+▸
+old hive
+3 ✓
+▸
+green apple
+1 ✓
+▸
+cider press
+2 ✓
+▸
+story
+1 ✓
+SKIPPED · 4 · BY SHAPE
+▸
+command-lifecycle
+1
+▸
+negation
+1
+▸
+no-claims
+2
+EXAMINABLE LENS · 38 FINDINGS
+38 NOT ANSWERED
+seed 42 · budget 30 s · every route typed
+rooms reached 5 of 5 declared
+Findings are real: each phrase was executed through the engine in the state a route first reached its room in. Absence is not proof: rooms no route reached, and prose only shown in other states, were not examined.
+Not answered · 38
+"cellar"
+Not answered
+in Press House, Cellar
+Press House description · line 86 · crank handle description · line 168
+"rows"
+Not answered
+in Rows, Press House
+Rows description · line 77 · water valve description · line 143
+"age"
+Not answered
+in Rows
+apple tree description · line 115
+"arm"
+Not answered
+in Press House
+cider press description · line 156
+"bark split"
+Not answered
+in Rows
+apple tree description · line 115
+"barrels"
+Not answered
+in Cellar
+Cellar description · line 98
+"bees"
+Not answered
+in Hive Yard
+old hive description · line 175
+"brass valve"
+Not answered
+in Press House
+water valve description · line 143
+"cider press fills"
+Not answered
+in Press House
+Press House description · line 85
+"cloud"
+Not answered
+in Hive Yard
+old hive description · line 175
+"cool cellar"
+Not answered
+in Cellar
+Cellar description · line 98
+"door"
+Not answered
+in Press House
+Press House description · line 86
+"hook"
+Not answered
+in Press House
+long pole description · line 130
+"iron crank handle"
+Not answered
+in Cellar
+crank handle description · line 168
+"lane"
+Not answered
+in Gate
+Gate description · line 64
+"leather strap"
+Not answered
+in Press House
+bee smoker description · line 136
+"long ash pole"
+Not answered
+in Press House
+long pole description · line 130
+"low wall"
+Not answered
+in Hive Yard
+Hive Yard description · line 92
+"old apple trees"
+Not answered
+in Rows
+Rows description · line 77
+"oldest hive"
+Not answered
+in Hive Yard
+old hive description · line 175
+"oldest tree"
+Not answered
+in Rows
+apple tree description · line 115
+"orchard"
+Not answered
+in Rows
+apple tree description · line 115
+"orchard gate"
+Not answered
+in Gate
+Gate description · line 64
+"orchard keeper"
+Not answered
+in Press House
+keeper description · line 162
+"paint lifting"
+Not answered
+in Gate
+sign description · line 104
+"painted sign"
+Not answered
+in Gate
+Gate description · line 64 · sign description · line 104
+"pipe"
+Not answered
+in Press House
+water valve description · line 143
+"screw"
+Not answered
+in Press House
+cider press description · line 156
+"slab"
+Not answered
+in Hive Yard
+honeycomb description · line 203
+"sleeves"
+Not answered
+in Press House
+keeper description · line 162
+"slope"
+Not answered
+in Rows
+Rows description · line 77
+"small green apple"
+Not answered
+in Cellar
+green apple description · line 193
+"steps"
+Not answered
+in Press House
+Press House description · line 85
+"stone"
+Not answered
+in Cellar
+green apple description · line 193
+"straw"
+Not answered
+in Hive Yard
+old hive description · line 175
+"top bar"
+Not answered
+in Gate
+Gate description · line 65
+"wall"
+Not answered
+in Hive Yard
+honeycomb description · line 203
+1 more not a thing an author could implement; not listed
+21 cards passing, 28 assertions passing, 16 rules passing, 4 skipped

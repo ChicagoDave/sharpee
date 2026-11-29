@@ -1,0 +1,135 @@
+LINES
+2 lines · 1 fork point
+root
+north → open lantern
+6
+▸
+pull lever
+— ⌁
+1
+main line
+OPENING
+
+The Ferry
+
+Story v0.0.1
+
+By Test Story
+
+Landing
+
+A river landing. A timetable is posted on a pole, and an iron lever stands by the ramp.
+
+contains "A river landing."
+Not contains…
+State…
+Event…
+Channel…
+Branch…
+TURN 2
+> north
+
+Ticket Hut
+
+A hut with a ticket window.
+
+You can see a biscuit and a ticket here.
+
+contains "A hut with a ticket window."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 3
+> take ticket
+
+Taken.
+
+contains "Taken."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 4
+> south
+
+Landing
+
+A river landing. A timetable is posted on a pole, and an iron lever stands by the ramp.
+
+contains "A river landing."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 5
+> pull lever
+
+The chain rattles and the ferry noses in to the landing.
+
+contains "the ferry noses in to the landing"
+state the ferry is docked
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+opening-landing
+> pull lever
+BRANCH
+landing · wait
+> wait
+TURN 6
+> east
+
+Deck
+
+The deck of a flat ferry, riding low at the landing.
+
+You can see a lantern here.
+
+contains "The deck of a flat ferry"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 7
+> open lantern
+
+You open the lantern.
+
+contains "You open the lantern."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+—
+opening-landing
+not run yet
+—
+landing · wait
+not run yet
