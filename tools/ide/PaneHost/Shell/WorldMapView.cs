@@ -47,9 +47,13 @@ public sealed class WorldMapView : DrawnSurface
 
     /// <summary>Reads a world-index document and lays the map out. Repaints.</summary>
     /// <exception cref="JsonException">The file is not world-index JSON.</exception>
+    /// <exception cref="WorldIndexSchemaException">
+    /// The document's schema is not <see cref="WorldIndexSchema.Current"/>; the map is left as it was.
+    /// </exception>
     public void Load(string worldIndexPath)
     {
         using var json = JsonDocument.Parse(File.ReadAllText(worldIndexPath));
+        WorldIndexSchema.Require(json.RootElement);
         var map = json.RootElement.GetProperty("map");
         var start = map.GetProperty("start").GetString();
 

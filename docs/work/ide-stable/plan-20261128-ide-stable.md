@@ -160,12 +160,18 @@ Standing constraints for every phase:
   - **S-2 (#809):** tests for the opening card's State… and Event… pickers and for `addOpeningCard`'s append branch.
   - **S-3 (#662):** automated checks for the Avalonia editor bridge and for the C# protocol round trip. Packaging is checked as far as it runs without a release (#702's `--no-sign` launch failure is triaged; releases wait, by ruling 2).
   - **S-4 (#846):** the out-of-repo PaneHost capability fixture is re-staged at Chord 4.2.0. The 8 env-gated PaneHost tests run with their variables set, using the reference in the memory note `reference_panehost_test_env`, so they pass instead of failing by design.
-  - The Avalonia items #586 and #657 are triaged into this phase or into a new phase, by David's call.
+  - The Avalonia items #586 and #657 are triaged into this phase or into a new phase, by David's call. **Ruled 2026-11-29 (David, "d"): #702, #657 and #586 all come into this phase.** #702 means a `--no-sign` bundle launches. #657 means the Avalonia head reads the IR and the world index through the generated types, with a version gate. #586 means the Avalonia head keeps a per-story view-state sidecar.
   - No CI gate is added.
 - **Exit state**: One run of each suite passes in both heads, or every failure is listed in `findings.md` against an issue.
 - **Demonstration**: `findings.md` quotes one dated run each of the SharpeeIDE scheme, the surface vitest suite and PaneHost.Tests with its variables set, and names every remaining failure against an issue.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-29)
+- **Demonstrated**: 2026-11-29 (session 65b7ae). One run of each suite, quoted in `findings.md` under "Suite health":
+  - **SharpeeIDE scheme** (pinned xcodebuild invocation) → `Executed 665 tests, with 7 tests skipped and 0 failures (0 unexpected)`, `** TEST SUCCEEDED **`. The 7 skips are the opt-in capture harness (`set SHARPEE_DIAGNOSIS_OUT to run it`).
+  - **Surface vitest suite** → `Tests  296 passed (296)`.
+  - **PaneHost.Tests, with its three variables set** → `Passed!  - Failed: 0, Passed: 229, Skipped: 0, Total: 229`.
+  - No IDE suite has a remaining failure.
+  - S-2 (#809), S-3 (#662 items 1 and 3), S-4 (#846, toolchain re-staged to `Sharpee 5.7.1 · Chord 4.2.0`), #702, #657 and #586 are each recorded there with their evidence. The #702 evidence: `package-avalonia.sh --arch arm64 --no-sign` → `package-avalonia: OK (arm64)`, `Signature=adhoc`, and the bundle's `--app-exit-state` on a scratch lodge → `app exit state: done`. The #586 evidence: the second `--app-exit-state` launch's first `state` post carried the restored `lastRun` before Run was pressed.
+  - Named gaps: there is no headless Avalonia harness for ShellWindow's post routes, and no automated test of `--no-sign`. Known reds outside the IDE: #853, and the accepted `docs-adr-327-spelling`. [verified: surface vitest, event "Tests passed — 28 passed 296 passed", 2026-11-29T09:08:04Z, no surface source edited after it; `package-avalonia.sh --arch arm64 --no-sign`, event "Tests passed", 2026-11-29T11:29:57Z, after the last `package-avalonia.sh` edit at 11:28:46Z] [reported by session, unverified: the scheme's 665/7 skipped/0 and PaneHost's 229/229 have no passing event row; the PaneHost rows at 2026-11-29T11:22:43Z to 11:24:13Z are "status unverified" and precede the #657/#586 edits]
+- **Status**: DONE
 
 ### Phase 6: David approves the IDE's state
 - **Tier**: Small
@@ -180,4 +186,4 @@ Standing constraints for every phase:
 - **Exit state**: David's approval of the IDE's state is recorded in `docs/work/ide-stable/findings.md`, and the plan is ready to archive.
 - **Demonstration**: The findings doc carries David's dated approval beside the final counts from one run of each suite and the final captures for each test story.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-11-29)

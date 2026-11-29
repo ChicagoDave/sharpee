@@ -17,10 +17,19 @@
 //   - a thing's row carries what it answers to: its aka words and the forms the compiler
 //     gave it, written or worked out, read off the IR and never worked out here.
 //
+//
+// READ THROUGH THE GENERATED TYPES (#657, ADR-352). The IR is decoded into
+// PaneHost.Protocol.ComposeStoryIR, the projection `./repokit protocol` generates from the
+// TypeScript wire contract — the same projection the Swift head decodes. A wire field renamed
+// TS-side regenerates that file, and every member this reader names then fails the C# build
+// instead of returning null at run time. An IR missing a member the projection requires does
+// not decode, and yields no index.
+//
 // Public interface: StoryIndex.Read, StoryIndex.NamingSummary, StoryIndexDocument, IndexSection, IndexRow, IndexSpan.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
-using System.Text.Json.Nodes;
+using System.Text.Json;
+using PaneHost.Protocol;
 
 namespace PaneHost.Shell;
 
@@ -90,40 +99,43 @@ internal sealed record StoryIndexDocument(
 internal static class StoryIndex
 {
     /// <summary>
-    /// Reads the index from a story IR, or returns null when the IR cannot be parsed —
+    /// Decodes a story IR through the generated projection, or returns null when it is not
+    /// JSON or lacks a member the projection requires.
+    /// </summary>
+    /// <param name="irJson">The contents of a build's `dist/&lt;id&gt;.ir.json`.</param>
+    /// <returns>The decoded IR, or null.</returns>
+    internal static ComposeStoryIR? Decode(string irJson)
+    {
+        try { return JsonSerializer.Deserialize<ComposeStoryIR>(irJson); }
+        catch (JsonException) { return null; }
+    }
+
+    /// <summary>
+    /// Reads the index from a story IR, or returns null when the IR does not decode —
     /// a missing index is a quiet omission, never a failed build.
     /// </summary>
     /// <param name="irJson">The contents of a build's `dist/&lt;id&gt;.ir.json`.</param>
-    internal static StoryIndexDocument? Read(string irJson)
-    {
-        JsonNode? ir;
-        try { ir = JsonNode.Parse(irJson); }
-        catch { return null; }
-        if (ir is null) return null;
+    internal static StoryIndexDocument? Read(string irJson) =>
+        Decode(irJson) is { } ir ? Read(ir) : null;
 
-        var fields = ir["meta"]?["fields"];
-        var authors = (fields?["authors"] as JsonArray)?
-            .Select(a => a?.GetValue<string>())
-            .Where(a => !string.IsNullOrWhiteSpace(a))
-            .Select(a => a!)
-            .ToArray() ?? Array.Empty<string>();
+    /// <summary>Reads the index from an already-decoded story IR.</summary>
+    /// <param name="ir">The decoded IR.</param>
+    internal static StoryIndexDocument Read(ComposeStoryIR ir)
+    {
+        var fields = ir.Meta.Fields;
+        var authors = fields.Authors.Where(a => !string.IsNullOrWhiteSpace(a)).ToArray();
 
         List<IndexRow> rooms = new(), regions = new(), things = new(), people = new();
 
-        var entities = (ir["entities"] as JsonArray ?? new JsonArray())
-            .Where(e => e is not null)
-            .OrderBy(e => NameOf(e!), StringComparer.OrdinalIgnoreCase);
+        var entities = (ir.Entities ?? Array.Empty<ComposeStoryIREntity>())
+            .OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase);
 
         foreach (var entity in entities)
         {
-            var kinds = (entity!["kinds"] as JsonArray ?? new JsonArray())
-                .Select(k => k?["name"]?.GetValue<string>())
-                .Where(k => !string.IsNullOrEmpty(k))
-                .Select(k => k!)
-                .ToArray();
-            var playable = entity["isPlayable"]?.GetValue<bool>() == true;
-            var name = NameOf(entity);
-            var span = SpanOf(entity["span"]);
+            var kinds = entity.Kinds.Select(k => k.Name).Where(k => !string.IsNullOrEmpty(k)).ToArray();
+            var playable = entity.IsPlayable;
+            var name = entity.Name;
+            var span = SpanOf(entity.Span);
 
             if (kinds.Contains("room"))
             {
@@ -148,10 +160,9 @@ internal static class StoryIndex
             }
         }
 
-        var actions = (ir["actions"] as JsonArray ?? new JsonArray())
-            .Where(a => a is not null)
-            .OrderBy(a => NameOf(a!), StringComparer.OrdinalIgnoreCase)
-            .Select(a => new IndexRow(NameOf(a!), null, false, SpanOf(a!["span"])))
+        var actions = (ir.Actions ?? Array.Empty<ComposeStoryIRActionDef>())
+            .OrderBy(a => a.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(a => new IndexRow(a.Name, null, false, SpanOf(a.Span)))
             .ToArray();
 
         var phrases = AuthoredPhrases(ir).ToArray();
@@ -167,9 +178,9 @@ internal static class StoryIndex
         };
 
         return new StoryIndexDocument(
-            ir["meta"]?["title"]?.GetValue<string>() ?? "story",
-            fields?["id"]?.GetValue<string>() ?? "story",
-            fields?["storyVersion"]?.GetValue<string>() ?? string.Empty,
+            ir.Meta.Title,
+            fields.Id ?? "story",
+            fields.StoryVersion ?? string.Empty,
             authors,
             all.Where(s => s.Rows.Count > 0)
                .Select(s => new IndexSection(s.Kind, s.Rows))
@@ -180,18 +191,18 @@ internal static class StoryIndex
     /// The phrases an author actually wrote, in the default locale. A dotted key is a
     /// platform id from lowering prose (`hall.description`), not an authored name.
     /// </summary>
-    private static IEnumerable<IndexRow> AuthoredPhrases(JsonNode ir)
+    private static IEnumerable<IndexRow> AuthoredPhrases(ComposeStoryIR ir)
     {
-        var locale = ir["phrases"]?["defaultLocale"]?.GetValue<string>();
-        if (locale is null || ir["phrases"]?["locales"]?[locale] is not JsonObject book)
+        if (ir.Phrases is not { } phrases
+            || !phrases.Locales.TryGetValue(phrases.DefaultLocale, out var book))
             yield break;
 
         foreach (var entry in book)
         {
             if (entry.Key.Contains('.')) continue;
-            // A phrase's value is an object carrying variants and a span; anything else is
-            // still a phrase the author wrote, just one this reader cannot locate.
-            yield return new IndexRow(entry.Key, null, true, SpanOf((entry.Value as JsonObject)?["span"]));
+            // A phrase without a span is still a phrase the author wrote, just one this
+            // reader cannot locate.
+            yield return new IndexRow(entry.Key, null, true, SpanOf(entry.Value.Span));
         }
     }
 
@@ -212,55 +223,26 @@ internal static class StoryIndex
     /// e.g. <c>aka crocks · also answers to jar (worked out), crock (worked out)</c>, or null
     /// when the entity has no aka and no forms.
     /// </returns>
-    internal static string? NamingSummary(JsonNode entity)
+    internal static string? NamingSummary(ComposeStoryIREntity entity)
     {
         var parts = new List<string>();
-        var aka = StringsOf(entity["aka"]);
+        var aka = entity.Aka.Where(a => !string.IsNullOrEmpty(a)).ToArray();
         if (aka.Length > 0) parts.Add("aka " + string.Join(", ", aka));
 
-        var name = NameOf(entity);
-        if (entity["forms"] is JsonObject forms
-            && forms["singular"] is JsonValue singularValue && singularValue.TryGetValue(out string? singular)
-            && forms["plural"] is JsonValue pluralValue && pluralValue.TryGetValue(out string? plural)
-            && (name == singular || name == plural))
+        var name = entity.Name;
+        if (entity.Forms is { } forms && (name == forms.Singular || name == forms.Plural))
         {
-            var other = name == plural ? singular : plural;
-            var written = forms["origin"] is JsonValue origin && origin.TryGetValue(out string? o) && o == "written";
+            var other = name == forms.Plural ? forms.Singular : forms.Plural;
+            var written = forms.Origin == ComposeStoryIREntityFormsOrigin.Written;
             var answers = new List<string>();
             if (other != name) answers.Add($"{other} ({(written ? "written" : "worked out")})");
-            foreach (var akaForm in (forms["aka"] as JsonArray ?? new JsonArray()).OfType<JsonObject>())
-            {
-                if (akaForm["form"] is JsonValue formValue && formValue.TryGetValue(out string? form))
-                    answers.Add($"{form} (worked out)");
-            }
+            foreach (var akaForm in forms.Aka) answers.Add($"{akaForm.Form} (worked out)");
             if (answers.Count > 0) parts.Add("also answers to " + string.Join(", ", answers));
         }
         return parts.Count == 0 ? null : string.Join(" · ", parts);
     }
 
-    /// <summary>The strings of a JSON array, skipping anything that is not one.</summary>
-    private static string[] StringsOf(JsonNode? node) =>
-        (node as JsonArray ?? new JsonArray())
-            .OfType<JsonValue>()
-            .Select(v => v.TryGetValue(out string? s) ? s : null)
-            .Where(s => !string.IsNullOrEmpty(s))
-            .Select(s => s!)
-            .ToArray();
-
-    private static string NameOf(JsonNode node) =>
-        node["name"]?.GetValue<string>() ?? node["id"]?.GetValue<string>() ?? "(unnamed)";
-
-    /// <summary>Reads a span, or null when the node carries none.</summary>
-    private static IndexSpan? SpanOf(JsonNode? span)
-    {
-        // Indexing a JsonValue throws rather than answering null, so the shape is checked
-        // before it is read — an IR that carries something unexpected here costs a row's
-        // navigation, never the whole index.
-        if (span is not JsonObject node) return null;
-        if (node["line"]?.GetValue<int>() is not { } line) return null;
-        return new IndexSpan(
-            node["file"]?.GetValue<string>(),
-            line,
-            node["column"]?.GetValue<int>() ?? 1);
-    }
+    /// <summary>A row's location, from the IR's span.</summary>
+    private static IndexSpan? SpanOf(DiagnosticSpan? span) =>
+        span is null ? null : new IndexSpan(span.File, span.Line, span.Column);
 }

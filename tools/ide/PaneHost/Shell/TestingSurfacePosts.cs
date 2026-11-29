@@ -16,7 +16,8 @@
 //
 // Public interface: TestingSurfacePosts.ReadOpenSource, TestingSurfacePosts.PhraseSelection,
 // TestingSurfacePosts.ReadTreeWrite,
-// TestingSurfacePosts.ReadLock, TestingSurfacePosts.ReadApplyFix, TestingSurfacePosts.ResolvePostedFile,
+// TestingSurfacePosts.ReadLock, TestingSurfacePosts.ReadApplyFix, TestingSurfacePosts.ReadViewState,
+// TestingSurfacePosts.ResolvePostedFile,
 // TestingSurfacePosts.IsTreeFileName,
 // TestingSurfacePosts.ApplyTreeWrite, TestingSurfacePosts.SnapshotTree,
 // TestingSurfacePosts.RestoreTree, OpenSourceRequest, ApplyFixRequest, SourcePhrase, TreeWrite, TreeRestore.
@@ -101,6 +102,30 @@ internal static class TestingSurfacePosts
         }
         catch
         {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// The `state` object in a post — the page's view snapshot, which the host writes to the
+    /// view-state sidecar (#586) — or null when the post is anything else (a run request, a
+    /// tree write, a lock step, a source request, a fix) or does not parse.
+    /// </summary>
+    /// <param name="body">The raw JSON the page posted.</param>
+    /// <returns>The view snapshot, or null.</returns>
+    public static JsonObject? ReadViewState(string body)
+    {
+        try
+        {
+            return JsonNode.Parse(body)?["state"] as JsonObject;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+        catch (InvalidOperationException)
+        {
+            // A post whose root is not an object (an array, a bare value) cannot be indexed by key.
             return null;
         }
     }

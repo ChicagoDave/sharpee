@@ -271,6 +271,15 @@ bash "$IDE_DIR/build-relocated-app.sh" \
 if [ "$DO_SIGN" = 1 ]; then
   step "Signing the .NET payload"
   bash "$IDE_DIR/presign-payload.sh" "$APP" "$SIGN_IDENTITY" "$IDE_DIR/dotnet-payload.entitlements"
+else
+  # patch-apphost.py (step 5) rewrote the AppHost's embedded DLL path after
+  # `dotnet publish` ad-hoc signed it, so its signature no longer matches and
+  # Apple silicon kills it at launch (#702). Re-seal the arranged bundle ad hoc
+  # — no certificate — so the unsigned rehearsal launches. Still never shippable.
+  step "Ad-hoc signing the unsigned bundle so it launches"
+  codesign --force --deep -s - "$APP"
+  codesign --verify --deep --strict "$APP" \
+    || die "the ad-hoc signed bundle does not verify: $APP"
 fi
 
 # --- 6. Pack and sign ----------------------------------------------

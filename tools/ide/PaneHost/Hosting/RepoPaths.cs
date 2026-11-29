@@ -14,7 +14,7 @@
 // on any clone and no source file names a developer's home directory. The spike pointed at
 // `/Users/david/repos/spikes/...` in nine places, four of them at a *sibling* spike's
 // staging directory; none of that can live in the repository.
-// Public interface: RepoPaths (static) — IsBundled, RepoRoot, DevOut, one member per asset.
+// Public interface: RepoPaths (static) — IsBundled, RepoRoot, DevOut, ApplicationData, one member per asset.
 // Owner context: tools/ide — the Avalonia desktop head's host layer.
 
 namespace PaneHost.Hosting;
@@ -79,6 +79,22 @@ public static class RepoPaths
 
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             return Path.Combine(home, "Library", "Caches", "net.sharpee.panehost", "dev");
+        }
+    }
+
+    /// <summary>
+    /// The app's own per-user data directory: Application Support on macOS, the platform's
+    /// local app-data directory elsewhere. IDE-side state lives here, never in the author's
+    /// project.
+    /// </summary>
+    public static string ApplicationData
+    {
+        get
+        {
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            return OperatingSystem.IsMacOS()
+                ? Path.Combine(home, "Library", "Application Support", "ChordWriterAvalonia")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ChordWriterAvalonia");
         }
     }
 

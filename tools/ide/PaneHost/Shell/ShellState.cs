@@ -14,6 +14,7 @@
 
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using PaneHost.Hosting;
 
 namespace PaneHost.Shell;
 
@@ -112,11 +113,6 @@ public static class ShellState
     private static string StatePath()
     {
         if (DirectoryOverride is { } overridden) return Path.Combine(overridden, FileName);
-
-        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-        var root = OperatingSystem.IsMacOS()
-            ? Path.Combine(home, "Library", "Application Support", "ChordWriterAvalonia")
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ChordWriterAvalonia");
-        return Path.Combine(root, FileName);
+        return Path.Combine(RepoPaths.ApplicationData, FileName);
     }
 }

@@ -140,4 +140,17 @@ public sealed class StoryIndexTests
     {
         Assert.Null(StoryIndex.Read("{ this is not json"));
     }
+
+    [Fact]
+    public void an_ir_missing_a_member_the_projection_requires_yields_no_index()
+    {
+        // fernhill's real IR with `meta` removed: the generated ComposeStoryIR requires it, so
+        // a wire that dropped or renamed it is refused rather than read as an untitled story.
+        var path = RepoPaths.RequireDevelopmentStory(RepoPaths.FernhillIr, "fernhill's story IR");
+        var ir = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+        Assert.NotNull(StoryIndex.Read(ir.ToJsonString()));
+        ir.Remove("meta");
+
+        Assert.Null(StoryIndex.Read(ir.ToJsonString()));
+    }
 }

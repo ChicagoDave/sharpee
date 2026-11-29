@@ -146,6 +146,9 @@ public partial class ShellWindow : Window
     /// <summary>The most recent body posted under each handler other than turnEvents.</summary>
     private readonly Dictionary<string, string> _lastPost = new();
 
+    /// <summary>The open story's testing-pane view-state sidecar, or null before the panes load (#586).</summary>
+    private TestingSessionStore? _sessionStore;
+
     /// <summary>Turn records posted by the TESTING pane alone, which is what the relay carries.</summary>
     private int _testingRecords;
 
@@ -917,8 +920,13 @@ public partial class ShellWindow : Window
 
         // The current build id rides the session (ADR-357 D11): the page judges a restored
         // run against it, and the run start refreshes it just before the spawn.
+        // The view-state sidecar (#586): what the page last posted as `state`, so a reload
+        // restores the active line and the last run instead of starting blank.
+        _sessionStore = new TestingSessionStore(TestingSessionStore.PathFor(project.Id, project.Folder));
+        _sessionStore.Load();
         var session = TestingSession.Build(project.Id, tree,
-            TestingSession.BuildIdentity(project.Folder, HostServices.Current.ToolchainShim));
+            TestingSession.BuildIdentity(project.Folder, HostServices.Current.ToolchainShim),
+            _sessionStore.ViewState);
 
         _door.Open(new PaneServer(built, RepoPaths.TestingSurface, RepoPaths.DocsTab, session.ToJsonString()));
         _log.Line($"panes: door open for {project.Id} — {_door.Mechanism}");
@@ -1417,6 +1425,15 @@ public partial class ShellWindow : Window
         else
         {
             _lastPost[message.Handler] = message.Body;
+
+            // The page's view state persists to the sidecar (#586), as the shipping app's
+            // TestingSurfaceViewController does with its `state` posts.
+            if (message.Handler == "testingSurface"
+                && ReferenceEquals(message.View, TestingWeb)
+                && TestingSurfacePosts.ReadViewState(message.Body) is { } state)
+            {
+                _sessionStore?.UpdateViewState(state);
+            }
 
             // The surface's Run button. Its post had no handler here at all, so the button
             // could only sit at "Running…" — the shipping app answers it in

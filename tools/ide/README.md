@@ -213,9 +213,11 @@ It publishes `PaneHost`, vendors the toolchain, builds the editor bridge from
 the workspace's Chord sources, relocates the bundle, signs, packs with `vpk`
 and proves the toolchain. Output lands in `release-avalonia/<arch>/`.
 Notarization is a separate step through `notary-submit.py`. `--no-sign`
-produces a bundle for inspection only: it cannot be shipped, and on Apple
-silicon it does not launch, because the relocated AppHost no longer matches its
-ad-hoc signature. No hosting or update feed exists for this head.
+produces a bundle for rehearsal only: it cannot be shipped. It is ad-hoc signed
+after relocation, with no certificate, because patching the AppHost breaks the
+signature `dotnet publish` gave it, and Apple silicon will not launch arm64 code
+whose signature does not match (#702). No hosting or update feed exists for this
+head.
 
 ## Decision records
 

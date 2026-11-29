@@ -115,6 +115,9 @@ final class TestingSurfaceRealPathTests: XCTestCase {
       opening.textContent = 'The cab is already grinding away down the lane.';
       tc.appendChild(opening);
       runOpening();
+      // A further opening-marked record with no fence ahead of it: the
+      // seated opening card takes its prose (addOpeningCard's append path).
+      window.fixturePostOpening = function (text) { renderTurn(null, false, text, true); };
       var input = document.getElementById('command-input');
       input.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter' || !input.value.trim()) return;
@@ -364,6 +367,105 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         """, "prologue and first-room prose moved into the opening card")
         // The document on disk is the one opening card.
         try await waitForDocument("the one opening card") { object in
+            let cards = (object["cards"] as? [[String: Any]]) ?? []
+            return cards.map { $0["type"] as? String } == ["opening"]
+        }
+    }
+
+    /// The labels of the open picker's rows, in order.
+    private func pickerRows() async throws -> [String] {
+        let rows = try await surface.evaluateInSurface("""
+        Array.prototype.map.call(document.querySelectorAll('.ts-picker .ts-item'),
+                                 function (row) { return row.textContent; })
+        """)
+        return (rows as? [String]) ?? []
+    }
+
+    /// Clicks the open picker's row whose label is `label`.
+    private func pickRow(_ label: String) async throws {
+        _ = try await surface.evaluateInSurface("""
+        (function () {
+          var rows = document.querySelectorAll('.ts-picker .ts-item');
+          for (var i = 0; i < rows.length; i++) {
+            if (rows[i].textContent === \(jsString(label))) { rows[i].click(); return; }
+          }
+        })();
+        """)
+    }
+
+    // MARK: - The opening card's pickers read the record that seated it (#809)
+
+    func testOpeningStatePickerOffersTheWorldTheOpeningLeftAndWritesTheOpeningCard() async throws {
+        // Two norths move Tobias on in later records; the opening's record
+        // (the feed's record 1, not ordinal 0) still has him at the gates.
+        try await playThreeTurns()
+        try await clickAction(0, "State…")
+        try await waitFor("document.querySelectorAll('.ts-picker .ts-item').length > 0",
+                         "the opening's State picker rows")
+        let rows = try await pickerRows()
+        XCTAssertEqual(rows, ["Tobias — Iron Gates"],
+                       "the opening's State picker lists the world its own record left, not a later turn's")
+        try await pickRow("Tobias — Iron Gates")
+        try await waitForDocument("the State claim on the opening card") { object in
+            let cards = (object["cards"] as? [[String: Any]]) ?? []
+            guard let opening = cards.first, opening["type"] as? String == "opening",
+                  let assertions = opening["assertions"] as? [String: Any] else { return false }
+            return (assertions["states"] as? [String]) == ["tobias.location = iron-gates"]
+        }
+        let turnStates = try documentCards().dropFirst()
+            .compactMap { ($0["assertions"] as? [String: Any])?["states"] }
+        XCTAssertTrue(turnStates.isEmpty, "the pick writes the opening card and no turn card")
+    }
+
+    func testOpeningEventPickerOffersTheOpeningsEventsAndWritesTheOpeningCard() async throws {
+        try await playThreeTurns()
+        try await clickAction(0, "Event…")
+        try await waitFor("document.querySelectorAll('.ts-picker .ts-item').length > 0",
+                         "the opening's Event picker rows")
+        let head = try await surface.evaluateInSurface(
+            "document.querySelector('.ts-picker .ts-picker-head').textContent")
+        XCTAssertEqual(head as? String, "events the opening emitted")
+        let rows = try await pickerRows()
+        XCTAssertEqual(rows, ["if.event.actor_moved"],
+                       "the opening's Event picker lists its record's events")
+        try await pickRow("if.event.actor_moved")
+        try await waitForDocument("the Event claim on the opening card") { object in
+            let cards = (object["cards"] as? [[String: Any]]) ?? []
+            guard let opening = cards.first, opening["type"] as? String == "opening",
+                  let assertions = opening["assertions"] as? [String: Any] else { return false }
+            return (assertions["events"] as? [String]) == ["if.event.actor_moved"]
+        }
+        let turnEvents = try documentCards().dropFirst()
+            .compactMap { ($0["assertions"] as? [String: Any])?["events"] }
+        XCTAssertTrue(turnEvents.isEmpty, "the pick writes the opening card and no turn card")
+    }
+
+    // MARK: - A further opening record appends to the seated opening card (#809)
+
+    func testASecondOpeningRecordAppendsItsProseToTheOneOpeningCard() async throws {
+        try await boot()
+        try await waitFor("document.querySelectorAll('#ts-cards .ts-turn').length === 1",
+                         "the one opening card")
+        _ = try await surface.evaluateInSurface(
+            "window.fixturePostOpening('A second opening paragraph.')")
+        try await waitFor("""
+        document.querySelector('[data-ts-ordinal="0"] .ts-prose').textContent
+          .indexOf('A second opening paragraph.') !== -1
+        """, "the second record's prose in the opening card")
+        let rowCount = try await surface.evaluateInSurface(
+            "document.querySelectorAll('#ts-cards .ts-turn').length")
+        XCTAssertEqual(rowCount as? Int, 1, "the second opening record builds no row of its own")
+        let order = try await surface.evaluateInSurface("""
+        (function () {
+          var prose = document.querySelector('[data-ts-ordinal="0"] .ts-prose').textContent;
+          return [prose.indexOf('grinding away'), prose.indexOf('You are in the Iron Gates.'),
+                  prose.indexOf('A second opening paragraph.')];
+        })()
+        """)
+        let positions = try XCTUnwrap(order as? [Int])
+        XCTAssertTrue(positions.allSatisfy { $0 >= 0 }, "the first record's prose is kept: \(positions)")
+        XCTAssertEqual(positions, positions.sorted(), "the second record's prose goes after the first's")
+        try await waitForDocument("still the one opening card") { object in
             let cards = (object["cards"] as? [[String: Any]]) ?? []
             return cards.map { $0["type"] as? String } == ["opening"]
         }

@@ -69,9 +69,12 @@ public sealed class IndexNamingRealPathTests
     public async Task an_entity_with_no_aka_and_no_forms_has_no_naming_summary()
     {
         var ir = await ComposeIrAsync("refectory");
-        var wren = (ir["entities"] as JsonArray)!.Single(e => e?["id"]?.GetValue<string>() == "wren")!;
+        var decoded = StoryIndex.Decode(ir.ToJsonString());
+        Assert.NotNull(decoded);
+        var wren = Assert.Single(decoded!.Entities!, e => e.Id == "wren");
 
-        Assert.Null(wren["forms"]);
+        Assert.Null(wren.Forms);
+        Assert.Empty(wren.Aka);
         Assert.Null(StoryIndex.NamingSummary(wren));
     }
 }
