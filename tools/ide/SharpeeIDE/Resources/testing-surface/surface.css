@@ -266,6 +266,15 @@ body.ts-active .sharpee-window { display: none; }
   gap: 6px;
 }
 .ts-actions button { background: transparent; border-radius: 4px; padding: 2px 8px; }
+/* Finding C-7: only the selected card shows its controls; every other card is
+   the story's words and its assertions. */
+.ts-turn:not(.ts-card-selected) .ts-actions { display: none; }
+.ts-turn.ts-card-selected > .ts-card-column > .ts-block { border-color: var(--ts-accent); box-shadow: 0 0 0 1px var(--ts-accent); }
+.ts-block:focus { outline: none; }
+.ts-block:focus-visible { box-shadow: 0 0 0 2px var(--ts-accent); }
+.ts-actions { align-items: center; }
+.ts-actions-label { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ts-fg-dim); padding-right: 2px; }
+.ts-actions-gap { flex: 1 1 auto; }
 
 /* A collapsed transcript: one named summary card standing in for its range. */
 .ts-block.ts-summary { cursor: pointer; border-color: var(--ts-accent); }
@@ -495,45 +504,11 @@ body.ts-active .sharpee-window { display: none; }
 /* The card a run-column click landed on (ADR-357 D9): a fading ring so the eye finds it. */
 .ts-card-landed { animation: ts-landed 1.6s ease-out 1; }
 @keyframes ts-landed { 0% { box-shadow: 0 0 0 3px rgba(255, 150, 60, 0.9); } 100% { box-shadow: 0 0 0 3px rgba(255, 150, 60, 0); } }
-/* Run detail (David 2026-08-10: every card and its assertions): one command
-   row per executed card, each assertion's verdict indented beneath it. */
-.ts-run-cmd {
-  padding: 3px 0 1px; font-size: 10.5px; font-weight: 700;
-  color: var(--ts-fg); white-space: pre-wrap;
-}
-.ts-run-assert {
-  padding: 1px 0 1px 12px; font-size: 10.5px; color: var(--ts-fg-dim);
-  white-space: pre-wrap;
-}
-/* A failed command's rows are buttons that visit its card (the same hover as
-   the line's header row above them). */
-.ts-run-detail-visit { cursor: pointer; border-radius: 4px; }
-.ts-run-detail-visit:hover, .ts-run-detail-visit:focus-visible { background: rgba(127, 127, 127, 0.12); outline: none; }
-.ts-run-assert.ts-pass { color: var(--ts-assert); }
-.ts-run-assert.ts-fail { color: var(--ts-fail); }
-.ts-run-assert-why {
-  padding: 0 0 2px 24px; font-size: 10px; color: var(--ts-fail);
-  white-space: pre-wrap;
-}
-/* What the story printed for a failed card (F-10): once per command, under
-   its claims, in the foreground colour — it is the evidence, not a verdict. */
-.ts-run-output-label {
-  padding: 2px 0 0 24px; font-size: 10px; color: var(--ts-fg-dim); font-style: italic;
-}
-.ts-run-output {
-  margin: 1px 0 4px 24px; padding: 2px 0 2px 8px; font-size: 10px;
-  color: var(--ts-fg); white-space: pre-wrap;
-  border-left: 2px solid var(--ts-border);
-}
 /* F-15: the cause behind a refusal, two plain sentences under what the story printed. */
 .ts-run-cause {
-  margin: 0 0 1px 24px; font-size: 10px; color: var(--ts-fg); line-height: 1.4;
+  margin: 0 0 1px 16px; font-size: 10px; color: var(--ts-fg); line-height: 1.4;
 }
 .ts-run-cause:last-child { margin-bottom: 4px; }
-.ts-run-tally {
-  padding: 8px 0 2px; font-size: 10.5px; font-weight: 700;
-  color: var(--ts-fg-dim); border-top: 1px solid var(--ts-border); margin-top: 6px;
-}
 .ts-run-note { padding: 6px 0; font-size: 10.5px; color: var(--ts-fail); }
 
 /* ── the derived tier (ADR-356 D5 on the wire, GH #524 Phase 2) ──
@@ -544,7 +519,7 @@ body.ts-active .sharpee-window { display: none; }
   padding: 2px 0 8px; border-bottom: 1px solid var(--ts-border);
   display: flex; flex-direction: column; gap: 5px;
 }
-.ts-cov-title, .ts-run-section {
+.ts-run-section {
   font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--ts-fg-dim); font-weight: 700;
 }
@@ -854,3 +829,47 @@ body.ts-busy .ts-outline-here::after {
 .ts-lens-card .ts-why { font-size: 10.5px; color: var(--ts-fg-dim); margin-top: 2px; }
 .ts-lens-card .ts-site { font-size: 10px; padding-top: 1px; }
 .ts-lens-card .ts-lens-offer { font-size: 10px; padding-top: 1px; }
+
+/* ── the run column's verdict, line rows and folding sections (finding C-4) ── */
+.ts-run-verdict { padding: 4px 0 10px; border-bottom: 1px solid var(--ts-border); display: flex; flex-direction: column; gap: 2px; }
+.ts-verdict-text { font-size: 14px; font-weight: 700; color: var(--ts-fg); }
+.ts-verdict-text.ts-pass { color: var(--ts-assert); }
+.ts-verdict-text.ts-fail { color: var(--ts-fail); }
+.ts-verdict-detail { font-size: 10.5px; color: var(--ts-fg-dim); }
+.ts-line-row { padding: 3px 0; border-bottom: none; }
+.ts-line-row .ts-head { display: flex; gap: 6px; align-items: baseline; }
+.ts-line-row .ts-name { flex: 1; font-weight: 400; font-size: 11.5px; }
+.ts-line-mark { width: 10px; flex: none; color: var(--ts-fg-faint); }
+.ts-line-passed .ts-line-mark { color: var(--ts-assert); }
+.ts-line-failed .ts-line-mark, .ts-line-error .ts-line-mark { color: var(--ts-fail); font-weight: 700; }
+.ts-line-failed, .ts-line-error { background: color-mix(in srgb, var(--ts-fail) 8%, transparent); border-radius: 4px; margin: 2px -6px; padding: 5px 6px; }
+.ts-line-failed .ts-name, .ts-line-error .ts-name { font-weight: 700; }
+.ts-line-turns { font-size: 10.5px; color: var(--ts-fg-dim); flex: none; }
+.ts-line-row .ts-why { padding-left: 16px; }
+.ts-line-row .ts-why.ts-fail { color: var(--ts-fail); }
+.ts-line-row .ts-got { color: var(--ts-fg-dim); white-space: pre-wrap; }
+.ts-line-row.ts-stale .ts-line-mark { opacity: 0.45; }
+.ts-run-fold { border-top: 1px solid var(--ts-border); }
+.ts-run-fold:first-of-type { margin-top: 10px; }
+.ts-run-fold:last-child { border-bottom: 1px solid var(--ts-border); }
+.ts-fold-head {
+  width: 100%; margin: 0; padding: 7px 0; border: none; background: transparent; cursor: pointer;
+  font: inherit; font-size: 10.5px; text-align: left; align-items: baseline; gap: 6px; justify-content: flex-start;
+  border-bottom: none;
+}
+.ts-fold-head .ts-caret { width: 10px; flex: none; }
+.ts-fold-title { flex: 1; }
+.ts-fold-summary { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 11px; }
+.ts-fold-body { padding: 0 0 8px 16px; }
+.ts-derived-ratio { font-size: 10.5px; color: var(--ts-fg-dim); padding: 0 0 4px; }
+.ts-count-warn { color: var(--ts-warn); font-weight: 700; }
+
+/* ── the lens section (finding C-5): what to write leads, the rest folds ── */
+.ts-lens-never { font-size: 10.5px; color: var(--ts-fg-dim); padding: 0 0 6px; }
+.ts-lens-empty { font-size: 11px; color: var(--ts-fg); padding: 6px 8px; border: 1px dashed var(--ts-border); border-radius: 4px; }
+.ts-fold-body > .ts-lens-card { border: 1px solid var(--ts-border); border-radius: 4px; background: var(--ts-play-bg); padding: 7px 9px; margin-bottom: 6px; }
+.ts-lens-fix { font-size: 11px; color: var(--ts-fg); margin-top: 2px; }
+.ts-lens-action { font: inherit; font-size: 11px; color: var(--ts-accent); background: transparent; border: 1px solid var(--ts-accent); border-radius: 4px; padding: 2px 8px; cursor: pointer; margin-top: 4px; }
+.ts-lens-fold { margin-top: 6px; border-top: 1px dashed var(--ts-border); }
+.ts-lens-fold-head { width: 100%; border: none; background: transparent; padding: 6px 0; font: inherit; font-size: 11px; color: var(--ts-fg-dim); text-align: left; cursor: pointer; }
+.ts-lens-fold-body { padding: 0 0 6px 12px; }

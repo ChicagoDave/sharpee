@@ -100,6 +100,39 @@ Test runs, one each, 2026-11-28 (a re-run is named as one):
   - The other two are the "two processes produce the same events, timing aside" checks in `narrative-holds` and `narrative-playing-through`. `narrative-playing-through` passed alone (`Tests  4 passed (4)`), on a run made to check its re-pin. Not re-run for flakiness; open as a question below.
 - `xcodebuild test … -only-testing:SharpeeIDETests/TestingSurfaceRealPathTests` → `Executed 30 tests, with 1 failure (0 unexpected)`. That failure is the baseline scullery lens pin, `testRealSculleryRunsWhetstoneCardSelectsThePhraseInTheEditor` (34 vs 35), which Phase 4 owns. Getting there took one earlier run that had 4 failures, 3 of them label and derived-header pins, which were then re-pinned.
 
+*Phase 4, 2026-11-29 (session f11056) — the approved mock.* The mock for C-4, C-5 and C-7 is the Design canvas "Testing tab — Phase 4 mock" (https://claude.ai/artifact/RW5xwX93R3Wnk1u6Prv7HE), with five artboards. David answered "a" (approve as drawn) on 2026-11-29. It was checked against the August design's §7 (one row per line, the first failure on one line, a tally, no copy of the Testing UI), the "Testing Pane Derived Tier" canvas (subjects and "skipped, by shape" kept, now folded) and "Sharpee IDE — Testing tab" (its expected/got becomes the failing row's `got:` line). What it fixes:
+- **C-4.** The column opens with the verdict ("✗ 1 of 11 lines fails" / "✓ All 11 lines pass"), then one row per line with its mark and turn count. A failing row adds its first failure and a `got:` line, and the passing checks are gone. Then come collapsed sections in this order, each with a one-line summary: Claims, Derived rules, Coverage, Lens. A section opens by itself only when it holds a failure. "Rule paths n / m" moves from Coverage into the Derived rules section. The "failures only" checkbox is dropped and ‹ › stays.
+- **C-5.** The lens section leads with the findings to write, as cards with an action: No text's "Write the description", and Singular/plural's apply button (ADR-409 D7.4). The not-answered words, the rooms not reached and the caveat sit behind one fold line. The header says "never fails a run". With nothing to write, the section says so in one sentence.
+- **C-7.** Only the selected card shows controls: "Assert" with Not contains…, Exact, State…, Event… and Channel… on the left, and Lock… and Branch… on the right. The end-state card has no Branch…, as today.
+- Illustrative in the mock only: fernhill's failure, and the "mice" Singular/plural card.
+
+*Phase 4, 2026-11-29 (session f11056) — after.* Fresh captures are in `captures-phase4/`, from one run of the same harness: `TEST_RUNNER_SHARPEE_DIAGNOSIS_OUT=…/captures-phase4 xcodebuild test … -only-testing:SharpeeIDETests/TestingSurfaceDiagnosisTests` → `Executed 7 tests, with 0 failures (0 unexpected) in 26.854 (26.857) seconds`. In the table, "Run column" counts lines from `TEST RUN` to the end of `02-run.txt`, and "control rows" counts `Not contains…` rows in `01-boot.txt`. Phase 1 quoted fernhill's column as 848, counting from `02-run.txt` line 587. Counted from `TEST RUN`, the same baseline file reads 850, so the table uses 850 → 54 for both.
+
+**Ruled, 2026-11-29 (David, "a"): the "failures only" switch stays.** The approved mock dropped the switch and its filter field. They stay because the switch narrows the *outline* (left column) to failing lines, which is the one way to cut a large tree down to what fails (ADR-357 D6, `testNextFailureAndTheFailuresOnlySwitchOnARealRun`). This control is the build's one deliberate difference from the mock.
+
+| Story | Run column (lines) | Control rows | Verdict | Lens header |
+|---|---|---|---|---|
+| fernhill | 850 → 54 | 30 → 1 | ✓ All 11 lines pass | 4 to write |
+| orchard | 270 → 30 | 17 → 1 | ✓ All 4 lines pass | nothing to write |
+| lodge | 176 → 24 | 10 → 1 | ✓ The 1 line passes | 1 to write |
+| ferry | 125 → 27 | 7 → 1 | ✓ All 2 lines pass | nothing to write |
+| scullery | 101 → 21 | 2 → 1 | ✓ The 1 line passes | 3 to write |
+| bazaar | 92 → 20 | 1 → 1 | ✓ The 1 line passes | nothing to write |
+| quay | 83 → 20 | 1 → 1 | ✓ The 1 line passes | nothing to write |
+
+- **C-4.** `captures-phase4/fernhill/02-run.png` shows the verdict, eleven line rows, and Claims "8 of 8 held (seed 42)", Derived rules "37 pass · 26 skipped", Coverage "endings 2/3 · rooms 13/13" and Lens, each closed.
+- **C-5.** Scullery's lens leads with the whetstone's No text, then `bunch` and `mice` (Singular/plural), each with its button. The mock's illustrative "mice" turned out to be real: scullery's OB-65 to OB-67 put the mouse and the onions in.
+- **C-7.** Only the selected card carries "ASSERT Not contains… Exact State… Event… Channel… · Lock…". The end-state card has no Branch….
+- **A finding the change exposed (#852).** fernhill's "4 to write" are lens false positives: "groundskeepers", "housekeepers", "stagings" and "coppers". The prose says each in the singular, and the lens reports the other number of an aka word that resolved. Before this phase the tab dropped every `singular-plural` row, because its strip order still read `number-form`. The fix is in branch-tester's classifier, a `packages/` change that needs discussion first.
+
+Test runs, one each, 2026-11-29:
+- `npx vitest run --root tools/ide/web/testing-surface` → `Test Files  28 passed (28)`, `Tests  296 passed (296)`. That includes the AC-12 real path (`lens-real-path.test.ts`): the card's edits applied to a copy of scullery, the lens re-run, and both Singular/plural findings gone.
+- The full SharpeeIDE scheme (pinned invocation) → `Executed 662 tests, with 7 tests skipped and 0 failures (0 unexpected)`, `** TEST SUCCEEDED **`. `TestingSurfaceRealPathTests` is now 33 tests. New: the reader's refusals, `applyEdit` on an insert and on a stale span, and C-7's selection. The scullery case now presses the mice card, applies the edit through `routeFixes(to:)` into a real editor, and re-runs to see the finding gone.
+- PaneHost.Tests, variables unset → `Failed: 8, Passed: 184, Total: 192`. The 8 are the environment-gated set that Phase 5's S-4 owns (DocumentsFolder 2, Subprocess 5, ToolchainResolution 1).
+- `pnpm --filter '@sharpee/branch-tester' test` → `Tests  545 passed (545)`. This was the 5 lens pins: format 4, 48 forms, 18 findings and the counts.
+- `pnpm --filter '@sharpee/devkit' test lens` → `Tests  21 passed (21)`. The pins: format 4, 48 forms, 18 findings, the chore list at line 59, and the whetstone's declaration at line 34.
+- `npx vitest run locate` in `packages/world-index` → `Tests  20 passed (20)`. The scullery phrase count the outgoing plan listed (19 → 24) was already re-recorded, and `pnpm … test` there is watch mode, so it was run this way.
+
 ## Stability
 
 **T-1. A `.story` file can't be opened from Finder or with "Open With".** `open -a "…/Chord Writer.app" orchard.story` showed: "The document "orchard.story" could not be opened. Chord Writer cannot open files of this type." The built app's Info.plist has no `CFBundleDocumentTypes` (`PlistBuddy -c 'Print :CFBundleDocumentTypes'` gives "Does Not Exist"), and `project.yml` declares none. File › Open Project… is the only way in. *Size: S.*

@@ -17,6 +17,13 @@
 // applies that selection is NOT under test: PaneHost.Tests has no headless Avalonia, and the
 // `--app-exit-state` run clicks a claims span link, not a lens card.
 //
+// A lens card's edit (ADR-409 D7.4): ShellWindow.ApplyLensFixAsync is ResolvePostedFile, then
+// OpenAsync, then ComposeProblems.ApplyFix, then a check. The resolver is tested here; ApplyFix is
+// tested on the real insert-shaped and replace-shaped edits in ComposeProblemsTests. OpenAsync and
+// the check need the constructed shell (no headless Avalonia), so the route from post to document
+// is NOT under test in this head; AC-12's real path is the Swift head's scullery test and the
+// surface's lens-real-path.test.ts.
+//
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
@@ -27,6 +34,60 @@ namespace PaneHost.Tests;
 
 public sealed class TestingSurfacePostsTests
 {
+    // A lens card's edit (ADR-409 D7.4), exactly as the page posts it: devkit's placed fix for
+    // scullery's `mice` finding. The shell applies it through ComposeProblems.ApplyFix, which
+    // ComposeProblemsTests covers; the AC-12 real path (edit applied, lens re-run, finding gone)
+    // is the surface's lens-real-path.test.ts.
+    private const string MiceFix =
+        "{\"applyFix\":{\"label\":\"Write `singular of mice`\",\"edits\":[{\"span\":{\"line\":45,\"column\":12,\"endLine\":45,\"endColumn\":20},\"text\":\"singular of mice\"}]}}";
+
+    [Fact]
+    public void ReadsALensCardsEditForTheStoryFile()
+    {
+        var request = TestingSurfacePosts.ReadApplyFix(MiceFix);
+
+        Assert.NotNull(request);
+        Assert.Null(request!.File);
+        Assert.Equal("Write `singular of mice`", request.Fix.Label);
+        var edit = Assert.Single(request.Fix.Edits);
+        Assert.Equal(45, edit.Span.Line);
+        Assert.Equal(12, edit.Span.Column);
+        Assert.Equal(20, edit.Span.EndColumn);
+        Assert.Equal("singular of mice", edit.Text);
+    }
+
+    [Fact]
+    public void ALensCardsEditKeepsTheFileItsSpansName()
+    {
+        var request = TestingSurfacePosts.ReadApplyFix(
+            "{\"applyFix\":{\"label\":\"Add `bunch` to aka\",\"edits\":[{\"span\":{\"file\":\"larder.chord\",\"line\":5,\"column\":30,\"endLine\":5,\"endColumn\":30},\"text\":\", bunch\"}]}}");
+
+        Assert.NotNull(request);
+        Assert.Equal("larder.chord", request!.File);
+    }
+
+    [Fact]
+    public void APostedFileResolvesAgainstTheStoryFolder()
+    {
+        var story = Path.Combine("/stories", "scullery", "scullery.story");
+        var folder = Path.Combine("/stories", "scullery");
+        Assert.Equal(story, TestingSurfacePosts.ResolvePostedFile(null, story, folder));
+        Assert.Equal(Path.Combine(folder, "larder.chord"), TestingSurfacePosts.ResolvePostedFile("larder.chord", story, folder));
+        Assert.Equal("/elsewhere/pier.chord", TestingSurfacePosts.ResolvePostedFile("/elsewhere/pier.chord", story, folder));
+    }
+
+    [Theory]
+    [InlineData("{\"applyFix\":{\"label\":\"x\",\"edits\":[]}}")]
+    [InlineData("{\"applyFix\":{\"label\":\"x\",\"edits\":[{\"span\":{\"file\":\"a.chord\",\"line\":1,\"column\":1,\"endLine\":1,\"endColumn\":2},\"text\":\"a\"},{\"span\":{\"file\":\"b.chord\",\"line\":1,\"column\":1,\"endLine\":1,\"endColumn\":2},\"text\":\"b\"}]}}")]
+    [InlineData("{\"applyFix\":{\"edits\":[]}}")]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":3}}")]
+    [InlineData("{\"run\":true}")]
+    [InlineData("not json at all")]
+    public void AnythingButOneFilesEditIsNotAFix(string body)
+    {
+        Assert.Null(TestingSurfacePosts.ReadApplyFix(body));
+    }
+
     [Fact]
     public void ReadsAFileAndLine()
     {

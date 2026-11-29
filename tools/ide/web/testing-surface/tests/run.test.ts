@@ -11,8 +11,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  beginRun, commandRowText, commandVisitTarget, createRunState, finishRun, firstFailureText, foldRunLine,
-  resetRun, restatesTextClaim, runRowVisitTarget, runRowsOf,
+  beginRun, createRunState, finishRun, firstFailureText, foldRunLine,
+  firstFailureOutput, resetRun, runRowVisitTarget, runRowsOf, runVerdictOf,
 } from '../src/run';
 
 let seq = 0;
@@ -126,15 +126,6 @@ describe('foldRunLine', () => {
     expect(commands[1]?.cause?.says).toBe('"satchel" is the mail satchel, which is placed nowhere and never moved into play.');
   });
 
-  it('only a text claim\'s message restates the claim; a state claim\'s message carries its actual value (F-14)', () => {
-    expect(restatesTextClaim('Output does not contain "rattles"')).toBe(true);
-    expect(restatesTextClaim('Output should not contain "rattles"')).toBe(true);
-    expect(restatesTextClaim('Output did not match expected')).toBe(true);
-    expect(restatesTextClaim('Output does not contain the text block fragment')).toBe(true);
-    expect(restatesTextClaim('player.location = dock (actual: sorting-room)')).toBe(false);
-    expect(restatesTextClaim('Channel "status.score" does not contain "10" (0)')).toBe(false);
-  });
-
   it('a runtime throw without an assertion message falls back to the error text and source line', () => {
     const state = createRunState();
     beginRun(state);
@@ -177,7 +168,6 @@ describe('foldRunLine', () => {
     // No row is a first look nobody typed: the walker runs the opening and
     // types nothing, so the first `look` after the opening row is turn 1.
     expect(firstFailureText(result!.firstFailure!)).toBe('turn 1 — Output does not contain "rattles"');
-    expect(result!.commands.map((c) => commandRowText(c))).toEqual(['(opening)', '> look', '> look']);
   });
 
   it('a failure with no position is its message alone, and one with a position leads with it', () => {
@@ -591,33 +581,6 @@ describe('runRowVisitTarget — the run-column click (ADR-357 D8 step 2, AC-4)',
     expect(runRowVisitTarget(row)).toEqual({ lineId: FAILED, cardId: 'c-shed' });
   });
 
-  it('each failed command visits its OWN card; a passed or skipped command is inert', () => {
-    const state = createRunState();
-    beginRun(state);
-    for (const raw of [
-      start(FAILED),
-      command(FAILED, { input: '(opening)', line: 0, passed: true, cardId: 'c-open' }),
-      command(FAILED, { passed: false, turn: 2, failure: 'no shed', cardId: 'c-shed' }),
-      command(FAILED, { passed: true, skipped: true, turn: 3, cardId: 'c-skip' }),
-      command(FAILED, { passed: false, turn: 4, failure: 'no lamp', cardId: 'c-lamp' }),
-      command(FAILED, { passed: false, turn: 5, failure: 'no card named' }),
-      end(FAILED, { status: 'failed', passed: 1, failed: 3 }),
-    ]) foldRunLine(state, raw);
-
-    const targets = state.results.get(FAILED)!.commands.map((c) => commandVisitTarget(FAILED, c));
-    expect(targets).toEqual([
-      undefined,                                // passed
-      { lineId: FAILED, cardId: 'c-shed' },     // the first failure
-      undefined,                                // skipped
-      { lineId: FAILED, cardId: 'c-lamp' },     // a LATER failure, which the header row never reaches
-      { lineId: FAILED },                       // failed, no card named: the line's top
-    ]);
-    // The header row still lands on the first failure only; the later one is
-    // reachable from its own rows and from nowhere else by a click.
-    const [row] = runRowsOf(state, []);
-    expect(runRowVisitTarget(row)).toEqual({ lineId: FAILED, cardId: 'c-shed' });
-  });
-
   it('a failed opening claim lands on the opening card — result 0, the case that broke the index rule (D9)', () => {
     const state = createRunState();
     beginRun(state);
@@ -690,5 +653,57 @@ describe('foldRunLine — claim rows and the summary', () => {
     resetRun(state);
     expect(state.claims).toHaveLength(0);
     expect(state.claimsSummary).toBeUndefined();
+  });
+});
+
+describe('runVerdictOf — the column answers "do my tests pass?" first (C-4)', () => {
+  const lines = [
+    { id: 'main', label: 'main line', pending: false },
+    { id: 'east', label: 'east', pending: false },
+    { id: 'west', label: 'west', pending: false },
+  ];
+  const folded = (events: string[]) => {
+    const state = createRunState();
+    beginRun(state);
+    for (const raw of events) foldRunLine(state, raw);
+    finishRun(state, true);
+    return state;
+  };
+
+  it('counts the failing lines of all lines, and names what passed beside them, the rule failures and the seed', () => {
+    const state = folded([
+      start('main'), command('main', { passed: true }), end('main', { status: 'passed', passed: 1, failed: 0 }),
+      start('east'), command('east', { passed: false, turn: 3, failure: 'no lamp' }), end('east', { status: 'failed', passed: 0, failed: 1 }),
+      start('west'), command('west', { passed: true }), end('west', { status: 'passed', passed: 1, failed: 0 }),
+    ]);
+    expect(runVerdictOf(runRowsOf(state, lines), { inFlight: false, rules: { failed: 2, errors: 0 }, seed: 42 })).toEqual({
+      text: '✗ 1 of 3 lines fails', tone: 'fail', detail: '2 pass · 2 rules fail · seed 42',
+    });
+  });
+
+  it('says every line passes, one line by itself, and counts the passing lines when some did not run', () => {
+    const all = folded(lines.flatMap(({ id }) => [start(id), command(id, { passed: true }), end(id, { status: 'passed', passed: 1, failed: 0 })]));
+    expect(runVerdictOf(runRowsOf(all, lines), { inFlight: false })).toEqual({ text: '✓ All 3 lines pass', tone: 'pass', detail: '' });
+    const one = folded([start('main'), command('main', { passed: true }), end('main', { status: 'passed', passed: 1, failed: 0 })]);
+    expect(runVerdictOf(runRowsOf(one, lines.slice(0, 1)), { inFlight: false }).text).toBe('✓ The 1 line passes');
+    expect(runVerdictOf(runRowsOf(one, lines), { inFlight: false })).toEqual({ text: '1 of 3 lines passes', tone: 'none', detail: '2 not run' });
+  });
+
+  it('has no verdict before a run, during one, or with no lines', () => {
+    expect(runVerdictOf(runRowsOf(createRunState(), lines), { inFlight: false }).text).toBe('not run yet');
+    expect(runVerdictOf(runRowsOf(createRunState(), lines), { inFlight: true }).text).toBe('running…');
+    expect(runVerdictOf([], { inFlight: false }).text).toBe('no tests yet');
+  });
+
+  it('the failing row\'s got line is the first failure\'s output, blank lines dropped; none without a named command or output', () => {
+    const state = folded([
+      start('east'),
+      command('east', { input: '(opening)', passed: true }),
+      command('east', { passed: false, turn: 1, failure: 'no lamp', actualOutput: 'Larder\n\nA cold larder.\n' }),
+      end('east', { status: 'failed', passed: 1, failed: 1 }),
+    ]);
+    expect(firstFailureOutput(state.results.get('east')!)).toBe('Larder A cold larder.');
+    const bare = folded([start('east'), command('east', { passed: false, turn: 1, failure: 'no lamp' }), end('east', { status: 'failed', passed: 0, failed: 1 })]);
+    expect(firstFailureOutput(bare.results.get('east')!)).toBeUndefined();
   });
 });

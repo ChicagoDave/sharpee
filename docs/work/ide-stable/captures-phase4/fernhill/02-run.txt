@@ -1,0 +1,441 @@
+LINES
+11 lines · 7 fork points
+✓
+main line
+north → south
+29
+✓
+▸
+fork at turn 1
+2 lines
+✓
+▸
+fork at turn 4
+1 line
+✓
+▸
+fork at turn 10
+1 line
+✓
+▸
+fork at turn 14
+1 line
+✓
+▸
+fork at turn 16
+1 line
+✓
+▸
+fork at turn 18
+1 line
+✓
+▸
+fork at turn 21
+3 lines
+main line
+OPENING
+
+The Folly at Fernhill
+
+Story v0.3.0
+
+One cold winter night to find the deed that keeps Fernhill in the family.
+
+By The Sharpee Project
+
+Iron Gates
+
+The cab is already grinding away down the lane, its lamps swallowed by the dark. An auction notice is nailed to the left-hand gate, ruffling in the wind: FERNHILL HOUSE AND GROUNDS, BY ORDER OF THE ESTATE, AT DAWN.
+
+contains "Iron Gates"
+contains "The cab is already grinding away down the lane, its lamps swallowed by the dark. An auction notice is nailed to the left-hand gate, ruffling in the wind: FERNHILL HOUSE AND GROUNDS, BY ORDER OF THE ESTATE, AT DAWN."
+channel info.title is "The Folly at Fernhill"
+channel info.description is "One cold winter night to find the deed that keeps Fernhill in the family."
+TURN 2
+> north
+
+Gravel Drive
+
+The drive curves between bare lime trees, gravel crunching underfoot. The house looms ahead to the north; the gates are back south.
+
+You can see Tobias here.
+
+contains "Gravel Drive"
+BRANCH
+main line
+> ask tobias about the folly
+BRANCH
+switch on boiler
+> north
+BRANCH
+south
+> north
+TURN 3
+> ask tobias about the folly
+
+The lantern stops swinging. "Twenty years I've not opened that door, and her ladyship neither." He looks up the dark hill for a long moment. "Go on then, if you must. The door's only warped, not cursed. Shoulder it."
+
+contains "The lantern stops swinging. "Twenty years I've not opened that door, and her ladyship neither." He looks up the dark hill for a long moment. "Go on then, if you must. The door's only warped, not cursed. Shoulder it.""
+TURN 4
+> north
+
+Fountain Court
+
+A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
+
+contains "Fountain Court"
+TURN 5
+> east
+
+Boiler Shed
+
+Brick, low, and bitter with old coal dust. The estate's boiler sits cold as a tomb against the back wall, its pipes running off through the earth toward the greenhouse.
+
+You can see a nailed crate and a furnace poker here.
+
+contains "Boiler Shed"
+BRANCH
+main line
+> turn stopcock
+BRANCH
+examine boiler
+> examine boiler
+TURN 6
+> turn stopcock
+
+You crank the stopcock a hard quarter-turn.
+
+The wind comes off the downs and worries at the bare limes.
+
+Somewhere inside the iron, water gurgles down into the jacket.
+
+contains "You crank the stopcock a hard quarter-turn."
+TURN 7
+> push plunger
+
+You push the primer plunger.
+
+The plunger meets resistance at last and thumps home. The boiler is primed.
+
+contains "You push the primer plunger."
+TURN 8
+> switch on boiler
+
+The boiler hums to life.
+
+Flame catches with a soft whump, and within moments the pipes begin to tick and stretch as warmth crawls toward the greenhouse.
+
+At the warm end of the greenhouse staging, something green stirs.
+
+The house has stopped listening for your footsteps.
+
+contains "The boiler hums to life."
+TURN 9
+> west
+
+Fountain Court
+
+A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
+
+You can see Tobias here.
+
+contains "Fountain Court"
+TURN 10
+> north
+
+Entrance Hall
+
+The heart of the house: a cold marble floor, a dead fireplace under a wide mantel, and a tall case clock standing silent against the stairs. Doors lead west to the study and east to the kitchen; a colder passage runs north.
+
+You can see a grey overcoat and Mrs Kettle here.
+
+On the mantel you see a framed photograph.
+
+You step out of the wind, and your ears sing in the sudden quiet.
+
+The house holds its old hush — mothballs, cold ash, and wax.
+
+Mrs Kettle blocks your way!
+
+contains "Entrance Hall"
+TURN 11
+> east
+
+Kitchen
+
+Copper pans hang in ranks over the cold range. The pantry door stands in the north wall.
+
+You can see garden shears and a sherry bottle here.
+
+contains "Kitchen"
+BRANCH
+main line
+> take shears
+BRANCH
+north
+> north
+TURN 12
+> take shears
+
+Taken.
+
+contains "Taken."
+TURN 13
+> take sherry
+
+Taken.
+
+contains "Taken."
+TURN 14
+> west
+
+Entrance Hall
+
+The heart of the house: a cold marble floor, a dead fireplace under a wide mantel, and a tall case clock standing silent against the stairs. Doors lead west to the study and east to the kitchen; a colder passage runs north.
+
+You can see a grey overcoat and Mrs Kettle here.
+
+On the mantel you see a framed photograph.
+
+Mrs Kettle blocks your way!
+
+contains "Entrance Hall"
+TURN 15
+> give sherry to kettle
+
+Mrs Kettle turns the bottle to read the label, and something in her shoulders comes down an inch. "Her ladyship's oloroso. Well." She steps away from the study door. "Five minutes, mind."
+
+Somewhere beyond the grounds the last light goes out of the sky. Midnight is coming on.
+
+contains "Mrs Kettle turns the bottle to read the label, and something in her shoulders comes down an inch. "Her ladyship's oloroso. Well." She steps away from the study door. "Five minutes, mind.""
+BRANCH
+main line
+> south
+BRANCH
+west
+> west
+TURN 16
+> south
+
+Fountain Court
+
+A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
+
+The cold finds you the moment you step out, and means it.
+
+Far off in the village, the church bell counts another quarter hour gone.
+
+contains "Fountain Court"
+TURN 17
+> west
+
+Greenhouse
+
+Glass panes furred with frost on both sides. Staging benches run the length of the house, and a door in the north wall — glass too — leads up toward the folly, if it would open.
+
+contains "Greenhouse"
+BRANCH
+main line
+> prune vine
+BRANCH
+x vine
+> x vine
+TURN 18
+> prune vine
+
+You take the dead growth off in three clean cuts, and the vine answers the warmth almost while you watch: a single heavy fruit swells, splits — and something small and silver slides out into the leaf mould. Verity's own way of banking.
+
+contains "You take the dead growth off in three clean cuts, and the vine answers the warmth almost while you watch: a single heavy fruit swells, splits — and something small and silver slides out into the leaf mould. Verity's own way of banking."
+TURN 19
+> take locket
+
+Taken.
+
+contains "Taken."
+BRANCH
+main line
+> north
+BRANCH
+x vine
+> x vine
+TURN 20
+> north
+
+Folly Hill
+
+The hill rises behind the greenhouse, and on its crown stands the folly: a little stone temple, fire-scarred about the windows, that nobody has entered in twenty years.
+
+A gust rattles every pane in the greenhouse at once.
+
+contains "Folly Hill"
+TURN 21
+> open folly door
+
+You open the folly door.
+
+contains "You open the folly door."
+TURN 22
+> north
+
+Folly
+
+Soot still ghosts the walls in here, twenty years on. The night sky shows through a scorched hole in the dome, and a cache of ancient estate fireworks slumps against the far wall.
+
+You can see a deed box here.
+
+The warped door's first draught in twenty years drags across the floor — and wakes a thread of sparks in the old blasting cord. The fuse is burning toward the cache.
+
+You step out of the wind, and your ears sing in the sudden quiet.
+
+It is racing you.
+
+The fuse hisses on, eating its slow way toward the fireworks.
+
+contains "Folly"
+BRANCH
+main line
+> cut fuse with shears
+BRANCH
+take deed
+> open deed box with locket
+BRANCH
+inventory
+> take the deed
+BRANCH
+wait
+> wait
+TURN 23
+> cut fuse with shears
+
+The shears bite through the waxed cord. The spark train staggers, gutters, and dies a hand's breadth from the cache.
+
+contains "The shears bite through the waxed cord. The spark train staggers, gutters, and dies a hand's breadth from the cache."
+TURN 24
+> open deed box with locket
+
+You open the deed box.
+
+In the deed box you see a deed.
+
+Far off in the village, the church bell counts another quarter hour gone.
+
+contains "You open the deed box."
+contains "In the deed box you see a deed."
+TURN 25
+> take deed
+
+You take the deed from the deed box.
+
+Somewhere below, a door you have never opened settles on its hinges, as if it had been waiting to be yours.
+
+contains "You take the deed from the deed box."
+contains "Somewhere below, a door you have never opened settles on its hinges, as if it had been waiting to be yours."
+TURN 26
+> south
+
+Folly Hill
+
+The hill rises behind the greenhouse, and on its crown stands the folly: a little stone temple, fire-scarred about the windows, that nobody has entered in twenty years.
+
+The cold again, familiar now.
+
+contains "Folly Hill"
+TURN 27
+> south
+
+Greenhouse
+
+Glass panes furred with frost on both sides. Staging benches run the length of the house, and a door in the north wall — glass too — leads up toward the folly, if it would open.
+
+contains "Greenhouse"
+TURN 28
+> east
+
+Fountain Court
+
+A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
+
+Tobias enters from the east.
+
+contains "Fountain Court"
+TURN 29
+> south
+
+Gravel Drive
+
+The drive curves between bare lime trees, gravel crunching underfoot. The house looms ahead to the north; the gates are back south.
+
+contains "Gravel Drive"
+TURN 30· END STATE · FERNHILL-SAVED
+> south
+
+Iron Gates
+
+Wrought-iron gates stand open on one hinge apiece, rust freckling the scrollwork. The gravel drive runs north toward the dark shape of the house.
+
+You come down the drive with the deed of Fernhill inside your coat, and the iron gates, for the first time tonight, look like they are holding the world out rather than you in. At dawn the hammer will fall on nothing: the proof came out of the fire after all.
+
+contains "Iron Gates"
+contains "You come down the drive with the deed of Fernhill inside your coat, and the iron gates, for the first time tonight, look like they are holding the world out rather than you in. At dawn the hammer will fall on nothing: the proof came out of the fire after all."
+ASSERT
+Not contains…
+Exact
+State…
+Event…
+Channel…
+Lock…
+ended
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+✓ All 11 lines pass
+seed 42
+LINES
+✓
+main line
+29
+✓
+switch on boiler
+9
+✓
+south
+30
+✓
+examine boiler
+2
+✓
+north
+1
+✓
+west
+4
+✓
+x vine
+1
+✓
+x vine
+1
+✓
+take deed
+2
+✓
+inventory
+2
+✓
+wait
+3
+▸
+CLAIMS
+8 of 8 held (seed 42)
+▸
+DERIVED RULES
+37 pass · 26 skipped
+▸
+COVERAGE
+endings 2/3 · rooms 13/13
+▸
+LENS
+4 to write

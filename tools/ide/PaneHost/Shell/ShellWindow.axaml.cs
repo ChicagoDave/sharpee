@@ -687,12 +687,7 @@ public partial class ShellWindow : Window
 
         // No file on the span means the story's own file — a single-file story's spans
         // carry no `file` at all.
-        var path = span.File switch
-        {
-            null => project.StoryFile,
-            var f when Path.IsPathRooted(f) => f,
-            var f => Path.Combine(project.Folder, f),
-        };
+        var path = TestingSurfacePosts.ResolvePostedFile(span.File, project.StoryFile, project.Folder);
         if (!File.Exists(path))
         {
             _log.Line($"index: {span.File} is not beside the story — nothing to reveal");
@@ -1261,6 +1256,25 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
+    /// Applies a lens card's edit (ADR-409 D7.4) to the file its spans name, as one undoable
+    /// edit, then checks again. The file is relative to the story folder, null for the story.
+    /// </summary>
+    private async Task ApplyLensFixAsync(ApplyFixRequest request)
+    {
+        if (_project is not { } project) return;
+        var path = TestingSurfacePosts.ResolvePostedFile(request.File, project.StoryFile, project.Folder);
+        await OpenAsync(path);
+        if (_documents.FirstOrDefault(d => string.Equals(d.Path, path, StringComparison.Ordinal)) is not { } open
+            || !ComposeProblems.ApplyFix(open.Document, request.Fix))
+        {
+            Report($"fix: `{request.Fix.Label}` no longer fits {Path.GetFileName(path)} — run again.");
+            return;
+        }
+        Report($"fix: {request.Fix.Label} — {Path.GetFileName(path)}");
+        await ComposeAsync();
+    }
+
+    /// <summary>
     /// Fix All: applies every current fix in the story at once, each file's fixes as one
     /// undoable edit, then checks again.
     /// </summary>
@@ -1421,6 +1435,13 @@ public partial class ShellWindow : Window
                 && TestingSurfacePosts.ReadOpenSource(message.Body) is { } open)
             {
                 _ = RevealAsync(new IndexSpan(open.File, open.Line, 1), open.Phrase);
+            }
+            // A lens card's edit (ADR-409 D7.4): applied as a compose diagnostic's fix is.
+            else if (message.Handler == "testingSurface"
+                && ReferenceEquals(message.View, TestingWeb)
+                && TestingSurfacePosts.ReadApplyFix(message.Body) is { } applyFix)
+            {
+                _ = ApplyLensFixAsync(applyFix);
             }
             // One step of the lock gesture (ADR-367 D7): the page's `sharpee claim` arguments,
             // spawned as Run spawns `sharpee test`; the one object on stdout goes back whole.
@@ -2012,10 +2033,15 @@ public partial class ShellWindow : Window
         // The DERIVED TIER in the run column (GH #524): the three ratios and the section
         // headers read back from the page, then a real span link clicked — its post travels
         // OnPaneMessage → RevealAsync, so the editor's caret must land on the span's line.
+        // The sections fold while they hold no failure (finding C-4); open derived and
+        // coverage so their ratios and span links are on the page to read and click.
+        await EvaluateAsync(TestingWeb,
+            "['derived','coverage'].forEach(function(k){var f=document.querySelector('[data-ts-section=\"'+k+'\"]');"
+            + "if(f&&f.dataset.tsOpen!=='true') f.querySelector('.ts-fold-head').click();}); true");
         var ratios = await EvaluateAsync(TestingWeb,
-            "Array.from(document.querySelectorAll('.ts-cov-ratio')).map(function(e){return e.textContent;}).join('|')");
+            "Array.from(document.querySelectorAll('.ts-cov-ratio, .ts-derived-ratio')).map(function(e){return e.textContent;}).join('|')");
         var sections = await EvaluateAsync(TestingWeb,
-            "Array.from(document.querySelectorAll('.ts-run-section')).map(function(e){return e.firstChild.textContent;}).join('|')");
+            "Array.from(document.querySelectorAll('.ts-fold-title')).map(function(e){return e.textContent;}).join('|')");
         _log.Line($"  derived tier: ratios={ratios}, sections={Trim(sections ?? "<none>", 160)}");
         var link = await EvaluateAsync(TestingWeb,
             "(function(){var a=document.querySelector('#ts-run-results .ts-src');"

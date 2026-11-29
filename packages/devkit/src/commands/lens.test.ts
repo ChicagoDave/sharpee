@@ -56,15 +56,15 @@ describe('sharpee lens examinable — the real path', () => {
     expect(stdout).toContain('Absence is not proof');
   }, 120_000);
 
-  it('reports scullery\'s whetstone as answering with no text, as a format-3 JSON document, and exits 0 with findings present', async () => {
+  it('reports scullery\'s whetstone as answering with no text, as a format-4 JSON document, and exits 0 with findings present', async () => {
     const { code, stdout } = await run(['examinable', SCULLERY, '--seed', '42', '--json']);
     expect(code).toBe(0);
     const output = JSON.parse(stdout) as LensOutput;
-    expect(output).toMatchObject({ lens: 'examinable', format: 3, story: 'scullery.story', ok: true });
+    expect(output).toMatchObject({ lens: 'examinable', format: 4, story: 'scullery.story', ok: true });
     expect(output.refusal).toBeUndefined();
     const report = output.report!;
     expect(report.reach).toMatchObject({ roomsReached: 2, roomsDeclared: 2, unreached: [] });
-    expect(report.phrasesExecuted).toBe(42);
+    expect(report.phrasesExecuted).toBe(48);
     const whetstone = report.findings.find((finding) => finding.phrase === 'whetstone');
     expect(whetstone).toMatchObject({
       kind: 'resolved-default',
@@ -74,18 +74,20 @@ describe('sharpee lens examinable — the real path', () => {
     });
     // Re-recorded 2026-11-28 (thing-answers-both-numbers Phase 4): 20 → 16, as
     // jar, crock, whetstones and cheeses now resolve (scullery's OB-56, OB-58).
-    expect(report.findings.length).toBe(16);
+    // Re-recorded 2026-11-29 (ide-stable Phase 4): 16 → 18 and 42 → 48 forms, as
+    // the mouse and the onions (OB-65 to OB-67) bring two Singular/plural findings.
+    expect(report.findings.length).toBe(18);
   }, 120_000);
 
   it('the console form prints each source\'s owner, kind, file and line', async () => {
     const { code, stdout } = await run(['examinable', SCULLERY, '--seed', '42']);
     expect(code).toBe(0);
-    // The Scullery's description starts on line 18; the chore list's on 49.
+    // The Scullery's description starts on line 18; the chore list's on 59.
     expect(stdout).toMatch(/"whetstone" {2}-> whetstone\n\s+from: Scullery description at scullery\.story:18 {3}\[if\.action\.examining\.default_description\]/);
-    expect(stdout).toContain('from: chore list description at scullery.story:49');
+    expect(stdout).toContain('from: chore list description at scullery.story:59');
   }, 120_000);
 
-  it('JOIN — the whetstone\'s passage key is a prose key in `sharpee world-index`\'s document for the same IR, and its target id a declaration at line 35 (ADR-408 AC-2)', async () => {
+  it('JOIN — the whetstone\'s passage key is a prose key in `sharpee world-index`\'s document for the same IR, and its target id a declaration at line 34 (ADR-408 AC-2)', async () => {
     const lens = JSON.parse((await run(['examinable', SCULLERY, '--seed', '42', '--json'])).stdout) as LensOutput;
     const whetstone = lens.report!.findings.find((finding) => finding.phrase === 'whetstone' && finding.kind === 'resolved-default')!;
 
@@ -104,7 +106,7 @@ describe('sharpee lens examinable — the real path', () => {
       const passage = index.prose.find((site) => site.key === whetstone.sources[0].key);
       expect(passage).toMatchObject({ key: 'scullery.description', kind: 'description', owner: 'scullery' });
       expect(passage!.text).toContain('whetstone');
-      expect(index.declarations[whetstone.targetId!].span?.line).toBe(35);
+      expect(index.declarations[whetstone.targetId!].span?.line).toBe(34);
       // Every room the lens names is a room the index declares.
       for (const room of lens.report!.rooms) expect(index.declarations[room.roomId]).toBeDefined();
     } finally {
@@ -129,7 +131,7 @@ describe('sharpee lens examinable — the real path', () => {
   it('resolveSourceSpan: a keyed source sits at its passage, a keyless one at its owner\'s declaration, an unknown one nowhere', () => {
     const ir = compileChordStory(SCULLERY);
     expect(resolveSourceSpan(ir, { key: 'scullery.description', kind: 'description', ownerId: 'scullery', ownerName: 'Scullery' })).toMatchObject({ line: 18, endLine: 19 });
-    expect(resolveSourceSpan(ir, { key: null, kind: 'state', ownerId: 'whetstone', ownerName: 'whetstone' })?.line).toBe(35);
+    expect(resolveSourceSpan(ir, { key: null, kind: 'state', ownerId: 'whetstone', ownerName: 'whetstone' })?.line).toBe(34);
     expect(resolveSourceSpan(ir, { key: 'no-such.description', kind: 'description', ownerId: 'scullery', ownerName: 'Scullery' })).toBeNull();
     expect(resolveSourceSpan(ir, { key: null, kind: 'state', ownerId: null, ownerName: 'stranger' })).toBeNull();
   });

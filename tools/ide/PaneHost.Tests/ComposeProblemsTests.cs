@@ -157,6 +157,19 @@ public sealed class ComposeProblemsTests : IDisposable
     }
 
     [Fact]
+    public void a_lens_cards_insert_shaped_edit_appends_to_the_create_line_and_undoes_in_one_step()
+    {
+        // devkit's placed fix for scullery's `bunch` (ADR-409 D7.4): a zero-width span at the
+        // end of the onions' create line, as the lens tier wrote it on 2026-11-29.
+        var fix = new ComposeFix { Label = "Add `bunch` to aka", Edits = new[] { new ComposeFixEdit { Span = Span(2, 30, 2, 30), Text = ", bunch" } } };
+        var document = new TextDocument("\ncreate the onions aka bunches\n  a thing, scenery, plural\n");
+        Assert.True(ComposeProblems.ApplyFix(document, fix));
+        Assert.Equal("\ncreate the onions aka bunches, bunch\n  a thing, scenery, plural\n", document.Text);
+        document.UndoStack.Undo();
+        Assert.Equal("\ncreate the onions aka bunches\n  a thing, scenery, plural\n", document.Text);
+    }
+
+    [Fact]
     public async Task a_check_of_an_unsaved_buffer_keeps_the_buffer_maps_sites_to_the_story_and_removes_its_snapshot()
     {
         var story = Path.Combine(_folder, "probe.story");

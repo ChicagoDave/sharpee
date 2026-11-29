@@ -121,11 +121,13 @@ describeWith(SCULLERY)('REAL-PATH — scullery at seed 42 / 600 states on the sh
   // Re-recorded 2026-11-28 (thing-answers-both-numbers Phase 4), with the test
   // set's OB-56 and OB-58 rewritten first: jar, crock, whetstones and cheeses
   // now resolve, so their 4 number-form rows are gone. The forms typed stay 42.
-  it('reaches both rooms and types 42 forms', () => {
+  it('reaches both rooms and types 48 forms', () => {
     expect(report.reach).toMatchObject({ roomsReached: 2, roomsDeclared: 2, unreached: [] });
     expect(report.rooms.map((room) => room.room)).toEqual(['Scullery', 'Larder']);
-    expect(report.phrasesExecuted).toBe(42);
-    expect(report.counts).toEqual({ 'resolved-described': 3, 'not-in-scope': 18, 'resolved-default': 1 });
+    // Re-recorded 2026-11-29 (ide-stable Phase 4): 42 → 48, the mouse and the
+    // onions (OB-65 to OB-67) adding their phrases and other numbers.
+    expect(report.phrasesExecuted).toBe(48);
+    expect(report.counts).toEqual({ 'resolved-described': 6, 'not-in-scope': 18, 'resolved-default': 1, 'singular-plural': 2 });
   });
 
   it('a plural thing and its plural alias resolve, and so does each singular, so neither singular is a finding (OB-56)', () => {
@@ -172,9 +174,9 @@ describeWith(SCULLERY)('REAL-PATH — scullery at seed 42 / 600 states on the sh
   it('pins every finding, folded', () => {
     expect(report.findings.map((finding) => [finding.phrase, finding.kind, finding.rooms.length])).toEqual([
       ['bellows', 'not-in-scope', 2], ['kettles', 'not-in-scope', 2], ['scour', 'not-in-scope', 2],
-      ['beams', 'not-in-scope', 1], ['cold larder', 'not-in-scope', 1],
+      ['beams', 'not-in-scope', 1], ['bunch', 'singular-plural', 1], ['cold larder', 'not-in-scope', 1],
       ['corks', 'not-in-scope', 1], ['damp', 'not-in-scope', 1],
-      ['drainboard', 'not-in-scope', 1], ['neck', 'not-in-scope', 1],
+      ['drainboard', 'not-in-scope', 1], ['mice', 'singular-plural', 1], ['neck', 'not-in-scope', 1],
       ['rind', 'not-in-scope', 1], ['shelf', 'not-in-scope', 1], ['sink', 'not-in-scope', 1],
       ['slate', 'not-in-scope', 1], ['wheel', 'not-in-scope', 1], ['whetstone', 'resolved-default', 1],
       ['window', 'not-in-scope', 1],
@@ -188,7 +190,7 @@ describeWith(SCULLERY)('REAL-PATH — the language guard (ADR-407 D2, D6)', () =
     const foreign: StoryIR = { ...ir, phrases: { ...ir.phrases, defaultLocale: 'xx-YY' } };
     let loads = 0;
     const result = await runExaminableLens(foreign, async () => { loads++; return loaderFor(ir)(); }, { story: 'scullery.story', seed: SEED, lookup, ...BUDGETS });
-    expect(result).toEqual({ lens: 'examinable', format: 3, story: 'scullery.story', ok: false, refusal: { message: "No noun extractor for language 'xx-YY': @sharpee/lang-xx-yy/nouns does not provide one." } });
+    expect(result).toEqual({ lens: 'examinable', format: 4, story: 'scullery.story', ok: false, refusal: { message: "No noun extractor for language 'xx-YY': @sharpee/lang-xx-yy/nouns does not provide one." } });
     expect(loads).toBe(0);
   });
 
@@ -206,7 +208,7 @@ describeWith(SCULLERY)('REAL-PATH — the language guard (ADR-407 D2, D6)', () =
       return game;
     };
     const result = await runExaminableLens(relabelled, counting, { story: 'scullery.story', seed: SEED, lookup: both, ...BUDGETS });
-    expect(result).toEqual({ lens: 'examinable', format: 3, story: 'scullery.story', ok: false, refusal: { message: languageMismatchRefusal('en-US', 'en-GB') } });
+    expect(result).toEqual({ lens: 'examinable', format: 4, story: 'scullery.story', ok: false, refusal: { message: languageMismatchRefusal('en-US', 'en-GB') } });
     expect(turns).toBe(0);
   });
 });
@@ -252,9 +254,9 @@ describe('REAL-PATH — the lens fixture, through the real engine (ported from t
     report = asReport(output);
   }, 60_000);
 
-  it('is a format-3 document, ok with a report and no refusal, with exactly the documented keys', () => {
+  it('is a format-4 document, ok with a report and no refusal, with exactly the documented keys', () => {
     expect(Object.keys(output)).toEqual(['lens', 'format', 'story', 'ok', 'report']);
-    expect(output).toMatchObject({ lens: 'examinable', format: 3, story: 'lens-fixture.story', ok: true });
+    expect(output).toMatchObject({ lens: 'examinable', format: 4, story: 'lens-fixture.story', ok: true });
     expect(Object.keys(report)).toEqual(['seed', 'reach', 'phrasesExecuted', 'counts', 'findings', 'rooms']);
     expect(Object.keys(report.reach)).toEqual(['roomsReached', 'roomsDeclared', 'unreached', 'commandsTyped', 'ms', 'maxSeconds', 'stoppedBy']);
     expect(report.reach.stoppedBy).toBe('every-route');

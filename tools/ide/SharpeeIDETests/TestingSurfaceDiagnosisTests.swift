@@ -111,7 +111,7 @@ final class TestingSurfaceDiagnosisTests: XCTestCase {
         // Run: the real CLI over the copied tree.
         started = Date()
         _ = try? await surface.evaluateInSurface("document.getElementById('ts-run-btn').click();")
-        let ran = await waitUntil(seconds: 300, "!!document.querySelector('.ts-run-tally')")
+        let ran = await waitUntil(seconds: 300, "!!document.querySelector('.ts-run-verdict[data-ts-run-done=\"true\"]')")
         note("Run to a tally (finished: \(ran))", since: started)
         try await snap("02-run", into: out)
 

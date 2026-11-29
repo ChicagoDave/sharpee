@@ -30,16 +30,17 @@ import {
   type DerivedSummary,
   type SourceSpan,
 } from './derived';
-import { claimBadgeText, claimLockText, claimLockVisit, claimNameText, claimWhyText, claimsCountsOf, claimsHeaderText, type ClaimRow, type ClaimsSummary } from './claims';
+import { claimBadgeText, claimLockText, claimLockVisit, claimNameText, claimWhyText, claimsCountsOf, claimsHeaderText, type ClaimRow } from './claims';
+import type { ComposeFix } from '@sharpee/ide-protocol';
 import {
-  lensAbsenceText, lensCardLines, lensCardRequest, lensDescriptionRequest, lensHeaderText, lensSoundnessLines,
-  lensSourceLabel, lensSourceRequest, lensStatusOf, lensStripsOf, type LensFindingRow, type LensStatus, type SourceRange,
-  type SourceRequest,
+  LENS_NEVER_GATES, LENS_NOTHING_TO_WRITE, lensAbsenceText, lensCardLines, lensCardRequest, lensDescriptionRequest,
+  lensFixOffer, lensFoldStripsOf, lensFoldText, lensHeaderSummary, lensSoundnessLines, lensSourceLabel, lensSourceRequest,
+  lensStatusOf, lensWriteRowsOf, type LensFindingRow, type LensStatus, type SourceRange, type SourceRequest,
 } from './lens';
 import type { BranchPoint, TreeSessionModel } from './model';
 import {
-  commandRowText, commandVisitTarget, firstFailureText, restatesTextClaim, runRowVisitTarget, runRowsOf, type RunVisitTarget,
-  type RunColumnState, type TranscriptRunResult,
+  firstFailureOutput, firstFailureText, runRowVisitTarget, runRowsOf, runVerdictOf, type RunColumnRow, type RunVisitTarget,
+  type RunColumnState,
 } from './run';
 
 /** Chip labels interpolate model strings into innerHTML — escape them. */
@@ -88,6 +89,8 @@ export interface CardsDelegate {
    *  `range`, when present, is the phrase to select on that line (ADR-408
    *  D9); without it the host opens the line, as before. */
   onOpenSource(file: string | null, line: number, range?: SourceRange): void;
+  /** A lens card's edit was chosen (ADR-409 D7.4): the host applies it to the source. */
+  onApplyFix(fix: ComposeFix): void;
   /** The card's assertion lines (authored claims or live defaults). */
   assertionLines(ordinal: number): SourceLine[];
   /** The turn's explain groups — per-NPC character rows (ADR-318 D11)
@@ -213,6 +216,18 @@ export class CardsView {
   /** Coverage rows the author closed — `branches`, `endings`, `rooms`
    *  (open by default while they have gaps) — view ephemera. */
   private closedCoverage = new Set<string>();
+  /** Run-column sections the author opened or closed — `claims`, `derived`,
+   *  `coverage`, `lens` — overriding each one's default (open only while it
+   *  holds a failure). View ephemera, never persisted. */
+  private sectionChoice = new Map<string, boolean>();
+  /** Whether the lens section's fold (the findings not to write, and what the
+   *  lens did not check) is open. View ephemera. */
+  private lensFoldOpen = false;
+  /** The card whose controls show (finding C-7); undefined before any card. */
+  private selectedOrdinal: number | undefined;
+  /** Whether the selection follows the play point: true until the author
+   *  selects a card that is not the last, and again when they select the last. */
+  private selectionFollowsPlay = true;
 
   constructor(
     private readonly model: TreeSessionModel,
@@ -508,6 +523,14 @@ export class CardsView {
     // into the card's assertion list in the document.
     const actions = document.createElement('div');
     actions.className = 'ts-actions';
+    // Finding C-7: the row shows on the selected card only (CSS keys on
+    // `ts-card-selected`), grouped as the approved mock draws it — the five
+    // assertion gestures under "assert", then a gap, then the NPC toggle,
+    // Lock… and Branch….
+    const assertLabel = document.createElement('span');
+    assertLabel.className = 'ts-actions-label';
+    assertLabel.textContent = 'assert';
+    actions.appendChild(assertLabel);
 
     /** Spawns an inline input in the row; Enter commits, Esc cancels, a
      *  click outside the row retires it (never on blur — the client's
@@ -571,13 +594,13 @@ export class CardsView {
 
     // Lock… (ADR-367 D7): a typed turn's reached state becomes a claim
     // with its set proposed from the line — through `sharpee claim`.
+    let lockButton: HTMLButtonElement | null = null;
     if (this.model.cardAt(ordinal)?.type === 'turn') {
-      const lockButton = document.createElement('button');
-      lockButton.textContent = 'Lock…';
-      lockButton.title = 'Lock a fact true after this turn as a claim, its necessary set proposed from this line';
-      lockButton.addEventListener('click', () =>
-        this.delegate.onLock(ordinal, lockButton));
-      actions.appendChild(lockButton);
+      const lock = document.createElement('button');
+      lock.textContent = 'Lock…';
+      lock.title = 'Lock a fact true after this turn as a claim, its necessary set proposed from this line';
+      lock.addEventListener('click', () => this.delegate.onLock(ordinal, lock));
+      lockButton = lock;
     }
 
     // The Channel picker serves the OPENING too (David 2026-08-10): its
@@ -591,6 +614,9 @@ export class CardsView {
     channelButton.addEventListener('click', () =>
       this.delegate.onChannelPicker(ordinal, channelButton));
     actions.appendChild(channelButton);
+    const gap = document.createElement('span');
+    gap.className = 'ts-actions-gap';
+    actions.appendChild(gap);
 
     // The NPC toggle: shown by render() only when the turn carried
     // character-model rows (the author channel is sparse), with the count.
@@ -607,6 +633,7 @@ export class CardsView {
       this.renderCharacter(card, ordinal);
     });
     actions.appendChild(characterButton);
+    if (lockButton !== null) actions.appendChild(lockButton);
 
     // The opening forks too: its branch is an alternate first command.
     const branchButton = document.createElement('button');
@@ -620,6 +647,18 @@ export class CardsView {
                  command => this.delegate.onBranch(ordinal, command)));
     actions.appendChild(branchButton);
     block.appendChild(actions);
+
+    // Selecting a card (C-7): a click on the card that is not on one of its
+    // controls, a link or a text selection, or focus arriving anywhere in it
+    // (Tab reaches the card itself), makes it the card whose controls show.
+    block.tabIndex = 0;
+    block.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('button, input, a, .ts-picker')) return;
+      if ((window.getSelection()?.toString().trim() ?? '') !== '') return;
+      this.selectCard(ordinal);
+    });
+    block.addEventListener('focusin', () => this.selectCard(ordinal));
 
     column.append(block);
     row.append(column);
@@ -743,6 +782,28 @@ export class CardsView {
     this.regionRows.clear();
   }
 
+  /**
+   * Makes `ordinal` the selected card (finding C-7): its row gains
+   * `ts-card-selected`, which shows its controls, and every other row loses
+   * it. An inline prompt open on another card retires. Selecting the last
+   * visible card makes the selection follow the play point again.
+   *
+   * @param ordinal the card to select; a card not on the board is ignored
+   */
+  selectCard(ordinal: number): void {
+    if (!this.cards.has(ordinal)) return;
+    if (this.selectedOrdinal !== ordinal) this.retirePrompt();
+    this.selectedOrdinal = ordinal;
+    const visible = this.model.visibleOrdinals();
+    this.selectionFollowsPlay = visible.length === 0 || visible[visible.length - 1] === ordinal;
+    for (const [each, card] of this.cards) card.row.classList.toggle('ts-card-selected', each === ordinal);
+  }
+
+  /** The selected card's ordinal, for the real-path tests and the host. */
+  get selectedCard(): number | undefined {
+    return this.selectedOrdinal;
+  }
+
   /** The header row for one region group: collapse triangle + region name
    *  (just the name — David 2026-08-10). Click toggles collapse. */
   private regionHeader(key: string, region: string, collapsed: boolean): HTMLElement {
@@ -843,6 +904,14 @@ export class CardsView {
       );
       this.renderAssertions(card, ordinal);
       this.renderCharacter(card, ordinal);
+    }
+
+    // The selection (C-7) follows the play point until the author picks an
+    // earlier card, and falls back to it when the picked card leaves the path.
+    const shown = pathOrdinals.filter((ordinal) => this.cards.has(ordinal) && !collapsedOrdinals.has(ordinal));
+    const last = shown[shown.length - 1];
+    if (last !== undefined && (this.selectionFollowsPlay || this.selectedOrdinal === undefined || !shown.includes(this.selectedOrdinal))) {
+      this.selectCard(last);
     }
 
     this.renderBranchRows(points);
@@ -952,10 +1021,16 @@ export class CardsView {
     row.title = 'all continue from this card';
   }
 
-  /** The run column: one header per line of the tree — keyed by line id,
-   *  titled by derived label (ADR-355 D5) — then EVERY executed command with
-   *  every assertion's verdict (David 2026-08-10: the run shows every card
-   *  and its assertions), and a line tally. A pending branch shows a dash. */
+  /**
+   * The run column (finding C-4; the August design's §7): it answers "do my
+   * tests pass?" first — one verdict line, then one row per line of the tree
+   * with its mark and its own turn count. A failing row adds its first
+   * failure, what the story printed there, the cause when the wire named
+   * one, and `+n more`; passing checks are never repeated here (the cards
+   * show them). Below the lines, four sections, each one header with its
+   * summary, closed unless it holds a failure or the author opened it:
+   * claims, derived rules, coverage, the lens. A pending branch shows a dash.
+   */
   private renderRunColumn(): void {
     const results = document.getElementById('ts-run-results');
     if (!results) return;
@@ -985,220 +1060,234 @@ export class CardsView {
       results.appendChild(note);
     }
 
-    // The three ratios first (ADR-356 D5): the run's headline, above the
-    // detail that produced it. Present once the summary has arrived.
-    if (run.derivedSummary) this.renderCoverageStrip(results, run.derivedSummary, run.derivedStale === true);
-    // Two kinds of row from here on — name the tree's when the derived
-    // tier's follow, so the column reads as two sections, not one list.
-    if (run.derived.length > 0) {
-      const tally = [...run.results.values()];
-      const passing = tally.filter(result => result.status === 'passed').length;
-      results.appendChild(this.sectionHeader(
-        `tree · ${lineIds.length} line${lineIds.length === 1 ? '' : 's'}`,
-        passing > 0 ? [[`${passing} pass`, 'ts-count-pass']] : [],
-        true,
-      ));
-    }
-
-    /** One header row. With `visit`, the row is a button that visits that
-     *  line (the run-column click, ADR-357 D8 step 2). */
-    const row = (badgeText: string, badgeClass: string, title: string, why: string, visit?: RunVisitTarget): void => {
-      const line = document.createElement('div');
-      line.className = `ts-run-row${visit !== undefined ? ' ts-run-row-visit' : ''}`;
-      if (visit !== undefined) {
-        line.setAttribute('role', 'button');
-        line.tabIndex = 0;
-        line.title = 'Visit this line';
-        const go = (): void => this.delegate.onVisitFailure(visit);
-        line.addEventListener('click', go);
-        line.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go(); }
-        });
-      }
-      const badge = document.createElement('span');
-      badge.className = `ts-badge${badgeClass ? ` ${badgeClass}` : ''}`;
-      badge.textContent = badgeText;
-      const name = document.createElement('div');
-      name.className = 'ts-name';
-      name.textContent = title;
-      const why_ = document.createElement('div');
-      why_.className = 'ts-why';
-      why_.textContent = why;
-      line.append(badge, name, why_);
-      results.appendChild(line);
-    };
-
-    /** One command's detail block: the command, then each assertion's verdict.
-     *  A FAILED command's rows are buttons that visit that command's own
-     *  card, so each failing card under a line is reachable from its own
-     *  error and not only the first one, which is all the header row lands
-     *  on. `mark` makes one row such a button; it does nothing for a command
-     *  that passed. */
-    const detail = (result: TranscriptRunResult, lineId: string): void => {
-      result.commands.forEach((command) => {
-        const visit = commandVisitTarget(lineId, command);
-        const mark = (rowEl: HTMLElement, focusable: boolean): void => {
-          if (visit === undefined) return;
-          rowEl.classList.add('ts-run-detail-visit');
-          rowEl.title = 'Visit this card';
-          if (visit.cardId !== undefined) rowEl.dataset.tsVisitCard = visit.cardId;
-          const go = (): void => this.delegate.onVisitFailure(visit);
-          rowEl.addEventListener('click', go);
-          // One tab stop per failed command (its command row); the rows
-          // beneath it are the same target and stay out of the tab order.
-          if (!focusable) return;
-          rowEl.setAttribute('role', 'button');
-          rowEl.tabIndex = 0;
-          rowEl.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go(); }
-          });
-        };
-        const commandRow = document.createElement('div');
-        commandRow.className = 'ts-run-cmd';
-        commandRow.textContent = commandRowText(command);
-        mark(commandRow, true);
-        results.appendChild(commandRow);
-        if (command.skipped) {
-          const skipRow = document.createElement('div');
-          skipRow.className = 'ts-run-assert';
-          skipRow.textContent = '— skipped';
-          results.appendChild(skipRow);
-          return;
-        }
-        // A failed command's output is shown once, under its claims, when the
-        // wire carried it (F-10). A text claim's "why" line only restates the
-        // claim (F-14), so with the output present it is dropped; a state or
-        // channel claim's "why" carries the actual value and stays.
-        const printed = command.passed ? undefined : command.output;
-        const showOutput = printed !== undefined;
-        for (const assertion of command.assertions) {
-          const assertRow = document.createElement('div');
-          assertRow.className = `ts-run-assert ${assertion.passed ? 'ts-pass' : 'ts-fail'}`;
-          assertRow.textContent = `${assertion.passed ? '✓' : '✗'} ${assertion.description}`;
-          if (!assertion.passed) mark(assertRow, false);
-          results.appendChild(assertRow);
-          if (!assertion.passed && assertion.message !== undefined
-              && !(showOutput && restatesTextClaim(assertion.message))) {
-            const why = document.createElement('div');
-            why.className = 'ts-run-assert-why';
-            why.textContent = assertion.message;
-            mark(why, false);
-            results.appendChild(why);
-          }
-        }
-        // A command that failed without assertion detail (a runtime throw,
-        // or a producer predating the field) still says why.
-        if (!command.passed && command.assertions.length === 0 && command.failure !== undefined) {
-          const why = document.createElement('div');
-          why.className = 'ts-run-assert ts-fail';
-          why.textContent = `✗ ${command.failure}`;
-          mark(why, false);
-          results.appendChild(why);
-        }
-        if (printed !== undefined) {
-          const label = document.createElement('div');
-          label.className = 'ts-run-output-label';
-          label.textContent = 'the story printed';
-          results.appendChild(label);
-          const output = document.createElement('div');
-          output.className = 'ts-run-output';
-          output.textContent = printed;
-          results.appendChild(output);
-        }
-        // The cause behind the refusal, when the wire named one (F-15): what
-        // is wrong, then what to do — the next sentences after what the
-        // story printed, with no label of their own.
-        if (!command.passed && command.cause !== undefined) {
-          for (const sentence of [command.cause.says, command.cause.fix]) {
-            const line = document.createElement('div');
-            line.className = 'ts-run-cause';
-            line.textContent = sentence;
-            results.appendChild(line);
-          }
-        }
-      });
-    };
-
-    // Every line the run touched, in run order, then this session's lines it
-    // has not reached (or before any run) as a dash — never a guess. Rows
-    // key on line id (`runRowsOf`, ADR-353 AC-3): two lines sharing a derived
-    // label stay two rows (GH #494). Under each result header, the line's
-    // cards and their assertions (the detail).
+    // Rows key on line id (`runRowsOf`, ADR-353 AC-3): two lines sharing a
+    // derived label stay two rows (GH #494).
     const columnLines = lineIds.map((id) => ({
       id,
       label: this.model.labelOf(id),
       pending: this.model.isPending(id),
     }));
-    for (const entry of runRowsOf(run, columnLines)) {
-      const label = entry.label;
-      if (entry.kind === 'unrun') {
-        row('—', '', label, entry.why);
-        continue;
-      }
+    const entries = runRowsOf(run, columnLines);
+
+    const verdict = runVerdictOf(entries, {
+      inFlight: run.inFlight,
+      ...(run.tally?.rules !== undefined ? { rules: run.tally.rules } : {}),
+      ...((run.lensSummary?.seed ?? run.claimsSummary?.seed) !== undefined
+        ? { seed: (run.lensSummary?.seed ?? run.claimsSummary?.seed) as number }
+        : {}),
+    });
+    const verdictEl = document.createElement('div');
+    verdictEl.className = 'ts-run-verdict';
+    verdictEl.dataset.tsVerdict = verdict.tone;
+    // The run closed cleanly (`run-end` folded): what the real-path harnesses
+    // wait on, as they once waited on the footer tally this verdict replaced.
+    verdictEl.dataset.tsRunDone = String(run.tally !== undefined);
+    const verdictText = document.createElement('div');
+    verdictText.className = `ts-verdict-text${verdict.tone === 'none' ? '' : ` ts-${verdict.tone}`}`;
+    verdictText.textContent = verdict.text;
+    verdictEl.appendChild(verdictText);
+    if (verdict.detail.length > 0) {
+      const detail = document.createElement('div');
+      detail.className = 'ts-verdict-detail';
+      detail.textContent = verdict.detail;
+      verdictEl.appendChild(detail);
+    }
+    results.appendChild(verdictEl);
+
+    results.appendChild(this.sectionHeader('lines', []));
+    for (const entry of entries) results.appendChild(this.lineRow(entry));
+
+    // The claims tier (ADR-365 D6, ADR-367 D6), only when the manifest named
+    // a fragment. Verdicts never gate (D9): an unproven claim is not a failure.
+    if (run.claims.length > 0 || run.claimsSummary !== undefined) {
+      const countClass = { held: 'ts-count-pass', unproven: 'ts-count-skip' } as const;
+      const header = claimsHeaderText(run.claimsSummary, run.claims).replace(/^claims:\s*/, '');
+      const broken = run.claims.some((claim) => (claim.locks ?? []).some((lock) => lock.outcome !== 'held'));
+      this.collapsible(results, 'claims', 'claims',
+        run.claimsSummary !== undefined
+          ? [[header, run.claims.every((claim) => claim.verdict === 'held') ? 'ts-count-pass' : 'ts-count-skip']]
+          : claimsCountsOf(run.claimsSummary, run.claims).map((entry): [string, string] => [entry.text, countClass[entry.verdict]]),
+        broken,
+        (host) => this.renderClaimsRows(host, run.claims));
+    }
+
+    // The derived tier (ADR-356): its rule-path ratio lives here, not in
+    // Coverage, so the number appears once (finding C-6). A failure or an
+    // error opens the section.
+    if (run.derived.length > 0 || run.derivedSummary !== undefined) {
+      const groups = groupDerivedRows(run.derived);
+      const counts: Array<[string, string]> = [];
+      if (groups.passed > 0) counts.push([`${groups.passed} pass`, 'ts-count-pass']);
+      if (groups.failed > 0) counts.push([`${groups.failed} fail`, 'ts-count-fail']);
+      if (groups.errors > 0) counts.push([`${groups.errors} error${groups.errors === 1 ? '' : 's'}`, 'ts-count-fail']);
+      if (groups.skipped > 0) counts.push([`${groups.skipped} skipped`, 'ts-count-skip']);
+      // The derived tier reads the story, so only a build change makes its
+      // results stale (ADR-357 D11): said in the header, open or closed.
+      if (run.derivedStale === true) counts.push(['story rebuilt since — unverified', 'ts-count-skip']);
+      this.collapsible(results, 'derived', 'derived rules', counts, groups.failed + groups.errors > 0,
+        (host) => this.renderDerivedRows(host, run.derived, run.derivedSummary, run.derivedStale === true));
+    }
+
+    if (run.derivedSummary) {
+      const summary = run.derivedSummary;
+      const parts: string[] = [];
+      if (summary.endings.declared > 0) parts.push(`endings ${summary.endings.reached}/${summary.endings.declared}`);
+      if (summary.rooms.declared > 0) parts.push(`rooms ${summary.rooms.entered}/${summary.rooms.declared}`);
+      if (run.derivedStale === true) parts.push('story rebuilt since — unverified');
+      this.collapsible(results, 'coverage', 'coverage', [[parts.join(' · '), 'ts-count-skip']], false,
+        (host) => this.renderCoverageStrip(host, summary, run.derivedStale === true));
+    }
+
+    // The examinable lens (ADR-408 D1, D8; finding C-5). It never gates
+    // (D7), so it never opens by itself; its summary says what to write.
+    const lens = lensStatusOf(run);
+    if (lens.kind === 'refused' || lens.kind === 'reported' || lens.kind === 'absent') {
+      const summary = lensHeaderSummary(lens, run.lensFindings);
+      const toWrite = lens.kind === 'reported' && lensWriteRowsOf(run.lensFindings).length > 0;
+      this.collapsible(results, 'lens', 'lens', [[summary, toWrite ? 'ts-count-warn' : 'ts-count-skip']], false,
+        (host) => this.renderLensSection(host, lens, run.lensFindings));
+    }
+  }
+
+  /**
+   * One line's row: its mark, its name and its own turn count; a failing
+   * line adds its first failure, the story's output there (`got:`), the
+   * cause when the wire named one, and `+n more`. A failing row visits its
+   * failing card (ADR-357 D8, D9); every other row visits the line's top.
+   */
+  private lineRow(entry: RunColumnRow): HTMLElement {
+    const line = document.createElement('div');
+    const turns = this.model.ownCommandsOf(entry.lineId).length;
+    const mark = document.createElement('span');
+    mark.className = 'ts-line-mark';
+    const name = document.createElement('span');
+    name.className = 'ts-name';
+    name.textContent = entry.label;
+    const count = document.createElement('span');
+    count.className = 'ts-line-turns';
+    count.textContent = turns > 0 ? String(turns) : '';
+    const head = document.createElement('div');
+    head.className = 'ts-head';
+    head.append(mark, name, count);
+    line.appendChild(head);
+    line.dataset.tsLine = entry.lineId;
+
+    const why = (text: string, className = 'ts-why'): void => {
+      const el = document.createElement('div');
+      el.className = className;
+      el.textContent = text;
+      line.appendChild(el);
+    };
+
+    let status: string;
+    if (entry.kind === 'unrun') {
+      status = 'unrun';
+      mark.textContent = '–';
+      why(entry.why);
+    } else {
       const result = entry.result;
-      const failure = result.firstFailure;
-      const failureText = failure === undefined ? undefined : firstFailureText(failure);
-      // A stale result keeps its verdict and its detail (ADR-357 D11) — the
-      // badge dims and the row says the result is unverified since an edit.
-      const staleClass = result.stale ? ' ts-stale' : '';
-      const staleNote = result.stale ? 'edited since this run — unverified' : undefined;
-      const why = (text: string): string => staleNote === undefined ? text : text.length > 0 ? `${staleNote} · ${text}` : staleNote;
+      status = result.status;
+      // A stale result keeps its verdict (ADR-357 D11); the row says so.
+      if (result.stale) {
+        line.classList.add('ts-stale');
+        why('edited since this run — unverified');
+      }
       switch (result.status) {
         case 'passed':
-          // No turn count: turns have no meaning unless the author gives
-          // them meaning (David 2026-08-10). PASS is the information.
-          row('PASS', `ts-pass${staleClass}`, label, why(''));
-          detail(result, entry.lineId);
+          mark.textContent = '✓';
           break;
         case 'skipped':
-          row('—', staleClass.trim(), label, why('no commands — ran as a skip'));
+          mark.textContent = '–';
+          why('no commands — ran as a skip');
           break;
         case 'unreached':
-          row('—', staleClass.trim(), label, why(failureText ?? 'blocked by an ancestor'));
+          mark.textContent = '–';
+          why(result.firstFailure !== undefined ? firstFailureText(result.firstFailure) : 'blocked by an ancestor');
           break;
         default: {
+          mark.textContent = '✗';
           const more = result.moreFailures > 0 ? ` +${result.moreFailures} more` : '';
-          row('FAIL', `ts-fail${staleClass}`, label, why(`${failureText ?? 'failed'}${more}`), runRowVisitTarget(entry));
-          detail(result, entry.lineId);
+          why(`${result.firstFailure !== undefined ? firstFailureText(result.firstFailure) : 'failed'}${more}`, 'ts-why ts-fail');
+          const got = firstFailureOutput(result);
+          if (got !== undefined) why(`got: ${got}`, 'ts-why ts-got');
+          const index = result.firstFailure?.command;
+          const cause = index !== undefined ? result.commands[index]?.cause : undefined;
+          if (cause !== undefined) {
+            why(cause.says, 'ts-run-cause');
+            why(cause.fix, 'ts-run-cause');
+          }
         }
       }
     }
+    line.className = `ts-run-row ts-line-row ts-line-${status}${line.classList.contains('ts-stale') ? ' ts-stale' : ''}`;
 
-    if (run.derived.length > 0) this.renderDerivedRows(results, run.derived, run.derivedStale === true);
-    // The claims tier (ADR-365 D6, ADR-367 D6): after the rules, as the CLI
-    // report prints it, and only when the manifest named a fragment.
-    if (run.claims.length > 0 || run.claimsSummary !== undefined) this.renderClaimsRows(results, run.claims, run.claimsSummary);
-    // The examinable lens (ADR-408 D1, D8): after the claims, as the CLI
-    // prints it. It never touches the tally below — a lens never gates (D7).
-    const lens = lensStatusOf(run);
-    if (lens.kind === 'refused' || lens.kind === 'reported' || lens.kind === 'absent') this.renderLensSection(results, lens, run.lensFindings);
-
-    if (run.tally) {
-      const tally = document.createElement('div');
-      tally.className = 'ts-run-tally';
-      // Every assertion counts (David 2026-08-10): cards and assertions,
-      // passing always shown, failing only when it exists.
-      const t = run.tally;
-      const unit = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
-      const parts = [
-        `${unit(t.cardsPassed, 'card')} passing`,
-        `${unit(t.assertionsPassed, 'assertion')} passing`,
-      ];
-      if (t.cardsFailed > 0) parts.push(`${unit(t.cardsFailed, 'card')} failing`);
-      if (t.assertionsFailed > 0) parts.push(`${unit(t.assertionsFailed, 'assertion')} failing`);
-      if (t.errors > 0) parts.push(`${unit(t.errors, 'error')}`);
-      if (t.unreached > 0) parts.push(`${t.unreached} unreached`);
-      // The derived tier's rules, the same way — and a SKIP is its own
-      // count, never folded into failing (D5a).
-      if (t.rules) {
-        parts.push(`${unit(t.rules.passed, 'rule')} passing`);
-        if (t.rules.failed > 0) parts.push(`${unit(t.rules.failed, 'rule')} failing`);
-        if (t.rules.skipped > 0) parts.push(`${t.rules.skipped} skipped`);
-        if (t.rules.errors > 0) parts.push(`${unit(t.rules.errors, 'rule error')}`);
-      }
-      tally.textContent = parts.join(', ');
-      results.appendChild(tally);
+    const visit = runRowVisitTarget(entry) ?? (entry.kind === 'result' ? { lineId: entry.lineId } : undefined);
+    if (visit !== undefined) {
+      line.classList.add('ts-run-row-visit');
+      line.setAttribute('role', 'button');
+      line.tabIndex = 0;
+      line.title = status === 'failed' || status === 'error' ? 'Visit the failing card' : 'Visit this line';
+      const go = (): void => this.delegate.onVisitFailure(visit);
+      line.addEventListener('click', go);
+      line.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); go(); }
+      });
     }
+    return line;
+  }
+
+  /**
+   * One run-column section that folds (finding C-4): a header button with a
+   * caret, the title and its summary, then the body when open. A section is
+   * open when the author opened it, else when `holdsFailure` (the default),
+   * and an author's choice holds for the session.
+   */
+  private collapsible(
+    results: HTMLElement,
+    key: string,
+    title: string,
+    summary: Array<[text: string, className: string]>,
+    holdsFailure: boolean,
+    body: (host: HTMLElement) => void,
+  ): void {
+    const open = this.sectionChoice.get(key) ?? holdsFailure;
+    const section = document.createElement('div');
+    section.className = 'ts-run-fold';
+    section.dataset.tsSection = key;
+    section.dataset.tsOpen = String(open);
+    const head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'ts-run-section ts-fold-head';
+    head.setAttribute('aria-expanded', String(open));
+    const caret = document.createElement('span');
+    caret.className = 'ts-caret';
+    caret.textContent = open ? '▾' : '▸';
+    const name = document.createElement('span');
+    name.className = 'ts-fold-title';
+    name.textContent = title;
+    const right = document.createElement('span');
+    right.className = 'ts-fold-summary';
+    for (const [text, className] of summary) {
+      if (text.length === 0) continue;
+      const span = document.createElement('span');
+      span.className = className;
+      span.textContent = text;
+      if (right.childElementCount > 0) right.append(' · ');
+      right.appendChild(span);
+    }
+    head.append(caret, name, right);
+    head.addEventListener('click', () => {
+      this.sectionChoice.set(key, !open);
+      this.renderRunColumn();
+    });
+    section.appendChild(head);
+    if (open) {
+      const host = document.createElement('div');
+      host.className = 'ts-fold-body';
+      body(host);
+      section.appendChild(host);
+    }
+    results.appendChild(section);
   }
 
   /** A section header in the run column: a title, right-aligned counts. */
@@ -1262,37 +1351,60 @@ export class CardsView {
    * open the target's declaration to write its description.
    */
   private renderLensSection(results: HTMLElement, status: Extract<LensStatus, { kind: 'refused' | 'reported' | 'absent' }>, rows: LensFindingRow[]): void {
-    const strips = lensStripsOf(rows);
-    const counts = strips.map((strip): [string, string] => [`${strip.listed.length + strip.notAThing} ${strip.title}`, 'ts-count-skip']);
-    results.appendChild(this.sectionHeader(lensHeaderText(rows), counts));
-
-    const note = (text: string, className = 'ts-lens-note'): void => {
+    const note = (host: HTMLElement, text: string, className = 'ts-lens-note'): void => {
       const el = document.createElement('div');
       el.className = className;
       el.textContent = text;
-      results.appendChild(el);
+      host.appendChild(el);
     };
-    if (status.kind === 'refused') { note(status.message); return; }
-    if (status.kind === 'absent') { note(lensAbsenceText(status.absence)); return; }
-    for (const line of lensSoundnessLines(status.summary)) note(line, 'ts-lens-soundness');
+    note(results, LENS_NEVER_GATES, 'ts-lens-never');
+    if (status.kind === 'refused') { note(results, status.message); return; }
+    if (status.kind === 'absent') { note(results, lensAbsenceText(status.absence)); return; }
 
-    for (const strip of strips) {
-      const stripEl = document.createElement('div');
-      stripEl.className = 'ts-lens-strip';
-      stripEl.dataset.tsLensKind = strip.kind;
-      const title = document.createElement('div');
-      title.className = 'ts-lens-strip-title';
-      title.textContent = `${strip.title} · ${strip.listed.length + strip.notAThing}`;
-      stripEl.appendChild(title);
-      for (const row of strip.listed) stripEl.appendChild(this.lensCard(row, rows.indexOf(row)));
-      if (strip.notAThing > 0) {
-        const hidden = document.createElement('div');
-        hidden.className = 'ts-lens-note';
-        hidden.textContent = `${strip.notAThing} more not a thing an author could implement; not listed`;
-        stripEl.appendChild(hidden);
+    // What to write leads (finding C-5): No text, then Singular/plural.
+    const write = lensWriteRowsOf(rows);
+    if (write.length === 0) note(results, LENS_NOTHING_TO_WRITE, 'ts-lens-empty');
+    for (const row of write) results.appendChild(this.lensCard(row, rows.indexOf(row)));
+
+    // Everything else folds behind one line: the other classes' findings,
+    // the not-a-thing counts, and the soundness lines (ADR-322 D7).
+    const fold = document.createElement('div');
+    fold.className = 'ts-lens-fold';
+    fold.dataset.tsOpen = String(this.lensFoldOpen);
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'ts-lens-fold-head';
+    toggle.setAttribute('aria-expanded', String(this.lensFoldOpen));
+    toggle.textContent = `${this.lensFoldOpen ? '▾' : '▸'} ${lensFoldText(rows)}`;
+    toggle.addEventListener('click', () => {
+      this.lensFoldOpen = !this.lensFoldOpen;
+      this.renderRunColumn();
+    });
+    fold.appendChild(toggle);
+    if (this.lensFoldOpen) {
+      const body = document.createElement('div');
+      body.className = 'ts-lens-fold-body';
+      for (const line of lensSoundnessLines(status.summary)) note(body, line, 'ts-lens-soundness');
+      for (const strip of lensFoldStripsOf(rows)) {
+        const stripEl = document.createElement('div');
+        stripEl.className = 'ts-lens-strip';
+        stripEl.dataset.tsLensKind = strip.kind;
+        const title = document.createElement('div');
+        title.className = 'ts-lens-strip-title';
+        title.textContent = `${strip.title} · ${strip.listed.length + strip.notAThing}`;
+        stripEl.appendChild(title);
+        for (const row of strip.listed) stripEl.appendChild(this.lensCard(row, rows.indexOf(row)));
+        if (strip.notAThing > 0) {
+          const hidden = document.createElement('div');
+          hidden.className = 'ts-lens-note';
+          hidden.textContent = `${strip.notAThing} more not a thing an author could implement; not listed`;
+          stripEl.appendChild(hidden);
+        }
+        body.appendChild(stripEl);
       }
-      results.appendChild(stripEl);
+      fold.appendChild(body);
     }
+    results.appendChild(fold);
   }
 
   /** One lens finding's card. */
@@ -1311,6 +1423,12 @@ export class CardsView {
     badge.textContent = text.badge;
     head.append(name, badge);
     card.appendChild(head);
+    if (text.fix !== undefined) {
+      const fixLine = document.createElement('div');
+      fixLine.className = 'ts-lens-fix';
+      fixLine.textContent = text.fix;
+      card.appendChild(fixLine);
+    }
     const rooms = document.createElement('div');
     rooms.className = 'ts-why';
     rooms.textContent = text.rooms;
@@ -1350,10 +1468,35 @@ export class CardsView {
     if (describe !== null) {
       const offer = document.createElement('div');
       offer.className = 'ts-lens-offer';
-      offer.appendChild(this.requestLink(describe, 'Write the description'));
+      offer.appendChild(this.offerButton('Write the description', 'Open the thing\'s declaration to write its description',
+        () => this.delegate.onOpenSource(describe.file, describe.line, describe.range)));
+      card.appendChild(offer);
+    }
+    // A Singular/plural card offers the edit its words name (ADR-409 D7.4);
+    // the host applies it as it applies a compose diagnostic's fix.
+    const fix = lensFixOffer(row);
+    if (fix !== null) {
+      const offer = document.createElement('div');
+      offer.className = 'ts-lens-offer';
+      offer.appendChild(this.offerButton(fix.label, 'Apply this edit to the story source', () => this.delegate.onApplyFix(fix.fix)));
       card.appendChild(offer);
     }
     return card;
+  }
+
+  /** A lens card's action button: it acts without activating the card. */
+  private offerButton(label: string, title: string, act: () => void): HTMLButtonElement {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ts-lens-action';
+    button.textContent = label;
+    button.title = title;
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      act();
+    });
+    button.addEventListener('keydown', (event) => event.stopPropagation());
+    return button;
   }
 
   private spanLink(span: SourceSpan | null): HTMLElement | null {
@@ -1363,18 +1506,15 @@ export class CardsView {
   }
 
   /**
-   * The coverage strip (ADR-356 D5): three ratios, each a bar and `n / m`,
-   * each opening its gap list — the unexercised branches by span, the
-   * unreached endings by span, the unentered rooms by id. Open by default
-   * while a row has gaps; a full row has nothing to open.
+   * The coverage section's body (ADR-356 D5): two ratios, each a bar and
+   * `n / m`, each opening its gap list — the unreached endings by span, the
+   * unentered rooms by id. Open by default while a row has gaps; a full row
+   * has nothing to open. The rule-path ratio is the derived section's
+   * (finding C-6: one place for the number).
    */
   private renderCoverageStrip(results: HTMLElement, summary: DerivedSummary, stale = false): void {
     const strip = document.createElement('div');
     strip.className = 'ts-cov';
-    const title = document.createElement('div');
-    title.className = 'ts-cov-title';
-    title.textContent = 'coverage';
-    strip.appendChild(title);
     // The ratios describe the story the run compiled; a build change since
     // makes them unverified (ADR-357 D11). Said here because a restored run
     // keeps no passing derived rows, so the headline may be all there is.
@@ -1442,30 +1582,6 @@ export class CardsView {
       span.textContent = text;
       return span;
     };
-
-    // Rule paths (the story's rule branches — not the tree's forks, finding
-    // C-6): exercised over declared; the bar splits pass from fail.
-    const b = summary.branches;
-    const branchesOpen = ratioRow('branches', 'Rule paths', b.exercised, b.declared, b.failed, true);
-    if (branchesOpen) {
-      const block = detailBlock();
-      const line = document.createElement('div');
-      line.append(`exercised ${b.exercised} · `, countSpan(`${b.passed} pass`, 'ts-count-pass'));
-      if (b.failed > 0) line.append(' · ', countSpan(`${b.failed} fail`, 'ts-count-fail'));
-      if (b.gaps.length > 0) {
-        const skipped = b.gaps.filter(gap => gap.status === 'skipped').length;
-        const errors = b.gaps.length - skipped;
-        if (skipped > 0) line.append(' · ', countSpan(`${skipped} skipped`, 'ts-count-skip'));
-        if (errors > 0) line.append(' · ', countSpan(`${errors} error${errors === 1 ? '' : 's'}`, 'ts-count-fail'));
-      }
-      block.appendChild(line);
-      if (b.gaps.length === 0 && b.declared > 0) {
-        const hint = document.createElement('div');
-        hint.className = 'ts-hint';
-        hint.textContent = 'every declared rule path exercised';
-        block.appendChild(hint);
-      }
-    }
 
     // Endings: reached over declared; unreached by span, unnamed apart.
     const e = summary.endings;
@@ -1566,19 +1682,15 @@ export class CardsView {
   }
 
   /**
-   * The claims section (ADR-365 D6, ADR-367 D6; GH #555): the ratio as the
-   * header, then one row per declared claim in arrival order — its verdict,
+   * The claims section's body (ADR-365 D6, ADR-367 D6; GH #555): the ratio
+   * is the section header's summary; here, one row per declared claim in arrival order — its verdict,
    * its name, and the sentence `sharpee test` prints for it — and under a
    * claim with locks, one line per lock that visits the card it was taken
    * on. A lock that did not hold is already a failed card in the tree
    * section; its line here is the way to that card. Verdicts never gate
    * (D9), so nothing here touches the tally.
    */
-  private renderClaimsRows(results: HTMLElement, rows: ClaimRow[], summary: ClaimsSummary | undefined): void {
-    const countClass = { held: 'ts-count-pass', unproven: 'ts-count-skip' } as const;
-    const counts = claimsCountsOf(summary, rows).map((entry): [string, string] => [entry.text, countClass[entry.verdict]]);
-    results.appendChild(this.sectionHeader(claimsHeaderText(summary, rows), counts));
-
+  private renderClaimsRows(results: HTMLElement, rows: ClaimRow[]): void {
     for (const [index, claim] of rows.entries()) {
       const rowEl = document.createElement('div');
       rowEl.className = 'ts-claim-row';
@@ -1616,18 +1728,26 @@ export class CardsView {
     }
   }
 
-  private renderDerivedRows(results: HTMLElement, rows: DerivedBranchRow[], stale = false): void {
+  private renderDerivedRows(results: HTMLElement, rows: DerivedBranchRow[], summary: DerivedSummary | undefined, stale = false): void {
     const groups = groupDerivedRows(rows);
-    const counts: Array<[string, string]> = groups.passed > 0 ? [[`${groups.passed} pass`, 'ts-count-pass']] : [];
-    // Counts in words, not glyphs, and no total: Coverage's "Rule paths" row
-    // already gives it, and a second copy read as a different number (C-6).
-    if (groups.failed > 0) counts.push([`${groups.failed} fail`, 'ts-count-fail']);
-    if (groups.errors > 0) counts.push([`${groups.errors} error${groups.errors === 1 ? '' : 's'}`, 'ts-count-fail']);
-    if (groups.skipped > 0) counts.push([`${groups.skipped} skipped`, 'ts-count-skip']);
     // The derived tier reads the story, so only a build change makes its
-    // results stale (ADR-357 D11); the header says so once, not per row.
-    if (stale) counts.push(['story rebuilt since — unverified', 'ts-count-skip']);
-    results.appendChild(this.sectionHeader('derived rules', counts));
+    // results stale (ADR-357 D11); the section says so once, not per row.
+    if (stale) {
+      const note = document.createElement('div');
+      note.className = 'ts-cov-stale';
+      note.textContent = 'story rebuilt since this run — unverified';
+      results.appendChild(note);
+    }
+    // The rule-path ratio, once (finding C-6): exercised of declared, and
+    // whether the exercised ones pass.
+    if (summary !== undefined && summary.branches.declared > 0) {
+      const b = summary.branches;
+      const ratio = document.createElement('div');
+      ratio.className = 'ts-derived-ratio';
+      const verdict = b.failed > 0 ? `${b.passed} pass, ${b.failed} fail` : b.exercised > 0 ? 'all pass' : 'none exercised';
+      ratio.textContent = `${b.exercised} of ${b.declared} rule paths exercised${b.exercised > 0 || b.failed > 0 ? `, ${verdict}` : ''}`;
+      results.appendChild(ratio);
+    }
 
     for (const failure of groups.failures) {
       const rowEl = document.createElement('div');

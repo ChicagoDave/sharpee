@@ -19,8 +19,9 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { RUN_EVENT_SCHEMA_VERSION, type LensFindingEvent, type LensSummaryEvent } from '@sharpee/ide-protocol/run-events';
 import {
-  LENS_STRIP_ORDER, lensAbsenceAt, lensAbsenceText, lensCardLines, lensCardRequest, lensDescriptionRequest, lensHeaderText,
-  lensSoundnessLines, lensSourceLabel, lensSourceRequest, lensStatusOf, lensStripsOf, openSourcePost, type LensFindingRow,
+  LENS_STRIP_ORDER, LENS_WRITE_KINDS, applyFixPost, lensAbsenceAt, lensAbsenceText, lensCardLines, lensCardRequest,
+  lensDescriptionRequest, lensFixOffer, lensFoldStripsOf, lensFoldText, lensHeaderSummary, lensSoundnessLines,
+  lensSourceLabel, lensSourceRequest, lensStatusOf, lensStripsOf, lensWriteRowsOf, openSourcePost, type LensFindingRow,
 } from '../src/lens';
 import { beginRun, createRunState, foldRunLine, resetRun } from '../src/run';
 
@@ -149,22 +150,61 @@ describe('the lens section\'s cards (ADR-408 D2, D9, D10)', () => {
   const located: LensFindingRow = { ...whetstoneRow, sources: [{ ...whetstoneRow.sources[0], at, length: 9 }] };
   const finding = (extra: Partial<LensFindingRow>): LensFindingRow => ({ ...whetstoneRow, target: undefined, targetId: undefined, targetSpan: undefined, ...extra });
 
-  it('orders the strips No text first, lists each class\'s things, counts its not-a-thing findings, and puts a described row in none', () => {
-    expect(LENS_STRIP_ORDER[0]).toBe('resolved-default');
-    const rows: LensFindingRow[] = [
-      finding({ phrase: 'corks', kind: 'not-in-scope' }),
-      finding({ phrase: 'silence', kind: 'not-in-scope', thing: false }),
-      finding({ phrase: 'crock', kind: 'number-form', resolvedForm: 'crocks' }),
-      located,
-      finding({ phrase: 'jars', kind: 'resolved-described' }),
-    ];
-    const strips = lensStripsOf(rows);
+  const mice = finding({
+    phrase: 'mice', kind: 'singular-plural', resolvedForm: 'mouse', target: 'mouse', targetId: 'mouse',
+    suggestion: { where: 'declaration', text: 'singular of mice' },
+    fix: { label: 'Write `singular of mice`', edits: [{ span: { line: 30, column: 21, endLine: 30, endColumn: 29 }, text: 'singular of mice' }] },
+  });
+  const mixed: LensFindingRow[] = [
+    finding({ phrase: 'corks', kind: 'not-in-scope' }),
+    finding({ phrase: 'silence', kind: 'not-in-scope', thing: false }),
+    mice,
+    located,
+    finding({ phrase: 'jars', kind: 'resolved-described' }),
+  ];
+
+  it('orders the strips No text first, then Singular/plural, lists each class\'s things, counts its not-a-thing findings, and puts a described row in none', () => {
+    expect(LENS_STRIP_ORDER.slice(0, 2)).toEqual(['resolved-default', 'singular-plural']);
+    const strips = lensStripsOf(mixed);
     expect(strips.map((strip) => [strip.title, strip.listed.map((row) => row.phrase), strip.notAThing])).toEqual([
       ['No text', ['whetstone'], 0],
+      ['Singular/plural', ['mice'], 0],
       ['Not answered', ['corks'], 1],
-      ['Number form', ['crock'], 0],
     ]);
-    expect(lensHeaderText(rows)).toBe('examinable lens · 4 findings');
+  });
+
+  it('leads with what to write — No text, then Singular/plural — and folds every other finding behind one line (C-5)', () => {
+    expect(LENS_WRITE_KINDS).toEqual(['resolved-default', 'singular-plural']);
+    expect(lensWriteRowsOf(mixed).map((row) => row.phrase)).toEqual(['whetstone', 'mice']);
+    expect(lensFoldStripsOf(mixed).map((strip) => [strip.kind, strip.listed.map((row) => row.phrase), strip.notAThing])).toEqual([
+      ['not-in-scope', ['corks'], 1],
+    ]);
+    expect(lensFoldText(mixed)).toBe("2 not answered · what the lens didn't check");
+  });
+
+  it('a write class\'s not-a-thing finding folds as a count, never as a card', () => {
+    const rows = [located, finding({ phrase: 'it', kind: 'resolved-default', thing: false })];
+    expect(lensWriteRowsOf(rows).map((row) => row.phrase)).toEqual(['whetstone']);
+    expect(lensFoldStripsOf(rows).map((strip) => [strip.kind, strip.listed.length, strip.notAThing])).toEqual([['resolved-default', 0, 1]]);
+  });
+
+  it('the section\'s summary counts what to write, says when there is nothing, and names a refusal, an absence or a pending run', () => {
+    const { schemaVersion: _sv, seq: _sq, elapsedMs: _el, type: _ty, ...reported } = summary;
+    expect(lensHeaderSummary({ kind: 'reported', summary: reported }, mixed)).toBe('2 to write');
+    expect(lensHeaderSummary({ kind: 'reported', summary: reported }, [finding({ phrase: 'corks', kind: 'not-in-scope' })])).toBe('nothing to write');
+    expect(lensHeaderSummary({ kind: 'refused', message: 'no extractor' }, mixed)).toBe('refused');
+    expect(lensHeaderSummary({ kind: 'absent', absence: 'run-stopped-early' }, [])).toBe('not run');
+    expect(lensHeaderSummary({ kind: 'running' }, [])).toBe('running…');
+    expect(lensFoldText([])).toBe("what the lens didn't check");
+  });
+
+  it('a Singular/plural card offers its placed edit, and the page posts it whole; no other card, nor one with no edit, offers one (ADR-409 D7.4)', () => {
+    const offer = lensFixOffer(mice);
+    expect(offer).toEqual({ label: 'Write `singular of mice`', fix: mice.fix });
+    expect(applyFixPost(offer!.fix)).toEqual(mice.fix);
+    expect(applyFixPost(offer!.fix)).not.toBe(mice.fix);
+    expect(lensFixOffer({ ...mice, fix: undefined })).toBeNull();
+    expect(lensFixOffer(located)).toBeNull();
   });
 
   it('a card with a located source asks for the phrase\'s range, and the page posts its column and length', () => {
@@ -200,7 +240,8 @@ describe('the lens section\'s cards (ADR-408 D2, D9, D10)', () => {
 
   it('a card reads its phrase, its class title, its target and its rooms', () => {
     expect(lensCardLines(located)).toEqual({ phrase: '"whetstone"  → whetstone', badge: 'No text', rooms: 'in Scullery' });
-    expect(lensCardLines(finding({ phrase: 'crock', kind: 'number-form', resolvedForm: 'crocks' })).phrase).toBe('"crock"  ("crocks" resolves)');
+    expect(lensCardLines(finding({ phrase: 'crock', kind: 'singular-plural', resolvedForm: 'crocks' })).phrase).toBe('"crock"  ("crocks" resolves)');
+    expect(lensCardLines(mice)).toMatchObject({ badge: 'Singular/plural', fix: 'the prose says "mice"; write `singular of mice`' });
   });
 
   it('the soundness lines name the seed, budget, stop reason, reach and each room not reached, then the lens\'s footer', () => {

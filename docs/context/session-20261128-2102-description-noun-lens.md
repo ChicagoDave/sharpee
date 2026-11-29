@@ -121,3 +121,183 @@ The session-start gate was cleared late, so the first Edit was blocked by it. `T
 
 **Progressive update**: checkpoint 2026-11-29 01:29 — first write: Phases 2 and 3 DONE, #551 and #557 closed, Phase 4 CURRENT, commit pending
 **Progressive update**: session completed 2026-11-29 01:50 — terminal write: no code changed since the checkpoint; status promoted from IN-FLIGHT, issue projection re-checked against the store, next session starts Phase 4 with the mock
+
+## Activity Log (auto-captured)
+```
+[03:07:43] EDIT: File edited — docs/work/ide-stable/findings.md
+[03:07:44] EDIT: File edited — docs/work/ide-stable/plan-20261128-ide-stable.md
+[03:07:47] EDIT: File changed via Bash — docs/work/ide-stable/plan-20261128-ide-stable.md
+[03:10:48] EDIT: File edited — tools/ide/web/testing-surface/src/model.ts
+[03:10:48] EDIT: File edited — tools/ide/web/testing-surface/src/cards.ts
+[03:10:48] EDIT: File edited — tools/ide/web/testing-surface/tests/model.test.ts
+[03:10:52] EDIT: File edited — tools/ide/web/testing-surface/src/model.ts
+[03:10:53] TEST: Tests failed — 1 failed 1 failed 1 passed
+[03:10:58] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/cards.ts
+[03:10:58] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/model.ts
+[03:10:58] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/model.test.ts
+[03:11:05] EDIT: File edited — tools/ide/web/testing-surface/tests/model.test.ts
+[03:11:06] TEST: Tests passed — 1 passed 2 passed
+[03:13:57] EDIT: File edited — packages/branch-tester/src/tree-document.ts
+[03:13:57] EDIT: File edited — packages/branch-tester/src/tree-document.ts
+[03:14:00] EDIT: File changed via Bash — packages/branch-tester/src/tree-document.ts
+[03:14:10] EDIT: File changed via Bash — packages/branch-tester/src/tree-walker.ts
+[03:14:27] EDIT: File edited — packages/branch-tester/src/tree-walker.ts
+[03:14:27] EDIT: File edited — packages/branch-tester/src/tree-walker.ts
+[03:14:27] EDIT: File edited — packages/branch-tester/src/tree-walker.ts
+[03:14:40] EDIT: File edited — packages/branch-tester/src/claims/claim-lock.ts
+[03:14:41] EDIT: File edited — packages/branch-tester/src/claims/claim-lock.ts
+[03:14:41] EDIT: File edited — packages/branch-tester/src/claims/claim-report.ts
+[03:14:45] EDIT: File changed via Bash — packages/branch-tester/src/claims/claim-lock.ts
+[03:14:45] EDIT: File changed via Bash — packages/branch-tester/src/claims/claim-report.ts
+[03:14:54] EDIT: File edited — packages/branch-tester/src/claims/claim-report.ts
+[03:15:00] EDIT: File edited — packages/devkit/src/commands/claim.ts
+[03:15:00] EDIT: File changed via Bash — packages/devkit/src/commands/claim.ts
+[03:15:13] EDIT: File changed via Bash — packages/branch-tester/src/coverage.ts
+[03:15:13] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/derived.ts
+[03:15:27] EDIT: File edited — tools/ide/web/testing-surface/src/cards.ts
+[03:15:45] EDIT: File edited — tools/ide/web/testing-surface/src/model.ts
+[03:15:50] EDIT: File edited — tools/ide/web/testing-surface/src/model.ts
+[03:16:02] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/outline.ts
+[03:16:21] BUILD: Build passed — python3 - <<'EOF'
+p='src/outline.ts'
+s=open(p).read()
+pairs=[
+(""" * NAMING A LI
+[03:16:37] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/outline-view.ts
+[03:17:01] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/surface.css
+[03:17:33] EDIT: File edited — tools/ide/web/testing-surface/src/ending.ts
+[03:17:34] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/ending.ts
+[03:17:45] EDIT: File edited — tools/ide/web/testing-surface/src/main.ts
+[03:17:45] EDIT: File edited — tools/ide/web/testing-surface/src/main.ts
+[03:17:50] EDIT: File edited — tools/ide/web/testing-surface/src/main.ts
+[03:17:50] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/main.ts
+[03:17:55] EDIT: File edited — tools/ide/web/testing-surface/src/main.ts
+[03:17:56] BUILD: Build passed — npx tsc --noEmit -p tsconfig.json 2>&1 | head; grep -n "setInputHeld(" src/main.
+[03:18:20] TEST: Tests failed — 1 failed 31 failed 8 passed
+[03:18:36] TEST: Tests failed — 4 failed 31 failed 2 failed 1 failed 2 failed 2 failed 5 failed 7 failed 37 passed 47 failed 495 passed
+[03:18:42] TEST: Tests ran (status unverified) — npx vitest run tests/examinable-lens-real-path.test.ts 2>/dev/null | grep -E "→|
+[03:19:08] EDIT: File changed via Bash — packages/branch-tester/tests/tree-document.test.ts
+[03:19:22] TEST: Tests ran (status unverified) — python3 - <<'EOF'
+p='tests/tree-walker.test.ts'
+s=open(p).read()
+pairs=[
+("""imp
+[03:19:22] EDIT: File changed via Bash — packages/branch-tester/tests/tree-walker.test.ts
+[03:19:37] TEST: Tests passed — 39 passed
+[03:19:43] TEST: Tests ran (status unverified) — npx vitest run tests/derived-coverage.test.ts tests/claim-floor.test.ts tests/cl
+[03:20:05] TEST: Tests failed — 1 failed 2 failed 42 passed 6 failed 539 passed
+[03:20:05] EDIT: File changed via Bash — packages/branch-tester/tests/claim-floor.test.ts
+[03:20:05] EDIT: File changed via Bash — packages/branch-tester/tests/claim-lock.test.ts
+[03:20:05] EDIT: File changed via Bash — packages/branch-tester/tests/derived-coverage.test.ts
+[03:20:05] EDIT: File changed via Bash — packages/branch-tester/tests/lock-failed-card.test.ts
+[03:20:13] EDIT: File edited — packages/branch-tester/tests/lock-failed-card.test.ts
+[03:20:16] TEST: Tests passed — 6 passed
+[03:20:24] EDIT: File changed via Bash — packages/devkit/src/commands/test-tree-document.test.ts
+[03:20:32] TEST: Tests failed — 1 failed 1 failed 1 failed 1 failed 1 failed
+[03:20:47] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/outline.test.ts
+[03:21:10] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/claims.test.ts
+[03:21:17] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/derived-real-path.test.ts
+[03:21:17] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/derived.test.ts
+[03:21:24] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/ac-signoff-cli.test.ts
+[03:21:24] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/lock-gesture-real-path.test.ts
+[03:21:24] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/tree-session-real-path.test.ts
+[03:21:30] TEST: Tests failed — 1 failed 1 failed 2 failed 20 passed 2 failed 265 passed
+[03:21:38] TEST: Tests passed — 6 passed
+[03:21:58] TEST: Tests passed — 47 passed
+[03:21:58] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/ending.test.ts
+[03:22:49] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[03:22:55] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/testing-surface/surface.css
+[03:22:55] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/testing-surface/surface.js
+[03:23:00] TEST: Tests failed — 1 failed 1 failed 2 failed 26 passed 2 failed 287 passed
+[03:23:13] TEST: Tests failed — 2 failed 4 failed 4 failed 1 failed
+[03:23:33] TEST: Tests failed — 1 failed 3 passed 1 failed 37 passed
+[03:23:33] EDIT: File changed via Bash — packages/devkit/tests/claim-broken.test.ts
+[03:23:33] EDIT: File changed via Bash — packages/devkit/tests/claim-command.test.ts
+[03:23:33] EDIT: File changed via Bash — packages/devkit/tests/test-claims.test.ts
+[03:23:39] TEST: Tests ran (status unverified) — pnpm test claim-broken 2>/dev/null | grep -E "×" ; sed -n 140,150p tests/claim-b
+[03:23:52] EDIT: File edited — packages/devkit/tests/claim-broken.test.ts
+[03:23:55] TEST: Tests passed — 4 passed 38 passed
+[03:24:21] EDIT: File changed via Bash — scripts/__tests__/narrative-coverage-numbers.test.ts
+[03:24:21] EDIT: File changed via Bash — scripts/__tests__/narrative-endings.test.ts
+[03:24:21] EDIT: File changed via Bash — scripts/__tests__/narrative-holds.test.ts
+[03:24:21] EDIT: File changed via Bash — scripts/__tests__/narrative-pinned-prose.test.ts
+[03:24:21] EDIT: File changed via Bash — scripts/__tests__/narrative-playing-through.test.ts
+[03:24:21] EDIT: File changed via Bash — scripts/__tests__/narrative-rule-tests-itself.test.ts
+[03:24:50] TEST: Tests ran (status unverified) — python3 - <<'EOF'
+edits={
+'scripts/__tests__/narrative-playing-through.test.ts':
+[03:24:50] EDIT: File changed via Bash — scripts/__tests__/narrative-names-the-cause.test.ts
+[03:27:59] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/01-boot.png
+[03:27:59] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/01-boot.txt
+[03:27:59] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/02-run.png
+[03:27:59] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/02-run.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/03-next-failure.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/03-next-failure.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/04-stale-after-edit.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/04-stale-after-edit.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/timings.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/01-boot.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/01-boot.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/02-run.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/02-run.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/03-next-failure.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/03-next-failure.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/04-stale-after-edit.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/04-stale-after-edit.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/timings.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/01-boot.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/01-boot.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/02-run.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/02-run.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/03-next-failure.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/03-next-failure.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/04-stale-after-edit.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/04-stale-after-edit.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/timings.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/01-boot.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/01-boot.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/02-run.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/02-run.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/03-next-failure.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/03-next-failure.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/04-stale-after-edit.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/04-stale-after-edit.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/timings.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/01-boot.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/01-boot.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/02-run.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/02-run.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/03-next-failure.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/03-next-failure.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/04-stale-after-edit.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/04-stale-after-edit.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/timings.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/01-boot.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/01-boot.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/02-run.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/02-run.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/03-next-failure.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/03-next-failure.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/04-stale-after-edit.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/04-stale-after-edit.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/timings.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/01-boot.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/01-boot.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/02-run.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/02-run.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/03-next-failure.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/03-next-failure.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/04-stale-after-edit.png
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/04-stale-after-edit.txt
+[03:28:00] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/timings.txt
+[03:28:59] EDIT: File edited — docs/work/ide-stable/findings.md
+[03:40:38] EDIT: File edited — docs/work/ide-stable/plan-20261128-ide-stable.md
+[07:30:13] EDIT: File written — docs/context/session-20261128-2102-description-noun-lens.md
+[07:46:14] EDIT: File edited — docs/context/session-20261128-2102-description-noun-lens.md
+[07:46:17] EDIT: File changed via Bash — docs/context/session-20261128-2102-description-noun-lens.md
+[07:52:12] TEST: Tests failed — 7 passed 70 passed
+[07:58:23] TEST: Tests failed — 2 failed 212 passed 70 failed 1673 passed
+[07:58:38] EDIT: File written — .commit-files
+[07:58:38] EDIT: File written — .commit-msg
+[07:58:44] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

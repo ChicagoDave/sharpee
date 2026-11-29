@@ -1,0 +1,4 @@
+devkit build --browser: 0.3s
+boot to a settled board (settled: true): 0.1s
+Run to a tally (finished: true): 0.4s
+F8 to the first failure: 1.5s

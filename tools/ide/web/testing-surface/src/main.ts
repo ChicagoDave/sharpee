@@ -57,7 +57,7 @@ import { showListPicker, showNotice, showStatePicker, type StateFact } from './p
 import { applyLockWritten, decodeLockResult, lockArgumentsOf, type LockStep } from './lock';
 import { showLockSheet } from './lock-sheet';
 import { beginRun, createRunState, finishRun, foldRunLine, type RunVisitTarget } from './run';
-import { openSourcePost } from './lens';
+import { applyFixPost, openSourcePost } from './lens';
 import { captureBaseline, evaluateStaleness as judgeStaleness, restoreRun, storedRunOf, type StoredRun } from './staleness';
 import { busyLabel } from './busy';
 
@@ -545,6 +545,12 @@ const cards = new CardsView(model, {
     // card adds the phrase's range (ADR-408 D9): the column and the length
     // in UTF-16 code units; a request without one opens the line (AC-6).
     postToBridge({ openSource: openSourcePost(file, line, range) });
+  },
+  onApplyFix(fix) {
+    // A Singular/plural card's edit (ADR-409 D7.4): the host applies it to
+    // the source exactly as it applies a compose diagnostic's fix; the next
+    // Run's lens shows whether the finding cleared (AC-12).
+    postToBridge({ applyFix: applyFixPost(fix) });
   },
   assertionLines: assertionLinesFor,
   characterExplain: characterExplainFor,

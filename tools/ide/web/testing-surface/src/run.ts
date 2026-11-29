@@ -27,8 +27,8 @@
  *
  * Public interface: RunColumnState, TranscriptRunResult, FirstFailure,
  *   createRunState, beginRun, foldRunLine, finishRun, resetRun, runRowsOf,
- *   RunColumnLine, RunColumnRow, RunVisitTarget, runRowVisitTarget, restatesTextClaim,
- *   commandRowText, firstFailureText.
+ *   RunColumnLine, RunColumnRow, RunVisitTarget, runRowVisitTarget,
+ *   firstFailureText, RunVerdict, runVerdictOf, firstFailureOutput.
  * Owner context: tools/ide — the testing play surface's web bundle.
  */
 
@@ -79,19 +79,6 @@ export interface CommandOutcome {
 }
 
 /**
- * Whether a failed assertion's message only restates the claim against the
- * output — `Output does not contain "…"`, `Output should not contain "…"`,
- * `Output did not match expected` (the assertion core's three text-claim
- * messages, which all begin `Output `). Under a claim row that already names
- * the expected text, such a line adds nothing (UPPS finding F-14); the
- * output itself is what the author needs. A state or channel claim's message
- * carries the actual value (`player.location = … (actual: …)`) and is kept.
- */
-export function restatesTextClaim(message: string): boolean {
-  return message.startsWith('Output ');
-}
-
-/**
  * A line's first failure, kept as wire data: where it happened, what the
  * runner said, and which executed command it belongs to. The column turns
  * this into its header line (`firstFailureText`).
@@ -115,17 +102,6 @@ export interface FirstFailure {
 export interface RunVisitTarget {
   lineId: string;
   cardId?: string;
-}
-
-/**
- * One executed row's title in the detail: the opening in parentheses,
- * because nothing was typed for it (the walker runs the story's opening and
- * types no `look`, so no row is a first look of its own); a typed command
- * behind the prompt it was typed at.
- */
-export function commandRowText(command: CommandOutcome): string {
-  if (command.input === '(opening)') return '(opening)';
-  return `> ${command.input}`;
 }
 
 /**
@@ -568,19 +544,83 @@ export function runRowVisitTarget(row: RunColumnRow): RunVisitTarget | undefined
   return { lineId: row.lineId, ...(cardId !== undefined ? { cardId } : {}) };
 }
 
+
 /**
- * Where one command's detail rows visit when clicked: a FAILED command
- * visits its own card on its line, so every failing card under a line can be
- * reached from its own rows and not only the first (which is all the line's
- * header row lands on). A command that passed or was skipped is inert. A
- * failed command whose card the wire did not name lands at the line's top,
- * as the header row does.
- *
- * @param lineId the line the command ran on
- * @param command the command's outcome from the run
- * @returns the visit target, or undefined when the rows are not clickable
+ * The run column's headline (finding C-4; the August design's §7: "do my
+ * transcripts still pass?"): one sentence for the whole tree, and what else
+ * the reader should know beneath it.
  */
-export function commandVisitTarget(lineId: string, command: CommandOutcome): RunVisitTarget | undefined {
-  if (command.passed || command.skipped) return undefined;
-  return { lineId, ...(command.cardId !== undefined ? { cardId: command.cardId } : {}) };
+export interface RunVerdict {
+  /** `✓ All 11 lines pass`, `✗ 1 of 11 lines fails`, `not run yet`, `running…`. */
+  readonly text: string;
+  /** `pass`, `fail`, or `none` when no verdict is in. */
+  readonly tone: 'pass' | 'fail' | 'none';
+  /** The smaller line: what passed beside a failure, what did not run, rule failures, staleness, the seed. */
+  readonly detail: string;
+}
+
+/**
+ * The verdict over the column's rows.
+ *
+ * @param rows the column's rows (`runRowsOf`)
+ * @param state whether a run is in flight, its tally's rule counts, and the
+ *   seed the run's tiers reported, when one did
+ * @returns the headline: a failure names how many lines fail of how many;
+ *   every line passing says so; anything short of that with no failure
+ *   counts the lines that pass. Lines that did not run, rule failures and a
+ *   stale result are named in the detail, never folded into the count.
+ */
+export function runVerdictOf(
+  rows: readonly RunColumnRow[],
+  state: { readonly inFlight: boolean; readonly rules?: { failed: number; errors: number }; readonly seed?: number },
+): RunVerdict {
+  const total = rows.length;
+  const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const results = rows.flatMap((row) => (row.kind === 'result' ? [row.result] : []));
+  const failing = results.filter((r) => r.status === 'failed' || r.status === 'error').length;
+  const passing = results.filter((r) => r.status === 'passed').length;
+  const unreached = results.filter((r) => r.status === 'unreached').length;
+  const skipped = results.filter((r) => r.status === 'skipped').length;
+  const unrun = rows.length - results.length;
+
+  const detail: string[] = [];
+  if (failing > 0 && passing > 0) detail.push(`${passing} pass`);
+  if (unreached > 0) detail.push(`${unreached} unreached`);
+  if (skipped > 0) detail.push(`${skipped} skipped`);
+  if (unrun > 0 && results.length > 0) detail.push(`${unrun} not run`);
+  const rules = state.rules;
+  if (rules !== undefined && rules.failed > 0) detail.push(`${plural(rules.failed, 'rule')} fail${rules.failed === 1 ? 's' : ''}`);
+  if (rules !== undefined && rules.errors > 0) detail.push(plural(rules.errors, 'rule error'));
+  if (results.some((r) => r.stale === true)) detail.push('edited since this run — unverified');
+  if (state.seed !== undefined && results.length > 0) detail.push(`seed ${state.seed}`);
+  const detailText = detail.join(' · ');
+
+  if (state.inFlight) return { text: 'running…', tone: 'none', detail: '' };
+  if (total === 0) return { text: 'no tests yet', tone: 'none', detail: '' };
+  if (results.length === 0) return { text: 'not run yet', tone: 'none', detail: '' };
+  if (failing > 0) {
+    return { text: `✗ ${failing} of ${plural(total, 'line')} fail${failing === 1 ? 's' : ''}`, tone: 'fail', detail: detailText };
+  }
+  if (passing === total) {
+    return { text: total === 1 ? '✓ The 1 line passes' : `✓ All ${total} lines pass`, tone: 'pass', detail: detailText };
+  }
+  return { text: `${passing} of ${plural(total, 'line')} pass${passing === 1 ? 'es' : ''}`, tone: 'none', detail: detailText };
+}
+
+/**
+ * What the story printed at a line's first failure, for the failing row's
+ * `got:` line: the failed command's captured output, its blank lines
+ * dropped and its lines joined by a space.
+ *
+ * @param result a line's result
+ * @returns the output; undefined when the failure names no command or the
+ *   wire carried no output for it
+ */
+export function firstFailureOutput(result: TranscriptRunResult): string | undefined {
+  const index = result.firstFailure?.command;
+  if (index === undefined) return undefined;
+  const output = result.commands[index]?.output;
+  if (output === undefined) return undefined;
+  const text = output.split('\n').map((line) => line.trim()).filter((line) => line.length > 0).join(' ');
+  return text.length > 0 ? text : undefined;
 }

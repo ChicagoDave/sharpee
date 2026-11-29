@@ -148,8 +148,8 @@ Standing constraints for every phase:
   - The outgoing plan's Phase 5 records that its lens step was done here.
 - **Exit state**: C-4, C-5 and C-7 match the approved mock in fresh captures. The lens pins are green. The surface suites pass.
 - **Demonstration**: The capture harness is re-run, and `findings.md` shows fernhill's Run column before (848 lines) and after, with the new count quoted. `npx vitest run --root tools/ide/web/testing-surface`, the full SharpeeIDE scheme, and the outgoing plan's lens pins each pass in a single run.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-29)
+- **Demonstrated**: 2026-11-29, session f11056. David approved the mock (https://claude.ai/artifact/RW5xwX93R3Wnk1u6Prv7HE) with "a". He ruled "a" again to keep the "failures only" switch, which is the build's one deliberate difference from the mock. Both rulings are recorded in `findings.md`. The capture harness was re-run into `captures-phase4/`: `Executed 7 tests, with 0 failures (0 unexpected) in 26.854 (26.857) seconds`. `findings.md` quotes fernhill's Run column going from 850 lines to 54. The 850 is counted from `TEST RUN`; Phase 1's 848 counted from line 587 of the same file. It also quotes the per-story table, and that fernhill's cards show one control row where they showed 30. Claude checked the captures against the mock; David has not reviewed them. Single runs: `npx vitest run --root tools/ide/web/testing-surface` → `Tests  296 passed (296)`, including the AC-12 real path. The full SharpeeIDE scheme → `Executed 662 tests, with 7 tests skipped and 0 failures (0 unexpected)`. The outgoing plan's lens pins: branch-tester `Tests  545 passed (545)`, devkit lens `Tests  21 passed (21)`, world-index locate `Tests  20 passed (20)`. PaneHost.Tests reads 184 passed and 8 failed: the environment-gated set Phase 5 owns. One defect the change exposed is filed as #852 (lens false positives on fernhill), a `packages/` fix still to be discussed. [verified: vitest run, event "Tests passed — 28 passed 296 passed", 2026-11-29T08:45:03Z, after the last surface edit at 08:26:58Z] [reported by session, unverified: the scheme's 662/7 skipped/0, the harness's 7/0, branch-tester 545, devkit lens 21 and PaneHost's 184/8 have no passing event row; the 2026-11-29T08:47:08Z row "1 passed 20 passed" is consistent with world-index locate 20/20 but does not name the suite]
+- **Status**: DONE
 
 ### Phase 5: Suite health: every IDE suite in both heads passes, or each red is named
 - **Tier**: Medium
@@ -165,7 +165,7 @@ Standing constraints for every phase:
 - **Exit state**: One run of each suite passes in both heads, or every failure is listed in `findings.md` against an issue.
 - **Demonstration**: `findings.md` quotes one dated run each of the SharpeeIDE scheme, the surface vitest suite and PaneHost.Tests with its variables set, and names every remaining failure against an issue.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-11-29)
 
 ### Phase 6: David approves the IDE's state
 - **Tier**: Small

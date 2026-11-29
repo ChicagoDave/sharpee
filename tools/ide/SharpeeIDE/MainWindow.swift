@@ -1413,6 +1413,9 @@ private final class MainSplitViewController: NSSplitViewController {
                 self?.openDocument(at: url, line: line, column: 1)
             }
         }
+        // A lens card's edit (ADR-409 D7.4): the editor applies it as one
+        // undoable change, as it applies a compose diagnostic's fix.
+        surface.routeFixes(to: editorViewController)
         let storySource = (try? String(contentsOf: storyURL, encoding: .utf8)) ?? ""
         // Declared policy only. No header line → the page applies the
         // platform default (branch-tester's constant; David 2026-08-10,

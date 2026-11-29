@@ -26,15 +26,18 @@
  * Public interface: LensFindingRow, LensSummary, LensAbsence, LensStatus,
  *   lensFindingRowOf, lensSummaryOf, lensAbsenceAt, lensStatusOf,
  *   lensAbsenceText, SourceRange, SourceRequest, LensStrip,
- *   LENS_STRIP_ORDER, lensStripsOf, lensSourceRequest, lensSourceLabel,
- *   lensCardRequest, lensDescriptionRequest, lensSoundnessLines,
- *   lensHeaderText, lensCardLines, openSourcePost.
+ *   LENS_STRIP_ORDER, LENS_WRITE_KINDS, lensStripsOf, lensWriteRowsOf,
+ *   lensFoldStripsOf, lensHeaderSummary, lensFoldText, LENS_NOTHING_TO_WRITE,
+ *   LENS_NEVER_GATES, lensFixOffer, applyFixPost, lensSourceRequest,
+ *   lensSourceLabel, lensCardRequest, lensDescriptionRequest,
+ *   lensSoundnessLines, lensHeaderText, lensCardLines, openSourcePost.
  * Owner context: tools/ide — the testing play surface's web bundle.
  */
 
 import type { ExaminableKind } from '@sharpee/ide-protocol';
 import type { LensFindingEvent, LensFindingSource, LensSummaryEvent, RunEventEnvelope } from '@sharpee/ide-protocol/run-events';
-import { examinableClassTitle, lensSourceWords, LENS_SOUNDNESS_FOOTER } from '@sharpee/branch-tester/lens-words';
+import type { ComposeFix } from '@sharpee/ide-protocol';
+import { examinableClassTitle, lensSourceWords, LENS_SOUNDNESS_FOOTER, singularPluralFixWords } from '@sharpee/branch-tester/lens-words';
 
 /** One finding as the column keeps it: the event minus its envelope. */
 export type LensFindingRow = Omit<LensFindingEvent, keyof RunEventEnvelope | 'type'>;
@@ -154,7 +157,15 @@ export function openSourcePost(file: string | null, line: number, range?: Source
 }
 
 /** The finding classes, in the order the section shows their strips. */
-export const LENS_STRIP_ORDER: readonly ExaminableKind[] = ['resolved-default', 'not-in-scope', 'number-form', 'ambiguous', 'unclassified'];
+export const LENS_STRIP_ORDER: readonly ExaminableKind[] = ['resolved-default', 'singular-plural', 'not-in-scope', 'ambiguous', 'unclassified'];
+
+/**
+ * The classes an author acts on by writing something (finding C-5): a thing
+ * the prose names with no description of its own (No text, ADR-408 D10), and
+ * a form of a name nothing gave (Singular/plural, ADR-409 D5). The section
+ * leads with these; every other class folds behind one line.
+ */
+export const LENS_WRITE_KINDS: readonly ExaminableKind[] = ['resolved-default', 'singular-plural'];
 
 /** One class's strip: its title, the findings it lists, and how many not-a-thing findings it only counts. */
 export interface LensStrip {
@@ -185,6 +196,97 @@ export function lensStripsOf(rows: readonly LensFindingRow[]): LensStrip[] {
     });
   }
   return strips;
+}
+
+/**
+ * The findings an author acts on, in strip order then arrival order: the
+ * listed (thing) findings of the write classes.
+ *
+ * @param rows the column's lens findings
+ * @returns the rows the section leads with; empty when there is nothing to write
+ */
+export function lensWriteRowsOf(rows: readonly LensFindingRow[]): LensFindingRow[] {
+  return lensStripsOf(rows)
+    .filter((strip) => LENS_WRITE_KINDS.includes(strip.kind))
+    .flatMap((strip) => strip.listed);
+}
+
+/**
+ * The strips that fold behind the section's one line: every class but the
+ * write classes, plus a write class's not-a-thing count when it has one.
+ *
+ * @param rows the column's lens findings
+ * @returns the folded strips, in strip order; a write class's strip carries
+ *   no listed rows (they lead the section) and only its not-a-thing count
+ */
+export function lensFoldStripsOf(rows: readonly LensFindingRow[]): LensStrip[] {
+  return lensStripsOf(rows)
+    .map((strip) => (LENS_WRITE_KINDS.includes(strip.kind) ? { ...strip, listed: [] } : strip))
+    .filter((strip) => strip.listed.length + strip.notAThing > 0);
+}
+
+/**
+ * The section's one-line summary, beside its title.
+ *
+ * @param status what the section shows
+ * @param rows the column's lens findings
+ * @returns `2 to write`, `nothing to write`, `refused`, `not run` or `running…`
+ */
+export function lensHeaderSummary(status: LensStatus, rows: readonly LensFindingRow[]): string {
+  switch (status.kind) {
+    case 'refused': return 'refused';
+    case 'absent': return 'not run';
+    case 'running': return 'running…';
+    case 'not-run': return 'not run yet';
+    case 'reported': {
+      const write = lensWriteRowsOf(rows).length;
+      return write === 0 ? 'nothing to write' : `${write} to write`;
+    }
+  }
+}
+
+/**
+ * The fold line's words: each folded class's count by its title, then what
+ * else is behind it.
+ *
+ * @param rows the column's lens findings
+ * @returns `134 not answered · what the lens didn't check`, or just
+ *   `what the lens didn't check` when no finding folds
+ */
+export function lensFoldText(rows: readonly LensFindingRow[]): string {
+  const counts = lensFoldStripsOf(rows).map((strip) => `${strip.listed.length + strip.notAThing} ${strip.title.toLowerCase()}`);
+  return [...counts, "what the lens didn't check"].join(' · ');
+}
+
+/** The section's empty-state sentence: a reported lens with nothing to write. */
+export const LENS_NOTHING_TO_WRITE = 'Nothing to act on: no thing the prose names is missing its description, and no singular or plural form is missing.';
+
+/** The line under the section's title: a lens never gates (ADR-408 D7). */
+export const LENS_NEVER_GATES = 'never fails a run';
+
+/**
+ * A Singular/plural card's offer (ADR-409 D7.4): the edit devkit placed, and
+ * the words its button reads.
+ *
+ * @param row a lens finding
+ * @returns the fix and its label for a `singular-plural` finding that carries
+ *   a placed edit; null for any other, which offers nothing it could not apply
+ */
+export function lensFixOffer(row: LensFindingRow): { label: string; fix: ComposeFix } | null {
+  if (row.kind !== 'singular-plural' || row.fix === undefined) return null;
+  return { label: row.fix.label, fix: row.fix };
+}
+
+/**
+ * The `applyFix` post's body: the card's edit, whole. A host applies it as it
+ * applies a compose diagnostic's fix, resolving each edit's `span.file`
+ * against the story file's directory (absent for the story file).
+ *
+ * @param fix the card's edit
+ * @returns the body the page posts under `applyFix`
+ */
+export function applyFixPost(fix: ComposeFix): ComposeFix {
+  return { label: fix.label, edits: fix.edits.map((edit) => ({ span: { ...edit.span }, text: edit.text })) };
 }
 
 /**
@@ -277,18 +379,20 @@ export function lensHeaderText(rows: readonly LensFindingRow[]): string {
 
 /**
  * A card's text: the phrase as the prose wrote it (with the form that did
- * resolve, for a number-form finding), the class title, the target, and the
- * rooms.
+ * resolve, for a singular-plural finding), the class title, the target, the
+ * rooms, and — for a singular-plural finding with a suggestion — the fix its
+ * wording names (ADR-409 D5), in the lens's own words.
  *
  * @param row a lens finding
- * @returns the phrase line, the badge, and the rooms line
+ * @returns the phrase line, the badge, the rooms line, and the fix line when there is one
  */
-export function lensCardLines(row: LensFindingRow): { phrase: string; badge: string; rooms: string } {
+export function lensCardLines(row: LensFindingRow): { phrase: string; badge: string; rooms: string; fix?: string } {
   const resolved = row.resolvedForm !== undefined ? `  (${JSON.stringify(row.resolvedForm)} resolves)` : '';
   const target = row.target !== undefined ? `  → ${row.target}` : '';
-  return {
+  const lines = {
     phrase: `${JSON.stringify(row.phrase)}${resolved}${target}`,
     badge: examinableClassTitle(row.kind),
     rooms: `in ${row.rooms.map((room) => room.room).join(', ')}`,
   };
+  return row.suggestion !== undefined ? { ...lines, fix: singularPluralFixWords(row.phrase, row.suggestion) } : lines;
 }

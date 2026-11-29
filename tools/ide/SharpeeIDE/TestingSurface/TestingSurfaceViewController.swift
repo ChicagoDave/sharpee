@@ -14,7 +14,7 @@
 // the Play pane's origin storage, and every load is a guaranteed fresh boot.
 // Public interface: load(bundleDirectory:), isLoaded, testTreeURL,
 // readTreeFiles(at:), isTreeFileName(_:), manifestSeed(in:),
-// storyFile, saveDocuments, openSource, sourceURL(file:), policy,
+// storyFile, saveDocuments, openSource, applyFix, readApplyFix(_:), routeFixes(to:), sourceURL(file:), policy,
 // evaluateInSurface(_:), showPlaceholder(_:), sessionStore.
 // Owner context: tools/ide — TestingSurface.
 
@@ -132,6 +132,37 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
     /// surface is the one place that knows where the story lives, so the
     /// file is already resolved (below).
     var openSource: ((URL, Int, SourcePhrase?) -> Void)?
+
+    /// Applies a lens card's edit (ADR-409 D7.4): the file its spans name, resolved
+    /// against the story, and the edit as the page posted it. Wired by the window to
+    /// the editor, which applies it as it applies a compose diagnostic's fix.
+    var applyFix: ((URL, ComposeFix) -> Void)?
+
+    /// The `applyFix` post's edit and the one file it names, or nil when the body is
+    /// not a fix with at least one edit, or its edits name more than one file.
+    ///
+    /// - Parameter body: the post's `applyFix` object
+    /// - Returns: the decoded fix and its file relative to the story (nil = the story file)
+    static func readApplyFix(_ body: Any) -> (fix: ComposeFix, file: String?)? {
+        guard JSONSerialization.isValidJSONObject(body),
+              let data = try? JSONSerialization.data(withJSONObject: body),
+              let fix = try? JSONDecoder().decode(ComposeFix.self, from: data),
+              let first = fix.edits.first,
+              fix.edits.allSatisfy({ $0.span.file == first.span.file }) else { return nil }
+        // An empty file name is the story file, as a null one is (PaneHost reads it the same).
+        let file = first.span.file.flatMap { $0.isEmpty ? nil : $0 }
+        return (fix, file)
+    }
+
+    /// Routes this surface's lens-card edits into `editor` (ADR-409 D7.4): each posted
+    /// edit is applied there as one undoable change, as a compose diagnostic's fix is.
+    ///
+    /// - Parameter editor: the window's editor
+    func routeFixes(to editor: EditorViewController) {
+        applyFix = { [weak editor] url, fix in
+            editor?.applyEdit(fix, to: url)
+        }
+    }
 
     /// Resolves a span's `file` — relative to the story file's directory, or
     /// nil for the story file itself, exactly as the compiler's spans and
@@ -701,6 +732,13 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
                let line = open["line"] as? Int,
                let url = sourceURL(file: open["file"] as? String) {
                 openSource?(url, line, SourcePhrase.read(from: open))
+            }
+            // A lens card's edit (ADR-409 D7.4): the file its spans name,
+            // resolved against the story, and the edit as compose shapes one.
+            if let body = object["applyFix"],
+               let request = Self.readApplyFix(body),
+               let url = sourceURL(file: request.file) {
+                applyFix?(url, request.fix)
             }
             // `forkBoot` pre-announcements ride this handler too; with no
             // command log left there is nothing to mark — ignored by design.

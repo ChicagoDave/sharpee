@@ -54,11 +54,13 @@ describe('sharpee test — the examinable lens tier on scullery (ADR-408 D8, OB-
     const summaries = events.filter(isLensSummaryEvent);
     // Re-recorded 2026-11-28 (thing-answers-both-numbers Phase 4): 20 → 16, as
     // jar, crock, whetstones and cheeses now resolve (scullery's OB-56, OB-58).
-    expect(findings).toHaveLength(16);
+    // Re-recorded 2026-11-29 (ide-stable Phase 4): 16 → 18, the mouse and the
+    // onions (OB-65 to OB-67) bringing two Singular/plural findings.
+    expect(findings).toHaveLength(18);
     expect(summaries).toHaveLength(1);
 
     const whetstone = findings.find((finding) => finding.phrase === 'whetstone' && finding.kind === 'resolved-default') as LensFindingEvent;
-    expect(whetstone).toMatchObject({ target: 'whetstone', targetId: 'whetstone', targetSpan: { line: 35 } });
+    expect(whetstone).toMatchObject({ target: 'whetstone', targetId: 'whetstone', targetSpan: { line: 34 } });
     // The passage's region, and the phrase's own span inside it with its UTF-16 length (ADR-408 D9).
     expect(whetstone.sources).toEqual([
       {
@@ -72,7 +74,7 @@ describe('sharpee test — the examinable lens tier on scullery (ADR-408 D8, OB-
 
     // The tree document's seed and the tier's own budget, every room reached.
     const summary = summaries[0] as LensSummaryEvent;
-    expect(summary).toMatchObject({ seed: 42, maxSeconds: LENS_TIER_MAX_SECONDS, phrasesExecuted: 42 });
+    expect(summary).toMatchObject({ seed: 42, maxSeconds: LENS_TIER_MAX_SECONDS, phrasesExecuted: 48 });
     expect(summary.reach).toMatchObject({ roomsReached: 2, roomsDeclared: 2, unreached: [], stoppedBy: 'every-route', maxSeconds: 30 });
     expect(summary.refusal).toBeUndefined();
 

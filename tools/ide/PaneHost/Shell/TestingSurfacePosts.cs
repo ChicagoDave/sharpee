@@ -16,13 +16,16 @@
 //
 // Public interface: TestingSurfacePosts.ReadOpenSource, TestingSurfacePosts.PhraseSelection,
 // TestingSurfacePosts.ReadTreeWrite,
-// TestingSurfacePosts.ReadLock, TestingSurfacePosts.IsTreeFileName,
+// TestingSurfacePosts.ReadLock, TestingSurfacePosts.ReadApplyFix, TestingSurfacePosts.ResolvePostedFile,
+// TestingSurfacePosts.IsTreeFileName,
 // TestingSurfacePosts.ApplyTreeWrite, TestingSurfacePosts.SnapshotTree,
-// TestingSurfacePosts.RestoreTree, OpenSourceRequest, SourcePhrase, TreeWrite, TreeRestore.
+// TestingSurfacePosts.RestoreTree, OpenSourceRequest, ApplyFixRequest, SourcePhrase, TreeWrite, TreeRestore.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text;
+using System.Text.Json;
 using System.Text.Json.Nodes;
+using PaneHost.Protocol;
 
 namespace PaneHost.Shell;
 
@@ -55,9 +58,28 @@ internal sealed record TreeWrite(IReadOnlyDictionary<string, string> Written, IR
 /// <param name="Removed">Tree files deleted because the snapshot did not hold them.</param>
 internal readonly record struct TreeRestore(int Rewritten, int Removed);
 
+/// <summary>A lens card's edit (ADR-409 D7.4): the file its spans name (null = the story file) and the fix.</summary>
+internal sealed record ApplyFixRequest(string? File, ComposeFix Fix);
+
 /// <summary>Readers for the surface's keyed posts.</summary>
 internal static class TestingSurfacePosts
 {
+    /// <summary>
+    /// The file a post names, as a path: null is the story file itself (a single-file story's
+    /// spans carry no `file`), a rooted path stands, and anything else is relative to the story
+    /// folder. The reveal and a lens card's edit both resolve through here.
+    /// </summary>
+    /// <param name="file">The post's file, or null.</param>
+    /// <param name="storyFile">The story file's full path.</param>
+    /// <param name="folder">The story folder.</param>
+    /// <returns>The full path the post names.</returns>
+    public static string ResolvePostedFile(string? file, string storyFile, string folder) => file switch
+    {
+        null => storyFile,
+        var f when Path.IsPathRooted(f) => f,
+        var f => Path.Combine(folder, f),
+    };
+
     /// <summary>
     /// The `openSource` request in a post, or null when the post is anything else — a run
     /// request, a document, view state, or something this host cannot parse.
@@ -76,6 +98,30 @@ internal static class TestingSurfacePosts
                 ? text
                 : null;
             return new OpenSourceRequest(file, line, ReadPhrase(open));
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// The `applyFix` edit in a post (ADR-409 D7.4): a lens card's edit, shaped as a compose
+    /// diagnostic's fix, and the one file its spans name (null for the story file). Null when
+    /// the post is anything else, has no edits, or its edits name more than one file.
+    /// </summary>
+    /// <param name="body">The raw JSON the page posted.</param>
+    /// <returns>The fix and its file, or null.</returns>
+    public static ApplyFixRequest? ReadApplyFix(string body)
+    {
+        try
+        {
+            if (JsonNode.Parse(body)?["applyFix"] is not JsonObject node) return null;
+            var fix = node.Deserialize<ComposeFix>();
+            if (fix is null || fix.Edits.Count == 0) return null;
+            var file = fix.Edits[0].Span.File;
+            if (fix.Edits.Any(edit => !string.Equals(edit.Span.File, file, StringComparison.Ordinal))) return null;
+            return new ApplyFixRequest(string.IsNullOrEmpty(file) ? null : file, fix);
         }
         catch
         {

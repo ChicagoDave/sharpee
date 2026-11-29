@@ -571,6 +571,28 @@ final class EditorViewController: NSViewController, NSTextViewDelegate {
         return true
     }
 
+    /// Applies a lens card's edit (ADR-409 D7.4) to `url`, as a single undoable edit
+    /// named by the fix's label — the same changes a compose diagnostic's fix makes,
+    /// with no compose record behind it: the Testing tab's lens carries the edit itself.
+    /// Opens the file when it is not the active tab.
+    ///
+    /// - Parameters:
+    ///   - fix: the card's edit, every span in `url`
+    ///   - url: the file the edit's spans name
+    /// - Returns: false, with a beep, when the file does not open or an edit no longer
+    ///   fits the buffer; nothing is changed then
+    @discardableResult
+    func applyEdit(_ fix: ComposeFix, to url: URL) -> Bool {
+        openDocument(at: url)
+        guard activeDocument?.url.standardizedFileURL == url.standardizedFileURL,
+              let changes = DiagnosticFixes.changes(for: fix, in: textView.string),
+              applyChanges(changes, actionName: fix.label) else {
+            NSSound.beep()
+            return false
+        }
+        return true
+    }
+
     /// Applies every current fix in the story at once — Fix All. Each file's fixes
     /// are one undoable edit; a fix that overlaps another in its file waits for the
     /// next compose.

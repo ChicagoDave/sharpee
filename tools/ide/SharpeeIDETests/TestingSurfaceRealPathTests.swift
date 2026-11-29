@@ -1056,45 +1056,39 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         // A real compile + tree run: generous, like the tab's real-CLI waits.
         for _ in 0..<1200 {
             if let done = try? await surface.evaluateInSurface(
-                "!!document.querySelector('.ts-run-tally')"), done as? Bool == true { break }
+                "!!document.querySelector('.ts-run-verdict[data-ts-run-done=\"true\"]')"), done as? Bool == true { break }
             try await Task.sleep(nanoseconds: 100_000_000)
         }
 
-        let tally = try await surface.evaluateInSurface(
-            "(document.querySelector('.ts-run-tally') || {}).textContent || ''") as? String
-        // Every assertion counts (David 2026-08-10): the opening and the
-        // branch's look each pass their one claim; take-lamp fails its one —
-        // the same counts the CLI human report shows (AC-2 parity).
-        // The derived tier (ADR-356) rides the same run: the fixture's one
-        // clause (`before the game starts`) is one derived branch, passing.
-        XCTAssertEqual(tally, "2 cards passing, 2 assertions passing, 1 card failing, 1 assertion failing, 1 rule passing",
-                       "the tally aggregates cards, assertions and rules from the detail")
+        // The column leads with its verdict (finding C-4): one line of the
+        // run's lines fails — take-lamp's claim — and the rest are named beside it.
+        let verdict = try await surface.evaluateInSurface(
+            "(document.querySelector('.ts-verdict-text') || {}).textContent || ''") as? String
+        XCTAssertEqual(verdict?.hasPrefix("✗ 1 of "), true, "the verdict counts the one failing line; got: \(verdict ?? "nil")")
 
         // The stream's rows key by line id (ADR-355 D5) and are titled by the
         // derived label the wire announced. (The fixture session's own line
-        // shows as a dash row after them; only the stream rows carry badges.)
+        // shows as a dash row after them; only the stream rows carry a verdict.)
         let rows = try await surface.evaluateInSurface("""
-        Array.from(document.querySelectorAll('.ts-run-row'))
-          .filter(function (row) {
-            var badge = row.querySelector('.ts-badge').textContent;
-            return badge === 'PASS' || badge === 'FAIL';
-          })
+        Array.from(document.querySelectorAll('.ts-line-row.ts-line-passed, .ts-line-row.ts-line-failed'))
           .map(function (row) {
-            return row.querySelector('.ts-badge').textContent + '|' +
+            var why = row.querySelector('.ts-why');
+            return row.querySelector('.ts-line-mark').textContent + '|' +
                    row.querySelector('.ts-name').textContent + '|' +
-                   row.querySelector('.ts-why').textContent;
+                   (why ? why.textContent : '');
           }).join('\\n')
         """) as? String
         let lines = (rows ?? "").split(separator: "\n").map(String.init)
-        XCTAssertEqual(lines.count, 2, "one badged row per line; got: \(rows ?? "")")
-        XCTAssertTrue(lines.first?.hasPrefix("FAIL|main line|") == true,
+        XCTAssertEqual(lines.count, 2, "one row per line that ran; got: \(rows ?? "")")
+        XCTAssertTrue(lines.first?.hasPrefix("✗|main line|") == true,
                       "the main line fails by its derived name; got: \(lines.first ?? "")")
         XCTAssertTrue(lines.first?.contains("does not contain \"no such text anywhere\"") == true,
                       "the first failure rides the row; got: \(lines.first ?? "")")
-        // No turn count on the row: turns have no meaning unless the author
-        // gives them meaning (David 2026-08-10).
-        XCTAssertEqual(lines.last, "PASS|look|",
-                       "the branch passes by its derived name, count-free")
+        // A passing row is its mark and name only: its checks are on the cards (C-4).
+        XCTAssertEqual(lines.last, "✓|look|", "the branch passes by its derived name")
+        let passedChecks = try await surface.evaluateInSurface(
+            "document.querySelectorAll('#ts-run-results .ts-pass').length") as? Int
+        XCTAssertEqual(passedChecks, 0, "no passing check is repeated in the column")
 
         let buttonLabel = try await surface.evaluateInSurface(
             "document.getElementById('ts-run-btn').textContent") as? String
@@ -1133,13 +1127,25 @@ final class TestingSurfaceRealPathTests: XCTestCase {
             _ = try await surface.evaluateInSurface(
                 "window.__sharpeeTestingSurface.runLine(\(jsString(line)));")
         }
-        try await waitFor("!!document.querySelector('.ts-run-tally')", "the run to close")
+        try await waitFor("!!document.querySelector('.ts-run-verdict[data-ts-run-done=\"true\"]')", "the run to close")
 
-        // The three ratios, the failed row with its claim, the SKIPPED row
-        // grouped under its shape and never badged as a failure (D5a).
+        // A section holding a failure opens itself (C-4): the derived rules do;
+        // coverage, with none, stays closed until the author opens it.
+        let open = try await surface.evaluateInSurface(
+            "Array.from(document.querySelectorAll('.ts-run-fold')).map(function (e) { return e.dataset.tsSection + '=' + e.dataset.tsOpen; }).join('|')") as? String
+        XCTAssertEqual(open, "derived=true|coverage=false|lens=false", "only the section with a failure is open")
+        let derivedSummary = try await surface.evaluateInSurface(
+            "document.querySelector('[data-ts-section=\"derived\"] .ts-fold-summary').textContent") as? String
+        XCTAssertEqual(derivedSummary, "1 pass · 1 fail · 1 skipped", "rules and SKIPPED counted apart from failing")
+        let rulePaths = try await surface.evaluateInSurface(
+            "document.querySelector('.ts-derived-ratio').textContent") as? String
+        XCTAssertEqual(rulePaths, "2 of 3 rule paths exercised, 1 pass, 1 fail", "the rule-path ratio, once, in the derived section (C-6)")
+        _ = try await surface.evaluateInSurface(
+            "document.querySelector('[data-ts-section=\"coverage\"] .ts-fold-head').click(); true")
+        try await waitFor("!!document.querySelector('.ts-cov-ratio')", "coverage opened")
         let ratios = try await surface.evaluateInSurface(
             "Array.from(document.querySelectorAll('.ts-cov-ratio')).map(function (e) { return e.textContent; }).join('|')") as? String
-        XCTAssertEqual(ratios, "2 / 3|1 / 2|2 / 2", "branches, endings, rooms — as the wire carried them")
+        XCTAssertEqual(ratios, "1 / 2|2 / 2", "endings, rooms — as the wire carried them")
         let failed = try await surface.evaluateInSurface("""
         Array.from(document.querySelectorAll('.ts-derived-row')).map(function (row) {
           return row.querySelector('.ts-badge').textContent + '|' + row.querySelector('.ts-name').textContent
@@ -1151,10 +1157,9 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         let shapes = try await surface.evaluateInSurface(
             "Array.from(document.querySelectorAll('.ts-group-head .ts-shape')).map(function (e) { return e.textContent; }).join('|')") as? String
         XCTAssertEqual(shapes, "negation", "the SKIPPED branch groups under its shape")
-        let tally = try await surface.evaluateInSurface(
-            "document.querySelector('.ts-run-tally').textContent") as? String
-        XCTAssertEqual(tally, "1 card passing, 0 assertions passing, 1 rule passing, 1 rule failing, 1 skipped",
-                       "the tally names rules and SKIPPED apart from failing")
+        let verdict = try await surface.evaluateInSurface(
+            "document.querySelector('.ts-verdict-detail').textContent") as? String
+        XCTAssertEqual(verdict?.contains("1 rule fails"), true, "the verdict names the failing rule: \(verdict ?? "nil")")
 
         // Click the failed row's span: an imported file, resolved against the story.
         _ = try await surface.evaluateInSurface(
@@ -1214,14 +1219,29 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         _ = try await surface.evaluateInSurface("document.getElementById('ts-run-btn').click();")
         for _ in 0..<1800 {
             if let done = try? await surface.evaluateInSurface(
-                "!!document.querySelector('.ts-run-tally')"), done as? Bool == true { break }
+                "!!document.querySelector('.ts-run-verdict[data-ts-run-done=\"true\"]')"), done as? Bool == true { break }
             try await Task.sleep(nanoseconds: 100_000_000)
         }
 
-        // The section rendered, No text first, and the whetstone is its card.
-        let firstStrip = try await surface.evaluateInSurface(
-            "(function () { var s = document.querySelector('.ts-lens-strip'); return s ? s.dataset.tsLensKind : null; })()") as? String
-        XCTAssertEqual(firstStrip, "resolved-default", "the No-text strip comes first")
+        // The lens section (C-5) is closed with a summary of what to write; open,
+        // it leads with the cards to act on: the whetstone's No text, then the
+        // two Singular/plural findings, and folds everything else.
+        let summary = try await surface.evaluateInSurface(
+            "document.querySelector('[data-ts-section=\"lens\"] .ts-fold-summary').textContent") as? String
+        XCTAssertEqual(summary, "3 to write", "the closed section says what there is to write")
+        _ = try await surface.evaluateInSurface(
+            "document.querySelector('[data-ts-section=\"lens\"] .ts-fold-head').click(); true")
+        try await waitFor("!!document.querySelector('[data-ts-section=\"lens\"] .ts-lens-card')", "the lens section opened")
+        let leading = try await surface.evaluateInSurface("""
+        Array.from(document.querySelectorAll('[data-ts-section="lens"] .ts-fold-body > .ts-lens-card')).map(function (c) {
+          return c.querySelector('.ts-badge').textContent + '|' + c.querySelector('.ts-name').textContent.split('  ')[0];
+        }).join('\\n')
+        """) as? String
+        XCTAssertEqual(leading, "No text|\"whetstone\"\nSingular/plural|\"bunch\"\nSingular/plural|\"mice\"",
+                       "the cards to act on lead, No text first")
+        let folded = try await surface.evaluateInSurface(
+            "document.querySelectorAll('.ts-lens-fold .ts-lens-card').length") as? Int
+        XCTAssertEqual(folded, 0, "the not-answered findings stay folded")
         let badge = try await surface.evaluateInSurface("""
         (function () {
           var card = Array.from(document.querySelectorAll('.ts-lens-card')).find(function (c) {
@@ -1257,7 +1277,7 @@ final class TestingSurfaceRealPathTests: XCTestCase {
           var card = Array.from(document.querySelectorAll('.ts-lens-card')).find(function (c) {
             return c.querySelector('.ts-name').textContent.indexOf('"whetstone"') === 0;
           });
-          card.querySelector('.ts-lens-offer .ts-src').click();
+          card.querySelector('.ts-lens-offer .ts-lens-action').click();
         })()
         """)
         for _ in 0..<160 {
@@ -1265,8 +1285,99 @@ final class TestingSurfaceRealPathTests: XCTestCase {
             try await Task.sleep(nanoseconds: 50_000_000)
         }
         XCTAssertEqual(opened.count, 2, "the offer is its own open, not the card's")
-        XCTAssertEqual(opened.last?.1, 35)
+        // The declaration moved 35 → 34 when its aka joined the create line (ADR-410).
+        XCTAssertEqual(opened.last?.1, 34)
         XCTAssertNil(opened.last?.2, "the offer opens a line, never a range")
+
+        // ADR-409 D7.4 and AC-12 on the real page, the real bridge and a real editor:
+        // the mouse's card offers `Write \`singular of mice\``; pressing it posts the edit,
+        // which reaches the host's `applyFix` with the story file; the real editor
+        // applies it; and a second real Run's lens no longer reports it.
+        // The window's own routing (`routeFixes(to:)`, what MainWindow calls), into a real editor.
+        surface.routeFixes(to: editor)
+        let label = try await surface.evaluateInSurface("""
+        (function () {
+          var card = Array.from(document.querySelectorAll('.ts-lens-card')).find(function (c) {
+            return c.querySelector('.ts-name').textContent.indexOf('"mice"') === 0;
+          });
+          if (!card) return null;
+          var button = card.querySelector('.ts-lens-offer .ts-lens-action');
+          button.click();
+          return button.textContent;
+        })()
+        """) as? String
+        XCTAssertEqual(label, "Write `singular of mice`")
+        var edited = ""
+        for _ in 0..<160 {
+            edited = editor.currentText(at: storyURL) ?? ""
+            if edited.components(separatedBy: "\n").count > 44, edited.components(separatedBy: "\n")[44] == "  a thing, singular of mice" { break }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+        XCTAssertEqual(edited.components(separatedBy: "\n")[44], "  a thing, singular of mice",
+                       "the post reached the editor through the window's routing and changed line 45")
+        XCTAssertEqual(opened.count, 2, "the edit's button opens nothing of its own")
+        try edited.write(to: storyURL, atomically: true, encoding: .utf8)
+
+        _ = try await surface.evaluateInSurface("document.getElementById('ts-run-btn').click();")
+        try await waitFor("document.getElementById('ts-run-btn').disabled", "the second run started")
+        for _ in 0..<1800 {
+            if let done = try? await surface.evaluateInSurface(
+                "!document.getElementById('ts-run-btn').disabled && !!document.querySelector('.ts-run-verdict[data-ts-run-done=\"true\"]')"),
+               done as? Bool == true { break }
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
+        let after = try await surface.evaluateInSurface("""
+        Array.from(document.querySelectorAll('[data-ts-section="lens"] .ts-fold-body > .ts-lens-card')).map(function (c) {
+          return c.querySelector('.ts-name').textContent.split('  ')[0];
+        }).join('|')
+        """) as? String
+        XCTAssertEqual(after, "\"whetstone\"|\"bunch\"", "AC-12: the applied edit clears the mice finding on the next run")
+    }
+
+    /// The `applyFix` post's reader (ADR-409 D7.4): one file's edit reads, keeping the file
+    /// its spans name (an empty name is the story file); no edits, edits naming two files,
+    /// and a body that is not a fix read as nothing.
+    func testReadApplyFixTakesOneFilesEditAndRefusesTheRest() {
+        func edit(_ file: String?) -> [String: Any] {
+            var span: [String: Any] = ["line": 2, "column": 30, "endLine": 2, "endColumn": 30]
+            if let file { span["file"] = file }
+            return ["span": span, "text": ", bunch"]
+        }
+        let story = TestingSurfaceViewController.readApplyFix(["label": "Add `bunch` to aka", "edits": [edit(nil)]])
+        XCTAssertEqual(story?.fix.label, "Add `bunch` to aka")
+        XCTAssertNil(story?.file ?? nil, "no file is the story file")
+        XCTAssertEqual(TestingSurfaceViewController.readApplyFix(["label": "l", "edits": [edit("larder.chord")]])?.file, "larder.chord")
+        XCTAssertNotNil(TestingSurfaceViewController.readApplyFix(["label": "l", "edits": [edit("")]]))
+        XCTAssertNil(TestingSurfaceViewController.readApplyFix(["label": "l", "edits": [edit("")]])?.file ?? nil,
+                     "an empty file name is the story file")
+        XCTAssertNil(TestingSurfaceViewController.readApplyFix(["label": "l", "edits": [[String: Any]]()]))
+        XCTAssertNil(TestingSurfaceViewController.readApplyFix(["label": "l", "edits": [edit("a.chord"), edit("b.chord")]]))
+        XCTAssertNil(TestingSurfaceViewController.readApplyFix(["edits": [edit(nil)]]))
+        XCTAssertNil(TestingSurfaceViewController.readApplyFix("not a fix"))
+    }
+
+    /// The editor applies a lens card's edit (ADR-409 D7.4) on scullery's real text: the
+    /// insert-shaped `bunch` edit appends to the onions' create line, and an edit whose span
+    /// no longer fits the buffer changes nothing and says so.
+    func testApplyEditAppendsAnInsertAndRefusesAStaleSpanWithTheBufferUnchanged() throws {
+        let storyURL = tmp.appendingPathComponent("scullery.story")
+        try FileManager.default.copyItem(
+            at: TestToolchain.repoRoot.appendingPathComponent("test-stories/scullery/scullery.story"), to: storyURL)
+        let editor = EditorViewController()
+        _ = editor.view
+        let original = try String(contentsOf: storyURL, encoding: .utf8)
+        XCTAssertEqual(original.components(separatedBy: "\n")[49], "create the onions aka bunches")
+
+        let stale = ComposeFix(label: "Write `singular of mice`", edits: [
+            ComposeFixEdit(span: DiagnosticSpan(file: nil, line: 900, column: 12, endLine: 900, endColumn: 20), text: "singular of mice")])
+        XCTAssertFalse(editor.applyEdit(stale, to: storyURL), "a span past the buffer is refused")
+        XCTAssertEqual(editor.currentText(at: storyURL), original, "and the buffer is unchanged")
+
+        let bunch = ComposeFix(label: "Add `bunch` to aka", edits: [
+            ComposeFixEdit(span: DiagnosticSpan(file: nil, line: 50, column: 30, endLine: 50, endColumn: 30), text: ", bunch")])
+        XCTAssertTrue(editor.applyEdit(bunch, to: storyURL))
+        let edited = try XCTUnwrap(editor.currentText(at: storyURL))
+        XCTAssertEqual(edited.components(separatedBy: "\n")[49], "create the onions aka bunches, bunch")
     }
 
     /// AC-6 and the reader's edges: a request with only a line — or a malformed
@@ -1360,34 +1471,39 @@ final class TestingSurfaceRealPathTests: XCTestCase {
             "document.getElementById('ts-run-btn').click();")
         for _ in 0..<1800 {
             if let done = try? await surface.evaluateInSurface(
-                "!!document.querySelector('.ts-run-tally')"), done as? Bool == true { break }
+                "!!document.querySelector('.ts-run-verdict[data-ts-run-done=\"true\"]')"), done as? Bool == true { break }
             try await Task.sleep(nanoseconds: 100_000_000)
         }
 
-        // Three ratios, each `n / m` with n ≤ m.
+        // The sections, in the approved mock's order (C-4), each closed while
+        // it holds no failure; opened here to read them.
+        let sections = try await surface.evaluateInSurface(
+            "Array.from(document.querySelectorAll('.ts-fold-title')).map(function (e) { return e.textContent; }).join('|')") as? String
+        XCTAssertEqual(sections, "claims|derived rules|coverage|lens", "the sections and their order; got: \(sections ?? "nil")")
+        _ = try await surface.evaluateInSurface("""
+        ['derived', 'coverage'].forEach(function (key) {
+          var fold = document.querySelector('[data-ts-section="' + key + '"]');
+          if (fold && fold.dataset.tsOpen !== 'true') fold.querySelector('.ts-fold-head').click();
+        }); true
+        """)
+        try await waitFor("!!document.querySelector('.ts-cov-ratio') && !!document.querySelector('.ts-derived-ratio')", "derived and coverage opened")
+
+        // Two coverage ratios, each `n / m` with n ≤ m; the rule-path ratio is
+        // the derived section's, once (finding C-6).
         let ratios = try await surface.evaluateInSurface(
             "Array.from(document.querySelectorAll('.ts-cov-ratio')).map(function (e) { return e.textContent; }).join('|')") as? String
         let parts = (ratios ?? "").split(separator: "|").map(String.init)
-        XCTAssertEqual(parts.count, 3, "branches, endings, rooms; got: \(ratios ?? "nil")")
-        var branchesDeclared = -1
-        for (index, part) in parts.enumerated() {
+        XCTAssertEqual(parts.count, 2, "endings, rooms; got: \(ratios ?? "nil")")
+        for part in parts {
             let numbers = part.split(separator: "/").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) }
             XCTAssertEqual(numbers.count, 2, "a ratio is `n / m`; got: \(part)")
-            if numbers.count == 2 {
-                XCTAssertLessThanOrEqual(numbers[0], numbers[1], part)
-                if index == 0 { branchesDeclared = numbers[1] }
-            }
+            if numbers.count == 2 { XCTAssertLessThanOrEqual(numbers[0], numbers[1], part) }
         }
-        XCTAssertGreaterThan(branchesDeclared, 0, "fernhill declares rules")
-
-        // The derived section is headed once, without a second copy of the
-        // Coverage total (finding C-6); its rows and groups account for every
-        // rule path the ratio's denominator counts.
-        let sections = try await surface.evaluateInSurface(
-            "Array.from(document.querySelectorAll('.ts-run-section')).map(function (e) { return e.firstChild.textContent; }).join('|')") as? String
-        XCTAssertEqual(sections?.hasPrefix("tree · "), true, "the tree section heads the rows; got: \(sections ?? "nil")")
-        XCTAssertTrue(sections?.split(separator: "|").contains("derived rules") == true,
-                      "the derived section is headed without repeating the total; got: \(sections ?? "nil")")
+        let rulePaths = try await surface.evaluateInSurface(
+            "document.querySelector('.ts-derived-ratio').textContent") as? String ?? ""
+        let declaredMatch = rulePaths.split(separator: " ").map(String.init)
+        let branchesDeclared = declaredMatch.count > 2 ? Int(declaredMatch[2]) ?? -1 : -1
+        XCTAssertGreaterThan(branchesDeclared, 0, "fernhill declares rules: \(rulePaths)")
         let accounted = try await surface.evaluateInSurface("""
         (function () {
           var open = document.querySelectorAll('.ts-derived-row').length;
@@ -1399,9 +1515,11 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         })()
         """) as? Int
         XCTAssertEqual(accounted, branchesDeclared, "failures open + passes by subject + SKIPPED by shape = declared")
-        let tally = try await surface.evaluateInSurface(
-            "document.querySelector('.ts-run-tally').textContent") as? String
-        XCTAssertTrue(tally?.contains("rule") == true, "the tally counts rules; got: \(tally ?? "nil")")
+        let verdict = try await surface.evaluateInSurface(
+            "document.querySelector('.ts-verdict-text').textContent") as? String
+        // The harness's own boot line never runs, so the verdict counts fernhill's
+        // 11 passing lines of 12 and names none failing.
+        XCTAssertEqual(verdict, "11 of 12 lines pass", "fernhill's lines pass and the boot line did not run; got: \(verdict ?? "nil")")
 
         // A span link from the real wire opens the real story copy.
         let clicked = try await surface.evaluateInSurface(
@@ -1490,26 +1608,19 @@ final class TestingSurfaceRealPathTests: XCTestCase {
             "document.getElementById('ts-run-btn').click();")
         for _ in 0..<1800 {
             if let done = try? await surface.evaluateInSurface(
-                "!!document.querySelector('.ts-run-tally')"), done as? Bool == true { break }
+                "!!document.querySelector('.ts-run-verdict[data-ts-run-done=\"true\"]')"), done as? Bool == true { break }
             try await Task.sleep(nanoseconds: 100_000_000)
         }
 
+        // The section's summary is the report's ratio line after its `claims:`
+        // (C-4), and a broken lock opens the section by itself.
         let header = try await surface.evaluateInSurface("""
         (function () {
-          var heads = Array.from(document.querySelectorAll('.ts-run-section')).map(function (e) { return e.firstChild.textContent; });
-          return heads.find(function (h) { return h.indexOf('claims') === 0; }) || null;
+          var fold = document.querySelector('[data-ts-section="claims"]');
+          return fold ? fold.querySelector('.ts-fold-title').textContent + '|' + fold.querySelector('.ts-fold-summary').textContent + '|' + fold.dataset.tsOpen : null;
         })()
         """) as? String
-        XCTAssertEqual(header, "claims: 2 of 3 held, 1 unproven (seed 7)", "the header is the report's ratio line")
-
-        let counts = try await surface.evaluateInSurface("""
-        (function () {
-          var section = Array.from(document.querySelectorAll('.ts-run-section')).find(function (e) { return e.firstChild.textContent.indexOf('claims') === 0; });
-          if (!section) return null;
-          return Array.from(section.querySelectorAll('[class*="ts-count-"]')).map(function (e) { return e.textContent; }).join('|');
-        })()
-        """) as? String
-        XCTAssertEqual(counts, "2 held|1 unproven", "the counts are the summary's")
+        XCTAssertEqual(header, "claims|2 of 3 held, 1 unproven (seed 7)|true", "the summary is the report's ratio line, and the section is open")
 
         let rows = try await surface.evaluateInSurface("""
         Array.from(document.querySelectorAll('.ts-claim-row')).map(function (row) {
@@ -1894,16 +2005,15 @@ final class TestingSurfaceRealPathTests: XCTestCase {
     private func stalenessProbe() async throws -> [String: Any] {
         let json = try await surface.evaluateInSurface("""
         (function () {
-          var rows = Array.from(document.querySelectorAll('.ts-run-row')).filter(function (row) {
-            var badge = row.querySelector('.ts-badge').textContent;
-            return badge === 'PASS' || badge === 'FAIL';
-          });
+          var rows = Array.from(document.querySelectorAll('.ts-line-row.ts-line-passed, .ts-line-row.ts-line-failed'));
           var header = Array.from(document.querySelectorAll('.ts-run-section, .ts-cov'))
             .map(function (e) { return e.textContent; }).join('|');
           return JSON.stringify({
             rows: rows.length,
-            stale: rows.filter(function (row) { return row.querySelector('.ts-badge').classList.contains('ts-stale'); }).length,
-            whys: rows.map(function (row) { return row.querySelector('.ts-why').textContent; }),
+            stale: rows.filter(function (row) { return row.classList.contains('ts-stale'); }).length,
+            whys: rows.map(function (row) {
+              return Array.from(row.querySelectorAll('.ts-why')).map(function (e) { return e.textContent; }).join(' · ');
+            }),
             derivedStale: header.indexOf('story rebuilt since') >= 0,
             stalePills: document.querySelectorAll('.ts-outline-pill.ts-verdict-stale').length
           });
@@ -1938,10 +2048,56 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         _ = try await surface.evaluateInSurface("document.getElementById('ts-run-btn').click();")
         for _ in 0..<1200 {
             if let done = try? await surface.evaluateInSurface(
-                "!!document.querySelector('.ts-run-tally')"), done as? Bool == true { break }
+                "!!document.querySelector('.ts-run-verdict[data-ts-run-done=\"true\"]')"), done as? Bool == true { break }
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         return project
+    }
+
+    /// Finding C-7 on the real page: only the selected card shows its controls. The
+    /// selection follows the play point (the last card) until the author clicks an
+    /// earlier card; clicking a card moves the controls to it, and an inline prompt open
+    /// on the card the selection leaves retires.
+    func testOnlyTheSelectedCardShowsItsControls() async throws {
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: TestToolchain.devkitCLI.path),
+                          "devkit CLI not built — run `./repokit build`")
+        _ = try await bootAndRunMiniProject()
+        func probe() async throws -> [String: Any] {
+            let json = try await surface.evaluateInSurface("""
+            (function () {
+              var rows = Array.from(document.querySelectorAll('.ts-turn[data-ts-ordinal]')).filter(function (r) { return r.style.display !== 'none'; });
+              var shown = rows.filter(function (r) { var a = r.querySelector('.ts-actions'); return a && getComputedStyle(a).display !== 'none'; });
+              return JSON.stringify({
+                ordinals: rows.map(function (r) { return Number(r.dataset.tsOrdinal); }),
+                selected: rows.filter(function (r) { return r.classList.contains('ts-card-selected'); }).map(function (r) { return Number(r.dataset.tsOrdinal); }),
+                shown: shown.map(function (r) { return Number(r.dataset.tsOrdinal); }),
+                prompts: document.querySelectorAll('.ts-actions input').length
+              });
+            })()
+            """) as? String ?? "{}"
+            return (try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any]) ?? [:]
+        }
+
+        var state = try await probe()
+        let ordinals = state["ordinals"] as? [Int] ?? []
+        XCTAssertGreaterThanOrEqual(ordinals.count, 2, "the fixture shows at least two cards: \(state)")
+        let first = try XCTUnwrap(ordinals.first), last = try XCTUnwrap(ordinals.last)
+        XCTAssertEqual(state["selected"] as? [Int], [last], "the play point is selected: \(state)")
+        XCTAssertEqual(state["shown"] as? [Int], [last], "only its controls show: \(state)")
+
+        // A prompt open on the selected card, then a click on the first card's body.
+        _ = try await surface.evaluateInSurface("""
+        Array.from(document.querySelectorAll('.ts-turn.ts-card-selected .ts-actions button'))
+          .find(function (b) { return b.textContent === 'Not contains…'; }).click(); true
+        """)
+        state = try await probe()
+        XCTAssertEqual(state["prompts"] as? Int, 1, "the inline prompt opened: \(state)")
+        _ = try await surface.evaluateInSurface(
+            "document.querySelector('.ts-turn[data-ts-ordinal=\"\(first)\"] .ts-meta').click(); true")
+        state = try await probe()
+        XCTAssertEqual(state["selected"] as? [Int], [first], "the click selects the first card: \(state)")
+        XCTAssertEqual(state["shown"] as? [Int], [first], "and its controls alone show: \(state)")
+        XCTAssertEqual(state["prompts"] as? Int, 0, "the prompt on the card it left retired: \(state)")
     }
 
     /// ADR-357 D9 on the real page and the real CLI: the run's `command-result`
@@ -1959,7 +2115,7 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         // real story does not say it, else `take lamp`'s claim (card0003).
         let why = try await surface.evaluateInSurface("""
         (function () {
-          var row = document.querySelector('.ts-run-row-visit');
+          var row = document.querySelector('.ts-line-row.ts-line-failed');
           return row ? row.querySelector('.ts-why').textContent : '';
         })()
         """) as? String ?? ""
@@ -1968,7 +2124,7 @@ final class TestingSurfaceRealPathTests: XCTestCase {
 
         let markedBefore = try await surface.evaluateInSurface("document.querySelectorAll('.ts-card-landed').length") as? Int
         XCTAssertEqual(markedBefore, 0, "nothing is marked landed before the click")
-        _ = try await surface.evaluateInSurface("document.querySelector('.ts-run-row-visit').click(); true")
+        _ = try await surface.evaluateInSurface("document.querySelector('.ts-line-row.ts-line-failed').click(); true")
         try await waitFor("!!document.querySelector('.ts-card-landed')", "the click landed on a card")
 
         let landed = try await surface.evaluateInSurface(
@@ -1997,7 +2153,7 @@ final class TestingSurfaceRealPathTests: XCTestCase {
         // recorded from the prologue (card0001) when the real story does not
         // say it, else `take lamp`'s claim (card0003) — the fixture's business.
         let why = try await surface.evaluateInSurface("""
-        (function () { var r = document.querySelector('.ts-run-row-visit'); return r ? r.querySelector('.ts-why').textContent : ''; })()
+        (function () { var r = document.querySelector('.ts-line-row.ts-line-failed'); return r ? r.querySelector('.ts-why').textContent : ''; })()
         """) as? String ?? ""
         let expected = why.contains("no such text anywhere") ? "card0003" : "card0001"
         _ = try await surface.evaluateInSurface("document.getElementById('ts-fail-next').click(); true")
