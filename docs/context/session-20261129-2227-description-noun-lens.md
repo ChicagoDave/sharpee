@@ -1,14 +1,14 @@
 # Session Summary: 2026-11-29 - description-noun-lens (started 2026-11-29 22:27 CST)
 
 ## Goals
-- Commit session 48017b's uncommitted avalonia-feature-complete Phase 3 work and close #845 and #857.
+- Commit the avalonia-feature-complete Phase 3 work that session 48017b left, and close #845 and #857.
 - Complete Phase 4: build the Avalonia head's missing surfaces (parity rows 30, 38, 40, 42 to 46, 48).
 
 ## Phase Context
 - **Plan**: The Avalonia head of Chord Writer is feature-complete against the macOS head (`docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md`).
 - **Phase executed**: Phase 4 — "Missing surfaces: Game Errors, Diagnosis, Publish, the Play header, header edits, IFID, imports and Build Settings" (Large).
-- **Tool calls used**: 380 / 400 (the session total, including the Phase 3 commit).
-- **Phase outcome**: Completed on budget; the session flipped Phase 4 DONE and advanced Phase 5 to CURRENT. The writer marked its Demonstrated line.
+- **Tool calls used**: 411 / 400 (the session total, including the Phase 3 and Phase 4 commits).
+- **Phase outcome**: Completed, slightly over budget. The session flipped Phase 4 DONE and advanced Phase 5 to CURRENT, and the writer marked Phase 4's Demonstrated line.
 - **Out-of-scope changes**: the session's flip printed these lines.
   - out of scope: docs/work/avalonia-feature-complete/parity.md
   - out of scope: tools/ide/package-avalonia.sh
@@ -21,6 +21,10 @@
 
 ### Phase 3 commit
 - 48017b's work was committed as `80354cd02`, and #845 and #857 were closed.
+
+### Phase 4 commit
+- Phase 4 was committed locally as `9038872f9`; this finalize pushes it.
+- 858 (the SourceMap one-value-segment defect) was closed with a comment citing `9038872f9` and its tests, `SourceMapTests.swift` and `PlayErrorSymbolicator`'s C# cases [reported by session, unverified].
 
 ### Game Errors and Diagnosis (rows 38, 46)
 - Added `SourceMap.cs`, `SharpeeErrorTranslator.cs`, `PlayErrorSymbolicator.cs`, `GameErrorsView.cs`, `ErrorDiagnosisView.cs` and `ShellWindow.PlayErrors.cs`, plus a Play console hook in `PaneServer.cs`.
@@ -70,12 +74,11 @@ The macOS decoder's one-value-segment defect was back-ported rather than left as
 ## Next Phase
 - **Phase 5**: "Editor and compose gaps (parity rows 23, 24, 27 to 29, 31, 33, 41)". It covers the light palette and style-pass re-measure, `of` colouring (#844), auto-indent, bracket matching, external-change detection, open files on a story switch (#390), last-good IR, and streamed Run Tests.
 - **Tier**: Medium (250 tool-call budget).
-- **Entry state**: Phases 1 to 4 are DONE. Phase 5 has been CURRENT since 2026-11-29. PaneHost.Tests is green at 487.
+- **Entry state**: Phases 1 to 4 are DONE and committed (`9038872f9`). Phase 5 has been CURRENT since 2026-11-29, and its Demonstrated line is blank. PaneHost.Tests is green at 487. The next session resumes Phase 5.
 
 ## Open Items
 
 ### Short Term
-- 858: SharpeeIDE SourceMap: a one-value segment is skipped, so an unmapped run reports the previous mapping's place. It is fixed in both heads, and the main session closes it after the commit.
 - 844: Chord Writer colors singular and plural but not of, which diverges from ADR-409 D7.1's wording. This is Phase 5, row 24.
 
 ### Long Term
@@ -104,11 +107,13 @@ The macOS decoder's one-value-segment defect was back-ported rather than left as
 
 ## Notes
 
-**Session duration**: ~1 hour (22:27 to 23:16 CST).
+**Session duration**: ~1 hour (22:27 to 23:19 CST).
 
 **Approach**: Each macOS surface was ported with the macOS head's wording and its tests, then proven on a scratch lodge through `--app-exit-state` and the vendored toolchain.
 
-**Commit gate, accepted red**: story-loader's `docs-adr-327-spelling` and `docs-adr-362-folds-load` fail by David's 2026-11-28 ruling, because the guide pages wait for the IDE.
+**Commit gate, accepted red**: at `9038872f9`'s gate, the only failures were story-loader's `docs-adr-327-spelling` (68) and `docs-adr-362-folds-load` (2). Both are accepted red by David's 2026-11-28 ruling, because the guide pages wait for the IDE, and the commit body names them. Evidence: the commit-local agent's event rows read "Tests failed" at 2026-11-30T05:17:45Z and 05:18:22Z (story-loader `test:ci`). The per-suite counts are [reported by session, unverified].
+
+No code changed after `9038872f9`, and the working tree was clean at this write.
 
 The `.commit-files`/`.commit-msg` entries in the state file are scratch files from the Phase 3 commit, not work.
 
@@ -117,12 +122,12 @@ The `.commit-files`/`.commit-msg` entries in the state file are scratch files fr
 ## Session Metadata
 
 - **Session**: ec784f
-- **Status**: IN-FLIGHT
+- **Status**: COMPLETE (unverified: the final `--app-exit-state` boot, the `xcodebuild` SourceMapTests/PlayErrorSymbolicatorTests run, the commit gate's per-suite counts and the closure of 858 have no event row)
 - **Blocker**: N/A
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: `80354cd02` (Phase 3, 48017b's work). This write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261129-2227-description-noun-lens.md`.
+- **Commits**: `80354cd02` (Phase 3, 48017b's work) and `9038872f9` (Phase 4). This write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261129-2227-description-noun-lens.md`.
 
 ## Dependency/Prerequisite Check
 
@@ -166,3 +171,4 @@ The `.commit-files`/`.commit-msg` entries in the state file are scratch files fr
 
 **Progressive update**: checkpoint 2026-11-29 22:30 — first write: recap only, committing 48017b's Phase 3 work.
 **Progressive update**: checkpoint 2026-11-29 23:16 — folded the main session's notes into a full summary of Phase 3's commit and Phase 4's completion. Re-ran PaneHost.Tests (487/487) and marked Phase 4's Demonstrated line.
+**Progressive update**: session completed 2026-11-29 23:19 — terminal write. Recorded the Phase 4 commit `9038872f9`, the accepted-red commit gate and the closure of 858, and stamped COMPLETE (unverified).
