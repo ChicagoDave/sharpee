@@ -4,7 +4,7 @@
         xmlns:shell="using:PaneHost.Shell"
         x:Class="PaneHost.Shell.ShellWindow"
         Width="1400" Height="900"
-        Title="Chord Writer (Avalonia)">
+        Title="Chord Ava">
     <!--
       MainWindow.swift's shell: a 28 px chrome band, a 40 px rail, the project
       pane, the editor over its tab bar, a right panel with the real web panes,
@@ -151,6 +151,7 @@
         <!-- status bar -->
         <Grid x:Name="StatusBar" Grid.Row="2" ColumnDefinitions="Auto,*,Auto">
             <TextBlock x:Name="BuildPill" Grid.Column="0" Margin="10,0" VerticalAlignment="Center" FontSize="10.5" Text="idle" />
+            <TextBlock x:Name="VersionText" Grid.Column="1" Margin="10,0" VerticalAlignment="Center" FontSize="10.5" Text="" />
             <TextBlock x:Name="StatusText" Grid.Column="2" Margin="10,0" VerticalAlignment="Center" FontSize="10.5" Text="" />
         </Grid>
     </Grid>

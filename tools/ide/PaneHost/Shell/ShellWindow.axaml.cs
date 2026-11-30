@@ -244,6 +244,11 @@ public partial class ShellWindow : Window
         _runStartup = runStartup;
         InitializeComponent();
 
+        // The status bar's version line (ADR-279 D1): the app version alone until the
+        // toolchain's `sharpee --version` answers, as MainWindow.swift's StatusBarView does.
+        Title = AppIdentity.ProductName;
+        VersionText.Text = AppIdentity.StatusBarLabel(AppIdentity.Version, null, null);
+
         Editor.TextArea.TextView.LineTransformers.Add(_colorizer);
 
         // Return carries the line's indent, plus a level after an opening bracket, and the
@@ -384,18 +389,86 @@ public partial class ShellWindow : Window
             Item("Minimize", "Cmd+M", () => WindowState = WindowState.Minimized),
             Item("Zoom", null, () => WindowState = WindowState == WindowState.Maximized
                 ? WindowState.Normal
-                : WindowState.Maximized));
+                : WindowState.Maximized),
+            Separator(),
+            Item("Bring All to Front", null, BringAllToFront));
 
         var menu = new NativeMenu();
         foreach (var top in new[] { file, edit, view, build, test, window }) menu.Add(top);
 
-        // THE MENU BELONGS TO THE APPLICATION ON macOS. Setting it on the window alone
-        // left the menu bar with only the system-supplied items — no File, no Story — so
-        // every command in it was unreachable and Cmd+U did nothing (GH #485). Both are
-        // set: the application menu is what macOS renders, the window menu is what a
-        // global-menu Linux desktop exports.
-        if (Application.Current is { } app) NativeMenu.SetMenu(app, menu);
+        InstallAppMenuItems();
+
+        // THE BAR IS THE WINDOW'S MENU; THE APP-NAME MENU IS THE APPLICATION'S. Measured
+        // 2026-11-30 through System Events: with the bar set on the window alone, macOS shows
+        // Chord Ava, File, Edit, View, Build, Test, Window, and the app-name menu shows the
+        // items InstallAppMenuItems put there. The GH #485 fix had also set the bar on the
+        // application; Avalonia.Native never rendered that replacement (it keeps the app
+        // menu it built at startup), and once that original menu changed, its layout reset
+        // threw "The menu being updated does not match". A global-menu Linux desktop
+        // exports the window menu too.
         NativeMenu.SetMenu(this, menu);
+    }
+
+    /// <summary>The app-name menu Avalonia.Native built at startup, once this window has filled it.</summary>
+    internal static NativeMenu? AppNameMenu { get; set; }
+
+    /// <summary>
+    /// Puts the app's own items into the macOS app-name menu: About in place of Avalonia's
+    /// "About Avalonia". Idempotent, so a second window does not add them twice.
+    /// </summary>
+    /// <remarks>
+    /// THE APP-NAME MENU IS THE NativeMenu AVALONIA.NATIVE PUT ON THE APPLICATION BEFORE ANY
+    /// WINDOW EXISTED (About Avalonia, Services, Hide, Quit — logged 2026-11-30), and its
+    /// exporter keeps rendering that object even after SetMenu replaces the property below. So
+    /// the items go into that object; a leaf added to the replacement never appears anywhere.
+    /// </remarks>
+    private void InstallAppMenuItems()
+    {
+        if (AppNameMenu is not null) return;
+        if (Application.Current is not { } app || NativeMenu.GetMenu(app) is not { } appName) return;
+
+        // The item outlives this window, so it acts on whichever shell window is frontmost.
+        var about = Item($"About {AppIdentity.ProductName}", null, () => FrontmostShell()?.ShowAbout());
+        var avalonia = appName.Items.OfType<NativeMenuItem>()
+            .FirstOrDefault(i => i.Menu is null && (i.Header?.StartsWith("About ", StringComparison.Ordinal) ?? false));
+        var at = avalonia is null ? 0 : appName.Items.IndexOf(avalonia);
+        if (avalonia is not null) appName.Items.Remove(avalonia);
+        appName.Items.Insert(at, about);
+        AppNameMenu = appName;
+    }
+
+    /// <summary>
+    /// Shows the About window over this one, carrying the toolchain versions read so far.
+    /// One at a time: choosing About again while it is open brings that one forward.
+    /// </summary>
+    /// <returns>The About window shown.</returns>
+    internal AboutWindow ShowAbout()
+    {
+        if (_about is { } open) { open.Activate(); return open; }
+        var about = new AboutWindow(ToolchainVersions);
+        about.Closed += (_, _) => _about = null;
+        _about = about;
+        about.Show(this);
+        return about;
+    }
+
+    private AboutWindow? _about;
+
+    /// <summary>The active shell window, else the most recently opened one; null when none is open.</summary>
+    private static ShellWindow? FrontmostShell()
+    {
+        if (Application.Current?.ApplicationLifetime is not
+            Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop) return null;
+        var shells = desktop.Windows.OfType<ShellWindow>().ToList();
+        return shells.FirstOrDefault(w => w.IsActive) ?? shells.LastOrDefault();
+    }
+
+    /// <summary>Window ▸ Bring All to Front: raises every window this app has open.</summary>
+    private static void BringAllToFront()
+    {
+        if (Application.Current?.ApplicationLifetime is not
+            Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop) return;
+        foreach (var open in desktop.Windows.ToList()) open.Activate();
     }
 
     /// <summary>The File ▸ Open Recent submenu, rebuilt from what the shell remembers.</summary>
@@ -482,6 +555,7 @@ public partial class ShellWindow : Window
         StatusBar.Background = ThemeTokens.Accent;
         BuildPill.Foreground = ThemeTokens.StatusBarText;
         StatusText.Foreground = ThemeTokens.StatusBarText;
+        VersionText.Foreground = ThemeTokens.StatusBarText;
         StoryTitle.Foreground = ThemeTokens.Foreground;
         Editor.Background = ThemeTokens.EditorBackground;
         Editor.Foreground = ThemeTokens.Foreground;
@@ -569,8 +643,13 @@ public partial class ShellWindow : Window
 
             await StartEditorAsync();
 
-            if (AppExitStateStory is not null) await RunAppExitStateAsync();
-            else await OpenStartupStoryAsync();
+            // The version read runs beside the story open rather than ahead of it: a node
+            // start is not worth holding the first story for. The exit-state run waits for
+            // it so the boot log carries the result.
+            var versions = FetchToolchainVersionsOnceAsync(HostServices.Current);
+
+            if (AppExitStateStory is not null) { await versions; await RunAppExitStateAsync(); }
+            else { await OpenStartupStoryAsync(); await versions; }
 
             // Every later Finder double-click or "Open With" lands here (T-1, GH #850).
             StoryOpenRequests.Shared.Attach(project =>
@@ -2839,12 +2918,19 @@ public partial class ShellWindow : Window
     /// </summary>
     private void ReportMenu()
     {
-        var menu = Application.Current is { } app ? NativeMenu.GetMenu(app) : null;
-        if (menu is null) { _log.Line("native menu: the application carries none"); return; }
+        var menu = NativeMenu.GetMenu(this);
+        if (menu is null) { _log.Line("native menu: the window carries none"); return; }
 
         var enabled = 0;
         var disabled = 0;
         var lines = new List<string>();
+        // The app-name menu is a separate object (see InstallAppMenuItems), reported first.
+        if (AppNameMenu is { } appName)
+        {
+            var appItems = appName.Items.OfType<NativeMenuItem>().ToList();
+            lines.Add($"{AppIdentity.ProductName} ({appItems.Count}: "
+                      + string.Join(", ", appItems.Select(i => i.Header + (i.IsEnabled ? "" : " [disabled]"))) + ")");
+        }
         foreach (var top in menu.Items.OfType<NativeMenuItem>())
         {
             var items = top.Menu?.Items.OfType<NativeMenuItem>().ToList() ?? new List<NativeMenuItem>();

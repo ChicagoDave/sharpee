@@ -93,8 +93,8 @@ public static class RepoPaths
         {
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             return OperatingSystem.IsMacOS()
-                ? Path.Combine(home, "Library", "Application Support", "ChordWriterAvalonia")
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ChordWriterAvalonia");
+                ? Path.Combine(home, "Library", "Application Support", "ChordAva")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ChordAva");
         }
     }
 

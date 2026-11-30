@@ -52,13 +52,13 @@ readonly DOTNET_ROOT_FOR_VPK="${DOTNET_ROOT:-/opt/homebrew/opt/dotnet/libexec}"
 # one product and must not be able to disagree about who signed it.
 SIGN_IDENTITY="${SIGN_IDENTITY:-Developer ID Application: David Cornelson (RSNGKW5LNH)}"
 
-# PROVISIONAL IDENTITY — David's to rule on. Deliberately distinct from the
-# shipping "Chord Writer.app" so both can sit in /Applications during the port
-# without one shadowing the other, and so no artifact claims to be the shipping
-# app before David says it is.
-PACK_ID="${PACK_ID:-ChordWriterAvalonia}"
-PACK_TITLE="${PACK_TITLE:-Chord Writer (Avalonia)}"
-BUNDLE_ID="${BUNDLE_ID:-com.The_Sharpee_Project.ChordWriterAvalonia}"
+# The product identity — David's ruling on #480, 2026-11-30: "Chord Ava". A name
+# and bundle id of its own, so it sits beside the Swift "Chord Writer.app" in
+# /Applications without one shadowing the other. PACK_TITLE must equal
+# AppIdentity.ProductName (PaneHost/Shell/AppIdentity.cs).
+PACK_ID="${PACK_ID:-ChordAva}"
+PACK_TITLE="${PACK_TITLE:-Chord Ava}"
+BUNDLE_ID="${BUNDLE_ID:-net.sharpee.chord-ava}"
 readonly MAIN_EXE="PaneHost"
 readonly ICONSET_SRC="$IDE_DIR/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset"
 
@@ -95,8 +95,9 @@ case "$ARCH" in
   *) die "unknown --arch '$ARCH' (expected arm64 or x86_64)" ;;
 esac
 
-# Version tracks Chord Writer's own line (ADR-279 D1) until the Avalonia head
-# earns a version line of its own — which is David's call, not this script's.
+# Version tracks Chord Writer's own line (ADR-279 D1; David kept it on #480,
+# 2026-11-30). It is passed to `dotnet publish` as -p:Version, so the app's
+# own version line (AppIdentity.Version) and the bundle's Info.plist agree.
 [ -n "$VERSION" ] || VERSION="$(sed -n 's/^ *CFBundleShortVersionString: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' "$IDE_DIR/project.yml" | head -1)"
 [ -n "$VERSION" ] || die "could not read CFBundleShortVersionString from project.yml; pass --version."
 
@@ -136,7 +137,7 @@ mkdir -p "$PUBLISH"
 # --- 1. Publish ----------------------------------------------------
 step "Publishing $MAIN_EXE for $RID"
 dotnet publish "$IDE_DIR/PaneHost/PaneHost.csproj" \
-  -c Release -r "$RID" --self-contained true \
+  -c Release -r "$RID" --self-contained true -p:Version="$VERSION" \
   -o "$PUBLISH" --nologo -v quiet
 [ -f "$PUBLISH/$MAIN_EXE" ] || die "publish produced no AppHost at $PUBLISH/$MAIN_EXE."
 

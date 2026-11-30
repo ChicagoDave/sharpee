@@ -27,7 +27,9 @@ Read from `project.yml`, which is the source of truth:
   `CFBundleShortVersionString` and `CFBundleVersion` in `project.yml`. The
   platform and Chord versions are shown beside it, not folded into it.
 - The Avalonia package takes its version from the same `project.yml` line and
-  its identity from `package-avalonia.sh` (`ChordWriterAvalonia`, provisional).
+  ships as "Chord Ava" (`net.sharpee.chord-ava`, set in `package-avalonia.sh`;
+  David's ruling on #480, 2026-11-30), so it sits beside the Swift app until
+  that app retires.
 
 ## The bundled toolchain
 

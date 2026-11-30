@@ -50,7 +50,7 @@ Standing constraints for every phase:
 - PaneHost's pinned versions (`tools/ide/PaneHost/README.md`: .NET SDK 10.0.300, Avalonia 12.1.2, WebView 12.1.0, AvaloniaEdit 12.0.0, vpk 1.2.0) change only by David's decision. A new dependency's health is checked before it is recommended.
 - Every new PaneHost file carries a header comment, and every public member a doc comment (`documentationStandard` is `always`).
 - Judge each choice by whether it makes a great IDE. ADR imperatives do not block it, and the ADR is amended afterwards. Where mirroring a macOS wart would make a worse IDE, the row says "don't mirror", gives the reason, and goes to David.
-- Packaging: `bash tools/ide/package-avalonia.sh --arch arm64 [--no-sign]` writes `release-avalonia/arm64/work/Chord Writer (Avalonia).app`, and the Velopack installers go to `Releases/`.
+- Packaging: `bash tools/ide/package-avalonia.sh --arch arm64 [--no-sign]` writes `release-avalonia/arm64/work/Chord Ava.app`, and the Velopack installers go to `Releases/`.
 
 ## Phases
 
@@ -241,7 +241,7 @@ Standing constraints for every phase:
 - **Domain focus**: The window around the panes and the way an author gets into a story.
 - **Entry state**: Phase 1 is DONE (all ranked "now", 2026-11-29). Phase 2 is DONE. For row 2, David supplies the final name, bundle id and version (#480).
 - **Deliverable**:
-  - **Identity (row 2, #480).** David's name, bundle id and version, set in `package-avalonia.sh` and wherever the app shows them, with `AppIdentityTests` ported.
+  - **Identity (row 2, #480).** David's name, bundle id and version, set in `package-avalonia.sh` and wherever the app shows them, with `AppIdentityTests` ported. **David ruled, 2026-11-30:** the name is "Chord Ava" (chosen after a "web version" qualifier was set aside, the head being a native desktop app). The bundle id follows as `net.sharpee.chord-ava`, the application-data folder as `ChordAva`, and the version stays on Chord Writer's `project.yml` line, so the head sits beside the Swift app until it retires.
   - **About and Settings (rows 3, 4).** An About window, and a Settings window holding the macOS head's sections, including "reopen last story at launch", with `SettingsWindowTests` ported. On macOS they live in the App menu.
   - **Window ▸ Bring All to Front (row 6).**
   - **The window title from the composed story (row 7).** With `WindowTitleTests` and `StoryTitleBarTests` ported.
