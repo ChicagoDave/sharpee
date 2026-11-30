@@ -131,3 +131,78 @@ Phase 2's Demonstrated line quotes the 266-pass run and 28 route cases; the sess
 ---
 
 **Progressive update**: session completed 2026-11-29 18:10 — Phase 2 harness, #855 load gate and #498 probe removal recorded; Phase 3 CURRENT; 856 filed.
+
+## Activity Log (auto-captured)
+```
+[23:37:04] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[23:37:55] EDIT: File written — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:37:55] EDIT: File edited — tools/ide/PaneHost.Tests/HeadlessShell.cs
+[23:38:01] TEST: Tests ran (status unverified) — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet test tools/ide/P
+[23:38:01] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:39:58] EDIT: File written — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:40:24] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PaneDoorTests.cs
+[23:40:24] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PaneServerTests.cs
+[23:40:32] EDIT: File edited — tools/ide/PaneHost.Tests/PaneDoorTests.cs
+[23:40:32] EDIT: File edited — tools/ide/PaneHost.Tests/ShellStateTests.cs
+[23:40:41] EDIT: File edited — tools/ide/PaneHost.Tests/TestingSessionStoreTests.cs
+[23:40:42] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellStateTests.cs
+[23:40:42] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/TestingSessionStoreTests.cs
+[23:40:54] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:41:08] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:41:08] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:41:08] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:43:20] EDIT: File edited — tools/ide/PaneHost/Hosting/PaneServer.cs
+[23:43:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:43:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:43:21] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:43:21] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:43:33] BUILD: Build passed — grep -n "HostServices.Current\|TOOLCHAIN\|Toolchain" tools/ide/PaneHost/Program.
+[23:45:04] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:45:04] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:45:05] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:45:05] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:45:12] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[23:46:52] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[23:46:52] EDIT: File edited — tools/ide/PaneHost.Tests/HeadlessShell.cs
+[23:48:22] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:48:22] EDIT: File edited — tools/ide/PaneHost.Tests/PaneServerTests.cs
+[23:48:22] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:49:26] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:49:26] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:49:26] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:49:33] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[23:49:53] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[00:00:04] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:00:04] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:00:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:00:52] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:00:52] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:00:52] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:01:03] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:01:04] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:01:04] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:01:18] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:01:18] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[00:01:18] EDIT: File edited — tools/ide/PaneHost/App.axaml.cs
+[00:01:23] EDIT: File changed via Bash — tools/ide/PaneHost/App.axaml.cs
+[00:01:23] EDIT: File changed via Bash — tools/ide/PaneHost/Editor/EditorWindow.axaml
+[00:01:23] EDIT: File changed via Bash — tools/ide/PaneHost/Editor/EditorWindow.axaml.cs
+[00:01:23] EDIT: File changed via Bash — tools/ide/PaneHost/MainWindow.axaml
+[00:01:23] EDIT: File changed via Bash — tools/ide/PaneHost/MainWindow.axaml.cs
+[00:01:41] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[00:01:41] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[00:01:41] EDIT: File edited — tools/ide/PaneHost.Tests/ProjectPaneLayoutTests.cs
+[00:01:42] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ProjectPaneLayoutTests.cs
+[00:01:49] EDIT: File edited — tools/ide/PaneHost.Tests/StoryOpenRequestsTests.cs
+[00:01:50] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/StoryOpenRequestsTests.cs
+[00:02:18] BUILD: Build passed — cd /private/tmp/claude-501/-Users-david-repos-sharpee/d047eeb2-9224-4c2a-8774-22
+[00:02:54] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[00:03:06] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[00:03:09] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/parity.md
+[00:11:00] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[00:11:59] EDIT: File written — docs/context/session-20261129-1735-description-noun-lens.md
+[00:12:06] EDIT: File changed via Bash — docs/context/session-20261129-1735-description-noun-lens.md
+[00:13:07] EDIT: File written — .commit-files
+[00:13:08] EDIT: File written — .commit-msg
+[00:13:14] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

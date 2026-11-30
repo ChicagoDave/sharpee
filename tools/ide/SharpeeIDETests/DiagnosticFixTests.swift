@@ -188,6 +188,31 @@ final class DiagnosticFixTests: XCTestCase {
         XCTAssertFalse(after.contains { $0.span?.line == fixed[0].span?.line && $0.code == fixed[0].code })
     }
 
+    /// #845: a declared scenery thing on an ending the rules cannot pluralize takes the
+    /// language's own `of` form, and only that fix — the story's four other refusals stay
+    /// in Problems. This is the selection MainSplitViewController.takeDeclarationFix makes
+    /// on the declaration's compose, run against the real compose.
+    func testADeclarationOnAnUnsafeEndingTakesTheLanguagesFormAndOnlyThatFix() throws {
+        let buffer = try textView().string
+        let edit = WorldSourceEdit.definingScenery(
+            "tin roof", placedBy: WorldRoomPlacement(room: "Lab", host: "Lab"), in: buffer)
+        XCTAssertTrue(editor.replaceText(edit.text, in: edit.range, in: storyURL))
+        XCTAssertTrue(try textView().string.contains("create the tin roof\n  a thing, singular, scenery\n  in the Lab\n"))
+
+        let records = try composeBuffer()
+        let record = try XCTUnwrap(WorldSourceEdit.declarationFix(in: records, for: edit, inFile: storyURL.path),
+                                   "compose refuses the bare `singular` on `roof` with a fix")
+        XCTAssertEqual(record.code, "analysis.singular-plural-unsafe-ending")
+        XCTAssertTrue(editor.applyFix(record))
+
+        let fixedText = try textView().string
+        XCTAssertTrue(fixedText.contains("create the tin roof\n  a thing, singular of tin "), fixedText)
+        XCTAssertTrue(fixedText.contains("create the houses\n  a thing, plural\n"), "the story's other refusals are untouched")
+        let after = try composeBuffer()
+        XCTAssertFalse(after.contains { $0.message.contains("tin roof") }, "the declaration now compiles")
+        XCTAssertEqual(after.filter { $0.fix != nil }.count, 4, "the four refusals the story had are still offered")
+    }
+
     func testFixAllAppliesEveryFixAsOneUndoAndTheStoryComposesClean() throws {
         try composeBuffer()
         let before = try textView().string

@@ -12,7 +12,7 @@
 // stops at the description, which is the author's to write. A tool that invents
 // story text is a tool that has to be read suspiciously afterwards.
 // Public interface: WorldSourceEdit, WorldSourceEdit.addingWord(_:to:in:),
-// WorldSourceEdit.definingScenery(_:in:source:).
+// WorldSourceEdit.definingScenery(_:in:source:), WorldSourceEdit.declarationFix(in:for:inFile:).
 // Owner context: tools/ide — World.
 
 import Foundation
@@ -115,25 +115,67 @@ extension WorldSourceEdit {
               let start = indexOfCreateLine(named: host, in: lines) else {
             // No host to sit beside: the end of the file, and the END of the file —
             // measured on the text being edited, never on a copy of it read from disk.
-            let length = (text as NSString).length
-            let endsCleanly = text.hasSuffix("\n")
-            return WorldSourceEdit(range: NSRange(location: length, length: 0),
-                                   text: (endsCleanly ? "\n" : "\n\n") + block,
-                                   line: lines.count + (endsCleanly ? 1 : 2),
-                                   summary: "declare “\(phrase)” as scenery")
+            return atEnd(of: text, lines: lines, block: block, summary: "declare “\(phrase)” as scenery")
         }
 
+        let summary = placement?.room.map { "declare “\(phrase)” as scenery in the \($0)" }
+            ?? "declare “\(phrase)” as scenery beside \(host)"
         // After the HOST's own block, and after the blank lines it ends on, so the new
         // declaration sits between what named it and whatever came next, rather than
         // inside the gap the author left.
         var after = indexOfBlockEnd(from: start, in: lines)
         while after < lines.count, lines[after].trimmingCharacters(in: .whitespaces).isEmpty { after += 1 }
+        // The host is the last block in the file: nothing follows it to sit in front of,
+        // so the declaration goes at the end. Measured as the start of a line past the
+        // last, the offset would fall one beyond the text and the edit would be refused
+        // (#857).
+        if after >= lines.count {
+            return atEnd(of: text, lines: lines, block: block, summary: summary)
+        }
         let offset = utf16Offset(ofLine: after, in: lines)
         return WorldSourceEdit(range: NSRange(location: offset, length: 0),
                                text: block + "\n",
                                line: after + 1,
-                               summary: placement?.room.map { "declare “\(phrase)” as scenery in the \($0)" }
-                                   ?? "declare “\(phrase)” as scenery beside \(host)")
+                               summary: summary)
+    }
+
+    /// A declaration appended to the end of the text, after one blank line.
+    /// - Parameters:
+    ///   - text: the text being edited
+    ///   - lines: that text, split on newlines
+    ///   - block: the declaration
+    ///   - summary: what the offer was
+    /// - Returns: the insertion at the text's end
+    private static func atEnd(of text: String, lines: [String], block: String, summary: String) -> WorldSourceEdit {
+        let length = (text as NSString).length
+        let endsCleanly = text.hasSuffix("\n")
+        return WorldSourceEdit(range: NSRange(location: length, length: 0),
+                               text: (endsCleanly ? "\n" : "\n\n") + block,
+                               line: lines.count + (endsCleanly ? 1 : 2),
+                               summary: summary)
+    }
+
+    /// The fix a declaration needs from the language, out of a compose of the edited text.
+    ///
+    /// A declared scenery thing is `singular` (Chord 4.2.0), and on an ending the rules
+    /// cannot pluralize (`roof`) compose refuses that and attaches the `of` form as a fix
+    /// (ADR-409 D7.2). The fix to take is the one whose every edit lies inside the block
+    /// the declaration wrote — never a fix for something else in the story (#845). The
+    /// head works no word out: the form is the language's, through compose.
+    ///
+    /// - Parameters:
+    ///   - records: the compose's diagnostics, run over the text after `edit` was applied
+    ///   - edit: the declaration, as `definingScenery` returned it
+    ///   - path: the story file the declaration went into
+    /// - Returns: the record whose fix to apply, or nil when the block compiles as written
+    static func declarationFix(in records: [ComposeDiagnosticRecord], for edit: WorldSourceEdit,
+                               inFile path: String) -> ComposeDiagnosticRecord? {
+        let body = edit.text.trimmingCharacters(in: CharacterSet(charactersIn: "\n"))
+        let lines = edit.line...(edit.line + body.filter { $0 == "\n" }.count)
+        return records.first { record in
+            guard record.file == path, let fix = record.fix, !fix.edits.isEmpty else { return false }
+            return fix.edits.allSatisfy { lines.contains($0.span.line) && lines.contains($0.span.endLine) }
+        }
     }
 
     /// Open the line a thing's description goes on.

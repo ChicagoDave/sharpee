@@ -216,6 +216,47 @@ final class WorldSourceEditTests: XCTestCase {
         XCTAssertTrue(after.hasPrefix(source), "an append never disturbs what is already there")
     }
 
+    /// A host that is the last block takes the declaration at the end of the file (#857).
+    ///
+    /// Nothing follows it to sit in front of, and "the line after its block" is a line
+    /// past the last: measured that way the offset fell one beyond the text, and the
+    /// editor refused the edit — the button did nothing.
+    func testAHostThatIsTheLastBlockTakesTheDeclarationAtTheEnd() {
+        let story = "create the Tavern\n  a room\n"
+        let edit = WorldSourceEdit.definingScenery(
+            "long bar", placedBy: WorldRoomPlacement(room: "Tavern", host: "Tavern"), in: story)
+
+        XCTAssertLessThanOrEqual(edit.range.location, (story as NSString).length, "the edit fits the text")
+        XCTAssertEqual(apply(edit, to: story),
+                       "create the Tavern\n  a room\n\ncreate the long bar\n  a thing, singular, scenery\n  in the Tavern\n")
+        XCTAssertEqual(edit.line, 4)
+        XCTAssertEqual(edit.summary, "declare “long bar” as scenery in the Tavern")
+    }
+
+    /// The fix a declaration takes is the one inside the block it wrote, and no other (#845).
+    func testTheDeclarationTakesOnlyTheFixInsideItsOwnBlock() {
+        let story = "create the Porch\n  a room\n\ncreate the Hall\n  a room\n"
+        let edit = WorldSourceEdit.definingScenery(
+            "tin roof", placedBy: WorldRoomPlacement(room: "Porch", host: "Porch"), in: story)
+        XCTAssertEqual(edit.line, 4, "the block occupies lines 4-6")
+
+        func record(_ line: Int, file: String = "/s.story", text: String) -> ComposeDiagnosticRecord {
+            let span = DiagnosticSpan(line: line, column: 12, endLine: line, endColumn: 20)
+            return ComposeDiagnosticRecord(severity: .error, code: "analysis.singular-plural-unsafe-ending",
+                                           message: "m", file: file, line: line, span: span,
+                                           fix: ComposeFix(label: "Write `\(text)`",
+                                                           edits: [ComposeFixEdit(span: span, text: text)]))
+        }
+        let elsewhere = record(8, text: "plural of house")
+        let otherFile = record(5, file: "/other.story", text: "singular of shelves")
+        let mine = record(5, text: "singular of tin rooves")
+
+        XCTAssertEqual(WorldSourceEdit.declarationFix(in: [elsewhere, otherFile, mine], for: edit, inFile: "/s.story"),
+                       mine)
+        XCTAssertNil(WorldSourceEdit.declarationFix(in: [elsewhere, otherFile], for: edit, inFile: "/s.story"),
+                     "a block that compiles as written takes nothing")
+    }
+
     /// THE EDIT IS COMPUTED AGAINST THE TEXT IT WILL CHANGE.
     ///
     /// The failing case, exactly: accept one offer, leave the buffer unsaved, accept a
@@ -370,7 +411,7 @@ final class WorldSourceEditTests: XCTestCase {
 
     /// DECLARING IT ASKS THE NEXT QUESTION (David's ruling). The thing exists now and
     /// says nothing, and the author is already here with the file open.
-    func testDefiningSceneryTurnsTheCardIntoADescriptionCard() {
+    func testDefiningSceneryTurnsTheCardIntoADescriptionCard() throws {
         let span = WorldSourceSpan(line: 1, column: 1, endLine: 4, endColumn: 1)
         let card = WorldFindingRow(title: "“bankside sign” in Tavern",
                                    phrase: "bankside sign", passage: span,
@@ -385,6 +426,12 @@ final class WorldSourceEditTests: XCTestCase {
                        "Write the description")
         XCTAssertTrue(next.title.contains("says nothing"), next.title)
         XCTAssertFalse(next.canDefineScenery, "it is declared — that offer is spent")
+        XCTAssertNil(card.targetName, "precondition: a no-object row matched nothing")
+        XCTAssertEqual(next.targetName, "bankside sign",
+                       "the description button finds the block it just declared (#857)")
+        XCTAssertNotNil(WorldSourceEdit.openingDescription(
+            forThingNamed: try XCTUnwrap(next.targetName),
+            in: "create the bankside sign\n  a thing, singular, scenery\n  in the Tavern\n"))
     }
 
     /// A candidate nothing answers to offers to declare it instead.

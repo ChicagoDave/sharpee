@@ -208,7 +208,10 @@ struct WorldFindingRow: Equatable {
                         explanation: "You declared “\(phrase ?? "it")” as scenery. A player who "
                             + "examines it is told there is nothing special about it until you "
                             + "write its description — which is the line this button goes to.",
-                        targetName: targetName, band: band, isIgnored: isIgnored,
+                        // The thing it now asks about is the one just declared, named by the
+                        // phrase: a no-object row matched nothing and carries no target, and
+                        // "Write the description" finds its block by this name (#857).
+                        targetName: phrase ?? targetName, band: band, isIgnored: isIgnored,
                         unknownWords: [], canDefineScenery: false, room: room,
                         needsDescription: true)
     }

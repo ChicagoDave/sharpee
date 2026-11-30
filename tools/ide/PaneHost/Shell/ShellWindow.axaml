@@ -118,9 +118,7 @@
                     <!--
                       The World tab's three sub-panes, as the shipping app segments them
                       (SharpeeIDE/World/WorldView.swift): Map, Reach, Incomplete. Incomplete
-                      is a placeholder here until Phase 15 builds its fix workflow — shown
-                      as a tab that says so rather than omitted, so the shape of the pane
-                      matches what an author sees in the other head.
+                      is the candidate list and its fix workflow (WorldIncompleteView.cs).
                     -->
                     <Grid x:Name="WorldPane" IsVisible="False" RowDefinitions="30,*">
                         <shell:TabStripView x:Name="WorldTabs" Grid.Row="0" />
@@ -133,9 +131,7 @@
                                           HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                                 <shell:WorldReachView x:Name="WorldReach" />
                             </ScrollViewer>
-                            <TextBlock x:Name="WorldIncomplete" IsVisible="False" Margin="10" FontSize="11.5"
-                                       TextWrapping="Wrap"
-                                       Text="The Incomplete view is not built in this head yet — the analysis is there, the fix workflow is not." />
+                            <shell:WorldIncompleteView x:Name="WorldIncomplete" IsVisible="False" />
                         </Panel>
                     </Grid>
                 </Panel>

@@ -936,6 +936,7 @@ private final class MainSplitViewController: NSSplitViewController {
             self.syncPlayToComposeState()
             // …while Problems always reflects the current source (RootViewController).
             self.onComposeOutcome?(outcome)
+            self.takeDeclarationFix(from: outcome)
         }
         rightPanelViewController.index.onActivate = { [weak self] span in
             guard let self, let storyURL = self.treeState.storyURL else { return }
@@ -995,12 +996,42 @@ private final class MainSplitViewController: NSSplitViewController {
         }
         guard let edit else { return }
 
-        editorViewController.replaceText(edit.text, in: edit.range, in: storyURL)
+        guard editorViewController.replaceText(edit.text, in: edit.range, in: storyURL) else { return }
         editorViewController.openDocument(at: storyURL,
                                           navigateTo: DiagnosticSpan(line: edit.line, column: 1,
                                                                      endLine: edit.line, endColumn: 1))
         // Where it landed, so a card that becomes "and now describe it" can point there.
         rightPanelViewController.world.reportEdited(line: edit.line)
+
+        // A declaration is checked straight away, and the fix compose attaches inside the
+        // block it wrote is taken when that outcome lands (#845, takeDeclarationFix).
+        if case .defineScenery = action, let content = editorViewController.currentText(of: storyURL) {
+            pendingDeclaration = (storyURL, edit, content)
+            composeScheduler.composeNow(storyURL: storyURL, content: content)
+        }
+    }
+
+    /// A declaration whose compose has not landed yet: the story, the edit, and the
+    /// buffer it left. Cleared by the first outcome for that story.
+    private var pendingDeclaration: (storyURL: URL, edit: WorldSourceEdit, content: String)?
+
+    /// Applies the fix a just-written declaration needs, when the compose of it says so.
+    ///
+    /// A bare `singular` on an ending the language cannot pluralize does not compile, and
+    /// compose attaches the `of` form as its fix (ADR-409 D7.2). Taken only while the
+    /// buffer still reads what that compose read — an author who typed in between gets
+    /// the fix in Problems instead, never an edit over their typing.
+    ///
+    /// - Parameter outcome: a finished compose; any outcome for the story clears the wait
+    private func takeDeclarationFix(from outcome: ComposeScheduler.Outcome) {
+        guard let pending = pendingDeclaration, pending.storyURL == outcome.storyURL else { return }
+        pendingDeclaration = nil
+        guard case .success(let payload) = outcome.result,
+              outcome.composedContent == pending.content,
+              editorViewController.currentText(of: pending.storyURL) == pending.content,
+              let record = WorldSourceEdit.declarationFix(in: payload.diagnostics, for: pending.edit,
+                                                          inFile: pending.storyURL.path) else { return }
+        editorViewController.applyFix(record)
     }
 
     /// Turn a World row's destination into a span to navigate to.

@@ -155,8 +155,21 @@ Standing constraints for every phase:
 - **Files**: `tools/ide/PaneHost/Shell/ShellWindow.axaml`, `tools/ide/PaneHost/Shell/`, `tools/ide/PaneHost.Tests/`
 - **Exit state**: On a test story with Incomplete findings, the Avalonia view lists the world-index document's findings (lodge: 4 missing word, 0 ambiguous, 31 no object, 0 undescribed). A card's fix applies and the story recompiles clean. A dismissal survives a relaunch. A finding reveals its source.
 - **Demonstration**: `dotnet run --project tools/ide/PaneHost/PaneHost.csproj -- --app-exit-state <scratch story>` logs the Incomplete class counts, and they equal the document's `.incomplete.counts` for the same story. The log also shows a card's fix applied with a clean recompile, and a dismissal still present on a second launch. One run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-29)
+- **Demonstrated**: 2026-11-29, session 48017b. [reported by session, unverified: no event row for the two `--app-exit-state` launches or the 311-pass run; the summary writer's own run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables on the final code read `Passed!  - Failed: 0, Passed: 312, Skipped: 0, Total: 312`, finished 2026-11-30T04:14:35Z]
+  - Two launches of `dotnet run --project tools/ide/PaneHost/PaneHost.csproj -- --app-exit-state <scratchpad>/stories/lodge/lodge.story` (with `SHARPEE_IDE_TOOLCHAIN` set), each ending `app exit state: done`, exit 0.
+  - Launch 1 logged:
+    - `incomplete counts: view 4/0/31/0, document .incomplete.counts 4/0/31/0 — equal=True; … world strip: Incomplete · 35`
+    - `incomplete fix: “brass valve” + brass → line 75: "create the valve aka brass"; check: gate-clean`
+    - `incomplete declare: “steps” → create the steps / a thing, singular, scenery / in the Hall; check: gate-clean`
+    - `incomplete dismissed “study door” — lodge.world-ignore.json present=True`
+  - Launch 2 logged:
+    - `incomplete dismissal at launch: “study door” dismissed=True, lodge.world-ignore.json present=True`
+    - `incomplete reveal: “study door” → selected "study door" at line 68`
+  - One run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables set, on the final code: `Passed!  - Failed: 0, Passed: 311, Skipped: 0, Total: 311`.
+  - #845 is carried in this head: declaring "tin roof" takes compose's `singular of tin rooves` fix and checks gate-clean (`WorldIncompleteRealPathTests.declaring_scenery_with_an_unsafe_ending_takes_the_languages_form_and_checks_clean`). The macOS head is still open on #845.
+  - The port found two macOS defects, filed as #857.
+  - All three role bands are ported: none depends on `NLTagger`, since they come from the document's role table.
+- **Status**: DONE
 
 ### Phase 4: Missing surfaces: Game Errors, Diagnosis, Publish, the Play header, header edits, IFID, imports and Build Settings (parity rows 30, 38, 40, 42 to 46, 48)
 - **Tier**: Large
@@ -177,7 +190,7 @@ Standing constraints for every phase:
 - **Exit state**: The right panel has the macOS head's eight tabs. No `NotYet` item remains in the menu bar. Game Errors shows symbolicated, translated Play errors. Rows 30, 38, 40 and 42 to 46, and 48 read "built" in `docs/work/avalonia-feature-complete/parity.md`, each with its evidence.
 - **Demonstration**: `grep -n "NotYet(" tools/ide/PaneHost/Shell/ShellWindow.axaml.cs` finds no call site. An `--app-exit-state` boot logs the eight right-panel tabs, a publish artifact written, the Play header's controls, and a header edit applied and undone. One run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes, with the ported translator, source-map, publish, header-edit, IFID, import and build-settings cases among the passing tests.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-11-29)
 
 ### Phase 5: Editor and compose gaps (parity rows 23, 24, 27 to 29, 31, 33, 41)
 - **Tier**: Medium

@@ -231,6 +231,7 @@ public partial class ShellWindow : Window
         WorldTabs.Tabs = new[] { "Map", "Reach", "Incomplete" };
         WorldTabs.Selected += ShowWorldSubPane;
         WorldReach.FindingActivated += line => _ = RevealAsync(new IndexSpan(null, line, 1));
+        WireIncomplete();
         IndexPane.RowActivated += span => _ = RevealAsync(span);
         BottomTabs.Selected += ShowBottomTab;
         ProjectPane.FileSelected += path => _ = OpenAsync(path);
@@ -1755,10 +1756,11 @@ public partial class ShellWindow : Window
     /// the failure two load calls eventually produce.
     /// </summary>
     /// <param name="worldIndexPath">The JSON `sharpee world-index` wrote.</param>
-    private void LoadWorldViews(string worldIndexPath)
+    internal void LoadWorldViews(string worldIndexPath)
     {
         WorldMap.Load(worldIndexPath);
         WorldReach.Load(worldIndexPath);
+        LoadIncomplete(worldIndexPath);
         LabelWorldSubPanes(worldIndexPath);
         _log.Line($"world reach: {WorldReach.Headline}; {WorldReach.RowCount} finding row(s)");
     }
@@ -1781,23 +1783,21 @@ public partial class ShellWindow : Window
 
     /// <summary>
     /// Relabels the sub-pane strip with what each view holds — the map's room count, the
-    /// analyzer's finding count, and the candidates the Incomplete view would carry. The
-    /// counts are the author's reason to open one of them, so they belong on the tab
-    /// rather than inside it.
+    /// analyzer's finding count, and the Incomplete view's candidates (its three prose
+    /// classes, as the macOS head badges them). The counts are the author's reason to open
+    /// one of them, so they belong on the tab rather than inside it.
     /// </summary>
     /// <param name="worldIndexPath">The JSON `sharpee world-index` wrote, or null.</param>
     private void LabelWorldSubPanes(string? worldIndexPath)
     {
         var findings = 0;
-        var candidates = 0;
+        var candidates = WorldIncomplete.CandidateCount;
         if (worldIndexPath is not null)
         {
             try
             {
                 var index = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(worldIndexPath));
                 findings = index?["reach"]?["findingCount"]?.GetValue<int>() ?? 0;
-                if (index?["incomplete"]?["counts"] is System.Text.Json.Nodes.JsonObject counts)
-                    candidates = counts.Sum(c => c.Value?.GetValue<int>() ?? 0);
             }
             catch (Exception ex)
             {
@@ -2056,6 +2056,11 @@ public partial class ShellWindow : Window
         await Frames();
         _log.Line($"  world reach after a round trip: {WorldReach.RowCount} finding(s), "
                   + $"map still holds {WorldMap.RoomCount} room(s)");
+
+        // The INCOMPLETE VIEW: its counts against the document's, a card's fix applied and
+        // checked, a declaration and the fix it takes, a reveal, and a dismissal that must
+        // still be there on the next launch.
+        await ProbeIncompleteAsync(project);
 
         // The RUN BUTTON, clicked in the page — the path the menu item never exercises.
         // Its post had no handler at all until 2026-09-18, so the button could only sit at
