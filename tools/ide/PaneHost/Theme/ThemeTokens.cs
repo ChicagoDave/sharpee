@@ -52,6 +52,7 @@ public static class ThemeTokens
     public static readonly SolidColorBrush TokenString = Define("tokenString", 0x40A02B, 0xA6E3A1);
     public static readonly SolidColorBrush TokenComment = Define("tokenComment", 0x8C8FA1, 0x6C7086);
     public static readonly SolidColorBrush TokenNumber = Define("tokenNumber", 0xFE640B, 0xFAB387);
+    public static readonly SolidColorBrush TokenType = Define("tokenType", 0xDF8E1D, 0xF9E2AF);
 
     // World map
     public static readonly SolidColorBrush WorldSealed = Define("worldSealed", 0xD20F39, 0xF38BA8);

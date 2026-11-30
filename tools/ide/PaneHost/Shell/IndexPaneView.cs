@@ -35,6 +35,31 @@ public sealed class IndexPaneView : DrawnSurface
     /// <summary>Raised with a row's source location when it is double-clicked.</summary>
     internal event Action<IndexSpan>? RowActivated;
 
+    /// <summary>True when the listed index is the last clean compile's, kept over source that now fails.</summary>
+    public bool Stale { get; private set; }
+
+    /// <summary>Why the tab is empty; shown in place of the rows.</summary>
+    public string EmptyReason { get; private set; } = IRTreeState.NotYetCheckedReason;
+
+    /// <summary>The line drawn above a stale index (ADR-258 D6's marker).</summary>
+    public const string StaleNotice = "Last clean compile — the source has problems";
+
+    /// <summary>Shows the stale marker above the rows, or takes it away.</summary>
+    internal void SetStale(bool stale)
+    {
+        Stale = stale;
+        InvalidateMeasure();
+        InvalidateVisual();
+    }
+
+    /// <summary>Empties the tab and says why.</summary>
+    internal void ShowEmpty(string reason)
+    {
+        EmptyReason = reason;
+        Stale = false;
+        Clear();
+    }
+
     /// <summary>How many declarations are listed, headers excluded.</summary>
     public int RowCount => _lines.Count(l => !l.IsHeader);
 
@@ -71,7 +96,7 @@ public sealed class IndexPaneView : DrawnSurface
     /// </summary>
     protected override Size MeasureOverride(Size availableSize)
     {
-        var height = _lines.Count * RowHeight + Pad;
+        var height = (_lines.Count + (Stale ? 1 : 0)) * RowHeight + Pad;
         var width = double.IsInfinity(availableSize.Width) ? 0 : availableSize.Width;
         return new Size(
             width,
@@ -84,12 +109,18 @@ public sealed class IndexPaneView : DrawnSurface
 
         if (_lines.Count == 0)
         {
-            var empty = Text("Build the story to index it.", 11.5, ThemeTokens.ForegroundFaint);
+            var empty = Text(EmptyReason, 11.5, ThemeTokens.ForegroundFaint);
             context.DrawText(empty, new Point(Pad, Pad));
             return;
         }
 
         var y = Pad / 2;
+        if (Stale)
+        {
+            var notice = Text(StaleNotice, 10.5, ThemeTokens.ForegroundDim);
+            context.DrawText(notice, new Point(Pad, y + (RowHeight - notice.Height) / 2));
+            y += RowHeight;
+        }
         for (var i = 0; i < _lines.Count; i++)
         {
             var line = _lines[i];
@@ -124,7 +155,8 @@ public sealed class IndexPaneView : DrawnSurface
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        var index = (int)((e.GetPosition(this).Y - Pad / 2) / RowHeight);
+        // The stale notice takes the first row's height, so the rows start one row lower.
+        var index = (int)((e.GetPosition(this).Y - Pad / 2) / RowHeight) - (Stale ? 1 : 0);
         if (index < 0 || index >= _lines.Count) return;
 
         var line = _lines[index];

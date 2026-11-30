@@ -61,7 +61,7 @@ public sealed class ChordLexerServiceRealPathTests
     }
 
     /// <summary>Builds editor-bridge/dist/lexer-server.js from the checkout with the bridge's own build.mjs.</summary>
-    private static async Task BuildBridgeAsync()
+    internal static async Task BuildBridgeAsync()
     {
         var bridge = Path.Combine(RepoPaths.RepoRoot, "tools", "ide", "editor-bridge");
         var stderr = new List<string>();

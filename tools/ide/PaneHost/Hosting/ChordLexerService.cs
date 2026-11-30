@@ -16,10 +16,18 @@ using System.Text.Json;
 namespace PaneHost.Hosting;
 
 /// <summary>One lex of a whole document: flat token array plus the service's own timing.</summary>
+/// <param name="TokenCount">The tokens lexed, comment lines excluded.</param>
+/// <param name="LineCount">The source lines the lexer reports (it does not count blank lines).</param>
+/// <param name="LexMs">The lexer's own time inside node, excluding the bridge.</param>
 /// <param name="Tokens">Five entries per token: kind index, line, column, end line, end column (all 1-based).</param>
+/// <param name="CommentLines">The 1-based lines that are whole-line comments.</param>
+/// <param name="PayloadBytes">The response line's length, for measuring the bridge.</param>
 public readonly record struct LexResult(int TokenCount, int LineCount, double LexMs, int[] Tokens, int[] CommentLines, int PayloadBytes);
 
-/// <summary>A long-running `node lexer-server.js` speaking one JSON object per line.</summary>
+/// <summary>
+/// A long-running `node lexer-server.js` speaking one JSON object per line, whose token array
+/// is base64-packed int32s (see editor-bridge/src/lexer-server.ts).
+/// </summary>
 public sealed class ChordLexerService : IDisposable
 {
     private readonly string _nodePath;
@@ -44,6 +52,9 @@ public sealed class ChordLexerService : IDisposable
     /// <exception cref="InvalidOperationException">The process did not start, or its first line was not the ready banner.</exception>
     public async Task StartAsync()
     {
+        // The token array is the service's little-endian int32 bytes, copied as they are.
+        if (!BitConverter.IsLittleEndian)
+            throw new InvalidOperationException("the lexer service's token frame is little-endian; this machine is not");
         var start = new ProcessStartInfo
         {
             FileName = _nodePath,
@@ -93,10 +104,13 @@ public sealed class ChordLexerService : IDisposable
             if (root.TryGetProperty("error", out var error))
                 throw new InvalidOperationException($"lexer service refused the request: {error.GetString()}");
 
-            var tokens = root.GetProperty("tokens");
-            var flat = new int[tokens.GetArrayLength()];
-            var i = 0;
-            foreach (var value in tokens.EnumerateArray()) flat[i++] = value.GetInt32();
+            // The flat token array arrives as the base64 of its little-endian int32 bytes:
+            // parsing 42,725 JSON numbers was most of the round trip on a 1,755-line file.
+            var bytes = root.GetProperty("tokens").GetBytesFromBase64();
+            if (bytes.Length % 20 != 0)
+                throw new InvalidOperationException($"lexer service sent {bytes.Length} token bytes, not five int32s per token");
+            var flat = new int[bytes.Length / 4];
+            Buffer.BlockCopy(bytes, 0, flat, 0, bytes.Length);
 
             var comments = root.GetProperty("commentLines");
             var commentLines = new int[comments.GetArrayLength()];

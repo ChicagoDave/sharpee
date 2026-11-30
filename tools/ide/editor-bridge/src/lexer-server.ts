@@ -7,13 +7,18 @@
  * than from a second, hand-written definition of Chord syntax (ADR-341 D4/AC-5).
  *
  * Request:  {"id":1,"text":"story …"}
- * Response: {"id":1,"tokenCount":8545,"lineCount":1756,"lexMs":3.2,"tokens":[k,l,c,el,ec, …],"commentLines":[…]}
+ * Response: {"id":1,"tokenCount":8545,"lineCount":1438,"lexMs":0.45,"tokens":"<base64>","commentLines":[…]}
  *
- * Tokens are a flat number array, five entries each — kind index into KINDS,
- * 1-based line, 1-based column, end line, end column — because a token array of
- * objects for a 1755-line file is a quarter of a megabyte of JSON per keystroke.
+ * Tokens are a flat int32 array, five entries each — kind index into KINDS,
+ * 1-based line, 1-based column, end line, end column — sent as the base64 of its
+ * little-endian bytes. An array of objects for a 1755-line file was a quarter of a
+ * megabyte of JSON per keystroke; an array of 42,725 JSON numbers was still most of
+ * the bridge's round trip, spent writing and parsing digits (phase 5 of
+ * docs/work/avalonia-feature-complete measured it). The line stays one JSON object,
+ * so the framing every editor-bridge service shares is unchanged.
  *
- * Public interface: stdin/stdout NDJSON. Owner context: Avalonia ("O6") spike, Phase 3.
+ * Public interface: stdin/stdout NDJSON. Owner context: tools/ide — the Avalonia editor's
+ * syntax-highlighting bridge (born in the Avalonia "O6" spike, Phase 3).
  */
 import { createInterface } from 'node:readline';
 import { lex } from '@chord/lexer.js';
@@ -60,12 +65,15 @@ createInterface({ input: process.stdin }).on('line', line => {
     }
   }
 
+  // Int32Array's bytes are the platform's order; both ends run on the same machine,
+  // and every platform the heads ship on is little-endian, which the C# side checks.
+  const packed = Int32Array.from(tokens);
   process.stdout.write(JSON.stringify({
     id: request.id,
     tokenCount,
     lineCount: lines.length,
     lexMs: Math.round(lexMs * 1000) / 1000,
-    tokens,
+    tokens: Buffer.from(packed.buffer, packed.byteOffset, packed.byteLength).toString('base64'),
     commentLines,
   }) + '\n');
 });

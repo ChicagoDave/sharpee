@@ -195,6 +195,34 @@ final class SyntaxHighlighterTests: XCTestCase {
         XCTAssertEqual(color(in: storage, of: "plain"), Theme.foreground)
     }
 
+    /// #844 (ADR-409 D3, D7.1): the written-form `of` colors with its
+    /// declaration, and prose `of` — on the same line or in a description —
+    /// stays at base foreground.
+    func testTheWrittenFormOfColorsWithItsDeclarationAndProseOfDoesNot() {
+        let storage = highlighted("""
+        create the cactus
+          a thing, scenery, plural of cactus
+          aka pot of earth
+
+          A cactus made of spines.
+
+        create the mouse
+          a thing, singular of mice
+
+        """)
+
+        XCTAssertEqual(color(in: storage, of: "of cactus"), Theme.tokenKeyword,
+                       "`plural of` colors its `of`")
+        XCTAssertEqual(color(in: storage, of: "of mice"), Theme.tokenKeyword,
+                       "`singular of` colors its `of`")
+        XCTAssertEqual(color(in: storage, of: "of earth"), Theme.foreground,
+                       "an `of` inside a name is prose")
+        XCTAssertEqual(color(in: storage, of: "of spines"), Theme.foreground,
+                       "an `of` in a description is prose")
+        XCTAssertEqual(color(in: storage, of: "cactus\n  aka"), Theme.foreground,
+                       "the written form itself is a name, not a keyword")
+    }
+
     func testHighlightHandlesCounterComparisons() {
         let storage = highlighted("  when strikes >= 3\n")
         XCTAssertEqual(color(in: storage, of: ">="), Theme.tokenKeyword)

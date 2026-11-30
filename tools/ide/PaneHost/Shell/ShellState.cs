@@ -10,9 +10,11 @@
 // normal state: the shell opens with nothing and says so. Nothing here throws outward.
 //
 // Also the Play header's two settings, Play after build and the theme pick, which the macOS
-// head keeps in its own per-user state for the same reason.
+// head keeps in its own per-user state for the same reason; and each story's open files, so
+// switching stories swaps the editor's set rather than discarding it (#390).
 //
-// Public interface: ShellState — LastStoryFile, Recent, PlayAfterBuild, PlayThemeChoice.
+// Public interface: ShellState — LastStoryFile, Recent, PlayAfterBuild, PlayThemeChoice,
+// OpenFilesOf, RememberOpenFiles, StoryOpenFiles.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json;
@@ -20,6 +22,15 @@ using System.Text.Json.Nodes;
 using PaneHost.Hosting;
 
 namespace PaneHost.Shell;
+
+/// <summary>One story's remembered editor tabs: its open files in tab order and the active one.</summary>
+/// <param name="Files">The open files that still exist, in tab order.</param>
+/// <param name="Active">The active tab's index into <paramref name="Files"/>; 0 when there are none.</param>
+public sealed record StoryOpenFiles(IReadOnlyList<string> Files, int Active)
+{
+    /// <summary>A story with nothing remembered.</summary>
+    public static StoryOpenFiles None { get; } = new(Array.Empty<string>(), 0);
+}
 
 /// <summary>Per-user shell state, stored beside the app's other Application Support data.</summary>
 public static class ShellState
@@ -118,6 +129,43 @@ public static class ShellState
             else json["playThemeChoice"] = value;
         });
     }
+
+    /// <summary>
+    /// The files <paramref name="storyFile"/>'s story had open when it was last left, in tab
+    /// order, with the active tab — only the files that still exist, the active index clamped
+    /// to them. Empty when the story was never remembered.
+    /// </summary>
+    /// <param name="storyFile">The story's `.story` path, the key it is remembered under.</param>
+    public static StoryOpenFiles OpenFilesOf(string storyFile)
+    {
+        if (ReadObject()?["openFiles"]?[storyFile] is not JsonObject stored) return StoryOpenFiles.None;
+        var all = stored["files"] is JsonArray files
+            ? files.Select(node => node is JsonValue value && value.TryGetValue<string>(out var path) ? path : null).ToList()
+            : new List<string?>();
+        var active = stored["active"] is JsonValue a && a.TryGetValue<int>(out var index) ? index : 0;
+
+        // Skipping a deleted file shifts the ones after it, so the active tab is found by
+        // file, not by its old position.
+        var activeFile = active >= 0 && active < all.Count ? all[active] : null;
+        var surviving = all.OfType<string>().Where(File.Exists).ToList();
+        var at = activeFile is null ? -1 : surviving.IndexOf(activeFile);
+        return new StoryOpenFiles(surviving, at >= 0 ? at : Math.Max(0, Math.Min(active, surviving.Count - 1)));
+    }
+
+    /// <summary>Remembers <paramref name="storyFile"/>'s open files and active tab, replacing what was remembered.</summary>
+    /// <param name="storyFile">The story's `.story` path.</param>
+    /// <param name="files">The open files, in tab order.</param>
+    /// <param name="active">The active tab's index into <paramref name="files"/>.</param>
+    public static void RememberOpenFiles(string storyFile, IReadOnlyList<string> files, int active) =>
+        Update(json =>
+        {
+            if (json["openFiles"] is not JsonObject all) json["openFiles"] = all = new JsonObject();
+            all[storyFile] = new JsonObject
+            {
+                ["files"] = new JsonArray(files.Select(f => (JsonNode)f!).ToArray()),
+                ["active"] = active,
+            };
+        });
 
     /// <summary>The stored object, or null when there is none or it cannot be read.</summary>
     private static JsonObject? ReadObject()

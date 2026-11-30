@@ -845,6 +845,9 @@ final class EditorViewController: NSViewController, NSTextViewDelegate {
 
     /// Clears all open documents and returns to the placeholder state.
     func closeAllDocuments() {
+        // Closed tabs are no longer watched (D9) or awaiting a choice.
+        for url in Array(fileWatchers.keys) { stopWatching(url) }
+        conflictedURLs.removeAll()
         documents.removeAll()
         activeIndex = nil
         loadActiveDocumentIntoTextView()

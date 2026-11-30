@@ -232,8 +232,8 @@ Standing constraints for every phase:
 - **Files**: `tools/ide/PaneHost/Editor/`, `tools/ide/PaneHost/Shell/`, `tools/ide/PaneHost/Hosting/ChordLexerService.cs`, `tools/ide/editor-bridge/`, `tools/ide/PaneHost.Tests/`; for row 24, `tools/ide/SharpeeIDE/Editor/SyntaxHighlighter.swift` too
 - **Exit state**: Rows 23, 24, 27 to 29, 31, 33 and 41 read "built" in `docs/work/avalonia-feature-complete/parity.md`, each with its evidence. The light palette is shown in a capture of the window.
 - **Demonstration**: One run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes with the ported cases. An `--app-exit-state` boot logs Run Tests' streamed results. The re-measured style-pass figure is quoted beside the original 7.41 ms. A light-appearance capture of the Avalonia window is in `docs/work/avalonia-feature-complete/`. For #844, the SharpeeIDE scheme's `SyntaxHighlighterTests` pass.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-29)
+- **Demonstrated**: 2026-11-30 (session 34b89f). `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables: `Passed!  - Failed: 0, Passed: 541, Skipped: 0, Total: 541`. The SharpeeIDE scheme (full): 666 passed, 7 skipped, 0 failed, `** TEST SUCCEEDED **`, including `SyntaxHighlighterTests` (13, with the #844 case) and the new `ProjectSwitchTabsTests` (5, later run alone: 5 passed). `--app-exit-state` on a scratch copy of `test-stories/scullery` exited 0 (`app exit state: done`) and logged `— tests passed: 27 line(s) streamed into the Testing tab`. Style pass on `measure-1755.story`: 2.78 ms per pass and 2.48 ms per typed character, against the original 7.96 ms / 7.41 ms (`EditorStylePassMeasureTests`). Light capture: `docs/work/avalonia-feature-complete/phase-5-editor-light.png`. Rows 23, 24, 27 to 29, 31, 33 and 41 read "built" in `parity.md`. [verified: the summary writer's own run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables on the final code read `Passed!  - Failed: 0, Passed: 541, Skipped: 0, Total: 541`, finished 2026-11-30T09:48:05Z, after the last source edit at 09:38:17Z] [reported by session, unverified: the SharpeeIDE scheme run, the `ProjectSwitchTabsTests` re-run, the `--app-exit-state` boot and the `EditorStylePassMeasureTests` figures have no passing event row; the log's last test row is "Tests ran (status unverified)" at 2026-11-30T05:48:36Z]
+- **Status**: DONE
 
 ### Phase 6: Application shell and launch gaps (parity rows 2 to 4, 6 to 9, 11, 12, 15, 19, 20)
 - **Tier**: Large
@@ -255,7 +255,7 @@ Standing constraints for every phase:
 - **Exit state**: Rows 2 to 4, 6 to 9, 11, 12, 15, 19 and 20 read "built" in `docs/work/avalonia-feature-complete/parity.md`, each with its evidence.
 - **Demonstration**: One run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes with the ported cases. An `--app-exit-state` boot on a fresh scratch story logs the landing page, Create Story writing `~/Documents`-shaped defaults (into a scratch home), the version check's result, the resolved toolchain tier, and a session restored on a second launch. The macOS App menu's About and Settings items appear in the boot log's menu dump.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-11-30)
 
 ### Phase 7: Windows: toolchain, pane door, menus, tests and the signed installer (parity rows 54 to 59)
 - **Tier**: Large

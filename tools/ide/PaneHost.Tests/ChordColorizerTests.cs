@@ -76,6 +76,15 @@ public sealed class ChordColorizerTests
     }
 
     [Fact]
+    public void the_form_declaration_set_equals_the_macos_heads()
+    {
+        var swift = SwiftSet("formDeclarations");
+
+        Assert.Equal(new[] { "plural", "singular" }, swift.Order(StringComparer.Ordinal));
+        Assert.Equal(swift.Order(StringComparer.Ordinal), ChordColorizer.FormDeclarations.Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
     public void the_property_set_equals_the_macos_heads()
     {
         var swift = SwiftSet("properties");

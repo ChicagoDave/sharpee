@@ -1,5 +1,6 @@
-// One check of a story's buffer through `compose --json --check` (ADR-258 D5), for the
-// Avalonia head's Problems surface.
+// One check of a story's buffer through `compose --json` (ADR-258 D5), for the Avalonia
+// head's Problems surface and its Index. Like the macOS head's ComposeRunner it runs without
+// `--check`, so a clean compile also returns the IR the Index is drawn from (ADR-258 D6).
 //
 // An unsaved buffer is composed from a hidden sibling, `.sharpee-compose.story`, so its
 // imports resolve against the story's own folder; the sibling is deleted whatever happens,
@@ -22,8 +23,11 @@ public static class ComposeCheck
     /// <summary>The hidden sibling an unsaved buffer is composed from.</summary>
     public const string SnapshotName = ".sharpee-compose.story";
 
-    /// <summary>A finished check: the compose's exit code and its run, or null when it printed no readable payload.</summary>
-    public sealed record Result(int Exit, ComposeRun? Run);
+    /// <summary>
+    /// A finished check: the compose's exit code, its run (null when it printed no readable
+    /// payload), and the IR a clean compile emitted (null when it failed or printed none).
+    /// </summary>
+    public sealed record Result(int Exit, ComposeRun? Run, PaneHost.Protocol.ComposeStoryIR? Ir = null);
 
     /// <summary>Checks <paramref name="content"/> as the text of <paramref name="storyFile"/>.</summary>
     /// <param name="host">The process runner.</param>
@@ -47,7 +51,7 @@ public static class ComposeCheck
         int exit;
         try
         {
-            exit = await host.RunAsync(executable, prefix.Concat(new[] { "compose", snapshot ?? storyFile, "--json", "--check" }).ToList(),
+            exit = await host.RunAsync(executable, prefix.Concat(new[] { "compose", snapshot ?? storyFile, "--json" }).ToList(),
                 folder, line => stdout.AppendLine(line), onStderr, cancellation);
         }
         finally
@@ -59,6 +63,6 @@ public static class ComposeCheck
         var records = payload.Diagnostics
             .Select(r => snapshot is not null && string.Equals(r.File, snapshot, StringComparison.Ordinal) ? r with { File = storyFile } : r)
             .ToList();
-        return new Result(exit, new ComposeRun(storyFile, content, records));
+        return new Result(exit, new ComposeRun(storyFile, content, records), payload.Ir);
     }
 }

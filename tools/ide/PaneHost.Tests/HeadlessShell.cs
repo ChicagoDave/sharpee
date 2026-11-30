@@ -142,8 +142,11 @@ internal sealed class RecordingPaneDoor : IPaneDoor
     public Task<string?> EvaluateAsync(NativeWebView view, string script)
     {
         Scripts.Add((view, script));
-        return Task.FromResult<string?>(null);
+        return Task.FromResult(Answer?.Invoke(view, script));
     }
+
+    /// <summary>What a page would answer a script with; null (no answer) when unset.</summary>
+    public Func<NativeWebView, string, string?>? Answer { get; set; }
 
     /// <summary>Delivers one post as the injected shim would: a handler, a body, the posting view and its load.</summary>
     /// <param name="view">The view the post came from; one the door was configured with.</param>

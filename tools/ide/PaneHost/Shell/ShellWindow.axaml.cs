@@ -65,6 +65,21 @@ public partial class ShellWindow : Window
         public required TextDocument Document { get; init; }
         public int CaretOffset { get; set; }
         public bool Dirty { get; set; }
+
+        /// <summary>The watcher on this document's file (ShellWindow.ExternalChanges.cs); null once closed.</summary>
+        public FileSystemWatcher? Watcher { get; set; }
+
+        /// <summary>True while an outside change under unsaved edits awaits the author's choice.</summary>
+        public bool Conflicted { get; set; }
+
+        /// <summary>True while a burst of watcher events for this file settles (ShellWindow.ExternalChanges.cs).</summary>
+        public bool ChangeSettling { get; set; }
+
+        /// <summary>
+        /// The file's text as the editor last read or wrote it, so the watcher can tell the
+        /// editor's own save from a write by something else.
+        /// </summary>
+        public required string KnownDiskText { get; set; }
     }
 
     /// <summary>Every open document, in tab order.</summary>
@@ -72,6 +87,15 @@ public partial class ShellWindow : Window
 
     /// <summary>Index into <see cref="_documents"/>, or -1 when nothing is open.</summary>
     private int _activeDocument = -1;
+
+    /// <summary>Counts every edit to any open document, so a lex can tell it was overtaken.</summary>
+    private int _edits;
+
+    /// <summary>True while an edit-driven highlight is running.</summary>
+    private bool _highlighting;
+
+    /// <summary>True when an edit arrived during that run, so one more pass follows it.</summary>
+    private bool _highlightAgain;
 
     /// <summary>The file shown in the editor, or null when nothing is open.</summary>
     private string? _openFile =>
@@ -88,6 +112,20 @@ public partial class ShellWindow : Window
 
     /// <summary>The editor's diagnostic underlines for the active document.</summary>
     private readonly DiagnosticUnderlines _underlines = new();
+
+    /// <summary>The matched-bracket mark beside the caret.</summary>
+    private readonly BracketHighlight _brackets = new();
+
+    /// <summary>The matched-bracket mark, for the route tests to read back.</summary>
+    internal BracketHighlight Brackets => _brackets;
+
+    /// <summary>Marks the bracket beside the caret and its partner, or clears the mark.</summary>
+    private void RefreshBracketMatch()
+    {
+        if (Editor.Document is { } document) _brackets.Show(document, Editor.CaretOffset);
+        else _brackets.Clear();
+        Editor.TextArea.TextView.InvalidateLayer(_brackets.Layer);
+    }
 
     /// <summary>Where the pointer last pressed in the editor, so the context menu knows what it opened over.</summary>
     private Point? _contextPoint;
@@ -132,6 +170,9 @@ public partial class ShellWindow : Window
 
     private readonly ProbeLog _log = new(Path.Combine(RepoPaths.DevOut, "shell-log.txt"));
     private readonly ChordColorizer _colorizer = new();
+
+    /// <summary>The editor's colorizer, for the route tests to read the colours back from.</summary>
+    internal ChordColorizer Colorizer => _colorizer;
     private ChordLexerService? _lexer;
 
     // The shell names a door, never a mechanism. Which door this is belongs to the
@@ -198,11 +239,19 @@ public partial class ShellWindow : Window
     internal ShellWindow(IPaneDoor door, string? applicationData, bool runStartup)
     {
         _door = door ?? throw new ArgumentNullException(nameof(door));
+        AskReloadOverEdits = fileName => ExternalChangeDialog.AskAsync(this, fileName);
         _applicationData = applicationData;
         _runStartup = runStartup;
         InitializeComponent();
 
         Editor.TextArea.TextView.LineTransformers.Add(_colorizer);
+
+        // Return carries the line's indent, plus a level after an opening bracket, and the
+        // bracket beside the caret marks its partner — AutoIndenter.swift and
+        // BracketMatcher.swift, ported (parity rows 27, 28).
+        Editor.TextArea.IndentationStrategy = new ChordIndentationStrategy();
+        Editor.TextArea.TextView.BackgroundRenderers.Add(_brackets);
+        Editor.TextArea.Caret.PositionChanged += (_, _) => RefreshBracketMatch();
 
         // The compose diagnostics surface (ADR-258 D5, ADR-409 D7.2): underlines in the
         // editor, and a context menu that offers the fix under the pointer and Fix All.
@@ -438,6 +487,9 @@ public partial class ShellWindow : Window
         Editor.Foreground = ThemeTokens.Foreground;
         BottomText.Background = ThemeTokens.EditorBackground;
         BottomText.Foreground = ThemeTokens.Foreground;
+        // The colorizer's runs hold ThemeTokens' brushes, whose colours just flipped in place;
+        // AvaloniaEdit caches its built visual lines, so they are rebuilt to draw the new ones.
+        Editor.TextArea.TextView.Redraw();
     }
 
     /// <summary>The project column's width before a collapse, restored when the pane reopens.</summary>
@@ -476,6 +528,15 @@ public partial class ShellWindow : Window
     {
         BottomPanel.IsVisible = visible;
         BottomSplitter.IsVisible = visible;
+    }
+
+    /// <summary>Stops the editor's lexer service with the window, so its node process does not outlive it.</summary>
+    protected override void OnClosed(EventArgs e)
+    {
+        ForgetDocuments();
+        _lexer?.Dispose();
+        _lexer = null;
+        base.OnClosed(e);
     }
 
     protected override void OnLoaded(RoutedEventArgs e)
@@ -537,7 +598,11 @@ public partial class ShellWindow : Window
         Dispatcher.UIThread.Post(Close);
     }
 
-    private async Task StartEditorAsync()
+    /// <summary>
+    /// Starts the lexer service the editor colours from, when its bundle is present. Internal
+    /// so the route tests can start it on a window built without the startup sequence.
+    /// </summary>
+    internal async Task StartEditorAsync()
     {
         if (!File.Exists(LexerServer))
         {
@@ -596,7 +661,7 @@ public partial class ShellWindow : Window
     internal void ShowEmptyState()
     {
         _project = null;
-        _documents.Clear();
+        ForgetDocuments();
         _activeDocument = -1;
         StoryTitle.Text = "No story open — File ▸ Open Project…";
         BuildPill.Text = "—";
@@ -614,8 +679,8 @@ public partial class ShellWindow : Window
     /// <param name="project">The story to open; already resolved from a path.</param>
     internal async Task OpenProjectAsync(StoryProject project)
     {
+        await LeaveStoryAsync();
         _project = project;
-        _documents.Clear();
         _activeDocument = -1;
         ProjectPane.Load(project.Folder);
         LoadIndex(project);
@@ -626,9 +691,63 @@ public partial class ShellWindow : Window
         ShellState.LastStoryFile = project.StoryFile;
         PublishPane.SetStory(project.StoryFile);
 
-        await OpenAsync(project.StoryFile);
+        await RestoreOpenFilesAsync(project);
         await StartPanesAsync();
         if (project.IsBuilt) await LoadWorldMapAsync(project);
+    }
+
+    /// <summary>
+    /// Leaves the open story (#390): saves every document with unsaved edits, as closing a
+    /// tab does, remembers the story's open files and active tab, then closes them all.
+    /// Nothing an author typed is dropped by opening another story.
+    /// </summary>
+    private async Task LeaveStoryAsync()
+    {
+        if (_project is { } leaving)
+        {
+            foreach (var document in _documents.Where(d => d.Dirty).ToList())
+            {
+                await WriteDocumentAsync(document);
+                Report($"{Path.GetFileName(document.Path)} saved before opening another story");
+            }
+            RememberOpenFiles(leaving);
+        }
+        ForgetDocuments();
+    }
+
+    /// <summary>
+    /// Reopens the files <paramref name="project"/> had open when it was last left, in tab
+    /// order with its active tab, skipping any since deleted; a story never left opens its
+    /// `.story` file alone.
+    /// </summary>
+    private async Task RestoreOpenFilesAsync(StoryProject project)
+    {
+        var remembered = ShellState.OpenFilesOf(project.StoryFile);
+        if (remembered.Files.Count == 0)
+        {
+            await OpenAsync(project.StoryFile);
+            return;
+        }
+        foreach (var file in remembered.Files) await OpenAsync(file);
+        SwitchToDocument(remembered.Active);
+        RememberOpenFiles(project);
+        _log.Line($"editor: reopened {remembered.Files.Count} file(s) {project.Id} had open");
+    }
+
+    /// <summary>Records the open story's tabs, so a quit or a switch can give them back.</summary>
+    private void RememberOpenFiles(StoryProject? project = null)
+    {
+        if ((project ?? _project) is not { } story) return;
+        ShellState.RememberOpenFiles(story.StoryFile, _documents.Select(d => d.Path).ToList(), Math.Max(0, _activeDocument));
+    }
+
+    /// <summary>Writes one document's buffer to its file and leaves it clean, as Save does.</summary>
+    private async Task WriteDocumentAsync(OpenDocument document)
+    {
+        ReconcileIdentity(document);
+        document.KnownDiskText = document.Document.Text;
+        await File.WriteAllTextAsync(document.Path, document.KnownDiskText);
+        document.Dirty = false;
     }
 
     /// <summary>
@@ -702,16 +821,21 @@ public partial class ShellWindow : Window
     {
         if (project?.StoryIr is not { } irPath)
         {
-            IndexPane.Clear();
+            // A story nothing has compiled yet; a different story's IR is never kept for it.
+            if (!string.Equals(_irTree.StoryFile, project?.StoryFile, StringComparison.Ordinal)
+                || _irTree.Display.Ir is null)
+                _irTree.Reset(project?.StoryFile);
+            RenderIndex();
             return;
         }
 
         try
         {
-            if (StoryIndex.Read(File.ReadAllText(irPath)) is { } index)
+            // A build's IR is a clean compile of this story (the build succeeded to write it).
+            if (StoryIndex.Decode(File.ReadAllText(irPath)) is { } ir)
             {
-                IndexPane.Load(index);
-                _log.Line($"index: {IndexPane.RowCount} declaration(s) in {index.Sections.Count} section(s)");
+                _irTree.Apply(project.StoryFile, ir);
+                RenderIndex();
                 return;
             }
             _log.Line("index: the IR could not be read");
@@ -720,7 +844,28 @@ public partial class ShellWindow : Window
         {
             _log.Line($"index unavailable: {ex.GetType().Name}: {ex.Message}");
         }
-        IndexPane.Clear();
+        _irTree.Reset(project.StoryFile);
+        RenderIndex();
+    }
+
+    /// <summary>The last-good-IR state behind the Index (row 33; ADR-258 D6).</summary>
+    private readonly IRTreeState _irTree = new();
+
+    /// <summary>The Index's retention state, for the route tests.</summary>
+    internal IRTreeState IndexState => _irTree;
+
+    /// <summary>Draws the Index from the retention state: the IR's rows, stale-marked or not, or the empty reason.</summary>
+    private void RenderIndex()
+    {
+        var display = _irTree.Display;
+        if (display.Ir is not { } ir)
+        {
+            IndexPane.ShowEmpty(display.EmptyReason ?? IRTreeState.NotYetCheckedReason);
+            return;
+        }
+        IndexPane.Load(StoryIndex.Read(ir));
+        IndexPane.SetStale(display.Stale);
+        _log.Line($"index: {IndexPane.RowCount} declaration(s){(display.Stale ? ", stale" : string.Empty)}");
     }
 
     /// <summary>
@@ -774,11 +919,17 @@ public partial class ShellWindow : Window
             return;
         }
 
-        var document = new TextDocument(await File.ReadAllTextAsync(path));
-        var opened = new OpenDocument { Path = path, Document = document };
+        var text = await File.ReadAllTextAsync(path);
+        var document = new TextDocument(text);
+        var opened = new OpenDocument { Path = path, Document = document, KnownDiskText = text };
         document.TextChanged += (_, _) =>
         {
-            MarkDirty(opened);
+            _edits++;
+            // A reload from disk replaces the text but leaves the document clean.
+            if (!_reloading) MarkDirty(opened);
+            // The macOS head re-highlights the whole document on every edit
+            // (EditorViewController.textDidChange); so does this one.
+            if (ReferenceEquals(Editor.Document, document)) RequestHighlight();
             // Underlines describe the text a check read; an edit makes them stale.
             if (ReferenceEquals(_underlines.Document, document))
             {
@@ -788,6 +939,7 @@ public partial class ShellWindow : Window
         };
 
         _documents.Add(opened);
+        StartWatching(opened);
         SwitchToDocument(_documents.Count - 1);
 
         var tokens = await HighlightAsync();
@@ -811,6 +963,8 @@ public partial class ShellWindow : Window
 
         RefreshEditorTabs();
         RefreshUnderlines();
+        RefreshBracketMatch();
+        RememberOpenFiles();
         _ = HighlightAsync();
     }
 
@@ -827,11 +981,11 @@ public partial class ShellWindow : Window
         var document = _documents[index];
         if (document.Dirty)
         {
-            ReconcileIdentity(document);
-            await File.WriteAllTextAsync(document.Path, document.Document.Text);
+            await WriteDocumentAsync(document);
             Report($"closed {Path.GetFileName(document.Path)} — saved first");
         }
 
+        StopWatching(document);
         _documents.RemoveAt(index);
 
         if (_documents.Count == 0)
@@ -839,12 +993,20 @@ public partial class ShellWindow : Window
             _activeDocument = -1;
             Editor.Document = new TextDocument(string.Empty);
             RefreshEditorTabs();
+            RememberOpenFiles();
             _log.Line("editor: no documents open");
             return;
         }
 
         _activeDocument = -1;
         SwitchToDocument(Math.Min(index, _documents.Count - 1));
+    }
+
+    /// <summary>Drops every open document and stops watching its file.</summary>
+    private void ForgetDocuments()
+    {
+        foreach (var document in _documents) StopWatching(document);
+        _documents.Clear();
     }
 
     /// <summary>Marks a document dirty and shows it on its tab.</summary>
@@ -865,6 +1027,38 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
+    /// Re-colours the active document after an edit. Passes coalesce: an edit made while a
+    /// pass is running asks for exactly one more pass, over the text as it then stands, so a
+    /// burst of typing never queues a lex per keystroke behind a slow one.
+    /// </summary>
+    private async void RequestHighlight()
+    {
+        if (_highlighting)
+        {
+            _highlightAgain = true;
+            return;
+        }
+        _highlighting = true;
+        try
+        {
+            do
+            {
+                _highlightAgain = false;
+                await HighlightAsync();
+            }
+            while (_highlightAgain);
+        }
+        catch (Exception error)
+        {
+            _log.Line($"editor: highlighting failed — {error.Message}");
+        }
+        finally
+        {
+            _highlighting = false;
+        }
+    }
+
+    /// <summary>
     /// Re-colours the active document, answering how many tokens the lexer found.
     /// Only Chord sources are lexed: running the Chord lexer over a project's JSON coloured
     /// it as if it were a story, which is confidently wrong rather than merely plain.
@@ -881,7 +1075,11 @@ public partial class ShellWindow : Window
             return "not a Chord source — no highlighting";
         }
 
+        var edits = _edits;
         var lex = await lexer.LexAsync(document.Text);
+        // An edit or a switch while the lex was out makes its spans describe text that is no
+        // longer shown; the edit has already asked for the pass that will replace it.
+        if (edits != _edits || !ReferenceEquals(Editor.Document, document)) return "superseded by a later edit";
         _colorizer.Apply(lex, lexer.Kinds, document);
         Editor.TextArea.TextView.Redraw();
         return $"{lex.TokenCount} tokens";
@@ -899,7 +1097,8 @@ public partial class ShellWindow : Window
         var document = _documents[_activeDocument];
         var path = document.Path;
         ReconcileIdentity(document);
-        await File.WriteAllTextAsync(path, document.Document.Text);
+        document.KnownDiskText = document.Document.Text;
+        await File.WriteAllTextAsync(path, document.KnownDiskText);
         document.Dirty = false;
         RefreshEditorTabs();
         Report($"saved {Path.GetFileName(path)} — {document.Document.LineCount} lines");
@@ -1165,7 +1364,7 @@ public partial class ShellWindow : Window
 
         _running = true;
         _commandCts = new CancellationTokenSource();
-        Report($"$ sharpee compose {Path.GetFileName(story)} --json --check");
+        Report($"$ sharpee compose {Path.GetFileName(story)} --json");
         StatusText.Text = "check…";
         BuildPill.Text = "check…";
         ComposeCheck.Result result;
@@ -1193,12 +1392,18 @@ public partial class ShellWindow : Window
         if (result.Run is not { } run)
         {
             Report($"— check exited {exit} without a compose payload this head can read");
+            // A pipeline failure says nothing new about the source: the last good IR stays, stale.
+            _irTree.Apply(story, null);
+            RenderIndex();
             StatusText.Text = "check failed";
             BuildPill.Text = "check failed";
             return;
         }
 
         _composeRun = run;
+        // A clean compile replaces the Index's IR; a failed one keeps the last good one, stale.
+        _irTree.Apply(story, result.Ir);
+        RenderIndex();
         var records = run.Records;
         Report($"— check exited {exit}: {records.Count} problem(s)");
         StatusText.Text = exit == 0 ? "check ok" : $"check failed ({exit})";
@@ -1431,14 +1636,51 @@ public partial class ShellWindow : Window
         Report("cancel: requested.");
     }
 
-    /// <summary>Runs the story's own test suite through the vendored toolchain.</summary>
-    internal async Task RunTestsAsync()
+    /// <summary>Test ▸ Run Tests: runs the story's suite as a tree in the Testing tab, its results streamed.</summary>
+    /// <param name="awaitFinish">
+    /// True to return only once the run has finished (the `--app-exit-state` probe logs its
+    /// streamed result); the menu item returns as soon as the run has started.
+    /// </param>
+    internal async Task RunTestsAsync(bool awaitFinish = false)
     {
         if (_project is not { } project) { Report("tests: nothing is open."); return; }
 
-        var exit = await RunToolchainAsync("test", new[] { "test", project.Folder }, project.Folder);
-        StatusText.Text = exit == 0 ? "tests passed" : "tests failed";
+        // Test ▸ Run Tests runs the story's suite as a tree through the Testing tab's own Run
+        // button, so the page's guards stay authoritative and the results stream into its run
+        // column (`sharpee test … --tree --json`, RunTreeTestsForSurfaceAsync). It is the only
+        // run the IDE offers — the macOS head's runTestsInSurface. A flat `sharpee test <folder>`
+        // into the log was what this ran before: it fails every transcript that continues a parent.
+        RightTabs.ActiveIndex = (int)RightTab.Testing;
+        await ShowRightTabAsync(RightTab.Testing);
+        if (!project.IsBuilt)
+        {
+            Report("tests: build the story first — the Testing tab runs its suite against the built story.");
+            return;
+        }
+
+        var finished = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _surfaceRunFinished = finished;
+        var clicked = await EvaluateAsync(TestingWeb, RunButtonClick);
+        if (clicked != "\"clicked\"" && clicked != "clicked")
+        {
+            _surfaceRunFinished = null;
+            Report("tests: the Testing tab's Run button is not ready — open the Testing tab once the story has loaded.");
+            return;
+        }
+        Report("tests: running the suite in the Testing tab");
+        if (!awaitFinish) return;
+
+        var ok = await finished.Task.WaitAsync(TimeSpan.FromMinutes(10));
+        Report($"— tests {(ok ? "passed" : "failed")}: {_runRelay.Delivered} line(s) streamed into the Testing tab");
     }
+
+    /// <summary>Presses the Testing tab's Run button, answering whether it was there and enabled.</summary>
+    internal const string RunButtonClick =
+        "(function(){var b=document.getElementById('ts-run-btn');"
+        + "if(!b||b.disabled)return 'unavailable';b.click();return 'clicked';})()";
+
+    /// <summary>Completed with the run's outcome when a Run Tests started from the menu finishes.</summary>
+    private TaskCompletionSource<bool>? _surfaceRunFinished;
 
     /// <summary>
     /// Runs one vendored-toolchain command, streaming its output into the bottom panel.
@@ -1672,6 +1914,8 @@ public partial class ShellWindow : Window
     private async Task FinishSurfaceRunAsync(bool ok, string? note = null)
     {
         await _runRelay.WhenDrainedAsync();
+        _surfaceRunFinished?.TrySetResult(ok);
+        _surfaceRunFinished = null;
         var arguments = ok ? "true" : "false";
         if (note is not null) arguments += ", " + System.Text.Json.JsonSerializer.Serialize(note);
         await _door.EvaluateAsync(TestingWeb,
@@ -2075,8 +2319,8 @@ public partial class ShellWindow : Window
         await ComposeAsync();
         _log.Line($"  check: pill={BuildPill.Text}");
         _log.Line($"  test tree: {RestoreTree(treeDirectory, treeBeforeProbing)}");
-        await RunTestsAsync();
-        _log.Line($"  tests: status={StatusText.Text}");
+        await RunTestsAsync(awaitFinish: true);
+        _log.Line($"  tests: status={StatusText.Text}, streamed={_runRelay.Delivered} line(s)");
 
         // The INDEX TAB, shown and navigated — the tab is only an index if a row takes you
         // to the declaration, so a row is actually activated and the editor read back.

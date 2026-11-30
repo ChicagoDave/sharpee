@@ -217,6 +217,12 @@ final class MainWindowController: NSWindowController {
         rootViewController?.currentText(at: url)
     }
 
+    /// The open tabs, in order (#390's project-switch tests read them).
+    var openDocumentURLs: [URL] { rootViewController?.openDocumentURLs ?? [] }
+
+    /// The active tab's index (#390's project-switch tests read it).
+    var activeDocumentIndex: Int? { rootViewController?.activeDocumentIndex }
+
     /// Refreshes an open tab after something outside the editor rewrote `url`.
     func reloadFromDisk(at url: URL) {
         rootViewController?.reloadFromDisk(at: url)
@@ -618,6 +624,9 @@ private final class RootViewController: NSViewController {
     fileprivate func currentText(at url: URL) -> String? {
         mainSplitViewController.currentText(at: url)
     }
+
+    fileprivate var openDocumentURLs: [URL] { mainSplitViewController.openDocumentURLs }
+    fileprivate var activeDocumentIndex: Int? { mainSplitViewController.activeDocumentIndex }
 
     /// Refreshes an open tab after something outside the editor rewrote `url`.
     func reloadFromDisk(at url: URL) {
@@ -1119,14 +1128,42 @@ private final class MainSplitViewController: NSSplitViewController {
     }
 
     func loadProject(_ project: Project, expandedFolderURLs: [URL] = []) {
+        // #390: leaving a project saves its unsaved edits (as Build does) and
+        // remembers its tabs, then closes them, so the next project's tabs are
+        // never mixed with these. A failed save keeps the tabs open: an
+        // author's edits are never closed away unsaved.
+        if let leaving = currentProject, editorViewController.saveAllDocuments() {
+            ProjectOpenFilesStore.remember(editorViewController.openDocumentURLs,
+                                           active: editorViewController.activeDocumentIndex,
+                                           for: leaving.rootURL)
+            // Closing persists the session; with the project still current
+            // that persist would remember an empty set over the one above.
+            currentProject = nil
+            editorViewController.closeAllDocuments()
+        }
         currentProject = project
         // The testing surface's sidecar is per-story (ADR-306 D8): a project
         // switch closes the window; the next open binds the new story's.
         closeTestingSurface()
         projectPaneViewController.setProject(project, expandedFolderURLs: expandedFolderURLs)
         RecentProjectsStore.push(project.rootURL)
+        restoreOpenFiles(of: project)
         persistSession()
     }
+
+    /// Reopens the tabs `project` had open when it was last left (#390),
+    /// skipping files deleted since.
+    private func restoreOpenFiles(of project: Project) {
+        let remembered = ProjectOpenFilesStore.load(for: project.rootURL)
+        for url in remembered.files { editorViewController.openDocument(at: url) }
+        if let active = remembered.active { editorViewController.switchTo(index: active) }
+    }
+
+    /// The open tabs, in order — for the project-switch tests (#390).
+    var openDocumentURLs: [URL] { editorViewController.openDocumentURLs }
+
+    /// The active tab's index — for the project-switch tests (#390).
+    var activeDocumentIndex: Int? { editorViewController.activeDocumentIndex }
 
     /// Rescans the open project from disk and rebuilds the pane, re-applying
     /// the expansion the author currently has — folders by URL, group rows by
@@ -1357,6 +1394,13 @@ private final class MainSplitViewController: NSSplitViewController {
         let playWidth: Double? = livePanes
             ? Double(splitView.arrangedSubviews[3].frame.width)
             : previous?.playPaneWidth
+        // Every persist also remembers this project's tabs, so a quit gives
+        // them back when the project is next opened from any route (#390).
+        if let project = currentProject {
+            ProjectOpenFilesStore.remember(editorViewController.openDocumentURLs,
+                                           active: editorViewController.activeDocumentIndex,
+                                           for: project.rootURL)
+        }
         let state = SessionState(
             projectURL: currentProject?.rootURL,
             openDocumentURLs: editorViewController.openDocumentURLs,

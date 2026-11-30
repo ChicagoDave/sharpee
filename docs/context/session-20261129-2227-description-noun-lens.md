@@ -172,3 +172,206 @@ The `.commit-files`/`.commit-msg` entries in the state file are scratch files fr
 **Progressive update**: checkpoint 2026-11-29 22:30 — first write: recap only, committing 48017b's Phase 3 work.
 **Progressive update**: checkpoint 2026-11-29 23:16 — folded the main session's notes into a full summary of Phase 3's commit and Phase 4's completion. Re-ran PaneHost.Tests (487/487) and marked Phase 4's Demonstrated line.
 **Progressive update**: session completed 2026-11-29 23:19 — terminal write. Recorded the Phase 4 commit `9038872f9`, the accepted-red commit gate and the closure of 858, and stamped COMPLETE (unverified).
+
+## Activity Log (auto-captured)
+```
+[04:30:54] BUILD: Build passed — grep -n -i -E "^\*\*Status|Outcome" docs/context/session-20261129-1814-descripti
+[04:31:16] EDIT: File written — docs/context/session-20261129-2227-description-noun-lens.md
+[04:31:23] EDIT: File changed via Bash — docs/context/session-20261129-2227-description-noun-lens.md
+[04:32:08] TEST: Tests failed — 25 passed 228 passed
+[04:33:03] EDIT: File written — .commit-files
+[04:33:03] EDIT: File written — .commit-msg
+[04:33:09] GIT: Git operation — cd /Users/david/repos/sharpee && bash /Users/david/.claude/scripts/git-commit.sh
+[04:36:12] EDIT: File written — tools/ide/PaneHost/Shell/SourceMap.cs
+[04:36:13] EDIT: File written — tools/ide/PaneHost/Shell/SharpeeErrorTranslator.cs
+[04:36:18] EDIT: File edited — tools/ide/PaneHost/Shell/SharpeeErrorTranslator.cs
+[04:36:22] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/SharpeeErrorTranslator.cs
+[04:36:22] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/SourceMap.cs
+[04:36:57] EDIT: File written — tools/ide/PaneHost/Shell/PlayErrorSymbolicator.cs
+[04:37:03] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/PlayErrorSymbolicator.cs
+[04:37:40] EDIT: File written — tools/ide/PaneHost/Shell/GameErrorsView.cs
+[04:37:45] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/GameErrorsView.cs
+[04:38:06] EDIT: File written — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[04:38:14] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[04:38:33] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[04:39:05] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:05] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:05] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:05] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:14] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:17] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:30] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:30] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:30] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:47] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:47] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:39:47] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:40:15] EDIT: File edited — tools/ide/PaneHost/Hosting/PaneServer.cs
+[04:40:16] EDIT: File edited — tools/ide/PaneHost/Hosting/PaneServer.cs
+[04:40:16] EDIT: File edited — tools/ide/PaneHost/Hosting/PaneServer.cs
+[04:40:20] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/PaneServer.cs
+[04:40:45] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs
+[04:40:46] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs
+[04:40:54] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build PaneHost.s
+[04:40:59] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build PaneHost.s
+[04:42:18] EDIT: File written — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:42:55] EDIT: File written — tools/ide/PaneHost.Tests/PlayErrorsRouteTests.cs
+[04:43:02] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PlayErrorsRouteTests.cs
+[04:43:02] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:43:08] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:43:08] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsRouteTests.cs
+[04:43:08] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsRouteTests.cs
+[04:43:36] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:43:53] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:44:06] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:44:06] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:44:06] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:45:21] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:45:24] TEST: Tests ran (status unverified) — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec SHARPEE_IDE_TOOLCHAIN=/
+[04:45:35] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:46:02] EDIT: File edited — tools/ide/PaneHost/Shell/SourceMap.cs
+[04:46:02] EDIT: File edited — tools/ide/PaneHost/Shell/SourceMap.cs
+[04:46:02] EDIT: File edited — tools/ide/PaneHost/Shell/SourceMap.cs
+[04:46:02] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsTests.cs
+[04:46:59] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:59] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs
+[04:47:01] BUILD: Build passed — grep -n "public .*Tabs\b.*{" PaneHost/Shell/TabStripView.cs; grep -n "Task Frame
+[04:49:00] EDIT: File written — tools/ide/PaneHost/Shell/StoryHeaderLines.cs
+[04:49:00] EDIT: File written — tools/ide/PaneHost/Shell/StoryHeaderPublishSource.cs
+[04:49:42] EDIT: File written — tools/ide/PaneHost/Shell/PublishController.cs
+[04:49:42] EDIT: File written — tools/ide/PaneHost/Shell/PublishView.cs
+[04:49:49] EDIT: File edited — tools/ide/PaneHost/Shell/PublishView.cs
+[04:49:49] EDIT: File edited — tools/ide/PaneHost/Shell/PublishView.cs
+[04:50:02] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:50:02] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:50:02] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:50:02] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:50:02] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:50:02] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/PublishController.cs
+[04:50:02] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/PublishView.cs
+[04:50:02] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryHeaderLines.cs
+[04:50:03] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryHeaderPublishSource.cs
+[04:50:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:50:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[04:50:44] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.Publish.cs
+[04:50:44] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:50:46] BUILD: Build passed — grep -n "PublishAsync()" PaneHost/Shell/*.cs | grep -v "internal async Task Publ
+[04:50:46] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Publish.cs
+[04:51:31] EDIT: File written — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:51:31] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:52:01] EDIT: File edited — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:52:01] EDIT: File edited — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:53:15] EDIT: File written — tools/ide/PaneHost/Shell/StoryHeaderIFID.cs
+[04:53:15] EDIT: File written — tools/ide/PaneHost/Shell/StoryConfig.cs
+[04:53:29] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:53:29] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:53:36] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryConfig.cs
+[04:53:36] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryHeaderIFID.cs
+[04:53:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:54:37] EDIT: File written — tools/ide/PaneHost.Tests/StoryIdentityTests.cs
+[04:54:39] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/StoryIdentityTests.cs
+[04:55:23] EDIT: File edited — docs/context/session-20261129-2227-description-noun-lens.md
+[04:55:34] EDIT: File changed via Bash — docs/context/session-20261129-2227-description-noun-lens.md
+[04:56:45] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[04:56:46] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[04:56:46] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellState.cs
+[04:57:00] EDIT: File edited — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[04:57:00] EDIT: File edited — tools/ide/package-avalonia.sh
+[04:57:00] EDIT: File edited — tools/ide/package-avalonia.sh
+[04:57:00] EDIT: File edited — tools/ide/PaneHost/Shell/StoryConfig.cs
+[04:57:01] EDIT: File edited — tools/ide/PaneHost/Shell/StoryConfig.cs
+[04:57:04] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[04:57:04] EDIT: File changed via Bash — tools/ide/package-avalonia.sh
+[04:57:19] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:57:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:57:28] EDIT: File edited — tools/ide/PaneHost.Tests/StoryIdentityTests.cs
+[04:57:45] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsRouteTests.cs
+[04:58:16] EDIT: File edited — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:58:16] EDIT: File edited — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:58:17] EDIT: File edited — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:58:17] EDIT: File edited — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:58:37] EDIT: File written — tools/ide/PaneHost.Tests/ShellStatePlaySettingsTests.cs
+[04:58:54] EDIT: File written — tools/ide/PaneHost/Shell/PlayThemeCatalog.cs
+[04:59:20] EDIT: File edited — tools/ide/PaneHost/Hosting/PaneServer.cs
+[04:59:20] EDIT: File edited — tools/ide/PaneHost/Hosting/PaneServer.cs
+[04:59:21] EDIT: File written — tools/ide/PaneHost/Shell/PlaySurface.cs
+[04:59:43] EDIT: File written — tools/ide/PaneHost/Shell/PlayHeaderView.cs
+[04:59:49] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellStatePlaySettingsTests.cs
+[04:59:49] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/PlayHeaderView.cs
+[04:59:49] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/PlaySurface.cs
+[04:59:49] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/PlayThemeCatalog.cs
+[04:59:57] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[04:59:57] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:59:57] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:00:16] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:00:16] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:00:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:00:43] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[05:00:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:00:45] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build PaneHost.s
+[05:00:45] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[05:00:59] BUILD: Build passed — python3 - <<'EOF'
+for p,pairs in {'PlayHeaderView.cs':[('SetLoaded, IsLoaded,','
+[05:01:48] EDIT: File written — tools/ide/PaneHost.Tests/PlayHeaderTests.cs
+[05:01:51] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PlayHeaderTests.cs
+[05:03:30] EDIT: File edited — tools/ide/PaneHost/Shell/StoryHeaderLines.cs
+[05:03:31] EDIT: File edited — tools/ide/PaneHost/Shell/StoryHeaderLines.cs
+[05:03:31] EDIT: File written — tools/ide/PaneHost/Shell/StoryHeaderThemes.cs
+[05:03:31] EDIT: File written — tools/ide/PaneHost/Shell/StoryHeaderAutoAssertion.cs
+[05:03:37] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryHeaderAutoAssertion.cs
+[05:03:37] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryHeaderThemes.cs
+[05:04:22] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.HeaderEdits.cs
+[05:04:22] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:04:22] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:04:22] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:04:23] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build PaneHost.s
+[05:04:23] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.HeaderEdits.cs
+[05:04:35] BUILD: Build passed — cd /Users/david/repos/sharpee/tools/ide/PaneHost/Shell && python3 - <<'EOF'
+p='S
+[05:05:28] EDIT: File written — tools/ide/PaneHost.Tests/HeaderEditTests.cs
+[05:05:29] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/HeaderEditTests.cs
+[05:05:40] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:06:35] EDIT: File written — tools/ide/PaneHost/Shell/ImportRefactor.cs
+[05:07:01] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.Imports.cs
+[05:07:03] BUILD: Build passed — python3 - <<'EOF'
+p='PaneHost/Shell/ShellWindow.axaml.cs'
+s=open(p).read()
+for a
+[05:07:03] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ImportRefactor.cs
+[05:07:03] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Imports.cs
+[05:07:18] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:07:19] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:08:14] EDIT: File written — tools/ide/PaneHost.Tests/ImportTests.cs
+[05:08:16] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ImportTests.cs
+[05:08:56] EDIT: File edited — tools/ide/PaneHost.Tests/ImportTests.cs
+[05:10:06] BUILD: Build passed — rm -rf /private/tmp/claude-501/-Users-david-repos-sharpee/d1c5786a-5519-4695-a65
+[05:10:48] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/parity.md
+[05:11:01] EDIT: File edited — docs/context/session-20261129-2227-description-noun-lens.md
+[05:11:37] BUILD: Build passed — cd /Users/david/repos/sharpee/tools/ide/PaneHost/Shell && python3 - <<'EOF'
+p='S
+[05:12:17] EDIT: File written — tools/ide/PaneHost.Tests/ShellMenuAndReloadRouteTests.cs
+[05:12:20] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellMenuAndReloadRouteTests.cs
+[05:12:29] EDIT: File edited — tools/ide/PaneHost.Tests/ShellMenuAndReloadRouteTests.cs
+[05:13:00] EDIT: File edited — docs/context/session-20261129-2227-description-noun-lens.md
+[05:14:16] EDIT: File edited — tools/ide/SharpeeIDE/Play/SourceMap.swift
+[05:14:24] EDIT: File edited — tools/ide/SharpeeIDETests/SourceMapTests.swift
+[05:14:31] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Play/SourceMap.swift
+[05:14:31] EDIT: File changed via Bash — tools/ide/SharpeeIDETests/SourceMapTests.swift
+[05:14:54] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[05:14:55] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[05:16:09] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[05:16:57] EDIT: File written — docs/context/session-20261129-2227-description-noun-lens.md
+[05:17:45] TEST: Tests failed — 25 passed 228 passed
+[05:18:04] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee/packages/story-loader && pnpm run test:ci 2>&1 | g
+[05:18:22] TEST: Tests failed — cd /Users/david/repos/sharpee/packages/story-loader && pnpm run test:ci 2>&1 | g
+[05:18:32] EDIT: File written — .commit-files
+[05:18:32] EDIT: File written — .commit-msg
+[05:18:35] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[05:20:12] EDIT: File changed via Bash — docs/context/session-20261129-2227-description-noun-lens.md
+[05:21:28] TEST: Tests failed — 7 passed 70 passed
+[05:21:48] TEST: Tests failed — cd /Users/david/repos/sharpee/packages/story-loader && pnpm run test:ci | grep -
+[05:21:57] EDIT: File written — .commit-files
+[05:21:57] EDIT: File written — .commit-msg
+[05:22:01] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

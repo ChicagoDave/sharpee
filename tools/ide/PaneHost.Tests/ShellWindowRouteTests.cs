@@ -84,6 +84,55 @@ public sealed class ShellWindowRouteTests : IDisposable
 
     private const string WhetstonePost = "{\"openSource\":{\"file\":null,\"line\":3,\"column\":7,\"length\":9}}";
 
+    // ── Test ▸ Run Tests (parity row 41) ────────────────────────────────────
+
+    [Fact]
+    public Task run_tests_presses_the_testing_tabs_run_button_so_the_tree_run_streams_there() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            door.Answer = (view, script) => script == ShellWindow.RunButtonClick ? "\"clicked\"" : null;
+
+            await window.RunTestsAsync();
+
+            Assert.True(window.TestingWeb.IsVisible, "Run Tests brings the Testing tab forward");
+            Assert.Equal((int)ShellWindow.RightTab.Testing, window.RightTabs.ActiveIndex);
+            var click = Assert.Single(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
+            Assert.Same(window.TestingWeb, click.View);
+            Assert.DoesNotContain(door.Scripts, s => s.Script.Contains("sharpee test", StringComparison.Ordinal));
+            window.Close();
+        });
+
+    [Fact]
+    public Task run_tests_on_an_unbuilt_story_says_to_build_and_presses_nothing() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("pantry", built: false));
+
+            await window.RunTestsAsync();
+
+            Assert.DoesNotContain(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
+            Assert.Contains("tests: build the story first", window.BottomText.Text, StringComparison.Ordinal);
+            window.Close();
+        });
+
+    [Fact]
+    public Task run_tests_with_no_run_button_on_the_page_reports_it_is_not_ready() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            door.Answer = (_, script) => script == ShellWindow.RunButtonClick ? "\"unavailable\"" : null;
+
+            await window.RunTestsAsync(awaitFinish: true);
+
+            Assert.Single(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
+            Assert.Contains("Run button is not ready", window.BottomText.Text, StringComparison.Ordinal);
+            window.Close();
+        });
+
     // ── the window itself ──────────────────────────────────────────────────
 
     [Fact]
@@ -516,20 +565,79 @@ public sealed class ShellWindowRouteTests : IDisposable
             window.Close();
         }));
 
+    // Row 33's route: a check feeds the Index. A clean compile lists it; a broken edit keeps
+    // the last good index, marked stale, while Problems takes the current error; a fix un-stales.
     [Fact]
-    public Task running_a_built_storys_tests_reports_that_they_passed() =>
+    public Task a_check_keeps_the_last_good_index_stale_over_a_broken_edit() =>
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var (window, _) = Window();
             await window.OpenProjectAsync(Scullery());
-            await window.BuildAsync();
+            var clean = window.Editor.Text;
 
-            await window.RunTestsAsync();
+            await window.ComposeAsync();
+            Assert.Equal("gate-clean", window.BuildPill.Text);
+            Assert.False(window.IndexPane.Stale);
+            var rows = window.IndexPane.RowCount;
+            Assert.True(rows > 0, "a clean check lists the index");
 
-            Assert.Equal("tests passed", window.StatusText.Text);
-            Assert.Contains("— test exited 0", window.BuildLog.Text);
+            window.Editor.Document.Insert(window.Editor.Document.TextLength, "\ncreate the jug\n  a thing\n  in the Nowhere\n");
+            await window.ComposeAsync();
+            Assert.Equal("gate errors", window.BuildPill.Text);
+            Assert.True(window.IndexPane.Stale, "a failed check keeps the last good index, stale");
+            Assert.Equal(rows, window.IndexPane.RowCount);
+            Assert.NotNull(window.IndexState.Display.Ir);
+
+            window.Editor.Document.Text = clean;
+            await window.ComposeAsync();
+            Assert.False(window.IndexPane.Stale, "a clean check un-stales it");
             window.Close();
         }));
+
+    // Row 41's real path: Run Tests presses the Testing tab's Run button; the page posts its run
+    // request (the recording door answers the click by posting it, as the page's button does);
+    // the real toolchain's `sharpee test … --tree --json` streams into the run column line by
+    // line, every line whole, closed by `run-end`, and the exit lands behind the stream.
+    [Fact]
+    public Task running_a_built_storys_tests_streams_the_tree_run_into_the_testing_tab() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Scullery());
+            await window.BuildAsync();
+            door.Answer = (view, script) =>
+            {
+                if (script != ShellWindow.RunButtonClick) return null;
+                var load = door.Opened[^1].LoadId;
+                Dispatcher.UIThread.Post(() => door.Post(window.TestingWeb, "testingSurface", "{\"run\":true}", load));
+                return "\"clicked\"";
+            };
+
+            await window.RunTestsAsync(awaitFinish: true);
+
+            Assert.Equal("tests passed", window.StatusText.Text);
+            var lines = door.Scripts
+                .Where(s => s.Script.Contains("runLine(l)", StringComparison.Ordinal))
+                .SelectMany(s => RunLinesOf(s.Script))
+                .ToList();
+            Assert.NotEmpty(lines);
+            var types = lines.Select(l => System.Text.Json.JsonDocument.Parse(l).RootElement.GetProperty("type").GetString()).ToList();
+            Assert.Equal("run-end", types[^1]);
+            var exit = door.Scripts.FindIndex(s => s.Script.Contains("runExit(true)", StringComparison.Ordinal));
+            var lastBatch = door.Scripts.FindLastIndex(s => s.Script.Contains("runLine(l)", StringComparison.Ordinal));
+            Assert.True(exit > lastBatch, "the exit lands behind the stream's last batch");
+            Assert.Contains("line(s) streamed into the Testing tab", window.BuildLog.Text);
+            window.Close();
+        }));
+
+    /// <summary>The NDJSON lines one relayed batch carries: the JSON string literals in its array.</summary>
+    private static IEnumerable<string> RunLinesOf(string script)
+    {
+        var start = script.IndexOf('[');
+        var end = script.LastIndexOf("])", StringComparison.Ordinal);
+        using var array = System.Text.Json.JsonDocument.Parse(script[start..(end + 1)]);
+        return array.RootElement.EnumerateArray().Select(e => e.GetString()!).ToList();
+    }
 
     [Fact]
     public Task building_a_story_with_the_real_toolchain_serves_its_fresh_bundle_under_a_new_load() =>
