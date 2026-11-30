@@ -69,7 +69,22 @@ public sealed class ErrorDiagnosisView : Grid
         Children.Add(_scroll);
         Children.Add(_empty);
         Clear();
-        ThemeTokens.Changed += () => { if (_shown is { } shown) Show(shown); else Clear(); };
+        ThemeTokens.Changed += Redraw;
+        // The body is panel text in the author's font; the original error stays fixed pitch.
+        FontPreference.Changed += Redraw;
+    }
+
+    /// <summary>Rebuilds what is shown, for a flipped palette or a changed font.</summary>
+    private void Redraw()
+    {
+        if (_shown is { } shown) Show(shown); else Clear();
+    }
+
+    /// <summary>Puts the author's font family on the tab; the blocks inherit it and set their own sizes.</summary>
+    private void ApplyFont()
+    {
+        Avalonia.Controls.Documents.TextElement.SetFontFamily(this, FontPreference.PanelFamily);
+        _empty.FontSize = FontPreference.PanelSize - 1;
     }
 
     /// <summary>Empties the tab.</summary>
@@ -78,6 +93,7 @@ public sealed class ErrorDiagnosisView : Grid
         _shown = null;
         _sections.Clear();
         _body.Children.Clear();
+        ApplyFont();
         _empty.Foreground = ThemeTokens.ForegroundFaint;
         _scroll.IsVisible = false;
         _empty.IsVisible = true;
@@ -91,16 +107,18 @@ public sealed class ErrorDiagnosisView : Grid
         _shown = error;
         _sections.Clear();
         _body.Children.Clear();
+        ApplyFont();
+        var size = FontPreference.PanelSize;
         var translation = error.Translation;
 
-        AddLine(string.Empty, translation.Title, 15, FontWeight.SemiBold, ThemeTokens.Foreground, mono: false);
+        AddLine(string.Empty, translation.Title, size + 2, FontWeight.SemiBold, ThemeTokens.Foreground, mono: false);
         if (error.PrimaryLocation is { } location)
         {
             var text = $"{Path.GetFileName(location.File)}:{location.Line}  ↗";
             _sections.Add(("Location", text));
             var link = new TextBlock
             {
-                Text = text, FontSize = 12, Foreground = ThemeTokens.Accent,
+                Text = text, FontSize = size - 1, Foreground = ThemeTokens.Accent,
                 Cursor = new Cursor(StandardCursorType.Hand), Margin = new Thickness(0, 0, 0, 14),
                 Background = Brushes.Transparent,
             };
@@ -131,10 +149,10 @@ public sealed class ErrorDiagnosisView : Grid
     {
         _body.Children.Add(new TextBlock
         {
-            Text = header.ToUpperInvariant(), FontSize = 10, FontWeight = FontWeight.SemiBold,
+            Text = header.ToUpperInvariant(), FontSize = FontPreference.PanelSize - 3, FontWeight = FontWeight.SemiBold,
             LetterSpacing = 0.5, Foreground = ThemeTokens.ForegroundFaint, Margin = new Thickness(0, 0, 0, 4),
         });
-        AddLine(header, text, mono ? 11 : 12, FontWeight.Normal, color, mono);
+        AddLine(header, text, mono ? FontPreference.PanelMonoSize : FontPreference.PanelSize, FontWeight.Normal, color, mono);
     }
 
     private void AddLine(string header, string text, double size, FontWeight weight, IBrush color, bool mono)
@@ -145,7 +163,7 @@ public sealed class ErrorDiagnosisView : Grid
             Text = text, FontSize = size, FontWeight = weight, Foreground = color,
             TextWrapping = TextWrapping.Wrap, LineSpacing = 2, Margin = new Thickness(0, 0, 0, 14),
         };
-        if (mono) block.FontFamily = new FontFamily("Menlo, Consolas, monospace");
+        if (mono) block.FontFamily = FontPreference.PanelMonoFamily;
         _body.Children.Add(block);
     }
 }

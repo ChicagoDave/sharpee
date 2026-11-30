@@ -23,7 +23,8 @@ public sealed class TabStripView : DrawnSurface
     private const double Inset = 12;
     private const double AccentBar = 2;
     private const double BadgeHeight = 14;
-    private const double FontSize = 11.5;
+    /// <summary>A point under panel text, as the macOS head's tab strip draws its titles.</summary>
+    private static double FontSize => FontPreference.PanelSize - 1;
 
     public static readonly StyledProperty<int> ActiveIndexProperty =
         AvaloniaProperty.Register<TabStripView, int>(nameof(ActiveIndex));

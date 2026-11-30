@@ -25,7 +25,8 @@ public sealed class EditorTabBarView : DrawnSurface
     private const double BarHeight = 28;
     private const double Inset = 12;
     private const double DotSize = 6;
-    private const double FontSize = 11.5;
+    /// <summary>Panel text size: bold for the active tab, regular for the rest.</summary>
+    private static double FontSize => FontPreference.PanelSize;
 
     public static readonly StyledProperty<int> ActiveIndexProperty =
         AvaloniaProperty.Register<EditorTabBarView, int>(nameof(ActiveIndex));

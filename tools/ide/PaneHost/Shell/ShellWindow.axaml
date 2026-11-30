@@ -51,8 +51,11 @@
                 <Button x:Name="BuildButton" Content="Build" Padding="8,1" FontSize="11" />
                 <Button x:Name="ComposeButton" Content="Compose" Padding="8,1" FontSize="11" />
             </StackPanel>
-            <TextBlock x:Name="StoryTitle" Grid.Column="1" Text="—"
-                       HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11.5" />
+            <!-- Spans the whole band so its centre is the window's centre, not the centre of
+                 what the buttons leave over; the equal side margins keep a long title off them. -->
+            <TextBlock x:Name="StoryTitle" Grid.Column="0" Grid.ColumnSpan="3" Text="Chord Ava"
+                       Margin="204,0" TextTrimming="CharacterEllipsis"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13" FontWeight="Medium" />
             <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0" Spacing="6">
                 <Button x:Name="LightButton" Content="Light" Padding="8,1" FontSize="11" />
                 <Button x:Name="DarkButton" Content="Dark" Padding="8,1" FontSize="11" />
@@ -75,7 +78,7 @@
                      alternative is horizontal scrolling to read a sentence. View ▸ Word Wrap
                      turns it off. -->
                 <edit:TextEditor x:Name="Editor" Grid.Row="1" WordWrap="True"
-                                 ShowLineNumbers="True" FontFamily="Menlo" FontSize="13" />
+                                 ShowLineNumbers="True" />
                 <!-- Hidden with the panel it resizes: a live grip over a closed panel is
                      12 px of the editor's bottom edge that does not answer to clicks. -->
                 <GridSplitter x:Name="BottomSplitter" Grid.Row="2" Classes="horizontal" IsVisible="False" />

@@ -125,7 +125,7 @@ public sealed class AboutAndWindowMenuTests : IDisposable
                 var second = Window();
 
                 var headers = appName.Items.OfType<NativeMenuItem>().Select(i => i.Header).ToList();
-                Assert.Equal(new[] { "About Chord Ava", "-", "Services", "Quit" }, headers); // "-" is Avalonia's separator
+                Assert.Equal(new[] { "About Chord Ava", "-", "Settings…", "-", "Services", "Quit" }, headers); // "-" is Avalonia's separator
                 Assert.Same(appName, NativeMenu.GetMenu(app));
                 Assert.Same(appName, ShellWindow.AppNameMenu);
                 second.Close();

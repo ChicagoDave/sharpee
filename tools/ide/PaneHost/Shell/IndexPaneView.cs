@@ -25,7 +25,8 @@ internal sealed record IndexLine(string Label, string? Detail, bool IsHeader, bo
 /// <summary>The Index tab — every room, thing, person, action and phrase the story declares.</summary>
 public sealed class IndexPaneView : DrawnSurface
 {
-    private const double RowHeight = 20;
+    /// <summary>Tall enough for panel text at the chosen font and size.</summary>
+    private static double RowHeight => FontPreference.PanelRowHeight;
     private const double Pad = 10;
     private const double Indent = 14;
 
@@ -106,10 +107,11 @@ public sealed class IndexPaneView : DrawnSurface
     protected override void Draw(DrawingContext context)
     {
         context.FillRectangle(ThemeTokens.PlayBackground, new Rect(Bounds.Size));
+        var size = FontPreference.PanelSize;
 
         if (_lines.Count == 0)
         {
-            var empty = Text(EmptyReason, 11.5, ThemeTokens.ForegroundFaint);
+            var empty = Text(EmptyReason, size, ThemeTokens.ForegroundFaint);
             context.DrawText(empty, new Point(Pad, Pad));
             return;
         }
@@ -117,7 +119,7 @@ public sealed class IndexPaneView : DrawnSurface
         var y = Pad / 2;
         if (Stale)
         {
-            var notice = Text(StaleNotice, 10.5, ThemeTokens.ForegroundDim);
+            var notice = Text(StaleNotice, size - 1, ThemeTokens.ForegroundDim);
             context.DrawText(notice, new Point(Pad, y + (RowHeight - notice.Height) / 2));
             y += RowHeight;
         }
@@ -129,7 +131,7 @@ public sealed class IndexPaneView : DrawnSurface
 
             if (line.IsHeader)
             {
-                var header = Text(line.Label, 10, ThemeTokens.ForegroundFaint, bold: true);
+                var header = Text(line.Label, size - 1, ThemeTokens.ForegroundFaint, bold: true);
                 context.DrawText(header, new Point(Pad, y + (RowHeight - header.Height) / 2));
             }
             else
@@ -137,12 +139,15 @@ public sealed class IndexPaneView : DrawnSurface
                 // A row with no span cannot be navigated to, and is drawn dim to say so
                 // rather than accepting a click that would do nothing.
                 var ink = line.Span is null ? ThemeTokens.ForegroundDim : ThemeTokens.Foreground;
-                var title = Text(line.Label, 11.5, line.IsCode ? ThemeTokens.TokenKeyword : ink);
+                // A code identifier (a phrase key) keeps a fixed pitch whatever the family choice.
+                var title = line.IsCode
+                    ? Text(line.Label, FontPreference.PanelMonoSize, ThemeTokens.TokenKeyword, mono: true)
+                    : Text(line.Label, size, ink);
                 context.DrawText(title, new Point(Pad + Indent, y + (RowHeight - title.Height) / 2));
 
                 if (line.Detail is { } detail)
                 {
-                    var note = Text(detail, 10, ThemeTokens.ForegroundFaint);
+                    var note = Text(detail, size - 1, ThemeTokens.ForegroundFaint);
                     context.DrawText(note,
                         new Point(Pad + Indent + title.Width + 8, y + (RowHeight - note.Height) / 2));
                 }

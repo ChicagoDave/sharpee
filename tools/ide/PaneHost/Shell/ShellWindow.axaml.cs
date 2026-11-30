@@ -295,8 +295,11 @@ public partial class ShellWindow : Window
         EditorTabs.Selected += SwitchToDocument;
         EditorTabs.Closed += index => _ = CloseDocumentAsync(index);
 
-        LightButton.Click += (_, _) => Flip(dark: false);
-        DarkButton.Click += (_, _) => Flip(dark: true);
+        // The band's two buttons make the same choice View ▸ Appearance does, so the menu's
+        // check never disagrees with what a button just did.
+        LightButton.Click += (_, _) => AppearancePreference.Choice = AppearanceChoice.Light;
+        DarkButton.Click += (_, _) => AppearancePreference.Choice = AppearanceChoice.Dark;
+        WireFont();
         ProjectToggle.Click += (_, _) => SetProjectPaneVisible(!ProjectPane.IsVisible);
         BottomToggle.Click += (_, _) => SetBottomPanelVisible(!BottomPanel.IsVisible);
         BuildButton.Click += (_, _) => _ = BuildAsync();
@@ -353,20 +356,8 @@ public partial class ShellWindow : Window
             Separator(),
             Item("Word Wrap", null, () => Editor.WordWrap = !Editor.WordWrap),
             Separator(),
-            Submenu("Font",
-                Item("Courier", null, () => SetEditorFont("Courier New")),
-                Item("SF Mono", null, () => SetEditorFont("SF Mono")),
-                Item("Menlo", null, () => SetEditorFont("Menlo")),
-                Item("Georgia", null, () => SetEditorFont("Georgia")),
-                Separator(),
-                Item("Small", null, () => SetEditorFontSize(11)),
-                Item("Medium", null, () => SetEditorFontSize(13)),
-                Item("Large", null, () => SetEditorFontSize(15)),
-                Item("Extra Large", null, () => SetEditorFontSize(18))),
-            Submenu("Appearance",
-                Item("System", null, () => ThemeTokens.Apply(dark: IsSystemDark())),
-                Item("Light", null, () => Flip(dark: false)),
-                Item("Dark", null, () => Flip(dark: true))));
+            FontMenu(),
+            AppearanceMenu());
 
         var build = Menu("Build",
             Item("Build", "Cmd+B", () => _ = BuildAsync()),
@@ -414,7 +405,7 @@ public partial class ShellWindow : Window
 
     /// <summary>
     /// Puts the app's own items into the macOS app-name menu: About in place of Avalonia's
-    /// "About Avalonia". Idempotent, so a second window does not add them twice.
+    /// "About Avalonia", and Settings… (⌘,) in a group of its own below it. Idempotent, so a second window does not add them twice.
     /// </summary>
     /// <remarks>
     /// THE APP-NAME MENU IS THE NativeMenu AVALONIA.NATIVE PUT ON THE APPLICATION BEFORE ANY
@@ -434,6 +425,10 @@ public partial class ShellWindow : Window
         var at = avalonia is null ? 0 : appName.Items.IndexOf(avalonia);
         if (avalonia is not null) appName.Items.Remove(avalonia);
         appName.Items.Insert(at, about);
+        // Settings sits in its own group below About, as in MenuBuilder.swift; the separator
+        // Avalonia.Native already has after About closes the group.
+        appName.Items.Insert(at + 1, Separator());
+        appName.Items.Insert(at + 2, Item("Settings…", "Cmd+OemComma", () => SettingsWindow.ShowShared()));
         AppNameMenu = appName;
     }
 
@@ -526,22 +521,6 @@ public partial class ShellWindow : Window
         return item;
     }
 
-    /// <summary>True when macOS is currently in its dark appearance.</summary>
-    private bool IsSystemDark() =>
-        ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
-
-    private void SetEditorFont(string family)
-    {
-        Editor.FontFamily = new Avalonia.Media.FontFamily(family);
-        _log.Line($"editor font: {family}");
-    }
-
-    private void SetEditorFontSize(double size)
-    {
-        Editor.FontSize = size;
-        _log.Line($"editor font size: {size}");
-    }
-
     /// <summary>Repaints the parts of the chrome that are plain controls rather than drawn surfaces.</summary>
     private void PaintChrome()
     {
@@ -623,7 +602,9 @@ public partial class ShellWindow : Window
     {
         try
         {
-            ThemeTokens.Apply(dark: true);
+            // The stored View ▸ Appearance choice; System, which follows the OS, when none is.
+            AppearancePreference.Apply();
+            _log.Line($"appearance: {AppearancePreference.DisplayName(AppearancePreference.Choice)}, IsDark={ThemeTokens.IsDark}");
 
             // The world index is a machine-local artifact (SHARPEE_IDE_WORLD_INDEX), not
             // checked in. Absent, the map draws empty and says so rather than failing.
@@ -699,35 +680,33 @@ public partial class ShellWindow : Window
     /// <summary>
     /// Opens whatever this launch should start with: a story the OS launched the app to
     /// open (Finder, "Open With", the command line), else the story open when the app last
-    /// closed, else the development story when running from a checkout, else nothing.
+    /// closed when Settings says to reopen it, else the development story when running from
+    /// a checkout, else nothing. The order is <see cref="LaunchChoice.Choose"/>'s.
     ///
-    /// A bundle never reaches the second case — `RepoPaths` returns null for the
+    /// A bundle never reaches the development case — `RepoPaths` returns null for the
     /// development story once bundled — so a shipped app either restores the author's own
-    /// last story or opens empty on the Docs pane, which is the one pane that needs no
-    /// story. What a first-run app should show instead is GH #479, still open.
+    /// last story, when asked to, or opens empty on the Docs pane, which is the one pane
+    /// that needs no story. What it should show instead is the landing page (GH #479).
     /// </summary>
     private async Task OpenStartupStoryAsync()
     {
-        if (StoryOpenRequests.Shared.TakePending() is { } requested)
-        {
-            _log.Line($"startup: opening the story the app was launched with — {requested.Id}");
-            await OpenProjectAsync(requested);
-            return;
-        }
+        var reopenLast = ShellState.ReopenLastStory;
+        var choice = LaunchChoice.Choose(
+            StoryOpenRequests.Shared.TakePending(),
+            StoryProject.Resolve(ShellState.LastStoryFile),
+            reopenLast,
+            StoryProject.Resolve(RepoPaths.FernhillStory));
+        _log.Line($"startup: reopen last story at launch is {(reopenLast ? "on" : "off")}");
 
-        var remembered = StoryProject.Resolve(ShellState.LastStoryFile);
-        if (remembered is not null)
+        if (choice.Project is { } project)
         {
-            _log.Line($"startup: reopening the last story — {remembered.Id}");
-            await OpenProjectAsync(remembered);
-            return;
-        }
-
-        var development = StoryProject.Resolve(RepoPaths.FernhillStory);
-        if (development is not null)
-        {
-            _log.Line($"startup: development story from the checkout — {development.Id}");
-            await OpenProjectAsync(development);
+            _log.Line(choice.Why switch
+            {
+                LaunchChoice.Reason.Requested => $"startup: opening the story the app was launched with — {project.Id}",
+                LaunchChoice.Reason.ReopenedLast => $"startup: reopening the last story — {project.Id}",
+                _ => $"startup: development story from the checkout — {project.Id}",
+            });
+            await OpenProjectAsync(project);
             return;
         }
 
@@ -742,7 +721,9 @@ public partial class ShellWindow : Window
         _project = null;
         ForgetDocuments();
         _activeDocument = -1;
-        StoryTitle.Text = "No story open — File ▸ Open Project…";
+        // No story, so no IR: the Index empties and the title falls back to the product name.
+        _irTree.Reset(null);
+        RefreshFromIr();
         BuildPill.Text = "—";
         RefreshEditorTabs();
         Editor.Document = new TextDocument(string.Empty);
@@ -765,7 +746,6 @@ public partial class ShellWindow : Window
         LoadIndex(project);
         _log.Line($"project pane: {ProjectPane.FileCount} file(s) from {project.Folder}");
 
-        StoryTitle.Text = project.Id;
         BuildPill.Text = project.IsBuilt ? "built" : "not built";
         ShellState.LastStoryFile = project.StoryFile;
         PublishPane.SetStory(project.StoryFile);
@@ -904,7 +884,7 @@ public partial class ShellWindow : Window
             if (!string.Equals(_irTree.StoryFile, project?.StoryFile, StringComparison.Ordinal)
                 || _irTree.Display.Ir is null)
                 _irTree.Reset(project?.StoryFile);
-            RenderIndex();
+            RefreshFromIr();
             return;
         }
 
@@ -914,7 +894,7 @@ public partial class ShellWindow : Window
             if (StoryIndex.Decode(File.ReadAllText(irPath)) is { } ir)
             {
                 _irTree.Apply(project.StoryFile, ir);
-                RenderIndex();
+                RefreshFromIr();
                 return;
             }
             _log.Line("index: the IR could not be read");
@@ -924,7 +904,7 @@ public partial class ShellWindow : Window
             _log.Line($"index unavailable: {ex.GetType().Name}: {ex.Message}");
         }
         _irTree.Reset(project.StoryFile);
-        RenderIndex();
+        RefreshFromIr();
     }
 
     /// <summary>The last-good-IR state behind the Index (row 33; ADR-258 D6).</summary>
@@ -932,6 +912,30 @@ public partial class ShellWindow : Window
 
     /// <summary>The Index's retention state, for the route tests.</summary>
     internal IRTreeState IndexState => _irTree;
+
+    /// <summary>
+    /// Redraws everything that follows the story's IR: the Index and the window title. Called
+    /// wherever the retention state changes, so neither can lag the other.
+    /// </summary>
+    private void RefreshFromIr()
+    {
+        RenderIndex();
+        // A failed compile keeps the last good IR, so the title stays with it (GH #188).
+        ApplyWindowTitle(WindowTitle.For(_irTree.Display.Ir));
+    }
+
+    /// <summary>
+    /// Sets the window's title and the centred strip that shows it. The two move together:
+    /// the title is what the OS lists the window under, the strip is what the author reads.
+    /// </summary>
+    /// <param name="title">The text to show.</param>
+    private void ApplyWindowTitle(string title)
+    {
+        if (Title == title && StoryTitle.Text == title) return;
+        Title = title;
+        StoryTitle.Text = title;
+        _log.Line($"window title: {title}");
+    }
 
     /// <summary>Draws the Index from the retention state: the IR's rows, stale-marked or not, or the empty reason.</summary>
     private void RenderIndex()
@@ -1473,7 +1477,7 @@ public partial class ShellWindow : Window
             Report($"— check exited {exit} without a compose payload this head can read");
             // A pipeline failure says nothing new about the source: the last good IR stays, stale.
             _irTree.Apply(story, null);
-            RenderIndex();
+            RefreshFromIr();
             StatusText.Text = "check failed";
             BuildPill.Text = "check failed";
             return;
@@ -1482,7 +1486,7 @@ public partial class ShellWindow : Window
         _composeRun = run;
         // A clean compile replaces the Index's IR; a failed one keeps the last good one, stale.
         _irTree.Apply(story, result.Ir);
-        RenderIndex();
+        RefreshFromIr();
         var records = run.Records;
         Report($"— check exited {exit}: {records.Count} problem(s)");
         StatusText.Text = exit == 0 ? "check ok" : $"check failed ({exit})";
@@ -1540,28 +1544,31 @@ public partial class ShellWindow : Window
     internal void RenderProblems()
     {
         ProblemsList.Children.Clear();
+        // Panel text in the author's font; the diagnostic code stays fixed pitch.
+        Avalonia.Controls.Documents.TextElement.SetFontFamily(ProblemsList, FontPreference.PanelFamily);
+        var panelSize = FontPreference.PanelSize;
         var records = _composeRun?.Records ?? Array.Empty<ComposeDiagnosticRecord>();
         SetBadge(BottomTabs, BottomProblemsTab, records.Count);
         BottomTabs.InvalidateVisual();
         if (records.Count == 0)
         {
-            ProblemsList.Children.Add(new TextBlock { Text = "No problems", FontSize = 11, Foreground = ThemeTokens.ForegroundDim, Margin = new Thickness(4) });
+            ProblemsList.Children.Add(new TextBlock { Text = "No problems", FontSize = panelSize - 1, Foreground = ThemeTokens.ForegroundDim, Margin = new Thickness(4) });
             return;
         }
 
         var current = CurrentFixes();
         foreach (var row in ComposeProblems.Rows(records))
         {
-            var line = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Height = 22 };
+            var line = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Height = FontPreference.PanelRowHeight + 2 };
             var text = new TextBlock
             {
                 VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis,
-                FontSize = 11.5,
+                FontSize = panelSize,
                 Inlines = new Avalonia.Controls.Documents.InlineCollection
                 {
                     new Avalonia.Controls.Documents.Run("● ") { Foreground = row.Record.Severity == ComposeSeverity.Error ? Brushes.IndianRed : Brushes.Goldenrod },
-                    new Avalonia.Controls.Documents.Run($"[{row.Record.Code}] ") { Foreground = ThemeTokens.ForegroundDim, FontFamily = new FontFamily("Menlo") },
+                    new Avalonia.Controls.Documents.Run($"[{row.Record.Code}] ") { Foreground = ThemeTokens.ForegroundDim, FontFamily = FontPreference.PanelMonoFamily },
                     new Avalonia.Controls.Documents.Run(row.Record.Message) { Foreground = ThemeTokens.Foreground },
                     new Avalonia.Controls.Documents.Run($"   {row.Site}") { Foreground = ThemeTokens.ForegroundDim },
                 },
@@ -2286,6 +2293,7 @@ public partial class ShellWindow : Window
         _log.Line($"  toolchain: {HostServices.Current.ToolchainShim ?? "<none>"}");
         _log.Line($"  bundled: {RepoPaths.IsBundled}");
         ReportMenu();
+        ReportFonts();
 
         var project = StoryProject.Resolve(path);
         if (project is null)
@@ -2943,11 +2951,5 @@ public partial class ShellWindow : Window
         }
         _log.Line($"native menu: {menu.Items.Count} top-level, {enabled} enabled, {disabled} disabled");
         foreach (var line in lines) _log.Line("  " + line);
-    }
-
-    private void Flip(bool dark)
-    {
-        ThemeTokens.Apply(dark);
-        _log.Line($"flip: IsDark={ThemeTokens.IsDark} (button)");
     }
 }

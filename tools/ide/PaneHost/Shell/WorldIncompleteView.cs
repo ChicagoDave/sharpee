@@ -139,6 +139,8 @@ public sealed class WorldIncompleteView : Grid
         Children.Add(_placeholder);
 
         ThemeTokens.Changed += Render;
+        // The cards are panel text in the author's font and size.
+        FontPreference.Changed += Render;
         Render();
     }
 
@@ -229,6 +231,7 @@ public sealed class WorldIncompleteView : Grid
     /// <summary>Redraws the strips and the cards from the document and the session.</summary>
     private void Render()
     {
+        Avalonia.Controls.Documents.TextElement.SetFontFamily(_cards, FontPreference.PanelFamily);
         if (_document is not { } document)
         {
             _classStrip.Tabs = Array.Empty<string>();
@@ -282,7 +285,7 @@ public sealed class WorldIncompleteView : Grid
         body.Children.Add(new TextBlock
         {
             Text = row.Title,
-            FontSize = 12,
+            FontSize = FontPreference.PanelSize,
             TextTrimming = TextTrimming.CharacterEllipsis,
             Foreground = spent ? ThemeTokens.ForegroundFaint : ThemeTokens.Foreground,
             TextDecorations = row.IsIgnored ? TextDecorations.Strikethrough : null,
@@ -290,7 +293,7 @@ public sealed class WorldIncompleteView : Grid
         body.Children.Add(new TextBlock
         {
             Text = row.DoneNote is { } note ? $"✓ {note}" : row.Explanation ?? row.Detail ?? "",
-            FontSize = 11,
+            FontSize = FontPreference.PanelSize - 1,
             TextWrapping = TextWrapping.Wrap,
             MaxLines = 3,
             TextTrimming = TextTrimming.CharacterEllipsis,

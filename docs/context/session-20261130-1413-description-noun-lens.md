@@ -129,3 +129,77 @@ Open items: `issues.sh list-open` returned 200 rows starting at #507, so #480 an
 ---
 
 **Progressive update**: session completed 2026-11-30 15:53 — first write: Phase 6 rows 2, 3, 6 and 20 built, suite 575/575 verified by the writer, phase left CURRENT.
+
+## Activity Log (auto-captured)
+```
+[20:34:58] EDIT: File written — tools/ide/PaneHost/Shell/AppIdentity.cs
+[20:35:17] EDIT: File edited — tools/ide/PaneHost/PaneHost.csproj
+[20:35:18] EDIT: File edited — tools/ide/PaneHost/App.axaml
+[20:35:18] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[20:35:18] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[20:35:18] EDIT: File edited — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[20:35:18] EDIT: File edited — tools/ide/package-avalonia.sh
+[20:35:19] EDIT: File edited — tools/ide/package-avalonia.sh
+[20:35:19] EDIT: File edited — tools/ide/package-avalonia.sh
+[20:35:23] EDIT: File changed via Bash — tools/ide/PaneHost/App.axaml
+[20:35:23] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[20:35:23] EDIT: File changed via Bash — tools/ide/PaneHost/PaneHost.csproj
+[20:35:23] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/AppIdentity.cs
+[20:35:23] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[20:35:23] EDIT: File changed via Bash — tools/ide/package-avalonia.sh
+[20:35:35] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[20:35:35] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[20:35:40] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[20:35:49] EDIT: File edited — tools/ide/README.md
+[20:35:49] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[20:35:55] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[20:36:01] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[20:36:06] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[20:36:06] EDIT: File changed via Bash — tools/ide/README.md
+[20:36:40] EDIT: File written — tools/ide/PaneHost.Tests/AppIdentityTests.cs
+[20:36:49] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee/tools/ide && dotnet test PaneHost.Tests/PaneHost.T
+[20:36:49] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/AppIdentityTests.cs
+[21:42:26] BUILD: Build passed — dotnet build PaneHost/PaneHost.csproj -p:Version=1.4.0 -o /private/tmp/claude-50
+[21:42:44] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/parity.md
+[21:44:14] EDIT: File written — tools/ide/PaneHost/Shell/ChordVersionCheck.cs
+[21:44:25] EDIT: File written — tools/ide/PaneHost/Shell/NoticeDialog.cs
+[21:44:25] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ChordVersionCheck.cs
+[21:44:25] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/NoticeDialog.cs
+[21:44:42] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.Toolchain.cs
+[21:44:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[21:44:50] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Toolchain.cs
+[21:44:50] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Toolchain.cs
+[21:45:26] EDIT: File written — tools/ide/PaneHost.Tests/ChordVersionCheckTests.cs
+[21:45:29] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee/tools/ide && dotnet test PaneHost.Tests/PaneHost.T
+[21:45:29] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ChordVersionCheckTests.cs
+[21:45:29] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Toolchain.cs
+[21:45:43] EDIT: File edited — tools/ide/PaneHost.Tests/ChordVersionCheckTests.cs
+[21:47:56] EDIT: File edited — tools/ide/PaneHost/Shell/AppIdentity.cs
+[21:47:57] EDIT: File edited — tools/ide/PaneHost/Shell/AppIdentity.cs
+[21:47:57] EDIT: File written — tools/ide/PaneHost/Shell/AboutWindow.cs
+[21:48:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[21:48:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[21:48:21] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[21:48:28] BUILD: Build passed — cd /Users/david/repos/sharpee/tools/ide && dotnet build PaneHost/PaneHost.csproj
+[21:48:29] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/AboutWindow.cs
+[21:49:13] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[21:49:25] BUILD: Build passed — dotnet build PaneHost/PaneHost.csproj --nologo -v quiet 2>&1 | grep -E " error "
+[21:50:07] BUILD: Build failed — python3 - <<'EOF'
+p='PaneHost/Shell/ShellWindow.axaml.cs'
+s=open(p).read()
+old=' (exit 1)
+[21:50:36] BUILD: Build passed — python3 - <<'EOF'
+p='PaneHost/Shell/ShellWindow.axaml.cs'
+s=open(p).read()
+old='
+[21:51:30] EDIT: File written — tools/ide/PaneHost.Tests/AboutAndWindowMenuTests.cs
+[21:51:33] TEST: Tests ran (status unverified) — dotnet test PaneHost.Tests/PaneHost.Tests.csproj --filter "FullyQualifiedName~Ab
+[21:51:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/AboutAndWindowMenuTests.cs
+[21:51:39] TEST: Tests ran (status unverified) — dotnet test PaneHost.Tests/PaneHost.Tests.csproj --no-build --filter "FullyQuali
+[21:55:51] EDIT: File written — docs/context/session-20261130-1413-description-noun-lens.md
+[21:55:56] EDIT: File changed via Bash — docs/context/session-20261130-1413-description-noun-lens.md
+[21:56:55] TEST: Tests failed — 25 passed 228 passed
+[21:57:52] EDIT: File written — .commit-files
+[21:57:52] EDIT: File written — .commit-msg
+[21:57:57] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

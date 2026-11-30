@@ -13,8 +13,8 @@
 // head keeps in its own per-user state for the same reason; and each story's open files, so
 // switching stories swaps the editor's set rather than discarding it (#390).
 //
-// Public interface: ShellState — LastStoryFile, Recent, PlayAfterBuild, PlayThemeChoice,
-// OpenFilesOf, RememberOpenFiles, StoryOpenFiles.
+// Public interface: ShellState — LastStoryFile, Recent, PlayAfterBuild, ReopenLastStory,
+// Appearance, FontFamily, FontScale, PlayThemeChoice, OpenFilesOf, RememberOpenFiles, StoryOpenFiles.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json;
@@ -115,6 +115,51 @@ public static class ShellState
         get => ReadObject()?["playAfterBuild"] is JsonValue stored && stored.TryGetValue<bool>(out var on) ? on : true;
         set => Update(json => json["playAfterBuild"] = value);
     }
+
+    /// <summary>
+    /// Whether launch reopens the last story instead of stopping at the launch gate — the
+    /// Settings window's "Reopen last story at launch". Off until the author turns it on, as
+    /// in the macOS head (`ReopenLastStoryPreference`, David 2026-08-09).
+    /// </summary>
+    public static bool ReopenLastStory
+    {
+        get => ReadObject()?["reopenLastStory"] is JsonValue stored && stored.TryGetValue<bool>(out var on) && on;
+        set => Update(json => json["reopenLastStory"] = value);
+    }
+
+    /// <summary>
+    /// The View ▸ Appearance choice as stored ("system", "light", "dark"), or null when none
+    /// was ever made. <see cref="AppearancePreference"/> owns what the values mean.
+    /// </summary>
+    public static string? Appearance
+    {
+        get => ReadString("appearance");
+        set => WriteString("appearance", value);
+    }
+
+    /// <summary>The View ▸ Font family as stored, or null. <see cref="FontPreference"/> owns the values.</summary>
+    public static string? FontFamily
+    {
+        get => ReadString("fontFamily");
+        set => WriteString("fontFamily", value);
+    }
+
+    /// <summary>The View ▸ Font size as stored, or null. <see cref="FontPreference"/> owns the values.</summary>
+    public static string? FontScale
+    {
+        get => ReadString("fontScale");
+        set => WriteString("fontScale", value);
+    }
+
+    private static string? ReadString(string key) =>
+        ReadObject()?[key] is JsonValue stored && stored.TryGetValue<string>(out var text) ? text : null;
+
+    private static void WriteString(string key, string? value) =>
+        Update(json =>
+        {
+            if (value is null) json.Remove(key);
+            else json[key] = value;
+        });
 
     /// <summary>
     /// The Play header's theme pick, or null for Story Default. Kept here, not in the page's
