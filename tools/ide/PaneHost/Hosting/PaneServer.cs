@@ -7,7 +7,8 @@
 // instead of window.parent, and the host drives the page with InvokeScript
 // instead of posting into an iframe.
 //
-// Public interface: PaneServer (Resolve, LoadId, HostShimScript), PaneResponse, the scheme constants.
+// Public interface: PaneServer (Resolve, LoadId, HostShimScript, PlayConsoleHookScript),
+// PaneResponse, the scheme and handler constants.
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
@@ -40,6 +41,19 @@ public sealed class PaneServer
     /// </summary>
     public string LoadId { get; } = Guid.NewGuid().ToString("N");
 
+    /// <summary>The prefix a page loads theme stylesheets under.</summary>
+    public const string ThemesPrefix = "themes/";
+
+    /// <summary>
+    /// The Play page's surface chrome — the seed, the storage clear, the theme — as the shell
+    /// builds it, read each time the page is served so a Restart boots with the current pick.
+    /// Null serves the Play page without it.
+    /// </summary>
+    public Func<string>? PlaySurfaceScript { get; init; }
+
+    /// <summary>The vendored built-in themes, the fallback for a <c>themes/</c> file the bundle lacks; null for none.</summary>
+    public string? PlayThemesRoot { get; init; }
+
     /// <param name="bundleRoot">The story's dist/web/&lt;id&gt;/ directory, or null when no story is open — the docs pane needs none.</param>
     /// <param name="testingSurfaceRoot">Directory holding surface.js and surface.css, or null.</param>
     /// <param name="docsRoot">The docs tab's web root, or null.</param>
@@ -67,7 +81,19 @@ public sealed class PaneServer
                 if (path == "index-testing.html")
                     return Injected(_bundleRoot, path, head: HostShimScript(LoadId) + BootScript(_sessionJson), tail: AssetInjectorScript);
                 if (path == "index.html")
-                    return Injected(_bundleRoot, path, head: HostShimScript(LoadId), tail: null);
+                    return Injected(_bundleRoot, path,
+                        head: HostShimScript(LoadId) + PlayConsoleHookScript + (PlaySurfaceScript?.Invoke() ?? string.Empty),
+                        tail: null);
+                // A built-in theme the story did not ship is served from the vendored set, so
+                // the Play header can offer every theme (the macOS head's scheme handler does
+                // the same backfill). The story's own file wins when it has one.
+                if (path.StartsWith(ThemesPrefix, StringComparison.Ordinal))
+                {
+                    var own = Serve(_bundleRoot, path);
+                    return own.Status == 200 || PlayThemesRoot is null
+                        ? own
+                        : Serve(PlayThemesRoot, path.Substring(ThemesPrefix.Length));
+                }
                 return Serve(_bundleRoot, path);
             case DocsScheme:
                 if (path == "index.html")
@@ -148,6 +174,36 @@ public sealed class PaneServer
 
     /// <summary>The script-message handler name this host registers on the WKWebView.</summary>
     public const string HostHandlerName = "sharpeeAvaloniaHost";
+
+    /// <summary>The channel the Play pane's console hook posts runtime errors on.</summary>
+    public const string PlayConsoleHandler = "playConsole";
+
+    /// <summary>
+    /// The Play pane's console hook, the macOS head's (SharpeeIDE/Play/PlayViewController.swift
+    /// consoleHookScript) through the neutral door: console.error, window error events and
+    /// unhandled rejections, each posted as one text — the message, then the stack — so a
+    /// runtime error reaches Game Errors without a web inspector. It follows the shim in the
+    /// same head script, so window.sharpeeHost exists when it runs.
+    /// </summary>
+    public const string PlayConsoleHookScript = @"
+(function () {
+  function send(text) {
+    try { window.sharpeeHost.postMessage('" + PlayConsoleHandler + @"', String(text)); } catch (e) {}
+  }
+  var origError = console.error;
+  console.error = function () { send(Array.prototype.join.call(arguments, ' ')); origError.apply(console, arguments); };
+  window.addEventListener('error', function (e) {
+    var stack = (e.error && e.error.stack) ? '\n' + e.error.stack : '';
+    send((e.message || 'Error') + stack);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    var msg = (r && r.message) ? r.message : String(r);
+    var stack = (r && r.stack) ? '\n' + r.stack : '';
+    send(msg + stack);
+  });
+})();
+";
 
     /// <summary>
     /// The host shim. The client and the surface post through

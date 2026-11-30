@@ -222,7 +222,7 @@ public partial class ShellWindow : Window
             script => _door.EvaluateAsync(TestingWeb, script), _log.Line, RunLineBatch);
         _door.MessageReceived += OnPaneMessage;
 
-        RightTabs.Tabs = new[] { "Build", "Play", "Testing", "Index", "Documentation", "World" };
+        RightTabs.Tabs = Enum.GetNames<RightTab>();
         BottomTabs.Tabs = new[] { "Problems", "Game Errors", "Log" };
         EditorTabs.Documents = Array.Empty<string>();
 
@@ -232,6 +232,9 @@ public partial class ShellWindow : Window
         WorldTabs.Selected += ShowWorldSubPane;
         WorldReach.FindingActivated += line => _ = RevealAsync(new IndexSpan(null, line, 1));
         WireIncomplete();
+        WirePlayErrors();
+        WirePublish();
+        WirePlayHeader();
         IndexPane.RowActivated += span => _ = RevealAsync(span);
         BottomTabs.Selected += ShowBottomTab;
         ProjectPane.FileSelected += path => _ = OpenAsync(path);
@@ -263,9 +266,14 @@ public partial class ShellWindow : Window
     /// </summary>
     private void InstallMenu()
     {
+        // The two import commands apply only while a Chord file of the open story is active,
+        // as the macOS head's menu validation has it; each menu re-checks as it opens.
+        var newImport = NewImportItem = Item("New Import…", "Cmd+Shift+N", () => _ = NewImportAsync());
+        var extract = ExtractImportItem = Item("Extract Selection to Import…", null, () => _ = ExtractSelectionToImportAsync());
+
         var file = Menu("File",
             Item("New Story…", "Cmd+N", () => _ = NewStoryAsync()),
-            NotYet("New Import…", "Cmd+Shift+N"),
+            newImport,
             Item("Open Project…", "Cmd+O", () => _ = OpenProjectDialogAsync()),
             Recent(),
             Separator(),
@@ -282,7 +290,9 @@ public partial class ShellWindow : Window
             Item("Paste", "Cmd+V", () => Editor.Paste()),
             Item("Select All", "Cmd+A", () => Editor.SelectAll()),
             Separator(),
-            NotYet("Extract Selection to Import…", null));
+            extract);
+        file.Menu!.NeedsUpdate += (_, _) => RefreshImportItems();
+        edit.Menu!.NeedsUpdate += (_, _) => RefreshImportItems();
 
         var view = Menu("View",
             Item("Project Pane", "Cmd+1", () => SetProjectPaneVisible(!ProjectPane.IsVisible)),
@@ -309,7 +319,7 @@ public partial class ShellWindow : Window
             Separator(),
             Item("Cancel Build", "Cmd+.", CancelCommand),
             Separator(),
-            NotYet("Shipped Themes", null),
+            ShippedThemesMenu(),
             Separator(),
             Item("Publish…", null, () => _ = PublishAsync()));
 
@@ -317,7 +327,7 @@ public partial class ShellWindow : Window
             Item("Run Tests", "Cmd+U", () => _ = RunTestsAsync()),
             Item("Testing Play Surface", "Cmd+Alt+U", () => { RightTabs.ActiveIndex = (int)RightTab.Testing; _ = ShowRightTabAsync(RightTab.Testing); }),
             Separator(),
-            NotYet("Auto-Assertion", null),
+            AutoAssertionMenu(),
             Separator(),
             Item("Cancel Test Run", null, CancelCommand));
 
@@ -494,7 +504,7 @@ public partial class ShellWindow : Window
                 _log.Line("world map: no world index configured (SHARPEE_IDE_WORLD_INDEX unset) — drawing empty");
             }
 
-            BottomTabs.Badges = new Dictionary<int, int> { [0] = 0 };
+            SetBadge(BottomTabs, BottomProblemsTab, 0);
 
             await StartEditorAsync();
 
@@ -583,7 +593,7 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>Puts the chrome in its nothing-is-open state without pretending a story is there.</summary>
-    private void ShowEmptyState()
+    internal void ShowEmptyState()
     {
         _project = null;
         _documents.Clear();
@@ -594,6 +604,7 @@ public partial class ShellWindow : Window
         Editor.Document = new TextDocument(string.Empty);
         ProjectPane.Load(string.Empty);
         RightTabs.Badges = new Dictionary<int, int>();
+        PublishPane.SetStory(null);
     }
 
     /// <summary>
@@ -613,6 +624,7 @@ public partial class ShellWindow : Window
         StoryTitle.Text = project.Id;
         BuildPill.Text = project.IsBuilt ? "built" : "not built";
         ShellState.LastStoryFile = project.StoryFile;
+        PublishPane.SetStory(project.StoryFile);
 
         await OpenAsync(project.StoryFile);
         await StartPanesAsync();
@@ -808,13 +820,14 @@ public partial class ShellWindow : Window
     /// a stray click on a close glyph is the worse of the two answers.
     /// </summary>
     /// <param name="index">Index into the open documents.</param>
-    private async Task CloseDocumentAsync(int index)
+    internal async Task CloseDocumentAsync(int index)
     {
         if (index < 0 || index >= _documents.Count) return;
 
         var document = _documents[index];
         if (document.Dirty)
         {
+            ReconcileIdentity(document);
             await File.WriteAllTextAsync(document.Path, document.Document.Text);
             Report($"closed {Path.GetFileName(document.Path)} — saved first");
         }
@@ -885,6 +898,7 @@ public partial class ShellWindow : Window
 
         var document = _documents[_activeDocument];
         var path = document.Path;
+        ReconcileIdentity(document);
         await File.WriteAllTextAsync(path, document.Document.Text);
         document.Dirty = false;
         RefreshEditorTabs();
@@ -900,6 +914,33 @@ public partial class ShellWindow : Window
             await _door.EvaluateAsync(TestingWeb,
                 "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.buildChanged"
                 + " && window.__sharpeeTestingSurface.buildChanged(" + System.Text.Json.JsonSerializer.Serialize(build) + ")");
+        }
+    }
+
+    /// <summary>
+    /// The save moment's identity step (ADR-309 D3), as the macOS head's Document.save does:
+    /// for a `.story` file the config sidecar is adopted or minted when absent, and the
+    /// header's <c>ifid:</c> line is rendered from it. The buffer takes the change as one
+    /// undoable replace, so it follows the file and the caret stays where it was. A broken
+    /// config never blocks the save; it is reported.
+    /// </summary>
+    /// <param name="document">The document about to be written.</param>
+    private void ReconcileIdentity(OpenDocument document)
+    {
+        if (!document.Path.EndsWith(".story", StringComparison.Ordinal)) return;
+        var outcome = StoryIdentity.Reconcile(document.Document.Text, document.Path);
+        if (outcome.BrokenConfig is { } broken)
+        {
+            Report($"{Path.GetFileName(StoryConfigStore.PathFor(document.Path))}: {broken} — saved without reconciling the story's identity.");
+            return;
+        }
+        if (outcome.ConfigCreated is { } created)
+            _log.Line($"identity: {created} {outcome.Ifid} into {Path.GetFileName(StoryConfigStore.PathFor(document.Path))}");
+        if (outcome.SourceChanged && outcome.Ifid is { } ifid
+            && StoryHeaderIFID.Edit(ifid, document.Document.Text) is { } edit)
+        {
+            document.Document.Replace(edit.Offset, edit.Length, edit.Text);
+            _log.Line($"identity: the header's ifid line now reads {ifid}");
         }
     }
 
@@ -926,13 +967,19 @@ public partial class ShellWindow : Window
     /// was serving before. A story that has not been built yet is reported rather than
     /// served: the Play and Testing panes have nothing to show until `sharpee build` runs.
     /// </summary>
-    private async Task StartPanesAsync()
+    /// <param name="afterBuild">
+    /// True when a build just succeeded: the Play pane then loads the new bundle only when
+    /// the Play header's "Play after build" is on, as the macOS head's reloadAfterBuild does.
+    /// </param>
+    private async Task StartPanesAsync(bool afterBuild = false)
     {
         _door.Close();
 
         // From here until the new page is served, the testing pane shows no story's page:
         // a post still in flight from the old one is refused rather than routed (GH #855).
         _testingLoad = null;
+        _playLoad = null;
+        PlayHeader.SetLoaded(false);
 
         // With no story — and with one that is not built yet — the door still opens, on the
         // docs alone. Docs is the one pane that needs no story, and a person with nothing
@@ -972,20 +1019,32 @@ public partial class ShellWindow : Window
         // The load is current from the moment its server opens, not from when the page
         // finishes loading: the page posts during its own load (a restored view, a tree it
         // writes for itself), and those posts are its own.
-        var server = new PaneServer(built, RepoPaths.TestingSurface, RepoPaths.DocsTab, session.ToJsonString());
+        var server = new PaneServer(built, RepoPaths.TestingSurface, RepoPaths.DocsTab, session.ToJsonString())
+        {
+            // Read at serve time, so a Restart boots with whatever the header picked since.
+            PlaySurfaceScript = () => PlaySurface.Script(ShellState.PlayThemeChoice,
+                PlayThemeCatalog.StylesheetPaths(RepoPaths.PlayThemes)),
+            PlayThemesRoot = RepoPaths.PlayThemes,
+        };
         _testingLoad = new TestingLoad(server.LoadId, project, store);
+        var loadPlay = !afterBuild || ShellState.PlayAfterBuild;
+        if (loadPlay) SetPlayLoad(server.LoadId, built);
         _door.Open(server);
         _log.Line($"panes: door open for {project.Id}, load {server.LoadId} — {_door.Mechanism}");
 
         // Each pane is loaded ONCE, here. Switching tabs afterwards only changes which view
         // is visible, so the testing pane keeps its replay instead of redoing it.
-        var play = await NavigateAsync(PlayWeb, _door.PaneUri(PaneServer.PlayScheme, "index.html"), TimeSpan.FromSeconds(15));
+        var play = loadPlay && await NavigateAsync(PlayWeb, _door.PaneUri(PaneServer.PlayScheme, "index.html"), TimeSpan.FromSeconds(15));
+        PlayHeader.SetLoaded(play);
         var docs = await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
         var testing = await NavigateAsync(TestingWeb, _door.PaneUri(PaneServer.PlayScheme, "index-testing.html"), TimeSpan.FromSeconds(20));
-        _log.Line($"panes: loaded — play={play}, docs={docs}, testing={testing}");
+        _log.Line($"panes: loaded — play={(loadPlay ? play.ToString() : "skipped (Play after build is off)")}, docs={docs}, testing={testing}");
 
-        RightTabs.ActiveIndex = (int)RightTab.Play;
-        await ShowRightTabAsync(RightTab.Play);
+        // With Play after build off, the build's own tab stays forward rather than a Play pane
+        // still showing the previous build.
+        var front = loadPlay ? RightTab.Play : RightTab.Build;
+        RightTabs.ActiveIndex = (int)front;
+        await ShowRightTabAsync(front);
     }
 
     // ── The toolchain commands ───────────────────────────────────────────────
@@ -998,6 +1057,9 @@ public partial class ShellWindow : Window
     internal async Task BuildAsync()
     {
         if (_project is not { } project) { Report("build: nothing is open."); return; }
+
+        // A new build supersedes the last one's game errors, as in the macOS head.
+        ClearPlayErrors();
 
         var exit = await RunToolchainAsync("build", new[] { "build", project.StoryFile }, project.Folder);
         if (exit != 0) { BuildPill.Text = "build failed"; return; }
@@ -1031,7 +1093,7 @@ public partial class ShellWindow : Window
         LoadIndex(project);
 
         // Re-resolve rather than trust the pre-build answer: the bundle exists now.
-        await StartPanesAsync();
+        await StartPanesAsync(afterBuild: true);
         await LoadWorldMapAsync(project);
     }
 
@@ -1156,19 +1218,34 @@ public partial class ShellWindow : Window
         _documents.FirstOrDefault(d => string.Equals(d.Path, path, StringComparison.Ordinal))?.Document.Text;
 
     /// <summary>Whether a file's open buffer has unsaved edits.</summary>
-    private bool IsDirty(string path) =>
+    internal bool IsDirty(string path) =>
         _documents.FirstOrDefault(d => string.Equals(d.Path, path, StringComparison.Ordinal))?.Dirty ?? false;
 
     /// <summary>The last check's records whose fix still applies (ADR-409 D7.2).</summary>
     private IReadOnlyList<ComposeDiagnosticRecord> CurrentFixes() =>
         ComposeProblems.CurrentFixes(_composeRun, BufferOf, IsDirty);
 
-    /// <summary>Shows the Problems list on the Problems tab and the command log on the others.</summary>
+    /// <summary>The bottom panel's tabs, in strip order: Problems, Game Errors, Log.</summary>
+    internal const int BottomProblemsTab = 0, BottomGameErrorsTab = 1, BottomLogTab = 2;
+
+    /// <summary>Shows the Problems list, the Game Errors list, or the command log.</summary>
     /// <param name="index">The bottom tab chosen.</param>
-    private void ShowBottomTab(int index)
+    internal void ShowBottomTab(int index)
     {
-        ProblemsScroll.IsVisible = index == 0;
-        BottomText.IsVisible = index != 0;
+        ProblemsScroll.IsVisible = index == BottomProblemsTab;
+        GameErrors.IsVisible = index == BottomGameErrorsTab;
+        BottomText.IsVisible = index == BottomLogTab;
+    }
+
+    /// <summary>Sets one tab's badge and keeps the strip's others, then redraws the strip.</summary>
+    /// <param name="strip">The tab strip.</param>
+    /// <param name="index">The tab whose badge changes.</param>
+    /// <param name="count">The count to show; 0 hides the badge.</param>
+    private static void SetBadge(TabStripView strip, int index, int count)
+    {
+        var badges = new Dictionary<int, int>(strip.Badges) { [index] = count };
+        strip.Badges = badges;
+        strip.InvalidateVisual();
     }
 
     /// <summary>
@@ -1176,11 +1253,11 @@ public partial class ShellWindow : Window
     /// dot, code, message and site; a row with a current fix carries a button titled by
     /// the fix's label. Double-tapping a row reveals its range in the editor.
     /// </summary>
-    private void RenderProblems()
+    internal void RenderProblems()
     {
         ProblemsList.Children.Clear();
         var records = _composeRun?.Records ?? Array.Empty<ComposeDiagnosticRecord>();
-        BottomTabs.Badges = new Dictionary<int, int> { [0] = records.Count };
+        SetBadge(BottomTabs, BottomProblemsTab, records.Count);
         BottomTabs.InvalidateVisual();
         if (records.Count == 0)
         {
@@ -1346,15 +1423,6 @@ public partial class ShellWindow : Window
         if (applied > 0) await ComposeAsync();
     }
 
-    /// <summary>Builds and zips a distributable browser app (ADR-284), as Build ▸ Publish… does.</summary>
-    private async Task PublishAsync()
-    {
-        if (_project is not { } project) { Report("publish: nothing is open."); return; }
-
-        var exit = await RunToolchainAsync("publish", new[] { "publish", project.StoryFile }, project.Folder);
-        if (exit == 0) Report("publish: the distributable is in the story's dist/ folder.");
-    }
-
     /// <summary>Cancels the toolchain command now running, if any — Build ▸ Cancel Build, Test ▸ Cancel Test Run.</summary>
     private void CancelCommand()
     {
@@ -1456,6 +1524,9 @@ public partial class ShellWindow : Window
     private void OnPaneMessage(object? sender, PaneMessage message)
     {
         var count = _paneMessages[message.Handler] = _paneMessages.GetValueOrDefault(message.Handler) + 1;
+
+        // The Play pane's console hook: a runtime error for Game Errors and Diagnosis.
+        if (RoutePlayConsole(message)) return;
 
         // A testing-pane post belongs to the load that served its page, and only the
         // current load's posts are acted on. The view is reused across stories, so a post
@@ -1817,9 +1888,11 @@ public partial class ShellWindow : Window
     /// <summary>
     /// The right panel's tabs, in the order they are shown. Named because they used to be
     /// bare integers in a dozen call sites, which is a renumbering hunt every time a tab is
-    /// inserted — and the shipping app has three more to come (GH #488).
+    /// inserted. The strip's titles are these names (<c>Enum.GetNames</c>), so the strip and
+    /// the enum cannot drift apart. The order is the shipping app's
+    /// (SharpeeIDE/Play/RightPanelViewController.swift).
     /// </summary>
-    internal enum RightTab { Build, Play, Testing, Index, Documentation, World }
+    internal enum RightTab { Build, Play, Testing, Index, Diagnosis, Documentation, Publish, World }
 
     /// <summary>Total page→host messages received this run, across all handlers.</summary>
     private int PaneMessageCount => _paneMessages.Values.Sum();
@@ -1831,19 +1904,16 @@ public partial class ShellWindow : Window
     /// changes which view is visible — it does not reload anything. Reloading on every
     /// tab switch cost the testing pane its entire replay each time it was reopened.
     /// </summary>
-    /// <param name="index">0 Build, 1 Play, 2 Testing, 3 Documentation, 4 World.</param>
-    /// <remarks>
-    /// The shipping app's right panel carries eight tabs — Build, Play, Testing, Index,
-    /// Diagnosis, Documentation, Publish, World. This head has five of them; Index,
-    /// Diagnosis and Publish are tracked in GH #488 rather than shown as tabs that do
-    /// nothing.
-    /// </remarks>
+    /// <param name="tab">The tab to show.</param>
     internal Task ShowRightTabAsync(RightTab tab)
     {
         BuildLog.IsVisible = tab == RightTab.Build;
         PlayWeb.IsVisible = tab == RightTab.Play;
+        PlayHeader.IsVisible = tab == RightTab.Play;
         TestingWeb.IsVisible = tab == RightTab.Testing;
         IndexScroll.IsVisible = tab == RightTab.Index;
+        DiagnosisPane.IsVisible = tab == RightTab.Diagnosis;
+        PublishPane.IsVisible = tab == RightTab.Publish;
         DocsWeb.IsVisible = tab == RightTab.Documentation;
         WorldPane.IsVisible = tab == RightTab.World;
         return Task.CompletedTask;
@@ -2061,6 +2131,20 @@ public partial class ShellWindow : Window
         // checked, a declaration and the fix it takes, a reveal, and a dismissal that must
         // still be there on the next launch.
         await ProbeIncompleteAsync(project);
+
+        // GAME ERRORS AND DIAGNOSIS: the Play page throws, its own console hook posts, and
+        // the error is listed, badged and explained.
+        await ProbePlayErrorsAsync();
+
+        // THE PLAY HEADER: its controls, the surface chrome read back from the real page, a
+        // theme picked and restored, and a Restart.
+        await ProbePlayHeaderAsync();
+
+        // HEADER EDITS: Shipped Themes and Auto-Assertion through the editor, then undone.
+        await ProbeHeaderEditsAsync(project);
+
+        // PUBLISH: a real `sharpee publish` through the tab, to a zip outside the story.
+        await ProbePublishAsync(project);
 
         // The RUN BUTTON, clicked in the page — the path the menu item never exercises.
         // Its post had no handler at all until 2026-09-18, so the button could only sit at

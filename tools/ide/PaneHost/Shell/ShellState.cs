@@ -9,7 +9,10 @@
 // IT IS A CONVENIENCE, NEVER A SOURCE OF TRUTH. A missing, unreadable or stale file is a
 // normal state: the shell opens with nothing and says so. Nothing here throws outward.
 //
-// Public interface: ShellState — LastStoryFile (get/set).
+// Also the Play header's two settings, Play after build and the theme pick, which the macOS
+// head keeps in its own per-user state for the same reason.
+//
+// Public interface: ShellState — LastStoryFile, Recent, PlayAfterBuild, PlayThemeChoice.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json;
@@ -77,29 +80,76 @@ public static class ShellState
         }
         set
         {
-            try
+            // Opening a story is also what makes it recent, so the two are written
+            // together — a recent list maintained separately drifts from what was
+            // actually opened.
+            var recent = new List<string>();
+            if (value is not null) recent.Add(value);
+            recent.AddRange(Recent.Where(p => !string.Equals(p, value, StringComparison.Ordinal)));
+            Update(json =>
             {
-                var path = StatePath();
-                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                json["lastStoryFile"] = value;
+                json["recent"] = new JsonArray(recent.Take(RecentLimit).Select(p => (JsonNode)p!).ToArray());
+            });
+        }
+    }
 
-                // Opening a story is also what makes it recent, so the two are written
-                // together — a recent list maintained separately drifts from what was
-                // actually opened.
-                var recent = new List<string>();
-                if (value is not null) recent.Add(value);
-                recent.AddRange(Recent.Where(p => !string.Equals(p, value, StringComparison.Ordinal)));
+    /// <summary>
+    /// Whether a successful build loads into the Play pane — the Play header's "Play after
+    /// build" toggle. On unless the author turned it off; the macOS head keeps the same
+    /// value in its session state.
+    /// </summary>
+    public static bool PlayAfterBuild
+    {
+        get => ReadObject()?["playAfterBuild"] is JsonValue stored && stored.TryGetValue<bool>(out var on) ? on : true;
+        set => Update(json => json["playAfterBuild"] = value);
+    }
 
-                var json = new JsonObject
-                {
-                    ["lastStoryFile"] = value,
-                    ["recent"] = new JsonArray(recent.Take(RecentLimit).Select(p => (JsonNode)p!).ToArray()),
-                };
-                File.WriteAllText(path, json.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
-            }
-            catch
-            {
-                // Losing the memory of the last story is not worth failing a save or a quit over.
-            }
+    /// <summary>
+    /// The Play header's theme pick, or null for Story Default. Kept here, not in the page's
+    /// storage, because every Play boot clears that storage.
+    /// </summary>
+    public static string? PlayThemeChoice
+    {
+        get => ReadObject()?["playThemeChoice"] is JsonValue stored && stored.TryGetValue<string>(out var id) ? id : null;
+        set => Update(json =>
+        {
+            if (value is null) json.Remove("playThemeChoice");
+            else json["playThemeChoice"] = value;
+        });
+    }
+
+    /// <summary>The stored object, or null when there is none or it cannot be read.</summary>
+    private static JsonObject? ReadObject()
+    {
+        try
+        {
+            var path = StatePath();
+            return File.Exists(path) ? JsonNode.Parse(File.ReadAllText(path)) as JsonObject : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Changes some keys and keeps the rest, so one setting never erases another. A failure
+    /// to write is swallowed: losing a remembered setting is not worth failing a save or a quit.
+    /// </summary>
+    private static void Update(Action<JsonObject> change)
+    {
+        try
+        {
+            var path = StatePath();
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            var json = ReadObject() ?? new JsonObject();
+            change(json);
+            File.WriteAllText(path, json.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+        }
+        catch
+        {
+            // See the summary: a convenience, never a reason to fail.
         }
     }
 

@@ -189,8 +189,32 @@ Standing constraints for every phase:
 - **Files**: `tools/ide/PaneHost/Shell/`, `tools/ide/PaneHost/Editor/`, `tools/ide/PaneHost.Tests/`
 - **Exit state**: The right panel has the macOS head's eight tabs. No `NotYet` item remains in the menu bar. Game Errors shows symbolicated, translated Play errors. Rows 30, 38, 40 and 42 to 46, and 48 read "built" in `docs/work/avalonia-feature-complete/parity.md`, each with its evidence.
 - **Demonstration**: `grep -n "NotYet(" tools/ide/PaneHost/Shell/ShellWindow.axaml.cs` finds no call site. An `--app-exit-state` boot logs the eight right-panel tabs, a publish artifact written, the Play header's controls, and a header edit applied and undone. One run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes, with the ported translator, source-map, publish, header-edit, IFID, import and build-settings cases among the passing tests.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-29)
+- **Demonstrated**: 2026-11-30, session ec784f. [verified: the summary writer's own run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables on the final code read `Passed!  - Failed: 0, Passed: 487, Skipped: 0, Total: 487`, finished 2026-11-30T05:15:59Z] [reported by session, unverified: the `--app-exit-state` boot and the `xcodebuild` SourceMapTests/PlayErrorSymbolicatorTests run have no event row; the log's last test row is "Tests ran (status unverified)" at 2026-11-30T04:45:24Z, before the session's last edits]
+  - Rows 30, 38, 42 to 46 and 48 read "built (Phase 4)" in `parity.md`, each with its evidence.
+  - Row 40 (Build Settings) reads "don't mirror", by David's ruling "1a" (2026-11-30). Nothing in the macOS head presents the sheet; it builds a monorepo command (ADR-185) with a retired Zifmia client.
+  - `grep -n "NotYet(" tools/ide/PaneHost/Shell/ShellWindow.axaml.cs` finds only the helper's definition (line 400), no call site.
+  - One run of `dotnet run --no-build --project tools/ide/PaneHost/PaneHost.csproj -- --app-exit-state <scratchpad>/stories/lodge/lodge.story` (with `SHARPEE_IDE_TOOLCHAIN`), exit 0, ended `app exit state: done`. It logged:
+    - `native menu: 6 top-level, 38 enabled, 0 disabled`
+    - `right panel: 8 tab(s) — Build, Play, Testing, Index, Diagnosis, Documentation, Publish, World`
+    - `game errors: 1 listed, badge 1, tab Game Errors selected, panel shown=True`
+    - `diagnosis: tab Diagnosis shown=True, badge 1, sections title / What happened / How to fix / Original error`
+    - `play header: visible=True, loaded=True, restart=True, play after build=True, themes Story Default | Classic | Modern Dark | Paper | Retro Terminal | System 6`
+    - `play surface: seed=42, client menu bar display=none, data-theme=paper`
+    - `play theme: picked modern-dark → data-theme=modern-dark, stylesheet linked=true`
+    - `play restart: loaded=True, storage marker after the reboot=null`
+    - `header edit: shipped themes toggle applied=True → themes: paper; auto-assertion applied=True → room-description; disk untouched=True`
+    - `header edit undone: buffer as it was=True`
+    - `publish: … succeeded=True, artifact lodge-exit-state.zip 499926 bytes`
+  - One run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables set: `Passed!  - Failed: 0, Passed: 487, Skipped: 0, Total: 487`. The passing cases include the ported translator, source-map, symbolicator, publish, publish-source, IFID and identity, themes, auto-assertion, import and Play-header cases.
+  - Real-path cases on the vendored toolchain cover:
+    - a published zip;
+    - a refusal for a story with no identity;
+    - publishing on a save-minted identity;
+    - a build shipping exactly the toggled themes;
+    - an extracted declaration composing clean;
+    - the decoder agreeing with Node's on about 1,000 positions of a real build.
+  - #858 is fixed in both heads by David's "2a": `xcodebuild … -only-testing:SharpeeIDETests/SourceMapTests -only-testing:SharpeeIDETests/PlayErrorSymbolicatorTests` gave `Executed 11 tests, with 0 failures`, `TEST SUCCEEDED`.
+- **Status**: DONE
 
 ### Phase 5: Editor and compose gaps (parity rows 23, 24, 27 to 29, 31, 33, 41)
 - **Tier**: Medium
@@ -209,7 +233,7 @@ Standing constraints for every phase:
 - **Exit state**: Rows 23, 24, 27 to 29, 31, 33 and 41 read "built" in `docs/work/avalonia-feature-complete/parity.md`, each with its evidence. The light palette is shown in a capture of the window.
 - **Demonstration**: One run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes with the ported cases. An `--app-exit-state` boot logs Run Tests' streamed results. The re-measured style-pass figure is quoted beside the original 7.41 ms. A light-appearance capture of the Avalonia window is in `docs/work/avalonia-feature-complete/`. For #844, the SharpeeIDE scheme's `SyntaxHighlighterTests` pass.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-11-29)
 
 ### Phase 6: Application shell and launch gaps (parity rows 2 to 4, 6 to 9, 11, 12, 15, 19, 20)
 - **Tier**: Large

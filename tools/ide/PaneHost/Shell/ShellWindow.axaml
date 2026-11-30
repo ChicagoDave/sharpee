@@ -90,6 +90,9 @@
                                   HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                         <StackPanel x:Name="ProblemsList" Margin="6,2" Spacing="1" />
                     </ScrollViewer>
+                    <!-- The Game Errors tab: Play runtime errors, symbolicated through the
+                         bundle's source map and translated (ADR-181; GameErrorsView.cs). -->
+                    <shell:GameErrorsView x:Name="GameErrors" Grid.Row="1" IsVisible="False" />
                 </Grid>
             </Grid>
 
@@ -108,13 +111,20 @@
                     <!-- The build log, which the shipping app shows in its own Build tab. -->
                     <TextBox x:Name="BuildLog" IsVisible="False" AcceptsReturn="True" IsReadOnly="True"
                              FontFamily="Menlo" FontSize="11" BorderThickness="0" />
-                    <NativeWebView x:Name="PlayWeb" IsVisible="False" />
+                    <!-- The Play header (PlayHeaderView.cs) over the Play page: shown and hidden
+                         with it, the page starting below the bar. -->
+                    <shell:PlayHeaderView x:Name="PlayHeader" IsVisible="False" VerticalAlignment="Top" />
+                    <NativeWebView x:Name="PlayWeb" IsVisible="False" Margin="0,30,0,0" />
                     <NativeWebView x:Name="TestingWeb" IsVisible="False" />
                     <ScrollViewer x:Name="IndexScroll" IsVisible="False"
                                   HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                         <shell:IndexPaneView x:Name="IndexPane" />
                     </ScrollViewer>
+                    <!-- The Diagnosis tab: the focused game error, explained (ErrorDiagnosisView.cs). -->
+                    <shell:ErrorDiagnosisView x:Name="DiagnosisPane" IsVisible="False" />
                     <NativeWebView x:Name="DocsWeb" IsVisible="False" />
+                    <!-- The Publish tab: `sharpee publish` to a chosen zip, streamed (PublishView.cs). -->
+                    <shell:PublishView x:Name="PublishPane" IsVisible="False" />
                     <!--
                       The World tab's three sub-panes, as the shipping app segments them
                       (SharpeeIDE/World/WorldView.swift): Map, Reach, Incomplete. Incomplete

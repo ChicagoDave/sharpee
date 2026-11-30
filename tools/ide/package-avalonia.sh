@@ -157,7 +157,7 @@ bash "$IDE_DIR/vendor-toolchain.sh" "$PUBLISH" --arch "$ARCH"
 # someone else's test story.
 step "Staging product assets"
 readonly SWIFT_RESOURCES="$IDE_DIR/SharpeeIDE/Resources"
-for asset in testing-surface docs-tab; do
+for asset in testing-surface docs-tab play-themes; do
   [ -d "$SWIFT_RESOURCES/$asset" ] || die "missing product asset: $SWIFT_RESOURCES/$asset"
   cp -a "$SWIFT_RESOURCES/$asset" "$PUBLISH/$asset"
 done
@@ -177,7 +177,7 @@ node "$IDE_DIR/editor-bridge/build.mjs" \
 [ -s "$LEXER_SRC" ] || die "the bridge build reported success but wrote no $LEXER_SRC."
 mkdir -p "$PUBLISH/editor-bridge"
 cp "$LEXER_SRC" "$PUBLISH/editor-bridge/lexer-server.js"
-echo "    testing-surface, docs-tab, editor-bridge/lexer-server.js"
+echo "    testing-surface, docs-tab, play-themes, editor-bridge/lexer-server.js"
 
 # --- 3. Icon -------------------------------------------------------
 # Built from the asset catalog at package time rather than committed as a

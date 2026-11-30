@@ -159,6 +159,14 @@ public static class RepoPaths
         checkout: new[] { "tools", "ide", "SharpeeIDE", "Resources", "docs-tab" });
 
     /// <summary>
+    /// The built-in Play themes — platform-browser's set as `vendor-play-themes.sh` mirrors it
+    /// for the Swift app — which the Play header offers and the Play page backfills.
+    /// </summary>
+    public static string PlayThemes => ProductAsset(
+        bundled: new[] { "play-themes" },
+        checkout: new[] { "tools", "ide", "SharpeeIDE", "Resources", "play-themes" });
+
+    /// <summary>
     /// The editor's lexer bridge, built from `tools/ide/editor-bridge` by its own `build.mjs`.
     /// Absent until that build has run, which the editor reports rather than crashing on.
     /// </summary>

@@ -51,4 +51,14 @@ final class SourceMapTests: XCTestCase {
         XCTAssertEqual(map.originalPosition(generatedLine: 1, generatedColumn: 0)?.line, 3) // oLine2 -> line3
         XCTAssertEqual(map.originalPosition(generatedLine: 1, generatedColumn: 5)?.line, 2) // oLine1 -> line2
     }
+
+    func testASegmentWithNoSourceEndsTheMappingBeforeIt() {
+        // GH #858. "AAAA,K,CACA": col 0 -> line 1; col 5 starts an unmapped run (a
+        // one-value segment); col 6 -> line 2. The run maps nowhere, not to line 1.
+        let json = #"{"version":3,"sources":["a.ts"],"names":[],"mappings":"AAAA,K,CACA"}"#
+        let map = SourceMap(data: Data(json.utf8))!
+        XCTAssertEqual(map.originalPosition(generatedLine: 1, generatedColumn: 4)?.line, 1)
+        XCTAssertNil(map.originalPosition(generatedLine: 1, generatedColumn: 5))
+        XCTAssertEqual(map.originalPosition(generatedLine: 1, generatedColumn: 6)?.line, 2)
+    }
 }
