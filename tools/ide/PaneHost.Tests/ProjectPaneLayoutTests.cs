@@ -2,8 +2,9 @@
 // its child, and a collapse never becomes the width the pane reopens at.
 //
 // No stub and no real-path caveat (rule 13a): ProjectPaneLayoutRules owns no dependency.
-// The binding to the live grid is exercised by `--shell-probe`, which reads the column's
-// measured width back off the running window.
+// The binding to the live grid is exercised by ShellWindowRouteTests'
+// collapsing_the_project_pane_… case, which reads the column's measured width back off
+// the laid-out window under headless Avalonia.
 //
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's shell.

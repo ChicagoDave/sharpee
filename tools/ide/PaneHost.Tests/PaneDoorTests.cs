@@ -115,4 +115,37 @@ public class PaneDoorTests
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
         await Assert.ThrowsAnyAsync<Exception>(() => http.GetAsync(uri));
     }
+
+    // ── the envelope the shim posts, read back (GH #855) ──
+
+    [Fact]
+    public void the_door_reads_the_handler_body_and_load_off_the_shims_envelope()
+    {
+        var message = LoopbackPaneDoor.ReadEnvelope(
+            "{\"handler\":\"testingSurface\",\"body\":\"{\\\"run\\\":true}\",\"load\":\"0123456789abcdef0123456789abcdef\"}",
+            view: null);
+
+        Assert.Equal("testingSurface", message.Handler);
+        Assert.Equal("{\"run\":true}", message.Body);
+        Assert.Equal("0123456789abcdef0123456789abcdef", message.Load);
+    }
+
+    [Fact]
+    public void an_envelope_without_a_load_reads_as_one_with_no_load()
+    {
+        var message = LoopbackPaneDoor.ReadEnvelope("{\"handler\":\"testingSurface\",\"body\":\"{}\"}", view: null);
+
+        Assert.Equal("testingSurface", message.Handler);
+        Assert.Null(message.Load);
+    }
+
+    [Fact]
+    public void a_post_that_is_not_the_envelope_surfaces_raw_under_the_unknown_handler()
+    {
+        var message = LoopbackPaneDoor.ReadEnvelope("plain text", view: null);
+
+        Assert.Equal("?", message.Handler);
+        Assert.Equal("plain text", message.Body);
+        Assert.Null(message.Load);
+    }
 }

@@ -103,7 +103,7 @@ public sealed class StoryOpenRequestsTests : IDisposable
         var args = new[] { "-psn_0_12345", "--light", Path.Combine(_root, "gone.story"), story };
 
         Assert.Equal(story, StoryOpenRequests.StoryArgument(args));
-        Assert.Null(StoryOpenRequests.StoryArgument(new[] { "--shell-probe" }));
+        Assert.Null(StoryOpenRequests.StoryArgument(new[] { "--app-exit-state" }));
         Assert.Null(StoryOpenRequests.StoryArgument(null));
     }
 }

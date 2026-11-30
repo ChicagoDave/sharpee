@@ -1,0 +1,641 @@
+// The ShellWindow routes that take a pane post to its effect, driven on the real window
+// under headless Avalonia (GH #854, #855, #484).
+//
+// STUB JUSTIFICATION (rule 13a): the pane door is RecordingPaneDoor, scaffolding for
+// LoopbackPaneDoor and the web engine behind it. Everything past the door is the real code
+// path: ShellWindow.OnPaneMessage, TestingSessionStore writing a real sidecar,
+// TestingSurfacePosts.ApplyTreeWrite writing a real tree, the real AvaloniaEdit editor, and
+// for the build, check and test cases the real vendored toolchain (SHARPEE_IDE_TOOLCHAIN). The door's real
+// path is the `--app-exit-state <story> --then <story>` run, which drives LoopbackPaneDoor.
+//
+// Public interface: xunit test class, no production surface.
+// Owner context: tools/ide — the Avalonia desktop head's test suite.
+
+using Avalonia.Media;
+using Avalonia.Threading;
+using PaneHost.Hosting;
+using PaneHost.Shell;
+using PaneHost.Theme;
+
+namespace PaneHost.Tests;
+
+[Collection(AppStateCollection.Name)]
+public sealed class ShellWindowRouteTests : IDisposable
+{
+    /// <summary>This test's own scratch: its stories, its sidecars and its remembered story.</summary>
+    private readonly string _scratch = Path.Combine(HeadlessShell.ScratchRoot, "route-" + Guid.NewGuid().ToString("N"));
+
+    private string ApplicationData => Path.Combine(_scratch, "app-data");
+
+    public ShellWindowRouteTests()
+    {
+        Directory.CreateDirectory(_scratch);
+        ShellState.DirectoryOverride = Path.Combine(_scratch, "state");
+    }
+
+    public void Dispose()
+    {
+        ShellState.DirectoryOverride = null;
+        try { Directory.Delete(_scratch, recursive: true); } catch { /* a leftover temp dir is not a failure */ }
+    }
+
+    /// <summary>Three lines; "whetstone" sits at line 3, column 7, nine long.</summary>
+    private const string LarderText = "story: Larder\n\n  The whetstone rests here.\n";
+
+    /// <summary>
+    /// A story folder in scratch. "Built" is a `dist/web/&lt;id&gt;/` directory, which is all
+    /// <see cref="StoryProject.IsBuilt"/> reads; nothing here is served, the door is recording.
+    /// </summary>
+    private StoryProject Story(string id, bool built, string text = LarderText)
+    {
+        var folder = Path.Combine(_scratch, id);
+        Directory.CreateDirectory(folder);
+        File.WriteAllText(Path.Combine(folder, id + ".story"), text);
+        if (built)
+        {
+            Directory.CreateDirectory(Path.Combine(folder, "dist", "web", id));
+            File.WriteAllText(Path.Combine(folder, "dist", "web", id, "index.html"), "<!doctype html>");
+        }
+        return StoryProject.Resolve(Path.Combine(folder, id + ".story"))!;
+    }
+
+    private (ShellWindow Window, RecordingPaneDoor Door) Window()
+    {
+        var door = new RecordingPaneDoor();
+        var window = new ShellWindow(door, ApplicationData, runStartup: false);
+        window.Show();
+        return (window, door);
+    }
+
+    private string SidecarFor(StoryProject project) =>
+        TestingSessionStore.PathFor(project.Id, project.Folder, ApplicationData);
+
+    /// <summary>Lets fire-and-forget routes the post started run to their end.</summary>
+    private static async Task Settle()
+    {
+        for (var i = 0; i < 3; i++)
+            await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+    }
+
+    private static string ViewPost(string active) =>
+        "{\"state\":{\"active\":\"" + active + "\",\"dialogs\":[],\"collapsed\":[]}}";
+
+    private const string TreePost = "{\"tree\":{\"written\":{\"abcd1234.json\":\"{}\\n\"},\"removed\":[]}}";
+
+    private const string WhetstonePost = "{\"openSource\":{\"file\":null,\"line\":3,\"column\":7,\"length\":9}}";
+
+    // ── the window itself ──────────────────────────────────────────────────
+
+    [Fact]
+    public Task the_window_builds_headless_and_configures_its_three_panes_on_the_door() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await Task.Yield();
+
+            Assert.Equal(3, door.ConfiguredCount);
+            window.Close();
+        });
+
+    // ── #854: a post from the current page reaches its effect ───────────────
+
+    [Fact]
+    public Task a_state_post_from_the_current_page_writes_the_story_sidecar() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+            await window.OpenProjectAsync(larder);
+            Assert.False(File.Exists(SidecarFor(larder)));
+
+            door.Post(window.TestingWeb, "testingSurface", ViewPost("ldgmain1"), door.Opened[^1].LoadId);
+            await Settle();
+
+            var reread = new TestingSessionStore(SidecarFor(larder));
+            Assert.True(reread.Load());
+            Assert.Equal("ldgmain1", reread.ViewState!["active"]!.GetValue<string>());
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_tree_post_from_the_current_page_writes_into_the_story_tree() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+            await window.OpenProjectAsync(larder);
+            var written = Path.Combine(larder.Folder, "larder.tests", "abcd1234.json");
+            Assert.False(File.Exists(written));
+
+            door.Post(window.TestingWeb, "testingSurface", TreePost, door.Opened[^1].LoadId);
+            await Settle();
+
+            Assert.Equal("{}\n", File.ReadAllText(written));
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_lens_cards_source_post_selects_its_phrase_in_the_editor() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            Assert.Equal(string.Empty, window.Editor.SelectedText);
+
+            door.Post(window.TestingWeb, "testingSurface", WhetstonePost, door.Opened[^1].LoadId);
+            await Settle();
+
+            Assert.Equal("whetstone", window.Editor.SelectedText);
+            Assert.Equal(3, window.Editor.TextArea.Caret.Line);
+            window.Close();
+        });
+
+    // ── #855: a post from the previous story's page is refused ─────────────
+
+    [Fact]
+    public Task a_late_state_post_from_the_previous_story_leaves_both_sidecars_alone() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+            var pantry = Story("pantry", built: true);
+            await window.OpenProjectAsync(larder);
+            var larderLoad = door.Opened[^1].LoadId;
+            await window.OpenProjectAsync(pantry);
+            Assert.NotEqual(larderLoad, door.Opened[^1].LoadId);
+
+            door.Post(window.TestingWeb, "testingSurface", ViewPost("ldgmain1"), larderLoad);
+            await Settle();
+
+            Assert.False(File.Exists(SidecarFor(pantry)));
+            Assert.False(File.Exists(SidecarFor(larder)));
+            Assert.Contains($"testing: refused a testingSurface post from load {larderLoad}",
+                File.ReadAllText(HeadlessShell.ShellLog));
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_late_tree_post_from_the_previous_story_writes_into_neither_tree() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+            var pantry = Story("pantry", built: true);
+            await window.OpenProjectAsync(larder);
+            var larderLoad = door.Opened[^1].LoadId;
+            await window.OpenProjectAsync(pantry);
+
+            door.Post(window.TestingWeb, "testingSurface", TreePost, larderLoad);
+            await Settle();
+
+            Assert.False(Directory.Exists(Path.Combine(pantry.Folder, "pantry.tests")));
+            Assert.False(Directory.Exists(Path.Combine(larder.Folder, "larder.tests")));
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_late_source_post_from_the_previous_story_selects_nothing_in_the_next() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            var larderLoad = door.Opened[^1].LoadId;
+            await window.OpenProjectAsync(Story("pantry", built: true));
+
+            door.Post(window.TestingWeb, "testingSurface", WhetstonePost, larderLoad);
+            await Settle();
+
+            Assert.Equal(string.Empty, window.Editor.SelectedText);
+            window.Close();
+        });
+
+    /// <summary>
+    /// Starts opening <paramref name="next"/> and returns while its open is still reading the
+    /// story file: the editor's story has moved on, but the testing pane still shows the
+    /// previous story's page and its load is still current.
+    /// </summary>
+    private static Task OpenWithoutServing(ShellWindow window, RecordingPaneDoor door, StoryProject next)
+    {
+        var served = door.Opened.Count;
+        var opening = window.OpenProjectAsync(next);
+        Assert.False(opening.IsCompleted, "the open finished synchronously; there is no window to post into");
+        Assert.Equal(served, door.Opened.Count);
+        return opening;
+    }
+
+    [Fact]
+    public Task a_tree_post_while_the_next_story_opens_lands_in_the_tree_its_page_was_loaded_for() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+            var pantry = Story("pantry", built: true);
+            await window.OpenProjectAsync(larder);
+            var larderLoad = door.Opened[^1].LoadId;
+
+            var opening = OpenWithoutServing(window, door, pantry);
+            door.Post(window.TestingWeb, "testingSurface", TreePost, larderLoad);
+            await opening;
+
+            Assert.Equal("{}\n", File.ReadAllText(Path.Combine(larder.Folder, "larder.tests", "abcd1234.json")));
+            Assert.False(Directory.Exists(Path.Combine(pantry.Folder, "pantry.tests")));
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_source_post_while_the_next_story_opens_selects_nothing() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            var larderLoad = door.Opened[^1].LoadId;
+
+            var opening = OpenWithoutServing(window, door, Story("pantry", built: true));
+            door.Post(window.TestingWeb, "testingSurface", WhetstonePost, larderLoad);
+            await opening;
+            await Settle();
+
+            Assert.Equal(string.Empty, window.Editor.SelectedText);
+            Assert.Equal(1, window.Editor.TextArea.Caret.Line);
+            window.Close();
+        });
+
+    /// <summary>A turn record whose marker shows up in whatever script relays it.</summary>
+    private static string TurnRecord(string marker) => "{\"turn\":1,\"output\":\"" + marker + "\"}";
+
+    [Fact]
+    public Task a_turn_record_from_the_current_page_is_relayed_back_into_the_testing_pane() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+
+            door.Post(window.TestingWeb, "turnEvents", TurnRecord("current-record"), door.Opened[^1].LoadId);
+            await Settle();
+
+            var relayed = Assert.Single(door.Scripts, s => s.Script.Contains("current-record"));
+            Assert.Same(window.TestingWeb, relayed.View);
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_turn_record_from_the_previous_storys_page_is_not_relayed() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            var larderLoad = door.Opened[^1].LoadId;
+            await window.OpenProjectAsync(Story("pantry", built: true));
+
+            door.Post(window.TestingWeb, "turnEvents", TurnRecord("stale-record"), larderLoad);
+            await Settle();
+
+            Assert.DoesNotContain(door.Scripts, s => s.Script.Contains("stale-record"));
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_testing_post_that_carries_no_load_is_refused() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+            await window.OpenProjectAsync(larder);
+
+            door.Post(window.TestingWeb, "testingSurface", ViewPost("ldgmain1"), load: null);
+            await Settle();
+
+            Assert.False(File.Exists(SidecarFor(larder)));
+            Assert.Contains("testing: refused a testingSurface post from load <none>",
+                File.ReadAllText(HeadlessShell.ShellLog));
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_post_reaching_an_unbuilt_story_is_refused_because_its_pane_shows_no_page() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+            var pantry = Story("pantry", built: false);
+            await window.OpenProjectAsync(larder);
+            var larderLoad = door.Opened[^1].LoadId;
+            await window.OpenProjectAsync(pantry);
+
+            door.Post(window.TestingWeb, "testingSurface", ViewPost("ldgmain1"), larderLoad);
+            await Settle();
+
+            Assert.False(File.Exists(SidecarFor(larder)));
+            Assert.Contains("the pane shows no story's page", File.ReadAllText(HeadlessShell.ShellLog));
+            window.Close();
+        });
+
+    // ── #484: open, save, build, pane switch ───────────────────────────────
+
+    [Fact]
+    public Task opening_a_built_story_serves_its_bundle_to_all_three_panes_and_remembers_it() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+
+            await window.OpenProjectAsync(larder);
+
+            Assert.Single(door.Opened);
+            Assert.True(door.IsOpen);
+            Assert.Equal(
+                new[]
+                {
+                    $"{PaneServer.PlayScheme}/index.html",
+                    $"{PaneServer.DocsScheme}/index.html",
+                    $"{PaneServer.PlayScheme}/index-testing.html",
+                },
+                door.Navigations.Select(n => n.Uri.AbsolutePath.TrimStart('/')));
+            Assert.Same(window.TestingWeb, door.Navigations[^1].View);
+            Assert.Equal(LarderText, window.Editor.Text);
+            Assert.Equal(larder.StoryFile, ShellState.LastStoryFile);
+            Assert.True(window.PlayWeb.IsVisible);
+            window.Close();
+        });
+
+    [Fact]
+    public Task opening_an_unbuilt_story_serves_the_docs_pane_alone() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+
+            await window.OpenProjectAsync(Story("pantry", built: false));
+
+            Assert.Equal(new[] { $"{PaneServer.DocsScheme}/index.html" }, door.Navigations.Select(n => n.Uri.AbsolutePath.TrimStart('/')));
+            Assert.Same(window.DocsWeb, door.Navigations[0].View);
+            Assert.True(window.DocsWeb.IsVisible);
+            Assert.False(window.TestingWeb.IsVisible);
+            Assert.Equal("not built", window.BuildPill.Text);
+            window.Close();
+        });
+
+    [Fact]
+    public Task saving_writes_the_buffer_and_tells_the_testing_pane_its_build_moved() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            var larder = Story("larder", built: true);
+            await window.OpenProjectAsync(larder);
+            window.Editor.Document.Insert(window.Editor.Document.TextLength, "  A crock of salt.\n");
+
+            await window.SaveAsync();
+
+            Assert.Equal(LarderText + "  A crock of salt.\n", File.ReadAllText(larder.StoryFile));
+            Assert.Equal("unbuilt changes", window.BuildPill.Text);
+            var told = Assert.Single(door.Scripts, s => s.Script.Contains("buildChanged(\""));
+            Assert.Same(window.TestingWeb, told.View);
+            window.Close();
+        });
+
+    [Fact]
+    public Task saving_with_nothing_open_writes_nothing_and_says_so() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+
+            await window.SaveAsync();
+
+            Assert.Contains("save: nothing is open.", window.BuildLog.Text);
+            Assert.Empty(door.Scripts);
+            window.Close();
+        });
+
+    [Fact]
+    public Task building_with_nothing_open_opens_nothing_and_says_so() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+
+            await window.BuildAsync();
+
+            Assert.Contains("build: nothing is open.", window.BuildLog.Text);
+            Assert.Empty(door.Opened);
+            window.Close();
+        });
+
+    /// <summary>
+    /// Runs <paramref name="body"/> with the real vendored toolchain as the host
+    /// (SHARPEE_IDE_TOOLCHAIN), putting the previous host back afterwards.
+    /// </summary>
+    private static async Task WithToolchain(Func<Task> body)
+    {
+        var previous = HostServices.Current;
+        HostServices.Current = new NativeHostServices(CapabilityPaths.ToolchainRoot);
+        try { await body(); }
+        finally { HostServices.Current = previous; }
+    }
+
+    /// <summary>An unbuilt scratch copy of test-stories/scullery: its story and its test tree.</summary>
+    private StoryProject Scullery()
+    {
+        var source = Path.Combine(RepoPaths.RepoRoot, "test-stories", "scullery");
+        var folder = Path.Combine(_scratch, "scullery");
+        Directory.CreateDirectory(folder);
+        File.Copy(Path.Combine(source, "scullery.story"), Path.Combine(folder, "scullery.story"));
+        foreach (var file in Directory.GetFiles(Path.Combine(source, "scullery.tests")))
+        {
+            Directory.CreateDirectory(Path.Combine(folder, "scullery.tests"));
+            File.Copy(file, Path.Combine(folder, "scullery.tests", Path.GetFileName(file)));
+        }
+        return StoryProject.Resolve(Path.Combine(folder, "scullery.story"))!;
+    }
+
+    [Fact]
+    public Task a_build_that_fails_says_so_and_does_not_serve_the_panes_again() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var (window, door) = Window();
+            var broken = Story("broken", built: false, text: "this is not a story header\n");
+            await window.OpenProjectAsync(broken);
+            var served = door.Opened.Count;
+
+            await window.BuildAsync();
+
+            Assert.Equal("build failed", window.BuildPill.Text);
+            Assert.False(broken.IsBuilt);
+            Assert.Equal(served, door.Opened.Count);
+            Assert.DoesNotContain("✓ Build succeeded.", window.BuildLog.Text);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_second_command_while_one_is_running_is_refused() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var (window, door) = Window();
+            var project = Scullery();
+            await window.OpenProjectAsync(project);
+
+            var first = window.BuildAsync();
+            Assert.False(first.IsCompleted, "the build finished before a second command could be tried");
+            await window.BuildAsync();
+            await window.ComposeAsync();
+            await first;
+
+            Assert.Contains("build: another command is already running.", window.BuildLog.Text);
+            Assert.Contains("check: another command is already running.", window.BuildLog.Text);
+            Assert.Equal(1, window.BuildLog.Text!.Split('\n').Count(l => l.StartsWith("$ sharpee build")));
+            Assert.True(project.IsBuilt);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task checking_a_clean_story_reads_gate_clean() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var (window, _) = Window();
+            await window.OpenProjectAsync(Scullery());
+
+            await window.ComposeAsync();
+
+            Assert.Equal("gate-clean", window.BuildPill.Text);
+            Assert.Equal("check ok", window.StatusText.Text);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task checking_reads_the_unsaved_buffer_not_the_file_on_disk() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var (window, _) = Window();
+            var project = Scullery();
+            await window.OpenProjectAsync(project);
+            var onDisk = File.ReadAllText(project.StoryFile);
+            window.Editor.Document.Insert(window.Editor.Document.TextLength, "\nthis line is not chord\n");
+
+            await window.ComposeAsync();
+
+            Assert.Equal("gate errors", window.BuildPill.Text);
+            Assert.DoesNotContain(": 0 problem(s)", window.BuildLog.Text);
+            Assert.Equal(onDisk, File.ReadAllText(project.StoryFile));
+            window.Close();
+        }));
+
+    [Fact]
+    public Task running_a_built_storys_tests_reports_that_they_passed() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var (window, _) = Window();
+            await window.OpenProjectAsync(Scullery());
+            await window.BuildAsync();
+
+            await window.RunTestsAsync();
+
+            Assert.Equal("tests passed", window.StatusText.Text);
+            Assert.Contains("— test exited 0", window.BuildLog.Text);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task building_a_story_with_the_real_toolchain_serves_its_fresh_bundle_under_a_new_load() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var previous = HostServices.Current;
+            HostServices.Current = new NativeHostServices(CapabilityPaths.ToolchainRoot);
+            try
+            {
+                var (window, door) = Window();
+                var project = Scullery();
+                await window.OpenProjectAsync(project);
+                Assert.False(project.IsBuilt);
+                Assert.DoesNotContain(door.Navigations, n => n.View == window.TestingWeb);
+
+                await window.BuildAsync();
+
+                Assert.True(project.IsBuilt);
+                Assert.Equal("built", window.BuildPill.Text);
+                Assert.Contains("✓ Build succeeded.", window.BuildLog.Text);
+                Assert.Equal(2, door.Opened.Count);
+                Assert.Same(window.TestingWeb, door.Navigations[^1].View);
+
+                // The fresh load is the current one: its post is acted on.
+                door.Post(window.TestingWeb, "testingSurface", ViewPost("scl00001"), door.Opened[^1].LoadId);
+                await Settle();
+                Assert.True(File.Exists(SidecarFor(project)));
+                window.Close();
+            }
+            finally
+            {
+                HostServices.Current = previous;
+            }
+        });
+
+    // ── the two shell defects reported 2026-09-18, read back off the laid-out window ──
+    // These were the `--shell-probe` run's checks until it was removed (GH #498).
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task the_rail_glyphs_ink_differs_from_the_rail_in_either_palette(bool dark) =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var wasDark = ThemeTokens.IsDark;
+            try
+            {
+                var (window, _) = Window();
+                ThemeTokens.Apply(dark);
+                await Settle();
+
+                var ink = Assert.IsAssignableFrom<ISolidColorBrush>(window.ProjectToggle.Foreground).Color;
+                var rail = Assert.IsAssignableFrom<ISolidColorBrush>(window.Rail.Background).Color;
+                // The probe's threshold: a summed channel distance under 90 read as invisible.
+                Assert.True(Math.Abs(ink.R - rail.R) + Math.Abs(ink.G - rail.G) + Math.Abs(ink.B - rail.B) > 90,
+                    $"ink {ink} on rail {rail} in the {(dark ? "dark" : "light")} palette");
+                window.Close();
+            }
+            finally
+            {
+                ThemeTokens.Apply(wasDark);
+            }
+        });
+
+    [Fact]
+    public Task collapsing_the_project_pane_takes_its_column_to_zero_and_reopening_restores_it() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, _) = Window();
+            window.UpdateLayout();
+            var shown = window.Body.ColumnDefinitions[1].ActualWidth;
+            var editorShown = window.Body.ColumnDefinitions[3].ActualWidth;
+            Assert.True(shown > 0, "the project column has no width before the collapse");
+
+            window.SetProjectPaneVisible(false);
+            await Settle();
+            window.UpdateLayout();
+            Assert.Equal(0, window.Body.ColumnDefinitions[1].ActualWidth);
+            Assert.True(window.Body.ColumnDefinitions[3].ActualWidth > editorShown, "the editor did not take the space");
+
+            window.SetProjectPaneVisible(true);
+            await Settle();
+            window.UpdateLayout();
+            Assert.Equal(shown, window.Body.ColumnDefinitions[1].ActualWidth);
+            window.Close();
+        });
+
+    [Theory]
+    [InlineData((int)ShellWindow.RightTab.Build)]
+    [InlineData((int)ShellWindow.RightTab.Play)]
+    [InlineData((int)ShellWindow.RightTab.Testing)]
+    [InlineData((int)ShellWindow.RightTab.Documentation)]
+    public Task switching_the_right_pane_shows_that_pane_alone(int index) =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            // An int, not the enum: RightTab is internal and a public theory cannot take it.
+            var tab = (ShellWindow.RightTab)index;
+            var (window, _) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+
+            await window.ShowRightTabAsync(tab);
+
+            Assert.Equal(tab == ShellWindow.RightTab.Build, window.BuildLog.IsVisible);
+            Assert.Equal(tab == ShellWindow.RightTab.Play, window.PlayWeb.IsVisible);
+            Assert.Equal(tab == ShellWindow.RightTab.Testing, window.TestingWeb.IsVisible);
+            Assert.Equal(tab == ShellWindow.RightTab.Documentation, window.DocsWeb.IsVisible);
+            window.Close();
+        });
+}

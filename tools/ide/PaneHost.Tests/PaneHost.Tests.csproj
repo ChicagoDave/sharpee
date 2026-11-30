@@ -8,6 +8,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The headless platform the ShellWindow route tests drive the real window on. The base
+         package, not Avalonia.Headless.XUnit: that one requires xUnit v3, and this suite stays
+         on xUnit 2.9.3 (David's ruling 2026-11-29). Its version follows the Avalonia pin. -->
+    <PackageReference Include="Avalonia.Headless" Version="12.1.2" />
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />

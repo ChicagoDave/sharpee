@@ -84,6 +84,45 @@ public class PaneServerTests
         Assert.True(index.Body.Length > 100_000, $"docs corpus looks truncated: {index.Body.Length} bytes");
     }
 
+    // ── every post carries the load it came from (GH #855) ──
+
+    [Fact]
+    public void every_served_page_stamps_its_servers_own_load_id_on_the_posts_it_sends()
+    {
+        var panes = Build();
+
+        Assert.Matches("^[0-9a-f]{32}$", panes.LoadId);
+        foreach (var (scheme, url) in new[]
+                 {
+                     (PaneServer.PlayScheme, "sharpee-play://app/index.html"),
+                     (PaneServer.PlayScheme, "sharpee-play://app/index-testing.html"),
+                     (PaneServer.DocsScheme, "sharpee-docs://app/index.html"),
+                 })
+        {
+            var html = Text(panes.Resolve(scheme, url));
+            // The envelope's stamp is the one the shell's gate reads; the shim record's is a probe's.
+            Assert.Contains($"body: text, load: '{panes.LoadId}'", html);
+            Assert.Contains($"load: '{panes.LoadId}'\n  }};", html.Replace("\r\n", "\n"));
+            Assert.DoesNotContain("__SHARPEE_LOAD_ID__", html);
+        }
+    }
+
+    [Fact]
+    public void two_servers_carry_different_load_ids()
+    {
+        Assert.NotEqual(Build().LoadId, Build().LoadId);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("not-a-load")]
+    [InlineData("0123456789abcdef0123456789abcde")]
+    [InlineData("0123456789abcdef0123456789abcdeg")]
+    public void the_shim_refuses_a_load_id_that_is_not_32_hex_digits(string loadId)
+    {
+        Assert.Throws<ArgumentException>(() => PaneServer.HostShimScript(loadId));
+    }
+
     [Fact]
     public void refuses_traversal_unknown_files_and_unknown_schemes()
     {

@@ -37,17 +37,10 @@ public partial class App : Application
                 };
             }
 
-            // THE DEFAULT IS THE APP. Every window below except the shell is an
-            // evaluation harness: it runs a scripted sequence and exits. That used to be
-            // the default, so an installed bundle opened a probe, ran four seconds and
-            // quit — which is what a person double-clicking it actually saw. The harnesses
-            // are still reachable, by name, for the evidence they produce.
-            desktop.MainWindow = desktop.Args switch
-            {
-                { } args when args.Contains("--pane-probe") => new MainWindow(),
-                { } args when args.Contains("--editor") => new Editor.EditorWindow(),
-                _ => new Shell.ShellWindow(),
-            };
+            // THE APP IS THE SHELL. The evaluation windows (`--pane-probe`, `--editor`)
+            // were removed 2026-11-29 (GH #498); the shell's own `--app-exit-state` run and
+            // the headless route tests carry the evidence they used to produce.
+            desktop.MainWindow = new Shell.ShellWindow();
         }
 
         base.OnFrameworkInitializationCompleted();

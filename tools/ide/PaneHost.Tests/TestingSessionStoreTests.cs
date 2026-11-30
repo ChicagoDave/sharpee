@@ -2,9 +2,8 @@
 //
 // STUB JUSTIFICATION (rule 13a): none. The store writes real files in a scratch directory
 // passed as PathFor's base, so the author's own Application Support is never touched.
-// Not covered here: ShellWindow's route from a `testingSurface` post to UpdateViewState,
-// which needs a headless Avalonia harness this suite does not have (the same gap as the
-// Phase 4 post-to-document route).
+// Not covered here: ShellWindow's route from a `testingSurface` post to UpdateViewState.
+// ShellWindowRouteTests drives it on the real window under headless Avalonia (GH #854).
 //
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's shell.

@@ -1,10 +1,8 @@
-// The shell — the window an installed Chord Writer opens — and, under --shell-probe,
-// Phase 4's two evaluation probes.
+// The shell — the window an installed Chord Writer opens.
 //
 // IT STAYS OPEN. Until 2026-09-16 this ran its scripted sequence and then closed itself
 // unless --hold was passed, which is correct for an evaluation harness and wrong for an
-// application. The probes are now opt-in and the window holds by default; --shell-probe
-// restores the old scripted-and-exit behaviour for evidence runs.
+// application. The window holds by default; only `--app-exit-state` drives it and exits.
 //
 // IT OPENS A STORY THE PERSON CHOOSES. Until 2026-09-17 the only story this shell could
 // ever open was the development one RepoPaths named — null in a bundle — so an installed
@@ -25,24 +23,22 @@
 // Docs tabs navigate through the door, and the host relays each turn record the client
 // posts back into the testing surface (PaneRelay) — without that relay the panes load
 // and then sit inert, because the surface advances only on records handed to it.
-// `--pane-exit-state` runs Phase 4's exit state over exactly that wiring and exits.
 //
-// The two probes it runs:
-//   1. The drawing model. Every custom surface counts its Render calls, so the
-//      question "is Render(DrawingContext) immediate-mode like WPF's OnRender,
-//      or retained composition wearing the name" is answered by observation.
-//   2. ADR-297's live flip, timed, with the token values read back after.
+// HOW IT IS TESTED. PaneHost.Tests/ShellWindowRouteTests.cs drives this window under
+// headless Avalonia through the internal constructor (a pane door, an app-data directory,
+// no startup). `--app-exit-state <story> [--then <story>]` is the real-path run: the whole
+// authoring loop on a real story through LoopbackPaneDoor and the web engine, then exit.
+// The evaluation probes (`--shell-probe`, `--pane-exit-state`) were removed 2026-11-29 (GH #498).
 //
-// Public interface: ShellWindow, constructed by App as the default window.
+// Public interface: ShellWindow, constructed by App as the default window; the internal
+// constructor and route methods are the test seam.
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
-using System.Diagnostics;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using AvaloniaEdit.Document;
@@ -96,12 +92,6 @@ public partial class ShellWindow : Window
     /// <summary>Where the pointer last pressed in the editor, so the context menu knows what it opened over.</summary>
     private Point? _contextPoint;
 
-    /// <summary>True when this run is the scripted evaluation pass rather than an app session.</summary>
-    private static bool IsProbeRun => Environment.GetCommandLineArgs().Contains("--shell-probe");
-
-    /// <summary>True when this run is Phase 4's exit-state run: the real panes, both directions, then exit.</summary>
-    private static bool IsPaneExitStateRun => Environment.GetCommandLineArgs().Contains("--pane-exit-state");
-
     /// <summary>
     /// The story path given to `--app-exit-state &lt;path&gt;`, or null when this is not that run.
     ///
@@ -121,6 +111,21 @@ public partial class ShellWindow : Window
             return at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
         }
     }
+
+    /// <summary>
+    /// The second story `--then &lt;path&gt;` names for an `--app-exit-state` run, or null.
+    /// The run opens it in the same window after the first, which is the real-path case for
+    /// a late post from the first story's page (GH #855).
+    /// </summary>
+    private static string? AppExitStateThen
+    {
+        get
+        {
+            var args = Environment.GetCommandLineArgs();
+            var at = Array.IndexOf(args, "--then");
+            return at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
+        }
+    }
     private static string? WorldIndex => RepoPaths.WorldIndex;
     private static string LexerServer => RepoPaths.EditorBridge;
     private static string VendoredNode => RepoPaths.Node;
@@ -132,7 +137,33 @@ public partial class ShellWindow : Window
     // The shell names a door, never a mechanism. Which door this is belongs to the
     // platform slice that supplies it (ADR-341 D3); everything below works the same
     // whether it is loopback, a virtual-host mapping, or a registered URI scheme.
-    private readonly IPaneDoor _door = new LoopbackPaneDoor();
+    private readonly IPaneDoor _door;
+
+    /// <summary>True when loading the window runs the app's startup (<see cref="RunAsync"/>).</summary>
+    private readonly bool _runStartup;
+
+    /// <summary>The app-data directory the sidecars live under, or null for <see cref="RepoPaths.ApplicationData"/>.</summary>
+    private readonly string? _applicationData;
+
+    /// <summary>
+    /// The page load the testing pane is showing, and the story and sidecar it was loaded
+    /// for. Every testing-pane route reads its story and its sidecar from here, never from
+    /// <see cref="_project"/>: the one view is reused for every story, and a post the
+    /// previous story's page sent can arrive after the next story is open (GH #855).
+    /// </summary>
+    /// <param name="LoadId">The <see cref="PaneServer.LoadId"/> the page was served under.</param>
+    /// <param name="Project">The story the page was loaded for.</param>
+    /// <param name="Store">That story's view-state sidecar.</param>
+    private sealed record TestingLoad(string LoadId, StoryProject Project, TestingSessionStore Store);
+
+    /// <summary>The testing pane's current load, or null when it shows no story's page.</summary>
+    private TestingLoad? _testingLoad;
+
+    /// <summary>
+    /// The load each refused testing-pane post carried, in order (GH #855): a post from a load
+    /// that is not current, or from none. The exit-state run reads it to name what was refused.
+    /// </summary>
+    private readonly List<string?> _refusedTestingLoads = new();
 
     /// <summary>The host→page half of the testing round trip; see <see cref="PaneRelay"/>.</summary>
     private readonly PaneRelay _relay;
@@ -146,14 +177,29 @@ public partial class ShellWindow : Window
     /// <summary>The most recent body posted under each handler other than turnEvents.</summary>
     private readonly Dictionary<string, string> _lastPost = new();
 
-    /// <summary>The open story's testing-pane view-state sidecar, or null before the panes load (#586).</summary>
-    private TestingSessionStore? _sessionStore;
-
     /// <summary>Turn records posted by the TESTING pane alone, which is what the relay carries.</summary>
     private int _testingRecords;
 
-    public ShellWindow()
+    /// <summary>The window an installed app opens: the loopback door, the real app data, startup on load.</summary>
+    public ShellWindow() : this(new LoopbackPaneDoor(), applicationData: null, runStartup: true)
     {
+    }
+
+    /// <summary>
+    /// The window with its door and data directory named — the seam the headless route
+    /// tests drive (PaneHost.Tests/ShellWindowRouteTests.cs).
+    /// </summary>
+    /// <param name="door">The pane door; the app's is <see cref="LoopbackPaneDoor"/>.</param>
+    /// <param name="applicationData">Where the sidecars live, or null for <see cref="RepoPaths.ApplicationData"/>.</param>
+    /// <param name="runStartup">
+    /// False to skip <see cref="RunAsync"/> on load, so a test opens exactly the stories it
+    /// names and the window never closes itself.
+    /// </param>
+    internal ShellWindow(IPaneDoor door, string? applicationData, bool runStartup)
+    {
+        _door = door ?? throw new ArgumentNullException(nameof(door));
+        _applicationData = applicationData;
+        _runStartup = runStartup;
         InitializeComponent();
 
         Editor.TextArea.TextView.LineTransformers.Add(_colorizer);
@@ -394,7 +440,7 @@ public partial class ShellWindow : Window
     /// (tools/ide/SharpeeIDE/MainWindow.swift, applyProjectPaneVisible).
     /// </summary>
     /// <param name="visible">true to show the pane at its last width, false to collapse it.</param>
-    private void SetProjectPaneVisible(bool visible)
+    internal void SetProjectPaneVisible(bool visible)
     {
         if (visible == ProjectPane.IsVisible) return;
 
@@ -424,7 +470,7 @@ public partial class ShellWindow : Window
     protected override void OnLoaded(RoutedEventArgs e)
     {
         base.OnLoaded(e);
-        _ = RunAsync();
+        if (_runStartup) _ = RunAsync();
     }
 
     private async Task RunAsync()
@@ -458,16 +504,6 @@ public partial class ShellWindow : Window
             StoryOpenRequests.Shared.Attach(project =>
                 Dispatcher.UIThread.Post(() => _ = OpenProjectAsync(project)));
 
-            if (IsPaneExitStateRun) await RunPaneExitStateAsync();
-
-            if (IsProbeRun)
-            {
-                await ProbeDrawingModelAsync();
-                await ProbeLiveFlipAsync();
-                await ProbeReportedDefectsAsync();
-                ReportMenu();
-                _log.Line("shell: done");
-            }
         }
         catch (Exception ex)
         {
@@ -476,7 +512,7 @@ public partial class ShellWindow : Window
             _log.Line($"shell: FAILED with {ex.GetType().Name}: {ex.Message}");
         }
 
-        if (!IsProbeRun && !IsPaneExitStateRun && AppExitStateStory is null)
+        if (AppExitStateStory is null)
         {
             // --light leaves the shell in the light palette, so the flip has a
             // second screenshot rather than only a pixel value.
@@ -564,7 +600,7 @@ public partial class ShellWindow : Window
     /// and the memory of it for the next launch.
     /// </summary>
     /// <param name="project">The story to open; already resolved from a path.</param>
-    private async Task OpenProjectAsync(StoryProject project)
+    internal async Task OpenProjectAsync(StoryProject project)
     {
         _project = project;
         _documents.Clear();
@@ -716,7 +752,7 @@ public partial class ShellWindow : Window
         _log.Line($"index: revealed {Path.GetFileName(path)}:{line}:{span.Column}");
     }
 
-    private async Task OpenAsync(string path)
+    internal async Task OpenAsync(string path)
     {
         var already = _documents.FindIndex(d => string.Equals(d.Path, path, StringComparison.Ordinal));
         if (already >= 0)
@@ -838,7 +874,7 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>Writes the editor's buffer back to the file it came from.</summary>
-    private async Task SaveAsync()
+    internal async Task SaveAsync()
     {
         if (_activeDocument < 0 || _activeDocument >= _documents.Count)
         {
@@ -893,6 +929,10 @@ public partial class ShellWindow : Window
     {
         _door.Close();
 
+        // From here until the new page is served, the testing pane shows no story's page:
+        // a post still in flight from the old one is refused rather than routed (GH #855).
+        _testingLoad = null;
+
         // With no story — and with one that is not built yet — the door still opens, on the
         // docs alone. Docs is the one pane that needs no story, and a person with nothing
         // open should have something to read rather than a blank panel.
@@ -922,14 +962,19 @@ public partial class ShellWindow : Window
         // run against it, and the run start refreshes it just before the spawn.
         // The view-state sidecar (#586): what the page last posted as `state`, so a reload
         // restores the active line and the last run instead of starting blank.
-        _sessionStore = new TestingSessionStore(TestingSessionStore.PathFor(project.Id, project.Folder));
-        _sessionStore.Load();
+        var store = new TestingSessionStore(TestingSessionStore.PathFor(project.Id, project.Folder, _applicationData));
+        store.Load();
         var session = TestingSession.Build(project.Id, tree,
             TestingSession.BuildIdentity(project.Folder, HostServices.Current.ToolchainShim),
-            _sessionStore.ViewState);
+            store.ViewState);
 
-        _door.Open(new PaneServer(built, RepoPaths.TestingSurface, RepoPaths.DocsTab, session.ToJsonString()));
-        _log.Line($"panes: door open for {project.Id} — {_door.Mechanism}");
+        // The load is current from the moment its server opens, not from when the page
+        // finishes loading: the page posts during its own load (a restored view, a tree it
+        // writes for itself), and those posts are its own.
+        var server = new PaneServer(built, RepoPaths.TestingSurface, RepoPaths.DocsTab, session.ToJsonString());
+        _testingLoad = new TestingLoad(server.LoadId, project, store);
+        _door.Open(server);
+        _log.Line($"panes: door open for {project.Id}, load {server.LoadId} — {_door.Mechanism}");
 
         // Each pane is loaded ONCE, here. Switching tabs afterwards only changes which view
         // is visible, so the testing pane keeps its replay instead of redoing it.
@@ -949,7 +994,7 @@ public partial class ShellWindow : Window
     // the reason an installed app can do anything to a story at all.
 
     /// <summary>Builds the open story to a browser app, then serves the fresh bundle.</summary>
-    private async Task BuildAsync()
+    internal async Task BuildAsync()
     {
         if (_project is not { } project) { Report("build: nothing is open."); return; }
 
@@ -1042,7 +1087,7 @@ public partial class ShellWindow : Window
     /// itself, snapshot and site mapping included, is ComposeCheck's; the run it returns
     /// keeps the text it composed, and a fix is offered only while the buffer still reads it.
     /// </summary>
-    private async Task ComposeAsync()
+    internal async Task ComposeAsync()
     {
         if (_project is not { } project) { Report("check: nothing is open."); return; }
         if (_running) { Report("check: another command is already running."); return; }
@@ -1318,7 +1363,7 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>Runs the story's own test suite through the vendored toolchain.</summary>
-    private async Task RunTestsAsync()
+    internal async Task RunTestsAsync()
     {
         if (_project is not { } project) { Report("tests: nothing is open."); return; }
 
@@ -1411,12 +1456,28 @@ public partial class ShellWindow : Window
     {
         var count = _paneMessages[message.Handler] = _paneMessages.GetValueOrDefault(message.Handler) + 1;
 
+        // A testing-pane post belongs to the load that served its page, and only the
+        // current load's posts are acted on. The view is reused across stories, so a post
+        // the previous story's page sent can arrive after the next story opened; acting on
+        // it wrote that page's view state, tree files or fixes into the wrong story (GH #855).
+        // The macOS head never meets this: it builds a new surface, view and sidecar per
+        // story (MainWindow.swift ensureTestingSurface), so a late post reaches the old one.
+        var fromTesting = ReferenceEquals(message.View, TestingWeb);
+        var load = fromTesting ? _testingLoad : null;
+        if (fromTesting && (load is null || !string.Equals(message.Load, load.LoadId, StringComparison.Ordinal)))
+        {
+            _refusedTestingLoads.Add(message.Load);
+            _log.Line($"testing: refused a {message.Handler} post from load {message.Load ?? "<none>"} — "
+                      + $"the pane shows {load?.LoadId ?? "no story's page"}");
+            return;
+        }
+
         // Only the TESTING pane's records go to the relay. The Play pane runs the same
         // client and posts under the same handler, and feeding its records to the testing
         // surface makes the surface fork a boot it was never asked for.
         if (message.Handler == "turnEvents")
         {
-            if (ReferenceEquals(message.View, TestingWeb))
+            if (fromTesting)
             {
                 _testingRecords++;
                 _relay.Enqueue(message.Body);
@@ -1426,20 +1487,26 @@ public partial class ShellWindow : Window
         {
             _lastPost[message.Handler] = message.Body;
 
+            // The run, reveal, fix and lock routes act on the story in the editor, so they
+            // also need the page's story to be that one: between OpenProjectAsync naming the
+            // next story and StartPanesAsync reloading the pane, the old page's load is still
+            // current, and its click must not reveal or fix a line in the new story.
+            var acting = load is not null && load.Project == _project;
+
             // The page's view state persists to the sidecar (#586), as the shipping app's
             // TestingSurfaceViewController does with its `state` posts.
             if (message.Handler == "testingSurface"
-                && ReferenceEquals(message.View, TestingWeb)
+                && load is not null
                 && TestingSurfacePosts.ReadViewState(message.Body) is { } state)
             {
-                _sessionStore?.UpdateViewState(state);
+                load.Store.UpdateViewState(state);
             }
 
             // The surface's Run button. Its post had no handler here at all, so the button
             // could only sit at "Running…" — the shipping app answers it in
             // TestingSurfaceViewController.startRun.
             if (message.Handler == "testingSurface"
-                && ReferenceEquals(message.View, TestingWeb)
+                && acting
                 && LooksLikeRunRequest(message.Body))
             {
                 _ = RunTreeTestsForSurfaceAsync();
@@ -1448,14 +1515,14 @@ public partial class ShellWindow : Window
             // tab's rows use — the file is relative to the story folder, null for the story.
             // A lens card's request also names its phrase, which the reveal selects (ADR-408 D9).
             else if (message.Handler == "testingSurface"
-                && ReferenceEquals(message.View, TestingWeb)
+                && acting
                 && TestingSurfacePosts.ReadOpenSource(message.Body) is { } open)
             {
                 _ = RevealAsync(new IndexSpan(open.File, open.Line, 1), open.Phrase);
             }
             // A lens card's edit (ADR-409 D7.4): applied as a compose diagnostic's fix is.
             else if (message.Handler == "testingSurface"
-                && ReferenceEquals(message.View, TestingWeb)
+                && acting
                 && TestingSurfacePosts.ReadApplyFix(message.Body) is { } applyFix)
             {
                 _ = ApplyLensFixAsync(applyFix);
@@ -1463,23 +1530,23 @@ public partial class ShellWindow : Window
             // One step of the lock gesture (ADR-367 D7): the page's `sharpee claim` arguments,
             // spawned as Run spawns `sharpee test`; the one object on stdout goes back whole.
             else if (message.Handler == "testingSurface"
-                && ReferenceEquals(message.View, TestingWeb)
+                && acting
                 && TestingSurfacePosts.ReadLock(message.Body) is { } lockArgs)
             {
                 _ = RunLockForSurfaceAsync(lockArgs);
             }
             // The tree changed (ADR-355): the page posts the files it wrote and removed,
-            // and they land in the story's tree on disk — what the next open replays and
-            // what the Run button tests.
+            // and they land in the tree of the story the page was loaded for — what the next
+            // open replays and what the Run button tests.
             else if (message.Handler == "testingSurface"
-                && ReferenceEquals(message.View, TestingWeb)
-                && _project is { } project
+                && load is not null
                 && TestingSurfacePosts.ReadTreeWrite(message.Body) is { } write)
             {
+                var target = load.Project.TestsTreeTarget;
                 try
                 {
-                    TestingSurfacePosts.ApplyTreeWrite(project.TestsTreeTarget, write);
-                    _log.Line($"tree: {write.Written.Count} written, {write.Removed.Count} removed → {project.TestsTreeTarget}");
+                    TestingSurfacePosts.ApplyTreeWrite(target, write);
+                    _log.Line($"tree: {write.Written.Count} written, {write.Removed.Count} removed → {target}");
                 }
                 catch (Exception error) when (error is IOException or UnauthorizedAccessException)
                 {
@@ -1752,7 +1819,7 @@ public partial class ShellWindow : Window
     /// bare integers in a dozen call sites, which is a renumbering hunt every time a tab is
     /// inserted — and the shipping app has three more to come (GH #488).
     /// </summary>
-    private enum RightTab { Build, Play, Testing, Index, Documentation, World }
+    internal enum RightTab { Build, Play, Testing, Index, Documentation, World }
 
     /// <summary>Total page→host messages received this run, across all handlers.</summary>
     private int PaneMessageCount => _paneMessages.Values.Sum();
@@ -1771,7 +1838,7 @@ public partial class ShellWindow : Window
     /// Diagnosis and Publish are tracked in GH #488 rather than shown as tabs that do
     /// nothing.
     /// </remarks>
-    private Task ShowRightTabAsync(RightTab tab)
+    internal Task ShowRightTabAsync(RightTab tab)
     {
         BuildLog.IsVisible = tab == RightTab.Build;
         PlayWeb.IsVisible = tab == RightTab.Play;
@@ -1792,30 +1859,15 @@ public partial class ShellWindow : Window
     };
 
     /// <summary>
-    /// Navigates the pane view and waits for the view's own navigation-completed signal
-    /// rather than a fixed sleep, so "the pane loaded" is the platform's answer and a
-    /// failure to load is visible instead of being slept through.
+    /// Navigates the pane view through the door, which waits for the view's own
+    /// navigation-completed signal rather than a fixed sleep, so a failure to load is
+    /// visible instead of being slept through.
     /// </summary>
     /// <param name="uri">Where to navigate — a Uri the door supplied.</param>
     /// <param name="timeout">How long to wait for the signal before giving up.</param>
     /// <returns>True when navigation completed successfully within the timeout.</returns>
-    private async Task<bool> NavigateAsync(NativeWebView view, Uri uri, TimeSpan timeout)
-    {
-        var completed = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        void OnCompleted(object? sender, WebViewNavigationCompletedEventArgs e) => completed.TrySetResult(e.IsSuccess);
-
-        view.NavigationCompleted += OnCompleted;
-        try
-        {
-            view.Navigate(uri);
-            var first = await Task.WhenAny(completed.Task, Task.Delay(timeout));
-            return first == completed.Task && completed.Task.Result;
-        }
-        finally
-        {
-            view.NavigationCompleted -= OnCompleted;
-        }
-    }
+    private Task<bool> NavigateAsync(NativeWebView view, Uri uri, TimeSpan timeout) =>
+        _door.NavigateAsync(view, uri, timeout);
 
     /// <summary>Runs script in one pane's view, answering with its result or the failure text.</summary>
     private async Task<string> EvaluateAsync(NativeWebView view, string script)
@@ -2086,7 +2138,74 @@ public partial class ShellWindow : Window
         // Once more on the way out: the panes stayed live through every step above and may
         // have written again, and the run leaves no card of its own in the story's tree.
         _log.Line($"  test tree at exit: {RestoreTree(treeDirectory, treeBeforeProbing)}");
+
+        if (AppExitStateThen is { } then) await RunSecondStoryAsync(project, then);
         _log.Line("app exit state: done");
+    }
+
+    /// <summary>
+    /// The second open of an exit-state run (GH #855). Before the story `--then` names is
+    /// opened in the same window, the first story's page is given a `pagehide` listener that
+    /// posts a view state through its own shim. That page unloads only when the testing view
+    /// navigates to the second story's page, and the second story's load is current before
+    /// that navigation starts, so the post is late by construction rather than by timing.
+    /// It must be refused, and the second story's sidecar must not take it.
+    /// </summary>
+    /// <param name="first">The story the run opened first; its page sends the late post.</param>
+    /// <param name="path">The `--then` story: a `.story` file, or a folder holding one.</param>
+    private async Task RunSecondStoryAsync(StoryProject first, string path)
+    {
+        _log.Line("── app exit state: a second story in the same window (GH #855) ──");
+        var next = StoryProject.Resolve(path);
+        if (next is null)
+        {
+            _log.Line($"  FAILED: {path} does not resolve to a story.");
+            return;
+        }
+
+        // Built before it opens, with the first story's page still in the testing view, so
+        // the open below serves all three panes and the late post has a sidecar to miss.
+        if (!next.IsBuilt)
+        {
+            var exit = await RunToolchainAsync("build", new[] { "build", next.StoryFile }, next.Folder);
+            _log.Line($"  {next.Id}: built before opening, exit {exit}, built={next.IsBuilt}");
+            if (!next.IsBuilt) return;
+        }
+
+        var sidecar = TestingSessionStore.PathFor(next.Id, next.Folder, _applicationData);
+        var marker = $"late-from-{first.Id}-{Guid.NewGuid():N}";
+        var firstLoad = _testingLoad?.LoadId ?? "<none>";
+        var refusedBefore = _refusedTestingLoads.Count;
+
+        // The script answers with the load its own page was served under, so the log says
+        // which page holds the listener rather than assuming it.
+        var armedOn = await EvaluateAsync(TestingWeb,
+            "(function(){if(!window.sharpeeHost||!window.__sharpeeShim) return 'no-shim';"
+            + "window.addEventListener('pagehide',function(){window.sharpeeHost.postMessage('testingSurface',"
+            + "{state:{active:'" + marker + "',dialogs:[],collapsed:[]}});});"
+            + "return window.__sharpeeShim.load;})()");
+
+        await OpenProjectAsync(next);
+        var nextLoad = _testingLoad?.LoadId ?? "<none>";
+        var refused = await WaitForAsync(() => _refusedTestingLoads.Count > refusedBefore, TimeSpan.FromSeconds(5));
+        var refusedLoads = string.Join(", ", _refusedTestingLoads.Skip(refusedBefore).Select(l => l ?? "<none>"));
+
+        var held = File.Exists(sidecar) && File.ReadAllText(sidecar).Contains(marker, StringComparison.Ordinal);
+        _log.Line($"  opened {next.Id}: its load {nextLoad}; {first.Id}'s load was {firstLoad}");
+        _log.Line($"  late post: armed on the page of load {armedOn} "
+                  + (armedOn == firstLoad ? $"({first.Id}'s page)" : $"(NOT {first.Id}'s page)")
+                  + $"; refused={refused}, refused load(s): {(refusedLoads.Length > 0 ? refusedLoads : "<none>")}");
+        _log.Line($"  {next.Id} sidecar: {(File.Exists(sidecar) ? "present" : "absent")}, holds the late post={held}");
+
+        // The run is this route's real-path test, so a miss says FAILED rather than leaving
+        // a reader to notice a false among the lines above.
+        var refusedTheFirst = _refusedTestingLoads.Skip(refusedBefore).Contains(firstLoad);
+        if (armedOn != firstLoad || !refusedTheFirst || held)
+            _log.Line($"  FAILED: the late post from {first.Id}'s page was not cleanly refused "
+                      + $"(armed on {first.Id}'s page={armedOn == firstLoad}, its load refused={refusedTheFirst}, "
+                      + $"{next.Id}'s sidecar holds it={held}).");
+        else
+            _log.Line($"  late post: refused as it should be — {next.Id}'s sidecar never took it.");
     }
 
     /// <summary>Restores the tree to a snapshot and words the outcome for the shell log.</summary>
@@ -2266,40 +2385,9 @@ public partial class ShellWindow : Window
         // on a fence — not the end of anything. The driver traces its own outcome
         // (`ok` / `ended` / a named failure), so that is the signal, and clicking a
         // second chip before it arrives only starts a second visit on top of the first.
-        // Isolation: an AUTHOR restart, typed straight into the client with no
-        // driver preamble — no storage clear, no forkBoot, no suppression. If
-        // this reboots and a chip click does not, the fault is the driver's; if
-        // neither does, the reboot path itself is broken in this head.
-        var plainBefore = _paneMessages.GetValueOrDefault("turnEvents");
-        var cleared = await EvaluateAsync(TestingWeb,
-            "(function(){try{var n=localStorage.length;localStorage.clear();"
-            + "return 'cleared '+n+' key(s)';}catch(e){return 'throw: '+e.name;}})()");
-        _log.Line($"    storage before the author restart: {cleared}");
-        await EvaluateAsync(TestingWeb, "window.__sharpeeHost({type:'type',command:'restart'})");
-        for (var sample = 1; sample <= 4; sample++)
-        {
-            await Task.Delay(2000);
-            var tail = await EvaluateAsync(TestingWeb,
-                "(function(){var t=document.getElementById('text-content');"
-                + "return JSON.stringify({tail:(t?t.innerText:'').slice(-90).replace(/\\s+/g,' ')});})()");
-            _log.Line($"    author restart t+{sample * 2}s: {tail}");
-        }
-        _log.Line($"  author restart produced {_paneMessages.GetValueOrDefault("turnEvents") - plainBefore} turn record(s)");
-
         var consoleBefore = _paneMessages.GetValueOrDefault("testingConsole");
         var recordsBefore = _paneMessages.GetValueOrDefault("turnEvents");
         var startedAt = DateTime.UtcNow;
-
-        // The surface forwards window 'error' to the host but nothing forwards a
-        // rejected promise, and the reboot is awaited — so a rejection inside it
-        // would leave exactly the silence being investigated.
-        await EvaluateAsync(TestingWeb,
-            "(function(){window.__rejections=[];window.__errors=[];"
-            + "window.addEventListener('unhandledrejection',function(e){"
-            + "window.__rejections.push(String((e.reason&&(e.reason.stack||e.reason.message))||e.reason));});"
-            + "var ce=console.error;console.error=function(){"
-            + "try{window.__errors.push(Array.prototype.slice.call(arguments).map(String).join(' '));}catch(x){}"
-            + "return ce.apply(console,arguments);};return 'armed';})()");
 
         var clicked = await EvaluateAsync(TestingWeb,
             "(function(){"
@@ -2323,33 +2411,6 @@ public partial class ShellWindow : Window
         var entryCount = _paneMessages.GetValueOrDefault("testingConsole");
         _log.Line($"  driver started: {(sawEntry ? entry : "NO ENTRY TRACE — the click started no visit")}");
         if (!sawEntry) return;
-
-        // What the reboot actually did. The fence arrives and then nothing does,
-        // so the question is which branch `BrowserClient.start()` took: a found
-        // autosave (which displays "[Session restored]" and runs NO opening look)
-        // or a clean boot (which runs one). The transcript tail says which.
-        for (var sample = 1; sample <= 6; sample++)
-        {
-            await Task.Delay(2000);
-            var state = await EvaluateAsync(TestingWeb,
-                "(function(){var t=document.getElementById('text-content');"
-                + "var txt=t?t.innerText:'<no text-content>';"
-                + "var keys=[];try{for(var i=0;i<localStorage.length;i++)keys.push(localStorage.key(i));}"
-                + "catch(e){keys=['<throw: '+e.name+'>'];}"
-                + "var dlgs=Array.from(document.querySelectorAll('.sharpee-dialog,dialog,[role=dialog]'));"
-                + "var open=dlgs.filter(function(d){var s=getComputedStyle(d);"
-                + "return s.display!=='none'&&s.visibility!=='hidden'&&d.getBoundingClientRect().height>0;});"
-                + "return JSON.stringify({storageCount:keys.length,"
-                + "dialogs:dlgs.length,dialogsOpen:open.length,"
-                + "dialogText:open.length?open[0].innerText.slice(0,120).replace(/\\s+/g,' '):'',"
-                + "tail:txt.slice(-90).replace(/\\s+/g,' ')});})()");
-            _log.Line($"    t+{sample * 2}s: {state}");
-        }
-
-        var caught = await EvaluateAsync(TestingWeb,
-            "JSON.stringify({rejections:(window.__rejections||[]).slice(0,3),"
-            + "errors:(window.__errors||[]).slice(0,3)})");
-        _log.Line($"    caught while the reboot hung: {Trim(caught, 600)}");
 
         var settled = await WaitForAsync(
             () => _paneMessages.GetValueOrDefault("testingConsole") > entryCount,
@@ -2433,198 +2494,9 @@ public partial class ShellWindow : Window
         return condition();
     }
 
-    /// <summary>
-    /// Counts Render calls across a resize, a property change, and an explicit
-    /// invalidation. A retained-composition control would not re-enter Render on
-    /// invalidation at all; an every-frame painter would climb without one.
-    /// </summary>
-    private async Task ProbeDrawingModelAsync()
-    {
-        _log.Line("── drawing model ──");
-        // Every surface must be on screen and a frame must have been presented
-        // before any count means anything: Avalonia renders on the render thread,
-        // so a counter read synchronously after an invalidation reads the frame
-        // that has not happened yet. Each step below waits for real frames.
-        WorldPane.IsVisible = true;
-        PlayWeb.IsVisible = false;
-        TestingWeb.IsVisible = false;
-        DocsWeb.IsVisible = false;
-        SetBottomPanelVisible(true);
-        await Frames();
-        foreach (var (name, surface) in Surfaces())
-            _log.Line($"  {name}: {surface.RenderCount} Render(DrawingContext) call(s) after first layout");
-
-        foreach (var (_, surface) in Surfaces()) surface.ResetRenderCount();
-
-        // A styled property registered with AffectsRender must trigger a repaint.
-        RightTabs.ActiveIndex = 1;
-        EditorTabs.ActiveIndex = 1;
-        await Frames();
-        _log.Line($"  after AffectsRender property change: RightTabs {RightTabs.RenderCount}, EditorTabs {EditorTabs.RenderCount}");
-
-        foreach (var (_, surface) in Surfaces()) surface.ResetRenderCount();
-        var clock = Stopwatch.StartNew();
-        foreach (var (_, surface) in Surfaces()) surface.InvalidateVisual();
-        await Frames();
-        _log.Line($"  after explicit InvalidateVisual: "
-                  + string.Join(", ", Surfaces().Select(s => $"{s.Name} {s.Surface.RenderCount}"))
-                  + $" in {clock.Elapsed.TotalMilliseconds:F2} ms");
-
-        // Idle: no invalidation, no input. An immediate-mode-per-frame model would climb.
-        foreach (var (_, surface) in Surfaces()) surface.ResetRenderCount();
-        await Frames(8);
-        _log.Line($"  idle over 8 frame waits, no invalidation: "
-                  + string.Join(", ", Surfaces().Select(s => $"{s.Name} {s.Surface.RenderCount}")));
-    }
-
-    private IEnumerable<(string Name, DrawnSurface Surface)> Surfaces()
-    {
-        yield return ("RightTabs", RightTabs);
-        yield return ("BottomTabs", BottomTabs);
-        yield return ("EditorTabs", EditorTabs);
-        yield return ("WorldMap", WorldMap);
-        yield return ("ProjectPane", ProjectPane);
-    }
-
-    /// <summary>ADR-297: one property write per token, and every drawn surface repaints.</summary>
     /// <summary>Lets the render thread present; one call is a couple of frames at 60 Hz.</summary>
+    /// <param name="count">How many frame-lengths to wait.</param>
     private static Task Frames(int count = 3) => Task.Delay(count * 32);
-
-    private async Task ProbeLiveFlipAsync()
-    {
-        _log.Line("── ADR-297 live flip ──");
-        ThemeTokens.Apply(dark: false);
-        await Frames();
-        _log.Line($"  before: IsDark={ThemeTokens.IsDark}, railBackground={ThemeTokens.HexOf("railBackground")}, "
-                  + $"editorBackground={ThemeTokens.HexOf("editorBackground")}, accent={ThemeTokens.HexOf("accent")}");
-        var pixelBefore = SamplePixel(RightTabs, 200, 20);
-        _log.Line($"  before: RightTabs pixel(200,20) = {pixelBefore}");
-
-        foreach (var (_, surface) in Surfaces()) surface.ResetRenderCount();
-        var clock = Stopwatch.StartNew();
-        ThemeTokens.Apply(dark: true);
-        var applyMs = clock.Elapsed.TotalMilliseconds;
-        await Frames();
-
-        _log.Line($"  after:  IsDark={ThemeTokens.IsDark}, railBackground={ThemeTokens.HexOf("railBackground")}, "
-                  + $"editorBackground={ThemeTokens.HexOf("editorBackground")}, accent={ThemeTokens.HexOf("accent")}");
-        _log.Line($"  Apply({ThemeTokens.TokenCount} tokens) took {applyMs:F2} ms; "
-                  + $"drawn surfaces repainted: {string.Join(", ", Surfaces().Select(s => $"{s.Name} {s.Surface.RenderCount}"))}");
-        var pixelAfter = SamplePixel(RightTabs, 200, 20);
-        _log.Line($"  after:  RightTabs pixel(200,20) = {pixelAfter} — "
-                  + $"{(pixelBefore == pixelAfter ? "UNCHANGED" : "CHANGED")}");
-        _log.Line("  note: the brushes are shared instances. Zero Render calls with changed pixels means the "
-                  + "recorded draw operations hold the brush by reference and the compositor re-reads its colour "
-                  + "— the flip costs no re-record at all.");
-    }
-
-    /// <summary>
-    /// The two shell defects reported 2026-09-18, each read back off the live window:
-    /// the rail glyphs' ink in both palettes, and the project column's measured width
-    /// across a collapse. Both are answers the window gives, not values we just set.
-    /// </summary>
-    private async Task ProbeReportedDefectsAsync()
-    {
-        _log.Line("── reported defects (2026-09-18) ──");
-
-        // 1. The rail glyphs. A glyph invisible in dark is ink that matches the rail it
-        // sits on, so both are sampled and compared rather than asserted from the token.
-        foreach (var dark in new[] { false, true })
-        {
-            ThemeTokens.Apply(dark);
-            await Frames();
-            var ink = (ProjectToggle.Foreground as ISolidColorBrush)?.Color;
-            var rail = (Rail.Background as ISolidColorBrush)?.Color;
-            var readable = ink is { } i && rail is { } r
-                && (Math.Abs(i.R - r.R) + Math.Abs(i.G - r.G) + Math.Abs(i.B - r.B)) > 90;
-            _log.Line($"  rail glyphs, {(dark ? "dark" : "light")}: ink=#{ink?.R:X2}{ink?.G:X2}{ink?.B:X2}, "
-                      + $"rail=#{rail?.R:X2}{rail?.G:X2}{rail?.B:X2} — {(readable ? "READABLE" : "INVISIBLE")}");
-        }
-
-        // 2. The project pane's collapse, measured on the grid rather than on IsVisible:
-        // hiding the child alone left the column's 220 px standing, which is the defect.
-        await Frames();
-        var shownWidth = Body.ColumnDefinitions[1].ActualWidth;
-        var editorShown = Body.ColumnDefinitions[3].ActualWidth;
-        SetProjectPaneVisible(false);
-        await Frames();
-        var collapsedWidth = Body.ColumnDefinitions[1].ActualWidth;
-        var editorCollapsed = Body.ColumnDefinitions[3].ActualWidth;
-        SetProjectPaneVisible(true);
-        await Frames();
-        var reopenedWidth = Body.ColumnDefinitions[1].ActualWidth;
-
-        _log.Line($"  project column: shown={shownWidth:0}px, collapsed={collapsedWidth:0}px, "
-                  + $"reopened={reopenedWidth:0}px — {(collapsedWidth == 0 ? "COLLAPSES" : "LEAVES A HOLE")}");
-        _log.Line($"  editor column took the space: {editorShown:0}px → {editorCollapsed:0}px "
-                  + $"(+{editorCollapsed - editorShown:0}px)");
-
-        // 3. The splitter grips. What matters is the bounds the splitter is hit-tested
-        // across, not the gap it sits in, so both are read and reported together.
-        await Frames();
-        foreach (var (name, splitter, gap) in new (string, GridSplitter, double)[]
-                 {
-                     ("project", ProjectSplitter, Body.ColumnDefinitions[2].ActualWidth),
-                     ("right panel", RightSplitter, Body.ColumnDefinitions[4].ActualWidth),
-                     ("bottom panel", BottomSplitter, EditorColumn.RowDefinitions[2].ActualHeight),
-                 })
-        {
-            var grip = name == "bottom panel" ? splitter.Bounds.Height : splitter.Bounds.Width;
-            _log.Line($"  {name} splitter: gap {gap:0}px, grip {grip:0}px, cursor {splitter.Cursor}");
-        }
-
-        // 4. Can each resizable column actually move BOTH ways? A drag is a width write, so
-        // writing the widths a drag would write answers whether the grid refuses one
-        // direction — which is what "it moves right but not left" would mean.
-        foreach (var (name, index) in new[] { ("project", 1), ("right panel", 5) })
-        {
-            var original = Body.ColumnDefinitions[index].Width;
-            var start = Body.ColumnDefinitions[index].ActualWidth;
-
-            Body.ColumnDefinitions[index].Width = new GridLength(start - 60, GridUnitType.Pixel);
-            await Frames();
-            var narrower = Body.ColumnDefinitions[index].ActualWidth;
-
-            Body.ColumnDefinitions[index].Width = new GridLength(start + 60, GridUnitType.Pixel);
-            await Frames();
-            var wider = Body.ColumnDefinitions[index].ActualWidth;
-
-            Body.ColumnDefinitions[index].Width = original;
-            await Frames();
-
-            var shrinks = Math.Abs(narrower - (start - 60)) < 1;
-            var grows = Math.Abs(wider - (start + 60)) < 1;
-            _log.Line($"  {name} column from {start:0}px: −60 → {narrower:0}px {(shrinks ? "OK" : "REFUSED")}, "
-                      + $"+60 → {wider:0}px {(grows ? "OK" : "REFUSED")}");
-        }
-    }
-
-    /// <summary>
-    /// Renders a surface to an offscreen bitmap and reads one pixel, so the flip
-    /// is proven on pixels rather than on the token values that fed them.
-    /// </summary>
-    private static string SamplePixel(Control surface, int x, int y)
-    {
-        var size = new PixelSize(Math.Max(1, (int)surface.Bounds.Width), Math.Max(1, (int)surface.Bounds.Height));
-        using var bitmap = new RenderTargetBitmap(size, new Vector(96, 96));
-        bitmap.Render(surface);
-
-        var buffer = new byte[size.Width * size.Height * 4];
-        var handle = System.Runtime.InteropServices.GCHandle.Alloc(buffer, System.Runtime.InteropServices.GCHandleType.Pinned);
-        try
-        {
-            bitmap.CopyPixels(new PixelRect(size), handle.AddrOfPinnedObject(), buffer.Length, size.Width * 4);
-        }
-        finally
-        {
-            handle.Free();
-        }
-
-        if (x >= size.Width || y >= size.Height) return "out-of-bounds";
-        // RGBA8888 on this backend, not BGRA — read straight through.
-        var offset = (y * size.Width + x) * 4;
-        return $"#{buffer[offset]:X2}{buffer[offset + 1]:X2}{buffer[offset + 2]:X2}";
-    }
 
     /// <summary>
     /// Walks the menu macOS actually renders — the application's — and logs every item with

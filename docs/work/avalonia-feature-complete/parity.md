@@ -123,7 +123,7 @@ These come from the archived production plan (`docs/work/archive/chord-writer-av
 | # | Feature | Avalonia source | Note | Rank |
 |---|---|---|---|---|
 | R1 | `--app-exit-state <story>`: an unattended run of the whole authoring loop | `ShellWindow.RunAppExitStateAsync` | the macOS head's equivalent is its XCTest real-path suites | — |
-| R2 | `--shell-probe`, `--pane-exit-state` and `driveFreshBoot` diagnostic scaffolding | `ShellWindow.axaml.cs`, `MainWindow.axaml.cs`, `Editor/EditorWindow.axaml.cs` | spike-era probes; #498 asks for their fate | |
+| R2 | `--shell-probe`, `--pane-exit-state` and `driveFreshBoot` diagnostic scaffolding | `ShellWindow.axaml.cs`, `MainWindow.axaml.cs`, `Editor/EditorWindow.axaml.cs` | spike-era probes; #498 asks for their fate | **Removed 2026-11-29** (David ruled (a)); the two reported-defect checks moved to headless cases in `ShellWindowRouteTests` |
 | R3 | Velopack installers (`.pkg`, portable `.zip`, `.nupkg`) | `package-avalonia.sh` | the macOS head ships a signed `.app` with a Sparkle feed | — |
 
 ## Measurement for question 3: what `NLTagger` adds

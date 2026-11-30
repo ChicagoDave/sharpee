@@ -11,6 +11,7 @@ using PaneHost.Shell;
 
 namespace PaneHost.Tests;
 
+[Collection(AppStateCollection.Name)]
 public sealed class ShellStateTests : IDisposable
 {
     private readonly string _root = Path.Combine(

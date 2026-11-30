@@ -140,3 +140,604 @@ The session state `files` array also lists `.commit-files`, `.commit-msg` and th
 
 **Progressive update**: checkpoint 2026-11-29 06:06 — Phase 6 run and approval recorded; plan DONE, archive pending in the main session.
 **Progressive update**: checkpoint 2026-11-29 08:53 — avalonia-feature-complete planned; Phase 1 parity audit and David's rulings recorded, Phase 2 CURRENT; fresh Avalonia bundle, credentials file ignored, production plan ABANDONED.
+
+## Activity Log (auto-captured)
+```
+[11:56:21] TEST: Tests passed — 28 passed 296 passed
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/01-boot.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/01-boot.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/02-run.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/02-run.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/03-next-failure.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/03-next-failure.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/04-stale-after-edit.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/04-stale-after-edit.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/bazaar/timings.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/01-boot.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/01-boot.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/02-run.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/02-run.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/03-next-failure.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/03-next-failure.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/04-stale-after-edit.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/04-stale-after-edit.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/fernhill/timings.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/01-boot.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/01-boot.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/02-run.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/02-run.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/03-next-failure.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/03-next-failure.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/04-stale-after-edit.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/04-stale-after-edit.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/ferry/timings.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/01-boot.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/01-boot.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/02-run.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/02-run.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/03-next-failure.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/03-next-failure.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/04-stale-after-edit.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/04-stale-after-edit.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/lodge/timings.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/01-boot.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/01-boot.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/02-run.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/02-run.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/03-next-failure.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/03-next-failure.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/04-stale-after-edit.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/04-stale-after-edit.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/orchard/timings.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/01-boot.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/01-boot.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/02-run.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/02-run.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/03-next-failure.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/03-next-failure.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/04-stale-after-edit.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/04-stale-after-edit.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/quay/timings.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/01-boot.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/01-boot.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/02-run.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/02-run.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/03-next-failure.png
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/03-next-failure.txt
+[11:58:12] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/04-stale-after-edit.png
+[11:58:13] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/04-stale-after-edit.txt
+[11:58:13] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/scullery/timings.txt
+[11:59:10] EDIT: File edited — docs/work/ide-stable/findings.md
+[12:02:49] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/a2ea3866-7847-4c5a-a65c-13ba522816c6/scratchpad/find-window.swift
+[12:03:10] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase6/app-boot/swift-lodge-open.png
+[12:03:39] EDIT: File edited — docs/work/ide-stable/findings.md
+[12:05:38] EDIT: File edited — docs/work/ide-stable/findings.md
+[12:05:39] EDIT: File edited — docs/work/ide-stable/plan-20261128-ide-stable.md
+[12:05:42] EDIT: File changed via Bash — docs/work/ide-stable/plan-20261128-ide-stable.md
+[12:07:01] EDIT: File edited — docs/work/ide-stable/plan-20261128-ide-stable.md
+[12:07:45] EDIT: File written — docs/context/session-20261129-0554-description-noun-lens.md
+[12:07:51] EDIT: File changed via Bash — docs/context/session-20261129-0554-description-noun-lens.md
+[12:08:01] EDIT: File edited — docs/context/session-20261129-0554-description-noun-lens.md
+[12:08:31] EDIT: File changed via Bash — docs/context/.current-plan
+[12:08:31] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/01-boot.png
+[12:08:31] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/01-boot.txt
+[12:08:31] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/02-run.png
+[12:08:31] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/02-run.txt
+[12:08:31] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/03-next-failure.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/03-next-failure.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/04-stale-after-edit.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/04-stale-after-edit.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/bazaar/timings.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/01-boot.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/01-boot.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/02-run.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/02-run.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/03-next-failure.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/03-next-failure.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/04-stale-after-edit.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/04-stale-after-edit.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/fernhill/timings.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/01-boot.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/01-boot.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/02-run.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/02-run.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/03-next-failure.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/03-next-failure.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/04-stale-after-edit.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/04-stale-after-edit.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/ferry/timings.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/01-boot.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/01-boot.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/02-run.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/02-run.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/03-next-failure.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/03-next-failure.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/04-stale-after-edit.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/04-stale-after-edit.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/lodge/timings.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/01-boot.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/01-boot.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/02-run.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/02-run.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/03-next-failure.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/03-next-failure.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/04-stale-after-edit.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/04-stale-after-edit.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/orchard/timings.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/01-boot.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/01-boot.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/02-run.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/02-run.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/03-next-failure.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/03-next-failure.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/04-stale-after-edit.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/04-stale-after-edit.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/quay/timings.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/01-boot.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/01-boot.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/02-run.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/02-run.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/03-next-failure.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/03-next-failure.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/04-stale-after-edit.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/04-stale-after-edit.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase3/scullery/timings.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/01-boot.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/01-boot.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/02-run.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/02-run.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/03-next-failure.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/03-next-failure.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/04-stale-after-edit.png
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/04-stale-after-edit.txt
+[12:08:32] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/bazaar/timings.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/01-boot.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/01-boot.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/02-run.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/02-run.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/03-next-failure.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/03-next-failure.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/04-stale-after-edit.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/04-stale-after-edit.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/fernhill/timings.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/01-boot.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/01-boot.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/02-run.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/02-run.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/03-next-failure.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/03-next-failure.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/04-stale-after-edit.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/04-stale-after-edit.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/ferry/timings.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/01-boot.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/01-boot.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/02-run.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/02-run.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/03-next-failure.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/03-next-failure.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/04-stale-after-edit.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/04-stale-after-edit.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/lodge/timings.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/01-boot.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/01-boot.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/02-run.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/02-run.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/03-next-failure.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/03-next-failure.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/04-stale-after-edit.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/04-stale-after-edit.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/orchard/timings.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/01-boot.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/01-boot.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/02-run.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/02-run.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/03-next-failure.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/03-next-failure.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/04-stale-after-edit.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/04-stale-after-edit.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/quay/timings.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/01-boot.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/01-boot.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/02-run.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/02-run.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/03-next-failure.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/03-next-failure.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/04-stale-after-edit.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/04-stale-after-edit.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase4/scullery/timings.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/app-boot/swift-lodge-open.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/01-boot.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/01-boot.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/02-run.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/02-run.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/03-next-failure.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/03-next-failure.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/04-stale-after-edit.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/04-stale-after-edit.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/bazaar/timings.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/01-boot.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/01-boot.txt
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/02-run.png
+[12:08:33] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/02-run.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/03-next-failure.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/03-next-failure.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/04-stale-after-edit.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/04-stale-after-edit.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/fernhill/timings.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/01-boot.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/01-boot.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/02-run.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/02-run.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/03-next-failure.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/03-next-failure.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/04-stale-after-edit.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/04-stale-after-edit.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/ferry/timings.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/01-boot.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/01-boot.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/02-run.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/02-run.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/03-next-failure.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/03-next-failure.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/04-stale-after-edit.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/04-stale-after-edit.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/lodge/timings.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/01-boot.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/01-boot.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/02-run.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/02-run.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/03-next-failure.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/03-next-failure.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/04-stale-after-edit.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/04-stale-after-edit.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/orchard/timings.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/01-boot.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/01-boot.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/02-run.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/02-run.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/03-next-failure.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/03-next-failure.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/04-stale-after-edit.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/04-stale-after-edit.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/quay/timings.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/01-boot.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/01-boot.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/02-run.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/02-run.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/03-next-failure.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/03-next-failure.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/04-stale-after-edit.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/04-stale-after-edit.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures-phase6/scullery/timings.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/01-boot.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/01-boot.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/02-run.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/02-run.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/03-next-failure.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/03-next-failure.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/04-stale-after-edit.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/04-stale-after-edit.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/bazaar/timings.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/01-boot.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/01-boot.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/02-run.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/02-run.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/03-next-failure.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/03-next-failure.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/04-stale-after-edit.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/04-stale-after-edit.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/fernhill/timings.txt
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/01-boot.png
+[12:08:34] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/01-boot.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/02-run.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/02-run.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/03-next-failure.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/03-next-failure.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/04-stale-after-edit.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/04-stale-after-edit.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/ferry/timings.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/01-boot.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/01-boot.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/02-run.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/02-run.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/03-next-failure.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/03-next-failure.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/04-stale-after-edit.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/04-stale-after-edit.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/lodge/timings.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/01-boot.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/01-boot.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/02-run.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/02-run.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/03-next-failure.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/03-next-failure.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/04-stale-after-edit.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/04-stale-after-edit.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/orchard/timings.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/01-boot.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/01-boot.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/02-run.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/02-run.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/03-next-failure.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/03-next-failure.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/04-stale-after-edit.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/04-stale-after-edit.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/quay/timings.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/01-boot.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/01-boot.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/02-run.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/02-run.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/03-next-failure.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/03-next-failure.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/04-stale-after-edit.png
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/04-stale-after-edit.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/captures/scullery/timings.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/findings.md
+[12:08:35] EDIT: File changed via Bash — docs/work/archive/ide-stable/plan-20261128-ide-stable.md
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/01-boot.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/01-boot.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/02-run.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/02-run.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/03-next-failure.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/03-next-failure.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/04-stale-after-edit.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/04-stale-after-edit.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/bazaar/timings.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/01-boot.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/01-boot.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/02-run.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/02-run.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/03-next-failure.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/03-next-failure.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/04-stale-after-edit.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/04-stale-after-edit.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/fernhill/timings.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/01-boot.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/01-boot.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/02-run.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/02-run.txt
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/03-next-failure.png
+[12:08:35] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/03-next-failure.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/04-stale-after-edit.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/04-stale-after-edit.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/ferry/timings.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/01-boot.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/01-boot.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/02-run.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/02-run.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/03-next-failure.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/03-next-failure.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/04-stale-after-edit.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/04-stale-after-edit.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/lodge/timings.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/01-boot.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/01-boot.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/02-run.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/02-run.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/03-next-failure.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/03-next-failure.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/04-stale-after-edit.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/04-stale-after-edit.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/orchard/timings.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/01-boot.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/01-boot.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/02-run.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/02-run.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/03-next-failure.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/03-next-failure.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/04-stale-after-edit.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/04-stale-after-edit.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/quay/timings.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/01-boot.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/01-boot.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/02-run.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/02-run.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/03-next-failure.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/03-next-failure.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/04-stale-after-edit.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/04-stale-after-edit.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase3/scullery/timings.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/01-boot.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/01-boot.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/02-run.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/02-run.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/03-next-failure.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/03-next-failure.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/04-stale-after-edit.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/04-stale-after-edit.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/bazaar/timings.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/01-boot.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/01-boot.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/02-run.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/02-run.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/03-next-failure.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/03-next-failure.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/04-stale-after-edit.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/04-stale-after-edit.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/fernhill/timings.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/01-boot.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/01-boot.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/02-run.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/02-run.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/03-next-failure.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/03-next-failure.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/04-stale-after-edit.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/04-stale-after-edit.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/ferry/timings.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/01-boot.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/01-boot.txt
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/02-run.png
+[12:08:36] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/02-run.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/03-next-failure.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/03-next-failure.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/04-stale-after-edit.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/04-stale-after-edit.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/lodge/timings.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/01-boot.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/01-boot.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/02-run.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/02-run.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/03-next-failure.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/03-next-failure.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/04-stale-after-edit.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/04-stale-after-edit.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/orchard/timings.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/01-boot.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/01-boot.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/02-run.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/02-run.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/03-next-failure.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/03-next-failure.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/04-stale-after-edit.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/04-stale-after-edit.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/quay/timings.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/01-boot.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/01-boot.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/02-run.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/02-run.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/03-next-failure.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/03-next-failure.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/04-stale-after-edit.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/04-stale-after-edit.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures-phase4/scullery/timings.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/01-boot.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/01-boot.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/02-run.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/02-run.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/03-next-failure.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/03-next-failure.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/04-stale-after-edit.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/04-stale-after-edit.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/bazaar/timings.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/01-boot.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/01-boot.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/02-run.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/02-run.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/03-next-failure.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/03-next-failure.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/04-stale-after-edit.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/04-stale-after-edit.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/fernhill/timings.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/01-boot.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/01-boot.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/02-run.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/02-run.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/03-next-failure.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/03-next-failure.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/04-stale-after-edit.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/04-stale-after-edit.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/ferry/timings.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/01-boot.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/01-boot.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/02-run.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/02-run.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/03-next-failure.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/03-next-failure.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/04-stale-after-edit.png
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/04-stale-after-edit.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/lodge/timings.txt
+[12:08:37] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/01-boot.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/01-boot.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/02-run.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/02-run.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/03-next-failure.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/03-next-failure.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/04-stale-after-edit.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/04-stale-after-edit.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/orchard/timings.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/01-boot.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/01-boot.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/02-run.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/02-run.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/03-next-failure.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/03-next-failure.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/04-stale-after-edit.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/04-stale-after-edit.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/quay/timings.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/01-boot.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/01-boot.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/02-run.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/02-run.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/03-next-failure.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/03-next-failure.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/04-stale-after-edit.png
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/04-stale-after-edit.txt
+[12:08:38] EDIT: File changed via Bash — docs/work/ide-stable/captures/scullery/timings.txt
+[12:11:03] TEST: Tests failed — 1 passed 8 passed
+[12:12:02] EDIT: File written — .commit-files
+[12:12:02] EDIT: File written — .commit-msg
+[12:12:09] GIT: Git operation — cd /Users/david/repos/sharpee && bash /Users/david/.claude/scripts/git-commit.sh
+[12:41:29] EDIT: File written — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:41:45] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:41:56] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:41:56] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:41:56] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:41:57] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:42:01] EDIT: File written — docs/context/.current-plan
+[12:42:02] EDIT: File changed via Bash — docs/context/.current-plan
+[12:42:16] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:42:23] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:42:23] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:43:39] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:43:40] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:43:40] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:43:40] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:43:40] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:43:48] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:47:54] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:47:55] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:47:55] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:47:55] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:47:55] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:47:55] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[12:48:11] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[12:49:53] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/a2ea3866-7847-4c5a-a65c-13ba522816c6/scratchpad/probe.sh
+[12:49:57] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/a2ea3866-7847-4c5a-a65c-13ba522816c6/scratchpad/keywords.txt
+[12:51:44] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/a2ea3866-7847-4c5a-a65c-13ba522816c6/scratchpad/measure/main.swift
+[12:54:21] EDIT: File written — docs/work/avalonia-feature-complete/parity.md
+[12:54:29] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[13:54:08] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/parity.md
+[13:54:33] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[13:54:33] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[14:50:09] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[14:50:09] EDIT: File changed via Bash — tools/ide/publish/win-x64/PaneHost.exe
+[14:50:09] EDIT: File changed via Bash — tools/ide/publish/win-x64/PaneHost.pdb
+[14:50:09] EDIT: File changed via Bash — tools/ide/publish/win-x64/av_libglesv2.dll
+[14:50:09] EDIT: File changed via Bash — tools/ide/publish/win-x64/libHarfBuzzSharp.dll
+[14:50:09] EDIT: File changed via Bash — tools/ide/publish/win-x64/libHarfBuzzSharp.pdb
+[14:50:09] EDIT: File changed via Bash — tools/ide/publish/win-x64/libSkiaSharp.dll
+[14:50:09] EDIT: File changed via Bash — tools/ide/publish/win-x64/libSkiaSharp.pdb
+[14:50:32] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:32] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:33] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:33] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:33] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:33] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:34] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:38] EDIT: File changed via Bash — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:50] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:50] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:50] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:50:51] EDIT: File edited — docs/work/archive/chord-writer-avalonia-production/plan.md
+[14:51:20] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:51:20] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:51:21] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:51:21] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:51:44] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:52:27] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:52:37] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:52:37] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:52:45] EDIT: File changed via Bash — .azure/cert-signin.json
+[14:52:53] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:53:21] EDIT: File changed via Bash — .gitignore
+[14:54:21] EDIT: File edited — docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md
+[14:55:33] EDIT: File written — docs/context/session-20261129-0554-description-noun-lens.md
+[14:55:36] EDIT: File changed via Bash — docs/context/session-20261129-0554-description-noun-lens.md
+[14:57:05] EDIT: File edited — tools/ide/.gitignore
+[14:57:05] EDIT: File changed via Bash — tools/ide/.gitignore
+[14:57:45] TEST: Tests failed — 25 passed 228 passed
+[14:57:57] EDIT: File edited — docs/context/session-20261129-0554-description-noun-lens.md
+[14:58:04] EDIT: File written — .commit-files
+[14:58:04] EDIT: File written — .commit-msg
+[14:58:08] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```
