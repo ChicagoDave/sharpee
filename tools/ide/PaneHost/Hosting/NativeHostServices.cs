@@ -75,10 +75,7 @@ public sealed class NativeHostServices : IHostServices
 
     public string ToolchainTier => _resolution.Value.TierLabel;
 
-    public string? ToolchainNode => ExistingOrNull(_toolchainRoot, "node", "bin", NodeLeaf);
-
-    /// <summary>The runtime's filename for this platform: `node.exe` on Windows, `node` elsewhere.</summary>
-    private static string NodeLeaf => OperatingSystem.IsWindows() ? "node.exe" : "node";
+    public string? ToolchainNode => ExistingOrNull(_toolchainRoot, "node", "bin", ToolchainResolution.NodeLeaf);
 
     /// <summary>
     /// Spawns the process, streams both pipes line by line as they arrive, and

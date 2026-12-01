@@ -22,3 +22,13 @@
 - Also carried, not in the store: the two `--app-exit-state` boots in Phase 6's Demonstration have no event row; two `scullery-*.json` testing-session files remain in David's ChordAva app data (his call to remove).
 
 **Progressive update**: checkpoint 2026-11-30 23:20 — first write: diagnosed 97b0a9's failed commit gate and recorded David's ruling to commit and push Phase 6 with the two accepted-red suites named.
+
+## Activity Log (auto-captured)
+```
+[05:17:23] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20 | grep -c "error TS"; grep -rl "BUILD:" docs/co
+[05:21:08] EDIT: File written — docs/context/session-20261130-2316-description-noun-lens.md
+[05:21:14] EDIT: File changed via Bash — docs/context/session-20261130-2316-description-noun-lens.md
+[05:21:59] TEST: Tests failed — 7 passed 70 passed
+[05:22:21] EDIT: File written — /private/tmp/claude-501/-Users-david-repos-sharpee/9f70cf2a-29d3-45d1-9b3f-efe52e9d9091/scratchpad/commit-msg.txt
+[05:22:26] GIT: Git operation — git add -A && git commit -q -F /private/tmp/claude-501/-Users-david-repos-sharpe
+```

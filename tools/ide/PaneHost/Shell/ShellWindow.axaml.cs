@@ -235,9 +235,14 @@ public partial class ShellWindow : Window
     /// False to skip <see cref="RunAsync"/> on load, so a test opens exactly the stories it
     /// names and the window never closes itself.
     /// </param>
-    internal ShellWindow(IPaneDoor door, string? applicationData, bool runStartup)
+    /// <param name="menuShape">
+    /// The menu conventions to build to, or null for the running platform's
+    /// (<see cref="MenuShapes.Current"/>); a test names one to build the other platform's menu.
+    /// </param>
+    internal ShellWindow(IPaneDoor door, string? applicationData, bool runStartup, MenuShape? menuShape = null)
     {
         _door = door ?? throw new ArgumentNullException(nameof(door));
+        _menuShape = menuShape ?? MenuShapes.Current;
         AskReloadOverEdits = fileName => ExternalChangeDialog.AskAsync(this, fileName);
         AskCreateStory = dialog => dialog.AskAsync(this);
         ShowNotice = (heading, text) => NoticeDialog.ShowAsync(this, heading, text);
@@ -315,10 +320,22 @@ public partial class ShellWindow : Window
         ThemeTokens.Changed += PaintChrome;
     }
 
+    /// <summary>The menu conventions this window's menu is built to (parity row 57).</summary>
+    private readonly MenuShape _menuShape;
+
+    /// <summary>The menu conventions this window's menu is built to, for the tests to read back.</summary>
+    internal MenuShape MenuShape => _menuShape;
+
     /// <summary>
-    /// The macOS menu bar, mirroring the shipping Chord Writer's own
+    /// The menu bar, mirroring the shipping Chord Writer's own
     /// (tools/ide/SharpeeIDE/Menus/MenuBuilder.swift): App, File, Edit, View, Build, Test,
     /// Window, with the same items, order and key equivalents.
+    ///
+    /// ON THE WINDOWS SHAPE THERE IS NO APP MENU (parity row 57). Settings… and Exit close the
+    /// File menu, About sits alone under Help, every Cmd is a Ctrl, and Redo is Ctrl+Y. The
+    /// bar is drawn in the window by the NativeMenuBar in ShellWindow.axaml, which shows only
+    /// on this shape; a drawn menu shows a gesture without acting on it, so each item's key
+    /// is also bound on the window (see <see cref="Item"/>).
     ///
     /// WHERE THIS HEAD CANNOT YET DO SOMETHING, THE ITEM IS DISABLED RATHER THAN ABSENT OR
     /// LYING. An item that renders and does nothing is the defect that started this
@@ -330,6 +347,7 @@ public partial class ShellWindow : Window
     {
         // The two import commands apply only while a Chord file of the open story is active,
         // as the macOS head's menu validation has it; each menu re-checks as it opens.
+        var windows = _menuShape == MenuShape.Windows;
         var newImport = NewImportItem = Item("New Import…", "Cmd+Shift+N", () => _ = NewImportAsync());
         var extract = ExtractImportItem = Item("Extract Selection to Import…", null, () => _ = ExtractSelectionToImportAsync());
 
@@ -342,22 +360,34 @@ public partial class ShellWindow : Window
             Item("Save", "Cmd+S", () => _ = SaveAsync()),
             Separator(),
             Item("Close", "Cmd+W", Close));
+        if (windows)
+        {
+            // Where the macOS app-name menu holds these two (InstallAppMenuItems).
+            file.Menu!.Add(Separator());
+            file.Menu!.Add(Item("Settings…", "Cmd+OemComma", () => SettingsWindow.ShowShared()));
+            file.Menu!.Add(Separator());
+            file.Menu!.Add(Item("Exit", null, ExitApplication));
+        }
 
+        // The Edit keys are the focused text control's own on Windows, so the window binds
+        // none of them: a window binding would send a dialog field's Ctrl+C to the editor.
         var edit = Menu("Edit",
-            Item("Undo", "Cmd+Z", () => Editor.Undo()),
-            Item("Redo", "Cmd+Shift+Z", () => Editor.Redo()),
+            Item("Undo", "Cmd+Z", () => Editor.Undo(), bindKey: false),
+            Item("Redo", windows ? "Ctrl+Y" : "Cmd+Shift+Z", () => Editor.Redo(), bindKey: false),
             Separator(),
-            Item("Cut", "Cmd+X", () => Editor.Cut()),
-            Item("Copy", "Cmd+C", () => Editor.Copy()),
-            Item("Paste", "Cmd+V", () => Editor.Paste()),
-            Item("Select All", "Cmd+A", () => Editor.SelectAll()),
+            Item("Cut", "Cmd+X", () => Editor.Cut(), bindKey: false),
+            Item("Copy", "Cmd+C", () => Editor.Copy(), bindKey: false),
+            Item("Paste", "Cmd+V", () => Editor.Paste(), bindKey: false),
+            Item("Select All", "Cmd+A", () => Editor.SelectAll(), bindKey: false),
             Separator(),
             extract);
         file.Menu!.NeedsUpdate += (_, _) => RefreshImportItems();
         edit.Menu!.NeedsUpdate += (_, _) => RefreshImportItems();
 
         var view = Menu("View",
-            Item("Project Pane", "Cmd+1", () => SetProjectPaneVisible(!ProjectPane.IsVisible)),
+            // "D1", not "1": KeyGesture.Parse reads a bare digit as the Key enum's numeric
+            // value, so "Cmd+1" was Cmd+Cancel and the item never had a working key.
+            Item("Project Pane", "Cmd+D1", () => SetProjectPaneVisible(!ProjectPane.IsVisible)),
             Separator(),
             Item("Word Wrap", null, () => Editor.WordWrap = !Editor.WordWrap),
             Separator(),
@@ -381,9 +411,10 @@ public partial class ShellWindow : Window
             Separator(),
             Item("Cancel Test Run", null, CancelCommand));
 
+        // Windows has no Minimize key of the app's own, and calls Zoom "Maximize".
         var window = Menu("Window",
-            Item("Minimize", "Cmd+M", () => WindowState = WindowState.Minimized),
-            Item("Zoom", null, () => WindowState = WindowState == WindowState.Maximized
+            Item("Minimize", windows ? null : "Cmd+M", () => WindowState = WindowState.Minimized),
+            Item(windows ? "Maximize" : "Zoom", null, () => WindowState = WindowState == WindowState.Maximized
                 ? WindowState.Normal
                 : WindowState.Maximized),
             Separator(),
@@ -392,7 +423,15 @@ public partial class ShellWindow : Window
         var menu = new NativeMenu();
         foreach (var top in new[] { file, edit, view, build, test, window }) menu.Add(top);
 
-        InstallAppMenuItems();
+        if (windows)
+        {
+            menu.Add(Menu("Help", Item($"About {AppIdentity.ProductName}", null, () => ShowAbout())));
+        }
+        else
+        {
+            InstallAppMenuItems();
+        }
+        MenuBar.IsVisible = windows;
 
         // THE BAR IS THE WINDOW'S MENU; THE APP-NAME MENU IS THE APPLICATION'S. Measured
         // 2026-11-30 through System Events: with the bar set on the window alone, macOS shows
@@ -463,6 +502,24 @@ public partial class ShellWindow : Window
         return shells.FirstOrDefault(w => w.IsActive) ?? shells.LastOrDefault();
     }
 
+    /// <summary>
+    /// File ▸ Exit on the Windows shape: closes every window this app has open, which ends
+    /// the app as closing the last one by hand does. Each window's own Closing still runs.
+    /// </summary>
+    private static void ExitApplication()
+    {
+        if (Application.Current?.ApplicationLifetime is not
+            Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop) return;
+        CloseAll(desktop.Windows);
+    }
+
+    /// <summary>Closes each of the given windows, in order.</summary>
+    /// <param name="windows">The windows to close; copied first, since closing one changes the app's list.</param>
+    internal static void CloseAll(IEnumerable<Window> windows)
+    {
+        foreach (var open in windows.ToList()) open.Close();
+    }
+
     /// <summary>Window ▸ Bring All to Front: raises every window this app has open.</summary>
     private static void BringAllToFront()
     {
@@ -507,10 +564,23 @@ public partial class ShellWindow : Window
     private static NativeMenuItemBase Separator() => new NativeMenuItemSeparator();
 
     /// <summary>A menu item that actually does something when chosen.</summary>
-    private static NativeMenuItem Item(string header, string? gesture, Action onClick)
+    /// <param name="header">The item's title.</param>
+    /// <param name="gesture">The macOS gesture as text, shaped by <see cref="MenuShapes.Gesture"/>; null for none.</param>
+    /// <param name="onClick">What choosing the item does.</param>
+    /// <param name="bindKey">
+    /// False when the key already belongs to the focused control on the Windows shape, so the
+    /// item shows the gesture and the window does not bind it. Ignored on the macOS shape,
+    /// where the platform's menu acts on every gesture itself.
+    /// </param>
+    private NativeMenuItem Item(string header, string? gesture, Action onClick, bool bindKey = true)
     {
         var item = new NativeMenuItem(header);
-        if (gesture is not null) item.Gesture = Avalonia.Input.KeyGesture.Parse(gesture);
+        if (MenuShapes.Gesture(_menuShape, gesture) is { } keys)
+        {
+            item.Gesture = keys;
+            if (_menuShape == MenuShape.Windows && bindKey)
+                KeyBindings.Add(new Avalonia.Input.KeyBinding { Gesture = keys, Command = new MenuCommand(onClick) });
+        }
         item.Click += (_, _) => onClick();
         return item;
     }
@@ -519,10 +589,10 @@ public partial class ShellWindow : Window
     /// An item the shipping app has and this head does not yet: shown, greyed, inert.
     /// It is a visible admission of a gap rather than a promise the app cannot keep.
     /// </summary>
-    private static NativeMenuItem NotYet(string header, string? gesture)
+    private NativeMenuItem NotYet(string header, string? gesture)
     {
         var item = new NativeMenuItem(header) { IsEnabled = false };
-        if (gesture is not null) item.Gesture = Avalonia.Input.KeyGesture.Parse(gesture);
+        if (MenuShapes.Gesture(_menuShape, gesture) is { } keys) item.Gesture = keys;
         return item;
     }
 
@@ -1319,7 +1389,7 @@ public partial class ShellWindow : Window
                 ? "panes: no story open — serving the docs pane only"
                 : $"panes: {_project.Id} is not built — serving the docs pane only until it is");
             if (_project is not null)
-                Report($"{_project.Id} is not built yet. Story ▸ Build (Cmd+B) builds it.");
+                Report($"{_project.Id} is not built yet. Story ▸ Build ({MenuShapes.Modifier(_menuShape)}+B) builds it.");
 
             await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
             RightTabs.ActiveIndex = (int)RightTab.Documentation;
@@ -2999,6 +3069,7 @@ public partial class ShellWindow : Window
                       + string.Join(", ", items.Select(i => i.Header + (i.IsEnabled ? "" : " [disabled]"))) + ")");
         }
         _log.Line($"native menu: {menu.Items.Count} top-level, {enabled} enabled, {disabled} disabled");
+        _log.Line($"menu shape: {_menuShape}, {KeyBindings.Count} window key binding(s), in-window bar {(MenuBar.IsVisible ? "shown" : "hidden")}");
         foreach (var line in lines) _log.Line("  " + line);
     }
 }

@@ -213,16 +213,20 @@ public static class RepoPaths
     /// configured, otherwise whatever `node` the PATH resolves, so a developer without a
     /// staged toolchain can still run the editor.
     /// </summary>
-    public static string Node
-    {
-        get
-        {
-            var root = ToolchainRoot;
-            if (root is null) return "node";
+    public static string Node => NodeIn(ToolchainRoot);
 
-            var vendored = Path.Combine(root, "node", "bin", "node");
-            return File.Exists(vendored) ? vendored : "node";
-        }
+    /// <summary>The `node` under a toolchain root, by the platform's leaf (GH #478).</summary>
+    /// <param name="toolchainRoot">A `toolchain/` directory, or null for none.</param>
+    /// <returns>
+    /// <c>node/bin/&lt;leaf&gt;</c> under the root when that file exists, else the bare
+    /// <c>node</c> the PATH resolves.
+    /// </returns>
+    internal static string NodeIn(string? toolchainRoot)
+    {
+        if (toolchainRoot is null) return "node";
+
+        var vendored = Path.Combine(toolchainRoot, "node", "bin", ToolchainResolution.NodeLeaf);
+        return File.Exists(vendored) ? vendored : "node";
     }
 
     /// <summary>

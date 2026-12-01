@@ -52,6 +52,12 @@ public sealed record ToolchainResolution(string? Shim, ToolchainTier Tier, strin
     /// <summary>The shim's filename on this platform: `sharpee.cmd` on Windows, `sharpee` elsewhere.</summary>
     public static string ShimLeaf => OperatingSystem.IsWindows() ? "sharpee.cmd" : "sharpee";
 
+    /// <summary>
+    /// The vendored runtime's filename on this platform: `node.exe` on Windows, `node`
+    /// elsewhere. The one definition; the host services and <see cref="RepoPaths"/> both read it (GH #478).
+    /// </summary>
+    public static string NodeLeaf => OperatingSystem.IsWindows() ? "node.exe" : "node";
+
     /// <summary>The tier as the boot log and About name it.</summary>
     public string TierLabel => Tier switch
     {
