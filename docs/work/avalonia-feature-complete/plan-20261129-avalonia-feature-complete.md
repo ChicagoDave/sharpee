@@ -2,6 +2,7 @@
 
 **Created**: 2026-11-29
 **Plan Status**: ACTIVE
+**Superseded by**: docs/work/chord-manual-4-3-0/plan-20261201-chord-manual-4-3-0.md (David, 2026-12-01: "still live". The current-plan pointer moves to the Chord 4.3.0 manual; every phase here is untouched, and Phase 7 stays CURRENT and resumable once the Windows PC is reachable after 2026-12-04.)
 **Overall scope**: Bring the Avalonia head (`tools/ide/PaneHost/`) to feature parity with the macOS head (`tools/ide/SharpeeIDE/`, the reference implementation), as ADR-341 D1 and AC-1 define parity: every feature of the macOS head is built in the Avalonia head or recorded as an owned, dated gap, on macOS and on Windows (David's Q1 ruling, 2026-11-29). Phase 1 audits every feature and David ranks the gaps. The build phases are then rewritten from his ranking, and the plan ends at his acceptance.
 **Bounded contexts touched**: Chord Writer (`tools/ide/`): mainly the Avalonia head, measured against the macOS head. The shared web panes under `tools/ide/web/` are touched only where a host contract needs it. `packages/` is touched only after a discussion with David.
 **Key domain language**: head, parity row, pane post, sidecar, Incomplete finding, candidate card

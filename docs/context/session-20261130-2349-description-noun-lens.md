@@ -5,12 +5,14 @@
 - Release Chord Ava 2.0.0 for macOS (David: "tag it 2.0.0 and get it signed, then get it on plover and into the website. The Windows package will wait.").
 - Give the website a full remote deploy path from the MacBook.
 - Cut the versions for the next manual edition (David: "we'll need to minor bump Chord and if applicable minor bump Sharpee then we need to rebuild the Chord manual and naive test it again").
+- Open the pull request to `main`, clear its SonarCloud failure, and plan the Chord 4.3.0 manual.
 
 ## Phase Context
-- **Plan**: Bring the Avalonia head (Chord Ava) to feature parity with the macOS head (`docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md`).
-- **Phase executed**: Phase 7 — "Windows: toolchain, pane door, menus, tests and the signed installer (parity rows 54 to 59)" (Large); row 55 ruled, no row built. Most of the session went to the macOS 2.0.0 release and the 5.8.0 / 4.3.0 version cut, both outside the plan.
-- **Tool calls used**: 206 / 400
-- **Phase outcome**: Partially completed — Phase 7 stays CURRENT, its Demonstrated line is blank, and no flip was attempted.
+- **Plan (current)**: The Chord Manual 4.3.0 edition (`docs/work/chord-manual-4-3-0/plan-20261201-chord-manual-4-3-0.md`), written this session; Phase 1 (Medium) reads CURRENT (since 2026-12-01) but is NOT started and the plan is NOT yet approved by David.
+- **Plan (worked)**: Bring the Avalonia head (Chord Ava) to feature parity with the macOS head (`docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md`), now stamped `**Superseded by**` the manual plan ("still live").
+- **Phase executed**: Avalonia Phase 7 — "Windows: toolchain, pane door, menus, tests and the signed installer (parity rows 54 to 59)" (Large); row 55 ruled, no row built. Most of the session went to the macOS 2.0.0 release, the 5.8.0 / 4.3.0 version cut and PR #870, all outside the plan.
+- **Tool calls used**: 357 (Avalonia Phase 7 budget 400; the state file now carries the manual Phase 1 budget, 250, which this session has not spent on that phase).
+- **Phase outcome**: Partially completed — Avalonia Phase 7 stays CURRENT in its plan, its Demonstrated line is blank, and no flip was attempted.
 
 ## Completed
 
@@ -36,7 +38,7 @@
 - New `website/deploy-remote.sh`: one SSH master connection reused for 8h; rsync a `downloads/` folder into the server's `public/downloads/`; run the server's `deploy.sh`; curl-check the home page and each uploaded file. It never deletes on the server and forwards only `--no-pull` and `--allow-stale-playground`.
 - New `website/deploy/install-deploy-sudoers.sh`, run once on the server: NOPASSWD for exactly `systemctl restart sharpee-website` and `systemctl is-active --quiet sharpee-website`, checked with `visudo -c`. Both scripts are verified only by syntax checks and the three argument refusals (868).
 
-### Version cut: Sharpee 5.8.0, Chord 4.3.0 (since 679741af0, staged by the next commit)
+### Version cut: Sharpee 5.8.0, Chord 4.3.0 (committed and pushed in 45227ac0b, 49 files)
 - `npx tsf version 5.8.0`: 35 `package.json` files 5.7.1 → 5.8.0.
 - `packages/chord/src/version.ts`: `CHORD_LANGUAGE_VERSION` 4.2.0 → 4.3.0 with a dated entry — ADR-410's create line takes its own number, and 4.2.0 (ADR-409's singular/plural surface alone) was never published and is skipped.
 - `packages/chord/tests/language-version.test.ts` pin → 4.3.0 (EBNF hash unchanged); four analyzer snapshots' `languageVersion` → 4.3.0.
@@ -44,7 +46,24 @@
 - `docs/architecture/adrs/adr-410-create-line-holds-name-and-aka.md`: D6 ("stays 4.2.0") carries a dated amendment with David's ruling; body only, no header change.
 - IDE Chord pin 4.2.0 → 4.3.0 in both heads (`tools/ide/PaneHost/Shell/ChordVersionCheck.cs`, `tools/ide/SharpeeIDE/Compose/ChordVersionCheck.swift`); no new lexer-golden corpus, since the existing one has carried "aka words on the create line" and "on a rooms group line" since 2026-11-28.
 - `./repokit build dungeo` exit 0, restamping `engine-version.ts`, `stories/dungeo/src/version.ts` and `packages/sharpee/docs/genai-api/index.md`. [reported by session, unverified: no event row]
-- All of the above confirmed in `git diff` this write (48 files, 81 insertions, 48 deletions).
+- All of the above confirmed in `git diff` at the previous write (48 files, 81 insertions, 48 deletions).
+- The commit agent's `test:ci` gate on 45227ac0b failed only on the accepted-red `@sharpee/story-loader` pair (event row "Tests failed", detail "2 failed 212 passed 70 failed 1673 passed", 2026-12-01T22:36:21Z, commit-remote agent).
+
+### Pull request #870 and its SonarCloud failure (fix staged by the next commit)
+- PR #870 opened, `description-noun-lens` → `main`, 47 commits, fast-forwardable; not merged (only David merges).
+- SonarCloud failed one condition (new reliability rating D) on one issue, typescript:S2871 (critical): `packages/branch-tester/src/walk/story-walk.ts:298`, `[...roomsSeen].sort()` with no compare function (added 2026-11-23 in c1b796f39).
+- The first edit was blocked by the permission check (packages/ changes are discussed first); David then said "yes, make the change".
+- Fix, confirmed in `git diff`: `.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))`, the explicit code-unit comparator `derived-runner.ts` and `claim-lock.ts` already use; the order does not change.
+- Whether SonarCloud passes is unknown until the push is analysed.
+
+### Website download tiles (part of 867, staged by the next commit)
+- `website/src/components/download-card.tsx` links `ChordAva-<version>-arm64.dmg` / `-x86_64.dmg`, sizes 112 MB / 119 MB (measured from the 2026-12-01 images), requirement "macOS 12+"; `website/src/app/chord-writer/download/content.mdx` says "macOS 12 or later".
+- Still open under 867: `website/src/app/chord-writer/content.mdx:7` says "macOS 11 or later", and the rest of that section names and shows the Swift app. The website was not built or type-checked after these edits.
+
+### The Chord Manual 4.3.0 plan (staged by the next commit)
+- Rule 18b applied on David's "still live": the Avalonia plan carries `**Superseded by**: docs/work/chord-manual-4-3-0/plan-20261201-chord-manual-4-3-0.md`, its phases untouched.
+- `session-planner` wrote the manual plan and repointed `docs/context/.current-plan`: 1 (Medium) new edition directory, version lines, tooling, appendices, census; 2 (Large) companion folders by hand; 3 (Large) the 306 chord fences and the chapters teaching removed forms; 4 (Large) quoted replies re-recorded, the lens taught; 5 (Medium, blocked until npm serves 5.8.0) snippet check on the published devkit; 6 (Large, blocked on 5 and on David at the keyboard) naive-reader runs closing only on a perfect run; 7 (Medium, blocked) publication on sharpee.net.
+- Decisions put to David: D-1 how the book treats the lens, D-2 4.3.0 beside or replacing 4.1.0 on the site, D-3 the cover, D-4 "Chord Writer" or "Chord Ava" in the book, D-5 whether to carry the six tree-less part folders (776) — D-5 is needed before Phase 1's copy.
 
 ## Key Decisions
 
@@ -60,19 +79,23 @@ The shared line (ADR-279 D1) moves to 2.0.0 for the Avalonia head's first releas
 ### 4. The next manual edition is 4.1.0 → 4.3.0, and it waits on a release chain
 No 4.2 edition exists (only `docs/book/chord-v4.1.0/`; the site serves `the-chord-manual-4.1.0.pdf`), so the new edition absorbs both language changes. Its snippet check and naive-reader runs use the published toolchain, and npm and the site both publish from `main`: merge to main → npm publish 5.8.0 → repackage Chord Ava 2.0.0 on the published toolchain, tag, upload → deploy the site → write, snippet-check and naive-test the 4.3.0 manual.
 
-### 5. Plan supersession ruled, not yet applied (rule 18b)
-David chose "still live" (B) for the Avalonia plan when the manual plan becomes current; the `**Superseded by**` stamp and the new plan come after this commit. With that answer he also approved committing this cut and opening a pull request from `description-noun-lens` to `main`, which Claude does not merge.
+### 5. Plan supersession: "still live", applied (rule 18b)
+David chose "still live" (B) for the Avalonia plan; the stamp is written and the pointer names the manual plan. With that answer he also approved committing the cut and opening PR #870, which Claude does not merge.
+
+### 6. The S2871 fix keeps code-unit order (David approved the packages/ edit, 2026-12-01)
+An explicit comparator rather than `localeCompare`, so the walk report's room order does not move and does not depend on locale.
 
 ## Next Phase
-- **Phase 7 stays CURRENT**: "Windows: toolchain, pane door, menus, tests and the signed installer (parity rows 54 to 59)". Rows 54, 56, 58 and 59 need the PC, reachable after 2026-12-04.
-- **Tier**: Large (400 tool-call budget)
-- **Entry state**: the cut committed and a PR open to `main`; after David merges, the release chain in Key Decision 4, then the manual plan via `session-planner` with the Avalonia plan stamped "still live".
+- **Manual Phase 1**: "The 4.3.0 edition and its companion folders copied from 4.1.0, the tooling pointed at them, the appendices generated, and a census of what the language change breaks".
+- **Tier**: Medium (250 tool-call budget)
+- **Entry state**: David approves the plan and rules D-5 before the copy; PR #870's SonarCloud re-analysis passes. Avalonia Phase 7 stays CURRENT in its own plan; rows 54, 56, 58 and 59 need the PC, reachable after 2026-12-04.
 
 ## Open Items
 
 ### Short Term
 - 869: Chord Ava 2.0.0: the DMGs collected on 2026-12-01 carry the 5.7.1 / Chord 4.2.0 toolchain; rebuild on the published 5.8.0 before tagging and upload
-- 867: Website: Chord Ava 2.0.0 download tiles still link ChordWriter DMGs, and the Chord Writer section still shows the Swift app
+- 867: Website: Chord Ava 2.0.0 download tiles still link ChordWriter DMGs, and the Chord Writer section still shows the Swift app (tiles done this session, comment added; the section remains)
+- 776: Chord manual: the tracked part-2, part-3 and part-4 relighting snapshots are superseded by the chapter snapshots and await a disposition (the manual plan's D-5)
 - 868: website/deploy-remote.sh and deploy/install-deploy-sudoers.sh have never run against plover
 - 865: Chord Ava (Avalonia): the login-PATH and bundle toolchain tiers (parity row 19) are not exercised in an installed app
 - 829: sharpee.net still serves The Chord Manual 4.1.0 without session f809ff's second-read fixes; site deploy pending
@@ -84,7 +107,9 @@ David chose "still live" (B) for the Avalonia plan when the manual plan becomes 
 
 **Committed in 679741af0** (16 files): `tools/ide/project.yml`, `tools/ide/release-avalonia.sh`, `tools/ide/notary-submit.py`, `tools/ide/PaneHost/Hosting/IPaneDoor.cs` and `LoopbackPaneDoor.cs` (header comments only), `docs/work/avalonia-feature-complete/parity.md`, the plan's Phase 7 row 55 line, the four website pages, `website/deploy-remote.sh`, `website/deploy/install-deploy-sudoers.sh`, `stories/dungeo/src/version.ts`, `branch-stories/fernhill/fernhill.story` (see Notes).
 
-**Version cut, staged by the next commit** (48 files):
+**Staged by the next commit** (5 tracked files plus the new plan): `packages/branch-tester/src/walk/story-walk.ts` (S2871 comparator), `website/src/components/download-card.tsx` and `website/src/app/chord-writer/download/content.mdx` (Chord Ava tiles, macOS 12), `docs/work/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md` (Superseded-by stamp), `docs/context/.current-plan`, new `docs/work/chord-manual-4-3-0/plan-20261201-chord-manual-4-3-0.md`.
+
+**Version cut, committed in 45227ac0b** (48 files at the previous write, 49 with this summary):
 - 35 `package.json` files - 5.7.1 → 5.8.0
 - `packages/chord/src/version.ts`, `packages/chord/tests/language-version.test.ts`, four `packages/chord/tests/__snapshots__/*.snap` - Chord 4.3.0
 - `tools/ide/PaneHost/Shell/ChordVersionCheck.cs`, `tools/ide/SharpeeIDE/Compose/ChordVersionCheck.swift` - IDE pin 4.3.0
@@ -100,6 +125,7 @@ David chose "still live" (B) for the Avalonia plan when the manual plan becomes 
 - Not run after the cut: the Swift head's SharpeeIDE scheme (its pin moved) and the repo-wide `test:ci` (expected to show only the two accepted-red story-loader suites).
 - The commit agent's `test:ci` gate stopped on `@sharpee/story-loader` before 679741af0; one run of `pnpm --filter '@sharpee/story-loader' test` showed 70 failures, exactly `tests/docs-adr-327-spelling.test.ts` (68) and `tests/docs-adr-362-folds-load.test.ts` (2), the suites David ruled accepted red on 2026-11-28 (event row "Tests failed", 2026-12-01T21:40:01Z, commit-remote agent).
 - Not done: no tag, nothing uploaded, nothing deployed, no `docs/releases/release-5.8.0.md`.
+- The 45227ac0b gate's story-loader failures are the accepted-red pair (2 files, 70 tests); the SonarCloud S2871 finding on PR #870 was not filed as an issue, since its fix is in this commit and the push's analysis settles it.
 - `branch-stories/fernhill/fernhill.story` had a working-tree change this session did not make (four aliases: `housekeepers`, `groundskeepers`, `stagings`, `coppers`, the words open issue 852 names); it rode 679741af0 under David's commit-all rule and was flagged to him.
 - `tools/ide/__pycache__/` is an untracked bytecode cache left by a diagnostic; it is not staged.
 - [Needs verification] The arm64 work directory's app bundle is named `Chord Writer (Avalonia).app` (`tools/ide/release-avalonia/arm64/`); check what name the DMG presents before the rebuilt 2.0.0 is published as Chord Ava.
@@ -115,7 +141,7 @@ David chose "still live" (B) for the Avalonia plan when the manual plan becomes 
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: 679741af0 (pushed to origin/description-noun-lens) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261130-2349-description-noun-lens.md`
+- **Commits**: 679741af0 and 45227ac0b (both pushed to origin/description-noun-lens; PR #870 open) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261130-2349-description-noun-lens.md`
 
 ## Dependency/Prerequisite Check
 
@@ -139,9 +165,11 @@ David chose "still live" (B) for the Avalonia plan when the manual plan becomes 
 - `pnpm --filter '@sharpee/chord' test` after the cut: `Test Files 128 passed (128)`, `Tests 2013 passed (2013)` [reported by session, unverified: no event row].
 - PaneHost.Tests, 715 before → 715 after: `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with DOTNET_ROOT and the three real-path variables, after the cut and a toolchain restage reporting `Sharpee 5.8.0 · Chord 4.3.0`: `Passed! - Failed: 0, Passed: 715, Skipped: 0, Total: 715, Duration: 39 s` [reported by session, unverified: no event row].
 - Packaging run: event row "Tests passed" for `env DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec bash tools/ide/pack…` at 2026-12-01T21:29:45Z, after the last tooling edit (`notary-submit.py`, 21:28:12Z).
-- Known untested areas: `release-avalonia.sh`, `deploy-remote.sh`, `install-deploy-sudoers.sh`; the Swift head after its pin moved.
+- After the S2871 fix, one run: `pnpm --filter '@sharpee/branch-tester' test` → `Test Files 44 passed (44)`, `Tests 545 passed (545)` [reported by session, unverified: no event row for that run].
+- Known untested areas: `release-avalonia.sh`, `deploy-remote.sh`, `install-deploy-sudoers.sh`; the Swift head after its pin moved; the website after the tile edits (not built or type-checked).
 
 ---
 
 **Progressive update**: checkpoint 2026-12-01 15:36 — first write: row 55 ruled (loopback door on Windows, WebView2 door as a recorded upgrade); Chord Ava 2.0.0 signed and the arm64 app notarized, with the release run still going; website renamed in part, and deploy scripts written but not run.
 **Progressive update**: checkpoint 2026-12-01 16:32 — 679741af0 landed and pushed; the release run finished (both slices notarized, DMGs collected but not for shipping, 869 filed); the Sharpee 5.8.0 / Chord 4.3.0 cut with ADR-410 D6 amended; the manual dependency chain, the "still live" supersession ruling and the PR approval recorded.
+**Progressive update**: checkpoint 2026-12-01 16:55 — 45227ac0b landed and pushed; PR #870 opened; SonarCloud S2871 fixed in story-walk.ts (approved by David, re-analysis pending); download tiles moved to Chord Ava DMGs and macOS 12; Avalonia plan stamped "still live" and the Chord Manual 4.3.0 plan written as current, not yet approved.

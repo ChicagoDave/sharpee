@@ -295,7 +295,9 @@ export async function walkStory(
     saves,
     deadEnds,
     queueRemaining: queue.length,
-    roomsReached: [...roomsSeen].sort(),
+    // Code-unit order, stated: the same order the bare sort gave, so the
+    // report does not move, and not locale-dependent as localeCompare is.
+    roomsReached: [...roomsSeen].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)),
     frontierByDepth,
   };
 }
