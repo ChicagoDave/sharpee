@@ -112,6 +112,11 @@
     const meta = /* @__PURE__ */ new Set(["restart", "restore", "quit", "undo"]);
     return !meta.has(command.trim().toLowerCase());
   }
+  var ENDED_PROMPT_LABEL = "ended";
+  var ENDED_PROMPT_HINT = "the story ended on this line \u2014 branch from an earlier card to play on";
+  function endedPromptOf(ended, platform) {
+    return ended ? { label: ENDED_PROMPT_LABEL, placeholder: ENDED_PROMPT_HINT } : platform;
+  }
 
   // tools/ide/web/testing-surface/src/visit.ts
   function visitPlanOf(path, prefixLength) {
@@ -148,348 +153,6 @@
     let worst = SEVERITY.length - 1;
     for (const verdict of verdicts) worst = Math.min(worst, SEVERITY.indexOf(verdict));
     return SEVERITY[worst];
-  }
-
-  // tools/ide/web/testing-surface/src/outline.ts
-  function narrowOutline(outline2, keep) {
-    const forks = outline2.forks.map((fork) => ({ ...fork, lines: fork.lines.filter((line) => keep.has(line.lineId)) })).filter((fork) => fork.lines.length > 0);
-    const rootKept = keep.has(outline2.root.lineId);
-    const lineCount = forks.reduce((n, fork) => n + fork.lines.length, rootKept ? 1 : 0);
-    return { outline: { root: outline2.root, forks, lineCount }, rootKept };
-  }
-  var PLAYER_LOCATION = /^\s*player\.location\s*=\s*(.+?)\s*$/;
-  var DISTINCTIVE_SHARE = 1 / 3;
-  var SHAPE_RUNS = 5;
-  function assertedLocation(card) {
-    for (const state of card.assertions?.states ?? []) {
-      const match = PLAYER_LOCATION.exec(state);
-      if (match) return match[1];
-    }
-    return void 0;
-  }
-  function turnsOf(cards2) {
-    return cards2.filter((card) => card.type === "turn");
-  }
-  function shapeOf(commands) {
-    const runs = [];
-    for (let i = 0; i < commands.length; ) {
-      let j = i;
-      while (j < commands.length && commands[j] === commands[i]) j += 1;
-      runs.push(j - i === 1 ? commands[i] : `${commands[i]} \xD7${j - i}`);
-      i = j;
-    }
-    return runs.slice(0, SHAPE_RUNS).join(" \u203A ") + (runs.length > SHAPE_RUNS ? " \u2026" : "");
-  }
-  function nameOf(own, siblings) {
-    if (own.length === 0) return { name: "(no turns yet)", nameKind: "empty" };
-    if (siblings.length === 0) return { name: own[0], nameKind: "distinctive" };
-    const share = /* @__PURE__ */ new Map();
-    for (const command of new Set(own)) {
-      share.set(command, siblings.filter((sibling) => sibling.includes(command)).length);
-    }
-    const rarest = Math.min(...share.values());
-    if (rarest <= siblings.length * DISTINCTIVE_SHARE) {
-      const candidates = own.filter((command) => share.get(command) === rarest);
-      return { name: candidates[candidates.length - 1], nameKind: "distinctive" };
-    }
-    return { name: shapeOf(own), nameKind: "shape" };
-  }
-  function lineOf(cards2, lineId, siblings) {
-    const turns = turnsOf(cards2);
-    const commands = turns.map((turn) => turn.command ?? "");
-    let destination;
-    for (const card of turns) {
-      const here = assertedLocation(card);
-      if (here !== void 0) destination = here;
-    }
-    const { name, nameKind } = nameOf(commands, siblings);
-    const line = { lineId, name, nameKind, turns: turns.length };
-    if (turns.length > 0) {
-      line.start = commands[0];
-      line.end = commands[commands.length - 1];
-    }
-    if (destination !== void 0) line.destination = destination;
-    return line;
-  }
-  function outlineOf(doc) {
-    const forks = [];
-    const walk = (cards2, lineId, depth, entering) => {
-      let here = entering;
-      for (const card of cards2) {
-        const asserted = assertedLocation(card);
-        if (asserted !== void 0) here = asserted;
-        const branches = card.branches ?? [];
-        if (branches.length === 0) continue;
-        const sequences = branches.map((branch) => turnsOf(branch.cards).map((turn) => turn.command ?? ""));
-        const fork = {
-          depth,
-          locationAsserted: asserted !== void 0,
-          parentLineId: lineId,
-          lines: branches.map((branch, index) => lineOf(branch.cards, branch.id, sequences.filter((_, i) => i !== index)))
-        };
-        if (card.command !== void 0) fork.command = card.command;
-        if (here !== void 0) fork.location = here;
-        forks.push(fork);
-        for (const branch of branches) walk(branch.cards, branch.id, depth + 1, here);
-      }
-    };
-    const root = lineOf(doc.cards, doc.id, []);
-    walk(doc.cards, doc.id, 0, void 0);
-    const lineCount = 1 + forks.reduce((total, fork) => total + fork.lines.length, 0);
-    return { root, forks, lineCount };
-  }
-  function positionOf(outline2, lineId) {
-    const forkOf = /* @__PURE__ */ new Map();
-    for (const fork of outline2.forks) {
-      for (const line of fork.lines) forkOf.set(line.lineId, { fork, line });
-    }
-    const steps = [];
-    const seen = /* @__PURE__ */ new Set();
-    let at = forkOf.get(lineId);
-    while (at !== void 0 && !seen.has(at.line.lineId)) {
-      seen.add(at.line.lineId);
-      const step = { lineId: at.line.lineId, name: at.line.name };
-      if (at.fork.command !== void 0) step.forkCommand = at.fork.command;
-      steps.unshift(step);
-      at = forkOf.get(at.fork.parentLineId);
-    }
-    return { steps };
-  }
-
-  // tools/ide/web/testing-surface/src/failures.ts
-  function failureStopsOf(run) {
-    const stops = [];
-    run.derived.forEach((row, index) => {
-      if (row.status !== "failed" && row.status !== "error") return;
-      const message = row.status === "error" ? `error${row.detail !== void 0 ? `: ${row.detail}` : ""}` : row.failure ?? row.detail ?? "failed";
-      stops.push({ kind: "derived", index, label: row.label, message, stale: run.derivedStale === true });
-    });
-    for (const [lineId, result] of run.results) {
-      if (result.status !== "failed" && result.status !== "error") continue;
-      const label = result.label ?? run.labels.get(lineId) ?? lineId;
-      const stale = result.stale === true;
-      const failing = result.commands.map((command, index) => ({ command, index })).filter(({ command }) => isFailingCard(command));
-      if (failing.length === 0) {
-        stops.push({ kind: "card", lineId, label, message: result.firstFailure?.message ?? result.status, stale });
-        continue;
-      }
-      for (const { command, index } of failing) {
-        stops.push({
-          kind: "card",
-          lineId,
-          ...command.cardId !== void 0 ? { cardId: command.cardId } : {},
-          command: index,
-          label: `${label} \xB7 ${command.input}`,
-          message: command.failure ?? "failed",
-          stale
-        });
-      }
-    }
-    return stops;
-  }
-  function isFailingCard(command) {
-    return !command.passed && !command.skipped;
-  }
-  function filterStops(stops, query) {
-    const needle = query.trim().toLowerCase();
-    if (needle.length === 0) return [...stops];
-    return stops.filter((stop) => stop.label.toLowerCase().includes(needle) || stop.message.toLowerCase().includes(needle));
-  }
-  function stepIndex(count, current, delta) {
-    if (count <= 0) return void 0;
-    if (current === void 0 || current < 0 || current >= count) return delta === 1 ? 0 : count - 1;
-    return (current + delta + count) % count;
-  }
-  function failureCountText(stops) {
-    if (stops.length === 0) return "no failures";
-    const stale = stops.filter((stop) => stop.stale).length;
-    const text3 = `${stops.length} failing`;
-    return stale > 0 ? `${text3}, ${stale} edited since run` : text3;
-  }
-  function narrowedLineIds(run, query) {
-    const needle = query.trim().toLowerCase();
-    const kept = /* @__PURE__ */ new Set();
-    if (needle.length === 0) {
-      for (const [lineId, result] of run.results) if (isNarrowable(result)) kept.add(lineId);
-      return kept;
-    }
-    for (const stop of filterStops(failureStopsOf(run), query)) {
-      if (stop.kind === "card") kept.add(stop.lineId);
-    }
-    for (const [lineId, result] of run.results) {
-      if (result.status === "unreached" && (result.firstFailure?.message ?? "").toLowerCase().includes(needle)) kept.add(lineId);
-    }
-    return kept;
-  }
-  function isNarrowable(result) {
-    return result.status === "failed" || result.status === "error" || result.status === "unreached";
-  }
-
-  // tools/ide/web/testing-surface/src/outline-view.ts
-  var OutlineView = class {
-    constructor(delegate) {
-      this.delegate = delegate;
-    }
-    host = null;
-    /** Fork points the author has opened, keyed by position in the outline. */
-    expanded = /* @__PURE__ */ new Set();
-    /** Adopt the column element `CardsView.ensureLayout` built. */
-    attach(host) {
-      this.host = host;
-    }
-    /**
-     * Redraw the column.
-     *
-     * @param outline    the manifest, derived fresh from the document
-     * @param activeLine the line the session is on
-     * @param verdictOf  each line's verdict from the last run; every line is
-     *   `none` (untinted) when omitted
-     */
-    render(full, activeLine, verdictOf = () => "none", keep) {
-      if (!this.host) return;
-      this.host.replaceChildren();
-      const narrowed = keep !== void 0 ? narrowOutline(full, keep) : void 0;
-      const outline2 = narrowed?.outline ?? full;
-      this.host.appendChild(narrowed !== void 0 ? this.narrowedSummary(outline2) : this.summary(outline2));
-      if (narrowed === void 0 || narrowed.rootKept) {
-        this.host.appendChild(tinted(this.rootPill(outline2.root, activeLine), verdictOf(outline2.root.lineId)));
-      }
-      outline2.forks.forEach((fork, index) => {
-        const open = narrowed !== void 0 || this.expanded.has(index);
-        const heading = rollUpVerdicts(fork.lines.map((line) => verdictOf(line.lineId)));
-        this.host.appendChild(tinted(this.forkPill(fork, index, open), heading));
-        if (!open) return;
-        for (const line of fork.lines) {
-          this.host.appendChild(
-            tinted(this.linePill(line, fork.depth + 1, activeLine), verdictOf(line.lineId))
-          );
-        }
-      });
-    }
-    /** One line of counts — what the tree is, before anything is run. */
-    summary(outline2) {
-      const el = document.createElement("div");
-      el.className = "ts-outline-summary";
-      const forks = outline2.forks.length;
-      el.textContent = `${outline2.lineCount} line${outline2.lineCount === 1 ? "" : "s"} \xB7 ${forks} fork point${forks === 1 ? "" : "s"}`;
-      return el;
-    }
-    /** The switch's one line: how many lines failed, or that none did (AC-8). */
-    narrowedSummary(outline2) {
-      const el = document.createElement("div");
-      el.className = "ts-outline-summary ts-outline-narrowed";
-      el.textContent = outline2.lineCount === 0 ? "no failures" : `${outline2.lineCount} failing line${outline2.lineCount === 1 ? "" : "s"}`;
-      return el;
-    }
-    rootPill(root, activeLine) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "ts-outline-pill ts-outline-root";
-      if (activeLine === root.lineId) button.classList.add("ts-outline-here");
-      button.append(
-        span("ts-outline-name", "root"),
-        span("ts-outline-cmd", `${root.start ?? "\u2014"} \u2192 ${root.end ?? "\u2014"}`),
-        span("ts-outline-spacer", ""),
-        span("ts-outline-turns", String(root.turns))
-      );
-      button.addEventListener("click", () => this.delegate.onSelectLine(root.lineId));
-      return button;
-    }
-    forkPill(fork, index, open) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "ts-outline-pill ts-outline-fork";
-      button.style.marginLeft = `${fork.depth * 16}px`;
-      button.setAttribute("aria-expanded", String(open));
-      const count = fork.lines.length;
-      button.append(
-        span("ts-outline-twisty", open ? "\u25BE" : "\u25B8"),
-        span("ts-outline-cmd", fork.command ?? "\u2014"),
-        locationSpan(fork.location, fork.locationAsserted),
-        span("ts-outline-spacer", ""),
-        span("ts-outline-turns", String(count))
-      );
-      button.addEventListener("click", () => {
-        if (this.expanded.has(index)) this.expanded.delete(index);
-        else this.expanded.add(index);
-        button.dispatchEvent(new CustomEvent("ts-outline-toggle", { bubbles: true }));
-      });
-      return button;
-    }
-    linePill(line, depth, activeLine) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "ts-outline-pill ts-outline-line";
-      button.style.marginLeft = `${depth * 16}px`;
-      if (line.lineId === activeLine) button.classList.add("ts-outline-here");
-      const top = document.createElement("span");
-      top.className = "ts-outline-row";
-      const name = span("ts-outline-cmd", line.name);
-      if (line.nameKind === "shape") {
-        name.classList.add("ts-outline-shape");
-        name.title = "nothing in this line is rare among its siblings \u2014 this is its shape";
-      }
-      if (line.nameKind === "empty") name.classList.add("ts-outline-unasserted");
-      top.append(name);
-      const bottom = document.createElement("span");
-      bottom.className = "ts-outline-row ts-outline-sub";
-      if (line.destination !== void 0) {
-        bottom.append(span("ts-outline-loc", line.destination));
-      } else if (line.turns > 0) {
-        const silent = span("ts-outline-loc ts-outline-unasserted", "no location asserted");
-        silent.title = "this line never asserts where it ends";
-        bottom.append(silent);
-      }
-      bottom.append(
-        span("ts-outline-spacer", ""),
-        span("ts-outline-turns", `${line.turns} turn${line.turns === 1 ? "" : "s"}`)
-      );
-      button.append(top, bottom);
-      button.addEventListener("click", () => this.delegate.onSelectLine(line.lineId));
-      return button;
-    }
-  };
-  function renderPosition(host, position) {
-    host.replaceChildren(span("ts-position-step ts-position-root", "main line"));
-    for (const step of position.steps) {
-      host.append(span("ts-position-sep", "\u203A"));
-      const el = span("ts-position-step", "");
-      if (step.forkCommand !== void 0) {
-        el.append(span("ts-position-fork", step.forkCommand), span("ts-position-arrow", " \u2192 "));
-      }
-      el.append(span("ts-position-name", step.name));
-      host.append(el);
-    }
-    host.title = position.steps.length === 0 ? "you are on the main line" : `you are ${position.steps.length} fork${position.steps.length === 1 ? "" : "s"} down from the main line`;
-  }
-  var VERDICT_TITLE = {
-    pass: "passed on the last run",
-    fail: "failed on the last run",
-    unreached: "the last run could not reach this line",
-    stale: "edited since the last run \u2014 this result is unverified",
-    none: ""
-  };
-  function tinted(pill, verdict) {
-    if (verdict === "none") return pill;
-    pill.classList.add(`ts-verdict-${verdict}`);
-    pill.dataset.verdict = verdict;
-    if (!pill.title) pill.title = VERDICT_TITLE[verdict];
-    return pill;
-  }
-  function span(className, text3) {
-    const el = document.createElement("span");
-    el.className = className;
-    el.textContent = text3;
-    return el;
-  }
-  function locationSpan(location, asserted, absent = "\u2014") {
-    const el = span("ts-outline-loc", location ?? absent);
-    if (!asserted) {
-      el.classList.add("ts-outline-unasserted");
-      el.title = "inherited from the fork \u2014 this line asserts no location";
-      el.textContent = `${location ?? absent} \u2301`;
-    }
-    return el;
   }
 
   // packages/branch-tester/src/tree-document.ts
@@ -654,16 +317,59 @@
     const removed = Object.keys(previous).filter((name) => next[name] === void 0 && !name.startsWith(".")).sort(byCodeUnit);
     return { written, removed };
   }
-  function roomSlugOf(name) {
-    if (name === void 0) return void 0;
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    return slug.length > 0 ? slug : void 0;
+  var MAIN_LINE_NAME = "main line";
+  var DISTINCTIVE_SHARE = 1 / 3;
+  var SHAPE_RUNS = 5;
+  var EMPTY_LINE_NAME = "(no turns yet)";
+  function shapeOf(commands) {
+    const runs = [];
+    for (let i = 0; i < commands.length; ) {
+      let j = i;
+      while (j < commands.length && commands[j] === commands[i]) j += 1;
+      runs.push(j - i === 1 ? commands[i] : `${commands[i]} \xD7${j - i}`);
+      i = j;
+    }
+    return runs.slice(0, SHAPE_RUNS).join(" \u203A ") + (runs.length > SHAPE_RUNS ? " \u2026" : "");
   }
-  function mainLineLabelOf(roomSlug) {
-    return `opening-${roomSlug ?? "start"}`;
+  function typedCommandsOf(cards2) {
+    return cards2.filter((card) => card.type === "turn" && card.command !== void 0).map((card) => card.command);
   }
-  function branchLineLabelOf(roomSlug, ordinal, firstCommand) {
-    return `${roomSlug ?? `branch-${ordinal}`} \xB7 ${firstCommand ?? "(empty)"}`;
+  function branchNameOf(own, siblings) {
+    if (own.length === 0) return { name: EMPTY_LINE_NAME, kind: "empty" };
+    if (siblings.length === 0) return { name: own[0], kind: "distinctive" };
+    const share = /* @__PURE__ */ new Map();
+    for (const command of new Set(own)) {
+      share.set(command, siblings.filter((sibling) => sibling.includes(command)).length);
+    }
+    const rarest = Math.min(...share.values());
+    if (rarest <= siblings.length * DISTINCTIVE_SHARE) {
+      const candidates = own.filter((command) => share.get(command) === rarest);
+      return { name: candidates[candidates.length - 1], kind: "distinctive" };
+    }
+    return { name: shapeOf(own), kind: "shape" };
+  }
+  function lineNamesOf(doc) {
+    const names = /* @__PURE__ */ new Map([[doc.id, { name: MAIN_LINE_NAME, kind: "main" }]]);
+    const walk = (cards2) => {
+      for (const card of cards2) {
+        const branches = card.branches ?? [];
+        if (branches.length === 0) continue;
+        const sequences = branches.map((branch) => typedCommandsOf(branch.cards));
+        const named = branches.map((_, index) => branchNameOf(sequences[index], sequences.filter((_2, other) => other !== index)));
+        const uses = /* @__PURE__ */ new Map();
+        for (const { name } of named) uses.set(name, (uses.get(name) ?? 0) + 1);
+        branches.forEach((branch, index) => {
+          const { name, kind } = named[index];
+          names.set(branch.id, (uses.get(name) ?? 0) > 1 ? { name: `${name} (${index + 1})`, kind } : { name, kind });
+        });
+        for (const branch of branches) walk(branch.cards);
+      }
+    };
+    walk(doc.cards);
+    return names;
+  }
+  function lineNameOf(doc, lineId) {
+    return lineNamesOf(doc).get(lineId)?.name ?? lineId;
   }
   function segmentFileNameOf(id) {
     return `${id}.json`;
@@ -979,6 +685,338 @@
     return found === "locked";
   }
 
+  // tools/ide/web/testing-surface/src/outline.ts
+  function narrowOutline(outline2, keep) {
+    const forks = outline2.forks.map((fork) => ({ ...fork, lines: fork.lines.filter((line) => keep.has(line.lineId)) })).filter((fork) => fork.lines.length > 0);
+    const rootKept = keep.has(outline2.root.lineId);
+    const lineCount = forks.reduce((n, fork) => n + fork.lines.length, rootKept ? 1 : 0);
+    return { outline: { root: outline2.root, forks, lineCount }, rootKept };
+  }
+  var PLAYER_LOCATION = /^\s*player\.location\s*=\s*(.+?)\s*$/;
+  function assertedLocation(card) {
+    for (const state of card.assertions?.states ?? []) {
+      const match = PLAYER_LOCATION.exec(state);
+      if (match) return match[1];
+    }
+    return void 0;
+  }
+  function turnsOf(cards2) {
+    return cards2.filter((card) => card.type === "turn");
+  }
+  function lineOf(cards2, lineId, names) {
+    const turns = turnsOf(cards2);
+    const commands = turns.map((turn) => turn.command ?? "");
+    let destination;
+    for (const card of turns) {
+      const here = assertedLocation(card);
+      if (here !== void 0) destination = here;
+    }
+    const derived = names.get(lineId) ?? { name: lineId, kind: "distinctive" };
+    const line = { lineId, name: derived.name, nameKind: derived.kind, turns: turns.length };
+    if (turns.length > 0) {
+      line.start = commands[0];
+      line.end = commands[commands.length - 1];
+    }
+    if (destination !== void 0) line.destination = destination;
+    return line;
+  }
+  function outlineOf(doc) {
+    const forks = [];
+    const walk = (cards2, lineId, depth, turnsBefore, entering) => {
+      let here = entering;
+      let turn = turnsBefore;
+      for (const card of cards2) {
+        if (card.type === "turn") turn += 1;
+        const asserted = assertedLocation(card);
+        if (asserted !== void 0) here = asserted;
+        const branches = card.branches ?? [];
+        if (branches.length === 0) continue;
+        const fork = {
+          depth,
+          turn,
+          locationAsserted: asserted !== void 0,
+          parentLineId: lineId,
+          lines: branches.map((branch) => lineOf(branch.cards, branch.id, names))
+        };
+        if (card.command !== void 0) fork.command = card.command;
+        if (here !== void 0) fork.location = here;
+        forks.push(fork);
+        for (const branch of branches) walk(branch.cards, branch.id, depth + 1, turn, here);
+      }
+    };
+    const names = lineNamesOf(doc);
+    const root = lineOf(doc.cards, doc.id, names);
+    walk(doc.cards, doc.id, 0, 0, void 0);
+    const lineCount = 1 + forks.reduce((total, fork) => total + fork.lines.length, 0);
+    return { root, forks, lineCount };
+  }
+  function positionOf(outline2, lineId) {
+    const forkOf = /* @__PURE__ */ new Map();
+    for (const fork of outline2.forks) {
+      for (const line of fork.lines) forkOf.set(line.lineId, { fork, line });
+    }
+    const steps = [];
+    const seen = /* @__PURE__ */ new Set();
+    let at = forkOf.get(lineId);
+    while (at !== void 0 && !seen.has(at.line.lineId)) {
+      seen.add(at.line.lineId);
+      const step = { lineId: at.line.lineId, name: at.line.name };
+      if (at.fork.command !== void 0) step.forkCommand = at.fork.command;
+      steps.unshift(step);
+      at = forkOf.get(at.fork.parentLineId);
+    }
+    return { steps };
+  }
+
+  // tools/ide/web/testing-surface/src/failures.ts
+  function failureStopsOf(run) {
+    const stops = [];
+    run.derived.forEach((row, index) => {
+      if (row.status !== "failed" && row.status !== "error") return;
+      const message = row.status === "error" ? `error${row.detail !== void 0 ? `: ${row.detail}` : ""}` : row.failure ?? row.detail ?? "failed";
+      stops.push({ kind: "derived", index, label: row.label, message, stale: run.derivedStale === true });
+    });
+    for (const [lineId, result] of run.results) {
+      if (result.status !== "failed" && result.status !== "error") continue;
+      const label = result.label ?? run.labels.get(lineId) ?? lineId;
+      const stale = result.stale === true;
+      const failing = result.commands.map((command, index) => ({ command, index })).filter(({ command }) => isFailingCard(command));
+      if (failing.length === 0) {
+        stops.push({ kind: "card", lineId, label, message: result.firstFailure?.message ?? result.status, stale });
+        continue;
+      }
+      for (const { command, index } of failing) {
+        stops.push({
+          kind: "card",
+          lineId,
+          ...command.cardId !== void 0 ? { cardId: command.cardId } : {},
+          command: index,
+          label: `${label} \xB7 ${command.input}`,
+          message: command.failure ?? "failed",
+          stale
+        });
+      }
+    }
+    return stops;
+  }
+  function isFailingCard(command) {
+    return !command.passed && !command.skipped;
+  }
+  function filterStops(stops, query) {
+    const needle = query.trim().toLowerCase();
+    if (needle.length === 0) return [...stops];
+    return stops.filter((stop) => stop.label.toLowerCase().includes(needle) || stop.message.toLowerCase().includes(needle));
+  }
+  function stepIndex(count, current, delta) {
+    if (count <= 0) return void 0;
+    if (current === void 0 || current < 0 || current >= count) return delta === 1 ? 0 : count - 1;
+    return (current + delta + count) % count;
+  }
+  function failureCountText(stops) {
+    if (stops.length === 0) return "no failures";
+    const stale = stops.filter((stop) => stop.stale).length;
+    const text3 = `${stops.length} failing`;
+    return stale > 0 ? `${text3}, ${stale} edited since run` : text3;
+  }
+  function narrowedLineIds(run, query) {
+    const needle = query.trim().toLowerCase();
+    const kept = /* @__PURE__ */ new Set();
+    if (needle.length === 0) {
+      for (const [lineId, result] of run.results) if (isNarrowable(result)) kept.add(lineId);
+      return kept;
+    }
+    for (const stop of filterStops(failureStopsOf(run), query)) {
+      if (stop.kind === "card") kept.add(stop.lineId);
+    }
+    for (const [lineId, result] of run.results) {
+      if (result.status === "unreached" && (result.firstFailure?.message ?? "").toLowerCase().includes(needle)) kept.add(lineId);
+    }
+    return kept;
+  }
+  function isNarrowable(result) {
+    return result.status === "failed" || result.status === "error" || result.status === "unreached";
+  }
+
+  // tools/ide/web/testing-surface/src/outline-view.ts
+  var OutlineView = class {
+    constructor(delegate) {
+      this.delegate = delegate;
+    }
+    host = null;
+    /** Fork points the author has opened, keyed by position in the outline. */
+    expanded = /* @__PURE__ */ new Set();
+    /** Adopt the column element `CardsView.ensureLayout` built. */
+    attach(host) {
+      this.host = host;
+    }
+    /**
+     * Redraw the column.
+     *
+     * @param outline    the manifest, derived fresh from the document
+     * @param activeLine the line the session is on
+     * @param verdictOf  each line's verdict from the last run; every line is
+     *   `none` (untinted) when omitted
+     */
+    render(full, activeLine, verdictOf = () => "none", keep) {
+      if (!this.host) return;
+      this.host.replaceChildren();
+      const narrowed = keep !== void 0 ? narrowOutline(full, keep) : void 0;
+      const outline2 = narrowed?.outline ?? full;
+      this.host.appendChild(narrowed !== void 0 ? this.narrowedSummary(outline2) : this.summary(outline2));
+      if (narrowed === void 0 || narrowed.rootKept) {
+        this.host.appendChild(tinted(this.rootPill(outline2.root, activeLine), verdictOf(outline2.root.lineId)));
+      }
+      outline2.forks.forEach((fork, index) => {
+        const open = narrowed !== void 0 || this.expanded.has(index);
+        const heading = rollUpVerdicts(fork.lines.map((line) => verdictOf(line.lineId)));
+        this.host.appendChild(tinted(this.forkPill(fork, index, open), heading));
+        if (!open) return;
+        for (const line of fork.lines) {
+          this.host.appendChild(
+            tinted(this.linePill(line, fork.depth + 1, activeLine), verdictOf(line.lineId))
+          );
+        }
+      });
+    }
+    /** One line of counts — what the tree is, before anything is run. */
+    summary(outline2) {
+      const el = document.createElement("div");
+      el.className = "ts-outline-summary";
+      const forks = outline2.forks.length;
+      el.textContent = `${outline2.lineCount} line${outline2.lineCount === 1 ? "" : "s"} \xB7 ${forks} fork point${forks === 1 ? "" : "s"}`;
+      return el;
+    }
+    /** The switch's one line: how many lines failed, or that none did (AC-8). */
+    narrowedSummary(outline2) {
+      const el = document.createElement("div");
+      el.className = "ts-outline-summary ts-outline-narrowed";
+      el.textContent = outline2.lineCount === 0 ? "no failures" : `${outline2.lineCount} failing line${outline2.lineCount === 1 ? "" : "s"}`;
+      return el;
+    }
+    rootPill(root, activeLine) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ts-outline-pill ts-outline-root";
+      if (activeLine === root.lineId) button.classList.add("ts-outline-here");
+      button.append(
+        span("ts-outline-name", MAIN_LINE_NAME),
+        span("ts-outline-cmd", `${root.start ?? "\u2014"} \u2192 ${root.end ?? "\u2014"}`),
+        span("ts-outline-spacer", ""),
+        span("ts-outline-turns", String(root.turns))
+      );
+      button.addEventListener("click", () => this.delegate.onSelectLine(root.lineId));
+      return button;
+    }
+    forkPill(fork, index, open) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ts-outline-pill ts-outline-fork";
+      button.style.marginLeft = `${fork.depth * 16}px`;
+      button.setAttribute("aria-expanded", String(open));
+      button.title = forkTitle(fork);
+      button.append(
+        span("ts-outline-twisty", open ? "\u25BE" : "\u25B8"),
+        span("ts-outline-cmd", forkHeadingText(fork)),
+        span("ts-outline-spacer", ""),
+        span("ts-outline-turns", linesText(fork.lines.length))
+      );
+      button.addEventListener("click", () => {
+        if (this.expanded.has(index)) this.expanded.delete(index);
+        else this.expanded.add(index);
+        button.dispatchEvent(new CustomEvent("ts-outline-toggle", { bubbles: true }));
+      });
+      return button;
+    }
+    linePill(line, depth, activeLine) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ts-outline-pill ts-outline-line";
+      button.style.marginLeft = `${depth * 16}px`;
+      if (line.lineId === activeLine) button.classList.add("ts-outline-here");
+      const top = document.createElement("span");
+      top.className = "ts-outline-row";
+      const name = span("ts-outline-cmd", line.name);
+      if (line.nameKind === "shape") {
+        name.classList.add("ts-outline-shape");
+        name.title = "nothing in this line is rare among its siblings \u2014 this is its shape";
+      }
+      if (line.nameKind === "empty") name.classList.add("ts-outline-unasserted");
+      top.append(name);
+      const bottom = document.createElement("span");
+      bottom.className = "ts-outline-row ts-outline-sub";
+      if (line.destination !== void 0) {
+        bottom.append(span("ts-outline-loc", line.destination));
+      } else if (line.turns > 0) {
+        const silent = span("ts-outline-loc ts-outline-unasserted", "no location asserted");
+        silent.title = "this line never asserts where it ends";
+        bottom.append(silent);
+      }
+      bottom.append(
+        span("ts-outline-spacer", ""),
+        span("ts-outline-turns", `${line.turns} turn${line.turns === 1 ? "" : "s"}`)
+      );
+      button.append(top, bottom);
+      button.addEventListener("click", () => this.delegate.onSelectLine(line.lineId));
+      return button;
+    }
+  };
+  function renderPosition(host, position) {
+    host.replaceChildren(span("ts-position-step ts-position-root", MAIN_LINE_NAME));
+    for (const step of position.steps) {
+      host.append(span("ts-position-sep", "\u203A"));
+      const el = span("ts-position-step", "");
+      if (step.forkCommand !== void 0) {
+        el.append(span("ts-position-fork", step.forkCommand), span("ts-position-arrow", " \u2192 "));
+      }
+      el.append(span("ts-position-name", step.name));
+      host.append(el);
+    }
+    host.title = position.steps.length === 0 ? "you are on the main line" : `you are ${position.steps.length} fork${position.steps.length === 1 ? "" : "s"} down from the main line`;
+  }
+  var VERDICT_TITLE = {
+    pass: "passed on the last run",
+    fail: "failed on the last run",
+    unreached: "the last run could not reach this line",
+    stale: "edited since the last run \u2014 this result is unverified",
+    none: ""
+  };
+  var VERDICT_MARK = {
+    pass: "\u2713",
+    fail: "\u2717",
+    unreached: "\u2013",
+    stale: "?",
+    none: ""
+  };
+  function verdictMark(verdict) {
+    return VERDICT_MARK[verdict];
+  }
+  function tinted(pill, verdict) {
+    if (verdict === "none") return pill;
+    pill.classList.add(`ts-verdict-${verdict}`);
+    pill.dataset.verdict = verdict;
+    if (!pill.title) pill.title = VERDICT_TITLE[verdict];
+    const mark = span(`ts-verdict-mark ts-verdict-mark-${verdict}`, verdictMark(verdict));
+    (pill.querySelector(".ts-outline-row") ?? pill).prepend(mark);
+    return pill;
+  }
+  function span(className, text3) {
+    const el = document.createElement("span");
+    el.className = className;
+    el.textContent = text3;
+    return el;
+  }
+  function forkHeadingText(fork) {
+    const where = fork.turn === 0 ? "fork at the opening" : `fork at turn ${fork.turn}`;
+    return fork.location === void 0 ? where : `${where} \xB7 ${fork.location}`;
+  }
+  function linesText(count) {
+    return `${count} line${count === 1 ? "" : "s"}`;
+  }
+  function forkTitle(fork) {
+    const from = fork.command === void 0 ? "the opening" : `> ${fork.command}`;
+    return `${linesText(fork.lines.length)} continue from ${from}`;
+  }
+
   // tools/ide/web/testing-surface/src/boot-document.ts
   function admitBootDocument(files, engineSeed) {
     if (files === void 0) return { writeLocked: false };
@@ -1090,8 +1128,8 @@
     const unreached = row.floored ? "not reached by any line; " : "";
     switch (row.settledBy) {
       case "line": {
-        const broken = (row.locks ?? []).filter((lock) => lock.outcome !== "held").map((lock) => `; its lock at line ${lock.lineId} "${lock.label}" turn ${lock.turn} is NOT held there`).join("");
-        return `by line ${row.line?.id} "${row.line?.label}" at turn ${row.line?.turn}${broken}`;
+        const broken = (row.locks ?? []).filter((lock) => lock.outcome !== "held").map((lock) => `; its lock on line "${lock.label}" at turn ${lock.turn} is NOT held there`).join("");
+        return `by line "${row.line?.label}" at turn ${row.line?.turn}${broken}`;
       }
       case "witness":
         return `${unreached}${row.floored ? "by walk " : ""}at depth ${row.depth}: ${row.witness?.join(" / ")}`;
@@ -1108,7 +1146,7 @@
     }
   }
   function claimLockLine(name, lock) {
-    const where = `line ${lock.lineId} "${lock.label}" at turn ${lock.turn}`;
+    const where = `line "${lock.label}" at turn ${lock.turn}`;
     if (lock.outcome === "held") return `  lock "${name}" at ${where} \u2014 held there`;
     if (lock.outcome === "not-held") return `  lock "${name}" at ${where} \u2014 NOT held there: ${lock.message}`;
     return `  lock "${name}" at ${where} \u2014 lock-unknown-claim: the fragment declares no claim of that name`;
@@ -1155,9 +1193,177 @@
     return { lineId: lock.lineId, ...lock.cardId !== void 0 ? { cardId: lock.cardId } : {} };
   }
 
+  // packages/branch-tester/src/lens/lens-words.ts
+  var EXAMINABLE_CLASS_TITLES = {
+    "resolved-default": "No text",
+    "not-in-scope": "Not answered",
+    "singular-plural": "Singular/plural",
+    ambiguous: "Ambiguous",
+    unclassified: "Unclassified",
+    "resolved-described": "Described"
+  };
+  function examinableClassTitle(kind) {
+    return EXAMINABLE_CLASS_TITLES[kind] ?? kind;
+  }
+  var LENS_SOURCE_KIND_WORDS = {
+    description: "description",
+    "first-visit": "first-visit text",
+    state: "state text"
+  };
+  function lensSourceWords(source) {
+    return `${source.ownerName} ${LENS_SOURCE_KIND_WORDS[source.kind]}`;
+  }
+  function singularPluralFixWords(phrase, suggestion) {
+    return `the prose says ${JSON.stringify(phrase)}; ${singularPluralFixAction(suggestion)}`;
+  }
+  function singularPluralFixAction(suggestion) {
+    return suggestion.where === "declaration" ? `write \`${suggestion.text}\`` : `add \`${suggestion.text}\` to aka`;
+  }
+  var LENS_SOUNDNESS_FOOTER = [
+    "Findings are real: each phrase was executed through the engine in the state",
+    "a route first reached its room in. Absence is not proof: rooms no route",
+    "reached, and prose only shown in other states, were not examined."
+  ];
+
+  // tools/ide/web/testing-surface/src/lens.ts
+  function lensFindingRowOf(event) {
+    const { schemaVersion: _v, seq: _s, elapsedMs: _e, type: _t, ...row } = event;
+    return row;
+  }
+  function lensSummaryOf(event) {
+    const { schemaVersion: _v, seq: _s, elapsedMs: _e, type: _t, ...summary } = event;
+    return summary;
+  }
+  function lensAbsenceAt(exitCode) {
+    return exitCode >= 2 ? "run-stopped-early" : "toolchain-without-lens";
+  }
+  function lensStatusOf(state) {
+    if (state.lensSummary !== void 0) {
+      return state.lensSummary.refusal !== void 0 ? { kind: "refused", message: state.lensSummary.refusal } : { kind: "reported", summary: state.lensSummary };
+    }
+    if (state.lensAbsence !== void 0) return { kind: "absent", absence: state.lensAbsence };
+    return state.inFlight ? { kind: "running" } : { kind: "not-run" };
+  }
+  function lensAbsenceText(absence) {
+    return absence === "toolchain-without-lens" ? "This project's sharpee does not run the examinable lens. Update the toolchain to see nouns the player reads but cannot use." : "The run stopped before the examinable lens; it runs once the tree runs.";
+  }
+  function openSourcePost(file, line, range) {
+    return range === void 0 ? { file, line } : { file, line, column: range.column, length: range.length };
+  }
+  var LENS_STRIP_ORDER = ["resolved-default", "singular-plural", "not-in-scope", "ambiguous", "unclassified"];
+  var LENS_WRITE_KINDS = ["resolved-default", "singular-plural"];
+  function lensStripsOf(rows) {
+    const strips = [];
+    for (const kind of LENS_STRIP_ORDER) {
+      const inClass = rows.filter((row) => row.kind === kind);
+      if (inClass.length === 0) continue;
+      strips.push({
+        kind,
+        title: examinableClassTitle(kind),
+        listed: inClass.filter((row) => row.thing),
+        notAThing: inClass.filter((row) => !row.thing).length
+      });
+    }
+    return strips;
+  }
+  function lensWriteRowsOf(rows) {
+    return lensStripsOf(rows).filter((strip) => LENS_WRITE_KINDS.includes(strip.kind)).flatMap((strip) => strip.listed);
+  }
+  function lensFoldStripsOf(rows) {
+    return lensStripsOf(rows).map((strip) => LENS_WRITE_KINDS.includes(strip.kind) ? { ...strip, listed: [] } : strip).filter((strip) => strip.listed.length + strip.notAThing > 0);
+  }
+  function lensHeaderSummary(status, rows) {
+    switch (status.kind) {
+      case "refused":
+        return "refused";
+      case "absent":
+        return "not run";
+      case "running":
+        return "running\u2026";
+      case "not-run":
+        return "not run yet";
+      case "reported": {
+        const write = lensWriteRowsOf(rows).length;
+        return write === 0 ? "nothing to write" : `${write} to write`;
+      }
+    }
+  }
+  function lensFoldText(rows) {
+    const counts = lensFoldStripsOf(rows).map((strip) => `${strip.listed.length + strip.notAThing} ${strip.title.toLowerCase()}`);
+    return [...counts, "what the lens didn't check"].join(" \xB7 ");
+  }
+  var LENS_NOTHING_TO_WRITE = "Nothing to act on: no thing the prose names is missing its description, and no singular or plural form is missing.";
+  var LENS_NEVER_GATES = "never fails a run";
+  function lensFixOffer(row) {
+    if (row.kind !== "singular-plural" || row.fix === void 0) return null;
+    return { label: row.fix.label, fix: row.fix };
+  }
+  function applyFixPost(fix) {
+    return { label: fix.label, edits: fix.edits.map((edit) => ({ span: { ...edit.span }, text: edit.text })) };
+  }
+  function lensSourceRequest(source) {
+    if (source.at !== void 0 && source.length !== void 0) {
+      return { file: source.at.file ?? null, line: source.at.line, range: { column: source.at.column, length: source.length } };
+    }
+    if (source.span === null) return null;
+    return { file: source.span.file ?? null, line: source.span.line };
+  }
+  function lensSourceLabel(source) {
+    const request = lensSourceRequest(source);
+    return request === null ? lensSourceWords(source) : `${lensSourceWords(source)} \xB7 line ${request.line}`;
+  }
+  function lensCardRequest(row) {
+    const located = row.sources.find((source) => source.at !== void 0 && source.length !== void 0);
+    if (located !== void 0) return lensSourceRequest(located);
+    for (const source of row.sources) {
+      const request = lensSourceRequest(source);
+      if (request !== null) return request;
+    }
+    return null;
+  }
+  function lensDescriptionRequest(row) {
+    if (row.kind !== "resolved-default" || row.targetSpan === void 0 || row.targetSpan === null) return null;
+    return { file: row.targetSpan.file ?? null, line: row.targetSpan.line };
+  }
+  function lensSoundnessLines(summary) {
+    const lines = [`seed ${summary.seed} \xB7 budget ${summary.maxSeconds} s`];
+    const reach = summary.reach;
+    if (reach !== void 0) {
+      const stopped = reach.stoppedBy === "budget" ? "the time budget ran out" : "every route typed";
+      lines[0] += ` \xB7 ${stopped}`;
+      lines.push(`rooms reached ${reach.roomsReached} of ${reach.roomsDeclared} declared`);
+      for (const room of reach.unreached) lines.push(`not reached: ${room.room} \u2014 ${room.reason}`);
+    }
+    lines.push(LENS_SOUNDNESS_FOOTER.join(" "));
+    return lines;
+  }
+  function lensCardLines(row) {
+    const resolved = row.resolvedForm !== void 0 ? `  (${JSON.stringify(row.resolvedForm)} resolves)` : "";
+    const target = row.target !== void 0 ? `  \u2192 ${row.target}` : "";
+    const lines = {
+      phrase: `${JSON.stringify(row.phrase)}${resolved}${target}`,
+      badge: examinableClassTitle(row.kind),
+      rooms: `in ${row.rooms.map((room) => room.room).join(", ")}`
+    };
+    return row.suggestion !== void 0 ? { ...lines, fix: singularPluralFixWords(row.phrase, row.suggestion) } : lines;
+  }
+
+  // packages/ide-protocol/src/compose-diagnostics.ts
+  function isObject(v) {
+    return typeof v === "object" && v !== null;
+  }
+  function isSpan(v) {
+    if (!isObject(v)) return false;
+    return typeof v.line === "number" && typeof v.column === "number" && typeof v.endLine === "number" && typeof v.endColumn === "number";
+  }
+  function isComposeFix(v) {
+    if (!isObject(v)) return false;
+    return typeof v.label === "string" && Array.isArray(v.edits) && v.edits.length > 0 && v.edits.every((e) => isObject(e) && isSpan(e.span) && typeof e.text === "string");
+  }
+
   // packages/ide-protocol/src/run-events.ts
   var RUN_EVENT_SCHEMA_VERSION = 2;
-  function isObject(v) {
+  function isObject2(v) {
     return typeof v === "object" && v !== null;
   }
   function isStringArray(v) {
@@ -1167,117 +1373,149 @@
     return v.schemaVersion === RUN_EVENT_SCHEMA_VERSION && v.type === type && typeof v.seq === "number" && typeof v.elapsedMs === "number";
   }
   function isRunStartEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "run-start") && (value.mode === "tests" || value.mode === "chain" || value.mode === "tree" || value.mode === "explore") && (value.transcriptCount === void 0 || typeof value.transcriptCount === "number");
   }
   function isPhaseEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "phase") && (value.name === "compile" || value.name === "load" || value.name === "assemble" || value.name === "execute") && (value.status === "started" || value.status === "finished") && (value.detail === void 0 || typeof value.detail === "string");
   }
   function isTranscriptStartEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "transcript-start") && typeof value.file === "string" && (value.label === void 0 || typeof value.label === "string") && typeof value.index === "number" && (value.commandCount === void 0 || typeof value.commandCount === "number") && (value.parent === void 0 || typeof value.parent === "string") && (value.replayed === void 0 || typeof value.replayed === "boolean") && (value.world === void 0 || isWorldSnapshot(value.world));
   }
   function isCommandResultEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "command-result") && typeof value.file === "string" && typeof value.line === "number" && typeof value.input === "string" && typeof value.passed === "boolean" && typeof value.expectedFailure === "boolean" && typeof value.skipped === "boolean" && (value.cardId === void 0 || typeof value.cardId === "string") && (value.error === void 0 || typeof value.error === "string") && (value.actualOutput === void 0 || typeof value.actualOutput === "string") && (value.turn === void 0 || typeof value.turn === "number") && (value.ending === void 0 || value.ending === "victory" || value.ending === "defeat" || value.ending === "quit") && (value.failure === void 0 || typeof value.failure === "string") && (value.world === void 0 || isWorldSnapshot(value.world)) && (value.assertionResults === void 0 || isAssertionOutcomeArray(value.assertionResults)) && (value.cause === void 0 || isCommandCause(value.cause));
   }
   function isCommandCause(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.kind === "placed-nowhere" || value.kind === "not-wearable") && typeof value.entity === "string" && typeof value.name === "string" && typeof value.word === "string" && typeof value.says === "string" && typeof value.fix === "string";
   }
   function isAssertionOutcomeArray(value) {
     return Array.isArray(value) && value.every(
-      (entry) => isObject(entry) && typeof entry.description === "string" && typeof entry.passed === "boolean" && (entry.message === void 0 || typeof entry.message === "string")
+      (entry) => isObject2(entry) && typeof entry.description === "string" && typeof entry.passed === "boolean" && (entry.message === void 0 || typeof entry.message === "string")
     );
   }
   function isWorldEntityRef(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.name === "string" && typeof value.token === "string";
   }
   function isWorldSnapshot(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.location === void 0 || isWorldEntityRef(value.location)) && Array.isArray(value.inventory) && value.inventory.every(isWorldEntityRef);
   }
   function isTranscriptEndEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "transcript-end") && typeof value.file === "string" && (value.status === "passed" || value.status === "failed" || value.status === "error" || value.status === "unreached" || value.status === "skipped") && typeof value.passed === "number" && typeof value.failed === "number" && typeof value.expectedFailures === "number" && typeof value.skipped === "number" && typeof value.duration === "number" && (value.errorMessage === void 0 || typeof value.errorMessage === "string") && (value.blockedBy === void 0 || typeof value.blockedBy === "string");
   }
   function isBudgetUse(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.unit === "states" || value.unit === "seconds" || value.unit === "depth" || value.unit === "commands") && typeof value.spent === "number" && typeof value.limit === "number";
   }
   function isProgressEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "progress") && (value.scope === "commands" || value.scope === "transcripts" || value.scope === "nodes" || value.scope === "states") && typeof value.done === "number" && (value.total === void 0 || typeof value.total === "number") && (value.budgets === void 0 || Array.isArray(value.budgets) && value.budgets.every(isBudgetUse));
   }
   function isCoveragePoint(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.name === "string" && typeof value.fired === "number" && (value.classes === void 0 || isStringArray(value.classes)) && (value.observed === void 0 || isStringArray(value.observed)) && (value.unobserved === void 0 || isStringArray(value.unobserved));
   }
   function isCoverageEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "coverage") && Array.isArray(value.points) && value.points.every(isCoveragePoint) && typeof value.pointsFired === "number" && typeof value.pointsNeverFired === "number" && typeof value.classesUnobserved === "number";
   }
-  function isSpan(value) {
-    if (!isObject(value)) return false;
+  function isSpan2(value) {
+    if (!isObject2(value)) return false;
     return (value.file === void 0 || typeof value.file === "string") && typeof value.line === "number" && typeof value.column === "number" && typeof value.endLine === "number" && typeof value.endColumn === "number";
   }
   function isSpanOrNull(value) {
-    return value === null || isSpan(value);
+    return value === null || isSpan2(value);
   }
   function isDerivedBranchStatus(value) {
     return value === "passed" || value === "failed" || value === "skipped" || value === "error";
   }
   function isDerivedBranchEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "derived-branch") && typeof value.label === "string" && "span" in value && isSpanOrNull(value.span) && isDerivedBranchStatus(value.status) && (value.shape === void 0 || typeof value.shape === "string") && (value.detail === void 0 || typeof value.detail === "string") && (value.failure === void 0 || typeof value.failure === "string") && (value.command === void 0 || typeof value.command === "string") && (value.arranged === void 0 || isStringArray(value.arranged));
   }
   function isDerivedBranchGap(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.label === "string" && (value.status === "skipped" || value.status === "error") && (value.shape === void 0 || typeof value.shape === "string") && (value.detail === void 0 || typeof value.detail === "string") && "span" in value && isSpanOrNull(value.span);
   }
   function isDerivedEndingGap(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return (value.id === null || typeof value.id === "string") && (value.statement === "win" || value.statement === "lose" || value.statement === "kill") && (value.line === null || typeof value.line === "number") && (value.file === null || typeof value.file === "string");
   }
   function isDerivedRunSummaryEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     if (!hasEnvelopeAndType(value, "derived-summary")) return false;
     const { branches, endings, rooms } = value;
-    if (!isObject(branches) || !isObject(endings) || !isObject(rooms)) return false;
+    if (!isObject2(branches) || !isObject2(endings) || !isObject2(rooms)) return false;
     return typeof branches.declared === "number" && typeof branches.exercised === "number" && typeof branches.passed === "number" && typeof branches.failed === "number" && Array.isArray(branches.gaps) && branches.gaps.every(isDerivedBranchGap) && typeof endings.declared === "number" && typeof endings.reached === "number" && Array.isArray(endings.unreached) && endings.unreached.every(isDerivedEndingGap) && Array.isArray(endings.unnamed) && endings.unnamed.every(isDerivedEndingGap) && typeof rooms.declared === "number" && typeof rooms.entered === "number" && isStringArray(rooms.unentered);
   }
   function isClaimLock(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return typeof value.lineId === "string" && typeof value.label === "string" && typeof value.turn === "number" && (value.cardId === void 0 || typeof value.cardId === "string") && (value.outcome === "held" || value.outcome === "not-held" || value.outcome === "unknown-claim") && (value.message === void 0 || typeof value.message === "string");
   }
   function isClaimResultEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     const line = value.line;
     const stopped = value.stopped;
-    return hasEnvelopeAndType(value, "claim-result") && typeof value.name === "string" && typeof value.kind === "string" && (value.verdict === "held" || value.verdict === "unproven") && (value.settledBy === "line" || value.settledBy === "witness" || value.settledBy === "exhaustion" || value.settledBy === "budget") && typeof value.set === "string" && typeof value.thingsInSet === "number" && typeof value.inertInSet === "number" && (line === void 0 || isObject(line) && typeof line.id === "string" && typeof line.label === "string" && typeof line.turn === "number") && (value.witness === void 0 || isStringArray(value.witness)) && (value.depth === void 0 || typeof value.depth === "number") && (stopped === void 0 || isObject(stopped) && typeof stopped.reason === "string" && typeof stopped.states === "number") && typeof value.floored === "boolean" && (value.locks === void 0 || Array.isArray(value.locks) && value.locks.every(isClaimLock));
+    return hasEnvelopeAndType(value, "claim-result") && typeof value.name === "string" && typeof value.kind === "string" && (value.verdict === "held" || value.verdict === "unproven") && (value.settledBy === "line" || value.settledBy === "witness" || value.settledBy === "exhaustion" || value.settledBy === "budget") && typeof value.set === "string" && typeof value.thingsInSet === "number" && typeof value.inertInSet === "number" && (line === void 0 || isObject2(line) && typeof line.id === "string" && typeof line.label === "string" && typeof line.turn === "number") && (value.witness === void 0 || isStringArray(value.witness)) && (value.depth === void 0 || typeof value.depth === "number") && (stopped === void 0 || isObject2(stopped) && typeof stopped.reason === "string" && typeof stopped.states === "number") && typeof value.floored === "boolean" && (value.locks === void 0 || Array.isArray(value.locks) && value.locks.every(isClaimLock));
   }
   function isClaimsSummaryEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "claims-summary") && typeof value.source === "string" && typeof value.declared === "number" && typeof value.held === "number" && typeof value.unproven === "number" && typeof value.walks === "number" && typeof value.totalWalkMs === "number" && (value.seed === void 0 || typeof value.seed === "number") && typeof value.floored === "boolean";
   }
+  var EXAMINABLE_KINDS = ["resolved-described", "resolved-default", "not-in-scope", "singular-plural", "ambiguous", "unclassified"];
+  function isSingularPluralSuggestion(value) {
+    return isObject2(value) && (value.where === "declaration" || value.where === "aka") && typeof value.text === "string" && value.text.length > 0;
+  }
+  function isExaminableKind(value) {
+    return typeof value === "string" && EXAMINABLE_KINDS.includes(value);
+  }
+  function isLensFindingSource(value) {
+    if (!isObject2(value)) return false;
+    return (value.key === null || typeof value.key === "string") && (value.kind === "description" || value.kind === "first-visit" || value.kind === "state") && (value.ownerId === null || typeof value.ownerId === "string") && typeof value.ownerName === "string" && "span" in value && isSpanOrNull(value.span) && isPhrasePlace(value.at, value.length);
+  }
+  function isPhrasePlace(at, length) {
+    if (at === void 0 && length === void 0) return true;
+    return isSpan2(at) && typeof length === "number" && Number.isInteger(length) && length > 0;
+  }
+  function isLensRoomRef(value) {
+    return isObject2(value) && typeof value.roomId === "string" && typeof value.room === "string";
+  }
+  function isUnreachedRoom(value) {
+    return isObject2(value) && typeof value.roomId === "string" && typeof value.room === "string" && typeof value.reason === "string";
+  }
+  function isLensReach(value) {
+    if (!isObject2(value)) return false;
+    return typeof value.roomsReached === "number" && typeof value.roomsDeclared === "number" && Array.isArray(value.unreached) && value.unreached.every(isUnreachedRoom) && typeof value.commandsTyped === "number" && typeof value.ms === "number" && typeof value.maxSeconds === "number" && (value.stoppedBy === "every-route" || value.stoppedBy === "budget");
+  }
+  function isCountMap(value) {
+    return isObject2(value) && Object.values(value).every((count) => typeof count === "number");
+  }
+  function isLensFindingEvent(value) {
+    if (!isObject2(value)) return false;
+    return hasEnvelopeAndType(value, "lens-finding") && value.lens === "examinable" && typeof value.phrase === "string" && isExaminableKind(value.kind) && typeof value.detail === "string" && typeof value.thing === "boolean" && (value.target === void 0 || typeof value.target === "string") && (value.targetId === void 0 || typeof value.targetId === "string") && (value.targetSpan === void 0 || isSpanOrNull(value.targetSpan)) && (value.resolvedForm === void 0 || typeof value.resolvedForm === "string") && (value.suggestion === void 0 || isSingularPluralSuggestion(value.suggestion)) && (value.fix === void 0 || isComposeFix(value.fix)) && Array.isArray(value.sources) && value.sources.every(isLensFindingSource) && Array.isArray(value.rooms) && value.rooms.every(isLensRoomRef);
+  }
+  function isLensSummaryEvent(value) {
+    if (!isObject2(value)) return false;
+    if (!(hasEnvelopeAndType(value, "lens-summary") && value.lens === "examinable" && typeof value.seed === "number" && typeof value.maxSeconds === "number")) return false;
+    const measured = value.reach !== void 0 || value.phrasesExecuted !== void 0 || value.counts !== void 0;
+    if (value.refusal !== void 0) return typeof value.refusal === "string" && !measured;
+    return isLensReach(value.reach) && typeof value.phrasesExecuted === "number" && isCountMap(value.counts);
+  }
   function isRunEndEvent(value) {
-    if (!isObject(value)) return false;
+    if (!isObject2(value)) return false;
     return hasEnvelopeAndType(value, "run-end") && typeof value.totalPassed === "number" && typeof value.totalFailed === "number" && typeof value.totalExpectedFailures === "number" && typeof value.totalSkipped === "number" && typeof value.totalErrors === "number" && typeof value.totalUnreached === "number" && typeof value.totalDuration === "number" && typeof value.exitCode === "number";
   }
   function isRunEvent(value) {
-    return isRunStartEvent(value) || isPhaseEvent(value) || isTranscriptStartEvent(value) || isCommandResultEvent(value) || isTranscriptEndEvent(value) || isProgressEvent(value) || isCoverageEvent(value) || isDerivedBranchEvent(value) || isDerivedRunSummaryEvent(value) || isClaimResultEvent(value) || isClaimsSummaryEvent(value) || isRunEndEvent(value);
+    return isRunStartEvent(value) || isPhaseEvent(value) || isTranscriptStartEvent(value) || isCommandResultEvent(value) || isTranscriptEndEvent(value) || isProgressEvent(value) || isCoverageEvent(value) || isDerivedBranchEvent(value) || isDerivedRunSummaryEvent(value) || isClaimResultEvent(value) || isClaimsSummaryEvent(value) || isLensFindingEvent(value) || isLensSummaryEvent(value) || isRunEndEvent(value);
   }
 
   // tools/ide/web/testing-surface/src/run.ts
-  function restatesTextClaim(message) {
-    return message.startsWith("Output ");
-  }
-  function commandRowText(command) {
-    if (command.input === "(opening)") return "(opening)";
-    return `> ${command.input}`;
-  }
   function firstFailureText(failure) {
     return failure.where !== void 0 ? `${failure.where} \u2014 ${failure.message}` : failure.message;
   }
@@ -1289,8 +1527,14 @@
       pendingCommands: /* @__PURE__ */ new Map(),
       replaying: /* @__PURE__ */ new Set(),
       derived: [],
-      claims: []
+      claims: [],
+      lensFindings: []
     };
+  }
+  function clearLens(state) {
+    state.lensFindings = [];
+    delete state.lensSummary;
+    delete state.lensAbsence;
   }
   function beginRun(state) {
     state.inFlight = true;
@@ -1302,6 +1546,7 @@
     delete state.derivedSummary;
     state.claims = [];
     delete state.claimsSummary;
+    clearLens(state);
     delete state.tally;
     delete state.note;
     delete state.baseline;
@@ -1446,6 +1691,7 @@
           }
           state.tally.rules = rules;
         }
+        if (state.lensSummary === void 0) state.lensAbsence = lensAbsenceAt(event.exitCode);
         return;
       }
       case "derived-branch": {
@@ -1462,6 +1708,14 @@
       }
       case "claims-summary": {
         state.claimsSummary = claimsSummaryOf(event);
+        return;
+      }
+      case "lens-finding": {
+        state.lensFindings.push(lensFindingRowOf(event));
+        return;
+      }
+      case "lens-summary": {
+        state.lensSummary = lensSummaryOf(event);
         return;
       }
       default:
@@ -1495,9 +1749,44 @@
     const cardId = row.result.firstFailure?.cardId;
     return { lineId: row.lineId, ...cardId !== void 0 ? { cardId } : {} };
   }
-  function commandVisitTarget(lineId, command) {
-    if (command.passed || command.skipped) return void 0;
-    return { lineId, ...command.cardId !== void 0 ? { cardId: command.cardId } : {} };
+  function runVerdictOf(rows, state) {
+    const total = rows.length;
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    const results = rows.flatMap((row) => row.kind === "result" ? [row.result] : []);
+    const failing = results.filter((r) => r.status === "failed" || r.status === "error").length;
+    const passing = results.filter((r) => r.status === "passed").length;
+    const unreached = results.filter((r) => r.status === "unreached").length;
+    const skipped = results.filter((r) => r.status === "skipped").length;
+    const unrun = rows.length - results.length;
+    const detail = [];
+    if (failing > 0 && passing > 0) detail.push(`${passing} pass`);
+    if (unreached > 0) detail.push(`${unreached} unreached`);
+    if (skipped > 0) detail.push(`${skipped} skipped`);
+    if (unrun > 0 && results.length > 0) detail.push(`${unrun} not run`);
+    const rules = state.rules;
+    if (rules !== void 0 && rules.failed > 0) detail.push(`${plural(rules.failed, "rule")} fail${rules.failed === 1 ? "s" : ""}`);
+    if (rules !== void 0 && rules.errors > 0) detail.push(plural(rules.errors, "rule error"));
+    if (results.some((r) => r.stale === true)) detail.push("edited since this run \u2014 unverified");
+    if (state.seed !== void 0 && results.length > 0) detail.push(`seed ${state.seed}`);
+    const detailText = detail.join(" \xB7 ");
+    if (state.inFlight) return { text: "running\u2026", tone: "none", detail: "" };
+    if (total === 0) return { text: "no tests yet", tone: "none", detail: "" };
+    if (results.length === 0) return { text: "not run yet", tone: "none", detail: "" };
+    if (failing > 0) {
+      return { text: `\u2717 ${failing} of ${plural(total, "line")} fail${failing === 1 ? "s" : ""}`, tone: "fail", detail: detailText };
+    }
+    if (passing === total) {
+      return { text: total === 1 ? "\u2713 The 1 line passes" : `\u2713 All ${total} lines pass`, tone: "pass", detail: detailText };
+    }
+    return { text: `${passing} of ${plural(total, "line")} pass${passing === 1 ? "es" : ""}`, tone: "none", detail: detailText };
+  }
+  function firstFailureOutput(result) {
+    const index = result.firstFailure?.command;
+    if (index === void 0) return void 0;
+    const output = result.commands[index]?.output;
+    if (output === void 0) return void 0;
+    const text3 = output.split("\n").map((line) => line.trim()).filter((line) => line.length > 0).join(" ");
+    return text3.length > 0 ? text3 : void 0;
   }
 
   // tools/ide/web/testing-surface/src/cards.ts
@@ -1551,6 +1840,18 @@
     /** Coverage rows the author closed — `branches`, `endings`, `rooms`
      *  (open by default while they have gaps) — view ephemera. */
     closedCoverage = /* @__PURE__ */ new Set();
+    /** Run-column sections the author opened or closed — `claims`, `derived`,
+     *  `coverage`, `lens` — overriding each one's default (open only while it
+     *  holds a failure). View ephemera, never persisted. */
+    sectionChoice = /* @__PURE__ */ new Map();
+    /** Whether the lens section's fold (the findings not to write, and what the
+     *  lens did not check) is open. View ephemera. */
+    lensFoldOpen = false;
+    /** The card whose controls show (finding C-7); undefined before any card. */
+    selectedOrdinal;
+    /** Whether the selection follows the play point: true until the author
+     *  selects a card that is not the last, and again when they select the last. */
+    selectionFollowsPlay = true;
     /**
      * Takes the page over once: hides the client's window (its prose pane
      * keeps receiving turns as staging), builds the cards and run columns, and
@@ -1791,6 +2092,10 @@
       block.append(meta, proseHost, asserts, character);
       const actions = document.createElement("div");
       actions.className = "ts-actions";
+      const assertLabel = document.createElement("span");
+      assertLabel.className = "ts-actions-label";
+      assertLabel.textContent = "assert";
+      actions.appendChild(assertLabel);
       const promptText = (placeholder, commit) => {
         this.retirePrompt();
         const input = document.createElement("input");
@@ -1833,18 +2138,22 @@
       eventButton.title = ordinal === 0 ? "Assert an event the opening emitted" : "Assert an event this turn emitted";
       eventButton.addEventListener("click", () => this.delegate.onEventPicker(ordinal, eventButton));
       actions.appendChild(eventButton);
+      let lockButton = null;
       if (this.model.cardAt(ordinal)?.type === "turn") {
-        const lockButton = document.createElement("button");
-        lockButton.textContent = "Lock\u2026";
-        lockButton.title = "Lock a fact true after this turn as a claim, its necessary set proposed from this line";
-        lockButton.addEventListener("click", () => this.delegate.onLock(ordinal, lockButton));
-        actions.appendChild(lockButton);
+        const lock = document.createElement("button");
+        lock.textContent = "Lock\u2026";
+        lock.title = "Lock a fact true after this turn as a claim, its necessary set proposed from this line";
+        lock.addEventListener("click", () => this.delegate.onLock(ordinal, lock));
+        lockButton = lock;
       }
       const channelButton = document.createElement("button");
       channelButton.textContent = "Channel\u2026";
       channelButton.title = ordinal === 0 ? "Assert on a channel the opening captured (prologue, banner, \u2026)" : "Assert on a channel this turn captured";
       channelButton.addEventListener("click", () => this.delegate.onChannelPicker(ordinal, channelButton));
       actions.appendChild(channelButton);
+      const gap = document.createElement("span");
+      gap.className = "ts-actions-gap";
+      actions.appendChild(gap);
       const characterButton = document.createElement("button");
       characterButton.className = "ts-npc-toggle";
       characterButton.style.display = "none";
@@ -1856,6 +2165,7 @@
         this.renderCharacter(card, ordinal);
       });
       actions.appendChild(characterButton);
+      if (lockButton !== null) actions.appendChild(lockButton);
       const branchButton = document.createElement("button");
       branchButton.textContent = "Branch\u2026";
       branchButton.title = ordinal === 0 ? "Try a different first command \u2014 what follows becomes a sibling branch" : "Try a different command from this point \u2014 what follows becomes a sibling branch";
@@ -1866,6 +2176,14 @@
       ));
       actions.appendChild(branchButton);
       block.appendChild(actions);
+      block.tabIndex = 0;
+      block.addEventListener("click", (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (target?.closest("button, input, a, .ts-picker")) return;
+        if ((window.getSelection()?.toString().trim() ?? "") !== "") return;
+        this.selectCard(ordinal);
+      });
+      block.addEventListener("focusin", () => this.selectCard(ordinal));
       column.append(block);
       row.append(column);
       this.host.appendChild(row);
@@ -1984,6 +2302,26 @@
       this.branchRows.clear();
       this.regionRows.clear();
     }
+    /**
+     * Makes `ordinal` the selected card (finding C-7): its row gains
+     * `ts-card-selected`, which shows its controls, and every other row loses
+     * it. An inline prompt open on another card retires. Selecting the last
+     * visible card makes the selection follow the play point again.
+     *
+     * @param ordinal the card to select; a card not on the board is ignored
+     */
+    selectCard(ordinal) {
+      if (!this.cards.has(ordinal)) return;
+      if (this.selectedOrdinal !== ordinal) this.retirePrompt();
+      this.selectedOrdinal = ordinal;
+      const visible = this.model.visibleOrdinals();
+      this.selectionFollowsPlay = visible.length === 0 || visible[visible.length - 1] === ordinal;
+      for (const [each, card] of this.cards) card.row.classList.toggle("ts-card-selected", each === ordinal);
+    }
+    /** The selected card's ordinal, for the real-path tests and the host. */
+    get selectedCard() {
+      return this.selectedOrdinal;
+    }
     /** The header row for one region group: collapse triangle + region name
      *  (just the name — David 2026-08-10). Click toggles collapse. */
     regionHeader(key, region, collapsed) {
@@ -2069,6 +2407,11 @@
         this.renderAssertions(card, ordinal);
         this.renderCharacter(card, ordinal);
       }
+      const shown = pathOrdinals.filter((ordinal) => this.cards.has(ordinal) && !collapsedOrdinals.has(ordinal));
+      const last = shown[shown.length - 1];
+      if (last !== void 0 && (this.selectionFollowsPlay || this.selectedOrdinal === void 0 || !shown.includes(this.selectedOrdinal))) {
+        this.selectCard(last);
+      }
       this.renderBranchRows(points);
       this.renderRunColumn();
     }
@@ -2113,12 +2456,13 @@
       container.innerHTML = "";
       const chain = this.activeChain();
       const selectedSibling = point.siblings.find((id) => chain.includes(id));
-      const forkCommand = this.model.cardAt(point.ordinal)?.command ?? "";
+      const next = this.model.continuationCommandOf(point);
+      const mainSpan = next === void 0 ? "ends here" : `&gt; ${escapeHtml(next)}`;
       const mainChip = document.createElement("div");
       mainChip.className = "ts-branch-chip" + (selectedSibling === void 0 ? " ts-chip-selected" : "");
       mainChip.innerHTML = `<div class="ts-meta">branch</div>
        <div class="ts-chip-title">${escapeHtml(this.model.labelOf(point.lineId))}</div>
-       <div class="ts-chip-span">&gt; ${escapeHtml(forkCommand)}</div>`;
+       <div class="ts-chip-span">${mainSpan}</div>`;
       mainChip.addEventListener("click", () => this.delegate.onSelectLine(point.lineId));
       container.appendChild(mainChip);
       for (const sibling of point.siblings) {
@@ -2153,10 +2497,16 @@
       }
       row.title = "all continue from this card";
     }
-    /** The run column: one header per line of the tree — keyed by line id,
-     *  titled by derived label (ADR-355 D5) — then EVERY executed command with
-     *  every assertion's verdict (David 2026-08-10: the run shows every card
-     *  and its assertions), and a line tally. A pending branch shows a dash. */
+    /**
+     * The run column (finding C-4; the August design's §7): it answers "do my
+     * tests pass?" first — one verdict line, then one row per line of the tree
+     * with its mark and its own turn count. A failing row adds its first
+     * failure, what the story printed there, the cause when the wire named
+     * one, and `+n more`; passing checks are never repeated here (the cards
+     * show them). Below the lines, four sections, each one header with its
+     * summary, closed unless it holds a failure or the author opened it:
+     * claims, derived rules, coverage, the lens. A pending branch shows a dash.
+     */
     renderRunColumn() {
       const results = document.getElementById("ts-run-results");
       if (!results) return;
@@ -2179,178 +2529,223 @@
         note.textContent = run.note;
         results.appendChild(note);
       }
-      if (run.derivedSummary) this.renderCoverageStrip(results, run.derivedSummary, run.derivedStale === true);
-      if (run.derived.length > 0) {
-        const tally = [...run.results.values()];
-        const passing = tally.filter((result) => result.status === "passed").length;
-        results.appendChild(this.sectionHeader(
-          `tree \xB7 ${lineIds.length} line${lineIds.length === 1 ? "" : "s"}`,
-          passing > 0 ? [[`${passing} pass`, "ts-count-pass"]] : [],
-          true
-        ));
-      }
-      const row = (badgeText, badgeClass, title, why, visit) => {
-        const line = document.createElement("div");
-        line.className = `ts-run-row${visit !== void 0 ? " ts-run-row-visit" : ""}`;
-        if (visit !== void 0) {
-          line.setAttribute("role", "button");
-          line.tabIndex = 0;
-          line.title = "Visit this line";
-          const go = () => this.delegate.onVisitFailure(visit);
-          line.addEventListener("click", go);
-          line.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              go();
-            }
-          });
-        }
-        const badge = document.createElement("span");
-        badge.className = `ts-badge${badgeClass ? ` ${badgeClass}` : ""}`;
-        badge.textContent = badgeText;
-        const name = document.createElement("div");
-        name.className = "ts-name";
-        name.textContent = title;
-        const why_ = document.createElement("div");
-        why_.className = "ts-why";
-        why_.textContent = why;
-        line.append(badge, name, why_);
-        results.appendChild(line);
-      };
-      const detail = (result, lineId) => {
-        result.commands.forEach((command) => {
-          const visit = commandVisitTarget(lineId, command);
-          const mark = (rowEl, focusable) => {
-            if (visit === void 0) return;
-            rowEl.classList.add("ts-run-detail-visit");
-            rowEl.title = "Visit this card";
-            if (visit.cardId !== void 0) rowEl.dataset.tsVisitCard = visit.cardId;
-            const go = () => this.delegate.onVisitFailure(visit);
-            rowEl.addEventListener("click", go);
-            if (!focusable) return;
-            rowEl.setAttribute("role", "button");
-            rowEl.tabIndex = 0;
-            rowEl.addEventListener("keydown", (event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                go();
-              }
-            });
-          };
-          const commandRow = document.createElement("div");
-          commandRow.className = "ts-run-cmd";
-          commandRow.textContent = commandRowText(command);
-          mark(commandRow, true);
-          results.appendChild(commandRow);
-          if (command.skipped) {
-            const skipRow = document.createElement("div");
-            skipRow.className = "ts-run-assert";
-            skipRow.textContent = "\u2014 skipped";
-            results.appendChild(skipRow);
-            return;
-          }
-          const printed = command.passed ? void 0 : command.output;
-          const showOutput = printed !== void 0;
-          for (const assertion of command.assertions) {
-            const assertRow = document.createElement("div");
-            assertRow.className = `ts-run-assert ${assertion.passed ? "ts-pass" : "ts-fail"}`;
-            assertRow.textContent = `${assertion.passed ? "\u2713" : "\u2717"} ${assertion.description}`;
-            if (!assertion.passed) mark(assertRow, false);
-            results.appendChild(assertRow);
-            if (!assertion.passed && assertion.message !== void 0 && !(showOutput && restatesTextClaim(assertion.message))) {
-              const why = document.createElement("div");
-              why.className = "ts-run-assert-why";
-              why.textContent = assertion.message;
-              mark(why, false);
-              results.appendChild(why);
-            }
-          }
-          if (!command.passed && command.assertions.length === 0 && command.failure !== void 0) {
-            const why = document.createElement("div");
-            why.className = "ts-run-assert ts-fail";
-            why.textContent = `\u2717 ${command.failure}`;
-            mark(why, false);
-            results.appendChild(why);
-          }
-          if (printed !== void 0) {
-            const label = document.createElement("div");
-            label.className = "ts-run-output-label";
-            label.textContent = "the story printed";
-            results.appendChild(label);
-            const output = document.createElement("div");
-            output.className = "ts-run-output";
-            output.textContent = printed;
-            results.appendChild(output);
-          }
-          if (!command.passed && command.cause !== void 0) {
-            for (const sentence of [command.cause.says, command.cause.fix]) {
-              const line = document.createElement("div");
-              line.className = "ts-run-cause";
-              line.textContent = sentence;
-              results.appendChild(line);
-            }
-          }
-        });
-      };
       const columnLines = lineIds.map((id) => ({
         id,
         label: this.model.labelOf(id),
         pending: this.model.isPending(id)
       }));
-      for (const entry of runRowsOf(run, columnLines)) {
-        const label = entry.label;
-        if (entry.kind === "unrun") {
-          row("\u2014", "", label, entry.why);
-          continue;
-        }
+      const entries = runRowsOf(run, columnLines);
+      const verdict = runVerdictOf(entries, {
+        inFlight: run.inFlight,
+        ...run.tally?.rules !== void 0 ? { rules: run.tally.rules } : {},
+        ...(run.lensSummary?.seed ?? run.claimsSummary?.seed) !== void 0 ? { seed: run.lensSummary?.seed ?? run.claimsSummary?.seed } : {}
+      });
+      const verdictEl = document.createElement("div");
+      verdictEl.className = "ts-run-verdict";
+      verdictEl.dataset.tsVerdict = verdict.tone;
+      verdictEl.dataset.tsRunDone = String(run.tally !== void 0);
+      const verdictText = document.createElement("div");
+      verdictText.className = `ts-verdict-text${verdict.tone === "none" ? "" : ` ts-${verdict.tone}`}`;
+      verdictText.textContent = verdict.text;
+      verdictEl.appendChild(verdictText);
+      if (verdict.detail.length > 0) {
+        const detail = document.createElement("div");
+        detail.className = "ts-verdict-detail";
+        detail.textContent = verdict.detail;
+        verdictEl.appendChild(detail);
+      }
+      results.appendChild(verdictEl);
+      results.appendChild(this.sectionHeader("lines", []));
+      for (const entry of entries) results.appendChild(this.lineRow(entry));
+      if (run.claims.length > 0 || run.claimsSummary !== void 0) {
+        const countClass = { held: "ts-count-pass", unproven: "ts-count-skip" };
+        const header = claimsHeaderText(run.claimsSummary, run.claims).replace(/^claims:\s*/, "");
+        const broken = run.claims.some((claim) => (claim.locks ?? []).some((lock) => lock.outcome !== "held"));
+        this.collapsible(
+          results,
+          "claims",
+          "claims",
+          run.claimsSummary !== void 0 ? [[header, run.claims.every((claim) => claim.verdict === "held") ? "ts-count-pass" : "ts-count-skip"]] : claimsCountsOf(run.claimsSummary, run.claims).map((entry) => [entry.text, countClass[entry.verdict]]),
+          broken,
+          (host) => this.renderClaimsRows(host, run.claims)
+        );
+      }
+      if (run.derived.length > 0 || run.derivedSummary !== void 0) {
+        const groups = groupDerivedRows(run.derived);
+        const counts = [];
+        if (groups.passed > 0) counts.push([`${groups.passed} pass`, "ts-count-pass"]);
+        if (groups.failed > 0) counts.push([`${groups.failed} fail`, "ts-count-fail"]);
+        if (groups.errors > 0) counts.push([`${groups.errors} error${groups.errors === 1 ? "" : "s"}`, "ts-count-fail"]);
+        if (groups.skipped > 0) counts.push([`${groups.skipped} skipped`, "ts-count-skip"]);
+        if (run.derivedStale === true) counts.push(["story rebuilt since \u2014 unverified", "ts-count-skip"]);
+        this.collapsible(
+          results,
+          "derived",
+          "derived rules",
+          counts,
+          groups.failed + groups.errors > 0,
+          (host) => this.renderDerivedRows(host, run.derived, run.derivedSummary, run.derivedStale === true)
+        );
+      }
+      if (run.derivedSummary) {
+        const summary = run.derivedSummary;
+        const parts = [];
+        if (summary.endings.declared > 0) parts.push(`endings ${summary.endings.reached}/${summary.endings.declared}`);
+        if (summary.rooms.declared > 0) parts.push(`rooms ${summary.rooms.entered}/${summary.rooms.declared}`);
+        if (run.derivedStale === true) parts.push("story rebuilt since \u2014 unverified");
+        this.collapsible(
+          results,
+          "coverage",
+          "coverage",
+          [[parts.join(" \xB7 "), "ts-count-skip"]],
+          false,
+          (host) => this.renderCoverageStrip(host, summary, run.derivedStale === true)
+        );
+      }
+      const lens = lensStatusOf(run);
+      if (lens.kind === "refused" || lens.kind === "reported" || lens.kind === "absent") {
+        const summary = lensHeaderSummary(lens, run.lensFindings);
+        const toWrite = lens.kind === "reported" && lensWriteRowsOf(run.lensFindings).length > 0;
+        this.collapsible(
+          results,
+          "lens",
+          "lens",
+          [[summary, toWrite ? "ts-count-warn" : "ts-count-skip"]],
+          false,
+          (host) => this.renderLensSection(host, lens, run.lensFindings)
+        );
+      }
+    }
+    /**
+     * One line's row: its mark, its name and its own turn count; a failing
+     * line adds its first failure, the story's output there (`got:`), the
+     * cause when the wire named one, and `+n more`. A failing row visits its
+     * failing card (ADR-357 D8, D9); every other row visits the line's top.
+     */
+    lineRow(entry) {
+      const line = document.createElement("div");
+      const turns = this.model.ownCommandsOf(entry.lineId).length;
+      const mark = document.createElement("span");
+      mark.className = "ts-line-mark";
+      const name = document.createElement("span");
+      name.className = "ts-name";
+      name.textContent = entry.label;
+      const count = document.createElement("span");
+      count.className = "ts-line-turns";
+      count.textContent = turns > 0 ? String(turns) : "";
+      const head = document.createElement("div");
+      head.className = "ts-head";
+      head.append(mark, name, count);
+      line.appendChild(head);
+      line.dataset.tsLine = entry.lineId;
+      const why = (text3, className = "ts-why") => {
+        const el = document.createElement("div");
+        el.className = className;
+        el.textContent = text3;
+        line.appendChild(el);
+      };
+      let status;
+      if (entry.kind === "unrun") {
+        status = "unrun";
+        mark.textContent = "\u2013";
+        why(entry.why);
+      } else {
         const result = entry.result;
-        const failure = result.firstFailure;
-        const failureText = failure === void 0 ? void 0 : firstFailureText(failure);
-        const staleClass = result.stale ? " ts-stale" : "";
-        const staleNote = result.stale ? "edited since this run \u2014 unverified" : void 0;
-        const why = (text3) => staleNote === void 0 ? text3 : text3.length > 0 ? `${staleNote} \xB7 ${text3}` : staleNote;
+        status = result.status;
+        if (result.stale) {
+          line.classList.add("ts-stale");
+          why("edited since this run \u2014 unverified");
+        }
         switch (result.status) {
           case "passed":
-            row("PASS", `ts-pass${staleClass}`, label, why(""));
-            detail(result, entry.lineId);
+            mark.textContent = "\u2713";
             break;
           case "skipped":
-            row("\u2014", staleClass.trim(), label, why("no commands \u2014 ran as a skip"));
+            mark.textContent = "\u2013";
+            why("no commands \u2014 ran as a skip");
             break;
           case "unreached":
-            row("\u2014", staleClass.trim(), label, why(failureText ?? "blocked by an ancestor"));
+            mark.textContent = "\u2013";
+            why(result.firstFailure !== void 0 ? firstFailureText(result.firstFailure) : "blocked by an ancestor");
             break;
           default: {
+            mark.textContent = "\u2717";
             const more = result.moreFailures > 0 ? ` +${result.moreFailures} more` : "";
-            row("FAIL", `ts-fail${staleClass}`, label, why(`${failureText ?? "failed"}${more}`), runRowVisitTarget(entry));
-            detail(result, entry.lineId);
+            why(`${result.firstFailure !== void 0 ? firstFailureText(result.firstFailure) : "failed"}${more}`, "ts-why ts-fail");
+            const got = firstFailureOutput(result);
+            if (got !== void 0) why(`got: ${got}`, "ts-why ts-got");
+            const index = result.firstFailure?.command;
+            const cause = index !== void 0 ? result.commands[index]?.cause : void 0;
+            if (cause !== void 0) {
+              why(cause.says, "ts-run-cause");
+              why(cause.fix, "ts-run-cause");
+            }
           }
         }
       }
-      if (run.derived.length > 0) this.renderDerivedRows(results, run.derived, run.derivedStale === true);
-      if (run.claims.length > 0 || run.claimsSummary !== void 0) this.renderClaimsRows(results, run.claims, run.claimsSummary);
-      if (run.tally) {
-        const tally = document.createElement("div");
-        tally.className = "ts-run-tally";
-        const t = run.tally;
-        const unit = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-        const parts = [
-          `${unit(t.cardsPassed, "card")} passing`,
-          `${unit(t.assertionsPassed, "assertion")} passing`
-        ];
-        if (t.cardsFailed > 0) parts.push(`${unit(t.cardsFailed, "card")} failing`);
-        if (t.assertionsFailed > 0) parts.push(`${unit(t.assertionsFailed, "assertion")} failing`);
-        if (t.errors > 0) parts.push(`${unit(t.errors, "error")}`);
-        if (t.unreached > 0) parts.push(`${t.unreached} unreached`);
-        if (t.rules) {
-          parts.push(`${unit(t.rules.passed, "rule")} passing`);
-          if (t.rules.failed > 0) parts.push(`${unit(t.rules.failed, "rule")} failing`);
-          if (t.rules.skipped > 0) parts.push(`${t.rules.skipped} skipped`);
-          if (t.rules.errors > 0) parts.push(`${unit(t.rules.errors, "rule error")}`);
-        }
-        tally.textContent = parts.join(", ");
-        results.appendChild(tally);
+      line.className = `ts-run-row ts-line-row ts-line-${status}${line.classList.contains("ts-stale") ? " ts-stale" : ""}`;
+      const visit = runRowVisitTarget(entry) ?? (entry.kind === "result" ? { lineId: entry.lineId } : void 0);
+      if (visit !== void 0) {
+        line.classList.add("ts-run-row-visit");
+        line.setAttribute("role", "button");
+        line.tabIndex = 0;
+        line.title = status === "failed" || status === "error" ? "Visit the failing card" : "Visit this line";
+        const go = () => this.delegate.onVisitFailure(visit);
+        line.addEventListener("click", go);
+        line.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            go();
+          }
+        });
       }
+      return line;
+    }
+    /**
+     * One run-column section that folds (finding C-4): a header button with a
+     * caret, the title and its summary, then the body when open. A section is
+     * open when the author opened it, else when `holdsFailure` (the default),
+     * and an author's choice holds for the session.
+     */
+    collapsible(results, key, title, summary, holdsFailure, body) {
+      const open = this.sectionChoice.get(key) ?? holdsFailure;
+      const section = document.createElement("div");
+      section.className = "ts-run-fold";
+      section.dataset.tsSection = key;
+      section.dataset.tsOpen = String(open);
+      const head = document.createElement("button");
+      head.type = "button";
+      head.className = "ts-run-section ts-fold-head";
+      head.setAttribute("aria-expanded", String(open));
+      const caret = document.createElement("span");
+      caret.className = "ts-caret";
+      caret.textContent = open ? "\u25BE" : "\u25B8";
+      const name = document.createElement("span");
+      name.className = "ts-fold-title";
+      name.textContent = title;
+      const right = document.createElement("span");
+      right.className = "ts-fold-summary";
+      for (const [text3, className] of summary) {
+        if (text3.length === 0) continue;
+        const span2 = document.createElement("span");
+        span2.className = className;
+        span2.textContent = text3;
+        if (right.childElementCount > 0) right.append(" \xB7 ");
+        right.appendChild(span2);
+      }
+      head.append(caret, name, right);
+      head.addEventListener("click", () => {
+        this.sectionChoice.set(key, !open);
+        this.renderRunColumn();
+      });
+      section.appendChild(head);
+      if (open) {
+        const host = document.createElement("div");
+        host.className = "ts-fold-body";
+        body(host);
+        section.appendChild(host);
+      }
+      results.appendChild(section);
     }
     /** A section header in the run column: a title, right-aligned counts. */
     sectionHeader(title, counts, dashed = false) {
@@ -2383,24 +2778,191 @@
       });
       return link;
     }
+    /** A source request as a link: the line, or the phrase's range on it (ADR-408 D9). */
+    requestLink(request, label) {
+      const link = document.createElement("a");
+      link.className = "ts-src";
+      link.href = "#";
+      link.textContent = label;
+      link.title = request.range ? "select the phrase in the editor" : "open in the editor";
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.delegate.onOpenSource(request.file, request.line, request.range);
+      });
+      return link;
+    }
+    /**
+     * The examinable lens's section (ADR-408 D1, D2, D8, D10): the soundness
+     * lines, or the refusal or absence sentence; then a strip per class, No
+     * text first, each listing its findings as cards and counting its
+     * not-a-thing ones. A card's activation selects the phrase where devkit
+     * located it; each source is its own link; a No-text card offers to
+     * open the target's declaration to write its description.
+     */
+    renderLensSection(results, status, rows) {
+      const note = (host, text3, className = "ts-lens-note") => {
+        const el = document.createElement("div");
+        el.className = className;
+        el.textContent = text3;
+        host.appendChild(el);
+      };
+      note(results, LENS_NEVER_GATES, "ts-lens-never");
+      if (status.kind === "refused") {
+        note(results, status.message);
+        return;
+      }
+      if (status.kind === "absent") {
+        note(results, lensAbsenceText(status.absence));
+        return;
+      }
+      const write = lensWriteRowsOf(rows);
+      if (write.length === 0) note(results, LENS_NOTHING_TO_WRITE, "ts-lens-empty");
+      for (const row of write) results.appendChild(this.lensCard(row, rows.indexOf(row)));
+      const fold2 = document.createElement("div");
+      fold2.className = "ts-lens-fold";
+      fold2.dataset.tsOpen = String(this.lensFoldOpen);
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "ts-lens-fold-head";
+      toggle.setAttribute("aria-expanded", String(this.lensFoldOpen));
+      toggle.textContent = `${this.lensFoldOpen ? "\u25BE" : "\u25B8"} ${lensFoldText(rows)}`;
+      toggle.addEventListener("click", () => {
+        this.lensFoldOpen = !this.lensFoldOpen;
+        this.renderRunColumn();
+      });
+      fold2.appendChild(toggle);
+      if (this.lensFoldOpen) {
+        const body = document.createElement("div");
+        body.className = "ts-lens-fold-body";
+        for (const line of lensSoundnessLines(status.summary)) note(body, line, "ts-lens-soundness");
+        for (const strip of lensFoldStripsOf(rows)) {
+          const stripEl = document.createElement("div");
+          stripEl.className = "ts-lens-strip";
+          stripEl.dataset.tsLensKind = strip.kind;
+          const title = document.createElement("div");
+          title.className = "ts-lens-strip-title";
+          title.textContent = `${strip.title} \xB7 ${strip.listed.length + strip.notAThing}`;
+          stripEl.appendChild(title);
+          for (const row of strip.listed) stripEl.appendChild(this.lensCard(row, rows.indexOf(row)));
+          if (strip.notAThing > 0) {
+            const hidden = document.createElement("div");
+            hidden.className = "ts-lens-note";
+            hidden.textContent = `${strip.notAThing} more not a thing an author could implement; not listed`;
+            stripEl.appendChild(hidden);
+          }
+          body.appendChild(stripEl);
+        }
+        fold2.appendChild(body);
+      }
+      results.appendChild(fold2);
+    }
+    /** One lens finding's card. */
+    lensCard(row, index) {
+      const text3 = lensCardLines(row);
+      const card = document.createElement("div");
+      card.className = "ts-lens-card";
+      card.dataset.tsLensIndex = String(index);
+      const head = document.createElement("div");
+      head.className = "ts-head";
+      const name = document.createElement("span");
+      name.className = "ts-name";
+      name.textContent = text3.phrase;
+      const badge = document.createElement("span");
+      badge.className = "ts-badge";
+      badge.textContent = text3.badge;
+      head.append(name, badge);
+      card.appendChild(head);
+      if (text3.fix !== void 0) {
+        const fixLine = document.createElement("div");
+        fixLine.className = "ts-lens-fix";
+        fixLine.textContent = text3.fix;
+        card.appendChild(fixLine);
+      }
+      const rooms = document.createElement("div");
+      rooms.className = "ts-why";
+      rooms.textContent = text3.rooms;
+      card.appendChild(rooms);
+      const request = lensCardRequest(row);
+      if (request !== null) {
+        card.classList.add("ts-run-row-visit");
+        card.setAttribute("role", "button");
+        card.tabIndex = 0;
+        card.title = request.range ? "Select the phrase in the editor" : "Open the passage in the editor";
+        const go = () => this.delegate.onOpenSource(request.file, request.line, request.range);
+        card.addEventListener("click", go);
+        card.addEventListener("keydown", (event) => {
+          if (event.target !== card) return;
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            go();
+          }
+        });
+      }
+      const sites = document.createElement("div");
+      sites.className = "ts-site";
+      for (const source of row.sources) {
+        const sourceRequest = lensSourceRequest(source);
+        const label = lensSourceLabel(source);
+        if (sites.childElementCount > 0) sites.append(" \xB7 ");
+        if (sourceRequest === null) {
+          const plain = document.createElement("span");
+          plain.textContent = label;
+          sites.appendChild(plain);
+        } else {
+          sites.appendChild(this.requestLink(sourceRequest, label));
+        }
+      }
+      card.appendChild(sites);
+      const describe = lensDescriptionRequest(row);
+      if (describe !== null) {
+        const offer = document.createElement("div");
+        offer.className = "ts-lens-offer";
+        offer.appendChild(this.offerButton(
+          "Write the description",
+          "Open the thing's declaration to write its description",
+          () => this.delegate.onOpenSource(describe.file, describe.line, describe.range)
+        ));
+        card.appendChild(offer);
+      }
+      const fix = lensFixOffer(row);
+      if (fix !== null) {
+        const offer = document.createElement("div");
+        offer.className = "ts-lens-offer";
+        offer.appendChild(this.offerButton(fix.label, "Apply this edit to the story source", () => this.delegate.onApplyFix(fix.fix)));
+        card.appendChild(offer);
+      }
+      return card;
+    }
+    /** A lens card's action button: it acts without activating the card. */
+    offerButton(label, title, act) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "ts-lens-action";
+      button.textContent = label;
+      button.title = title;
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        act();
+      });
+      button.addEventListener("keydown", (event) => event.stopPropagation());
+      return button;
+    }
     spanLink(span2) {
       const label = siteLabel(span2);
       if (!span2 || label === void 0) return null;
       return this.sourceLink(span2.file ?? null, span2.line, label);
     }
     /**
-     * The coverage strip (ADR-356 D5): three ratios, each a bar and `n / m`,
-     * each opening its gap list — the unexercised branches by span, the
-     * unreached endings by span, the unentered rooms by id. Open by default
-     * while a row has gaps; a full row has nothing to open.
+     * The coverage section's body (ADR-356 D5): two ratios, each a bar and
+     * `n / m`, each opening its gap list — the unreached endings by span, the
+     * unentered rooms by id. Open by default while a row has gaps; a full row
+     * has nothing to open. The rule-path ratio is the derived section's
+     * (finding C-6: one place for the number).
      */
     renderCoverageStrip(results, summary, stale = false) {
       const strip = document.createElement("div");
       strip.className = "ts-cov";
-      const title = document.createElement("div");
-      title.className = "ts-cov-title";
-      title.textContent = "coverage";
-      strip.appendChild(title);
       if (stale) {
         const note = document.createElement("div");
         note.className = "ts-cov-stale";
@@ -2456,27 +3018,6 @@
         span2.textContent = text3;
         return span2;
       };
-      const b = summary.branches;
-      const branchesOpen = ratioRow("branches", "Branches", b.exercised, b.declared, b.failed, true);
-      if (branchesOpen) {
-        const block = detailBlock();
-        const line = document.createElement("div");
-        line.append(`exercised ${b.exercised} \xB7 `, countSpan(`${b.passed} pass`, "ts-count-pass"));
-        if (b.failed > 0) line.append(" \xB7 ", countSpan(`${b.failed} fail`, "ts-count-fail"));
-        if (b.gaps.length > 0) {
-          const skipped = b.gaps.filter((gap) => gap.status === "skipped").length;
-          const errors = b.gaps.length - skipped;
-          if (skipped > 0) line.append(" \xB7 ", countSpan(`${skipped} skipped`, "ts-count-skip"));
-          if (errors > 0) line.append(" \xB7 ", countSpan(`${errors} error${errors === 1 ? "" : "s"}`, "ts-count-fail"));
-        }
-        block.appendChild(line);
-        if (b.gaps.length === 0 && b.declared > 0) {
-          const hint = document.createElement("div");
-          hint.className = "ts-hint";
-          hint.textContent = "every declared branch exercised";
-          block.appendChild(hint);
-        }
-      }
       const e = summary.endings;
       const endingsHaveDetail = e.unreached.length > 0 || e.unnamed.length > 0;
       const endingsOpen = ratioRow("endings", "Endings", e.reached, e.declared, 0, endingsHaveDetail);
@@ -2569,18 +3110,15 @@
       return true;
     }
     /**
-     * The claims section (ADR-365 D6, ADR-367 D6; GH #555): the ratio as the
-     * header, then one row per declared claim in arrival order — its verdict,
+     * The claims section's body (ADR-365 D6, ADR-367 D6; GH #555): the ratio
+     * is the section header's summary; here, one row per declared claim in arrival order — its verdict,
      * its name, and the sentence `sharpee test` prints for it — and under a
      * claim with locks, one line per lock that visits the card it was taken
      * on. A lock that did not hold is already a failed card in the tree
      * section; its line here is the way to that card. Verdicts never gate
      * (D9), so nothing here touches the tally.
      */
-    renderClaimsRows(results, rows, summary) {
-      const countClass = { held: "ts-count-pass", unproven: "ts-count-skip" };
-      const counts = claimsCountsOf(summary, rows).map((entry) => [entry.text, countClass[entry.verdict]]);
-      results.appendChild(this.sectionHeader(claimsHeaderText(summary, rows), counts));
+    renderClaimsRows(results, rows) {
       for (const [index, claim] of rows.entries()) {
         const rowEl = document.createElement("div");
         rowEl.className = "ts-claim-row";
@@ -2620,14 +3158,22 @@
         results.appendChild(rowEl);
       }
     }
-    renderDerivedRows(results, rows, stale = false) {
+    renderDerivedRows(results, rows, summary, stale = false) {
       const groups = groupDerivedRows(rows);
-      const counts = groups.passed > 0 ? [[`${groups.passed} pass`, "ts-count-pass"]] : [];
-      if (groups.failed > 0) counts.push([`${groups.failed} \u2717`, "ts-count-fail"]);
-      if (groups.errors > 0) counts.push([`${groups.errors} error${groups.errors === 1 ? "" : "s"}`, "ts-count-fail"]);
-      if (groups.skipped > 0) counts.push([`${groups.skipped} \u25CC`, "ts-count-skip"]);
-      if (stale) counts.push(["story rebuilt since \u2014 unverified", "ts-count-skip"]);
-      results.appendChild(this.sectionHeader(`derived rules \xB7 ${rows.length}`, counts));
+      if (stale) {
+        const note = document.createElement("div");
+        note.className = "ts-cov-stale";
+        note.textContent = "story rebuilt since this run \u2014 unverified";
+        results.appendChild(note);
+      }
+      if (summary !== void 0 && summary.branches.declared > 0) {
+        const b = summary.branches;
+        const ratio = document.createElement("div");
+        ratio.className = "ts-derived-ratio";
+        const verdict = b.failed > 0 ? `${b.passed} pass, ${b.failed} fail` : b.exercised > 0 ? "all pass" : "none exercised";
+        ratio.textContent = `${b.exercised} of ${b.declared} rule paths exercised${b.exercised > 0 || b.failed > 0 ? `, ${verdict}` : ""}`;
+        results.appendChild(ratio);
+      }
       for (const failure of groups.failures) {
         const rowEl = document.createElement("div");
         rowEl.className = "ts-derived-row";
@@ -2888,17 +3434,17 @@
       claimChannel: "character"
     };
   }
-  function explainGroups(rows, nameOf2) {
+  function explainGroups(rows, nameOf) {
     const who = (value) => {
       const id = text(value);
-      return nameOf2(id) ?? "the player";
+      return nameOf(id) ?? "the player";
     };
     const groups = /* @__PURE__ */ new Map();
     for (const row of rows) {
       const key = row.npcId ?? "";
       let group = groups.get(key);
       if (!group) {
-        const npcLabel = row.npcId === void 0 ? "story" : nameOf2(row.npcId) ?? row.npcId;
+        const npcLabel = row.npcId === void 0 ? "story" : nameOf(row.npcId) ?? row.npcId;
         group = { npcLabel, lines: [] };
         groups.set(key, group);
       }
@@ -2993,10 +3539,10 @@
       claimChannel: "scene"
     };
   }
-  function sceneExplainGroups(rows, nameOf2) {
+  function sceneExplainGroups(rows, nameOf) {
     const who = (value) => {
       const id = text2(value);
-      return nameOf2(id) ?? "the player";
+      return nameOf(id) ?? "the player";
     };
     const groups = /* @__PURE__ */ new Map();
     for (const row of rows) {
@@ -3030,10 +3576,10 @@
       ...frag2("actionId", response.actionId)
     ];
   }
-  function affordanceGroupsOf(channelValues, nameOf2) {
+  function affordanceGroupsOf(channelValues, nameOf) {
     const who = (value) => {
       const id = text2(value);
-      return nameOf2(id) ?? "the player";
+      return nameOf(id) ?? "the player";
     };
     const groups = [];
     for (const value of channelValues?.["exchange-affordances"] ?? []) {
@@ -3058,10 +3604,10 @@
     }
     return groups;
   }
-  function threadAffordanceGroupsOf(channelValues, nameOf2) {
+  function threadAffordanceGroupsOf(channelValues, nameOf) {
     const who = (value) => {
       const id = text2(value);
-      return nameOf2(id) ?? "the player";
+      return nameOf(id) ?? "the player";
     };
     const groups = [];
     for (const value of channelValues?.["thread-affordances"] ?? []) {
@@ -3582,35 +4128,21 @@
       return ordinals;
     }
     // ── derived labels (D2/Q-8 — shared formatting, never persisted) ───────
-    /** The player's room AT `card` on line `lineId`'s path: the last recorded
-     *  room up to and including the card (sparse channels — a turn that moved
-     *  nowhere recorded no room; the position's room is the last one seen). */
-    roomAtCard(lineId, at) {
-      let room;
-      for (const card of this.pathCardsOf(lineId)) {
-        const ordinal = this.ordinalByCard.get(card);
-        if (ordinal !== void 0) {
-          room = this.roomByOrdinal.get(ordinal) ?? room;
-        }
-        if (card === at) break;
-      }
-      return room;
-    }
     /**
-     * The line's derived display label: the main line from the room the game
-     * opens in, a branch from the room at its fork card and its first typed
-     * command (falling back to the pending fork command until the replay
-     * lands).
+     * The line's derived name — branch-tester's `lineNamesOf`, read off the
+     * document alone, so the outline, the header, the chips, the run column
+     * and every CLI report call the line the same thing (finding C-1). A
+     * branch forked a moment ago has no turn yet, so until its replay lands
+     * it is named by the command it was forked with.
+     *
+     * @param id the line's id
+     * @returns the name; the main line is always "main line"
      */
     labelOf(id) {
-      const meta = this.lineMeta.get(id);
-      if (meta === void 0) {
-        return mainLineLabelOf(roomSlugOf(this.roomByOrdinal.get(0)));
-      }
-      const room = this.roomAtCard(meta.parentLine, meta.forkCard);
-      const firstCommand = (this.lineCards.get(id) ?? []).find((card) => card.type === "turn")?.command ?? this.pending.get(id);
-      const ordinal = (meta.forkCard.branches ?? []).indexOf(meta.branch) + 1;
-      return branchLineLabelOf(roomSlugOf(room), ordinal, firstCommand);
+      const pending = this.pending.get(id);
+      const hasTurn = (this.lineCards.get(id) ?? []).some((card) => card.type === "turn");
+      if (pending !== void 0 && !hasTurn) return pending;
+      return lineNameOf(this.doc, id);
     }
     /** Lines with no landed turn yet (just forked — chip shows, run row dashes). */
     isPending(id) {
@@ -3651,6 +4183,21 @@
         }
       }
       return points;
+    }
+    /**
+     * What the fork card's own line plays next — the main chip's command, so it
+     * reads like its siblings' chips, which show what each branch plays first.
+     *
+     * @param point a fork point from {@link branchPointsOnPath}
+     * @returns the command of the first turn card after the fork card on
+     *   `point.lineId`, or undefined when that line ends at the fork card
+     */
+    continuationCommandOf(point) {
+      const forkCard = this.cardByOrdinal.get(point.ordinal);
+      const cards2 = this.lineCards.get(point.lineId) ?? [];
+      const at = forkCard === void 0 ? -1 : cards2.indexOf(forkCard);
+      if (at < 0) return void 0;
+      return cards2.slice(at + 1).find((card) => card.type === "turn" && card.command !== void 0)?.command;
     }
     /**
      * Whether a Branch gesture is offered on this card: it must be bound, on
@@ -4075,7 +4622,7 @@
   }
 
   // packages/ide-protocol/src/claim-output.ts
-  function isObject2(v) {
+  function isObject3(v) {
     return typeof v === "object" && v !== null;
   }
   function isStringArray2(v) {
@@ -4083,10 +4630,10 @@
   }
   function hasWhere(v) {
     const line = v.line;
-    return isObject2(line) && typeof line.id === "string" && typeof line.label === "string" && typeof v.turn === "number" && (v.cardId === void 0 || typeof v.cardId === "string");
+    return isObject3(line) && typeof line.id === "string" && typeof line.label === "string" && typeof v.turn === "number" && (v.cardId === void 0 || typeof v.cardId === "string");
   }
   function isClaimJsonOutput(value) {
-    if (!isObject2(value)) return false;
+    if (!isObject3(value)) return false;
     switch (value.kind) {
       case "offer":
         return hasWhere(value) && isStringArray2(value.offer);
@@ -4366,6 +4913,35 @@
   var documentWriteLocked = false;
   var lastTreeFiles = {};
   var storyEnded = false;
+  var platformPrompt = { label: ">", placeholder: "" };
+  function promptLabel() {
+    return document.querySelector('.sharpee-input-prompt, [data-role="prompt"], #sharpee-input-prompt');
+  }
+  function showPrompt() {
+    const label = promptLabel();
+    const input = document.getElementById("command-input");
+    const want = endedPromptOf(storyEnded, platformPrompt);
+    if (label && label.textContent !== want.label) label.textContent = want.label;
+    if (input && input.placeholder !== want.placeholder) input.placeholder = want.placeholder;
+  }
+  function watchPrompt() {
+    const label = promptLabel();
+    const input = document.getElementById("command-input");
+    const observer = new MutationObserver(() => {
+      const ours = endedPromptOf(true, platformPrompt);
+      if (label && label.textContent !== ours.label) platformPrompt.label = label.textContent ?? "";
+      if (input && input.placeholder !== ours.placeholder) platformPrompt.placeholder = input.placeholder;
+      if (storyEnded) showPrompt();
+    });
+    if (label) {
+      platformPrompt.label = label.textContent ?? platformPrompt.label;
+      observer.observe(label, { childList: true, characterData: true, subtree: true });
+    }
+    if (input) {
+      platformPrompt.placeholder = input.placeholder;
+      observer.observe(input, { attributes: true, attributeFilter: ["placeholder"] });
+    }
+  }
   function recordBehind(ordinal) {
     return ordinal === 0 && bootRecordOrdinal !== void 0 ? records.get(bootRecordOrdinal) : records.get(ordinal);
   }
@@ -4389,12 +4965,12 @@
     for (const entity of source.world?.entities ?? []) {
       if (entity.id !== void 0) names.set(entity.id, entity.name);
     }
-    const nameOf2 = (id) => names.get(id);
+    const nameOf = (id) => names.get(id);
     return [
-      ...explainGroups(characterRowsOf(captures), nameOf2),
-      ...sceneExplainGroups(sceneRowsOf(captures), nameOf2),
-      ...affordanceGroupsOf(captures, nameOf2),
-      ...threadAffordanceGroupsOf(captures, nameOf2)
+      ...explainGroups(characterRowsOf(captures), nameOf),
+      ...sceneExplainGroups(sceneRowsOf(captures), nameOf),
+      ...affordanceGroupsOf(captures, nameOf),
+      ...threadAffordanceGroupsOf(captures, nameOf)
     ];
   }
   function removeAssertion(del) {
@@ -4573,8 +5149,11 @@
       postToBridge({ run: true });
     },
     runColumn: () => runState,
-    onOpenSource(file, line) {
-      postToBridge({ openSource: { file, line } });
+    onOpenSource(file, line, range) {
+      postToBridge({ openSource: openSourcePost(file, line, range) });
+    },
+    onApplyFix(fix) {
+      postToBridge({ applyFix: applyFixPost(fix) });
     },
     assertionLines: assertionLinesFor,
     characterExplain: characterExplainFor,
@@ -4772,6 +5351,9 @@
     }
     if (record.restart === true) {
       storyEnded = false;
+    }
+    showPrompt();
+    if (record.restart === true) {
       dropBeforeFence = false;
       if (expectDriverFence) {
         expectDriverFence = false;
@@ -5111,6 +5693,7 @@
   }
   if (admission.writeLocked) documentWriteLocked = true;
   if (admission.notice) cards.setNotice(admission.notice);
+  watchPrompt();
   for (const record of queued) deliver(record);
   if (loadedDocument && model.document.cards.length > 0) {
     const active = bootSession?.view?.active;

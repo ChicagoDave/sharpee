@@ -35,11 +35,10 @@ end before
 `;
 
 const SEA = `
-create the Sargasso
+create the Sargasso aka sea, weed
   an expanse
   size: 40 by 40
   wind: from northeast
-  aka sea, weed
 
   Weed-choked water under a sky the colour of pewter.
 
@@ -62,8 +61,8 @@ create the Reef
 `;
 
 const SHIP = `
-create the Marigold
-  a vehicle, openable, transparent
+create the Marigold aka ship, barque
+  a vehicle, singular, openable, transparent
   in the Sargasso at 3, 5
   movement: open
   carries: in
@@ -72,7 +71,6 @@ create the Marigold
   stride: 1 unit
   sight: 8
   seen from afar: three masts leaning to the wind
-  aka ship, barque
 
   A barque.
 
@@ -85,7 +83,7 @@ create the Marigold
   end sailing
 `;
 
-const SHIP_WITH_SAILS = SHIP.replace('  aka ship, barque\n', '  aka ship, barque\n  sails: furled, reefed, full\n  sails start: furled\n').replace(
+const SHIP_WITH_SAILS = SHIP.replace('  seen from afar: three masts leaning to the wind\n', '  seen from afar: three masts leaning to the wind\n  sails: furled, reefed, full\n  sails start: furled\n').replace(
   `    0 to 44 degrees: stopped
     45 to 74 degrees: 4 turns
     75 to 119 degrees: 2 turns
@@ -101,7 +99,7 @@ const CONTROLLED_SHIP = SHIP.replace('  drive: player\n  commands: naval\n', '  
 /** A weather glass in the ship whose clause body is the statement under test. */
 const glass = (body: string): string => `
 create the weather glass
-  a thing, pushable
+  a thing, singular, pushable
   in the Marigold
 
   A glass.
@@ -301,7 +299,7 @@ describe('the gates (D1)', () => {
   it('`commands: naval` on a compass vehicle is analysis.commands-not-for-movement; `wind:` on a room is analysis.expanse-line-owner; a sailing block on a flight vehicle is analysis.sailing-not-open', () => {
     const compassShip = `
 create the dinghy
-  a vehicle
+  a vehicle, singular
   in Port Royal
   movement: compass
   carries: in
@@ -316,7 +314,7 @@ create the dinghy
     expect(errorCodes(story(SEA.replace('  The port.\n', '  wind: from north\n\n  The port.\n'), SHIP))).toContain('analysis.expanse-line-owner');
     const flier = `
 create the Sparrow
-  a vehicle
+  a vehicle, singular
   in Port Royal
   movement: flight
   carries: in

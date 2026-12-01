@@ -73,4 +73,35 @@ final class StoryTargetTests: XCTestCase {
         XCTAssertFalse(StoryTarget.isStoryProject(tmp.appendingPathComponent("nope.story")),
                        "a .story PATH that does not exist is not a target")
     }
+
+    // MARK: - openTarget (T-1, GH #850)
+
+    func testOpenedStoryFileTargetsItsFolderAndThatFile() throws {
+        // The folder-named story is what storyFile(in:) prefers; opening the
+        // other one from Finder must still build the one the author chose.
+        let d = try dir("keeper", files: ["keeper.story", "annex.story"])
+        let annex = d.appendingPathComponent("annex.story")
+
+        let target = try XCTUnwrap(StoryTarget.openTarget(for: annex))
+
+        XCTAssertEqual(target.projectFolder.standardizedFileURL, d.standardizedFileURL)
+        XCTAssertEqual(target.story, annex)
+    }
+
+    func testOpenedFolderTargetsItsPreferredStory() throws {
+        let d = try dir("keeper", files: ["annex.story", "keeper.story"])
+
+        let target = try XCTUnwrap(StoryTarget.openTarget(for: d))
+
+        XCTAssertEqual(target.projectFolder, d)
+        XCTAssertEqual(target.story.lastPathComponent, "keeper.story")
+    }
+
+    func testOpenTargetRefusesWhatIsNotAStory() throws {
+        let d = try dir("ts", files: ["package.json", "notes.txt"])
+        XCTAssertNil(StoryTarget.openTarget(for: d), "a folder with no story opens nothing")
+        XCTAssertNil(StoryTarget.openTarget(for: d.appendingPathComponent("notes.txt")))
+        XCTAssertNil(StoryTarget.openTarget(for: tmp.appendingPathComponent("gone.story")),
+                     "a .story that no longer exists opens nothing")
+    }
 }

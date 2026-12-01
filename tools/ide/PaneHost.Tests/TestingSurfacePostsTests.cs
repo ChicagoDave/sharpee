@@ -11,15 +11,83 @@
 // reader → RevealAsync, and logs the editor's caret line against the line the link named
 // (`span click: … (revealed)` in shell-log.txt).
 //
+// A lens card's phrase (ADR-408 D9, AC-3, AC-6): the range is read off the page's exact post,
+// and PhraseSelection is run against the real test-stories/scullery/scullery.story text, where
+// it selects "whetstone". The two-line Editor.Select call in ShellWindow.RevealAsync that
+// applies that selection is NOT under test: PaneHost.Tests has no headless Avalonia, and the
+// `--app-exit-state` run clicks a claims span link, not a lens card.
+//
+// A lens card's edit (ADR-409 D7.4): ShellWindow.ApplyLensFixAsync is ResolvePostedFile, then
+// OpenAsync, then ComposeProblems.ApplyFix, then a check. The resolver is tested here; ApplyFix is
+// tested on the real insert-shaped and replace-shaped edits in ComposeProblemsTests. OpenAsync and
+// the check need the constructed shell (no headless Avalonia), so the route from post to document
+// is NOT under test in this head; AC-12's real path is the Swift head's scullery test and the
+// surface's lens-real-path.test.ts.
+//
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
+using PaneHost.Hosting;
 using PaneHost.Shell;
 
 namespace PaneHost.Tests;
 
 public sealed class TestingSurfacePostsTests
 {
+    // A lens card's edit (ADR-409 D7.4), exactly as the page posts it: devkit's placed fix for
+    // scullery's `mice` finding. The shell applies it through ComposeProblems.ApplyFix, which
+    // ComposeProblemsTests covers; the AC-12 real path (edit applied, lens re-run, finding gone)
+    // is the surface's lens-real-path.test.ts.
+    private const string MiceFix =
+        "{\"applyFix\":{\"label\":\"Write `singular of mice`\",\"edits\":[{\"span\":{\"line\":45,\"column\":12,\"endLine\":45,\"endColumn\":20},\"text\":\"singular of mice\"}]}}";
+
+    [Fact]
+    public void ReadsALensCardsEditForTheStoryFile()
+    {
+        var request = TestingSurfacePosts.ReadApplyFix(MiceFix);
+
+        Assert.NotNull(request);
+        Assert.Null(request!.File);
+        Assert.Equal("Write `singular of mice`", request.Fix.Label);
+        var edit = Assert.Single(request.Fix.Edits);
+        Assert.Equal(45, edit.Span.Line);
+        Assert.Equal(12, edit.Span.Column);
+        Assert.Equal(20, edit.Span.EndColumn);
+        Assert.Equal("singular of mice", edit.Text);
+    }
+
+    [Fact]
+    public void ALensCardsEditKeepsTheFileItsSpansName()
+    {
+        var request = TestingSurfacePosts.ReadApplyFix(
+            "{\"applyFix\":{\"label\":\"Add `bunch` to aka\",\"edits\":[{\"span\":{\"file\":\"larder.chord\",\"line\":5,\"column\":30,\"endLine\":5,\"endColumn\":30},\"text\":\", bunch\"}]}}");
+
+        Assert.NotNull(request);
+        Assert.Equal("larder.chord", request!.File);
+    }
+
+    [Fact]
+    public void APostedFileResolvesAgainstTheStoryFolder()
+    {
+        var story = Path.Combine("/stories", "scullery", "scullery.story");
+        var folder = Path.Combine("/stories", "scullery");
+        Assert.Equal(story, TestingSurfacePosts.ResolvePostedFile(null, story, folder));
+        Assert.Equal(Path.Combine(folder, "larder.chord"), TestingSurfacePosts.ResolvePostedFile("larder.chord", story, folder));
+        Assert.Equal("/elsewhere/pier.chord", TestingSurfacePosts.ResolvePostedFile("/elsewhere/pier.chord", story, folder));
+    }
+
+    [Theory]
+    [InlineData("{\"applyFix\":{\"label\":\"x\",\"edits\":[]}}")]
+    [InlineData("{\"applyFix\":{\"label\":\"x\",\"edits\":[{\"span\":{\"file\":\"a.chord\",\"line\":1,\"column\":1,\"endLine\":1,\"endColumn\":2},\"text\":\"a\"},{\"span\":{\"file\":\"b.chord\",\"line\":1,\"column\":1,\"endLine\":1,\"endColumn\":2},\"text\":\"b\"}]}}")]
+    [InlineData("{\"applyFix\":{\"edits\":[]}}")]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":3}}")]
+    [InlineData("{\"run\":true}")]
+    [InlineData("not json at all")]
+    public void AnythingButOneFilesEditIsNotAFix(string body)
+    {
+        Assert.Null(TestingSurfacePosts.ReadApplyFix(body));
+    }
+
     [Fact]
     public void ReadsAFileAndLine()
     {
@@ -77,6 +145,77 @@ public sealed class TestingSurfacePostsTests
     public void ALockPostMustCarryAClaimArgumentListOfStrings(string body)
     {
         Assert.Null(TestingSurfacePosts.ReadLock(body));
+    }
+
+    // ── a lens card's phrase (ADR-408 D9): the range read, and placed in real source ──
+
+    /// <summary>The whetstone card's post, exactly as the page's real-path case asserts it
+    /// (tools/ide/web/testing-surface/tests/lens-real-path.test.ts).</summary>
+    private const string WhetstonePost = "{\"openSource\":{\"file\":null,\"line\":19,\"column\":3,\"length\":9}}";
+
+    private static string SculleryText() => File.ReadAllText(
+        Path.Combine(RepoPaths.RepoRoot, "test-stories", "scullery", "scullery.story"));
+
+    [Fact]
+    public void TheWhetstoneCardsPostReadsToItsRange()
+    {
+        var request = TestingSurfacePosts.ReadOpenSource(WhetstonePost);
+
+        Assert.NotNull(request);
+        Assert.Null(request!.Value.File);
+        Assert.Equal(19, request.Value.Line);
+        Assert.Equal(new SourcePhrase(3, 9), request.Value.Phrase);
+    }
+
+    [Fact]
+    public void OnScullerysRealSourceTheRangeSelectsWhetstone()
+    {
+        var text = SculleryText();
+        var request = TestingSurfacePosts.ReadOpenSource(WhetstonePost)!.Value;
+
+        var selection = TestingSurfacePosts.PhraseSelection(text, request.Line, request.Phrase!.Value);
+
+        Assert.NotNull(selection);
+        Assert.Equal("whetstone", text.Substring(selection!.Value.Offset, selection.Value.Length));
+    }
+
+    [Theory]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":19}}")]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":19,\"column\":3}}")]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":19,\"length\":9}}")]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":19,\"column\":0,\"length\":9}}")]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":19,\"column\":3,\"length\":0}}")]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":19,\"column\":\"3\",\"length\":9}}")]
+    [InlineData("{\"openSource\":{\"file\":null,\"line\":19,\"column\":3,\"length\":null}}")]
+    public void ALineOnlyOrMalformedRangeReadsAsTheLineAlone(string body)
+    {
+        var request = TestingSurfacePosts.ReadOpenSource(body);
+
+        Assert.NotNull(request);
+        Assert.Null(request!.Value.File);
+        Assert.Equal(19, request.Value.Line);
+        Assert.Null(request.Value.Phrase);
+    }
+
+    [Theory]
+    [InlineData(9999, 3, 9)]   // the line is past the text
+    [InlineData(19, 200, 1)]   // the column is past the line's end
+    [InlineData(1, 1, 999999)] // the phrase runs past the text's end
+    public void ARangeThatNoLongerFitsPlacesNothing(int line, int column, int length)
+    {
+        Assert.Null(TestingSurfacePosts.PhraseSelection(SculleryText(), line, new SourcePhrase(column, length)));
+    }
+
+    [Fact]
+    public void AWrappedPhraseCountsItsLineBreak()
+    {
+        // The phrase starts on line 1 and ends on line 2; its length counts the break between them.
+        const string text = "  a whet\nstone lies here\n";
+
+        var selection = TestingSurfacePosts.PhraseSelection(text, 1, new SourcePhrase(5, 10));
+
+        Assert.NotNull(selection);
+        Assert.Equal("whet\nstone", text.Substring(selection!.Value.Offset, selection.Value.Length));
     }
 
     // ── the tree write (ADR-355): only the files a change touched ──

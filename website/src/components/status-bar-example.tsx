@@ -22,15 +22,17 @@ import { CodeBlock } from "@/components/prose";
 import versions from "@/lib/versions.json";
 
 /**
- * Render the status bar exactly as Chord Writer prints it: the app's own
- * version first, then the toolchain it resolved.
+ * Render the status bar exactly as Chord Ava prints it (AppIdentity.StatusBarLabel
+ * in tools/ide/PaneHost): the app's own version first, then the toolchain it
+ * resolved. `versions.chordWriter` is the one app version line both heads share
+ * (tools/ide/project.yml); from 2.0.0 the app shipped at it is Chord Ava.
  *
  * @param title optional caption shown above the block, as CodeBlock defines it.
  */
 export function StatusBarExample({ title }: { title?: string }) {
   return (
     <CodeBlock {...(title ? { title } : {})}>
-      {`Chord Writer ${versions.chordWriter} · Sharpee ${versions.sharpee} / Chord ${versions.chord}`}
+      {`Chord Ava ${versions.chordWriter} · Sharpee ${versions.sharpee} / Chord ${versions.chord}`}
     </CodeBlock>
   );
 }

@@ -70,8 +70,16 @@ struct SourceMap {
                                             sourceIndex: sourceIndex,
                                             originalLine: originalLine,
                                             originalColumn: originalColumn))
+                } else {
+                    // A segment with no source (one value) marks the generated code from
+                    // its column on as UNMAPPED: the mapping before it ends here. It is
+                    // kept as a marker (sourceIndex -1, which `originalPosition` refuses),
+                    // so a column inside that run maps nowhere instead of to the previous
+                    // segment's place (GH #858; Node's own decoder agrees, as the Avalonia
+                    // head's SourceMapRealPathTests pin on a real build).
+                    segments.append(Segment(genColumn: genColumn, sourceIndex: -1,
+                                            originalLine: 0, originalColumn: 0))
                 }
-                // A 1-value segment (genColumn only, no source) carries no mapping — skip.
             }
             result.append(segments)
         }

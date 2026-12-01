@@ -12,9 +12,8 @@ end before
 
 ## Room 1 — the depot, where the shift begins.
 
-create the Sorting Room
+create the Sorting Room aka depot, sorting
   a room
-  aka depot, sorting
   east is blocked: dock-sealed
 
   Pigeonholes climb every wall of the depot, each one stencilled with
@@ -30,26 +29,23 @@ create Postman
 
   A carrier of the United Planetary Postal Service, in regulation grey.
 
-create the sorting machine
-  a thing, scenery
+create the sorting machine aka machine, sorter
+  a thing, singular, scenery
   in the Sorting Room
-  aka machine, sorter
 
   A squat steel cabinet the size of a shuttle engine, chuckling to
   itself as it reads addresses. Its out tray is empty for now.
 
-create the mail satchel
-  wearable, a container
+create the mail satchel aka satchel, bag
+  wearable, a container, singular
   in the Sorting Room
-  aka satchel, bag
 
   A canvas satchel with the UPPS wing-and-planet badge stitched on the
   flap, worn soft at the strap.
 
-create the route card
-  a thing, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
+create the route card aka card, route
+  a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
   in the Sorting Room
-  aka card, route
 
   A laminated card printed with today's route.
 

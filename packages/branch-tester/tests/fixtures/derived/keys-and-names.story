@@ -27,7 +27,7 @@ create the Pantry
   A pantry.
 
 create the cellar door
-  a door, lockable with the iron key, starts locked
+  a door, singular, lockable with the iron key, starts locked
   states: shut, swung
 
   A cellar door.
@@ -37,13 +37,13 @@ create the cellar door
   end after
 
 create the iron key
-  a thing
+  a thing, singular
   in the Hall
 
   An iron key.
 
 create the strongbox
-  a container, openable, lockable with the iron key, starts locked
+  a container, singular, openable, lockable with the iron key, starts locked
   in the Hall
 
   A strongbox.
@@ -53,7 +53,7 @@ create the strongbox
   end on
 
 create the padlock
-  a thing, lockable, starts locked
+  a thing, singular, lockable, starts locked
   in the Hall
 
   A padlock.
@@ -62,16 +62,14 @@ create the padlock
     refuse padlock-rusted
   end on
 
-create the display of pears
-  a thing, scenery
-  aka pears, pear
+create the display of pears aka pears, pear
+  a thing, singular of displays of pears, scenery
   in the Hall
 
   A display of pears.
 
-create the pear
-  a thing
-  aka green pear
+create the pear aka green pear
+  a thing, singular
   in the Hall
 
   A pear.
@@ -80,9 +78,8 @@ create the pear
     refuse pear-bruised
   end on
 
-create the shadow
-  a thing, scenery
-  aka figure
+create the shadow aka figure
+  a thing, singular, scenery
   in the Hall
 
   A shadow.
@@ -91,15 +88,14 @@ create the shadow
     refuse shadow-shifts
   end on
 
-create the figure
-  a thing, scenery
-  aka shadow
+create the figure aka shadow
+  a thing, singular, scenery
   in the Hall
 
   A figure.
 
 create the stove
-  a container, openable
+  a container, singular, openable
   in the Hall
   states, reversible: cold, hot
 

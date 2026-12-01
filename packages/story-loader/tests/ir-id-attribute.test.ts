@@ -35,28 +35,27 @@ create the Hall
 
   A hall.
 
-create the brass bell
-  a thing, scenery
-  aka bell
+create the brass bell aka bell
+  a thing, singular, scenery
   states, reversible: still, ringing
   in the Hall
 
   A bell.
 
 create the oak chest
-  a container
+  a container, singular
   in the Hall
 
   A chest.
 
 create the table
-  a supporter
+  a supporter, singular
   in the Hall
 
   A table.
 
 create the pebble
-  a thing
+  a thing, singular
   in the Hall
 
   A pebble.

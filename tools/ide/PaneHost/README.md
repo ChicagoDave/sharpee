@@ -145,6 +145,22 @@ call site. And the C# emission **flattens** nesting the Swift emission keeps
 (`ComposeStoryIRMeta`, not `ComposeStoryIR.Meta`), because C# forbids a nested type and a
 property sharing a name and most of these shapes are named after the property that carries them.
 
+## The World tab's Incomplete view lists the analyzer's candidates, not the macOS head's
+
+The Incomplete view (`Shell/WorldIncompleteView.cs`) shows the `sharpee world-index`
+document's findings exactly as the analyzer wrote them, so its class counts are the
+document's `.incomplete.counts`. The macOS head goes on to re-head every passage with
+Apple's `NLTagger` (`SharpeeIDE/World/WorldProseChunker.swift`) and unions what that adds.
+There is no cross-platform NLTagger, and by David's ruling (d) on question 3 (2026-11-29)
+that pass is not ported. The document's English extractor already carries a portable
+part-of-speech tagger (ADR-407).
+
+For the same story, the macOS head therefore lists more candidates: 97 more on fernhill
+(373 here against 470) and 11 more on lodge (35 against 46), almost all of them no-object
+rows. The measurement is in `docs/work/avalonia-feature-complete/parity.md`. The role
+bands, card fixes, dismissals (`<story>.world-ignore.json`, the same bytes the macOS head
+writes) and the "finished?" check do not depend on the tagger, and are ported whole.
+
 ## What is not here yet
 
 - Everything from the plan's Phase 3 onward: the Windows and Linux toolchain assets, the

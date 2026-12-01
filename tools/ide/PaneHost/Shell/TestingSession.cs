@@ -30,8 +30,10 @@ internal static class TestingSession
     /// <summary>The session payload: story id, seed, and the tree's files when it has any.</summary>
     /// <param name="storyId">The story's id — a fresh tree's `story` field.</param>
     /// <param name="tree">The tree directory's files by name (<see cref="ReadTree"/>), or null when the story has none.</param>
+    /// <param name="build">The host's current build id (ADR-357 D11), or null when the project has no source.</param>
+    /// <param name="view">The view-state sidecar's snapshot (<see cref="TestingSessionStore.ViewState"/>), or null when there is none.</param>
     /// <returns>The session object the boot script reads `seed` from and the surface reads whole.</returns>
-    public static JsonObject Build(string storyId, JsonObject? tree, string? build = null)
+    public static JsonObject Build(string storyId, JsonObject? tree, string? build = null, JsonObject? view = null)
     {
         var seed = tree?[ManifestFileName] is JsonValue manifest && manifest.TryGetValue<string>(out var text)
             ? ManifestSeed(text)
@@ -45,6 +47,9 @@ internal static class TestingSession
         // The host's current build id (ADR-357 D11), compared with a run's
         // baseline to judge staleness; absent when the project has no source.
         if (build is not null) session["build"] = build;
+        // The page's last view (ADR-307 D7): the active line, folds, and since D11 the last
+        // run and its baseline, which the surface restores and judges against `build`.
+        if (view is not null) session["view"] = view.DeepClone();
         return session;
     }
 

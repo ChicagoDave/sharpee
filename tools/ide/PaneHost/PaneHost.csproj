@@ -5,6 +5,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- A checkout build's version line (AppIdentity.Version). package-avalonia.sh passes
+         -p:Version from project.yml's CFBundleShortVersionString, so a packaged app reads
+         Chord Writer's own line; 0.0.0 here keeps a dev build from claiming a release. -->
+    <Version>0.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>

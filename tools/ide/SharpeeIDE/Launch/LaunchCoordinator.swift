@@ -3,8 +3,8 @@
 // and show it again if that action did not end with a project open. The app
 // therefore never sits on an empty window with no way forward, which is why the
 // landing page needs no summon-back shortcut.
-// Public interface: LaunchCoordinator(window:actions:storyRoot:), begin(lastProject:),
-// Actions.
+// Public interface: LaunchCoordinator(window:actions:storyRoot:),
+// begin(lastProject:reopenDirectly:opening:), open(_:), Actions.
 // Owner context: tools/ide — Launch.
 
 import AppKit
@@ -69,8 +69,15 @@ final class LaunchCoordinator {
     ///     offered even if Open Recent was cleared.
     ///   - reopenDirectly: when true, open `lastProject` without presenting
     ///     the landing page.
-    func begin(lastProject: URL?, reopenDirectly: Bool = false) {
+    ///   - opening: a story the app was launched to open (Finder, "Open With",
+    ///     `open -a`). It wins over both the landing page and `reopenDirectly`:
+    ///     the author already said what they want.
+    func begin(lastProject: URL?, reopenDirectly: Bool = false, opening: URL? = nil) {
         self.lastProject = lastProject
+        if let opening {
+            finish(with: opening)
+            return
+        }
         if reopenDirectly, let lastProject {
             var isDirectory: ObjCBool = false
             let exists = FileManager.default.fileExists(atPath: lastProject.path,
@@ -129,6 +136,24 @@ final class LaunchCoordinator {
     private func finish(with projectURL: URL) {
         isFinished = true
         actions.openProject(projectURL)
+    }
+
+    /// Opens `url` because something outside the launch flow asked for it — a
+    /// `.story` double-clicked in Finder while the app is already running.
+    /// Takes down the landing page or Create Story sheet if either is up, so
+    /// the author is not left answering a question they no longer need to;
+    /// after the launch has finished it simply opens the project.
+    ///
+    /// - Parameter url: a `.story` file or project folder the caller has
+    ///   already resolved with `StoryTarget.openTarget(for:)`.
+    func open(_ url: URL) {
+        guard !isFinished else { return actions.openProject(url) }
+        dismissLandingPage()
+        if let sheet = createStorySheet {
+            createStorySheet = nil
+            presenter?.dismiss(sheet)
+        }
+        finish(with: url)
     }
 
     // MARK: - Open

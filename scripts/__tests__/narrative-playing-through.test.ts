@@ -47,7 +47,7 @@ describe('the tree', () => {
     // A line's identity is the id of the segment it begins with; its derived
     // name rides as the label (ADR-355 D5).
     expect(lines[0].start.file).toBe(readTree(STORY_TREE).id);
-    expect(lines[0].start.label).toBe('opening-gate');
+    expect(lines[0].start.label).toBe('main line');
     expect(lines[0].start.parent).toBeUndefined();
     // A branch names its parent line by the id of the segment that line begins
     // with — for these, the main line's root segment (ADR-355 D5).
@@ -56,7 +56,8 @@ describe('the tree', () => {
 
   it('forks three ways at the Hive Yard: take the honeycomb, examine the hive, or wait — each branch starts with its own command on the same turn', () => {
     const lines = pairs(run.events);
-    const fork = lines.filter(({ start }) => start.label?.startsWith('hive-yard · '));
+    // Every line but the main one forks from it at the Hive Yard (checked above).
+    const fork = lines.filter(({ start }) => start.label !== 'main line');
     expect(fork).toHaveLength(3);
     const firstCommands = fork.map(({ start }) => {
       const at = run.events.indexOf(start);
@@ -87,6 +88,8 @@ describe('a replay at the pinned seed is the line that would run', () => {
         delete copy.totalDuration;
         // A claims summary carries its walks' wall-clock time (a story with a claims fragment).
         delete copy.totalWalkMs;
+        // The lens tier's reach carries its walk's wall-clock time.
+        if ('reach' in event && event.reach) copy.reach = { ...event.reach, ms: 0 };
         return copy;
       });
     expect(first.events.length).toBeGreaterThan(40);

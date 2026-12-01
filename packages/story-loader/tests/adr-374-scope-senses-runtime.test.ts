@@ -72,22 +72,20 @@ create the Crawlspace
     change the tally board to marked
   end after
 
-create the view of Ceres
-  a thing, scenery
+create the view of Ceres aka ceres, view
+  a thing, singular of views of Ceres, scenery
   in the Landing Pad, the Tram Platform and the Crawlspace
-  aka ceres, view
 
   Ceres hangs overhead.
 
-create the dust haze
-  a thing, scenery
+create the dust haze aka haze
+  a thing, singular, scenery
   in the Ceres Surface
-  aka haze
 
   A fine grey haze.
 
 create the crate
-  a thing
+  a thing, singular
   in the Crawlspace
 
   A crate.
@@ -99,16 +97,15 @@ create Courier
 
   You.
 
-create the loader robot
+create the loader robot aka robot
   a person, night-vision
   playable
   in the Landing Pad
-  aka robot
 
   A robot.
 
 create the tally board
-  a thing, scenery
+  a thing, singular, scenery
   in the Crawlspace
   states, reversible: blank, marked
 

@@ -15,10 +15,12 @@ import { describe, expect, it } from 'vitest';
 import { CHORD_IR_ID_ATTRIBUTE } from '@sharpee/story-loader';
 import {
   emptyTreeDocument,
-  roomSlugOf,
   TreeCard,
   TreeDocument,
 } from '../src/tree-document.js';
+
+/** The stub room's IR id: its name lowercased and hyphenated (`Iron Gates` → `iron-gates`). */
+const irIdOfRoom = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 import {
   flattenTreeLines,
   formatTreeDocumentRun,
@@ -105,7 +107,7 @@ function stubHarness(options: StubOptions = {}) {
       getLocation: () => 'room-1',
       // The loader stamps every Chord entity with its IR id; the stub's room
       // carries its slug there so room tracking (ADR-356 D5) reads a real key.
-      getEntity: () => ({ id: 'room-1', name: room, attributes: { [CHORD_IR_ID_ATTRIBUTE]: roomSlugOf(room) } }),
+      getEntity: () => ({ id: 'room-1', name: room, attributes: { [CHORD_IR_ID_ATTRIBUTE]: irIdOfRoom(room) } }),
       getContents: () => [],
       getEnding: () => ending,
     };
@@ -271,7 +273,7 @@ describe('runTreeDocument — replay, labels, seams, blocking (ADR-307 D4/D5)', 
     expect(commandsOf(harness)).toEqual(['north', 'take lamp']);
     expect(run.lines).toHaveLength(1);
     expect(run.lines[0].status).toBe('passed');
-    expect(run.lines[0].label).toBe('opening-iron-gates');
+    expect(run.lines[0].label).toBe('main line');
     expect(run.lines[0].turnCount).toBe(2);
     // The opening's row is the first result, and its claims read what the
     // opening sent: the banner's packet, then the look's prose.
@@ -377,7 +379,7 @@ describe('runTreeDocument — replay, labels, seams, blocking (ADR-307 D4/D5)', 
     expect(rows.every((r) => r.command.cardId === undefined)).toBe(true);
   });
 
-  it('boots a branch fresh, replays its prefix verbatim, and labels it fork-room · command', async () => {
+  it('boots a branch fresh, replays its prefix verbatim, and labels it by its derived name', async () => {
     const harness = stubHarness({ movesTo: { north: 'Gravel Drive' } });
     const run = await runTreeDocument(
       doc([
@@ -399,8 +401,8 @@ describe('runTreeDocument — replay, labels, seams, blocking (ADR-307 D4/D5)', 
     expect(east.boot).toBe(2);
 
     expect(run.lines.map((l) => [l.id, l.status, l.label])).toEqual([
-      ['main', 'passed', 'opening-iron-gates'],
-      ['b1', 'passed', 'gravel-drive · east'],
+      ['main', 'passed', 'main line'],
+      ['b1', 'passed', 'east'],
     ]);
     // 4 executed = 3 authored turns + 1 replayed.
     expect(run.executedCommands).toBe(4);
@@ -658,8 +660,8 @@ describe('formatTreeDocumentRun — rows, tally, replay share', () => {
     const rows = formatTreeDocumentRun(run);
     // Count-free rows: turns have no meaning unless the author gives them
     // meaning (David 2026-08-10).
-    expect(rows[0]).toBe('✓ opening-iron-gates');
-    expect(rows[1]).toContain('✗ gravel-drive · east — east:');
+    expect(rows[0]).toBe('✓ main line');
+    expect(rows[1]).toContain('✗ east — east:');
     // The story's words on the failed turn, indented under the cite
     // (GH #584, #585): what the failed claim was checked against.
     expect(rows[2]).toBe('    did east');
@@ -725,7 +727,7 @@ describe('END STATE cards — a line ends where the story ends (ADR-356 D4)', ()
       'Ending "box-opened" not reached: the story did not end',
     );
     expect(formatTreeDocumentRun(run)[0]).toBe(
-      '✗ opening-iron-gates — north: Ending "box-opened" not reached: the story did not end',
+      '✗ main line — north: Ending "box-opened" not reached: the story did not end',
     );
   });
 
@@ -788,7 +790,7 @@ describe('END STATE cards — a line ends where the story ends (ADR-356 D4)', ()
     });
     expect(run.endingsReached).toEqual(['box-opened']);
     expect(formatTreeDocumentRun(run)[0]).toBe(
-      "✗ opening-iron-gates — the story ended on \"open the box\" (ending 'box-opened') — 2 cards after it never ran; a line ends where the story ends",
+      "✗ main line — the story ended on \"open the box\" (ending 'box-opened') — 2 cards after it never ran; a line ends where the story ends",
     );
   });
 

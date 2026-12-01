@@ -1,8 +1,8 @@
 # ADR-407: A lens reads prose through the story's language
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
-**Summary**: Lenses run in the CLI with no native OS library. Each language supplies the extractor that finds nouns in prose, from a subpath kept out of the story runtime. English uses `compromise` together with ADR-321's heuristic, which moves into `lang-en-us`. `world-index` receives its extractor from its caller, and a lens refuses a language that has none. Nothing is built yet.
+**Summary**: Lenses run in the CLI with no native OS library. Each language supplies the extractor that finds nouns in prose, from a subpath kept out of the story runtime. English uses `compromise` together with ADR-321's heuristic, which moves into `lang-en-us`. `world-index` receives its extractor from its caller, and a lens refuses a language that has none. Built 2026-11-22 under issue 835.
 
 **Status**: **ACCEPTED** (David, 2026-11-22, session 1efc0f: "yes", to "Mark ADR-407 ACCEPTED?", after the open-questions interview and a clean second `adr-review`, 17 of 17). The ADR-321 amendment note D8 requires was added in the same edit. Acceptance does not authorize implementation; issue 835's plan is a separate step. Written 2026-11-22, session 1efc0f, at David's direction: "yes, write the ADR". D1, D2 and D8 are David's rulings in that session (D8 from the open-questions interview, answer "b"). The `adr-review` fixes (callers, the D3 contract and lookup, the language source for static readers, the acceptance criteria) were folded in at his direction: "yes, fold them in". The rest is proposed. No `packages/` change may start from this record until he accepts it.
 
@@ -12,11 +12,26 @@
 - AC-2's mismatch case is unit-tested on the guard until a second language exists.
 - AC-5's pin is recorded on `test-stories/orchard`, per ADR-395 D7 and David's ruling of 2026-11-11.
 
+**Amended**: Amendment 2 (2026-11-22, session 337133, at David's direction "i need the elegant solution here", during Phase 2 of the issue-835 plan). D3's contract and D8's lookup helper live in one module, `packages/if-domain/src/nouns.ts`, exported from the subpath `@sharpee/if-domain/nouns`. The package root re-exports only its types. The reason is AC-3: if-domain is part of the story runtime and the publish bundle keeps unused exports, so the helper at the root grew The Relighting's `game.js` by 643 bytes (1,971,319 to 1,971,962, measured 2026-11-22). As a subpath it is the contract-side twin of `@sharpee/lang-en-us/nouns`, and readers of prose import the lookup from it. After the move the same build is 1,971,319 bytes again. Both subpaths declare `exports` and `typesVersions`, as chord's `clause-ids` does, so `moduleResolution: node` consumers find their types.
+
+**Amended**: Amendment 3 (2026-11-22, session df5bd8, at David's ruling "a", before Phase 3 of the issue-835 plan). Two things D3 and D6 did not spell out, found when world-index lost its lists:
+- **D3's `NounExtractor` gains `filters: NounFilters`**: `{ headStopwords, minHeadLength, maxPhraseWords }`, the head filters `extract` applies, as data. world-index still needs them after D8 moves the lists: its Incomplete view leaves a stopword modifier out of a missing-word row (*the north door*), and its document publishes all three to Chord Writer, whose part-of-speech pass must agree with the extractor on what a reportable head is (ADR-321 D11; `WorldProseChunker.swift`). world-index source may not import a language package, so the extractor carries them and each list keeps one home, the language's. `resolveNounExtractor` refuses a module whose `filters` are missing or not that shape. Rejected: a copy of the three values in world-index (two homes, against D8), and dropping them from the wire (the IDE would need its own copy).
+- **D6's refusal from `sharpee world-index` is a failure document.** Its stdout is one JSON document, always (ADR-321 AC-9), so "print one line naming the code" is a document `{ ok: false, failure: { cause: 'no-noun-extractor', message: <the refusal line>, path } }` on one line, with exit 1. The new cause is added to world-index's `FailureCause`. Chord Writer's decoder does not know it yet; no story reaches it while Chord writes only `en-US`.
+
+**Amended**: Amendment 4 (2026-11-22, session 21bbd6, at David's ruling "A′", before Phase 4 of the issue-835 plan). D5 named the provider's `lemmatize` as English's singular, and it is not one. It is a stemmer: measured on lang-en-us's built output, `candles` gives `candl`, `tables` gives `tabl`, and singular heads read as plurals (`shed` gives `sh`, `string` gives `str`, `pudding` gives `pudd`), because it also strips verb endings. No runtime code calls it. With it, AC-1 cannot pass: the lens would type `examine candl`. The changes:
+- **D5 now reads: the other number comes from the language's own number functions, offered through its extractor.** `NounExtractor` gains `numberForms(noun): NounNumberForms`, `{ singular, plural }` for one lowercased noun. The noun is plural when it equals `plural` and differs from `singular`; when the two are the same word, there is no other form to try. `resolveNounExtractor` refuses a module whose extractor lacks it. Never the tagger: `compromise` can never enter the story runtime (AC-3), and the runtime is where the noun matcher would one day need the same knowledge.
+- **English's singular has one home, `packages/lang-en-us/src/singularize.ts`, beside `pluralize.ts`.** It reads the same irregulars from `data/words.ts` (ADR-387), with its own list of nouns whose two numbers are the same word. Only the `nouns` subpath imports it, so the story runtime does not change (AC-3). The same holds for `pluralize.ts`, which the runtime already carries. If issue 836 teaches the matcher both numbers, the runtime imports this file, and the lens and the parser read number from the same function.
+- **`lemmatize` is not one of the number functions**, and is left as it is; its own issue records that it has no caller and does not return a base form.
+
+Rejected: fixing `lemmatize` in the provider (it changes the story runtime now, breaking AC-3, and takes issue 836's decision inside this plan); a singularizer inside the `nouns` subpath (the runtime could never import it, so issue 836 would need a second copy); English number rules in the lens (against D2).
+
+**Implemented**: 2026-11-22 (sessions 1efc0f, 337133, df5bd8, 21bbd6; gates re-run in 055db7). AC-1 was shown on GH #835. AC-2 and AC-4 to AC-6 are pinned by tests. AC-3: `game.js` 1,971,319 bytes before and after.
+
 ## Date: 2026-11-22
 
 **Kind**: technical
 
-**Scope**: `packages/if-domain` (`src/language-provider.ts`), `packages/lang-en-us` (a new subpath, `package.json` exports, its first third-party dependency), `packages/world-index` (`src/incomplete.ts`, which loses `extractNounPhrases` and `tokenizeProse` and takes an extractor as input; `src/unnamed.ts`, which tokenizes through it; `src/document.ts`, `src/analyze.ts`, `src/cli.ts`, which pass it through), `test-stories/orchard` (the lens's pin, AC-5), `packages/devkit` (`src/commands/world-index.ts`), `tools/explorer-probe` (`lens-examinable.js` and every later lens)
+**Scope**: `packages/if-domain` (`src/nouns.ts` and its subpath, Amendments 2 and 3), `packages/lang-en-us` (a new subpath, `package.json` exports, its first third-party dependency), `packages/world-index` (`src/incomplete.ts`, which loses `extractNounPhrases` and `tokenizeProse` and takes an extractor as input; `src/unnamed.ts`, which tokenizes through it; `src/document.ts`, `src/analyze.ts`, `src/cli.ts`, which pass it through), `test-stories/orchard` (the lens's pin, AC-5), `packages/devkit` (`src/commands/world-index.ts`), `tools/explorer-probe` (`lens-examinable.js` and every later lens)
 
 ## Context
 
@@ -85,8 +100,12 @@ export interface NounExtractor {
    * `extract` splits words the same way. An empty passage returns []. Never throws on prose.
    */
   tokenize(text: string): string[];
+  /** One noun's singular and plural, by this language's number rules (Amendment 4; D5). */
+  numberForms(noun: string): { readonly singular: string; readonly plural: string };
 }
 ```
+
+(`filters` joined the interface in Amendment 3 and `numberForms` in Amendment 4; `packages/if-domain/src/nouns.ts` is the code.)
 
 `tokenize` is in the contract because ADR-321 D13's unnamed-tool check reads the same words the extractor does. One tokenizer for both is what D16 established; a second copy would let a thing be named for one question and unnamed for the other (Amendment 1).
 
@@ -100,7 +119,7 @@ Assumption, checked by AC-3: a published story bundles `lang-en-us`'s main entry
 - The result is the union of the cleaned `compromise` phrases and ADR-321's heuristic phrases, deduplicated. It is never one replacing the other: on The Relighting, each found nouns the other missed. This is D11's lesson applied to a portable tagger.
 - The tagger is reached only through the extractor function, so `wink-nlp` or a successor can replace it without touching a lens.
 
-**D5 — The other number comes from the language, not the tagger.** For each head noun, a lens asks the story's language for the other number: in English, `lemmatize` for the singular and `pluralize` for the plural, the provider's existing methods. A lens tries both forms through the engine and reports a form that fails while the other resolves. Whether the parser itself should accept both forms is issue 836's question and is not decided here.
+**D5 — The other number comes from the language, not the tagger.** For each head noun, a lens asks the story's language for the other number: through its extractor's `numberForms`, which for English reads `singularize.ts` and `pluralize.ts` (Amendment 4; this sentence first named the provider's `lemmatize`, which is a stemmer). A lens tries both forms through the engine and reports a form that fails while the other resolves. Whether the parser itself should accept both forms is issue 836's question and is not decided here.
 
 **D6 — A language with no extractor is refused by name.** A reader of prose, whether a lens or `sharpee world-index`, given a story whose language supplies no extractor (D3's lookup fails), stops before reading any prose; a lens stops before walking. It reports the language code and that no noun extractor exists for it, and exits non-zero. It does not fall back to English rules and report nothing, which would read as a clean story.
 
@@ -117,6 +136,7 @@ Rejected, with the reasons:
 ## Acceptance Criteria
 
 - **AC-1: the Refectory, end to end.** The repaired examinable lens, run on `tutorials/relighting/chord-v4.1.0/chapter-40/relighting.story`, reports `candle` and `pricket` as failing while `candles` and `prickets` resolve. Each finding names the Refectory or the candles' description as its source, and gives the engine's reason (`Validation failed: ENTITY_NOT_FOUND`).
+  *Note (2026-11-22, session 21bbd6, David: "yes, record it", after "isn't the engine a boundary here?"):* the `pricket` half is answered by the engine on the phrase the extractor proposes. The candles' description gives `iron prickets`, and the candles have no word `iron`, so `examine iron prickets` and `examine iron pricket` both fail and the lens reports `iron prickets` as not in scope. That is the gap a player who types the prose meets. The lens does not trim the prose's words to find a phrase the engine accepts: the engine is the boundary, and how a phrase names a thing is the one noun matcher's decision (ADR-385), so a lens that stripped modifiers would be a second matcher outside it. Number forms (D5) stay inside that line, because they give the engine the prose's own phrase in the other number. Measured on the chapter-40 Relighting at 600 states: `candle` is a number-form finding against `candles`, sourced to the Refectory, reason `Validation failed: ENTITY_NOT_FOUND`. Whether `iron prickets` should name the candles is a matcher question, beside issue 836.
 - **AC-2: a language with no extractor is refused.** A lens and `sharpee world-index`, each given an IR whose `phrases.defaultLocale` has no `@sharpee/lang-<code>/nouns`, print one line naming the code and saying there is no noun extractor for it. They exit non-zero, and the lens walks no rooms. Both readers are run end to end through the real command. When a lens's engine `languageCode` differs from the IR's locale, it refuses the same way, naming both codes. Until a second language exists that case cannot be reached through a real engine, because Chord always writes `en-US`. The guard is unit-tested on all three outcomes (no extractor, mismatch, match), and that is recorded as the rule-13a stub justification (Amendment 1).
 - **AC-3: the story runtime does not grow.** The Relighting's published `game.js` is built before and after the change, and the two are the same size to the byte. This also checks D3's bundling assumption.
 - **AC-4: the union never loses a candidate.** `sharpee world-index` on Fernhill, before and after, produces Incomplete candidates where every phrase from before appears after. A unit test on `nounExtractor` asserts that, on the D6b corpus, its output contains every phrase the heuristic alone produces.

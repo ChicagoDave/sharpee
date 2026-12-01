@@ -162,6 +162,8 @@ describe.each(storiesUnderTest().map((story) => [story.id, story] as const))('%s
           delete copy.totalDuration;
           // A claims summary carries its walks' wall-clock time (a story with a claims fragment).
           delete copy.totalWalkMs;
+          // The lens tier's reach carries its walk's wall-clock time.
+          if ('reach' in event && event.reach) copy.reach = { ...event.reach, ms: 0 };
           return copy;
         });
       expect(strip(again.events)).toEqual(strip(run.events));
@@ -204,7 +206,7 @@ describe.each(storiesUnderTest().map((story) => [story.id, story] as const))('%s
         if (gap.status === 'skipped') expect(typeof gap.shape, `skip ${gap.label} has no shape`).toBe('string');
         expect(gap.span, `gap ${gap.label} has no span`).not.toBeNull();
       }
-      expect(run.stderr).toContain(`Branches exercised: ${branches.exercised} / ${branches.declared}`);
+      expect(run.stderr).toContain(`Rule paths exercised: ${branches.exercised} / ${branches.declared}`);
       if (branches.gaps.length > 0) expect(run.stderr).toContain(`Not exercised (${branches.gaps.length}):`);
     });
 

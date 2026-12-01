@@ -1,0 +1,121 @@
+LINES
+1 line · 0 fork points
+✓
+main line
+— → —
+0
+main line
+OPENING
+
+The Bazaar
+
+Story v0.0.1
+
+By Test Story
+
+Arcade
+
+A covered arcade of stalls. An iron gate closes the north end.
+
+You can see a fig, a plum, a ribbon, a thimble, and a comb here.
+
+contains "Arcade"
+contains "A covered arcade of stalls. An iron gate closes the north end."
+channel info.title is "The Bazaar"
+Not contains…
+State…
+Event…
+Channel…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+COVERAGE
+▾
+Rule paths
+1 / 1
+exercised 1 · 1 pass
+every declared rule path exercised
+Endings
+0 / 0
+▾
+Rooms
+1 / 3
+◌ lamp-stall
+◌ back-lane
+TREE · 1 LINE
+1 PASS
+PASS
+main line
+(opening)
+✓ contains "Arcade"
+✓ contains "A covered arcade of stalls. An iron gate closes the north end."
+✓ channel info.title is "The Bazaar"
+DERIVED RULES
+1 PASS
+▸
+story
+1 ✓
+EXAMINABLE LENS · 13 FINDINGS
+13 NOT ANSWERED
+seed 42 · budget 30 s · every route typed
+rooms reached 2 of 3 declared
+not reached: Back Lane — the north way from Arcade stays shut: nothing the player can reach lifts the condition blocking this exit
+Findings are real: each phrase was executed through the engine in the state a route first reached its room in. Absence is not proof: rooms no route reached, and prose only shown in other states, were not examined.
+Not answered · 13
+"brass candle"
+Not answered
+in Lamp Stall
+snuffer description · line 86
+"brass candle snuffer"
+Not answered
+in Lamp Stall
+snuffer description · line 86
+"covered arcade"
+Not answered
+in Arcade
+Arcade description · line 19
+"dark plum"
+Not answered
+in Arcade
+plum description · line 50
+"horn comb"
+Not answered
+in Arcade
+comb description · line 68
+"iron gate"
+Not answered
+in Arcade
+Arcade description · line 19 · gate description · line 38
+"lamp wick"
+Not answered
+in Lamp Stall
+wick description · line 74
+"lamps"
+Not answered
+in Lamp Stall
+Lamp Stall description · line 25
+"length"
+Not answered
+in Lamp Stall
+wick description · line 74
+"red ribbon"
+Not answered
+in Arcade
+ribbon description · line 56
+"ripe fig"
+Not answered
+in Arcade
+fig description · line 44
+"stalls"
+Not answered
+in Arcade
+Arcade description · line 19
+"tin thimble"
+Not answered
+in Arcade
+thimble description · line 62
+1 card passing, 3 assertions passing, 1 rule passing

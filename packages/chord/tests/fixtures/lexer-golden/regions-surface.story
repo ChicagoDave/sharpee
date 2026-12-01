@@ -17,9 +17,8 @@ create the Grounds
 
   Lawns and gravel, kept past the point of sense.
 
-  rooms Terrace 1 to 3
+  rooms Terrace 1 to 3 aka the terraces
     dark
-    aka the terraces
     room name:
       Terrace
 

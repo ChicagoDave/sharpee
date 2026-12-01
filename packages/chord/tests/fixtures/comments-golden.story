@@ -11,9 +11,8 @@ story
 
 define condition in-darkness: the player's location is dark
 
-create the Foyer of the Opera House
+create the Foyer of the Opera House aka foyer, hall, entrance
   a room
-  aka foyer, hall, entrance
   west to the Cloakroom
   south to the Foyer Bar
   north is blocked: cant-leave
@@ -24,9 +23,8 @@ create the Foyer of the Opera House
 
 ## The cloakroom side of the map.
 
-create the Cloakroom
+create the Cloakroom aka cloakroom
   a room
-  aka cloakroom
 
   The walls of this small room were clearly once lined with hooks,
   though now only one remains. The exit is a door to the east.
@@ -34,9 +32,8 @@ create the Cloakroom
 ## The bar is dark while the cloak is carried —
 ## the message scrawled in sawdust is the win condition.
 
-create the Foyer Bar
+create the Foyer Bar aka bar
   a room, dark while the player has the velvet cloak
-  aka bar
 
   The bar, much rougher than you'd have guessed after the opulence of
   the foyer to the north, is completely empty. There seems to be some
@@ -58,25 +55,22 @@ create Alex
 
   As good-looking as ever.
 
-create the velvet cloak
-  aka cloak
-  a thing, wearable
+create the velvet cloak aka cloak
+  a thing, singular, wearable
 
   A handsome cloak, of velvet trimmed with satin, and slightly
   splattered with raindrops. Its blackness is so deep that it almost
   seems to suck light from the room.
 
-create the brass hook
-  aka hook, peg
-  a supporter, scenery
+create the brass hook aka hook, peg
+  a supporter, singular, scenery
   holds 1
   in the Cloakroom
 
   It's just a small brass hook, screwed to the wall.
 
-create the message in the sawdust
-  aka message, sawdust, floor, writing
-  a thing, scenery
+create the message in the sawdust aka message, sawdust, floor, writing
+  a thing, singular of messages in the sawdust, scenery
   in the Foyer Bar
   states: intact, trampled, obliterated
 

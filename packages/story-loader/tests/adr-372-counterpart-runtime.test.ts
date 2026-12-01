@@ -42,7 +42,7 @@ create Courier
   You.
 
 create the brass gong
-  a thing, scenery
+  a thing, singular, scenery
   in the Market Row
   states, reversible: still, ringing
 
@@ -53,16 +53,15 @@ create the brass gong
   end on
 
 create the dome glass
-  a thing, scenery
+  a thing, singular, scenery
   in the Market Row
   states, reversible: whole, chipped
 
   The dome.
 
-create the dust ball
-  a thing
+create the dust ball aka ball
+  a thing, singular
   in the Market Row
-  aka ball
 
   A ball.
 
@@ -70,10 +69,9 @@ create the dust ball
     change the dome glass to chipped
   end on
 
-create the old boot
-  a thing
+create the old boot aka boot
+  a thing, singular
   in the Market Row
-  aka boot
 
   A boot.
 `;

@@ -228,7 +228,7 @@ create the Pantry
   A pantry.
 
 create the bread box
-  a container
+  a container, singular
   holds 5
   in the Pantry
 
@@ -263,7 +263,9 @@ end before
 
     const signs = world.getEntity('direction-signs')!;
     const identity = signs.get(TraitType.IDENTITY) as IdentityTrait;
-    expect((identity as unknown as Record<string, unknown>).grammaticalNumber).toBe('plural');
+    // ADR-409 D8: the declaration fills both forms; `plural` makes the name the plural.
+    expect(identity.isPlural).toBe(true);
+    expect(identity.singular).toBe('direction sign');
     expect(signs.has(TraitType.SCENERY)).toBe(true);
   });
 
@@ -281,12 +283,12 @@ create the Pantry
   A pantry.
 
 create the sword
-  a thing
+  a thing, singular
 
   A sword.
 
 create the hat
-  a thing, wearable
+  a thing, singular, wearable
 
   A hat.
 
@@ -338,7 +340,7 @@ create the Pantry
   A pantry.
 
 create the anvil
-  a thing, wearable
+  a thing, singular, wearable
   in the Pantry
 
   Heavy.

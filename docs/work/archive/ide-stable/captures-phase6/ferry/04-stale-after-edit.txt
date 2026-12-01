@@ -1,0 +1,114 @@
+LINES
+2 lines · 1 fork point
+?
+main line
+north → open lantern
+6
+?
+▸
+fork at turn 4
+1 line
+main line
+OPENING
+
+The Ferry
+
+Story v0.0.1
+
+By Test Story
+
+Landing
+
+A river landing. A timetable is posted on a pole, and an iron lever stands by the ramp.
+
+contains "A river landing."
+TURN 2
+> north
+
+Ticket Hut
+
+A hut with a ticket window.
+
+You can see a biscuit and a ticket here.
+
+contains "A hut with a ticket window."
+TURN 3
+> take ticket
+
+Taken.
+
+contains "Taken."
+TURN 4
+> south
+
+Landing
+
+A river landing. A timetable is posted on a pole, and an iron lever stands by the ramp.
+
+contains "A river landing."
+TURN 5
+> pull lever
+
+The chain rattles and the ferry noses in to the landing.
+
+contains "the ferry noses in to the landing"
+state the ferry is docked
+BRANCH
+main line
+> east
+BRANCH
+wait
+> wait
+TURN 6
+> east
+
+Deck
+
+The deck of a flat ferry, riding low at the landing.
+
+You can see a lantern here.
+
+contains "The deck of a flat ferry"
+TURN 7
+> open lantern
+
+You open the lantern.
+
+contains "You open the lantern."
+ASSERT
+Not contains…
+Exact
+State…
+Event…
+Channel…
+Lock…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+✓ All 2 lines pass
+edited since this run — unverified · seed 42
+LINES
+✓
+main line
+6
+edited since this run — unverified
+✓
+wait
+3
+edited since this run — unverified
+▸
+CLAIMS
+4 of 4 held (seed 42)
+▸
+DERIVED RULES
+3 pass · story rebuilt since — unverified
+▸
+COVERAGE
+rooms 3/4 · story rebuilt since — unverified
+▸
+LENS
+nothing to write

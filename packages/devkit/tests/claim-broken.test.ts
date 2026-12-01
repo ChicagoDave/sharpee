@@ -136,12 +136,12 @@ describe('a broken lock fails its card and the run (ADR-367 D6)', () => {
     expect(locked.code).toBe(0);
     const green = await run(() => runTestCommand([dir]));
     expect(green.code).toBe(0);
-    expect(green.stdout).toContain('  lock "the player is in the Landing" at line mainline "opening-hall" at turn 2 — held there');
+    expect(green.stdout).toContain('  lock "the player is in the Landing" at line "main line" at turn 2 — held there');
 
     breakTheLanding(dir);
     const { code, stdout } = await run(() => runTestCommand([dir]));
     expect(code).toBe(1);
-    const cite = stdout.indexOf('✗ opening-hall — north: lock "the player is in the Landing" not held here: the player is in the Gallery');
+    const cite = stdout.indexOf('✗ main line — north: lock "the player is in the Landing" not held here: the player is in the Gallery');
     expect(cite).toBeGreaterThan(-1);
     // The story's words on that turn, indented under the cite (GH #584).
     expect(stdout[cite + 1]).toMatch(/^ {4}\S/);
@@ -149,7 +149,7 @@ describe('a broken lock fails its card and the run (ADR-367 D6)', () => {
     expect(stdout).toContain('2 cards passing, 4 assertions passing, 1 card failing, 1 assertion failing');
     // The claims tier (D6): no line reaches the claim now, the walk is tried, nothing gates beyond the card.
     expect(stdout).toContain('UNPROVEN  the player is in the Landing — not reached by any line; no reachable state under its set satisfies it (the set of "the player is in the Landing")');
-    expect(stdout).toContain('  lock "the player is in the Landing" at line mainline "opening-hall" at turn 2 — NOT held there: the player is in the Gallery');
+    expect(stdout).toContain('  lock "the player is in the Landing" at line "main line" at turn 2 — NOT held there: the player is in the Gallery');
   }, 120_000);
 
   it('on the wire the failed command-result names the card, carries the output and the lock\'s verdict (GH #584)', async () => {
@@ -173,7 +173,7 @@ describe('a broken lock fails its card and the run (ADR-367 D6)', () => {
     // The claims tier's row for the same claim (D6): unreached, with the broken lock pointing at the card.
     const claim = events.find((event) => event.type === 'claim-result')!;
     expect(claim).toMatchObject({ name: 'the player is in the Landing', verdict: 'unproven', settledBy: 'exhaustion', floored: true });
-    expect(claim.locks).toEqual([{ lineId: 'mainline', label: 'opening-hall', turn: 2, cardId: 'card0003', outcome: 'not-held', message: 'the player is in the Gallery' }]);
+    expect(claim.locks).toEqual([{ lineId: 'mainline', label: 'main line', turn: 2, cardId: 'card0003', outcome: 'not-held', message: 'the player is in the Gallery' }]);
     expect(events.find((event) => event.type === 'claims-summary')).toMatchObject({ declared: 1, held: 0, unproven: 1 });
   }, 120_000);
 
@@ -194,7 +194,7 @@ describeFerry('AC-4 on the ferry — the lever no longer docks the ferry', () =>
     edit(path.join(dir, 'ferry.story'), '    change the ferry to docked\n    phrase lever-pulled\n', '    phrase lever-pulled\n');
     const { code, stdout } = await run(() => runTestCommand([dir]));
     expect(code).toBe(1);
-    const cite = stdout.findIndex((row) => row.startsWith('✗ landing · wait — east: '));
+    const cite = stdout.findIndex((row) => row.startsWith('✗ wait — east: '));
     expect(cite).toBeGreaterThan(-1);
     // The ferry never docks, so boarding breaks first: the story's words on that turn sit under the cite, and
     // the lock card that breaks after it is named on its own row.
@@ -207,19 +207,19 @@ describeFerry('AC-4 on the ferry — the lever no longer docks the ferry', () =>
     // depth budget, in under a second. (Re-recorded 473 → 238, 2026-11-14, GH #706: the lever's
     // pullable marker no longer carries a pulled-or-not state, which had doubled the states to visit.)
     expect(stdout.find((row) => row.startsWith('UNPROVEN  the lantern is open — not reached by any line; the walk stopped at max-depth-reached after 238 states'))).toBeDefined();
-    expect(stdout).toContain('  lock "the lantern is open" at line frywait1 "landing · wait" at turn 7 — NOT held there: the lantern is closed');
+    expect(stdout).toContain('  lock "the lantern is open" at line "wait" at turn 7 — NOT held there: the lantern is closed');
   });
 });
 
 describeFerry('AC-4 on the ferry — a claim\'s own verdict moves nothing (ADR-365 D9)', () => {
   it('the timetable moved out of reach: every card green, the claim UNPROVEN by walk, exit 0', async () => {
     const dir = copyOf(FERRY, 'sharpee-ferry-unproven-');
-    edit(path.join(dir, 'ferry.story'), '  a thing, scenery, readable\n  in the Landing\n', '  a thing, scenery, readable\n  in the Far Bank\n');
+    edit(path.join(dir, 'ferry.story'), '  a thing, singular, scenery, readable\n  in the Landing\n', '  a thing, singular, scenery, readable\n  in the Far Bank\n');
     const { code, stdout } = await run(() => runTestCommand([dir]));
     expect(code).toBe(0);
     expect(stdout.some((row) => row.startsWith('✗'))).toBe(false);
     expect(stdout).toContain('claims: 3 of 4 held, 1 unproven (seed 42)');
     expect(stdout).toContain('UNPROVEN  the timetable has been read — not reached by any line; no reachable state under its set satisfies it (the set of "the timetable has been read")');
-    expect(stdout).toContain('  lock "the lantern is open" at line frywait1 "landing · wait" at turn 7 — held there');
+    expect(stdout).toContain('  lock "the lantern is open" at line "wait" at turn 7 — held there');
   });
 });

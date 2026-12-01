@@ -15,9 +15,8 @@ create the Hall
 
   A hall.
 
-create the strongbox
-  a thing, scenery
-  aka box
+create the strongbox aka box
+  a thing, singular, scenery
   in the Hall
 
   A strongbox.
@@ -26,9 +25,8 @@ create the strongbox
     win box-opened
   end on
 
-create the loose beam
-  a thing, scenery
-  aka beam
+create the loose beam aka beam
+  a thing, singular, scenery
   in the Hall
 
   A loose beam.

@@ -24,9 +24,8 @@ create the Landing
 
   A landing at the top of a short stair.
 
-create the note
-  aka paper
-  a thing, scenery, readable
+create the note aka paper
+  a thing, singular, scenery, readable
   in the Hall
 
   A square of paper pinned at eye height.
@@ -37,7 +36,7 @@ create the note
   end on
 
 create the pebble
-  a thing
+  a thing, singular
   in the Hall
 
   A grey pebble.

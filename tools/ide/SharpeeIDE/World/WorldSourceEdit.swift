@@ -7,12 +7,12 @@
 // the author can ⌘Z, see in a diff, and save when they choose — the same path the
 // Problems panel's IFID fix already takes.
 //
-// IT NEVER WRITES PROSE. Adding `stout` to a door's `aka` line uses a word the
+// IT NEVER WRITES PROSE. Adding `stout` to a door's aka words uses a word the
 // author already wrote about that door; defining scenery writes the declaration and
 // stops at the description, which is the author's to write. A tool that invents
 // story text is a tool that has to be read suspiciously afterwards.
 // Public interface: WorldSourceEdit, WorldSourceEdit.addingWord(_:to:in:),
-// WorldSourceEdit.definingScenery(_:in:source:).
+// WorldSourceEdit.definingScenery(_:in:source:), WorldSourceEdit.declarationFix(in:for:inFile:).
 // Owner context: tools/ide — World.
 
 import Foundation
@@ -46,8 +46,10 @@ extension WorldSourceEdit {
 
     /// Teach an existing thing one more word the prose already calls it.
     ///
-    /// Appends to the entity's `aka` line when it has one, and opens one under the
-    /// kind line when it does not — matching the indentation that block actually uses.
+    /// Writes the word on the block's `create` line, the one place a thing's aka
+    /// words go (ADR-410): appended to its aka words when it has some
+    /// (`create the stopcock aka cock, water valve, quarter-turn`), and opening them
+    /// after the name when it has none (`create the plunger aka primer`).
     ///
     /// FOUND BY ITS `create` LINE, NOT BY LINE NUMBER. The analysis describes the story
     /// as it was BUILT; the text being edited is the author's buffer, which moves the
@@ -63,39 +65,28 @@ extension WorldSourceEdit {
     static func addingWord(_ word: String, toThingNamed name: String, in text: String) -> WorldSourceEdit? {
         let lines = text.components(separatedBy: "\n")
         guard let start = indexOfCreateLine(named: name, in: lines) else { return nil }
-        let end = indexOfBlockEnd(from: start, in: lines)
+        let head = lines[start]
 
-        for index in (start + 1)..<end {
-            let trimmed = lines[index].trimmingCharacters(in: .whitespaces)
-            guard trimmed.hasPrefix("aka ") else { continue }
-            // Already answers to it, WORD by word: `aka cock, water valve` is two
-            // aliases and four words, and the parser resolves on the words — so adding
-            // `water` would write a line that changes nothing.
-            let known = Set((lines[start] + " " + trimmed.dropFirst(4))
-                .lowercased()
-                .split(whereSeparator: { !$0.isLetter && $0 != "-" && $0 != "'" })
-                .map(String.init))
-            if known.contains(word.lowercased()) { return nil }
+        // Already answers to it, WORD by word: `aka cock, water valve` is two aliases
+        // and four words, and the parser resolves on the words — so adding `water`
+        // would write a head that changes nothing. The name's own words count too.
+        let known = Set(head
+            .lowercased()
+            .split(whereSeparator: { !$0.isLetter && $0 != "-" && $0 != "'" })
+            .map(String.init))
+        if known.contains(word.lowercased()) { return nil }
 
-            let offset = utf16Offset(ofLine: index, in: lines) + (lines[index] as NSString).length
+        let offset = utf16Offset(ofLine: start, in: lines) + (head as NSString).length
+        if head.range(of: " aka ") != nil {
             return WorldSourceEdit(range: NSRange(location: offset, length: 0),
                                    text: ", \(word)",
-                                   line: index + 1,
-                                   summary: "add “\(word)” to its aka line")
+                                   line: start + 1,
+                                   summary: "add “\(word)” to its aka words")
         }
-
-        // No aka line: open one AFTER THE KIND LINE, not under `create`. The parser
-        // takes it either way, but every block in every corpus story reads
-        // `create the Iron Gates / a room / aka gates, gate` — shape, then aliases.
-        let firstClause = start + 1
-        let hasClause = firstClause < lines.count && isClauseLine(lines[firstClause])
-        let anchor = hasClause ? firstClause : start
-        let indent = hasClause ? leadingWhitespace(of: lines[anchor]) : "  "
-        let offset = utf16Offset(ofLine: anchor, in: lines) + (lines[anchor] as NSString).length
         return WorldSourceEdit(range: NSRange(location: offset, length: 0),
-                               text: "\n\(indent)aka \(word)",
-                               line: anchor + 2,
-                               summary: "give it an aka line naming “\(word)”")
+                               text: " aka \(word)",
+                               line: start + 1,
+                               summary: "give it the aka word “\(word)”")
     }
 
     /// A NEW THING GOES NEXT TO WHAT NAMED IT, not at the end of the file (David's
@@ -114,7 +105,9 @@ extension WorldSourceEdit {
     static func definingScenery(_ phrase: String,
                                 placedBy placement: WorldRoomPlacement?,
                                 in text: String) -> WorldSourceEdit {
-        var block = "create the \(phrase)\n  a thing, scenery\n"
+        // Chord 4.2.0 (ADR-409 D1): a thing is declared singular or plural; a
+        // declared scenery phrase reads as singular, as an undeclared one did.
+        var block = "create the \(phrase)\n  a thing, singular, scenery\n"
         if let room = placement?.room { block += "  in the \(room)\n" }
 
         let lines = text.components(separatedBy: "\n")
@@ -122,25 +115,67 @@ extension WorldSourceEdit {
               let start = indexOfCreateLine(named: host, in: lines) else {
             // No host to sit beside: the end of the file, and the END of the file —
             // measured on the text being edited, never on a copy of it read from disk.
-            let length = (text as NSString).length
-            let endsCleanly = text.hasSuffix("\n")
-            return WorldSourceEdit(range: NSRange(location: length, length: 0),
-                                   text: (endsCleanly ? "\n" : "\n\n") + block,
-                                   line: lines.count + (endsCleanly ? 1 : 2),
-                                   summary: "declare “\(phrase)” as scenery")
+            return atEnd(of: text, lines: lines, block: block, summary: "declare “\(phrase)” as scenery")
         }
 
+        let summary = placement?.room.map { "declare “\(phrase)” as scenery in the \($0)" }
+            ?? "declare “\(phrase)” as scenery beside \(host)"
         // After the HOST's own block, and after the blank lines it ends on, so the new
         // declaration sits between what named it and whatever came next, rather than
         // inside the gap the author left.
         var after = indexOfBlockEnd(from: start, in: lines)
         while after < lines.count, lines[after].trimmingCharacters(in: .whitespaces).isEmpty { after += 1 }
+        // The host is the last block in the file: nothing follows it to sit in front of,
+        // so the declaration goes at the end. Measured as the start of a line past the
+        // last, the offset would fall one beyond the text and the edit would be refused
+        // (#857).
+        if after >= lines.count {
+            return atEnd(of: text, lines: lines, block: block, summary: summary)
+        }
         let offset = utf16Offset(ofLine: after, in: lines)
         return WorldSourceEdit(range: NSRange(location: offset, length: 0),
                                text: block + "\n",
                                line: after + 1,
-                               summary: placement?.room.map { "declare “\(phrase)” as scenery in the \($0)" }
-                                   ?? "declare “\(phrase)” as scenery beside \(host)")
+                               summary: summary)
+    }
+
+    /// A declaration appended to the end of the text, after one blank line.
+    /// - Parameters:
+    ///   - text: the text being edited
+    ///   - lines: that text, split on newlines
+    ///   - block: the declaration
+    ///   - summary: what the offer was
+    /// - Returns: the insertion at the text's end
+    private static func atEnd(of text: String, lines: [String], block: String, summary: String) -> WorldSourceEdit {
+        let length = (text as NSString).length
+        let endsCleanly = text.hasSuffix("\n")
+        return WorldSourceEdit(range: NSRange(location: length, length: 0),
+                               text: (endsCleanly ? "\n" : "\n\n") + block,
+                               line: lines.count + (endsCleanly ? 1 : 2),
+                               summary: summary)
+    }
+
+    /// The fix a declaration needs from the language, out of a compose of the edited text.
+    ///
+    /// A declared scenery thing is `singular` (Chord 4.2.0), and on an ending the rules
+    /// cannot pluralize (`roof`) compose refuses that and attaches the `of` form as a fix
+    /// (ADR-409 D7.2). The fix to take is the one whose every edit lies inside the block
+    /// the declaration wrote — never a fix for something else in the story (#845). The
+    /// head works no word out: the form is the language's, through compose.
+    ///
+    /// - Parameters:
+    ///   - records: the compose's diagnostics, run over the text after `edit` was applied
+    ///   - edit: the declaration, as `definingScenery` returned it
+    ///   - path: the story file the declaration went into
+    /// - Returns: the record whose fix to apply, or nil when the block compiles as written
+    static func declarationFix(in records: [ComposeDiagnosticRecord], for edit: WorldSourceEdit,
+                               inFile path: String) -> ComposeDiagnosticRecord? {
+        let body = edit.text.trimmingCharacters(in: CharacterSet(charactersIn: "\n"))
+        let lines = edit.line...(edit.line + body.filter { $0 == "\n" }.count)
+        return records.first { record in
+            guard record.file == path, let fix = record.fix, !fix.edits.isEmpty else { return false }
+            return fix.edits.allSatisfy { lines.contains($0.span.line) && lines.contains($0.span.endLine) }
+        }
     }
 
     /// Open the line a thing's description goes on.
@@ -171,7 +206,8 @@ extension WorldSourceEdit {
     /// Where a thing of this name is declared.
     ///
     /// Matches `create the Tavern`, `create Will Kemp` and `create the plot-board`
-    /// alike — Chord's article is optional and the corpus uses both.
+    /// alike — Chord's article is optional and the corpus uses both. The name ends
+    /// at ` aka `, so `create the stopcock aka cock, water valve` is the stopcock.
     ///
     /// - Parameters:
     ///   - name: the authored name
@@ -185,6 +221,7 @@ extension WorldSourceEdit {
             guard trimmed.hasPrefix("create ") else { continue }
             trimmed = String(trimmed.dropFirst("create ".count))
             if trimmed.hasPrefix("the ") { trimmed = String(trimmed.dropFirst(4)) }
+            if let aka = trimmed.range(of: " aka ") { trimmed = String(trimmed[..<aka.lowerBound]) }
             if trimmed == wanted { return index }
         }
         return nil
@@ -221,18 +258,6 @@ extension WorldSourceEdit {
         var offset = 0
         for line in lines.prefix(index) { offset += (line as NSString).length + 1 }
         return offset
-    }
-
-    /// Whether a line is one of a block's clause lines — indented, and not blank.
-    ///
-    /// Description prose is indented too, but it follows a blank line, and this is
-    /// only ever asked of the line directly under `create`.
-    ///
-    /// - Parameter line: the line to test
-    /// - Returns: true when it belongs to the declaration's clauses
-    private static func isClauseLine(_ line: String) -> Bool {
-        let trimmed = line.trimmingCharacters(in: .whitespaces)
-        return !trimmed.isEmpty && (line.hasPrefix(" ") || line.hasPrefix("\t"))
     }
 
     /// The indentation a line opens with.

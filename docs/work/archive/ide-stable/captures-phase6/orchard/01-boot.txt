@@ -1,0 +1,199 @@
+LINES
+4 lines · 1 fork point
+main line
+north → south
+16
+▸
+fork at turn 14
+3 lines
+main line
+OPENING
+
+The Orchard
+
+Story v0.0.1
+
+By Test Story
+
+Gate
+
+The orchard gate stands open on the lane. A painted sign hangs from the top bar.
+
+contains "Gate"
+contains "The orchard gate stands open on the lane."
+TURN 2
+> north
+
+Rows
+
+Rows of old apple trees run up the slope. One tree stands apart, taller than the rest.
+
+contains "Rows"
+TURN 3
+> east
+
+Press House
+
+A cider press fills the middle of the room. Steps go down to the cellar, and a water valve sits by the door.
+
+You can see a long pole, a bee smoker, and a keeper here.
+
+contains "Press House"
+contains "A cider press fills the middle of the room."
+TURN 4
+> take pole
+
+Taken.
+
+contains "Taken."
+TURN 5
+> wear smoker
+
+(first taking the bee smoker)
+
+Taken.
+
+You put on the bee smoker.
+
+contains "You put on the bee smoker."
+TURN 6
+> turn valve
+
+Water runs along the rows, and the old tree drinks.
+
+contains "Water runs along the rows"
+state the apple tree is laden
+TURN 7
+> ask keeper about press
+
+"She wants a handle," says the keeper. "It's below."
+
+contains ""She wants a handle," says the keeper."
+TURN 8
+> down
+
+Cellar
+
+A cool cellar of barrels, stacked three high.
+
+You can see a crank handle and a green apple here.
+
+contains "Cellar"
+TURN 9
+> take handle
+
+Taken.
+
+contains "Taken."
+TURN 10
+> up
+
+Press House
+
+A cider press fills the middle of the room. Steps go down to the cellar, and a water valve sits by the door.
+
+You can see a keeper here.
+
+contains "Press House"
+TURN 11
+> crank press
+
+You fit the handle and lean on it. The screw begins to turn.
+
+contains "The screw begins to turn."
+state the cider press is running
+TURN 12
+> west
+
+Rows
+
+Rows of old apple trees run up the slope. One tree stands apart, taller than the rest.
+
+contains "Rows"
+TURN 13
+> shake tree
+
+You hook a high branch and shake. One apple drops and rolls to a stop in the grass.
+
+The old tree settles, lighter by one apple.
+
+contains "One apple drops and rolls to a stop in the grass."
+state the apple tree is picked
+TURN 14
+> take windfall
+
+Taken.
+
+contains "Taken."
+TURN 15
+> west
+
+Hive Yard
+
+Straw hives hum in the sun behind a low wall.
+
+You can see a honeycomb here.
+
+contains "Hive Yard"
+BRANCH
+main line
+> east
+BRANCH
+take honeycomb
+> take honeycomb
+BRANCH
+examine hive
+> examine hive
+BRANCH
+wait
+> wait
+TURN 16
+> east
+
+Rows
+
+Rows of old apple trees run up the slope. One tree stands apart, taller than the rest.
+
+contains "Rows"
+TURN 17· END STATE · HARVEST-HOME
+> south
+
+Gate
+
+The orchard gate stands open on the lane. A painted sign hangs from the top bar.
+
+You carry the apple out through the gate.
+
+contains "You carry the apple out through the gate."
+ASSERT
+Not contains…
+Exact
+State…
+Event…
+Channel…
+Lock…
+ended
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+not run yet
+LINES
+–
+main line
+16
+not run yet
+–
+take honeycomb
+1
+not run yet
+–
+examine hive
+1
+not run yet
+–
+wait
+2
+not run yet

@@ -1,0 +1,63 @@
+LINES
+1 line · 0 fork points
+?
+main line
+north → north
+1
+main line
+OPENING
+
+The Scullery
+
+Story v0.0.1
+
+By Test Story
+
+Scullery
+
+Jars and crocks crowd the shelf above the sink. Under the window a whetstone lies on the drainboard.
+
+You can see a whetstone here.
+
+contains "Scullery"
+contains "Jars and crocks crowd the shelf above the sink."
+TURN 2
+> north
+
+Larder
+
+A cold larder. A wheel of cheese sits on a slate, and hams hang from hooks in the beams.
+
+You can see a cheese and a mouse here.
+
+contains "Larder"
+ASSERT
+Not contains…
+Exact
+State…
+Event…
+Channel…
+Lock…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+✓ The 1 line passes
+edited since this run — unverified · seed 42
+LINES
+✓
+main line
+1
+edited since this run — unverified
+▸
+DERIVED RULES
+1 pass · story rebuilt since — unverified
+▸
+COVERAGE
+rooms 2/2 · story rebuilt since — unverified
+▸
+LENS
+3 to write

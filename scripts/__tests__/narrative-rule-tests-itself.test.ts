@@ -46,7 +46,7 @@ const LADEN = 'apple tree · on shaking · when laden';
 const PRESS_NEGATION = 'cider press · on cranking · refused press-already-running';
 
 /** The windfall's `aka` line — unique in the story; the planted clause goes inside its block, right after it. */
-const WINDFALL_ANCHOR = 'aka apple';
+const WINDFALL_ANCHOR = 'One perfect apple, red on the side the sun reached.';
 const FIGHTING_RULE = [
   '',
   '  on every turn while the apple tree is picked',
@@ -116,8 +116,8 @@ describe('with a second rule that fights the first, on a scratch copy', () => {
   });
 
   it('the tree notices the same break at the card that takes the windfall — the two tiers agree', () => {
-    const realTake = commandResults(real).find((result) => lineLabel(real, result.file) === 'opening-gate' && result.input === 'take windfall')!;
-    const mutatedTake = commandResults(mutated).find((result) => lineLabel(mutated, result.file) === 'opening-gate' && result.input === 'take windfall')!;
+    const realTake = commandResults(real).find((result) => lineLabel(real, result.file) === 'main line' && result.input === 'take windfall')!;
+    const mutatedTake = commandResults(mutated).find((result) => lineLabel(mutated, result.file) === 'main line' && result.input === 'take windfall')!;
     expect(realTake.passed).toBe(true);
     expect(mutatedTake.passed).toBe(false);
     expect(runEnd(real).totalFailed).toBe(0);

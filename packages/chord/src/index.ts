@@ -33,7 +33,9 @@ export { COMPASS_BEARINGS } from './analyzer/sailing.js';
 export { KIND_NOUNS, TRAIT_ADJECTIVES, STATE_ADJECTIVES, PLATFORM_STATE_PAIRS, STARTS_STATE_PAIRINGS, CHANGE_STATE_PAIRINGS, EVENT_VERBS, CLIENT_CAPABILITY_FLAGS, capabilityKeyOf, PRONOUN_WORDS, PRONOUN_CASES, MESSAGE_OVERRIDE_ALIASES, SCOPE_REQUIREMENT_PREDICATES } from './catalog.js';
 export type { ScopeRequirementWord } from './catalog.js';
 export { STDLIB_MANIFEST } from './stdlib-manifest.js';
-export type { StdlibManifest, StdlibLocaleFacts, ActSlotType } from './stdlib-manifest.js';
+export type { StdlibManifest, StdlibLocaleFacts, FormRules, FormRewrite, ActSlotType } from './stdlib-manifest.js';
+export { otherFormOfWord, otherFormOfPhrase, workOutAkaForms } from './forms.js';
+export type { SingularOrPlural, SingularPluralFacts, NoFormReason } from './forms.js';
 export { actionRoles, seatActBindings } from './act-seats.js';
 export type { ActionRoles, RoleSource, ActSeating, ActSeatResult } from './act-seats.js';
 export { conditionRequiresSelfBreaking } from './condition-discharge.js';
@@ -47,7 +49,15 @@ export { PHRASEBOOK_REGISTRY } from './phrasebooks.js';
 export { REMOVED_FORMS, removedFormMessage } from './removed-forms.js';
 export type { RemovedForm, RemovedFormCode } from './removed-forms.js';
 export type { PhrasebookManifest } from './phrasebooks.js';
-export { Diagnostic, DiagnosticSeverity, DiagnosticBag } from './diagnostics.js';
+export {
+  Diagnostic,
+  DiagnosticSeverity,
+  DiagnosticFix,
+  DiagnosticFixEdit,
+  FixFormSlot,
+  FIX_FORM_MARKER,
+  DiagnosticBag,
+} from './diagnostics.js';
 export { Span, spanOf, mergeSpans } from './span.js';
 export { lex, Line, Token, TokenKind } from './lexer.js';
 export { parseStory } from './parser.js';

@@ -23,9 +23,8 @@ create the Waste
   A grey salt waste under a sunless sky. Nothing grows here, and the wind
   never stops.
 
-create the ration
-  aka biscuit
-  a thing, edible
+create the ration aka biscuit
+  a thing, singular, edible
   in the Waste
 
   One dry emergency ration, hard as a roof tile.

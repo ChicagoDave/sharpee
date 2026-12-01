@@ -54,10 +54,11 @@
  * Prefix replays execute commands without re-evaluating claims — a seam in
  * the prefix already reported on the line that owns it.
  *
- * **Derived labels only** (D2/Q-8). The main line labels from the room the
- * game opens in (`opening-iron-gates`), a branch from its fork room and first
- * command (`gravel-drive · east`) — computed from the live world when the
- * line starts, persisted nowhere.
+ * **Derived labels only** (D2/Q-8). Each line is labelled by its derived
+ * name from `tree-document.ts`'s `lineNamesOf` — `main line`, or the command
+ * a branch's siblings are least likely to contain — read off the document
+ * alone, so the report and the Testing tab name a line alike. Persisted
+ * nowhere.
  *
  * Assertion evaluation is `runTranscript`'s, unmodified: cards synthesize
  * in-memory `Transcript` objects, so opening-claim evaluation, policy-default
@@ -98,9 +99,7 @@ import { runTranscript } from './runner.js';
 import {
   TreeCard,
   TreeDocument,
-  branchLineLabelOf,
-  mainLineLabelOf,
-  roomSlugOf,
+  lineNamesOf,
   splitChannelClaimId,
 } from './tree-document.js';
 
@@ -217,7 +216,7 @@ export interface TreeLine {
   readonly prefixTurns: number;
   /** The line's own cards. */
   readonly cards: TreeCard[];
-  /** The line's first typed command — half of a branch's derived label. */
+  /** The line's first typed command — how `sharpee claim --line` finds a branch. */
   readonly firstCommand?: string;
   /**
    * Index of the line's first END STATE card (ADR-356 D4), when it has one.
@@ -447,6 +446,9 @@ export async function runTreeDocument(
   options: TreeDocumentRunOptions = {},
 ): Promise<TreeDocumentRunResult> {
   const { lines, defects } = flattenTreeLines(document);
+  const names = lineNamesOf(document);
+  /** The line's derived name (D2/Q-8): the same one every report and the tab use. */
+  const labelOf = (line: TreeLine): string => names.get(line.id)?.name ?? line.id;
   if (defects.length > 0) {
     return { lines: [], defects, executedCommands: 0, authoredCommands: 0, forkRestores: 0, roomsEntered: [], endingsReached: [] };
   }
@@ -487,7 +489,7 @@ export async function runTreeDocument(
     if (origin !== undefined) {
       record(line, {
         id: line.id,
-        label: blockedLabelOf(line),
+        label: labelOf(line),
         status: 'blocked',
         turnCount: countTurns(line.cards),
         blockedBy: origin,
@@ -514,7 +516,7 @@ export async function runTreeDocument(
       if (game.engine === undefined || !(await restoreForkSave(game.engine, game, forkSave))) {
         record(line, {
           id: line.id,
-          label: blockedLabelOf(line),
+          label: labelOf(line),
           status: 'error',
           turnCount: countTurns(line.cards),
           error:
@@ -537,7 +539,7 @@ export async function runTreeDocument(
       if (openingError !== undefined) {
         record(line, {
           id: line.id,
-          label: blockedLabelOf(line),
+          label: labelOf(line),
           status: 'error',
           turnCount: countTurns(line.cards),
           error: openingError,
@@ -584,7 +586,7 @@ export async function runTreeDocument(
     if (replayError !== undefined) {
       record(line, {
         id: line.id,
-        label: blockedLabelOf(line),
+        label: labelOf(line),
         status: 'error',
         turnCount: countTurns(line.cards),
         error: replayError,
@@ -597,7 +599,7 @@ export async function runTreeDocument(
     // line's own cards meet are its finding, not something to paper over.
 
     // ── Label, then run the line's own cards ─────────────────────────────
-    const label = labelOf(line, game);
+    const label = labelOf(line);
     options.lineObserver?.onLineStart?.({
       line,
       label,
@@ -853,7 +855,7 @@ function commandOf(card: TreeCard): string | undefined {
   return card.type === 'turn' ? card.command : undefined;
 }
 
-/** The line's first typed command, for its derived label. */
+/** The line's first typed command, for finding a line by command. */
 function firstCommandOf(cards: TreeCard[]): string | undefined {
   return cards.find((card) => card.type === 'turn')?.command;
 }
@@ -1053,18 +1055,6 @@ function execErrorCardIndexOf(
 }
 
 /**
- * The line's derived label (D2/Q-8), read off the live world at line start —
- * formatting shared with the Testing tab through `tree-document.ts`'s label
- * helpers. Nothing is persisted; a world that reports no location degrades
- * to a structural fallback rather than failing the run over a display string.
- */
-function labelOf(line: TreeLine, game: TreeWalkerGame): string {
-  const room = roomSlugOf(captureWorldSnapshot(game as never)?.location?.name);
-  if (line.parentId === undefined) return mainLineLabelOf(room);
-  return branchLineLabelOf(room, line.ordinal!, line.firstCommand);
-}
-
-/**
  * The IR id of the room the player stands in, read off the live world's
  * entity attributes (the loader stamps every Chord entity with its IR id),
  * or undefined when the game exposes no world, the player is offstage, or
@@ -1085,12 +1075,6 @@ function playerRoomIrIdOf(game: TreeWalkerGame): string | undefined {
   const roomId = world?.getContainingRoom?.(player.id)?.id ?? world?.getLocation?.(player.id);
   const irId = roomId ? world?.getEntity?.(roomId)?.attributes?.[CHORD_IR_ID_ATTRIBUTE] : undefined;
   return typeof irId === 'string' ? irId : undefined;
-}
-
-/** The label of a line that never ran — no world to read a room from. */
-function blockedLabelOf(line: TreeLine): string {
-  if (line.parentId === undefined) return 'opening';
-  return branchLineLabelOf(undefined, line.ordinal!, line.firstCommand);
 }
 
 /**

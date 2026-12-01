@@ -7,6 +7,11 @@
 // `navigationSucceeded=False` for sharpee-play:// is that finding reproducing,
 // not a defect.
 //
+// IT IS ALSO THE WINDOWS DOOR FOR NOW (David, 2026-12-01; parity row 55). It served
+// the docs pane on Windows on 2026-09-14, and using it there means the macOS tests
+// exercise the door Windows ships. The WKWebView handler naming below does nothing
+// on another backend; the shim posts through chrome.webview there.
+//
 // Public interface: LoopbackPaneDoor.
 // Owner context: tools/ide — the Avalonia desktop head's host layer.
 
@@ -64,6 +69,24 @@ public sealed class LoopbackPaneDoor : IPaneDoor
             ? view.InvokeScript(script).ContinueWith(t => t.Result?.ToString())
             : Task.FromResult<string?>(null);
 
+    public async Task<bool> NavigateAsync(NativeWebView view, Uri uri, TimeSpan timeout)
+    {
+        var completed = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        void OnCompleted(object? sender, WebViewNavigationCompletedEventArgs e) => completed.TrySetResult(e.IsSuccess);
+
+        view.NavigationCompleted += OnCompleted;
+        try
+        {
+            view.Navigate(uri);
+            var first = await Task.WhenAny(completed.Task, Task.Delay(timeout));
+            return first == completed.Task && completed.Task.Result;
+        }
+        finally
+        {
+            view.NavigationCompleted -= OnCompleted;
+        }
+    }
+
     /// <summary>
     /// Names the script-message handler before the WKWebView exists. WebKit will not
     /// accept a handler registered after creation, so this cannot move into Open.
@@ -76,26 +99,36 @@ public sealed class LoopbackPaneDoor : IPaneDoor
         }
     }
 
-    /// <summary>
-    /// Unwraps the envelope the injected shim posts — {handler, body} — into a
-    /// <see cref="PaneMessage"/>. A body that is not our envelope is surfaced raw
-    /// under handler "?" rather than dropped, so an unexpected poster is visible.
-    /// </summary>
+    /// <summary>Raises <see cref="MessageReceived"/> for one native web message.</summary>
     private void OnWebMessageReceived(object? sender, EventArgs e)
     {
         var body = (e as dynamic)?.Body as string;
         if (body is null) return;
+        MessageReceived?.Invoke(this, ReadEnvelope(body, sender as NativeWebView));
+    }
 
-        string handler = "?", inner = body;
+    /// <summary>
+    /// Unwraps the envelope the injected shim posts — {handler, body, load} — into a
+    /// <see cref="PaneMessage"/>. A body that is not our envelope is surfaced raw under
+    /// handler "?" with no load, rather than dropped, so an unexpected poster is visible.
+    /// </summary>
+    /// <param name="raw">The text the native bridge delivered.</param>
+    /// <param name="view">The view that delivered it, or null when the backend cannot say.</param>
+    /// <returns>The message, its load null when the envelope carried none.</returns>
+    internal static PaneMessage ReadEnvelope(string raw, NativeWebView? view)
+    {
+        string handler = "?", inner = raw;
+        string? load = null;
         try
         {
-            var node = JsonNode.Parse(body);
+            var node = JsonNode.Parse(raw);
             handler = node?["handler"]?.GetValue<string>() ?? "?";
-            inner = node?["body"]?.GetValue<string>() ?? body;
+            inner = node?["body"]?.GetValue<string>() ?? raw;
+            load = node?["load"]?.GetValue<string>();
         }
         catch { /* not our envelope; surface it raw */ }
 
-        MessageReceived?.Invoke(this, new PaneMessage(handler, inner, sender as NativeWebView));
+        return new PaneMessage(handler, inner, view, load);
     }
 
     public void Dispose()

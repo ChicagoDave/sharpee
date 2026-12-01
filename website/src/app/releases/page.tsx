@@ -35,7 +35,7 @@ export default function Page() {
 
       <p className="text-[14px] text-muted">
         Current: Sharpee {versions.sharpee} · Chord language {versions.chord} ·
-        Chord Writer {versions.chordWriter}. The three move independently
+        Chord Ava {versions.chordWriter}. The three move independently
         (ADR-257): a platform patch does not touch the language, and the
         language version moves only when the author-visible surface changes.
       </p>

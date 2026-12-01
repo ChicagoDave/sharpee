@@ -102,7 +102,7 @@ create the Garden
   Roses everywhere.
 
 create the brass lamp
-  a thing
+  a thing, singular
   in the Den
 
   It gleams dully.
@@ -220,8 +220,8 @@ describe('a real play session produces the document, and the real walker consume
     const alt = await playReal(model, branchGame, 'look');
     model.addContains(alt, 'A small square den');
 
-    expect(model.labelOf(model.mainLine)).toBe('opening-den');
-    expect(model.labelOf(branchId)).toBe('den · look');
+    expect(model.labelOf(model.mainLine)).toBe('main line');
+    expect(model.labelOf(branchId)).toBe('look');
     // The opening's record made no card of its own: the tree's head is the
     // one opening card, and it holds the first room the policy recorded.
     expect(model.cardAt(openingRecord)).toBeUndefined();
@@ -239,8 +239,8 @@ describe('a real play session produces the document, and the real walker consume
     const run = await runTreeDocument(tree, loadGame);
     expect(run.defects).toEqual([]);
     expect(run.lines.map((line) => [line.id, line.label, line.status])).toEqual([
-      [model.mainLine, 'opening-den', 'passed'],
-      [branchId, 'den · look', 'passed'],
+      [model.mainLine, 'main line', 'passed'],
+      [branchId, 'look', 'passed'],
     ]);
   }, 120_000);
 
@@ -316,7 +316,7 @@ describe('a real play session produces the document, and the real walker consume
 
     const run = await runTreeDocument(writtenTree(model), loadGame);
     expect(run.lines.map((line) => [line.label, line.status])).toEqual([
-      ['opening-den', 'passed'],
+      ['main line', 'passed'],
     ]);
   }, 120_000);
 });

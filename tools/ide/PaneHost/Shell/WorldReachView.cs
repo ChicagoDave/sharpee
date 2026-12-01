@@ -38,7 +38,8 @@ internal sealed record WorldFindingRow(
 /// <summary>The World pane's Reach sub-pane.</summary>
 public sealed class WorldReachView : DrawnSurface
 {
-    private const double RowHeight = 20;
+    /// <summary>Tall enough for panel text at the chosen font and size.</summary>
+    private static double RowHeight => FontPreference.PanelRowHeight;
     private const double Pad = 10;
     private const double Indent = 14;
     private const double HeadlineHeight = 26;
@@ -210,7 +211,8 @@ public sealed class WorldReachView : DrawnSurface
     {
         context.FillRectangle(ThemeTokens.PlayBackground, new Rect(Bounds.Size));
 
-        var headline = Text(_headline, 11, ThemeTokens.ForegroundDim);
+        var size = FontPreference.PanelSize;
+        var headline = Text(_headline, size - 1, ThemeTokens.ForegroundDim);
         context.DrawText(headline, new Point(Pad, 6));
 
         if (_rows.Count == 0)
@@ -218,7 +220,7 @@ public sealed class WorldReachView : DrawnSurface
             var clean = Text(
                 "Every room, every exit, and everything in them is reachable from the start, "
                 + "and the prose introduces all of it.",
-                11, ThemeTokens.ForegroundFaint);
+                size - 1, ThemeTokens.ForegroundFaint);
             context.DrawText(clean, new Point(Pad, HeadlineHeight + 4));
             return;
         }
@@ -228,18 +230,18 @@ public sealed class WorldReachView : DrawnSurface
         {
             if (row.IsHeader)
             {
-                var header = Text(row.Title, 10, ThemeTokens.ForegroundFaint, bold: true);
+                var header = Text(row.Title, size - 1, ThemeTokens.ForegroundFaint, bold: true);
                 context.DrawText(header, new Point(Pad, y + (RowHeight - header.Height) / 2));
             }
             else
             {
                 var ink = row.Severe ? ThemeTokens.WorldSealed : ThemeTokens.WorldUnreached;
-                var title = Text(row.Title, 11.5, ink);
+                var title = Text(row.Title, size, ink);
                 context.DrawText(title, new Point(Pad + Indent, y + (RowHeight - title.Height) / 2));
 
                 if (row.Detail is { } detail)
                 {
-                    var note = Text(detail, 10, ThemeTokens.ForegroundFaint);
+                    var note = Text(detail, size - 1, ThemeTokens.ForegroundFaint);
                     context.DrawText(note,
                         new Point(Pad + Indent + title.Width + 8, y + (RowHeight - note.Height) / 2));
                 }

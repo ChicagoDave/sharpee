@@ -98,42 +98,38 @@ create the Gallery
 
   A gallery.
 
-create the great lantern
-  a container, scenery, light-source, starts unlit, ${traits}
+create the great lantern aka lantern
+  a container, singular, scenery, light-source, starts unlit, ${traits}
   in the Gallery
-  aka lantern
 
   A lantern.
 
-create the glass lens
-  a thing
+create the glass lens aka lens
+  a thing, singular
   in the Gallery
-  aka lens
 
   A lens.
 
-create the hand lamp
-  a thing, light-source, starts unlit, wick
+create the hand lamp aka lamp
+  a thing, singular, light-source, starts unlit, wick
   in the Gallery
-  aka lamp
 
   A lamp.
 
 create the censer
-  a thing, light-source, starts unlit, chime, ember
+  a thing, singular, light-source, starts unlit, chime, ember
   in the Gallery
 
   A censer.
 
-create the brass plate
-  a thing, rub-warm
+create the brass plate aka plate
+  a thing, singular, rub-warm
   in the Gallery
-  aka plate
 
   A plate.
 
 create the stone
-  a thing
+  a thing, singular
   in the Gallery
 
   A stone.

@@ -25,7 +25,7 @@ import versions from "@/lib/versions.json";
 const VERSIONS = [
   { label: "Sharpee", value: versions.sharpee },
   { label: "Chord language", value: versions.chord },
-  { label: "Chord Writer", value: versions.chordWriter },
+  { label: "Chord Ava", value: versions.chordWriter },
 ];
 
 /** Muted pill used for an item's status and its build state. */

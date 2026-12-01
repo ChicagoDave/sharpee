@@ -7,9 +7,8 @@ story
   story-version: 0.0.2
   description: Sharpee tutorial step 3 — things that are part of the room and cannot be taken.
 
-create the Zoo Entrance
+create the Zoo Entrance aka entrance, gates, gate
   a room
-  aka entrance, gates, gate
   south to the Main Path
 
   first time
@@ -25,9 +24,8 @@ create the Zoo Entrance
   booth sits to one side. A sturdy iron fence runs along either side of
   the gates. The main path leads south into the zoo grounds.
 
-create the Main Path
+create the Main Path aka path, gravel path
   a room
-  aka path, gravel path
   east to the Petting Zoo
   west to the Aviary
 
@@ -35,16 +33,14 @@ create the Main Path
   direction signs point every which way. To the east, the petting zoo.
   To the west, the aviary. The entrance is back to the north.
 
-create the Petting Zoo
+create the Petting Zoo aka petting area, pen
   a room
-  aka petting area, pen
 
   A cheerful open-air enclosure that smells of warm hay and fur. The
   main path is back to the west.
 
-create the Aviary
+create the Aviary aka bird house, dome
   a room
-  aka bird house, dome
 
   You step inside a soaring mesh dome. A toucan eyes you curiously from a
   branch overhead, and rope perches crisscross the space. A small
@@ -57,75 +53,66 @@ create Alex
 
   Just an ordinary visitor to the zoo.
 
-create the welcome sign
-  a thing
-  aka sign
+create the welcome sign aka sign
+  a thing, singular
   scenery
   in the Zoo Entrance
 
   A brightly painted wooden sign reads: "WELCOME TO WILLOWBROOK FAMILY
   ZOO."
 
-create the ticket booth
-  a thing
-  aka booth
+create the ticket booth aka booth
+  a thing, singular
   scenery
   in the Zoo Entrance
 
   A small wooden booth with a "Self-Guided Tours" sign.
 
-create the iron fence
-  a thing
-  aka fence, railing
+create the iron fence aka fence, railing
+  a thing, singular
   scenery
   in the Zoo Entrance
 
   A tall wrought-iron fence with animal silhouettes.
 
-create the direction signs
+create the direction signs aka signs, arrow signs
   a thing
-  aka signs, arrow signs
   scenery, plural
   in the Main Path
 
   Arrow signs: PETTING ZOO (east), AVIARY (west), EXIT (north).
 
-create the flower beds
+create the flower beds aka flowers
   a thing
-  aka flowers
   scenery, plural
   in the Main Path
 
   Tidy beds of marigolds and petunias.
 
-create the hay bale
-  a thing
-  aka hay, bale
+create the hay bale aka hay, bale
+  a thing, singular
   scenery
   in the Petting Zoo
 
   A large round bale of golden hay.
 
-create the toucan
-  a thing
-  aka toco toucan
+create the toucan aka toco toucan
+  a thing, singular
   scenery
   in the Aviary
 
   A Toco toucan with an enormous orange-and-black bill.
 
-create the waterfall
-  a thing
-  aka water, basin
+create the waterfall aka water, basin
+  a thing, singular
   scenery
   in the Aviary
 
   A gentle artificial waterfall cascading into a stone basin.
 
-create the rope perches
+create the rope perches aka perches, ropes
   a thing
-  aka perches, ropes
-  scenery, plural
+  scenery, plural of rope perch
   in the Aviary
 
   Thick sisal ropes strung between wooden posts.

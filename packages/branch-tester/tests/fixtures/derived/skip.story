@@ -20,9 +20,8 @@ create the Hall
 
   A hall.
 
-create the brass bell
-  a thing, scenery
-  aka bell
+create the brass bell aka bell
+  a thing, singular, scenery
   states, reversible: still, ringing
   in the Hall
 

@@ -37,7 +37,30 @@ public sealed class NativeHostServices : IHostServices
     /// The directory vendor-toolchain.sh produced (contains the bin/ shim and node/bin/
     /// runtime for this platform), or null when the host ships no toolchain.
     /// </param>
-    public NativeHostServices(string? toolchainRoot) => _toolchainRoot = toolchainRoot;
+    public NativeHostServices(string? toolchainRoot)
+    {
+        _toolchainRoot = toolchainRoot;
+        // A host handed one directory has one tier: that directory, as the variable names it.
+        _resolution = new Lazy<ToolchainResolution>(() => ToolchainResolution.Resolve(toolchainRoot, () => null, null));
+    }
+
+    /// <summary>The app's host: `sharpee` found by the three tiers, the runtime from the app's own toolchain.</summary>
+    /// <param name="toolchainRoot">The app's own toolchain directory, for the vendored runtime; null when it ships none.</param>
+    /// <param name="resolve">
+    /// Finds `sharpee`. Run once, on first need; the app starts it on a background thread at
+    /// launch so the login shell is not asked on the UI thread.
+    /// </param>
+    public NativeHostServices(string? toolchainRoot, Func<ToolchainResolution> resolve)
+    {
+        ArgumentNullException.ThrowIfNull(resolve);
+        _toolchainRoot = toolchainRoot;
+        _resolution = new Lazy<ToolchainResolution>(resolve);
+    }
+
+    private readonly Lazy<ToolchainResolution> _resolution;
+
+    /// <summary>The resolved `sharpee` and its tier. The first read may start the author's login shell.</summary>
+    public ToolchainResolution Toolchain => _resolution.Value;
 
     public bool IsNative => true;
 
@@ -48,15 +71,11 @@ public sealed class NativeHostServices : IHostServices
     public string? DocumentsDirectory =>
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
-    public string? ToolchainShim => ExistingOrNull(_toolchainRoot, "bin", ShimLeaf);
+    public string? ToolchainShim => _resolution.Value.Shim;
 
-    public string? ToolchainNode => ExistingOrNull(_toolchainRoot, "node", "bin", NodeLeaf);
+    public string ToolchainTier => _resolution.Value.TierLabel;
 
-    /// <summary>The shim's filename for this platform: `sharpee.cmd` on Windows, `sharpee` elsewhere.</summary>
-    private static string ShimLeaf => OperatingSystem.IsWindows() ? "sharpee.cmd" : "sharpee";
-
-    /// <summary>The runtime's filename for this platform: `node.exe` on Windows, `node` elsewhere.</summary>
-    private static string NodeLeaf => OperatingSystem.IsWindows() ? "node.exe" : "node";
+    public string? ToolchainNode => ExistingOrNull(_toolchainRoot, "node", "bin", ToolchainResolution.NodeLeaf);
 
     /// <summary>
     /// Spawns the process, streams both pipes line by line as they arrive, and
@@ -83,6 +102,10 @@ public sealed class NativeHostServices : IHostServices
             UseShellExecute = false,
             CreateNoWindow = true,
         };
+
+        // A `sharpee` found on the author's PATH starts `node` from that PATH, which an app
+        // launched from Finder does not inherit. The rest of the environment is kept.
+        if (_resolution.Value.SpawnPath is { } spawnPath) start.Environment["PATH"] = spawnPath;
 
         if (NeedsCommandProcessor(executable))
         {

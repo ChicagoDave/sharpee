@@ -21,11 +21,10 @@ const SOURCE = `story
   use expanses
   use sailing
 
-create the Sargasso
+create the Sargasso aka sea, weed
   an expanse
   size: 40 by 40
   wind: from northeast
-  aka sea, weed
 
   Weed-choked water under a sky the colour of pewter.
 
@@ -39,8 +38,8 @@ create Port Royal
 
   The port.
 
-create the Marigold
-  a vehicle
+create the Marigold aka ship, barque
+  a vehicle, singular
   in the Sargasso at 20, 20
   movement: open
   carries: in
@@ -51,7 +50,6 @@ create the Marigold
   seen from afar: three masts leaning to the wind
   sails: furled, reefed, full
   sails start: furled
-  aka ship, barque
 
   A barque.
 
@@ -64,7 +62,7 @@ create the Marigold
   end sailing
 
 create the dinghy
-  a vehicle
+  a vehicle, singular
   in the Sargasso at 20, 21
   movement: open
   carries: in
@@ -77,10 +75,9 @@ create the dinghy
 
   A dinghy.
 
-create the weather glass
-  a thing, pushable
+create the weather glass aka glass
+  a thing, singular, pushable
   in the Marigold
-  aka glass
 
   A glass.
 
@@ -89,7 +86,7 @@ create the weather glass
   end on
 
 create the capstan
-  a thing, pushable
+  a thing, singular, pushable
   in the Marigold
 
   A capstan.
@@ -98,8 +95,8 @@ create the capstan
     set the Marigold's sails to full
   end on
 
-create the tug
-  a vehicle
+create the tug aka tugboat
+  a vehicle, singular
   in the Sargasso at 10, 10
   movement: open
   carries: in
@@ -107,7 +104,6 @@ create the tug
   stride: 1 unit
   sight: 4
   seen from afar: a squat hull
-  aka tugboat
 
   A tug.
 
@@ -117,7 +113,7 @@ create the tug
   end sailing
 
 create the whistle
-  a thing, pushable
+  a thing, singular, pushable
   in the Marigold
 
   A whistle.
@@ -127,7 +123,7 @@ create the whistle
   end on
 
 create the bell
-  a thing, pushable
+  a thing, singular, pushable
   in the Marigold
 
   A bell.

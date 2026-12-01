@@ -1,0 +1,367 @@
+# Session Plan: A thing answers to both grammatical numbers (GH #836)
+
+**Created**: 2026-11-24
+**Plan Status**: ACTIVE
+**Superseded by**: docs/work/ide-stable/plan-20261128-ide-stable.md
+**Overall scope**: A thing's name and aka words are matched only in the number they are written in: `examine candle` fails on a thing named "candles", and `examine support posts` fails on a "support post". This plan measures the gap, records the decision on where the other number comes from (ADR-409, with David, before any `packages/` edit), then teaches the one noun matcher both numbers and brings the lens, the World Index and the records into line with it.
+**Bounded contexts touched**: Naming (world-model identity: the naming surface and the one noun matcher), Language (lang-en-us's word table and English number), Parsing (parser-en-us's noun rank, stdlib's validator), World Index (world-index and Chord Writer's Incomplete view), Testing Intelligence (the examinable lens and `test-stories/`)
+**Key domain language**: naming surface, the one noun matcher (`matchNoun`), number forms (singular and plural of one noun), aka (an alias), language words (the roles the world learns at install), written form against derived form
+
+## References consulted
+- `docs/architecture/adrs/INDEX.md`: the ADR index, rebuilt for this plan. 412 records (29 OPEN, 151 IMPLEMENTED, 52 ABANDONED, 7 IGNORE, 173 unclassified). OPEN and unclassified rows were triaged by title and Summary, not all opened. 15 were opened because they bear on naming, number, the matcher, the lens or test stories (1 OPEN, 6 unclassified, 8 IMPLEMENTED). ABANDONED and IGNORE records were not opened.
+- `docs/architecture/adrs/adr-385-one-noun-matcher.md`: there is one matcher, `matchNoun`, in world-model, over a `NamingSurface`, and every reader calls it: the gate, the validator, lists and `all but`, the noun rank and world-index. The vocabulary is derived and never stored. D2 says outright that the matcher "does not recognise plurals: 'coins' matches an entity only when its vocabulary holds 'coins'". This plan reverses that sentence, so ADR-409 must amend it.
+- `docs/architecture/adrs/adr-387-language-tables-and-per-parser-state.md`: world-model holds no English. It reads `LanguageWords` from the world, and the engine assigns them from the provider at install (D2). A provider that lacks a role fails to compile rather than falling back to English. Words are declared once in lang-en-us, and `tests/one-home.test.ts` enforces that. The rejected alternatives (words threaded through every caller, a module-level setter) stay rejected.
+- `docs/architecture/adrs/adr-407-a-lens-reads-prose-through-the-story-language.md`: Amendment 4 made `packages/lang-en-us/src/singularize.ts` English's one home for the singular, beside `pluralize.ts`. It is placed so that "if issue 836 teaches the matcher both numbers, the runtime imports this file, and the lens and the parser read number from the same function". `lemmatize` is a stemmer with no caller (#839). D5 leaves #836 undecided. AC-3 holds that the published runtime must not carry `compromise`.
+- `docs/architecture/adrs/adr-408-lens-findings-in-chord-writer.md`: lens findings, including the `number-form` kind, flow through `packages/ide-protocol/src/lens-output.ts` to the Testing tab and both IDE heads. AC-1 pins orchard at 6 number-form findings and scullery at OB-54 to OB-60. Both pins move once the matcher derives.
+- `docs/architecture/adrs/adr-386-the-parser-searches-slot-extents.md`: every reading is ranked by `{ unnamed, named, exact }` through `matchNoun` (D4). Wherever a derived word newly names something, the parse can change. Dungeo lines that move are re-recorded after the census is reviewed, and a move that looks like a defect goes to David.
+- `docs/architecture/adrs/adr-231-player-surface-contract-rulings.md`: under D3, every content word of a name is vocabulary. The head-noun heuristic was rejected ("bag of holding"). Exact outranks words, more matched words win, and an unmatched word disqualifies. The tiers stand.
+- `docs/architecture/adrs/adr-321-world-index.md`: the Incomplete view resolves prose "the way the parser resolves a player's command" (D5). The IDE resolves against the published surface and never derives it (D11). So derived words must be published, not rebuilt in Swift.
+- `docs/architecture/adrs/adr-395-exploring-tests-run-on-test-stories.md`: exploring tests and Demonstrations use `test-stories/`, and real stories other than Dungeo do not gate (D7). A test story changes only when its test set changes (D4). Claude writes the test stories (D3), and they carry no ADR references.
+- `docs/architecture/adrs/adr-147-equivalent-objects-and-groups.md` (OPEN): what a plural typed against several identical things means (groups, `take 3 coins`, `pluralName`) belongs to this record. ADR-409 must say what a derived plural does against several singular things and leave group semantics here.
+- `docs/architecture/adrs/adr-089-pronoun-identity-system.md`: `IdentityTrait.grammaticalNumber` is the inanimate "it"/"them" number. Chord's `plural` sets it (`packages/story-loader/src/build/trait-routes.ts:368`).
+- `docs/architecture/adrs/adr-190-natural-language-list-rendering.md`: `IdentityTrait.plural` is an author-supplied irregular plural, used for rendering and settable only from TypeScript.
+- `docs/architecture/adrs/adr-093-i18n-entity-vocabulary.md`: name and alias words already serve as modifiers, and `adjectives` is redundant. The Phase 2 vocabulary redesign is deferred.
+- `docs/architecture/adrs/adr-214-chord-platform-parity.md`: a platform capability ships with a Chord surface, or an ADR says why not. If ADR-409 has the matcher read `IdentityTrait.plural`, it must give Chord a surface or say why aka suffices.
+- `docs/architecture/adrs/adr-017-disambiguation.md`: ties go to scoring, and the player is asked only on a true tie. Derived forms can create ties the written forms never did, so the written-against-derived ruling decides whether new prompts appear.
+- `docs/architecture/adrs/adr-037-parser-language-provider.md`: a language package implements the whole provider contract. The number role reaches the world through the provider's `getLanguageWords`, and #839's `lemmatize` sits on the same contract.
+- `docs/context/project-profile.md`: lang-en-us holds all user-facing English, and world-model, stdlib and engine hold none. The gates are `pnpm exec turbo run test:ci`, the Dungeo chain (one run), `./sharpee test` on test stories, and the four repokit `--check`s. `typecheck:tests` is already red (#401) and is not this plan's floor.
+- `packages/parser-en-us/CLAUDE.md`, `packages/lang-en-us/CLAUDE.md`: the parser holds no English word, and every word list lives in lang-en-us's `data/words.ts`, read through the provider. A `.where()` gate asks the one matcher. Pronoun and vocabulary state is per parser.
+- `docs/context/session-20261124-0040-description-noun-lens.md`: #835 and #837 are closed and #836 is the recommended next goal. #539 (`plan-archive.sh` requires `plan.md`) means this plan is archived by hand.
+- `docs/proposals/`: scanned. No accepted item cites #836 or number matching, so no proposal status changes.
+- Product ADRs not consulted (no Scope intersection): none
+
+## Phases
+
+### Phase 1: Measure the number gap and decide where the other number comes from (ADR-409)
+- **Tier**: Medium
+- **Budget**: ~250 tool calls
+- **Domain focus**: Naming and Language. Where a thing's other grammatical number is derived, and what that does to the noun matcher's tiers, the parser's rank, the lens and the World Index. No code changes.
+- **Entry state**: Branch `description-noun-lens` at 4560c4811 or later, with no active plan. #836 is open. David's go is needed to run probes and builds. No edits under `packages/`, `stories/`, `test-stories/`, `tools/` or `tutorials/`.
+- **Deliverable**: The measurements go in `docs/work/thing-answers-both-numbers/census-20261124.md` (new), quoted in this phase's Demonstrated line with command and result, followed by the ADR-409 draft.
+  - **(1) Baseline at HEAD.** `./repokit build dungeo`, then:
+    - the Dungeo walkthrough chain count and the Dungeo unit transcripts (pass, fail, expected and skipped counts, and the names of failures);
+    - `./sharpee test` on each of the six test stories (bazaar, ferry, lodge, orchard, quay, scullery);
+    - `./sharpee lens examinable` on scullery and orchard at seed 42, with each number-form finding listed;
+    - suite counts for world-model, if-domain, lang-en-us, parser-en-us, stdlib, engine, story-loader, world-index, branch-tester, devkit and ide-protocol, plus the testing-surface vitest run;
+    - repokit's grammar, manifest, aliases and protocol `--check`s;
+    - the published runtime's size, measured as ADR-407 AC-3 measured it.
+
+    A failing build or suite is reported and nothing is retried.
+  - **(2) The code path, confirmed by grep.** Today's behavior comes from five places:
+    - `packages/world-model/src/traits/identity/noun-match.ts#vocabularyOf` builds the vocabulary from the written name, alias and adjective words only.
+    - `packages/world-model/src/traits/identity/name-vocabulary.ts#deriveNameVocabulary` splits on whitespace and drops stopwords.
+    - `packages/if-domain/src/vocabulary-contracts/vocabulary-types.ts#LanguageWords` holds `selfWords` and `nameStopwords` and nothing else. The engine assigns it in `packages/engine/src/install/language-words.ts`, and world-index builds it from the Chord manifest in `packages/world-index/src/vocabulary.ts#localeWordsOf`.
+    - English number lives in `packages/lang-en-us/src/singularize.ts#numberForms` and `packages/lang-en-us/src/pluralize.ts`. Only the nouns subpath reaches `numberForms`. `packages/lang-en-us/src/language-provider.ts#lemmatize` is a stemmer with no runtime caller (#839).
+    - Chord's `plural` sets only `grammaticalNumber` (`packages/story-loader/src/build/trait-routes.ts:368`). aka becomes `aliases` verbatim (`packages/story-loader/src/build/entity.ts:90`).
+
+    Every reader of `matchNoun`, `vocabularyOf` and `namingSurfaceOf` is listed: the gate, the noun rank, the validator, the list expander, and world-index's index, publish and unnamed check. Also listed: every site that builds `LanguageWords` by hand (about 62 test files at plan time: stdlib 44, parser-en-us 14, world-model 3, engine 1), and the Swift `WorldVocabulary` in `tools/ide/SharpeeIDE/World/WorldIndexDocument.swift`, which derives nothing.
+  - **(3) The derivation census.** A scratchpad script reads lang-en-us's built `numberForms`. No source is edited. It runs over Dungeo's world-json and the compiled IR of every story under `stories/`, `branch-stories/`, `test-stories/` and `tutorials/`. For every name and aka content word it lists the other number, then flags:
+    - (a) a derived form equal to another entity's written word in the same story, where a new tie or a rank change could appear;
+    - (b) a derived form that reads as wrong (the leaves-to-leave class);
+    - (c) words whose two numbers are the same word.
+
+    Over Dungeo's unit and walkthrough inputs and the test stories' tree inputs, it also lists every typed word that names nothing at HEAD and would name something with derivation. Those are the predicted moves. It simulates the lens on orchard and scullery with derivation on, to count the number-form findings that would remain.
+  - **(4) The ADR-409 draft** goes under `docs/architecture/adrs/`, with the next free number confirmed at writing. Kind is technical, Planning is OPEN, and the Summary and Scope lines name every package the decision reaches.
+    - Its **Context** is the measurement above. It includes the issue's Relighting probe at `tutorials/relighting/chord-v4.1.0/chapter-40/relighting.story:767`, quoted as evidence and not as a gate.
+    - Its **recommended decision** follows the existing rulings and so poses none of them as questions. The other number is derived in the one matcher (ADR-385 D1), over a number role the world learns with its language words (ADR-387 D2). lang-en-us fills that role from `singularize.ts` and `pluralize.ts` (ADR-407 Amendment 4). The word lists those functions read (the same-in-both-numbers nouns and the singulars ending in s) move into `packages/lang-en-us/src/data/words.ts` beside `irregularPlurals`, because the matcher now reads them (ADR-387 D1, D7). Neither story-loader nor chord holds English morphology. It applies to every content word, not the head alone (ADR-231 D3). The role is required on the contract (ADR-387 Consequences), and world-index builds it from the extractor its callers already hold (ADR-407 D8), so the published surface carries derived words and Swift stays a reader.
+    - Its **Open Questions** are the genuinely undecided ones:
+      - whether a written form outranks a derived one at the words tier, or ties with it;
+      - whether `plural`/`grammaticalNumber` steers which way the derivation runs, or `numberForms` runs both ways regardless;
+      - irregulars: whether `IdentityTrait.plural` joins the naming surface and what Chord's parity obligation is, with aka as the author's override;
+      - what a derived plural typed against several singular things does, and how `take all coins` reads with ADR-385 D2's sentence amended (ADR-147's groups stay there);
+      - the lens's `number-form` class and scullery's OB-56 and OB-58 once both numbers resolve: kept as a check on the language's two number functions disagreeing, or retired across the protocol, Testing tab and both heads;
+      - whether the World Index shows derived words as derived;
+      - #839's `lemmatize`, deleted from the contract or left.
+
+    The index is rebuilt with `adr-index.sh`, David is asked whether to start the open-questions interview (rule 11a), and Phases 2 and 3 are amended to the accepted text.
+- **Files**: `docs/work/thing-answers-both-numbers/`, `docs/architecture/adrs/`
+- **Exit state**:
+  - Baseline and census recorded, with every predicted move listed by story, input, old outcome and new outcome.
+  - ADR-409 ACCEPTED by David with no Open Questions. Its Consequences say how Dungeo's moved lines are handled under the floor-to-its-own-requirements rule.
+  - Phases 2 and 3 of this plan amended to the accepted decision, and David's go for Phase 2 recorded.
+  - No file under `packages/`, `stories/`, `test-stories/`, `tools/` or `tutorials/` changed.
+- **Demonstration**:
+  - `printf 'examine jars\nexamine jar\nexamine crock\nnorth\nexamine cheeses\n' | ./sharpee play test-stories/scullery`, re-run at Phase 1's HEAD, still prints the jars' description for jars and You can't see any such thing. for jar, crock and cheeses. The planner measured this on 2026-11-24 at 4560c4811.
+  - `bash ~/.claude/scripts/adr-index.sh` rebuilds an index whose ADR-409 row reads OPEN with a Summary, and the record's Status line reads ACCEPTED.
+  - `git status --short packages stories test-stories tools tutorials` prints nothing.
+- **Progress (2026-11-24, session 4a60b3)**: steps (1) to (4) are done and recorded in `census-20261124.md`. The Exit state still waits on David: ADR-409 ACCEPTED with no Open Questions, then Phases 2 and 3 amended and David's go for Phase 2.
+  - **Baseline.**
+    - Dungeo chain: 949 passed.
+    - Dungeo units at `--seed 42`: 1715 passed, with 10 failing at HEAD (in adr-287, dam-puzzle, flooding and troll-interactions) and 2 refusing the seed because they are pinned to 4242.
+    - Test stories, seed 42: ferry 10, lodge 10, orchard 21, quay 1 and scullery 2 cards passing; bazaar has no tree.
+    - Lens: scullery has 4 number-form findings and orchard 6.
+    - The 11 package suites, testing-surface (280) and the 4 repokit checks are green.
+    - Relighting `game.js`: 1,971,327 bytes.
+  - **Census.** It covered 195 stories and 5,297 entities.
+    - Test stories: 0 collisions.
+    - Dungeo: 23 collisions in 5 clusters (the control panel's `buttons` is the sharpest). 38 story-wide candidate lines, 0 predicted to move after the scope and exact-tier review.
+    - The lens simulation leaves 0 number-form findings.
+    - The `pluralize`/`singularize` defects it found were filed as #842.
+  - **ADR-409** was drafted (DRAFT, Planning OPEN) with 8 open questions, and the index was rebuilt. In the interview David ruled out derivation altogether ("it's too complicated to ensure success with derived meanings"). The record was rewritten as `docs/architecture/adrs/adr-409-singular-and-plural-forms.md`: every thing, person and door is declared `plural of <singular>` or `singular of <plural>`, in Chord 4.2.0 and Sharpee 5.8.0. The design then settled on a few suffix rules for plain forms, with the author writing the rest. ADR-409 was ACCEPTED on 2026-11-24 (David: "yes", after `adr-review` reached 22/22), and Phases 2 to 4 below were rewritten to it. Then Amendment 1 (D7, Chord Writer surfaces the forms; David: "this is an effort to make the IDE v1.0.0 worthy", "a") moved the IDE pin into Phase 2 and added Phase 3 (fixes), the World Index display to Phase 4, and the lens card's edit to Phase 5.
+  - **Demonstration, run at HEAD:**
+    - The scullery probe printed the jars' description for `examine jars` and "You can't see any such thing." for `jar`, `crock` and `cheeses`.
+    - `git status --short packages stories test-stories tools tutorials` printed nothing after the build's `BUILD_DATE` stamp in `stories/dungeo/src/version.ts` was restored.
+- **Demonstrated**: 2026-11-24, session 4a60b3. [reported by session, unverified]
+  - The scullery probe, `printf 'examine jars\nexamine jar\nexamine crock\nnorth\nexamine cheeses\n' | ./sharpee play test-stories/scullery`, printed "Glazed jars stopped with corks, each one full to the neck." for `jars` and "You can't see any such thing." for `jar`, `crock` and `cheeses`.
+  - `bash ~/.claude/scripts/adr-index.sh` rebuilt the index. The ADR-409 row reads `OPEN | technical` with its Summary, and the record's Status reads ACCEPTED (David: "yes", after `adr-review` 22/22). Amendment 1 (D7) was added the same day.
+  - At 18:22 CST, `git status --short packages stories test-stories tools tutorials` printed nothing.
+  - Phases 2 to 5 are amended to the accepted record. David's go for Phase 2 is "proceed" (2026-11-24, session 4a60b3), and Phase 2 starts in a new session.
+- **Status**: DONE
+
+### Phase 2: Chord 4.2.0 declares singular or plural, works out the plain forms, and the in-repo stories migrate
+- **Tier**: Large
+- **Budget**: ~400 tool calls
+- **Domain focus**: The language and its compiler (ADR-409 D1 to D3). It covers:
+  - the `singular`/`plural` declaration and its `of <form>`;
+  - lang-en-us's suffix rules as locale data;
+  - the analyzer's gate, which applies the rules once at compile time and writes every form, with its origin, into the IR;
+  - the corpus migration a required declaration forces.
+- **Entry state**: Phase 1 DONE, ADR-409 ACCEPTED, David's go for this phase recorded, and the census baseline (§1) in hand.
+- **Deliverable**:
+  - **The rules as data.**
+    - `FormRules` and `FormRewrite` (ADR-409 D2) go in `packages/lang-en-us/src/data/words.ts`, covered by `tests/one-home.test.ts`.
+    - `./repokit manifest` carries them into `StdlibLocaleFacts.formRules` (`tools/repokit/src/commands/manifest.ts` → `packages/chord/src/stdlib-manifest.ts`), and `./repokit manifest --check` holds.
+  - **Chord.**
+    - `singular` joins `TRAIT_ADJECTIVES` (`packages/chord/src/catalog.ts`).
+    - The parser reads `plural of <form>` and `singular of <form>`.
+    - The analyzer refuses every case in ADR-409 AC-1: neither or both, a room or region, an empty `of`, a bare declaration on an unsafe ending, and a stopword name.
+    - It applies the locale's `formRules` to the name's last word and to each aka word, skipping `proper` people and stopword names, and writes `IREntity.forms` (`packages/chord/src/ir.ts`). `IR_FORMAT` moves if the loader's gate needs it.
+    - `CHORD_LANGUAGE_VERSION` moves to 4.2.0 (`packages/chord/src/version.ts`, pinned by `tests/language-version.test.ts`).
+    - The grammar docs blocks are regenerated (`./repokit grammar`). The one-time ADR-257 D2 override is recorded as Consequences state.
+  - **Chord Writer moves with the language (ADR-409 D7.1).** Both heads' version check and lexer corpus move to 4.2.0, covering `singular`, `plural of` and `singular of` (AC-9). The SharpeeIDE scheme and PaneHost.Tests run after the move.
+  - **The migration.** Every thing, person and door in `test-stories/`, `branch-stories/` and `stories/*.story` gains its declaration, plus an `of` form wherever the analyzer refuses a bare one. Each form is written into the source and shown in the diff.
+    - A scratchpad script may list the refusals and propose forms. It is never committed, and nothing is worked out at runtime.
+    - A test story changes only as its test set requires (ADR-395 D4). Scullery's and orchard's test sets are updated first, for the forms their OB lines now expect.
+    - The `chord-v4.1.0` tutorial editions are not touched.
+  - **Tests**, after a Behavior Statement, with each new case shown failing first: chord's analyzer and IR cases for AC-1 and AC-2, including a test locale whose rules give different forms.
+- **Files**: `packages/lang-en-us/src/data/`, `packages/lang-en-us/tests/`, `tools/repokit/src/commands/manifest.ts`, `packages/chord/`, `tools/ide/SharpeeIDE/`, `tools/ide/SharpeeIDETests/`, `tools/ide/PaneHost/`, `tools/ide/PaneHost.Tests/`, `test-stories/`, `branch-stories/`, `stories/*/*.story`, `docs/work/thing-answers-both-numbers/`
+- **Exit state**:
+  - Every in-repo story outside the tutorial editions and Secret Letter compiles under Chord 4.2.0. Secret Letter is left out of Phase 2 and migrated when it comes off hold (David, 2026-11-24, session ce3248: "a", to "leave Secret Letter out of Phase 2"). Until then it does not compile under 4.2.0.
+  - chord's suite and `./repokit grammar --check`, `manifest --check` and `aliases --check` are green.
+  - The IR carries every form with its origin.
+  - Both heads accept 4.2.0 (AC-9).
+  - The runtime is untouched, so the forms are written but not yet read.
+  - The Phase 2 census counts AC-2's forms and re-measures the Chord-story collisions under D2's rules, recorded in this plan.
+- **Demonstration**:
+  - A chord test printing each refusal of AC-1 with its diagnostic.
+  - `node packages/devkit/dist/cli.js compose test-stories/scullery/scullery.story -o <ir>` showing `forms` on the jars, with `jar` worked out and its origin `worked-out`.
+  - `./repokit grammar --check` clean.
+- **Progress (2026-11-24, session ce3248)**:
+  - **Landed, uncommitted:**
+    - lang-en-us `FormRules`/`FormRewrite`/`englishFormRules` in `data/words.ts`, read through `EnglishLanguageProvider.getFormRules()`, plus one-home entries for the unsafe endings;
+    - `./repokit manifest` carries `formRules` into `StdlibLocaleFacts`;
+    - chord gets `singular` in the catalog, `plural of`/`singular of` in the parser (`parse.singular-plural-of`), and `src/forms.ts` with the rules as data;
+    - the `singular-plural` entity builder (`analyzer/entity/singular-plural.ts`) holds the AC-1 refusals (`analysis.singular-plural-*`) and writes `IREntity.forms`;
+    - `CHORD_LANGUAGE_VERSION` 4.2.0, with the `chord.ebnf` production and its re-pinned hash;
+    - story-loader gets a `singular` route for D1's `grammaticalNumber`, so a migrated story still loads.
+  - **Migration, by hand (David: "No Regex - you have to do the migration the hard way").** Each edit is hand-written as an exact string, single-match or pinned to its line, and applied by an all-or-nothing checker. Sites are found by read-only listers: compiler diagnostics for `.story` files, a scan of kind lines for test sources.
+    - **chord: done.** "127 passed", "1997 passed", covering:
+      - the fixtures and inline test sources;
+      - the lexer golden, re-recorded with a new `chord-4-2-0-surface.story` corpus file for AC-9;
+      - 8 IR and AST snapshots re-recorded, whose diffs are only `forms`, the `singular` composition, `of` settings and `languageVersion`.
+    - **Fixes the migration surfaced:**
+      - `expanse` joins room and region as a place;
+      - `validate-ir`'s `entityReferences` skips an entity's own `forms` (they name it, as `aka` does), which had silenced `analysis.flag-entity`.
+    - **Names that look plural but were never marked `plural`** are kept `singular` and listed for David: `pygmy goats`, `pots and pans`, `crumbs`.
+    - **Done since:**
+      - story-loader (499 sites, and one guide fence its test loads), branch-tester, world-index (its synthetic generator writes `singular of <plural>`), devkit, character, bootstrap, platform-browser, testing-surface, scripts;
+      - every `.story`/`.chord` under `stories/`, `test-stories/`, `branch-stories/` and the package and tool fixtures, except Secret Letter: 185 + 125 + 395 + 1,714 (UPPS) + 63 rows, each hand-written;
+      - the New Story template, re-vendored into SharpeeIDE;
+      - SharpeeIDE: its pin is 4.2.0, its scenery generator emits `a thing, singular, scenery`, and the Swift fixtures that compile are migrated;
+      - both heads color `singular` and `plural` but not `of`, with a test in each;
+      - a dated "Language migrations" line in each test set.
+    - **Not touched:** `website/public` (published copies and the pinned 4.1.0 manual; David updates the manual through naive testing) and the `chord-v4.1.0` tutorial editions.
+    - **Gates, 2026-11-24 20:00 CST:**
+      - package suites: lang-en-us 533, chord 1997, story-loader 1733 (+1 skipped), world-index 260, branch-tester 532, devkit 261, character 641, bootstrap 70, platform-browser 228, ide-protocol 69, world-model 1687, engine 928, stdlib 1970, parser-en-us 553, if-domain 122, all passing; testing-surface 280 passed;
+      - `./repokit {grammar,manifest,aliases,protocol,ebnf} --check` all clean;
+      - the Dungeo chain printed "949 passed", and the units at `--seed 42` printed "1715 passed, 10 failed, 10 expected failures, 2 skipped, 2 transcript error(s)", the baseline's numbers;
+      - test-story trees: ferry 10, lodge 10, orchard 21, quay 1, scullery 2 cards passing, as at baseline;
+      - `compose` on scullery gives the jars `{"singular":"jar","plural":"jars","origin":"worked-out","aka":[{"word":"crocks","form":"crock"}]}`.
+    - **Phase 2 census** (`scratchpad/mig/census2.mjs`, session-local and never committed; Secret Letter and `website/` are excluded):
+      - 191 stories compile;
+      - 46 do not, every one an UPPS seeded defect copy, by design as at Phase 1, and none on a singular/plural code;
+      - 3,141 entities, 2,103 of them with forms: 71 written and 2,032 worked out, plus 4,925 worked-out aka forms;
+      - 150 worked-out words equal another entity's written word in the same story, most in UPPS (59 over 97 stories), the zoo lineage (up to 10 a story) and friendly-zoo (10). Phase 1 counted 1,060 under full derivation, a figure that included Secret Letter's 673. D4's ranking keeps a written match ahead of every one of the 150.
+    - **PaneHost.Tests:** "Passed: 160, Failed: 0". Its real-path tests run against the staged 4.1.0 toolchain and David's capability fixture outside the repo, which will need its declarations when the toolchain is re-staged.
+    - **SharpeeIDE XCTest** (the in-repo DerivedData invocation), 2026-11-24 20:08 CST:
+      - full scheme: "Executed 629 tests, with 3 failures". All three assertions are in one test, `TestRunnerTests.testCancelTerminatesAndKeepsDeliveredLines`: "Exceeded timeout of 30 seconds … cancelled run exits";
+      - rerun with `-only-testing:SharpeeIDETests/TestRunnerTests`: "Executed 7 tests, with 0 failures" in 3.1 s. So it is a cancel deadline under full-suite load, not a 4.2.0 failure.
+    - **Open:** Secret Letter (a real work, on hold; about 25 mass or collective `plural` names need a written form, which is David's call).
+  - **Amendment 3 (D9)** is recorded in ADR-409: a person need not be declared. With it, the chord suite printed "555 failed | 1389 passed", 84 of 127 files failing, before the migration (superseded by the gates above).
+  - **Amendment 2 (D8)** is recorded in ADR-409. The IR carries `forms: { singular, plural, origin, aka }`, and the loader's `singular` row lowers nothing. `IdentityTrait` and the `grammaticalNumber` readers move in Phase 4.
+  - **Tests:** `tests/adr-409-singular-plural-forms.test.ts` had 28 cases at the red run: all 28 passed with the builder in place, and 25 failed with it unregistered. Amendment 3 added two person cases, so it has 30. Rerun at 21:30 CST, it printed "Tests 30 passed (30)".
+  - **Superseded (resolved by David's "No Regex - you have to do the migration the hard way", Amendment 3, and the hand migration recorded above):** before the migration, the chord suite printed "966 failed | 976 passed". 114 of 127 files fail, every one on inline fixtures with no declaration. The same reach extends to about 1,130 `create` lines in story-loader's tests, 170 in branch-tester's, 100 in world-index's, plus devkit, the IDE tests and the 110 `.story` fixtures under `packages/` and `tools/`. Migrating them needs a scripted transform, and about 190 proper names would each need `singular of <Name>s`.
+- **Demonstrated**: 2026-11-24, session ce3248. [reported by session, unverified]
+  - `pnpm --filter '@sharpee/chord' exec vitest run tests/adr-409-singular-plural-forms.test.ts` printed "Tests 30 passed (30)". It holds a case for each AC-1 refusal, naming its diagnostic, plus the AC-2 forms. With the builder unregistered, 25 of the 28 cases failed.
+  - `node packages/devkit/dist/cli.js compose test-stories/scullery/scullery.story -o <ir>` gave the jars `{"singular":"jar","plural":"jars","origin":"worked-out","aka":[{"word":"crocks","form":"crock"}]}`.
+  - `./repokit grammar --check` printed "committed docs blocks match the Chord source". The manifest, aliases, protocol and ebnf checks were clean too.
+  - Both heads accept 4.2.0: PaneHost.Tests "Passed: 160, Failed: 0"; SharpeeIDE 629 tests with one load-timed cancel test, which passes alone (7 of 7).
+  - The rest of the Exit state is in the Progress block above: the gates, the census, and every migrated story compiling.
+- **Status**: DONE
+
+### Phase 3: The refusal carries a fix, and Chord Writer applies it
+- **Tier**: Large
+- **Budget**: ~350 tool calls
+- **Domain focus**: ADR-409 D7.2. The generic `Diagnostic.fix`, devkit's compose filling the suggested form from the story's language, the compose payload in `@sharpee/ide-protocol`, and each head's editor fix and fix-all.
+- **Entry state**: Phase 2 DONE and David's go for this phase recorded.
+- **Deliverable**:
+  - **chord.** `Diagnostic` gains `fix?: { label, edits: { span, text }[] }` (`packages/chord/src/diagnostics.ts`). The bare-declaration refusal attaches one with a placeholder form, and chord holds no English.
+  - **devkit.** `compose` fills the placeholder from lang-en-us's `singularize`/`pluralize`, through the story's language, never in chord.
+  - **The wire.** The fix rides the compose payload in `@sharpee/ide-protocol`, and `./repokit protocol` regenerates both heads.
+  - **SharpeeIDE and PaneHost.** Each offers the fix on the diagnostic in the editor, plus a fix-all for the story.
+  - **PaneHost's diagnostics surface (added 2026-11-25, session 62310c, David: "a").** PaneHost showed no compose diagnostics: its Compose button ran `compose --check` as text into the log, and its Problems tab had no feed. This phase builds that surface first (compose `--json`, editor underlines, the Problems list), and the fix and fix-all sit on it.
+  - **Tests**, after a Behavior Statement, with each new case shown failing first:
+    - a devkit real-path test on `compose --json` (AC-10);
+    - an XCTest and a PaneHost.Tests case that apply the fix and then fix-all over a multi-refusal story, and recompile clean.
+- **Files**: `packages/chord/src/diagnostics.ts`, `packages/chord/src/analyzer*`, `packages/devkit/`, `packages/ide-protocol/`, `tools/ide/SharpeeIDE/`, `tools/ide/SharpeeIDETests/`, `tools/ide/PaneHost/`, `tools/ide/PaneHost.Tests/`, `test-stories/`, `docs/work/thing-answers-both-numbers/`
+- **Exit state**: AC-10 holds in both heads, `./repokit protocol --check` is fresh, and the SharpeeIDE scheme and PaneHost.Tests are green.
+- **Demonstration**:
+  - `node packages/devkit/dist/cli.js compose <story with bare plural "houses"> --json` prints the diagnostic with `fix.edits[0].text` reading `plural of house`.
+  - The XCTest and PaneHost.Tests fix-all cases pass.
+- **Demonstrated**: 2026-11-25, session 62310c. [reported by session, unverified]
+  - `node packages/devkit/dist/cli.js compose <scratch>/houses.story --json` (a bare `plural` on "houses") printed `"code":"analysis.singular-plural-unsafe-ending"` with `"fix":{"label":"Write \`plural of house\`","edits":[{"span":{"line":21,"column":12,"endLine":21,"endColumn":18},"text":"plural of house"}]}`, exit 1.
+  - SharpeeIDE: the full scheme `xcodebuild test … -scheme SharpeeIDE` gave "Executed 635 tests, with 0 failures". After the two cases mutation-verification asked for (one fix's undo, a fragment-sited fix), `DiagnosticFixTests` plus `ComposeDiagnosticsTests` gave "Executed 15 tests, with 0 failures". `testFixAllAppliesEveryFixAsOneUndoAndTheStoryComposesClean` applies 4 fixes and recomposes with no errors.
+  - PaneHost: `dotnet test PaneHost.Tests` (capability env set) gave "Passed: 170, Failed: 0", including `fix_all_applies_every_fix_as_one_undo_and_the_story_composes_clean`.
+  - `./repokit protocol --check`: "generated protocol types match the TypeScript wire contract". chord 2007/2007, devkit 268 passed + 1 skipped, ide-protocol 69/69, repokit 143 passed + 1 skipped.
+  - Untested wiring (mutation-verification): the PaneHost window's ApplyFixAsync/ApplyAllFixesAsync re-check, SharpeeIDE MainWindow's forwarding of `composedContent` and the row button through the root controller, and compose with a language that has no nouns module (unreachable while chord fixes the locale at en-US).
+- **Status**: DONE
+
+### Phase 4: The runtime reads the forms, and the World Index shows them
+- **Tier**: Large
+- **Budget**: ~350 tool calls
+- **Domain focus**: Naming (ADR-409 D3, D4, D6, D8). It covers:
+  - the story loader filling `IdentityTrait.singular` and `.plural` from the IR forms, both always set (D8, Amendment 2);
+  - `IdentityTrait.isPlural`, computed as `name === plural`, replacing `grammaticalNumber`, which is removed along with its readers' uses (parser-en-us `pronoun-context.ts`, stdlib `utils/noun-phrase.ts`, helpers `builders/object.ts`, and their tests);
+  - `namingSurfaceOf` filling `writtenForms` and `workedOutForms`;
+  - the one matcher's tiers;
+  - the validator's dominance and the parser's noun rank reading `workedOutWords`;
+  - world-index reading the same forms from the IR;
+  - `lemmatize` leaving the provider contract.
+- **Entry state**: Phase 3 DONE and David's go for this phase recorded.
+- **Go**: David "yes" (2026-11-28, session a1ecea), after being told the phase removes `grammaticalNumber` for `isPlural` and deletes `lemmatize` from the provider contract.
+- **Deliverable**:
+  - **The loader.** `packages/story-loader/src/build/trait-routes.ts` and `entity.ts` set `IdentityTrait.singular` and `.plural` (both, D8), `.nameFormOrigin` and `.akaForms`; `grammaticalNumber` is gone.
+  - **The world model.** `packages/world-model/src/traits/identity/identityTrait.ts` gains the three fields. `noun-match.ts` changes as follows:
+    - `NamingSurface` gains `writtenForms` and `workedOutForms`;
+    - `NounMatch` gains `workedOutWords`;
+    - a worked-out form answers at the words tier only.
+  - **Ranking.** `packages/stdlib/src/validation/command-validator.ts` and `packages/parser-en-us/src/reading-names.ts` rank a fully written match above one that needs a worked-out form (D4).
+  - **world-index.** `irNamingSurface` (`packages/world-index/src/vocabulary.ts`) reads `IREntity.forms`, and `resolvePhrase` agrees with `matchNoun` (AC-6).
+  - **The World Index in both heads (ADR-409 D7.3).** Each thing lists its name, its aka words and its forms, with worked-out forms marked as such. Both heads read `IREntity.forms` from the published surface and work nothing out (AC-11).
+  - **lemmatize.** It is deleted from `ParserLanguageProvider`, `EnglishLanguageProvider` and every test fake that ADR-409 D6 lists.
+  - **Tests**, after a Behavior Statement, with each new case shown failing first:
+    - AC-4's noun-match cases, including the `buttons` ranking case and the TypeScript `IdentityTrait.plural` path;
+    - a real-path test through the real loader and engine for AC-5, on a test story whose test set calls for candles/prickets and a `singular of mice`;
+    - world-index's AC-6 case.
+  - **Moved pins.** Only pins the Phase 2 census predicts are re-recorded. A move nobody predicted stops for David. Then mutation-verification runs, and the build regenerates the genai API reference.
+- **Files**: `tools/ide/SharpeeIDE/World/`, `tools/ide/SharpeeIDETests/`, `tools/ide/PaneHost/`, `tools/ide/PaneHost.Tests/`, `packages/story-loader/`, `packages/world-model/`, `packages/stdlib/`, `packages/parser-en-us/`, `packages/world-index/`, `packages/if-domain/`, `packages/lang-en-us/`, `packages/engine/tests/`, `test-stories/`, `packages/sharpee/docs/genai-api/`, `docs/work/thing-answers-both-numbers/`
+- **Exit state**:
+  - Through the bundle, AC-5 holds.
+  - The Dungeo chain prints 949 passed. The unit transcripts at `--seed 42` print 1715 passed, with the same 10 failures and 2 seed refusals.
+  - Every package suite in the Phase 1 baseline is green.
+  - No English rule appears in chord, story-loader, world-model, if-domain or world-index (AC-8).
+- **Demonstration**:
+  - The new noun-match cases fail against the pre-phase source, then `pnpm --filter '@sharpee/world-model' test noun-match` passes.
+  - After `./repokit build dungeo`, a `./sharpee play` probe on the AC-5 test story prints the candles' description for `examine candle` and `examine pricket`.
+  - The Dungeo chain and unit counts match the baseline.
+  - `pnpm exec turbo run test:ci` is green.
+- **Progress (2026-11-28, session a1ecea)**: the runtime half is landed, uncommitted. The World Index in both heads (AC-11) is not started.
+  - **Landed:**
+    - world-model: `IdentityTrait.singular`/`.nameFormOrigin`/`.akaForms`, the computed `isPlural` (`name === plural`), and `grammaticalNumber` removed. `NamingSurface.writtenForms`/`workedOutForms`, `NounMatch.workedOutWords`, and `namingFormsOf`, which is the one place trait or IR forms become surface fields.
+    - story-loader: `applyForms` copies `IREntity.forms` onto the trait and refuses forms that omit the name. The `plural` route lowers nothing.
+    - Ranking: the validator's sort and dominance, the parser's `namesInWorld`, and world-index's `resolvePhrase` all rank a fully written match above a worked-out one (D4).
+    - world-index: `irNamingSurface` reads `IREntity.forms` through `namingFormsOf`, and `exactForms` indexes written forms.
+    - Readers moved to `isPlural`: pronoun context, `nounPhraseFor`, and helpers' `.plural()`, which now sets `plural` to the name.
+    - `lemmatize` is deleted from `ParserLanguageProvider`, `EnglishLanguageProvider`, their tests and the three fakes (D6).
+    - A new test story, `test-stories/refectory/` (OB-62 to OB-64), read by `scripts/__tests__/forms-real-path.test.ts` through the bundle.
+  - **Tests**: red run with the phase's source stashed. world-model failed 20, parser 1 of 2 new (the other is the written-only guard), story-loader 8 of 8, world-index 3 of 4, stdlib 4. All pass after. Mutation-verification's gaps were closed: "them" end to end, a creation-order-proof buttons case, helpers `.plural()`, and the narrowed constructor type.
+  - **Gates, 2026-11-28:**
+    - The Dungeo chain printed "949 passed". The units at `--seed 42` printed "1715 passed, 10 failed, 10 expected failures, 2 skipped, 2 transcript error(s)", the baseline's numbers and failures.
+    - `scripts/__tests__/forms-real-path.test.ts`: "Tests 6 passed (6)".
+    - `turbo run test:ci --continue`: "70 successful, 73 total". world-index, branch-tester and devkit fail only on moved pins (below).
+  - **world-index pins re-recorded** (David "a", 2026-11-28, session a1ecea), each with a dated note in its test. The figures:
+    - Fernhill's descriptions went 44/14/125 → 45/15/121, and the whole story 54/24/295 → 55/25/291.
+    - Ides of March went 5/0/70 → 5/0/68 and 14/1/387 → 15/1/380.
+    - The roles split went Fernhill 49 → 51 tool, Ides 129/0/42 → 131/0/48.
+    - Orchard's located phrases went 82 → 83, and Fernhill's first-visit list loses `lamps`.
+    - world-index: "Tests 264 passed | 1 skipped (265)".
+  - **Next (a new session):** the lens pins below (scullery's test set first), then AC-11, the World Index in both heads.
+  - **Lens pins re-recorded (2026-11-28, session 1facc0).** The runtime half was committed first, in d4587b940.
+    - Scullery's test set came first: OB-56 and OB-58 were rewritten, because `jar`, `crock`, `cheeses` and `whetstones` now resolve. The story is unchanged.
+    - branch-tester `examinable-lens-real-path.test.ts`: orchard's 6, scullery's 4 and the lens fixture's 2 number-form rows are gone. The forms typed stay at 92, 42 and 12. "Tests 532 passed (532)".
+    - devkit `lens.test.ts` and `test-lens.test.ts`: orchard's header line drops "Number form 6", and scullery's findings go 20 → 16.
+    - The Testing tab's `tools/ide/web/testing-surface/tests/lens-real-path.test.ts` goes 20 → 16. It was not on the moved-pin list, but it is the same census-predicted move.
+    - devkit `lens-phrase-place.test.ts`: the orchard case read only number-form findings, and none remain. David ruled "a": it was widened to place all 38 orchard findings. The fall-through to the resolved form keeps its unit case until Phase 5's Singular/plural finding brings real rows back.
+    - `pnpm exec turbo run test:ci --continue`: "Tasks: 73 successful, 73 total".
+    - Remaining: AC-11 (the World Index in both heads), then the Demonstrated line and the flip.
+  - **AC-11 built (2026-11-28, session 1facc0).** David ruled "a": the forms show on the Index tab's Things rows. The World tab has no per-thing list, and its `world-index` document carries no aka or forms, so no `packages/` change was made.
+    - `tools/repokit/src/commands/protocol-projection.ts`: `IdeIREntity` gains `aka` and `forms` (`IdeIREntityForms`, `IdeIRAkaForm`), and `protocol-spec.ts` emits them. `./repokit protocol` regenerated both heads, and `./repokit protocol --check` reports them matching.
+    - `SharpeeIDE/Compose/StoryIndex.swift` `namingSummary(of:)` and `PaneHost/Shell/StoryIndex.cs` `NamingSummary` use the same wording. Each reads `aka` and `forms` off the IR and works nothing out. A thing's row reads `thing · aka crocks · also answers to jar (worked out), crock (worked out)`, and the mouse's reads `thing · also answers to mice (written)`.
+    - The real-path tests are `SharpeeIDETests/IndexNamingRealPathTests.swift` and `PaneHost.Tests/IndexNamingRealPathTests.cs`, 3 cases each. Each runs a real `compose --json` of scullery and refectory through the in-repo devkit CLI. Two hand-written IR fixtures gained `"aka":[]`, and two Swift memberwise initializers gained `aka: [], forms: nil`.
+    - Gates: the SharpeeIDE scheme "Executed 640 tests, with 0 failures"; PaneHost.Tests, with the three capability env vars set, "Passed: 173, Total: 173"; repokit "Tests 143 passed | 1 skipped (144)", and its typecheck is clean.
+    - Remaining: the Demonstrated line and the flip.
+  - **Demonstration run (2026-11-28, session 1facc0), after `./repokit build dungeo`:**
+    - `printf 'examine candle\nexamine pricket\nexamine candles\nexamine mice\n' | ./sharpee play test-stories/refectory` printed "Tallow candles, each one pressed onto an iron pricket." for `candle`, `pricket` and `candles`, and "A small grey mouse with one torn ear." for `mice`.
+    - `node dist/cli/sharpee.js --test --chain stories/dungeo/walkthroughs/wt-*.transcript` printed "949 passed".
+    - `node dist/cli/sharpee.js --test --seed 42 stories/dungeo/tests/transcripts/*.transcript` printed "1715 passed, 10 failed, 10 expected failures, 2 skipped, 2 transcript error(s)". The failures are in adr-287-fenced-literals, dam-puzzle, flooding and troll-interactions, and the 2 errors are force-forest-ambience and force-villain-killed refusing seed 42 for their pin of 4242. These are the baseline's.
+    - `pnpm exec turbo run test:ci --continue` printed "Tasks: 73 successful, 73 total".
+    - AC-8: a grep for `@sharpee/lang-en-us|pluralize|singularize` over the src of chord, story-loader, world-model, if-domain and world-index finds only comments and the provider interface's `pluralize` declaration. A grep for suffix literals finds `verbLemmas` in `packages/chord/src/parser.ts:218` and `analyzer.ts:773`, an English `-ies`/`-es`/`-s` verb-lemma rule from ADR-329 (728db25f2) that predates this plan. David ruled "a" (2026-11-28): it is outside AC-8's scope, which covers ADR-409's number-form rules. It is filed as #848.
+  - **Moved pins, as found:**
+    - world-index's Incomplete corpus pins, which the census did not predict. Fernhill gains `doors` (now ambiguous across three doors) and `feed pipe` (now names the iron pipes, `feed` missing), and loses four no-object rows (`doors`, `feed pipe`, `kippers`, `lamps`). Ides of March loses `boards`, `old boards` and `doors`, and gains `old boards` as missing-word. Orchard's `old apple trees` moves from no-object to missing-word. The roles, located-phrases and CLI pins move with them.
+    - The examinable lens's number-form pins in branch-tester and devkit (orchard's 6, scullery's OB-56/OB-58, the lens fixture), which the census did predict ("leaves 0 number-form findings"). Scullery's test set describes the old behavior and changes first (ADR-395 D4).
+- **Demonstrated**: 2026-11-28, session 1facc0, after `./repokit build dungeo`. [reported by session, unverified]
+  - The new noun-match cases failed against the pre-phase source (world-model failed 20) and pass after: `@sharpee/world-model` "Tests 1701 passed (1701)" (session a1ecea).
+  - `printf 'examine candle\nexamine pricket\nexamine candles\nexamine mice\n' | ./sharpee play test-stories/refectory` printed "Tallow candles, each one pressed onto an iron pricket." for `candle` and `pricket`.
+  - The Dungeo chain printed "949 passed". The units at `--seed 42` printed "1715 passed, 10 failed, 10 expected failures, 2 skipped, 2 transcript error(s)", with the baseline's failing transcripts and its two seed refusals.
+  - `pnpm exec turbo run test:ci --continue` printed "Tasks: 73 successful, 73 total".
+  - AC-11 in both heads: the SharpeeIDE scheme "Executed 640 tests, with 0 failures" and PaneHost.Tests "Passed: 173, Total: 173", each with its IndexNamingRealPathTests.
+  - AC-8 holds for the number-form rules. The verb-lemma rule in chord is #848, out of scope (David "a").
+- **Status**: DONE
+
+### Phase 5: The lens names what to write and offers the edit, and the records close
+- **Tier**: Medium
+- **Budget**: ~300 tool calls
+- **Domain focus**: Testing Intelligence and Chord Writer (ADR-409 D5 and Consequences).
+  - The lens finding is retitled "Singular/plural", with its kind id `singular-plural`, and it names the fix.
+  - The card offers the edit (D7.4).
+  - The dated notes on other records are written.
+- **Entry state**: Phase 4 DONE and David's go for this phase recorded.
+  - David's go: "start Phase 5" (2026-11-28 04:00 CST, session e72126).
+  - David's ruling on the aka line (2026-11-28, session e72126): "aka line must be the second line or as a part of the create line with a comma". chord's parser did not hold it, and David chose "b", so the parser change folds into this phase (2026-11-28 14:32 CST, session 2eb181).
+- **Deliverable**:
+  - **The aka rule (ADR-410, added 2026-11-28 at David's "b").** The `create` line holds the name and its aka words only (`create the jars aka crocks`). The `aka` body line and the folded kind are removed forms.
+    - chord's parser, `chord.ebnf`, `removed-forms.ts` and `tests/aka-placement.test.ts` change.
+    - Every in-repo story and inline test story migrates by hand (David: "b"): 3,247 aka lines in 218 `.story` files and 6 folded heads, plus the inline text. Each edit is hand-written, exact and pinned to its line, and applied by an all-or-nothing checker.
+    - devkit's aka fix appends to the head (ADR-410 D8).
+    - This grows the phase well past its Medium budget; the migration is expected to take several sessions.
+    - **Deferred (David, 2026-11-28, session 0e1f3d): "not worried about the website or book or guide until the IDE is working with my approval".** The `website/src` guide pages (141 sites in 69 files: 135 aka lines and 6 folded heads, plus the guide prose that teaches them), the book, and the guide are not migrated in this phase. Until they are, story-loader's `docs-adr-327-spelling` (68) and `docs-adr-362-folds-load` (2), which read those pages, are accepted red, and the floor counts them as recorded moves.
+  - **The lens card's edit (ADR-409 D7.4).** A Singular/plural card offers the edit its wording names, using Phase 3's edit shape, in the Testing tab both heads host (AC-12).
+    - *Done in ide-stable Phase 4 (2026-11-29, session f11056), as David ruled on 2026-11-28 (ruling 4).* The Testing tab renames the kind (`lens.ts`), leads its lens section with the No text and Singular/plural cards, and the card's button posts `applyFix`, which both heads apply as a compose fix (`EditorViewController.applyEdit`, `ShellWindow.ApplyLensFixAsync`). AC-12 is pinned in `tools/ide/web/testing-surface/tests/lens-real-path.test.ts` (edit applied to a copy, lens re-run, the finding gone) and in Swift `testRealSculleryRunsWhetstoneCardSelectsThePhraseInTheEditor`. The lens pins were re-recorded there too: branch-tester `examinable-lens-real-path` (format 4, 48 forms, 18 findings), devkit `lens.test.ts` and `test-lens.test.ts`, and the surface's `lens.test.ts` and `lens-real-path.test.ts`.
+  - **The lens.**
+    - `packages/branch-tester/src/lens/lens-words.ts` and `examinable-classify.ts` change as D5 describes. The suggestion reads lang-en-us's `singularize`/`pluralize`, and its wording names `singular of …`, `plural of …` or "add … to aka".
+    - The kind id is renamed in `packages/ide-protocol/src/lens-output.ts` and `run-events.ts`, `packages/devkit/src/commands/lens-sources.ts` and `tools/ide/web/testing-surface/`, and `./repokit protocol` regenerates both heads.
+    - The lens pins are re-recorded against the migrated test stories: scullery's OB-56 and OB-58 and orchard's count, in `packages/branch-tester/tests/examinable-lens-real-path.test.ts`, devkit's `lens.test.ts`, `test-lens.test.ts` and `lens-phrase-place.test.ts`, and `tools/ide/web/testing-surface/tests/lens-real-path.test.ts`.
+  - **The records.**
+    - ADR-409: Planning IMPLEMENTED with an Implemented paragraph naming the commits and the gate counts inline.
+    - Dated notes on ADR-257 D2 (the one-time override), ADR-385 D2, ADR-408 AC-1 and ADR-190, as ADR-409 Consequences names them.
+    - The index is rebuilt.
+    - `packages/parser-en-us/CLAUDE.md`, `packages/lang-en-us/CLAUDE.md` (the form rules' one home) and `test-stories/README.md` are updated.
+  - **The floor, run once each after the last source edit.** The Dungeo chain and unit transcripts, the six test-story trees, `test:ci`, `test:scripts`, the four repokit `--check`s, the testing-surface vitest run, the SharpeeIDE scheme, and PaneHost.Tests with its real-path variables set.
+  - **Close-out.**
+    - #836 and #839 are closed with evidence inline.
+    - #842 stays open as the rendering fallback's fix.
+    - The plan is archived by hand (`git mv` to `docs/work/archive/`, then remove `docs/context/.current-plan`), because `plan-archive.sh` requires `plan.md` (#539).
+- **Files**: `packages/chord/`, `packages/story-loader/`, `packages/world-index/`, `packages/platform-browser/`, `stories/`, `branch-stories/`, `test-stories/`, `website/src/`, `scripts/`, `docs/work/create-patterns/` (ADR-410's rule and migration), `tools/ide/SharpeeIDE/`, `tools/ide/SharpeeIDETests/`, `tools/ide/PaneHost/`, `tools/ide/PaneHost.Tests/`, `tools/ide/web/testing-surface/`, `packages/branch-tester/`, `packages/ide-protocol/`, `packages/devkit/`, `docs/architecture/adrs/`, `packages/parser-en-us/CLAUDE.md`, `packages/lang-en-us/CLAUDE.md`, `test-stories/README.md`, `docs/work/thing-answers-both-numbers/`, `docs/work/archive/`
+- **Exit state**:
+  - The lens finding matches ADR-409 D5 in code, protocol and both heads.
+  - AC-12 holds: an applied card edit clears the finding on the next lens run.
+  - ADR-409 is IMPLEMENTED, and every record it names carries its note.
+  - The floor is green or differs only by recorded moves.
+  - #836 and #839 are closed and the plan is archived.
+- **Demonstration**:
+  - `./sharpee lens examinable test-stories/scullery --seed 42` prints "Singular/plural" findings that match the rewritten test set, each naming its fix.
+  - `./repokit protocol --check` is fresh.
+  - The SharpeeIDE scheme reports TEST SUCCEEDED, and PaneHost.Tests passes.
+  - `gh issue view 836 --json state` reads CLOSED.
+- **Demonstrated**: 
+- **Status**: CURRENT (since 2026-11-28)

@@ -7,9 +7,8 @@ story
   story-version: 0.0.2
   description: Sharpee tutorial step 1 — the story header, one room, and scenery you can examine.
 
-create the Zoo Entrance
+create the Zoo Entrance aka entrance, gates, gate
   a room
-  aka entrance, gates, gate
 
   first time
     Your family piles out of the car, buzzing with excitement — a
@@ -28,18 +27,16 @@ create Alex
 
   Just an ordinary visitor to the zoo.
 
-create the welcome sign
-  a thing
-  aka sign
+create the welcome sign aka sign
+  a thing, singular
   scenery
   in the Zoo Entrance
 
   A brightly painted wooden sign reads: "WELCOME TO WILLOWBROOK FAMILY
   ZOO."
 
-create the ticket booth
-  a thing
-  aka booth
+create the ticket booth aka booth
+  a thing, singular
   scenery
   in the Zoo Entrance
 

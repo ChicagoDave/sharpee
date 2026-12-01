@@ -30,9 +30,8 @@ create the Yard
 
   A yard.
 
-create Grubber's Market
-  a thing, scenery, proper
-  aka market
+create Grubber's Market aka market
+  a thing, singular, scenery, proper
   in the Yard
 
   The market is bustling.

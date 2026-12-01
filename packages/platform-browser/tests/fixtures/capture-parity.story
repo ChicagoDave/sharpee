@@ -27,9 +27,8 @@ story
   id: capture-parity
   story-version: 1.0.0
 
-create the Proving Room
+create the Proving Room aka room
   a room
-  aka room
 
   A bare room with a lectern in the middle of it. The plaster is the
   colour of a rained-on envelope.
@@ -48,15 +47,14 @@ before the game starts
 end before
 
 create the lectern
-  a supporter
+  a supporter, singular
   scenery
   in the Proving Room
 
   An oak lectern, scarred where a hundred readers rested a thumb.
 
-create the notice
-  aka card
-  a thing, readable
+create the notice aka card
+  a thing, singular, readable
   on the lectern
 
   A stiff card, printed on one side.

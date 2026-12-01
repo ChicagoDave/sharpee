@@ -72,7 +72,7 @@ describe('sharpee claim — the offer (D1) writes nothing', () => {
     const before = readFileSync(path.join(dir, 'claims-tier.tests', 'mainline.json'), 'utf8');
     const { code, stdout } = await run(() => runClaimCommand(['mainline', dir]));
     expect(code).toBe(0);
-    expect(stdout[0]).toBe('At turn 2 of line mainline "opening-hall", true now and not at boot:');
+    expect(stdout[0]).toBe('At turn 2 of line "main line", true now and not at boot:');
     expect(stdout.slice(1, 4)).toEqual(['  the player is in the Landing', '  the note is read', '  the note has been read']);
     expect(existsSync(path.join(dir, FRAGMENT))).toBe(false);
     expect(readFileSync(path.join(dir, 'claims-tier.tests', 'mainline.json'), 'utf8')).toBe(before);
@@ -101,7 +101,7 @@ describe('sharpee claim — the lock (D2, D4, D5) and the rerun (AC-1, AC-5)', (
     const dir = project();
     const first = await run(() => runClaimCommand(['mainline', 'the player is in the Landing', dir]));
     expect(first.code).toBe(0);
-    expect(first.stdout).toContain('Locking at turn 2 of line mainline "opening-hall": the player is in the Landing');
+    expect(first.stdout).toContain('Locking at turn 2 of line "main line": the player is in the Landing');
     expect(first.stdout).toContain(`Written: created ${path.relative(process.cwd(), path.join(dir, FRAGMENT))}`);
     expect(first.stdout).toContain('Pinned "the player is in the Landing" on card card0003.');
 
@@ -126,10 +126,10 @@ describe('sharpee claim — the lock (D2, D4, D5) and the rerun (AC-1, AC-5)', (
     expect(test.code).toBe(0);
     expect(test.stdout).toContain('claims: 2 of 2 held (seed 7)');
     expect(test.stdout).toContain('0 walks');
-    expect(test.stdout).toContain('HELD  the player is in the Landing — by line mainline "opening-hall" at turn 2');
-    expect(test.stdout).toContain('HELD  the note gets read — by line mainline "opening-hall" at turn 1');
-    expect(test.stdout).toContain('  lock "the player is in the Landing" at line mainline "opening-hall" at turn 2 — held there');
-    expect(test.stdout).toContain('  lock "the note gets read" at line mainline "opening-hall" at turn 1 — held there');
+    expect(test.stdout).toContain('HELD  the player is in the Landing — by line "main line" at turn 2');
+    expect(test.stdout).toContain('HELD  the note gets read — by line "main line" at turn 1');
+    expect(test.stdout).toContain('  lock "the player is in the Landing" at line "main line" at turn 2 — held there');
+    expect(test.stdout).toContain('  lock "the note gets read" at line "main line" at turn 1 — held there');
   }, 120_000);
 
   it('a second lock under a name the fragment already declares is refused, and neither file changes', async () => {
@@ -163,7 +163,7 @@ describe('sharpee claim — the Testing tab\'s path (ADR-367 D7): --json, the ed
     expect(stderr).toEqual([]);
     expect(stdout).toHaveLength(1);
     expect(parse(stdout)).toEqual({
-      kind: 'offer', line: { id: 'mainline', label: 'opening-hall' }, turn: 2, cardId: 'card0003',
+      kind: 'offer', line: { id: 'mainline', label: 'main line' }, turn: 2, cardId: 'card0003',
       offer: ['the player is in the Landing', 'the note is read', 'the note has been read'],
     });
     expect(existsSync(path.join(dir, FRAGMENT))).toBe(false);
@@ -200,7 +200,7 @@ describe('sharpee claim — the Testing tab\'s path (ADR-367 D7): --json, the ed
     const { code, stdout } = await run(() => runClaimCommand(['mainline', 'the player is in the Landing', '--fragment-only', '--json', page]));
     expect(code).toBe(0);
     expect(parse(stdout)).toEqual({
-      kind: 'written', line: { id: 'mainline', label: 'opening-hall' }, turn: 2, cardId: 'card0003',
+      kind: 'written', line: { id: 'mainline', label: 'main line' }, turn: 2, cardId: 'card0003',
       name: 'the player is in the Landing', fact: 'the player is in the Landing',
       claimsFile: FRAGMENT, created: true, pinned: false, manifestKey: FRAGMENT, files: [FRAGMENT],
     });

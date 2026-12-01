@@ -14,7 +14,7 @@
 // the Play pane's origin storage, and every load is a guaranteed fresh boot.
 // Public interface: load(bundleDirectory:), isLoaded, testTreeURL,
 // readTreeFiles(at:), isTreeFileName(_:), manifestSeed(in:),
-// storyFile, saveDocuments, openSource, sourceURL(file:), policy,
+// storyFile, saveDocuments, openSource, applyFix, readApplyFix(_:), routeFixes(to:), sourceURL(file:), policy,
 // evaluateInSurface(_:), showPlaceholder(_:), sessionStore.
 // Owner context: tools/ide — TestingSurface.
 
@@ -126,10 +126,43 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
     var saveDocuments: (() -> Bool)?
 
     /// The run column clicked a span (GH #524 Phase 2): open the editor at
-    /// this file and 1-based line. Set by the opener, which owns the editor;
-    /// nil = the click is ignored. The surface is the one place that knows
-    /// where the story lives, so the file is already resolved (below).
-    var openSource: ((URL, Int) -> Void)?
+    /// this file and 1-based line, selecting the phrase when the request
+    /// carries one (a lens card, ADR-408 D9) and the line otherwise. Set by
+    /// the opener, which owns the editor; nil = the click is ignored. The
+    /// surface is the one place that knows where the story lives, so the
+    /// file is already resolved (below).
+    var openSource: ((URL, Int, SourcePhrase?) -> Void)?
+
+    /// Applies a lens card's edit (ADR-409 D7.4): the file its spans name, resolved
+    /// against the story, and the edit as the page posted it. Wired by the window to
+    /// the editor, which applies it as it applies a compose diagnostic's fix.
+    var applyFix: ((URL, ComposeFix) -> Void)?
+
+    /// The `applyFix` post's edit and the one file it names, or nil when the body is
+    /// not a fix with at least one edit, or its edits name more than one file.
+    ///
+    /// - Parameter body: the post's `applyFix` object
+    /// - Returns: the decoded fix and its file relative to the story (nil = the story file)
+    static func readApplyFix(_ body: Any) -> (fix: ComposeFix, file: String?)? {
+        guard JSONSerialization.isValidJSONObject(body),
+              let data = try? JSONSerialization.data(withJSONObject: body),
+              let fix = try? JSONDecoder().decode(ComposeFix.self, from: data),
+              let first = fix.edits.first,
+              fix.edits.allSatisfy({ $0.span.file == first.span.file }) else { return nil }
+        // An empty file name is the story file, as a null one is (PaneHost reads it the same).
+        let file = first.span.file.flatMap { $0.isEmpty ? nil : $0 }
+        return (fix, file)
+    }
+
+    /// Routes this surface's lens-card edits into `editor` (ADR-409 D7.4): each posted
+    /// edit is applied there as one undoable change, as a compose diagnostic's fix is.
+    ///
+    /// - Parameter editor: the window's editor
+    func routeFixes(to editor: EditorViewController) {
+        applyFix = { [weak editor] url, fix in
+            editor?.applyEdit(fix, to: url)
+        }
+    }
 
     /// Resolves a span's `file` — relative to the story file's directory, or
     /// nil for the story file itself, exactly as the compiler's spans and
@@ -151,6 +184,22 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
     /// with a relay that collects the one object and hands it to the page.
     private let lockRunner = TestRunner()
     private var lockRelay: LockRelay?
+
+    /// How long one lock step may run before the host stops it (T-3, GH
+    /// #782: `sharpee claim` has been seen never to return, and the page
+    /// waits on its one object). A claim on the test stories answers in
+    /// about a second. Settable so a test can bound a hung step quickly.
+    var lockTimeout: TimeInterval = 60
+
+    /// Fires `lockTimeout` after a step starts; invalidated when it exits.
+    private var lockDeadline: Timer?
+
+    /// Set when the deadline, not the CLI, ended the step, so its exit is
+    /// reported as a timeout rather than as whatever the killed process left.
+    private var lockTimedOut = false
+
+    /// True while a lock step's process is alive.
+    var isLockRunning: Bool { lockRunner.isRunning }
 
     /// The run in flight's stderr, kept for its exit note: the walker's
     /// refusal reasons (a malformed document, a missing CLI) exist only
@@ -467,7 +516,8 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
     /// same executable resolution and spawn path as a run. The CLI's stdout
     /// — one JSON object — goes back to the page whole; a step that cannot
     /// start goes back as an `error` object in the same shape, so the page
-    /// says why where the author clicked.
+    /// says why where the author clicked. A step still running after
+    /// `lockTimeout` is stopped and goes back as an `error` saying so.
     func startLock(arguments: [String]) {
         guard let storyFile else {
             relayLockResult(Self.lockErrorObject("No story is wired to this surface, so nothing can be locked."))
@@ -484,8 +534,13 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
         }
         let relay = LockRelay { [weak self] stdout, stderr, exitCode in
             guard let self else { return }
+            self.lockDeadline?.invalidate()
+            self.lockDeadline = nil
             let trimmed = stdout.trimmingCharacters(in: .whitespacesAndNewlines)
-            if trimmed.isEmpty {
+            if self.lockTimedOut {
+                self.lockTimedOut = false
+                self.relayLockResult(Self.lockErrorObject(Self.lockTimedOutMessage(self.lockTimeout)))
+            } else if trimmed.isEmpty {
                 let reason = stderr.trimmingCharacters(in: .whitespacesAndNewlines)
                 self.relayLockResult(Self.lockErrorObject(reason.isEmpty ? "The lock command exited \(exitCode) and printed nothing." : reason))
             } else {
@@ -502,14 +557,38 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
                              arguments: ["node", executable.path] + full,
                              workingDirectory: directory,
                              environment: ShellEnvironment.buildEnvironment())
+            armLockDeadline()
         } else if let sharpee = ComposeRunner.resolveSharpee(near: storyFile) {
             lockRunner.start(executable: sharpee, arguments: full,
                              workingDirectory: directory,
                              environment: ShellEnvironment.buildEnvironment())
+            armLockDeadline()
         } else {
             lockRelay = nil
             relayLockResult(Self.lockErrorObject("sharpee not found — install the Sharpee CLI (or open a story inside a Sharpee checkout) to lock a claim."))
         }
+    }
+
+    /// Starts the step's deadline: past `lockTimeout`, a step still running
+    /// is cancelled (SIGTERM, then SIGKILL — TestRunner.cancel), and its exit
+    /// reaches the relay marked as a timeout.
+    private func armLockDeadline() {
+        precondition(lockTimeout > 0, "a lock step needs a positive limit")
+        lockDeadline?.invalidate()
+        lockDeadline = Timer.scheduledTimer(withTimeInterval: lockTimeout, repeats: false) { _ in
+            Task { @MainActor [weak self] in
+                guard let self, self.lockRunner.isRunning else { return }
+                self.lockTimedOut = true
+                self.lockRunner.cancel()
+            }
+        }
+    }
+
+    /// What the author is told when a step outlives `limit`. Matches the
+    /// Avalonia head's LockStep.TimedOutMessage word for word.
+    static func lockTimedOutMessage(_ limit: TimeInterval) -> String {
+        "The lock did not answer within \(Int(limit)) seconds, so it was stopped. "
+            + "Check the claims file before trying again, or try an earlier turn."
     }
 
     /// The `error` object the page decodes like the CLI's own.
@@ -647,11 +726,19 @@ final class TestingSurfaceViewController: NSViewController, WKScriptMessageHandl
                 startLock(arguments: args)
             }
             // A span clicked in the run column (GH #524 Phase 2): resolve the
-            // file against the story and hand the opener the place to open.
+            // file against the story and hand the opener the place to open,
+            // with the phrase's range when the page sent one (ADR-408 D9).
             if let open = object["openSource"] as? [String: Any],
                let line = open["line"] as? Int,
                let url = sourceURL(file: open["file"] as? String) {
-                openSource?(url, line)
+                openSource?(url, line, SourcePhrase.read(from: open))
+            }
+            // A lens card's edit (ADR-409 D7.4): the file its spans name,
+            // resolved against the story, and the edit as compose shapes one.
+            if let body = object["applyFix"],
+               let request = Self.readApplyFix(body),
+               let url = sourceURL(file: request.file) {
+                applyFix?(url, request.fix)
             }
             // `forkBoot` pre-announcements ride this handler too; with no
             // command log left there is nothing to mark — ignored by design.
@@ -694,5 +781,26 @@ private final class WeakSurfaceMessageHandler: NSObject, WKScriptMessageHandler 
     init(_ delegate: WKScriptMessageHandler) { self.delegate = delegate }
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         delegate?.userContentController(controller, didReceive: message)
+    }
+}
+
+/// A phrase's range on a source request (ADR-408 D9): the 1-based column on
+/// the request's line where the phrase starts, and its length in UTF-16 code
+/// units, any line break inside it counted. The page sends it for a lens
+/// card whose phrase devkit located; any other request carries only a line.
+struct SourcePhrase: Equatable {
+    let column: Int
+    let length: Int
+
+    /// Reads the range off an `openSource` body.
+    ///
+    /// - Parameter open: the body's `{file, line, column?, length?}` object
+    /// - Returns: the range when `column` and `length` are both whole numbers
+    ///   of at least 1; nil otherwise, so a line-only or malformed request
+    ///   opens the line as before (AC-6)
+    static func read(from open: [String: Any]) -> SourcePhrase? {
+        guard let column = open["column"] as? Int, let length = open["length"] as? Int,
+              column >= 1, length >= 1 else { return nil }
+        return SourcePhrase(column: column, length: length)
     }
 }

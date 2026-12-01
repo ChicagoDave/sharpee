@@ -57,6 +57,15 @@ public sealed class ChordColorizerTests
         Assert.Contains(opener, ChordColorizer.Keywords);
     }
 
+    [Theory]
+    [InlineData("singular")]
+    [InlineData("plural")]
+    public void the_chord_4_2_declaration_is_a_keyword_and_of_is_not(string declaration)
+    {
+        Assert.Contains(declaration, ChordColorizer.Keywords);
+        Assert.DoesNotContain("of", ChordColorizer.Keywords);
+    }
+
     [Fact]
     public void the_keyword_set_equals_the_macos_heads()
     {
@@ -64,6 +73,15 @@ public sealed class ChordColorizerTests
 
         Assert.NotEmpty(swift);
         Assert.Equal(swift.Order(StringComparer.Ordinal), ChordColorizer.Keywords.Order(StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void the_form_declaration_set_equals_the_macos_heads()
+    {
+        var swift = SwiftSet("formDeclarations");
+
+        Assert.Equal(new[] { "plural", "singular" }, swift.Order(StringComparer.Ordinal));
+        Assert.Equal(swift.Order(StringComparer.Ordinal), ChordColorizer.FormDeclarations.Order(StringComparer.Ordinal));
     }
 
     [Fact]

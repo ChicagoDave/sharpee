@@ -216,3 +216,7 @@ tools/ide/DerivedData/
 # at a pinned version and checksum. Not committed: ~5MB of signed Mach-O binaries
 # in a source tree that has none. Run the script to restore them.
 tools/ide/.sparkle-tools/
+
+# Azure Trusted Signing sign-in for the Windows installer (ADR-279, parity row 56).
+# Holds credentials; never committed.
+.azure/cert-signin.json

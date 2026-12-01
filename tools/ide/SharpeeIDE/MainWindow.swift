@@ -217,6 +217,12 @@ final class MainWindowController: NSWindowController {
         rootViewController?.currentText(at: url)
     }
 
+    /// The open tabs, in order (#390's project-switch tests read them).
+    var openDocumentURLs: [URL] { rootViewController?.openDocumentURLs ?? [] }
+
+    /// The active tab's index (#390's project-switch tests read it).
+    var activeDocumentIndex: Int? { rootViewController?.activeDocumentIndex }
+
     /// Refreshes an open tab after something outside the editor rewrote `url`.
     func reloadFromDisk(at url: URL) {
         rootViewController?.reloadFromDisk(at: url)
@@ -369,6 +375,10 @@ private final class RootViewController: NSViewController {
                 self?.mainSplitViewController.openDocument(at: item.fileURL,
                                                            line: item.record.line, column: 1)
             }
+        }
+        // ADR-409 D7.2: a row's inline fix applies through the editor, undoably.
+        bottomPanelViewController.problems.onFix = { [weak self] item in
+            self?.mainSplitViewController.applyFix(item.record)
         }
 
         bottomPanelViewController.gameErrors.onErrorFocused = { [weak self] error in
@@ -615,6 +625,9 @@ private final class RootViewController: NSViewController {
         mainSplitViewController.currentText(at: url)
     }
 
+    fileprivate var openDocumentURLs: [URL] { mainSplitViewController.openDocumentURLs }
+    fileprivate var activeDocumentIndex: Int? { mainSplitViewController.activeDocumentIndex }
+
     /// Refreshes an open tab after something outside the editor rewrote `url`.
     func reloadFromDisk(at url: URL) {
         mainSplitViewController.reloadFromDisk(at: url)
@@ -635,7 +648,8 @@ private final class RootViewController: NSViewController {
         case .success(let payload):
             bottomPanelViewController.setProblems(payload.diagnostics, for: outcome.storyURL)
             mainSplitViewController.applyComposeDiagnostics(payload.diagnostics,
-                                                            forFile: outcome.storyURL)
+                                                            forFile: outcome.storyURL,
+                                                            composedContent: outcome.composedContent)
             // The panel is collapsed by default, so a diagnostic could underline
             // the editor while the only surface that NAMES it stayed hidden —
             // the author saw a coloured squiggle and no text anywhere. Reveal on
@@ -931,6 +945,7 @@ private final class MainSplitViewController: NSSplitViewController {
             self.syncPlayToComposeState()
             // …while Problems always reflects the current source (RootViewController).
             self.onComposeOutcome?(outcome)
+            self.takeDeclarationFix(from: outcome)
         }
         rightPanelViewController.index.onActivate = { [weak self] span in
             guard let self, let storyURL = self.treeState.storyURL else { return }
@@ -990,12 +1005,42 @@ private final class MainSplitViewController: NSSplitViewController {
         }
         guard let edit else { return }
 
-        editorViewController.replaceText(edit.text, in: edit.range, in: storyURL)
+        guard editorViewController.replaceText(edit.text, in: edit.range, in: storyURL) else { return }
         editorViewController.openDocument(at: storyURL,
                                           navigateTo: DiagnosticSpan(line: edit.line, column: 1,
                                                                      endLine: edit.line, endColumn: 1))
         // Where it landed, so a card that becomes "and now describe it" can point there.
         rightPanelViewController.world.reportEdited(line: edit.line)
+
+        // A declaration is checked straight away, and the fix compose attaches inside the
+        // block it wrote is taken when that outcome lands (#845, takeDeclarationFix).
+        if case .defineScenery = action, let content = editorViewController.currentText(of: storyURL) {
+            pendingDeclaration = (storyURL, edit, content)
+            composeScheduler.composeNow(storyURL: storyURL, content: content)
+        }
+    }
+
+    /// A declaration whose compose has not landed yet: the story, the edit, and the
+    /// buffer it left. Cleared by the first outcome for that story.
+    private var pendingDeclaration: (storyURL: URL, edit: WorldSourceEdit, content: String)?
+
+    /// Applies the fix a just-written declaration needs, when the compose of it says so.
+    ///
+    /// A bare `singular` on an ending the language cannot pluralize does not compile, and
+    /// compose attaches the `of` form as its fix (ADR-409 D7.2). Taken only while the
+    /// buffer still reads what that compose read — an author who typed in between gets
+    /// the fix in Problems instead, never an edit over their typing.
+    ///
+    /// - Parameter outcome: a finished compose; any outcome for the story clears the wait
+    private func takeDeclarationFix(from outcome: ComposeScheduler.Outcome) {
+        guard let pending = pendingDeclaration, pending.storyURL == outcome.storyURL else { return }
+        pendingDeclaration = nil
+        guard case .success(let payload) = outcome.result,
+              outcome.composedContent == pending.content,
+              editorViewController.currentText(of: pending.storyURL) == pending.content,
+              let record = WorldSourceEdit.declarationFix(in: payload.diagnostics, for: pending.edit,
+                                                          inFile: pending.storyURL.path) else { return }
+        editorViewController.applyFix(record)
     }
 
     /// Turn a World row's destination into a span to navigate to.
@@ -1083,14 +1128,42 @@ private final class MainSplitViewController: NSSplitViewController {
     }
 
     func loadProject(_ project: Project, expandedFolderURLs: [URL] = []) {
+        // #390: leaving a project saves its unsaved edits (as Build does) and
+        // remembers its tabs, then closes them, so the next project's tabs are
+        // never mixed with these. A failed save keeps the tabs open: an
+        // author's edits are never closed away unsaved.
+        if let leaving = currentProject, editorViewController.saveAllDocuments() {
+            ProjectOpenFilesStore.remember(editorViewController.openDocumentURLs,
+                                           active: editorViewController.activeDocumentIndex,
+                                           for: leaving.rootURL)
+            // Closing persists the session; with the project still current
+            // that persist would remember an empty set over the one above.
+            currentProject = nil
+            editorViewController.closeAllDocuments()
+        }
         currentProject = project
         // The testing surface's sidecar is per-story (ADR-306 D8): a project
         // switch closes the window; the next open binds the new story's.
         closeTestingSurface()
         projectPaneViewController.setProject(project, expandedFolderURLs: expandedFolderURLs)
         RecentProjectsStore.push(project.rootURL)
+        restoreOpenFiles(of: project)
         persistSession()
     }
+
+    /// Reopens the tabs `project` had open when it was last left (#390),
+    /// skipping files deleted since.
+    private func restoreOpenFiles(of project: Project) {
+        let remembered = ProjectOpenFilesStore.load(for: project.rootURL)
+        for url in remembered.files { editorViewController.openDocument(at: url) }
+        if let active = remembered.active { editorViewController.switchTo(index: active) }
+    }
+
+    /// The open tabs, in order — for the project-switch tests (#390).
+    var openDocumentURLs: [URL] { editorViewController.openDocumentURLs }
+
+    /// The active tab's index — for the project-switch tests (#390).
+    var activeDocumentIndex: Int? { editorViewController.activeDocumentIndex }
 
     /// Rescans the open project from disk and rebuilds the pane, re-applying
     /// the expansion the author currently has — folders by URL, group rows by
@@ -1125,6 +1198,12 @@ private final class MainSplitViewController: NSSplitViewController {
         editorViewController.openDocument(at: url, line: line, column: column)
     }
 
+    /// Opens `url` selecting a phrase that starts at `column` on `line` and runs
+    /// `length` UTF-16 code units (the Testing tab's lens cards, ADR-408 D9).
+    func openDocument(at url: URL, selectingPhraseAt line: Int, column: Int, length: Int) {
+        editorViewController.openDocument(at: url, selectingPhraseAt: line, column: column, length: length)
+    }
+
     /// Opens `url` selecting the exact diagnostic span (Problems click-through, D5).
     func openDocument(at url: URL, span: DiagnosticSpan) {
         editorViewController.openDocument(at: url, span: span)
@@ -1155,9 +1234,17 @@ private final class MainSplitViewController: NSSplitViewController {
         editorViewController.replaceText(text, in: range, in: url)
     }
 
-    /// Applies a compose run's records as editor underlines for `url`.
-    fileprivate func applyComposeDiagnostics(_ records: [ComposeDiagnosticRecord], forFile url: URL) {
-        editorViewController.setDiagnostics(records, forFile: url)
+    /// Applies a compose run's records as editor underlines for `url`, offering their
+    /// fixes while the buffer still reads `composedContent` (ADR-409 D7.2).
+    fileprivate func applyComposeDiagnostics(_ records: [ComposeDiagnosticRecord], forFile url: URL,
+                                             composedContent: String?) {
+        editorViewController.setDiagnostics(records, forFile: url, composedContent: composedContent)
+    }
+
+    /// Applies one record's fix through the editor (undoable; re-composes).
+    @discardableResult
+    fileprivate func applyFix(_ record: ComposeDiagnosticRecord) -> Bool {
+        editorViewController.applyFix(record)
     }
 
     // MARK: - Imports (GH #288)
@@ -1307,6 +1394,13 @@ private final class MainSplitViewController: NSSplitViewController {
         let playWidth: Double? = livePanes
             ? Double(splitView.arrangedSubviews[3].frame.width)
             : previous?.playPaneWidth
+        // Every persist also remembers this project's tabs, so a quit gives
+        // them back when the project is next opened from any route (#390).
+        if let project = currentProject {
+            ProjectOpenFilesStore.remember(editorViewController.openDocumentURLs,
+                                           active: editorViewController.activeDocumentIndex,
+                                           for: project.rootURL)
+        }
         let state = SessionState(
             projectURL: currentProject?.rootURL,
             openDocumentURLs: editorViewController.openDocumentURLs,
@@ -1384,9 +1478,19 @@ private final class MainSplitViewController: NSSplitViewController {
         // A coverage gap or a failed derived rule is a place in the source
         // (GH #524 Phase 2): the run column's span links open the editor
         // there, the same click-through a build diagnostic has.
-        surface.openSource = { [weak self] url, line in
-            self?.openDocument(at: url, line: line, column: 1)
+        // A lens card's request carries the phrase (ADR-408 D9): the editor
+        // selects it with the navigation mark, never the error dot (ADR-324
+        // D1 — a lens finding is not an error). Every other link opens the line.
+        surface.openSource = { [weak self] url, line, phrase in
+            if let phrase {
+                self?.openDocument(at: url, selectingPhraseAt: line, column: phrase.column, length: phrase.length)
+            } else {
+                self?.openDocument(at: url, line: line, column: 1)
+            }
         }
+        // A lens card's edit (ADR-409 D7.4): the editor applies it as one
+        // undoable change, as it applies a compose diagnostic's fix.
+        surface.routeFixes(to: editorViewController)
         let storySource = (try? String(contentsOf: storyURL, encoding: .utf8)) ?? ""
         // Declared policy only. No header line → the page applies the
         // platform default (branch-tester's constant; David 2026-08-10,

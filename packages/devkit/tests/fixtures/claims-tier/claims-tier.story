@@ -25,9 +25,8 @@ create the Landing
 
   A landing at the top of a short stair.
 
-create the note
-  aka paper
-  a thing, scenery, readable
+create the note aka paper
+  a thing, singular, scenery, readable
   states, reversible: pinned, loose
   in the Hall
 
@@ -39,7 +38,7 @@ create the note
   end on
 
 create the bench
-  a thing, scenery
+  a thing, singular, scenery
   in the Landing
 
   A plain wooden bench.

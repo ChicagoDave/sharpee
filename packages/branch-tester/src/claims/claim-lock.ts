@@ -29,7 +29,7 @@ import { normalizeClaimSet, type Claim } from './claim-set.js';
 import { claimHolds, clauseKeysByFiredOf, entityIdByIrOf } from './claim-predicates.js';
 import { FLAG_SENTENCES, participleOf, writtenName } from './claim-vocabulary.js';
 import { irIdOf, readWorldSnapshot, type ClaimsTurnEvent, type ClaimsWorld, type WorldSnapshot } from './claims-game.js';
-import { branchLineLabelOf, mainLineLabelOf, roomSlugOf, type TreeCard, type TreeDocument } from '../tree-document.js';
+import { lineNameOf, type TreeCard, type TreeDocument } from '../tree-document.js';
 import { flattenTreeLines, type TreeLine } from '../tree-walker.js';
 import { openNewGame } from '@sharpee/transcript-tester';
 
@@ -257,16 +257,11 @@ export async function proposeLock(request: LockRequest): Promise<LockProposal> {
     before = after;
   };
 
-  const labelRoom = (): string | undefined => {
-    const player = world.playerCharacter;
-    const room = player && world.getContainingRoom(player.id);
-    return room?.name;
-  };
-  let label = mainLineLabelOf(roomSlugOf(labelRoom()));
+  // The line's derived name — the one the report and the Testing tab use.
+  const label = lineNameOf(document, line.id);
   // Every command of the prefix and every typed card is a turn; the opening
   // card types nothing.
   for (const command of line.prefix) await play(command);
-  if (line.parentId !== undefined) label = branchLineLabelOf(roomSlugOf(labelRoom()), line.ordinal!, line.firstCommand);
   for (let index = 0; index <= target.index; index++) {
     const card = line.cards[index];
     if (card.type === 'turn') await play(card.command!);

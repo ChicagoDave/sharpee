@@ -1,0 +1,118 @@
+LINES
+1 line · 0 fork points
+root
+— → —
+0
+main line
+OPENING
+
+The last ferry left an hour ago, and someone has to light the lamp.
+
+The Quay
+
+Story v0.0.1
+
+By Test Story
+
+Chapter I: Dusk
+
+The light is going, and the lamp is cold.
+
+Quay
+
+You have not stood here since you were a child, and the quay is shorter than you remember.
+
+You can see a locker and a brass key here.
+
+contains "The last ferry left an hour ago, and someone has to light the lamp."
+contains "The Quay"
+contains "You have not stood here since you were a child, and the quay is shorter than you remember."
+channel info.title is "The Quay"
+Not contains…
+State…
+Event…
+Channel…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+COVERAGE
+▾
+Branches
+1 / 1
+exercised 1 · 1 pass
+every declared branch exercised
+Endings
+0 / 0
+▾
+Rooms
+1 / 2
+◌ lamp-room
+TREE · 1 LINE
+1 PASS
+PASS
+opening-quay
+(opening)
+✓ contains "The last ferry left an hour ago, and someone has to light the lamp."
+✓ contains "The Quay"
+✓ contains "You have not stood here since you were a child, and the quay is shorter than you remember."
+✓ channel info.title is "The Quay"
+DERIVED RULES · 1
+1 PASS
+▸
+story
+1 ✓
+EXAMINABLE LENS · 11 FINDINGS
+11 NOT ANSWERED
+seed 42 · budget 30 s · every route typed
+rooms reached 2 of 2 declared
+Findings are real: each phrase was executed through the engine in the state a route first reached its room in. Absence is not proof: rooms no route reached, and prose only shown in other states, were not examined.
+Not answered · 11
+"child"
+Not answered
+in Quay
+Quay first-visit text · line 32
+"cold lamp"
+Not answered
+in Lamp Room
+Lamp Room description · line 39
+"door"
+Not answered
+in Quay
+Quay description · line 28
+"lighthouse"
+Not answered
+in Quay
+Quay description · line 28
+"loop"
+Not answered
+in Quay
+brass key description · line 51
+"quay"
+Not answered
+in Quay
+Quay first-visit text · line 32
+"quay wall"
+Not answered
+in Quay
+locker description · line 45
+"squat lighthouse"
+Not answered
+in Quay
+Quay description · line 28
+"stone quay"
+Not answered
+in Quay
+Quay description · line 28
+"tarred string"
+Not answered
+in Quay
+brass key description · line 51
+"tin locker"
+Not answered
+in Quay
+locker description · line 45
+1 card passing, 4 assertions passing, 1 rule passing

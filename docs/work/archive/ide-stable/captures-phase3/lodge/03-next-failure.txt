@@ -1,0 +1,345 @@
+LINES
+1 line · 0 fork points
+✓
+main line
+north → south
+9
+main line
+OPENING
+
+The Lodge
+
+Story v0.0.1
+
+By Test Story
+
+Porch
+
+A porch under a tin roof. A notice is nailed beside the door.
+
+contains "A porch under a tin roof."
+Not contains…
+State…
+Event…
+Channel…
+Branch…
+TURN 2
+> north
+
+Hall
+
+A long hall. The warden's desk stands before the study door, and stone steps go down to the vault at the north end.
+
+You can see a warden here.
+
+contains "A long hall."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 3
+> east
+
+Pantry
+
+Shelves of jars. A brass valve juts from the wall.
+
+You can see a brandy and a hand bell here.
+
+contains "Shelves of jars."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 4
+> turn valve
+
+The wheel squeals round. Somewhere below, water starts to drain.
+
+contains "The wheel squeals round."
+state the valve is running
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 5
+> west
+
+Hall
+
+A long hall. The warden's desk stands before the study door, and stone steps go down to the vault at the north end.
+
+You can see a warden here.
+
+contains "A long hall."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 6
+> north
+
+Vault
+
+A cold stone vault, its floor still wet.
+
+You can see a strongbox here.
+
+contains "A cold stone vault"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 7· LOCK · THE STRONGBOX IS OPEN
+> open strongbox
+
+You open the strongbox.
+
+In the strongbox you see a deed.
+
+contains "In the strongbox you see a deed."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 8
+> take deed
+
+You take the deed from the strongbox.
+
+contains "You take the deed"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 9
+> south
+
+Hall
+
+A long hall. The warden's desk stands before the study door, and stone steps go down to the vault at the north end.
+
+You can see a warden here.
+
+contains "A long hall."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 10· END STATE · LODGE-KEPT
+> south
+
+Porch
+
+A porch under a tin roof. A notice is nailed beside the door.
+
+The deed is yours, and the lodge with it.
+
+contains "The deed is yours, and the lodge with it."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+ended
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+COVERAGE
+▾
+Rule paths
+5 / 7
+exercised 5 · 5 pass · 2 skipped
+Endings
+1 / 1
+every declared ending reached
+Rooms
+5 / 5
+every declared room entered
+TREE · 1 LINE
+1 PASS
+PASS
+main line
+(opening)
+✓ contains "A porch under a tin roof."
+> north
+✓ contains "A long hall."
+> east
+✓ contains "Shelves of jars."
+> turn valve
+✓ contains "The wheel squeals round."
+✓ state the valve is running
+> west
+✓ contains "A long hall."
+> north
+✓ contains "A cold stone vault"
+> open strongbox
+✓ contains "In the strongbox you see a deed."
+✓ lock "the strongbox is open"
+> take deed
+✓ contains "You take the deed"
+> south
+✓ contains "A long hall."
+> south
+✓ ending lodge-kept
+✓ contains "The deed is yours, and the lodge with it."
+DERIVED RULES
+5 PASS 2 SKIPPED
+▸
+notice
+1 ✓
+▸
+warden
+1 ✓
+▸
+valve
+1 ✓
+▸
+ledger
+1 ✓
+▸
+story
+1 ✓
+SKIPPED · 2 · BY SHAPE
+▸
+command-lifecycle
+1
+▸
+no-claims
+1
+CLAIMS: 8 OF 8 HELD (SEED 42)
+8 HELD
+the story can be won
+HELD
+by line "main line" at turn 9
+the deed is in hand
+HELD
+by line "main line" at turn 7
+the warden has been asked about the vault
+HELD
+not reached by any line; by walk at depth 2: north / ask warden about the vault
+the ledger has been studied
+HELD
+not reached by any line; by walk at depth 7: north / east / take brandy / west / give brandy to warden / west / read ledger
+the Study is reached
+HELD
+not reached by any line; by walk at depth 6: north / east / take brandy / west / give brandy to warden / west
+the notice has been read
+HELD
+not reached by any line; by walk at depth 1: read notice
+the valve has been turned
+HELD
+by line "main line" at turn 3
+the strongbox is open
+HELD
+by line "main line" at turn 6
+lock "the strongbox is open" at line "main line" at turn 6 — held there
+EXAMINABLE LENS · 19 FINDINGS
+18 NOT ANSWERED
+seed 42 · budget 30 s · every route typed
+rooms reached 3 of 5 declared
+not reached: Study — the west way from Hall is guarded until the player deals with warden
+not reached: Vault — the north way from Hall is guarded until the player deals with valve
+Findings are real: each phrase was executed through the engine in the state a route first reached its room in. Absence is not proof: rooms no route reached, and prose only shown in other states, were not examined.
+Not answered · 18
+"brass hand bell"
+Not answered
+in Pantry
+hand bell description · line 97
+"brass valve"
+Not answered
+in Pantry
+valve description · line 80
+"brass valve juts"
+Not answered
+in Pantry
+Pantry description · line 39
+"cracked lip"
+Not answered
+in Pantry
+hand bell description · line 97
+"desk stands"
+Not answered
+in Hall
+Hall description · line 32
+"door"
+Not answered
+in Porch
+Porch description · line 17
+"grey coat"
+Not answered
+in Hall
+warden description · line 68
+"jars"
+Not answered
+in Pantry
+Pantry description · line 39
+"long hall"
+Not answered
+in Hall
+Hall description · line 32
+"porch"
+Not answered
+in Porch
+Porch description · line 17
+"sale"
+Not answered
+in Porch
+notice description · line 57
+"shelves"
+Not answered
+in Pantry
+Pantry description · line 39
+"stone steps"
+Not answered
+in Hall
+Hall description · line 32
+"study door"
+Not answered
+in Hall
+Hall description · line 32 · warden description · line 68
+"tin roof"
+Not answered
+in Porch
+Porch description · line 17
+"vault"
+Not answered
+in Hall
+Hall description · line 33
+"wall"
+Not answered
+in Pantry
+Pantry description · line 39
+"wheel handle"
+Not answered
+in Pantry
+valve description · line 80
+10 cards passing, 13 assertions passing, 5 rules passing, 2 skipped

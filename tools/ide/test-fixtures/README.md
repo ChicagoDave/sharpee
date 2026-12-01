@@ -40,3 +40,14 @@ reason this copy exists. Re-syncing it would turn the suite red for no defect.
 
 If the fixture ever needs to change, change it deliberately and update the
 assertions from a real run — never by copying Fernhill again.
+
+## `editor-measure/`
+
+`measure-1755.story` is the exact 1,755-line file (51,984 characters, 8,545 tokens) that the
+WPF, OpenSilver, web and Avalonia editor spikes measured their style passes on in
+September 2026: fernhill's head followed by ides-of-march's. It was copied byte for byte from
+the spike's own `out/measure-1755.story` on 2026-11-29, so a re-measure compares the same
+bytes and not merely a file of the same length.
+
+Consumed by `PaneHost.Tests/EditorStylePassMeasureTests.cs`. It is a measuring input, never a
+story: do not edit it, and do not compose or play it.

@@ -49,10 +49,9 @@ create the House
     phrase house-hush
   end after
 
-create the Iron Gates
+create the Iron Gates aka gates, gate
   a room
   in the Grounds
-  aka gates, gate
   north to the Gravel Drive
   south is blocked: long-road
 
@@ -71,20 +70,18 @@ create the Iron Gates
   the scrollwork. The gravel drive runs north toward the dark shape of
   the house.
 
-create the Gravel Drive
+create the Gravel Drive aka drive
   a room
   in the Grounds
-  aka drive
   south to the Iron Gates
   north to the Fountain Court
 
   The drive curves between bare lime trees, gravel crunching underfoot.
   The house looms ahead to the north; the gates are back south.
 
-create the Fountain Court
+create the Fountain Court aka court, courtyard
   a room
   in the Grounds
-  aka court, courtyard
   south to the Gravel Drive
   north to the Entrance Hall
   west to the Greenhouse
@@ -95,10 +92,9 @@ create the Fountain Court
   west; a squat brick shed hunches to the east; the front door of the
   house is north.
 
-create the Greenhouse
+create the Greenhouse aka glasshouse
   a room
   in the Grounds
-  aka glasshouse
   east to the Fountain Court
   north to Folly Hill
   north is blocked while the boiler is off: frost-sealed
@@ -107,20 +103,18 @@ create the Greenhouse
   length of the house, and a door in the north wall — glass too — leads
   up toward the folly, if it would open.
 
-create the Boiler Shed
+create the Boiler Shed aka shed
   a room
   in the Grounds
-  aka shed
   west to the Fountain Court
 
   Brick, low, and bitter with old coal dust. The estate's boiler sits
   cold as a tomb against the back wall, its pipes running off through
   the earth toward the greenhouse.
 
-create Folly Hill
+create Folly Hill aka hill
   a room
   in the Grounds
-  aka hill
   south to the Greenhouse
   north to the Folly through the folly door
 
@@ -140,10 +134,9 @@ create the Folly
     phrase fuse-catches
   end after
 
-create the Entrance Hall
+create the Entrance Hall aka hall
   a room
   in the House
-  aka hall
   south to the Fountain Court
   west to the Study
   west is blocked while Mrs Kettle is guarded: kettle-blocks
@@ -180,10 +173,9 @@ create the Pantry
   Narrow shelves of preserves and crockery. With the door shut, no one
   in the kitchen would know you were here.
 
-create the Cellar Stairs
+create the Cellar Stairs aka stairs, landing
   a room
   in the House
-  aka stairs, landing
   south to the Entrance Hall
   down to the Cellar through the cellar door
 
@@ -206,9 +198,8 @@ create the Cellar
     phrase lamplight-startle
   end on
 
-create the folly door
-  a door
-  aka warped door
+create the folly door aka warped door
+  a door, singular
 
   A stone-framed door of oak, warped and silvered by the fire. It has
   not been opened in twenty years.
@@ -217,15 +208,13 @@ create the folly door
     refuse folly-jammed
   end on
 
-create the pantry door
-  a door, lockable, starts unlocked
-  aka white door
+create the pantry door aka white door
+  a door, singular, lockable, starts unlocked
 
   A plain white-painted door with a bolt on the pantry side.
 
-create the cellar door
-  a door, lockable with the tarnished key
-  aka grey door
+create the cellar door aka grey door
+  a door, singular, lockable with the tarnished key
   score unsealed worth 5
 
   A heavy grey door, locked as long as anyone can remember. The
@@ -235,18 +224,16 @@ create the cellar door
     award unsealed
   end after
 
-create the doormat
-  aka mat
-  a supporter, scenery
+create the doormat aka mat
+  a supporter, singular, scenery
   in the Fountain Court
 
   A bristle mat worn bald in the middle, older than you are. It sits a
   little proud of the flagstone, as if something kept it from lying
   flat.
 
-create the tarnished key
-  aka key, small, crank
-  a thing, concealed
+create the tarnished key aka key, small, crank
+  a thing, singular, concealed
   on the doormat
   score found worth 5
 
@@ -256,16 +243,14 @@ create the tarnished key
     award found
   end after
 
-create the oil lamp
-  aka lamp
-  a thing, light-source, switchable
+create the oil lamp aka lamp
+  a thing, singular, light-source, switchable
   in the Cellar Stairs
 
   A hurricane lamp with a full reservoir and a clean chimney.
 
-create the boiler
-  aka furnace, cast-iron
-  a thing, scenery, switchable
+create the boiler aka furnace, cast-iron
+  a thing, singular, scenery, switchable
   in the Boiler Shed
   states: cold, filled, primed, running
   score lit worth 10
@@ -281,9 +266,8 @@ create the boiler
     award lit, once
   end on
 
-create the stopcock
-  aka cock, water valve
-  a thing, scenery
+create the stopcock aka cock, water valve
+  a thing, singular, scenery
   in the Boiler Shed
 
   A quarter-turn stopcock on the feed pipe from the rain tank.
@@ -292,9 +276,8 @@ create the stopcock
     phrase stopcock-turns
   end on
 
-create the primer plunger
-  aka primer, plunger
-  a thing, scenery, pushable
+create the primer plunger aka primer, plunger
+  a thing, singular, scenery, pushable
   in the Boiler Shed
 
   A long-handled primer plunger, worn smooth by fifty winters of use.
@@ -334,9 +317,8 @@ define machine the boiler works
     end on
 end machine
 
-create the solicitor's letter
-  aka summons
-  a thing, readable
+create the solicitor's letter aka summons
+  a thing, singular, readable
 
   The letter that brought you here: Fernhill goes to auction at dawn,
   and whatever Great-Aunt Verity hid is lost with it unless someone
@@ -349,18 +331,16 @@ create the solicitor's letter
       original deed of the estate before the fall of the hammer."
   end on
 
-create the travelling trunk
-  aka trunk
-  a container, openable
+create the travelling trunk aka trunk
+  a container, singular, openable
   holds 3
   in the Study
 
   Verity's old travelling trunk, papered with steamer labels from
   ports she never mentioned. The lid is heavy but unlocked.
 
-create the diary page
-  aka page, diary
-  a thing, readable
+create the diary page aka page, diary
+  a thing, singular, readable
   in the travelling trunk
   states: folded, read
 
@@ -375,26 +355,23 @@ create the diary page
       Fernhill, no bank and no buyer shall have the proof of it."
   end on
 
-create the half-burned letter
-  aka burned letter
-  a thing, readable with text "…arrangements with the county bank, where the deed may rest secure until…"
+create the half-burned letter aka burned letter
+  a thing, singular, readable with text "…arrangements with the county bank, where the deed may rest secure until…"
   in the travelling trunk
 
   Only the middle of the letter survived its trip through a grate. It
   seems to say the deed went to the bank in town. It seems to.
 
-create the mantel
-  aka mantelpiece, shelf
-  a supporter, scenery
+create the mantel aka mantelpiece, shelf
+  a supporter, singular, scenery
   holds 2
   in the Entrance Hall
 
   A wide stone mantel over the dead fireplace, dusted but bare except
   for a single framed photograph.
 
-create the framed photograph
-  aka photograph, photo, frame
-  a thing, scenery
+create the framed photograph aka photograph, photo, frame
+  a thing, singular, scenery
   on the mantel
 
   Verity at thirty, on the folly steps, squinting into some summer
@@ -409,85 +386,74 @@ create the framed photograph
     show image folly-photograph when client has images
   end after
 
-create the grey overcoat
-  aka overcoat, coat, verity's overcoat
-  a container, wearable
+create the grey overcoat aka overcoat, coat, verity's overcoat
+  a container, singular, wearable
   in the Entrance Hall
 
   A great grey wool overcoat hanging by the door, too heavy for
   anyone's shoulders but hers. The pockets are deep.
 
-create the winding key
-  aka clock key
-  a thing, concealed
+create the winding key aka clock key
+  a thing, singular, concealed
   in the grey overcoat
 
   A small brass crank key — the kind that winds a tall case clock.
 
-create the crowbar
-  a thing
-  aka bar, pry bar
+create the crowbar aka bar, pry bar
+  a thing, singular
   in the Cellar
 
   A forge-made crowbar, cold and certain.
 
-create the nailed crate
-  aka crate
-  a container
+create the nailed crate aka crate
+  a container, singular
   openable with the crowbar
   in the Boiler Shed
 
   A pine crate nailed shut hard, stencilled FERNHILL ESTATE — BOILER
   SPARES.
 
-create the tin opener
-  a thing
-  aka opener
+create the tin opener aka opener
+  a thing, singular
   in the nailed crate
 
   A wooden-handled tin opener, estate issue.
 
-create the brass valve handle
-  a thing
-  aka valve handle, handle
+create the brass valve handle aka valve handle, handle
+  a thing, singular
   in the nailed crate
 
   A four-spoked brass handle, sized for the boiler's water valve.
 
-create the kipper tin
-  aka tin
-  a container
+create the kipper tin aka tin
+  a container, singular
   openable with the tin opener
   in the Pantry
 
   A flat tin of kippers with no ring-pull and no mercy.
 
-create the kipper
-  aka fish
-  a thing, edible
+create the kipper aka fish
+  a thing, singular, edible
   in the kipper tin
 
   One bronze kipper, pungent enough to summon any cat in the county.
 
-create the garden shears
-  aka shears
+create the garden shears aka shears
   a thing, plural
   in the Kitchen
 
   Long-bladed garden shears, oiled and sharp — Tobias's pride, judging
   by the edge.
 
-create the sherry bottle
-  a thing
-  aka sherry, bottle
+create the sherry bottle aka sherry, bottle
+  a thing, singular
   in the Kitchen
 
   A dusty bottle of oloroso, the good stuff, hidden behind the pans at
   hip height where a housekeeper might know to look.
 
-create the vine
-  aka determined vine
-  a thing, scenery, prunable
+create the vine aka determined vine
+  a thing, singular, scenery, prunable
   in the Greenhouse
   states: seedling, flowering, fruiting
   score fruited worth 5
@@ -508,8 +474,7 @@ create the vine
     award fruited
   end after
 
-create Smoke
-  aka cat, grey cat
+create Smoke aka cat, grey cat
   a person, proper
   feedable with food the kipper
   in the Pantry
@@ -521,9 +486,8 @@ create Smoke
     phrase smoke-nose
   end on
 
-create the furnace poker
-  a thing
-  aka poker
+create the furnace poker aka poker
+  a thing, singular
   in the Boiler Shed
 
   A long iron poker for the furnace grate.
@@ -611,9 +575,8 @@ define action winding
     cannot-wind:
       That doesn't wind.
 
-create the fuse
-  aka fireworks fuse
-  a thing, scenery
+create the fuse aka fireworks fuse
+  a thing, singular, scenery
   cuttable with the garden shears
   in the Folly
   states: coiled, lit, cut
@@ -649,9 +612,8 @@ define sequence the long night
     lose dawn-comes
 end sequence
 
-create the deed box
-  aka box, steel box, silver box
-  a container
+create the deed box aka box, steel box, silver box
+  a container, singular
   openable with the silver locket
   in the Folly
 
@@ -659,9 +621,8 @@ create the deed box
   bright slot in the lid — the exact size of a locket that does not
   open like a locket.
 
-create the deed
-  aka title deed, title
-  a thing, readable
+create the deed aka title deed, title
+  a thing, singular, readable
   in the deed box
   score recovered worth 10
 
@@ -678,8 +639,7 @@ create the deed
       the family and heirs of the bearer of this instrument."
   end on
 
-create Mrs Kettle
-  aka housekeeper, kettle
+create Mrs Kettle aka housekeeper, kettle, housekeepers
   a person, proper, guard
   pronouns she
   in the Entrance Hall
@@ -695,8 +655,7 @@ create Mrs Kettle
     phrase kettle-softened when Mrs Kettle is softened
   end on
 
-create Tobias
-  aka groundskeeper
+create Tobias aka groundskeeper, groundskeepers
   a person, proper, patrol with route [the Gravel Drive, the Fountain Court, the Boiler Shed] and wait-turns 5 and announces-movement true
   pronouns he
   in the Gravel Drive
@@ -711,9 +670,8 @@ create Tobias
     phrase tobias-shrug
   end on
 
-create the silver locket
-  a thing
-  aka locket
+create the silver locket aka locket
+  a thing, singular
 
   A little silver locket on a fine chain, its face engraved with the
   folly before the fire. It is heavier than it looks, and it does not
@@ -745,9 +703,8 @@ create Wren
   Cold, underslept, and the last of the family who still believes
   Verity hid the deed.
 
-create the auction notice
-  aka notice, sign
-  a thing, scenery, readable
+create the auction notice aka notice, sign
+  a thing, singular, scenery, readable
   in the Iron Gates
 
   Fresh print on old iron: FERNHILL HOUSE AND GROUNDS, BY ORDER OF THE
@@ -759,48 +716,42 @@ create the auction notice
       arrangement with the solicitors, Messrs. Hobbes & Vane."
   end on
 
-create the lime trees
-  aka trees, limes
+create the lime trees aka trees, limes
   a thing, scenery, plural
   in the Gravel Drive
 
   Bare pollarded limes, planted two lifetimes ago, creaking in the
   wind.
 
-create the fountain
-  aka basin
-  a thing, scenery
+create the fountain aka basin
+  a thing, singular, scenery
   in the Fountain Court
 
   A dry stone basin drifted with last summer's leaves. The cherub in
   the middle has lost his nose to some hard winter.
 
-create the staging benches
-  aka benches, staging
-  a thing, scenery, plural
+create the staging benches aka benches, staging, stagings
+  a thing, scenery, plural of staging bench
   in the Greenhouse
 
   Slatted staging the length of the glasshouse, empty but for one
   determined vine at the warm end, over the buried heating pipes.
 
-create the iron pipes
-  aka pipes
+create the iron pipes aka pipes
   a thing, scenery, plural
   in the Boiler Shed
 
   Lagged iron pipes leaving the boiler's flank, running toward the
   greenhouse through the earth.
 
-create the fireplace
-  aka hearth
-  a thing, scenery
+create the fireplace aka hearth
+  a thing, singular, scenery
   in the Entrance Hall
 
   Cold ash and a firedog, under the wide stone mantel.
 
-create the case clock
-  aka clock, tall clock
-  a thing, scenery, windable
+create the case clock aka clock, tall clock
+  a thing, singular, scenery, windable
   in the Entrance Hall
   states: stopped, ticking
 
@@ -813,16 +764,14 @@ create the case clock
     emit estate-clock with hour "past midnight" when midnight
   end on
 
-create the writing desk
-  aka desk
-  a supporter, scenery
+create the writing desk aka desk
+  a supporter, singular, scenery
   in the Study
 
   A leather-topped desk under the window, its blotter still dented by
   a heavy hand.
 
-create the long curtains
-  aka curtains
+create the long curtains aka curtains
   a thing, scenery, plural
   hiding-spot with position behind
   in the Study
@@ -830,39 +779,34 @@ create the long curtains
   Floor-to-ceiling curtains of faded bottle green, deep enough to
   swallow a person whole.
 
-create the copper pans
-  aka pans
+create the copper pans aka pans, coppers
   a thing, scenery, plural
   in the Kitchen
 
   Ranks of copper pans, dull with disuse but hung in strict order.
 
-create the cold range
-  aka range, stove
-  a thing, scenery
+create the cold range aka range, stove
+  a thing, singular, scenery
   in the Kitchen
 
   A black iron range, cold to the wrist, its fire door hanging open.
 
-create the preserve shelves
-  aka shelves, preserves, jars
-  a thing, scenery, plural
+create the preserve shelves aka shelves, preserves, jars
+  a thing, scenery, plural of preserve shelf
   in the Pantry
 
   Narrow shelves of preserves in ranked jars: damson, quince, and
   things gone too dark to name.
 
-create the wall niche
-  aka niche
-  a thing, scenery
+create the wall niche aka niche
+  a thing, singular, scenery
   in the Cellar Stairs
 
   A little arched niche worn smooth at the lip — a lamp has lived here
   a long time.
 
-create the scorched dome
-  aka dome, hole
-  a thing, scenery
+create the scorched dome aka dome, hole
+  a thing, singular, scenery
   in the Folly
 
   The folly's little dome, breached by fire; the night sky shows
@@ -1129,9 +1073,8 @@ end phrase
 ## the books (per-book first-time counters), vane-story is story text no
 ## book may beat, vane-quiet is covered only by the default book.
 
-create the iron weathervane
-  aka weathervane, vane
-  a thing, scenery, pushable
+create the iron weathervane aka weathervane, vane
+  a thing, singular, scenery, pushable
   in the Iron Gates
 
   An iron weathervane on the gatepost, older than the house behind it.

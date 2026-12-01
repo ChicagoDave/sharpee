@@ -114,25 +114,22 @@ create Your Lodging
 
 ## -------------------------------------------------------------------- things
 
-create the tiring-house door
-  a door, openable, starts open, lockable with the tiring-house key, starts unlocked
-  aka door, oak, stout
+create the tiring-house door aka door, oak, stout
+  a door, singular, openable, starts open, lockable with the tiring-house key, starts unlocked
 
   A stout oak door between stage and tiring-house, usually left
   standing open so the book-holder can follow the lines.
 
-create the tiring-house key
-  a thing
+create the tiring-house key aka key
+  a thing, singular
   in the Tiring-House
-  aka key
 
   The tiring-house key, kept on a nail by the frame. Nobody has
   troubled to turn it since the house was raised.
 
-create the play-book
-  a thing
+create the play-book aka book, playbook, prompt-book, the play
+  a thing, singular
   in the Tiring-House
-  aka book, playbook, prompt-book, the play
 
   The play-book of Julius Caesar: the whole play in one fair copy,
   cued and annotated in the book-holder's hand. The Rose would pay
@@ -142,42 +139,37 @@ create the play-book
     refuse book-guarded
   end on
 
-create the property sword
-  a thing
+create the property sword aka sword, foil
+  a thing, singular
   in the Stage
-  aka sword, foil
 
   A property sword, wood beneath the silver paint. It has killed
   Caesar every morning this week.
 
-create the galleries
-  a thing, scenery
+create the galleries aka gallery, benches
+  a thing, singular, scenery
   in the Yard
-  aka gallery, benches
 
   Three rings of galleries, the seats still smelling of sap. From up
   there a man could watch everything and be watched by no one.
 
-create the plot-board
-  a thing, scenery
+create the plot-board aka plot, board
+  a thing, singular, scenery
   in the Stage
-  aka plot, board
 
   The plot of Julius Caesar, scene by scene, hung by the tiring-house
   door. There is no clown's name anywhere on it.
 
-create the property table
-  a thing, scenery
+create the property table aka properties, table
+  a thing, singular, scenery
   in the Tiring-House
-  aka properties, table
 
   Crowns of paste, a bloody cloak for Caesar, wax daggers. The tools
   of seeming.
 
-create a pot of ale
-  a thing
+create a pot of ale aka ale, pot, leather, small
+  a thing, singular of pots of ale
   in the Tavern
-  aka ale, pot, leather, small
 
   Small ale in a leather pot, the tavern's one honest good.
 
@@ -193,9 +185,8 @@ create Nick Bray
 
 ## ------------------------------------------------------------------ Will Kemp
 
-create Will Kemp
+create Will Kemp aka kemp, will, the clown
   a person, proper, very impulsive, vain
-  aka kemp, will, the clown
   in the Yard
   mood cheerful
   temperament desire over fear
@@ -370,9 +361,8 @@ end exchange
 
 ## ------------------------------------------------------------ Richard Burbage
 
-create Richard Burbage
+create Richard Burbage aka burbage, richard, the tragedian
   a person, proper, stubborn, slightly honest
-  aka burbage, richard, the tragedian
   in the Stage
   mood calm
   temperament duty over desire
@@ -522,9 +512,8 @@ end exchange
 
 ## -------------------------------------------------------- William Shakespeare
 
-create William Shakespeare
+create William Shakespeare aka shakespeare, will shakespeare, the poet
   a person, proper, cunning, slightly honest
-  aka shakespeare, will shakespeare, the poet
   in the Tiring-House
   mood calm
   temperament duty over fear
@@ -545,7 +534,7 @@ create William Shakespeare
   end goal
 
 create the pen
-  a thing, scenery
+  a thing, singular, scenery
   in the Tiring-House
   
   Ink-tipped and well-used.
@@ -674,17 +663,15 @@ end exchange
 
 ## --------------------------------------------------------------- background
 
-create the first hired man
+create the first hired man aka hired man
   a person
-  aka hired man
   in the Stage
 
   A hired man with a mended sleeve, holding a spear he has not yet
   been taught to hold. He keeps to the edges of the boards.
 
-create the boy player
+create the boy player aka boy, apprentice
   a person
-  aka boy, apprentice
   in the Tiring-House
 
   The company's boy, being sewn into Portia's gown an inch at a

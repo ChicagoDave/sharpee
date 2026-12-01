@@ -67,6 +67,10 @@ export type {
 } from './reach.js';
 
 export { analyzeStoryIR, analyzerVersionFromScript } from './analyze.js';
+export type { StoryCompiler } from './analyze.js';
+
+export { locatePhrase } from './locate.js';
+export type { SourceReader } from './locate.js';
 
 export { buildDocument, buildFailure, WORLD_INDEX_SCHEMA } from './document.js';
 export type {
@@ -93,13 +97,9 @@ export type { ProseKind, ProseSite } from './prose.js';
 export { deriveRoles, roleTable } from './roles.js';
 export type { MentionEdge, MentionRole, ResolvedMention } from './roles.js';
 
-export {
-  deriveIncomplete,
-  extractNounPhrases,
-  publishFilters,
-  readsAsThing,
-  tokenizeProse,
-} from './incomplete.js';
+// No extractor and no tokenizer: the caller supplies the story language's
+// NounExtractor (ADR-407 D8).
+export { deriveIncomplete, publishFilters, readsAsThing } from './incomplete.js';
 export { deriveUndescribed } from './undescribed.js';
 export { deriveUnnamedTools } from './unnamed.js';
 export type { UnnamedTool } from './unnamed.js';

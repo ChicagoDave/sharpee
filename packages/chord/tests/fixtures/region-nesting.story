@@ -5,9 +5,8 @@ story
   id: region-nesting
   story-version: 0.0.1
 
-create the Underground
+create the Underground aka the deep places
   a region
-  aka the deep places
 
   The sunless country beneath the hills.
 

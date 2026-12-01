@@ -42,11 +42,11 @@ describe('claimRowOf / claimsSummaryOf', () => {
 describe('the words are the report\'s', () => {
   it('the sentence beside a verdict is claimSentence, the lock lines are claimLockLine without the indent', () => {
     expect(claimWhyText(row)).toBe(claimSentence(row));
-    expect(claimWhyText(row)).toBe('by line mainline "opening-hall" at turn 2; its lock at line branch01 "hall · north" turn 3 is NOT held there');
+    expect(claimWhyText(row)).toBe('by line "opening-hall" at turn 2; its lock on line "hall · north" at turn 3 is NOT held there');
     expect(claimHeadline(row)).toBe('HELD  the Landing is reached');
-    expect(claimLockText(row, row.locks![0])).toBe('lock "the Landing is reached" at line mainline "opening-hall" at turn 2 — held there');
+    expect(claimLockText(row, row.locks![0])).toBe('lock "the Landing is reached" at line "opening-hall" at turn 2 — held there');
     expect(claimLockText(row, row.locks![1])).toBe(claimLockLine(row.name, row.locks![1]).trimStart());
-    expect(claimLockText(row, row.locks![1])).toBe('lock "the Landing is reached" at line branch01 "hall · north" at turn 3 — NOT held there: the player is in the Hall');
+    expect(claimLockText(row, row.locks![1])).toBe('lock "the Landing is reached" at line "hall · north" at turn 3 — NOT held there: the player is in the Hall');
   });
 
   it('a budget stop names the walk and the set\'s cost; an exhaustion names the set', () => {

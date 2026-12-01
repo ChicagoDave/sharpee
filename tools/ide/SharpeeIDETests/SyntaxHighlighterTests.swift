@@ -47,6 +47,13 @@ final class SyntaxHighlighterTests: XCTestCase {
             XCTAssertEqual(SyntaxHighlighter.color(for: token(.word, opener)), Theme.tokenKeyword,
                            "`\(opener)` opens a Chord 4.0 block")
         }
+        // Chord 4.2.0 (ADR-409 D7.1): the declaration every thing and door carries.
+        for declaration in ["singular", "plural"] {
+            XCTAssertEqual(SyntaxHighlighter.color(for: token(.word, declaration)), Theme.tokenKeyword,
+                           "`\(declaration)` says whether a name is singular or plural")
+        }
+        XCTAssertNil(SyntaxHighlighter.color(for: token(.word, "of")),
+                     "`of` is a prose word first and stays uncolored")
         XCTAssertNil(SyntaxHighlighter.color(for: token(.word, "lighthouse")),
                      "non-keyword words stay at base foreground")
         XCTAssertNil(SyntaxHighlighter.color(for: token(.punct, "—")))
@@ -186,6 +193,34 @@ final class SyntaxHighlighterTests: XCTestCase {
                                   with: "plain prose only\n")
         highlighter.highlight(storage)
         XCTAssertEqual(color(in: storage, of: "plain"), Theme.foreground)
+    }
+
+    /// #844 (ADR-409 D3, D7.1): the written-form `of` colors with its
+    /// declaration, and prose `of` — on the same line or in a description —
+    /// stays at base foreground.
+    func testTheWrittenFormOfColorsWithItsDeclarationAndProseOfDoesNot() {
+        let storage = highlighted("""
+        create the cactus
+          a thing, scenery, plural of cactus
+          aka pot of earth
+
+          A cactus made of spines.
+
+        create the mouse
+          a thing, singular of mice
+
+        """)
+
+        XCTAssertEqual(color(in: storage, of: "of cactus"), Theme.tokenKeyword,
+                       "`plural of` colors its `of`")
+        XCTAssertEqual(color(in: storage, of: "of mice"), Theme.tokenKeyword,
+                       "`singular of` colors its `of`")
+        XCTAssertEqual(color(in: storage, of: "of earth"), Theme.foreground,
+                       "an `of` inside a name is prose")
+        XCTAssertEqual(color(in: storage, of: "of spines"), Theme.foreground,
+                       "an `of` in a description is prose")
+        XCTAssertEqual(color(in: storage, of: "cactus\n  aka"), Theme.foreground,
+                       "the written form itself is a name, not a keyword")
     }
 
     func testHighlightHandlesCounterComparisons() {

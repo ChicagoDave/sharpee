@@ -7,21 +7,25 @@ story
   id: fixture
   story-version: 0.0.1
 
-create the Pantry, a room
+create the Pantry
+  a room
   north to the Scullery
 
   A pantry with one shelf.
 
-create the Scullery, a room
+create the Scullery
+  a room
 
   A scullery.
 
-create the jar, a thing
+create the jar
+  a thing, singular
   in the Pantry
 
   A jar.
 
-create Mab, a person
+create Mab
+  a person
   playable
   starts in the Pantry
 

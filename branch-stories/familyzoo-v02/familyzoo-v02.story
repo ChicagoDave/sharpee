@@ -7,9 +7,8 @@ story
   story-version: 0.0.2
   description: Sharpee tutorial step 2 — exits, compass directions, and `aka` synonyms.
 
-create the Zoo Entrance
+create the Zoo Entrance aka entrance, gates, gate
   a room
-  aka entrance, gates, gate
   south to the Main Path
 
   first time
@@ -23,9 +22,8 @@ create the Zoo Entrance
   A cheerful welcome sign arches over the entrance, and a small ticket
   booth sits to one side. The main path leads south into the zoo grounds.
 
-create the Main Path
+create the Main Path aka path, gravel path
   a room
-  aka path, gravel path
   east to the Petting Zoo
   west to the Aviary
 
@@ -33,16 +31,14 @@ create the Main Path
   direction signs point every which way. To the east, the petting zoo.
   To the west, the aviary. The entrance is back to the north.
 
-create the Petting Zoo
+create the Petting Zoo aka petting area, pen
   a room
-  aka petting area, pen
 
   A cheerful open-air enclosure that smells of warm hay and fur. The
   main path is back to the west.
 
-create the Aviary
+create the Aviary aka bird house, dome
   a room
-  aka bird house, dome
 
   You step inside a soaring mesh dome. Birdsong echoes off the high mesh
   overhead. The main path is back to the east.
@@ -54,26 +50,23 @@ create Alex
 
   Just an ordinary visitor to the zoo.
 
-create the welcome sign
-  a thing
-  aka sign
+create the welcome sign aka sign
+  a thing, singular
   scenery
   in the Zoo Entrance
 
   A brightly painted wooden sign reads: "WELCOME TO WILLOWBROOK FAMILY
   ZOO."
 
-create the ticket booth
-  a thing
-  aka booth
+create the ticket booth aka booth
+  a thing, singular
   scenery
   in the Zoo Entrance
 
   A small wooden booth with a "Self-Guided Tours" sign.
 
-create the direction signs
+create the direction signs aka signs, arrow signs
   a thing
-  aka signs, arrow signs
   scenery, plural
   in the Main Path
 

@@ -12,9 +12,8 @@ end before
 
 ## Room 1 — the depot, where the shift begins.
 
-create the Sorting Room
+create the Sorting Room aka depot, sorting
   a room
-  aka depot, sorting
   east to the Loading Dock
   east is blocked while the dock door is sealed: dock-sealed
 
@@ -31,18 +30,16 @@ create Postman
 
   A carrier of the United Planetary Postal Service, in regulation grey.
 
-create the sorting machine
-  a thing, scenery
+create the sorting machine aka machine, sorter
+  a thing, singular, scenery
   in the Sorting Room
-  aka machine, sorter
 
   A squat steel cabinet the size of a shuttle engine, chuckling to
   itself as it reads addresses. Its out tray is empty for now.
 
-create the mail satchel
-  a container, wearable
+create the mail satchel aka satchel, bag
+  a container, singular, wearable
   in the Sorting Room
-  aka satchel, bag
 
   A canvas satchel with the UPPS wing-and-planet badge stitched on the
   flap, worn soft at the strap.
@@ -51,10 +48,9 @@ create the mail satchel
     refuse satchel-is-yours
   end on
 
-create the route card
-  a thing, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
+create the route card aka card, route
+  a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
   in the Sorting Room
-  aka card, route
 
   A laminated card printed with today's route.
 
@@ -62,10 +58,9 @@ create the route card
     refuse card-is-yours
   end on
 
-create the dock door
-  a thing, scenery
+create the dock door aka door, loading door, dock
+  a thing, singular, scenery
   in the Sorting Room
-  aka door, loading door, dock
   states: sealed, cleared
 
   A wide steel door on the east wall, striped yellow and black. A
@@ -73,10 +68,9 @@ create the dock door
 
 ## Room 2 — the bundle in the tray, and the dock beyond the door.
 
-create the mail bundle
-  a thing
+create the mail bundle aka bundle, mail, parcels, route mail
+  a thing, singular
   in the Sorting Room
-  aka bundle, mail, parcels, route mail
 
   Three parcels strapped together by the sorter, each one stamped for
   a different world: Ceres, Titan, Kepler Station. The strap carries
@@ -87,9 +81,8 @@ create the mail bundle
     phrase dock-clears
   end after
 
-create the Loading Dock
+create the Loading Dock aka dock, loading bay, bay
   a room
-  aka dock, loading bay, bay
   west to the Sorting Room
   up to the Hold
   up is blocked while the courier ship is buttoned: ramp-up
@@ -104,20 +97,18 @@ create the Loading Dock
     phrase dock-arrival
   end after
 
-create the courier ship
-  a thing, scenery
+create the courier ship aka ship, courier, sparrow, ramp, skids
+  a thing, singular, scenery
   in the Loading Dock
-  aka ship, courier, sparrow, ramp, skids
   states: buttoned, boarding, underway
 
   A snub-nosed UPPS courier, the Sparrow, dented along one flank where
   some asteroid got the last word. Its boarding ramp is drawn up, and
   the hull plating is cold to the touch.
 
-create the loader robot
+create the loader robot aka robot, loader, unit
   a person
   in the Loading Dock
-  aka robot, loader, unit
 
   A squat loader on six rubber wheels, its cargo arms folded against
   its chest. A status light on its brow blinks amber, which means it
@@ -129,19 +120,17 @@ create the loader robot
     move the mail bundle to the Hold when the loader robot has the mail bundle
   end after
 
-create the mail crates
-  a thing, scenery
+create the mail crates aka crates, crate, stack
+  a thing, singular, scenery
   in the Loading Dock
-  aka crates, crate, stack
 
   Empty mail crates stacked three high along the west wall, every one
   stencilled UPPS and scuffed grey from the holds of a hundred ships.
 
 ## Room 3 — the robot loads the mail, and the ramp comes down.
 
-create the Hold
+create the Hold aka cargo hold, sparrow's hold, cargo bay
   a room
-  aka cargo hold, sparrow's hold, cargo bay
   down to the Loading Dock
   north to the Cockpit
   north is blocked while the cockpit hatch is dogged: hatch-latched
@@ -155,27 +144,24 @@ create the Hold
     phrase hold-arrival
   end after
 
-create the cargo netting
-  a thing, scenery
+create the cargo netting aka netting, net, nets, webbing
+  a thing, singular, scenery
   in the Hold
-  aka netting, net, nets, webbing
 
   Orange webbing strung from rib to rib, with a buckle every arm's
   length. Whatever the robot straps in here will stay put through a
   fold.
 
-create the suit locker
-  a container, openable
+create the suit locker aka locker
+  a container, singular, openable
   in the Hold
-  aka locker
 
   A tall steel locker stencilled EVA, its latch worn bright. The
   Sparrow carries one suit, and this is where it lives.
 
-create the space suit
-  a thing, wearable
+create the space suit aka suit, eva suit, pressure suit
+  a thing, singular, wearable
   in the suit locker
-  aka suit, eva suit, pressure suit
 
   A pressure suit in UPPS grey, the wing-and-planet badge on the
   shoulder. The helmet ring is scuffed from a hundred dockings.
@@ -185,10 +171,9 @@ create the space suit
     phrase preflight-complete
   end on
 
-create the cockpit hatch
-  a thing, scenery
+create the cockpit hatch aka hatch, ladder
+  a thing, singular, scenery
   in the Hold
-  aka hatch, ladder
   states: dogged, free
 
   A round hatch at the top of the ladder, dogged shut with four
@@ -196,9 +181,8 @@ create the cockpit hatch
 
 ## Room 4 — pre-flight, and the cockpit beyond the hatch.
 
-create the Cockpit
+create the Cockpit aka flight deck, bridge, nose
   a room
-  aka flight deck, bridge, nose
   south to the Hold
 
   The Sparrow's nose, two steps across. A flight couch faces a
@@ -210,26 +194,23 @@ create the Cockpit
     phrase cockpit-arrival
   end after
 
-create the flight couch
-  a thing, enterable, scenery
+create the flight couch aka couch, seat, pilot seat, chair, harness
+  a thing, singular, enterable, scenery
   in the Cockpit
-  aka couch, seat, pilot seat, chair, harness
 
   A pilot's couch with a five-point harness, the padding cracked
   along one arm where a hundred shifts have rested the same elbow.
 
-create the console
-  a thing, scenery
+create the console aka controls, switches, panel, instruments
+  a thing, singular, scenery
   in the Cockpit
-  aka controls, switches, panel, instruments
 
   Rows of guarded switches, most of them taped over with a crew's
   handwriting. One sits apart under a red cover, labelled FOLD.
 
-create the fold drive
-  a thing, switchable, scenery
+create the fold drive aka drive, fold, fold switch, red switch, switch
+  a thing, singular, switchable, scenery
   in the Cockpit
-  aka drive, fold, fold switch, red switch, switch
 
   The red-covered switch that wakes the Sparrow's fold drive. Route 7
   runs on it: Ceres is a long way to go the slow way.
@@ -247,10 +228,9 @@ create the fold drive
     refuse fold-no-abort
   end on
 
-create the viewport
-  a thing, scenery
+create the viewport aka port, window, glass
+  a thing, singular, scenery
   in the Cockpit
-  aka port, window, glass
 
   A single pane of layered glass, dark with the hangar's shadow and
   scored by a decade of dust at speed.

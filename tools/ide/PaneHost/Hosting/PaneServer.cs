@@ -7,7 +7,8 @@
 // instead of window.parent, and the host drives the page with InvokeScript
 // instead of posting into an iframe.
 //
-// Public interface: PaneServer, PaneResponse, the scheme constants.
+// Public interface: PaneServer (Resolve, LoadId, HostShimScript, PlayConsoleHookScript),
+// PaneResponse, the scheme and handler constants.
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
@@ -32,6 +33,26 @@ public sealed class PaneServer
     private readonly string? _testingSurfaceRoot;
     private readonly string? _docsRoot;
     private readonly string _sessionJson;
+
+    /// <summary>
+    /// This server's identity, fresh for every instance: 32 hex digits the injected shim
+    /// stamps on each post (<see cref="HostShimScript"/>), so a host can tell which load
+    /// of a reused view a post came from.
+    /// </summary>
+    public string LoadId { get; } = Guid.NewGuid().ToString("N");
+
+    /// <summary>The prefix a page loads theme stylesheets under.</summary>
+    public const string ThemesPrefix = "themes/";
+
+    /// <summary>
+    /// The Play page's surface chrome — the seed, the storage clear, the theme — as the shell
+    /// builds it, read each time the page is served so a Restart boots with the current pick.
+    /// Null serves the Play page without it.
+    /// </summary>
+    public Func<string>? PlaySurfaceScript { get; init; }
+
+    /// <summary>The vendored built-in themes, the fallback for a <c>themes/</c> file the bundle lacks; null for none.</summary>
+    public string? PlayThemesRoot { get; init; }
 
     /// <param name="bundleRoot">The story's dist/web/&lt;id&gt;/ directory, or null when no story is open — the docs pane needs none.</param>
     /// <param name="testingSurfaceRoot">Directory holding surface.js and surface.css, or null.</param>
@@ -58,13 +79,25 @@ public sealed class PaneServer
                 if (path.StartsWith(TestingSurfacePrefix, StringComparison.Ordinal))
                     return Serve(_testingSurfaceRoot, path.Substring(TestingSurfacePrefix.Length));
                 if (path == "index-testing.html")
-                    return Injected(_bundleRoot, path, head: HostShimScript + BootScript(_sessionJson), tail: AssetInjectorScript);
+                    return Injected(_bundleRoot, path, head: HostShimScript(LoadId) + BootScript(_sessionJson), tail: AssetInjectorScript);
                 if (path == "index.html")
-                    return Injected(_bundleRoot, path, head: HostShimScript, tail: null);
+                    return Injected(_bundleRoot, path,
+                        head: HostShimScript(LoadId) + PlayConsoleHookScript + (PlaySurfaceScript?.Invoke() ?? string.Empty),
+                        tail: null);
+                // A built-in theme the story did not ship is served from the vendored set, so
+                // the Play header can offer every theme (the macOS head's scheme handler does
+                // the same backfill). The story's own file wins when it has one.
+                if (path.StartsWith(ThemesPrefix, StringComparison.Ordinal))
+                {
+                    var own = Serve(_bundleRoot, path);
+                    return own.Status == 200 || PlayThemesRoot is null
+                        ? own
+                        : Serve(PlayThemesRoot, path.Substring(ThemesPrefix.Length));
+                }
                 return Serve(_bundleRoot, path);
             case DocsScheme:
                 if (path == "index.html")
-                    return Injected(_docsRoot, path, head: HostShimScript, tail: DocsLoadedScript);
+                    return Injected(_docsRoot, path, head: HostShimScript(LoadId), tail: DocsLoadedScript);
                 return Serve(_docsRoot, path);
             default:
                 return NotFound();
@@ -142,6 +175,36 @@ public sealed class PaneServer
     /// <summary>The script-message handler name this host registers on the WKWebView.</summary>
     public const string HostHandlerName = "sharpeeAvaloniaHost";
 
+    /// <summary>The channel the Play pane's console hook posts runtime errors on.</summary>
+    public const string PlayConsoleHandler = "playConsole";
+
+    /// <summary>
+    /// The Play pane's console hook, the macOS head's (SharpeeIDE/Play/PlayViewController.swift
+    /// consoleHookScript) through the neutral door: console.error, window error events and
+    /// unhandled rejections, each posted as one text — the message, then the stack — so a
+    /// runtime error reaches Game Errors without a web inspector. It follows the shim in the
+    /// same head script, so window.sharpeeHost exists when it runs.
+    /// </summary>
+    public const string PlayConsoleHookScript = @"
+(function () {
+  function send(text) {
+    try { window.sharpeeHost.postMessage('" + PlayConsoleHandler + @"', String(text)); } catch (e) {}
+  }
+  var origError = console.error;
+  console.error = function () { send(Array.prototype.join.call(arguments, ' ')); origError.apply(console, arguments); };
+  window.addEventListener('error', function (e) {
+    var stack = (e.error && e.error.stack) ? '\n' + e.error.stack : '';
+    send((e.message || 'Error') + stack);
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    var msg = (r && r.message) ? r.message : String(r);
+    var stack = (r && r.stack) ? '\n' + r.stack : '';
+    send(msg + stack);
+  });
+})();
+";
+
     /// <summary>
     /// The host shim. The client and the surface post through
     /// window.sharpeeHost.postMessage(channel, body) — the neutral door
@@ -156,8 +219,25 @@ public sealed class PaneServer
     /// every non-WebKit host the same ~25 lines. The pages still fall back to the
     /// WebKit address, which is what keeps the macOS app working unchanged — but
     /// that fallback is for the host that really is WKWebView, not for this one.
+    ///
+    /// EVERY POST CARRIES THE LOAD IT CAME FROM. The envelope is {handler, body, load},
+    /// where load is the <see cref="LoadId"/> of the server that served the page. One view
+    /// is reused for every story the shell opens, so without it a post sent by the previous
+    /// story's page and delivered after the next story opened is indistinguishable from the
+    /// new page's own (GH #855).
     /// </summary>
-    public const string HostShimScript = @"
+    /// <param name="loadId">The serving <see cref="PaneServer"/>'s <see cref="LoadId"/>.</param>
+    /// <returns>The shim script, ready to inject at the head of a served page.</returns>
+    /// <exception cref="ArgumentException">The load id is not 32 hex digits.</exception>
+    public static string HostShimScript(string loadId)
+    {
+        if (loadId.Length != 32 || !loadId.All(Uri.IsHexDigit))
+            throw new ArgumentException("a load id is 32 hex digits", nameof(loadId));
+        return HostShimTemplate.Replace("__SHARPEE_LOAD_ID__", loadId, StringComparison.Ordinal);
+    }
+
+    /// <summary>The shim with its load id still a placeholder; <see cref="HostShimScript"/> fills it.</summary>
+    private const string HostShimTemplate = @"
 (function () {
   // Audio off before the client boots, on every pane this host serves — not just
   // the testing page. The client awaits AudioContext.resume() on each command and
@@ -194,7 +274,7 @@ public sealed class PaneServer
   var host = {
     postMessage: function (channel, body) {
       var text = (typeof body === 'string') ? body : JSON.stringify(body);
-      native(JSON.stringify({ handler: channel, body: text }));
+      native(JSON.stringify({ handler: channel, body: text, load: '__SHARPEE_LOAD_ID__' }));
     }
   };
 
@@ -209,7 +289,8 @@ public sealed class PaneServer
   window.__sharpeeShim = {
     via: via,
     strategy: strategy,
-    installed: window.sharpeeHost === host
+    installed: window.sharpeeHost === host,
+    load: '__SHARPEE_LOAD_ID__'
   };
 
   // The one door in. The host calls this from InvokeScript; there is no parent

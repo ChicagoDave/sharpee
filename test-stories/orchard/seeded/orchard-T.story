@@ -101,7 +101,7 @@ create the Cellar
   A cool cellar of barrels, stacked three high.
 
 create the sign
-  a thing, scenery, readable
+  a thing, singular, scenery, readable
   in the Gate
 
   A painted sign, the paint lifting in curls.
@@ -110,9 +110,8 @@ create the sign
     phrase sign-text
   end on
 
-create the apple tree
-  aka tree
-  a thing, scenery, shakeable
+create the apple tree aka tree
+  a thing, singular, scenery, shakeable
   in the Rows
   states: budding, laden, picked
 
@@ -122,28 +121,24 @@ create the apple tree
     phrase tree-rests
   end after
 
-create the windfall
-  a thing
-  aka apple
+create the windfall aka apple
+  a thing, singular
 
   One perfect apple, red on the side the sun reached.
 
-create the long pole
-  aka pole
-  a thing
+create the long pole aka pole
+  a thing, singular
   in the Press House
 
   A long ash pole with a hook at the end.
 
-create the bee smoker
-  aka smoker
-  a thing, wearable
+create the bee smoker aka smoker
+  a thing, singular, wearable
 
   A bee smoker on a leather strap.
 
-create the water valve
-  aka valve
-  a thing, scenery
+create the water valve aka valve
+  a thing, singular, scenery
   in the Press House
   states: shut, running
 
@@ -155,9 +150,8 @@ create the water valve
     phrase valve-turns
   end on
 
-create the cider press
-  aka press
-  a thing, scenery, crankable
+create the cider press aka press
+  a thing, singular, scenery, crankable
   in the Press House
   states: idle, running, seized
 
@@ -169,16 +163,14 @@ create the keeper
 
   The orchard keeper, sleeves rolled, watching the press.
 
-create the crank handle
-  aka handle
-  a thing
+create the crank handle aka handle
+  a thing, singular
   in the Cellar
 
   An iron crank handle, cold from the cellar.
 
-create the old hive
-  aka hive
-  a thing, scenery
+create the old hive aka hive
+  a thing, singular, scenery
   in the Hive Yard
   states: calm, stirring, angry
 
@@ -197,7 +189,7 @@ create the old hive
   end on
 
 create the green apple
-  a thing, edible
+  a thing, singular, edible
   in the Cellar
 
   A small green apple, hard as a stone.
@@ -206,9 +198,8 @@ create the green apple
     lose bellyache
   end after
 
-create the honeycomb
-  aka comb
-  a thing
+create the honeycomb aka comb
+  a thing, singular
   in the Hive Yard
 
   A slab of honeycomb, left on the wall.

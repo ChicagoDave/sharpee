@@ -207,7 +207,7 @@ export function derivedReportLines(summary: DerivedSummary, storyFile?: string):
   const rows: string[] = [];
   const { branches, endings, rooms } = summary;
   rows.push('');
-  rows.push(`Branches exercised: ${branches.exercised} / ${branches.declared}`);
+  rows.push(`Rule paths exercised: ${branches.exercised} / ${branches.declared}`);
   if (branches.failed > 0) {
     rows.push(`Derived failures: ${branches.failed}`);
   }

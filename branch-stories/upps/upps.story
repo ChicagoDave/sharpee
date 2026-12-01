@@ -24,9 +24,8 @@ end before
 
 ## Room 1 — the depot, where the shift begins.
 
-create the Sorting Room
+create the Sorting Room aka depot, sorting
   a room
-  aka depot, sorting
   east to the Loading Dock
   east is blocked while the dock door is sealed: dock-sealed
 
@@ -52,34 +51,36 @@ create Postman
 
   A carrier of the United Planetary Postal Service, in regulation grey.
 
-create the sorting machine
-  a thing, scenery
+create the sorting machine aka machine, sorter
+  a thing, singular, scenery
   in the Sorting Room
-  aka machine, sorter
 
   A squat steel cabinet the size of a shuttle engine, chuckling to
   itself as it reads addresses. Its out tray is empty for now.
 
-create the route placard
-  a thing, attached to the sorting machine, detachable
+create the route placard aka placard, tin placard
+  a thing, singular, attached to the sorting machine, detachable
   in the Sorting Room
-  aka placard, tin placard
 
   A tin placard clipped to the machine's flank: ROUTES 4-9. The clip
   has been bent and rebent by every carrier who ever wanted it.
 
-create the inspection plate
-  a thing, attached to the sorting machine
+create the carrier
+  a thing, singular, scenery
   in the Sorting Room
-  aka plate, brass plate
+  
+  You're the only carrier here now.
+
+create the inspection plate aka plate, brass plate
+  a thing, singular, attached to the sorting machine
+  in the Sorting Room
 
   A brass plate welded to the machine's base: INSPECTED, CERES
   AUTHORITY. The weld is older than the depot.
 
-create the sample jar
-  a container, transparent, breakable, fragile
+create the sample jar aka jar, customs jar
+  a container, singular, transparent, breakable, fragile
   in the Sorting Room
-  aka jar, customs jar
   states, reversible: sealed, spilled
 
   A customs sample jar of Titan sand, labelled HOLD FOR INSPECTION in
@@ -90,10 +91,9 @@ create the sample jar
     phrase jar-spills
   end after
 
-create the parcel twine
-  a thing
+create the parcel twine aka twine, string
+  a thing, singular
   in the Sorting Room
-  aka twine, string
 
   A hank of waxed UPPS parcel twine, regulation brown.
 
@@ -101,10 +101,9 @@ create the parcel twine
     phrase twine-on-machine
   end on
 
-create the mail satchel
-  a container, wearable
+create the mail satchel aka satchel, bag
+  a container, singular, wearable
   in the Sorting Room
-  aka satchel, bag
 
   A canvas satchel with the UPPS wing-and-planet badge stitched on the
   flap, worn soft at the strap.
@@ -113,10 +112,9 @@ create the mail satchel
     refuse satchel-is-yours
   end on
 
-create the route card
-  a thing, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
+create the route card aka card, route
+  a thing, singular, readable with text "ROUTE 7: Ceres, Titan, Kepler Station. Return to depot when empty."
   in the Sorting Room
-  aka card, route
 
   A laminated card printed with today's route.
 
@@ -133,10 +131,9 @@ create the route card
     phrase quint-waved
   end after
 
-create the returns bin
-  a container, scenery
+create the returns bin aka bin, returns, return bin
+  a container, singular, scenery
   in the Sorting Room
-  aka bin, returns, return bin
 
   A steel bin under the pigeonholes, stencilled RETURNS. Anything the
   sorter cannot place ends up here.
@@ -150,20 +147,18 @@ create the returns bin
     phrase letter-returned
   end on
 
-create the canteen kiosk
-  a container, scenery, unlisted
+create the canteen kiosk aka kiosk, canteen, vending kiosk
+  a container, singular, scenery, unlisted
   in the Sorting Room
-  aka kiosk, canteen, vending kiosk
 
   A dented vending kiosk bolted beside the pigeonholes, its glass
   front scratched to frost. A card on the coin slot reads: CREW
   CREDITS ONLY. Behind the glass sit a ration bar and a flask of
   depot coffee.
 
-create the ration bar
-  a thing, costs 3 credits
+create the ration bar aka bar, ration
+  a thing, singular, costs 3 credits
   in the canteen kiosk
-  aka bar, ration
 
   A foil-wrapped UPPS ration bar, flavour unstated.
 
@@ -171,17 +166,15 @@ create the ration bar
     phrase kiosk-vends
   end after
 
-create the flask of coffee
-  a thing, costs 4 credits
+create the flask of coffee aka flask, coffee, depot coffee
+  a thing, singular of flasks of coffee, costs 4 credits
   in the canteen kiosk
-  aka flask, coffee, depot coffee
 
   A dented steel flask of depot coffee, still warm through the glass.
 
-create the dead letter
-  a thing, flammable with the disposal torch
+create the dead letter aka letter, envelope
+  a thing, singular, flammable with the disposal torch
   in the returns bin
-  aka letter, envelope
 
   A grey envelope addressed to no world anyone has heard of, stamped
   twice: UNKNOWN and RETURN TO SENDER.
@@ -195,18 +188,16 @@ create the dead letter
     phrase machine-spits-letter
   end on
 
-create the disposal torch
-  a thing
+create the disposal torch aka torch, burner, disposal
+  a thing, singular
   in the Sorting Room
-  aka torch, burner, disposal
 
   A stubby hand torch for undeliverables, its trigger worn to the
   metal. Depot rules say every dead letter ends in it.
 
-create the mail trolley
-  a thing, pushable
+create the mail trolley aka trolley, cart
+  a thing, singular, pushable
   in the Sorting Room
-  aka trolley, cart
 
   A flat-bed trolley on four hard wheels, for shifting sacks between
   the sorter and the dock.
@@ -215,10 +206,9 @@ create the mail trolley
     between the Sorting Room and the Loading Dock
   end pushing
 
-create the dock door
-  a thing, scenery
+create the dock door aka door, loading door, dock
+  a thing, singular, scenery
   in the Sorting Room
-  aka door, loading door, dock
   states: sealed, cleared
 
   A wide steel door on the east wall, striped yellow and black. A
@@ -226,10 +216,9 @@ create the dock door
 
 ## Room 2 — the bundle in the tray, and the dock beyond the door.
 
-create the mail bundle
-  a thing
+create the mail bundle aka bundle, mail, parcels, route mail
+  a thing, singular
   in the Sorting Room
-  aka bundle, mail, parcels, route mail
 
   Three parcels strapped together by the sorter, each one stamped for
   a different world: Ceres, Titan, Kepler Station. The strap carries
@@ -240,9 +229,8 @@ create the mail bundle
     phrase dock-clears
   end after
 
-create the Loading Dock
+create the Loading Dock aka dock, loading bay, bay
   a room
-  aka dock, loading bay, bay
   west to the Sorting Room
   down to the Cable Trench
 
@@ -260,10 +248,9 @@ create the Loading Dock
 ## hatch each lead outside to wherever the ship is, and the fold drive sends
 ## it where the guidance selector points. Boarding is the ramp into the Hold.
 
-create the courier ship
-  a vehicle, scenery
+create the courier ship aka ship, courier, sparrow, ramp, skids
+  a vehicle, singular, scenery
   in the Loading Dock
-  aka ship, courier, sparrow, ramp, skids
   movement: flight
   drive: control
   destinations: the Loading Dock, the Landing Pad, the Collar Vestibule
@@ -284,10 +271,9 @@ create the courier ship
     phrase ramp-is-the-robots
   end on
 
-create the loader robot
+create the loader robot aka robot, loader, unit
   a person, listener, night-vision
   in the Loading Dock
-  aka robot, loader, unit
 
   A squat loader on six rubber wheels, its cargo arms folded against
   its chest. A status light on its brow blinks amber, which means it
@@ -311,18 +297,16 @@ create the loader robot
     phrase robot-fetches-sack
   end after
 
-create the sodium lights
-  a thing, scenery
+create the sodium lights aka lights, lamps, sodium lamps, girders
+  a thing, singular, scenery
   in the Sorting Room and the Loading Dock
-  aka lights, lamps, sodium lamps, girders
 
   Sodium lamps hang in rows from girders far overhead, buzzing, and
   turn everything under them the colour of weak tea.
 
-create the call button
-  a thing, scenery, pushable
+create the call button aka button, call, red button
+  a thing, singular, scenery, pushable
   in the Loading Dock
-  aka button, call, red button
 
   A red button the size of a palm, set in a yellow plate: CALL LOADER.
 
@@ -330,10 +314,9 @@ create the call button
     play sound depot-klaxon
   end after
 
-create the floor grating
-  a thing, scenery
+create the floor grating aka grating, grate, trench
+  a thing, singular, scenery
   in the Loading Dock
-  aka grating, grate, trench
 
   A steel grating in the floor, propped open on a cable trench. It is
   black down there.
@@ -354,46 +337,40 @@ create the Cable Trench
   overhead. Lit, the cables can be seen running off under the depot
   floor toward the sorting machine.
 
-create the mail sack
-  a thing
+create the mail sack aka sack, dropped sack
+  a thing, singular
   in the Cable Trench
-  aka sack, dropped sack
 
   A canvas mail sack, dropped through the grating some shift ago and
   never missed.
 
-create the blackout lantern
-  a thing, light-source with the flint striker, starts unlit
+create the blackout lantern aka lantern, blackout lamp
+  a thing, singular, light-source with the flint striker, starts unlit
   in the Loading Dock
-  aka lantern, blackout lamp
 
   A paraffin lantern kept for power cuts, the glass sooted at the top.
 
-create the flint striker
-  a thing
+create the flint striker aka striker, flint
+  a thing, singular
   in the Loading Dock
-  aka striker, flint
 
   A steel striker on a loop of string.
 
-create the work lamp
-  a container, light-source, switchable, powered by the power cell
+create the work lamp aka lamp, work light
+  a container, singular, light-source, switchable, powered by the power cell
   in the Loading Dock
-  aka lamp, work light
 
   A heavy yellow work lamp with a battery bay in its handle.
 
-create the power cell
-  a thing
+create the power cell aka cell, battery
+  a thing, singular
   in the Loading Dock
-  aka cell, battery
 
   A fat UPPS power cell, charge light green.
 
-create the mail crates
-  a thing, scenery
+create the mail crates aka crates, crate, stack
+  a thing, singular, scenery
   in the Loading Dock
-  aka crates, crate, stack
 
   Empty mail crates stacked three high along the west wall, every one
   stencilled UPPS and scuffed grey from the holds of a hundred ships.
@@ -404,9 +381,8 @@ create the mail crates
 
 ## Room 3 — the robot loads the mail, and the ramp comes down.
 
-create the Hold
+create the Hold aka cargo hold, sparrow's hold, cargo bay
   a room
-  aka cargo hold, sparrow's hold, cargo bay
   down to outside
   down is blocked while the courier ship is not at the Loading Dock: ramp-sealed
   north to the Cockpit
@@ -421,27 +397,24 @@ create the Hold
     phrase hold-arrival
   end after
 
-create the cargo netting
-  a thing, scenery
+create the cargo netting aka netting, net, nets, webbing
+  a thing, singular, scenery
   in the Hold
-  aka netting, net, nets, webbing
 
   Orange webbing strung from rib to rib, with a buckle every arm's
   length. Whatever the robot straps in here will stay put through a
   fold.
 
-create the suit locker
-  a container, openable
+create the suit locker aka locker
+  a container, singular, openable
   in the Hold
-  aka locker
 
   A tall steel locker stencilled EVA, its latch worn bright. The
   Sparrow carries one suit, and this is where it lives.
 
-create the space suit
-  a thing, wearable
+create the space suit aka suit, eva suit, pressure suit
+  a thing, singular, wearable
   in the suit locker
-  aka suit, eva suit, pressure suit
 
   A pressure suit in UPPS grey, the wing-and-planet badge on the
   shoulder. The helmet ring is scuffed from a hundred dockings.
@@ -451,35 +424,31 @@ create the space suit
     phrase preflight-complete
   end after
 
-create the specimen jar
-  a container, openable, transparent
+create the specimen jar aka jar, sample jar, glass jar
+  a container, singular, openable, transparent
   holds 2
   in the Hold
-  aka jar, sample jar, glass jar
 
   A squat glass jar with a screw lid and a UPPS biohazard sticker half
   peeled off the side. Whatever is inside is on show whether the lid
   is on or off.
 
-create the beetle
-  a thing
+create the beetle aka bug, insect, specimen
+  a thing, singular
   in the specimen jar
-  aka bug, insect, specimen
 
   A beetle the size of a thumbnail, iridescent green, very dead, and
   addressed to a laboratory on Titan.
 
-create the coil of strapping
-  a thing, unlisted
+create the coil of strapping aka strap, straps, strapping, coil
+  a thing, singular of coils of strapping, unlisted
   in the Hold
-  aka strap, straps, strapping, coil
 
   A coil of cargo strapping, the kind the robot cuts to length.
 
-create the cockpit hatch
-  a thing, scenery
+create the cockpit hatch aka hatch, ladder
+  a thing, singular, scenery
   in the Hold
-  aka hatch, ladder
   states: dogged, free
 
   A round hatch at the top of the ladder, dogged shut with four
@@ -487,9 +456,8 @@ create the cockpit hatch
 
 ## Room 4 — pre-flight, and the cockpit beyond the hatch.
 
-create the Cockpit
+create the Cockpit aka flight deck, bridge, nose
   a room
-  aka flight deck, bridge, nose
   south to the Hold
 
   The Sparrow's nose, two steps across. A flight couch faces a
@@ -501,18 +469,16 @@ create the Cockpit
     phrase cockpit-arrival
   end after
 
-create the flight couch
-  a thing, enterable, scenery
+create the flight couch aka couch, seat, pilot seat, chair, harness
+  a thing, singular, enterable, scenery
   in the Cockpit
-  aka couch, seat, pilot seat, chair, harness
 
   A pilot's couch with a five-point harness, the padding cracked
   along one arm where a hundred shifts have rested the same elbow.
 
-create the guidance selector
-  a thing, scenery, settable
+create the guidance selector aka selector, guidance, destination selector, dial
+  a thing, singular, scenery, settable
   in the Cockpit
-  aka selector, guidance, destination selector, dial
   states, reversible: ceres, titan, kepler
 
   A three-position selector under the viewport, its pointer worn
@@ -537,27 +503,24 @@ create the guidance selector
     phrase selector-clicks
   end after
 
-create the card slot
-  a container, scenery
+create the card slot aka slot, reader, card reader
+  a container, singular, scenery
   holds 1
   in the Cockpit
-  aka slot, reader, card reader
 
   A slot in the console the width of a route card, and no wider. The
   Sparrow reads one route at a time.
 
-create the console
-  a thing, scenery
+create the console aka controls, switches, panel, instruments
+  a thing, singular, scenery
   in the Cockpit
-  aka controls, switches, panel, instruments
 
   Rows of guarded switches, most of them taped over with a crew's
   handwriting. One sits apart under a red cover, labelled FOLD.
 
-create the fold drive
-  a thing, switchable, scenery
+create the fold drive aka drive, fold, fold switch, red switch, switch
+  a thing, singular, switchable, scenery
   in the Cockpit
-  aka drive, fold, fold switch, red switch, switch
 
   The red-covered switch that wakes the Sparrow's fold drive. Route 7
   runs on it: Ceres is a long way to go the slow way.
@@ -577,27 +540,24 @@ create the fold drive
     refuse when the courier ship is under way: fold-no-abort
   end on
 
-create the flight manual
-  a thing, readable with text "UPPS COURIER, SPARROW CLASS: PILOT'S HANDBOOK. Consult the index for the system you need."
+create the flight manual aka manual, handbook, pilot's handbook
+  a thing, singular, readable with text "UPPS COURIER, SPARROW CLASS: PILOT'S HANDBOOK. Consult the index for the system you need."
   in the Cockpit
-  aka manual, handbook, pilot's handbook
 
   A ring-bound handbook, its corners soft from a decade of gloves.
   The index runs to six pages.
 
-create the viewport
-  a thing, scenery
+create the viewport aka port, window, glass
+  a thing, singular, scenery
   in the Cockpit
-  aka port, window, glass
 
   A single pane of layered glass, dark with the hangar's shadow and
   scored by a decade of dust at speed.
 
 ## Room 5 — the fold, and the airlock at the end of it.
 
-create the Airlock
+create the Airlock aka lock, port lock, port airlock
   a room
-  aka lock, port lock, port airlock
   east to the Hold
   west to outside
   west is blocked while the outer hatch is closed: hatch-shut
@@ -612,10 +572,9 @@ create the Airlock
     The deck plates here are scored where a thousand parcels have been
     dragged across them. Your boots fit the grooves.
 
-create the outer hatch
-  a thing, openable, scenery
+create the outer hatch aka hatch, outer door, wheel, slab, window
+  a thing, singular, openable, scenery
   in the Airlock
-  aka hatch, outer door, wheel, slab, window
 
   Grey steel a hand's width thick, with the wheel at chest height and
   one small window. What the window shows is whatever the Sparrow is
@@ -631,10 +590,9 @@ create the outer hatch
     phrase titan-outside when the courier ship is at the Collar Vestibule
   end after
 
-create the pressure gauge
-  a thing, scenery
+create the pressure gauge aka gauge, dial
+  a thing, singular, scenery
   in the Airlock
-  aka gauge, dial
 
   A brass-rimmed dial under scratched glass. In a fold it reads nothing
   at all, which is the point: there is nothing out there to press.
@@ -647,9 +605,8 @@ end topics
 
 ## Room 6 — Ceres, and the first of Vance's hands.
 
-create the Landing Pad
+create the Landing Pad aka pad, pad 14, pad fourteen, ceres, cement
   a room
-  aka pad, pad 14, pad fourteen, ceres, cement
   north is blocked while the pad master is unconvinced: quint-blocks
 
   Pad 14 is a circle of old cement under a black sky, its number
@@ -673,10 +630,9 @@ create the Landing Pad
 ## to nobody and the room hears it (the two clauses above). When her thread
 ## lands, they move into her block and fire only while the talk is live.
 
-create the pad master
+create the pad master aka quint, dolores, master, dolores quint, pad master quint
   a person
   in the Landing Pad
-  aka quint, dolores, master, dolores quint, pad master quint
   states: unconvinced, waved-through
   carries the tram token
 
@@ -694,9 +650,8 @@ create the pad master
     phrase quint-hands-token
   end on
 
-create the tram token
-  a thing
-  aka token, brass token, fare token
+create the tram token aka token, brass token, fare token
+  a thing, singular
 
   A brass disc stamped PIAZZI TRANSIT, ONE FARE, worn smooth on the
   side that goes into the turnstile.
@@ -707,10 +662,9 @@ define topics for the pad master
   about "the dome", "piazzi town", "the tram": phrase quint-dome
 end topics
 
-create the tram line
-  a thing, scenery
+create the tram line aka tram, line, rails, track, rail
+  a thing, singular, scenery
   in the Landing Pad
-  aka tram, line, rails, track, rail
 
   Two rails in a bed of grey dust, running north to the dome. A
   single open car sits at the pad end with its brake set.
@@ -719,10 +673,9 @@ create the tram line
 ## and the line's machine carries it to the dome and halts it there. Quint
 ## keeps the carrier out of it until the route card has been shown.
 
-create the tram car
-  a vehicle
+create the tram car aka car, open car, tram's car
+  a vehicle, singular
   in the Landing Pad
-  aka car, open car, tram's car
   movement: line
   carries: in
   drive: control
@@ -737,10 +690,9 @@ create the tram car
     refuse when the pad master is unconvinced: quint-blocks
   end on
 
-create the brake lever
-  a thing, pushable
+create the brake lever aka brake, lever
+  a thing, singular, pushable
   in the tram car
-  aka brake, lever
 
   A brake lever, set hard.
 
@@ -753,9 +705,8 @@ define phrase brake-released
   The brake comes off with a clank and the car takes up the slack.
 end phrase
 
-create the Piazzi Platform
+create the Piazzi Platform aka platform, piazzi, dome
   a room
-  aka platform, piazzi, dome
 
   The tram stops under the lip of the dome at a turnstile that takes
   one brass token and gives nothing back. Beyond it the lit streets of
@@ -765,9 +716,8 @@ create the Piazzi Platform
 ## Orbital, and the drop shuttle down to Kraken Shore. These rooms are the
 ## conveyance's exercisers; customs, the robot and Rask come with their rows.
 
-create the Collar Vestibule
+create the Collar Vestibule aka vestibule, collar, docking collar
   a room
-  aka vestibule, collar, docking collar
   east to the Shuttle Gate
 
   A ribbed steel throat where the station's collar has clamped onto
@@ -779,9 +729,8 @@ create the Collar Vestibule
     phrase collar-arrival
   end after
 
-create the Shuttle Gate
+create the Shuttle Gate aka gate, shuttle gate, departure gate
   a room
-  aka gate, shuttle gate, departure gate
   west to the Collar Vestibule
 
   A departure gate at the station's rim, one wall all window: Titan
@@ -789,10 +738,9 @@ create the Shuttle Gate
   away into it like a wire into soup. A board over the gate reads
   KRAKEN SHORE, and under it the shuttle's bay.
 
-create the drop shuttle
-  a vehicle, scenery
+create the drop shuttle aka shuttle, drop shuttle, capsule
+  a vehicle, singular, scenery
   in the Shuttle Gate
-  aka shuttle, drop shuttle, capsule
   movement: line
   carries: in
   drive: control
@@ -808,10 +756,9 @@ create the drop shuttle
     phrase kraken-arrival when the drop shuttle is at the Kraken Landing
   end after
 
-create the drop lever
-  a thing, pushable, scenery
+create the drop lever aka lever, drop, handle
+  a thing, singular, pushable, scenery
   in the drop shuttle
-  aka lever, drop, handle
 
   A lever painted DROP in letters that have been touched up more
   than once.
@@ -829,9 +776,8 @@ define sequence the drop
     phrase shuttle-window
 end sequence
 
-create the Kraken Landing
+create the Kraken Landing aka landing, kraken landing, pad
   a room
-  aka landing, kraken landing, pad
 
   A landing stage on struts above a shore of black sand and orange
   haze, the shuttle cradle at one end and a boardwalk running off

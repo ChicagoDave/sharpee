@@ -1,0 +1,1437 @@
+LINES
+11 lines · 7 fork points
+✓
+main line
+north → south
+29
+✓
+▸
+fork at turn 1
+2 lines
+✓
+▸
+fork at turn 4
+1 line
+✓
+▸
+fork at turn 10
+1 line
+✓
+▸
+fork at turn 14
+1 line
+✓
+▸
+fork at turn 16
+1 line
+✓
+▸
+fork at turn 18
+1 line
+✓
+▸
+fork at turn 21
+3 lines
+main line
+OPENING
+
+The Folly at Fernhill
+
+Story v0.3.0
+
+One cold winter night to find the deed that keeps Fernhill in the family.
+
+By The Sharpee Project
+
+Iron Gates
+
+The cab is already grinding away down the lane, its lamps swallowed by the dark. An auction notice is nailed to the left-hand gate, ruffling in the wind: FERNHILL HOUSE AND GROUNDS, BY ORDER OF THE ESTATE, AT DAWN.
+
+contains "Iron Gates"
+contains "The cab is already grinding away down the lane, its lamps swallowed by the dark. An auction notice is nailed to the left-hand gate, ruffling in the wind: FERNHILL HOUSE AND GROUNDS, BY ORDER OF THE ESTATE, AT DAWN."
+channel info.title is "The Folly at Fernhill"
+channel info.description is "One cold winter night to find the deed that keeps Fernhill in the family."
+Not contains…
+State…
+Event…
+Channel…
+Branch…
+TURN 2
+> north
+
+Gravel Drive
+
+The drive curves between bare lime trees, gravel crunching underfoot. The house looms ahead to the north; the gates are back south.
+
+You can see Tobias here.
+
+contains "Gravel Drive"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+main line
+> ask tobias about the folly
+BRANCH
+switch on boiler
+> north
+BRANCH
+south
+> north
+TURN 3
+> ask tobias about the folly
+
+The lantern stops swinging. "Twenty years I've not opened that door, and her ladyship neither." He looks up the dark hill for a long moment. "Go on then, if you must. The door's only warped, not cursed. Shoulder it."
+
+contains "The lantern stops swinging. "Twenty years I've not opened that door, and her ladyship neither." He looks up the dark hill for a long moment. "Go on then, if you must. The door's only warped, not cursed. Shoulder it.""
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 4
+> north
+
+Fountain Court
+
+A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
+
+contains "Fountain Court"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 5
+> east
+
+Boiler Shed
+
+Brick, low, and bitter with old coal dust. The estate's boiler sits cold as a tomb against the back wall, its pipes running off through the earth toward the greenhouse.
+
+You can see a nailed crate and a furnace poker here.
+
+contains "Boiler Shed"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+main line
+> turn stopcock
+BRANCH
+examine boiler
+> examine boiler
+TURN 6
+> turn stopcock
+
+You crank the stopcock a hard quarter-turn.
+
+The wind comes off the downs and worries at the bare limes.
+
+Somewhere inside the iron, water gurgles down into the jacket.
+
+contains "You crank the stopcock a hard quarter-turn."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 7
+> push plunger
+
+You push the primer plunger.
+
+The plunger meets resistance at last and thumps home. The boiler is primed.
+
+contains "You push the primer plunger."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 8
+> switch on boiler
+
+The boiler hums to life.
+
+Flame catches with a soft whump, and within moments the pipes begin to tick and stretch as warmth crawls toward the greenhouse.
+
+At the warm end of the greenhouse staging, something green stirs.
+
+The house has stopped listening for your footsteps.
+
+contains "The boiler hums to life."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 9
+> west
+
+Fountain Court
+
+A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
+
+You can see Tobias here.
+
+contains "Fountain Court"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 10
+> north
+
+Entrance Hall
+
+The heart of the house: a cold marble floor, a dead fireplace under a wide mantel, and a tall case clock standing silent against the stairs. Doors lead west to the study and east to the kitchen; a colder passage runs north.
+
+You can see a grey overcoat and Mrs Kettle here.
+
+On the mantel you see a framed photograph.
+
+You step out of the wind, and your ears sing in the sudden quiet.
+
+The house holds its old hush — mothballs, cold ash, and wax.
+
+Mrs Kettle blocks your way!
+
+contains "Entrance Hall"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 11
+> east
+
+Kitchen
+
+Copper pans hang in ranks over the cold range. The pantry door stands in the north wall.
+
+You can see garden shears and a sherry bottle here.
+
+contains "Kitchen"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+main line
+> take shears
+BRANCH
+north
+> north
+TURN 12
+> take shears
+
+Taken.
+
+contains "Taken."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 13
+> take sherry
+
+Taken.
+
+contains "Taken."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 14
+> west
+
+Entrance Hall
+
+The heart of the house: a cold marble floor, a dead fireplace under a wide mantel, and a tall case clock standing silent against the stairs. Doors lead west to the study and east to the kitchen; a colder passage runs north.
+
+You can see a grey overcoat and Mrs Kettle here.
+
+On the mantel you see a framed photograph.
+
+Mrs Kettle blocks your way!
+
+contains "Entrance Hall"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 15
+> give sherry to kettle
+
+Mrs Kettle turns the bottle to read the label, and something in her shoulders comes down an inch. "Her ladyship's oloroso. Well." She steps away from the study door. "Five minutes, mind."
+
+Somewhere beyond the grounds the last light goes out of the sky. Midnight is coming on.
+
+contains "Mrs Kettle turns the bottle to read the label, and something in her shoulders comes down an inch. "Her ladyship's oloroso. Well." She steps away from the study door. "Five minutes, mind.""
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+main line
+> south
+BRANCH
+west
+> west
+TURN 16
+> south
+
+Fountain Court
+
+A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
+
+The cold finds you the moment you step out, and means it.
+
+Far off in the village, the church bell counts another quarter hour gone.
+
+contains "Fountain Court"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 17
+> west
+
+Greenhouse
+
+Glass panes furred with frost on both sides. Staging benches run the length of the house, and a door in the north wall — glass too — leads up toward the folly, if it would open.
+
+contains "Greenhouse"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+main line
+> prune vine
+BRANCH
+x vine
+> x vine
+TURN 18
+> prune vine
+
+You take the dead growth off in three clean cuts, and the vine answers the warmth almost while you watch: a single heavy fruit swells, splits — and something small and silver slides out into the leaf mould. Verity's own way of banking.
+
+contains "You take the dead growth off in three clean cuts, and the vine answers the warmth almost while you watch: a single heavy fruit swells, splits — and something small and silver slides out into the leaf mould. Verity's own way of banking."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 19
+> take locket
+
+Taken.
+
+contains "Taken."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+main line
+> north
+BRANCH
+x vine
+> x vine
+TURN 20
+> north
+
+Folly Hill
+
+The hill rises behind the greenhouse, and on its crown stands the folly: a little stone temple, fire-scarred about the windows, that nobody has entered in twenty years.
+
+A gust rattles every pane in the greenhouse at once.
+
+contains "Folly Hill"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 21
+> open folly door
+
+You open the folly door.
+
+contains "You open the folly door."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 22
+> north
+
+Folly
+
+Soot still ghosts the walls in here, twenty years on. The night sky shows through a scorched hole in the dome, and a cache of ancient estate fireworks slumps against the far wall.
+
+You can see a deed box here.
+
+The warped door's first draught in twenty years drags across the floor — and wakes a thread of sparks in the old blasting cord. The fuse is burning toward the cache.
+
+You step out of the wind, and your ears sing in the sudden quiet.
+
+It is racing you.
+
+The fuse hisses on, eating its slow way toward the fireworks.
+
+contains "Folly"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+BRANCH
+main line
+> cut fuse with shears
+BRANCH
+take deed
+> open deed box with locket
+BRANCH
+inventory
+> take the deed
+BRANCH
+wait
+> wait
+TURN 23
+> cut fuse with shears
+
+The shears bite through the waxed cord. The spark train staggers, gutters, and dies a hand's breadth from the cache.
+
+contains "The shears bite through the waxed cord. The spark train staggers, gutters, and dies a hand's breadth from the cache."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 24
+> open deed box with locket
+
+You open the deed box.
+
+In the deed box you see a deed.
+
+Far off in the village, the church bell counts another quarter hour gone.
+
+contains "You open the deed box."
+contains "In the deed box you see a deed."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 25
+> take deed
+
+You take the deed from the deed box.
+
+Somewhere below, a door you have never opened settles on its hinges, as if it had been waiting to be yours.
+
+contains "You take the deed from the deed box."
+contains "Somewhere below, a door you have never opened settles on its hinges, as if it had been waiting to be yours."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 26
+> south
+
+Folly Hill
+
+The hill rises behind the greenhouse, and on its crown stands the folly: a little stone temple, fire-scarred about the windows, that nobody has entered in twenty years.
+
+The cold again, familiar now.
+
+contains "Folly Hill"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 27
+> south
+
+Greenhouse
+
+Glass panes furred with frost on both sides. Staging benches run the length of the house, and a door in the north wall — glass too — leads up toward the folly, if it would open.
+
+contains "Greenhouse"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 28
+> east
+
+Fountain Court
+
+A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
+
+Tobias enters from the east.
+
+contains "Fountain Court"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 29
+> south
+
+Gravel Drive
+
+The drive curves between bare lime trees, gravel crunching underfoot. The house looms ahead to the north; the gates are back south.
+
+contains "Gravel Drive"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+Branch…
+TURN 30· END STATE · FERNHILL-SAVED
+> south
+
+Iron Gates
+
+Wrought-iron gates stand open on one hinge apiece, rust freckling the scrollwork. The gravel drive runs north toward the dark shape of the house.
+
+You come down the drive with the deed of Fernhill inside your coat, and the iron gates, for the first time tonight, look like they are holding the world out rather than you in. At dawn the hammer will fall on nothing: the proof came out of the fire after all.
+
+contains "Iron Gates"
+contains "You come down the drive with the deed of Fernhill inside your coat, and the iron gates, for the first time tonight, look like they are holding the world out rather than you in. At dawn the hammer will fall on nothing: the proof came out of the fire after all."
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+ended
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+COVERAGE
+▾
+Rule paths
+37 / 63
+exercised 37 · 37 pass · 26 skipped
+▾
+Endings
+2 / 3
+◌ dawn-comes (lose) · line 612
+no line reaches it — play one and its last card becomes the END STATE card
+Rooms
+13 / 13
+every declared room entered
+TREE · 11 LINES
+11 PASS
+PASS
+main line
+(opening)
+✓ contains "Iron Gates"
+✓ contains "The cab is already grinding away down the lane, its lamps swallowed by the dark. An auction notice is nailed to the left-hand gate, ruffling in the wind: FERNHILL HOUSE AND GROUNDS, BY ORDER OF THE ESTATE, AT DAWN."
+✓ channel info.title is "The Folly at Fernhill"
+✓ channel info.description is "One cold winter night to find the deed that keeps Fernhill in the family."
+> north
+✓ contains "Gravel Drive"
+> ask tobias about the folly
+✓ contains "The lantern stops swinging. "Twenty years I've not opened that door, and her ladyship neither." He looks up the dark hill for a long moment. "Go on then, if you must. The door's only warped, not cursed. Shoulder it.""
+> north
+✓ contains "Fountain Court"
+> east
+✓ contains "Boiler Shed"
+> turn stopcock
+✓ contains "You crank the stopcock a hard quarter-turn."
+> push plunger
+✓ contains "You push the primer plunger."
+> switch on boiler
+✓ contains "The boiler hums to life."
+> west
+✓ contains "Fountain Court"
+> north
+✓ contains "Entrance Hall"
+> east
+✓ contains "Kitchen"
+> take shears
+✓ contains "Taken."
+> take sherry
+✓ contains "Taken."
+> west
+✓ contains "Entrance Hall"
+> give sherry to kettle
+✓ contains "Mrs Kettle turns the bottle to read the label, and something in her shoulders comes down an inch. "Her ladyship's oloroso. Well." She steps away from the study door. "Five minutes, mind.""
+> south
+✓ contains "Fountain Court"
+> west
+✓ contains "Greenhouse"
+> prune vine
+✓ contains "You take the dead growth off in three clean cuts, and the vine answers the warmth almost while you watch: a single heavy fruit swells, splits — and something small and silver slides out into the leaf mould. Verity's own way of banking."
+> take locket
+✓ contains "Taken."
+> north
+✓ contains "Folly Hill"
+> open folly door
+✓ contains "You open the folly door."
+> north
+✓ contains "Folly"
+> cut fuse with shears
+✓ contains "The shears bite through the waxed cord. The spark train staggers, gutters, and dies a hand's breadth from the cache."
+> open deed box with locket
+✓ contains "You open the deed box."
+✓ contains "In the deed box you see a deed."
+> take deed
+✓ contains "You take the deed from the deed box."
+✓ contains "Somewhere below, a door you have never opened settles on its hinges, as if it had been waiting to be yours."
+> south
+✓ contains "Folly Hill"
+> south
+✓ contains "Greenhouse"
+> east
+✓ contains "Fountain Court"
+> south
+✓ contains "Gravel Drive"
+> south
+✓ ending fernhill-saved
+✓ contains "Iron Gates"
+✓ contains "You come down the drive with the deed of Fernhill inside your coat, and the iron gates, for the first time tonight, look like they are holding the world out rather than you in. At dawn the hammer will fall on nothing: the proof came out of the fire after all."
+PASS
+switch on boiler
+> north
+✓ contains "Fountain Court"
+> east
+✓ contains "Boiler Shed"
+> turn stopcock
+✓ contains "You crank the stopcock"
+> push plunger
+✓ contains "You push the primer plunger."
+> switch on boiler
+✓ contains "The boiler hums to life."
+> west
+✓ contains "Fountain Court"
+> west
+✓ contains "Greenhouse"
+> north
+✓ contains "Folly Hill"
+> north
+✓ contains "The warped door doesn't shift."
+✓ not contains "The folly door is closed."
+PASS
+south
+> north
+✓ contains "Fountain Court"
+> search mat
+✓ contains "Hidden on the doormat, you discover: a tarnished key."
+> take key
+✓ contains "You take the tarnished key from the doormat."
+> north
+✓ contains "Entrance Hall"
+> north
+✓ contains "Cellar Stairs"
+> take lamp
+✓ contains "Taken."
+> switch on lamp
+✓ contains "You switch on the oil lamp."
+> unlock cellar door with key
+✓ contains "You unlock the cellar door"
+> open cellar door
+✓ contains "You open the cellar door."
+> down
+✓ contains "Cellar"
+> take crowbar
+✓ contains "Taken."
+> up
+✓ contains "Cellar Stairs"
+> south
+✓ contains "Entrance Hall"
+> south
+✓ contains "Fountain Court"
+> east
+✓ contains "Boiler Shed"
+> open crate with crowbar
+✓ contains "You open the nailed crate."
+> take opener
+✓ contains "You take the tin opener from the nailed crate."
+> west
+✓ contains "Fountain Court"
+> north
+✓ contains "Entrance Hall"
+> east
+✓ contains "Kitchen"
+> open pantry door
+✓ contains "You open the pantry door."
+> north
+✓ contains "Pantry"
+✓ contains "You can see a kipper tin and Smoke here."
+✓ state Smoke.location = Pantry
+> take tin
+✓ contains "Taken."
+> open tin with opener
+✓ contains "In the kipper tin you see a kipper."
+> take kipper
+✓ contains "You take the kipper from the kipper tin."
+> south
+✓ contains "Kitchen"
+✓ not contains "Smoke"
+✓ state Smoke.location = Pantry
+✓ state player.location = Kitchen
+> north
+✓ contains "Pantry"
+> feed cat
+✓ contains "From now on, you have a shadow."
+> south
+✓ contains "Smoke pads after you"
+✓ state Smoke.location = Kitchen
+✓ state player.location = Kitchen
+> west
+✓ contains "Entrance Hall"
+✓ contains "Smoke pads after you"
+✓ state Smoke.location = Entrance Hall
+✓ state player.location = Entrance Hall
+PASS
+examine boiler
+> examine boiler
+✓ contains "A cast-iron estate boiler, cold now, its dial at rest. Pipes run from its flank toward the greenhouse. A stopcock and a primer plunger stand ready on its flank, and a small brass plate reads: FILL. PRIME. LIGHT. IN THAT ORDER."
+> open crate
+✓ contains "You need the crowbar to open the nailed crate."
+PASS
+north
+> north
+✓ contains "The pantry door is closed."
+PASS
+west
+> west
+✓ contains "Study"
+> hide behind curtains
+✓ contains "You slip behind the long curtains."
+> look
+✓ contains "(You're hiding behind the long curtains.)"
+> come out
+✓ contains "You come out of hiding."
+PASS
+x vine
+> x vine
+✓ contains "hurried white flowers"
+PASS
+x vine
+> x vine
+✓ contains "Its one heavy fruit has come and gone"
+PASS
+take deed
+> open deed box with locket
+✓ contains "You open the deed box."
+✓ contains "In the deed box you see a deed."
+✓ lock "the deed box is open"
+> take deed
+✓ contains "You take the deed from the deed box."
+PASS
+inventory
+> take the deed
+✓ contains "You can't see any such thing."
+> inventory
+✓ not contains "deed box"
+PASS
+wait
+> wait
+✓ contains "Time passes"
+> wait
+✓ contains "Time passes"
+> wait
+✓ ending fuse-blast
+✓ contains "The cache goes up in one white roar"
+✓ not contains "Sparks walk the waxed cord"
+DERIVED RULES
+37 PASS 26 SKIPPED
+▸
+Cellar
+2 ✓
+▸
+folly door
+1 ✓
+▸
+cellar door
+1 ✓
+▸
+boiler
+2 ✓
+▸
+stopcock
+1 ✓
+▸
+primer plunger
+1 ✓
+▸
+solicitor's letter
+1 ✓
+▸
+diary page
+1 ✓
+▸
+vine
+5 ✓
+▸
+Smoke
+1 ✓
+▸
+furnace poker
+1 ✓
+▸
+fuse
+2 ✓
+▸
+deed
+2 ✓
+▸
+Mrs Kettle
+2 ✓
+▸
+Tobias
+5 ✓
+▸
+auction notice
+1 ✓
+▸
+iron weathervane
+3 ✓
+▸
+case clock
+3 ✓
+▸
+story
+2 ✓
+SKIPPED · 26 · BY SHAPE
+▸
+condition-chance
+3
+▸
+command-lifecycle
+5
+▸
+subject-unreachable
+1
+▸
+negation
+1
+▸
+no-claims
+6
+▸
+predicate-has
+3
+▸
+machine-state
+3
+▸
+command-schedule
+4
+CLAIMS: 8 OF 8 HELD (SEED 42)
+8 HELD
+the story can be won
+HELD
+by line "main line" at turn 29
+the deed is in hand
+HELD
+by line "main line" at turn 24
+Tobias has been asked about the folly
+HELD
+by line "main line" at turn 2
+the diary page has been read
+HELD
+not reached by any line; by walk at depth 10: north / north / north / east / take sherry bottle / west / give sherry bottle to Mrs Kettle / west / open travelling trunk / read diary page
+the Study is reached
+HELD
+by line "west" at turn 15
+the auction notice has been read
+HELD
+not reached by any line; by walk at depth 1: read auction notice
+the stopcock has been turned
+HELD
+by line "main line" at turn 5
+the deed box is open
+HELD
+by line "main line" at turn 23
+lock "the deed box is open" at line "take deed" at turn 22 — held there
+EXAMINABLE LENS · 138 FINDINGS
+134 NOT ANSWERED
+seed 42 · budget 30 s · every route typed
+rooms reached 9 of 13 declared
+not reached: Folly Hill — the north way from Greenhouse is guarded until the player deals with boiler, stopcock, primer plunger
+not reached: Folly — it lies beyond Folly Hill, and the north way from Greenhouse is guarded until the player deals with boiler, stopcock, primer plunger
+not reached: Study — the west way from Entrance Hall is guarded until the player deals with Mrs Kettle
+not reached: Cellar — the down way from Cellar Stairs is locked until the player deals with cellar door, tarnished key
+Findings are real: each phrase was executed through the engine in the state a route first reached its room in. Absence is not proof: rooms no route reached, and prose only shown in other states, were not examined.
+Not answered · 134
+"dawn"
+Not answered
+in Iron Gates, Gravel Drive, Fountain Court, Entrance Hall, Greenhouse, Boiler Shed, Kitchen, Cellar Stairs, Pantry
+Iron Gates first-visit text · line 67 · auction notice description · line 711 · solicitor's letter description · line 323
+"fernhill"
+Not answered
+in Iron Gates, Gravel Drive, Fountain Court, Entrance Hall, Greenhouse, Boiler Shed, Kitchen, Cellar Stairs, Pantry
+solicitor's letter description · line 323
+"house"
+Not answered
+in Iron Gates, Gravel Drive, Fountain Court, Entrance Hall, Greenhouse
+Iron Gates description · line 71 · iron weathervane description · line 1080 · Gravel Drive description · line 80 · Fountain Court description · line 93 · Entrance Hall description · line 146 · Greenhouse description · line 103
+"bolt"
+Not answered
+in Kitchen, Pantry
+pantry door description · line 214
+"door"
+Not answered
+in Entrance Hall, Greenhouse
+grey overcoat description · line 393 · Greenhouse description · line 103
+"greenhouse"
+Not answered
+in Fountain Court, Boiler Shed
+Fountain Court description · line 91 · Boiler Shed description · line 113 · boiler description · line 259 · iron pipes description · line 745
+"kitchen"
+Not answered
+in Entrance Hall, Pantry
+Entrance Hall description · line 149 · Pantry description · line 174
+"north wall"
+Not answered
+in Greenhouse, Kitchen
+Greenhouse description · line 103 · Kitchen description · line 167
+"order"
+Not answered
+in Iron Gates, Boiler Shed
+Iron Gates first-visit text · line 66 · auction notice description · line 710 · boiler description · line 261
+"plain white-painted door"
+Not answered
+in Kitchen, Pantry
+pantry door description · line 214
+"all weathers"
+Not answered
+in Gravel Drive
+Tobias description · line 665
+"back wall"
+Not answered
+in Boiler Shed
+Boiler Shed description · line 112
+"bare landing"
+Not answered
+in Cellar Stairs
+Cellar Stairs description · line 182
+"bare lime trees"
+Not answered
+in Gravel Drive
+Gravel Drive description · line 79
+"black iron range"
+Not answered
+in Kitchen
+cold range description · line 792
+"brick"
+Not answered
+in Boiler Shed
+Boiler Shed description · line 111
+"brick shed hunches"
+Not answered
+in Fountain Court
+Fountain Court description · line 92
+"bristle mat"
+Not answered
+in Fountain Court
+doormat description · line 231
+"buried heating pipes"
+Not answered
+in Greenhouse
+staging benches description · line 738
+"buried pipes"
+Not answered
+in Greenhouse
+vine description · line 461
+"cab"
+Not answered
+in Iron Gates
+Iron Gates first-visit text · line 64
+"cast-iron estate boiler"
+Not answered
+in Boiler Shed
+boiler description · line 258
+"cellar steps"
+Not answered
+in Cellar Stairs
+Cellar Stairs description · line 182
+"cherub"
+Not answered
+in Fountain Court
+fountain description · line 730
+"clean chimney"
+Not answered
+in Cellar Stairs
+oil lamp description · line 250
+"cold ash"
+Not answered
+in Entrance Hall
+fireplace description · line 751
+"colder passage"
+Not answered
+in Entrance Hall
+Entrance Hall description · line 149
+"court"
+Not answered
+in Fountain Court
+Fountain Court description · line 90
+"crockery"
+Not answered
+in Pantry
+Pantry description · line 173
+"damson"
+Not answered
+in Pantry
+preserve shelves description · line 798
+"dead fireplace"
+Not answered
+in Entrance Hall
+Entrance Hall description · line 146 · mantel description · line 370
+"dial"
+Not answered
+in Boiler Shed
+boiler description · line 258
+"doors"
+Not answered
+in Entrance Hall
+Entrance Hall description · line 148
+"drive"
+Not answered
+in Gravel Drive
+Gravel Drive description · line 79
+"dry fountain"
+Not answered
+in Fountain Court
+Fountain Court description · line 90
+"dry stone basin"
+Not answered
+in Fountain Court
+fountain description · line 730
+"dusty bottle"
+Not answered
+in Kitchen
+sherry bottle description · line 452
+"estate"
+Not answered
+in Iron Gates
+Iron Gates first-visit text · line 67 · auction notice description · line 711
+"feed pipe"
+Not answered
+in Boiler Shed
+stopcock description · line 273
+"fernhill estate"
+Not answered
+in Boiler Shed
+nailed crate description · line 413
+"fernhill house"
+Not answered
+in Iron Gates
+Iron Gates first-visit text · line 66 · auction notice description · line 710
+"fire door"
+Not answered
+in Kitchen
+cold range description · line 792
+"firedog"
+Not answered
+in Entrance Hall
+fireplace description · line 751
+"flagstone"
+Not answered
+in Fountain Court
+doormat description · line 232
+"flank"
+Not answered
+in Boiler Shed
+boiler description · line 259 · iron pipes description · line 744
+"flat tin"
+Not answered
+in Pantry
+kipper tin description · line 433
+"folly steps"
+Not answered
+in Entrance Hall
+framed photograph description · line 377
+"fresh print"
+Not answered
+in Iron Gates
+auction notice description · line 710
+"front door"
+Not answered
+in Fountain Court
+Fountain Court description · line 90
+"frost"
+Not answered
+in Greenhouse
+Greenhouse description · line 102 · vine description · line 463
+"full reservoir"
+Not answered
+in Cellar Stairs
+oil lamp description · line 250
+"furnace grate"
+Not answered
+in Boiler Shed
+furnace poker description · line 493
+"gatepost"
+Not answered
+in Iron Gates
+iron weathervane description · line 1080
+"gates"
+Not answered
+in Gravel Drive
+Gravel Drive description · line 80
+"glass"
+Not answered
+in Greenhouse
+Greenhouse description · line 102
+"glass panes"
+Not answered
+in Greenhouse
+Greenhouse description · line 102
+"glasshouse"
+Not answered
+in Greenhouse
+staging benches description · line 737
+"good stuff"
+Not answered
+in Kitchen
+sherry bottle description · line 452
+"gravel"
+Not answered
+in Gravel Drive
+Gravel Drive description · line 79
+"gravel drive"
+Not answered
+in Iron Gates
+Iron Gates description · line 70
+"greenhouse glimmers"
+Not answered
+in Fountain Court
+Fountain Court description · line 91
+"grey wool overcoat"
+Not answered
+in Entrance Hall
+grey overcoat description · line 393
+"hard winter"
+Not answered
+in Fountain Court
+fountain description · line 731
+"heart"
+Not answered
+in Entrance Hall
+Entrance Hall description · line 146
+"heavy grey door"
+Not answered
+in Cellar Stairs
+cellar door description · line 220
+"hinge apiece"
+Not answered
+in Iron Gates
+Iron Gates description · line 69
+"house looms"
+Not answered
+in Gravel Drive
+Gravel Drive description · line 80
+"housekeeper"
+Not answered
+in Kitchen
+sherry bottle description · line 453
+"hurricane lamp"
+Not answered
+in Cellar Stairs
+oil lamp description · line 250
+"keyhole"
+Not answered
+in Cellar Stairs
+cellar door description · line 221
+"kippers"
+Not answered
+in Pantry
+kipper tin description · line 433
+"knee"
+Not answered
+in Gravel Drive
+Tobias description · line 666
+"knitting"
+Not answered
+in Entrance Hall
+Mrs Kettle description · line 649
+"lamps"
+Not answered
+in Iron Gates
+Iron Gates first-visit text · line 64
+"lane"
+Not answered
+in Iron Gates
+Iron Gates first-visit text · line 64
+"leaves"
+Not answered
+in Fountain Court
+Fountain Court description · line 91 · fountain description · line 730
+"left-hand gate"
+Not answered
+in Iron Gates
+Iron Gates first-visit text · line 65
+"length"
+Not answered
+in Greenhouse
+Greenhouse description · line 103 · staging benches description · line 737
+"lifetimes"
+Not answered
+in Gravel Drive
+lime trees description · line 723
+"lip"
+Not answered
+in Cellar Stairs
+wall niche description · line 805
+"little brass door"
+Not answered
+in Entrance Hall
+case clock description · line 759
+"little proud"
+Not answered
+in Fountain Court
+doormat description · line 232
+"long iron poker"
+Not answered
+in Boiler Shed
+furnace poker description · line 493
+"long-handled primer plunger"
+Not answered
+in Boiler Shed
+primer plunger description · line 283
+"narrow shelves"
+Not answered
+in Pantry
+Pantry description · line 173 · preserve shelves description · line 798
+"nose"
+Not answered
+in Fountain Court
+fountain description · line 731
+"old iron"
+Not answered
+in Iron Gates
+auction notice description · line 710
+"oloroso"
+Not answered
+in Kitchen
+sherry bottle description · line 452
+"pantry mice"
+Not answered
+in Pantry
+Smoke description · line 482
+"paved court"
+Not answered
+in Fountain Court
+Fountain Court description · line 90
+"pine"
+Not answered
+in Boiler Shed
+nailed crate description · line 413
+"pipes"
+Not answered
+in Greenhouse
+vine description · line 462 · staging benches description · line 738
+"pockets"
+Not answered
+in Entrance Hall
+grey overcoat description · line 394
+"pride"
+Not answered
+in Kitchen
+garden shears description · line 445
+"primer plunger stand"
+Not answered
+in Boiler Shed
+boiler description · line 259
+"quarter-turn stopcock"
+Not answered
+in Boiler Shed
+stopcock description · line 273
+"quince"
+Not answered
+in Pantry
+preserve shelves description · line 798
+"rain tank"
+Not answered
+in Boiler Shed
+stopcock description · line 273
+"ranks"
+Not answered
+in Kitchen
+Kitchen description · line 166 · copper pans description · line 786
+"ring-pull"
+Not answered
+in Pantry
+kipper tin description · line 433
+"rounds"
+Not answered
+in Gravel Drive
+Tobias description · line 665
+"scrollwork"
+Not answered
+in Iron Gates
+Iron Gates description · line 70
+"shoulders"
+Not answered
+in Entrance Hall
+grey overcoat description · line 394
+"sides"
+Not answered
+in Greenhouse
+Greenhouse description · line 102
+"single framed photograph"
+Not answered
+in Entrance Hall
+mantel description · line 371
+"small brass plate"
+Not answered
+in Boiler Shed
+boiler description · line 260
+"smoke-grey cat"
+Not answered
+in Pantry
+Smoke description · line 482
+"stairs"
+Not answered
+in Entrance Hall
+Entrance Hall description · line 148
+"stand"
+Not answered
+in Iron Gates
+Iron Gates description · line 69
+"storm lantern"
+Not answered
+in Gravel Drive
+Tobias description · line 665
+"strict order"
+Not answered
+in Kitchen
+copper pans description · line 786
+"study"
+Not answered
+in Entrance Hall
+Entrance Hall description · line 148 · Mrs Kettle description · line 649
+"study door"
+Not answered
+in Entrance Hall
+Mrs Kettle description · line 649
+"summer"
+Not answered
+in Entrance Hall
+framed photograph description · line 377
+"tomb"
+Not answered
+in Boiler Shed
+Boiler Shed description · line 112
+"underfoot"
+Not answered
+in Gravel Drive
+Gravel Drive description · line 79
+"visitors"
+Not answered
+in Entrance Hall
+Mrs Kettle description · line 650
+"wide mantel"
+Not answered
+in Entrance Hall
+Entrance Hall description · line 147
+"wide stone mantel"
+Not answered
+in Entrance Hall
+mantel description · line 370 · fireplace description · line 751
+"winding hole"
+Not answered
+in Entrance Hall
+case clock description · line 758
+"winters"
+Not answered
+in Boiler Shed
+primer plunger description · line 283
+"wrist"
+Not answered
+in Kitchen
+cold range description · line 792
+"wrought-iron"
+Not answered
+in Iron Gates
+Iron Gates description · line 69
+11 more not a thing an author could implement; not listed
+85 cards passing, 107 assertions passing, 37 rules passing, 26 skipped

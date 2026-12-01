@@ -35,7 +35,7 @@
 
 import { DEFAULT_AUTO_ASSERTION_POLICY, proseTextLinesOf } from '@sharpee/branch-tester/auto-assertion';
 import { postToHost } from '@sharpee/platform-browser/host-bridge';
-import { endingOf, endingIdOf, blocksCommand } from './ending.js';
+import { endingOf, endingIdOf, blocksCommand, endedPromptOf } from './ending.js';
 import { visitPlanOf, type LineVisit, type ReplayStep } from './visit.js';
 import { verdictOfResult } from './line-verdict.js';
 import { outlineOf, positionOf } from './outline.js';
@@ -57,6 +57,7 @@ import { showListPicker, showNotice, showStatePicker, type StateFact } from './p
 import { applyLockWritten, decodeLockResult, lockArgumentsOf, type LockStep } from './lock';
 import { showLockSheet } from './lock-sheet';
 import { beginRun, createRunState, finishRun, foldRunLine, type RunVisitTarget } from './run';
+import { applyFixPost, openSourcePost } from './lens';
 import { captureBaseline, evaluateStaleness as judgeStaleness, restoreRun, storedRunOf, type StoredRun } from './staleness';
 import { busyLabel } from './busy';
 
@@ -215,6 +216,52 @@ let lastTreeFiles: TreeFiles = {};
  * "the engine is in the 'stopped' phase" turns, every assertion failing.
  */
 let storyEnded = false;
+
+/**
+ * The input row's prompt as the platform's prompt renderer last wrote it —
+ * the label beside the input and the input's placeholder. The tab shows its
+ * own words there while the story has ended (finding C-8) and hands the row
+ * back when it is live again.
+ */
+const platformPrompt = { label: '>', placeholder: '' };
+
+/** The prompt label the story page provides beside the input. */
+function promptLabel(): HTMLElement | null {
+  return document.querySelector<HTMLElement>('.sharpee-input-prompt, [data-role="prompt"], #sharpee-input-prompt');
+}
+
+/** Show the prompt the story's state calls for: the tab's words while ended. */
+function showPrompt(): void {
+  const label = promptLabel();
+  const input = document.getElementById('command-input') as HTMLInputElement | null;
+  const want = endedPromptOf(storyEnded, platformPrompt);
+  if (label && label.textContent !== want.label) label.textContent = want.label;
+  if (input && input.placeholder !== want.placeholder) input.placeholder = want.placeholder;
+}
+
+/**
+ * Keep up with the platform's prompt renderer: anything it writes is its
+ * prompt, remembered for when the story is live again, and while the story
+ * has ended the tab's words go straight back over it.
+ */
+function watchPrompt(): void {
+  const label = promptLabel();
+  const input = document.getElementById('command-input') as HTMLInputElement | null;
+  const observer = new MutationObserver(() => {
+    const ours = endedPromptOf(true, platformPrompt);
+    if (label && label.textContent !== ours.label) platformPrompt.label = label.textContent ?? '';
+    if (input && input.placeholder !== ours.placeholder) platformPrompt.placeholder = input.placeholder;
+    if (storyEnded) showPrompt();
+  });
+  if (label) {
+    platformPrompt.label = label.textContent ?? platformPrompt.label;
+    observer.observe(label, { childList: true, characterData: true, subtree: true });
+  }
+  if (input) {
+    platformPrompt.placeholder = input.placeholder;
+    observer.observe(input, { attributes: true, attributeFilter: ['placeholder'] });
+  }
+}
 
 
 /** Per-ordinal synthesis source for compose. */
@@ -490,12 +537,20 @@ const cards = new CardsView(model, {
     postToBridge({ run: true });
   },
   runColumn: () => runState,
-  onOpenSource(file, line) {
+  onOpenSource(file, line, range) {
     // A span in the run column is a place in the author's source: the host
     // opens the editor there (GH #524 Phase 2). `file` is relative to the
     // story file's directory, or null for the story file itself — the host
-    // resolves it, since only the host knows where the story lives.
-    postToBridge({ openSource: { file, line } });
+    // resolves it, since only the host knows where the story lives. A lens
+    // card adds the phrase's range (ADR-408 D9): the column and the length
+    // in UTF-16 code units; a request without one opens the line (AC-6).
+    postToBridge({ openSource: openSourcePost(file, line, range) });
+  },
+  onApplyFix(fix) {
+    // A Singular/plural card's edit (ADR-409 D7.4): the host applies it to
+    // the source exactly as it applies a compose diagnostic's fix; the next
+    // Run's lens shows whether the finding cleared (AC-12).
+    postToBridge({ applyFix: applyFixPost(fix) });
   },
   assertionLines: assertionLinesFor,
   characterExplain: characterExplainFor,
@@ -794,6 +849,10 @@ function deliver(raw: unknown): void {
     // lineage. Cleared here as well as from the channel, because the new boot
     // has no previous value to send `null` from.
     storyEnded = false;
+  }
+  showPrompt();
+
+  if (record.restart === true) {
     dropBeforeFence = false;
     if (expectDriverFence) {
       // A driver fork/switch boot — a fresh line, never a dead session.
@@ -1276,6 +1335,7 @@ if (admission.document) {
 if (admission.writeLocked) documentWriteLocked = true;
 if (admission.notice) cards.setNotice(admission.notice);
 
+watchPrompt();
 for (const record of queued) deliver(record);
 
 if (loadedDocument && model.document.cards.length > 0) {

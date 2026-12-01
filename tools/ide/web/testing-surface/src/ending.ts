@@ -16,7 +16,8 @@
  *   both are surrogates, and D3a exists because four namings of one fact was
  *   the defect.
  *
- * Public interface: EndingState, endingOf, endingIdOf, blocksCommand.
+ * Public interface: EndingState, endingOf, endingIdOf, blocksCommand,
+ *   ENDED_PROMPT_LABEL, ENDED_PROMPT_HINT, endedPromptOf.
  * Owner context: tools/ide — the testing play surface's web bundle.
  */
 
@@ -89,4 +90,30 @@ export function endingIdOf(captures: readonly Capture[] | undefined): string | u
 export function blocksCommand(command: string): boolean {
   const meta = new Set(['restart', 'restore', 'quit', 'undo']);
   return !meta.has(command.trim().toLowerCase());
+}
+
+/**
+ * The input row's label while the story has ended, in place of the player's
+ * "[The story has ended. RESTART, RESTORE or UNDO]" (finding C-8). In this
+ * tab a restart is a whole-tree replay, so the player's words point the
+ * author at the wrong thing.
+ */
+export const ENDED_PROMPT_LABEL = 'ended';
+
+/** The input's placeholder while the story has ended: what the author can do. */
+export const ENDED_PROMPT_HINT = 'the story ended on this line — branch from an earlier card to play on';
+
+/**
+ * What the input row shows: the tab's words while the story has ended, the
+ * platform's prompt otherwise.
+ *
+ * @param ended whether the story has ended on the line in view
+ * @param platform the label and placeholder the platform's prompt renderer last wrote
+ * @returns the label and placeholder to show
+ */
+export function endedPromptOf(
+  ended: boolean,
+  platform: { label: string; placeholder: string },
+): { label: string; placeholder: string } {
+  return ended ? { label: ENDED_PROMPT_LABEL, placeholder: ENDED_PROMPT_HINT } : platform;
 }

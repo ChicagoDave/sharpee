@@ -21,7 +21,8 @@ internal sealed record PaneRow(string Label, int Level, bool IsHeader, string? P
 /// <summary>The project pane: typed groups over a real story folder.</summary>
 public sealed class ProjectPaneView : DrawnSurface
 {
-    private const double RowHeight = 20;
+    /// <summary>Tall enough for panel text at the chosen font and size.</summary>
+    private static double RowHeight => FontPreference.PanelRowHeight;
     private const double Indent = 14;
     private const double Pad = 10;
 
@@ -88,7 +89,8 @@ public sealed class ProjectPaneView : DrawnSurface
                 context.FillRectangle(ThemeTokens.Border, new Rect(0, y, Bounds.Width, RowHeight));
 
             var brush = row.IsHeader ? ThemeTokens.ForegroundFaint : ThemeTokens.Foreground;
-            var text = Text(row.Label, row.IsHeader ? 10 : 11.5, brush, bold: row.IsHeader);
+            var size = FontPreference.PanelSize;
+            var text = Text(row.Label, row.IsHeader ? size - 1 : size, brush, bold: row.IsHeader);
             context.DrawText(text, new Point(Pad + row.Level * Indent, y + (RowHeight - text.Height) / 2));
             y += RowHeight;
         }

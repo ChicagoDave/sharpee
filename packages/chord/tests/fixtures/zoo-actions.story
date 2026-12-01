@@ -98,8 +98,7 @@ define trait feedable
   end on
 end trait
 
-create the pygmy goats
-  aka goats
+create the pygmy goats aka goats
   a thing, plural
   in the Petting Zoo
   pettable with kind goats
@@ -112,17 +111,15 @@ create the pygmy goats
     award fed
   end after
 
-create the handful of feed
-  a thing
-  aka feed
+create the handful of feed aka feed
+  a thing, singular of handfuls of feed
   in the Petting Zoo
 
   A waxy paper cone of pellets.
 
-create the garden snake
-  aka snake
+create the garden snake aka snake
   in the Petting Zoo
-  a thing, pettable with kind snake
+  a thing, singular, pettable with kind snake
 
   Coiled behind glass, radiating disdain.
 

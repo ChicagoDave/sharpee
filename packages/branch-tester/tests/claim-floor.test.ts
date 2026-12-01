@@ -108,18 +108,18 @@ describe('the runner under a floor', () => {
       ['the note leaves the Hall', 'unproven', 'exhaustion'],
       ['the note is in the Landing', 'unproven', 'exhaustion'],
     ]);
-    expect(result.claims[0].line).toEqual({ id: 'branch01', label: 'landing · south', turn: 3 });
+    expect(result.claims[0].line).toEqual({ id: 'branch01', label: 'south', turn: 3 });
     expect([result.held, result.unproven]).toEqual([2, 2]);
     // One walk, for the two claims no line reached, under the declared set.
     expect(result.walks).toHaveLength(1);
     expect(result.walks[0].claims.map((claim) => claim.name)).toEqual(['the note leaves the Hall', 'the note is in the Landing']);
 
     const report = formatClaimsRun(result);
-    expect(report).toContain('HELD  the note has been read — by line branch01 "landing · south" at turn 3');
-    expect(report).toContain('HELD  the Landing is reached — by line mainline "opening-hall" at turn 1');
+    expect(report).toContain('HELD  the note has been read — by line "south" at turn 3');
+    expect(report).toContain('HELD  the Landing is reached — by line "main line" at turn 1');
     expect(report).toContain('UNPROVEN  the note is in the Landing — not reached by any line; no reachable state under its set satisfies it');
     expect(report).toContain('UNPROVEN  the note leaves the Hall — not reached by any line; no reachable state under its set satisfies it');
-    expect(report).toContain('  lock "the Landing is reached" at line mainline "opening-hall" at turn 1 — held there');
+    expect(report).toContain('  lock "the Landing is reached" at line "main line" at turn 1 — held there');
   }, 60_000);
 
   it('AC-3a: a claim beyond the walk\'s depth budget is still held by the line that reached it', async () => {

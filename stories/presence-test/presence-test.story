@@ -18,9 +18,8 @@ create the Barn
 
   A dim barn. The hall is back to the west.
 
-create the owl
-  a thing
-  aka bird
+create the owl aka bird
+  a thing, singular
   in the Barn
 
   A barn owl on a rafter.

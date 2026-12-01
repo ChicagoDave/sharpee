@@ -40,7 +40,7 @@ describe('the Coverage strip', () => {
     expect(endings).toEqual({
       declared: 3,
       reached: 2,
-      unreached: [{ id: 'bellyache', statement: 'lose', line: 203, file: null }],
+      unreached: [{ id: 'bellyache', statement: 'lose', line: 195, file: null }],
       unnamed: [],
     });
   });
@@ -51,10 +51,10 @@ describe('the Coverage strip', () => {
 
   it('the human report on stderr reads the same three ratios as the wire, from the same run', () => {
     const { branches, endings, rooms } = derivedSummary(run);
-    expect(run.stderr).toContain(`Branches exercised: ${branches.exercised} / ${branches.declared}`);
+    expect(run.stderr).toContain(`Rule paths exercised: ${branches.exercised} / ${branches.declared}`);
     expect(run.stderr).toContain(`Not exercised (${branches.gaps.length}):`);
     expect(run.stderr).toContain(`Endings reached: ${endings.reached} / ${endings.declared}`);
-    expect(run.stderr).toContain('  orchard.story:203 · bellyache (lose)');
+    expect(run.stderr).toContain('  orchard.story:195 · bellyache (lose)');
     expect(run.stderr).toContain(`Rooms entered: ${rooms.entered} / ${rooms.declared}`);
   });
 });

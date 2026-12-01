@@ -26,9 +26,8 @@ create the Bell Stair
 
   A stair winding up into the dark.
 
-create the bell rope
-  aka rope
-  a thing, scenery, pullable
+create the bell rope aka rope
+  a thing, singular, scenery, pullable
   in the Bell Stair
 
   A rope as thick as your wrist.
@@ -42,16 +41,14 @@ create the bell rope
       phrase rope-enough
   end on
 
-create the iron grille
-  aka grille
-  a thing, scenery
+create the iron grille aka grille
+  a thing, singular, scenery
   in the Bell Stair
 
   A grille set in the wall.
 
-create the brass handle
-  aka handle
-  a thing, scenery
+create the brass handle aka handle
+  a thing, singular, scenery
   in the Bell Stair
 
   A handle, green with age.
@@ -63,9 +60,8 @@ create the brass handle
       phrase handle-gives
   end on
 
-create the stone sundial
-  aka sundial
-  a thing, scenery
+create the stone sundial aka sundial
+  a thing, singular, scenery
   in the Bell Stair
 
   A sundial nobody has read in years.

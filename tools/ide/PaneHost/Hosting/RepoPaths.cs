@@ -14,7 +14,7 @@
 // on any clone and no source file names a developer's home directory. The spike pointed at
 // `/Users/david/repos/spikes/...` in nine places, four of them at a *sibling* spike's
 // staging directory; none of that can live in the repository.
-// Public interface: RepoPaths (static) — IsBundled, RepoRoot, DevOut, one member per asset.
+// Public interface: RepoPaths (static) — IsBundled, RepoRoot, DevOut, ApplicationData, one member per asset.
 // Owner context: tools/ide — the Avalonia desktop head's host layer.
 
 namespace PaneHost.Hosting;
@@ -82,6 +82,22 @@ public static class RepoPaths
         }
     }
 
+    /// <summary>
+    /// The app's own per-user data directory: Application Support on macOS, the platform's
+    /// local app-data directory elsewhere. IDE-side state lives here, never in the author's
+    /// project.
+    /// </summary>
+    public static string ApplicationData
+    {
+        get
+        {
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            return OperatingSystem.IsMacOS()
+                ? Path.Combine(home, "Library", "Application Support", "ChordAva")
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ChordAva");
+        }
+    }
+
     // --- The development story: checkout-only, therefore nullable ----------------
     //
     // fernhill is a DEVELOPMENT story. It is not product content and must never ship
@@ -143,6 +159,14 @@ public static class RepoPaths
         checkout: new[] { "tools", "ide", "SharpeeIDE", "Resources", "docs-tab" });
 
     /// <summary>
+    /// The built-in Play themes — platform-browser's set as `vendor-play-themes.sh` mirrors it
+    /// for the Swift app — which the Play header offers and the Play page backfills.
+    /// </summary>
+    public static string PlayThemes => ProductAsset(
+        bundled: new[] { "play-themes" },
+        checkout: new[] { "tools", "ide", "SharpeeIDE", "Resources", "play-themes" });
+
+    /// <summary>
     /// The editor's lexer bridge, built from `tools/ide/editor-bridge` by its own `build.mjs`.
     /// Absent until that build has run, which the editor reports rather than crashing on.
     /// </summary>
@@ -174,24 +198,60 @@ public static class RepoPaths
     /// <c>Contents/Resources/toolchain</c>, so the environment variable is a developer
     /// override there rather than the only source.
     /// </remarks>
-    public static string? ToolchainRoot =>
-        NullIfBlank(Environment.GetEnvironmentVariable("SHARPEE_IDE_TOOLCHAIN"))
-        ?? (BundleResources is { } resources ? Path.Combine(resources, "toolchain") : null);
+    public static string? ToolchainRoot => ToolchainEnvironmentRoot ?? BundledToolchainRoot;
+
+    /// <summary>The directory <c>SHARPEE_IDE_TOOLCHAIN</c> names, or null when it is unset.</summary>
+    public static string? ToolchainEnvironmentRoot =>
+        NullIfBlank(Environment.GetEnvironmentVariable("SHARPEE_IDE_TOOLCHAIN"));
+
+    /// <summary>The toolchain inside the app bundle, or null when not bundled.</summary>
+    public static string? BundledToolchainRoot =>
+        BundleResources is { } resources ? Path.Combine(resources, "toolchain") : null;
 
     /// <summary>
     /// The `node` the editor bridge runs under: the vendored one when a toolchain is
     /// configured, otherwise whatever `node` the PATH resolves, so a developer without a
     /// staged toolchain can still run the editor.
     /// </summary>
-    public static string Node
+    public static string Node => NodeIn(ToolchainRoot);
+
+    /// <summary>The `node` under a toolchain root, by the platform's leaf (GH #478).</summary>
+    /// <param name="toolchainRoot">A `toolchain/` directory, or null for none.</param>
+    /// <returns>
+    /// <c>node/bin/&lt;leaf&gt;</c> under the root when that file exists, else the bare
+    /// <c>node</c> the PATH resolves.
+    /// </returns>
+    internal static string NodeIn(string? toolchainRoot)
+    {
+        if (toolchainRoot is null) return "node";
+
+        var vendored = Path.Combine(toolchainRoot, "node", "bin", ToolchainResolution.NodeLeaf);
+        return File.Exists(vendored) ? vendored : "node";
+    }
+
+    /// <summary>
+    /// The directory holding devkit's Chord story template (<c>story.story.template</c>), which
+    /// Create Story renders: the toolchain's own copy when a toolchain is configured or
+    /// bundled, else the checkout's <c>packages/devkit</c> source. Null when neither exists,
+    /// which Create Story reports as a missing template.
+    /// </summary>
+    /// <remarks>
+    /// Unlike the macOS head, this head needs no separate template mirror: its toolchain is
+    /// never optional in a bundle, and <c>vendor-toolchain.sh</c> refuses to stage one without
+    /// <c>devkit/templates/story-chord</c>.
+    /// </remarks>
+    public static string? StoryTemplates
     {
         get
         {
-            var root = ToolchainRoot;
-            if (root is null) return "node";
-
-            var vendored = Path.Combine(root, "node", "bin", "node");
-            return File.Exists(vendored) ? vendored : "node";
+            if (ToolchainRoot is { } toolchain)
+            {
+                var vendored = Path.Combine(toolchain, "devkit", "templates", "story-chord");
+                if (Directory.Exists(vendored)) return vendored;
+            }
+            if (IsBundled || CheckoutRoot is not { } root) return null;
+            var source = Path.Combine(root, "packages", "devkit", "templates", "story-chord");
+            return Directory.Exists(source) ? source : null;
         }
     }
 

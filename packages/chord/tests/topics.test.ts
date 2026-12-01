@@ -35,16 +35,14 @@ create the Lodge
 
   A porter's lodge.
 
-create the porter
+create the porter aka gatekeeper
   a person
   in the Lodge
   states: calm, nervous
-  aka gatekeeper
 
-create the sword
-  a thing
+create the sword aka blade
+  a thing, singular
   in the Lodge
-  aka blade
 
 define phrase sword-reply
   Old and notched.
@@ -161,7 +159,7 @@ end topics
   about the sword: phrase sword-reply
 
 create the gate
-  a thing
+  a thing, singular
   in the Lodge
 `))).toContain('parse.topics-end');
   });

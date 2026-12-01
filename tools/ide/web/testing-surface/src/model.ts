@@ -33,7 +33,7 @@
  *   beginRebindAll, beginRebind, addTurn, hasOpening, cardAt, ordinalOf, ordinalOfCardId, roomOf,
  *   isTurnVisible, visibleOrdinals, pathCardsOf, prefixCommandsOf,
  *   ownCommandsOf, lineIds, activeLine, activateLine, lineParentOf,
- *   labelOf, branchPointsOnPath, canBranch, branch, deleteBranch, tailCut,
+ *   labelOf, branchPointsOnPath, continuationCommandOf, canBranch, branch, deleteBranch, tailCut,
  *   spliceIn, spliceOut, captureAuthoring, restoreAuthoring; authoring —
  *   addContains, addNotContains, setExact, addState, addEvent, addChannel,
  *   (recording persists policy synthesis via TurnDelivery — JSON is the
@@ -45,13 +45,11 @@
  */
 
 import {
-  branchLineLabelOf,
   createSegmentId,
   emptyTreeDocument,
   ensureSegmentIds,
-  mainLineLabelOf,
+  lineNameOf,
   lockOnCard,
-  roomSlugOf,
   segmentTree,
   type TreeAssertions,
   type TreeBranch,
@@ -571,39 +569,21 @@ export class TreeSessionModel {
 
   // ── derived labels (D2/Q-8 — shared formatting, never persisted) ───────
 
-  /** The player's room AT `card` on line `lineId`'s path: the last recorded
-   *  room up to and including the card (sparse channels — a turn that moved
-   *  nowhere recorded no room; the position's room is the last one seen). */
-  private roomAtCard(lineId: string, at: TreeCard): string | undefined {
-    let room: string | undefined;
-    for (const card of this.pathCardsOf(lineId)) {
-      const ordinal = this.ordinalByCard.get(card);
-      if (ordinal !== undefined) {
-        room = this.roomByOrdinal.get(ordinal) ?? room;
-      }
-      if (card === at) break;
-    }
-    return room;
-  }
-
   /**
-   * The line's derived display label: the main line from the room the game
-   * opens in, a branch from the room at its fork card and its first typed
-   * command (falling back to the pending fork command until the replay
-   * lands).
+   * The line's derived name — branch-tester's `lineNamesOf`, read off the
+   * document alone, so the outline, the header, the chips, the run column
+   * and every CLI report call the line the same thing (finding C-1). A
+   * branch forked a moment ago has no turn yet, so until its replay lands
+   * it is named by the command it was forked with.
+   *
+   * @param id the line's id
+   * @returns the name; the main line is always "main line"
    */
   labelOf(id: string): string {
-    const meta = this.lineMeta.get(id);
-    if (meta === undefined) {
-      // The room the opening left the player in, recorded under ordinal 0.
-      return mainLineLabelOf(roomSlugOf(this.roomByOrdinal.get(0)));
-    }
-    const room = this.roomAtCard(meta.parentLine, meta.forkCard);
-    const firstCommand =
-      (this.lineCards.get(id) ?? []).find((card) => card.type === 'turn')?.command ??
-      this.pending.get(id);
-    const ordinal = (meta.forkCard.branches ?? []).indexOf(meta.branch) + 1;
-    return branchLineLabelOf(roomSlugOf(room), ordinal, firstCommand);
+    const pending = this.pending.get(id);
+    const hasTurn = (this.lineCards.get(id) ?? []).some((card) => card.type === 'turn');
+    if (pending !== undefined && !hasTurn) return pending;
+    return lineNameOf(this.doc, id);
   }
 
   /** Lines with no landed turn yet (just forked — chip shows, run row dashes). */
@@ -648,6 +628,22 @@ export class TreeSessionModel {
       }
     }
     return points;
+  }
+
+  /**
+   * What the fork card's own line plays next — the main chip's command, so it
+   * reads like its siblings' chips, which show what each branch plays first.
+   *
+   * @param point a fork point from {@link branchPointsOnPath}
+   * @returns the command of the first turn card after the fork card on
+   *   `point.lineId`, or undefined when that line ends at the fork card
+   */
+  continuationCommandOf(point: BranchPoint): string | undefined {
+    const forkCard = this.cardByOrdinal.get(point.ordinal);
+    const cards = this.lineCards.get(point.lineId) ?? [];
+    const at = forkCard === undefined ? -1 : cards.indexOf(forkCard);
+    if (at < 0) return undefined;
+    return cards.slice(at + 1).find((card) => card.type === 'turn' && card.command !== undefined)?.command;
   }
 
   /**

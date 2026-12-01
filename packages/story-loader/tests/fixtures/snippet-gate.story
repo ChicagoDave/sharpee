@@ -20,16 +20,15 @@ create the Annex
 
   south to the Lab
 
-create the brass bell
-  a thing
-  aka bell
+create the brass bell aka bell
+  a thing, singular
   in the Annex
 
   A small brass bell.
 
 create the machine
   in the Lab
-  a thing, scenery
+  a thing, singular, scenery
   states: quiet, humming
 
   A squat machine.

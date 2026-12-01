@@ -50,6 +50,17 @@ final class SyntaxHighlighter {
         // and `passage` are ordinary prose words too; colored anyway, on the
         // tradeoff already accepted for `state`, `score` and `beat`.
         "claims", "landmarks", "passage", "position", "pushing", "sailing",
+        // Chord 4.2.0 (ADR-409 D7.1): the declaration every thing and door
+        // carries. `of` is not a keyword — it is the commonest prose word of
+        // all — so it is coloured only after one of these (`formDeclarations`).
+        "singular", "plural",
+    ]
+
+    /// The declarations whose written-form `of` (`plural of cactus`,
+    /// `singular of mice`; ADR-409 D3) is coloured with them (#844). Only the
+    /// `of` straight after one of these words is coloured, never prose `of`.
+    static let formDeclarations: Set<String> = [
+        "singular", "plural",
     ]
 
     /// Property keys — a `name:` field rather than a structural keyword.
@@ -77,7 +88,7 @@ final class SyntaxHighlighter {
 
     /// Color for one token, given its neighbours on the same line.
     ///
-    /// Two rules need the context a per-token view cannot supply:
+    /// Three rules need the context a per-token view cannot supply:
     ///
     /// - A property key is a known name with a colon fused to it (`title:`),
     ///   which token kind alone cannot tell from the same word used in prose.
@@ -86,6 +97,8 @@ final class SyntaxHighlighter {
     ///   hex value — not a numeric literal. The lexer stops a number at the
     ///   first non-digit, so `8221EC69` arrives as number(8221) + word(EC69);
     ///   coloring the number would paint the first four characters of an IFID.
+    /// - `of` is a keyword only as the word straight after `singular` or
+    ///   `plural` (`plural of cactus`); everywhere else it is prose.
     ///
     /// - Parameters:
     ///   - token: the token to color.
@@ -105,6 +118,12 @@ final class SyntaxHighlighter {
            properties.contains(token.text.lowercased()),
            next?.kind == .colon, fused(token, next) {
             return Theme.tokenType
+        }
+        if token.kind == .word,
+           token.text.lowercased() == "of",
+           let previous, previous.kind == .word,
+           formDeclarations.contains(previous.text.lowercased()) {
+            return Theme.tokenKeyword
         }
         return color(for: token)
     }

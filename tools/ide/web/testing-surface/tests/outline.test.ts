@@ -31,6 +31,7 @@ import {
   type TreeFiles,
 } from '@sharpee/branch-tester/tree-document';
 import { narrowOutline, outlineOf, positionOf } from '../src/outline';
+import { forkHeadingText, linesText, verdictMark } from '../src/outline-view';
 
 const turn = (command: string, extra: Record<string, unknown> = {}) =>
   ({ type: 'turn' as const, command, ...extra });
@@ -158,7 +159,10 @@ describe('outlineOf — naming a line', () => {
       )),
     ]));
 
-    expect(outline.forks[0].lines[0].name).toBe('a › b › c › d › e …');
+    // Both shapes elide to the same words, so the sibling position tells
+    // them apart — one name never stands for two lines at a fork (C-2).
+    expect(outline.forks[0].lines[0].name).toBe('a › b › c › d › e … (1)');
+    expect(outline.forks[0].lines[1].name).toBe('a › b › c › d › e … (2)');
     expect(outline.forks[0].lines[0].nameKind).toBe('shape');
   });
 
@@ -257,7 +261,9 @@ describe('outlineOf against the real secret-letter tree', () => {
     for (const line of outlineOf(document).forks.flatMap(f => f.lines)) {
       const commands = commandsOf(branchById.get(line.lineId)!);
       expect(line.name).not.toBe('');
-      if (line.nameKind === 'distinctive') expect(commands).toContain(line.name);
+      // A name two siblings share carries its sibling position: `sw (2)`.
+      const name = line.name.replace(/ \(\d+\)$/, '');
+      if (line.nameKind === 'distinctive') expect(commands).toContain(name);
       else expect(line.nameKind).toBe('shape');
     }
   });
@@ -381,5 +387,54 @@ describe('narrowOutline — the failures-only switch keeps lines and the forks a
     expect(none.rootKept).toBe(false);
     expect(none.outline.forks).toEqual([]);
     expect(none.outline.lineCount).toBe(0);
+  });
+});
+
+describe('fork headings say what they are and where (finding C-2)', () => {
+  it('records each fork\'s turn as the player counts it, the opening being turn 0', () => {
+    const outline = outlineOf(doc([
+      { type: 'opening', ...forkOf(['west'], ['east']) },
+      turn('take lamp'),
+      turn('north', { ...at('Hive Yard'), ...forkOf(['dig'], ['wait']) }),
+    ]));
+    expect(outline.forks.map((fork) => fork.turn)).toEqual([0, 2]);
+  });
+
+  it('counts a nested fork\'s turn through its prefix', () => {
+    const outline = outlineOf(doc([
+      turn('look', forkOf(['east', 'north', 'climb'])),
+    ]));
+    // The branch forks at turn 1; its own cards are turns 2 to 4.
+    const nested = outlineOf(doc([
+      turn('look', { branches: [{ id: 'outer001', cards: [turn('east'), turn('north', forkOf(['dig'], ['wait']))] }] }),
+    ]));
+    expect(outline.forks[0].turn).toBe(1);
+    expect(nested.forks.map((fork) => fork.turn)).toEqual([1, 3]);
+  });
+
+  it('words a heading as "fork at turn N · room", or "fork at the opening"', () => {
+    expect(forkHeadingText({ turn: 15, location: 'Hive Yard' })).toBe('fork at turn 15 · Hive Yard');
+    expect(forkHeadingText({ turn: 3, location: undefined })).toBe('fork at turn 3');
+    expect(forkHeadingText({ turn: 0, location: undefined })).toBe('fork at the opening');
+    expect(linesText(1)).toBe('1 line');
+    expect(linesText(3)).toBe('3 lines');
+  });
+
+  it('names the main line "main line", as every report does (finding C-1)', () => {
+    const outline = outlineOf(doc([turn('look', forkOf(['east']))]));
+    expect(outline.root.name).toBe('main line');
+    expect(outline.root.nameKind).toBe('main');
+  });
+});
+
+describe('verdict marks — pass and fail never differ by colour alone (#557, finding C-9)', () => {
+  it('gives each verdict its own glyph, and none to no result', () => {
+    expect(verdictMark('pass')).toBe('✓');
+    expect(verdictMark('fail')).toBe('✗');
+    expect(verdictMark('unreached')).toBe('–');
+    expect(verdictMark('stale')).toBe('?');
+    expect(verdictMark('none')).toBe('');
+    const marks = (['pass', 'fail', 'unreached', 'stale'] as const).map(verdictMark);
+    expect(new Set(marks).size).toBe(marks.length);
   });
 });

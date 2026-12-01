@@ -48,16 +48,21 @@ const DOWNLOADS: Download[] = [
     // server, so there is nothing to measure at build time. Update it from the
     // real artifact when a release ships — a guessed size caused a wrong label
     // on 1.0.1.
-    file: `ChordWriter-${versions.chordWriter}-arm64.dmg`,
+    // From 2.0.0 the app is Chord Ava (the Avalonia head), built by
+    // tools/ide/release-avalonia.sh, which names the images ChordAva-<version>-
+    // <arch>.dmg from the same project.yml line. Sizes measured from the 2.0.0
+    // images of 2026-12-01 (111,633,248 and 119,423,056 bytes). macOS 12 is
+    // the minimum the packaged .NET runtime declares (minos 12.0).
+    file: `ChordAva-${versions.chordWriter}-arm64.dmg`,
     label: "Apple silicon",
-    requirement: "M1 or later · macOS 11+",
-    size: "58 MB",
+    requirement: "M1 or later · macOS 12+",
+    size: "112 MB",
   },
   {
-    file: `ChordWriter-${versions.chordWriter}-x86_64.dmg`,
+    file: `ChordAva-${versions.chordWriter}-x86_64.dmg`,
     label: "Intel",
-    requirement: "Intel Mac · macOS 11+",
-    size: "61 MB",
+    requirement: "Intel Mac · macOS 12+",
+    size: "119 MB",
   },
 ];
 

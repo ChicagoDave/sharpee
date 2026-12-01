@@ -1,0 +1,37 @@
+LINES
+1 line · 0 fork points
+main line
+— → —
+0
+main line
+OPENING
+
+The Bazaar
+
+Story v0.0.1
+
+By Test Story
+
+Arcade
+
+A covered arcade of stalls. An iron gate closes the north end.
+
+You can see a fig, a plum, a ribbon, a thimble, and a comb here.
+
+contains "Arcade"
+contains "A covered arcade of stalls. An iron gate closes the north end."
+channel info.title is "The Bazaar"
+Not contains…
+State…
+Event…
+Channel…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+—
+main line
+not run yet

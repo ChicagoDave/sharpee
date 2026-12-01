@@ -24,7 +24,7 @@ create the Shed
   A shed.
 
 create the vine
-  a thing, scenery, prunable
+  a thing, singular, scenery, prunable
   states: seedling, flowering, fruiting
   in the Greenhouse
   score fruited worth 5
@@ -35,16 +35,14 @@ create the vine
     award fruited
   end after
 
-create the garden shears
-  a thing
-  aka shears
+create the garden shears aka shears
+  a thing, singular
   in the Shed
 
   Shears.
 
-create the silver locket
-  a thing
-  aka locket
+create the silver locket aka locket
+  a thing, singular
   in the Shed
 
   A locket.

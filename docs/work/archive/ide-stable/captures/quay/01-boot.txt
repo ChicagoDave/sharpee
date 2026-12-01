@@ -1,0 +1,44 @@
+LINES
+1 line · 0 fork points
+root
+— → —
+0
+main line
+OPENING
+
+The last ferry left an hour ago, and someone has to light the lamp.
+
+The Quay
+
+Story v0.0.1
+
+By Test Story
+
+Chapter I: Dusk
+
+The light is going, and the lamp is cold.
+
+Quay
+
+You have not stood here since you were a child, and the quay is shorter than you remember.
+
+You can see a locker and a brass key here.
+
+contains "The last ferry left an hour ago, and someone has to light the lamp."
+contains "The Quay"
+contains "You have not stood here since you were a child, and the quay is shorter than you remember."
+channel info.title is "The Quay"
+Not contains…
+State…
+Event…
+Channel…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+—
+opening-quay
+not run yet

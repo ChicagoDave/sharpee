@@ -179,6 +179,24 @@ const FORMS = {
     message: () =>
       '`containing` was removed — a region declares identical rooms with `rooms <name> <first> to <last>`, and any other room joins it with an `in the <region>` line in its own block.',
   }),
+  // David, 2026-11-28: a block's aka words are part of its head line, so the
+  // `aka` line in the body is gone.
+  'parse.removed-aka-line': spec({
+    form: 'an `aka` line in a block',
+    replacement: 'the aka words on the `create` line: `create the jars aka crocks`',
+    example: 'create the jars\n  a thing, plural\n  aka crocks\n',
+    message: (head: string, example: string) =>
+      `An \`aka\` line was removed — the aka words are part of the \`${head}\` line, after the name: \`${example}\`.`,
+  }),
+  // David, 2026-11-28: the `create` line holds the name and its aka words
+  // only, so a kind folded onto it after a comma (ADR-362 D1) is gone.
+  'parse.removed-folded-kind': spec({
+    form: 'a kind on the `create` line after a comma: `create the Den, a room`',
+    replacement: 'the kind on the next line',
+    example: 'create the Den, a room\n',
+    message: () =>
+      'A kind on the `create` line was removed — the `create` line holds the name and its aka words (`create the jars aka crocks`), and the kind goes on the next line.',
+  }),
   // ADR-369 D2a: kind nouns take no `with` settings.
   'parse.removed-capacity-setting': spec({
     form: '`with max items`, `with max weight` and `with capacity` on a kind',

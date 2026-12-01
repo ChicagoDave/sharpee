@@ -44,7 +44,7 @@ end before
 
 ## The cavern.
 
-create the Wumpus Caves
+create the Wumpus Caves aka caves, cavern, water, lake
   an expanse
   size: 12 by 12
   drift: 1 unit every 2 turns
@@ -52,7 +52,6 @@ create the Wumpus Caves
   south is blocked: south-wall
   east is blocked: east-wall
   west is blocked: west-wall
-  aka caves, cavern, water, lake
 
   Black water under a roof you cannot see. Your paddle is the loudest
   thing in the world.
@@ -85,60 +84,53 @@ end phrase
 
 ## The chambers.
 
-create the Landing
+create the Landing aka shore, landing, beach
   a room
   seen from afar: a smear of grey daylight on the water
   sight: 6
-  aka shore, landing, beach
 
   A gravel shore where the daylight gives out. The coracle is drawn up
   here. Beyond it the water goes on into the dark.
 
-create the Echo Chamber
+create the Echo Chamber aka echo, chamber
   a room
   seen from afar: a mouth of rock that throws your own paddle strokes back
   sight: 6
-  aka echo, chamber
 
   A chamber that answers every sound twice. Nothing lives here but
   the echo.
 
-create the Dripping Gallery
+create the Dripping Gallery aka gallery, drips
   a room
   seen from afar: a glitter of falling water
   sight: 6
-  aka gallery, drips
 
   A long gallery where water falls from the roof in a hundred places
   at once.
 
-create the Bone Hollow
+create the Bone Hollow aka hollow, bones
   a room
   seen from afar: a pale heap above the waterline
   sight: 6
-  aka hollow, bones
 
   Bones, picked clean, heaped to the height of a man. Something eats
   well in these caves.
 
-create the Bottomless Pit
+create the Bottomless Pit aka pit
   a room
   seen from afar: a cold draft coming off the water
-  aka pit
 
   There is no bottom. You have time to notice that.
 
-create the Sinkhole
+create the Sinkhole aka sinkhole, hole
   a room
   seen from afar: a cold draft coming off the water
-  aka sinkhole, hole
 
   The water pours away through the floor, and the coracle with it.
 
-create the Bat Roost
+create the Bat Roost aka roost, bats
   a room
   seen from afar: a rustle of wings in the dark
-  aka roost, bats
 
   The roof is alive. Before you can back the paddle the bats have you,
   coracle and all.
@@ -155,8 +147,8 @@ end phrase
 
 ## The coracle.
 
-create the coracle
-  a vehicle
+create the coracle aka boat, hide boat
+  a vehicle, singular
   in the Wumpus Caves at 2, 2
   movement: open
   carries: in
@@ -166,17 +158,15 @@ create the coracle
   stride: 1 unit
   sight: 6
   seen from afar: a small hide boat, low in the water
-  aka boat, hide boat
 
   A hide boat barely big enough for you, your bow and your five arrows.
   You steer it by paddling on one side or the other.
 
 ## The Wumpus.
 
-create the Wumpus
-  a thing, floats
+create the Wumpus aka beast, monster, wumpus
+  a thing, singular of Wumpuses, floats
   in the Wumpus Caves at 9, 3
-  aka beast, monster, wumpus
 
   Something very large and very patient, mostly under the water. It
   smells like a thing that has never once been outdoors.

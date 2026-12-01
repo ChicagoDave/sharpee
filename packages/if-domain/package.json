@@ -1,6 +1,6 @@
 {
   "name": "@sharpee/if-domain",
-  "version": "5.7.1",
+  "version": "5.8.0",
   "description": "Core domain model and contracts for Sharpee Interactive Fiction Platform",
   "main": "./dist/index.js",
   "module": "./dist-esm/index.js",
@@ -10,6 +10,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist-esm/index.js",
       "require": "./dist/index.js"
+    },
+    "./nouns": {
+      "types": "./dist/nouns.d.ts",
+      "import": "./dist-esm/nouns.js",
+      "require": "./dist/nouns.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "nouns": [
+        "./dist/nouns.d.ts"
+      ]
     }
   },
   "scripts": {

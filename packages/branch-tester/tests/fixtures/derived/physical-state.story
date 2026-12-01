@@ -21,17 +21,15 @@ create Courier
 
   You.
 
-create the sorting machine
-  a thing, scenery
+create the sorting machine aka machine
+  a thing, singular, scenery
   in the Specimen Room
-  aka machine
 
   A machine.
 
-create the specimen jar
-  a thing, breakable, fragile
+create the specimen jar aka jar
+  a thing, singular, breakable, fragile
   in the Specimen Room
-  aka jar
   states, reversible: shelved, swept
 
   A jar.
@@ -41,10 +39,9 @@ create the specimen jar
     phrase shards
   end after
 
-create the mooring line
-  a thing
+create the mooring line aka line
+  a thing, singular
   in the Specimen Room
-  aka line
   states, reversible: slack, fast
 
   A line.
@@ -54,10 +51,9 @@ create the mooring line
     phrase line-made-fast
   end on
 
-create the call button
-  a thing, scenery, pushable
+create the call button aka button
+  a thing, singular, scenery, pushable
   in the Specimen Room
-  aka button
 
   A button.
 
@@ -71,10 +67,9 @@ create the Back Room
 
   A back room.
 
-create the porter
+create the porter aka porter
   a person, listener
   in the Specimen Room
-  aka porter
 
   A porter.
 

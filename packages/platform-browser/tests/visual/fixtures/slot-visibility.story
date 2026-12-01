@@ -28,9 +28,8 @@ define channel findings
   return "(finding)" from finding-noted
 end channel
 
-create the Chart Room
+create the Chart Room aka room
   a room
-  aka room
 
   A narrow room under the eaves, with a table that takes up most of it.
 
@@ -45,9 +44,8 @@ before the game starts
   change the player to Alex
 end before
 
-create the ledger
-  aka book
-  a thing, readable
+create the ledger aka book
+  a thing, singular, readable
   in the Chart Room
 
   A ledger of soundings, ruled in red.
@@ -58,9 +56,8 @@ create the ledger
     emit finding-noted with finding "soundings taken"
   end on
 
-create the chart
-  aka map
-  a thing
+create the chart aka map
+  a thing, singular
   in the Chart Room
 
   A sea chart, rolled and tied.
@@ -73,9 +70,8 @@ create the chart
     hide image
   end after
 
-create the bell
-  aka handbell
-  a thing
+create the bell aka handbell
+  a thing, singular
   in the Chart Room
 
   A brass handbell with a worn grip.

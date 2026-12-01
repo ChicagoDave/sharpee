@@ -3,7 +3,10 @@
 // Public interface: openDocument(at:) opens a file in a new or existing tab;
 // closeDocument(at:) closes a tab; switchTo(index:) activates a tab;
 // hasUnsavedChanges(at:)/reloadFromDisk(at:) let a writer outside the editor
-// (ADR-282's re-bless) avoid clobbering an open tab, and refresh it afterwards.
+// (ADR-282's re-bless) avoid clobbering an open tab, and refresh it afterwards;
+// setDiagnostics(_:forFile:composedContent:) underlines a compose run and offers
+// its fixes, which currentFixRecords(), applyFix(_:), applyAllFixes() and the
+// context menu's fixMenuItems(at:) apply (ADR-409 D7.2).
 // Owner context: tools/ide — Editor pane.
 
 import AppKit
@@ -107,6 +110,11 @@ final class EditorViewController: NSViewController, NSTextViewDelegate {
     /// The ranges currently carrying a diagnostic underline, so they can be cleared
     /// before the next compose result (or on edit, when they go stale).
     private var diagnosticUnderlineRanges: [NSRange] = []
+
+    /// The last compose's records that carry a fix (ADR-409 D7.2), with the story it
+    /// composed and the exact buffer it read. A fix is offered only while its file
+    /// still reads what that compose read (see `currentFixRecords`).
+    private var offeredFixes: (storyURL: URL, composedContent: String, records: [ComposeDiagnosticRecord])?
 
     override func loadView() {
         let pane = ThemedPane(color: Theme.editorBackground)
@@ -414,6 +422,54 @@ final class EditorViewController: NSViewController, NSTextViewDelegate {
         }
     }
 
+    /// Opens (or focuses) `url`, then selects the phrase that starts at `column` on
+    /// the 1-based `line` and runs `length` UTF-16 code units — a lens card's source
+    /// request (ADR-408 D9). The gutter takes the neutral navigation mark, never the
+    /// error dot: a lens finding is not an error (ADR-324 D1). A range that no longer
+    /// fits the buffer (the author edited since the run) falls back to selecting the
+    /// line. No-op if the file couldn't be opened or the line is out of range.
+    func openDocument(at url: URL, selectingPhraseAt line: Int, column: Int, length: Int) {
+        openDocument(at: url)
+        guard activeDocument?.url == url else { return }
+        let range = Self.phraseRange(line: line, column: column, length: length, in: textView.string)
+            ?? characterRange(ofLine: line)
+        guard let range else { return }
+        textView.setSelectedRange(range)
+        textView.scrollRangeToVisible(range)
+        view.window?.makeFirstResponder(textView)
+        lineNumberRuler?.errorLines = []
+        lineNumberRuler?.navigationLines = [line]
+    }
+
+    /// The character range of a phrase given as a 1-based line, a 1-based column and
+    /// a UTF-16 length — the source request's shape (ADR-408 D9).
+    ///
+    /// - Parameters:
+    ///   - line: the line the phrase starts on
+    ///   - column: the column it starts at, 1-based, in UTF-16 code units
+    ///   - length: its length in UTF-16 code units, any line break inside it counted
+    ///   - text: the buffer
+    /// - Returns: the range; nil when the line is beyond the buffer, the column lies
+    ///   past the line's end, the length is under 1, or the phrase runs past the
+    ///   buffer's end
+    static func phraseRange(line: Int, column: Int, length: Int, in text: String) -> NSRange? {
+        guard line >= 1, column >= 1, length >= 1 else { return nil }
+        let buffer = text as NSString
+        var start = 0
+        var current = 1
+        while current < line {
+            let newline = buffer.range(of: "\n", range: NSRange(location: start, length: buffer.length - start))
+            if newline.location == NSNotFound { return nil }
+            start = newline.location + 1
+            current += 1
+        }
+        var contentsEnd = 0
+        buffer.getLineStart(nil, end: nil, contentsEnd: &contentsEnd, for: NSRange(location: start, length: 0))
+        let location = start + column - 1
+        guard location < contentsEnd, location + length <= buffer.length else { return nil }
+        return NSRange(location: location, length: length)
+    }
+
     /// Index navigation (David's ruling): highlight the object's FIRST line and
     /// mark the gutter with the neutral accent dot — the red dot is reserved for
     /// errors. (The IR entity span can under-cover trailing blocks; first-line
@@ -436,8 +492,19 @@ final class EditorViewController: NSViewController, NSTextViewDelegate {
     /// A multi-line span underlines only its FIRST line (see
     /// `SpanText.underlineRange`); the gutter still flags the record's line and
     /// the Problems list still carries the full span.
-    func setDiagnostics(_ records: [ComposeDiagnosticRecord], forFile url: URL) {
+    ///
+    /// - Parameters:
+    ///   - records: one compose run's records
+    ///   - url: the story that run composed
+    ///   - composedContent: the story buffer that run read. The records' fixes
+    ///     are offered only when it is given, and only while the buffer still
+    ///     reads it (ADR-409 D7.2); nil offers none.
+    func setDiagnostics(_ records: [ComposeDiagnosticRecord], forFile url: URL,
+                        composedContent: String? = nil) {
         clearDiagnosticUnderlines()
+        offeredFixes = composedContent.map { content in
+            (storyURL: url, composedContent: content, records: records.filter { $0.fix != nil })
+        }
         // Records name their own file (`Span.file`, ADR-251 D6 as amended): a
         // fragment's records underline in the fragment's tab, the story's in
         // the story's. `url` is the composed story; an active fragment is
@@ -459,6 +526,168 @@ final class EditorViewController: NSViewController, NSTextViewDelegate {
             flaggedLines.insert(record.line)
         }
         lineNumberRuler?.errorLines = flaggedLines
+    }
+
+    // MARK: - Fixes (ADR-409 D7.2)
+
+    /// The last compose's fixed records whose file has not changed since that compose
+    /// read it: the story's buffer still reads the composed content, and any other
+    /// file (an imported fragment, which compose reads from disk) has no unsaved edits.
+    ///
+    /// - Returns: the records whose fix may be applied now, in compose order
+    func currentFixRecords() -> [ComposeDiagnosticRecord] {
+        guard let offered = offeredFixes else { return [] }
+        return offered.records.filter { record in
+            let document = documents.first { $0.url.path == record.file }
+            if record.file == offered.storyURL.path {
+                let content = document?.content
+                    ?? (try? String(contentsOf: offered.storyURL, encoding: .utf8))
+                return content == offered.composedContent
+            }
+            return !(document?.isDirty ?? false)
+        }
+    }
+
+    /// Applies one record's fix to its file, as a single undoable edit named by the
+    /// fix's label. Opens the file when it is not the active tab.
+    ///
+    /// - Parameter record: a record from the last compose
+    /// - Returns: false, with a beep, when the record has no current fix (the file
+    ///   changed since the compose) or its edits no longer fit the buffer; nothing
+    ///   is changed then
+    @discardableResult
+    func applyFix(_ record: ComposeDiagnosticRecord) -> Bool {
+        guard let fix = record.fix, currentFixRecords().contains(record) else {
+            NSSound.beep()
+            return false
+        }
+        openDocument(at: URL(fileURLWithPath: record.file))
+        guard activeDocument?.url.path == record.file,
+              let changes = DiagnosticFixes.changes(for: fix, in: textView.string),
+              applyChanges(changes, actionName: fix.label) else {
+            NSSound.beep()
+            return false
+        }
+        return true
+    }
+
+    /// Applies a lens card's edit (ADR-409 D7.4) to `url`, as a single undoable edit
+    /// named by the fix's label — the same changes a compose diagnostic's fix makes,
+    /// with no compose record behind it: the Testing tab's lens carries the edit itself.
+    /// Opens the file when it is not the active tab.
+    ///
+    /// - Parameters:
+    ///   - fix: the card's edit, every span in `url`
+    ///   - url: the file the edit's spans name
+    /// - Returns: false, with a beep, when the file does not open or an edit no longer
+    ///   fits the buffer; nothing is changed then
+    @discardableResult
+    func applyEdit(_ fix: ComposeFix, to url: URL) -> Bool {
+        openDocument(at: url)
+        guard activeDocument?.url.standardizedFileURL == url.standardizedFileURL,
+              let changes = DiagnosticFixes.changes(for: fix, in: textView.string),
+              applyChanges(changes, actionName: fix.label) else {
+            NSSound.beep()
+            return false
+        }
+        return true
+    }
+
+    /// Applies every current fix in the story at once — Fix All. Each file's fixes
+    /// are one undoable edit; a fix that overlaps another in its file waits for the
+    /// next compose.
+    ///
+    /// - Returns: how many fixes were applied; 0 when none is current
+    @discardableResult
+    func applyAllFixes() -> Int {
+        let records = currentFixRecords()
+        var files: [String] = []
+        for record in records where !files.contains(record.file) { files.append(record.file) }
+        var applied = 0
+        for path in files {
+            openDocument(at: URL(fileURLWithPath: path))
+            guard activeDocument?.url.path == path else { continue }
+            let changes = DiagnosticFixes.changesForAll(records, inFile: path, text: textView.string)
+            if !changes.isEmpty, applyChanges(changes, actionName: "Fix All") {
+                applied += changes.count
+            }
+        }
+        return applied
+    }
+
+    /// Replaces each range in the active buffer, last first, as one undo group.
+    ///
+    /// - Parameters:
+    ///   - changes: changes in descending order, computed against the active buffer
+    ///   - actionName: what Edit ▸ Undo names the group
+    /// - Returns: false when a range does not fit or the text view refuses the edit
+    private func applyChanges(_ changes: [DiagnosticFixes.Change], actionName: String) -> Bool {
+        let length = (textView.string as NSString).length
+        guard changes.allSatisfy({ NSMaxRange($0.range) <= length }) else { return false }
+        let undo = textView.undoManager
+        textView.breakUndoCoalescing()
+        undo?.beginUndoGrouping()
+        defer {
+            undo?.setActionName(actionName)
+            undo?.endUndoGrouping()
+            textView.breakUndoCoalescing()
+        }
+        for change in changes {
+            guard textView.shouldChangeText(in: change.range, replacementString: change.text) else { return false }
+            textView.textStorage?.replaceCharacters(in: change.range, with: change.text)
+            textView.didChangeText()
+        }
+        return true
+    }
+
+    /// Offers the fix under the click and Fix All at the top of the editor's context
+    /// menu, when the last compose left any current fix.
+    func textView(_ view: NSTextView, menu: NSMenu, for event: NSEvent, at charIndex: Int) -> NSMenu? {
+        let items = fixMenuItems(at: charIndex)
+        guard !items.isEmpty else { return menu }
+        for (offset, item) in (items + [NSMenuItem.separator()]).enumerated() {
+            menu.insertItem(item, at: offset)
+        }
+        return menu
+    }
+
+    /// The context menu's fix items for a click at `charIndex` in the active buffer:
+    /// the fix of the record whose span holds it, then Fix All.
+    ///
+    /// - Parameter charIndex: the UTF-16 offset the menu opened at
+    /// - Returns: the items, or none when no fix is current
+    func fixMenuItems(at charIndex: Int) -> [NSMenuItem] {
+        let records = currentFixRecords()
+        guard !records.isEmpty else { return [] }
+        var items: [NSMenuItem] = []
+        let text = textView.string
+        let here = records.first { record in
+            guard record.file == activeDocument?.url.path, let span = record.span,
+                  let range = SpanText.characterRange(of: span, in: text) else { return false }
+            return charIndex >= range.location && charIndex <= NSMaxRange(range)
+        }
+        if let here, let fix = here.fix {
+            let item = NSMenuItem(title: fix.label, action: #selector(applyFixFromMenu(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = here
+            item.setAccessibilityIdentifier("editor.fix")
+            items.append(item)
+        }
+        let all = NSMenuItem(title: "Fix All (\(records.count))",
+                             action: #selector(applyAllFixesFromMenu(_:)), keyEquivalent: "")
+        all.target = self
+        all.setAccessibilityIdentifier("editor.fix-all")
+        items.append(all)
+        return items
+    }
+
+    @objc private func applyFixFromMenu(_ sender: NSMenuItem) {
+        guard let record = sender.representedObject as? ComposeDiagnosticRecord else { return }
+        applyFix(record)
+    }
+
+    @objc private func applyAllFixesFromMenu(_ sender: NSMenuItem) {
+        applyAllFixes()
     }
 
     /// True when `candidate` is a `.chord` fragment under `story`'s folder.
@@ -616,6 +845,9 @@ final class EditorViewController: NSViewController, NSTextViewDelegate {
 
     /// Clears all open documents and returns to the placeholder state.
     func closeAllDocuments() {
+        // Closed tabs are no longer watched (D9) or awaiting a choice.
+        for url in Array(fileWatchers.keys) { stopWatching(url) }
+        conflictedURLs.removeAll()
         documents.removeAll()
         activeIndex = nil
         loadActiveDocumentIntoTextView()

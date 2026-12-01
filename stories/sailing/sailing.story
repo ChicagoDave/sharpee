@@ -14,11 +14,10 @@ story
 ## lies in irons dead into it until turned out, speeds up as sail is made,
 ## and answers the weather glass that shifts the wind. No RNG anywhere.
 
-create the Sargasso
+create the Sargasso aka sea, weed
   an expanse
   size: 40 by 40
   wind: from northeast
-  aka sea, weed
 
   Weed-choked water under a sky the colour of pewter.
 
@@ -39,8 +38,8 @@ create the Reef
 
   Coral under a foot of water, and the wreck it made.
 
-create the Marigold
-  a vehicle
+create the Marigold aka ship, barque
+  a vehicle, singular
   in the Sargasso at 20, 20
   movement: open
   carries: in
@@ -51,7 +50,6 @@ create the Marigold
   seen from afar: three masts leaning to the wind
   sails: furled, reefed, full
   sails start: furled
-  aka ship, barque
 
   A barque, three masts, a wheel aft.
 
@@ -63,10 +61,9 @@ create the Marigold
     calm: stopped
   end sailing
 
-create the weather glass
-  a thing, pushable
+create the weather glass aka glass
+  a thing, singular, pushable
   in the Marigold
-  aka glass
 
   A weather glass by the wheel. Tap it and the wind backs southwest.
 
@@ -80,7 +77,7 @@ define phrase glass-tapped
 end phrase
 
 create the capstan
-  a thing, pushable
+  a thing, singular, pushable
   in the Marigold
 
   The capstan. Turning it sets every stitch of canvas at once.

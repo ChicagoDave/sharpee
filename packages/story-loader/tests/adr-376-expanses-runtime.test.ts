@@ -21,13 +21,12 @@ const SOURCE = `story
   story-version: 0.0.1
   use expanses
 
-create the Belt
+create the Belt aka belt, void
   an expanse
   size: 20 by 8
   visibility: 10
   drift: 1 unit every 4 turns
   north is blocked: ice-fields
-  aka belt, void
 
   Black, and the slow tumble of rock against it.
 
@@ -53,8 +52,8 @@ create the Derelict
 
   A hull.
 
-create the skiff
-  a vehicle
+create the skiff aka craft
+  a vehicle, singular of skiffs
   in the Belt at 3, 3
   movement: open
   carries: in
@@ -63,12 +62,11 @@ create the skiff
   stride: 1 unit
   sight: 6
   seen from afar: a glint of hull against the dark
-  aka craft
 
   A skiff.
 
 create the barge
-  a vehicle
+  a vehicle, singular
   in the Belt at 10, 2
   movement: open
   carries: in
@@ -81,7 +79,7 @@ create the barge
   A barge.
 
 create the helm
-  a thing, pushable
+  a thing, singular, pushable
   in the skiff
 
   The helm.
@@ -91,7 +89,7 @@ create the helm
   end on
 
 create the compass
-  a thing, pushable
+  a thing, singular, pushable
   in the skiff
 
   A compass.
@@ -101,7 +99,7 @@ create the compass
   end on
 
 create the tiller
-  a thing, pushable
+  a thing, singular, pushable
   in the skiff
 
   A tiller.
@@ -111,7 +109,7 @@ create the tiller
   end on
 
 create the console
-  a thing, pushable
+  a thing, singular, pushable
   in the skiff
 
   A console.
@@ -121,7 +119,7 @@ create the console
   end on
 
 create the plotter
-  a thing, pushable
+  a thing, singular, pushable
   in the skiff
 
   A plotter.
@@ -131,7 +129,7 @@ create the plotter
   end on
 
 create the brake
-  a thing, pushable
+  a thing, singular, pushable
   in the skiff
 
   A brake.
@@ -140,10 +138,9 @@ create the brake
     stop the skiff
   end on
 
-create the fog horn
-  a thing, pushable
+create the fog horn aka horn
+  a thing, singular, pushable
   in the skiff
-  aka horn
 
   A horn.
 
@@ -151,10 +148,9 @@ create the fog horn
     set the Belt's visibility to 2
   end on
 
-create the lookout bell
-  a thing, pushable
+create the lookout bell aka bell
+  a thing, singular, pushable
   in the skiff
-  aka bell
 
   A bell.
 
@@ -192,7 +188,7 @@ define phrase cell
 end phrase
 
 create the winch
-  a thing, pushable
+  a thing, singular, pushable
   in the skiff
 
   A winch.
@@ -204,13 +200,13 @@ create the winch
   end on
 
 create the anchor
-  a thing
+  a thing, singular
   in the skiff
 
   An anchor.
 
 create the bottle
-  a thing
+  a thing, singular
   in the skiff
 
   A bottle.
@@ -219,16 +215,15 @@ create the bottle
     The bottle sinks without a trace.
 
 create the telescope
-  a thing
+  a thing, singular
   in the skiff
   sight: 12
 
   A telescope.
 
-create the cask
-  a thing, floats
+create the cask aka cask
+  a thing, singular, floats
   in the Belt at 5, 3
-  aka cask
 
   A tarred cask.
 
@@ -242,7 +237,7 @@ define sequence landfall
 end sequence
 
 create the beacon
-  a thing, pushable
+  a thing, singular, pushable
   in the Mining Platform
 
   A beacon.
@@ -252,7 +247,7 @@ create the beacon
   end on
 
 create the relay
-  a thing, pushable
+  a thing, singular, pushable
   in the Mining Platform
 
   A relay.
@@ -262,7 +257,7 @@ create the relay
   end on
 
 create the hatch
-  a thing, pushable
+  a thing, singular, pushable
   in the Mining Platform
 
   A hatch.
@@ -272,7 +267,7 @@ create the hatch
   end on
 
 create the harbour bell
-  a thing, pushable
+  a thing, singular, pushable
   in the Mining Platform
 
   A bell.
@@ -282,7 +277,7 @@ create the harbour bell
   end on
 
 create the hull bell
-  a thing, pushable
+  a thing, singular, pushable
   in the Derelict
 
   A bell.
@@ -325,7 +320,7 @@ create the Upper Station
   The upper station.
 
 create the funicular
-  a vehicle
+  a vehicle, singular
   in the Lower Station
   movement: line
   carries: in
@@ -337,7 +332,7 @@ create the funicular
   A funicular car.
 
 create the switch
-  a thing, pushable
+  a thing, singular, pushable
   in the funicular
 
   A switch.
@@ -680,7 +675,7 @@ create the Southwest Rock
   A rock.
 
 create the raft
-  a vehicle
+  a vehicle, singular
   in the Pool at 1, 2
   movement: open
   carries: in
@@ -693,13 +688,13 @@ create the raft
   A raft.
 
 create the bottle
-  a thing, floats
+  a thing, singular, floats
   in the Pool at 1, 1
 
   A bottle.
 
 create the lever
-  a thing, pushable
+  a thing, singular, pushable
   in the North Shore
 
   A lever.

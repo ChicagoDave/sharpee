@@ -1,0 +1,148 @@
+LINES
+1 line · 0 fork points
+?
+main line
+north → north
+1
+main line
+OPENING
+
+The Scullery
+
+Story v0.0.1
+
+By Test Story
+
+Scullery
+
+Jars and crocks crowd the shelf above the sink. Under the window a whetstone lies on the drainboard.
+
+You can see a whetstone here.
+
+contains "Scullery"
+contains "Jars and crocks crowd the shelf above the sink."
+Not contains…
+State…
+Event…
+Channel…
+Branch…
+TURN 2
+> north
+
+Larder
+
+A cold larder. A wheel of cheese sits on a slate, and hams hang from hooks in the beams.
+
+You can see a cheese and a mouse here.
+
+contains "Larder"
+Not contains…
+Exact
+State…
+Event…
+Lock…
+Channel…
+>
+TEST RUN
+Run
+‹
+›
+no failures
+ failures only
+COVERAGE
+story rebuilt since this run — unverified
+▾
+Rule paths
+1 / 1
+exercised 1 · 1 pass
+every declared rule path exercised
+Endings
+0 / 0
+Rooms
+2 / 2
+every declared room entered
+TREE · 1 LINE
+1 PASS
+PASS
+main line
+edited since this run — unverified
+(opening)
+✓ contains "Scullery"
+✓ contains "Jars and crocks crowd the shelf above the sink."
+> north
+✓ contains "Larder"
+DERIVED RULES
+1 PASS STORY REBUILT SINCE — UNVERIFIED
+▸
+story
+1 ✓
+EXAMINABLE LENS · 18 FINDINGS
+1 NO TEXT 15 NOT ANSWERED
+seed 42 · budget 30 s · every route typed
+rooms reached 2 of 2 declared
+Findings are real: each phrase was executed through the engine in the state a route first reached its room in. Absence is not proof: rooms no route reached, and prose only shown in other states, were not examined.
+No text · 1
+"whetstone" → whetstone
+No text
+in Scullery
+Scullery description · line 20
+Write the description
+Not answered · 15
+"bellows"
+Not answered
+in Scullery, Larder
+chore list description · line 60
+"kettles"
+Not answered
+in Scullery, Larder
+chore list description · line 60
+"scour"
+Not answered
+in Scullery, Larder
+chore list description · line 60
+"beams"
+Not answered
+in Larder
+Larder description · line 27
+"cold larder"
+Not answered
+in Larder
+Larder description · line 26
+"corks"
+Not answered
+in Scullery
+jars description · line 33
+"drainboard"
+Not answered
+in Scullery
+Scullery description · line 20
+"neck"
+Not answered
+in Scullery
+jars description · line 33
+"rind"
+Not answered
+in Larder
+cheese description · line 43
+"shelf"
+Not answered
+in Scullery
+Scullery description · line 19
+"sink"
+Not answered
+in Scullery
+Scullery description · line 19
+"slate"
+Not answered
+in Larder
+Larder description · line 26
+"wheel"
+Not answered
+in Larder
+Larder description · line 26
+"window"
+Not answered
+in Scullery
+Scullery description · line 19
+1 more not a thing an author could implement; not listed
+2 cards passing, 3 assertions passing, 1 rule passing

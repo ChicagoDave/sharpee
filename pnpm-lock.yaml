@@ -114,6 +114,9 @@ importers:
       '@sharpee/ide-protocol':
         specifier: workspace:*
         version: link:../ide-protocol
+      '@sharpee/if-domain':
+        specifier: workspace:*
+        version: link:../if-domain
       '@sharpee/lang-en-us':
         specifier: workspace:*
         version: link:../lang-en-us
@@ -293,6 +296,9 @@ importers:
       '@sharpee/ide-protocol':
         specifier: workspace:*
         version: link:../ide-protocol
+      '@sharpee/if-domain':
+        specifier: workspace:*
+        version: link:../if-domain
       '@sharpee/lang-en-us':
         specifier: workspace:*
         version: link:../lang-en-us
@@ -647,6 +653,9 @@ importers:
       '@sharpee/if-domain':
         specifier: workspace:*
         version: link:../if-domain
+      compromise:
+        specifier: 14.20.0
+        version: 14.20.0
     devDependencies:
       '@types/node':
         specifier: ^18.15.11
@@ -1191,10 +1200,16 @@ importers:
       '@sharpee/chord':
         specifier: workspace:*
         version: link:../chord
+      '@sharpee/if-domain':
+        specifier: workspace:*
+        version: link:../if-domain
       '@sharpee/world-model':
         specifier: workspace:*
         version: link:../world-model
     devDependencies:
+      '@sharpee/lang-en-us':
+        specifier: workspace:*
+        version: link:../lang-en-us
       '@types/node':
         specifier: ^20.8.0
         version: 20.19.27
@@ -3088,6 +3103,11 @@ packages:
   commander@2.20.3:
     resolution: {integrity: sha512-GpVkmM8vF2vQUkj2LvZmD35JxeJOLCwJ9cUkugyk2nuhbv3+mJvpLYYt+0+USMxE+oj+ey/lJEnhZw75x/OMcQ==}
 
+  compromise@14.20.0:
+    resolution: {integrity: sha512-XFtjCI4hs8jde5uY/3KqlKQ12dt4h1mAYVPnss0o91ia0971VdluY4ZN9GlxbV9zI8DW2YP+NzGqpnsFFidenA==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   concat-map@0.0.1:
     resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
 
@@ -3205,6 +3225,10 @@ packages:
   editions@6.22.0:
     resolution: {integrity: sha512-UgGlf8IW75je7HZjNDpJdCv4cGJWIi6yumFdZ0R7A8/CIhQiWUjyGLCxdHpd8bmyD1gnkfUNK0oeOXqUS2cpfQ==}
     engines: {ecmascript: '>= es5', node: '>=4'}
+
+  efrt@2.9.0:
+    resolution: {integrity: sha512-ZMAvlcu4AfmtJ4K/0hs0uofVUZPSeLG/w4yOyZawQLl9YEy8iDKIxIIPsUAlS907clC7bgD17e73vi5unwNE/g==}
+    engines: {node: '>=12.0.0'}
 
   electron-to-chromium@1.5.331:
     resolution: {integrity: sha512-IbxXrsTlD3hRodkLnbxAPP4OuJYdWCeM3IOdT+CpcMoIwIoDfCmRpEtSPfwBXxVkg9xmBeY7Lz2Eo2TDn/HC3Q==}
@@ -4466,6 +4490,10 @@ packages:
 
   structured-source@4.0.0:
     resolution: {integrity: sha512-qGzRFNJDjFieQkl/sVOI2dUjHKRyL9dAJi2gCPGJLbJHBIkyOHxjuocpIEfbLioX+qSJpvbYdT49/YCdMznKxA==}
+
+  suffix-thumb@6.1.0:
+    resolution: {integrity: sha512-Lh1ZP+tj1TWnlw3RsR6eY/ARhZ3fIPrquE2Xts/wnGB7j1od2OZbCrWYsahkuaLqY7omsNKDUA6JITtE4elhfw==}
+    engines: {node: '>=18'}
 
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
@@ -6530,6 +6558,11 @@ snapshots:
   commander@2.20.3:
     optional: true
 
+  compromise@14.20.0:
+    dependencies:
+      efrt: 2.9.0
+      suffix-thumb: 6.1.0
+
   concat-map@0.0.1: {}
 
   confbox@0.1.8: {}
@@ -6640,6 +6673,8 @@ snapshots:
   editions@6.22.0:
     dependencies:
       version-range: 4.15.0
+
+  efrt@2.9.0: {}
 
   electron-to-chromium@1.5.331: {}
 
@@ -8004,6 +8039,8 @@ snapshots:
   structured-source@4.0.0:
     dependencies:
       boundary: 2.0.0
+
+  suffix-thumb@6.1.0: {}
 
   supports-color@7.2.0:
     dependencies:
