@@ -198,9 +198,14 @@ targets:
         # #196), and the wrapped-editor scroll and stale-frame fixes (#290,
         # #295). A minor, by the same rule 1.3.0 applied: a pin move and new
         # surfaces are capability, not repair.
-        # package.sh reads this line for the DMG filenames.
-        CFBundleShortVersionString: "1.4.0"
-        CFBundleVersion: "7"
+        # 2.0.0 — the first release of the Avalonia head, Chord Ava, which
+        # replaces Chord Writer on the website's download page (David,
+        # 2026-12-01). The line stays shared (ADR-279 D1; kept on #480):
+        # package-avalonia.sh reads it for Chord Ava, and no Swift Chord Writer
+        # was built at this number. Windows packaging waits.
+        # package.sh and package-avalonia.sh read this line for the DMG filenames.
+        CFBundleShortVersionString: "2.0.0"
+        CFBundleVersion: "8"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified

@@ -7,6 +7,11 @@
 // `navigationSucceeded=False` for sharpee-play:// is that finding reproducing,
 // not a defect.
 //
+// IT IS ALSO THE WINDOWS DOOR FOR NOW (David, 2026-12-01; parity row 55). It served
+// the docs pane on Windows on 2026-09-14, and using it there means the macOS tests
+// exercise the door Windows ships. The WKWebView handler naming below does nothing
+// on another backend; the shim posts through chrome.webview there.
+//
 // Public interface: LoopbackPaneDoor.
 // Owner context: tools/ide — the Avalonia desktop head's host layer.
 

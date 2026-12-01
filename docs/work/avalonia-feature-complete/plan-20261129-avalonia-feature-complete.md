@@ -266,7 +266,7 @@ Standing constraints for every phase:
 - **Deliverable**:
   - **Access check first.** One SSH round trip to the PC records its Windows version, architecture, .NET SDK, and whether `vpk` and Node are present. A missing prerequisite is installed only with David's yes.
   - **The toolchain on Windows (row 54).** `vendor-toolchain.sh`'s Windows half (Node for win-x64, the `sharpee` launcher as a `.cmd` shim, the spawn path), and `RepoPaths.Node` resolving the platform's leaf (#478). The archived production plan's Phase 3b evidence (`evidence/phase-3b-toolchain-portability.md`) is the starting point. Real path: one `compose` and one `build` from the assembled toolchain on the PC.
-  - **The pane door on Windows (row 55).** The WebView2 virtual-host backend behind `IPaneDoor`, with `PaneDoorTests` and `PaneServerTests` passing on the PC.
+  - **The pane door on Windows (row 55).** `LoopbackPaneDoor`, the door macOS uses, with `PaneDoorTests` and `PaneServerTests` passing on the PC. *(Changed by David's ruling of 2026-12-01, recorded under "Row 55" in `docs/work/avalonia-feature-complete/parity.md`. This line first read "The WebView2 virtual-host backend behind `IPaneDoor`". That backend is now a recorded upgrade outside this phase, and row 55 reads "don't mirror, for now" in place of "built".)*
   - **Windows menus and chrome (row 57).** Ctrl gestures. About and Settings under Help and File. A Windows title bar.
   - **The suites on Windows (row 58).** PaneHost.Tests and one `--app-exit-state` run on a scratch test story, both on the PC.
   - **Repo test gates on Windows (row 59, #452, #453, #454).** These touch `packages/` and `scripts/`, so they are discussed with David before any edit.

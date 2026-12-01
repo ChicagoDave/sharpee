@@ -639,7 +639,7 @@ create the deed aka title deed, title
       the family and heirs of the bearer of this instrument."
   end on
 
-create Mrs Kettle aka housekeeper, kettle
+create Mrs Kettle aka housekeeper, kettle, housekeepers
   a person, proper, guard
   pronouns she
   in the Entrance Hall
@@ -655,7 +655,7 @@ create Mrs Kettle aka housekeeper, kettle
     phrase kettle-softened when Mrs Kettle is softened
   end on
 
-create Tobias aka groundskeeper
+create Tobias aka groundskeeper, groundskeepers
   a person, proper, patrol with route [the Gravel Drive, the Fountain Court, the Boiler Shed] and wait-turns 5 and announces-movement true
   pronouns he
   in the Gravel Drive
@@ -730,7 +730,7 @@ create the fountain aka basin
   A dry stone basin drifted with last summer's leaves. The cherub in
   the middle has lost his nose to some hard winter.
 
-create the staging benches aka benches, staging
+create the staging benches aka benches, staging, stagings
   a thing, scenery, plural of staging bench
   in the Greenhouse
 
@@ -779,7 +779,7 @@ create the long curtains aka curtains
   Floor-to-ceiling curtains of faded bottle green, deep enough to
   swallow a person whole.
 
-create the copper pans aka pans
+create the copper pans aka pans, coppers
   a thing, scenery, plural
   in the Kitchen
 

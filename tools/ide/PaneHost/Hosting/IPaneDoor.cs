@@ -9,6 +9,12 @@
 // shell names none of them — it opens a door, asks for a pane's Uri, and sends and
 // receives messages. Each platform slice adds its own implementation behind it.
 //
+// TODAY THERE IS ONE BACKEND, LoopbackPaneDoor, ON macOS AND WINDOWS (David,
+// 2026-12-01). The Windows call named above maps a folder as it sits on disk and so
+// cannot serve PaneServer's serve-time pages; a WebView2 door would answer
+// WebResourceRequested from PaneServer instead. That door is a recorded upgrade, not
+// built: docs/work/avalonia-feature-complete/parity.md, "Row 55".
+//
 // WHAT IS NOT PLATFORM-VARYING LIVES ELSEWHERE. PaneServer resolves a pane path to
 // bytes and injects the host shim; that is identical everywhere and a door serves
 // it rather than reimplementing it.

@@ -129,3 +129,40 @@ These are Claude's calls and wait for David's chrome check.
 ---
 
 **Progressive update**: session completed 2026-11-30 23:44 — first write: Phase 7 started, with rows 54 and 57 partial on macOS, the Cmd+1 gesture defect fixed, and 715/715 PaneHost.Tests. The phase is blocked on access to the PC until after 2026-12-04.
+
+## Activity Log (auto-captured)
+```
+[05:27:09] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20
+[05:38:15] EDIT: File written — tools/ide/PaneHost/Shell/MenuShape.cs
+[05:38:15] EDIT: File edited — tools/ide/PaneHost/Hosting/ToolchainResolution.cs
+[05:38:16] EDIT: File edited — tools/ide/PaneHost/Hosting/NativeHostServices.cs
+[05:38:16] EDIT: File edited — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[05:38:16] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/NativeHostServices.cs
+[05:38:16] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[05:38:16] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/ToolchainResolution.cs
+[05:38:16] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/MenuShape.cs
+[05:39:16] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[05:39:16] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:40:14] EDIT: File written — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[05:40:14] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[05:40:43] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[05:40:45] TEST: Tests ran (status unverified) — env DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet test tools/i
+[05:40:53] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[05:40:55] TEST: Tests ran (status unverified) — env DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet test tools/i
+[05:41:21] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[05:41:21] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[05:41:21] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[05:41:21] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[05:41:22] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:41:22] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[05:41:24] TEST: Tests ran (status unverified) — env DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet test tools/i
+[05:42:21] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[05:42:21] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[05:42:22] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/parity.md
+[05:45:54] EDIT: File written — docs/context/session-20261130-2326-description-noun-lens.md
+[05:46:01] EDIT: File changed via Bash — docs/context/session-20261130-2326-description-noun-lens.md
+[05:47:06] TEST: Tests failed — 7 passed 70 passed
+[05:47:57] EDIT: File written — .commit-files
+[05:47:58] EDIT: File written — .commit-msg
+[05:48:02] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

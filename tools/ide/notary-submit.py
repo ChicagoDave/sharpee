@@ -123,7 +123,9 @@ def api(method: str, path: str, token: str, body: dict | None = None) -> dict:
         with urllib.request.urlopen(request, timeout=60) as response:
             return json.loads(response.read().decode())
     except urllib.error.HTTPError as error:
-        detail = error.read().decode(errors="replace")[:600]
+        # Whitespace collapsed BEFORE the cut: Apple indents its error JSON so
+        # deeply that 600 raw characters end before the `code` field.
+        detail = " ".join(error.read().decode(errors="replace").split())[:600]
         die(f"{method} {path} → HTTP {error.code}: {detail}")
     except urllib.error.URLError as error:
         die(f"{method} {path} failed: {error.reason}")
