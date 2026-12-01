@@ -26,9 +26,12 @@ public static partial class ChordVersionCheck
     /// <summary>
     /// The Chord language version this app's language surfaces (the lexer bridge, the
     /// colorizer's rules) were written against. 4.2.0 is ADR-409 D7.1's `singular`/`plural`
-    /// surface, the macOS head's pin on the same date.
+    /// surface, the macOS head's pin on the same date. 4.3.0 (2026-12-01, the cut alongside
+    /// Sharpee 5.8.0) is ADR-410's create line, aka words on the head. No corpus or lexer
+    /// change came with the bump: the lexer-golden corpus has carried that surface since
+    /// 2026-11-28 ("aka words on the create line" and "on a rooms group line").
     /// </summary>
-    public const string SupportedLanguageVersion = "4.2.0";
+    public const string SupportedLanguageVersion = "4.3.0";
 
     /// <summary>The pair `sharpee --version` reports; either is null when absent or foreign.</summary>
     /// <param name="Sharpee">The platform version, e.g. `5.8.0`.</param>

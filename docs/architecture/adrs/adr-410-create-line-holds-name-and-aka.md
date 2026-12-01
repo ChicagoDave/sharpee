@@ -66,6 +66,8 @@ A `rooms` group's line takes its aka words the same way: `rooms Cell 1 to 3 aka 
 
 **D6 — The language version stays 4.2.0.** Chord 4.2.0 (ADR-409) is unpublished, so this change rides that version rather than taking one of its own.
 
+*Amended 2026-12-01 (David, session 755939: "we made a syntax change with aka on first line, so Chord bumps to 4.3.0").* At the cut alongside Sharpee 5.8.0 this change took its own number, Chord 4.3.0. 4.2.0 is ADR-409's singular and plural surface alone and was never published. The EBNF pin hash did not move; `packages/chord/src/version.ts` and `docs/architecture/chord-grammar-changes.md` carry the entry.
+
 **D7 — Every in-repo story migrates by hand.** This covers every `.story` file under `stories/`, `branch-stories/`, `test-stories/` and the package and tool fixtures, plus the inline story text in package and IDE tests.
 - **The edits:** each aka line's words join its head line and the line is deleted, and each of the 6 folded heads moves its kind to line 2.
 - **The method:** each edit is hand-written as exact old and new text pinned to its line. The checker that applies them asserts every line it touches, all or nothing per file. Sites are found by read-only listers that use chord's own diagnostics.

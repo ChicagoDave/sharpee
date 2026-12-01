@@ -103,7 +103,14 @@ enum ChordVersionCheck {
     /// surface; the golden was regenerated over it. The declaration words are
     /// ordinary word tokens, so `ChordLexer.swift` does not move; the
     /// highlighter colors `singular` and `plural`.
-    static let supportedLanguageVersion = "4.2.0"
+    ///
+    /// 4.3.0 (2026-12-01, cut alongside Sharpee 5.8.0, ADR-410): the `create`
+    /// line holds the name and its aka words. The owner's ruling gave the
+    /// change its own number; it had been riding the unpublished 4.2.0. The
+    /// lexer-golden corpus has carried the surface since 2026-11-28 ("aka
+    /// words on the create line" and "on a rooms group line"), so the corpus,
+    /// the golden and `ChordLexer.swift` are unchanged.
+    static let supportedLanguageVersion = "4.3.0"
 
     /// Extracts the Chord version from `sharpee --version` output
     /// ("Sharpee 4.1.1 · Chord 2.1.0" → "2.1.0"). Nil when the shape is foreign.

@@ -107,7 +107,12 @@ const PINNED = {
   // opening block, an additive construct. The hash is unchanged by the bump:
   // the surface as re-pinned for the opening block (below) is the 4.1.0
   // surface.
-  languageVersion: '4.2.0',
+  // 4.3.0 — 2026-12-01 (session 755939): MINOR by owner ruling ("we made a
+  // syntax change with aka on first line, so Chord bumps to 4.3.0"). Gives
+  // ADR-410's create line its own number; it had been riding the unpublished
+  // 4.2.0. The hash is unchanged by the bump: the surface as re-pinned for
+  // ADR-410 (below) is the 4.3.0 surface. Cut alongside Sharpee 5.8.0.
+  languageVersion: '4.3.0',
   // Re-pinned 2026-08-29 (ADR-330 Phase 1): `define chapters` under `use
   // chapters` — the first additive grammar of the chapters extension,
   // folded into the unpublished 3.5.0 set per ADR-257 D2 as amended.

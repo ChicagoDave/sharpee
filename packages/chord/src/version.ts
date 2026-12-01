@@ -414,5 +414,18 @@
  * stops existing stories compiling, which D2 defines as a major, and it
  * ships as a minor by the owner's ruling, as 1.1.0 did. Cross-noted at
  * ADR-257 D2 by ADR-409's closing phase.
+ *
+ * **4.3.0 — ADR-410, cut 2026-12-01 (session 755939; David: "we made a
+ * syntax change with aka on first line, so Chord bumps to 4.3.0"): the
+ * `create` line holds the name and its aka words.** `create the jars aka
+ * crocks, pots`, and `rooms Cell 1 to 3 aka cell` for a room group; the head
+ * holds nothing else, so the kind goes on line 2. The `aka` body line and
+ * ADR-362 D1's folded kind are removed forms (`parse.removed-aka-line`). The
+ * change landed on 2026-11-28 riding the unpublished 4.2.0 (ADR-410 D6);
+ * this ruling gives it its own number, so 4.2.0 is the singular and plural
+ * surface alone and was never published. Breaking, and a minor by the
+ * owner's ruling, as 4.2.0 was. The EBNF pin hash is unchanged by the bump:
+ * the surface as re-pinned on 2026-11-28 is the 4.3.0 surface. Ships with
+ * Sharpee 5.8.0.
  */
-export const CHORD_LANGUAGE_VERSION = '4.2.0';
+export const CHORD_LANGUAGE_VERSION = '4.3.0';
