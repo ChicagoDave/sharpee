@@ -15,7 +15,7 @@
  *          [--staging <dir>]  the `tsf build --npm` output
  *                             (default ~/.tsf-publish/sharpee)
  *          [--keep]           keep the two temporary folders and print them
- *        <project dir> defaults to tutorials/relighting/chord-v4.1.0/chapter-40.
+ *        <project dir> defaults to tutorials/relighting/chord-v4.3.0/chapter-40.
  *        Run `pnpm exec tsf build --npm` first, and `./repokit build` before
  *        that (the script uses tools/repokit/dist/consumer-gen.js).
  *        Exit code: 0 when both commands succeed and their outputs exist,
@@ -44,7 +44,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const REPO = path.resolve(__dirname, '..');
-const DEFAULT_PROJECT = path.join(REPO, 'tutorials', 'relighting', 'chord-v4.1.0', 'chapter-40');
+const DEFAULT_PROJECT = path.join(REPO, 'tutorials', 'relighting', 'chord-v4.3.0', 'chapter-40');
 const DEFAULT_STAGING = path.join(os.homedir(), '.tsf-publish', 'sharpee');
 const CONSUMER_GEN = path.join(REPO, 'tools', 'repokit', 'dist', 'consumer-gen.js');
 

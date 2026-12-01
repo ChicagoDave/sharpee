@@ -19,7 +19,7 @@ const path = require('path');
 // vX.Y.Z argument picks the edition; default: newest present.
 const BOOK_ROOT = path.join(__dirname, '..', 'docs', 'book');
 // The argument is taken when it names an edition directory, whatever its
-// spelling: the Chord manual's is `chord-v4.1.0`, which the Sharpee editions'
+// spelling: the Chord manual's is `chord-v4.3.0` (and the pinned `chord-v4.1.0`), which the Sharpee editions'
 // `vX.Y.Z` test used to pass over, so its web build was read from v2.0.0.
 const named = process.argv[2] || '';
 const VERSION = named && fs.existsSync(path.join(BOOK_ROOT, named, 'web'))

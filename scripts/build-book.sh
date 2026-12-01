@@ -14,7 +14,7 @@
 #                                            # output for print-on-demand (no
 #                                            # cover, mirrored margins); not part
 #                                            # of `all`
-#   version = v1.5.0 | v2.0.0 | chord-v4.1.0  (subdirectories of docs/book/)
+#   version = v1.5.0 | v2.0.0 | chord-v4.1.0 | chord-v4.3.0  (subdirectories of docs/book/)
 #
 # Output files are named the-sharpee-book-<version>.*, unless the edition has a
 # one-line `output-name` file, which names them instead.
@@ -96,9 +96,11 @@ COVER=""
 
 # Render the title and copyright pages to the fragment. With the argument
 # `cover`, and an edition that has a cover, the cover leads the fragment as a
-# page of its own (styled by .cover-page in book.css and print.css). The web
-# build passes no argument: its pages are chunked into another directory, where
-# the relative path would not resolve.
+# page of its own (styled by .cover-page in book.css and print.css). The
+# printable interior passes no argument, since it carries no cover. The web
+# build passes `cover cover.png`: its pages are chunked into web/, so it names
+# the cover as a file beside them and copies it there, and book-web-nav.cjs
+# strips the cover from every chunked page except index.html (GH #821).
 build_front_fragment() {
   pandoc --defaults=frontmatter.yaml \
     --to=html5 \

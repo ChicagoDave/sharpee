@@ -47,6 +47,7 @@
 - Recommendation: (a), once #867 settles the name.
 
 **D-5. The six superseded part folders (#776).** Needed before Phase 1's copy. `part-2` to `part-7` hold no tree and are superseded by the chapter folders. They wait on a disposition (#776). "How to read this book" names all eight part folders.
+  - **Ruled 2026-12-01 (David, session 755939: "I pick A", approving this plan with the six left out):** the 4.3.0 edition does not carry `part-2` to `part-7`. Its companion set is 37 folders, and wherever this plan says 43 copied folders it means those 37. Nothing under `tutorials/relighting/chord-v4.1.0/` changes, and #776 stays open for the 4.1.0 folders. "How to read this book" in the new edition is corrected to name the folders that exist.
 - (a) All eight part folders are carried into `tutorials/relighting/chord-v4.3.0/` and migrated, as 4.1.0 has them. That makes 43 folders, 37 with a tree.
 - (b) Only `part-1` and `part-8` (the two with trees) are carried. The text stops naming the other six. That makes 37 folders, all with a tree. Nothing under 4.1.0 is removed.
 - Recommendation: (b). The six would be migrated by hand only to stay superseded. The demonstrations below give the counts for (a), and under (b) they read 37 folders and 37 exit 0.
@@ -133,8 +134,8 @@
 - **Files**: `docs/book/chord-v4.3.0/` (new), `tutorials/relighting/chord-v4.3.0/` (new), `scripts/generate-chord-appendices.cjs`, `scripts/check-bare-story-install.cjs`, `scripts/build-book.sh`, `scripts/extract-book-snippets.cjs`, `scripts/book-web-nav.cjs`, `docs/book/CLAUDE.md`, `docs/work/chord-manual-4-3-0/`
 - **Exit state**: The new edition renders to HTML under its own name, with the 4.3.0 pin on its title page. The 4.1.0 edition and folders are byte-for-byte unchanged and still build. The seven appendices are generated for 4.3.0, with each count matching its source. The census lists every site Phases 2 to 4 must touch.
 - **Demonstration**: `scripts/build-book.sh chord-v4.3.0 html` exits 0 and writes the-chord-manual-4.3.0.html into the new edition's build folder, whose title page reads "Chord 4.3.0, Sharpee 5.8.0". `scripts/build-book.sh chord-v4.1.0 html` exits 0. `git status --porcelain docs/book/chord-v4.1.0 tutorials/relighting/chord-v4.1.0` prints nothing. `node scripts/generate-chord-appendices.cjs` prints "Sources at Sharpee 5.8.0 · Chord 4.3.0" and each appendix's count beside its source count, and a second run changes no file under the new edition's backmatter folder (shasum before and after).
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-01)
+- **Demonstrated**: 2026-12-01 (session 755939), on `main` at `90388e8fc` plus this phase's uncommitted files. `./scripts/build-book.sh chord-v4.3.0 html` → exit 0, wrote `docs/book/chord-v4.3.0/build/the-chord-manual-4.3.0.html`, which holds "Chord 4.3.0, Sharpee 5.8.0". `./scripts/build-book.sh chord-v4.1.0 html` → exit 0. `git status --porcelain docs/book/chord-v4.1.0 tutorials/relighting/chord-v4.1.0` → no output. `node scripts/generate-chord-appendices.cjs` → "Sources at Sharpee 5.8.0 · Chord 4.3.0", then A 216 rules/216, B 88 rows/88, C 77 actions/77, D 73 lines (no second count), E 31 rows/31, F 885 aliases/885, G 30 forms/30; a second run changed no file under the new backmatter folder (shasum before and after). Moved against 4.1.0: A, B (`singular` is the 44th trait word) and G (`parse.removed-aka-line`, `parse.removed-folded-kind`); C to F moved only their version line. Copies: 435 edition files; 292 of 298 companion files, 37 folders under D-5. The em-dash check prints the same 66 lines in both editions. Census: `docs/work/chord-manual-4-3-0/census.md` (all 37 folders fail `compose --check`; 305 of 306 fences fail the in-repo snippet check, 342 failures with snapshots; 57 quoted command blocks; 10 "Chord Writer" prose lines). [reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 2: The Relighting's 43 companion folders migrated to Chord 4.3.0, with singular and plural on every thing and door, aka words on the create line, no folded heads, and every tree passing
 - **Tier**: Large
@@ -158,7 +159,7 @@
 - **Exit state**: Every folder is gate-clean on the in-repo CLI. Every folder with a tree passes, and the claims hold. Every moved reply is recorded with its cause, and none was re-recorded around a suspected defect. D-1 has been put to David. The 4.1.0 folders are unchanged.
 - **Demonstration**: A scratch loop over the 43 folders prints "gate-clean" for each from the in-repo CLI's compose with --check on that folder's story file, and totals the in-repo tree runs as "TOTAL 43 directories, 37 exit 0" (the six exit-2 folders being the tree-less part-2 to part-7). The chapter-38 run prints its "cards passing" line, and chapter-39 and chapter-40 print "claims: 3 of 3 held (seed 42)". The browser check, `scripts/chord-manual-browser-check.cjs` run on the new chapter-37 folder, ends with "0 failures". `git grep -n "^  aka " -- tutorials/relighting/chord-v4.3.0` prints nothing. `git status --porcelain tutorials/relighting/chord-v4.1.0` prints nothing.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-01)
 
 ### Phase 3: Every chord fence in the 4.3.0 edition migrated and proven, and the chapters that taught the removed forms rewritten to teach the aka head and singular and plural
 - **Tier**: Large
