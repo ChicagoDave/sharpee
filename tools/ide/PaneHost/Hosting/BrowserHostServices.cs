@@ -22,6 +22,7 @@ public sealed class BrowserHostServices : IHostServices
 
     public string? DocumentsDirectory => null;
     public string? ToolchainShim => null;
+    public string ToolchainTier => "none";
     public string? ToolchainNode => null;
 
     public Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, string? workingDirectory,

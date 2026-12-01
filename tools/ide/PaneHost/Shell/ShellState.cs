@@ -14,7 +14,7 @@
 // switching stories swaps the editor's set rather than discarding it (#390).
 //
 // Public interface: ShellState — LastStoryFile, Recent, PlayAfterBuild, ReopenLastStory,
-// Appearance, FontFamily, FontScale, PlayThemeChoice, OpenFilesOf, RememberOpenFiles, StoryOpenFiles.
+// Appearance, FontFamily, FontScale, PlayThemeChoice, Layout, OpenFilesOf, RememberOpenFiles, StoryOpenFiles.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json;
@@ -211,6 +211,22 @@ public static class ShellState
                 ["active"] = active,
             };
         });
+
+    /// <summary>
+    /// The shell's remembered visual state — window frame, pane widths, pane visibility and
+    /// the right panel's tab (<see cref="ShellLayout"/>) — or null when none was ever saved
+    /// or the state file cannot be read. Setting it replaces what was stored and keeps every
+    /// other key.
+    /// </summary>
+    public static ShellLayout? Layout
+    {
+        get => ReadObject()?["layout"] is JsonObject stored ? ShellLayout.FromJson(stored) : null;
+        set => Update(json =>
+        {
+            if (value is null) json.Remove("layout");
+            else json["layout"] = value.ToJson();
+        });
+    }
 
     /// <summary>The stored object, or null when there is none or it cannot be read.</summary>
     private static JsonObject? ReadObject()

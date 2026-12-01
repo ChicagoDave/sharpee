@@ -21,7 +21,14 @@ public partial class App : Application
             // Check and Run Tests can only report that they cannot run — which is what an
             // installed app did until 2026-09-17 (GH #482). In a bundle the root is
             // Contents/Resources/toolchain; in a checkout it is SHARPEE_IDE_TOOLCHAIN.
-            Hosting.HostServices.Current = new Hosting.NativeHostServices(Hosting.RepoPaths.ToolchainRoot);
+            //
+            // Which `sharpee` that is has three tiers (parity row 19): the variable, an
+            // author's own install on their login PATH, then the bundle. Finding the second
+            // starts their shell, so it is begun here off the UI thread; the first command
+            // that needs it waits only for whatever is left.
+            var host = new Hosting.NativeHostServices(Hosting.RepoPaths.ToolchainRoot, Hosting.ToolchainResolution.ResolveForApp);
+            Hosting.HostServices.Current = host;
+            _ = Task.Run(() => host.Toolchain);
 
             // A story the OS asked us to open (T-1, GH #850). Windows and Linux pass it in
             // argv; macOS sends an open-documents event, which Avalonia raises as a File

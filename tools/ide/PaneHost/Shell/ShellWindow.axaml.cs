@@ -7,11 +7,10 @@
 // IT OPENS A STORY THE PERSON CHOOSES. Until 2026-09-17 the only story this shell could
 // ever open was the development one RepoPaths named — null in a bundle — so an installed
 // app had no way to open anything at all (GH #482). A story is now a parameter
-// (StoryProject): File ▸ Open Story… picks one, New Story scaffolds one through the
-// vendored toolchain, and Build, Check and Run Tests run against whichever is open. The
-// last story is remembered across launches (ShellState); with none, the shell opens on the
-// Docs pane, which is the one pane that needs no story. What a first-run app should show
-// instead is GH #479, and is product design not decided here.
+// (StoryProject): File ▸ Open Story… picks one, New Story scaffolds one from the story
+// template (StoryScaffold), and Build, Check and Run Tests run against whichever is open. The
+// last story is remembered across launches (ShellState) and reopened when Settings says so;
+// otherwise the launch stops at the landing page (LaunchGate, GH #479) over the empty shell.
 //
 // It mirrors MainWindow.swift closely enough for a felt comparison — chrome
 // band, rail, project pane, editor over its tab bar, right panel carrying the
@@ -240,9 +239,15 @@ public partial class ShellWindow : Window
     {
         _door = door ?? throw new ArgumentNullException(nameof(door));
         AskReloadOverEdits = fileName => ExternalChangeDialog.AskAsync(this, fileName);
+        AskCreateStory = dialog => dialog.AskAsync(this);
+        ShowNotice = (heading, text) => NoticeDialog.ShowAsync(this, heading, text);
         _applicationData = applicationData;
         _runStartup = runStartup;
         InitializeComponent();
+
+        // The window's own geometry, before it is shown and before any story (parity row 15a).
+        ApplyStoredGeometry();
+        WireLayout();
 
         // The status bar's version line (ADR-279 D1): the app version alone until the
         // toolchain's `sharpee --version` answers, as MainWindow.swift's StatusBarView does.
@@ -570,6 +575,7 @@ public partial class ShellWindow : Window
         Body.ColumnDefinitions[1].Width = new GridLength(layout.PaneWidth, GridUnitType.Pixel);
         Body.ColumnDefinitions[2].Width = new GridLength(layout.SplitterWidth, GridUnitType.Pixel);
         _log.Line($"project pane: {(visible ? $"shown at {_projectWidth:0}px" : "collapsed")}");
+        PersistLayout();
     }
 
     /// <summary>
@@ -577,10 +583,12 @@ public partial class ShellWindow : Window
     /// grip never overhangs the editor while there is nothing below it to drag.
     /// </summary>
     /// <param name="visible">true to show the panel and its splitter, false to hide both.</param>
-    private void SetBottomPanelVisible(bool visible)
+    internal void SetBottomPanelVisible(bool visible)
     {
+        if (visible == BottomPanel.IsVisible) return;
         BottomPanel.IsVisible = visible;
         BottomSplitter.IsVisible = visible;
+        PersistLayout();
     }
 
     /// <summary>Stops the editor's lexer service with the window, so its node process does not outlive it.</summary>
@@ -680,39 +688,33 @@ public partial class ShellWindow : Window
     /// <summary>
     /// Opens whatever this launch should start with: a story the OS launched the app to
     /// open (Finder, "Open With", the command line), else the story open when the app last
-    /// closed when Settings says to reopen it, else the development story when running from
-    /// a checkout, else nothing. The order is <see cref="LaunchChoice.Choose"/>'s.
-    ///
-    /// A bundle never reaches the development case — `RepoPaths` returns null for the
-    /// development story once bundled — so a shipped app either restores the author's own
-    /// last story, when asked to, or opens empty on the Docs pane, which is the one pane
-    /// that needs no story. What it should show instead is the landing page (GH #479).
+    /// closed when Settings says to reopen it, else the landing page (parity row 11,
+    /// GH #479) over the empty shell. The order is <see cref="LaunchChoice.Choose"/>'s.
     /// </summary>
-    private async Task OpenStartupStoryAsync()
+    internal async Task OpenStartupStoryAsync()
     {
         var reopenLast = ShellState.ReopenLastStory;
         var choice = LaunchChoice.Choose(
             StoryOpenRequests.Shared.TakePending(),
             StoryProject.Resolve(ShellState.LastStoryFile),
-            reopenLast,
-            StoryProject.Resolve(RepoPaths.FernhillStory));
+            reopenLast);
         _log.Line($"startup: reopen last story at launch is {(reopenLast ? "on" : "off")}");
 
         if (choice.Project is { } project)
         {
-            _log.Line(choice.Why switch
-            {
-                LaunchChoice.Reason.Requested => $"startup: opening the story the app was launched with — {project.Id}",
-                LaunchChoice.Reason.ReopenedLast => $"startup: reopening the last story — {project.Id}",
-                _ => $"startup: development story from the checkout — {project.Id}",
-            });
+            _log.Line(choice.Why == LaunchChoice.Reason.Requested
+                ? $"startup: opening the story the app was launched with — {project.Id}"
+                : $"startup: reopening the last story — {project.Id}");
             await OpenProjectAsync(project);
             return;
         }
 
-        _log.Line("startup: no story to open — the docs pane, and an empty shell");
+        _log.Line("startup: no story to open — the landing page, over an empty shell");
         ShowEmptyState();
         await StartPanesAsync();
+        // Not awaited: the gate lasts until the author chooses, and the rest of startup
+        // (the version check, later open requests) must not wait on that.
+        _ = RunLaunchGateAsync();
     }
 
     /// <summary>Puts the chrome in its nothing-is-open state without pretending a story is there.</summary>
@@ -739,20 +741,36 @@ public partial class ShellWindow : Window
     /// <param name="project">The story to open; already resolved from a path.</param>
     internal async Task OpenProjectAsync(StoryProject project)
     {
-        await LeaveStoryAsync();
-        _project = project;
-        _activeDocument = -1;
-        ProjectPane.Load(project.Folder);
-        LoadIndex(project);
-        _log.Line($"project pane: {ProjectPane.FileCount} file(s) from {project.Folder}");
+        // Whatever route opened this story, the launch is over: the landing page comes down.
+        _launchGate?.Finish();
 
-        BuildPill.Text = project.IsBuilt ? "built" : "not built";
-        ShellState.LastStoryFile = project.StoryFile;
-        PublishPane.SetStory(project.StoryFile);
+        // Read before the open moves anything, and held quiet until it is replayed: the
+        // open's own tab moves must not replace what the author left (ShellWindow.Layout.cs).
+        var storedLayout = ShellState.Layout;
+        _layoutQuiet++;
+        try
+        {
+            await LeaveStoryAsync();
+            _project = project;
+            _activeDocument = -1;
+            ProjectPane.Load(project.Folder);
+            LoadIndex(project);
+            _log.Line($"project pane: {ProjectPane.FileCount} file(s) from {project.Folder}");
 
-        await RestoreOpenFilesAsync(project);
-        await StartPanesAsync();
-        if (project.IsBuilt) await LoadWorldMapAsync(project);
+            BuildPill.Text = project.IsBuilt ? "built" : "not built";
+            ShellState.LastStoryFile = project.StoryFile;
+            PublishPane.SetStory(project.StoryFile);
+
+            await RestoreOpenFilesAsync(project);
+            await StartPanesAsync();
+            await ReplayLayoutAsync(storedLayout, project);
+            if (project.IsBuilt) await LoadWorldMapAsync(project);
+        }
+        finally
+        {
+            _layoutQuiet--;
+        }
+        PersistLayout();
     }
 
     /// <summary>
@@ -810,33 +828,60 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Scaffolds a new story with the vendored toolchain and opens it: a folder to put it
-    /// in, a name for it, `sharpee init`, then the same open path every other story takes.
+    /// File ▸ New Story…: the Create Story sheet, the scaffold, then the same open path
+    /// every other story takes.
     /// </summary>
-    private async Task NewStoryAsync()
+    internal async Task NewStoryAsync()
     {
-        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        if (await CreateStoryProjectAsync() is { } project) await OpenProjectAsync(project);
+    }
+
+    /// <summary>
+    /// Where the Create Story sheet roots its default location, or null for the Documents
+    /// folder. A test names a scratch directory so no run proposes the developer's Documents.
+    /// </summary>
+    internal string? NewStoryRoot { get; set; }
+
+    /// <summary>
+    /// Shows a Create Story sheet and returns what the author asked for. The sheet as a
+    /// dialog over this window by default; a route test drives the real sheet's controls.
+    /// </summary>
+    internal Func<CreateStoryDialog, Task<CreateStoryDialog.Request?>> AskCreateStory { get; set; }
+
+    /// <summary>
+    /// Shows a one-button notice and waits for it. A dialog over this window by default; a
+    /// route test records what was said.
+    /// </summary>
+    internal Func<string, string, Task> ShowNotice { get; set; }
+
+    /// <summary>
+    /// Asks for a new story's title and location (parity row 12) and scaffolds it from the
+    /// story template, without opening it.
+    /// </summary>
+    /// <returns>
+    /// The new story, or null when the author cancelled or nothing was created. A refusal
+    /// (an occupied folder, a missing template, a folder that cannot be written) is shown to
+    /// the author in a notice and logged; nothing is written on those paths.
+    /// </returns>
+    internal async Task<StoryProject?> CreateStoryProjectAsync()
+    {
+        var request = await AskCreateStory(new CreateStoryDialog(NewStoryRoot));
+        if (request is null) return null;
+
+        try
         {
-            Title = "Where should the new story live?",
-            AllowMultiple = false,
-        });
-
-        var parent = folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
-        if (parent is null) return;
-
-        var name = await NameDialog.AskAsync(this, "New Story", "Name for the new story:", "my-story");
-        if (name is null) return;
-
-        var exit = await RunToolchainAsync("new story", new[] { "init", name }, parent);
-        if (exit != 0) return;
-
-        var project = StoryProject.Resolve(Path.Combine(parent, name));
-        if (project is null)
-        {
-            Report($"new story: `sharpee init` succeeded but no story was found in {Path.Combine(parent, name)}.");
-            return;
+            var project = StoryScaffold.CreateAt(request.Directory, request.Title);
+            _log.Line($"create story: “{request.Title}” at {project.StoryFile}");
+            return project;
         }
-        await OpenProjectAsync(project);
+        catch (Exception error) when (error is StoryAlreadyExistsException or StoryDirectoryNotEmptyException
+                                          or StoryTemplateMissingException or IOException or UnauthorizedAccessException)
+        {
+            _log.Line($"create story: refused — {error.Message}");
+            var advice = error is StoryAlreadyExistsException occupied ? "\n" + occupied.RecoverySuggestion : "";
+            await ShowNotice("The story could not be created", error.Message + advice);
+            return null;
+        }
     }
 
     /// <summary>
@@ -2246,6 +2291,8 @@ public partial class ShellWindow : Window
         PublishPane.IsVisible = tab == RightTab.Publish;
         DocsWeb.IsVisible = tab == RightTab.Documentation;
         WorldPane.IsVisible = tab == RightTab.World;
+        _rightTab = tab;
+        PersistLayout();
         return Task.CompletedTask;
     }
 
@@ -2290,10 +2337,12 @@ public partial class ShellWindow : Window
         var path = AppExitStateStory!;
         _log.Line("── app exit state: the authoring loop, on a real story ──");
         _log.Line($"  host: {HostServices.Current.Describe()}");
-        _log.Line($"  toolchain: {HostServices.Current.ToolchainShim ?? "<none>"}");
+        _log.Line($"  toolchain: {HostServices.Current.ToolchainShim ?? "<none>"} (tier: {HostServices.Current.ToolchainTier})");
         _log.Line($"  bundled: {RepoPaths.IsBundled}");
         ReportMenu();
         ReportFonts();
+        ReportLandingPage();
+        ReportCreateStory();
 
         var project = StoryProject.Resolve(path);
         if (project is null)

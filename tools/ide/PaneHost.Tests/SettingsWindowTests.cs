@@ -196,14 +196,11 @@ public sealed class SettingsWindowTests : IDisposable
     public void a_launch_reopens_the_last_story_only_when_the_preference_is_on()
     {
         var last = Story("larder");
-        var development = Story("fernhill");
 
         Assert.Equal(new LaunchChoice(last, LaunchChoice.Reason.ReopenedLast),
-            LaunchChoice.Choose(requested: null, last, reopenLast: true, development));
-        Assert.Equal(new LaunchChoice(development, LaunchChoice.Reason.Development),
-            LaunchChoice.Choose(requested: null, last, reopenLast: false, development));
-        Assert.Equal(new LaunchChoice(null, LaunchChoice.Reason.Nothing),
-            LaunchChoice.Choose(requested: null, last, reopenLast: false, development: null));
+            LaunchChoice.Choose(requested: null, last, reopenLast: true));
+        Assert.Equal(new LaunchChoice(null, LaunchChoice.Reason.LandingPage),
+            LaunchChoice.Choose(requested: null, last, reopenLast: false));
     }
 
     [Fact]
@@ -216,8 +213,8 @@ public sealed class SettingsWindowTests : IDisposable
         var last = StoryProject.Resolve(ShellState.LastStoryFile);
 
         Assert.Null(last);
-        Assert.Equal(new LaunchChoice(null, LaunchChoice.Reason.Nothing),
-            LaunchChoice.Choose(requested: null, last, reopenLast: true, development: null));
+        Assert.Equal(new LaunchChoice(null, LaunchChoice.Reason.LandingPage),
+            LaunchChoice.Choose(requested: null, last, reopenLast: true));
     }
 
     [Fact]
@@ -227,6 +224,6 @@ public sealed class SettingsWindowTests : IDisposable
         var last = Story("larder");
 
         Assert.Equal(new LaunchChoice(requested, LaunchChoice.Reason.Requested),
-            LaunchChoice.Choose(requested, last, reopenLast: true, development: null));
+            LaunchChoice.Choose(requested, last, reopenLast: true));
     }
 }

@@ -26,10 +26,17 @@ public interface IHostServices
     string? DocumentsDirectory { get; }
 
     /// <summary>
-    /// The vendored `toolchain/bin/sharpee` shim (`sharpee.cmd` on Windows), or null when
-    /// this host carries none.
+    /// The `sharpee` executable this host runs (`sharpee.cmd` on Windows): the vendored
+    /// shim, an author's own install on their PATH, or the bundled one, in that order
+    /// (<see cref="ToolchainResolution"/>). Null when this host has none.
     /// </summary>
     string? ToolchainShim { get; }
+
+    /// <summary>
+    /// Where <see cref="ToolchainShim"/> came from, as the boot log names it:
+    /// "SHARPEE_IDE_TOOLCHAIN", "login PATH", "bundled" or "none" (parity row 19).
+    /// </summary>
+    string ToolchainTier { get; }
 
     /// <summary>
     /// The vendored `toolchain/node/bin/node` runtime (`node.exe` on Windows), or null when

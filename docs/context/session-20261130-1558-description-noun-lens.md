@@ -137,3 +137,114 @@ The story title strip sits below the native title bar rather than replacing it, 
 ---
 
 **Progressive update**: session completed 2026-11-30 16:41 — terminal write: rows 4, 7, 8, 9 built, suite 610/610 re-run, issue 863 filed; Phase 6 left CURRENT.
+
+## Activity Log (auto-captured)
+```
+[22:01:37] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[22:01:37] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[22:01:37] EDIT: File written — tools/ide/PaneHost/Shell/LaunchChoice.cs
+[22:01:37] EDIT: File written — tools/ide/PaneHost/Shell/SettingsWindow.cs
+[22:01:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:01:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:01:38] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/LaunchChoice.cs
+[22:01:38] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/SettingsWindow.cs
+[22:01:38] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellState.cs
+[22:01:38] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:01:48] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:01:48] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:02:24] EDIT: File written — tools/ide/PaneHost.Tests/SettingsWindowTests.cs
+[22:02:24] EDIT: File edited — tools/ide/PaneHost.Tests/AboutAndWindowMenuTests.cs
+[22:02:27] TEST: Tests ran (status unverified) — dotnet test PaneHost.Tests/PaneHost.Tests.csproj --nologo -v quiet --filter "Ful
+[22:02:28] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/AboutAndWindowMenuTests.cs
+[22:02:28] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/SettingsWindowTests.cs
+[22:04:15] EDIT: File changed via Bash — branch-stories/fernhill/fernhill.world-ignore.json
+[22:04:28] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[22:12:04] EDIT: File changed via Bash — docs/work/avalonia-feature-complete/parity.md
+[22:12:55] EDIT: File written — tools/ide/PaneHost/Shell/WindowTitle.cs
+[22:12:55] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:12:55] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:12:56] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:12:56] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:12:56] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[22:12:56] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[22:12:56] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WindowTitle.cs
+[22:13:02] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:13:46] EDIT: File written — tools/ide/PaneHost.Tests/WindowTitleTests.cs
+[22:13:50] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WindowTitleTests.cs
+[22:13:56] TEST: Tests ran (status unverified) — SHARPEE_IDE_TOOLCHAIN=/Users/david/Library/Caches/net.sharpee.panehost/stage/too
+[22:14:47] TEST: Tests ran (status unverified) — SHARPEE_IDE_TOOLCHAIN=/Users/david/Library/Caches/net.sharpee.panehost/stage/too
+[22:14:54] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[22:16:03] EDIT: File changed via Bash — branch-stories/fernhill/fernhill.world-ignore.json
+[22:16:10] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[22:27:48] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[22:27:48] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[22:27:48] EDIT: File written — tools/ide/PaneHost/Shell/AppearancePreference.cs
+[22:27:48] EDIT: File written — tools/ide/PaneHost/Shell/FontPreference.cs
+[22:27:48] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/AppearancePreference.cs
+[22:27:48] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/FontPreference.cs
+[22:28:17] EDIT: File edited — tools/ide/PaneHost/Shell/DrawnSurface.cs
+[22:28:17] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[22:28:17] EDIT: File edited — tools/ide/PaneHost/Shell/TabStripView.cs
+[22:28:17] EDIT: File edited — tools/ide/PaneHost/Shell/EditorTabBarView.cs
+[22:28:18] EDIT: File edited — tools/ide/PaneHost/Shell/ProjectPaneView.cs
+[22:28:18] EDIT: File edited — tools/ide/PaneHost/Shell/ProjectPaneView.cs
+[22:28:18] EDIT: File edited — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[22:28:18] EDIT: File edited — tools/ide/PaneHost/Shell/WorldReachView.cs
+[22:28:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/DrawnSurface.cs
+[22:28:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/EditorTabBarView.cs
+[22:28:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[22:28:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ProjectPaneView.cs
+[22:28:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/TabStripView.cs
+[22:28:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldReachView.cs
+[22:29:09] EDIT: File edited — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:09] EDIT: File edited — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:09] EDIT: File edited — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:09] EDIT: File edited — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:10] EDIT: File edited — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:10] EDIT: File edited — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:10] EDIT: File edited — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:10] EDIT: File edited — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:10] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ErrorDiagnosisView.cs
+[22:29:41] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs
+[22:29:41] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:29:41] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:29:41] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:29:41] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:29:42] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs
+[22:29:45] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:30:06] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:30:06] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:30:06] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:30:06] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:30:06] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:30:06] EDIT: File edited — tools/ide/PaneHost/Shell/WorldIncompleteView.cs
+[22:30:07] EDIT: File edited — tools/ide/PaneHost/Shell/WorldIncompleteView.cs
+[22:30:07] EDIT: File edited — tools/ide/PaneHost/Shell/WorldIncompleteView.cs
+[22:30:07] EDIT: File edited — tools/ide/PaneHost/Shell/WorldIncompleteView.cs
+[22:30:07] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[22:30:09] BUILD: Build passed — grep -n "_cards" PaneHost/Shell/WorldIncompleteView.cs | head -3; dotnet build P
+[22:30:09] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldIncompleteView.cs
+[22:31:02] EDIT: File written — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:31:37] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:31:42] TEST: Tests ran (status unverified) — dotnet test PaneHost.Tests/PaneHost.Tests.csproj --nologo --no-build --filter "F
+[22:32:08] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:32:08] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:32:09] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:32:09] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:32:09] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:32:09] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:32:09] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:32:49] TEST: Tests ran (status unverified) — dotnet test PaneHost.Tests/PaneHost.Tests.csproj --nologo --no-build --filter "F
+[22:33:00] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:33:06] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:33:51] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs
+[22:33:59] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:34:43] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[22:34:43] EDIT: File edited — docs/work/avalonia-feature-complete/parity.md
+[22:42:56] EDIT: File written — docs/context/session-20261130-1558-description-noun-lens.md
+[22:43:02] EDIT: File changed via Bash — docs/context/session-20261130-1558-description-noun-lens.md
+[22:44:00] TEST: Tests failed — 2 failed 212 passed 70 failed 1673 passed
+[22:45:03] EDIT: File written — .commit-files
+[22:45:03] EDIT: File written — .commit-msg
+[22:45:07] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

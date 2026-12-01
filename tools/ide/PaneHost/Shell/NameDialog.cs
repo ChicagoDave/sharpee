@@ -1,8 +1,8 @@
 // A one-field modal: the app asks for a name and gets a name, or gets nothing.
 //
-// WHY IT EXISTS. `sharpee init <name>` needs a name, and a folder picker cannot supply one.
-// This is the smallest dialog that lets File ▸ New Story… work end to end; it is not a
-// general dialog framework and should not become one.
+// WHY IT EXISTS. It was written for File ▸ New Story…, which has had its own sheet
+// (CreateStoryDialog) since 2026-11-30; the import commands still ask for a name through it.
+// It is not a general dialog framework and should not become one.
 //
 // Public interface: NameDialog.AskAsync(owner, title, prompt, placeholder).
 // Owner context: tools/ide — the Avalonia desktop head's shell.

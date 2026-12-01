@@ -11,8 +11,8 @@
 // a broken config never blocks the author's save and is never minted over; an absent one
 // adopts the header's value verbatim or mints once; a present one renders the header line.
 //
-// The macOS head's StoryConfigStore.mint serves its own New Story scaffold; this head
-// scaffolds through `sharpee init`, which mints the config itself, so it has no mint of its own.
+// The macOS head's StoryConfigStore.mint serves its New Story scaffold; here StoryScaffold
+// mints the IFID and calls Write, so the store needs no mint of its own.
 //
 // Public interface: StoryConfig, StoryConfigRead, StoryConfigStore (PathFor, Read, Write,
 // Serialize), StoryIdentityOutcome, StoryIdentity.Reconcile.

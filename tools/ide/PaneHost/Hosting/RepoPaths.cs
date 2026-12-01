@@ -198,9 +198,15 @@ public static class RepoPaths
     /// <c>Contents/Resources/toolchain</c>, so the environment variable is a developer
     /// override there rather than the only source.
     /// </remarks>
-    public static string? ToolchainRoot =>
-        NullIfBlank(Environment.GetEnvironmentVariable("SHARPEE_IDE_TOOLCHAIN"))
-        ?? (BundleResources is { } resources ? Path.Combine(resources, "toolchain") : null);
+    public static string? ToolchainRoot => ToolchainEnvironmentRoot ?? BundledToolchainRoot;
+
+    /// <summary>The directory <c>SHARPEE_IDE_TOOLCHAIN</c> names, or null when it is unset.</summary>
+    public static string? ToolchainEnvironmentRoot =>
+        NullIfBlank(Environment.GetEnvironmentVariable("SHARPEE_IDE_TOOLCHAIN"));
+
+    /// <summary>The toolchain inside the app bundle, or null when not bundled.</summary>
+    public static string? BundledToolchainRoot =>
+        BundleResources is { } resources ? Path.Combine(resources, "toolchain") : null;
 
     /// <summary>
     /// The `node` the editor bridge runs under: the vendored one when a toolchain is
@@ -216,6 +222,32 @@ public static class RepoPaths
 
             var vendored = Path.Combine(root, "node", "bin", "node");
             return File.Exists(vendored) ? vendored : "node";
+        }
+    }
+
+    /// <summary>
+    /// The directory holding devkit's Chord story template (<c>story.story.template</c>), which
+    /// Create Story renders: the toolchain's own copy when a toolchain is configured or
+    /// bundled, else the checkout's <c>packages/devkit</c> source. Null when neither exists,
+    /// which Create Story reports as a missing template.
+    /// </summary>
+    /// <remarks>
+    /// Unlike the macOS head, this head needs no separate template mirror: its toolchain is
+    /// never optional in a bundle, and <c>vendor-toolchain.sh</c> refuses to stage one without
+    /// <c>devkit/templates/story-chord</c>.
+    /// </remarks>
+    public static string? StoryTemplates
+    {
+        get
+        {
+            if (ToolchainRoot is { } toolchain)
+            {
+                var vendored = Path.Combine(toolchain, "devkit", "templates", "story-chord");
+                if (Directory.Exists(vendored)) return vendored;
+            }
+            if (IsBundled || CheckoutRoot is not { } root) return null;
+            var source = Path.Combine(root, "packages", "devkit", "templates", "story-chord");
+            return Directory.Exists(source) ? source : null;
         }
     }
 
