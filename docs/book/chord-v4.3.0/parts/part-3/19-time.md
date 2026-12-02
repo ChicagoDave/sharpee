@@ -456,7 +456,7 @@ sharpee play .
 Play through the reading of the page and down to the Undercroft with the
 lamp lit, and watch three things run at once: the timer counting, the
 cistern thawing, and the bell beginning. Read the mend page the thaw sets
-free, and ask for the score.
+free, with `read mend page`, and ask for the score.
 
 ```text
 > score

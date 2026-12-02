@@ -75,7 +75,8 @@ create the bell tower aka tower
 ```
 
 The tower can be examined from the Lodge and from the Gate Court. Past the
-arch the player is underneath it and cannot see it.
+arch the player is underneath it and cannot see it. The walk below starts
+in the Gate Court.
 
 ```text
 > examine tower

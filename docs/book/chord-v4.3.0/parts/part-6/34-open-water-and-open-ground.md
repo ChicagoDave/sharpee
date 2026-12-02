@@ -404,7 +404,9 @@ sharpee play .
 ```
 
 Win the game as far as the roof. Then go down to the Undercroft, through
-the water gate, and across.
+the water gate, and across. The commands on the water are the ones this
+chapter printed, in the order it printed them, and `spark beacon` ends
+the story on the isle.
 
 ::: under-the-hood
 **Under the Hood: a place with coordinates** · Story IR `uses`

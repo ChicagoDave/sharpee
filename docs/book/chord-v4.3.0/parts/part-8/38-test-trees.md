@@ -512,7 +512,9 @@ where the exits lead and stops at a locked door or a guarded stair, so
 in The Relighting it sees six rooms of thirteen, and it says why it did
 not see each of the others. It also works to a clock, thirty seconds
 inside `sharpee test`, and a room the clock cut off is listed in the
-same way.
+same way. The first figure in the parentheses is the time this walk
+took. It will not be the same on your machine, or from one run to the
+next.
 
 The last line sorts the phrases into classes.
 
@@ -539,7 +541,8 @@ mistaken.
 
 A finding of this class has a third line, which says what to write. Do
 not write it here. The hand lamp's description says "which is Hobb all
-over", and the word "hobbs" is nowhere in the story. At this edition the
+over", and the word "hobbs" is nowhere in that description. At this
+edition the
 lens sometimes tries the other number of a word the prose did use, and
 reports it as though the prose had used both. When a Singular/plural
 line names a word you cannot find in the passage it cites, leave it. A

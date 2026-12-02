@@ -253,6 +253,12 @@ A person with no greetings block has nothing to say to `talk to`, and the
 platform answers "Tamsin Vey doesn't respond." Tamsin has a table and no
 greeting, and that suits her for now.
 
+A greeting opens a conversation, so it is spoken only when none is open.
+Type `talk to hobb` to Hobb while he is already answering your questions
+and the platform gives the same answer, "Hobb doesn't respond." A
+conversation also closes by itself when three turns pass with nothing
+said to the person, and after that `talk to hobb` is greeted as a return.
+
 ### A person who is being talked to stays
 
 While a conversation is open, the person in it does not go on with a goal.

@@ -234,9 +234,11 @@ sharpee compose relighting.story --check
 sharpee play .
 ```
 
-The last room of the winning walk now takes a little longer. Turn the
-crank once before the lens is seated and once after, and try to spark the
-Lantern in between.
+The last room of the winning walk now takes a little longer. On the way
+there, keep chapter 31's caution: the fourth turn after the spark page is
+not a move. Turn the
+crank once before the lens is seated and once after. Between the two,
+with the lens in its seat, try to spark the Lantern.
 
 ::: under-the-hood
 **Under the Hood: the state machine** · Story IR `machines`

@@ -246,7 +246,8 @@ your own, or a site that hosts web games and takes a zip with an
 
 Two options are worth knowing. `--out` followed by a path writes the
 zip somewhere other than `dist`. `--no-menu` publishes a page without
-the menu that carries Save, Restore, Restart and Quit, for an author
+the menu that carries Save, Restore, Restart, Reset Story Data and Quit,
+for an author
 whose own page supplies them.
 
 ## After the first release
@@ -332,5 +333,6 @@ a page to hear it on, a tree that plays the story for you, and three
 sentences that say what it is for.
 
 The appendices that follow are for looking things up: the grammar, the
-kinds and trait words, the standard actions, and the rest. The next
-story is yours.
+kinds and trait words, the standard actions, and the rest. The last of
+them lists the defects this edition works around. The next story is
+yours.

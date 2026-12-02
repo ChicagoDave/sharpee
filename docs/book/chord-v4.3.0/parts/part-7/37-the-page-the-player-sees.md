@@ -125,7 +125,10 @@ address it prints.
 npx serve dist/web/relighting
 ```
 
-The page opens on the story's title and prologue, in the paper theme. The
+The first time it is run, `npx` asks whether it may install the `serve`
+package. Answer yes.
+
+The page opens on the story's prologue and title, in the paper theme. The
 Settings menu has a Theme entry that lists Classic, Paper and Modern Dark.
 The page has no sound control of its own, so see that your machine's sound
 is up before you spark the lamp. The first build also writes
@@ -375,7 +378,8 @@ sharpee build relighting.story
 npx serve dist/web/relighting
 ```
 
-Play as far as the Library and read the spark page. Then change the
+Play as far as the Library, by the key and the door of chapter 8, and
+read the spark page. Then change the
 theme from the Settings menu and reload the page. The theme you chose has
 been remembered. It was filed in the browser under the storage prefix, as
 `relighting-theme`, and the saved games are filed beside it.
@@ -388,8 +392,10 @@ its channels were showing along with the game.
 ::: under-the-hood
 **Under the Hood: channels** · Story IR `channels`, platform channels `location`, `score`, `turn`
 
-The compiled IR has a top-level `channels` list holding each channel's
-name, mode, gate and return. At the end of every turn the platform asks
+The compiled IR has a top-level `channels` list. A channel the story
+defines is there with its name, mode, gate and return. The `play ambient`
+line of chapter 36 adds a short entry of its own, which has a name and a
+family and none of the other three. At the end of every turn the platform asks
 each channel, its own and the story's, whether this turn's events give it
 a value, and sends the page the values that changed. The status line is three platform channels, `location`, `score` and `turn`.
 The pictures of chapter 36 are channels as well, one for each layer, and

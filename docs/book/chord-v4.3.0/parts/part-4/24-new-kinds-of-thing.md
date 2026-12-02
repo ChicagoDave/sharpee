@@ -203,7 +203,7 @@ is written first.
 What the order decides is what the player reads. If two traits would both
 refuse, the refusal of the one written first is the one that is spoken. When
 the command goes through, the bodies run in the same order, and so do their
-phrases.
+phrases. This is the Lantern on the roof, before the lens is put in it.
 
 ```text
 > spark lantern

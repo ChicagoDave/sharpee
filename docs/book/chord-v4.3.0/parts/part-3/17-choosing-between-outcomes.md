@@ -111,7 +111,8 @@ create the cistern aka ice
 ```
 
 The description now holds only what is always true of the cistern, and the
-clause adds the sentence that depends on its state.
+clause adds the sentence that depends on its state. The cistern is in the
+Undercroft, so this is read by the light of the lamp.
 
 ```text
 > examine cistern

@@ -358,9 +358,10 @@ closed list. You cannot invent a trait word by typing one, and a word the
 compiler does not know is reported as `analysis.trait-not-declared`. Chapter
 24 shows how to declare traits of your own.
 
-The number is not a trait. In the compiled IR it becomes a `forms` record on
-the thing, which holds its `singular`, its `plural`, and an `origin` that
-reads `worked-out` or `written`. Both forms are settled when the story is
+The number is written among the trait words, and the compiled IR lists it
+with them. It also becomes a `forms` record on the thing, which holds its
+`singular`, its `plural`, and an `origin` that reads `worked-out` or
+`written`. Both forms are settled when the story is
 compiled, and nothing is worked out while the player is typing.
 :::
 

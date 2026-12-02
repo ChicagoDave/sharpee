@@ -241,8 +241,8 @@ Copy `relighting.story` from the companion folder `chapter-16` over your own
 file. It is the story with this chapter's changes made, and it holds the
 phrases and the unbind page's clause, which the chapter did not print. To
 make the changes by hand instead, work from this list and take the rest from
-that file: add the two `define condition` lines near the top of the file,
-after the header, add the hush page, give the unbind page its states and its
+that file: add the two `define condition` lines at the top of the file,
+above the `story` block, add the hush page, give the unbind page its states and its
 clause in place of `with text`, and add the `each` block to the spark page
 and the `after` clause to the grimoire. There are seven new phrases.
 
@@ -251,7 +251,8 @@ sharpee compose relighting.story --check
 sharpee play .
 ```
 
-Walk to the third stack before you read anything, try the hush page, and
+Walk to the third stack, which is three rooms north of the Library,
+before you read anything. Try the hush page there, and
 then come back for the spark page. The order matters now, and the story
 knows it.
 

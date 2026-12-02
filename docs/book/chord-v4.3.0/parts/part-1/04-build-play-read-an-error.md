@@ -7,9 +7,10 @@ what the compiler says when something is wrong.
 
 There are two ways to work with a Chord story. Chord Ava is an application
 with an editor, a play pane and a testing pane in one window. The `sharpee`
-command does the same work from a terminal. This book gives both wherever a
-step is something you do rather than something you write, under the heading
-"Build and try it". The story file is the same either way. This whole chapter
+command does the same work from a terminal. Wherever a step is something you
+do rather than something you write, this edition gives the command for it,
+under the heading "Build and try it". It does not print Chord Ava's steps.
+The story file is the same either way. This whole chapter
 is a sequence of steps, so it has no such heading. From chapter 5 on, each
 chapter has one near its end.
 
@@ -202,7 +203,7 @@ lines, and they are the same room. Put the letter back before you go on.
 
 A warning is a diagnostic that does not stop the story. Delete the Lodge's
 description, both the paragraph and the blank line above it, so that the
-header line has nothing under it, and check.
+Lodge's block ends at its `a room` line, and check.
 
 ```text
 relighting.story:16:8 warning [analysis.room-no-description] `the Lodge` has no description, so LOOK there shows only its name.

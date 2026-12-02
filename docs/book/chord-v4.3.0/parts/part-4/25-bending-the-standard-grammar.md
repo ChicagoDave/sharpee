@@ -43,7 +43,8 @@ when the action is not yours to edit.
 
 Hobb's chair has been `enterable` since chapter 7, and chapter 7 had to
 admit that the command for sitting in it was `enter chair`. In the story as
-chapter 24 left it, the plainer command gets this reply:
+chapter 24 left it, which is the one in your folder until this chapter's
+build step, the plainer command gets this reply:
 
 ```text
 > sit on chair

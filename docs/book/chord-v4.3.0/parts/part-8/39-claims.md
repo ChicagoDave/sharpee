@@ -139,8 +139,10 @@ A **lock** ties a claim to a card. It says that the claim is true on that
 card, on that turn of that line, and that you want to be told if it ever
 is not.
 
-Add `--propose` to the command and it prints the same report and writes
-nothing, which is the way to look before you lock.
+Add `--propose` to the command and it writes nothing. It prints the same
+report as far as the needs, and then the block it would have written,
+under the heading `Proposed block (not written):`. That is the way to
+look before you lock.
 
 ## The claims file
 

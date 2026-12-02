@@ -284,7 +284,9 @@ sharpee play .
 
 The first steps of the game now have to be done in order. The lamp will not
 light until the page is read, the page is behind a locked door, and the key
-is in the oak press.
+is in the oak press. Take the lamp and the key, unlock and open the library
+door, read the page in the Library, and come back east to the Cloister.
+Then light the lamp and go down.
 
 ```text
 > light lamp

@@ -43,7 +43,8 @@ the end of the description.
 A tin hand lamp with a wire handle. Its wick is dry and its glass is clean, which is Hobb all over.
 ```
 
-Read the spark page, light the lamp and look again. The Hall's waking timer
+Read the spark page, light the lamp on the very next turn, and look
+again. The Hall's waking timer
 is running by then, and it has its say at the end of each turn.
 
 ```text

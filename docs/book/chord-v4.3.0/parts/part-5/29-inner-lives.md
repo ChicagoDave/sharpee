@@ -81,7 +81,8 @@ end on
 whose block or table the statement stands in. This clause stands in Hobb's
 own block, so it is Hobb who is rattled. Written in one of Tamsin's topic
 rows it would change Tamsin's mood. Always write it in a person's block or
-in one of that person's tables, where it has someone to belong to.
+in one of that person's tables, where it has someone to belong to. Ask
+Hobb about the bell once it has begun to toll.
 
 ```text
 > ask hobb about the bell
@@ -196,6 +197,9 @@ about "magic", "craft":
 > ask tamsin about magic
 "My mother kept a stall by this gate. The day it went out, so did the custom. Now you tell me it's coming back, and I am to be glad." She is not, particularly.
 ```
+
+Strike chapter 28's bargain with her, ask again, and the other phrase
+answers.
 
 ```text
 > ask tamsin about magic
@@ -316,7 +320,9 @@ spectacles, give them to him as they are, and ask again. Do this before you
 read the spark page. Hobb trusts whoever puts the spectacles on his nose,
 mended or not, and while the Hall is quiet he answers as the blocks above
 show. Once the bell has begun he is rattled, and he answers the same
-questions with one hand over an ear.
+questions with one hand over an ear. Give him the spectacles while the
+bell is tolling and the first answer after the gift comes with no
+sentence of manner. The hand is back over the ear from the next.
 
 ::: under-the-hood
 **Under the Hood: the character model** · Story IR `character`

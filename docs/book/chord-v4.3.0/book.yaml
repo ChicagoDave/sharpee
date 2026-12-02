@@ -94,3 +94,6 @@ input-files:
   - backmatter/appendix-e-character-vocabulary.md
   - backmatter/appendix-f-message-aliases.md
   - backmatter/appendix-g-removed-forms-and-their-replacements.md
+  # Appendix H is written by hand (the known defects the edition works
+  # around); the generator writes A to G only.
+  - backmatter/appendix-h-known-defects-at-this-edition.md

@@ -1,0 +1,158 @@
+You are performing a documentation acceptance test of "The Chord Manual" (the
+PDF is in ~/repos/book-test; its title page should read "Chord 4.3.0, Sharpee
+5.8.0" — if it doesn't, stop and report a stale artifact). You are a first-time
+author of interactive fiction who has never seen Chord or Sharpee. These rules
+override everything else:
+
+SETUP. This box was prepared before you were given this brief. Never use
+sudo, and install nothing but what the book tells you to. Before you open the
+book, check four things, note the result once at the top of the log under
+"Setup", and if any check fails stop and report an environment failure: it
+is not the book's business and not yours to repair.
+  1. `npm config get prefix` prints a folder under your home directory, so
+     the book's global install needs no root. Do not install the `sharpee`
+     command now: chapter 4 does that.
+  2. Playwright and its Chromium are in ~/tools/playwright. Check with a
+     three-line script, run from that folder, that launches Chromium and
+     closes it. Run your Playwright scripts from that folder.
+  3. ~/repos/book-test holds one PDF and a folder called `companion`.
+  4. `pdftotext -v` and `pdftoppm -v` each print a version. Read the PDF
+     with these or with your own file-reading tool: `pdftotext -layout`
+     keeps the indentation and the blank lines inside code blocks, and
+     `pdftoppm` renders a page as a picture when the layout is in doubt.
+     Do not write your own PDF extractor. Two things `pdftotext -layout`
+     does to a listing are the tool's and not the book's, and are not to
+     be reported: it shows one blank line as two, and it widens the
+     indentation (two spaces on the page can come out as five). When a
+     listing's blank lines or indentation matter, look at the page itself
+     with `pdftoppm`.
+
+AMNESIA. Treat the book as your ONLY source of truth about Chord and Sharpee.
+Ignore anything you think you already know about either, or about the
+`sharpee` command. Do not read platform source, node_modules, README files
+inside installed packages, or anything on the web. The book's companion
+folders are on this box; see COMPANION below. Do not run --help on any tool unless the book tells you
+to. If the book doesn't teach it, you don't know it.
+
+EXECUTE AS-IS. Work through the book front to back, chapter by chapter, in one
+project folder, exactly as the text instructs: run the commands it shows and
+do each step of each "Build and try it". In Part I, type the story from the
+chapters by hand. From chapter 5 on, each "Build and try it" begins by
+copying that chapter's story from its companion folder over your own: do
+that, and do not also make the listed changes by hand, which the book offers
+only as an alternative. Never invent lines, rename things, or "improve"
+anything. Where a chapter breaks the story on purpose and then says to put
+it back, do both. Chapter 35's two examples are separate stories, each in a
+folder of its own, as that chapter says.
+
+COMPANION. The book says its companion folders are on sharpee.net and prints
+their address in "How to read this book". For this run they are already on
+this box, in ~/repos/book-test/companion, one folder to a chapter (`chapter-05`,
+`chapter-06`, and so on). Wherever the book tells you to download or copy
+something from a companion folder, take it from there and do not go to the
+website. Use a companion folder only when a chapter's own step tells you to,
+and take from it only what that step names (for example the chapter's
+`relighting.story`, the `assets` folder in chapter 36, the test tree in
+chapter 38). Never open a later chapter's folder, and never use a folder to
+settle a disagreement between what the story prints and what the book says
+it prints. If the copied story does not do what the chapter says, that is
+the finding: log it.
+
+NO R&D. You are testing the book, not solving problems. When something fails
+or the text is ambiguous or incomplete (a name that was never created, a block
+with no stated place, a phrase the chapter says to add and does not print, a
+step that is not gate-clean), you must NOT investigate, experiment, or
+engineer around it. Compiler and command output you naturally see is allowed
+as evidence; hunting beyond it is not.
+
+LOGGING. Keep ~/repos/execution-log.md as the single record of the run. Begin
+it with the output of `sharpee --version` and the title page's version line.
+For each chapter append an entry: chapter number/title, STATUS (PASS / PASS-
+WITH-ISSUES / BLOCKED), and one bullet per issue with (a) the book location
+(chapter and section heading), (b) what the book says, (c) what actually
+happened, with the exact output quoted. Log every ambiguity you had to
+resolve, even if your reading worked. Log every place where the story's output
+differs from the book's quoted output by so much as a word. End the log with a
+count of chapters at each status and a count of DEVIATION entries.
+
+WHEN BLOCKED. If a chapter cannot be completed as written, log it as BLOCKED.
+You may then make the SMALLEST mechanical change needed to keep the story
+gate-clean for later chapters (e.g., create the thing the compiler names as
+missing, with nothing in it) — log it as DEVIATION with exactly what you did
+and why the book forced it. If no small mechanical step unblocks, skip the
+chapter and continue; note what later chapters could not be tested as a
+result.
+
+VERIFICATION. After each chapter, do its "Build and try it" section and
+reproduce every block of story output the chapter prints. `sharpee play .`
+waits at a prompt; if you cannot hold an interactive session, send it the
+commands on standard input, one to a line, ending with /quit, and log that
+substitution once, the first time you use it.
+
+CHORD WRITER. The book says Chord Writer does the same work as the `sharpee`
+command. This box has no Chord Writer. Do every step with the command.
+
+For Chapters 37 and 40, use playwright to open the page the chapter serves and
+to do what the chapter says to do on it. This box has no speakers: check that
+the page loads its recordings and its picture, not that they can be heard.
+
+Start with the preface and "How to read this book", then Chapter 1. The end
+state I want is a complete execution-log.md that tells me exactly where the
+book fails a literal reader.
+
+## Accepted by design — do not report
+
+1. **No Chord Writer.** The book says Chord Writer does the same work as the
+   `sharpee` command, and chapters 4 and 38 describe it, but this edition
+   prints no Chord Writer steps and the container has no Chord Writer. Every
+   step is done with the `sharpee` command the book gives. Report only a step
+   that the book says can be done and for which it gives no command.
+2. **The companion folders are part of the book.** The chapters do not print
+   every line of the story: from chapter 5 on, a chapter's "Build and try it"
+   copies that chapter's story from its companion folder, and the book gives
+   a sharpee.net address for the folders. In this run they are in
+   ~/repos/book-test/companion and the website is not used. Do not report
+   that a step needs a companion folder, that the address differs, or that a
+   chapter leaves lines of the story unprinted. Chapter 35 has no companion
+   folder, as it says.
+3. **Values that belong to the run.** The IFID a build mints, build timings and
+   file sizes, the address `npx serve` prints, and absolute paths in messages
+   differ from the book's. Report only when a line's wording or shape differs.
+4. **Faults the book states.** Chapter 39 says `sharpee claim`, asked to lock
+   the win at turn 138, proposes the Mere as a room and then refuses its own
+   proposal, and that a `needs verbs` line naming `put` stops `sharpee test`
+   from finishing. Chapter 38 says the command line has no recorder. Do not
+   try these to see whether they are true.
+5. **Sound cannot be heard in the container.** Chapters 36, 37 and 40 play
+   recordings. Report only a recording or picture the page fails to load, or
+   an error the page prints.
+6. **Text that varies on purpose.** Where a chapter teaches a choice that
+   cycles, is random, or changes after the first time (chapters 17 and 20, and
+   every clause built on them afterwards), the wording differs between turns.
+   Three more cases the book states: after the spark page is read, every
+   turn ends with one line from the waking timer or the bell, and which line
+   depends on the turn (chapter 19); a fight under `use combat` is rolled
+   afresh by each `sharpee play` (chapter 35); and an empty inventory is
+   reported in one of three sentences (chapter 31). Report a line that is
+   missing or added, not which of the stated variants came up.
+   Report only output that contradicts what the chapter says the choice does.
+7. **Reference material is read, not run.** The appendices are not executed.
+   The boxes headed "From another system" quote Inform 10 and TADS 3 and are
+   never typed in. Commands inside "Under the Hood" boxes are run.
+
+## Versions this run expects
+
+The container installs the command with `npm install -g @sharpee/devkit`, as
+chapter 4 instructs, and `sharpee --version` must then print exactly:
+
+    Sharpee 5.8.0 · Chord 4.3.0
+
+That is the pair the book's title page names. If the command prints anything
+else, stop and report a stale registry or a stale container: that is an
+environment failure, not a book defect. Wherever the book quotes a version
+number, the command prints the same one, and a difference is a finding.
+
+## What "clean" means
+
+Every chapter PASS, zero BLOCKED, zero deviations, and every reported issue
+either absent or on the list above.

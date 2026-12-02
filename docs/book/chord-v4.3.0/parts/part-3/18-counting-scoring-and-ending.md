@@ -147,7 +147,8 @@ An award is paid once. If the `award` line runs again, nothing is added. The
 candles get `score supper-lit worth 5` and the Great Lantern gets `score
 relit worth 15`, each with an `award` line in the clause that earns it.
 
-The player asks with `score`.
+The player asks with `score`. This is the answer straight after the spark
+page is read, before the candles are lit.
 
 ```text
 > score
@@ -295,7 +296,8 @@ You have risen to the rank of a Second-Year.
 ```
 
 The companion file does not contain these start-block lines. They are a way
-of testing, and they come out again.
+of testing. Take them out of the copy again when you have seen both
+endings.
 
 ## Killing the player
 

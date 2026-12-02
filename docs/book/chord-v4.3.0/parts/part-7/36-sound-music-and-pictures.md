@@ -201,7 +201,9 @@ prints. Further off, or through a closed door, it arrives weakened, and
 the `heard from afar:` line prints. Far enough away, nothing prints.
 
 The block below is what the player reads on walking from the Cloister into
-the Bell Stair on the turn she pushes. That one turn is easy to miss. Wait in the Cloister instead and the last line
+the Bell Stair on the turn she pushes. That one turn is easy to miss. It
+is the fourth turn after the one on which the bell begins to toll, and
+Hobb's turns count. Wait in the Cloister instead and the last line
 prints by itself, after a `wait`.
 
 ```text

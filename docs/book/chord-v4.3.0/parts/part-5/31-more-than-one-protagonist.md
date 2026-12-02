@@ -79,6 +79,16 @@ prose at the moment of the change has work to do: it must say who the
 player now is and where, and it should give them a reason to do something.
 That is what `hobb-wakes` is for.
 
+There is one caution at this edition. If the turn that hands the role
+over is also a turn on which Ansel walks into another room, the reply to
+that turn comes out muddled. The room he walked into is printed under the
+heading "The Porter's Lodge", and the line that lists what is there
+begins "Ansel can sees". Nothing in the story is harmed, and the reply
+after it is right. To keep clear of it, spend the fourth turn after the
+spark page on a command that leaves Ansel where he is, as
+`light lamp with taper` does above. Do the same in every walk you make
+through the story from here on. Appendix H shows the muddled reply.
+
 From the next command on, everything the player types is Hobb's.
 
 ```text
@@ -282,8 +292,11 @@ sharpee compose relighting.story --check
 sharpee play .
 ```
 
-Read the spark page and play four more turns. The timer speaks on the
+Read the spark page and play four more turns. `light lamp` and two waits
+will do for the first three. The timer speaks on the
 first three, and it expires on the fourth, when the bell begins to toll.
+Make the fourth a command that keeps Ansel where he is, for the reason
+this chapter gave.
 When you are Hobb, try the
 door, take the kettle because you can, and then look through the
 newspapers.
