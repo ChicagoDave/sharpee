@@ -851,26 +851,27 @@ opening-routine = "show-prologue"                          (* the header's `prol
 
 (* ---- create ------------------------------------------------------------ *)
 
-create       = "create" name [ "," composition { "," composition } ] NL
-               >>> { create-line } ;                       (* ADR-359 D1: every block names
-                                                              exactly one kind, and the kind
-                                                              leads the block — the first
-                                                              composition line opens with
-                                                              ARTICLE KIND-NOUN
+create       = "create" name [ aka-words ] NL
+               >>> { create-line } ;                       (* The `create` line holds the
+                                                              name and its aka words only
+                                                              (David, 2026-11-28): `create
+                                                              the jars aka crocks`. An `aka`
+                                                              line in the body is
+                                                              parse.removed-aka-line, and a
+                                                              comma after the name is
+                                                              parse.removed-folded-kind
+                                                              (ADR-362 D1's fold is gone);
+                                                              other words after the name are
+                                                              parse.create-trailing (ADR-362
+                                                              D5). ADR-359 D1: every block
+                                                              names exactly one kind, and the
+                                                              kind leads the block — the
+                                                              first composition line opens
+                                                              with ARTICLE KIND-NOUN
                                                               (analysis.missing-kind-noun,
-                                                              analysis.kind-not-first).
-                                                              ADR-362 D1: that line may fold
-                                                              onto the head after a comma
-                                                              (`create the Den, a room`); it
-                                                              is the block's first
-                                                              composition line, nothing else
-                                                              folds (D3), and a folded term
-                                                              is one word — words after it
-                                                              are parse.create-trailing (D5,
-                                                              as are words after an unfolded
-                                                              name) *)
-create-line  = "aka" alias { "," alias } NL
-             | "pronouns" WORD NL                          (* ADR-242 D5 (ratchet H2):
+                                                              analysis.kind-not-first) *)
+aka-words    = "aka" alias { "," alias } ;
+create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet H2):
                                                               person blocks only (analyzer
                                                               gate); a standard set
                                                               (he|she|it|they) or a
@@ -1407,7 +1408,7 @@ room-name-block = "room" "name" [ "while" condition ] ":" NL
                      in a `rooms` group, or on an `enterable` thing — a region
                      contributes no heading (ADR-360 D6; analysis.room-name-owner). *)
 
-room-group   = "rooms" stem NUMBER "to" NUMBER NL >>> { group-line } ;
+room-group   = "rooms" stem NUMBER "to" NUMBER [ aka-words ] NL >>> { group-line } ;
                   (* ADR-360 D1: one room per whole number from the first to the
                      last, inclusive, named `<stem> <n>` and taking the article
                      `the`, exactly the room `create the <stem> <n>` makes. The
@@ -1422,7 +1423,6 @@ stem         = WORD { WORD | NUMBER } ;                    (* every token betwee
                                                               Road to Ruin 1 to 3` *)
 group-line   = composition { "," composition } NL          (* trait adjectives only; the
                                                               kind is always `room` *)
-             | "aka" alias { "," alias } NL
              | admits-line                                 (* ADR-366 D6: copied to
                                                               every room the group
                                                               creates *)
@@ -1540,6 +1540,34 @@ composition  = ( ARTICLE KIND-NOUN | WORD )                (* article => kind no
                                                               fragile-not-breakable).
                                                               Malformed is parse.
                                                               attached-to *)
+             | ( "plural" | "singular" ) "of" WORD { WORD }
+                                                           (* ADR-409 D3: the name's
+                                                              other form, written by the
+                                                              author — the singular of a
+                                                              plural thing, the plural
+                                                              of a singular one; it
+                                                              outranks a worked-out form.
+                                                              Every thing and door
+                                                              declares `singular` or
+                                                              `plural` (a person may),
+                                                              bare or with
+                                                              `of`, exactly once and
+                                                              unconditionally (analysis.
+                                                              singular-plural-missing,
+                                                              -twice, -conditional); a
+                                                              room or region declares
+                                                              neither (analysis.
+                                                              singular-plural-on-place). A bare declaration
+                                                              takes the locale's suffix
+                                                              rule for the name's last
+                                                              word, and is refused where
+                                                              the rule cannot tell the
+                                                              other form (analysis.
+                                                              singular-plural-unsafe-
+                                                              ending, -stopword-name,
+                                                              -proper-name). Malformed
+                                                              is parse.singular-plural-
+                                                              of *)
              | "wearable" "on" ARTICLE WORD { WORD }       (* ADR-392 D2: where a placed
                                                               wearable sits — the body
                                                               part, a bare word of the

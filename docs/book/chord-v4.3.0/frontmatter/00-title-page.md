@@ -5,7 +5,7 @@
 
 [Chord 4.3.0, Sharpee 5.8.0]{.book-version}
 
-[Revised 1 December 2026]{.book-version}
+[Revised 2 December 2026]{.book-version}
 
 [David Cornelson]{.book-author}
 :::

@@ -44,17 +44,17 @@ export default function Page() {
         stands at the end of the book.
       </p>
       <iframe
-        src="/chord-manual/4.1.0/play/index.html"
+        src="/chord-manual/4.3.0/play/index.html"
         title="The Relighting"
         className="h-[640px] w-full rounded-lg border border-border bg-surface"
       />
       <p className="text-[14px] text-muted">
         Prefer a full window?{" "}
-        <a href="/chord-manual/4.1.0/play/index.html" target="_blank" rel="noreferrer" className="text-link underline underline-offset-2">
+        <a href="/chord-manual/4.3.0/play/index.html" target="_blank" rel="noreferrer" className="text-link underline underline-offset-2">
           Open The Relighting in its own tab
         </a>
         . Its source is the{" "}
-        <a href="/chord-manual/4.1.0/relighting" className="text-link underline underline-offset-2">chapter-40 companion folder</a>
+        <a href="/chord-manual/4.3.0/relighting" className="text-link underline underline-offset-2">chapter-40 companion folder</a>
         , built with{" "}
         <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[0.9em]">sharpee publish</code>
         {" "}as chapter 40 describes.

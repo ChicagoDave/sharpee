@@ -37,7 +37,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const REPO = join(here, '..', '..');
 
 /** The edition's version: its directory under docs/book/ is `chord-v<VERSION>`. */
-const VERSION = '4.1.0';
+const VERSION = '4.3.0';
 const EDITION = join(REPO, 'docs', 'book', `chord-v${VERSION}`);
 const NAME = `the-chord-manual-${VERSION}`;
 

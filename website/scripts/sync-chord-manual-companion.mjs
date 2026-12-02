@@ -10,7 +10,12 @@
  * sharpee.net), so the published copy must be the one the book's checks ran
  * against, not a hand-maintained second set.
  *
- * For each folder it writes:
+ * Every edition in `EDITIONS` is published, each under its own version. The
+ * copies are git-ignored and rebuilt on every site build, so an edition left
+ * out of that list stops being served at the address its book prints (David,
+ * 2026-12-02: a new edition goes on the site beside the earlier one).
+ *
+ * For each folder of an edition it writes:
  *   <folder>/…        every file, at the same relative path, to read in a browser
  *   <folder>.zip      the same files in one archive, the folder name at its root
  * and beside them `index.json`, the list of folders with their files.
@@ -22,13 +27,15 @@
  * archive library, and the server that builds the site is not known to have a
  * `zip` command.
  *
- * Public interface: none — run from `sync` (so from `prebuild` and `predev`).
+ * Public interface: as a command, none — run from `sync` (so from `prebuild`
+ * and `predev`), no arguments. As a module, `EDITIONS` and `publishEdition`,
+ * which its test imports; importing the file publishes nothing.
  * Fails loudly: a missing source directory, or a folder with no `.story` file,
  * stops the build rather than publishing a companion the book does not match.
  *
  * Owner context: website build tooling.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync } from 'node:zlib';
@@ -36,10 +43,15 @@ import { deflateRawSync } from 'node:zlib';
 const here = dirname(fileURLToPath(import.meta.url));
 const REPO = join(here, '..', '..');
 
-/** The edition's version: the folder under tutorials/relighting/ is `chord-v<VERSION>`. */
-const VERSION = '4.1.0';
-const SOURCE = join(REPO, 'tutorials', 'relighting', `chord-v${VERSION}`);
-const DEST = join(here, '..', 'public', 'chord-manual', VERSION, 'relighting');
+/**
+ * The versions of the editions the site serves, oldest first. An edition's
+ * folder under tutorials/relighting/ is `chord-v<version>`. A new edition is
+ * added here; an earlier one stays for as long as its book's address must
+ * answer.
+ */
+export const EDITIONS = ['4.1.0', '4.3.0'];
+const TUTORIALS = join(REPO, 'tutorials', 'relighting');
+const PUBLIC = join(here, '..', 'public', 'chord-manual');
 
 /** Directory names never published. */
 const EXCLUDED_DIRS = new Set(['dist', 'node_modules']);
@@ -146,40 +158,76 @@ function buildZip(entries) {
   return Buffer.concat([...locals, ...centrals, end]);
 }
 
-if (!existsSync(SOURCE)) die(`source not found: ${SOURCE}`);
+/**
+ * Publish one edition's companion folders: replace `dest` with a copy of every
+ * chapter and Part folder under `source`, a zip of each, and `index.json`.
+ *
+ * @param edition { version, source, dest } — the version `index.json` records,
+ *   the directory holding the edition's `chapter-NN` and `part-N` folders, and
+ *   the directory to replace
+ * @returns { folders, zipBytes } — how many folders were published, and the
+ *   total size of their zips in bytes
+ * @throws Error when `source` does not exist, holds no chapter or Part folder,
+ *   or holds a folder with no `.story` file at its top level; `dest` is then
+ *   left as it was
+ */
+export function publishEdition({ version, source, dest }) {
+  if (!existsSync(source)) throw new Error(`source not found: ${source}`);
 
-const folders = readdirSync(SOURCE, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && /^(chapter|part)-\d+$/.test(entry.name))
-  .map((entry) => entry.name)
-  .sort();
-if (folders.length === 0) die(`no chapter-NN or part-N folders under ${SOURCE}`);
+  const names = readdirSync(source, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && /^(chapter|part)-\d+$/.test(entry.name))
+    .map((entry) => entry.name)
+    .sort();
+  if (names.length === 0) throw new Error(`no chapter-NN or part-N folders under ${source}`);
 
-// Rebuilt from nothing each time, so a folder removed from the source cannot
-// linger on the site.
-rmSync(DEST, { recursive: true, force: true });
-mkdirSync(DEST, { recursive: true });
+  // Invariant: the whole edition is read and found publishable before `dest`
+  // is touched, so a refused edition leaves the last good copy in place.
+  const folders = names.map((folder) => {
+    const files = listFiles(join(source, folder));
+    if (!files.some((file) => !file.includes('/') && file.endsWith('.story'))) {
+      throw new Error(`${folder} holds no .story file at its top level (${source})`);
+    }
+    return { folder, files: files.map((file) => ({ file, data: readFileSync(join(source, folder, file)) })) };
+  });
 
-const index = [];
-for (const folder of folders) {
-  const files = listFiles(join(SOURCE, folder));
-  if (!files.some((file) => !file.includes('/') && file.endsWith('.story'))) {
-    die(`${folder} holds no .story file at its top level`);
+  // Rebuilt from nothing each time, so a folder removed from the source cannot
+  // linger on the site.
+  rmSync(dest, { recursive: true, force: true });
+  mkdirSync(dest, { recursive: true });
+
+  const index = [];
+  for (const { folder, files } of folders) {
+    for (const { file, data } of files) {
+      const out = join(dest, folder, file);
+      mkdirSync(dirname(out), { recursive: true });
+      writeFileSync(out, data);
+    }
+    const zip = buildZip(files.map(({ file, data }) => ({ name: `${folder}/${file}`, data })));
+    writeFileSync(join(dest, `${folder}.zip`), zip);
+    index.push({ folder, zip: `${folder}.zip`, zipBytes: zip.length, files: files.map(({ file }) => file) });
   }
-  const entries = [];
-  for (const file of files) {
-    const data = readFileSync(join(SOURCE, folder, file));
-    const out = join(DEST, folder, file);
-    mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, data);
-    entries.push({ name: `${folder}/${file}`, data });
-  }
-  const zip = buildZip(entries);
-  writeFileSync(join(DEST, `${folder}.zip`), zip);
-  index.push({ folder, zip: `${folder}.zip`, zipBytes: zip.length, files });
+  writeFileSync(join(dest, 'index.json'), `${JSON.stringify({ version, folders: index }, null, 2)}\n`);
+
+  return { folders: index.length, zipBytes: index.reduce((sum, item) => sum + item.zipBytes, 0) };
 }
-writeFileSync(join(DEST, 'index.json'), `${JSON.stringify({ version: VERSION, folders: index }, null, 2)}\n`);
 
-const bytes = index.reduce((sum, item) => sum + statSync(join(DEST, item.zip)).size, 0);
-console.log(
-  `sync-chord-manual-companion: ${index.length} folders → public/chord-manual/${VERSION}/relighting/ (${Math.round(bytes / 1024)} KB of zips)`,
-);
+// Run as a command (from `npm run sync`), this publishes every edition in
+// order and stops the build at the first one refused. Imported by its test, it
+// publishes nothing. Real paths are compared, because Node names the running
+// module by its real path while the command line may reach it through a link.
+if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
+  for (const version of EDITIONS) {
+    try {
+      const published = publishEdition({
+        version,
+        source: join(TUTORIALS, `chord-v${version}`),
+        dest: join(PUBLIC, version, 'relighting'),
+      });
+      console.log(
+        `sync-chord-manual-companion: ${published.folders} folders → public/chord-manual/${version}/relighting/ (${Math.round(published.zipBytes / 1024)} KB of zips)`,
+      );
+    } catch (error) {
+      die(error.message);
+    }
+  }
+}

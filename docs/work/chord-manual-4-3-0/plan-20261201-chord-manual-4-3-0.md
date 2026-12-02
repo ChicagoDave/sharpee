@@ -32,6 +32,7 @@
 - **Caveat on false findings.** Open issue #852 reports false Singular/plural findings on the other number of an aka word the prose never uses. A Relighting finding of that kind is a platform defect. The book does not teach it as a real finding, and how the quoted report handles it goes to David with the counts.
 
 **D-2. The site: 4.3.0 beside 4.1.0, or in its place.** Needed before Phase 7.
+  - **Ruled 2026-12-02 (David, session 750564: "A"):** option (a). The 4.3.0 edition goes on the site beside 4.1.0, and every 4.1.0 address keeps answering. Phase 7's Deliverable stands as written; there is no delete list.
 - (a) Beside it. The 4.1.0 PDF, EPUB, web book, play build and companion folders stay served at their addresses. `/chord/manual` and `/play` move to 4.3.0, and the manual page names 4.1.0 as the earlier edition. `website/scripts/sync-chord-manual-companion.mjs` produces both editions' folders, which are gitignored and regenerated on every site build (`.gitignore:180`). Without that, the address the 4.1.0 book prints would 404 after the next deploy.
 - (b) In its place. The 4.1.0 files are removed from `website/public/` (a delete list goes to David first), and the address the 4.1.0 book prints stops working.
 - Recommendation: (a). It is what the listing page's own invariant expects ("A new edition gets a new directory and a new copy of this route beside it; the 4.1.0 address stays as printed", `website/src/app/chord-manual/4.1.0/relighting/page.tsx:15`). ADR-232 also says existing page URLs keep working.

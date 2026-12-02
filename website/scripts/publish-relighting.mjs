@@ -33,7 +33,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const REPO = join(here, '..', '..');
 
 /** The edition's version: the folder under tutorials/relighting/ is `chord-v<VERSION>`. */
-const VERSION = '4.1.0';
+const VERSION = '4.3.0';
 const FOLDER = join(REPO, 'tutorials', 'relighting', `chord-v${VERSION}`, 'chapter-40');
 const SOURCE = join(FOLDER, 'dist', 'web', 'relighting');
 const DEST = join(here, '..', 'public', 'chord-manual', VERSION, 'play');
