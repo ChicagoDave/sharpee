@@ -15,7 +15,8 @@ story
 
 ## The gate and the court.
 
-create the Lodge, a room
+create the Lodge
+  a room
   north to the Gate Court
 
   room name:
@@ -27,7 +28,8 @@ create the Lodge, a room
   an oak press hangs on the wall beside it. The door to the court is
   north.
 
-create the Gate Court, a room
+create the Gate Court
+  a room
   exits: south to the Lodge, north to the Cloister
 
   A square of worn flagstones between the gate and the cloister arch.
@@ -42,7 +44,8 @@ create the Gate Court, a room
 
 ## The Hall.
 
-create the Cloister, a room
+create the Cloister
+  a room
   east to the Refectory
   west to the Library through the library door
   north to the Bell Stair
@@ -52,30 +55,35 @@ create the Cloister, a room
   the library door west, and the foot of the bell stair north. Worn steps go
   down into the dark under the hall.
 
-create the Refectory, a room
+create the Refectory
+  a room
 
   Three long tables, each with its row of candles, and a hearth you
   could stable a horse in. The benches are stacked against the wall, where someone left them for the
   holidays. The cloister is back to the west.
 
-create the Library, a room
+create the Library
+  a room
 
   The reading room of Lanternhall, with its desks in rows and its
   galleries of shelves. The stacks run back to the north, out of the
   light. The cloister is east.
 
-create the Undercroft, a room, dark
+create the Undercroft
+  a room, dark
 
   Low vaults on squat pillars, running off under the whole of the hall.
   The air is cold and smells of stone. The steps go back up.
 
-create the Bell Stair, a room
+create the Bell Stair
+  a room
   up to the Lantern Gallery
 
   The foot of the tower. A stair winds up around the well where the bell
   rope hangs. The cloister is south.
 
-create the Lantern Gallery, a room
+create the Lantern Gallery
+  a room
 
   The roof of the tower, open on every side. The Great Lantern stands in
   the middle of it on a stone drum, taller than you are, its glass
@@ -84,16 +92,15 @@ create the Lantern Gallery, a room
 ## The door.
 
 create the library door
-  a door, openable, lockable with the library key, starts locked
+  a door, singular, openable, lockable with the library key, starts locked
 
   Oak, banded with iron, and carved with an open book whose pages have
   been left smooth.
 
 ## Things in the Lodge.
 
-create the blue flame
-  aka pilot flame, sill
-  a thing, scenery
+create the blue flame aka pilot flame, sill
+  a thing, singular, scenery
   in the Lodge
 
   Hobb's own lamp, which has burned yellow on that sill for as long as
@@ -101,13 +108,12 @@ create the blue flame
   flicker.
 
 create the chair
-  a supporter, scenery, enterable
+  a supporter, singular, scenery, enterable
   in the Lodge
 
   A wing chair that has taken the shape of one man.
 
-create the newspapers
-  aka papers
+create the newspapers aka papers
   a thing, scenery, plural
   in the Lodge
 
@@ -115,36 +121,33 @@ create the newspapers
   the small type newspapers use for things they do not yet believe.
 
 create the kettle
-  a thing
+  a thing, singular
   in the Lodge
 
   A black iron kettle, still warm.
 
 create the hand lamp
-  a thing, light-source, starts unlit
+  a thing, singular, light-source, starts unlit
   in the Lodge
 
   A tin hand lamp with a wire handle. Its wick is dry and its glass is
   clean, which is Hobb all over.
 
-create the seed cake
-  aka cake
-  a thing, edible
+create the seed cake aka cake
+  a thing, singular, edible
   on the chair
   servings 2
 
   Half a seed cake on a plate, cut with some care into two pieces.
 
-create the cup
-  aka teacup
-  a thing, breakable, fragile
+create the cup aka teacup
+  a thing, singular, breakable, fragile
   on the chair
 
   A china cup without a saucer, with a brown ring where the tea stood.
 
-create the oak press
-  aka press, cupboard
-  a container, scenery, openable, starts closed
+create the oak press aka press, cupboard
+  a container, singular, scenery, openable, starts closed
   in the Lodge
   holds 6
 
@@ -152,13 +155,12 @@ create the oak press
   under a painted label. Most of the labels have faded past reading.
 
 create the library key
-  a thing
+  a thing, singular
   in the oak press
 
   A long key with a book cut into its bow.
 
-create the spectacles
-  aka glasses
+create the spectacles aka glasses
   a thing, plural, concealed
   in the Lodge
 
@@ -167,26 +169,23 @@ create the spectacles
 
 ## Things about the Grounds and the Hall.
 
-create the gate
-  aka gates, arch, letters, motto
-  a thing, scenery
+create the gate aka gates, arch, letters, motto
+  a thing, singular, scenery
   in the Lodge and the Gate Court
 
   The great gate of Lanternhall, shut for thirty years and opened this
   morning by one leaf. Over the arch a line of cut letters says that the
   craft needs a light to come home to.
 
-create the hearth
-  aka fireplace
-  a thing, scenery
+create the hearth aka fireplace
+  a thing, singular, scenery
   in the Refectory
 
   The back of the hearth is a single iron plate, and it does not sit
   quite square. There is a hand's breadth of darkness down one side.
 
-create the Great Lantern
-  aka lantern
-  a container, scenery
+create the Great Lantern aka lantern
+  a container, singular, scenery
   in the Lantern Gallery
   holds 1
 
@@ -201,24 +200,21 @@ create the candles
   Stubs of tallow in iron prickets down the middle of each table. Nobody
   has put a flame to them since the last supper of the last term.
 
-create the bell rope
-  aka rope
-  a thing, scenery, pullable
+create the bell rope aka rope
+  a thing, singular, scenery, pullable
   in the Bell Stair
 
   A rope as thick as your wrist, coming down out of the dark.
 
-create the reading desk
-  aka desk
-  a supporter, scenery
+create the reading desk aka desk
+  a supporter, singular, scenery
   in the Library
 
   The first desk of the first row, with a slope for a book and a rail to
   keep it there.
 
-create the grimoire
-  aka book, margin, note
-  a thing, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
+create the grimoire aka book, margin, note
+  a thing, singular, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
   on the reading desk
 
   A book as long as your forearm, chained to nothing any more. Its pages
@@ -226,14 +222,14 @@ create the grimoire
   frost comes onto a window. Someone has written in one margin.
 
 create the crate
-  a container, openable, starts closed
+  a container, singular, openable, starts closed
   in the Undercroft
   holds 1
 
   A deal crate packed with straw, stencilled FRAGILE on every face.
 
 create the lens
-  a thing
+  a thing, singular
   in the crate
 
   A disc of glass as wide as a cartwheel, ground in rings. A crack runs
@@ -248,15 +244,13 @@ create Hobb
   The porter of Lanternhall, who was old when you were a student and has
   not troubled to change since.
 
-create the travelling coat
-  aka coat
-  a thing, wearable
+create the travelling coat aka coat
+  a thing, singular, wearable
 
   A long coat the colour of the road.
 
-create the wax taper
-  aka taper
-  a thing
+create the wax taper aka taper
+  a thing, singular
 
   Half a wax taper. Last week you lit it to read by, and its flame
   leaned toward your hand like a cat. You have carried it since.

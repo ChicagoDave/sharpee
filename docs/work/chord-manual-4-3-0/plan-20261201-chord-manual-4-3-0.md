@@ -23,6 +23,7 @@
 ## Decisions for David
 
 **D-1. How the book treats the examinable lens.** Needed before Phase 4. Phase 2 records each companion folder's lens counts, so the ruling can rest on numbers.
+  - **Ruled 2026-12-01 (David, session c0f22e: "a"), on the lens counts in `census.md` section 7:** option (a). Chapter 38 gains the lens section, taught on the Relighting as it stands, and every quoted `sharpee test` report carries the lens report as printed. Still open, and asked before Phase 4 quotes a report: what the book does with the false `"hobbs" -> Hobb` line that every folder from chapter 6 on prints (#852). The choices put to David were to wait for a #852 fix or to let the section call it a known false finding; Claude's recommendation was to wait for the fix. His "a" chose the option and did not rule on that line.
 - (a) Chapter 38 gains a section that teaches the lens tier and `sharpee lens examinable` on the Relighting as it stands. Every `sharpee test` report in the book quotes the lens report exactly as printed. The Relighting's findings serve as the worked example, with no story change beyond what the section demonstrates.
 - (b) As (a), but the Relighting is made lens-clean first, from the chapter where each flagged noun first appears. This changes stories, trees and quoted replies across many chapters.
 - (c) One paragraph in chapter 38 names the report and says it never gates, with no section.
@@ -158,8 +159,8 @@
 - **Files**: `tutorials/relighting/chord-v4.3.0/`, `docs/work/chord-manual-4-3-0/`
 - **Exit state**: Every folder is gate-clean on the in-repo CLI. Every folder with a tree passes, and the claims hold. Every moved reply is recorded with its cause, and none was re-recorded around a suspected defect. D-1 has been put to David. The 4.1.0 folders are unchanged.
 - **Demonstration**: A scratch loop over the 43 folders prints "gate-clean" for each from the in-repo CLI's compose with --check on that folder's story file, and totals the in-repo tree runs as "TOTAL 43 directories, 37 exit 0" (the six exit-2 folders being the tree-less part-2 to part-7). The chapter-38 run prints its "cards passing" line, and chapter-39 and chapter-40 print "claims: 3 of 3 held (seed 42)". The browser check, `scripts/chord-manual-browser-check.cjs` run on the new chapter-37 folder, ends with "0 failures". `git grep -n "^  aka " -- tutorials/relighting/chord-v4.3.0` prints nothing. `git status --porcelain tutorials/relighting/chord-v4.1.0` prints nothing.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-01)
+- **Demonstrated**: 2026-12-01 (session c0f22e), on `main` at `be6c6fd73` plus this phase's uncommitted edits, in-repo CLI `Sharpee 5.8.0 · Chord 4.3.0`, 37 folders under D-5. A scratch loop running `node packages/devkit/dist/cli.js compose relighting.story --check` in each folder → "gate-clean" for each, "TOTAL 37 directories, 37 gate-clean". A scratch loop running `node packages/devkit/dist/cli.js test .` in each folder → "TOTAL 37 directories, 37 exit 0", no failing card. chapter-38 → "182 cards passing, 275 assertions passing"; chapter-39 and chapter-40 → "claims: 3 of 3 held (seed 42)". `node packages/devkit/dist/cli.js build relighting.story` in chapter-37 → exit 0, then `node scripts/chord-manual-browser-check.cjs tutorials/relighting/chord-v4.3.0/chapter-37` → "21 passing, 0 failures". `git grep -n "^  aka " -- tutorials/relighting/chord-v4.3.0` → no output. `git status --porcelain tutorials/relighting/chord-v4.1.0` → no output. The migration is 1,456 exact-string edits across the 37 `relighting.story` files (two lists applied by an all-or-nothing applier that asserts one match per file, plus one Edit), and the diff holds only `create`, `aka` and kind lines; `shelves` is `plural of shelf` and `skiff` is `singular of skiffs`. No reply moved (`moved-replies.md`); lens counts are in `census.md` section 7; the two Singular/plural findings are false and are on #852. D-1 put to David at the end of the phase. [reported by session, unverified — no event-log row; partly re-run by work-summary-writer 2026-12-02T00:05Z: compose --check loop → "TOTAL 37 directories, 37 gate-clean"; chapter-38 → "182 cards passing, 275 assertions passing"; chapter-40 → "claims: 3 of 3 held (seed 42)"]
+- **Status**: DONE
 
 ### Phase 3: Every chord fence in the 4.3.0 edition migrated and proven, and the chapters that taught the removed forms rewritten to teach the aka head and singular and plural
 - **Tier**: Large
@@ -184,7 +185,7 @@
 - **Exit state**: Every fence in the edition compiles and loads on the in-repo 4.3.0 toolchain. No fence and no passage teaches a removed form, except as a removed form. The chapters that introduce declaration and naming teach the 4.3.0 forms.
 - **Demonstration**: `node scripts/check-chord-snippets.cjs docs/book/chord-v4.3.0/` exits 0 and prints "snapshots: 43 of 43 load" and "every fence is proven". `git grep -n "^  aka " -- docs/book/chord-v4.3.0/parts docs/book/chord-v4.3.0/snippet-harness` prints nothing. `grep -rn "—" docs/book/chord-v4.3.0/frontmatter docs/book/chord-v4.3.0/parts` hits only verbatim platform output. `scripts/build-book.sh chord-v4.3.0 html` exits 0.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-01)
 
 ### Phase 4: Every quoted reply and report re-recorded on 4.3.0, the lens taught, the asides checked, and the whole edition rendered
 - **Tier**: Large

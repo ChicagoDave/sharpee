@@ -244,3 +244,57 @@ For decision D-4.
 - docs/book/chord-v4.3.0/parts/part-8/40-publishing.md:3: <!-- PENDING (Phase 5, 2026-11-17): the Chord Writer steps (the Publish tab)
 - docs/book/chord-v4.3.0/parts/part-8/40-publishing.md:236: The page `index-testing.html`, which the build makes for Chord Writer,
 
+## 7. After the migration: tree runs and lens counts (Phase 2)
+
+**Taken**: 2026-12-01, session c0f22e, in-repo CLI (`Sharpee 5.8.0 · Chord 4.3.0`), after the companion folders were migrated. `compose relighting.story --check` is clean in all 37 folders, and `test .` exits 0 in all 37. For decision D-1.
+
+The lens columns are the report's own "by class" line. "Not answered" is a phrase from the prose that names nothing the player can examine. "Described" is a phrase that resolves to a thing. "Singular/plural" is a phrase whose other number resolves.
+
+| Folder | Cards passing | Assertions | Rooms reached | Phrases examined | Not answered | Described | Singular/plural |
+|---|---|---|---|---|---|---|---|
+| chapter-05 | 16 | 27 | 8 of 8 | 136 | 68 | 0 | 0 |
+| chapter-06 | 27 | 30 | 8 of 8 | 278 | 118 | 21 | 1 |
+| chapter-07 | 30 | 39 | 8 of 8 | 320 | 137 | 25 | 1 |
+| chapter-08 | 20 | 24 | 7 of 8 | 282 | 120 | 21 | 1 |
+| chapter-09 | 24 | 30 | 7 of 8 | 344 | 147 | 25 | 1 |
+| chapter-10 | 22 | 28 | 7 of 8 | 342 | 146 | 25 | 1 |
+| chapter-11 | 21 | 25 | 7 of 11 | 358 | 152 | 27 | 1 |
+| chapter-12 | 23 | 26 | 6 of 11 | 330 | 139 | 26 | 1 |
+| chapter-13 | 13 | 23 | 6 of 11 | 332 | 139 | 27 | 1 |
+| chapter-14 | 25 | 35 | 6 of 11 | 332 | 139 | 27 | 1 |
+| chapter-15 | 29 | 37 | 6 of 11 | 332 | 139 | 27 | 1 |
+| chapter-16 | 24 | 34 | 6 of 11 | 332 | 139 | 27 | 1 |
+| chapter-17 | 32 | 38 | 6 of 11 | 332 | 139 | 27 | 1 |
+| chapter-18 | 27 | 32 | 6 of 11 | 332 | 139 | 27 | 1 |
+| chapter-19 | 25 | 44 | 6 of 11 | 332 | 139 | 27 | 1 |
+| chapter-20 | 33 | 44 | 6 of 11 | 326 | 137 | 26 | 1 |
+| chapter-21 | 22 | 28 | 6 of 11 | 322 | 135 | 26 | 1 |
+| chapter-22 | 27 | 33 | 6 of 11 | 322 | 135 | 26 | 1 |
+| chapter-23 | 26 | 28 | 6 of 11 | 322 | 135 | 26 | 1 |
+| chapter-24 | 60 | 80 | 6 of 11 | 322 | 135 | 26 | 1 |
+| chapter-25 | 62 | 83 | 6 of 11 | 322 | 135 | 26 | 1 |
+| chapter-26 | 77 | 110 | 6 of 11 | 336 | 142 | 26 | 1 |
+| chapter-27 | 97 | 134 | 6 of 11 | 342 | 144 | 28 | 1 |
+| chapter-28 | 118 | 162 | 6 of 11 | 350 | 148 | 28 | 1 |
+| chapter-29 | 126 | 172 | 6 of 11 | 350 | 148 | 28 | 1 |
+| chapter-30 | 127 | 173 | 6 of 11 | 350 | 148 | 28 | 1 |
+| chapter-31 | 133 | 186 | 6 of 11 | 346 | 147 | 26 | 1 |
+| chapter-32 | 144 | 204 | 6 of 11 | 346 | 147 | 26 | 1 |
+| chapter-33 | 159 | 227 | 6 of 11 | 346 | 147 | 26 | 1 |
+| chapter-34 | 175 | 249 | 6 of 13 | 346 | 147 | 26 | 1 |
+| chapter-36 | 182 | 271 | 6 of 13 | 346 | 147 | 26 | 1 |
+| chapter-37 | 182 | 275 | 6 of 13 | 346 | 147 | 26 | 1 |
+| chapter-38 | 182 | 275 | 6 of 13 | 346 | 147 | 26 | 1 |
+| chapter-39 | 182 | 277 | 6 of 13 | 346 | 147 | 26 | 1 |
+| chapter-40 | 182 | 277 | 6 of 13 | 346 | 147 | 26 | 1 |
+| part-1 | 7 | 14 | 1 of 1 | 18 | 9 | 0 | 0 |
+| part-8 | 108 | 171 | 6 of 13 | 266 | 116 | 17 | 2 |
+
+Claims: chapter-39 and chapter-40 print "claims: 3 of 3 held (seed 42)"; part-8 prints "claims: 4 of 4 held (seed 42)".
+
+What the numbers say for D-1:
+
+- **The lens walks the opening state only.** From chapter 12 on it reaches 6 of the declared rooms, because the library door is locked and the Undercroft is dark at the start. The finished story's report covers 6 of 13 rooms.
+- **"Not answered" is the bulk, and most of it is not a thing.** The finished story has 147. They include room names said in another room's description ("cloister", "refectory"), abstractions ("term", "holidays", "count") and real scenery the story never made ("flagstones", "nettles", "benches").
+- **Both Singular/plural findings are false.** Every folder from chapter 6 on reports `"hobbs" ("hobb" resolves) -> Hobb`, from the hand lamp's description, which says "which is Hobb all over" and never "hobbs". part-8 also reports `"towers" ("tower" resolves) -> tower bell`, from the Bell Stair's description, which says "The foot of the tower". The prose uses neither plural. This is the family open issue #852 describes, here on a name and on a word of the name, not on an aka word. Under the plan's caveat the book does not teach either as a real finding.
+

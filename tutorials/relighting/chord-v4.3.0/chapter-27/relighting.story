@@ -294,9 +294,11 @@ story
 ## The two regions. The Grounds are what a visitor may see; the Hall is
 ## everything behind the cloister arch.
 
-create the Grounds, a region
+create the Grounds
+  a region
 
-create the Hall, a region
+create the Hall
+  a region
   rooms Stack 1 to 3
 
     Shelves rise on both sides to a ceiling you cannot make out. Every
@@ -308,7 +310,8 @@ create the Hall, a region
 
 ## The Grounds.
 
-create the Lodge, a room
+create the Lodge
+  a room
   in the Grounds
   north to the Gate Court
 
@@ -326,7 +329,8 @@ create the Lodge, a room
     phrase hobb-deafened when the tower bell is tolling
   end after
 
-create the Gate Court, a room
+create the Gate Court
+  a room
   in the Grounds
   exits: south to the Lodge, north to the Cloister
 
@@ -342,7 +346,8 @@ create the Gate Court, a room
 
 ## The Hall.
 
-create the Cloister, a room
+create the Cloister
+  a room
   in the Hall
   east to the Refectory
   west to the Library through the library door
@@ -353,7 +358,8 @@ create the Cloister, a room
   the library door west, and the foot of the bell stair north. Worn steps go
   down into the dark under the hall.
 
-create the Refectory, a room
+create the Refectory
+  a room
   in the Hall
 
   Three long tables, each with its row of candles, and a hearth you
@@ -365,7 +371,8 @@ create the Refectory, a room
       squeeze or crawl behind [the] hearth
   end passage
 
-create the Library, a room
+create the Library
+  a room
   in the Hall
 
   The reading room of Lanternhall, with its desks in rows and its
@@ -376,13 +383,15 @@ create the Library, a room
     phrase library-ink
   end after
 
-create the Undercroft, a room, dark
+create the Undercroft
+  a room, dark
   in the Hall
 
   Low vaults on squat pillars, running off under the whole of the hall.
   The air is cold and smells of stone. The steps go back up.
 
-create the Bell Stair, a room
+create the Bell Stair
+  a room
   in the Hall
   up to the Lantern Gallery
   up is blocked while the iron grille is standing: stair-sealed
@@ -390,7 +399,8 @@ create the Bell Stair, a room
   The foot of the tower. A stair winds up around the well where the bell
   rope hangs. The cloister is south. {grille-across}
 
-create the Lantern Gallery, a room
+create the Lantern Gallery
+  a room
   in the Hall
   east is deadly: over-the-parapet
 
@@ -402,16 +412,15 @@ create the Lantern Gallery, a room
 ## The door.
 
 create the library door
-  a door, openable, lockable with the library key, starts locked
+  a door, singular, openable, lockable with the library key, starts locked
 
   Oak, banded with iron, and carved with an open book whose pages have
   been left smooth.
 
 ## Things in the Lodge.
 
-create the blue flame
-  aka pilot flame, sill
-  a thing, scenery
+create the blue flame aka pilot flame, sill
+  a thing, singular, scenery
   in the Lodge
 
   Hobb's own lamp, which has burned yellow on that sill for as long as
@@ -424,13 +433,12 @@ create the blue flame
   end after
 
 create the chair
-  a supporter, scenery, enterable
+  a supporter, singular, scenery, enterable
   in the Lodge
 
   A wing chair that has taken the shape of one man.
 
-create the newspapers
-  aka papers
+create the newspapers aka papers
   a thing, scenery, plural
   in the Lodge
 
@@ -438,7 +446,7 @@ create the newspapers
   the small type newspapers use for things they do not yet believe.
 
 create the kettle
-  a thing
+  a thing, singular
   in the Lodge
 
   A black iron kettle, still warm.
@@ -448,7 +456,7 @@ create the kettle
   end on
 
 create the hand lamp
-  a thing, light-source, starts unlit, wick
+  a thing, singular, light-source, starts unlit, wick
   in the Lodge
 
   A tin hand lamp with a wire handle. Its wick is dry and its glass is
@@ -462,9 +470,8 @@ create the hand lamp
     phrase wisp-arrives
   end after
 
-create the seed cake
-  aka cake
-  a thing, edible
+create the seed cake aka cake
+  a thing, singular, edible
   on the chair
   servings 2
 
@@ -474,16 +481,14 @@ create the seed cake
     refuse when Hobb is here: cake-watched
   end on
 
-create the cup
-  aka teacup
-  a thing, breakable, fragile
+create the cup aka teacup
+  a thing, singular, breakable, fragile
   on the chair
 
   A china cup without a saucer, with a brown ring where the tea stood.
 
-create the oak press
-  aka press, cupboard
-  a container, scenery, openable, starts closed
+create the oak press aka press, cupboard
+  a container, singular, scenery, openable, starts closed
   in the Lodge
   holds 6
 
@@ -495,13 +500,12 @@ create the oak press
   end on
 
 create the library key
-  a thing
+  a thing, singular
   in the oak press
 
   A long key with a book cut into its bow.
 
-create the spectacles
-  aka glasses
+create the spectacles aka glasses
   a thing, plural, concealed, wearable, mendable
   in the Lodge
 
@@ -520,9 +524,8 @@ create the spectacles
 
 ## Things about the Grounds and the Hall.
 
-create the gate
-  aka gates, arch, letters, motto
-  a thing, scenery
+create the gate aka gates, arch, letters, motto
+  a thing, singular, scenery
   in the Lodge and the Gate Court
 
   The great gate of Lanternhall, shut for thirty years and opened this
@@ -532,25 +535,22 @@ create the gate
     phrase gate-motto
   end after
 
-create the bell tower
-  aka tower
-  a thing, scenery
+create the bell tower aka tower
+  a thing, singular, scenery
   in the Grounds
 
   The tower of Lanternhall stands over everything, square and grey, with
   the dark glass of the Great Lantern at the top of it.
 
-create the hearth
-  aka fireplace
-  a thing, scenery
+create the hearth aka fireplace
+  a thing, singular, scenery
   in the Refectory
 
   The back of the hearth is a single iron plate, and it does not sit
   quite square. There is a hand's breadth of darkness down one side.
 
-create the Great Lantern
-  aka lantern
-  a container, scenery, light-source, starts unlit, lens-seat, wick
+create the Great Lantern aka lantern
+  a container, singular, scenery, light-source, starts unlit, lens-seat, wick
   in the Lantern Gallery
   holds 1
   score relit worth 15
@@ -566,8 +566,7 @@ create the Great Lantern
     win lantern-lit when lantern-ready
   end after
 
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural, light-source, starts unlit, wick
   in the Refectory
   score supper-lit worth 5
@@ -587,9 +586,8 @@ create the candles
   phrase detail while the candles is lit:
     They are all alight, every one, and the flames stand very straight.
 
-create the bell rope
-  aka rope
-  a thing, scenery, pullable
+create the bell rope aka rope
+  a thing, singular, scenery, pullable
   in the Bell Stair
   counter pulls
 
@@ -607,17 +605,15 @@ create the bell rope
     end select
   end after
 
-create the shelves
-  aka shelf, spines, books
-  a thing, scenery, plural
+create the shelves aka shelf, spines, books
+  a thing, scenery, plural of shelf
   in the Library, the Stack 1, the Stack 2 and the Stack 3
 
   Thousands of books, shelved by a system nobody alive remembers. Take
   one down and its pages are as blank as its spine.
 
-create the iron grille
-  aka grille
-  a thing, scenery, ward
+create the iron grille aka grille
+  a thing, singular, scenery, ward
   in the Bell Stair
   states: standing, lifted
 
@@ -637,17 +633,15 @@ create the iron grille
       phrase grille-enough
   end after
 
-create the reading desk
-  aka desk
-  a supporter, scenery
+create the reading desk aka desk
+  a supporter, singular, scenery
   in the Library
 
   The first desk of the first row, with a slope for a book and a rail to
   keep it there.
 
-create the grimoire
-  aka book, margin, note
-  a thing, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
+create the grimoire aka book, margin, note
+  a thing, singular, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
   on the reading desk
 
   A book as long as your forearm, chained to nothing any more. Its pages
@@ -660,9 +654,8 @@ create the grimoire
     phrase grimoire-half when workings is at least 2
   end after
 
-create the spark page
-  aka first page, leaf
-  a thing, readable
+create the spark page aka first page, leaf
+  a thing, singular, readable
   on the reading desk
   states: legible, learned
   score first-working worth 5
@@ -687,9 +680,8 @@ create the spark page
     end select
   end on
 
-create the hush page
-  aka third page
-  a thing, readable
+create the hush page aka third page
+  a thing, singular, readable
   states: faded, legible, learned
 
   A leaf of the grimoire, folded once and gone brown along the fold,
@@ -707,9 +699,8 @@ create the hush page
     end select
   end on
 
-create the mend page
-  aka second page
-  a thing, readable
+create the mend page aka second page
+  a thing, singular, readable
   states: faded, legible, learned
   score second-working worth 5
 
@@ -729,9 +720,8 @@ create the mend page
     end select
   end on
 
-create the unbind page
-  aka fourth page
-  a thing, readable
+create the unbind page aka fourth page
+  a thing, singular, readable
   states: faded, legible, learned
 
   A leaf of the grimoire with a ring of old wax on it, where a pricket
@@ -749,9 +739,8 @@ create the unbind page
     end select
   end on
 
-create the cistern
-  aka ice
-  a thing, scenery
+create the cistern aka ice
+  a thing, singular, scenery
   in the Undercroft
   states: frozen, thawing, running
   score thaw worth 5
@@ -782,9 +771,8 @@ create the cistern
     end select
   end after
 
-create the tower bell
-  aka bell
-  a thing, scenery, hushable
+create the tower bell aka bell
+  a thing, singular, scenery, hushable
   in the Bell Stair
   states: unrung, tolling, silent
 
@@ -795,14 +783,14 @@ create the tower bell
   end after
 
 create the crate
-  a container, openable, starts closed
+  a container, singular, openable, starts closed
   in the Undercroft
   holds 1
 
   A deal crate packed with straw, stencilled FRAGILE on every face.
 
 create the lens
-  a thing, mendable
+  a thing, singular, mendable
   in the crate
 
   A disc of glass as wide as a cartwheel, ground in rings.
@@ -837,8 +825,7 @@ create Hobb
     Hobb is in the doorway with his back to you, watching the court as
     if it might be up to something.
 
-create Tamsin Vey
-  aka salvager, woman
+create Tamsin Vey aka salvager, woman
   a person, proper, passive with announces-movement true
   pronouns she
   in the Refectory
@@ -867,8 +854,7 @@ create Tamsin Vey
     move to the Refectory
   end goal
 
-create the wisp
-  aka light
+create the wisp aka light
   a person, follower
   pronouns it
 
@@ -930,15 +916,13 @@ define topics for the grimoire
     phrase grimoire-on-spark
 end topics
 
-create the travelling coat
-  aka coat
-  a thing, wearable
+create the travelling coat aka coat
+  a thing, singular, wearable
 
   A long coat the colour of the road.
 
-create the wax taper
-  aka taper
-  a thing
+create the wax taper aka taper
+  a thing, singular
 
   Half a wax taper. Last week you lit it to read by, and its flame
   leaned toward your hand like a cat. You have carried it since.
