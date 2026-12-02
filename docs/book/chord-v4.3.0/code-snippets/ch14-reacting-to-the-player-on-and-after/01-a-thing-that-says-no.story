@@ -1,5 +1,5 @@
 create the kettle
-  a thing
+  a thing, singular
   in the Lodge
 
   A black iron kettle, still warm.

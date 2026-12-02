@@ -12,21 +12,17 @@ and by the end of it you can walk from the gate to the roof.
 
 ## What `create` does
 
-Everything in a story's world is made with a `create` block. The header line
-gives the thing its name, and the first fact beneath it says what kind of thing
-it is.
+Everything in a story's world is made with a `create` block. The `create` line
+gives the thing its name, and the line beneath it says what kind of thing it
+is.
 
 ```chord
 create the Lodge
   a room
 ```
 
-The first fact is so nearly universal that Chord lets you fold it onto the
-header line, after a comma. This book writes rooms that way from here on.
-
-```chord
-create the Lodge, a room
-```
+The `create` line belongs to the name. The kind never goes on it, so every
+block in this book opens with these two lines: the name, and then the kind.
 
 Every `create` block names exactly one kind, and the kind comes first. If you
 leave it out, as in a block that begins `create the Refectory` and never says
@@ -50,7 +46,8 @@ An **exit** is a way out of a room. It is one line in the room's block: a
 direction, the word `to`, and the room it leads to.
 
 ```chord
-create the Lodge, a room
+create the Lodge
+  a room
   north to the Gate Court
 
   The porter's lodge is one small room built into the thickness of the
@@ -59,7 +56,8 @@ create the Lodge, a room
   door to the court is north.
 ```
 
-The exit line goes with the short facts, above the blank line. The room it
+The exit line goes with the short facts, under the kind and above the blank
+line. The room it
 names does not have to be created yet. It only has to be created somewhere in
 the file.
 
@@ -84,7 +82,8 @@ with the first. The Gate Court does so, and it also uses the second way of
 writing exits:
 
 ```chord
-create the Gate Court, a room
+create the Gate Court
+  a room
   exits: south to the Lodge, north to the Cloister
 ```
 
@@ -107,7 +106,8 @@ That message names the remedy. An exit followed by `, one-way` has no way
 back.
 
 ```chord
-create the Den, a room
+create the Den
+  a room
   up to the Attic, one-way
 ```
 
@@ -133,7 +133,8 @@ descriptions, and notice that only one room of each connected pair declares
 the way between them.
 
 ```chord
-create the Cloister, a room
+create the Cloister
+  a room
   east to the Refectory
   west to the Library
   north to the Bell Stair
@@ -143,30 +144,35 @@ create the Cloister, a room
   the library west, and the foot of the bell stair north. Worn steps go
   down under the hall.
 
-create the Refectory, a room
+create the Refectory
+  a room
 
   Three long tables and a hearth you could stable a horse in. The
   benches are stacked against the wall, where someone left them for the
   holidays. The cloister is back to the west.
 
-create the Library, a room
+create the Library
+  a room
 
   The reading room of Lanternhall, with its desks in rows and its
   galleries of shelves. The stacks run back to the north, out of the
   light. The cloister is east.
 
-create the Undercroft, a room
+create the Undercroft
+  a room
 
   Low vaults on squat pillars, running off under the whole of the hall.
   The air is cold and smells of stone. The steps go back up.
 
-create the Bell Stair, a room
+create the Bell Stair
+  a room
   up to the Lantern Gallery
 
   The foot of the tower. A stair winds up around the well where the bell
   rope hangs. The cloister is south.
 
-create the Lantern Gallery, a room
+create the Lantern Gallery
+  a room
 
   The roof of the tower, open on every side. The Great Lantern stands in
   the middle of it on a stone drum, taller than you are, its glass
@@ -183,7 +189,8 @@ A room may say something different the first time the player walks into it.
 The Gate Court does.
 
 ```chord
-create the Gate Court, a room
+create the Gate Court
+  a room
   exits: south to the Lodge, north to the Cloister
 
   A square of worn flagstones between the gate and the cloister arch.
@@ -226,7 +233,8 @@ the heading the player reads, and there you may want something fuller. A
 `room name` block gives the room a heading that is separate from its name.
 
 ```chord
-create the Lodge, a room
+create the Lodge
+  a room
   north to the Gate Court
 
   room name:

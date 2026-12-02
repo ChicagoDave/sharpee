@@ -22,7 +22,8 @@ Since chapter 7 Ansel has carried it up a winding tower stair without
 comment. One line ends that.
 
 ```chord
-create the Bell Stair, a room
+create the Bell Stair
+  a room
   in the Hall
   up to the Lantern Gallery
   up is blocked while the iron grille is standing: stair-sealed
@@ -45,9 +46,8 @@ ground floor and readers at the top of a tower has one already.
 ## The book hoist
 
 ```chord
-create the book hoist
-  aka hoist, cage, lift
-  a vehicle
+create the book hoist aka hoist, cage, lift
+  a vehicle, singular
   in the Undercroft
   movement: line
   carries: in
@@ -169,7 +169,7 @@ tram on a line of three stops.
 
 ```chord
 create the tram
-  a vehicle
+  a vehicle, singular
   in the Yard
   movement: line
   carries: in
@@ -181,7 +181,7 @@ create the tram
   A tram.
 
 create the lever
-  a thing, scenery, pullable
+  a thing, singular, scenery, pullable
   in the tram
 
   A lever.
@@ -191,7 +191,7 @@ create the lever
   end after
 
 create the brake
-  a thing, scenery, pushable
+  a thing, singular, scenery, pushable
   in the tram
 
   A brake.
@@ -226,7 +226,7 @@ any other without passing through the rooms between.
 
 ```chord
 create the balloon
-  a vehicle
+  a vehicle, singular
   in the Yard
   movement: flight
   carries: in
@@ -237,7 +237,7 @@ create the balloon
   A balloon.
 
 create the cord
-  a thing, scenery, pullable
+  a thing, singular, scenery, pullable
   in the balloon
 
   A cord.
@@ -271,7 +271,7 @@ The balloon arrives at the Mill.
 
 ```chord
 create the cart
-  a vehicle
+  a vehicle, singular
   in the Yard
   movement: compass
   carries: on
@@ -304,7 +304,8 @@ It will not enter a room that has not agreed to it. A room, a `rooms`
 group or a region says which steered vehicles it lets in.
 
 ```chord
-create the Shed, a room
+create the Shed
+  a room
   admits: the cart
 ```
 
@@ -318,18 +319,20 @@ A large vehicle is a place. It has rooms, and the player walks about in
 them while it travels.
 
 ```chord
-create the Cabin, a room
+create the Cabin
+  a room
   up to the Deck
 
   A cabin.
 
-create the Deck, a room
+create the Deck
+  a room
   west to outside
 
   A deck.
 
 create the barge
-  a vehicle
+  a vehicle, singular
   in the Yard
   movement: line
   drive: control

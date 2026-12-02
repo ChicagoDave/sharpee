@@ -3,7 +3,8 @@
 ## snapshot: chapter-17
 ## refused: analysis.refusal-misplaced
 
-create the harness page, a thing
+create the harness page
+  a thing, singular
 
   A page.
 

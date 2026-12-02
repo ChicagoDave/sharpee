@@ -226,13 +226,22 @@ function topLevelBlocks(source) {
 }
 
 /**
- * The name a top-level block is known by: `create the Den, a room` and
- * `create Den` are both `create den`; a `define` block is its first three
- * words (`define phrase no-such-word`); anything else is its first line.
+ * The name a top-level block is known by: `create the Den aka snug`,
+ * `create Den` and the removed folded head `create the Den, a room` are all
+ * `create den`, since the name ends where the aka words (Chord 4.3.0) or a
+ * folded kind begin; a `define` block is its first three words
+ * (`define phrase no-such-word`); anything else is its first line.
  */
 function blockKey(line) {
-  const create = line.match(/^create\s+(?:(?:the|a|an)\s+)?([^,]+?)\s*(?:,.*)?$/i);
-  if (create) return `create ${create[1].toLowerCase()}`;
+  const create = line.match(/^create\s+(?:(?:the|a|an)\s+)?(.+?)\s*$/i);
+  if (create) {
+    let name = create[1];
+    for (const stop of [',', ' aka ']) {
+      const at = name.indexOf(stop);
+      if (at !== -1) name = name.slice(0, at);
+    }
+    return `create ${name.trim().toLowerCase()}`;
+  }
   // A topics block is named by whose it is: `define topics for Tamsin Vey`.
   if (/^define\s+topics\b/.test(line)) return line.trim().toLowerCase();
   const define = line.match(/^define\s+(\S+)\s+([^\s,:]+)/);
@@ -271,15 +280,16 @@ const CONTEXTS = [
   { name: 'top level', wrap: (lines) => ({ header: [], top: lines }) },
   // Lines that belong under `story`: `use`, `states:`, scores, `on every turn`.
   { name: 'header lines', wrap: (lines) => ({ header: indent(dedent(lines), 2), top: [] }) },
-  { name: 'in a thing', wrap: (lines) => ({ header: [], top: ['create the harness object, a thing', ...indent(dedent(lines), 2)] }) },
-  { name: 'in a person', wrap: (lines) => ({ header: [], top: ['create the harness stranger, a person', ...indent(dedent(lines), 2)] }) },
-  { name: 'in a room', wrap: (lines) => ({ header: [], top: ['create the Harness Room, a room', ...indent(dedent(lines), 2)] }) },
+  // The kind goes on the line under the create head, and a thing says its number (Chord 4.3.0).
+  { name: 'in a thing', wrap: (lines) => ({ header: [], top: ['create the harness object', '  a thing, singular', ...indent(dedent(lines), 2)] }) },
+  { name: 'in a person', wrap: (lines) => ({ header: [], top: ['create the harness stranger', '  a person', ...indent(dedent(lines), 2)] }) },
+  { name: 'in a room', wrap: (lines) => ({ header: [], top: ['create the Harness Room', '  a room', ...indent(dedent(lines), 2)] }) },
   {
     name: 'in a clause',
     // Statements: the body of a clause on a thing.
     wrap: (lines) => ({
       header: [],
-      top: ['create the harness object, a thing', '', '  A harness object.', '', '  after the player examining', ...indent(dedent(lines), 4), '  end after'],
+      top: ['create the harness object', '  a thing, singular', '', '  A harness object.', '', '  after the player examining', ...indent(dedent(lines), 4), '  end after'],
     }),
   },
   {

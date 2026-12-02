@@ -1,6 +1,5 @@
-create the blue flame
-  aka pilot flame, sill
-  a thing, scenery
+create the blue flame aka pilot flame, sill
+  a thing, singular, scenery
   in the Lodge
 
   Hobb's own lamp, which has burned yellow on that sill for as long as

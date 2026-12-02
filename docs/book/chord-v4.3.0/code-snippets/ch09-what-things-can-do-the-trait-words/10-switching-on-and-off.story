@@ -1,5 +1,5 @@
 create the wireless
-  a thing, switchable
+  a thing, singular, switchable
   in the Den
 
   A wireless set.

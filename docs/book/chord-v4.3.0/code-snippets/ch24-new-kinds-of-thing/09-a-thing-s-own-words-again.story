@@ -1,5 +1,4 @@
-create the spectacles
-  aka glasses
+create the spectacles aka glasses
   a thing, plural, concealed, wearable, mendable
   in the Lodge
 

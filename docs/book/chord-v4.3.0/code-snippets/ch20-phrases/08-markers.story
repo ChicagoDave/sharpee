@@ -1,6 +1,5 @@
-create the tower bell
-  aka bell
-  a thing, scenery
+create the tower bell aka bell
+  a thing, singular, scenery
   in the Bell Stair
   states: unrung, tolling, silent
 

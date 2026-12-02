@@ -5,7 +5,8 @@ story
   authors:
     Nobody
 
-create the Cellar, a room
+create the Cellar
+  a room
 
   A low brick cellar that smells of coal and damp.
 
@@ -16,7 +17,7 @@ create the rat
   A rat the size of a boot.
 
 create the poker
-  a thing, weapon with damage 3
+  a thing, singular, weapon with damage 3
   in the Cellar
 
   An iron poker.

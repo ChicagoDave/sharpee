@@ -21,9 +21,8 @@ The iron grille across the Bell Stair is either standing or it has been
 lifted. That is one line in its block.
 
 ```chord
-create the iron grille
-  aka grille
-  a thing, scenery
+create the iron grille aka grille
+  a thing, singular, scenery
   in the Bell Stair
   states: standing, lifted
 
@@ -50,15 +49,14 @@ Here are the other things in The Relighting that get states in this chapter.
 
 ```chord
 create the lens
-  a thing
+  a thing, singular
   in the crate
   states: cracked, sound
 ```
 
 ```chord
-create the cistern
-  aka ice
-  a thing, scenery
+create the cistern aka ice
+  a thing, singular, scenery
   in the Undercroft
   states: frozen, thawing, running
 
@@ -68,9 +66,8 @@ create the cistern
 ```
 
 ```chord
-create the tower bell
-  aka bell
-  a thing, scenery
+create the tower bell aka bell
+  a thing, singular, scenery
   in the Bell Stair
   states: unrung, tolling, silent
 
@@ -78,9 +75,8 @@ create the tower bell
 ```
 
 ```chord
-create the spark page
-  aka first page, leaf
-  a thing, readable with text "One line, in ink that is still wet. It is a single word, and it will not stay in your head."
+create the spark page aka first page, leaf
+  a thing, singular, readable with text "One line, in ink that is still wet. It is a single word, and it will not stay in your head."
   on the reading desk
   states: legible, learned
 
@@ -111,7 +107,8 @@ but you met one place that takes a condition in chapter 12. A blocked way may
 be blocked only `while` something holds.
 
 ```chord
-create the Bell Stair, a room
+create the Bell Stair
+  a room
   in the Hall
   up to the Lantern Gallery
   up is blocked while the iron grille is standing: stair-sealed
@@ -171,7 +168,7 @@ the story. For a thing that does, here is a sluice from another story.
 
 ```chord
 create the sluice
-  a thing, scenery
+  a thing, singular, scenery
   in the Yard
   states, reversible: raised, lowered
 
@@ -251,7 +248,7 @@ on it.
 
 ```chord
 create the dial
-  a thing, scenery, settable
+  a thing, singular, scenery, settable
   in the Yard
   states, reversible: low, high
 

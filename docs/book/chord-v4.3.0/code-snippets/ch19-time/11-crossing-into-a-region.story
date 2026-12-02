@@ -1,4 +1,5 @@
-create the Grounds, a region
+create the Grounds
+  a region
 
   after the player leaving
     phrase arch-in

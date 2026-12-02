@@ -1,5 +1,5 @@
 create the dial
-  a thing, scenery, settable
+  a thing, singular, scenery, settable
   in the Yard
   states, reversible: low, high
 

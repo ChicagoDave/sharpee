@@ -235,6 +235,9 @@ describe('check-chord-snippets', () => {
     it('names a block the same way however its first line is written', () => {
       expect(checker.blockKey('create the Den, a room')).toBe('create den');
       expect(checker.blockKey('create Den')).toBe('create den');
+      // Chord 4.3.0: the aka words ride the create line, and are not part of the name.
+      expect(checker.blockKey('create the Den aka snug, back room')).toBe('create den');
+      expect(checker.blockKey('create the jars aka crocks')).toBe('create jars');
       expect(checker.blockKey('define phrase no-such-word, cycling')).toBe('define phrase no-such-word');
       expect(checker.blockKey('define topics for Tamsin Vey')).toBe('define topics for tamsin vey');
       expect(checker.blockKey('before the game starts')).toBe('before the game starts');

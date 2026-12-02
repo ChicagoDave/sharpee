@@ -17,8 +17,7 @@ The Relighting uses all of it for one purpose. Tamsin Vey has the unbind
 page, and she will part with it for a promise.
 
 ```chord
-create Tamsin Vey
-  aka salvager, woman
+create Tamsin Vey aka salvager, woman
   a person, proper, passive with announces-movement true
   pronouns she
   in the Refectory

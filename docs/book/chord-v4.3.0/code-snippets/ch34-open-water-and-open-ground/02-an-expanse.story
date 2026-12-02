@@ -1,5 +1,4 @@
-create the Mere
-  aka water, lake
+create the Mere aka water, lake
   an expanse
   size: 8 by 6
   wind: from west

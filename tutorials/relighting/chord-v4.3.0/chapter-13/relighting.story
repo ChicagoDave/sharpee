@@ -205,7 +205,7 @@ create the spectacles aka glasses
 
 ## Things about the Grounds and the Hall.
 
-create the gate aka gates, arch, letters, motto
+create the gate aka arch, letters, motto
   a thing, singular, scenery
   in the Lodge and the Gate Court
 
@@ -249,7 +249,7 @@ create the bell rope aka rope
 
   A rope as thick as your wrist, coming down out of the dark.
 
-create the shelves aka shelf, spines, books
+create the shelves aka spines, books
   a thing, scenery, plural of shelf
   in the Library, the Stack 1, the Stack 2 and the Stack 3
 

@@ -1,4 +1,5 @@
-create the Bell Stair, a room
+create the Bell Stair
+  a room
   in the Hall
   up to the Lantern Gallery
   up is blocked: stair-sealed

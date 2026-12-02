@@ -1,4 +1,5 @@
-create the Lodge, a room
+create the Lodge
+  a room
   north to the Gate Court
 
   The porter's lodge is one small room built into the thickness of the

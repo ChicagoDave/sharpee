@@ -1,6 +1,5 @@
-create the beacon
-  aka basket, cresset
-  a thing, scenery, light-source, starts unlit, wick
+create the beacon aka basket, cresset
+  a thing, singular, scenery, light-source, starts unlit, wick
   in the Beacon Isle
   score answered worth 5
 

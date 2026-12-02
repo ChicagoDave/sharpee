@@ -1,6 +1,5 @@
-create the iron grille
-  aka grille
-  a thing, scenery, ward
+create the iron grille aka grille
+  a thing, singular, scenery, ward
   in the Bell Stair
   states: standing, lifted
 

@@ -1,5 +1,6 @@
-create the curtain
-  a thing, scenery, hiding-spot
-  in the Den
+create the spectacles aka glasses
+  a thing, plural, concealed
+  in the Lodge
 
-  A heavy curtain.
+  Wire spectacles with one arm mended in thread. Hobb has been looking
+  for them since the spring.

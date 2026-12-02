@@ -19,7 +19,7 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-conventions.story` | Conventions | chord | author | 65 |
-| 02 | `02-conventions.story` | Conventions | chord | author | 88 |
+| 02 | `02-conventions.story` | Conventions | chord | author | 89 |
 
 # Part I. A first story
 
@@ -30,9 +30,9 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-the-shape-of-a-story-file.story` | The shape of a story file | chord | author | 19 |
-| 02 | `02-how-a-block-ends.story` | How a block ends | chord | author | 125 |
-| 03 | `03-comments.story` | Comments | chord | author | 160 |
-| 04 | `04-how-text-is-emitted.story` | How text is emitted | chord | author | 237 |
+| 02 | `02-how-a-block-ends.story` | How a block ends | chord | author | 126 |
+| 03 | `03-comments.story` | Comments | chord | author | 162 |
+| 04 | `04-how-text-is-emitted.story` | How text is emitted | chord | author | 239 |
 
 ## The story header
 
@@ -78,14 +78,13 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-what-create-does.story` | What `create` does | chord | author | 19 |
-| 02 | `02-what-create-does.story` | What `create` does | chord | author | 27 |
-| 03 | `03-exits.story` | Exits | chord | author | 52 |
-| 04 | `04-the-way-back-is-free.story` | The way back is free | chord | author | 86 |
-| 05 | `05-one-way-exits.story` | One-way exits | chord | author | 109 |
-| 06 | `06-the-rest-of-lanternhall.story` | The rest of Lanternhall | chord | author | 135 |
-| 07 | `07-the-first-visit.story` | The first visit | chord | author | 185 |
-| 08 | `08-a-heading-of-its-own.story` | A heading of its own | chord | author | 228 |
-| 09 | `09-build-and-try-it.sh` | Build and try it | shell | author | 260 |
+| 02 | `02-exits.story` | Exits | chord | author | 48 |
+| 03 | `03-the-way-back-is-free.story` | The way back is free | chord | author | 84 |
+| 04 | `04-one-way-exits.story` | One-way exits | chord | author | 108 |
+| 05 | `05-the-rest-of-lanternhall.story` | The rest of Lanternhall | chord | author | 135 |
+| 06 | `06-the-first-visit.story` | The first visit | chord | author | 191 |
+| 07 | `07-a-heading-of-its-own.story` | A heading of its own | chord | author | 235 |
+| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 268 |
 
 ## Things
 
@@ -94,15 +93,16 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-a-thing-and-where-it-is.story` | A thing and where it is | chord | author | 14 |
-| 02 | `02-things-that-stay-put.story` | Things that stay put | chord | author | 56 |
-| 03 | `03-more-than-one-and-things-with-names.story` | More than one, and things with names | chord | author | 88 |
-| 04 | `04-more-than-one-and-things-with-names.story` | More than one, and things with names | chord | author | 101 |
-| 05 | `05-other-words-for-a-thing.story` | Other words for a thing | chord | author | 128 |
-| 06 | `06-a-thing-in-several-rooms.story` | A thing in several rooms | chord | author | 152 |
-| 07 | `07-what-ansel-carries.story` | What Ansel carries | chord | author | 175 |
-| 08 | `08-hidden-things.story` | Hidden things | chord | author | 211 |
-| 09 | `09-hidden-things.story` | Hidden things | chord | author | 240 |
-| 10 | `10-build-and-try-it.sh` | Build and try it | shell | author | 260 |
+| 02 | `02-things-that-stay-put.story` | Things that stay put | chord | author | 71 |
+| 03 | `03-more-than-one-and-things-with-names.story` | More than one, and things with names | chord | author | 104 |
+| 04 | `04-the-other-form.story` | The other form | chord | author | 145 |
+| 05 | `05-the-other-form.story` | The other form | chord | author | 161 |
+| 06 | `06-other-words-for-a-thing.story` | Other words for a thing | chord | author | 188 |
+| 07 | `07-a-thing-in-several-rooms.story` | A thing in several rooms | chord | author | 217 |
+| 08 | `08-what-ansel-carries.story` | What Ansel carries | chord | author | 240 |
+| 09 | `09-hidden-things.story` | Hidden things | chord | author | 275 |
+| 10 | `10-hidden-things.story` | Hidden things | chord | author | 303 |
+| 11 | `11-build-and-try-it.sh` | Build and try it | shell | author | 323 |
 
 ## Containers and supporters
 
@@ -111,13 +111,13 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-two-kinds-that-hold.story` | Two kinds that hold | chord | author | 16 |
-| 02 | `02-opening-and-closing.story` | Opening and closing | chord | author | 67 |
-| 03 | `03-how-much-it-holds.story` | How much it holds | chord | author | 131 |
-| 04 | `04-a-cupboard-on-the-wall.story` | A cupboard on the wall | chord | author | 152 |
-| 05 | `05-seeing-through-and-saying-it-yourself.story` | Seeing through, and saying it yourself | chord | author | 182 |
-| 06 | `06-seeing-through-and-saying-it-yourself.story` | Seeing through, and saying it yourself | chord | author | 215 |
-| 07 | `07-getting-into-things.story` | Getting into things | chord | author | 229 |
-| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 263 |
+| 02 | `02-opening-and-closing.story` | Opening and closing | chord | author | 65 |
+| 03 | `03-how-much-it-holds.story` | How much it holds | chord | author | 129 |
+| 04 | `04-a-cupboard-on-the-wall.story` | A cupboard on the wall | chord | author | 149 |
+| 05 | `05-seeing-through-and-saying-it-yourself.story` | Seeing through, and saying it yourself | chord | author | 178 |
+| 06 | `06-seeing-through-and-saying-it-yourself.story` | Seeing through, and saying it yourself | chord | author | 210 |
+| 07 | `07-getting-into-things.story` | Getting into things | chord | author | 224 |
+| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 258 |
 
 ## Doors, locks and keys
 
@@ -126,10 +126,10 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-a-door.story` | A door | chord | author | 13 |
-| 02 | `02-a-door.story` | A door | chord | author | 24 |
-| 03 | `03-a-lock-and-its-key.story` | A lock and its key | chord | author | 68 |
-| 04 | `04-saving-the-player-a-step.story` | Saving the player a step | chord | author | 136 |
-| 05 | `05-build-and-try-it.sh` | Build and try it | shell | author | 185 |
+| 02 | `02-a-door.story` | A door | chord | author | 25 |
+| 03 | `03-a-lock-and-its-key.story` | A lock and its key | chord | author | 70 |
+| 04 | `04-saving-the-player-a-step.story` | Saving the player a step | chord | author | 138 |
+| 05 | `05-build-and-try-it.sh` | Build and try it | shell | author | 187 |
 
 ## What things can do: the trait words
 
@@ -137,17 +137,17 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
-| 01 | `01-wearing.story` | Wearing | chord | author | 25 |
+| 01 | `01-wearing.story` | Wearing | chord | author | 26 |
 | 02 | `02-wearing.story` | Wearing | chord | author | 36 |
 | 03 | `03-wearing.story` | Wearing | chord | author | 66 |
 | 04 | `04-reading.story` | Reading | chord | author | 98 |
-| 05 | `05-eating-and-drinking.story` | Eating and drinking | chord | author | 148 |
-| 06 | `06-pulling-and-pushing.story` | Pulling and pushing | chord | author | 181 |
-| 07 | `07-pulling-and-pushing.story` | Pulling and pushing | chord | author | 208 |
-| 08 | `08-breaking.story` | Breaking | chord | author | 240 |
-| 09 | `09-fixed-to-something.story` | Fixed to something | chord | author | 268 |
-| 10 | `10-switching-on-and-off.story` | Switching on and off | chord | author | 296 |
-| 11 | `11-build-and-try-it.sh` | Build and try it | shell | author | 343 |
+| 05 | `05-eating-and-drinking.story` | Eating and drinking | chord | author | 147 |
+| 06 | `06-pulling-and-pushing.story` | Pulling and pushing | chord | author | 179 |
+| 07 | `07-pulling-and-pushing.story` | Pulling and pushing | chord | author | 205 |
+| 08 | `08-breaking.story` | Breaking | chord | author | 237 |
+| 09 | `09-fixed-to-something.story` | Fixed to something | chord | author | 264 |
+| 10 | `10-switching-on-and-off.story` | Switching on and off | chord | author | 292 |
+| 11 | `11-build-and-try-it.sh` | Build and try it | shell | author | 339 |
 
 ## Light, dark and the other senses
 
@@ -156,10 +156,10 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-a-dark-room.story` | A dark room | chord | author | 13 |
-| 02 | `02-a-light-to-carry.story` | A light to carry | chord | author | 56 |
-| 03 | `03-seeing-in-the-dark.story` | Seeing in the dark | chord | author | 138 |
-| 04 | `04-smell-and-sound.story` | Smell and sound | chord | author | 159 |
-| 05 | `05-build-and-try-it.sh` | Build and try it | shell | author | 215 |
+| 02 | `02-a-light-to-carry.story` | A light to carry | chord | author | 57 |
+| 03 | `03-seeing-in-the-dark.story` | Seeing in the dark | chord | author | 139 |
+| 04 | `04-smell-and-sound.story` | Smell and sound | chord | author | 160 |
+| 05 | `05-build-and-try-it.sh` | Build and try it | shell | author | 216 |
 
 ## Regions
 
@@ -168,12 +168,12 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-making-a-region.story` | Making a region | chord | author | 20 |
-| 02 | `02-putting-rooms-in-it.story` | Putting rooms in it | chord | author | 35 |
-| 03 | `03-scenery-for-a-whole-region.story` | Scenery for a whole region | chord | author | 64 |
-| 04 | `04-a-run-of-rooms.story` | A run of rooms | chord | author | 100 |
-| 05 | `05-a-table-of-exits.story` | A table of exits | chord | author | 124 |
-| 06 | `06-a-backdrop-for-the-stacks.story` | A backdrop for the stacks | chord | author | 167 |
-| 07 | `07-build-and-try-it.sh` | Build and try it | shell | author | 191 |
+| 02 | `02-putting-rooms-in-it.story` | Putting rooms in it | chord | author | 37 |
+| 03 | `03-scenery-for-a-whole-region.story` | Scenery for a whole region | chord | author | 68 |
+| 04 | `04-a-run-of-rooms.story` | A run of rooms | chord | author | 103 |
+| 05 | `05-a-table-of-exits.story` | A table of exits | chord | author | 130 |
+| 06 | `06-a-backdrop-for-the-stacks.story` | A backdrop for the stacks | chord | author | 173 |
+| 07 | `07-build-and-try-it.sh` | Build and try it | shell | author | 196 |
 
 ## Ways that are closed, hidden or strange
 
@@ -182,13 +182,13 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-a-way-that-refuses.story` | A way that refuses | chord | author | 15 |
-| 02 | `02-a-way-that-refuses.story` | A way that refuses | chord | author | 30 |
-| 03 | `03-a-way-that-refuses.story` | A way that refuses | chord | author | 61 |
+| 02 | `02-a-way-that-refuses.story` | A way that refuses | chord | author | 31 |
+| 03 | `03-a-way-that-refuses.story` | A way that refuses | chord | author | 62 |
 | 04 | `04-a-way-that-kills.story` | A way that kills | chord | author | 86 |
-| 05 | `05-a-way-that-kills.story` | A way that kills | chord | author | 92 |
-| 06 | `06-a-way-that-is-sometimes-there.story` | A way that is sometimes there | chord | author | 126 |
-| 07 | `07-a-way-with-its-own-command.story` | A way with its own command | chord | author | 148 |
-| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 222 |
+| 05 | `05-a-way-that-kills.story` | A way that kills | chord | author | 93 |
+| 06 | `06-a-way-that-is-sometimes-there.story` | A way that is sometimes there | chord | author | 127 |
+| 07 | `07-a-way-with-its-own-command.story` | A way with its own command | chord | author | 150 |
+| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 225 |
 
 # Part III. Making things happen
 
@@ -199,17 +199,17 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-declaring-states.story` | Declaring states | chord | author | 23 |
-| 02 | `02-declaring-states.story` | Declaring states | chord | author | 51 |
-| 03 | `03-declaring-states.story` | Declaring states | chord | author | 58 |
-| 04 | `04-declaring-states.story` | Declaring states | chord | author | 70 |
-| 05 | `05-declaring-states.story` | Declaring states | chord | author | 80 |
-| 06 | `06-reading-a-state.story` | Reading a state | chord | author | 113 |
-| 07 | `07-changing-a-state.story` | Changing a state | chord | author | 130 |
-| 08 | `08-changing-a-state.story` | Changing a state | chord | author | 141 |
-| 09 | `09-states-that-go-both-ways.story` | States that go both ways | chord | author | 172 |
-| 10 | `10-the-story-s-own-states.story` | The story's own states | chord | author | 200 |
-| 11 | `11-the-states-you-do-not-declare.story` | The states you do not declare | chord | author | 252 |
-| 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 279 |
+| 02 | `02-declaring-states.story` | Declaring states | chord | author | 50 |
+| 03 | `03-declaring-states.story` | Declaring states | chord | author | 57 |
+| 04 | `04-declaring-states.story` | Declaring states | chord | author | 68 |
+| 05 | `05-declaring-states.story` | Declaring states | chord | author | 77 |
+| 06 | `06-reading-a-state.story` | Reading a state | chord | author | 109 |
+| 07 | `07-changing-a-state.story` | Changing a state | chord | author | 127 |
+| 08 | `08-changing-a-state.story` | Changing a state | chord | author | 138 |
+| 09 | `09-states-that-go-both-ways.story` | States that go both ways | chord | author | 169 |
+| 10 | `10-the-story-s-own-states.story` | The story's own states | chord | author | 197 |
+| 11 | `11-the-states-you-do-not-declare.story` | The states you do not declare | chord | author | 249 |
+| 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 276 |
 
 ## Reacting to the player: on and after
 
@@ -220,15 +220,15 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 01 | `01-a-thing-that-says-no.story` | A thing that says no | chord | author | 19 |
 | 02 | `02-a-thing-that-says-no.story` | A thing that says no | chord | author | 40 |
 | 03 | `03-speaking-in-the-action-s-place.story` | Speaking in the action's place | chord | author | 75 |
-| 04 | `04-speaking-in-the-action-s-place.story` | Speaking in the action's place | chord | author | 91 |
-| 05 | `05-adding-to-an-action-after.story` | Adding to an action: after | chord | author | 121 |
-| 06 | `06-several-actions-one-clause.story` | Several actions, one clause | chord | author | 160 |
-| 07 | `07-the-other-thing-in-the-command.story` | The other thing in the command | chord | author | 200 |
-| 08 | `08-the-other-thing-in-the-command.story` | The other thing in the command | chord | author | 225 |
-| 09 | `09-the-other-thing-in-the-command.story` | The other thing in the command | chord | author | 239 |
-| 10 | `10-conditions-and-once.story` | Conditions and once | chord | author | 259 |
-| 11 | `11-clauses-about-the-person.story` | Clauses about the person | chord | author | 293 |
-| 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 338 |
+| 04 | `04-speaking-in-the-action-s-place.story` | Speaking in the action's place | chord | author | 90 |
+| 05 | `05-adding-to-an-action-after.story` | Adding to an action: after | chord | author | 120 |
+| 06 | `06-several-actions-one-clause.story` | Several actions, one clause | chord | author | 158 |
+| 07 | `07-the-other-thing-in-the-command.story` | The other thing in the command | chord | author | 197 |
+| 08 | `08-the-other-thing-in-the-command.story` | The other thing in the command | chord | author | 221 |
+| 09 | `09-the-other-thing-in-the-command.story` | The other thing in the command | chord | author | 235 |
+| 10 | `10-conditions-and-once.story` | Conditions and once | chord | author | 255 |
+| 11 | `11-clauses-about-the-person.story` | Clauses about the person | chord | author | 290 |
+| 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 335 |
 
 ## What a clause can say and do
 
@@ -239,12 +239,12 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 01 | `01-requirements-must.story` | Requirements: must | chord | author | 21 |
 | 02 | `02-requirements-must.story` | Requirements: must | chord | author | 57 |
 | 03 | `03-prohibitions-refuse-when.story` | Prohibitions: refuse when | chord | author | 74 |
-| 04 | `04-printing-phrase.story` | Printing: phrase | chord | author | 122 |
-| 05 | `05-changing-and-moving.story` | Changing and moving | chord | author | 153 |
-| 06 | `06-changing-and-moving.story` | Changing and moving | chord | author | 162 |
-| 07 | `07-changing-and-moving.story` | Changing and moving | chord | author | 201 |
-| 08 | `08-the-when-suffix.story` | The when suffix | chord | author | 220 |
-| 09 | `09-build-and-try-it.sh` | Build and try it | shell | author | 283 |
+| 04 | `04-printing-phrase.story` | Printing: phrase | chord | author | 121 |
+| 05 | `05-changing-and-moving.story` | Changing and moving | chord | author | 152 |
+| 06 | `06-changing-and-moving.story` | Changing and moving | chord | author | 160 |
+| 07 | `07-changing-and-moving.story` | Changing and moving | chord | author | 198 |
+| 08 | `08-the-when-suffix.story` | The when suffix | chord | author | 217 |
+| 09 | `09-build-and-try-it.sh` | Build and try it | shell | author | 280 |
 
 ## Conditions
 
@@ -257,11 +257,11 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 03 | `03-joining-conditions.story` | Joining conditions | chord | author | 61 |
 | 04 | `04-naming-a-condition.story` | Naming a condition | chord | author | 74 |
 | 05 | `05-conditions-with-a-gap-it.story` | Conditions with a gap: it | chord | author | 97 |
-| 06 | `06-conditions-with-a-gap-it.story` | Conditions with a gap: it | chord | author | 113 |
-| 07 | `07-any-and-no.story` | Any and no | chord | author | 128 |
-| 08 | `08-each.story` | Each | chord | author | 163 |
-| 09 | `09-each.story` | Each | chord | author | 186 |
-| 10 | `10-build-and-try-it.sh` | Build and try it | shell | author | 251 |
+| 06 | `06-conditions-with-a-gap-it.story` | Conditions with a gap: it | chord | author | 112 |
+| 07 | `07-any-and-no.story` | Any and no | chord | author | 127 |
+| 08 | `08-each.story` | Each | chord | author | 161 |
+| 09 | `09-each.story` | Each | chord | author | 184 |
+| 10 | `10-build-and-try-it.sh` | Build and try it | shell | author | 249 |
 
 ## Choosing between outcomes
 
@@ -273,9 +273,9 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 02 | `02-refusals-stay-outside.story` | Refusals stay outside | chord | author | 52 |
 | 03 | `03-refusals-stay-outside.story` | Refusals stay outside | chord | author | 69 |
 | 04 | `04-one-clause-several-answers.story` | One clause, several answers | chord | author | 92 |
-| 05 | `05-choosing-by-turn-select-with-a-strategy.story` | Choosing by turn: select with a strategy | chord | author | 133 |
-| 06 | `06-choosing-by-count-first-time-second-time.story` | Choosing by count: first time, second time | chord | author | 195 |
-| 07 | `07-build-and-try-it.sh` | Build and try it | shell | author | 278 |
+| 05 | `05-choosing-by-turn-select-with-a-strategy.story` | Choosing by turn: select with a strategy | chord | author | 132 |
+| 06 | `06-choosing-by-count-first-time-second-time.story` | Choosing by count: first time, second time | chord | author | 194 |
+| 07 | `07-build-and-try-it.sh` | Build and try it | shell | author | 276 |
 
 ## Counting, scoring and ending
 
@@ -284,19 +284,19 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-a-counter-on-a-thing.story` | A counter on a thing | chord | author | 14 |
-| 02 | `02-a-counter-on-a-thing.story` | A counter on a thing | chord | author | 43 |
-| 03 | `03-a-counter-on-a-thing.story` | A counter on a thing | chord | author | 66 |
-| 04 | `04-a-counter-for-the-story.story` | A counter for the story | chord | author | 78 |
-| 05 | `05-a-counter-for-the-story.story` | A counter for the story | chord | author | 86 |
-| 06 | `06-a-counter-for-the-story.story` | A counter for the story | chord | author | 95 |
-| 07 | `07-scoring.story` | Scoring | chord | author | 112 |
-| 08 | `08-scoring.story` | Scoring | chord | author | 130 |
-| 09 | `09-scoring.story` | Scoring | chord | author | 139 |
-| 10 | `10-winning-and-losing.story` | Winning and losing | chord | author | 195 |
-| 11 | `11-winning-and-losing.story` | Winning and losing | chord | author | 207 |
-| 12 | `12-trying-the-endings.story` | Trying the endings | chord | author | 256 |
-| 13 | `13-killing-the-player.story` | Killing the player | chord | author | 308 |
-| 14 | `14-build-and-try-it.sh` | Build and try it | shell | author | 347 |
+| 02 | `02-a-counter-on-a-thing.story` | A counter on a thing | chord | author | 42 |
+| 03 | `03-a-counter-on-a-thing.story` | A counter on a thing | chord | author | 65 |
+| 04 | `04-a-counter-for-the-story.story` | A counter for the story | chord | author | 77 |
+| 05 | `05-a-counter-for-the-story.story` | A counter for the story | chord | author | 85 |
+| 06 | `06-a-counter-for-the-story.story` | A counter for the story | chord | author | 94 |
+| 07 | `07-scoring.story` | Scoring | chord | author | 111 |
+| 08 | `08-scoring.story` | Scoring | chord | author | 129 |
+| 09 | `09-scoring.story` | Scoring | chord | author | 137 |
+| 10 | `10-winning-and-losing.story` | Winning and losing | chord | author | 193 |
+| 11 | `11-winning-and-losing.story` | Winning and losing | chord | author | 205 |
+| 12 | `12-trying-the-endings.story` | Trying the endings | chord | author | 253 |
+| 13 | `13-killing-the-player.story` | Killing the player | chord | author | 305 |
+| 14 | `14-build-and-try-it.sh` | Build and try it | shell | author | 344 |
 
 ## Time
 
@@ -306,16 +306,16 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 |---|------|---------|------|------|----------|
 | 01 | `01-every-turn.story` | Every turn | chord | author | 25 |
 | 02 | `02-every-turn.story` | Every turn | chord | author | 31 |
-| 03 | `03-timers.story` | Timers | chord | author | 110 |
-| 04 | `04-timers.story` | Timers | chord | author | 130 |
-| 05 | `05-timers.story` | Timers | chord | author | 159 |
-| 06 | `06-timers.story` | Timers | chord | author | 173 |
-| 07 | `07-more-about-timers.story` | More about timers | chord | author | 221 |
-| 08 | `08-a-sequence.story` | A sequence | chord | author | 253 |
-| 09 | `09-chapters.story` | Chapters | chord | author | 302 |
-| 10 | `10-chapters.story` | Chapters | chord | author | 331 |
-| 11 | `11-crossing-into-a-region.story` | Crossing into a region | chord | author | 383 |
-| 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 452 |
+| 03 | `03-timers.story` | Timers | chord | author | 109 |
+| 04 | `04-timers.story` | Timers | chord | author | 129 |
+| 05 | `05-timers.story` | Timers | chord | author | 158 |
+| 06 | `06-timers.story` | Timers | chord | author | 172 |
+| 07 | `07-more-about-timers.story` | More about timers | chord | author | 220 |
+| 08 | `08-a-sequence.story` | A sequence | chord | author | 252 |
+| 09 | `09-chapters.story` | Chapters | chord | author | 301 |
+| 10 | `10-chapters.story` | Chapters | chord | author | 330 |
+| 11 | `11-crossing-into-a-region.story` | Crossing into a region | chord | author | 381 |
+| 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 451 |
 
 # Part IV. Words
 
@@ -330,11 +330,11 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 03 | `03-variants-and-strategies.story` | Variants and strategies | chord | author | 56 |
 | 04 | `04-the-sayings-of-hobb.story` | The sayings of Hobb | chord | author | 103 |
 | 05 | `05-the-sayings-of-hobb.story` | The sayings of Hobb | chord | author | 118 |
-| 06 | `06-text-that-keeps-its-shape.story` | Text that keeps its shape | chord | author | 158 |
-| 07 | `07-text-that-keeps-its-shape.story` | Text that keeps its shape | chord | author | 170 |
+| 06 | `06-text-that-keeps-its-shape.story` | Text that keeps its shape | chord | author | 159 |
+| 07 | `07-text-that-keeps-its-shape.story` | Text that keeps its shape | chord | author | 171 |
 | 08 | `08-markers.story` | Markers | chord | author | 208 |
-| 09 | `09-markers.story` | Markers | chord | author | 222 |
-| 10 | `10-a-phrase-inside-a-description.story` | A phrase inside a description | chord | author | 273 |
+| 09 | `09-markers.story` | Markers | chord | author | 221 |
+| 10 | `10-a-phrase-inside-a-description.story` | A phrase inside a description | chord | author | 272 |
 | 11 | `11-a-phrase-inside-a-description.story` | A phrase inside a description | chord | author | 285 |
 | 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 331 |
 
@@ -346,10 +346,10 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 |---|------|---------|------|------|----------|
 | 01 | `01-detail-a-sentence-that-depends.story` | Detail: a sentence that depends | chord | author | 21 |
 | 02 | `02-detail-a-sentence-that-depends.story` | Detail: a sentence that depends | chord | author | 74 |
-| 03 | `03-detail-a-sentence-that-depends.story` | Detail: a sentence that depends | chord | author | 127 |
-| 04 | `04-present-how-a-thing-is-announced.story` | Present: how a thing is announced | chord | author | 168 |
-| 05 | `05-disappeared-a-parting-line.story` | Disappeared: a parting line | chord | author | 207 |
-| 06 | `06-build-and-try-it.sh` | Build and try it | shell | author | 252 |
+| 03 | `03-detail-a-sentence-that-depends.story` | Detail: a sentence that depends | chord | author | 126 |
+| 04 | `04-present-how-a-thing-is-announced.story` | Present: how a thing is announced | chord | author | 167 |
+| 05 | `05-disappeared-a-parting-line.story` | Disappeared: a parting line | chord | author | 206 |
+| 06 | `06-build-and-try-it.sh` | Build and try it | shell | author | 251 |
 
 ## Changing the standard messages
 
@@ -395,18 +395,18 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 01 | `01-a-trait-that-answers-a-verb.story` | A trait that answers a verb | chord | author | 19 |
 | 02 | `02-a-trait-that-answers-a-verb.story` | A trait that answers a verb | chord | author | 41 |
 | 03 | `03-one-trait-several-things.story` | One trait, several things | chord | author | 90 |
-| 04 | `04-a-trait-may-answer-standard-actions-too.story` | A trait may answer standard actions too | chord | author | 131 |
-| 05 | `05-a-trait-with-one-thing.story` | A trait with one thing | chord | author | 166 |
-| 06 | `06-a-trait-with-one-thing.story` | A trait with one thing | chord | author | 174 |
-| 07 | `07-a-trait-with-states-and-a-score.story` | A trait with states and a score | chord | author | 221 |
-| 08 | `08-a-trait-with-states-and-a-score.story` | A trait with states and a score | chord | author | 246 |
-| 09 | `09-a-thing-s-own-words-again.story` | A thing's own words, again | chord | author | 262 |
-| 10 | `10-a-thing-s-own-words-again.story` | A thing's own words, again | chord | author | 293 |
-| 11 | `11-the-bell-and-the-grille.story` | The bell and the grille | chord | author | 325 |
-| 12 | `12-data-on-a-trait.story` | Data on a trait | chord | author | 393 |
-| 13 | `13-data-on-a-trait.story` | Data on a trait | chord | author | 418 |
-| 14 | `14-is-it-a-wick.story` | Is it a wick? | chord | author | 443 |
-| 15 | `15-build-and-try-it.sh` | Build and try it | shell | author | 470 |
+| 04 | `04-a-trait-may-answer-standard-actions-too.story` | A trait may answer standard actions too | chord | author | 130 |
+| 05 | `05-a-trait-with-one-thing.story` | A trait with one thing | chord | author | 165 |
+| 06 | `06-a-trait-with-one-thing.story` | A trait with one thing | chord | author | 173 |
+| 07 | `07-a-trait-with-states-and-a-score.story` | A trait with states and a score | chord | author | 219 |
+| 08 | `08-a-trait-with-states-and-a-score.story` | A trait with states and a score | chord | author | 244 |
+| 09 | `09-a-thing-s-own-words-again.story` | A thing's own words, again | chord | author | 260 |
+| 10 | `10-a-thing-s-own-words-again.story` | A thing's own words, again | chord | author | 290 |
+| 11 | `11-the-bell-and-the-grille.story` | The bell and the grille | chord | author | 322 |
+| 12 | `12-data-on-a-trait.story` | Data on a trait | chord | author | 390 |
+| 13 | `13-data-on-a-trait.story` | Data on a trait | chord | author | 415 |
+| 14 | `14-is-it-a-wick.story` | Is it a wick? | chord | author | 440 |
+| 15 | `15-build-and-try-it.sh` | Build and try it | shell | author | 467 |
 
 ## Bending the standard grammar
 
@@ -435,13 +435,13 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 03 | `03-pronouns.story` | Pronouns | chord | author | 50 |
 | 04 | `04-a-set-of-your-own.story` | A set of your own | chord | author | 83 |
 | 05 | `05-the-stock-behaviours.story` | The stock behaviours | chord | author | 121 |
-| 06 | `06-the-stock-behaviours.story` | The stock behaviours | chord | author | 135 |
-| 07 | `07-the-five-words.story` | The five words | chord | author | 181 |
-| 08 | `08-having-a-person-do-something.story` | Having a person do something | chord | author | 234 |
-| 09 | `09-goals.story` | Goals | chord | author | 295 |
-| 10 | `10-the-steps.story` | The steps | chord | author | 368 |
-| 11 | `11-when-a-goal-is-active.story` | When a goal is active | chord | author | 431 |
-| 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 496 |
+| 06 | `06-the-stock-behaviours.story` | The stock behaviours | chord | author | 134 |
+| 07 | `07-the-five-words.story` | The five words | chord | author | 180 |
+| 08 | `08-having-a-person-do-something.story` | Having a person do something | chord | author | 233 |
+| 09 | `09-goals.story` | Goals | chord | author | 294 |
+| 10 | `10-the-steps.story` | The steps | chord | author | 366 |
+| 11 | `11-when-a-goal-is-active.story` | When a goal is active | chord | author | 429 |
+| 12 | `12-build-and-try-it.sh` | Build and try it | shell | author | 494 |
 
 ## Asking and telling
 
@@ -467,14 +467,14 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-conversations-with-a-shape.story` | Conversations with a shape | chord | author | 19 |
-| 02 | `02-a-thread.story` | A thread | chord | author | 34 |
-| 03 | `03-a-question.story` | A question | chord | author | 109 |
-| 04 | `04-a-way-back.story` | A way back | chord | author | 188 |
-| 05 | `05-how-many-times.story` | How many times | chord | author | 243 |
-| 06 | `06-what-has-been-discussed.story` | What has been discussed | chord | author | 270 |
-| 07 | `07-sending-a-subject-elsewhere.story` | Sending a subject elsewhere | chord | author | 304 |
-| 08 | `08-speaking-first.story` | Speaking first | chord | author | 318 |
-| 09 | `09-build-and-try-it.sh` | Build and try it | shell | author | 362 |
+| 02 | `02-a-thread.story` | A thread | chord | author | 33 |
+| 03 | `03-a-question.story` | A question | chord | author | 108 |
+| 04 | `04-a-way-back.story` | A way back | chord | author | 187 |
+| 05 | `05-how-many-times.story` | How many times | chord | author | 242 |
+| 06 | `06-what-has-been-discussed.story` | What has been discussed | chord | author | 269 |
+| 07 | `07-sending-a-subject-elsewhere.story` | Sending a subject elsewhere | chord | author | 303 |
+| 08 | `08-speaking-first.story` | Speaking first | chord | author | 317 |
+| 09 | `09-build-and-try-it.sh` | Build and try it | shell | author | 361 |
 
 ## Inner lives
 
@@ -526,7 +526,7 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 05 | `05-the-player-is-whoever-has-the-role.story` | The player is whoever has the role | chord | author | 131 |
 | 06 | `06-what-a-room-says-about-someone.story` | What a room says about someone | chord | author | 158 |
 | 07 | `07-keeping-a-scene-where-it-belongs.story` | Keeping a scene where it belongs | chord | author | 179 |
-| 08 | `08-handing-it-back.story` | Handing it back | chord | author | 200 |
+| 08 | `08-handing-it-back.story` | Handing it back | chord | author | 201 |
 | 09 | `09-build-and-try-it.sh` | Build and try it | shell | author | 280 |
 
 # Part VI. Larger machinery
@@ -538,13 +538,13 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-the-parts.story` | The parts | chord | author | 29 |
-| 02 | `02-the-machine.story` | The machine | chord | author | 60 |
-| 03 | `03-moving-between-states.story` | Moving between states | chord | author | 107 |
-| 04 | `04-moving-between-states.story` | Moving between states | chord | author | 128 |
-| 05 | `05-moving-between-states.story` | Moving between states | chord | author | 142 |
-| 06 | `06-telling-the-world.story` | Telling the world | chord | author | 191 |
-| 07 | `07-telling-the-world.story` | Telling the world | chord | author | 203 |
-| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 234 |
+| 02 | `02-the-machine.story` | The machine | chord | author | 58 |
+| 03 | `03-moving-between-states.story` | Moving between states | chord | author | 105 |
+| 04 | `04-moving-between-states.story` | Moving between states | chord | author | 126 |
+| 05 | `05-moving-between-states.story` | Moving between states | chord | author | 140 |
+| 06 | `06-telling-the-world.story` | Telling the world | chord | author | 189 |
+| 07 | `07-telling-the-world.story` | Telling the world | chord | author | 201 |
+| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 232 |
 
 ## Vehicles
 
@@ -553,13 +553,13 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
 | 01 | `01-a-problem-for-a-vehicle.story` | A problem for a vehicle | chord | author | 24 |
-| 02 | `02-the-book-hoist.story` | The book hoist | chord | author | 47 |
+| 02 | `02-the-book-hoist.story` | The book hoist | chord | author | 48 |
 | 03 | `03-a-vehicle-that-is-driven.story` | A vehicle that is driven | chord | author | 170 |
 | 04 | `04-flight.story` | Flight | chord | author | 227 |
 | 05 | `05-a-vehicle-the-player-steers.story` | A vehicle the player steers | chord | author | 272 |
 | 06 | `06-a-vehicle-the-player-steers.story` | A vehicle the player steers | chord | author | 306 |
-| 07 | `07-a-vehicle-with-rooms-inside.story` | A vehicle with rooms inside | chord | author | 320 |
-| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 375 |
+| 07 | `07-a-vehicle-with-rooms-inside.story` | A vehicle with rooms inside | chord | author | 321 |
+| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 378 |
 
 ## Open water and open ground
 
@@ -569,17 +569,17 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 |---|------|---------|------|------|----------|
 | 01 | `01-turning-the-system-on.story` | Turning the system on | chord | author | 24 |
 | 02 | `02-an-expanse.story` | An expanse | chord | author | 41 |
-| 03 | `03-an-expanse.story` | An expanse | chord | author | 69 |
-| 04 | `04-rooms-seen-from-the-water.story` | Rooms seen from the water | chord | author | 79 |
-| 05 | `05-rooms-seen-from-the-water.story` | Rooms seen from the water | chord | author | 102 |
-| 06 | `06-a-vehicle-on-open-water.story` | A vehicle on open water | chord | author | 111 |
-| 07 | `07-a-vehicle-on-open-water.story` | A vehicle on open water | chord | author | 152 |
-| 08 | `08-looking-across-water.story` | Looking across water | chord | author | 197 |
-| 09 | `09-looking-across-water.story` | Looking across water | chord | author | 206 |
-| 10 | `10-things-adrift.story` | Things adrift | chord | author | 309 |
-| 11 | `11-the-new-ending.story` | The new ending | chord | author | 327 |
-| 12 | `12-the-new-ending.story` | The new ending | chord | author | 341 |
-| 13 | `13-the-new-ending.story` | The new ending | chord | author | 348 |
+| 03 | `03-an-expanse.story` | An expanse | chord | author | 68 |
+| 04 | `04-rooms-seen-from-the-water.story` | Rooms seen from the water | chord | author | 78 |
+| 05 | `05-rooms-seen-from-the-water.story` | Rooms seen from the water | chord | author | 103 |
+| 06 | `06-a-vehicle-on-open-water.story` | A vehicle on open water | chord | author | 113 |
+| 07 | `07-a-vehicle-on-open-water.story` | A vehicle on open water | chord | author | 153 |
+| 08 | `08-looking-across-water.story` | Looking across water | chord | author | 198 |
+| 09 | `09-looking-across-water.story` | Looking across water | chord | author | 207 |
+| 10 | `10-things-adrift.story` | Things adrift | chord | author | 310 |
+| 11 | `11-the-new-ending.story` | The new ending | chord | author | 328 |
+| 12 | `12-the-new-ending.story` | The new ending | chord | author | 342 |
+| 13 | `13-the-new-ending.story` | The new ending | chord | author | 349 |
 | 14 | `14-build-and-try-it.sh` | Build and try it | shell | author | 393 |
 
 ## The opt-in systems
@@ -590,10 +590,10 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 |---|------|---------|------|------|----------|
 | 01 | `01-the-opt-in-systems.story` | The opt-in systems | chord | author | 10 |
 | 02 | `02-combat.story` | Combat | chord | author | 68 |
-| 03 | `03-hunger.story` | Hunger | chord | author | 144 |
-| 04 | `04-announcing.story` | Announcing | chord | author | 227 |
-| 05 | `05-build-and-try-it.sh` | Build and try it | shell | author | 261 |
-| 06 | `06-build-and-try-it.sh` | Build and try it | shell | author | 270 |
+| 03 | `03-hunger.story` | Hunger | chord | author | 145 |
+| 04 | `04-announcing.story` | Announcing | chord | author | 229 |
+| 05 | `05-build-and-try-it.sh` | Build and try it | shell | author | 263 |
+| 06 | `06-build-and-try-it.sh` | Build and try it | shell | author | 272 |
 
 # Part VII. Presentation
 
@@ -606,17 +606,17 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 01 | `01-declaring-an-asset.story` | Declaring an asset | chord | author | 31 |
 | 02 | `02-playing-a-sound.story` | Playing a sound | chord | author | 53 |
 | 03 | `03-a-sound-is-also-a-sound-in-the-world.story` | A sound is also a sound in the world | chord | author | 88 |
-| 04 | `04-what-a-sound-sounds-like.story` | What a sound sounds like | chord | author | 132 |
-| 05 | `05-what-a-sound-sounds-like.story` | What a sound sounds like | chord | author | 144 |
-| 06 | `06-from-afar-and-with-no-file.story` | From afar, and with no file | chord | author | 176 |
-| 07 | `07-from-afar-and-with-no-file.story` | From afar, and with no file | chord | author | 187 |
-| 08 | `08-a-bed-of-sound.story` | A bed of sound | chord | author | 246 |
-| 09 | `09-showing-a-picture.story` | Showing a picture | chord | author | 268 |
-| 10 | `10-showing-a-picture.story` | Showing a picture | chord | author | 283 |
-| 11 | `11-music-named-beds-and-layers.story` | Music, named beds and layers | chord | author | 299 |
-| 12 | `12-music-named-beds-and-layers.story` | Music, named beds and layers | chord | author | 340 |
-| 13 | `13-asking-what-the-client-can-do.story` | Asking what the client can do | chord | author | 369 |
-| 14 | `14-build-and-try-it.sh` | Build and try it | shell | author | 409 |
+| 04 | `04-what-a-sound-sounds-like.story` | What a sound sounds like | chord | author | 131 |
+| 05 | `05-what-a-sound-sounds-like.story` | What a sound sounds like | chord | author | 143 |
+| 06 | `06-from-afar-and-with-no-file.story` | From afar, and with no file | chord | author | 175 |
+| 07 | `07-from-afar-and-with-no-file.story` | From afar, and with no file | chord | author | 186 |
+| 08 | `08-a-bed-of-sound.story` | A bed of sound | chord | author | 244 |
+| 09 | `09-showing-a-picture.story` | Showing a picture | chord | author | 265 |
+| 10 | `10-showing-a-picture.story` | Showing a picture | chord | author | 280 |
+| 11 | `11-music-named-beds-and-layers.story` | Music, named beds and layers | chord | author | 296 |
+| 12 | `12-music-named-beds-and-layers.story` | Music, named beds and layers | chord | author | 337 |
+| 13 | `13-asking-what-the-client-can-do.story` | Asking what the client can do | chord | author | 366 |
+| 14 | `14-build-and-try-it.sh` | Build and try it | shell | author | 406 |
 
 ## The page the player sees
 

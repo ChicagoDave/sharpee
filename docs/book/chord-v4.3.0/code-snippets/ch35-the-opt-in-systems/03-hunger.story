@@ -9,7 +9,8 @@ story
   authors:
     Nobody
 
-create the Yard, a room
+create the Yard
+  a room
 
   A cobbled yard with a pump in the middle of it.
 

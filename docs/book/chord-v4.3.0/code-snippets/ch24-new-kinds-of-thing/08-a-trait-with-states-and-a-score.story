@@ -1,3 +1,3 @@
 create the lens
-  a thing, mendable
+  a thing, singular, mendable
   in the crate

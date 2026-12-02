@@ -1,4 +1,5 @@
-create the Lodge, a room
+create the Lodge
+  a room
   in the Grounds
   north to the Gate Court
 

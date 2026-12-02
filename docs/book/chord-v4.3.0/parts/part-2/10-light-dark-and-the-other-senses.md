@@ -8,10 +8,11 @@ smell and hear.
 ## A dark room
 
 A room is lit unless you say otherwise. The word that says otherwise is
-`dark`, and it goes on the room's header line after the kind.
+`dark`, and it goes after the room's kind, on the same line.
 
 ```chord
-create the Undercroft, a room, dark
+create the Undercroft
+  a room, dark
 
   Low vaults on squat pillars, running off under the whole of the hall.
   The air is cold and smells of stone. The steps go back up.
@@ -55,7 +56,7 @@ A thing gives light if it is a `light-source`, and you say how it begins.
 
 ```chord
 create the hand lamp
-  a thing, light-source, starts unlit
+  a thing, singular, light-source, starts unlit
   in the Lodge
 
   A tin hand lamp with a wire handle. Its wick is dry and its glass is
@@ -158,25 +159,25 @@ it, from another story.
 
 ```chord
 create the tin
-  a container, openable, starts closed
+  a container, singular, openable, starts closed
   in the Den
 
   A tin.
 
 create the cheese
-  a thing, smelly
+  a thing, singular, smelly
   in the tin
 
   A ripe cheese.
 
 create the clock
-  a thing, loud
+  a thing, singular, loud
   in the tin
 
   A clock.
 
 create the sock
-  a thing
+  a thing, singular
   in the tin
 
   A sock.

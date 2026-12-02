@@ -1,2 +1,3 @@
-create the Shed, a room
+create the Shed
+  a room
   admits: the cart

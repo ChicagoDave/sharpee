@@ -1,5 +1,5 @@
 create the raft
-  a vehicle
+  a vehicle, singular
   in the Lake at 0, 1
   movement: open
   carries: on

@@ -1,5 +1,4 @@
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural, light-source, starts unlit, wick
   in the Refectory
   score supper-lit worth 5

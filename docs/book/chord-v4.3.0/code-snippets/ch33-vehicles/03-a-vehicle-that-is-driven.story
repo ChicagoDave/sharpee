@@ -1,5 +1,5 @@
 create the tram
-  a vehicle
+  a vehicle, singular
   in the Yard
   movement: line
   carries: in
@@ -11,7 +11,7 @@ create the tram
   A tram.
 
 create the lever
-  a thing, scenery, pullable
+  a thing, singular, scenery, pullable
   in the tram
 
   A lever.
@@ -21,7 +21,7 @@ create the lever
   end after
 
 create the brake
-  a thing, scenery, pushable
+  a thing, singular, scenery, pushable
   in the tram
 
   A brake.

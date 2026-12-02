@@ -1,6 +1,5 @@
-create the cistern
-  aka ice
-  a thing, scenery
+create the cistern aka ice
+  a thing, singular, scenery
   in the Undercroft
   states: frozen, thawing, running
   score thaw worth 5

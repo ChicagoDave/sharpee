@@ -1,5 +1,4 @@
-create the newspapers
-  aka papers
+create the newspapers aka papers
   a thing, scenery, plural
   in the Lodge
 

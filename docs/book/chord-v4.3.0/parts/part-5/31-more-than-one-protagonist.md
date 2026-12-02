@@ -177,7 +177,8 @@ A second protagonist is free to walk out of the scene you wrote for them.
 Sometimes that is the point. Here it is not, and one line holds him.
 
 ```chord
-create the Lodge, a room
+create the Lodge
+  a room
   in the Grounds
   north to the Gate Court
   north is blocked while Hobb is roused: hobb-stays-put
@@ -198,8 +199,7 @@ passes through that door all day.
 The scene ends when Hobb finds what he hid.
 
 ```chord
-create the newspapers
-  aka papers
+create the newspapers aka papers
   a thing, scenery, plural
   in the Lodge
 

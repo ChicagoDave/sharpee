@@ -1,4 +1,5 @@
-create the Refectory, a room
+create the Refectory
+  a room
   in the Hall
 
   Three long tables, each with its row of candles, and a hearth you

@@ -1,5 +1,4 @@
-create the wisp
-  aka light
+create the wisp aka light
   a person, follower, listener
   pronouns it
 

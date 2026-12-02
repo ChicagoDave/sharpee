@@ -1,6 +1,5 @@
-create the hush page
-  aka third page
-  a thing, readable
+create the hush page aka third page
+  a thing, singular, readable
   in the Stack 3
   states: faded, legible, learned
 

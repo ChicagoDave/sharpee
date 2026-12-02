@@ -1,6 +1,5 @@
-create the Great Lantern
-  aka lantern
-  a container, scenery, light-source, starts unlit, lens-seat, wick
+create the Great Lantern aka lantern
+  a container, singular, scenery, light-source, starts unlit, lens-seat, wick
   in the Lantern Gallery
   holds 1
   score relit worth 15

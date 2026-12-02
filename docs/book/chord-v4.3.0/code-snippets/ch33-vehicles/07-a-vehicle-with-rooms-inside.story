@@ -1,15 +1,17 @@
-create the Cabin, a room
+create the Cabin
+  a room
   up to the Deck
 
   A cabin.
 
-create the Deck, a room
+create the Deck
+  a room
   west to outside
 
   A deck.
 
 create the barge
-  a vehicle
+  a vehicle, singular
   in the Yard
   movement: line
   drive: control

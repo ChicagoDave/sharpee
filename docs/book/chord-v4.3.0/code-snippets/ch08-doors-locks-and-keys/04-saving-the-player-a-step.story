@@ -1,3 +1,3 @@
 create the library door
-  a door, openable, lockable with the library key, starts locked
+  a door, singular, openable, lockable with the library key, starts locked
   opens when unlocked

@@ -116,7 +116,8 @@ He says one each time Ansel comes into the Lodge, unless the bell is
 tolling, in which case nobody can hear him.
 
 ```chord
-create the Lodge, a room
+create the Lodge
+  a room
   in the Grounds
   north to the Gate Court
 
@@ -168,9 +169,8 @@ for line, and the indentation of each line relative to the others is kept.
 It has one variant and takes no `or`.
 
 ```chord
-create the gate
-  aka gates, arch, letters, motto
-  a thing, scenery
+create the gate aka arch, letters, motto
+  a thing, singular, scenery
   in the Lodge and the Gate Court
 
   The great gate of Lanternhall, shut for thirty years and opened this
@@ -206,9 +206,8 @@ statement can pass one, with the word `with`, a name for it, an equals sign
 and the value.
 
 ```chord
-create the tower bell
-  aka bell
-  a thing, scenery
+create the tower bell aka bell
+  a thing, singular, scenery
   in the Bell Stair
   states: unrung, tolling, silent
 
@@ -271,7 +270,8 @@ A marker in a room's description may name a phrase. The phrase's text is set
 into the description at that point.
 
 ```chord
-create the Bell Stair, a room
+create the Bell Stair
+  a room
   in the Hall
   up to the Lantern Gallery
   up is blocked while the iron grille is standing: stair-sealed

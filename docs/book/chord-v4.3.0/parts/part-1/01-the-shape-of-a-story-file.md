@@ -32,7 +32,8 @@ story
     you remembered none of it. Then last week a candle leaned toward your
     hand, and you started walking.
 
-create the Lodge, a room
+create the Lodge
+  a room
 
   The porter's lodge is one small room built into the thickness of the
   gate arch. A chair, a kettle and thirty years of newspapers have filled
@@ -144,7 +145,8 @@ there, though this book always leaves one.
 
 Inside a `create` block, a blank line does a job. It separates the short lines
 that say what a thing is from the paragraph that describes it. Look at the
-Lodge: the header line, a blank line, and then the description. Ansel has
+Lodge: the header line, one short line, a blank line, and then the
+description. Ansel has
 three short lines, a blank line, and then a description. Without the blank
 line the compiler would try to read the description as one more short fact,
 and it would fail.

@@ -1,6 +1,5 @@
-create the skiff
-  aka boat, heron
-  a vehicle
+create the skiff aka boat, heron
+  a vehicle, singular of skiffs
   in the Mere at 0, 2
   movement: open
   carries: in

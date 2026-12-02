@@ -39,8 +39,7 @@ line, the compiler refuses the words and names the line that is missing.
 ## An expanse
 
 ```chord
-create the Mere
-  aka water, lake
+create the Mere aka water, lake
   an expanse
   size: 8 by 6
   wind: from west
@@ -77,7 +76,8 @@ A side with no line simply ends: "You can go no farther that way."
 A landmark needs one line that no other room has.
 
 ```chord
-create the Water Stair, a room
+create the Water Stair
+  a room
   seen from afar: a dark arch at the foot of the Hall, with steps in it
   sight: 4
 
@@ -85,7 +85,8 @@ create the Water Stair, a room
   the wall for a boat. The white bar of the Lantern passes overhead and
   out across the water. The Undercroft is back to the south.
 
-create the Beacon Isle, a room
+create the Beacon Isle
+  a room
   seen from afar: a hump of rock with a stone basket on a pole
 
   A rock the size of the refectory, with one thorn tree and the beacon.
@@ -100,7 +101,8 @@ The Water Stair is reached from the Undercroft by an ordinary exit, which
 is blocked until the Hall is awake.
 
 ```chord
-create the Undercroft, a room, dark
+create the Undercroft
+  a room, dark
   in the Hall
   north to the Water Stair
   north is blocked while the story is not awake: water-gate-shut
@@ -109,9 +111,8 @@ create the Undercroft, a room, dark
 ## A vehicle on open water
 
 ```chord
-create the skiff
-  aka boat, heron
-  a vehicle
+create the skiff aka boat, heron
+  a vehicle, singular of skiffs
   in the Mere at 0, 2
   movement: open
   carries: in
@@ -151,7 +152,7 @@ pace in whatever direction it was last steered.
 
 ```chord
 create the raft
-  a vehicle
+  a vehicle, singular
   in the Lake at 0, 1
   movement: open
   carries: on
@@ -308,7 +309,7 @@ A thing may be put on an expanse without a vehicle under it, if it
 
 ```chord
 create the bottle
-  a thing, floats
+  a thing, singular, floats
   in the Lake at 3, 1
 
   A bottle.
@@ -346,9 +347,8 @@ crossing - The Crossing
 The win is on the far side of the water.
 
 ```chord
-create the beacon
-  aka basket, cresset
-  a thing, scenery, light-source, starts unlit, wick
+create the beacon aka basket, cresset
+  a thing, singular, scenery, light-source, starts unlit, wick
   in the Beacon Isle
   score answered worth 5
 

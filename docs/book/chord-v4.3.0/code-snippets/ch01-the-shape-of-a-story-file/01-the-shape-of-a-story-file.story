@@ -13,7 +13,8 @@ story
     you remembered none of it. Then last week a candle leaned toward your
     hand, and you started walking.
 
-create the Lodge, a room
+create the Lodge
+  a room
 
   The porter's lodge is one small room built into the thickness of the
   gate arch. A chair, a kettle and thirty years of newspapers have filled

@@ -20,7 +20,7 @@ and it is written with `must`.
 
 ```chord
 create the hand lamp
-  a thing, light-source, starts unlit
+  a thing, singular, light-source, starts unlit
   in the Lodge
 
   A tin hand lamp with a wire handle. Its wick is dry and its glass is
@@ -72,9 +72,8 @@ names something that stops the action when it is present. Hobb's cake may be
 eaten, but not while Hobb is watching.
 
 ```chord
-create the seed cake
-  aka cake
-  a thing, edible
+create the seed cake aka cake
+  a thing, singular, edible
   on the chair
   servings 2
 
@@ -151,17 +150,15 @@ candles use this. Somewhere under the middle pricket there is a page that
 daylight does not show.
 
 ```chord
-create the unbind page
-  aka fourth page
-  a thing, readable with text "It reads like a knot seen from the wrong end."
+create the unbind page aka fourth page
+  a thing, singular, readable with text "It reads like a knot seen from the wrong end."
 
   A leaf of the grimoire with a ring of old wax on it, where a pricket
   stood for thirty years.
 ```
 
 ```chord
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural, light-source, starts unlit
   in the Refectory
 

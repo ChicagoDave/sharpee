@@ -119,8 +119,7 @@ The Relighting has a creature for the simplest of them: a scrap of
 returning magic that takes a liking to Ansel.
 
 ```chord
-create the wisp
-  aka light
+create the wisp aka light
   a person, follower
   pronouns it
 
@@ -293,8 +292,7 @@ a plan is a `goal` block.
 The Relighting's second person is a salvager.
 
 ```chord
-create Tamsin Vey
-  aka salvager, woman
+create Tamsin Vey aka salvager, woman
   a person, proper, passive with announces-movement true
   pronouns she
   in the Refectory

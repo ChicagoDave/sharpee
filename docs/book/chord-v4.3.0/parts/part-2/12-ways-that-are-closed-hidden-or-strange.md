@@ -13,7 +13,8 @@ iron grille that nobody built. The exit is there, and the player may not use
 it.
 
 ```chord
-create the Bell Stair, a room
+create the Bell Stair
+  a room
   in the Hall
   up to the Lantern Gallery
   up is blocked: stair-sealed
@@ -59,9 +60,8 @@ A blocked way wants something in the room to account for it, so the grille is
 a thing as well.
 
 ```chord
-create the iron grille
-  aka grille
-  a thing, scenery
+create the iron grille aka grille
+  a thing, singular, scenery
   in the Bell Stair
 
   Wrought iron, floor to vault, with no lock, no latch and no hinges.
@@ -84,7 +84,8 @@ On the roof, a low parapet runs along the east side of the Gallery. There is
 no room to the east. There is a drop.
 
 ```chord
-create the Lantern Gallery, a room
+create the Lantern Gallery
+  a room
   in the Hall
   east is deadly: over-the-parapet
 ```
@@ -124,7 +125,8 @@ there at all until something makes it so. An exit line may end with `while`
 and a condition, and the exit then exists only while the condition is true.
 
 ```chord
-create the Study, a room
+create the Study
+  a room
   north to the Vault while the bookcase is open
 ```
 
@@ -146,7 +148,8 @@ It is not north or east or down. It is behind the hearth, and the player gets
 through it by saying so.
 
 ```chord
-create the Refectory, a room
+create the Refectory
+  a room
   in the Hall
 
   Three long tables, each with its row of candles, and a hearth you

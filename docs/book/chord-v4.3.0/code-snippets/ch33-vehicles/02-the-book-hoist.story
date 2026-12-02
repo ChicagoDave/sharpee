@@ -1,6 +1,5 @@
-create the book hoist
-  aka hoist, cage, lift
-  a vehicle
+create the book hoist aka hoist, cage, lift
+  a vehicle, singular
   in the Undercroft
   movement: line
   carries: in

@@ -1,5 +1,5 @@
 create the balloon
-  a vehicle
+  a vehicle, singular
   in the Yard
   movement: flight
   carries: in
@@ -10,7 +10,7 @@ create the balloon
   A balloon.
 
 create the cord
-  a thing, scenery, pullable
+  a thing, singular, scenery, pullable
   in the balloon
 
   A cord.

@@ -1,5 +1,5 @@
 create the cat
-  a thing
+  a thing, singular
   in the Yard
 
   A cat.

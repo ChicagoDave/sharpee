@@ -1,6 +1,5 @@
-create the bell rope
-  aka rope
-  a thing, scenery, pullable
+create the bell rope aka rope
+  a thing, singular, scenery, pullable
   in the Bell Stair
   counter pulls
 

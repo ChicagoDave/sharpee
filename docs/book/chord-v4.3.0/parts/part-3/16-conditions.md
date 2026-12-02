@@ -95,9 +95,8 @@ to them when the first working is read. So two more pages get a new first
 state.
 
 ```chord
-create the hush page
-  aka third page
-  a thing, readable
+create the hush page aka third page
+  a thing, singular, readable
   in the Stack 3
   states: faded, legible, learned
 
@@ -126,9 +125,8 @@ An open condition is used in three ways.
 followed by the name is true when nothing does.
 
 ```chord
-create the grimoire
-  aka book, margin, note
-  a thing, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
+create the grimoire aka book, margin, note
+  a thing, singular, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
   on the reading desk
 
   A book as long as your forearm, chained to nothing any more. Its pages

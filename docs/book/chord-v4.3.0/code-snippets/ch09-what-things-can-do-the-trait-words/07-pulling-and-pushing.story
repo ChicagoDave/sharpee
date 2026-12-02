@@ -1,5 +1,5 @@
 create the trolley
-  a thing, pushable
+  a thing, singular, pushable
   in the Den
 
   A trolley.

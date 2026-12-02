@@ -18,7 +18,7 @@ could walk off with it. It belongs to Hobb, and Hobb is four feet away.
 
 ```chord
 create the kettle
-  a thing
+  a thing, singular
   in the Lodge
 
   A black iron kettle, still warm.
@@ -73,9 +73,8 @@ printed the standard sentence followed by that text. Take the text away and
 give the page a clause.
 
 ```chord
-create the spark page
-  aka first page, leaf
-  a thing, readable
+create the spark page aka first page, leaf
+  a thing, singular, readable
   on the reading desk
   states: legible, learned
 
@@ -119,9 +118,8 @@ bell rope is `pullable`, and pulling it prints the standard sentence. The
 rope then adds its own.
 
 ```chord
-create the bell rope
-  aka rope
-  a thing, scenery, pullable
+create the bell rope aka rope
+  a thing, singular, scenery, pullable
   in the Bell Stair
 
   A rope as thick as your wrist, coming down out of the dark.
@@ -158,9 +156,8 @@ The grille cannot be taken, pushed or pulled, and it says the same thing to
 all three. A clause head may list gerunds, separated by commas.
 
 ```chord
-create the iron grille
-  aka grille
-  a thing, scenery
+create the iron grille aka grille
+  a thing, singular, scenery
   in the Bell Stair
   states: standing, lifted
 
@@ -198,8 +195,7 @@ puts the lens in the Lantern. A clause on one of them may name the other, and
 then it runs only for that pairing.
 
 ```chord
-create the spectacles
-  aka glasses
+create the spectacles aka glasses
   a thing, plural, concealed
   in the Lodge
 
@@ -257,7 +253,8 @@ A head may also end with a comma and the word `once`. The clause then runs
 one time in the whole story and never again.
 
 ```chord
-create the Library, a room
+create the Library
+  a room
   in the Hall
 
   The reading room of Lanternhall, with its desks in rows and its

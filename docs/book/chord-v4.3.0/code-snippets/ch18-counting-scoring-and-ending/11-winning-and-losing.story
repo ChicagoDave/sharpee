@@ -1,6 +1,5 @@
-create the Great Lantern
-  aka lantern
-  a container, scenery, light-source, starts unlit
+create the Great Lantern aka lantern
+  a container, singular, scenery, light-source, starts unlit
   in the Lantern Gallery
   holds 1
 

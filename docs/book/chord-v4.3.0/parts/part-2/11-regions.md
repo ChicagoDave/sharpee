@@ -18,9 +18,11 @@ crosses into a region or out of it.
 A region is created like anything else, and it is the last of the kinds.
 
 ```chord
-create the Grounds, a region
+create the Grounds
+  a region
 
-create the Hall, a region
+create the Hall
+  a region
 ```
 
 A region has no description, because the player is never in a region. They
@@ -33,11 +35,13 @@ A room joins a region with a line in its own block, `in the` followed by the
 region's name.
 
 ```chord
-create the Lodge, a room
+create the Lodge
+  a room
   in the Grounds
   north to the Gate Court
 
-create the Gate Court, a room
+create the Gate Court
+  a room
   in the Grounds
   exits: south to the Lodge, north to the Cloister
 ```
@@ -62,9 +66,8 @@ region is a backdrop in every room of that region, with no list to keep up to
 date.
 
 ```chord
-create the bell tower
-  aka tower
-  a thing, scenery
+create the bell tower aka tower
+  a thing, singular, scenery
   in the Grounds
 
   The tower of Lanternhall stands over everything, square and grey, with
@@ -98,7 +101,8 @@ blocks with the same description would be tedious and would invite the three
 to drift apart, so a region can make them as a group.
 
 ```chord
-create the Hall, a region
+create the Hall
+  a region
   rooms Stack 1 to 3
 
     Shelves rise on both sides to a ceiling you cannot make out. Every
@@ -110,6 +114,8 @@ Stack 2` and `the Stack 3`, all of them in the Hall. The paragraph beneath it,
 after a blank line and indented one level further, is the description they
 share. A group may also carry trait words such as `dark`, a `first time`
 block and a `room name` block, and each room in the group gets its own copy.
+Its line may end with `aka` words as a `create` line does, as in `rooms Stack
+1 to 3 aka stacks`, and every room in the group then answers to them.
 
 The rooms are real rooms. You can name any of them elsewhere in the file,
 place things in them, and give one of them an exit the others do not have.
@@ -165,9 +171,8 @@ The stacks, like every room, have made a promise: shelves and spines. A
 backdrop over the Library and its three stacks keeps it.
 
 ```chord
-create the shelves
-  aka shelf, spines, books
-  a thing, scenery, plural
+create the shelves aka spines, books
+  a thing, scenery, plural of shelf
   in the Library, the Stack 1, the Stack 2 and the Stack 3
 
   Thousands of books, shelved by a system nobody alive remembers. Take

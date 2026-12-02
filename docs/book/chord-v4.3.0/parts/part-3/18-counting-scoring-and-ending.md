@@ -12,9 +12,8 @@ A **counter** is a whole number with a name. A thing gets one with a line in
 its block.
 
 ```chord
-create the bell rope
-  aka rope
-  a thing, scenery, pullable
+create the bell rope aka rope
+  a thing, singular, scenery, pullable
   in the Bell Stair
   counter pulls
 
@@ -128,9 +127,8 @@ and chapter 35 goes through the others.
 An award is declared with a `score` line and paid with `award`.
 
 ```chord
-create the spark page
-  aka first page, leaf
-  a thing, readable
+create the spark page aka first page, leaf
+  a thing, singular, readable
   on the reading desk
   states: legible, learned
   score first-working worth 5
@@ -205,9 +203,8 @@ a sound lens is the victory. Lighting it over the cracked lens is the loud
 defeat. The named condition from chapter 16 keeps the clause readable.
 
 ```chord
-create the Great Lantern
-  aka lantern
-  a container, scenery, light-source, starts unlit
+create the Great Lantern aka lantern
+  a container, singular, scenery, light-source, starts unlit
   in the Lantern Gallery
   holds 1
 
@@ -307,7 +304,7 @@ whole game.
 
 ```chord
 create the vial
-  a thing, drinkable
+  a thing, singular, drinkable
   in the Yard
 
   A vial.

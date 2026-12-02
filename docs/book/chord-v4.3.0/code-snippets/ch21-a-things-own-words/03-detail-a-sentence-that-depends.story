@@ -1,5 +1,5 @@
 create the lens
-  a thing
+  a thing, singular
   in the crate
   states: cracked, sound
 

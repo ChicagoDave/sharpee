@@ -8,16 +8,31 @@ story.
 ## A thing and where it is
 
 Anything in the world that is not a room, a door, a person, a container, a
-supporter or a region is `a thing`. A thing needs two facts: its kind, and its
-place.
+supporter or a region is `a thing`. A thing needs three facts: its kind, its
+number, and its place.
 
 ```chord
 create the kettle
-  a thing
+  a thing, singular
   in the Lodge
 
   A black iron kettle, still warm.
 ```
+
+The word `singular`, after the kind and a comma, is the thing's **number**. It
+says that the name `kettle` is a singular noun. Every thing says whether its
+name is singular or plural, and the compiler asks for the word if you leave it
+out:
+
+```text
+relighting.story:114:8 error [analysis.singular-plural-missing] `kettle`: declare `singular` or `plural` — every thing and door says whether its name is written singular or plural.
+```
+
+The story puts the number to two uses. It writes the name correctly in its
+own sentences, and it works out the other form of the name, `kettles`, so
+that a player who types either form is understood. A later section of this
+chapter covers plural names and the names whose other form you have to write
+yourself.
 
 The line `in the Lodge` is the thing's **placement**. It is the word `in`, an
 article, and the name of a room. The paragraph after the blank line is the
@@ -55,14 +70,15 @@ off with the porter's chair. Both problems have one answer, which is the word
 
 ```chord
 create the chair
-  a thing, scenery
+  a thing, singular, scenery
   in the Lodge
 
   A wing chair that has taken the shape of one man.
 ```
 
 `scenery` is the first of the **trait words**. A trait word is an adjective
-that follows the kind, after a comma, and changes what the thing is like. This
+that follows the kind and the number, after a comma, and changes what the
+thing is like. This
 one says two things about the chair: it is part of the room's description, so
 the room does not list it, and it cannot be taken.
 
@@ -79,21 +95,65 @@ the hearth in the Refectory and the Great Lantern on the roof.
 
 ## More than one, and things with names
 
-Two more trait words are about grammar, the player's and the story's.
+Two more words are about grammar, the player's and the story's.
 
-**`plural`** says that the thing's name is a plural noun. The story then
-leaves out the "a" it would otherwise put in front of the name, so that a
-room lists "newspapers" and not "a newspapers".
+**`plural`** is the other number. It says that the thing's name is a plural
+noun. The story then leaves out the "a" it would otherwise put in front of
+the name, so that a room lists "newspapers" and not "a newspapers".
 
 ```chord
-create the newspapers
-  aka papers
+create the newspapers aka papers
   a thing, scenery, plural
   in the Lodge
 
   The top one is from last week. The bottom one reports the Dimming, in
   the small type newspapers use for things they do not yet believe.
 ```
+
+The number may stand anywhere among the words after the kind. This book puts
+`singular` first, directly after the kind.
+
+A thing is one or the other. Rooms and regions are neither, and the compiler
+refuses the word on them. A person may have a number and does not need one.
+
+### The other form
+
+From `singular` or `plural` and the name, the story works out the name's
+other form. It does so by the plainest rule of English spelling. A singular
+name takes `s`, or `es` after `s`, `x`, `z`, `ch` and `sh`, or `ies` in place
+of a `y` that follows a consonant. A plural name loses its final `s`. So the
+kettle also answers to `kettles`, and the newspapers to `newspaper`.
+
+```text
+> examine kettles
+A black iron kettle, still warm.
+```
+
+The rule is deliberately modest, and where it would guess wrong it refuses to
+guess. A singular name that ends in `f`, `fe`, `o`, `us` or `is` has no
+worked-out plural, and neither does a plural name that ends in `ses`, `xes`,
+`zes`, `ches`, `shes`, `ies`, `ves`, `oes`, `ss`, `us` or `is`. A shelf in
+another story shows what the compiler says:
+
+```text
+relighting.story:14:12 error [analysis.singular-plural-unsafe-ending] `shelf`: write `singular of <its plural>` — the rule cannot tell the other form of `shelf`.
+```
+
+The message gives the remedy. After `singular`, the word `of` and the plural
+write the other form out. After `plural`, `of` and the singular do the same.
+
+```chord
+create the shelf
+  a thing, singular of shelves
+  in the Den
+
+  A shelf.
+```
+
+A name with a small word inside it, such as `the pot of ale`, is refused in
+the same way, because its plural is `pots of ale` and no rule about endings
+could find that. You may always write the form, whether the compiler asks for
+it or not, and a written form is the one the story uses.
 
 **`proper`** says that the name is a proper name, one that takes no article.
 It is most often needed for people.
@@ -121,20 +181,25 @@ He does nothing yet except stand in the Lodge and be examined. Part V is his.
 
 ## Other words for a thing
 
-The player will not always use your name for a thing. An `aka` line lists the
-other words they might use, separated by commas. It goes directly under the
-header, above the kind.
+The player will not always use your name for a thing. The word `aka` on the
+`create` line, after the name, begins a list of the other words they might
+use, separated by commas.
 
 ```chord
-create the gate
-  aka gates, arch, letters, motto
-  a thing, scenery
+create the gate aka arch, letters, motto
+  a thing, singular, scenery
   in the Lodge and the Gate Court
 ```
 
 Now `examine arch` and `examine motto` both find the gate. Give a thing an
-`aka` for every noun your own prose uses about it. The Gate Court's
+`aka` word for every noun your own prose uses about it. The Gate Court's
 description speaks of "a line of cut letters", so `letters` is on the list.
+
+The story works out the other form of each `aka` word as it does for the
+name, so `examine arches` finds the gate as well. You do not list `gates`,
+because the gate's number has already supplied it. An `aka` word whose ending
+the rule refuses answers only as you wrote it. Nothing is reported, and there
+is no place to write its other form except as one more `aka` word.
 
 Be careful with the opposite problem. When two things in the same place can
 be meant by the same word, the story has to ask which one the player means,
@@ -173,9 +238,8 @@ A person can begin the story holding things. A `carries` line, in the
 person's own block, names one.
 
 ```chord
-create the wax taper
-  aka taper
-  a thing
+create the wax taper aka taper
+  a thing, singular
 
   Half a wax taper. Last week you lit it to read by, and its flame
   leaned toward your hand like a cat. You have carried it since.
@@ -209,8 +273,7 @@ room but cannot be seen, examined or taken until the player finds it by
 searching.
 
 ```chord
-create the spectacles
-  aka glasses
+create the spectacles aka glasses
   a thing, plural, concealed
   in the Lodge
 
@@ -239,7 +302,7 @@ another story:
 
 ```chord
 create the curtain
-  a thing, scenery, hiding-spot
+  a thing, singular, scenery, hiding-spot
   in the Den
 
   A heavy curtain.
@@ -294,6 +357,11 @@ refuses that as well, with a different sentence. The words you write are a
 closed list. You cannot invent a trait word by typing one, and a word the
 compiler does not know is reported as `analysis.trait-not-declared`. Chapter
 24 shows how to declare traits of your own.
+
+The number is not a trait. In the compiled IR it becomes a `forms` record on
+the thing, which holds its `singular`, its `plural`, and an `origin` that
+reads `worked-out` or `written`. Both forms are settled when the story is
+compiled, and nothing is worked out while the player is typing.
 :::
 
 ::: from-another-system

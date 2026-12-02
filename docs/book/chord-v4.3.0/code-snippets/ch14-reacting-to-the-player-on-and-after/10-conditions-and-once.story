@@ -1,4 +1,5 @@
-create the Library, a room
+create the Library
+  a room
   in the Hall
 
   The reading room of Lanternhall, with its desks in rows and its

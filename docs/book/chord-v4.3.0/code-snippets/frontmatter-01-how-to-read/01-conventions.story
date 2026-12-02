@@ -1,1 +1,2 @@
-create the Lodge, a room
+create the Lodge
+  a room

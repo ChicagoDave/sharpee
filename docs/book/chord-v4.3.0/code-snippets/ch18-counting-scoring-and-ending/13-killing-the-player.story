@@ -1,5 +1,5 @@
 create the vial
-  a thing, drinkable
+  a thing, singular, drinkable
   in the Yard
 
   A vial.

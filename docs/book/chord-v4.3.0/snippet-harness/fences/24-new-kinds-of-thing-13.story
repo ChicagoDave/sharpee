@@ -18,7 +18,8 @@ define trait burner
   end on
 end trait
 
-create the stub, a thing
+create the stub
+  a thing, singular
   in the Yard
 
   A stub.

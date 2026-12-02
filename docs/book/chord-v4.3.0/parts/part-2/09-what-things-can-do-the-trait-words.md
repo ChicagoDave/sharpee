@@ -1,9 +1,10 @@
 # What things can do: the trait words
 
-You have met a handful of trait words already: `scenery`, `plural`, `proper`,
+You have met a handful of trait words already: `scenery`, `proper`,
 `concealed`, `openable`, `lockable`, `transparent`, `unlisted` and
 `enterable`. Each one is an adjective after the kind that gives a thing an
-ability or a manner. This chapter is a tour of the ones that let the player do
+ability or a manner. (`singular` and `plural` stand in the same place and are
+not among them: they say how a name is written, and every thing has one.) This chapter is a tour of the ones that let the player do
 something to a thing: wear it, read it, eat it, switch it on, pull it, push it
 and break it.
 
@@ -23,9 +24,8 @@ your own.
 **`wearable`** lets a thing be put on and taken off.
 
 ```chord
-create the travelling coat
-  aka coat
-  a thing, wearable
+create the travelling coat aka coat
+  a thing, singular, wearable
 
   A long coat the colour of the road.
 ```
@@ -65,13 +65,13 @@ another story, which has a room called the Den:
 
 ```chord
 create the hat
-  a thing, wearable on the head
+  a thing, singular, wearable on the head
   in the Den
 
   A hat.
 
 create the cap
-  a thing, wearable on the head
+  a thing, singular, wearable on the head
   in the Den
 
   A cap.
@@ -96,9 +96,8 @@ chapter that needs a setting. The setting is the text, written `with text` and
 then the words in quotation marks.
 
 ```chord
-create the grimoire
-  aka book, margin, note
-  a thing, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
+create the grimoire aka book, margin, note
+  a thing, singular, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
   on the reading desk
 
   A book as long as your forearm, chained to nothing any more. Its pages
@@ -129,7 +128,7 @@ In the margin, in a small brown hand: gnusto. Came over the water as a working, 
 
 The description ends by pointing at the margin, because a player will not
 think to read a blank book unless something tells them to. The same goes for
-the `aka` line: once the description has said "margin", `read margin` has to
+the `aka` words: once the description has said "margin", `read margin` has to
 work.
 
 Always give `readable` its text. The compiler accepts the word alone, and the
@@ -146,9 +145,8 @@ from somewhere else and once meant something more.
 consumed, the thing is gone from the story.
 
 ```chord
-create the seed cake
-  aka cake
-  a thing, edible
+create the seed cake aka cake
+  a thing, singular, edible
   on the chair
   servings 2
 
@@ -179,9 +177,8 @@ themselves they do very little: the action succeeds, the player is told so,
 and nothing in the world changes.
 
 ```chord
-create the bell rope
-  aka rope
-  a thing, scenery, pullable
+create the bell rope aka rope
+  a thing, singular, scenery, pullable
   in the Bell Stair
 
   A rope as thick as your wrist, coming down out of the dark.
@@ -207,7 +204,7 @@ story, whose Den has a Yard to the north of it:
 
 ```chord
 create the trolley
-  a thing, pushable
+  a thing, singular, pushable
   in the Den
 
   A trolley.
@@ -238,9 +235,8 @@ You can see a trolley here.
 it also breaks when it is dropped.
 
 ```chord
-create the cup
-  aka teacup
-  a thing, breakable, fragile
+create the cup aka teacup
+  a thing, singular, breakable, fragile
   on the chair
 
   A china cup without a saucer, with a brown ring where the tea stood.
@@ -267,7 +263,7 @@ the other story too, and it hangs from a hook in the Den:
 
 ```chord
 create the tassel
-  a thing, attached to the hook, detachable
+  a thing, singular, attached to the hook, detachable
   in the Den
 
   A tassel.
@@ -295,7 +291,7 @@ thing from the other story:
 
 ```chord
 create the wireless
-  a thing, switchable
+  a thing, singular, switchable
   in the Den
 
   A wireless set.

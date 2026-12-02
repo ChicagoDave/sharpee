@@ -90,9 +90,8 @@ cistern in the Undercroft looks different in each of its three states, and
 it has one `after` clause for being examined.
 
 ```chord
-create the cistern
-  aka ice
-  a thing, scenery
+create the cistern aka ice
+  a thing, singular, scenery
   in the Undercroft
   states: frozen, thawing, running
 
@@ -193,9 +192,8 @@ runs the first time the clause runs, `second time` the second, and so on up
 to `tenth time`.
 
 ```chord
-create the iron grille
-  aka grille
-  a thing, scenery
+create the iron grille aka grille
+  a thing, singular, scenery
   in the Bell Stair
   states: standing, lifted
 

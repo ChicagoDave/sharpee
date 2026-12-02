@@ -10,7 +10,8 @@ story
   story-version: 0.0.1
   use expanses
 
-create the Shore, a room
+create the Shore
+  a room
 
   A shore.
 
@@ -21,7 +22,8 @@ create the Lake
 
   A lake.
 
-create Ansel, a person
+create Ansel
+  a person
   playable
   starts in the Shore
 

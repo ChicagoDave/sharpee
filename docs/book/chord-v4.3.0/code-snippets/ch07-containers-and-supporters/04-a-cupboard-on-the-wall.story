@@ -1,6 +1,5 @@
-create the oak press
-  aka press, cupboard
-  a container, scenery, openable, starts closed
+create the oak press aka press, cupboard
+  a container, singular, scenery, openable, starts closed
   in the Lodge
   holds 6
 

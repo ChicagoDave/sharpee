@@ -2,7 +2,7 @@
 ## thing whose positions include the one it names.
 
 create the dial
-  a thing, settable
+  a thing, singular, settable
   in the Yard
   states, reversible: low, high
 

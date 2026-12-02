@@ -14,17 +14,15 @@ Each is a kind, so it takes the place of `a thing` on the first line of the
 block. A container is already a kind of thing, and you do not write both.
 
 ```chord
-create the reading desk
-  aka desk
-  a supporter, scenery
+create the reading desk aka desk
+  a supporter, singular, scenery
   in the Library
 
   The first desk of the first row, with a slope for a book and a rail to
   keep it there.
 
-create the grimoire
-  aka book
-  a thing
+create the grimoire aka book
+  a thing, singular
   on the reading desk
 
   A book as long as your forearm, chained to nothing any more. Its pages
@@ -66,14 +64,14 @@ you say how the container begins.
 
 ```chord
 create the crate
-  a container, openable, starts closed
+  a container, singular, openable, starts closed
   in the Undercroft
   holds 1
 
   A deal crate packed with straw, stencilled FRAGILE on every face.
 
 create the lens
-  a thing
+  a thing, singular
   in the crate
 
   A disc of glass as wide as a cartwheel, ground in rings. A crack runs
@@ -129,9 +127,8 @@ The Great Lantern on the roof is now a container as well. It has a seat for
 exactly one lens, so it `holds 1`, and it has no lid.
 
 ```chord
-create the Great Lantern
-  aka lantern
-  a container, scenery
+create the Great Lantern aka lantern
+  a container, singular, scenery
   in the Lantern Gallery
   holds 1
 ```
@@ -150,9 +147,8 @@ The oak press in the Lodge is the same construction as the crate, with
 `scenery` added so that it stays on its wall.
 
 ```chord
-create the oak press
-  aka press, cupboard
-  a container, scenery, openable, starts closed
+create the oak press aka press, cupboard
+  a container, singular, scenery, openable, starts closed
   in the Lodge
   holds 6
 
@@ -180,16 +176,15 @@ Its contents are visible and cannot be reached. Here is a bell jar from
 another story:
 
 ```chord
-create the bell jar
-  aka jar
-  a container, openable, transparent, starts closed
+create the bell jar aka jar
+  a container, singular, openable, transparent, starts closed
   in the Den
   holds 1
 
   A glass bell jar.
 
 create the moth
-  a thing
+  a thing, singular
   in the bell jar
 
   A grey moth.
@@ -214,7 +209,7 @@ sentence is never printed. The supper is still there to be taken.
 
 ```chord
 create the table
-  a supporter, scenery, unlisted
+  a supporter, singular, scenery, unlisted
   in the Den
 
   A table laid for supper.
@@ -228,7 +223,7 @@ and enterable so that Ansel can sit in it.
 
 ```chord
 create the chair
-  a supporter, scenery, enterable
+  a supporter, singular, scenery, enterable
   in the Lodge
 
   A wing chair that has taken the shape of one man.

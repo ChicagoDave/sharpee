@@ -142,7 +142,7 @@ create the spectacles aka glasses
 
 ## Things about the Grounds and the Hall.
 
-create the gate aka gates, arch, letters, motto
+create the gate aka arch, letters, motto
   a thing, singular, scenery
   in the Lodge and the Gate Court
 

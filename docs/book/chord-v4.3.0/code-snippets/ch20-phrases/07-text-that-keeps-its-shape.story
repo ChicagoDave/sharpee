@@ -1,6 +1,5 @@
-create the gate
-  aka gates, arch, letters, motto
-  a thing, scenery
+create the gate aka arch, letters, motto
+  a thing, singular, scenery
   in the Lodge and the Gate Court
 
   The great gate of Lanternhall, shut for thirty years and opened this

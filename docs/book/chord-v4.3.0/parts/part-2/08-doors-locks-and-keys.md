@@ -12,17 +12,19 @@ difference you will notice at once.
 
 ```chord
 create the library door
-  a door, openable, lockable with the library key, starts locked
+  a door, singular, openable, lockable with the library key, starts locked
 
   Oak, banded with iron, and carved with an open book whose pages have
   been left smooth.
 ```
 
-There is no placement line. A door is not in a room. It is between two rooms,
+A door says its number, as a thing does, and for the same reasons. What it
+lacks is a placement line. A door is not in a room. It is between two rooms,
 and it gets its place from the exit that passes through it.
 
 ```chord
-create the Cloister, a room
+create the Cloister
+  a room
   east to the Refectory
   west to the Library through the library door
   north to the Bell Stair
@@ -67,7 +69,7 @@ It is a key because a lock names it.
 
 ```chord
 create the library key
-  a thing
+  a thing, singular
   in the oak press
 
   A long key with a book cut into its bow.
@@ -135,7 +137,7 @@ you would sooner the door opened as it unlocked, add one line to its block.
 
 ```chord
 create the library door
-  a door, openable, lockable with the library key, starts locked
+  a door, singular, openable, lockable with the library key, starts locked
   opens when unlocked
 ```
 

@@ -63,7 +63,8 @@ own documentation.
 Lines of Chord appear in blocks like this one.
 
 ```chord
-create the Lodge, a room
+create the Lodge
+  a room
 ```
 
 Commands for your terminal appear in their own blocks, and so does what

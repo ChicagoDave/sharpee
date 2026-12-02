@@ -1,6 +1,5 @@
-create the grimoire
-  aka book, margin, note
-  a thing, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
+create the grimoire aka book, margin, note
+  a thing, singular, readable with text "In the margin, in a small brown hand: gnusto. Came over the water as a working, they say. Meaning lost."
   on the reading desk
 
   A book as long as your forearm, chained to nothing any more. Its pages

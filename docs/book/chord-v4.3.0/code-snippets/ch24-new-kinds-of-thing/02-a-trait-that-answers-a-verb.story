@@ -1,5 +1,5 @@
 create the hand lamp
-  a thing, light-source, starts unlit, wick
+  a thing, singular, light-source, starts unlit, wick
   in the Lodge
 
   A tin hand lamp with a wire handle. Its wick is dry and its glass is

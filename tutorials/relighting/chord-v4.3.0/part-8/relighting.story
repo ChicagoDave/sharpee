@@ -514,7 +514,7 @@ create the travelling coat aka coat
 
 ## Things about the Grounds.
 
-create the gate aka gates, arch
+create the gate aka arch
   a thing, singular, scenery
   in the Lodge and the Gate Court
 
@@ -742,7 +742,7 @@ create the Great Lantern aka lantern, beacon
     show image lantern-lit-picture when lantern-ready
   end after
 
-create the shutter aka shutters, leaves
+create the shutter aka leaves
   a thing, singular, scenery
   in the Lantern Gallery
   states: closed-up, drawn

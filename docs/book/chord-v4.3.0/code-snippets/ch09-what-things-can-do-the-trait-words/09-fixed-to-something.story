@@ -1,5 +1,5 @@
 create the tassel
-  a thing, attached to the hook, detachable
+  a thing, singular, attached to the hook, detachable
   in the Den
 
   A tassel.

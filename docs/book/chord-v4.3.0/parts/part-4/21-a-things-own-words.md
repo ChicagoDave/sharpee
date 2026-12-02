@@ -20,7 +20,7 @@ added sentence there is a lighter form.
 
 ```chord
 create the hand lamp
-  a thing, light-source, starts unlit
+  a thing, singular, light-source, starts unlit
   in the Lodge
 
   A tin hand lamp with a wire handle. Its wick is dry and its glass is
@@ -72,8 +72,7 @@ that stops being true the moment they are lit. So the description is cut
 back to what is always so, and each condition gets its sentence.
 
 ```chord
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural, light-source, starts unlit
   in the Refectory
 
@@ -126,7 +125,7 @@ mended.
 
 ```chord
 create the lens
-  a thing
+  a thing, singular
   in the crate
   states: cracked, sound
 
@@ -206,7 +205,7 @@ The third reserved key speaks when a thing is taken out of the story with
 
 ```chord
 create the cat
-  a thing
+  a thing, singular
   in the Yard
 
   A cat.

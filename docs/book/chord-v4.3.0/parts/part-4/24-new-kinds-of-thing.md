@@ -40,7 +40,7 @@ A thing takes the trait by adding its name to the kind line.
 
 ```chord
 create the hand lamp
-  a thing, light-source, starts unlit, wick
+  a thing, singular, light-source, starts unlit, wick
   in the Lodge
 
   A tin hand lamp with a wire handle. Its wick is dry and its glass is
@@ -88,8 +88,7 @@ lamp, and the Undercroft would stay dark.
 The candles and the Great Lantern take the same word.
 
 ```chord
-create the candles
-  aka prickets
+create the candles aka prickets
   a thing, scenery, plural, light-source, starts unlit, wick
   in the Refectory
   score supper-lit worth 5
@@ -172,9 +171,8 @@ end trait
 ```
 
 ```chord
-create the Great Lantern
-  aka lantern
-  a container, scenery, light-source, starts unlit, lens-seat, wick
+create the Great Lantern aka lantern
+  a container, singular, scenery, light-source, starts unlit, lens-seat, wick
   in the Lantern Gallery
   holds 1
   score relit worth 15
@@ -245,7 +243,7 @@ The lens loses its own `states` line and gains a word.
 
 ```chord
 create the lens
-  a thing, mendable
+  a thing, singular, mendable
   in the crate
 ```
 
@@ -260,8 +258,7 @@ A second thing in Lanternhall has been broken since chapter 6. Hobb's
 spectacles have one arm held on with thread.
 
 ```chord
-create the spectacles
-  aka glasses
+create the spectacles aka glasses
   a thing, plural, concealed, wearable, mendable
   in the Lodge
 
@@ -292,7 +289,7 @@ version of a piece of text. Here is the general use it promised.
 
 ```chord
 create the lens
-  a thing, mendable
+  a thing, singular, mendable
   in the crate
 
   A disc of glass as wide as a cartwheel, ground in rings.
@@ -417,11 +414,11 @@ and then `and` between one field and the next.
 
 ```chord
 create the cresset
-  a thing, burner with fuel oil
+  a thing, singular, burner with fuel oil
   in the Yard
 
 create the brazier
-  a thing, burner with fuel oil and keeper the stub
+  a thing, singular, burner with fuel oil and keeper the stub
   in the Yard
 ```
 

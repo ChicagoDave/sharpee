@@ -8,7 +8,7 @@ define ambient weather
 define layer window
 
 create the gramophone
-  a thing, scenery, switchable
+  a thing, singular, scenery, switchable
   in the Parlour
 
   A gramophone with a horn like a brass lily.

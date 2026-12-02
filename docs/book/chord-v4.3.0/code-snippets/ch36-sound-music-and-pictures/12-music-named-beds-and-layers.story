@@ -1,5 +1,5 @@
 create the curtains
-  a thing, scenery, openable
+  a thing, plural, scenery, openable
   in the Parlour
 
   Heavy curtains.

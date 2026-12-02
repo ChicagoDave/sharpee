@@ -1,6 +1,5 @@
-create the shutter
-  aka shutters, leaves
-  a thing, scenery
+create the shutter aka leaves
+  a thing, singular, scenery
   in the Lantern Gallery
   states: closed-round, drawn
 
@@ -13,9 +12,8 @@ create the shutter
   phrase detail while the shutter is drawn:
     The leaves are folded back all the way round.
 
-create the shutter crank
-  aka crank, handle
-  a thing, scenery
+create the shutter crank aka crank, handle
+  a thing, singular, scenery
   in the Lantern Gallery
 
   An iron crank on the side of the drum, with a wooden grip worn to the

@@ -29,9 +29,8 @@ define condition lamplight-here: the hand lamp is lit and the hand lamp is here 
 Then the cistern gets two clauses.
 
 ```chord
-create the cistern
-  aka ice
-  a thing, scenery
+create the cistern aka ice
+  a thing, singular, scenery
   in the Undercroft
   states: frozen, thawing, running
   score thaw worth 5
@@ -329,9 +328,8 @@ with them. What a chapter gives you here is three conditions: `during
 morning`, `before dusk` and `after morning`.
 
 ```chord
-create the blue flame
-  aka pilot flame, sill
-  a thing, scenery
+create the blue flame aka pilot flame, sill
+  a thing, singular, scenery
   in the Lodge
 
   Hobb's own lamp, which has burned yellow on that sill for as long as
@@ -381,7 +379,8 @@ leaving`, which runs when the player goes out of it.
 The Relighting uses neither clause, but the Grounds could have both.
 
 ```chord
-create the Grounds, a region
+create the Grounds
+  a region
 
   after the player leaving
     phrase arch-in

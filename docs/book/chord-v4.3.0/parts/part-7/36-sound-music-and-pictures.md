@@ -86,8 +86,7 @@ The place is wherever the statement's owner is. A `play sound` in a
 thing's clause sounds in that thing's room. The wisp can be made to notice.
 
 ```chord
-create the wisp
-  aka light
+create the wisp aka light
   a person, follower, listener
   pronouns it
 
@@ -185,9 +184,8 @@ tries her pry bar on it. Chapter 26 gave her that goal. The grille can
 answer for it.
 
 ```chord
-create the iron grille
-  aka grille
-  a thing, scenery, ward
+create the iron grille aka grille
+  a thing, singular, scenery, ward
   in the Bell Stair
   states: standing, lifted
 
@@ -244,9 +242,8 @@ A sound effect plays once and is over. An **ambient** bed loops until the
 story stops it.
 
 ```chord
-create the skiff
-  aka boat, heron
-  a vehicle
+create the skiff aka boat, heron
+  a vehicle, singular of skiffs
   in the Mere at 0, 2
 
   after the player entering
@@ -307,7 +304,7 @@ define ambient weather
 define layer window
 
 create the gramophone
-  a thing, scenery, switchable
+  a thing, singular, scenery, switchable
   in the Parlour
 
   A gramophone with a horn like a brass lily.
@@ -339,7 +336,7 @@ window` shows a picture in it.
 
 ```chord
 create the curtains
-  a thing, scenery, openable
+  a thing, plural, scenery, openable
   in the Parlour
 
   Heavy curtains.

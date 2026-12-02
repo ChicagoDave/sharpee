@@ -2,7 +2,7 @@
 ## the cart as the chapter defines it.
 
 create the cart
-  a vehicle
+  a vehicle, singular
   in the Yard
   movement: compass
   carries: on
