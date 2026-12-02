@@ -143,7 +143,7 @@ Because it runs when the action has already happened, an `after` clause
 cannot refuse. If you write `refuse` in one, the compiler explains:
 
 ```text
-probe.story:23:5 error [parse.react-refusal] Refusals (`refuse`, `must`) cannot appear in an `after` clause — reactions run after the action succeeded. Use an `on` clause to intercept.
+probe.story:19:5 error [parse.react-refusal] Refusals (`refuse`, `must`) cannot appear in an `after` clause — reactions run after the action succeeded. Use an `on` clause to intercept.
 ```
 
 The choice between the two kinds of clause follows from that. Use `on` when the thing should prevent the action or tell it differently. Use
@@ -182,7 +182,7 @@ It is not a way to have two clauses for one action. A thing takes one `on`
 clause and one `after` clause for each gerund, and a second is an error:
 
 ```text
-probe.story:26:17 error [analysis.duplicate-clause] A `on taking` clause is already declared on lamp at line 22 — a second one would silently mask it. Merge the bodies (or split intercept/react across `on`/`after`).
+probe.story:22:17 error [analysis.duplicate-clause] A `on taking` clause is already declared on lamp at line 18 — a second one would silently mask it. Merge the bodies (or split intercept/react across `on`/`after`).
 ```
 
 When a thing needs to answer one action in more than one way, it does so

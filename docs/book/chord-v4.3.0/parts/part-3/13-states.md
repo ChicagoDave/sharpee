@@ -158,7 +158,7 @@ want to test, without playing your way there each time.
 If you ask for a state the thing does not have, the compiler tells you.
 
 ```text
-probe.story:27:3 error [analysis.undeclared-state] `melted` is not a declared state of seal.
+probe.story:26:3 error [analysis.undeclared-state] `melted` is not a declared state of seal.
 ```
 
 ## States that go both ways
@@ -181,7 +181,7 @@ story likes. Without it, the second change is an error, and the message
 shows you the line to write:
 
 ```text
-probe.story:37:3 error [analysis.irreversible-state] `whole-shell` is the initial state of a forward-only set — `change` cannot go back. Declare the set as `states, reversible: whole-shell, cracked-shell` to permit back-transitions.
+probe.story:24:5 error [analysis.irreversible-state] `whole-shell` is the initial state of a forward-only set — `change` cannot go back. Declare the set as `states, reversible: whole-shell, cracked-shell` to permit back-transitions.
 ```
 
 Leave `reversible` off unless the thing really does go both ways. The
@@ -232,14 +232,14 @@ For light, say `is lit` and `is not lit`. The word `unlit` belongs to the
 `starts unlit` line and is not something a condition reads:
 
 ```text
-probe.story:26:42 error [analysis.unknown-value] `unlit` is not a state of lamp or a known trait — did you mean `lit`?.
+probe.story:19:29 error [analysis.unknown-value] `unlit` is not a state of lamp or a known trait — did you mean `lit`?.
 ```
 
 Because the trait owns those words, you may not declare a state of the same
 name on a thing that has the trait.
 
 ```text
-probe.story:14:11 error [analysis.shadow-state] `open` is a word of `openable`, which box carries — a state of that name would answer `is open` in place of the trait. Rename the state, or read and change the trait's own (`is open`, `change … to open`).
+probe.story:15:11 error [analysis.shadow-state] `open` is a word of `openable`, which box carries — a state of that name would answer `is open` in place of the trait. Rename the state, or read and change the trait's own (`is open`, `change … to open`).
 ```
 
 One trait word from chapter 9 makes its positions out of your states. A

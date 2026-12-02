@@ -68,7 +68,7 @@ starting state they need their trait word. A thing that is not a
 `light-source` cannot start lit:
 
 ```text
-relighting.story:259:12 error [analysis.starts-state-pairing] `starts lit` requires `light-source` composed on this entity.
+relighting.story:253:22 error [analysis.starts-state-pairing] `starts lit` requires `light-source` composed on this entity.
 ```
 
 A light source that is lit lights the room it is in. It does so whether the

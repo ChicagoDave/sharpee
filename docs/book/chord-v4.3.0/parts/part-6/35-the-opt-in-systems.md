@@ -251,6 +251,14 @@ and a starving player is `kill the player` with a `when` on it. Chapter 18
 gave you all three, and a story that wants a thirst that only matters in
 one desert can write it in ten lines and own every word.
 
+## What this chapter leaves out
+
+Two things a reader will look for are not in this chapter, because
+neither could be shown working in this edition. It does not say how a
+player is fed under `use hunger`, and it does not show a hostile
+combatant attacking. The `all`, `collapsed` and `combined` announce modes
+were not run, and the chapter does not teach them.
+
 ## Build and try it
 
 There is no companion snapshot for this chapter. The two examples above

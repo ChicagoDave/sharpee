@@ -226,7 +226,7 @@ A backdrop must be `scenery`. A thing the player could pick up cannot be in
 two places, and the compiler explains as much if you forget:
 
 ```text
-relighting.story:134:3 error [analysis.backdrop-not-scenery] `gate` is placed in several rooms — only scenery can be in more than one place (a thing the player could take cannot). Add `scenery`, or name one room.
+relighting.story:138:3 error [analysis.backdrop-not-scenery] `gate` is placed in several rooms — only scenery can be in more than one place (a thing the player could take cannot). Add `scenery`, or name one room.
 ```
 
 Backdrops are for the sky, the river, the distant tower, and anything else

@@ -96,11 +96,11 @@ Chord keeps these two forms apart, and it will not let you turn one into
 the other by adding `not`. Both of the following are errors.
 
 ```text
-probe.story:23:19 error [parse.must-negative] State requirements positively — `must not …` is not a form. Use `refuse when <condition>: <key>` for prohibitions.
+probe.story:19:19 error [parse.must-negative] State requirements positively — `must not …` is not a form. Use `refuse when <condition>: <key>` for prohibitions.
 ```
 
 ```text
-probe.story:23:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+probe.story:19:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
 ```
 
 The rule sounds fussy and reads well. A `must` line always tells you what
@@ -259,7 +259,7 @@ In every clause above, the thing is named in full: `the spark page`, `the
 hand lamp`. You might expect to write `it`. In a `create` block you may not.
 
 ```text
-probe.story:23:17 error [analysis.it-removed] `it` is no longer a form outside `define trait` — name the owner: `the lamp`.
+probe.story:19:17 error [analysis.it-removed] `it` is no longer a form outside `define trait` — name the owner: `the lamp`.
 ```
 
 A clause in a thing's block often mentions two or three things, and `it`

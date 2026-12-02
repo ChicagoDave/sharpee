@@ -5,7 +5,7 @@ chapter turns it into something you can play. It also breaks the file in
 several ways on purpose, because the most useful skill in this book is reading
 what the compiler says when something is wrong.
 
-There are two ways to work with a Chord story. Chord Writer is an application
+There are two ways to work with a Chord story. Chord Ava is an application
 with an editor, a play pane and a testing pane in one window. The `sharpee`
 command does the same work from a terminal. This book gives both wherever a
 step is something you do rather than something you write, under the heading
@@ -13,8 +13,8 @@ step is something you do rather than something you write, under the heading
 is a sequence of steps, so it has no such heading. From chapter 5 on, each
 chapter has one near its end.
 
-<!-- PENDING (plan D-3): the Chord Writer half of this chapter. No published
-     Chord Writer pairs with this edition's pin yet (issues 653 and 729), so
+<!-- PENDING (plan D-3): the Chord Ava half of this chapter. No published
+     Chord Ava pairs with this edition's pin yet (issues 653 and 729), so
      its steps cannot be written from the product. Each "Build and try it"
      below gives the command only until one is. -->
 
@@ -38,7 +38,7 @@ sharpee --version
 ```
 
 ```text
-Sharpee 5.7.1 · Chord 4.1.0
+Sharpee 5.8.0 · Chord 4.3.0
 ```
 
 The first number is the version of the Sharpee platform, which runs your
@@ -62,7 +62,7 @@ sharpee compose relighting.story --check
 ```
 
 ```text
-compose: Chord 4.1.0 — relighting.story is gate-clean (--check: IR not emitted)
+compose: Chord 4.3.0 — relighting.story is gate-clean (--check: IR not emitted)
 ```
 
 The word to look for is **gate-clean**. The compiler puts a story through a
@@ -149,16 +149,16 @@ sharpee compose relighting.story --check
 ```
 
 ```text
-relighting.story:31:3 error [analysis.player-target-not-playable] `ansel` is not `playable` — add `playable` to its create block to let the player role move to it.
-relighting.story:24:3 error [analysis.trait-not-declared] Trait `playble` is not declared (`define trait playble`) and is not a v1 adjective.
+relighting.story:32:3 error [analysis.player-target-not-playable] `ansel` is not `playable` — add `playable` to its create block to let the player role move to it.
+relighting.story:25:3 error [analysis.trait-not-declared] Trait `playble` is not declared (`define trait playble`) and is not a v1 adjective.
 compose: relighting.story failed the load-time gates (2 error(s))
 ```
 
 Each line the compiler prints about your story is called a **diagnostic**, and
 every diagnostic has the same five parts.
 
-1. **Where.** `relighting.story:24:3` is the file, the line and the column.
-   Line 24, column 3 is the first letter of `playble`.
+1. **Where.** `relighting.story:25:3` is the file, the line and the column.
+   Line 25, column 3 is the first letter of `playble`.
 2. **How serious.** `error` means the story cannot be played until this is
    fixed. The other word you will see here is `warning`, which is described
    below.
@@ -189,7 +189,7 @@ Some diagnostics go further than a remedy and offer a guess. Change
 `starts in the Lodge` to `starts in the Loge` and check again.
 
 ```text
-relighting.story:25:13 error [analysis.unknown-entity] No entity named `Loge` — did you mean `lodge`?.
+relighting.story:26:13 error [analysis.unknown-entity] No entity named `Loge` — did you mean `lodge`?.
 compose: relighting.story failed the load-time gates (1 error(s))
 ```
 
@@ -206,7 +206,7 @@ header line has nothing under it, and check.
 
 ```text
 relighting.story:16:8 warning [analysis.room-no-description] `the Lodge` has no description, so LOOK there shows only its name.
-compose: Chord 4.1.0 — relighting.story is gate-clean (--check: IR not emitted)
+compose: Chord 4.3.0 — relighting.story is gate-clean (--check: IR not emitted)
 ```
 
 The story is still gate-clean and it will still play. The warning is the
@@ -250,7 +250,7 @@ sharpee compose relighting.story -o relighting.ir.json
 ```
 
 ```text
-compose: Chord 4.1.0 — relighting.story loaded — 2 entities, 0 trait(s), 0 action(s)
+compose: Chord 4.3.0 — relighting.story loaded — 2 entities, 0 trait(s), 0 action(s)
 compose: IR written to relighting.ir.json
 ```
 

@@ -58,7 +58,7 @@ tempting to give it an arm.
 The compiler will not have it.
 
 ```text
-relighting.story:390:9 error [analysis.refusal-misplaced] Refusal inside a `select` arm — it never fires, because refusals are decided before any branch runs. Move `refuse page-blank` to the top of the clause, above the block.
+relighting.story:382:9 error [analysis.refusal-misplaced] Refusal inside a `select` arm — it never fires, because refusals are decided before any branch runs. Move `refuse page-blank` to the top of the clause, above the block.
 ```
 
 Whether an action goes ahead is settled first, from the `must`, `refuse

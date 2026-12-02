@@ -135,7 +135,7 @@ If you leave out a closing line that is required, the compiler names the line
 it wanted and the line where the block began:
 
 ```text
-relighting.story:30:1 error [parse.unterminated-block] Missing `end before` for the block opened at line 30.
+relighting.story:31:1 error [parse.unterminated-block] Missing `end before` for the block opened at line 31.
 ```
 
 ## Blank lines

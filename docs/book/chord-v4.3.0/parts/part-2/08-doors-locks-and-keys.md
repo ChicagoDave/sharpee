@@ -40,7 +40,7 @@ If you give a door a placement, or create a door and never put it on an exit,
 the compiler stops you. This is the second case:
 
 ```text
-relighting.story:86:1 error [analysis.door-unconnected] Door `library door` is never referenced by a `through` exit line — an unconnected door is unanswerable (its room pair could never resolve). Add `<direction> to the <room> through the library door` on a room.
+relighting.story:94:1 error [analysis.door-unconnected] Door `library door` is never referenced by a `through` exit line — an unconnected door is unanswerable (its room pair could never resolve). Add `<direction> to the <room> through the library door` on a room.
 ```
 
 A door begins closed, and the player must open it before walking through.
@@ -61,7 +61,7 @@ starting state, and it needs its trait word beside it. Write `starts locked`
 on something that is not `lockable` and the compiler objects:
 
 ```text
-relighting.story:87:21 error [analysis.starts-state-pairing] `starts locked` requires `lockable` composed on this entity.
+relighting.story:95:31 error [analysis.starts-state-pairing] `starts locked` requires `lockable` composed on this entity.
 ```
 
 The key is an ordinary thing. Nothing in its own block says that it is a key.

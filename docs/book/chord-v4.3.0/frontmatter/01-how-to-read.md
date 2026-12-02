@@ -99,7 +99,7 @@ wraps it as it wraps any paragraph.
 
 Most chapters end with a section called "Build and try it", which gives
 the `sharpee` commands that compile and play the chapter's story in a
-terminal. Chord Writer, the editor made for Chord, does the same work
+terminal. Chord Ava, the editor made for Chord, does the same work
 from one window. The story file is the same in both, and chapter 4
 introduces the two.
 

@@ -5,7 +5,7 @@
      `template:` is ignored with a warning. Both are filed. A page of the
      story's own (`browser/index.html`) is described from the default page's
      own comment and from one run; a channel rendered into a named element was
-     not run. The Chord Writer steps are pending under D-3. -->
+     not run. The Chord Ava steps are pending under D-3. -->
 
 A story played in a terminal has no say in how it looks. A story played in
 a browser has a page, and the page has a title bar, a status line, a place
@@ -94,7 +94,7 @@ what it prints then.
   dist/web/relighting/game.js      1.9mb ⚠️
   dist/web/relighting/game.js.map  3.5mb
 
-⚡ Done in 87ms
+⚡ Done in 79ms
   ✓ Built game.js
   ✓ Copied index.html
   ✓ Copied index-testing.html (IDE testing surface — excluded from publish)
@@ -103,7 +103,7 @@ what it prints then.
   ✓ Copied relighting.css
   ✓ Copied assets/ (2 entries)
 
-✅ Build complete! (game.js 1907.7 KB)
+✅ Build complete! (game.js 1940.8 KB)
 Output: dist/web/relighting/
 
 To test locally:

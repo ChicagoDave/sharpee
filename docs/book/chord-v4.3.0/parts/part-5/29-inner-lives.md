@@ -286,6 +286,15 @@ That is rumour, in two lines for each person. A fact witnessed in the kitchen ca
 reach the drawing room by way of whoever walks between them, and what the
 people there will say to the player changes as it arrives.
 
+## What this chapter leaves out
+
+The character model is larger than this chapter. Six parts of it could not
+be shown working in this edition, and the chapter does not teach them:
+reading a platform mood in a condition after `change mood to` has set it,
+the personality words and their intensities, `thinks` and `define fact`,
+`influence` and `resists`, `cognitive-profile` and `define profile`, and
+the recency words.
+
 ## Build and try it
 
 Copy `relighting.story` from the companion folder `chapter-29` over your own

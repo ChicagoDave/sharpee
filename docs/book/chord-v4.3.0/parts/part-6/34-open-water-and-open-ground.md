@@ -380,6 +380,14 @@ The line about rank appears when this award takes the score to fifty. A
 player who left an award behind on the way, the refectory candles for
 instance, wins without it.
 
+## What this chapter leaves out
+
+Some of what an expanse can do was not run for this edition, and the
+chapter does not teach it: `set … sails to`, the `is in irons` condition,
+a wind given in degrees, `send … to` with a pair of coordinates, `sight:`
+on a thing that serves as an instrument, the `is heading` condition on
+open water, and the naval commands other than `steer` and `make sail`.
+
 ## Build and try it
 
 Copy `relighting.story` from the companion folder `chapter-34` over your own

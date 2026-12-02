@@ -29,7 +29,7 @@ leave it out, as in a block that begins `create the Refectory` and never says
 what the Refectory is, the compiler lists the kinds there are:
 
 ```text
-relighting.story:54:1 error [analysis.missing-kind-noun] `Refectory` names no kind. Begin its block with one: `a room`, `a door`, `a person`, `a container`, `a supporter`, `a region`, or `a thing` for anything that is not a room, door, person, container, supporter or region.
+relighting.story:57:1 error [analysis.missing-kind-noun] `Refectory` names no kind. Begin its block with one: `a room`, `a door`, `a person`, `a container`, `a supporter`, `a region`, or `a thing` for anything that is not a room, door, person, container, supporter or region.
 ```
 
 That list is most of Part II. You have met `a room` and `a person`. Chapter 6
@@ -97,7 +97,7 @@ Attic`, and the Attic then says `down to the Cellar`. The compiler objects,
 and its message is one of the most helpful in the language:
 
 ```text
-relighting.story:12:3 error [analysis.duplicate-exit] `Attic`'s `down` exit leads to `Cellar`, but `Den`'s `up to the Attic` (line 7) also makes `down` from `Attic` lead back to `Den`. If that line should not lead back, write it `up to the Attic, one-way`.
+relighting.story:12:3 error [analysis.duplicate-exit] `Attic`'s `down` exit leads to `Cellar`, but `Den`'s `up to the Attic` (line 8) also makes `down` from `Attic` lead back to `Den`. If that line should not lead back, write it `up to the Attic, one-way`.
 ```
 
 ## One-way exits
@@ -295,7 +295,7 @@ If a room you expected is unreachable, the usual cause is a misspelled name on
 an exit line. The compiler catches that, and guesses what you meant:
 
 ```text
-relighting.story:30:39 error [analysis.unknown-entity] No entity named `Cloyster` — did you mean `cloister`?.
+relighting.story:32:39 error [analysis.unknown-entity] No entity named `Cloyster` — did you mean `cloister`?.
 ```
 
 ::: under-the-hood

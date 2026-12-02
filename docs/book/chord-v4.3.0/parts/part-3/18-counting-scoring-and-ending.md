@@ -179,7 +179,7 @@ has a consequence. The compiler will not accept a rank that no player could
 reach.
 
 ```text
-relighting.story:19:5 error [analysis.rank-above-max] Rank "Journeyman" sits at 30, above the 25 points this story declares — no player could reach it.
+relighting.story:20:5 error [analysis.rank-above-max] Rank "Journeyman" sits at 30, above the 25 points this story declares — no player could reach it.
 ```
 
 The Relighting will end with four ranks and fifty points. For now it has

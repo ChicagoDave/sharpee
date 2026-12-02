@@ -212,6 +212,16 @@ with the second secret, and with the first time you change a character's
 mind about someone and find that everything they would and would not tell
 has moved with it.
 
+## What this chapter leaves out
+
+This chapter teaches the principles that could be shown working: a
+confided fact, `never betrays a confidence` and its `except`, `answers
+honestly`, and `temperament`. It does not teach the other six `never`
+acts, `protects`, `honor … before` and `define honor`, `burdened by`, or
+`define topic … as`, because no effect of them could be shown in this
+edition. It also leaves out `code` and `define code`, `define
+temperament` and `temperament … while`, which compile and were not played.
+
 ## Build and try it
 
 Copy `relighting.story` from the companion folder `chapter-30` over your own

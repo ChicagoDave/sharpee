@@ -53,7 +53,7 @@ is always a key. If the key has no phrase, the compiler says which one is
 missing:
 
 ```text
-relighting.story:102:3 error [analysis.missing-phrase] Phrase `stair-sealed` is not declared in en-US.
+relighting.story:111:3 error [analysis.missing-phrase] Phrase `stair-sealed` is not declared in en-US.
 ```
 
 A blocked way wants something in the room to account for it, so the grille is

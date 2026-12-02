@@ -50,7 +50,7 @@ The six rooms behind the arch each take `in the Hall` in the same way. A room
 may be in one region or in none. Two `in` lines on one room are an error:
 
 ```text
-relighting.story:35:3 error [analysis.room-two-regions] `Lodge` already names a region on line 34 — a room is in at most one region. Remove one of the `in` lines.
+relighting.story:38:3 error [analysis.room-two-regions] `Lodge` already names a region on line 37 — a room is in at most one region. Remove one of the `in` lines.
 ```
 
 This is the same word `in` that places a thing in a room, and the compiler
@@ -203,7 +203,7 @@ the arch. Then try placing the kettle in the Grounds instead of the Lodge, and
 read what the compiler says.
 
 ```text
-relighting.story:142:3 error [analysis.thing-in-region] `kettle` is placed in the region `Grounds` — a region holds rooms, not objects. Which of its rooms is `kettle` in? Name that room instead.
+relighting.story:150:3 error [analysis.thing-in-region] `kettle` is placed in the region `Grounds` — a region holds rooms, not objects. Which of its rooms is `kettle` in? Name that room instead.
 compose: relighting.story failed the load-time gates (1 error(s))
 ```
 

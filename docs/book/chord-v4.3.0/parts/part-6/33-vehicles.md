@@ -365,6 +365,13 @@ line and nothing else. It is a way of saying that something is a vehicle,
 for the sake of how it is entered and described, before deciding where it
 goes.
 
+## What this chapter leaves out
+
+Five forms that belong to vehicles were not run for this edition, and the
+chapter does not teach them: `movement: streets`, `drive: control` on a
+compass vehicle with `start … heading`, `direction: one-way`, `commands:
+destinations`, and the `is heading` condition.
+
 ## Build and try it
 
 Copy `relighting.story` from the companion folder `chapter-33` over your own

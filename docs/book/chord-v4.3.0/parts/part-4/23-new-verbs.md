@@ -73,7 +73,7 @@ One limit applies to every pattern you write. It may not be a command the
 standard grammar already has.
 
 ```text
-probe.story:37:1 error [analysis.repeats-standard-grammar] `poke :target` is already the standard `touching` grammar, so this action would take that command from it. To give a thing its own response, write `on the player touching` in that thing's block or its trait's. To add new wording, use `extend action touching`. To replace the standard action, first remove its shape with `remove from action touching`.
+probe.story:12:1 error [analysis.repeats-standard-grammar] `poke :target` is already the standard `touching` grammar, so this action would take that command from it. To give a thing its own response, write `on the player touching` in that thing's block or its trait's. To add new wording, use `extend action touching`. To replace the standard action, first remove its shape with `remove from action touching`.
 ```
 
 The message gives the three ways out, and chapter 25 is about the second and
@@ -373,7 +373,7 @@ clause in the lens's block, like the `on the player reading` clause on each
 page.
 
 ```text
-probe.story:19:17 error [analysis.story-action-on-clause] `on the player thumping` in `drum`'s block would never run: `thumping` is this story's own action, and it runs a thing's `after` clauses and the `on` clauses of its traits, never a thing's own `on` clause. To react once the action succeeds, write `after the player thumping`. To refuse or answer in the action's place, move the clause into a trait and give `drum` that trait.
+probe.story:18:17 error [analysis.story-action-on-clause] `on the player thumping` in `drum`'s block would never run: `thumping` is this story's own action, and it runs a thing's `after` clauses and the `on` clauses of its traits, never a thing's own `on` clause. To react once the action succeeds, write `after the player thumping`. To refuse or answer in the action's place, move the clause into a trait and give `drum` that trait.
 ```
 
 For a standard action, a thing's own `on` clause is how it answers. For an

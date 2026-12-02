@@ -1,6 +1,6 @@
 # Publishing
 
-<!-- PENDING (Phase 5, 2026-11-17): the Chord Writer steps (the Publish tab)
+<!-- PENDING (Phase 5, 2026-11-17): the Chord Ava steps (the Publish tab)
      are pending under D-3. `--no-menu` and `--out` are named from the
      command's usage and were not run. A config file deleted while the header
      still carries an `ifid:` line was not run. -->
@@ -78,7 +78,7 @@ sharpee ifid generate
 ```
 
 ```text
-C6ABD976-A999-4F4F-92A8-B393F82127A6
+242865F8-05D4-4AF6-8477-AF3C79B52A44
 ```
 
 ## The version
@@ -163,7 +163,7 @@ sharpee publish relighting.story
 
   dist/web/relighting/game.js  1.9mb ⚠️
 
-⚡ Done in 66ms
+⚡ Done in 64ms
   ✓ Built game.js
   ✓ Copied index.html
   ✓ Copied index-testing.html (IDE testing surface — excluded from publish)
@@ -172,7 +172,7 @@ sharpee publish relighting.story
   ✓ Copied relighting.css
   ✓ Copied assets/ (2 entries)
 
-✅ Build complete! (game.js 1907.7 KB)
+✅ Build complete! (game.js 1940.8 KB)
 Output: dist/web/relighting/
 
   IFID:   C24E29F8-C36B-4F55-9FE9-B6D75AE7133D
@@ -198,6 +198,8 @@ a second identifier for an existing story would do real harm.
 ```text
 publish: relighting.story has no identity — no story config and no `ifid:` header. If this story ever had one, restore its `<story-name>.config.json` from version control; otherwise run `sharpee build` once (or open the story in Chord Writer) to mint it.
 ```
+
+The message calls the editor by its earlier name, Chord Writer.
 
 And it writes the zip.
 
@@ -233,7 +235,7 @@ twelve files.
 
 Look also at what is not there. The test tree is not in it, and neither
 is the claims file. Those are your instruments, and they stay with you.
-The page `index-testing.html`, which the build makes for Chord Writer,
+The page `index-testing.html`, which the build makes for Chord Ava,
 is left out as the report says.
 
 The command's last line tells you what to do with the zip. Anyone who

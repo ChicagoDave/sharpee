@@ -10,8 +10,8 @@ reviewed and approved it.
 
 To the extent any copyright exists in this text, David Cornelson waives it under
 CC0 1.0 Universal. You may copy, share, translate and adapt it for any purpose,
-without asking permission or giving credit.
-https://creativecommons.org/publicdomain/zero/1.0/
+without asking permission or giving credit.\
+<https://creativecommons.org/publicdomain/zero/1.0/>
 
 Chord and Sharpee are projects of David Cornelson. The waiver above covers the
 text of this book only. Adapted or derivative versions must not be presented as

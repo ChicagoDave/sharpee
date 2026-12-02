@@ -275,7 +275,7 @@ The statement is not for the player, whose actions are the player's to
 type.
 
 ```text
-probe.story:23:5 error [analysis.act-player-actor] `the player takes the bucket` — the player cannot be made to act; an acting statement names a character. Write the character's own name, or use `move` for an authorial change.
+probe.story:25:5 error [analysis.act-player-actor] `the player takes the bucket` — the player cannot be made to act; an acting statement names a character. Write the character's own name, or use `move` for an authorial change.
 ```
 
 It also cannot stand in an `on the player …` clause, which runs before an

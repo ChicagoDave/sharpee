@@ -6,7 +6,7 @@
 
 # Test trees
 
-<!-- PENDING (Phase 5, 2026-11-16): the Chord Writer steps (recording a tree in
+<!-- PENDING (Phase 5, 2026-11-16): the Chord Ava steps (recording a tree in
      the Testing tab) are pending under D-3; this chapter teaches the tree's
      files, which are the same whichever tool wrote them. The command line has
      no recorder and no way to put a hand-written file into canonical form;
@@ -29,7 +29,7 @@ comes with the story.
 
 ## Two ways to make one
 
-Chord Writer has a Testing tab that records. You play the story there,
+Chord Ava has a Testing tab that records. You play the story there,
 and each turn becomes a card that you can pin an expectation to.
 
 The `sharpee` command has no recorder. From the command line a tree is
@@ -137,7 +137,7 @@ you can pass over it here. The records of type
 `actualOutput`.
 
 ```text
-{"schemaVersion":2,"seq":3,"elapsedMs":80,"type":"command-result","file":"mainline","line":0,"input":"take lamp","passed":true,"expectedFailure":false,"skipped":true,"cardId":"card0002","actualOutput":"You take it.","turn":1,"assertionResults":[{"description":"[SKIP]","passed":true,"message":"Skipped"}]}
+{"schemaVersion":2,"seq":3,"elapsedMs":82,"type":"command-result","file":"mainline","line":0,"input":"take lamp","passed":true,"expectedFailure":false,"skipped":true,"cardId":"card0002","actualOutput":"You take it.","turn":1,"assertionResults":[{"description":"[SKIP]","passed":true,"message":"Skipped"}]}
 ```
 
 So the working method is this. Add the next few commands as skip cards.
@@ -276,7 +276,7 @@ sharpee test .
 Loading story from: /home/ansel/relighting
 Test tree: relighting.tests/ (seed 42, 1 line(s))
 
-✓ opening-lodge
+✓ main line
 3 cards passing, 4 assertions passing
 ```
 
@@ -291,7 +291,7 @@ was replaced by `"contains": ["Taken."]`, words the story does not say.
 ```text
 Test tree: relighting.tests/ (seed 42, 1 line(s))
 
-✗ opening-lodge — take lamp: Output does not contain "Taken."
+✗ main line — take lamp: Output does not contain "Taken."
     You take it.
 2 cards passing, 3 assertions passing, 1 card failing, 1 assertion failing
 ```
@@ -372,15 +372,17 @@ A second segment tries something else from the same position.
 ```text
 Test tree: relighting.tests/ (seed 42, 2 line(s))
 
-✓ opening-lodge
-✓ lodge · eat cake
+✓ main line
+✓ eat cake
 6 cards passing, 9 assertions passing
 5 commands (5 authored + 0 replayed), 1 restored at a fork
 ```
 
 The tree now has two **lines**. A line is one path from the opening to an
-end, and the report names each by the room it starts in and its first
-command. The main line is named for the opening.
+end, and the report gives each a name. The line that begins at the opening
+is always called `main line`. A branch is named by a command that tells it
+from the other branches at its fork, and here that is its first command,
+`eat cake`.
 
 The second line did not replay the first three cards. The runner saved the
 story at the fork and restored it, so a deep tree with many branches
@@ -429,16 +431,20 @@ ending, the parapet and its ending, and Hobb's trust.
 ```text
 Test tree: relighting.tests/ (seed 42, 7 line(s))
 
-✓ opening-lodge
-✓ refectory · no
-✓ library · east
-✓ library · wait
-✓ undercroft · put lens in hoist
-✓ undercroft · drop lens
-✓ undercroft · up
+✓ main line
+✓ no
+✓ north
+✓ wait ×2 › examine newspapers › wait ×4
+✓ spark lantern
+✓ east
+✓ ask hobb about last night
 182 cards passing, 275 assertions passing
 181 commands (181 authored + 0 replayed), 6 restored at a fork
 ```
+
+Five of the six branches are named by one command. The third has no
+single command to tell it by, so the report names it by the run of what
+it types: two waits, a look at the newspapers, and four more waits.
 
 After the cards, the report goes on at length, and the rest of it is not
 about your tree. `sharpee test` also reads the story itself, finds every
@@ -449,11 +455,13 @@ the command, and see that the clause's effects happened. These are the
 is one the runner could not arrange, with its reason. A `✗` is a clause
 whose effects did not happen, and it fails the run as a card does.
 
-The report closes with three counts. Under the first it lists every branch
-not exercised, 81 lines here, which this page leaves out.
+The derived tests close with three counts. The first is of **rule paths**, which
+is the report's name for the clauses and branches it found. Under it the
+report lists every one not exercised, 81 lines here, which this page
+leaves out.
 
 ```text
-Branches exercised: 53 / 134
+Rule paths exercised: 53 / 134
 ```
 
 ```text
@@ -468,6 +476,159 @@ three endings and the tree reaches two. The third, `night-falls`, needs a
 hundred and sixty turns of doing nothing, and it has been left out on
 purpose so that this report has something to show you. In your own story,
 an ending in that list is an ending no test has ever seen.
+
+## The lens
+
+Chapter 4 said that every noun you put in a description is a promise to
+the player that it can be examined. The last part of the report checks
+that promise. It is headed `Examinable lens:`, and it is the work of a
+third reader of your story, which this book calls the **lens**.
+
+The lens walks the rooms of the story as a player finds them at the
+start. In each room it reads the prose a player would read there: the
+room's description, its first-visit text, and the descriptions of the
+things in it. It picks the noun phrases out of that prose, and it types
+`examine` with each one to the real story, as a player would. Then it
+reports what the story said back.
+
+```text
+Examinable lens:
+
+story             relighting.story  (seed 42)
+rooms reached     6 of 13 declared  (0.5s of 30s, 16 moves typed)
+  not reached     Stack 1: it lies beyond Library, and the west way from Cloister is locked until the player deals with library door, library key
+  not reached     Stack 2: it lies beyond Library, and the west way from Cloister is locked until the player deals with library door, library key
+  not reached     Stack 3: it lies beyond Library, and the west way from Cloister is locked until the player deals with library door, library key
+  not reached     Library: the west way from Cloister is locked until the player deals with library door, library key
+  not reached     Lantern Gallery: the up way from Bell Stair is guarded until the player deals with iron grille
+  not reached     Beacon Isle: no exit from any room leads here
+  not reached     Water Stair: the route "north, north, down, north" ended in Undercroft
+phrases examined  346
+by class          Not answered 147, Described 26, Singular/plural 1
+```
+
+The second line is how far the lens got. It solves nothing. It goes
+where the exits lead and stops at a locked door or a guarded stair, so
+in The Relighting it sees six rooms of thirteen, and it says why it did
+not see each of the others. It also works to a clock, thirty seconds
+inside `sharpee test`, and a room the clock cut off is listed in the
+same way.
+
+The last line sorts the phrases into classes.
+
+- **Described** is a phrase that named a thing with a description of its
+  own. The promise was kept. These are counted and not listed.
+- **Not answered** is a phrase the story did not answer. Nothing where
+  the player stands goes by that name.
+- **No text** is a phrase that named a thing you created and never
+  described, so that the player is told there is nothing special about
+  it. The Relighting has none.
+- **Singular/plural** is a phrase that was not answered in the number
+  the prose used and was answered in the other.
+- **Ambiguous** is a phrase that made the story ask which of two things
+  was meant. The Relighting has none of these either.
+
+The Relighting's one Singular/plural finding is in the Lodge, and it is
+mistaken.
+
+```text
+   Singular/plural     "hobbs"  ("hobb" resolves)  -> Hobb
+                         from: hand lamp description at relighting.story:635   [Validation failed: ENTITY_NOT_FOUND]
+                         fix: the prose says "hobbs"; add `hobbs` to aka
+```
+
+A finding of this class has a third line, which says what to write. Do
+not write it here. The hand lamp's description says "which is Hobb all
+over", and the word "hobbs" is nowhere in the story. At this edition the
+lens sometimes tries the other number of a word the prose did use, and
+reports it as though the prose had used both. When a Singular/plural
+line names a word you cannot find in the passage it cites, leave it. A
+true finding of this class looks the same and is worth acting on: the
+prose calls a thing by a form of its name that the story does not know.
+
+Everything but Described is a **finding**, and the findings follow, room
+by room. This is the Gate Court.
+
+```text
+== Gate Court  [north]
+   Not answered        "term"
+                         from: Gate Court first-visit text at relighting.story:424   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "books"
+                         from: Gate Court first-visit text at relighting.story:424   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "arm"
+                         from: Gate Court first-visit text at relighting.story:424   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "cloister arch"
+                         from: Gate Court first-visit text at relighting.story:424, Gate Court description at relighting.story:418   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "square"
+                         from: Gate Court description at relighting.story:418   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "worn flagstones"
+                         from: Gate Court description at relighting.story:418   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "grass"
+                         from: Gate Court description at relighting.story:418   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "joints"
+                         from: Gate Court description at relighting.story:418   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "craft needs"
+                         from: Gate Court description at relighting.story:418   [Validation failed: ENTITY_NOT_FOUND]
+   Not answered        "craft"
+                         from: Gate Court description at relighting.story:418   [Validation failed: ENTITY_NOT_FOUND]
+   (1 more hidden as not-a-thing; --all shows them)
+   (13 listed above under "seen in more than one room")
+```
+
+Each finding is two lines: the class and the phrase, and then the
+passage the phrase was read from, with its place in your file. The words
+in square brackets are the story's own reason for not answering.
+
+The heading gives the room and the commands that lead to it from the
+start. The two lines in brackets at the foot account for the rest. A
+phrase the lens judges not to be a thing at all is counted and hidden.
+A finding that turned up in several rooms is listed once, in a section
+of its own at the top of the report, and not again under each room.
+
+Now read the list as an author. "Term", "books" and "arm" are from the
+sentence about crossing the court every morning for a term, with books
+under an arm. They are Ansel's memory, and nobody will try to examine a
+term. "Worn flagstones", "grass" and "joints" are another matter. They
+are in the court's description, a player is standing on them, and
+`examine flagstones` gets "You can't see any such thing." The lens
+cannot tell the two kinds apart, and it does not try. It lists what was
+not answered, and the judgement is yours: make the thing as scenery,
+give an existing thing another word on its `create` line, reword the
+sentence, or leave it.
+
+Most of a first report is Not answered, and most of that will be left.
+The use of the list is the handful of lines that make you wince.
+
+The report ends by saying what it is worth.
+
+```text
+Findings are real: each phrase was executed through the engine in the state
+a route first reached its room in. Absence is not proof: rooms no route
+reached, and prose only shown in other states, were not examined.
+```
+
+Both halves matter. A finding is not a guess, because the phrase was
+typed to the story and the story's answer was read. A clean room proves
+less. The lens saw each room once, in the state the walk found it in,
+and prose that appears only later, when a candle is lit or a grille is
+gone, was never read.
+
+The lens never fails a run. `sharpee test` exits with 0 or 1 on the
+cards, the derived tests and the locks of chapter 39, whatever the lens
+found.
+
+The same report can be had without running the tree.
+
+```shell
+sharpee lens examinable .
+```
+
+Run this way the lens allows itself two minutes in place of thirty
+seconds, and the first line of its report names the seed it used. Four
+options change it. `--seed` followed by a number sets the seed, and 42 is
+the tree's. `--max-seconds` followed by a number sets the clock. `--all`
+also lists the Described phrases and the ones hidden as not a thing.
+`--json` prints the report as data for a program to read.
 
 ## Build and try it
 
@@ -490,7 +651,8 @@ again.
 
 When you have seen a failure and mended it, replace your `relighting.tests`
 folder with the `relighting.tests` folder from the companion folder
-`chapter-38`, and run the full tree. Your story stays as it is.
+`chapter-38`, and run the full tree. Your story stays as it is. Read the
+lens report at the end of the run, and find the Gate Court in it.
 
 ```shell
 sharpee test .

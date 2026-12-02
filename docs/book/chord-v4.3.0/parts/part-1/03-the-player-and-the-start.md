@@ -160,11 +160,11 @@ field. The compiler refuses a routine written twice, and it refuses any
 other statement:
 
 ```text
-relighting.story:36:3 error [analysis.opening-routine-repeated] `show-banner` is already in this block. An opening runs each routine once; take this line out.
+relighting.story:37:3 error [analysis.opening-routine-repeated] `show-banner` is already in this block. An opening runs each routine once; take this line out.
 ```
 
 ```text
-relighting.story:36:3 error [parse.opening-statement] `phrase hello` cannot go in a `when the game starts` block. The block holds only the opening's routines, each alone on its line: `show-prologue`, `show-banner`, `do-first-look`.
+relighting.story:37:3 error [parse.opening-statement] `phrase hello` cannot go in a `when the game starts` block. The block holds only the opening's routines, each alone on its line: `show-prologue`, `show-banner`, `do-first-look`.
 ```
 
 A story has at most one opening block, and like the start block it may go
@@ -190,7 +190,7 @@ If you hand the role to a person who is not `playable`, the compiler tells you
 which line to add:
 
 ```text
-relighting.story:30:3 error [analysis.player-target-not-playable] `ansel` is not `playable` — add `playable` to its create block to let the player role move to it.
+relighting.story:31:3 error [analysis.player-target-not-playable] `ansel` is not `playable` — add `playable` to its create block to let the player role move to it.
 ```
 
 If you write two start blocks, the compiler asks you to merge them.

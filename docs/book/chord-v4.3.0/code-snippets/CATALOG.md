@@ -2,7 +2,7 @@
 
 Every code and config snippet from *The Sharpee Author and Developer Manual*, extracted verbatim and organized by chapter in reading order.
 
-- **362 snippets** across 41 chapters (361 author, 1 reference).
+- **363 snippets** across 41 chapters (362 author, 1 reference).
 - Game-session transcripts (the `> look` ... output examples) are **not** included; they are example play sessions, not code.
 - **author** snippets are the story code/config a reader writes (assembled in reading order into `src/index.ts` and project files).
 - **reference** snippets are "Under the Hood" excerpts of the platform's own source (interfaces/classes you *import*, not code you write); their filenames carry a `.reference.` infix and are named for the symbol they document.
@@ -494,7 +494,7 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 10 | `10-what-a-person-knows.story` | What a person knows | chord | author | 218 |
 | 11 | `11-what-a-person-knows.story` | What a person knows | chord | author | 234 |
 | 12 | `12-telling-one-another.story` | Telling one another | chord | author | 247 |
-| 13 | `13-build-and-try-it.sh` | Build and try it | shell | author | 300 |
+| 13 | `13-build-and-try-it.sh` | Build and try it | shell | author | 309 |
 
 ## Principles
 
@@ -511,7 +511,7 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 07 | `07-what-decides-between-principles.story` | What decides between principles | chord | author | 112 |
 | 08 | `08-honesty.story` | Honesty | chord | author | 155 |
 | 09 | `09-honesty.story` | Honesty | chord | author | 168 |
-| 10 | `10-build-and-try-it.sh` | Build and try it | shell | author | 225 |
+| 10 | `10-build-and-try-it.sh` | Build and try it | shell | author | 235 |
 
 ## More than one protagonist
 
@@ -559,7 +559,7 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 05 | `05-a-vehicle-the-player-steers.story` | A vehicle the player steers | chord | author | 272 |
 | 06 | `06-a-vehicle-the-player-steers.story` | A vehicle the player steers | chord | author | 306 |
 | 07 | `07-a-vehicle-with-rooms-inside.story` | A vehicle with rooms inside | chord | author | 321 |
-| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 378 |
+| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 385 |
 
 ## Open water and open ground
 
@@ -580,7 +580,7 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 11 | `11-the-new-ending.story` | The new ending | chord | author | 328 |
 | 12 | `12-the-new-ending.story` | The new ending | chord | author | 342 |
 | 13 | `13-the-new-ending.story` | The new ending | chord | author | 349 |
-| 14 | `14-build-and-try-it.sh` | Build and try it | shell | author | 393 |
+| 14 | `14-build-and-try-it.sh` | Build and try it | shell | author | 401 |
 
 ## The opt-in systems
 
@@ -592,8 +592,8 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 02 | `02-combat.story` | Combat | chord | author | 68 |
 | 03 | `03-hunger.story` | Hunger | chord | author | 145 |
 | 04 | `04-announcing.story` | Announcing | chord | author | 229 |
-| 05 | `05-build-and-try-it.sh` | Build and try it | shell | author | 263 |
-| 06 | `06-build-and-try-it.sh` | Build and try it | shell | author | 272 |
+| 05 | `05-build-and-try-it.sh` | Build and try it | shell | author | 271 |
+| 06 | `06-build-and-try-it.sh` | Build and try it | shell | author | 280 |
 
 # Part VII. Presentation
 
@@ -645,7 +645,8 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 |---|------|---------|------|------|----------|
 | 01 | `01-reading-what-the-story-says.sh` | Reading what the story says | shell | author | 129 |
 | 02 | `02-running-the-tree.sh` | Running the tree | shell | author | 271 |
-| 03 | `03-build-and-try-it.sh` | Build and try it | shell | author | 495 |
+| 03 | `03-the-lens.sh` | The lens | shell | author | 622 |
+| 04 | `04-build-and-try-it.sh` | Build and try it | shell | author | 657 |
 
 ## Claims
 
@@ -653,14 +654,14 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 
 | # | File | Section | Lang | Kind | Src line |
 |---|------|---------|------|------|----------|
-| 01 | `01-a-fact-worth-keeping.sh` | A fact worth keeping | shell | author | 49 |
-| 02 | `02-locking-it.sh` | Locking it | shell | author | 84 |
-| 03 | `03-the-claims-file.story` | The claims file | chord | author | 146 |
-| 04 | `04-the-report.sh` | The report | shell | author | 216 |
-| 05 | `05-a-claim-written-by-hand.story` | A claim written by hand | chord | author | 310 |
-| 06 | `06-a-claim-no-line-reaches.story` | A claim no line reaches | chord | author | 372 |
-| 07 | `07-the-needs-lines.story` | The needs lines | chord | author | 463 |
-| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 528 |
+| 01 | `01-a-fact-worth-keeping.sh` | A fact worth keeping | shell | author | 50 |
+| 02 | `02-locking-it.sh` | Locking it | shell | author | 87 |
+| 03 | `03-the-claims-file.story` | The claims file | chord | author | 149 |
+| 04 | `04-the-report.sh` | The report | shell | author | 219 |
+| 05 | `05-a-claim-written-by-hand.story` | A claim written by hand | chord | author | 317 |
+| 06 | `06-a-claim-no-line-reaches.story` | A claim no line reaches | chord | author | 379 |
+| 07 | `07-the-needs-lines.story` | The needs lines | chord | author | 472 |
+| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 537 |
 
 ## Publishing
 
@@ -674,6 +675,6 @@ Regenerate with `node scripts/extract-book-snippets.cjs` (from `docs/book/`).
 | 04 | `04-whether-the-source-goes-too.story` | Whether the source goes too | chord | author | 122 |
 | 05 | `05-publish.sh` | Publish | shell | author | 139 |
 | 06 | `06-publish.sh` | Publish | shell | author | 149 |
-| 07 | `07-build-and-try-it.sh` | Build and try it | shell | author | 268 |
-| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 275 |
+| 07 | `07-build-and-try-it.sh` | Build and try it | shell | author | 270 |
+| 08 | `08-build-and-try-it.sh` | Build and try it | shell | author | 277 |
 

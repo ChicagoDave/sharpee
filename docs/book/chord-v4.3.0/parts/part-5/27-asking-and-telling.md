@@ -63,7 +63,7 @@ both `about dimming` and `about the dimming`. For the same reason you write
 a subject once, without its article. Writing it both ways is an error.
 
 ```text
-probe.story:23:9 error [analysis.duplicate-topic] "rain" is already declared in this table (line 23) — aliases included, a topic answers in one place.
+probe.story:21:9 error [analysis.duplicate-topic] "rain" is already declared in this table (line 21) — aliases included, a topic answers in one place.
 ```
 
 `tell hobb about gnusto` reaches the same table as `ask hobb about gnusto`.
@@ -100,7 +100,7 @@ A row cannot be both. If a table has a row for the thing, a quoted row
 spelling the thing's name is an error.
 
 ```text
-probe.story:31:9 error [analysis.topic-entity-collision] "bucket" collides with `bucket` — that entity is already an entity-tier row of this table, and the quoted spelling would shadow its quiet entity resolution. Remove one.
+probe.story:29:9 error [analysis.topic-entity-collision] "bucket" collides with `bucket` — that entity is already an entity-tier row of this table, and the quoted spelling would shadow its quiet entity resolution. Remove one.
 ```
 
 ### What a row can do
@@ -274,7 +274,7 @@ mood calm
 Leave it out and the story compiles, and then fails when it is loaded.
 
 ```text
-Error loading story: `Nell` declares conversation blocks but no character model — scenes need a modeled owner. (line 16)
+Error loading story: `Nell` declares conversation blocks but no character model — scenes need a modeled owner. (line 18)
 ```
 
 A topic table alone does not need the line. Tamsin already has the model,

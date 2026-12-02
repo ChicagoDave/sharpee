@@ -41,7 +41,7 @@ Handing the role to someone who is not `playable` is an error when you
 build.
 
 ```text
-probe.story:23:5 error [analysis.player-target-not-playable] `nell` is not `playable` — add `playable` to its create block to let the player role move to it.
+probe.story:19:5 error [analysis.player-target-not-playable] `nell` is not `playable` — add `playable` to its create block to let the player role move to it.
 ```
 
 ## Handing the role over

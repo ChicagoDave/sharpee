@@ -1,10 +1,11 @@
 # Claims
 
-<!-- PENDING (Phase 5, 2026-11-17): the Chord Writer steps (locking a claim
-     from the Testing tab) are pending under D-3. `sharpee claim` does not
-     return when asked to lock a fact at or after a line's first `put`, and a
-     `needs verbs` line that names `put` hangs `sharpee test`; both are filed
-     (782), and the chapter writes its second claim by hand for that reason.
+<!-- PENDING (Phase 5, 2026-11-17): the Chord Ava steps (locking a claim
+     from the Testing tab) are pending under D-3. `sharpee claim` proposes the
+     Mere as a room when asked to lock the win at turn 138 and refuses its own
+     proposal (716), and a `needs verbs` line that names `put` hangs
+     `sharpee test` (782); the chapter writes its second claim by hand for
+     that reason. Both re-run on Sharpee 5.8.0, 2026-12-01.
      The proposed set is taught as a draft to edit (716). -->
 
 A test tree checks a great many small things. Card by card it says that
@@ -51,7 +52,7 @@ sharpee claim thelodge --at 82
 ```
 
 ```text
-At turn 82 of line thelodge "opening-lodge", true now and not at boot:
+At turn 82 of line "main line", true now and not at boot:
   the player is in the Bell Stair
   the player has the spectacles
   the player has the hand lamp
@@ -64,8 +65,10 @@ At turn 82 of line thelodge "opening-lodge", true now and not at boot:
   the spark page is learned
 ```
 
-The list goes on for another twenty-three lines, and it closes by saying
-how to keep one.
+The first line calls the line `main line`, which is the name chapter 38's
+reports gave it, and not `thelodge`, which is the segment you typed. The
+list goes on for another twenty-three lines, and it closes by saying how
+to keep one.
 
 ```text
 Lock one with: sharpee claim thelodge "<fact>" --at 82
@@ -86,7 +89,7 @@ sharpee claim thelodge "the iron grille is lifted" --at 82 --name "the ward on t
 ```
 
 ```text
-Locking at turn 82 of line thelodge "opening-lodge": the iron grille is lifted
+Locking at turn 82 of line "main line": the iron grille is lifted
 
   needs rooms: the Lodge, the Gate Court, the Cloister, the Refectory, the Library, the Bell Stair
   needs things: Hobb, the kettle, the chair, the spectacles, the hand lamp, the oak press, the library key, Tamsin Vey, the unbind page, the library door, the grimoire, the spark page, the hush page, the mend page, the wisp, the wax taper, the tower bell, the newspapers, the candles, the iron grille
@@ -218,14 +221,14 @@ sharpee test .
 ```
 
 After the cards, the derived tests and the three counts of chapter 38,
-the report has a new last section.
+and before the lens, the report has a new section.
 
 ```text
 Claims: relighting.claims.chord
 claims: 1 of 1 held (seed 42)
 0 walks
-HELD  the ward on the stair can be lifted — by line thelodge "opening-lodge" at turn 82
-  lock "the ward on the stair can be lifted" at line thelodge "opening-lodge" at turn 82 — held there
+HELD  the ward on the stair can be lifted — by line "main line" at turn 82
+  lock "the ward on the stair can be lifted" at line "main line" at turn 82 — held there
 ```
 
 The first line under the file's name is the score: how many of the claims
@@ -246,7 +249,7 @@ still vanishes when it is unbound, because `move it offstage` is still
 there, and the prose still prints. Run the tree.
 
 ```text
-✗ opening-lodge — unbind grille: State assertion failed: the iron grille is lifted. the iron grille is "standing", expected "lifted"
+✗ main line — unbind grille: State assertion failed: the iron grille is lifted. the iron grille is "standing", expected "lifted"
     You say the word. The grille is not there, in the manner of a thing that was never there, and the stair goes up.
 ```
 
@@ -260,9 +263,9 @@ claims section does.
 Claims: relighting.claims.chord
 claims: 0 of 1 held, 1 unproven (seed 42)
 1 walk
-  under the set of "the ward on the stair can be lifted": 6 rooms, 20 things, 24 verbs — 11612 states, 63603 commands, stopped: max-seconds
-UNPROVEN  the ward on the stair can be lifted — not reached by any line; the walk stopped at max-seconds after 11612 states; its set carries 20 things, and each independent thing doubles the states to exhaust
-  lock "the ward on the stair can be lifted" at line thelodge "opening-lodge" at turn 82 — NOT held there: the iron grille is standing
+  under the set of "the ward on the stair can be lifted": 6 rooms, 20 things, 24 verbs — 10919 states, 59767 commands, stopped: max-seconds
+UNPROVEN  the ward on the stair can be lifted — not reached by any line; the walk stopped at max-seconds after 10919 states; its set carries 20 things, and each independent thing doubles the states to exhaust
+  lock "the ward on the stair can be lifted" at line "main line" at turn 82 — NOT held there: the iron grille is standing
 ```
 
 Read it from the bottom. The lock is not held, and the report says what
@@ -280,7 +283,7 @@ card carried no `states` assertion, it would have failed all the same,
 with a line of its own.
 
 ```text
-✗ opening-lodge — hush bell: lock "the ward on the stair can be lifted" not held here: the iron grille is standing
+✗ main line — hush bell: lock "the ward on the stair can be lifted" not held here: the iron grille is standing
 ```
 
 (That line comes from a lock pinned, on purpose, one card too early.)
@@ -298,10 +301,14 @@ The second claim is the one any story should make.
 
 `sharpee claim` proposes a set of needs from what the line did, and the
 proposal is a draft. It lists everything the line touched, the kettle
-and the chair among them. It is also not yet sound for every line. At
-this edition the command does not return when it is asked to lock a fact
-at a turn that comes after the line's first `put`, and on the winning
-line that is every turn from 105 on. The winning turn is 138.
+and the chair among them. It is also not yet sound for every line. The
+winning turn is 138, and by then the line has crossed the Mere, which is
+open water and not a room. At this edition the command proposes the Mere
+as a room all the same, and then refuses its own proposal.
+
+```text
+claim: the fact "the story ends in victory" does not compile as a claim: [relighting.claims.chord] `Mere` is not a room — list it under `needs things:`.
+```
 
 So this claim is written by hand, which is always allowed. A claims
 file is yours to edit. Add the block before `end claims`, with one blank
@@ -351,10 +358,10 @@ With the file laid out as the runner wants it, the report has both claims.
 ```text
 claims: 2 of 2 held (seed 42)
 0 walks
-HELD  the ward on the stair can be lifted — by line thelodge "opening-lodge" at turn 82
-HELD  the story can be won — by line thelodge "opening-lodge" at turn 138
-  lock "the ward on the stair can be lifted" at line thelodge "opening-lodge" at turn 82 — held there
-  lock "the story can be won" at line thelodge "opening-lodge" at turn 138 — held there
+HELD  the ward on the stair can be lifted — by line "main line" at turn 82
+HELD  the story can be won — by line "main line" at turn 138
+  lock "the ward on the stair can be lifted" at line "main line" at turn 82 — held there
+  lock "the story can be won" at line "main line" at turn 138 — held there
 ```
 
 ## A claim no line reaches
@@ -392,10 +399,12 @@ claims: 3 of 4 held, 1 unproven (seed 42)
 2 walks
   under the set of "the cake can be eaten in the Lodge": 1 rooms, 3 things, 2 verbs — 161 states, 239 commands, stopped: max-depth-reached
   under the set of "the cake can be eaten": 2 rooms, 3 things, 2 verbs — 17 states, 20 commands, stopped: all-claims-settled
-HELD  the ward on the stair can be lifted — by line thelodge "opening-lodge" at turn 82
-HELD  the story can be won — by line thelodge "opening-lodge" at turn 138
+HELD  the ward on the stair can be lifted — by line "main line" at turn 82
+HELD  the story can be won — by line "main line" at turn 138
 UNPROVEN  the cake can be eaten in the Lodge — not reached by any line; the walk stopped at max-depth-reached after 161 states; its set carries 3 things, and each independent thing doubles the states to exhaust
 HELD  the cake can be eaten — not reached by any line; by walk at depth 3: take seed cake / north / eat seed cake
+  lock "the ward on the stair can be lifted" at line "main line" at turn 82 — held there
+  lock "the story can be won" at line "main line" at turn 138 — held there
 ```
 
 For each claim that no line reaches, the runner takes a **walk**. It
@@ -534,11 +543,11 @@ Claims: relighting.claims.chord
 claims: 3 of 3 held (seed 42)
 1 walk
   under the set of "the cake can be eaten": 2 rooms, 3 things, 2 verbs — 17 states, 20 commands, stopped: all-claims-settled
-HELD  the ward on the stair can be lifted — by line thelodge "opening-lodge" at turn 82
-HELD  the story can be won — by line thelodge "opening-lodge" at turn 138
+HELD  the ward on the stair can be lifted — by line "main line" at turn 82
+HELD  the story can be won — by line "main line" at turn 138
 HELD  the cake can be eaten — not reached by any line; by walk at depth 3: take seed cake / north / eat seed cake
-  lock "the ward on the stair can be lifted" at line thelodge "opening-lodge" at turn 82 — held there
-  lock "the story can be won" at line thelodge "opening-lodge" at turn 138 — held there
+  lock "the ward on the stair can be lifted" at line "main line" at turn 82 — held there
+  lock "the story can be won" at line "main line" at turn 138 — held there
 ```
 
 ::: under-the-hood
