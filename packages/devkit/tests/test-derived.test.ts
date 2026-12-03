@@ -36,8 +36,8 @@ describe('sharpee test — the derived tier runs by default (ADR-356 D5a)', () =
   it('prints the ratio and the gap list, and a SKIPPED branch leaves the exit code at 0', async () => {
     const { code, stdout } = await runCapturing([PASS_PROJECT]);
     expect(code).toBe(0);
-    expect(stdout).toContain('Derived rule tests (ADR-356): 4 branches');
-    expect(stdout).toContain('Branches exercised: 3 / 4');
+    expect(stdout).toContain('Derived rule tests (ADR-356): 4 rule paths');
+    expect(stdout).toContain('Rule paths exercised: 3 / 4');
     expect(stdout).toContain('Not exercised (1):');
     expect(stdout.some((line) => /^ {2}derived-skip\.story:\d+ · brass bell · on smelling — predicate-is/.test(line))).toBe(true);
     expect(stdout.some((line) => line.startsWith('✓ brass bell · on touching'))).toBe(true);
@@ -124,13 +124,18 @@ describe('sharpee test --json — the derived tier rides the run-event stream (G
     expect(summary.rooms).toEqual({ declared: 1, entered: 1, unentered: [] });
 
     // The stderr report under --json is the same text the plain run prints on stdout, line for line.
-    expect(stderr).toContain(`Branches exercised: ${summary.branches.exercised} / ${summary.branches.declared}`);
+    expect(stderr).toContain(`Rule paths exercised: ${summary.branches.exercised} / ${summary.branches.declared}`);
     expect(stderr).toContain(`Endings reached: ${summary.endings.reached} / ${summary.endings.declared}`);
     expect(stderr).toContain(`Rooms entered: ${summary.rooms.entered} / ${summary.rooms.declared}`);
     const { stdout: plain } = await runCapturing([PASS_PROJECT]);
     const start = plain.findIndex((line) => line.startsWith('Derived rule tests'));
     expect(start).toBeGreaterThan(0);
-    expect(stderr).toEqual(plain.slice(start - 1));
+    // The lens section prints elapsed wall-clock time, the one figure two runs
+    // legitimately differ in; everything else is compared character for character.
+    const elapsed = /\(\d+\.\d+s of /;
+    const withoutElapsed = (lines: string[]): string[] => lines.map((line) => line.replace(elapsed, '(<elapsed> of '));
+    expect(stderr.some((line) => elapsed.test(line))).toBe(true);
+    expect(withoutElapsed(stderr)).toEqual(withoutElapsed(plain.slice(start - 1)));
   }, 120_000);
 
   it('a failed branch carries its failure line with status failed, and run-end carries exit code 1', async () => {
