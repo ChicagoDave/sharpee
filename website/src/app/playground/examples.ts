@@ -14,6 +14,14 @@
  * The header form is now: a bare `story` line, then indented `title:`,
  * `authors:`, `id:`, `story-version:`.
  *
+ * They rotted a second time at Chord 4.3.0, live on sharpee.net from the
+ * deploy of 2026-12-02 until they were moved (GH #879): the `aka` body line
+ * was removed, and every thing and door must say `singular` or `plural`. The
+ * forms now are aka words on the `create` line after the name
+ * (`create the brass key aka key`) and the number on the kind line
+ * (`a thing, singular`). The deploy's own run of the check warned and went on,
+ * which is why a deploy is not where this gets caught: run the check here.
+ *
  * NB: the docs/work/stdlib-cookbook/fixtures/*.story files are NOT usable yet —
  * they still carry pre-dotless `if.action.*` keys and fail to compile (a Phase 3
  * finding recorded in docs/work/playground-adr191/plan.md). Curate here until
@@ -45,14 +53,13 @@ create the Study
   key lies on the desk. Try: look, examine the desk, take the key.
 
 create the desk
-  a thing, scenery
+  a thing, singular, scenery
   in the Study
 
   A leather-topped writing desk, its surface scarred by decades of ink.
 
-create the brass key
-  a thing
-  aka key
+create the brass key aka key
+  a thing, singular
   in the Study
 
   A small brass key, worn bright with handling.
@@ -96,7 +103,7 @@ create the Hall
   A long, panelled hall. The kitchen is back to the south.
 
 create the oak door
-  a door
+  a door, singular
 
   A heavy oak door, iron-banded.
 
@@ -124,16 +131,14 @@ create the Lamp Room
 
   Shelves of unlit lamps line every wall. Try: take the lantern, examine the statue.
 
-create the brass lantern
-  a thing
-  aka lantern
+create the brass lantern aka lantern
+  a thing, singular
   in the Lamp Room
 
   A dented brass lantern with a wire handle.
 
-create the marble statue
-  aka statue
-  a thing, scenery
+create the marble statue aka statue
+  a thing, singular, scenery
   in the Lamp Room
 
   A blank-eyed statue, far too heavy to move.
@@ -169,15 +174,13 @@ create the Study
 
   Bookshelves crowd every wall. You made it in.
 
-create the study door
-  a door, lockable with the iron key
-  aka paneled door
+create the study door aka paneled door
+  a door, singular, lockable with the iron key
 
   A paneled oak door with a heavy iron lock.
 
-create the iron key
-  a thing
-  aka key
+create the iron key aka key
+  a thing, singular
   in the Landing
 
   Cold, old, and heavier than it looks.
