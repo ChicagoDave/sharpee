@@ -175,6 +175,17 @@ public sealed class PaneServer
     /// <summary>The script-message handler name this host registers on the WKWebView.</summary>
     public const string HostHandlerName = "sharpeeAvaloniaHost";
 
+    /// <summary>
+    /// The script-message handler Avalonia's WebKitGTK backend registers by itself. Unlike
+    /// WKWebView's it cannot be named by the host: <c>GtkWebViewEnvironmentRequestedEventArgs</c>
+    /// has no handler-name property, and Avalonia.Controls.WebView 12.1.0 connects
+    /// <c>script-message-received::postAvWebViewMessage</c>. So the shim posts to the name
+    /// the backend chose. It is a fact about a pinned package: a version that renames it
+    /// shows as route <c>missing</c> in the `--app-exit-state` log, which is how this one
+    /// was found (2026-12-02).
+    /// </summary>
+    public const string GtkHandlerName = "postAvWebViewMessage";
+
     /// <summary>The channel the Play pane's console hook posts runtime errors on.</summary>
     public const string PlayConsoleHandler = "playConsole";
 
@@ -263,6 +274,17 @@ public sealed class PaneServer
       if (window.chrome && window.chrome.webview && typeof window.chrome.webview.postMessage === 'function') {
         native = function (t) { window.chrome.webview.postMessage(t); };
         via = 'chrome.webview';
+      }
+    } catch (e) {}
+  }
+  // WebKitGTK, tried last so neither route above changes. The handler is the one
+  // Avalonia's GTK backend registers under its own name.
+  if (!native) {
+    try {
+      var gtk = window.webkit && window.webkit.messageHandlers;
+      if (gtk && gtk['" + GtkHandlerName + @"'] && typeof gtk['" + GtkHandlerName + @"'].postMessage === 'function') {
+        native = function (t) { gtk['" + GtkHandlerName + @"'].postMessage(t); };
+        via = 'webkit.messageHandlers.' + '" + GtkHandlerName + @"';
       }
     } catch (e) {}
   }

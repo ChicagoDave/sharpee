@@ -67,8 +67,16 @@ public static class FontPreference
     public static IReadOnlyList<FontScale> Scales { get; } =
         new[] { FontScale.Sm, FontScale.Md, FontScale.Lg, FontScale.Xl };
 
-    /// <summary>The fixed-pitch chain code identifiers are drawn in, whatever the family choice.</summary>
-    public const string MonoChain = "Menlo, Consolas, monospace";
+    /// <summary>
+    /// The fixed-pitch chain code identifiers are drawn in, whatever the family choice.
+    /// One face per platform by name, then the generic family: Menlo (macOS), Consolas
+    /// (Windows), then the faces Linux distributions install by default (DejaVu Sans Mono on
+    /// Debian and Ubuntu, Liberation Mono and Noto Sans Mono on Fedora). The Linux faces are
+    /// named because the generic <c>monospace</c> alone is not resolved there: on Ubuntu
+    /// 24.04 with DejaVu Sans Mono installed, "Menlo, Consolas, monospace" drew in
+    /// DejaVu Sans, a proportional face (measured 2026-12-02).
+    /// </summary>
+    public const string MonoChain = "Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace";
 
     /// <summary>The menu title of <paramref name="family"/>.</summary>
     public static string DisplayName(FontFamilyChoice family) => family switch

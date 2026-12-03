@@ -10,6 +10,7 @@
 // Public interface: MenuShape, MenuShapes (Current, Modifier, Gesture), MenuCommand.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
+using System.Runtime.InteropServices;
 using System.Windows.Input;
 using Avalonia.Input;
 
@@ -28,8 +29,23 @@ internal enum MenuShape
 /// <summary>What each <see cref="MenuShape"/> means for a shortcut.</summary>
 internal static class MenuShapes
 {
-    /// <summary>The running platform's shape: macOS on macOS, the Windows shape everywhere else.</summary>
-    public static MenuShape Current => OperatingSystem.IsMacOS() ? MenuShape.MacOS : MenuShape.Windows;
+    /// <summary>The running platform's shape.</summary>
+    public static MenuShape Current => For(
+        OperatingSystem.IsMacOS() ? OSPlatform.OSX
+        : OperatingSystem.IsLinux() ? OSPlatform.Linux
+        : OSPlatform.Windows);
+
+    /// <summary>
+    /// The shape for a platform. There are two: macOS's, and the one Windows and Linux
+    /// share. Linux is given the Windows shape by decision, not by default (the Linux
+    /// download plan, 2026-12-03): a Linux desktop has no app-name menu either, its
+    /// shortcuts use Ctrl, and the bar sits in the window, because a global menu bar is the
+    /// exception among Linux desktops and Avalonia exports none on X11. The enum member
+    /// keeps the name "Windows" because that is where the shape was first built.
+    /// </summary>
+    /// <param name="platform">The platform.</param>
+    /// <returns><see cref="MenuShape.MacOS"/> on macOS; <see cref="MenuShape.Windows"/> on Windows and on Linux.</returns>
+    public static MenuShape For(OSPlatform platform) => platform == OSPlatform.OSX ? MenuShape.MacOS : MenuShape.Windows;
 
     /// <summary>The shortcut modifier's name as a message shows it: "Cmd" or "Ctrl".</summary>
     /// <param name="shape">The menu shape.</param>

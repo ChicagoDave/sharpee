@@ -1,0 +1,35 @@
+# Dockerfile.runtime — the image the packed Chord Ava is PROVEN in: what an
+# author's Linux machine has, and nothing this project's build needs.
+#
+# Purpose: the build image (./Dockerfile) holds a .NET SDK and vpk, so an app
+# that runs there has proven little. A self-contained app must start on a
+# machine with neither, from its own files. This image is that machine, as far
+# as a container can be one.
+#
+# Public interface: built by `run-in-container.sh image` beside the build
+# image, and used only by that script's `packaged-*` subcommands.
+#
+# Owner context: tools/ide — Linux release tooling for the Avalonia head.
+#
+# WHAT IS IN IT, AND WHY EACH:
+#   - GTK 3 and WebKitGTK 4.1: the two packages the download page tells an
+#     author to install. Everything else the app needs it must bring.
+#   - Xvfb and xauth: a display, because a container has none.
+#   - one fixed-pitch font: a desktop has fonts; a bare image has none.
+#   - squashfs-tools and file: TEST HARNESS ONLY. An x86_64 container on this
+#     Mac cannot execute an AppImage file (docs/work/chord-ava-linux-download/
+#     findings.md, item 5), so the proof runs the payload extracted with
+#     unsquashfs. An author's machine needs neither package.
+#
+# WHAT IS NOT IN IT: no .NET, no vpk, no Node, no FUSE. If the packed app
+# reaches for any of them, it fails here and not on an author's machine.
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      libgtk-3-0t64 libwebkit2gtk-4.1-0 \
+      xvfb xauth fonts-dejavu-core \
+      squashfs-tools file \
+ && rm -rf /var/lib/apt/lists/*

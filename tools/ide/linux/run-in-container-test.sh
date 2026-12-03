@@ -5,11 +5,20 @@
 # get a case here. A case passes only when the script exits 1, names the cause
 # on stderr, and has written nothing to its output directory.
 #
-# TWO REFUSALS HAVE NO CASE HERE, and are named so the gap is not mistaken for
-# coverage: "the Docker engine is not running" (this suite needs the engine
-# up for the cases that reach past that check), and exit-state's "the run did
-# not reach 'app exit state: done'", which only a real launch can produce. The
-# second was produced for real on 2026-12-02 and is quoted in findings.md.
+# REFUSALS WITH NO CASE HERE, named so the gap is not mistaken for coverage:
+#   - "the Docker engine is not running": this suite needs the engine up for
+#     the cases that reach past that check.
+#   - exit-state's "the run did not reach 'app exit state: done'", which only a
+#     real launch can produce. It was produced for real on 2026-12-02, and again
+#     on Ubuntu 22.04 on 2026-12-03; both are quoted in findings.md.
+#   - the packed launch's two own refusals, "did not recognize itself as
+#     installed" and "did not resolve the toolchain inside its own package".
+#     Neither has ever been produced: an app without the marker dies before it
+#     logs anything they could read (findings.md, section 9).
+#   - packaged-distributions with a bad story folder: it needs a packed
+#     AppImage in the output directory to get that far.
+#   - an output directory of `/` or the home directory: refusing it is the
+#     point, and a test that passes those would be running the risk it guards.
 #
 # Public interface:
 #   run-in-container-test.sh        exit 0 when every case passes, 1 otherwise
@@ -118,6 +127,27 @@ refuses "test with a fixture story that does not exist" "SHARPEE_IDE_CAPABILITY_
   env SHARPEE_IDE_CAPABILITY_FIXTURE="$SCRATCH/fixture" SHARPEE_IDE_CAPABILITY_STORY="$SCRATCH/fixture/absent.story" bash "$SCRIPT" test
 refuses "any subcommand with docker not on PATH" "docker is not on PATH" \
   env PATH=/usr/bin:/bin bash "$SCRIPT" build
+
+# test with no node on the host: docker must still be found, so PATH is a
+# scratch directory holding only a link to docker, then the system directories.
+mkdir -p "$SCRATCH/docker-only"
+ln -s "$(command -v docker)" "$SCRATCH/docker-only/docker"
+refuses "test with no node on the host to build the editor bridge" "node is not on PATH" \
+  env PATH="$SCRATCH/docker-only:/usr/bin:/bin" \
+      SHARPEE_IDE_CAPABILITY_FIXTURE="$SCRATCH/fixture" SHARPEE_IDE_CAPABILITY_STORY="$SCRATCH/fixture/fixture.story" \
+      bash "$SCRIPT" test
+
+# The packed-app subcommands.
+refuses "packaged-toolchain with no packed AppImage" "no packed AppImage at" \
+  bash "$SCRIPT" packaged-toolchain
+refuses "packaged-toolchain given an argument" "packaged-toolchain takes no arguments" \
+  bash "$SCRIPT" packaged-toolchain now
+refuses "packaged-exit-state with no packed AppImage" "no packed AppImage at" \
+  bash "$SCRIPT" packaged-exit-state "$SCRATCH/fixture"
+refuses "packaged-exit-state with no runtime image" "no image 'chord-ava-linux-runtime:absent'" \
+  env CHORD_AVA_LINUX_RUNTIME_IMAGE=chord-ava-linux-runtime:absent bash "$SCRIPT" packaged-exit-state "$SCRATCH/fixture"
+refuses "packaged-distributions with no packed AppImage" "no packed AppImage at" \
+  bash "$SCRIPT" packaged-distributions "$SCRATCH/fixture"
 
 # refuses_out <name> <expected stderr text> <output directory value> <must-not-exist path>
 # — the refusals that are about the output directory itself. Each asserts exit

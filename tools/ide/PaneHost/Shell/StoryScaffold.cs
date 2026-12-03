@@ -128,25 +128,57 @@ public static partial class StoryScaffold
     /// </summary>
     public static string DefaultAuthor()
     {
-        var full = OperatingSystem.IsWindows() ? null : FullUserName();
+        var full = OperatingSystem.IsWindows() ? null
+            : OperatingSystem.IsLinux() ? FullNameFromPasswordEntry(RunForOutput("getent", "passwd", Environment.UserName))
+            : RunForOutput("id", "-F");
         if (!string.IsNullOrWhiteSpace(full)) return full.Trim();
         return string.IsNullOrWhiteSpace(Environment.UserName) ? "Anonymous" : Environment.UserName;
     }
 
-    /// <summary>`id -F`, the account's full name on macOS; null where it has none or cannot say.</summary>
-    private static string? FullUserName()
+    /// <summary>
+    /// The full name in one password-database entry, as <c>getent passwd &lt;user&gt;</c>
+    /// prints it: seven colon-separated fields, the fifth being the GECOS field, whose first
+    /// comma-separated part is the full name. GNU <c>id</c> has no <c>-F</c>, so this is how
+    /// Linux says what macOS says with <c>id -F</c>.
+    /// </summary>
+    /// <param name="entry">The entry's line, or null when the lookup produced none.</param>
+    /// <returns>The full name, or null when the entry has none or is not an entry.</returns>
+    internal static string? FullNameFromPasswordEntry(string? entry)
+    {
+        if (string.IsNullOrWhiteSpace(entry)) return null;
+        var fields = entry.Split('\n')[0].Trim().Split(':');
+        if (fields.Length < 7) return null;
+        var fullName = fields[4].Split(',')[0].Trim();
+        return fullName.Length == 0 ? null : fullName;
+    }
+
+    /// <summary>Runs a short lookup command and returns what it printed.</summary>
+    /// <param name="command">The program.</param>
+    /// <param name="arguments">Its arguments, passed as given with no shell.</param>
+    /// <returns>Standard output when the command exits 0 within two seconds; null when it does not, or cannot be started.</returns>
+    private static string? RunForOutput(string command, params string[] arguments)
     {
         try
         {
-            using var id = Process.Start(new ProcessStartInfo("id", "-F")
+            var start = new ProcessStartInfo(command)
             {
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,
-            });
-            if (id is null) return null;
-            var name = id.StandardOutput.ReadToEnd();
-            return id.WaitForExit(2000) && id.ExitCode == 0 ? name : null;
+            };
+            foreach (var argument in arguments) start.ArgumentList.Add(argument);
+            using var lookup = Process.Start(start);
+            if (lookup is null) return null;
+            // Read without blocking, so the two seconds are a real limit: a directory
+            // lookup that hangs (a slow LDAP or NSS source behind getent) is stopped and
+            // the caller falls back to the login name, instead of the app waiting on it.
+            var output = lookup.StandardOutput.ReadToEndAsync();
+            if (!lookup.WaitForExit(2000))
+            {
+                try { lookup.Kill(entireProcessTree: true); } catch (InvalidOperationException) { /* it exited in between */ }
+                return null;
+            }
+            return lookup.ExitCode == 0 ? output.GetAwaiter().GetResult() : null;
         }
         catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
         {

@@ -184,6 +184,116 @@ The script's success path for `exit-state` has not been seen, because the head c
 
 `bash tools/ide/linux/run-in-container-test.sh` → "28 passing, 0 failures": the script's refusals, each asserting exit 1, the message, and an untouched output directory.
 
+## 8. Phase 2: each gap, its fix, and the evidence (2026-12-03)
+
+D-3 was taken as (a), the loopback door, on David's "phase 2" (recorded as Claude's reading in the plan).
+
+| Gap found in Phase 1 | Fix | Evidence |
+| --- | --- | --- |
+| No pane message reached the host (shim route `missing`) | The shim's third route posts to `webkit.messageHandlers.postAvWebViewMessage`, the handler Avalonia's WebKitGTK backend registers under its own name (`Hosting/PaneServer.cs`, `GtkHandlerName`). It is tried last, so the WKWebView and WebView2 routes are unchanged. | Container run, `run-in-container.sh exit-state test-stories/scullery`: `shim={"via":"webkit.messageHandlers.postAvWebViewMessage",…}` and "page → host, ping arrived" for Play, Docs and Testing; "round trip (testing pane only): boot replay posted 1 turn record(s) … 1 delivered here in total"; "tests: status=tests passed, streamed=27 line(s)"; `app exit state: done` at 21.8 s; the script printed "exit-state reached "app exit state: done" and exited 0". `PaneShimRouteTests` runs the real shim under the vendored Node for each engine. |
+| The X11 GDK backend requirement | `LoopbackPaneDoor.ConfigureEnvironment` sets `ForceX11GdkBackend`. **Corrected by a test:** Avalonia.Controls.WebView 12.1.0 already defaults it to true, so the line states the requirement and changes nothing today. | `LinuxHostTests.the_gtk_web_view_is_told_to_use_the_x11_gdk_backend` (it switches the value off first). |
+| An installed Linux app would find none of its assets | `RepoPaths.BundleResourcesFor` recognizes a Linux package by a `chord-ava.bundle` marker beside the executable; each platform is recognized by its own rule only. | `LinuxHostTests`, four cases. **Not yet seen for real:** the run above is a checkout run (`bundled: False`). The packaged run is Phase 3's proof 2, once the packager writes the marker. |
+| The fixed-pitch chain drew a proportional face | `FontPreference.MonoChain` names DejaVu Sans Mono, Liberation Mono and Noto Sans Mono before the generic family; two views that carried their own copy of the chain now use the constant. | Container run: "font SF Mono: DejaVu Sans Mono, fixed pitch (from SF Mono, Menlo, Consolas, DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace)", and the same for Courier. Before: "DejaVu Sans, proportional". |
+| Development output went to `~/Library/Caches` | `RepoPaths.DefaultDevOut`: the XDG cache on Linux. Other platforms are unchanged. | `LinuxHostTests`, three cases. |
+| The default author was the login name | `StoryScaffold.DefaultAuthor` reads the password database's full name on Linux (`getent passwd`). | `LinuxHostTests`, eight cases on the entry's parsing. The `getent` call itself has run only inside the container's exit-state run, as root, whose entry has no full name. |
+| Reveal ran macOS's `open` | `FileReveal`: the FileManager1 `ShowItems` session-bus call, then `xdg-open` on the folder; the button reads "Show in File Manager". | `LinuxHostTests`, six cases, two of them starting real processes. **Not seen for real:** no file manager exists in the container. It is a thing to look at in D-5's run. |
+| Linux got the Windows menu shape by omission | Now by decision: `MenuShapes.For(OSPlatform.Linux)`. | `LinuxHostTests`; container run: "menu shape: Windows, 11 window key binding(s), in-window bar shown". |
+
+**The 15 red tests from Phase 1 are green.** Eleven needed the editor bridge: `run-in-container.sh test` now builds it on the host and the tests accept it (`SHARPEE_IDE_EDITOR_BRIDGE_PREBUILT=1`). Three asserted the macOS menu on every platform and now name that shape. One assumed `~/Documents` exists.
+
+**Both suites, after the last edit:**
+
+- macOS, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables → `Passed!  - Failed:     0, Passed:   755, Skipped:     0, Total:   755, Duration: 42 s`. Run twice on the final code: once in the command that ended 03:15:22 CST, after the last edit to `tools/ide/` (03:14:35 CST by file times and the event log), and again at 09:41 CST with the same line. (This note first gave 03:08 and 03:10 for the edit and the run; those were from memory and wrong, and the summary writer caught it against the event log.)
+- Linux, `bash tools/ide/linux/run-in-container.sh test` → `Passed!  - Failed:     0, Passed:   755, Skipped:     0, Total:   755, Duration: 2 m 20 s` (started after the macOS run; its exit-state log was written 03:18:42 CST), then `publish` and `exit-state test-stories/scullery` → "exit-state reached "app exit state: done" and exited 0" at 21.9 s.
+- `bash tools/ide/linux/run-in-container-test.sh` → "29 passing, 0 failures".
+
+755 is the 715 of Phase 1 plus 40 new cases.
+
+**What `mutation-verification` found in this phase's code, and what was done** (six warnings):
+
+- **A Windows regression in Reveal, caught before it shipped.** The first version passed Explorer's `/select,"path"` as an argument list, which makes .NET escape the quotes; Explorer parses its own command line and misreads that. The command now carries its text verbatim (`RevealCommand.RawArguments`), exactly as before this phase, and a case runs a real process to show the text arrives as written.
+- `dbus-send` could answer after the fallback had already opened a window: it now gets `--reply-timeout=3000`, and a command that does not answer is stopped before the next is tried (a case checks the process is gone).
+- `xdg-open` counted as taken the moment it started: it now fails on a non-zero exit, and counts as taken when it exits 0 or is still in the foreground.
+- `RevealFile` reports every failure in the window again, whatever its type.
+- The default-author lookup's two-second limit was not a real limit (it read all output first): it is now, on macOS and Linux.
+- `package-avalonia.sh`'s documentation check compared a version label only: it now also requires that this run rewrote the bundle's index.
+
+**Left as named gaps:** `package-avalonia.sh` has no test suite, so its new documentation check has no committed fixture that makes it fail (the script takes ten signed minutes to run and has never had one). `DefaultAuthor`'s Linux branch is tested through its parser, not through a real `getent` with a full name.
+
+**Still open, and not closed by Phase 2:** the stall with parallel test collections under emulation (item 3). The Linux run is in series. Its cause is unknown, it does not occur on native arm64 Linux, and real x86_64 hardware has not been tried.
+
+**Found on the way, outside Linux:** the app's Documentation tab was a stale committed bundle (#880, David's report). It is rebuilt, and `package-avalonia.sh` now rebuilds it and asserts its Chord version on every run. The Linux packager in Phase 3 must do the same.
+
+## 9. Phase 3: the packed AppImage (2026-12-03)
+
+Rulings this phase runs on: D-1 (a) an AppImage only, D-7 (a) unsigned with its SHA-256 published, D-4 (b) 2.0.1 for all three platforms. `tools/ide/project.yml` still reads 2.0.0 and moves at the release; every run below passes `--version 2.0.1`, and **nothing built here is the release artifact**.
+
+**The packager.** `bash tools/ide/package-avalonia-linux.sh --version 2.0.1` (09:47 to 09:51 CST), on `main` at `aed5537a8` plus uncommitted work:
+
+```
+vendor-toolchain: OK (linux/x86_64) — 207M at …/linux/stage/toolchain
+-rwxr-xr-x 1 root root 112527864 … ChordAva.AppImage
+  → Proving the packed toolchain
+      ✓ scrubbed environment carries no node/npm/npx/sharpee/pnpm
+      ✓ sharpee --version → Sharpee 5.8.0 · Chord 4.3.0
+      ✓ sharpee init mystory -y → mystory.story
+      ✓ sharpee build → mystory/game.js (1807769 bytes)
+      ✓ platform-browser styles resolved from the sealed toolchain
+    PASS — the bundled toolchain is self-contained (ADR-279 Acceptance 6).
+package-avalonia-linux: OK (x86_64) — …/release-avalonia/linux-x86_64/ChordAva-2.0.1-x86_64.AppImage
+    112527864 bytes, sha256 3011e12bfa7786810644aaf95531ffe35a78d14fc9d001baac205ac81b1eb0a5
+```
+
+112.5 MB, against 111.6 and 119.4 MB for the two disk images. That proof ran against the toolchain inside the AppImage, in the runtime image, which holds no .NET, no vpk, no Node and no FUSE (`run-in-container.sh image` prints `dotnet: none on PATH`, `vpk: none on PATH`, `node: none on PATH`, `fuse: no /dev/fuse`).
+
+The packager's first run stopped at its own Documentation tab check, which compared file times; a rebuild with identical output leaves the times alone. The check now requires the build's closing line ("docs tab: 167 pages … (Chord 4.3.0)"), in this script and in `package-avalonia.sh`, where the same mistake had been written an hour earlier and never run.
+
+**The packed app, launched** (`bash tools/ide/linux/run-in-container.sh packaged-exit-state test-stories/scullery`). No checkout is mounted and no variable names a toolchain:
+
+```
+[   2.433s]   toolchain: /out/pack/extracted/usr/bin/toolchain/bin/sharpee (tier: bundled)
+[   2.434s]   bundled: True
+[   8.413s]   Play: host → page, shim={"via":"webkit.messageHandlers.postAvWebViewMessage",…}
+[   8.415s]   Play: page → host, ping arrived — exit-state:Play
+[  16.480s]   tests: status=tests passed, streamed=27 line(s)
+[  22.143s] app exit state: done
+run-in-container: packaged exit-state reached "app exit state: done" and exited 0
+```
+
+**This closes Phase 2's second owned gap**: the installed layout has now run. The same app without the marker, from a pack made before the packager existed, died at start with "No ancestor of '/out/pack/extracted/usr/bin/' contains pnpm-workspace.yaml", which is what every Linux user would have seen.
+
+**The packed app on six distribution releases** (`… packaged-distributions test-stories/scullery`, 09:54 to 10:06 CST by its log files' times). Each image installs exactly one package, the one the page would name, plus the test harness (a display, a font, squashfs-tools):
+
+| Release | The one package | WebKitGTK | Result |
+| --- | --- | --- | --- |
+| Ubuntu 24.04 | `libwebkit2gtk-4.1-0` | 2.52.6 | launched: `app exit state: done`, bundled, exited 0 |
+| Ubuntu 26.04 | `libwebkit2gtk-4.1-0` | 2.52.6 | launched |
+| Debian 12 | `libwebkit2gtk-4.1-0` | 2.50.6 | launched |
+| Debian 13 | `libwebkit2gtk-4.1-0` | 2.54.3 | launched |
+| Fedora 45 | `webkit2gtk4.1` | 2.54.3 | **failed**: "No usable version of libssl was found", then aborted (exit 134) |
+| Ubuntu 22.04 | `libwebkit2gtk-4.1-0` | 2.50.4 | **failed**: hung after three log lines, ended by the 300-second limit (exit 124) |
+
+- **Fedora 45 has a known cause and a known fix.** It ships OpenSSL 4 (`libssl.so.4`, openssl-libs 4.0.3), and the .NET runtime this app carries (10.0.8) loads only older ones. With Fedora's own `openssl3-libs` added (`libssl.so.3`, 3.5.9), the same launch ran to `app exit state: done` and exited 0 in 20.5 s. So Fedora 45 needs two packages named, not one.
+- **Ubuntu 22.04 has no known cause.** The app logs its font, appearance and world-map lines and then nothing, with nothing on stderr. Its glibc is 2.35, GTK 3.24.33, WebKitGTK 2.50.4; Debian 12 runs with WebKitGTK 2.50.6. Whether it hangs on real hardware is not known: this is the emulated container. It was not diagnosed further.
+
+**The release folder.** `tools/ide/release-collect.sh` now owns it. Each driver calls it with its own kind (`--kind dmg`, `--kind AppImage`): the files of that kind become exactly the ones given, nothing of another kind is touched, and CHECKSUMS.txt is rewritten over every file there. `release-avalonia.sh` no longer deletes the version folder or checksums only `*.dmg`. `bash tools/ide/release-collect-test.sh` → "39 passing, 0 failures", including the case it exists for (a Linux run after a macOS run, and the reverse). `release-avalonia-linux.sh` is the Linux driver; it has not been run end to end, because its last step would put a non-release build into a release folder.
+
+**What `mutation-verification` found in Phase 3's scripts** (eleven warnings), and what was done:
+
+- **The first `release-collect.sh` could publish a stale file.** It only ever added, so a macOS re-run of one architecture would have left the other architecture's older disk image in the folder, checksummed and uploaded as current. The old delete-the-folder step had made that impossible. Fixed by the kind rule above, with a case for exactly that re-run.
+- Its writes were not atomic: files now arrive under temporary names and are moved in, CHECKSUMS.txt last. Dotfiles are no longer checksummed.
+- `release-avalonia.sh` now refuses a version that is not digits and dots before it builds, not after both slices are notarized.
+- `release-avalonia-linux.sh`: the story folder, the Docker engine and the runtime image are checked before the packaging; the file that launched is compared with the file collected.
+- `package-avalonia-linux.sh`: an artifact from an earlier run at the same version is removed first; a toolchain directory not named `toolchain` is refused.
+- `run-in-container.sh` refuses `/` and the home directory as its output directory. Five refusal cases were added for the packed-app subcommands (`run-in-container-test.sh` → "34 passing, 0 failures").
+- The tests' own weaknesses: every refusal now also runs against a populated folder, the success runs' exit codes are asserted, and the first state is verified with `shasum -c`.
+
+**The packager and the packed launch, run again on their final form** (10:15:22 to 10:16:51 CST, after the last edit to any script): `package-avalonia-linux: OK (x86_64)`, "packed toolchain is the workspace's own: Sharpee 5.8.0 · Chord 4.3.0", 112527864 bytes, sha256 `c066c739…8efc`; then `packaged-exit-state` → `bundled: True`, `tier: bundled`, `app exit state: done` at 22.2 s, "exited 0". The size is the same as the first run's and the hash is not: two packs of the same inputs are not byte-identical, so a published SHA-256 names one build and cannot be reproduced by rebuilding.
+
+**Named gaps, not closed:** `package-avalonia-linux.sh` and `release-avalonia-linux.sh` have no test suite. The packager's refusals have never been seen to fire except its Documentation tab check (in its first, wrong form), and the driver has never run. The packed launch's two own refusals ("did not recognize itself as installed", "did not resolve the toolchain inside its own package") have never been produced.
+
+**Still owed in Phase 3:** the real-hardware run (D-5 (b), the PC, after 2026-12-04), which is also where the AppImage *file* is first executed, where its FUSE needs are confirmed, and where Phase 2's other two owned gaps are settled.
+
 ## What this means for the decisions
 
 - **D-2 (container architecture).** The rule was "(a) if the emulated SDK builds and runs PaneHost.Tests cleanly, otherwise (b)". The SDK builds cleanly. The suite does not run cleanly as written: it reaches a result only in series. **Applied as (a), and this is Claude's reading of the rule, flagged for David:** (b) would not help, because (b) also runs the x86_64 tests under the same emulation; what (b) changes is where the compile and pack happen, and both of those are clean under (a). So one `linux/amd64` image does everything, with the suite run in series there.

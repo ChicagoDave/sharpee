@@ -171,7 +171,9 @@ public sealed class SettingsWindowTests : IDisposable
             ShellWindow.AppNameMenu = null;
             try
             {
-                var window = new ShellWindow(new RecordingPaneDoor(), Path.Combine(_scratch, "app-data"), runStartup: false);
+                // The macOS shape, named: the app-name menu exists only there, and left to the
+                // running platform this case failed on Linux, which builds the Windows shape.
+                var window = new ShellWindow(new RecordingPaneDoor(), Path.Combine(_scratch, "app-data"), runStartup: false, MenuShape.MacOS);
                 window.Show();
 
                 var items = appName.Items.OfType<NativeMenuItem>().ToList();

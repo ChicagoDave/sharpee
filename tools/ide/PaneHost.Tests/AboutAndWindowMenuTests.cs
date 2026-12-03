@@ -44,6 +44,19 @@ public sealed class AboutAndWindowMenuTests : IDisposable
         return window;
     }
 
+    /// <summary>
+    /// A window built to the macOS menu shape whatever platform the suite runs on. The
+    /// app-name menu and the Window menu's Zoom exist only in that shape, so the cases
+    /// about them name it, as WindowsMenuShapeTests names its own. Left to the running
+    /// platform's shape, they failed on Linux (2026-12-02), which builds the Windows one.
+    /// </summary>
+    private ShellWindow MacWindow()
+    {
+        var window = new ShellWindow(new RecordingPaneDoor(), Path.Combine(_scratch, "app-data"), runStartup: false, MenuShape.MacOS);
+        window.Show();
+        return window;
+    }
+
     // ── About ───────────────────────────────────────────────────────────────
 
     [Fact]
@@ -121,8 +134,8 @@ public sealed class AboutAndWindowMenuTests : IDisposable
             ShellWindow.AppNameMenu = null;
             try
             {
-                var window = Window();
-                var second = Window();
+                var window = MacWindow();
+                var second = MacWindow();
 
                 var headers = appName.Items.OfType<NativeMenuItem>().Select(i => i.Header).ToList();
                 Assert.Equal(new[] { "About Chord Ava", "-", "Settings…", "-", "Services", "Quit" }, headers); // "-" is Avalonia's separator
@@ -145,7 +158,7 @@ public sealed class AboutAndWindowMenuTests : IDisposable
     public Task the_window_menu_offers_bring_all_to_front_after_minimize_and_zoom() =>
         HeadlessShell.RunAsync(() =>
         {
-            var window = Window();
+            var window = MacWindow();
             var bar = NativeMenu.GetMenu(window)!;
             var windowMenu = bar.Items.OfType<NativeMenuItem>().Single(i => i.Header == "Window").Menu!;
 

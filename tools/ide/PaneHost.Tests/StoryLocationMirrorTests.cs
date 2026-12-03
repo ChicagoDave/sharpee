@@ -97,7 +97,13 @@ public sealed class StoryLocationMirrorTests
     [Fact]
     public void the_default_root_is_documents_itself_with_no_app_owned_folder()
     {
-        var documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        // The platform's Documents folder where it reports one. .NET reports an empty string
+        // on Linux when ~/Documents does not exist yet (a fresh account, a container), and
+        // there the root is ~/Documents all the same: the first story creates it.
+        var reported = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        var documents = reported.Length > 0
+            ? reported
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Documents");
 
         Assert.Equal(documents, new StoryLocationMirror().Root);
         Assert.Equal(documents, StoryHome.DefaultRoot);

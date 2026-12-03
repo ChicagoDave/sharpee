@@ -12,6 +12,12 @@
 // exercise the door Windows ships. The WKWebView handler naming below does nothing
 // on another backend; the shim posts through chrome.webview there.
 //
+// AND THE LINUX DOOR (2026-12-03, the Linux download plan's D-3 (a)). It served all
+// three panes on WebKitGTK in a container on 2026-12-02. Linux needed one thing of its
+// own: the shim's third route, to the handler Avalonia's GTK backend names
+// (PaneServer.GtkHandlerName). The X11 GDK backend is also stated below. The custom-scheme
+// door (webkit_web_context_register_uri_scheme) is the recorded upgrade.
+//
 // Public interface: LoopbackPaneDoor.
 // Owner context: tools/ide — the Avalonia desktop head's host layer.
 
@@ -91,11 +97,28 @@ public sealed class LoopbackPaneDoor : IPaneDoor
     /// Names the script-message handler before the WKWebView exists. WebKit will not
     /// accept a handler registered after creation, so this cannot move into Open.
     /// </summary>
-    private void OnEnvironmentRequested(object? sender, EventArgs e)
+    private void OnEnvironmentRequested(object? sender, EventArgs e) => ConfigureEnvironment(e);
+
+    /// <summary>
+    /// Sets what each backend needs before its web view exists. WKWebView: the handler's
+    /// name. WebKitGTK: the X11 GDK backend, which Avalonia's GTK web view requires — with
+    /// GDK_BACKEND set to anything else (a Wayland session, say) it reports that "GTK
+    /// initialization is expected to fail" unless this is set. Avalonia.Controls.WebView
+    /// 12.1.0 already defaults it to true, so today this line changes nothing; it is here
+    /// so the requirement is stated by the door and does not ride on a default.
+    /// WebView2 needs nothing here.
+    /// </summary>
+    /// <param name="environment">The backend's environment-requested arguments.</param>
+    internal static void ConfigureEnvironment(EventArgs environment)
     {
-        if (e is AppleWKWebViewEnvironmentRequestedEventArgs apple)
+        switch (environment)
         {
-            apple.ScriptHandlerMessageName = PaneServer.HostHandlerName;
+            case AppleWKWebViewEnvironmentRequestedEventArgs apple:
+                apple.ScriptHandlerMessageName = PaneServer.HostHandlerName;
+                break;
+            case GtkWebViewEnvironmentRequestedEventArgs gtk:
+                gtk.ForceX11GdkBackend = true;
+                break;
         }
     }
 

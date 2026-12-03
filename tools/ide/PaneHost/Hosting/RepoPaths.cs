@@ -1,9 +1,10 @@
 // Every filesystem path PaneHost reads from or writes to, resolved rather than hard-coded.
 //
 // TWO HOMES, NOT ONE. PaneHost runs from a developer's checkout and from an installed
-// .app, and the assets live in different places in each. Product assets (the web panes,
-// the editor bridge, the vendored toolchain) ship inside Contents/Resources and are
-// resolved there when bundled. The development story is checkout-only and is therefore
+// app, and the assets live in different places in each. Product assets (the web panes,
+// the editor bridge, the vendored toolchain) ship inside the installed app — in
+// Contents/Resources of a macOS .app, beside the executable in a Linux package — and
+// are resolved there when bundled. The development story is checkout-only and is therefore
 // NULLABLE rather than assumed — a shipped app must not carry someone else's test story,
 // so absence is a supported state, not an error. Resolving GH #474: before this, every
 // path went through RepoRoot, which walks up for pnpm-workspace.yaml and THROWS when it
@@ -43,13 +44,26 @@ public static class RepoPaths
     private static readonly Lazy<string?> LazyBundleResources = new(ResolveBundleResources);
 
     /// <summary>
-    /// The bundle's <c>Contents/Resources</c> when running from an installed .app, else null.
-    /// The relocated layout (build-relocated-app.sh) puts the whole payload there, so the
-    /// running assembly's own directory IS Resources and the app's Info.plist is one level up.
+    /// The file the Linux packager writes beside the app's executable, and the only thing
+    /// that makes a directory a Linux package to this resolver. A marker and not a path
+    /// shape: an AppImage's payload sits at <c>usr/bin</c> under a mount point whose name
+    /// changes every launch, and an extracted or repackaged copy sits somewhere else again,
+    /// so there is no shape to recognize. Its content is the packed version, for a person
+    /// reading it; nothing parses it.
+    /// </summary>
+    internal const string LinuxBundleMarker = "chord-ava.bundle";
+
+    /// <summary>
+    /// The directory an installed app's product assets are resolved under, else null:
+    /// <c>Contents/Resources</c> in a macOS .app, and the executable's own directory in a
+    /// Linux package. The macOS relocated layout (build-relocated-app.sh) puts the whole
+    /// payload in Resources, so the running assembly's own directory IS Resources and the
+    /// app's Info.plist is one level up. The name says "Resources" on every platform because
+    /// that is the role, whatever the directory is called.
     /// </summary>
     public static string? BundleResources => LazyBundleResources.Value;
 
-    /// <summary>True when running from an installed .app rather than a checkout.</summary>
+    /// <summary>True when running from an installed app (a macOS .app, a Linux package) rather than a checkout.</summary>
     public static bool IsBundled => BundleResources is not null;
 
     /// <summary>The repository root, or null when running outside a checkout.</summary>
@@ -77,9 +91,32 @@ public static class RepoPaths
             var overridden = Environment.GetEnvironmentVariable("SHARPEE_IDE_DEV_OUT");
             if (!string.IsNullOrWhiteSpace(overridden)) return overridden;
 
-            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-            return Path.Combine(home, "Library", "Caches", "net.sharpee.panehost", "dev");
+            return DefaultDevOut(
+                OperatingSystem.IsLinux(),
+                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+                Environment.GetEnvironmentVariable("XDG_CACHE_HOME"));
         }
+    }
+
+    /// <summary>
+    /// The per-user cache directory <see cref="DevOut"/> falls back to. On Linux it is the
+    /// XDG cache: <c>$XDG_CACHE_HOME</c> when that is an absolute path, else
+    /// <c>~/.cache</c> (the XDG Base Directory rule; a relative value is ignored, as the
+    /// specification requires). Elsewhere it is the macOS caches directory, which is what
+    /// every platform got before Linux was given its own.
+    /// </summary>
+    /// <param name="linux">True on Linux.</param>
+    /// <param name="home">The user's home directory.</param>
+    /// <param name="xdgCacheHome">The value of <c>XDG_CACHE_HOME</c>, or null when unset.</param>
+    /// <returns>The directory; it is not created here.</returns>
+    internal static string DefaultDevOut(bool linux, string home, string? xdgCacheHome)
+    {
+        if (!linux) return Path.Combine(home, "Library", "Caches", "net.sharpee.panehost", "dev");
+
+        var cache = !string.IsNullOrWhiteSpace(xdgCacheHome) && Path.IsPathRooted(xdgCacheHome)
+            ? xdgCacheHome
+            : Path.Combine(home, ".cache");
+        return Path.Combine(cache, "net.sharpee.panehost", "dev");
     }
 
     /// <summary>
@@ -270,15 +307,43 @@ public static class RepoPaths
     /// .app, by requiring both the directory shape and the app's own Info.plist beside it.
     /// </summary>
     /// <returns>The bundle's Resources directory, or null when not bundled.</returns>
-    private static string? ResolveBundleResources()
+    private static string? ResolveBundleResources() =>
+        BundleResourcesFor(AppContext.BaseDirectory, CurrentBundleLayout);
+
+    /// <summary>How an installed app is laid out on the running platform.</summary>
+    internal static BundleLayout CurrentBundleLayout =>
+        OperatingSystem.IsMacOS() ? BundleLayout.MacApp
+        : OperatingSystem.IsLinux() ? BundleLayout.LinuxPackage
+        : BundleLayout.None;
+
+    /// <summary>
+    /// Decides whether <paramref name="baseDirectory"/> is an installed app's asset
+    /// directory, by the one rule its platform has. The rule is per platform on purpose: a
+    /// macOS bundle is recognized by its shape and its Info.plist, a Linux package by
+    /// <see cref="LinuxBundleMarker"/>, and neither rule is tried on the other's platform,
+    /// so a stray marker cannot make a .app's Resources something else and a directory that
+    /// happens to be called Contents/Resources is not a package on Linux.
+    /// </summary>
+    /// <param name="baseDirectory">The running assembly's directory.</param>
+    /// <param name="layout">The platform's layout.</param>
+    /// <returns>The asset directory, or null when this is not an installed app.</returns>
+    internal static string? BundleResourcesFor(string baseDirectory, BundleLayout layout)
     {
-        var resources = Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
-        if (!string.Equals(Path.GetFileName(resources), "Resources", StringComparison.Ordinal)) return null;
+        var resources = Path.TrimEndingDirectorySeparator(baseDirectory);
+        switch (layout)
+        {
+            case BundleLayout.MacApp:
+                if (!string.Equals(Path.GetFileName(resources), "Resources", StringComparison.Ordinal)) return null;
+                var contents = Path.GetDirectoryName(resources);
+                if (contents is null || !string.Equals(Path.GetFileName(contents), "Contents", StringComparison.Ordinal)) return null;
+                return File.Exists(Path.Combine(contents, "Info.plist")) ? resources : null;
 
-        var contents = Path.GetDirectoryName(resources);
-        if (contents is null || !string.Equals(Path.GetFileName(contents), "Contents", StringComparison.Ordinal)) return null;
+            case BundleLayout.LinuxPackage:
+                return File.Exists(Path.Combine(resources, LinuxBundleMarker)) ? resources : null;
 
-        return File.Exists(Path.Combine(contents, "Info.plist")) ? resources : null;
+            default:
+                return null;
+        }
     }
 
     /// <summary>The repository root, or null when there is no checkout above the assembly.</summary>
@@ -312,4 +377,20 @@ public static class RepoPaths
             $"No ancestor of '{AppContext.BaseDirectory}' contains {RootMarker}. " +
             "Set SHARPEE_REPO to the repository root.");
     }
+}
+
+/// <summary>How an installed copy of the app is laid out, which decides how it is recognized.</summary>
+internal enum BundleLayout
+{
+    /// <summary>A macOS .app: the payload in Contents/Resources, with Info.plist beside it.</summary>
+    MacApp,
+
+    /// <summary>A Linux package: the payload beside the executable, with <see cref="RepoPaths.LinuxBundleMarker"/> in it.</summary>
+    LinuxPackage,
+
+    /// <summary>
+    /// No installed layout is recognized on this platform yet, so the app always resolves
+    /// from a checkout. Windows is here until its own installer defines one.
+    /// </summary>
+    None,
 }

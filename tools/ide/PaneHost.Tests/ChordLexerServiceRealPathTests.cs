@@ -61,8 +61,24 @@ public sealed class ChordLexerServiceRealPathTests
     }
 
     /// <summary>Builds editor-bridge/dist/lexer-server.js from the checkout with the bridge's own build.mjs.</summary>
+    /// <remarks>
+    /// With <c>SHARPEE_IDE_EDITOR_BRIDGE_PREBUILT=1</c> the build is the harness's and this
+    /// only requires its result. That is for a run that cannot build here: the Linux
+    /// container mounts the checkout read-only, and the checkout's esbuild is the Mac's
+    /// binary. `tools/ide/linux/run-in-container.sh test` builds the bridge on the host
+    /// first, from the same source with the same build.mjs, and sets the variable. The
+    /// bundle is plain JavaScript, and what these tests then prove is unchanged: the real
+    /// service, under the vendored Node of the platform running them.
+    /// </remarks>
     internal static async Task BuildBridgeAsync()
     {
+        if (Environment.GetEnvironmentVariable("SHARPEE_IDE_EDITOR_BRIDGE_PREBUILT") == "1")
+        {
+            Assert.True(File.Exists(RepoPaths.EditorBridge),
+                $"SHARPEE_IDE_EDITOR_BRIDGE_PREBUILT=1 says the harness built the bridge, and there is no bundle at {RepoPaths.EditorBridge}");
+            return;
+        }
+
         var bridge = Path.Combine(RepoPaths.RepoRoot, "tools", "ide", "editor-bridge");
         var stderr = new List<string>();
         var exit = await new NativeHostServices(null).RunAsync(RepoPaths.Node,

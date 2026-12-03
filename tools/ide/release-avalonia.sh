@@ -74,6 +74,9 @@ done
 
 [ -n "$VERSION" ] || VERSION="$(sed -n 's/^ *CFBundleShortVersionString: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' "$IDE_DIR/project.yml" | head -1)"
 [ -n "$VERSION" ] || die "could not read CFBundleShortVersionString from project.yml; pass --version."
+# Refused here and not twenty minutes later: release-collect.sh takes digits and
+# dots only, and would otherwise say so after both slices were notarized.
+case "$VERSION" in *[!0-9.]*) die "'$VERSION' is not a version (digits and dots only)." ;; esac
 
 # --- Preconditions -------------------------------------------------
 # Everything Apple needs is checked before the first ten-minute build, so a
@@ -193,16 +196,20 @@ done
 # --- Collect what has to be uploaded ----------------------------------
 # downloads/ mirrors the server and holds only files that are served. The
 # checksums verify the transfer and stay beside it.
+#
+# Handed to release-collect.sh, which owns the folder: the disk images there
+# become exactly this run's (an earlier .dmg this run does not give again is
+# removed, as it was when this script deleted the folder), nothing of another
+# kind is touched, and CHECKSUMS.txt is rewritten over everything there. This
+# script used to delete the version folder first and checksum only its own
+# `*.dmg`, which would have removed and left unlisted the Linux artifact that
+# now shares it.
 say "Collecting release-avalonia/$VERSION/"
-readonly OUT="$IDE_DIR/release-avalonia/$VERSION"
-rm -rf "$OUT"
-mkdir -p "$OUT/downloads"
+DISK_IMAGES=()
 for arch in $ARCH_LIST; do
-  cp "$IDE_DIR/release-avalonia/$arch/$PACK_ID-$VERSION-$arch.dmg" "$OUT/downloads/"
+  DISK_IMAGES+=("$IDE_DIR/release-avalonia/$arch/$PACK_ID-$VERSION-$arch.dmg")
 done
-( cd "$OUT/downloads" && shasum -a 256 "$PACK_ID-$VERSION"-*.dmg ) > "$OUT/CHECKSUMS.txt" \
-  || die "could not write CHECKSUMS.txt."
+bash "$IDE_DIR/release-collect.sh" "$VERSION" --kind dmg "${DISK_IMAGES[@]}" \
+  || die "could not collect the disk images into release-avalonia/$VERSION/."
 
 say "Done — $PACK_TITLE $VERSION"
-ls -la "$OUT/downloads"
-cat "$OUT/CHECKSUMS.txt"

@@ -166,7 +166,7 @@ public sealed class GameErrorsView : Grid
                 var line = new TextBlock
                 {
                     Text = "at " + frame.Display,
-                    FontFamily = new FontFamily("Menlo, Consolas, monospace"), FontSize = 11,
+                    FontFamily = new FontFamily(FontPreference.MonoChain), FontSize = 11,
                     Margin = new Thickness(24, 0, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis,
                     Foreground = frame.Location is not null ? ThemeTokens.Accent : ThemeTokens.ForegroundFaint,
                     Background = Brushes.Transparent,

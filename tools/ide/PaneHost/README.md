@@ -69,9 +69,12 @@ environment variable instead:
 | `SHARPEE_IDE_CAPABILITY_STORY` | that fixture's `.story` file | the capability tests |
 | `SHARPEE_IDE_WORLD_INDEX` | a world-index JSON for the map surface | optional — the map draws empty and logs why |
 
-Two more are overrides rather than requirements: `SHARPEE_REPO` (skip root discovery) and
+Three more are overrides rather than requirements: `SHARPEE_REPO` (skip root discovery),
 `SHARPEE_IDE_DEV_OUT` (where probe logs land; defaults to
-`~/Library/Caches/net.sharpee.panehost/dev`, never inside the repository).
+`~/Library/Caches/net.sharpee.panehost/dev`, or on Linux to the XDG cache,
+`$XDG_CACHE_HOME/net.sharpee.panehost/dev` with `~/.cache` when that is unset; never inside
+the repository), and `SHARPEE_IDE_EDITOR_BRIDGE_PREBUILT=1`, which tells the tests the
+editor bridge was built for them (see "Linux" below).
 
 **The capability tests fail loudly when a variable is unset — they do not skip.** A skipped
 real-path test reports green without exercising anything, which is the GH #435 pattern. Rule
@@ -125,6 +128,45 @@ stdout, `schemaVersion` 2, no diagnostics, and a non-blank `ir.meta.title`:
 ```bash
 "$SHARPEE_IDE_TOOLCHAIN/bin/sharpee" compose "$SHARPEE_IDE_CAPABILITY_STORY" --json
 ```
+
+## Linux
+
+Linux x86_64 is built, tested and launched in a container on the Mac, through one script.
+`linux-arm64` is out of scope. The image carries the pins above and no Node, so every
+`node` a run uses is the vendored toolchain's.
+
+```bash
+bash tools/ide/vendor-toolchain.sh ~/Library/Caches/net.sharpee.panehost/linux/stage --target linux --arch x86_64
+bash tools/ide/linux/run-in-container.sh image       # once, and after a Dockerfile change
+bash tools/ide/linux/run-in-container.sh test        # PaneHost.Tests on Linux
+bash tools/ide/linux/run-in-container.sh publish     # self-contained linux-x64
+bash tools/ide/linux/run-in-container.sh exit-state test-stories/scullery
+```
+
+`test` needs the same two capability-fixture variables as the Mac run; it copies the fixture
+and never writes to yours. What is different about a Linux run, each with its reason in
+`docs/work/chord-ava-linux-download/findings.md`:
+
+- **The checkout is mounted read-only**, and build output goes outside it. So the editor
+  bridge is built on the host first and the tests are told so
+  (`SHARPEE_IDE_EDITOR_BRIDGE_PREBUILT=1`).
+- **The test collections run in series.** With xUnit's default parallel collections the
+  suite stalls in the emulated container. It does not stall on native arm64 Linux, and it
+  has not been run on real x86_64 hardware.
+- **An AppImage file cannot be executed in the container**, only its extracted payload:
+  the emulator's binfmt rule does not match the AppImage marker in the file's header.
+
+What the head does differently on Linux, each decided in one place and pinned in
+`PaneHost.Tests/LinuxHostTests.cs` and `PaneShimRouteTests.cs`:
+
+| | Linux | Where |
+| --- | --- | --- |
+| Pane messages | through `webkit.messageHandlers.postAvWebViewMessage`, the handler Avalonia's WebKitGTK backend names | `Hosting/PaneServer.cs` (the shim) |
+| Installed app | recognized by a `chord-ava.bundle` file beside the executable | `Hosting/RepoPaths.cs` |
+| Menu | the Windows shape: bar in the window, Ctrl shortcuts | `Shell/MenuShape.cs` |
+| Fixed-pitch text | DejaVu Sans Mono, Liberation Mono or Noto Sans Mono, by name | `Shell/FontPreference.cs` |
+| Reveal a file | the FileManager1 session-bus call, then `xdg-open` on the folder | `Shell/FileReveal.cs` |
+| Default author | the password database's full name (`getent passwd`) | `Shell/StoryScaffold.cs` |
 
 ## Generated protocol types
 

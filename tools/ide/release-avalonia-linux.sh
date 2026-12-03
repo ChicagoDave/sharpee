@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# release-avalonia-linux.sh — take Chord Ava for Linux x86_64 from source to a
+# proven AppImage in the release folder, beside the macOS disk images.
+#
+# Public interface:
+#   release-avalonia-linux.sh [--version X.Y.Z] [--story DIR] [--skip-distributions]
+#     --version             the app's version (default: tools/ide/project.yml's)
+#     --story               the story folder the launch proofs open
+#                           (default: test-stories/scullery; it is copied, never written to)
+#     --skip-distributions  do not repeat the per-distribution launches (they
+#                           take about twenty minutes and inform the page's
+#                           requirement line, not this artifact's fitness)
+#   Produces release-avalonia/<version>/downloads/ChordAva-<version>-x86_64.AppImage
+#   and rewrites release-avalonia/<version>/CHECKSUMS.txt.
+# Owner context: tools/ide — Linux release tooling for the Avalonia desktop head.
+#
+# A DRIVER, NOT A SECOND PIPELINE, as release-avalonia.sh is for macOS.
+# package-avalonia-linux.sh owns building, staging, packing and the proof that
+# the packed toolchain builds a story. This script adds what that one stops
+# short of: the packed app LAUNCHED, and the artifact collected.
+#
+# NOTHING IS COLLECTED THAT HAS NOT LAUNCHED. The AppImage goes into the release
+# folder only after its own payload has run the authoring loop to "app exit
+# state: done" in the runtime image, which has no SDK, no Node and no checkout.
+#
+# UNSIGNED, AND NO UPDATE FEED, for the reasons package-avalonia-linux.sh and
+# release-avalonia.sh give. vpk's .nupkg and feed files stay in the container's
+# output directory and are not collected.
+#
+# WHAT THIS CANNOT PROVE, stated so a green run is not over-read: the container
+# is an emulated x86_64 and cannot execute the AppImage FILE, only its payload.
+# The file itself running, off FUSE, on real hardware is the run on a real
+# machine (the Linux download plan's D-5), which is not this script's.
+set -euo pipefail
+
+readonly IDE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+readonly REPO_ROOT="$(cd -- "$IDE_DIR/../.." && pwd)"
+readonly CONTAINER="$IDE_DIR/linux/run-in-container.sh"
+readonly PACK_ID="ChordAva"
+readonly ARCH="x86_64"
+
+die()  { printf '\nrelease-avalonia-linux: %s\n' "$*" >&2; exit 1; }
+say()  { printf '\n=== %s\n' "$*"; }
+
+# --- Arguments -----------------------------------------------------
+readonly USAGE="usage: release-avalonia-linux.sh [--version X.Y.Z] [--story DIR] [--skip-distributions]"
+VERSION=""
+STORY="$REPO_ROOT/test-stories/scullery"
+DISTRIBUTIONS=1
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --version) [ $# -ge 2 ] || die "--version needs a value ($USAGE)"; VERSION="$2"; shift 2 ;;
+    --story)   [ $# -ge 2 ] || die "--story needs a folder ($USAGE)";  STORY="${2%/}"; shift 2 ;;
+    --skip-distributions) DISTRIBUTIONS=0; shift ;;
+    *) die "unknown argument '$1' ($USAGE)" ;;
+  esac
+done
+[ -n "$VERSION" ] || VERSION="$(sed -n 's/^ *CFBundleShortVersionString: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' "$IDE_DIR/project.yml" | head -1)"
+[ -n "$VERSION" ] || die "could not read CFBundleShortVersionString from project.yml; pass --version."
+case "$VERSION" in *[!0-9.]*) die "'$VERSION' is not a version." ;; esac
+
+# --- Preconditions -------------------------------------------------
+# Everything the launch needs is checked before the packaging, which takes
+# minutes: a story it cannot open, or a missing runtime image, costs seconds.
+[ -d "$STORY" ] || die "no story folder at '$STORY'."
+[ -n "$(find "$STORY" -maxdepth 1 -name '*.story' -print -quit)" ] || die "'$STORY' holds no .story file."
+case "$(basename "$STORY")" in *"'"*) die "the story folder's name contains a single quote, which the launch does not pass through." ;; esac
+command -v docker >/dev/null || die "docker is not on PATH."
+docker info >/dev/null 2>&1 || die "the Docker engine is not running."
+readonly RUNTIME_IMAGE="${CHORD_AVA_LINUX_RUNTIME_IMAGE:-chord-ava-linux-runtime:1}"
+docker image inspect "$RUNTIME_IMAGE" >/dev/null 2>&1 \
+  || die "no image '$RUNTIME_IMAGE'. Build it first: bash tools/ide/linux/run-in-container.sh image"
+
+readonly ARTIFACT="$IDE_DIR/release-avalonia/linux-$ARCH/$PACK_ID-$VERSION-$ARCH.AppImage"
+# What the launch proofs run: the packed file in the container's output directory.
+readonly LAUNCHED="${CHORD_AVA_LINUX_OUT:-$HOME/Library/Caches/net.sharpee.panehost/linux/out}/pack/Releases/$PACK_ID.AppImage"
+
+say "$ARCH — Chord Ava $VERSION for Linux"
+bash "$IDE_DIR/package-avalonia-linux.sh" --version "$VERSION" \
+  || die "package-avalonia-linux.sh failed."
+[ -s "$ARTIFACT" ] || die "packaging reported success but wrote no $ARTIFACT."
+
+say "Launching the packed app in the runtime image"
+bash "$CONTAINER" packaged-exit-state "$STORY" \
+  || die "the packed app did not complete its launch (output above). Nothing was collected."
+
+if [ "$DISTRIBUTIONS" = 1 ]; then
+  say "Launching the packed app on each distribution release"
+  bash "$CONTAINER" packaged-distributions "$STORY" \
+    || die "the per-distribution survey could not run (output above). Nothing was collected."
+fi
+
+# The file that launched and the file being collected are two copies. They are
+# compared, so "nothing is collected that has not launched" is checked and not
+# merely true while nothing runs in between.
+cmp -s "$LAUNCHED" "$ARTIFACT" \
+  || die "the AppImage that launched ($LAUNCHED) is not the one named for release ($ARTIFACT). Nothing was collected."
+
+say "Collecting release-avalonia/$VERSION/"
+bash "$IDE_DIR/release-collect.sh" "$VERSION" --kind AppImage "$ARTIFACT" \
+  || die "could not collect the AppImage into release-avalonia/$VERSION/."
+
+say "Done — Chord Ava $VERSION for Linux"

@@ -158,6 +158,40 @@ bash "$IDE_DIR/vendor-toolchain.sh" "$PUBLISH" --arch "$ARCH"
 # someone else's test story.
 step "Staging product assets"
 readonly SWIFT_RESOURCES="$IDE_DIR/SharpeeIDE/Resources"
+
+# THE DOCS BUNDLE IS REBUILT HERE, EVERY RUN, AND ITS VERSION ASSERTED. It is a
+# committed bundle that only the Swift head's Xcode pre-build step ever rebuilt,
+# so this script used to ship whatever was last committed: Chord Ava 2.0.0 went
+# out on 2026-12-02 with a Documentation tab built on 2026-11-25, its Chord
+# section labelled 4.1.0 beside a 4.3.0 toolchain (David, 2026-12-03). The
+# rebuild alone is not the guard, because build-docs-tab.sh WARNS and exits 0
+# when it finds no node; the assertion below is. Same reasoning as the lexer
+# bridge further down: nothing staged into a release is taken from disk on trust.
+#
+# Two assertions, because build-docs-tab.sh has three ways to exit 0 without
+# building (no node, no build.mjs, or a failed build under DOCS_TAB_OPTIONAL=1),
+# each of which prints a warning in place of the build's own closing line. So
+# that line is required: "docs tab: N pages … (Chord X)" is printed only by a
+# build that ran to its end in THIS run. (A file-time check was tried first and
+# is wrong: a rebuild whose output is identical leaves the files' times alone,
+# which the Linux packager found on its first run, 2026-12-03.)
+[ -f "$IDE_DIR/web/docs-tab/build.mjs" ] || die "no $IDE_DIR/web/docs-tab/build.mjs — the Documentation tab cannot be rebuilt."
+WORKSPACE_CHORD_VERSION="$(sed -n "s/^export const CHORD_LANGUAGE_VERSION = '\([0-9][0-9.]*\)'.*/\1/p" "$REPO_ROOT/packages/chord/src/version.ts" | head -1)"
+[ -n "$WORKSPACE_CHORD_VERSION" ] || die "could not read CHORD_LANGUAGE_VERSION from packages/chord/src/version.ts."
+DOCS_BUILD_OUTPUT="$(env -u DOCS_TAB_OPTIONAL bash "$IDE_DIR/build-docs-tab.sh" 2>&1)" \
+  || { echo "$DOCS_BUILD_OUTPUT" >&2; die "the Documentation tab bundle failed to build."; }
+case "$DOCS_BUILD_OUTPUT" in
+  *"docs tab: "*" pages "*"(Chord $WORKSPACE_CHORD_VERSION)"*) ;;
+  *) echo "$DOCS_BUILD_OUTPUT" >&2
+     die "build-docs-tab.sh exited 0 without building the bundle for Chord $WORKSPACE_CHORD_VERSION (output above).
+  The bundle on disk is from an earlier build and must not be shipped as this one's." ;;
+esac
+DOCS_CHORD_VERSION="$(sed -n 's/.*"chordLanguageVersion":"\([0-9][0-9.]*\)".*/\1/p' "$SWIFT_RESOURCES/docs-tab/docs-index.json" | head -1)"
+[ "$DOCS_CHORD_VERSION" = "$WORKSPACE_CHORD_VERSION" ] || die "the Documentation tab bundle documents Chord '${DOCS_CHORD_VERSION:-unknown}', and the workspace is Chord $WORKSPACE_CHORD_VERSION.
+  build-docs-tab.sh did not rebuild it (it only warns when it finds no node).
+  A release must not carry documentation for a language its own compiler does not speak."
+echo "    docs-tab documents Chord $DOCS_CHORD_VERSION, the workspace's own"
+
 for asset in testing-surface docs-tab play-themes; do
   [ -d "$SWIFT_RESOURCES/$asset" ] || die "missing product asset: $SWIFT_RESOURCES/$asset"
   cp -a "$SWIFT_RESOURCES/$asset" "$PUBLISH/$asset"

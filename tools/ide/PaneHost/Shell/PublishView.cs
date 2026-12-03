@@ -50,13 +50,13 @@ public sealed class PublishView : Grid
     private readonly Button _cancel = new() { Content = "Cancel", FontSize = 11, IsVisible = false };
     private readonly Button _reveal = new() { Content = RevealTitle, FontSize = 11, IsVisible = false };
 
-    /// <summary>The Reveal button's title: the macOS head's on macOS, the file manager's own name on Windows.</summary>
-    public static string RevealTitle => OperatingSystem.IsWindows() ? "Show in Explorer" : "Reveal in Finder";
+    /// <summary>The Reveal button's title on the running platform (<see cref="FileReveal.Title"/>).</summary>
+    public static string RevealTitle => FileReveal.Title(FileReveal.Current);
     private readonly TextBlock _result = new() { FontSize = 11, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBox _output = new()
     {
         IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, BorderThickness = new Thickness(0),
-        FontFamily = new FontFamily("Menlo, Consolas, monospace"), FontSize = 11,
+        FontFamily = new FontFamily(FontPreference.MonoChain), FontSize = 11,
     };
     private bool _hasStory;
 

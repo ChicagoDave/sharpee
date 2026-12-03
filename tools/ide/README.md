@@ -218,8 +218,40 @@ Notarization is a separate step through `notary-submit.py`. `--no-sign`
 produces a bundle for rehearsal only: it cannot be shipped. It is ad-hoc signed
 after relocation, with no certificate, because patching the AppHost breaks the
 signature `dotnet publish` gave it, and Apple silicon will not launch arm64 code
-whose signature does not match (#702). No hosting or update feed exists for this
-head.
+whose signature does not match (#702). No update feed exists for this head.
+It also rebuilds the Documentation tab bundle and stops when that bundle was not
+built in the same run for the workspace's Chord version (#880).
+`release-avalonia.sh` drives it for both architectures, notarizes, builds the
+disk images and hands them to `release-collect.sh`.
+
+**Avalonia head, Linux x86_64.** Built from the Mac, in a container. Unsigned
+(the SHA-256 is published beside it); `linux-arm64` is out of scope.
+
+```bash
+bash tools/ide/linux/run-in-container.sh image   # once: the build and runtime images
+bash tools/ide/release-avalonia-linux.sh         # package, launch, collect
+bash tools/ide/package-avalonia-linux.sh         # the package alone
+```
+
+`package-avalonia-linux.sh` builds the editor bridge and the Documentation tab,
+assembles the Linux toolchain, publishes in the container, stages the product
+assets and a `chord-ava.bundle` marker beside the app, packs an AppImage with
+`vpk`, and proves the toolchain inside it. `release-avalonia-linux.sh` then
+launches the packed app in an image that holds no SDK, no Node and no checkout,
+and collects the AppImage only if that launch completes. It needs the Docker
+engine running, `node` on the host, and a current `./repokit build`.
+
+Two limits of the container, so a green run is not over-read: it cannot execute
+the AppImage file itself (only its payload), and it is an emulated x86_64. A run
+on real hardware is a separate, manual step. The per-distribution results that
+the download page's requirement line comes from are printed by
+`run-in-container.sh packaged-distributions <story-folder>`.
+
+**One release folder.** Every driver hands its finished artifacts to
+`release-collect.sh <version> <artifact>...`, which adds or replaces them under
+`release-avalonia/<version>/downloads/` and rewrites `CHECKSUMS.txt` over every
+file there. No driver deletes that folder, so a macOS run and a Linux run for
+one version can happen on different days in either order.
 
 ## Decision records
 

@@ -91,16 +91,63 @@ public partial class ShellWindow
     /// <param name="path">The file.</param>
     private void RevealFile(string path)
     {
+        // Every failure is reported in the window, whatever its type: this runs from a
+        // button's handler, where an escaped exception would take the app down.
         try
         {
-            using var _ = OperatingSystem.IsWindows()
-                ? System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + path + "\"")
-                : System.Diagnostics.Process.Start("open", new[] { "-R", path });
+            var failure = RunReveal(FileReveal.Commands(FileReveal.Current, path),
+                TimeSpan.FromMilliseconds(FileReveal.BusReplyMilliseconds));
+            if (failure is not null) Report($"reveal failed: {failure}");
         }
         catch (Exception ex)
         {
             Report($"reveal failed: {ex.GetType().Name}: {ex.Message}");
         }
+    }
+
+    /// <summary>
+    /// Tries each reveal command in order and stops at the first that takes, as its
+    /// <see cref="RevealAnswer"/> defines taking. A command that must exit 0 and has not
+    /// answered when the wait ends is stopped before the next is tried, so it cannot act
+    /// after the fallback already has.
+    /// </summary>
+    /// <param name="commands">The commands, first choice first.</param>
+    /// <param name="answerWait">How long a command that answers by exit code is waited on.</param>
+    /// <returns>Null when one took; otherwise why the last one did not.</returns>
+    internal static string? RunReveal(IReadOnlyList<RevealCommand> commands, TimeSpan answerWait)
+    {
+        string? failure = "no reveal command for this platform";
+        foreach (var command in commands)
+        {
+            try
+            {
+                var answers = command.Answer != RevealAnswer.StartedIsEnough;
+                var start = new System.Diagnostics.ProcessStartInfo(command.Program) { UseShellExecute = false };
+                if (command.RawArguments is { } raw) start.Arguments = raw;
+                else foreach (var argument in command.Arguments) start.ArgumentList.Add(argument);
+
+                using var process = System.Diagnostics.Process.Start(start);
+                if (process is null) { failure = $"{command.Program} did not start"; continue; }
+                if (!answers) return null;
+
+                if (process.WaitForExit(answerWait))
+                {
+                    if (process.ExitCode == 0) return null;
+                    failure = $"{command.Program} exited {process.ExitCode}";
+                    continue;
+                }
+
+                // Still running when the wait ended.
+                if (command.Answer == RevealAnswer.MustNotFail) return null;
+                try { process.Kill(entireProcessTree: true); } catch (InvalidOperationException) { /* it exited in between */ }
+                failure = $"{command.Program} did not answer in {answerWait.TotalSeconds:0.#} second(s)";
+            }
+            catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException or IOException)
+            {
+                failure = $"{command.Program}: {ex.GetType().Name}: {ex.Message}";
+            }
+        }
+        return failure;
     }
 
     /// <summary>
