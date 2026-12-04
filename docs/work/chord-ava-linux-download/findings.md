@@ -161,7 +161,7 @@ Inside the payload: `AppRun`, `ChordAva.desktop` (`Name=Chord Ava`, `X-AppImage-
 
 On real x86_64 hardware the kernel executes the file itself and this rule is never consulted. In this container, the packed app is launched from its payload instead: `unsquashfs -o 944632` (the runtime's length, read from the ELF header) extracts it, and `extracted/AppRun --app-exit-state …` under Xvfb starts the same head ("host: native host — .NET 10.0.8 on Ubuntu 24.04.5 LTS (X64)", "opened: id=scullery").
 
-**What the runtime needs from the host, read from its bytes and not yet run.** The first 944,632 bytes contain `type2-runtime`, `squashfuse`, `fusermount` and `FUSERMOUNT_PROG`, plus `APPIMAGE_EXTRACT_AND_RUN` and `--appimage-extract-and-run`. They do not contain `libfuse.so.2`. So this is the static runtime: it needs the kernel's FUSE and a `fusermount` program on the host, not the libfuse2 library that older AppImages needed and that Ubuntu 22.04 and later do not install. With no FUSE at all, the extract-and-run switch is the way in. None of this could be run here, for the reason above. It is confirmed on real hardware in Phase 3 (D-5).
+**What the runtime needs from the host, read from its bytes and not yet run.** The first 944,632 bytes contain `type2-runtime`, `squashfuse`, `fusermount` and `FUSERMOUNT_PROG`, plus `APPIMAGE_EXTRACT_AND_RUN` and `--appimage-extract-and-run`. They do not contain `libfuse.so.2`. So this is the static runtime: it needs the kernel's FUSE and a `fusermount` program on the host, not the libfuse2 library that older AppImages needed and that Ubuntu 22.04 and later do not install. With no FUSE at all, the extract-and-run switch is the way in. None of this could be run here, for the reason above. It is confirmed on real hardware in Phase 3 (D-5). *(Run on 2026-12-03 in an x86_64 guest: section 10.)*
 
 ## 6. Test-only web engine switches
 
@@ -292,12 +292,108 @@ run-in-container: packaged exit-state reached "app exit state: done" and exited 
 
 **Named gaps, not closed:** `package-avalonia-linux.sh` and `release-avalonia-linux.sh` have no test suite. The packager's refusals have never been seen to fire except its Documentation tab check (in its first, wrong form), and the driver has never run. The packed launch's two own refusals ("did not recognize itself as installed", "did not resolve the toolchain inside its own package") have never been produced.
 
-**Still owed in Phase 3:** the real-hardware run (D-5 (b), the PC, after 2026-12-04), which is also where the AppImage *file* is first executed, where its FUSE needs are confirmed, and where Phase 2's other two owned gaps are settled.
+**Still owed in Phase 3:** the real-hardware run (D-5 (b), the PC, after 2026-12-04), which is also where the AppImage *file* is first executed, where its FUSE needs are confirmed, and where Phase 2's other two owned gaps are settled. *(Superseded the same day: David ruled D-5 as (c), and section 10 is that run.)*
+
+## 10. D-5's run: the AppImage file in an x86_64 guest under QEMU (2026-12-03, session 7b37e3)
+
+**The guest.** `brew install qemu` (QEMU 11.1.4), then `limactl create --name=chord-ava-x86 --arch=x86_64 --vm-type=qemu --cpus=4 --memory=8 --disk=20 --plain template:ubuntu-24.04` with Lima 2.1.2. Inside it: `Linux 6.8.0-117-generic x86_64`, `Ubuntu 24.04.4 LTS`, `model name : QEMU TCG CPU version 2.5+`, 4 cores (Lima starts QEMU with `-accel tcg,thread=multi`). The kernel is x86_64, so it loads the AppImage itself and Rosetta's binfmt rule (item 5) is never consulted. The CPU is emulated in software: this is not real hardware.
+
+**The probe that led to the ruling** (13:49 to 13:56 CST), each step timed with `time`:
+
+| Step | Measured |
+| --- | --- |
+| `limactl create` (downloads the cloud image) | 17 s |
+| `limactl start`, to SSH ready | 45 s |
+| `apt-get install --no-install-recommends libgtk-3-0t64 libwebkit2gtk-4.1-0 xvfb xauth fonts-dejavu-core` | 2 m 42 s, once |
+| `limactl copy` of the 112,527,864-byte AppImage | 10 s |
+| `xvfb-run -a ./ChordAva-2.0.1-x86_64.AppImage --app-exit-state …/scullery.story` | `app exit state: done` at 101.9 s, exit 0, 1 m 51 s wall clock |
+| The same step in the Rosetta container (`dev-packaged-ubuntu-24.04/shell-log.txt`) | `app exit state: done` at 22.1 s |
+
+So the guest is about 4.6 times slower than the Rosetta container for this launch. David then ruled D-5 as (c): "record it in findings and use the vm for D-5".
+
+**The recorded run** (17:31 to 17:33 CST). The file is the one the packager made at 10:16 CST: `sha256sum` in the guest → `c066c7395ddcd1958d944dedc6e4b5e2aa782fe638576ec7b31f82a385158efc`, the same as `shasum -a 256` on the host. The guest held the page's two packages (`libgtk-3-0t64 3.24.41-4ubuntu1.3`, `libwebkit2gtk-4.1-0 2.52.6-0ubuntu0.24.04.2`), a display, one font, and no .NET, vpk, Node or checkout. The app was started from the AppImage file on an Xvfb display, with no variable naming a toolchain:
+
+```
+AppImage runtime version: https://github.com/AppImage/type2-runtime/commit/3d17002      (--appimage-version, exit 0)
+ChordAva-2.0.1-x86_64.AppImage on /tmp/.mount_ChordAInnbJd type fuse.ChordAva-2.0.1-x86_64.AppImage (ro,nosuid,nodev,…)
+[  16.488s]   host: native host — .NET 10.0.8 on Ubuntu 24.04.4 LTS (X64); pid 1494
+[  16.490s]   toolchain: /tmp/.mount_ChordAInnbJd/usr/bin/toolchain/bin/sharpee (tier: bundled)
+[  16.490s]   bundled: True
+[  50.861s]   Play: page → host, ping arrived — exit-state:Play        (and the same for Docs and Testing)
+[  73.410s]   tests: status=tests passed, streamed=27 line(s)
+[  92.333s] publish: exit 0, succeeded=True, zip=…/dev-out/scullery-exit-state.zip
+[ 103.110s] app exit state: done
+app exit: 0, wall: 112 s          (no AppImage mount is left after exit)
+```
+
+That is the story opened, built, composed, played, its tree run and published, by the shipped file. Nine screenshots were taken while it ran; the window draws as it does on macOS, with the in-window menu bar, the fixed-pitch editor face, and the status bar reading "Chord Ava 2.0.1 · Sharpee 5.8.0 / Chord 4.3.0".
+
+**What the AppImage needs from FUSE, now run and not read from bytes** (item 5's open question):
+
+- Stock Ubuntu 24.04 needs nothing added. `/dev/fuse` is mode 666, `fusermount` and `fusermount3` are on PATH, and `libfuse2` is not installed. The static runtime mounted without it.
+- With FUSE unusable (`/dev/fuse` set to mode 000 for one launch, then restored), the file exits 127 and says: "fuse: failed to open /dev/fuse: Permission denied … Cannot mount AppImage, please check your FUSE setup."
+- The way in without FUSE works. `./ChordAva-2.0.1-x86_64.AppImage --appimage-extract-and-run --app-exit-state …` (17:35 CST) ran from `/tmp/appimage_extracted_06a36427d1cac26ad9676ce13002df68`, logged `bundled: True` and `tier: bundled`, reached `app exit state: done` at 91.4 s and exited 0 in 123 s. That folder was still in `/tmp` afterwards; whether the runtime is meant to remove it was not looked into.
+
+**The three items carried from Phase 2, and where each landed:**
+
+| Item | Result in the guest |
+| --- | --- |
+| The default author on an account with a full name | **Closed.** The guest's entry is `david:x:501:1000:David Cornelson:…`, and the story the app scaffolded reads `authors:` / `David Cornelson`. That is the real `getent` call with a real full name. |
+| The Reveal button | **Works when the file manager is already running. Opens two windows when it is not.** Details below. |
+| PaneHost.Tests with parallel collections | **Not run.** It needs the .NET SDK, the checkout, the toolchain and the fixture inside the guest, none of which the artifact's proof needs. David was told before the ruling that a result under a second emulator says little about the stall. The series run in the container stays the Linux gate. |
+
+**Reveal, for real** (Nautilus 46.4 installed in the guest, a session bus from `dbus-run-session`):
+
+- The app's own command (`FileReveal.Commands`), sent by hand with Nautilus already running: `dbus-send … ShowItems` → `method return`, exit 0 after 0.03 s, and Nautilus shows the folder with `scullery-exit-state.zip` selected ("“scullery-exit-state.zip” selected (498.2 kB)" in its status line).
+- The same command with Nautilus not yet running: "Error org.freedesktop.DBus.Error.NoReply: Did not receive a reply", exit 1 after 3.04 s. Nautilus still started, and still opened the folder with the file selected a few seconds later.
+- The app's own button. The app was started as a user would start it (no driver flag), Build ▸ Publish… was chosen, the native GTK save dialog wrote `~/scullery.zip` (498,157 bytes), and "Show in File Manager" was pressed with no file manager running. `xdotool` then listed **two** Nautilus windows from that one press. A second press, with Nautilus now running, opened no third.
+
+So the comment in `tools/ide/PaneHost/Shell/FileReveal.cs` ("a file manager that starts slowly is not left to answer after the fallback has already opened a second window") does not hold: `--reply-timeout` ends the wait, not the call. The bus has already started the file manager and delivered `ShowItems`, and the fallback's `xdg-open` then opens the folder again. The 3 seconds were missed here under emulation, where everything is several times slower; whether a cold Nautilus misses them on real hardware is not known. No fix was made in this run; section 11 has the fix and the one-window result. In both windows Nautilus sat at "Loading…" on the home folder for over a minute, so the selection was not seen through the button, only through the hand-sent command.
+
+**Seen on the way, not Linux gaps in the head:**
+
+- **The Documentation tab opens on macOS-only wording.** Its first page reads "Chord Writer is a macOS app" and "An Apple silicon Mac running macOS 11 or later". The text is `website/src/app/chord-writer/content.mdx` lines 1 and 7, which Phase 4 corrects for the site. The app bundles that page at package time, so a 2.0.1 built before Phase 4's edit ships the old sentences in all three downloads.
+- The publish output's two emoji drew as empty boxes. The guest has one font and no emoji font; a desktop install has one.
+- The right panel's tab strip shows six of its eight tabs at the panel's width; Publish and World are past the edge. Whether macOS shows the same was not checked.
+
+**What this run is not.** No real CPU, no GPU, no desktop session and no window manager, and nobody but Claude has looked at the pictures. The screenshots and the full logs are in the guest under `~/d5/runs/` (the guest is stopped, not deleted); nothing from this run is in the repository except this section.
+
+## 11. The two fixes, and the 2.0.1 release built (2026-12-03, session 7b37e3)
+
+David's "a" to "Fix both, then build": the Reveal defect and the Documentation tab's wording are fixed before the one 2.0.1 build.
+
+**Reveal.** The bus call is now `RevealAnswer.MustNotFail` with a 30-second reply timeout, watched for 3 seconds (`FileReveal.AnswerWaitMilliseconds`, and `BusReplyMilliseconds` derived as ten times it). Still waiting when the watch ends counts as taken; only a refusal inside the watch reaches `xdg-open`. Three real-process cases were added to `LinuxHostTests`: a slow first command is left to finish and the fallback never runs; a refusal inside the watch reaches the fallback; a failure after the watch is silent.
+
+- That last case is a cost, accepted and written in the file's header: a file manager the bus starts and that then hangs or dies shows nothing and reports nothing, where before the folder at least opened. `mutation-verification` raised it; it also confirmed macOS and Windows are unchanged.
+- One warning is left as a named gap: no test fails if `RevealFile` is handed the wrong one of the two constants.
+
+**The wording.** `website/src/app/chord-writer/content.mdx`: the opening line now says "a desktop app for macOS and Linux", and "What you need" names macOS 12 or later on Apple silicon or Intel (the old line said macOS 11 and Apple silicon only) and an x86_64 Linux desktop with WebKitGTK 4.1, pointing at the download page for the package. It names no distribution, so D-6 is untouched. The Documentation tab bundle was rebuilt from it by the packagers.
+
+**Both suites on the final code:** macOS → `Passed!  - Failed:     0, Passed:   758, Skipped:     0, Total:   758, Duration: 53 s`; Linux, `bash tools/ide/linux/run-in-container.sh test` → `Passed!  - Failed:     0, Passed:   758, Skipped:     0, Total:   758, Duration: 2 m 33 s`. 758 is 755 plus the three new cases.
+
+**The release.** `tools/ide/project.yml` moved to 2.0.1 (build 9). Packages are unchanged since the toolchain was last built (`git diff --stat 4b0e1675e HEAD -- packages stories` shows one test file and Dungeo's stamped date), so no `./repokit build` was run.
+
+- `bash tools/ide/release-avalonia.sh` (17:52 to 18:06 CST) → exit 0. Both slices: "bundled toolchain is the workspace's own: Sharpee 5.8.0 · Chord 4.3.0", "PASS — the bundled toolchain is self-contained", app and disk image each "status: Accepted" and "source=Notarized Developer ID", "Done — Chord Ava 2.0.1".
+- `bash tools/ide/release-avalonia-linux.sh` (18:06 to 18:15 CST) → exit 0, its first run end to end. "package-avalonia-linux: OK (x86_64) — …/ChordAva-2.0.1-x86_64.AppImage", 112527864 bytes, packed toolchain "PASS", "packed toolchain is the workspace's own: Sharpee 5.8.0 · Chord 4.3.0"; "packaged exit-state reached "app exit state: done" and exited 0" (at 24.1 s); "Done — Chord Ava 2.0.1 for Linux".
+- The per-distribution launches, on the release file: Ubuntu 24.04, Ubuntu 26.04, Debian 12 and Debian 13 "launched: app exit state done, bundled, exited 0"; Ubuntu 22.04 failed at the limit (exit 124) and Fedora 45 with its one package failed (exit 134), both as in section 9.
+- The release folder, `tools/ide/release-avalonia/2.0.1/downloads/` (gitignored), checked with `shasum -a 256 -c ../CHECKSUMS.txt` → "OK" for all three:
+
+| File | Bytes | SHA-256 |
+| --- | --- | --- |
+| `ChordAva-2.0.1-arm64.dmg` | 111,622,027 | `7d2720d3e9f56a2251b3cd98fae5899fc99d30bae5177b73081c9b56baca4b72` |
+| `ChordAva-2.0.1-x86_64.dmg` | 119,364,595 | `4eef4566142e2264a8291922b5893fc9fe350961999d72fa058afcc50ca9bc8e` |
+| `ChordAva-2.0.1-x86_64.AppImage` | 112,527,864 | `2813347ea625bbda97a4d9a66231e4c2a8aee31c28d92151dd5181312a004fa5` |
+
+**D-5's run, repeated on the release file** (18:08 to 18:12 CST, the same guest). `sha256sum` in the guest → `2813347e…4fa5`. `--appimage-version` exit 0; mounted by FUSE; `bundled: True`, `tier: bundled`; "tests: status=tests passed, streamed=27 line(s)"; `app exit state: done` at 109.2 s; exit 0 in 122 s; no mount left. Then the app's own button, with no file manager running: 0 file-manager windows before the press, **1** forty-five seconds after it, still 1 after a second press, no "reveal failed" line, and Nautilus showing the home folder with "“scullery.zip” selected (498.2 kB)". The extract-and-run path and the FUSE-unusable message were not repeated on the release file; they are the AppImage runtime's, which did not change.
+
+**Nothing is published.** The site still serves 2.0.0, and `website/src/lib/versions.json` still reads 2.0.0; both are Phase 4's.
+
+**Still open in Phase 3** (section 9's named gaps, less the one this closed): `package-avalonia-linux.sh` and `release-avalonia-linux.sh` have no test suite; the packed launch's two own refusals have never been produced; Ubuntu 22.04's hang is undiagnosed. The driver has now run end to end.
 
 ## What this means for the decisions
 
 - **D-2 (container architecture).** The rule was "(a) if the emulated SDK builds and runs PaneHost.Tests cleanly, otherwise (b)". The SDK builds cleanly. The suite does not run cleanly as written: it reaches a result only in series. **Applied as (a), and this is Claude's reading of the rule, flagged for David:** (b) would not help, because (b) also runs the x86_64 tests under the same emulation; what (b) changes is where the compile and pack happen, and both of those are clean under (a). So one `linux/amd64` image does everything, with the suite run in series there.
 - **D-1 (format).** vpk's AppImage is produced in under two seconds and its payload runs. Its one cost is FUSE on the user's machine, and the runtime's needs are the lighter kind.
 - **D-3 (pane door).** The loopback door already serves the panes on Linux. What is missing is the page-to-host message route, in both options.
-- **D-5 (what "tested" means).** A container on this Mac can never execute the shipped file itself. Only real x86_64 hardware can. That makes a real-machine run the only proof of the artifact as a user receives it.
+- **D-5 (what "tested" means).** A container on this Mac can never execute the shipped file itself. Only real x86_64 hardware can. That makes a real-machine run the only proof of the artifact as a user receives it. *(Corrected 2026-12-03, section 10: an x86_64 kernel is what the file needs, and a QEMU guest on this Mac has one. David ruled D-5 as (c) on that run.)*
 - **D-7 (signing).** Nothing measured here bears on it.

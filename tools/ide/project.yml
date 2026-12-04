@@ -203,9 +203,17 @@ targets:
         # 2026-12-01). The line stays shared (ADR-279 D1; kept on #480):
         # package-avalonia.sh reads it for Chord Ava, and no Swift Chord Writer
         # was built at this number. Windows packaging waits.
+        # 2.0.1 — Chord Ava's first release on three platforms: the Linux
+        # x86_64 AppImage joins the two macOS disk images, all built from one
+        # commit (David, 2026-12-03, the Linux download plan's D-4). Since
+        # 2.0.0: the head's Linux gaps closed, the Documentation tab rebuilt at
+        # package time (#880), its opening page naming both platforms, and
+        # "Show in File Manager" no longer opening a second window when the
+        # file manager starts slowly. A patch: repairs, and a platform the
+        # same app now runs on.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "2.0.0"
-        CFBundleVersion: "8"
+        CFBundleShortVersionString: "2.0.1"
+        CFBundleVersion: "9"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified

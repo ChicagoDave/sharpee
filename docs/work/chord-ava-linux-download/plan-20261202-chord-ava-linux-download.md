@@ -74,6 +74,7 @@
 - (d) (a), plus a Linux machine of David's own, if he has one.
 - Recommendation: (b). It is the only option that runs the shipped architecture on real hardware with a person looking, and the access is already planned.
 - **Taken as (b), 2026-12-03 (session b861ec).** David's "a" closed Phase 2 on the words "settled in the real-hardware run on your PC (D-5 (b))". That acceptance names (b) as the run that owns two of Phase 2's gaps, so (b) is what Phase 3 plans for. He was not asked D-5 as its own question; this is Claude's reading and is said to him. The run also carries, from Phase 2: PaneHost.Tests with parallel collections, the Reveal button, and the default author on an account with a full name.
+- **Ruled, David, 2026-12-03 (session 7b37e3): (c), an x86_64 guest under QEMU on this Mac.** His words: "record it in findings and use the vm for D-5", after a timed probe (findings, section 10) in which the AppImage file executed in a Lima guest with a real x86_64 kernel and reached "app exit state: done" in 101.9 s. What (c) said when it was written, "which is slow", is now measured: about 4.6 times the Rosetta container. What he was told before ruling: the guest's CPU is still emulated, so this is not real hardware, and a parallel-collections result there says little about the stall. **Claude's reading, said to him:** the guest's run is D-5's run and replaces the PC run, so Phase 3 no longer waits on the PC. The three items carried from Phase 2 go to the guest's run, and the findings say where each one landed.
 
 **D-6. The requirement line.** Needed before Phase 4. Phase 3 launches the AppImage in each candidate distribution's stock image after installing only the packages the page would name, so the ruling chooses from results.
 - (a) A floor proven per distribution, for example "x86_64 · Ubuntu 22.04+, Debian 12+, Fedora 40+ · WebKitGTK 4.1", with the package to install for each family. The candidates are exactly the images Phase 3 ran.
@@ -101,7 +102,8 @@
   - The release folder's collection step in `tools/ide/release-avalonia.sh`, which a Windows installer will also join.
 
   Whichever plan lands first makes each of these a per-platform rule, and the other extends it. Neither replaces the other's case.
-- **The PC.** D-5 (b)'s run needs the SSH access the Avalonia plan's Phase 7 sets up, and the PC is reachable after 2026-12-04.
+- **The PC.** D-5 (b)'s run needs the SSH access the Avalonia plan's Phase 7 sets up, and the PC is reachable after 2026-12-04. *(No longer a dependency of this plan: D-5 was ruled (c) on 2026-12-03.)*
+- **The guest.** D-5 (c)'s run uses machine-local state outside the repository: QEMU from Homebrew and the Lima instance `chord-ava-x86` (`~/.lima/chord-ava-x86`, stopped between runs). Findings section 10 gives the commands that made it.
 - **#878.** The site deploy in Phase 4 may meet it again. If it does, the deploy stops, and the report goes to David. No `tools/repokit` fix is planned here.
 - **Open issues on this plan's path** (from plan-review, 2026-12-02):
   - #867: its remaining item, the "macOS 11 or later" line and the Swift app's pictures in `website/src/app/chord-writer/content.mdx`, sits in the same page Phase 4 edits. Phase 4 corrects the platform sentences there and says on #867 what it left.
@@ -184,7 +186,7 @@
 - **Tier**: Medium
 - **Budget**: 250
 - **Domain focus**: Linux packaging and its real-path proof (rule 13a, packaging and runtime class): the AppImage as a user receives it.
-- **Entry state**: Phase 2 is DONE. D-1, D-4 and D-7 are ruled. D-5 (b)'s run also needs the PC reachable over SSH.
+- **Entry state**: Phase 2 is DONE. D-1, D-4 and D-7 are ruled. D-5 (b)'s run also needs the PC reachable over SSH. *(2026-12-03: D-5 is now (c), so the phase no longer waits on the PC.)*
 - **Deliverable**:
   - **`tools/ide/package-avalonia-linux.sh` (new).** The macOS host driver, parallel to `tools/ide/package-avalonia.sh` and sharing no code with it. Its steps:
     1. Read the version from `tools/ide/project.yml`.
@@ -202,6 +204,8 @@
     3. The same launch in each D-6 candidate distribution's stock image (Ubuntu 22.04, Ubuntu 24.04, Debian 12 and a current Fedora), after installing only the packages the page would name. The result for each distribution goes in the findings.
   - **The release folder.** The AppImage joins the disk images in tools/ide/release-avalonia/(version)/downloads/, and CHECKSUMS.txt covers every file there. Today `tools/ide/release-avalonia.sh:198` deletes the version folder, and its checksum step covers only the disk images. Both drivers are changed so neither destroys the other's artifact. If D-4 is (b), `tools/ide/release-avalonia.sh` rebuilds and notarizes the disk images at the new version first.
   - **D-5's real-machine run** (under (b)): the AppImage copied to the PC's WSL2 Ubuntu 24.04 and run there. A scratch test story is opened, composed, played and its tree run, with output quoted and David's look recorded.
+    - **Under (c), ruled 2026-12-03: done in the x86_64 QEMU guest on this Mac**, and recorded in findings section 10 (the file executed, FUSE mount and extract-and-run both to "app exit state: done", exit 0). Left open by that run, for David: the Reveal button opens two file-manager windows when none is running; PaneHost.Tests with parallel collections was not run there; David has not looked at the window himself, only at Claude's screenshots if he chooses to.
+    - **The same day, on David's "a" ("Fix both, then build"):** Reveal fixed and the Documentation tab's macOS-only wording corrected, `tools/ide/project.yml` moved to 2.0.1, both disk images rebuilt and notarized, `release-avalonia-linux.sh` run end to end, and D-5's run repeated on the release AppImage with one file-manager window from a cold press (findings section 11). The release folder holds all three files and `shasum -c` prints OK for each. **The phase is not flipped:** section 9's named gaps are still owed (no test suite for `package-avalonia-linux.sh` or `release-avalonia-linux.sh`, the packed launch's two refusals never produced, Ubuntu 22.04's hang undiagnosed), and the `**Demonstrated**` line stays blank until they are closed or David rules on them.
   - **Docs.** `tools/ide/README.md` and `tools/ide/PaneHost/README.md` name the Linux release command and its prerequisites.
 - **Files**: `tools/ide/package-avalonia-linux.sh` (new), `tools/ide/linux/`, `tools/ide/release-avalonia.sh`, `tools/ide/toolchain-realpath-test.sh`, `tools/ide/project.yml`, `tools/ide/README.md`, `tools/ide/PaneHost/README.md`, `docs/work/chord-ava-linux-download/findings.md`
 - **Exit state**: The AppImage exists in the release folder, and CHECKSUMS.txt lists it with both disk images. Proofs 1 to 3 pass in the container, with a recorded result per distribution. D-5's chosen run is recorded.

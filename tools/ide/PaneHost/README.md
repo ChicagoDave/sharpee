@@ -155,6 +155,11 @@ and never writes to yours. What is different about a Linux run, each with its re
   has not been run on real x86_64 hardware.
 - **An AppImage file cannot be executed in the container**, only its extracted payload:
   the emulator's binfmt rule does not match the AppImage marker in the file's header.
+  The file itself is run in an x86_64 guest under QEMU (a Lima instance on the Mac,
+  machine-local; findings section 10 gives the commands that make it).
+
+The release command and its prerequisites are in `tools/ide/README.md`:
+`bash tools/ide/release-avalonia-linux.sh`.
 
 What the head does differently on Linux, each decided in one place and pinned in
 `PaneHost.Tests/LinuxHostTests.cs` and `PaneShimRouteTests.cs`:
@@ -165,7 +170,7 @@ What the head does differently on Linux, each decided in one place and pinned in
 | Installed app | recognized by a `chord-ava.bundle` file beside the executable | `Hosting/RepoPaths.cs` |
 | Menu | the Windows shape: bar in the window, Ctrl shortcuts | `Shell/MenuShape.cs` |
 | Fixed-pitch text | DejaVu Sans Mono, Liberation Mono or Noto Sans Mono, by name | `Shell/FontPreference.cs` |
-| Reveal a file | the FileManager1 session-bus call, then `xdg-open` on the folder | `Shell/FileReveal.cs` |
+| Reveal a file | the FileManager1 session-bus call; `xdg-open` on the folder only when the bus refuses it at once, never because the file manager is slow | `Shell/FileReveal.cs` |
 | Default author | the password database's full name (`getent passwd`) | `Shell/StoryScaffold.cs` |
 
 ## Generated protocol types

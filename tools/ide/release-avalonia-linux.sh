@@ -29,8 +29,9 @@
 #
 # WHAT THIS CANNOT PROVE, stated so a green run is not over-read: the container
 # is an emulated x86_64 and cannot execute the AppImage FILE, only its payload.
-# The file itself running, off FUSE, on real hardware is the run on a real
-# machine (the Linux download plan's D-5), which is not this script's.
+# The file itself running, off FUSE, on an x86_64 kernel is the run in the
+# QEMU guest (the Linux download plan's D-5, findings section 10), which is not
+# this script's. Nothing here or there is real hardware.
 set -euo pipefail
 
 readonly IDE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"

@@ -7,6 +7,19 @@
 // manager answers it (a bare window manager, a container), the fallback opens the
 // containing folder with xdg-open, which shows the right place without the selection.
 //
+// WHEN THE FALLBACK RUNS: only when the bus call is refused while it is being watched,
+// which is how a missing session bus and a desktop with no FileManager1 at all answer:
+// at once. A call that is still waiting when the watch ends has been taken: the bus has
+// already started the file manager and handed it the request, and nothing this side does
+// can take that back. Falling back then opened a second window (seen 2026-12-03 with a
+// cold Nautilus that needed more than three seconds), so a slow answer is never a reason
+// to fall back.
+//
+// THE COST, ACCEPTED: a file manager that the bus starts and that then hangs, or dies
+// after the watch, shows nothing and reports nothing. Before, the folder at least opened.
+// The Publish tab still names the zip, and that case is a broken desktop, where the two
+// windows were every cold start on a slow machine.
+//
 // The commands are data, decided by a pure function, so each platform's can be asserted
 // on one machine. Running them is ShellWindow's (ShellWindow.Publish.cs).
 //
@@ -23,13 +36,18 @@ internal enum RevealAnswer
     /// <summary>It does not say: it returns at once and its exit code means nothing, so starting it is the whole act (`open`, `explorer`).</summary>
     StartedIsEnough,
 
-    /// <summary>By exiting 0 within the wait. Any other exit, or no exit in time, means it did not happen (`dbus-send`).</summary>
+    /// <summary>
+    /// By exiting 0 within the wait. Any other exit, or no exit in time, means it did not
+    /// happen, and the program is stopped. Only for a program whose act ends when it is
+    /// stopped; no shipped command answers this way today.
+    /// </summary>
     MustExitZero,
 
     /// <summary>
     /// By not failing: exiting 0, or still running when the wait ends, both mean it took;
-    /// only a non-zero exit means it did not. For a launcher that reports its errors by
-    /// exit code but may stay in the foreground with what it opened (`xdg-open`).
+    /// only a non-zero exit means it did not. For a program that reports a refusal by exit
+    /// code at once but may stay up while what it asked for happens: `dbus-send` waiting on
+    /// a file manager that is starting, and `xdg-open` in the foreground with what it opened.
     /// </summary>
     MustNotFail,
 }
@@ -49,8 +67,16 @@ internal readonly record struct RevealCommand(
 /// <summary>The reveal action's title and commands, per platform.</summary>
 internal static class FileReveal
 {
-    /// <summary>How long a session-bus reply is waited for, in milliseconds; the same figure is given to dbus-send.</summary>
-    public const int BusReplyMilliseconds = 3000;
+    /// <summary>How long a reveal command is watched for a refusal, in milliseconds. A refusal comes at once; this is the margin.</summary>
+    public const int AnswerWaitMilliseconds = 3000;
+
+    /// <summary>
+    /// How long dbus-send itself waits for the file manager's reply, in milliseconds.
+    /// INVARIANT: longer than <see cref="AnswerWaitMilliseconds"/>, and derived from it so it
+    /// cannot be set otherwise. Were it not, a file manager slower than the watch would make
+    /// dbus-send exit 1 inside it, which reads as a refusal and opens the fallback's second window.
+    /// </summary>
+    public const int BusReplyMilliseconds = AnswerWaitMilliseconds * 10;
 
     /// <summary>The running platform, as one of the three this head ships on.</summary>
     public static OSPlatform Current =>
@@ -84,15 +110,16 @@ internal static class FileReveal
         var folder = Path.GetDirectoryName(path) ?? path;
         return new[]
         {
-            // The reply timeout matches the wait, so a file manager that starts slowly is
-            // not left to answer after the fallback has already opened a second window.
+            // The reply timeout outlasts the caller's watch, so a file manager that starts
+            // slowly leaves dbus-send still waiting when the watch ends, which counts as
+            // taken. Only an immediate refusal (exit 1 inside the watch) reaches the fallback.
             new RevealCommand("dbus-send", new[]
             {
                 "--session", "--print-reply", "--reply-timeout=" + BusReplyMilliseconds,
                 "--dest=org.freedesktop.FileManager1", "--type=method_call",
                 "/org/freedesktop/FileManager1", "org.freedesktop.FileManager1.ShowItems",
                 "array:string:" + FileUri(path), "string:",
-            }, RevealAnswer.MustExitZero),
+            }, RevealAnswer.MustNotFail),
             new RevealCommand("xdg-open", new[] { folder }, RevealAnswer.MustNotFail),
         };
     }

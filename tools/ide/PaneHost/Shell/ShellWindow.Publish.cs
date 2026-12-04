@@ -96,7 +96,7 @@ public partial class ShellWindow
         try
         {
             var failure = RunReveal(FileReveal.Commands(FileReveal.Current, path),
-                TimeSpan.FromMilliseconds(FileReveal.BusReplyMilliseconds));
+                TimeSpan.FromMilliseconds(FileReveal.AnswerWaitMilliseconds));
             if (failure is not null) Report($"reveal failed: {failure}");
         }
         catch (Exception ex)

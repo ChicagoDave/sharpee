@@ -191,11 +191,15 @@ public sealed class LinuxHostTests : IDisposable
 
         Assert.Equal(2, commands.Count);
         Assert.Equal("dbus-send", commands[0].Program);
-        Assert.Equal(RevealAnswer.MustExitZero, commands[0].Answer);
+        // Still waiting counts as taken: a slow file manager must not reach the fallback.
+        Assert.Equal(RevealAnswer.MustNotFail, commands[0].Answer);
         Assert.Contains("--dest=org.freedesktop.FileManager1", commands[0].Arguments);
         Assert.Contains("org.freedesktop.FileManager1.ShowItems", commands[0].Arguments);
-        // The bus is given the same limit the caller waits, so it cannot answer afterwards.
+        // dbus-send waits longer than it is watched, so a slow reply never shows up as
+        // an exit 1 inside the watch (which would read as a refusal).
         Assert.Contains("--reply-timeout=" + FileReveal.BusReplyMilliseconds, commands[0].Arguments);
+        Assert.True(FileReveal.BusReplyMilliseconds > FileReveal.AnswerWaitMilliseconds,
+            "the bus reply timeout must outlast the watch");
         // One item, though the name holds a comma and a space: both are percent-encoded,
         // because dbus-send splits an array argument on commas.
         var items = Assert.Single(commands[0].Arguments, a => a.StartsWith("array:string:", StringComparison.Ordinal));
@@ -337,6 +341,70 @@ public sealed class LinuxHostTests : IDisposable
 
         var failed = new[] { new RevealCommand(Node, new[] { "-e", "process.exit(4)" }, RevealAnswer.MustNotFail) };
         Assert.EndsWith("exited 4", ShellWindow.RunReveal(failed, Wait));
+    }
+
+    [Fact]
+    public void a_slow_first_command_is_left_to_finish_and_the_fallback_never_runs()
+    {
+        // The defect of 2026-12-03, with real processes in the shape of Linux's pair: the
+        // bus call outlasts the watch (a file manager starting cold), then does its work.
+        // Before the fix it was cut off and the fallback opened a second window.
+        var late = Path.Combine(_scratch, "late.txt");
+        var took = Path.Combine(_scratch, "took.txt");
+        var commands = new[]
+        {
+            new RevealCommand(Node, new[] { "-e", $"setTimeout(() => require('node:fs').writeFileSync({Js(late)}, 'selected'), 5000);" }, RevealAnswer.MustNotFail),
+            WritesTo(took, "fallback", RevealAnswer.MustNotFail),
+        };
+
+        Assert.Null(ShellWindow.RunReveal(commands, Wait));
+
+        // The fallback did not run, and the slow command was not stopped: it finishes.
+        Assert.False(File.Exists(took));
+        Assert.False(File.Exists(late), "the slow command answered inside the wait, so this case proved nothing");
+        var deadline = DateTime.UtcNow.AddSeconds(20);
+        while (!File.Exists(late) && DateTime.UtcNow < deadline) Thread.Sleep(100);
+        Assert.Equal("selected", File.ReadAllText(late));
+        Assert.False(File.Exists(took));
+    }
+
+    [Fact]
+    public void a_first_command_that_fails_after_the_wait_is_silent_and_the_fallback_never_runs()
+    {
+        // The accepted cost of the case above (FileReveal.cs, "THE COST, ACCEPTED"): a
+        // file manager that starts and then dies is not told apart from a slow one, so
+        // nothing is reported and nothing else is opened. Pinned on purpose.
+        var died = Path.Combine(_scratch, "died.txt");
+        var took = Path.Combine(_scratch, "took.txt");
+        var commands = new[]
+        {
+            new RevealCommand(Node, new[] { "-e", $"setTimeout(() => {{ require('node:fs').writeFileSync({Js(died)}, 'late'); process.exit(1); }}, 5000);" }, RevealAnswer.MustNotFail),
+            WritesTo(took, "fallback", RevealAnswer.MustNotFail),
+        };
+
+        Assert.Null(ShellWindow.RunReveal(commands, Wait));
+
+        var deadline = DateTime.UtcNow.AddSeconds(20);
+        while (!File.Exists(died) && DateTime.UtcNow < deadline) Thread.Sleep(100);
+        Assert.True(File.Exists(died), "the first command never reached its late failure");
+        Thread.Sleep(500);
+        Assert.False(File.Exists(took));
+    }
+
+    [Fact]
+    public void a_first_command_that_refuses_inside_the_wait_reaches_the_fallback()
+    {
+        // No session bus, or no file manager on it: dbus-send exits 1 at once.
+        var took = Path.Combine(_scratch, "took.txt");
+        var commands = new[]
+        {
+            new RevealCommand(Node, new[] { "-e", "process.exit(1)" }, RevealAnswer.MustNotFail),
+            WritesTo(took, "fallback", RevealAnswer.MustNotFail),
+        };
+
+        Assert.Null(ShellWindow.RunReveal(commands, Wait));
+
+        Assert.Equal("fallback", File.ReadAllText(took));
     }
 
     /// <summary>The vendored Node of the platform running the suite.</summary>

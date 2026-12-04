@@ -242,8 +242,11 @@ and collects the AppImage only if that launch completes. It needs the Docker
 engine running, `node` on the host, and a current `./repokit build`.
 
 Two limits of the container, so a green run is not over-read: it cannot execute
-the AppImage file itself (only its payload), and it is an emulated x86_64. A run
-on real hardware is a separate, manual step. The per-distribution results that
+the AppImage file itself (only its payload), and it is an emulated x86_64. The
+file itself is run in an x86_64 guest under QEMU on the Mac (the Linux download
+plan's D-5; the guest is machine-local, and the plan's findings, section 10,
+give the commands that make it and the run). That is a separate, manual step,
+and it is still not real hardware. The per-distribution results that
 the download page's requirement line comes from are printed by
 `run-in-container.sh packaged-distributions <story-folder>`.
 
