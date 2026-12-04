@@ -211,9 +211,14 @@ targets:
         # "Show in File Manager" no longer opening a second window when the
         # file manager starts slowly. A patch: repairs, and a platform the
         # same app now runs on.
+        # 2.0.2 — one repair, built for the same three platforms (David,
+        # 2026-12-03): on Linux the app is told when a child process exits
+        # whatever GLib does to the SIGCHLD handler, so it no longer waits for
+        # ever at launch where GLib is older than 2.74, which is Ubuntu 22.04
+        # (#885). Nothing else changed since 2.0.1. A patch: a repair.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "2.0.1"
-        CFBundleVersion: "9"
+        CFBundleShortVersionString: "2.0.2"
+        CFBundleVersion: "10"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified
