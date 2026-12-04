@@ -162,7 +162,7 @@ The release command and its prerequisites are in `tools/ide/README.md`:
 `bash tools/ide/release-avalonia-linux.sh`.
 
 What the head does differently on Linux, each decided in one place and pinned in
-`PaneHost.Tests/LinuxHostTests.cs` and `PaneShimRouteTests.cs`:
+`PaneHost.Tests/LinuxHostTests.cs`, `PaneShimRouteTests.cs` and `ChildExitSignalTests.cs`:
 
 | | Linux | Where |
 | --- | --- | --- |
@@ -172,6 +172,7 @@ What the head does differently on Linux, each decided in one place and pinned in
 | Fixed-pitch text | DejaVu Sans Mono, Liberation Mono or Noto Sans Mono, by name | `Shell/FontPreference.cs` |
 | Reveal a file | the FileManager1 session-bus call; `xdg-open` on the folder only when the bus refuses it at once, never because the file manager is slow | `Shell/FileReveal.cs` |
 | Default author | the password database's full name (`getent passwd`) | `Shell/StoryScaffold.cs` |
+| Child process exits | .NET is told by the app itself whenever another library holds the SIGCHLD handler: GLib older than 2.74 takes it under WebKitGTK, and every toolchain call then waited for ever (GH #885) | `Hosting/ChildExitSignal.cs`, started first in `Program.cs` |
 
 ## Generated protocol types
 

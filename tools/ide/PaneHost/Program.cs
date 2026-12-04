@@ -9,8 +9,14 @@ class Program
     // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
     // yet and stuff might break.
     [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp()
-        .StartWithClassicDesktopLifetime(args);
+    public static void Main(string[] args)
+    {
+        // First, before the web engine's GLib can take the child-exit signal from .NET
+        // (GH #885). Plain .NET, so it is allowed ahead of AppMain; it does nothing off Linux.
+        Hosting.ChildExitSignal.Shared = Hosting.ChildExitSignal.Start();
+
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    }
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()

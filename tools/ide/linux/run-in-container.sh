@@ -368,8 +368,8 @@ cmd_publish() {
 #   packaged  the packed AppImage's own payload, in the runtime image, told
 #             NOTHING: no checkout is mounted and no variable names a
 #             toolchain, so the app can only find what the package carries.
-#             It must then also log `bundled: True` and a toolchain inside the
-#             package.
+#             It must then also log `bundled: True`, a toolchain inside the
+#             package, and a child-exit keeper that is watching.
 cmd_exit_state() {
   local target="$1"; shift
   case "$target" in
@@ -444,7 +444,17 @@ cmd_exit_state() {
       || die "the packed app did not recognize itself as installed (no 'bundled: True'). Its log: $log"
     grep -q 'toolchain: /out/pack/extracted/usr/bin/toolchain/bin/sharpee' "$log" \
       || die "the packed app did not resolve the toolchain inside its own package. Its log: $log"
-    grep -E 'bundled:|toolchain:' "$log" | sed 's/^/    /'
+    # The keeper that tells .NET a child process exited when GLib holds the
+    # signal (GH #885) must be watching. Where it refuses, this launch still
+    # passes, because the runtime image's GLib leaves the signal with .NET; the
+    # same package then hangs at start on a release with an older GLib, which no
+    # release run launches. So the app's own line is required here.
+    if ! grep -Eq 'child exits: (\.NET holds the signal handler|the signal handler is held by )' "$log"; then
+      local keeper_line
+      keeper_line="$(grep -m1 'child exits:' "$log" | sed 's/^.*child exits: //' || true)"
+      die "the packed app's child-exit keeper is not watching (${keeper_line:-the log has no 'child exits:' line}). Its log: $log"
+    fi
+    grep -E 'bundled:|toolchain:|child exits:' "$log" | sed 's/^/    /'
   fi
   printf '\nrun-in-container: %s exit-state reached "app exit state: done" and exited 0 — %s\n' "$target" "$log"
 }

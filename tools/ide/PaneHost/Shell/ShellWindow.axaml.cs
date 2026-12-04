@@ -2409,6 +2409,7 @@ public partial class ShellWindow : Window
         _log.Line($"  host: {HostServices.Current.Describe()}");
         _log.Line($"  toolchain: {HostServices.Current.ToolchainShim ?? "<none>"} (tier: {HostServices.Current.ToolchainTier})");
         _log.Line($"  bundled: {RepoPaths.IsBundled}");
+        _log.Line($"  {ChildExitSignal.Shared?.Describe() ?? "child exits: no keeper was started"}");
         ReportMenu();
         ReportFonts();
         ReportLandingPage();

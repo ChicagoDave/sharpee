@@ -246,14 +246,20 @@ mkdir -p "$out/$dev_out"
 log="$out/$dev_out/shell-log.txt"
 bundled="True"
 toolchain="/out/pack/extracted/usr/bin/toolchain/bin/sharpee (tier: bundled)"
+keeper=".NET holds the signal handler"
 status=0
 case "$result" in
   hang) printf '[   0.412s] fonts: resolved\n' > "$log"; exit 124 ;;
   crash-after-done) status=134 ;;
   not-installed) bundled="False" ;;
   toolchain-elsewhere) toolchain="/toolchain/bin/sharpee (tier: SHARPEE_IDE_TOOLCHAIN)" ;;
+  keeper-held-by-glib) keeper="the signal handler is held by /lib/x86_64-linux-gnu/libglib-2.0.so.0; the keeper told .NET 17 time(s)" ;;
+  keeper-refused) keeper="not kept (the SIGCHLD handler belongs to /out/pack/extracted/usr/bin/PaneHost, not to .NET)" ;;
+  keeper-absent) keeper="" ;;
 esac
-printf '[   2.433s]   toolchain: %s\n[   2.434s]   bundled: %s\n[  22.143s] app exit state: done\n' "$toolchain" "$bundled" > "$log"
+printf '[   2.433s]   toolchain: %s\n[   2.434s]   bundled: %s\n' "$toolchain" "$bundled" > "$log"
+[ -z "$keeper" ] || printf '[   2.435s]   child exits: %s\n' "$keeper" >> "$log"
+printf '[  22.143s] app exit state: done\n' >> "$log"
 exit "$status"
 STAND_IN
 chmod +x "$SCRATCH/stand-in/docker"
@@ -300,6 +306,12 @@ launch "a packed app that does not know it is installed" 1 \
   "the packed app did not recognize itself as installed (no 'bundled: True')" not-installed
 launch "a packed app that resolved a toolchain outside its package" 1 \
   "the packed app did not resolve the toolchain inside its own package" toolchain-elsewhere
+launch "a packed app whose keeper found GLib holding the child-exit signal" 0 \
+  'packaged exit-state reached "app exit state: done" and exited 0' keeper-held-by-glib
+launch "a packed app whose child-exit keeper refused" 1 \
+  "the packed app's child-exit keeper is not watching (not kept (the SIGCHLD handler belongs to /out/pack/extracted/usr/bin/PaneHost, not to .NET))" keeper-refused
+launch "a packed app that logs no child-exit line" 1 \
+  "the packed app's child-exit keeper is not watching (the log has no 'child exits:' line)" keeper-absent
 
 # survey_refuses <name> <expected stderr text> [arguments...] — a refusal by
 # packaged-distributions with a packed AppImage present: exit 1, the message,
