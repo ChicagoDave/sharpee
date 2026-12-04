@@ -51,24 +51,27 @@ type Download = {
 // From 2.0.0 the app is Chord Ava (the Avalonia head). tools/ide/release-
 // avalonia.sh names the disk images ChordAva-<version>-<arch>.dmg and
 // tools/ide/release-avalonia-linux.sh names ChordAva-<version>-x86_64.AppImage.
-// Measured from the 2.0.1 release folder of 2026-12-03: 111,622,027 bytes
-// (arm64), 119,364,595 (Intel) and 112,527,864 (Linux). macOS 12 is the
+// Measured from the 2.0.2 release folder of 2026-12-03: 111,613,825 bytes
+// (arm64), 119,375,687 (Intel) and 112,531,960 (Linux). macOS 12 is the
 // minimum the packaged .NET runtime declares (minos 12.0).
 
 /**
  * The Linux download. Unsigned, so its SHA-256 is published on the page beside
  * a `sha256sum` check. The requirement line names only the distribution
- * releases the packed app was launched on (Ubuntu 24.04 and 26.04, Debian 12
- * and 13; David, 2026-12-03). Ubuntu 22.04 and Fedora 45 did not launch and are
- * not named.
+ * releases the packed app was launched on: Ubuntu 22.04, 24.04 and 26.04, and
+ * Debian 12 and 13. Ubuntu 22.04 joined at 2.0.2, which is the first release
+ * that starts there (#885; named on David's ruling, 2026-12-04). Its basis is
+ * narrower than the others': the app's unpacked contents launched in a 22.04
+ * container, and the AppImage file itself has been started only on 24.04.
+ * Fedora 45 does not launch and is not named.
  */
 const LINUX: Download & { sha256: string; packageName: string } = {
   file: `ChordAva-${versions.chordWriter}-x86_64.AppImage`,
   label: "Linux",
-  requirement: "x86_64 · Ubuntu 24.04+ · Debian 12+",
+  requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+",
   format: ".AppImage",
   size: "113 MB",
-  sha256: "2813347ea625bbda97a4d9a66231e4c2a8aee31c28d92151dd5181312a004fa5",
+  sha256: "0ecf9e2133d1994b848fc817f075957f34bcb249d4a545b48b4cf5f965747980",
   packageName: "libwebkit2gtk-4.1-0",
 };
 
