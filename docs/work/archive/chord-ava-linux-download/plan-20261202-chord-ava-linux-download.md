@@ -1,7 +1,7 @@
 # Session Plan: Chord Ava for Linux, built in a container on this Mac, proven as shipped, and offered on sharpee.net's download page
 
 **Created**: 2026-12-02
-**Plan Status**: ACTIVE
+**Plan Status**: DONE
 **Overall scope**: Chord Ava (the Avalonia head, `tools/ide/PaneHost/`) gains a Linux x86_64 release beside the two macOS disk images. Every Linux compile, pack and run happens in a container on this Mac (David, 2026-12-02: "now we need to add the linux download (use a container to build it)"). The head's Linux gaps are closed, the artifact is proven as shipped, and sharpee.net's download page offers it. Linux is its own plan by David's Q1 and Q6 rulings of 2026-11-29 (`docs/work/avalonia-feature-complete/parity.md`).
 **Bounded contexts touched**: N/A (packaging and tooling for the Avalonia head under `tools/ide/`, and the download pages under `website/`; no `packages/` change is expected)
 **Key domain language**: N/A. Working vocabulary: Chord Ava, head, pane door, shim route, bundled toolchain, build container, runtime image, release folder.
@@ -271,5 +271,12 @@
 - **Files**: `website/src/components/download-card.tsx`, `website/src/app/chord-writer/download/content.mdx`, `website/src/app/chord-writer/content.mdx`, `website/src/app/chord/content.mdx`, `website/src/lib/versions.json`
 - **Exit state**: sharpee.net's download page shows three tiles. The Linux link serves the artifact, its live SHA-256 matches CHECKSUMS.txt, and the platform sentences name Linux.
 - **Demonstration**: `curl -s https://sharpee.net/chord-writer/download` contains the AppImage's /downloads/ link and the Linux requirement line. `curl -sI -L https://sharpee.net/chord-writer/download` answers 200. A HEAD request for the AppImage answers 200. The SHA-256 of a fresh download of the live AppImage equals its CHECKSUMS.txt line. Each check is quoted with its time.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-03)
+- **Demonstrated**: 2026-12-03 (session e9f83a), with `main` at `c35da51ec` on origin and on the server. David's "yes" to the commit, "yes" to "Shall I push and deploy?", and his sign-in to plover. [verified: event log — `git push origin main` row 19:22:26 CST, before the deploy; work-summary-writer re-ran at 19:52:58 CST — HEAD on the live AppImage → `HTTP/1.1 200 OK`, `Content-Length: 112527864`; the live download page holds the three /downloads/ChordAva-2.0.1-… links, "Ubuntu 24.04+ · Debian 12+", the hash `2813347e…4fa5` and "Installing on Linux". The deploy's own output and the 19:51:10 fresh-download checksum run have no event-log row: reported by session, unverified]
+  - **The deploy:** `bash website/deploy-remote.sh --downloads …/tools/ide/release-avalonia/2.0.1/downloads` → exit 0. It uploaded the three files (111622027, 112527864 and 119364595 bytes), printed "=== Deployed … c35da51ec", and its own check printed 200 for the site root and for each of the three files. #878 did not stop it.
+  - **The live page** (19:50:57 CST): `curl -s https://sharpee.net/chord-writer/download` contains `/downloads/ChordAva-2.0.1-arm64.dmg`, `/downloads/ChordAva-2.0.1-x86_64.dmg` and `/downloads/ChordAva-2.0.1-x86_64.AppImage`, the line "x86_64 · Ubuntu 24.04+ · Debian 12+", and the hash `2813347ea625bbda97a4d9a66231e4c2a8aee31c28d92151dd5181312a004fa5`. `curl -sI -L` on the page → 200.
+  - **The live file** (19:50:57 CST): a HEAD request for `https://sharpee.net/downloads/ChordAva-2.0.1-x86_64.AppImage` → 200, 112527864 bytes.
+  - **A fresh download of all three live files** (19:51:10 CST): `shasum -a 256 -c …/release-avalonia/2.0.1/CHECKSUMS.txt` → "OK" for `ChordAva-2.0.1-arm64.dmg`, `ChordAva-2.0.1-x86_64.AppImage` and `ChordAva-2.0.1-x86_64.dmg`.
+  - **The platform sentences** (19:51:24 CST): the live `/chord-writer` page reads "a desktop app for macOS and Linux", the live `/chord` page reads "the desktop application for macOS and Linux", and the live download page has "Installing on Linux".
+  - **Departures from the plan as written:** the commit was pushed before the deploy, which the plan's publish steps did not name (the server's deploy pulls from origin); `website/src/components/download-card.tsx` gained two exported components and `website/src/mdx-components.tsx` registers them; the Linux tile sits in a two-column grid that becomes three only from the `xl` width; `website/src/app/chord-writer/content.mdx` was edited in Phase 3.
+  - **Not done:** nobody has installed the live AppImage on a Linux machine from the page's instructions. The file is byte-identical to the one run in the guest (findings section 11); the page's four commands as a sequence have not been run by anyone.
+- **Status**: DONE
