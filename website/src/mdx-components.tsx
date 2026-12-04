@@ -9,7 +9,7 @@
  */
 
 import type { MDXComponents } from "mdx/types";
-import { DownloadRow } from "@/components/download-card";
+import { DownloadRow, LinuxChecksum, LinuxCommands } from "@/components/download-card";
 import { GrammarBlock } from "@/components/grammar-block";
 import { Screenshot } from "@/components/screenshot";
 import { StatusBarExample } from "@/components/status-bar-example";
@@ -34,6 +34,8 @@ const components: MDXComponents = {
   CodeBlock,
   DownloadRow,
   GrammarBlock,
+  LinuxChecksum,
+  LinuxCommands,
   Screenshot,
   StatusBarExample,
   h2: ProseH2,

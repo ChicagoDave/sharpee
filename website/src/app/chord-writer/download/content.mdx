@@ -2,21 +2,21 @@ Two downloads: the app you write in, and a finished story to open in it.
 
 ## Chord Ava
 
-Chord Ava carries the whole Sharpee toolchain inside its own application
-bundle — a Node runtime and the command-line tool, vendored at build time — so
-installing it is the only step. That bundled toolchain is built for one
-processor, which is why there are two downloads rather than one:
+Chord Ava carries the whole Sharpee toolchain inside the app itself — a Node
+runtime and the command-line tool, vendored at build time — so installing it is
+the only step. That bundled toolchain is built for one processor and one
+operating system, which is why there are three downloads rather than one:
 
 <DownloadRow />
 
 <Callout title="Not sure which?">
-  Apple menu → **About This Mac**. A "Chip" line naming an M-series processor
-  means Apple silicon; a "Processor" line naming an Intel one means Intel. Both
-  builds need macOS 12 or later, and both are identical apart from the
-  processor they run on.
+  On a Mac: Apple menu → **About This Mac**. A "Chip" line naming an M-series
+  processor means Apple silicon; a "Processor" line naming an Intel one means
+  Intel. Both Mac builds need macOS 12 or later. On Linux, `uname -m` must print
+  `x86_64`. All three are the same app apart from the machine they run on.
 </Callout>
 
-### Installing
+### Installing on a Mac
 
 1. Open the downloaded `.dmg`.
 2. Drag **Chord Ava** onto the **Applications** folder shown beside it.
@@ -25,8 +25,29 @@ processor, which is why there are two downloads rather than one:
 That is all of it. No `npm install`, no global CLI, and no Node on your machine
 to keep current — building works on a Mac that has never seen a terminal.
 
-To confirm, open a story and look at the status bar: it names the app's version
-first and the toolchain it resolved second.
+### Installing on Linux
+
+The Linux download is one file, an AppImage, for an x86_64 desktop running
+Ubuntu 24.04 or later, or Debian 12 or later. It needs one package from your
+distribution, WebKitGTK 4.1. Install that, check the file, make it executable,
+and run it:
+
+<LinuxCommands />
+
+The file is not signed, so the second command is how you know the copy you
+have is the one published here. It should print this hash, followed by the
+file's name:
+
+<LinuxChecksum />
+
+If it prints anything else, download the file again before running it. If the
+app says it cannot mount itself, your system has no working FUSE: add
+`--appimage-extract-and-run` after the file's name and it starts without it.
+
+### Checking what you are running
+
+Open a story and look at the status bar: it names the app's version first and
+the toolchain it resolved second.
 
 <StatusBarExample />
 
@@ -67,7 +88,8 @@ Opening it:
 2. Move that folder wherever you keep your work — your Documents folder is a
    fine choice.
 3. In Chord Ava, choose **Open…** and select the folder.
-4. Press **⌘B**. The story builds and starts in the Play tab.
+4. Press **⌘B** (**Ctrl+B** on Linux). The story builds and starts in the Play
+   tab.
 
 Inside the folder:
 
@@ -113,7 +135,8 @@ worked example for
 **[Download The Ides of March (.zip, 20 KB)](/downloads/the-ides-of-march.zip)**
 
 Open it exactly as you open Fernhill: unzip, move the folder somewhere you
-keep your work, then **Open…** it in Chord Ava and press **⌘B**.
+keep your work, then **Open…** it in Chord Ava and press **⌘B** (**Ctrl+B**
+on Linux).
 
 Inside the folder:
 

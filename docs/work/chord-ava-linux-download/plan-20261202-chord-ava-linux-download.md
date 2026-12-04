@@ -81,6 +81,7 @@
 - (b) Only what was run on real hardware: "x86_64 · tested on Ubuntu 24.04", plus the packages.
 - (c) A generic line: "x86_64 Linux with GTK 3 and WebKitGTK 4.1".
 - Recommendation: (a), limited to the distributions whose container launch passed. Phase 1 records what the AppImage runtime needs from FUSE, and Phase 3's stock images show whether each distribution has it out of the box. If one does not, the line names the package to add.
+- **Ruled, David, 2026-12-03 (session e9f83a): (a), limited to the four releases that launched.** His "a" to "Drop 22.04 and Fedora from the line. D-6 names only the four distributions that launched (Ubuntu 24.04 and 26.04, Debian 12 and 13). The hang is filed as an issue and not diagnosed." The package each needs is `libwebkit2gtk-4.1-0`. Ubuntu 22.04 (#885, undiagnosed) and Fedora 45 (needs `openssl3-libs` as well, findings section 9) are not named. The line's exact wording is Phase 4's.
 
 **D-7. Signing.** Needed before Phase 3.
 - (a) Unsigned, with its SHA-256 in CHECKSUMS.txt and on the page beside a `sha256sum` check. "Linux ships unsigned by convention" (`tools/ide/vendor-toolchain.sh:654`).
@@ -93,6 +94,7 @@
 - (a) Yes. One ADR (the next number is 411) records the format, architecture, signing, pane door and floor. It is written at the end of Phase 1, or when the last of D-1 to D-7 is ruled, and rule 11a applies.
 - (b) No. The rulings live in this plan and in the findings.
 - Recommendation: (a). Linux release choices will be relitigated every release without a record, which is the rule-11 bar. Plan-review adds: ADR-341's Consequences say Linux "waits for its own decision", and only (a) answers that line.
+- **Ruled, David, 2026-12-03 (session e9f83a): (b), no ADR.** His "c" to "No ADR. The rulings stay in the plan and the findings, and I start Phase 4." No ADR 411 is written, and ADR-341's "waits for its own decision" line stays unanswered by a record.
 
 ## Dependencies and out of scope
 
@@ -206,12 +208,33 @@
   - **D-5's real-machine run** (under (b)): the AppImage copied to the PC's WSL2 Ubuntu 24.04 and run there. A scratch test story is opened, composed, played and its tree run, with output quoted and David's look recorded.
     - **Under (c), ruled 2026-12-03: done in the x86_64 QEMU guest on this Mac**, and recorded in findings section 10 (the file executed, FUSE mount and extract-and-run both to "app exit state: done", exit 0). Left open by that run, for David: the Reveal button opens two file-manager windows when none is running; PaneHost.Tests with parallel collections was not run there; David has not looked at the window himself, only at Claude's screenshots if he chooses to.
     - **The same day, on David's "a" ("Fix both, then build"):** Reveal fixed and the Documentation tab's macOS-only wording corrected, `tools/ide/project.yml` moved to 2.0.1, both disk images rebuilt and notarized, `release-avalonia-linux.sh` run end to end, and D-5's run repeated on the release AppImage with one file-manager window from a cold press (findings section 11). The release folder holds all three files and `shasum -c` prints OK for each. **The phase is not flipped:** section 9's named gaps are still owed (no test suite for `package-avalonia-linux.sh` or `release-avalonia-linux.sh`, the packed launch's two refusals never produced, Ubuntu 22.04's hang undiagnosed), and the `**Demonstrated**` line stays blank until they are closed or David rules on them.
+    - **2026-12-03, session e9f83a, two of those gaps answered (findings section 12), with no script changed:**
+      - `tools/ide/package-avalonia-linux-test.sh` (new) → "61 passing, 0 failures", and `tools/ide/release-avalonia-linux-test.sh` (new) → "33 passing, 0 failures". Each runs a copy of its script in a scratch tree with stand-ins for the build steps.
+      - `tools/ide/linux/run-in-container-test.sh` → "48 passing, 0 failures" (34 before). With a stand-in `docker` writing the launch's log, the packed launch's two refusals fired.
+      - **For David to rule:** no real packed app has ever written a log that reaches those two refusals, so the checks are shown to work and nothing more. Whether that closes the gap is his call.
+      - **Still owed:** Ubuntu 22.04's hang; proof 3's two failing distributions (D-6); the `**Demonstrated**` line with its Departures note.
   - **Docs.** `tools/ide/README.md` and `tools/ide/PaneHost/README.md` name the Linux release command and its prerequisites.
 - **Files**: `tools/ide/package-avalonia-linux.sh` (new), `tools/ide/linux/`, `tools/ide/release-avalonia.sh`, `tools/ide/toolchain-realpath-test.sh`, `tools/ide/project.yml`, `tools/ide/README.md`, `tools/ide/PaneHost/README.md`, `docs/work/chord-ava-linux-download/findings.md`
 - **Exit state**: The AppImage exists in the release folder, and CHECKSUMS.txt lists it with both disk images. Proofs 1 to 3 pass in the container, with a recorded result per distribution. D-5's chosen run is recorded.
 - **Demonstration**: `bash tools/ide/package-avalonia-linux.sh` ends with its OK line naming the AppImage and its byte size. The runtime-image exit-state log ends "app exit state: done" and names the bundled toolchain tier. A SHA-256 check over the release folder's CHECKSUMS.txt prints "OK" for the AppImage and both disk images. The findings quote D-5's run.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-03)
+- **Demonstrated**: 2026-12-03 (sessions 7b37e3 and e9f83a), on `main` at `d8a282170`, which holds the source the 2.0.1 artifacts were built from (it was uncommitted at build time and committed unchanged). No script or source file has been edited since the build; this session added test files and documentation only. [verified: work-summary-writer re-ran at 19:11 CST — `shasum -a 256 -c ../CHECKSUMS.txt` in the downloads folder → "OK" for all three files; `cmp` of `…/linux/out/pack/Releases/ChordAva.AppImage` against the folder's AppImage → identical; `…/linux/out/dev-packaged-exit-state/shell-log.txt` (18:07) holds "(tier: bundled)", "bundled: True" and "app exit state: done" at 24.116 s; `…/linux/out/distributions.txt` shows four launched, 22.04 exit 124, Fedora 45 exit 134. The packager's OK line and D-5's guest run have no event-log row: reported by session, unverified]
+  - **The packager's OK line** [reported by session 7b37e3, quoted in findings section 11]: `bash tools/ide/release-avalonia-linux.sh` (18:06 to 18:15 CST) → exit 0, with "package-avalonia-linux: OK (x86_64) — …/ChordAva-2.0.1-x86_64.AppImage", 112527864 bytes, and "packed toolchain is the workspace's own: Sharpee 5.8.0 · Chord 4.3.0".
+  - **The runtime-image launch** [read by session e9f83a at 18:58 CST from that run's log, `…/linux/out/dev-packaged-exit-state/shell-log.txt`, dated 18:07]: "toolchain: /out/pack/extracted/usr/bin/toolchain/bin/sharpee (tier: bundled)", "bundled: True", and "app exit state: done" at 24.116 s.
+  - **The release folder** [run by session e9f83a at 18:58 CST]: `shasum -a 256 -c ../CHECKSUMS.txt` in `tools/ide/release-avalonia/2.0.1/downloads/` → "OK" for `ChordAva-2.0.1-arm64.dmg`, `ChordAva-2.0.1-x86_64.AppImage` and `ChordAva-2.0.1-x86_64.dmg`. `cmp` of the file that launched (`…/linux/out/pack/Releases/ChordAva.AppImage`) against the AppImage in the folder → identical.
+  - **D-5's run** is quoted in findings sections 10 and 11: the release file executed in the x86_64 QEMU guest, mounted by FUSE, `bundled: True`, `tier: bundled`, "app exit state: done" at 109.2 s, exit 0, and one file-manager window from a cold press of Reveal.
+  - **Proofs 1 and 2 pass. Proof 3 passes on four of six releases** (`…/linux/out/distributions.txt`, dated 18:15): Ubuntu 24.04, Ubuntu 26.04, Debian 12 and Debian 13 launched; Ubuntu 22.04 hung (exit 124) and Fedora 45 aborted (exit 134). David ruled D-6 on the four that launched, which is what lets the phase close with two failing.
+  - **Departures from the plan as written:**
+    - D-5 moved from (b), the PC, to (c), a QEMU guest on this Mac, so the phase never waited on the PC.
+    - The survey ran six releases, not the four named: Ubuntu 26.04 and Debian 13 were added, and Fedora is 45.
+    - `tools/ide/release-avalonia-linux.sh` (the Linux driver), `tools/ide/release-collect.sh` (the one owner of the release folder), `tools/ide/linux/Dockerfile.runtime` and `tools/ide/linux/distributions/` are new files the plan did not name. The runtime image is a second file, not a second stage.
+    - On David's "a" ("Fix both, then build"), this phase also fixed Reveal (`tools/ide/PaneHost/Shell/FileReveal.cs`, `tools/ide/PaneHost/Shell/ShellWindow.Publish.cs`, three cases in `tools/ide/PaneHost.Tests/LinuxHostTests.cs`) and made Phase 4's platform-sentence edit to `website/src/app/chord-writer/content.mdx`. Neither was in this phase's Files.
+    - Four suites were added or extended: `tools/ide/release-collect-test.sh`, `tools/ide/package-avalonia-linux-test.sh`, `tools/ide/release-avalonia-linux-test.sh`, and `tools/ide/linux/run-in-container-test.sh` (findings sections 9 and 12).
+  - **Owned gaps the phase closes with:**
+    1. Ubuntu 22.04's hang is undiagnosed and filed as #885. It is not offered.
+    2. The packed launch's two refusals have fired only on a log written by a stand-in `docker`; no real packed app has written one. **Taken as accepted by David's "a", which chose the option that flips this phase. That is Claude's reading: he was told the gap needed his word and did not give it separately. It is said to him.**
+    3. PaneHost.Tests with parallel collections was not run in the guest (#884).
+    4. David has not looked at the app window himself.
+- **Status**: DONE
 
 ### Phase 4: The download page offers Linux, and the release is published on sharpee.net
 - **Tier**: Medium
@@ -237,8 +260,16 @@
     3. The live checks: the download page carries the AppImage link, the AppImage answers 200, and the live file's SHA-256 equals its CHECKSUMS.txt line.
 
     If #878 stops the deploy, the work stops and is reported.
+  - **2026-12-03, session e9f83a: the site edits are made and built; nothing is published.**
+    - `website/src/components/download-card.tsx`: each entry carries its format; the Linux entry reads "x86_64 · Ubuntu 24.04+ · Debian 12+", ".AppImage · 113 MB" (112,527,864 bytes); the grid is two columns, three from the `xl` width. It also exports `LinuxCommands` and `LinuxChecksum`, registered in `website/src/mdx-components.tsx`, so the install commands carry the real file name and the page prints the release file's SHA-256 (`2813347e…4fa5`) from one place.
+    - `website/src/app/chord-writer/download/content.mdx`: three downloads, the callout covers Linux, "Installing on Linux" (the one package, the checksum, the executable bit, the launch, and `--appimage-extract-and-run` where FUSE is missing), and Ctrl+B beside ⌘B in two places.
+    - `website/src/app/chord/content.mdx`: "the desktop application for macOS and Linux". `website/src/app/chord-writer/content.mdx` was already corrected in Phase 3.
+    - `npm run build` in `website/` (19:06 CST) → 187 static pages, no error; its sync step moved `website/src/lib/versions.json` to `"chordWriter": "2.0.1"`. The prerendered `.next/server/app/chord-writer/download.html` holds `/downloads/ChordAva-2.0.1-arm64.dmg`, `/downloads/ChordAva-2.0.1-x86_64.dmg` and `/downloads/ChordAva-2.0.1-x86_64.AppImage`, the line "x86_64 · Ubuntu 24.04+ · Debian 12+", and the hash.
+    - The built page was looked at in headless Edge at 1440 and 1100 pixels wide: three tiles in a row at the first, two and one at the second.
+    - **Departures:** two components and an edit to `website/src/mdx-components.tsx` that the plan did not name; `website/public/search-index.json` regenerated by the build.
+    - **Owed:** David's commit, then the upload and deploy over the connection he opens, then the four live checks.
 - **Files**: `website/src/components/download-card.tsx`, `website/src/app/chord-writer/download/content.mdx`, `website/src/app/chord-writer/content.mdx`, `website/src/app/chord/content.mdx`, `website/src/lib/versions.json`
 - **Exit state**: sharpee.net's download page shows three tiles. The Linux link serves the artifact, its live SHA-256 matches CHECKSUMS.txt, and the platform sentences name Linux.
 - **Demonstration**: `curl -s https://sharpee.net/chord-writer/download` contains the AppImage's /downloads/ link and the Linux requirement line. `curl -sI -L https://sharpee.net/chord-writer/download` answers 200. A HEAD request for the AppImage answers 200. The SHA-256 of a fresh download of the live AppImage equals its CHECKSUMS.txt line. Each check is quoted with its time.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-03)

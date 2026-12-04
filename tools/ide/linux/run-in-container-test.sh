@@ -6,19 +6,24 @@
 # on stderr, and has written nothing to its output directory.
 #
 # REFUSALS WITH NO CASE HERE, named so the gap is not mistaken for coverage:
-#   - "the Docker engine is not running": this suite needs the engine up for
-#     the cases that reach past that check.
-#   - exit-state's "the run did not reach 'app exit state: done'", which only a
-#     real launch can produce. It was produced for real on 2026-12-02, and again
-#     on Ubuntu 22.04 on 2026-12-03; both are quoted in findings.md.
-#   - the packed launch's two own refusals, "did not recognize itself as
-#     installed" and "did not resolve the toolchain inside its own package".
-#     Neither has ever been produced: an app without the marker dies before it
-#     logs anything they could read (findings.md, section 9).
-#   - packaged-distributions with a bad story folder: it needs a packed
-#     AppImage in the output directory to get that far.
 #   - an output directory of `/` or the home directory: refusing it is the
 #     point, and a test that passes those would be running the risk it guards.
+#
+# TWO KINDS OF CASE. Most run the script against the real Docker engine and
+# stop before any container starts. The cases under "with a stand-in docker"
+# put a script named `docker` first on PATH instead. What they test is what the
+# script does with a launch's RESULT, its log and its exit status, and the
+# results in question are ones a working build does not produce on demand: a
+# hang, a crash after the last log line, an app that does not know it is
+# installed, an app that resolved a toolchain outside its package. The stand-in
+# writes the log such a launch would leave and exits as it would.
+#
+# WHAT THE STAND-IN DOES NOT SHOW: that a real packed app can leave such a log.
+# The hang has been seen for real (Ubuntu 22.04, 2026-12-03, findings.md
+# section 9). "bundled: False" and a toolchain outside the package never have:
+# a packed app without its marker dies before it logs anything (same section).
+# So those two cases prove the check fires on such a log, and nothing about
+# whether an app can write one.
 #
 # Public interface:
 #   run-in-container-test.sh        exit 0 when every case passes, 1 otherwise
@@ -199,6 +204,134 @@ else
   failed=$((failed + 1)); printf '  ✗ %s — exit %s, pack created=%s, stderr: %s\n' \
     "pack of a publish built at another version" "$status" "$([ -e "$mismatch/pack" ] && echo yes || echo no)" "$stderr"
 fi
+
+# --- With a stand-in docker ------------------------------------------
+echo "=== run-in-container.sh, with a stand-in docker"
+
+pass() { passed=$((passed + 1)); printf '  ✓ %s\n' "$1"; }
+fail() { failed=$((failed + 1)); printf '  ✗ %s — %s\n' "$1" "$2"; }
+
+readonly STAND_IN_PATH="$SCRATCH/stand-in:/usr/bin:/bin"
+mkdir -p "$SCRATCH/stand-in"
+cat > "$SCRATCH/stand-in/docker" <<'STAND_IN'
+#!/bin/bash
+# Stand-in for docker, as run-in-container.sh calls it. `info`, `image inspect`
+# and `build` only answer. `run` is either the survey's package query or a
+# launch; for a launch it writes the head's log where the script will read it
+# (the folder mounted at /out, under the name in SHARPEE_IDE_DEV_OUT) and exits
+# as that launch would.
+set -u
+case "$1" in
+  info) [ "${STAND_IN_ENGINE:-up}" = up ]; exit $? ;;
+  image) exit 0 ;;
+  build)
+    case " $* " in *":${STAND_IN_UNBUILDABLE:-none} "*) echo "the base image could not be pulled"; exit 1 ;; esac
+    exit 0 ;;
+  run) ;;
+  *) echo "the stand-in docker has no '$1'" >&2; exit 64 ;;
+esac
+case "$*" in *dpkg-query*) printf '2.52.6'; exit 0 ;; esac
+out="" dev_out=""
+for argument in "$@"; do
+  case "$argument" in
+    *:/out) out="${argument%:/out}" ;;
+    SHARPEE_IDE_DEV_OUT=/out/*) dev_out="${argument#SHARPEE_IDE_DEV_OUT=/out/}" ;;
+  esac
+done
+[ -n "$out" ] && [ -n "$dev_out" ] || { echo "the stand-in docker was not given a launch" >&2; exit 64; }
+result="${STAND_IN_LAUNCH:-good}"
+[ "$dev_out" = "dev-packaged-${STAND_IN_HANGING:-none}" ] && result=hang
+[ "$result" = no-log ] && exit 1
+mkdir -p "$out/$dev_out"
+log="$out/$dev_out/shell-log.txt"
+bundled="True"
+toolchain="/out/pack/extracted/usr/bin/toolchain/bin/sharpee (tier: bundled)"
+status=0
+case "$result" in
+  hang) printf '[   0.412s] fonts: resolved\n' > "$log"; exit 124 ;;
+  crash-after-done) status=134 ;;
+  not-installed) bundled="False" ;;
+  toolchain-elsewhere) toolchain="/toolchain/bin/sharpee (tier: SHARPEE_IDE_TOOLCHAIN)" ;;
+esac
+printf '[   2.433s]   toolchain: %s\n[   2.434s]   bundled: %s\n[  22.143s] app exit state: done\n' "$toolchain" "$bundled" > "$log"
+exit "$status"
+STAND_IN
+chmod +x "$SCRATCH/stand-in/docker"
+
+# packed_out <name> — a fresh output directory holding a packed AppImage, which
+# is all the packed-app subcommands ask of it before they launch.
+packed_out() {
+  local out="$SCRATCH/packed-$1"
+  mkdir -p "$out/pack/Releases"
+  printf 'a packed AppImage\n' > "$out/pack/Releases/ChordAva.AppImage"
+  printf '%s' "$out"
+}
+
+# launch <name> <expected exit> <expected output text> <launch result> — run
+# packaged-exit-state on the fixture story with the stand-in producing that
+# result. Asserts the exit status, the text, that the launch was given a COPY
+# of the story, and that the original folder is as it was.
+launch() {
+  local name="$1" expected_status="$2" expected="$3" result="$4"
+  local out output status=0 problem=""
+  out="$(packed_out "launch-$result")"
+  output="$(PATH="$STAND_IN_PATH" CHORD_AVA_LINUX_OUT="$out" STAND_IN_LAUNCH="$result" \
+    bash "$SCRIPT" packaged-exit-state "$SCRATCH/fixture" 2>&1)" || status=$?
+  [ "$status" = "$expected_status" ] || problem="exit $status, expected $expected_status"
+  case "$output" in *"$expected"*) ;; *) problem="${problem:+$problem; }output lacks '$expected': $output" ;; esac
+  [ -f "$out/stories/fixture/fixture.story" ] || problem="${problem:+$problem; }the launch was not given a copy of the story"
+  [ "$(ls -A "$SCRATCH/fixture")" = "fixture.story" ] && [ "$(cat "$SCRATCH/fixture/fixture.story")" = "story" ] \
+    || problem="${problem:+$problem; }the original story folder changed"
+  if [ -z "$problem" ]; then pass "$name"; else fail "$name" "$problem"; fi
+}
+
+refuses "any subcommand with the Docker engine not running" "the Docker engine is not running" \
+  env PATH="$STAND_IN_PATH" STAND_IN_ENGINE=down bash "$SCRIPT" build
+
+launch "a packed launch that completes" 0 \
+  'packaged exit-state reached "app exit state: done" and exited 0' good
+launch "a packed launch that leaves no log" 1 \
+  "the run left no log at" no-log
+launch "a packed launch that hangs until the limit ends it" 1 \
+  "the run did not reach 'app exit state: done' (exit 124)" hang
+launch "a packed launch that logs done and then crashes" 1 \
+  "the run logged 'app exit state: done' and then exited 134" crash-after-done
+launch "a packed app that does not know it is installed" 1 \
+  "the packed app did not recognize itself as installed (no 'bundled: True')" not-installed
+launch "a packed app that resolved a toolchain outside its package" 1 \
+  "the packed app did not resolve the toolchain inside its own package" toolchain-elsewhere
+
+# survey_refuses <name> <expected stderr text> [arguments...] — a refusal by
+# packaged-distributions with a packed AppImage present: exit 1, the message,
+# and no results file started.
+survey_refuses() {
+  local name="$1" expected="$2"; shift 2
+  local out stderr status=0 problem=""
+  out="$(packed_out "survey-refusal-$passed-$failed")"
+  stderr="$(PATH="$STAND_IN_PATH" CHORD_AVA_LINUX_OUT="$out" bash "$SCRIPT" packaged-distributions "$@" 2>&1 >/dev/null)" || status=$?
+  [ "$status" = 1 ] || problem="exit $status, expected 1"
+  case "$stderr" in *"$expected"*) ;; *) problem="${problem:+$problem; }stderr lacks '$expected': $stderr" ;; esac
+  [ ! -e "$out/distributions.txt" ] || problem="${problem:+$problem; }it started a results file"
+  if [ -z "$problem" ]; then pass "$name"; else fail "$name" "$problem"; fi
+}
+
+survey_refuses "packaged-distributions with no story folder" "packaged-distributions needs a story folder"
+survey_refuses "packaged-distributions with a folder that does not exist" "no folder at '$SCRATCH/absent-story'" \
+  "$SCRATCH/absent-story"
+
+# The survey is not a gate: one release whose image will not build and one
+# whose launch hangs each get an honest row, and the command still exits 0.
+survey_out="$(packed_out survey)"
+status=0
+PATH="$STAND_IN_PATH" CHORD_AVA_LINUX_OUT="$survey_out" STAND_IN_UNBUILDABLE=fedora-45 STAND_IN_HANGING=ubuntu-22.04 \
+  bash "$SCRIPT" packaged-distributions "$SCRATCH/fixture" > "$SCRATCH/survey.log" 2>&1 || status=$?
+rows="$survey_out/distributions.txt"
+row() { grep -qF -- "$1" "$rows" 2>/dev/null; }
+if [ "$status" = 0 ]; then pass "a survey with two failing releases exits 0"; else fail "a survey with two failing releases exits 0" "exit $status: $(cat "$SCRATCH/survey.log")"; fi
+if [ "$(wc -l < "$rows" 2>/dev/null | tr -d ' ')" = 6 ]; then pass "it writes one row per release"; else fail "it writes one row per release" "rows: $(cat "$rows" 2>/dev/null)"; fi
+if [ "$(grep -c '| launched: app exit state done, bundled, exited 0 | WebKitGTK 2.52.6 |' "$rows" 2>/dev/null)" = 4 ]; then pass "four releases are recorded as launched, with their WebKitGTK"; else fail "four releases are recorded as launched, with their WebKitGTK" "rows: $(cat "$rows" 2>/dev/null)"; fi
+if row "ubuntu-22.04 | FAILED: run-in-container: the run did not reach 'app exit state: done' (exit 124)"; then pass "the hanging release's row carries the launch's own refusal"; else fail "the hanging release's row carries the launch's own refusal" "rows: $(cat "$rows" 2>/dev/null)"; fi
+if row "fedora-45 | image did not build | - | see "; then pass "the release whose image did not build has a row saying so"; else fail "the release whose image did not build has a row saying so" "rows: $(cat "$rows" 2>/dev/null)"; fi
 
 printf '\n%s passing, %s failures\n' "$passed" "$failed"
 [ "$failed" = 0 ]

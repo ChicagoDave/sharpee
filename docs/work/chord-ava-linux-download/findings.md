@@ -388,7 +388,44 @@ David's "a" to "Fix both, then build": the Reveal defect and the Documentation t
 
 **Nothing is published.** The site still serves 2.0.0, and `website/src/lib/versions.json` still reads 2.0.0; both are Phase 4's.
 
-**Still open in Phase 3** (section 9's named gaps, less the one this closed): `package-avalonia-linux.sh` and `release-avalonia-linux.sh` have no test suite; the packed launch's two own refusals have never been produced; Ubuntu 22.04's hang is undiagnosed. The driver has now run end to end.
+**Still open in Phase 3** (section 9's named gaps, less the one this closed): `package-avalonia-linux.sh` and `release-avalonia-linux.sh` have no test suite; the packed launch's two own refusals have never been produced; Ubuntu 22.04's hang is undiagnosed. The driver has now run end to end. *(Section 12 answers the first two, the second only in part.)*
+
+## 12. Suites for the two Linux release scripts, and the launch's refusals fired (2026-12-03, session e9f83a)
+
+No script was changed in this section: three test files and one README were. Every run below is on `main` at `d8a282170` plus these uncommitted files, after the last edit to any of them.
+
+**How the two new suites work.** Each copies its script, byte for byte, into a scratch tree shaped like the repository and runs the copy there under `env -i` with a scratch home, so no real release folder, build output or container is touched. The script's collaborators in that tree are stand-ins that write the file, print the line or return the exit status the script reads back, and that can be told to fail or to exit 0 having done nothing.
+
+- `bash tools/ide/package-avalonia-linux-test.sh` → "61 passing, 0 failures". It covers:
+  - ten refusals before the run starts, each leaving an earlier artifact in place;
+  - twenty failures after it starts, each leaving no file under the release name and never reaching the next step;
+  - a run that completes: the collaborators in the recipe's order with their arguments, the seven staged entries present when the pack ran, an earlier staged toolchain and asset folder replaced, and the OK line's size and SHA-256 equal to the file's own;
+  - the version lines parsed from the real `project.yml`, `packages/devkit/package.json` and `packages/chord/src/version.ts`;
+  - the marker's name compared with `RepoPaths.LinuxBundleMarker`.
+- `bash tools/ide/release-avalonia-linux-test.sh` → "33 passing, 0 failures". Its release folder is written by the real `release-collect.sh`, copied in beside the driver, and already holds two disk images. It covers:
+  - eleven refusals before the packaging, including "the Docker engine is not running";
+  - six failures after it (packager, launch, survey, the launched file differing from the named one, the collect), each leaving the release folder unchanged file for file;
+  - two runs that complete: the AppImage collected byte for byte beside both disk images, with `CHECKSUMS.txt` listing three and verifying.
+
+**The packed launch's refusals.** `bash tools/ide/linux/run-in-container-test.sh` → "48 passing, 0 failures" (34 before). The fourteen new cases put a stand-in `docker` first on PATH, which writes the log a launch would leave and exits as it would. With it the script was seen to:
+
+- refuse "the Docker engine is not running";
+- pass a launch that completes;
+- refuse a launch that leaves no log, one that hangs (exit 124), and one that logs done and then exits 134;
+- refuse "the packed app did not recognize itself as installed" on a log with `bundled: False`;
+- refuse "the packed app did not resolve the toolchain inside its own package" on a log naming `/toolchain/bin/sharpee`;
+- refuse `packaged-distributions` with no story folder and with one that does not exist;
+- finish a survey in which one image will not build and one launch hangs with exit 0 and six rows, the two failures each recorded in its row.
+
+**What this does and does not close.** The two refusals have now fired, on a log written by the stand-in. No real packed app has ever written such a log: one without its marker dies before it logs anything (section 9). So the checks are shown to work, and whether an app can reach them is still unseen. Whether that closes the gap is David's ruling.
+
+**Whether the suites can fail.** Each script was broken on purpose, one change per copy, and its suite run against the copy: 9 changes to the packager, 7 to the driver and 6 to the container script. All 22 were caught, each by the case named for it (for example, with the packager's `rm -f "$ARTIFACT"` removed, the twenty failure cases reported "a file is still under the release name"). The copies and the script that made them are in the session's scratch folder and are not kept.
+
+**What the stand-ins are backed by.** The real collaborators ran in section 11's release (`release-avalonia-linux.sh`, 18:06 to 18:15 CST, exit 0) and run again in every release. These suites do not repeat that and are not a substitute for it.
+
+**Still open in Phase 3:** Ubuntu 22.04's hang is undiagnosed; two of the six distributions fail proof 3's launch, which is D-6's to weigh; the `**Demonstrated**` line and its "Departures from the plan as written" note are unwritten.
+
+**Closed the same session, on David's "a" (19:00 CST).** D-6 is ruled: the requirement line names only the four releases that launched (Ubuntu 24.04 and 26.04, Debian 12 and 13). Ubuntu 22.04's hang is filed as #885 and was not diagnosed. Phase 3's `**Demonstrated**` line is written in the plan, with its departures and the four gaps the phase closes with. Checked for that line at 18:58 CST: `shasum -a 256 -c ../CHECKSUMS.txt` in the 2.0.1 downloads folder → "OK" for all three files, and `cmp` of the file that launched against the AppImage in the folder → identical.
 
 ## What this means for the decisions
 

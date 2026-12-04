@@ -171,6 +171,16 @@ bash tools/ide/vendor-toolchain.sh <resources-dir> --arch arm64
 bash tools/ide/toolchain-realpath-test.sh <toolchain-dir | resources-dir | .app>
 bash tools/ide/dmg/dmg-layout-test.sh
 bash tools/ide/sparkle/update-realpath-test.sh <stapled-app>
+
+# The Avalonia head's release scripts, against scratch folders. None touches a
+# real release folder or build output, and none starts a container. The two
+# Linux suites run their script with stand-ins for the build steps, so they
+# prove its order, refusals and staging, not that an AppImage builds.
+bash tools/ide/release-collect-test.sh
+bash tools/ide/package-avalonia-linux-test.sh
+bash tools/ide/release-avalonia-linux-test.sh
+# Needs the Docker engine, both images and a Linux toolchain at the default path.
+bash tools/ide/linux/run-in-container-test.sh
 ```
 
 `vendor-toolchain.sh` signs the vendored binaries with the Developer ID
@@ -251,7 +261,7 @@ the download page's requirement line comes from are printed by
 `run-in-container.sh packaged-distributions <story-folder>`.
 
 **One release folder.** Every driver hands its finished artifacts to
-`release-collect.sh <version> <artifact>...`, which adds or replaces them under
+`release-collect.sh <version> --kind <extension> <artifact>...`, which adds or replaces them under
 `release-avalonia/<version>/downloads/` and rewrites `CHECKSUMS.txt` over every
 file there. No driver deletes that folder, so a macOS run and a Linux run for
 one version can happen on different days in either order.
