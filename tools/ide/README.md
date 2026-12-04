@@ -10,11 +10,114 @@ that host the same web panes and bundle the same toolchain:
 
 | Head | Source | Stack | State |
 |---|---|---|---|
-| macOS (Swift) | `SharpeeIDE/`, built from `project.yml` | Swift 6 / AppKit, Sparkle | The shipping app: both macOS slices, published on sharpee.net |
-| Avalonia | `PaneHost/`, `PaneHost.sln` | C# / .NET 10, Avalonia, Velopack | The carried-forward cross-platform shell (ADR-351). Packaged for macOS arm64 only, under a provisional identity, and not published |
+| macOS (Swift) | `SharpeeIDE/`, built from `project.yml` | Swift 6 / AppKit, Sparkle | "Chord Writer". Still built and tested here. The download page has offered Chord Ava in its place since 2.0.0 |
+| Avalonia | `PaneHost/`, `PaneHost.sln` | C# / .NET 10, Avalonia, Velopack | "Chord Ava", the cross-platform shell (ADR-351), published on sharpee.net: macOS arm64 and x86_64 disk images from 2.0.0, and a Linux x86_64 AppImage from 2.0.1. Windows is in progress |
 
 `PaneHost/README.md` covers the Avalonia head in detail. This file covers what
 the two heads share and how each is built, tested and released.
+
+## Building every head: a primer
+
+The short version of the sections below, for someone starting from a clean
+checkout on the Mac. Every build here is local; nothing runs in CI.
+
+**First, always: `./repokit build`.** Every head bundles a toolchain assembled
+from the workspace's own `packages/*/dist`, and a stale `dist` vendors without
+complaint. The release scripts check the result (the bundled `sharpee --version`
+must read the workspace's own line) and stop when it does not match.
+
+| What you are building | Runs on | Day-to-day build | Release build | What comes out |
+|---|---|---|---|---|
+| Chord Writer (Swift head) | macOS | Xcode, from the generated project | `release-all.sh` | `release/<version>/`: a disk image and a Sparkle payload per architecture |
+| Chord Ava for macOS | macOS | `dotnet build`, `dotnet run` | `release-avalonia.sh` | `release-avalonia/<version>/downloads/ChordAva-<version>-<arch>.dmg`, arm64 and x86_64 |
+| Chord Ava for Linux | a container on the Mac | `linux/run-in-container.sh` | `release-avalonia-linux.sh` | `release-avalonia/<version>/downloads/ChordAva-<version>-x86_64.AppImage` |
+| Chord Ava for Windows | not built yet | — | — | — |
+
+All three release scripts read the version from `project.yml`
+(`CFBundleShortVersionString`), so one edit there versions every artifact.
+
+### Chord Writer, the Swift head
+
+Needs Xcode and XcodeGen (`brew install xcodegen`).
+
+```bash
+./repokit build
+xcodegen generate --spec tools/ide/project.yml
+open tools/ide/SharpeeIDE.xcodeproj      # then ⌘R
+```
+
+To release, with David's Developer ID certificate, notary credential and
+Sparkle key on the machine:
+
+```bash
+bash tools/ide/package.sh --arch arm64 --no-notarize   # rehearsal: signs, submits nothing
+bash tools/ide/release-all.sh                          # both slices, notarized
+```
+
+### Chord Ava for macOS, the Avalonia head
+
+Needs the .NET SDK 10.0.300 and Node. `DOTNET_ROOT` is not set in a fresh shell
+here, and without it `dotnet` reports that .NET is not installed.
+
+```bash
+./repokit build
+export DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec
+node tools/ide/editor-bridge/build.mjs                 # the editor's lexer service
+dotnet build tools/ide/PaneHost.sln
+dotnet run --project tools/ide/PaneHost/PaneHost.csproj
+```
+
+To release, with `vpk` 1.2.0 at `~/.dotnet/tools/vpk`, the Developer ID
+certificate and the notary credential:
+
+```bash
+bash tools/ide/package-avalonia.sh --arch arm64        # one signed slice; --no-sign for a rehearsal that cannot ship
+NOTARY_ISSUER=<issuer id> bash tools/ide/release-avalonia.sh   # both slices: package, notarize, staple, disk images
+```
+
+### Chord Ava for Linux x86_64
+
+Built, tested and launched from the Mac, in a container. Needs the Docker
+engine running and Node on the host. Nothing is signed.
+
+```bash
+./repokit build
+bash tools/ide/linux/run-in-container.sh image         # once, and after a Dockerfile change
+bash tools/ide/vendor-toolchain.sh ~/Library/Caches/net.sharpee.panehost/linux/stage --target linux --arch x86_64
+bash tools/ide/linux/run-in-container.sh build         # compile the solution
+bash tools/ide/linux/run-in-container.sh publish       # a self-contained linux-x64 app
+bash tools/ide/linux/run-in-container.sh exit-state test-stories/scullery   # launch it under Xvfb
+```
+
+To release:
+
+```bash
+bash tools/ide/release-avalonia-linux.sh               # package, launch the packed app, collect
+```
+
+The container cannot execute the AppImage file itself, only its payload. The
+file is run by hand in an x86_64 guest under QEMU; see "Release" below.
+
+### Chord Ava for Windows
+
+There is no Windows build yet. `vendor-toolchain.sh <dir> --target win32
+--arch x86_64` assembles the Windows toolchain on the Mac, and the head is one
+codebase for all three systems, but no script packages or signs a Windows
+installer. `tools/winide/` is a reserved, empty directory; its README says why.
+
+### After any release build
+
+Each driver hands its files to `release-collect.sh`, which keeps one folder per
+version and rewrites its `CHECKSUMS.txt`. A macOS run and a Linux run for one
+version can happen on different days in either order. Publishing that folder is
+`website/deploy-remote.sh --downloads <the folder's downloads/>`, which also
+deploys the site.
+
+### Not a head
+
+`tools/vscode-ext/` is a VS Code extension (syntax, snippets and tooling), a
+separate program from Chord Writer. `npm run build` in that folder bundles it
+into `out/extension.js`, and `npm run package` runs `vsce package`.
 
 ## Identity and versions
 
