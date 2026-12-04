@@ -296,4 +296,7 @@ Standing constraints for every phase:
 - **Exit state**: `docs/work/avalonia-feature-complete/parity.md` carries David's dated acceptance, the AC-4 table and the final suite counts. The plan is ready to archive.
 - **Demonstration**: `docs/work/avalonia-feature-complete/parity.md` shows David's dated acceptance beside the AC-4 table, which has matching results per test story in both heads. It also quotes one run each of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`, `npx vitest run --root tools/ide/web/testing-surface`, the SharpeeIDE scheme's "Executed N tests" line, and `bash tools/ide/package-avalonia.sh --arch arm64 --no-sign` ending "package-avalonia: OK (arm64)".
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Abandoned, 2026-12-04 (session cb5dbb), on David's ruling.** His words: "for now, let's retire the Swift work. it's unofficially reference material"; "we don't need parity anymore - the Ava IDE seems to be feature complete"; and, asked whether to mark this phase abandoned with those words as the acceptance and leave Windows live, "yes, abandon phase 8 and keep windows". The both-heads comparison (AC-4) was never run and now has no second head to run against. The ruling is recorded in `docs/work/avalonia-feature-complete/parity.md` under "Parity retired".
+  - **Left without an owner by this, and not done:** the Documents bullet (`tools/ide/PaneHost/README.md`'s "What is not here yet", `tools/ide/README.md`'s table of heads, closing #488) and the Q-4 bullet's ADR amendments (ADR-341, and ADR-321 for #531).
+  - **Phase 7 (Windows) is untouched and stays CURRENT.** Its entry state does not depend on this phase.
+- **Status**: ABANDONED (2026-12-04, David: "yes, abandon phase 8 and keep windows")
