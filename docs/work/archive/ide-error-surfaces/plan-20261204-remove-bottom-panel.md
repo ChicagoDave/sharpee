@@ -1,7 +1,7 @@
 # Session Plan: Remove Chord Ava's bottom panel, its residents rehomed as ADR-324 wrote it
 
 **Created**: 2026-12-04 (session cb5dbb)
-**Plan Status**: ACTIVE
+**Plan Status**: ABANDONED (2026-12-04, session 73a653, David's ruling "c". This plan builds ADR-324 D1 to D7, and ADR-411, accepted that day, replaced D2, D4 and D6. The bottom panel's removal carries into the plan built against ADR-411.)
 **Overall scope**: Build ADR-324 (D1 to D7) in Chord Ava, the Avalonia head (`tools/ide/PaneHost`): compose diagnostics move into the right panel's Build tab, the editor's underline names itself, the runtime tab takes the Game Errors list, a runtime fault can be caused on demand, and the bottom dock and its hammer go. The macOS head (`tools/ide/SharpeeIDE`) follows only if David rules both heads (Phase 5).
 **Bounded contexts touched**: N/A — IDE tooling (`tools/ide`). No `packages/` change is in scope (ADR-324 Non-goals); a phase that finds it needs one stops and asks.
 **Key domain language**: compose diagnostic, runtime fault (ADR-324 D1's fixed pair), Build tab, runtime tab, bottom dock
@@ -177,7 +177,7 @@ The order is real, not a pipeline. Phase 1 gates everything. Phases 2 and 3 each
 - **Tests**: none, since no code changes. The scullery map listing is this phase's one run.
 - **Demonstration**: `grep -c "## Open Questions" docs/architecture/adrs/adr-324-ide-error-surfaces.md` prints 0, and the Rulings table has no empty row.
 - **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-04)
+- **Status**: ABANDONED (2026-12-04, with the plan; its rulings were made in ADR-411 instead)
 
 ### Phase 2: The Build tab owns compose diagnostics, and an underline names itself (D2, D3)
 - **Tier**: Medium
@@ -217,7 +217,7 @@ The order is real, not a pipeline. Phase 1 gates everything. Phases 2 and 3 each
   - The Mac and Linux gates pass: `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` and `bash tools/ide/linux/run-in-container.sh test`, with the count reported against 766.
   - The app's own run, `dotnet run --project tools/ide/PaneHost/PaneHost.csproj -- --app-exit-state <scratch>/scullery/scullery.story` and `bash tools/ide/linux/run-in-container.sh exit-state test-stories/scullery`, logs the refused line listed in the Build tab with its badge, no panel moved, and the record's message as the hover text.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: ABANDONED (2026-12-04, with the plan)
 
 ### Phase 3: The runtime tab owns runtime faults, and a fault can be caused on demand (D4, D6)
 - **Tier**: Medium
@@ -258,7 +258,7 @@ The order is real, not a pipeline. Phase 1 gates everything. Phases 2 and 3 each
   - The Mac and Linux gates pass: `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` and `bash tools/ide/linux/run-in-container.sh test`.
   - The app's own run, `dotnet run --project tools/ide/PaneHost/PaneHost.csproj -- --app-exit-state <scratch>/scullery/scullery.story` and `bash tools/ide/linux/run-in-container.sh exit-state test-stories/scullery`, logs one fault listed and badged in the runtime tab under its new name, with the explanation's sections beside it and no panel-shown field.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: ABANDONED (2026-12-04, with the plan)
 
 ### Phase 4: Remove the bottom dock (D5, AC-5, AC-7), with the rail's folder if G rules #886 in
 - **Tier**: Medium
@@ -297,7 +297,7 @@ The order is real, not a pipeline. Phase 1 gates everything. Phases 2 and 3 each
   - The Mac and Linux gates pass: `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` and `bash tools/ide/linux/run-in-container.sh test`.
   - The app's own run, `dotnet run --project tools/ide/PaneHost/PaneHost.csproj -- --app-exit-state <scratch>/scullery/scullery.story` and `bash tools/ide/linux/run-in-container.sh exit-state test-stories/scullery`, ends with "app exit state: done" and logs no bottom panel.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: ABANDONED (2026-12-04, with the plan)
 
 ### Phase 5: The macOS head follows (D2 to D6 in tools/ide/SharpeeIDE), only if H rules both heads
 - **Tier**: Large

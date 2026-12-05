@@ -159,6 +159,8 @@ The help catalog is one module in `packages/chord` (`src/help-catalog.ts`) mappi
 
 ### D5: Problems moves to the right-hand panel (David, 2026-10-04)
 
+> **Replaced in part by ADR-411 (2026-12-04), for Chord Ava.** Problems is a tab in the report group at the bottom of the right column, not a work tab of its own (ADR-411 D5). Game Errors does not fold into Diagnosis: it is a Game errors tab in that group, and Diagnosis is removed (ADR-411 D6). The "Saved layout" paragraph below no longer holds: Chord Ava 3.0.0 reads no layout 2.0.2 saved (ADR-411 D11). The removal of the bottom dock stands.
+
 The Problems list, the compiler's diagnostics, moves from the bottom dock to the right-hand side, where the author's other working surfaces already are. Today it shares the bottom dock with Game Errors (`tools/ide/SharpeeIDE/Build/BottomPanelViewController.swift`, tabs "Problems" and "Game Errors"), while the right panel holds Build, Play, Testing, Diagnosis, Documentation, Publish and World (`Play/RightPanelViewController.swift`). D3's guides appear inline in the editor, not in Problems; Problems lists every diagnostic and leads to its guide.
 
 **Game Errors folds into Diagnosis, and the bottom dock goes** (David, 2026-10-04, Q-7: "B"). Game Errors lists Play's runtime errors in author terms (`Build/GameErrorsView.swift`), and selecting a row already opens its explanation in the right panel's Diagnosis tab (`Play/ErrorDiagnosisView.swift`), so the separate list duplicates a door. The Diagnosis tab takes the list: the session's runtime errors at the top, the selected error's explanation below. The tab carries a count badge, so a new error is noticed from any tab, including Testing, where the Play transcript is out of sight; the right panel already passes Diagnosis a count (`showDiagnosis(_:count:)` in `Play/RightPanelViewController.swift`). With Problems moved right and Game Errors folded in, the bottom dock holds nothing and is removed.
@@ -196,7 +198,7 @@ Each names its test. Editor behaviour is checked through the completion service'
 - **AC-7 (no error without words, D3).** Every diagnostic code the analyzer can raise and every help key a completion can return has a help-catalog entry. Test: `packages/chord` unit test that fails on a missing key.
 - **AC-8 (guides follow diagnostics, D3).** On the empty start, the missing-player guide appears on the first empty line after the story block; after the start block and a placed player are typed and the story compiles, it is gone. Test: XCTest driving the editor with the real compose output; David's click-through.
 - **AC-9 (lifecycle, D4).** A service started against a different Chord version is restarted; a killed service is restarted once; killed twice, completion is off and Problems says so while the editor keeps editing. Test: editor-bridge and XCTest lifecycle tests with a real service process.
-- **AC-10 (layout, D5).** Problems is a right-panel tab appended after the existing ones, a saved tab index from before the change selects the same tab, Diagnosis lists the session's runtime errors with a count badge, and the window has no bottom dock. Test: XCTest; David's click-through.
+- **AC-10 (layout, D5).** *Replaced by ADR-411 AC-2, AC-5, AC-6 and AC-11 (2026-12-04), for Chord Ava.* Problems is a right-panel tab appended after the existing ones, a saved tab index from before the change selects the same tab, Diagnosis lists the session's runtime errors with a count badge, and the window has no bottom dock. Test: XCTest; David's click-through.
 
 ## Consequences
 

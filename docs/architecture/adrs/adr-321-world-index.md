@@ -89,6 +89,8 @@ key sits. That is precisely the bug an author cannot see by reading their own ma
 
 ## Decision
 
+> **The three views are replaced by ADR-411 D7 (2026-12-04), for Chord Ava.** World is two tabs, Map and Research. Reach and Incomplete become the lists behind Research's questions, and the name "Incomplete" goes. What `world-index` computes is unchanged.
+
 **D1 — The World Index is an IDE surface with exactly three views: Map, Reach,
 Incomplete.** Not a report, not a CLI mode, not a coverage dashboard. Three questions an
 author asks about their own story, each answerable in a glance:
@@ -1037,6 +1039,8 @@ Measured: Ides of March no-object 207 → 181, Fernhill 127 → 115, suppression
 Raised by David after using the amended surface: the roles were invisible, the volume was
 unrankable, and a row that says *the door does not answer to "stout"* and leaves the author
 to go and type it is a diagnosis with no treatment.
+
+> **The bands as tabs are replaced by ADR-411 D7 (2026-12-04), for Chord Ava.** The nouns list is grouped under "In item descriptions" and "In room and scenery descriptions", headings in one list. Ranking by recurrence is not touched.
 
 **D21 — The role bands are tabs, and No object ranks by recurrence.** D12's roles shipped as
 a sort order, which left them invisible: a reader scrolling six hundred candidates cannot
