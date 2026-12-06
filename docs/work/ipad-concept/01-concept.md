@@ -28,6 +28,37 @@ cosmetic:
 - Nothing is gated behind a teacher account, because there are no accounts
   (`06`).
 
+### Amendment, 2026-12-05: an adult brings it to the child
+
+David, asked whether "not a classroom tool" still holds: "this would be
+something a teacher might find and try in the classroom or for parents to show
+their kids".
+
+So the first person to open the app is an adult, and a classroom is one of the
+places it gets used. What follows is Claude's reading of that sentence, not
+David's ruling.
+
+Still cut: assignments, grading, a teacher account, a teacher-authored
+library, any governance layer. "Find and try" is a teacher using the app, not
+running a class through it. The three consequences listed above stand.
+
+New:
+
+- **The adult decides in the first few minutes.** A teacher or parent who has
+  never seen interactive fiction has to understand what this is before a child
+  ever touches it. That presses on D3 (`07`, question 11).
+- **A class period is the unit of work.** About forty minutes has to get a
+  child from a blank page to a story that plays, with something to show at the
+  end of it.
+- **The iPad may be shared.** A school iPad passes between children. With no
+  accounts, each child's story has to be findable by its title next week
+  (`07`, question 12).
+- **Nothing leaves the device unless someone sends it.** No sign-in and no
+  network is what lets a school say yes. This strengthens Option A in `06`.
+- **Showing it is the payoff.** A parent watches one story. A teacher has
+  twenty-five to look at. `09-walkthrough.md` proposes "Watch it" for both.
+- **No hardware keyboard can be assumed.**
+
 ### The bar this sets
 
 Extra credit only has to beat a worksheet. Entertainment has to beat

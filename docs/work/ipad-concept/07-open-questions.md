@@ -76,3 +76,28 @@ Recorded in `01` and unmitigated: entertainment has to beat everything else
 already on the iPad. Nothing in this folder addresses it, and no amount of
 design craft substitutes for finding out whether a child who is not related to
 the author will open it twice.
+
+## 10. The age band (added 2026-12-05)
+
+David: "unsure of age/grade target". Claude's working assumption is grades 3 to
+5, ages 8 to 11: playing a parser game means reading paragraphs and typing
+commands, and writing one means typing sentences. Below third grade that needs
+a product with no typing, which is no longer Chord. The September text already
+writes for "a nine-year-old". Not ruled.
+
+## 11. The blank canvas and the adult's first five minutes (added 2026-12-05)
+
+D3 keeps the canvas blank and rules out a starter world and a shelf of stories.
+Its reasoning is about a child facing a page. The amended D2 puts an adult
+there first, and an adult who has never seen interactive fiction has nothing to
+show a child and no way to judge the app. One finished story to play, kept
+apart from the child's own blank canvas, would answer that without touching
+what D3 protects. D3 was David's ruling after a disagreement, so this is his to
+reopen or leave.
+
+## 12. Many children, one iPad (added 2026-12-05)
+
+A shared school iPad holds several children's stories. With no accounts, the
+app needs a shelf of stories by title, and "send it" (AirDrop, Files) is how a
+story gets home or to the teacher. Whether a child can open another child's
+story on the same device, and whether that matters, is not thought through.

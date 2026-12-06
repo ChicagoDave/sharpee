@@ -127,3 +127,28 @@ UI-mappable — an unusual asset and the reason `05` is cheap to build.
 The open architectural question is not this split; it is whether the CST and
 range-tracking work belongs in `packages/chord` (shared with Chord Writer) or
 in the app. It should be the former.
+
+### Checked 2026-12-05
+
+An iPad cannot start a Node process, and Chord Ava reaches its toolchain only
+that way: check, build, test run, the world index and the editor's colouring
+are all subprocess calls (`tools/ide/PaneHost/Hosting/IHostServices.cs`,
+`RunAsync`; `tools/ide/PaneHost/README.md`, "The editor's lexer bridge"). So
+this app is not a port of Chord Ava, and the shape above still holds.
+
+- **Compiling and playing in a page works today.** The sharpee.net playground
+  posts the story text into an iframe that holds the compiler and the engine,
+  and gets diagnostics back
+  (`website/src/app/playground/playground-client.tsx`, lines 3 to 15). Not
+  tried on an iPad.
+- **The packages a page needs import no Node built-in.**
+  `grep -rnE "from '(node:)?(fs|path|child_process|os|module|url)'"` over
+  `packages/chord/src`, `packages/story-loader/src` and
+  `packages/branch-tester/src` printed nothing (2026-12-05).
+- **Replaying a walkthrough in a page is not built.** The Testing surface's
+  run folds the output of `sharpee test --tree --json`, a subprocess
+  (`tools/ide/web/testing-surface/src/run.ts`, lines 4 to 5).
+- **The world index is not checked.** Reach, undescribed things and the map
+  findings come from `sharpee world-index`
+  (`packages/devkit/src/commands/world-index.ts`), a command in the Node author
+  tool. Whether its analysis runs in a page was not looked at.
