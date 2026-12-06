@@ -322,7 +322,7 @@ public sealed class StoryIdentityTests : IDisposable
 
             Assert.Contains("Weathered boards.", File.ReadAllText(story));
             Assert.Equal("{ not json", File.ReadAllText(ConfigPath(story)));
-            Assert.Contains("not valid JSON", window.BottomText.Text);
+            Assert.Contains("not valid JSON", window.BuildLog.Text);
             window.Close();
         });
 

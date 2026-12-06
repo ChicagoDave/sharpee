@@ -259,7 +259,7 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
         });
 
     [Fact]
-    public Task the_window_opens_in_the_stored_font_and_a_choice_reaches_the_editor_and_the_logs() =>
+    public Task the_window_opens_in_the_stored_font_and_a_choice_reaches_the_editor_and_the_build_log() =>
         HeadlessShell.RunAsync(() =>
         {
             FontPreference.Family = FontFamilyChoice.Arial;
@@ -278,8 +278,6 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
                 Assert.Equal(17, window.Editor.FontSize);
                 Assert.Equal(courier, Chain(window.BuildLog.FontFamily));
                 Assert.Equal(17, window.BuildLog.FontSize);
-                Assert.Equal(courier, Chain(window.BottomText.FontFamily));
-                Assert.Equal(17, window.BottomText.FontSize);
             }
             finally
             {

@@ -1,7 +1,12 @@
 // The shell's remembered visual state (parity row 15a): the window's frame, the two pane
-// widths, whether the project pane and the bottom panel are shown, and the right panel's
-// tab. The rest of what the macOS head's SessionState.swift keeps; open files and the active
-// tab are ShellState's per-story `openFiles` (rows 15 and 31).
+// widths, whether the project pane is shown, and the right panel's tab. The rest of what
+// the macOS head's SessionState.swift keeps; open files and the active tab are ShellState's
+// per-story `openFiles` (rows 15 and 31).
+//
+// NO BOTTOM PANEL. The record held a `bottomPanelVisible` flag until the panel was removed
+// (ADR-411 D2). The key is neither written nor read now; one left in a stored entry is
+// ignored like any key this record does not know. Whether the report group is open is not
+// stored either: a story opens with it folded (ADR-411 D11).
 //
 // TWO KINDS OF STATE, AS IN THE macOS HEAD. Geometry (the frame, the pane widths) is the
 // window's and applies at every launch, whatever opens. Pane visibility and the right
@@ -25,7 +30,6 @@ namespace PaneHost.Shell;
 /// <param name="ProjectPaneWidth">The project pane's width when shown, or null before one was saved.</param>
 /// <param name="PlayPaneWidth">The right panel's width, or null before one was saved.</param>
 /// <param name="ProjectPaneVisible">Whether the project pane was shown.</param>
-/// <param name="BottomPanelVisible">Whether the bottom panel was shown.</param>
 /// <param name="RightPanelTab">The right panel's selected tab index, or null.</param>
 /// <param name="StoryFile">The story open when this was saved, or null when none was.</param>
 public sealed record ShellLayout(
@@ -33,7 +37,6 @@ public sealed record ShellLayout(
     double? ProjectPaneWidth,
     double? PlayPaneWidth,
     bool ProjectPaneVisible,
-    bool BottomPanelVisible,
     int? RightPanelTab,
     string? StoryFile)
 {
@@ -80,7 +83,6 @@ public sealed record ShellLayout(
         var json = new JsonObject
         {
             ["projectPaneVisible"] = ProjectPaneVisible,
-            ["bottomPanelVisible"] = BottomPanelVisible,
         };
         if (Frame is { } frame)
             json["window"] = new JsonObject { ["x"] = frame.X, ["y"] = frame.Y, ["width"] = frame.Width, ["height"] = frame.Height };
@@ -113,7 +115,6 @@ public sealed record ShellLayout(
             Number(json["projectPaneWidth"]),
             Number(json["playPaneWidth"]),
             Flag(json["projectPaneVisible"], otherwise: true),
-            Flag(json["bottomPanelVisible"], otherwise: false),
             Whole(json["rightPanelTab"]),
             json["storyFile"] is JsonValue story && story.TryGetValue<string>(out var path) ? path : null);
     }

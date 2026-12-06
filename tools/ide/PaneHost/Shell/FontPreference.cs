@@ -160,7 +160,7 @@ public static class FontPreference
     /// <summary>The story pane's (editor's) family.</summary>
     public static FontFamily EditorFamily => new(FaceChain(Family));
 
-    /// <summary>The panels' text family: the project tree, Build output, Index rows, Diagnosis.</summary>
+    /// <summary>The panels' text family: the project tree, Build output, Index rows, a game error's explanation.</summary>
     public static FontFamily PanelFamily => new(FaceChain(Family));
 
     /// <summary>The fixed-pitch family for code identifiers.</summary>

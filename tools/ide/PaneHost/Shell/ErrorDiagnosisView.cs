@@ -1,6 +1,8 @@
-// The right panel's Diagnosis tab: a readable Sharpee explainer for the focused Play runtime
-// error — its translated title, where it happened (a link into the editor), what happened,
-// how to fix it, and the original error, which is always shown (ADR-181).
+// The explanation half of the report group's Game errors tab (ADR-411 D6): a readable
+// Sharpee explainer for the selected Play runtime error — its translated title, where it
+// happened (a link into the editor), what happened, how to fix it, and the original error,
+// which is always shown (ADR-181). It sits under the list (GameErrorsView) in the same tab;
+// until ADR-411 it was a right-hand tab of its own, "Diagnosis".
 //
 // Ported from SharpeeIDE/Play/ErrorDiagnosisView.swift: the same order, the same headers
 // ("What happened", "How to fix", "Original error", upper-cased), the same "file:line  ↗"
@@ -8,7 +10,7 @@
 //
 // Public interface: ErrorDiagnosisView (Show, Clear, Shown, Sections, OpenPrimaryLocation,
 // OpenLocation).
-// Owner context: tools/ide — the Avalonia desktop head's shell (right panel).
+// Owner context: tools/ide — the Avalonia desktop head's shell (report group).
 
 using Avalonia;
 using Avalonia.Controls;
@@ -19,7 +21,7 @@ using PaneHost.Theme;
 
 namespace PaneHost.Shell;
 
-/// <summary>The Diagnosis tab.</summary>
+/// <summary>The explanation of one game error, shown under the list in the Game errors tab.</summary>
 public sealed class ErrorDiagnosisView : Grid
 {
     /// <summary>The header over the explanation.</summary>

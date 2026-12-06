@@ -1,13 +1,14 @@
-// Game Errors and Diagnosis on the real window under headless Avalonia: a Play console post
-// from the current page becomes a listed, badged, explained error whose place opens in the
-// editor; a post from a stale load or another view is refused; a new build's clear empties
-// both views.
+// The Game errors tab on the real window under headless Avalonia (ADR-411 D6, D12; AC-6): a
+// Play console post from the current page adds the tab to the report group with the error
+// listed and explained, opens the group on it, and its place opens in the editor; a post
+// from a stale load or another view is refused; a new build's clear takes the tab away.
 //
 // STUB JUSTIFICATION (rule 13a): the pane door is RecordingPaneDoor, scaffolding for
 // LoopbackPaneDoor and the web engine. Past the door everything is real: ShellWindow's
-// routing, the symbolicator reading a real map file, the two views, and the AvaloniaEdit
-// editor the place opens in. The door's real path is the `--app-exit-state` run, where the
-// Play page's own console hook posts a thrown error through LoopbackPaneDoor.
+// routing, the symbolicator reading a real map file, the two views, the report group, and
+// the AvaloniaEdit editor the place opens in. The door's real path is the `--app-exit-state`
+// run, where the Play page's own console hook posts a thrown error through LoopbackPaneDoor;
+// tools/ide/check-real-pages.sh judges that run's log.
 //
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's test suite.
@@ -75,13 +76,22 @@ public sealed class PlayErrorsRouteTests : IDisposable
         + "buildWorld@sharpee-play://app/game.js:1:0\n"
         + "boot@sharpee-play://app/vendor.js:9:3";
 
+    private static readonly ShellWindow.ReportTab[] ProblemsOnly = { ShellWindow.ReportTab.Problems };
+
+    private static readonly ShellWindow.ReportTab[] ProblemsAndGameErrors =
+        { ShellWindow.ReportTab.Problems, ShellWindow.ReportTab.GameErrors };
+
     [Fact]
-    public Task a_current_pages_error_is_listed_badged_selected_and_explained() =>
+    public Task a_current_pages_error_adds_the_game_errors_tab_listed_explained_and_opened() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             var larder = BuiltStory("larder");
             await window.OpenProjectAsync(larder);
+            // With no game error the strip has no Game errors tab, and the group is folded.
+            Assert.Equal(ProblemsOnly, window.ReportTabsShown);
+            Assert.Equal(new[] { "Problems" }, window.ReportTabs.Tabs);
+            Assert.False(window.ReportGroupOpen);
 
             door.Post(window.PlayWeb, PaneServer.PlayConsoleHandler, ThrownInBuild, door.Opened[^1].LoadId);
             await Settle();
@@ -92,34 +102,53 @@ public sealed class PlayErrorsRouteTests : IDisposable
             Assert.Equal(new SourceLocation(larder.StoryFile, 2, 0), error.Frames[0].Location);
             Assert.Null(error.Frames[1].Location);
 
-            Assert.Equal(1, window.BottomTabs.Badges[ShellWindow.BottomGameErrorsTab]);
-            Assert.Equal(ShellWindow.BottomGameErrorsTab, window.BottomTabs.ActiveIndex);
-            Assert.True(window.GameErrors.IsVisible);
-            Assert.True(window.BottomPanel.IsVisible);
+            // The tab joins the strip with its count, and the group opens on it (D6, D10).
+            Assert.Equal(ProblemsAndGameErrors, window.ReportTabsShown);
+            Assert.Equal(new[] { "Problems", "Game errors" }, window.ReportTabs.Tabs);
+            Assert.Equal(1, window.ReportBadge(ShellWindow.ReportTab.GameErrors));
+            Assert.Equal(ShellWindow.ReportTab.GameErrors, window.SelectedReportTab);
+            Assert.Equal(1, window.ReportTabs.ActiveIndex);
+            Assert.True(window.ReportGroupOpen);
+            Assert.True(window.GameErrorsPane.IsVisible);
+            Assert.False(window.ProblemsScroll.IsVisible);
 
-            Assert.Same(error, window.DiagnosisPane.Shown);
-            Assert.Equal(1, window.RightTabs.Badges[(int)ShellWindow.RightTab.Diagnosis]);
-            Assert.Contains((ErrorDiagnosisView.HowToFixHeader, error.Translation.Fix!), window.DiagnosisPane.Sections);
-            Assert.Contains((ErrorDiagnosisView.OriginalErrorHeader, error.Translation.Raw), window.DiagnosisPane.Sections);
-            // An arriving error badges Diagnosis without taking the panel off Play.
+            // One tab holds the error and its explanation: the three headings and the link.
+            Assert.Same(error, window.GameErrorExplanation.Shown);
+            var sections = window.GameErrorExplanation.Sections;
+            Assert.Contains((string.Empty, error.Translation.Title), sections);
+            Assert.Contains(("Location", "larder.story:2  ↗"), sections);
+            Assert.Contains((ErrorDiagnosisView.WhatHappenedHeader, error.Translation.Explanation!), sections);
+            Assert.Contains((ErrorDiagnosisView.HowToFixHeader, error.Translation.Fix!), sections);
+            Assert.Contains((ErrorDiagnosisView.OriginalErrorHeader, error.Translation.Raw), sections);
+
+            // An arriving error does not take the work tabs off Play, and there is no Diagnosis tab.
             Assert.Equal((int)ShellWindow.RightTab.Play, window.RightTabs.ActiveIndex);
+            Assert.True(window.PlayWeb.IsVisible);
+            Assert.DoesNotContain("Diagnosis", window.RightTabs.Tabs);
             window.Close();
         });
 
     [Fact]
-    public Task selecting_an_error_switches_to_diagnosis_and_a_frame_opens_its_line() =>
+    public Task selecting_an_error_explains_it_in_the_same_tab_and_a_frame_opens_its_line() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             var larder = BuiltStory("larder");
             await window.OpenProjectAsync(larder);
             door.Post(window.PlayWeb, PaneServer.PlayConsoleHandler, ThrownInBuild, door.Opened[^1].LoadId);
+            door.Post(window.PlayWeb, PaneServer.PlayConsoleHandler, "RoomIds is not defined", door.Opened[^1].LoadId);
             await Settle();
+            // The explanation follows the newest arrival until the author picks a row.
+            Assert.Same(window.GameErrors.Errors[1], window.GameErrorExplanation.Shown);
 
             window.GameErrors.FocusError(0);
-            Assert.Equal((int)ShellWindow.RightTab.Diagnosis, window.RightTabs.ActiveIndex);
-            Assert.True(window.DiagnosisPane.IsVisible);
-            Assert.False(window.PlayWeb.IsVisible);
+
+            Assert.Same(window.GameErrors.Errors[0], window.GameErrorExplanation.Shown);
+            Assert.True(window.GameErrorsPane.IsVisible);
+            Assert.Equal(ShellWindow.ReportTab.GameErrors, window.SelectedReportTab);
+            // Selecting a row moves no tab: Play is still the work tab in view.
+            Assert.Equal((int)ShellWindow.RightTab.Play, window.RightTabs.ActiveIndex);
+            Assert.True(window.PlayWeb.IsVisible);
 
             // The caret starts on line 1; the frame's place is line 2.
             Assert.Equal(1, window.Editor.TextArea.Caret.Line);
@@ -134,7 +163,7 @@ public sealed class PlayErrorsRouteTests : IDisposable
         });
 
     [Fact]
-    public Task the_diagnosis_link_opens_the_errors_place() =>
+    public Task the_explanations_link_opens_the_errors_place() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
@@ -143,9 +172,9 @@ public sealed class PlayErrorsRouteTests : IDisposable
             door.Post(window.PlayWeb, PaneServer.PlayConsoleHandler, ThrownInBuild, door.Opened[^1].LoadId);
             await Settle();
 
-            Assert.Contains(("Location", "larder.story:2  ↗"), window.DiagnosisPane.Sections);
+            Assert.Contains(("Location", "larder.story:2  ↗"), window.GameErrorExplanation.Sections);
             Assert.Equal(1, window.Editor.TextArea.Caret.Line);
-            window.DiagnosisPane.OpenPrimaryLocation();
+            window.GameErrorExplanation.OpenPrimaryLocation();
             await Settle();
             Assert.Equal(2, window.Editor.TextArea.Caret.Line);
             window.Close();
@@ -164,7 +193,10 @@ public sealed class PlayErrorsRouteTests : IDisposable
             await Settle();
 
             Assert.Equal(0, window.PlayErrorCount);
-            Assert.Null(window.DiagnosisPane.Shown);
+            Assert.Null(window.GameErrorExplanation.Shown);
+            // A refused post reports nothing: no tab, and the group stays folded.
+            Assert.Equal(ProblemsOnly, window.ReportTabsShown);
+            Assert.False(window.ReportGroupOpen);
             Assert.Equal(new string?[] { larderLoad }, window.RefusedPlayConsoleLoads);
             window.Close();
         });
@@ -203,7 +235,7 @@ public sealed class PlayErrorsRouteTests : IDisposable
         });
 
     [Fact]
-    public Task clearing_empties_both_views_and_zeroes_both_badges() =>
+    public Task clearing_empties_both_views_and_takes_the_tab_out_of_the_strip() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
@@ -212,14 +244,24 @@ public sealed class PlayErrorsRouteTests : IDisposable
             door.Post(window.PlayWeb, PaneServer.PlayConsoleHandler, "RoomIds is not defined", door.Opened[^1].LoadId);
             await Settle();
             Assert.Equal(2, window.PlayErrorCount);
-            Assert.Equal(2, window.BottomTabs.Badges[ShellWindow.BottomGameErrorsTab]);
+            Assert.Equal(2, window.ReportBadge(ShellWindow.ReportTab.GameErrors));
+            Assert.Equal(ShellWindow.ReportTab.GameErrors, window.SelectedReportTab);
+            Assert.True(window.ReportGroupOpen);
 
             window.ClearPlayErrors();
 
             Assert.Equal(0, window.PlayErrorCount);
-            Assert.Null(window.DiagnosisPane.Shown);
-            Assert.Equal(0, window.BottomTabs.Badges[ShellWindow.BottomGameErrorsTab]);
-            Assert.Equal(0, window.RightTabs.Badges[(int)ShellWindow.RightTab.Diagnosis]);
+            Assert.Null(window.GameErrorExplanation.Shown);
+            Assert.Equal(ProblemsOnly, window.ReportTabsShown);
+            Assert.Equal(new[] { "Problems" }, window.ReportTabs.Tabs);
+            Assert.Equal(0, window.ReportBadge(ShellWindow.ReportTab.GameErrors));
+            // The group was open on the tab that went: it shows Problems, and is not folded
+            // for the author (between builds only they fold it).
+            Assert.Equal(ShellWindow.ReportTab.Problems, window.SelectedReportTab);
+            Assert.Equal(0, window.ReportTabs.ActiveIndex);
+            Assert.True(window.ProblemsScroll.IsVisible);
+            Assert.False(window.GameErrorsPane.IsVisible);
+            Assert.True(window.ReportGroupOpen);
             window.Close();
         });
 
@@ -263,13 +305,15 @@ public sealed class PlayErrorsRouteTests : IDisposable
                 door.Post(window.PlayWeb, PaneServer.PlayConsoleHandler, "RoomIds is not defined", door.Opened[^1].LoadId);
                 await Settle();
                 Assert.Equal(1, window.PlayErrorCount);
+                Assert.Equal(ProblemsAndGameErrors, window.ReportTabsShown);
 
                 await window.BuildAsync();
 
+                // The new build's clear removes the tab (AC-6).
                 Assert.Equal(0, window.PlayErrorCount);
-                Assert.Null(window.DiagnosisPane.Shown);
-                Assert.Equal(0, window.BottomTabs.Badges[ShellWindow.BottomGameErrorsTab]);
-                Assert.Equal(0, window.RightTabs.Badges[(int)ShellWindow.RightTab.Diagnosis]);
+                Assert.Null(window.GameErrorExplanation.Shown);
+                Assert.Equal(ProblemsOnly, window.ReportTabsShown);
+                Assert.Equal(new[] { "Problems" }, window.ReportTabs.Tabs);
                 window.Close();
             }
             finally
@@ -278,24 +322,8 @@ public sealed class PlayErrorsRouteTests : IDisposable
             }
         });
 
-    [Theory]
-    [InlineData(ShellWindow.BottomProblemsTab)]
-    [InlineData(ShellWindow.BottomGameErrorsTab)]
-    [InlineData(ShellWindow.BottomLogTab)]
-    public Task each_bottom_tab_shows_its_own_surface_and_hides_the_others(int tab) =>
-        HeadlessShell.RunAsync(() =>
-        {
-            var (window, _) = Window();
-            window.ShowBottomTab(tab);
-            Assert.Equal(tab == ShellWindow.BottomProblemsTab, window.ProblemsScroll.IsVisible);
-            Assert.Equal(tab == ShellWindow.BottomGameErrorsTab, window.GameErrors.IsVisible);
-            Assert.Equal(tab == ShellWindow.BottomLogTab, window.BottomText.IsVisible);
-            window.Close();
-            return Task.CompletedTask;
-        });
-
     [Fact]
-    public Task a_game_errors_badge_survives_a_check_that_redraws_problems() =>
+    public Task a_game_errors_tab_and_badge_survive_a_check_that_redraws_problems() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
@@ -303,9 +331,12 @@ public sealed class PlayErrorsRouteTests : IDisposable
             door.Post(window.PlayWeb, PaneServer.PlayConsoleHandler, ThrownInBuild, door.Opened[^1].LoadId);
             await Settle();
 
-            // The Problems badge used to replace the whole badge map; it now sets its own tab only.
+            // The Problems badge once replaced the whole badge map; the strip is now worked
+            // out whole from both lists each time either is redrawn.
             window.RenderProblems();
-            Assert.Equal(1, window.BottomTabs.Badges[ShellWindow.BottomGameErrorsTab]);
+            Assert.Equal(ProblemsAndGameErrors, window.ReportTabsShown);
+            Assert.Equal(1, window.ReportBadge(ShellWindow.ReportTab.GameErrors));
+            Assert.Equal(ShellWindow.ReportTab.GameErrors, window.SelectedReportTab);
             window.Close();
         });
 

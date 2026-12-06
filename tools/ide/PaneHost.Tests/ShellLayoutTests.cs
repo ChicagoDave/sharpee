@@ -68,7 +68,7 @@ public sealed class ShellLayoutTests : IDisposable
     private static readonly ShellLayout Full = new(
         new ShellLayout.WindowFrame(120, 80, 1180, 760),
         ProjectPaneWidth: 300, PlayPaneWidth: 520,
-        ProjectPaneVisible: false, BottomPanelVisible: true,
+        ProjectPaneVisible: false,
         RightPanelTab: (int)ShellWindow.RightTab.Index, StoryFile: "/stories/harbor/harbor.story");
 
     // ── The stored value ────────────────────────────────────────────────────
@@ -87,7 +87,8 @@ public sealed class ShellLayoutTests : IDisposable
         Assert.Equal(1180, stored["window"]!["width"]!.GetValue<double>());
         Assert.Equal(120, stored["window"]!["x"]!.GetValue<int>());
         Assert.False(stored["projectPaneVisible"]!.GetValue<bool>());
-        Assert.True(stored["bottomPanelVisible"]!.GetValue<bool>());
+        // The bottom panel is gone (ADR-411 D2), and its flag is no longer written.
+        Assert.False(stored.ContainsKey("bottomPanelVisible"));
         Assert.Equal(3, stored["rightPanelTab"]!.GetValue<int>());
         Assert.Equal("/stories/harbor/harbor.story", stored["storyFile"]!.GetValue<string>());
 
@@ -99,13 +100,14 @@ public sealed class ShellLayoutTests : IDisposable
     [Fact]
     public void an_entry_missing_its_newer_keys_reads_with_their_defaults()
     {
-        File.WriteAllText(StatePath, "{ \"layout\": { \"window\": { \"x\": 1, \"y\": 2, \"width\": \"wide\" }, \"rightPanelTab\": \"two\" } }");
+        File.WriteAllText(StatePath, "{ \"layout\": { \"window\": { \"x\": 1, \"y\": 2, \"width\": \"wide\" }, \"rightPanelTab\": \"two\", \"bottomPanelVisible\": true } }");
 
         var layout = ShellState.Layout;
 
-        // The pane shows and the panel hides unless the author said otherwise; a frame
-        // missing a number, and a tab that is not one, are no frame and no tab.
-        Assert.Equal(new ShellLayout(null, null, null, ProjectPaneVisible: true, BottomPanelVisible: false, null, null), layout);
+        // The pane shows unless the author said otherwise; a frame missing a number, and a
+        // tab that is not one, are no frame and no tab. The `bottomPanelVisible` an entry
+        // saved before the panel was removed still carries is read by nothing.
+        Assert.Equal(new ShellLayout(null, null, null, ProjectPaneVisible: true, null, null), layout);
 
         File.WriteAllText(StatePath, "{ not json");
         Assert.Null(ShellState.Layout);
@@ -163,7 +165,8 @@ public sealed class ShellLayoutTests : IDisposable
             Assert.Equal(520, ColumnWidth(window, 5));
             // Pane visibility is a story's, and no story is open: the pane is not collapsed.
             Assert.True(window.FindControl<ProjectPaneView>("ProjectPane")!.IsVisible);
-            Assert.False(window.FindControl<Grid>("BottomPanel")!.IsVisible);
+            // The report group is folded until something opens it; no layout says otherwise.
+            Assert.False(window.ReportGroupOpen);
             window.Close();
         });
 
@@ -199,12 +202,14 @@ public sealed class ShellLayoutTests : IDisposable
             await first.OpenProjectAsync(harbor);
             Assert.Equal(harbor.StoryFile, ShellState.Layout!.StoryFile);
             Assert.True(ShellState.Layout.ProjectPaneVisible);
-            Assert.False(ShellState.Layout.BottomPanelVisible);
 
             first.SetProjectPaneVisible(false);
             Assert.False(StoredLayout()["projectPaneVisible"]!.GetValue<bool>());
-            first.SetBottomPanelVisible(true);
-            Assert.True(StoredLayout()["bottomPanelVisible"]!.GetValue<bool>());
+            // The report group's fold is not part of the layout: unfolding it saves nothing.
+            var savesBeforeUnfold = first.LayoutSaves;
+            first.SetReportGroupOpen(true);
+            Assert.True(first.ReportGroupOpen);
+            Assert.Equal(savesBeforeUnfold, first.LayoutSaves);
             await first.ShowRightTabAsync(ShellWindow.RightTab.Index);
             Assert.Equal((int)ShellWindow.RightTab.Index, StoredLayout()["rightPanelTab"]!.GetValue<int>());
             // A collapsed pane is stored at the width it reopens at, never at zero.
@@ -224,7 +229,8 @@ public sealed class ShellLayoutTests : IDisposable
 
             Assert.False(second.FindControl<ProjectPaneView>("ProjectPane")!.IsVisible);
             Assert.Equal(0, ColumnWidth(second, 1));
-            Assert.True(second.FindControl<Grid>("BottomPanel")!.IsVisible);
+            // The first window left its report group open; that is not replayed (ADR-411 D11).
+            Assert.False(second.ReportGroupOpen);
             Assert.True(second.FindControl<ScrollViewer>("IndexScroll")!.IsVisible);
             Assert.Equal((int)ShellWindow.RightTab.Index, second.FindControl<TabStripView>("RightTabs")!.ActiveIndex);
             // The open's own tab moves did not replace what was stored.
@@ -252,13 +258,14 @@ public sealed class ShellLayoutTests : IDisposable
             }
             Assert.True(window.LaunchGate?.Page?.IsVisible);
             // The author nudges a pane while the page is up; the story's state must survive that too.
-            window.SetBottomPanelVisible(true);
-            window.SetBottomPanelVisible(false);
+            var savesBeforeNudge = window.LayoutSaves;
+            window.SetProjectPaneVisible(false);
+            window.SetProjectPaneVisible(true);
+            Assert.Equal(savesBeforeNudge + 2, window.LayoutSaves);
 
             var kept = ShellState.Layout!;
             Assert.Equal(harbor.StoryFile, kept.StoryFile);
             Assert.False(kept.ProjectPaneVisible);
-            Assert.True(kept.BottomPanelVisible);
             Assert.Equal((int)ShellWindow.RightTab.Index, kept.RightPanelTab);
             // The geometry in that same save is this window's own: the restored 300 and 520.
             Assert.Equal(300, kept.ProjectPaneWidth!.Value, 0.5);
@@ -267,7 +274,6 @@ public sealed class ShellLayoutTests : IDisposable
             // Then the story is picked, and gets its arrangement back.
             await window.OpenProjectAsync(harbor);
             Assert.False(window.FindControl<ProjectPaneView>("ProjectPane")!.IsVisible);
-            Assert.True(window.FindControl<Grid>("BottomPanel")!.IsVisible);
             Assert.True(window.FindControl<ScrollViewer>("IndexScroll")!.IsVisible);
             window.Close();
         });
@@ -283,14 +289,12 @@ public sealed class ShellLayoutTests : IDisposable
             var window = Window();
             await window.OpenProjectAsync(larder);
 
-            // Harbor's collapsed pane, shown panel and Index tab are not larder's.
+            // Harbor's collapsed pane and Index tab are not larder's.
             Assert.True(window.FindControl<ProjectPaneView>("ProjectPane")!.IsVisible);
-            Assert.False(window.FindControl<Grid>("BottomPanel")!.IsVisible);
             Assert.False(window.FindControl<ScrollViewer>("IndexScroll")!.IsVisible);
             var saved = ShellState.Layout!;
             Assert.Equal(larder.StoryFile, saved.StoryFile);
             Assert.True(saved.ProjectPaneVisible);
-            Assert.False(saved.BottomPanelVisible);
             Assert.NotEqual((int)ShellWindow.RightTab.Index, saved.RightPanelTab);
             window.Close();
         });
@@ -321,7 +325,7 @@ public sealed class ShellLayoutTests : IDisposable
         HeadlessShell.RunAsync(async () =>
         {
             var harbor = StoryProject.Resolve(Story("harbor"))!;
-            ShellState.Layout = Full with { StoryFile = null, ProjectPaneVisible = true, BottomPanelVisible = false, Frame = null };
+            ShellState.Layout = Full with { StoryFile = null, ProjectPaneVisible = true, Frame = null };
             var window = Window();
             await window.OpenProjectAsync(harbor);
             var body = window.FindControl<Grid>("Body")!;
@@ -352,7 +356,7 @@ public sealed class ShellLayoutTests : IDisposable
         });
 
     [Fact]
-    public Task a_replay_also_shows_a_pane_and_hides_a_panel_the_window_had_the_other_way() =>
+    public Task a_replay_also_shows_a_pane_the_window_had_collapsed() =>
         HeadlessShell.RunAsync(async () =>
         {
             var harbor = StoryProject.Resolve(Story("harbor"))!;
@@ -362,12 +366,11 @@ public sealed class ShellLayoutTests : IDisposable
             await window.ShowRightTabAsync(ShellWindow.RightTab.World);
             var harborsLayout = ShellState.Layout!;
             Assert.True(harborsLayout.ProjectPaneVisible);
-            Assert.False(harborsLayout.BottomPanelVisible);
 
-            // Larder is worked on with the pane collapsed and the panel up...
+            // Larder is worked on with the pane collapsed...
             await window.OpenProjectAsync(larder);
             window.SetProjectPaneVisible(false);
-            window.SetBottomPanelVisible(true);
+            Assert.False(window.FindControl<ProjectPaneView>("ProjectPane")!.IsVisible);
             // ...and then harbor's saved arrangement is what the next open of harbor finds.
             ShellState.Layout = harborsLayout;
 
@@ -375,7 +378,6 @@ public sealed class ShellLayoutTests : IDisposable
 
             Assert.True(window.FindControl<ProjectPaneView>("ProjectPane")!.IsVisible);
             Assert.Equal(220, ColumnWidth(window, 1));
-            Assert.False(window.FindControl<Grid>("BottomPanel")!.IsVisible);
             Assert.True(window.FindControl<Grid>("WorldPane")!.IsVisible);
             window.Close();
         });

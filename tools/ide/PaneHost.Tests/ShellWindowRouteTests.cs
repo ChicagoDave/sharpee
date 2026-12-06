@@ -114,7 +114,7 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.RunTestsAsync();
 
             Assert.DoesNotContain(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
-            Assert.Contains("tests: build the story first", window.BottomText.Text, StringComparison.Ordinal);
+            Assert.Contains("tests: build the story first", window.BuildLog.Text, StringComparison.Ordinal);
             window.Close();
         });
 
@@ -129,7 +129,7 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.RunTestsAsync(awaitFinish: true);
 
             Assert.Single(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
-            Assert.Contains("Run button is not ready", window.BottomText.Text, StringComparison.Ordinal);
+            Assert.Contains("Run button is not ready", window.BuildLog.Text, StringComparison.Ordinal);
             window.Close();
         });
 

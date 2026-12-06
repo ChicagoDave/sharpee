@@ -21,8 +21,8 @@ namespace PaneHost.Shell;
 
 public partial class ShellWindow
 {
-    /// <summary>The body grid's project pane column and right panel column.</summary>
-    private const int ProjectColumn = 1, RightColumn = 5;
+    /// <summary>The body grid's project pane column and right column, by index. The right column's own grid is <c>RightColumn</c>.</summary>
+    private const int ProjectColumnIndex = 1, RightColumnIndex = 5;
 
     /// <summary>The right panel's tab as last shown; what a snapshot records.</summary>
     private RightTab _rightTab = RightTab.Build;
@@ -56,13 +56,13 @@ public partial class ShellWindow
         if (ShellLayout.UsablePaneWidth(layout.ProjectPaneWidth) is { } project)
         {
             _projectWidth = project;
-            Body.ColumnDefinitions[ProjectColumn].Width = new GridLength(project, GridUnitType.Pixel);
+            Body.ColumnDefinitions[ProjectColumnIndex].Width = new GridLength(project, GridUnitType.Pixel);
         }
         if (ShellLayout.UsablePaneWidth(layout.PlayPaneWidth) is { } play)
-            Body.ColumnDefinitions[RightColumn].Width = new GridLength(play, GridUnitType.Pixel);
+            Body.ColumnDefinitions[RightColumnIndex].Width = new GridLength(play, GridUnitType.Pixel);
 
         _log.Line($"layout: restored window {Width:0}x{Height:0}, project pane {_projectWidth:0}px, "
-                  + $"right panel {Body.ColumnDefinitions[RightColumn].Width.Value:0}px");
+                  + $"right panel {Body.ColumnDefinitions[RightColumnIndex].Width.Value:0}px");
     }
 
     /// <summary>True when the frame's title-bar corner lies on a screen that is connected now.</summary>
@@ -83,14 +83,13 @@ public partial class ShellWindow
         if (stored is null || !stored.ReplaysFor(project.StoryFile)) return;
 
         SetProjectPaneVisible(stored.ProjectPaneVisible);
-        SetBottomPanelVisible(stored.BottomPanelVisible);
         if (stored.RightPanelTab is { } index && Enum.IsDefined(typeof(RightTab), index))
         {
             RightTabs.ActiveIndex = index;
             await ShowRightTabAsync((RightTab)index);
         }
         _log.Line($"layout: replayed for {project.Id} — project pane {(stored.ProjectPaneVisible ? "shown" : "collapsed")}, "
-                  + $"bottom panel {(stored.BottomPanelVisible ? "shown" : "hidden")}, right tab {_rightTab}");
+                  + $"right tab {_rightTab}");
     }
 
     /// <summary>The shell's visual state at this moment, as it would be stored.</summary>
@@ -102,10 +101,10 @@ public partial class ShellWindow
                 _normalFrame = new ShellLayout.WindowFrame(Position.X, Position.Y, Bounds.Width, Bounds.Height);
 
             // A collapsed project pane measures zero; what is kept is the width it reopens at.
-            var projectMeasured = Body.ColumnDefinitions[ProjectColumn].ActualWidth;
+            var projectMeasured = Body.ColumnDefinitions[ProjectColumnIndex].ActualWidth;
             var project = ProjectPane.IsVisible && projectMeasured > 0 ? projectMeasured : _projectWidth;
-            var rightMeasured = Body.ColumnDefinitions[RightColumn].ActualWidth;
-            var right = rightMeasured > 0 ? rightMeasured : Body.ColumnDefinitions[RightColumn].Width.Value;
+            var rightMeasured = Body.ColumnDefinitions[RightColumnIndex].ActualWidth;
+            var right = rightMeasured > 0 ? rightMeasured : Body.ColumnDefinitions[RightColumnIndex].Width.Value;
 
             var stored = ShellState.Layout;
             var frame = _normalFrame ?? stored?.Frame;
@@ -122,7 +121,6 @@ public partial class ShellWindow
                 project,
                 right,
                 ProjectPane.IsVisible,
-                BottomPanel.IsVisible,
                 (int)_rightTab,
                 _project?.StoryFile);
         }

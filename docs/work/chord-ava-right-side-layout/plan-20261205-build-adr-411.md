@@ -323,6 +323,9 @@ Each phase checks the list against the tree before deleting. Anything not on the
 - **Linux:** `bash tools/ide/linux/run-in-container.sh test`, the series run.
 - **Real pages** (from Phase 2): `bash tools/ide/check-real-pages.sh`. It opens a window on the Mac, so David is told before it starts.
 - **On failure:** a failing gate is reported and waits. It is never re-run as a retry, and baseline failures are named, not fixed in passing.
+  - **One exception, ruled 2026-12-05 (session 8b2853, Phase 2).** David, "b", to: "for the rest of this plan I fix and rerun without asking when the cause is in test code I wrote or in an expected value my approved change moved. A failure that points at product code still stops." Each such fix is named in the phase's record.
+  - **Not covered by that ruling:** a compile error in product code. David was offered standing leave for those the same day and answered "A", the one fix in front of him, so each still stops and waits.
+- **The judge's own tests** (from Phase 2): `bash tools/ide/check-real-pages-test.sh`, whenever `tools/ide/check-real-pages.sh` or the probe's lines in `tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs` change. It launches nothing.
 - **Reinstalling:** no phase before Phase 9 needs a rebuilt and reinstalled app. Phases 2 to 8 demonstrate on the checkout build. Phase 4 also runs one unsigned macOS package build, which is not installed. Phase 9 needs a packaged 3.0.0 that David installs.
 
 ## Phases
@@ -398,8 +401,23 @@ The order is real where stated:
   - `bash tools/ide/check-real-pages.sh` exits 0 with the log's Game errors line quoted, and exits non-zero when given a copy of that log with the line removed.
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-5; AC-6 and AC-7 in part.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-05)
+- **Demonstrated**: 2026-12-05, session 8b2853, on `chord-ava-right-side-layout`, uncommitted over `28f6f2f3f`. The pin was re-read first: 4.3.0 in both `tools/ide/PaneHost/Shell/ChordVersionCheck.cs:34` and `packages/chord/src/version.ts:431`.
+  - **Mac.** `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`, with DOTNET_ROOT and the three real-path variables set, printed "Passed!  - Failed:     0, Passed:   787, Skipped:     0, Total:   787". The baseline is 766: 3 cases removed (the bottom-tab theory, as approved) and 24 added (9 in `GroupFoldTests.cs`, 15 in `ReportGroupRouteTests.cs`).
+    - The moved Game errors cases pass in `PlayErrorsRouteTests.cs`: `a_current_pages_error_adds_the_game_errors_tab_listed_explained_and_opened`, `selecting_an_error_explains_it_in_the_same_tab_and_a_frame_opens_its_line`, `the_explanations_link_opens_the_errors_place`, `clearing_empties_both_views_and_takes_the_tab_out_of_the_strip`, `a_real_build_clears_the_last_builds_errors` and `a_game_errors_tab_and_badge_survive_a_check_that_redraws_problems`.
+    - AC-5 and AC-7's cases pass in `ReportGroupRouteTests.cs`: `a_check_that_finds_problems_lists_them_and_opens_the_group_without_moving_the_work_tab` (the rows, the count on the folded strip, the click to the line), `a_check_that_finds_problems_changes_a_group_open_on_game_errors_to_problems`, `a_clean_check_opens_nothing_and_folds_nothing`, `a_game_error_opens_the_folded_group_on_game_errors` and `a_game_error_changes_a_group_open_on_problems_to_game_errors`.
+    - Tests that follow a surface, by file: `ShellLayoutTests.cs` (seven cases lose their bottom-panel lines; `a_replay_also_shows_a_pane_and_hides_a_panel_the_window_had_the_other_way` is now `a_replay_also_shows_a_pane_the_window_had_collapsed`); `ShellWindowRouteTests.cs`, `HeaderEditTests.cs` and `StoryIdentityTests.cs` read the Build log where they read the Log tab; `AppearanceAndFontPreferenceTests.cs` drops the Log tab's font lines; `PublishTests.cs:381` expects 7 work tabs, not 8.
+  - **Real pages.** `bash tools/ide/check-real-pages.sh` exited 0 and printed "check-real-pages: passed — game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Game errors". Given a copy of a real run's log with that line removed (`grep -vF`), `--log` exited non-zero with "FAILED — after the Play page threw, the log lists nothing in the Game errors tab". `bash tools/ide/check-real-pages-test.sh` printed "13 passed, 0 failed".
+  - **Linux.** `bash tools/ide/linux/run-in-container.sh test` printed "Passed!  - Failed:     0, Passed:   787, Skipped:     0, Total:   787", the Mac's count. Beyond what this phase asked: `run-in-container.sh publish` and then `exit-state test-stories/scullery` ended "publish exit-state reached "app exit state: done", exited 0, and its real pages passed", with the judge's passed line above it.
+  - **Not built, and why.** No explainer: R-5 names no report tab, so `tools/ide/PaneHost/Theme/ThemeTokens.cs` is untouched and AC-10 has no case here. AC-6's "two tabs with no game error" and AC-7's Test run cases wait for Phase 5, which adds that tab.
+  - **Changes from the deliverable as written.**
+    - The body grid's two column constants are `ProjectColumnIndex` and `RightColumnIndex`, so the right column's grid can be named `RightColumn` (David, "A", after the first build failed on the clash).
+    - Removed with the panel though not cited line by line on the approved list, because nothing calls them once it is gone: `SetBottomPanelVisible`, `ShowBottomTab`, the three `Bottom…Tab` constants and the private `SetBadge`. The strip's badges are now set whole by `RefreshReportTabs`.
+    - Added: `ActivateProblemAsync` and `ProblemRows`, the Problems row's double-tap as a seam a test can reach; `TabStripView.PressAt`, and tabs laid out on demand instead of at the last paint.
+    - Outside the Files list: `tools/ide/check-real-pages-test.sh` (the judge's known-to-fail cases) and the "The real pages" section of `tools/ide/PaneHost/README.md`. The test's path is in ADR-411's Scope with the other two.
+    - With Diagnosis out of `RightTab`, a `rightPanelTab` index that 2.0.2 saved for Documentation, Publish or World names the tab after it. Phase 3 stops reading that entry.
+  - **Fixed and rerun under the gate section's exception:** the quoting in `check-real-pages-test.sh`'s helper (bash 3.2); `PublishTests.cs:381`; and this session's own `a_strip_with_no_chevron_…` case, whose premise was wrong and which is now `a_press_at_a_strips_right_edge_is_the_chevrons_only_while_one_is_drawn`, on a strip of its own. The first two were made before David's "b" and reported to him with it.
+  - **The mutation check's three gaps are closed:** `news_arriving_at_an_open_group_leaves_it_at_the_height_the_author_dragged_it_to`, the Game errors to Problems case above, and the literals 30 and 10 in place of the constants.
+- **Status**: DONE
 
 ### Phase 3: One right-hand column — the project list and Index become the top group
 - **Tier**: Large
@@ -433,7 +451,7 @@ The order is real where stated:
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-2; AC-1 and AC-11 in part.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-05)
 
 ### Phase 4: Move the product assets out of the retired head's folder
 - **Tier**: Small

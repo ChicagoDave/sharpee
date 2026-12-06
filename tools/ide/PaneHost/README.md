@@ -129,6 +129,23 @@ stdout, `schemaVersion` 2, no diagnostics, and a non-blank `ir.meta.title`:
 "$SHARPEE_IDE_TOOLCHAIN/bin/sharpee" compose "$SHARPEE_IDE_CAPABILITY_STORY" --json
 ```
 
+## The real pages
+
+The headless tests have no web engine, so nothing in `dotnet test` runs the real Play page.
+One script does: it runs the checkout build's `--app-exit-state` on a scratch copy of a test
+story, where the Play page itself throws, and passes only when the log shows one error
+listed in the Game errors tab with the report group open on it (ADR-411 D12).
+
+```bash
+bash tools/ide/check-real-pages.sh                    # test-stories/scullery; the app window opens
+bash tools/ide/check-real-pages.sh --log <shell-log>  # judge a log a run already wrote
+bash tools/ide/check-real-pages-test.sh               # the judge's own tests; no app is launched
+```
+
+It needs `DOTNET_ROOT` and `SHARPEE_IDE_TOOLCHAIN` set, and it is a local gate: it opens a
+window, so it is not part of `dotnet test`. The container's `exit-state` (below) calls the
+`--log` form on its own run, so the Mac and Linux are judged by the same lines.
+
 ## Linux
 
 Linux x86_64 is built, tested and launched in a container on the Mac, through one script.

@@ -12,11 +12,11 @@
 // last story is remembered across launches (ShellState) and reopened when Settings says so;
 // otherwise the launch stops at the landing page (LaunchGate, GH #479) over the empty shell.
 //
-// It mirrors MainWindow.swift closely enough for a felt comparison — chrome
-// band, rail, project pane, editor over its tab bar, right panel carrying the
-// real web panes and the World map, bottom panel, status bar — and mounts
-// Phase 1's pane hosting and Phase 3's editor inside it, so the thing being
-// judged is a shell rather than a harness.
+// ITS PARTS: chrome band, rail, project pane, editor over its tab bar, a right column
+// carrying the work tabs (the real web panes and the World map among them) over the report
+// group (ShellWindow.ReportGroup.cs), and a status bar. It began as a mirror of
+// MainWindow.swift; the bottom panel that mirror had is gone (ADR-411 D2), and its
+// Problems and Game errors lists live in the report group.
 //
 // IT CARRIES THE PANES, NOT JUST A VIEW OF THEM. The right panel's Play, Testing and
 // Docs tabs navigate through the door, and the host relays each turn record the client
@@ -287,7 +287,6 @@ public partial class ShellWindow : Window
         _door.MessageReceived += OnPaneMessage;
 
         RightTabs.Tabs = Enum.GetNames<RightTab>();
-        BottomTabs.Tabs = new[] { "Problems", "Game Errors", "Log" };
         EditorTabs.Documents = Array.Empty<string>();
 
         RightTabs.Selected += index => _ = ShowRightTabAsync((RightTab)index);
@@ -297,10 +296,10 @@ public partial class ShellWindow : Window
         WorldReach.FindingActivated += line => _ = RevealAsync(new IndexSpan(null, line, 1));
         WireIncomplete();
         WirePlayErrors();
+        WireReportGroup();
         WirePublish();
         WirePlayHeader();
         IndexPane.RowActivated += span => _ = RevealAsync(span);
-        BottomTabs.Selected += ShowBottomTab;
         ProjectPane.FileSelected += path => _ = OpenAsync(path);
         EditorTabs.Selected += SwitchToDocument;
         EditorTabs.Closed += index => _ = CloseDocumentAsync(index);
@@ -311,7 +310,6 @@ public partial class ShellWindow : Window
         DarkButton.Click += (_, _) => AppearancePreference.Choice = AppearanceChoice.Dark;
         WireFont();
         ProjectToggle.Click += (_, _) => SetProjectPaneVisible(!ProjectPane.IsVisible);
-        BottomToggle.Click += (_, _) => SetBottomPanelVisible(!BottomPanel.IsVisible);
         BuildButton.Click += (_, _) => _ = BuildAsync();
         ComposeButton.Click += (_, _) => _ = ComposeAsync();
 
@@ -602,10 +600,9 @@ public partial class ShellWindow : Window
         Background = ThemeTokens.EditorBackground;
         Chrome.Background = ThemeTokens.RailBackground;
         Rail.Background = ThemeTokens.RailBackground;
-        // The rail's two glyphs are plain Buttons, so without this they keep
+        // The rail's glyph is a plain Button, so without this it keeps
         // FluentTheme's own foreground — near-black ink on the 0x16171D dark rail.
         ProjectToggle.Foreground = ThemeTokens.Foreground;
-        BottomToggle.Foreground = ThemeTokens.Foreground;
         StatusBar.Background = ThemeTokens.Accent;
         BuildPill.Foreground = ThemeTokens.StatusBarText;
         StatusText.Foreground = ThemeTokens.StatusBarText;
@@ -613,8 +610,6 @@ public partial class ShellWindow : Window
         StoryTitle.Foreground = ThemeTokens.Foreground;
         Editor.Background = ThemeTokens.EditorBackground;
         Editor.Foreground = ThemeTokens.Foreground;
-        BottomText.Background = ThemeTokens.EditorBackground;
-        BottomText.Foreground = ThemeTokens.Foreground;
         // The colorizer's runs hold ThemeTokens' brushes, whose colours just flipped in place;
         // AvaloniaEdit caches its built visual lines, so they are rebuilt to draw the new ones.
         Editor.TextArea.TextView.Redraw();
@@ -645,19 +640,6 @@ public partial class ShellWindow : Window
         Body.ColumnDefinitions[1].Width = new GridLength(layout.PaneWidth, GridUnitType.Pixel);
         Body.ColumnDefinitions[2].Width = new GridLength(layout.SplitterWidth, GridUnitType.Pixel);
         _log.Line($"project pane: {(visible ? $"shown at {_projectWidth:0}px" : "collapsed")}");
-        PersistLayout();
-    }
-
-    /// <summary>
-    /// Shows or hides the bottom panel and the splitter that resizes it together, so the
-    /// grip never overhangs the editor while there is nothing below it to drag.
-    /// </summary>
-    /// <param name="visible">true to show the panel and its splitter, false to hide both.</param>
-    internal void SetBottomPanelVisible(bool visible)
-    {
-        if (visible == BottomPanel.IsVisible) return;
-        BottomPanel.IsVisible = visible;
-        BottomSplitter.IsVisible = visible;
         PersistLayout();
     }
 
@@ -697,8 +679,6 @@ public partial class ShellWindow : Window
             {
                 _log.Line("world map: no world index configured (SHARPEE_IDE_WORLD_INDEX unset) — drawing empty");
             }
-
-            SetBadge(BottomTabs, BottomProblemsTab, 0);
 
             await StartEditorAsync();
 
@@ -1447,7 +1427,7 @@ public partial class ShellWindow : Window
     // ── The toolchain commands ───────────────────────────────────────────────
     //
     // All three run the vendored `sharpee` shim the bundle ships, stream both pipes into
-    // the bottom panel as they arrive, and leave the exit code in the status bar. They are
+    // the Build tab as they arrive, and leave the exit code in the status bar. They are
     // the reason an installed app can do anything to a story at all.
 
     /// <summary>Builds the open story to a browser app, then serves the fresh bundle.</summary>
@@ -1608,12 +1588,9 @@ public partial class ShellWindow : Window
         BuildPill.Text = exit == 0 ? "gate-clean" : "gate errors";
         RenderProblems();
         RefreshUnderlines();
-        if (records.Count > 0)
-        {
-            SetBottomPanelVisible(true);
-            BottomTabs.ActiveIndex = 0;
-            ShowBottomTab(0);
-        }
+        // A check that finds problems opens the report group on them; a clean one opens
+        // nothing and folds nothing (ADR-411 D10). The work tab stays where the author has it.
+        if (records.Count > 0) OpenReportGroupOn(ReportTab.Problems);
     }
 
     /// <summary>The open buffer of a file, or null when it is not open.</summary>
@@ -1628,43 +1605,21 @@ public partial class ShellWindow : Window
     private IReadOnlyList<ComposeDiagnosticRecord> CurrentFixes() =>
         ComposeProblems.CurrentFixes(_composeRun, BufferOf, IsDirty);
 
-    /// <summary>The bottom panel's tabs, in strip order: Problems, Game Errors, Log.</summary>
-    internal const int BottomProblemsTab = 0, BottomGameErrorsTab = 1, BottomLogTab = 2;
-
-    /// <summary>Shows the Problems list, the Game Errors list, or the command log.</summary>
-    /// <param name="index">The bottom tab chosen.</param>
-    internal void ShowBottomTab(int index)
-    {
-        ProblemsScroll.IsVisible = index == BottomProblemsTab;
-        GameErrors.IsVisible = index == BottomGameErrorsTab;
-        BottomText.IsVisible = index == BottomLogTab;
-    }
-
-    /// <summary>Sets one tab's badge and keeps the strip's others, then redraws the strip.</summary>
-    /// <param name="strip">The tab strip.</param>
-    /// <param name="index">The tab whose badge changes.</param>
-    /// <param name="count">The count to show; 0 hides the badge.</param>
-    private static void SetBadge(TabStripView strip, int index, int count)
-    {
-        var badges = new Dictionary<int, int>(strip.Badges) { [index] = count };
-        strip.Badges = badges;
-        strip.InvalidateVisual();
-    }
-
     /// <summary>
     /// Redraws the Problems list from the last check: one row per record, its severity
     /// dot, code, message and site; a row with a current fix carries a button titled by
-    /// the fix's label. Double-tapping a row reveals its range in the editor.
+    /// the fix's label. Double-tapping a row reveals its range in the editor. The report
+    /// group's strip is worked out again with it, so the Problems badge is this list's count.
     /// </summary>
     internal void RenderProblems()
     {
         ProblemsList.Children.Clear();
+        _problemRows.Clear();
         // Panel text in the author's font; the diagnostic code stays fixed pitch.
         Avalonia.Controls.Documents.TextElement.SetFontFamily(ProblemsList, FontPreference.PanelFamily);
         var panelSize = FontPreference.PanelSize;
         var records = _composeRun?.Records ?? Array.Empty<ComposeDiagnosticRecord>();
-        SetBadge(BottomTabs, BottomProblemsTab, records.Count);
-        BottomTabs.InvalidateVisual();
+        RefreshReportTabs();
         if (records.Count == 0)
         {
             ProblemsList.Children.Add(new TextBlock { Text = "No problems", FontSize = panelSize - 1, Foreground = ThemeTokens.ForegroundDim, Margin = new Thickness(4) });
@@ -1689,7 +1644,9 @@ public partial class ShellWindow : Window
                 },
             };
             var record = row.Record;
-            text.DoubleTapped += (_, _) => _ = RevealRecordAsync(record);
+            var index = _problemRows.Count;
+            _problemRows.Add(record);
+            text.DoubleTapped += (_, _) => _ = ActivateProblemAsync(index);
             line.Children.Add(text);
             if (row.FixLabel is { } label && current.Contains(record))
             {
@@ -1701,6 +1658,18 @@ public partial class ShellWindow : Window
             ProblemsList.Children.Add(line);
         }
     }
+
+    /// <summary>The records the Problems list shows, in row order.</summary>
+    private readonly List<ComposeDiagnosticRecord> _problemRows = new();
+
+    /// <summary>The records the Problems list shows, in row order, for the route tests to read back.</summary>
+    internal IReadOnlyList<ComposeDiagnosticRecord> ProblemRows => _problemRows;
+
+    /// <summary>A Problems row's double-tap: opens that row's record in the editor, on its line.</summary>
+    /// <param name="row">The row's position in <see cref="ProblemRows"/>.</param>
+    /// <returns>A task that completes when the editor shows the record's place.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The list has no such row.</exception>
+    internal Task ActivateProblemAsync(int row) => RevealRecordAsync(_problemRows[row]);
 
     /// <summary>Opens a record's file and selects its range (its line, for the story-config record).</summary>
     private async Task RevealRecordAsync(ComposeDiagnosticRecord record)
@@ -1884,7 +1853,9 @@ public partial class ShellWindow : Window
     private TaskCompletionSource<bool>? _surfaceRunFinished;
 
     /// <summary>
-    /// Runs one vendored-toolchain command, streaming its output into the bottom panel.
+    /// Runs one vendored-toolchain command, streaming its output into the Build tab. It
+    /// opens no panel to show that output: the Build tab keeps it, and the author is left
+    /// on the tab they chose (ADR-411 D10).
     /// </summary>
     /// <param name="label">What to call this command in the log and status bar.</param>
     /// <param name="arguments">Arguments for the `sharpee` shim.</param>
@@ -1907,7 +1878,6 @@ public partial class ShellWindow : Window
 
         _running = true;
         _commandCts = new CancellationTokenSource();
-        SetBottomPanelVisible(true);
         Report($"$ sharpee {string.Join(' ', arguments)}");
         StatusText.Text = $"{label}…";
         BuildPill.Text = label + "…";
@@ -1945,14 +1915,12 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Appends one line to the bottom panel, the Build tab and the run log, and scrolls both
-    /// to it. The Build tab is the shipping app's home for this output; the bottom panel is
-    /// this shell's, and both show the same stream rather than two partial ones.
+    /// Appends one line to the Build tab and the run log, and scrolls the tab to it. The
+    /// Build tab is the one home for command output (ADR-411 D10).
     /// </summary>
+    /// <param name="line">The line to append.</param>
     private void Report(string line)
     {
-        BottomText.Text = BottomText.Text is { Length: > 0 } existing ? existing + "\n" + line : line;
-        BottomText.CaretIndex = BottomText.Text.Length;
         BuildLog.Text = BuildLog.Text is { Length: > 0 } log ? log + "\n" + line : line;
         BuildLog.CaretIndex = BuildLog.Text.Length;
         _log.Line(line);
@@ -1968,7 +1936,7 @@ public partial class ShellWindow : Window
     {
         var count = _paneMessages[message.Handler] = _paneMessages.GetValueOrDefault(message.Handler) + 1;
 
-        // The Play pane's console hook: a runtime error for Game Errors and Diagnosis.
+        // The Play pane's console hook: a runtime error for the report group's Game errors tab.
         if (RoutePlayConsole(message)) return;
 
         // A testing-pane post belongs to the load that served its page, and only the
@@ -2335,9 +2303,10 @@ public partial class ShellWindow : Window
     /// bare integers in a dozen call sites, which is a renumbering hunt every time a tab is
     /// inserted. The strip's titles are these names (<c>Enum.GetNames</c>), so the strip and
     /// the enum cannot drift apart. The order is the shipping app's
-    /// (SharpeeIDE/Play/RightPanelViewController.swift).
+    /// (SharpeeIDE/Play/RightPanelViewController.swift), less its Diagnosis tab: a game
+    /// error is explained in the report group's Game errors tab (ADR-411 D6).
     /// </summary>
-    internal enum RightTab { Build, Play, Testing, Index, Diagnosis, Documentation, Publish, World }
+    internal enum RightTab { Build, Play, Testing, Index, Documentation, Publish, World }
 
     /// <summary>Total page→host messages received this run, across all handlers.</summary>
     private int PaneMessageCount => _paneMessages.Values.Sum();
@@ -2357,7 +2326,6 @@ public partial class ShellWindow : Window
         PlayHeader.IsVisible = tab == RightTab.Play;
         TestingWeb.IsVisible = tab == RightTab.Testing;
         IndexScroll.IsVisible = tab == RightTab.Index;
-        DiagnosisPane.IsVisible = tab == RightTab.Diagnosis;
         PublishPane.IsVisible = tab == RightTab.Publish;
         DocsWeb.IsVisible = tab == RightTab.Documentation;
         WorldPane.IsVisible = tab == RightTab.World;
@@ -2583,8 +2551,8 @@ public partial class ShellWindow : Window
         // still be there on the next launch.
         await ProbeIncompleteAsync(project);
 
-        // GAME ERRORS AND DIAGNOSIS: the Play page throws, its own console hook posts, and
-        // the error is listed, badged and explained.
+        // GAME ERRORS: the Play page throws, its own console hook posts, and the error is
+        // listed and explained in the report group's Game errors tab, which it opens.
         await ProbePlayErrorsAsync();
 
         // THE PLAY HEADER: its controls, the surface chrome read back from the real page, a

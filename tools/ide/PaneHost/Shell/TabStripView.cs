@@ -5,7 +5,13 @@
 // on the play background with a 2 px accent bar across its top, red count
 // badges 14 px tall with radius 7, a 1 px bottom border.
 //
-// Public interface: TabStripView (Tabs, ActiveIndex, Badges, Selected).
+// A STRIP CAN CARRY A FOLD CHEVRON (ADR-411 D2). A right-column group folds to its strip,
+// and the control that folds it is on that strip: a 44 px zone at the strip's right edge
+// holding a chevron that points the way the body will go. The strip only draws it and
+// reports the press; whether the group is open is the window's to know.
+//
+// Public interface: TabStripView (Tabs, ActiveIndex, Badges, Selected, Chevron,
+// ChevronPressed, PressAt), StripChevron.
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
@@ -16,10 +22,28 @@ using PaneHost.Theme;
 
 namespace PaneHost.Shell;
 
-/// <summary>A row of text tabs with optional count badges.</summary>
+/// <summary>The fold chevron a strip draws at its right edge.</summary>
+public enum StripChevron
+{
+    /// <summary>No chevron: the strip's group does not fold.</summary>
+    None,
+
+    /// <summary>A chevron pointing up.</summary>
+    Up,
+
+    /// <summary>A chevron pointing down.</summary>
+    Down,
+}
+
+/// <summary>A row of text tabs with optional count badges and an optional fold chevron.</summary>
 public sealed class TabStripView : DrawnSurface
 {
-    private const double BarHeight = 30;
+    /// <summary>The strip's height, which is also the whole height of a folded group (GroupFoldRules).</summary>
+    internal const double BarHeight = 30;
+
+    /// <summary>The width of the chevron's zone at the strip's right edge; the zone is the target.</summary>
+    internal const double ChevronZone = 44;
+
     private const double Inset = 12;
     private const double AccentBar = 2;
     private const double BadgeHeight = 14;
@@ -29,14 +53,19 @@ public sealed class TabStripView : DrawnSurface
     public static readonly StyledProperty<int> ActiveIndexProperty =
         AvaloniaProperty.Register<TabStripView, int>(nameof(ActiveIndex));
 
+    /// <summary>Which fold chevron the strip draws.</summary>
+    public static readonly StyledProperty<StripChevron> ChevronProperty =
+        AvaloniaProperty.Register<TabStripView, StripChevron>(nameof(Chevron));
+
     static TabStripView()
     {
         // The property that changes what is painted must invalidate the paint —
         // Avalonia's equivalent of WPF's FrameworkPropertyMetadata AffectsRender.
-        AffectsRender<TabStripView>(ActiveIndexProperty);
+        AffectsRender<TabStripView>(ActiveIndexProperty, ChevronProperty);
     }
 
-    private readonly List<double> _tabRights = new();
+    /// <summary>One tab as it is laid out: where it starts, how wide it is, its shaped title and its badge count.</summary>
+    private readonly record struct TabBox(double Left, double Width, FormattedText Label, int Badge);
 
     public IReadOnlyList<string> Tabs { get; set; } = Array.Empty<string>();
 
@@ -49,19 +78,32 @@ public sealed class TabStripView : DrawnSurface
         set => SetValue(ActiveIndexProperty, value);
     }
 
+    /// <summary>The fold chevron drawn at the right edge; <see cref="StripChevron.None"/> draws none.</summary>
+    public StripChevron Chevron
+    {
+        get => GetValue(ChevronProperty);
+        set => SetValue(ChevronProperty, value);
+    }
+
     /// <summary>Raised with the tab index when one is clicked.</summary>
     public event Action<int>? Selected;
+
+    /// <summary>Raised when the chevron's zone is clicked while a chevron is drawn.</summary>
+    public event Action? ChevronPressed;
 
     public TabStripView() => MinHeight = BarHeight;
 
     protected override Size MeasureOverride(Size availableSize) => new(availableSize.Width, BarHeight);
 
-    protected override void Draw(DrawingContext context)
+    /// <summary>
+    /// Lays the tabs out left to right from the strip's current tabs, badges and active
+    /// index. The paint and the press both read this, each time, so a press always lands on
+    /// the tabs as they are now and never on the ones the last paint happened to draw — a
+    /// strip whose tabs come and go (the report group's) is pressed between paints.
+    /// </summary>
+    private List<TabBox> LayOutTabs()
     {
-        var width = Bounds.Width;
-        context.FillRectangle(ThemeTokens.RailBackground, new Rect(0, 0, width, BarHeight));
-
-        _tabRights.Clear();
+        var boxes = new List<TabBox>(Tabs.Count);
         var x = 0.0;
         for (var i = 0; i < Tabs.Count; i++)
         {
@@ -69,6 +111,21 @@ public sealed class TabStripView : DrawnSurface
             var badge = Badges.TryGetValue(i, out var count) && count > 0 ? count : 0;
             var badgeWidth = badge > 0 ? BadgeWidth(badge) + 6 : 0;
             var tabWidth = Inset + label.Width + badgeWidth + Inset;
+            boxes.Add(new TabBox(x, tabWidth, label, badge));
+            x += tabWidth;
+        }
+        return boxes;
+    }
+
+    protected override void Draw(DrawingContext context)
+    {
+        var width = Bounds.Width;
+        context.FillRectangle(ThemeTokens.RailBackground, new Rect(0, 0, width, BarHeight));
+
+        var boxes = LayOutTabs();
+        for (var i = 0; i < boxes.Count; i++)
+        {
+            var (x, tabWidth, label, badge) = boxes[i];
 
             if (i == ActiveIndex)
             {
@@ -88,12 +145,23 @@ public sealed class TabStripView : DrawnSurface
                     new RoundedRect(new Rect(bx, by, bw, BadgeHeight), BadgeHeight / 2));
                 context.DrawText(badgeText, new Point(bx + (bw - badgeText.Width) / 2, by + (BadgeHeight - badgeText.Height) / 2));
             }
-
-            x += tabWidth;
-            _tabRights.Add(x);
         }
 
+        if (Chevron != StripChevron.None) DrawChevron(context, width);
+
         context.FillRectangle(ThemeTokens.Border, new Rect(0, BarHeight - 1, width, 1));
+    }
+
+    /// <summary>Draws the chevron centred in its zone: an 8 by 4 px open angle, as the layout mocks draw it.</summary>
+    private void DrawChevron(DrawingContext context, double width)
+    {
+        var centreX = width - ChevronZone / 2;
+        var centreY = BarHeight / 2;
+        // The angle's point is below its ends when it points down, above them when up.
+        var point = Chevron == StripChevron.Down ? 2 : -2;
+        var pen = new Pen(ThemeTokens.ForegroundDim, 1.6, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round);
+        context.DrawLine(pen, new Point(centreX - 4, centreY - point), new Point(centreX, centreY + point));
+        context.DrawLine(pen, new Point(centreX, centreY + point), new Point(centreX + 4, centreY - point));
     }
 
     private static double BadgeWidth(int count) => Math.Max(BadgeHeight, 8 + count.ToString().Length * 6);
@@ -101,10 +169,30 @@ public sealed class TabStripView : DrawnSurface
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        var x = e.GetPosition(this).X;
-        for (var i = 0; i < _tabRights.Count; i++)
+        PressAt(e.GetPosition(this).X);
+    }
+
+    /// <summary>
+    /// Acts on a press at a horizontal position: the chevron's zone, when a chevron is drawn,
+    /// raises <see cref="ChevronPressed"/>; a tab becomes active and raises
+    /// <see cref="Selected"/>; anywhere else does nothing. The pointer handler's whole
+    /// decision, reachable without a pointer.
+    /// </summary>
+    /// <param name="x">The press, in the strip's own coordinates.</param>
+    internal void PressAt(double x)
+    {
+        // The zone wins over a tab drawn under it: a strip too narrow for its tabs must
+        // still be able to fold and unfold its group.
+        if (Chevron != StripChevron.None && x >= Bounds.Width - ChevronZone)
         {
-            if (x > _tabRights[i]) continue;
+            ChevronPressed?.Invoke();
+            return;
+        }
+
+        var boxes = LayOutTabs();
+        for (var i = 0; i < boxes.Count; i++)
+        {
+            if (x > boxes[i].Left + boxes[i].Width) continue;
             ActiveIndex = i;
             Selected?.Invoke(i);
             return;

@@ -1,8 +1,8 @@
 // View ▸ Font and View ▸ Appearance (parity rows 8 and 9): the two submenus, built from the
 // preferences' own cases and checked from what is stored each time they open, and the one
-// place the font choice reaches this window's plain controls — the editor, the two logs and
-// the Problems rows. The drawn surfaces and the Diagnosis and Incomplete views follow
-// FontPreference.Changed themselves.
+// place the font choice reaches this window's plain controls — the editor, the Build log and
+// the Problems rows. The drawn surfaces, a game error's explanation and the Incomplete view
+// follow FontPreference.Changed themselves.
 //
 // Public interface (internal, the tests' seam): FontFamilyItems, FontScaleItems,
 // AppearanceItems, RefreshFontMenu, RefreshAppearanceMenu.
@@ -116,8 +116,6 @@ public partial class ShellWindow
         Editor.FontSize = size;
         BuildLog.FontFamily = family;
         BuildLog.FontSize = size;
-        BottomText.FontFamily = family;
-        BottomText.FontSize = size;
         RenderProblems();
         _log.Line($"font: {FontPreference.DisplayName(FontPreference.Family)}, "
                   + $"{FontPreference.DisplayName(FontPreference.Scale)} ({size} pt)");

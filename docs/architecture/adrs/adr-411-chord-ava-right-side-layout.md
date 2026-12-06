@@ -10,7 +10,7 @@
 
 **Kind**: technical
 
-**Scope**: tools/ide/PaneHost, tools/ide/PaneHost.Tests, tools/ide/web/testing-surface, tools/ide/project.yml
+**Scope**: tools/ide/PaneHost, tools/ide/PaneHost.Tests, tools/ide/web/testing-surface, tools/ide/project.yml, tools/ide/check-real-pages.sh, tools/ide/check-real-pages-test.sh, tools/ide/linux/run-in-container.sh
 
 ## Parent
 
@@ -168,6 +168,8 @@ ADR-324 D6 wanted a fixture story whose hatch throws, so a running-story error c
 - The app's `--app-exit-state` run has the real Play page throw (`ShellWindow.PlayErrors.cs`, `ProbePlayErrorsAsync`) and logs what arrived through the page's own error hook. It is the only check that runs the real page, since the headless tests have no real web view.
 
 Today nothing reads that log: no test launches the run, and `tools/ide/linux/run-in-container.sh`, which does, does not check the game-error lines. So a script checks it. One command runs the `--app-exit-state` run on a built test story and fails unless the log shows the error listed in the Game errors tab; the probe already writes "FAILED" when nothing arrives. It runs locally, not in CI. Where the script lives is the plan's to say, and that path joins Scope when it is named. David, offered a script, a person reading the log, or dropping the real-page half: "a" (2026-12-04, session 73a653).
+
+**Named 2026-12-05 (session 8b2853, plan Phase 2).** The script is `tools/ide/check-real-pages.sh`. Its own tests are `tools/ide/check-real-pages-test.sh`, which hands it a log it must pass and one log for each defect it must catch. `tools/ide/linux/run-in-container.sh` calls the script on the container run's log, so the Mac and Linux are judged by the same lines. The three paths joined Scope that day.
 
 No fixture bundle is built and no story is asked to fail. David, offered these two, these plus a hand-made fixture bundle, or a real Chord story that errors while running: "a" (2026-12-04, session 73a653). The script above was ruled after that answer; it checks the second of the two and adds no third.
 

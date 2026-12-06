@@ -33,7 +33,7 @@ public sealed record PlayConsoleFrame(string Function, SourceLocation? Location,
         : Raw;
 }
 
-/// <summary>A Play runtime error ready to list in Game Errors and explain in Diagnosis.</summary>
+/// <summary>A Play runtime error ready to list and explain in the report group's Game errors tab.</summary>
 /// <param name="Message">The error's first non-frame line, or "Play runtime error" when there was none.</param>
 /// <param name="Frames">Every frame the text carried, resolved or not, in order.</param>
 /// <param name="Translation">The author-facing translation of the message.</param>
