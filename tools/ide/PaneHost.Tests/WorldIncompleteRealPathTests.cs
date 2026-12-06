@@ -1,10 +1,13 @@
-// The Incomplete view against real analyses (ADR-321 D5, D6, D12, D21-D26; rule 13a), ported
-// from the Incomplete cases of SharpeeIDETests/WorldIndexTests.swift.
+// Research and its candidate list against real analyses (ADR-411 D7, AC-8; ADR-321 D5, D6,
+// D12, D21-D26; rule 13a). The candidate-list cases were ported from the Incomplete cases of
+// SharpeeIDETests/WorldIndexTests.swift.
 //
 // REAL PATH. Each analysis is the vendored toolchain's own: `sharpee compose --json` compiles
 // a scratch copy of a test story (test-stories/lodge, test-stories/scullery) and
-// `sharpee world-index` analyses the IR it printed. WorldIndexDocument.Read decodes what the
-// analyzer actually wrote, so a wire change fails here rather than in an author's World tab.
+// `sharpee world-index` analyses the IR it printed. WorldIndexReader.Read decodes what the
+// analyzer actually wrote into the generated contract, so a wire change fails here rather
+// than in an author's World tab. Every Research answer is checked against the same file's
+// own lists, read a second time as plain JSON.
 // The window cases drive ShellWindow under headless Avalonia: the offers are applied by the
 // real window to the real AvaloniaEdit buffer and checked by the real compose.
 //
@@ -13,9 +16,9 @@
 // (David's Q3 ruling (d)). Its superset assertion becomes an equality one: this head's list
 // IS the analyzer's list.
 //
-// STUB JUSTIFICATION: the ambiguous-class case reads a document fragment, because no test
-// story raises an ambiguous phrase (2026-11-29: bazaar, ferry, lodge, orchard, quay and
-// scullery all report 0). Its keys are the analyzer's, copied from lodge's real document.
+// STUB JUSTIFICATION: the ambiguous-class case reads a shaped document (WorldIndexFixture),
+// because no test story raises an ambiguous phrase (2026-11-29: bazaar, ferry, lodge, orchard,
+// quay and scullery all report 0). Its keys are the analyzer's, copied from lodge's real document.
 // The pane door is RecordingPaneDoor, as in ShellWindowRouteTests; nothing World-side is stubbed.
 //
 // Public interface: xunit test class, no production surface.
@@ -23,6 +26,7 @@
 
 using Avalonia.Threading;
 using PaneHost.Hosting;
+using PaneHost.Protocol;
 using PaneHost.Shell;
 
 namespace PaneHost.Tests;
@@ -86,7 +90,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
     }
 
     private async Task<WorldIndexDocument> LodgeAsync() =>
-        WorldIndexDocument.Read(await File.ReadAllTextAsync(await AnalyzeAsync(CopyStory("lodge"))));
+        WorldIndexReader.Read(await File.ReadAllTextAsync(await AnalyzeAsync(CopyStory("lodge"))));
 
     // ── the rows, against lodge ────────────────────────────────────────────
 
@@ -97,7 +101,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         var counts = document.Incomplete.Counts;
 
         // The phase's exit state names lodge's numbers: 4, 0, 31, 0.
-        Assert.Equal(new WorldIncompleteCounts(4, 0, 31, 0), counts);
+        Assert.Equal((4, 0, 31, 0), (counts.MissingWord, counts.Ambiguous, counts.NoObject, counts.Undescribed));
         Assert.Equal(counts.MissingWord, WorldCandidates.Rows(document, WorldFindingClass.MissingWord).Count);
         Assert.Equal(counts.Ambiguous, WorldCandidates.Rows(document, WorldFindingClass.Ambiguous).Count);
         Assert.Equal(counts.NoObject, WorldCandidates.Rows(document, WorldFindingClass.NoObject).Count);
@@ -120,7 +124,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         Assert.NotEqual(arrival.OrderBy(r => r), arrival);
         var ranks = rows.Select(r => r.Band.Rank()).ToList();
         Assert.Equal(ranks.OrderBy(r => r), ranks);
-        Assert.Equal(arrival.Count(r => r == 0), rows.Count(r => r.Band == WorldMentionRole.ProgressionInfo));
+        Assert.Equal(arrival.Count(r => r == 0), rows.Count(r => r.Band == MentionRole.ProgressionInfo));
     }
 
     [Fact]
@@ -238,7 +242,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
     [Fact]
     public async Task an_undescribed_thing_is_a_card_with_only_the_description_to_offer()
     {
-        var document = WorldIndexDocument.Read(await File.ReadAllTextAsync(await AnalyzeAsync(CopyStory("scullery"))));
+        var document = WorldIndexReader.Read(await File.ReadAllTextAsync(await AnalyzeAsync(CopyStory("scullery"))));
         var id = Assert.Single(document.Incomplete.Undescribed);
         var name = document.Declarations[id].Name;
         var row = Assert.Single(WorldCandidates.Rows(document, WorldFindingClass.Undescribed));
@@ -250,13 +254,380 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             WorldCandidates.Offers(row));
     }
 
+    // ── Research's answers, against the stories' own lists (ADR-411 AC-8) ───
+
+    /// <summary>
+    /// How long each list Research reads is, in question order, from the analyzer's file read
+    /// as plain JSON — the story's own lists, with nothing of the shell's reader in between.
+    /// </summary>
+    private static int[] ListLengths(string worldIndexPath)
+    {
+        var wire = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(worldIndexPath))!;
+        int Length(params string[] path) =>
+            path.Aggregate(wire, (node, key) => node[key]!) switch
+            {
+                System.Text.Json.Nodes.JsonArray list => list.Count,
+                var table => table.AsObject().Count,
+            };
+        return new[]
+        {
+            Length("reach", "rooms", "unreached") + Length("reach", "blocked")
+                + Length("reach", "brokenExits") + Length("reach", "stranded"),
+            Length("unnamedTools"),
+            Length("incomplete", "undescribed"),
+            Length("incomplete", "missingWord") + Length("incomplete", "ambiguous") + Length("incomplete", "noObject"),
+            Length("map", "skews") + Length("map", "collisions") + Length("map", "unplaced"),
+            Length("reach", "lifted"),
+            Length("reach", "progression"),
+            Length("vocabulary", "wordsOf"),
+        };
+    }
+
+    private static int[] Counts(WorldIndexDocument document) =>
+        WorldResearch.Questions.Select(q => WorldResearch.Count(q, document, new WorldIgnoreStore(null))).ToArray();
+
+    [Fact]
+    public async Task every_research_answer_on_lodge_agrees_with_lodges_own_lists()
+    {
+        var path = await AnalyzeAsync(CopyStory("lodge"));
+        var document = WorldIndexReader.Read(await File.ReadAllTextAsync(path));
+        var counts = Counts(document);
+
+        Assert.Equal(ListLengths(path), counts);
+        // Lodge's numbers, 2026-12-06: no reach finding, 35 nouns, two gates the player gets
+        // past, the two things that open them, and thirteen things with words.
+        Assert.Equal(new[] { 0, 0, 0, 35, 0, 2, 2, 13 }, counts);
+        Assert.Equal(new[]
+        {
+            "Nothing found", "Nothing found", "Nothing found", "Click to see the list.",
+            "Nothing found", "Click to see the list.", "Click to see the list.", "Click to see the list.",
+        }, counts.Select(WorldResearch.Answer));
+
+        // The lists themselves, quoted against lodge's own document.
+        var wire = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))!;
+        string Named(string id) => (string)wire["declarations"]![id]!["name"]!;
+
+        var unlocks = WorldResearch.Rows(WorldQuestion.Unlocks, document);
+        Assert.Equal(new[] { $"{Named("hall")} west → {Named("study")}", $"{Named("hall")} north → {Named("vault")}" },
+            unlocks.Select(r => r.Title));
+        Assert.Equal($"needs {Named("warden")} · {(string)wire["reach"]!["lifted"]![0]!["reason"]!}", unlocks[0].Detail);
+
+        Assert.Equal(new[] { Named("warden"), Named("valve") },
+            WorldResearch.Rows(WorldQuestion.Progression, document).Select(r => r.Title));
+
+        var names = WorldResearch.Rows(WorldQuestion.Names, document);
+        Assert.Equal("brandy, bottle, brandies, bottles", names.Single(r => r.Title == Named("brandy")).Detail);
+        Assert.All(names, row => Assert.True(row.Destination is { AtDeclaration: true, Declaration: not null }));
+    }
+
+    [Fact]
+    public async Task every_research_answer_on_scullery_agrees_with_scullerys_own_lists()
+    {
+        var path = await AnalyzeAsync(CopyStory("scullery"));
+        var document = WorldIndexReader.Read(await File.ReadAllTextAsync(path));
+        var counts = Counts(document);
+
+        Assert.Equal(ListLengths(path), counts);
+        // Scullery's numbers, 2026-12-06: one thing with no description, 15 nouns, eight things with words.
+        Assert.Equal(new[] { 0, 0, 1, 15, 0, 0, 0, 8 }, counts);
+
+        // Scullery's one reach finding is "nothing to read" (the whetstone). It is listed
+        // once, under question 3, and neither question 1 nor question 2 repeats it (R-6).
+        var unread = Assert.Single(document.Reach.NothingToRead);
+        Assert.Equal(new[] { unread.Id }, document.Incomplete.Undescribed);
+        Assert.Empty(WorldResearch.Rows(WorldQuestion.Reach, document));
+        Assert.Empty(WorldResearch.Rows(WorldQuestion.Mentions, document));
+    }
+
+    /// <summary>Presses a tab of the World strip by its title, as a pointer press on it does.</summary>
+    private static void PressWorldTab(ShellWindow window, string title)
+    {
+        var index = window.WorldTabs.Tabs.ToList().IndexOf(title);
+        Assert.True(index >= 0, $"the World strip has no {title} tab");
+        for (var x = 5.0; x < 600; x += 5)
+        {
+            window.WorldTabs.PressAt(x);
+            if (window.WorldTabs.ActiveIndex == index) return;
+        }
+        Assert.Fail($"no press reached the {title} tab");
+    }
+
+    private static void Click(Avalonia.Controls.Button button) =>
+        button.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Avalonia.Controls.Button.ClickEvent));
+
+    [Fact]
+    public Task world_is_map_and_research_and_a_click_on_a_question_opens_its_list() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            await window.ShowRightTabAsync(ShellWindow.RightTab.World);
+            var research = window.WorldResearch;
+
+            // Two tabs, and no Reach or Incomplete.
+            Assert.Equal(new[] { "Map", "Research" }, window.WorldTabs.Tabs);
+            PressWorldTab(window, "Research");
+            Assert.True(research.IsVisible);
+            Assert.False(window.WorldScroll.IsVisible);
+
+            // The questions, in D7's order and words, each with its answer; one explainer above them.
+            Assert.Null(research.OpenQuestion);
+            Assert.Null(research.ExplainerHeading);
+            Assert.Equal("Questions about your story, checked on the last build. Click one for the details.",
+                research.ExplainerBody);
+            Assert.Equal(WorldResearch.Questions.Select(WorldResearch.Text), research.Answers.Select(a => a.Text));
+            Assert.Equal(new[] { 0, 0, 0, 35, 0, 2, 2, 13 }, research.Answers.Select(a => a.Count));
+            Assert.Equal(8, research.QuestionButtons.Count);
+
+            // A click on a question with a list opens the list, under the question's own explainer.
+            Click(research.QuestionButtons[(int)WorldQuestion.Unlocks]);
+            Assert.Equal(WorldQuestion.Unlocks, research.OpenQuestion);
+            Assert.Equal("What unlocks what?", research.ExplainerHeading);
+            Assert.Equal(WorldResearch.Explainer(WorldQuestion.Unlocks), research.ExplainerBody);
+            Assert.False(research.Candidates.IsVisible);
+            Assert.Equal(2, research.Findings.RowCount);
+
+            // A row jumps to a declaration: the gate carries no line, so it is the Hall's.
+            Assert.True(research.Findings.ActivateRow(0));
+            await Settle();
+            var hall = research.Document!.Declarations["hall"].Span!;
+            Assert.Equal(hall.Line, window.Editor.Document.GetLineByOffset(window.Editor.CaretOffset).LineNumber);
+
+            // The open question survives a tab switch.
+            PressWorldTab(window, "Map");
+            Assert.False(research.IsVisible);
+            PressWorldTab(window, "Research");
+            Assert.Equal(WorldQuestion.Unlocks, research.OpenQuestion);
+
+            // Back to the questions; one with nothing found still opens, onto a list that says so.
+            Click(research.BackButton);
+            Assert.Null(research.OpenQuestion);
+            Assert.Equal(research.Answers.Select(a => a.Answer), research.DrawnAnswers);
+            Click(research.QuestionButtons[(int)WorldQuestion.Reach]);
+            Assert.Equal("Can the player reach every room and every thing?", research.ExplainerHeading);
+            Assert.Equal(0, research.Findings.RowCount);
+            Assert.Equal("Nothing found", research.Findings.EmptyText);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_new_analysis_replaces_the_map_and_the_lists_and_keeps_the_open_question() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            var research = window.WorldResearch;
+            var lodge = System.Text.Json.Nodes.JsonNode.Parse(
+                await File.ReadAllTextAsync(Path.Combine(_scratch, "lodge", "lodge.world-index.json")))!["map"]!;
+
+            // The Map holds lodge's own rooms and connections, as the document lists them.
+            var connections = lodge["connections"]!.AsArray();
+            Assert.Equal(5, window.WorldMap.RoomCount);
+            Assert.Equal(lodge["positions"]!.AsArray().Count, window.WorldMap.RoomCount);
+            Assert.Equal(connections.Count, window.WorldMap.ConnectionCount);
+            Assert.Equal(connections.Count(c => c!["via"] is not null), window.WorldMap.DoorCount);
+            Assert.Equal(lodge["collisions"]!.AsArray().Count, window.WorldMap.DisplacedCount);
+            Assert.Equal(lodge["positions"]!.AsArray().Select(p => (int)p!["cell"]!["z"]!).Distinct().Count(),
+                window.WorldMap.LevelCount);
+
+            Assert.True(research.Open(WorldQuestion.Unlocks));
+            Assert.Equal(2, research.Findings.RowCount);
+
+            // Another story's analysis: both sub-panes move to it together, and the question
+            // the author had open stays open on the new story's list (scullery unlocks nothing).
+            window.LoadWorldViews(await AnalyzeAsync(CopyStory("scullery")));
+            Assert.Equal(2, window.WorldMap.RoomCount);
+            Assert.Equal(WorldQuestion.Unlocks, research.OpenQuestion);
+            Assert.Equal(0, research.Findings.RowCount);
+            Assert.Equal(new[] { 0, 0, 1, 15, 0, 0, 0, 8 }, research.Answers.Select(a => a.Count));
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_document_that_cannot_be_read_leaves_the_map_alone_and_research_saying_there_is_no_analysis() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            var research = window.WorldResearch;
+            Assert.True(research.Open(WorldQuestion.Names));
+            Assert.False(research.ShowsPlaceholder);
+
+            // The analyzer's own failure document, in the schema this head reads.
+            var failed = Path.Combine(_scratch, "failed.world-index.json");
+            await File.WriteAllTextAsync(failed, $$"""
+                { "schema": "{{WorldIndexSchema.Current}}", "analyzerVersion": "0.0.0", "ok": false,
+                  "failure": { "cause": "malformed-ir", "message": "The file is not a Story IR.", "path": null } }
+                """);
+            window.LoadWorldViews(failed);
+
+            Assert.Null(research.Document);
+            Assert.Empty(research.Answers);
+            Assert.True(research.ShowsPlaceholder);
+            Assert.Null(research.OpenQuestion);
+            Assert.Null(research.ExplainerHeading);
+            Assert.False(research.Candidates.IsVisible);
+            Assert.Equal(5, window.WorldMap.RoomCount);
+
+            // With no analysis nothing opens: the request is refused and leaves nothing behind.
+            Assert.False(research.Open(WorldQuestion.Reach));
+            Assert.Null(research.OpenQuestion);
+
+            // The next good analysis shows the list the author was reading before, not the
+            // one that was refused.
+            window.LoadWorldViews(Path.Combine(_scratch, "lodge", "lodge.world-index.json"));
+            Assert.False(research.ShowsPlaceholder);
+            Assert.Equal(WorldQuestion.Names, research.OpenQuestion);
+            Assert.Equal(13, research.Findings.RowCount);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_finding_list_opens_only_a_row_that_names_a_place() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            var list = window.WorldResearch.Findings;
+            var raised = new List<WorldFindingDestination>();
+            list.FindingActivated += raised.Add;
+            var there = new WorldFindingDestination(null, null, null, 3);
+            list.Show(new[]
+            {
+                new WorldFindingRow("Exits to nowhere · 2", null, true, false, there),
+                new WorldFindingRow("Alley east → nowhere", "no room has that name", false, true, null),
+                new WorldFindingRow("Hall north → nowhere", "no room has that name", false, true, there),
+            }, "Nothing found");
+
+            // A header, a finding that names nowhere, and a row that is not there open nothing.
+            Assert.False(list.ActivateRow(0));
+            Assert.False(list.ActivateRow(1));
+            Assert.False(list.ActivateRow(3));
+            Assert.False(list.ActivateRow(-1));
+            Assert.Empty(raised);
+
+            Assert.True(list.ActivateRow(2));
+            Assert.Equal(new[] { there }, raised);
+            Assert.Equal(2, list.RowCount);
+            window.Close();
+        }));
+
+    [Fact]
+    public async Task ignoring_a_noun_takes_every_row_that_names_it_out_of_question_fours_count()
+    {
+        var story = CopyStory("lodge");
+        var document = WorldIndexReader.Read(await File.ReadAllTextAsync(await AnalyzeAsync(story)));
+        var rows = WorldCandidates.NounClasses.SelectMany(c => WorldCandidates.Rows(document, c)).ToList();
+        // The phrase the prose says most often: ignoring is by phrase, so every row naming it goes.
+        var repeated = rows.GroupBy(r => r.Phrase!).OrderByDescending(g => g.Count()).First();
+        Assert.True(repeated.Count() > 1, "lodge no longer says any noun twice; pick another story for this case");
+
+        var ignores = new WorldIgnoreStore(story);
+        Assert.Equal(35, WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
+        ignores.Toggle(repeated.Key);
+
+        Assert.Equal(35 - repeated.Count(), WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
+        // Question 3 counts other things and does not move.
+        Assert.Equal(0, WorldResearch.Count(WorldQuestion.Descriptions, document, ignores));
+        ignores.Toggle(repeated.Key);
+        Assert.Equal(35, WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
+    }
+
+    [Fact]
+    public Task each_question_shapes_the_candidate_list_it_opens() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await StoryWindowAsync(CopyStory("scullery"));
+            var research = window.WorldResearch;
+            var list = research.Candidates;
+
+            // Question 4: three classes, with the class strip and the band tabs.
+            Assert.True(research.Open(WorldQuestion.Nouns));
+            Assert.Equal(WorldCandidates.NounClasses, list.Classes);
+            Assert.True(list.ShowsClassStrip);
+            Assert.True(list.ShowsBandStrip);
+            list.SelectClass(WorldFindingClass.NoObject);
+            // The whetstone is a tool; a band that is not its own would hide it in a banded list.
+            list.SelectBand(MentionRole.AtmosphereInfo);
+            Assert.Equal(WorldFindingClass.NoObject, list.SelectedClass);
+
+            // Question 3: one class, no strips, and every band in the one list.
+            Assert.True(research.Open(WorldQuestion.Descriptions));
+            Assert.Equal(WorldFindingClass.Undescribed, list.SelectedClass);
+            Assert.False(list.ShowsClassStrip);
+            Assert.False(list.ShowsBandStrip);
+            var card = Assert.Single(list.ListedRows);
+            Assert.Equal(MentionRole.Tool, card.Band);
+            Assert.Null(list.PlaceholderText);
+
+            // A class the list does not hold is not selected.
+            list.SelectClass(WorldFindingClass.NoObject);
+            Assert.Equal(WorldFindingClass.Undescribed, list.SelectedClass);
+            Assert.Throws<ArgumentException>(() => list.ShowClasses(Array.Empty<WorldFindingClass>()));
+            Assert.Equal(new[] { WorldFindingClass.Undescribed }, list.Classes);
+
+            // What the one list says when it is empty, in plain words.
+            list.SelectShowing(WorldShowing.Ignored);
+            Assert.Equal("Nothing has been ignored.", list.PlaceholderText);
+            await list.PerformAsync(WorldCandidateOffer.Ignore, card);
+            list.SelectShowing(WorldShowing.Remaining);
+            Assert.Equal("Nothing found", list.PlaceholderText);
+            await list.PerformAsync(WorldCandidateOffer.Unignore, card);
+
+            // Back on question 4 the class it does not hold gives way to its first; reopened, a held one is kept.
+            Assert.True(research.Open(WorldQuestion.Nouns));
+            Assert.Equal(WorldFindingClass.MissingWord, list.SelectedClass);
+            list.SelectClass(WorldFindingClass.NoObject);
+            Assert.True(research.Open(WorldQuestion.Nouns));
+            Assert.Equal(WorldFindingClass.NoObject, list.SelectedClass);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task ignoring_everything_under_a_question_reads_nothing_found_and_its_ignored_list_still_shows_it() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await StoryWindowAsync(CopyStory("scullery"));
+            var research = window.WorldResearch;
+            var question = (int)WorldQuestion.Descriptions;
+            Assert.Equal((1, "Click to see the list."), (research.Answers[question].Count, research.Answers[question].Answer));
+
+            // Question 3's list: one ranked list of the undescribed, no class strip to pick from.
+            Click(research.QuestionButtons[question]);
+            var list = research.Candidates;
+            Assert.True(list.IsVisible);
+            Assert.Equal(new[] { WorldFindingClass.Undescribed }, list.Classes);
+            Assert.Equal(WorldShowing.Remaining, list.Showing);
+            var card = Assert.Single(list.ListedRows);
+            Assert.Equal("whetstone says nothing", card.Title);
+            Assert.Equal(new WorldCandidateAction[] { WorldCandidateOffer.WriteDescription, WorldCandidateOffer.Ignore },
+                WorldCandidates.Offers(card));
+
+            // Ignoring it empties the working list, and the answer no longer counts it: going
+            // back redraws the question's row with the new answer.
+            Assert.Equal("Click to see the list.", WorldResearch.Answer(research.Answers[question].Count));
+            await list.PerformAsync(WorldCandidateOffer.Ignore, card);
+            Assert.Empty(list.ListedRows);
+            Click(research.BackButton);
+            Assert.Equal((0, "Nothing found"), (research.Answers[question].Count, research.Answers[question].Answer));
+            Assert.Equal("Nothing found", research.DrawnAnswers[question]);
+
+            // The question still opens, and its Ignored view still shows what was ignored.
+            Click(research.QuestionButtons[question]);
+            list.SelectShowing(WorldShowing.Ignored);
+            var ignored = Assert.Single(list.ListedRows);
+            Assert.Equal("whetstone says nothing", ignored.Title);
+            Assert.True(ignored.IsIgnored);
+
+            // Brought back, it counts again.
+            await list.PerformAsync(WorldCandidateOffer.Unignore, ignored);
+            Assert.Equal((1, "Click to see the list."), (research.Answers[question].Count, research.Answers[question].Answer));
+            window.Close();
+        }));
+
     // ── wording that needs no story ────────────────────────────────────────
 
     [Fact]
     public void a_response_title_names_the_clause_that_fires_it()
     {
-        var onEntity = new WorldProseSite("k", WorldProseKind.Description, "o", "Mrs Kettle", null, null, "t");
-        var onClause = new WorldProseSite("k", WorldProseKind.Response, "o", "Mrs Kettle", "on talking", null, "t");
+        var onEntity = new ProseSite { Key = "k", Kind = ProseKind.Description, Owner = "o", OwnerName = "Mrs Kettle", Text = "t" };
+        var onClause = onEntity with { Kind = ProseKind.Response, FiredBy = "on talking" };
 
         Assert.Equal("“kettle” in Mrs Kettle", WorldCandidates.Title("kettle", onEntity));
         Assert.Equal("“kettle” in Mrs Kettle · on talking", WorldCandidates.Title("kettle", onClause));
@@ -265,32 +636,35 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
     [Fact]
     public void an_ambiguous_row_names_every_thing_it_reaches()
     {
-        const string json = """
-        { "schema": "world-index/4",
-          "incomplete": {
-            "counts": { "missingWord": 0, "ambiguous": 1, "noObject": 0, "undescribed": 0 },
-            "missingWord": [], "noObject": [],
-            "ambiguous": [ { "site": { "key": "hall.description", "kind": "description", "owner": "hall",
-                                       "ownerName": "Hall", "span": { "line": 3, "column": 3, "endLine": 4, "endColumn": 9 },
-                                       "text": "Two keys hang here." },
-                             "phrase": "key", "candidates": ["brass-key", "iron-key"], "matched": "key" } ] },
-          "roles": { "hall": "progression-info" },
-          "declarations": { "brass-key": { "name": "brass key", "span": { "line": 9, "column": 1, "endLine": 9, "endColumn": 21 } },
-                            "iron-key": { "name": "iron key" } } }
-        """;
-        var row = Assert.Single(WorldCandidates.Rows(WorldIndexDocument.Read(json), WorldFindingClass.Ambiguous));
+        var document = WorldIndexFixture.Document(
+            ("incomplete", """
+                { "counts": { "missingWord": 0, "ambiguous": 1, "noObject": 0, "undescribed": 0 },
+                  "notThings": 0, "missingWord": [], "noObject": [], "undescribed": [], "edges": [],
+                  "ambiguous": [ { "site": { "key": "hall.description", "kind": "description", "owner": "hall",
+                                             "ownerName": "Hall", "firedBy": null,
+                                             "span": { "line": 3, "column": 3, "endLine": 4, "endColumn": 9 },
+                                             "text": "Two keys hang here." },
+                                   "phrase": "key", "candidates": ["brass-key", "iron-key"], "matched": "key" } ] }
+                """),
+            ("roles", """{ "hall": "progression-info" }"""),
+            ("declarations", """
+                { "brass-key": { "name": "brass key", "span": { "line": 9, "column": 1, "endLine": 9, "endColumn": 21 }, "room": "hall" },
+                  "iron-key": { "name": "iron key", "span": null, "room": null } }
+                """));
+        var row = Assert.Single(WorldCandidates.Rows(document, WorldFindingClass.Ambiguous));
 
         Assert.Equal("a player typing it is asked which one — brass key, iron key all answer to “key”", row.Detail);
         Assert.Equal("brass key", row.TargetName);
         Assert.Equal(9, row.Declaration!.Line);
-        Assert.Equal(WorldMentionRole.ProgressionInfo, row.Band);
+        Assert.Equal(MentionRole.ProgressionInfo, row.Band);
     }
 
     [Fact]
     public void a_document_of_another_schema_is_refused_not_decoded()
     {
-        Assert.Throws<WorldIndexSchemaException>(() => WorldIndexDocument.Read("""{ "schema": "world-index/3", "incomplete": {} }"""));
-        Assert.Throws<System.Text.Json.JsonException>(() => WorldIndexDocument.Read("""{ "schema": "world-index/4" }"""));
+        Assert.Throws<WorldIndexSchemaException>(() => WorldIndexReader.Read("""{ "schema": "world-index/3", "incomplete": {} }"""));
+        Assert.Throws<System.Text.Json.JsonException>(() =>
+            WorldIndexReader.Read($$"""{ "schema": "{{WorldIndexSchema.Current}}" }"""));
     }
 
     // ── the window: offers applied to the real buffer, checked by the real compose ──
@@ -309,10 +683,19 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
     }
 
-    /// <summary>A window with scratch lodge open and its real analysis loaded into the World views.</summary>
-    private async Task<ShellWindow> LodgeWindowAsync(string? story = null)
+    /// <summary>Opens Research's question 4 in a window and returns its list: the candidate list.</summary>
+    private static WorldIncompleteView NounsList(ShellWindow window)
     {
-        story ??= CopyStory("lodge");
+        window.WorldResearch.Open(WorldQuestion.Nouns);
+        return window.WorldResearch.Candidates;
+    }
+
+    /// <summary>A window with scratch lodge open and its real analysis loaded into the World views.</summary>
+    private Task<ShellWindow> LodgeWindowAsync(string? story = null) => StoryWindowAsync(story ?? CopyStory("lodge"));
+
+    /// <summary>A window with one scratch story open and its real analysis loaded into the World views.</summary>
+    private async Task<ShellWindow> StoryWindowAsync(string story)
+    {
         var analysis = await AnalyzeAsync(story);
         var window = new ShellWindow(new RecordingPaneDoor(), Path.Combine(_scratch, "app-data"), runStartup: false);
         window.Show();
@@ -326,9 +709,9 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var window = await LodgeWindowAsync();
-            var view = window.WorldIncomplete;
-            Assert.Equal(new[] { "Missing word · 4", "Ambiguous · 0", "No object · 31", "Undescribed · 0" }, view.ClassTitles);
-            Assert.Equal("Incomplete · 35", window.WorldTabs.Tabs[2]);
+            var view = NounsList(window);
+            // Question 4's list holds the three classes read from prose; Undescribed is question 3.
+            Assert.Equal(new[] { "Missing word · 4", "Ambiguous · 0", "No object · 31" }, view.ClassTitles);
             var study = WorldCandidates.Rows(view.Document!, WorldFindingClass.MissingWord).Single(r => r.Phrase == "small study");
             view.SelectBand(study.Band);
             Assert.Contains(view.ListedRows, r => r.Phrase == "small study");
@@ -353,7 +736,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             // #845: `roof` is an ending the rules cannot pluralize, so a bare `singular` is
             // refused; the window takes compose's own `of` fix for the block it just wrote.
             var window = await LodgeWindowAsync();
-            var view = window.WorldIncomplete;
+            var view = NounsList(window);
             var roof = WorldCandidates.Rows(view.Document!, WorldFindingClass.NoObject).Single(r => r.Phrase == "tin roof");
             view.SelectClass(WorldFindingClass.NoObject);
             view.SelectBand(roof.Band);
@@ -385,22 +768,23 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         {
             var story = CopyStory("lodge");
             var first = await LodgeWindowAsync(story);
-            first.WorldIncomplete.SelectClass(WorldFindingClass.NoObject);
-            first.WorldIncomplete.SelectBand(WorldMentionRole.AtmosphereInfo);
-            var row = first.WorldIncomplete.ListedRows[0];
-            await first.WorldIncomplete.PerformAsync(WorldCandidateOffer.Ignore, row);
-            Assert.DoesNotContain(first.WorldIncomplete.ListedRows, r => r.Phrase == row.Phrase);
+            var firstList = NounsList(first);
+            firstList.SelectClass(WorldFindingClass.NoObject);
+            firstList.SelectBand(MentionRole.AtmosphereInfo);
+            var row = firstList.ListedRows[0];
+            await firstList.PerformAsync(WorldCandidateOffer.Ignore, row);
+            Assert.DoesNotContain(firstList.ListedRows, r => r.Phrase == row.Phrase);
             first.Close();
 
             var second = await LodgeWindowAsync(story);
-            var view = second.WorldIncomplete;
+            var view = NounsList(second);
             view.SelectClass(WorldFindingClass.NoObject);
-            view.SelectBand(WorldMentionRole.AtmosphereInfo);
+            view.SelectBand(MentionRole.AtmosphereInfo);
             Assert.DoesNotContain(view.ListedRows, r => r.Phrase == row.Phrase);
             view.SelectShowing(WorldShowing.Ignored);
             // Dismissal is by phrase, story-wide: every passage naming it is dismissed with it.
-            var named = second.WorldIncomplete.Document!.Incomplete.NoObject.Count(f => f.Phrase == row.Phrase
-                && second.WorldIncomplete.Document!.RoleAt(f.Site) == WorldMentionRole.AtmosphereInfo);
+            var named = view.Document!.Incomplete.NoObject.Count(f => f.Phrase == row.Phrase
+                && view.Document!.RoleAt(f.Site) == MentionRole.AtmosphereInfo);
             Assert.Equal(named, view.ListedRows.Count);
             Assert.All(view.ListedRows, dismissed =>
             {
@@ -417,9 +801,10 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var window = await LodgeWindowAsync();
-            var roof = WorldCandidates.Rows(window.WorldIncomplete.Document!, WorldFindingClass.NoObject).Single(r => r.Phrase == "tin roof");
+            var view = NounsList(window);
+            var roof = WorldCandidates.Rows(view.Document!, WorldFindingClass.NoObject).Single(r => r.Phrase == "tin roof");
 
-            await window.WorldIncomplete.PerformAsync(WorldCandidateOffer.ShowPhrase, roof);
+            await view.PerformAsync(WorldCandidateOffer.ShowPhrase, roof);
             await Settle();
 
             Assert.Equal("tin roof", window.Editor.SelectedText);

@@ -72,6 +72,11 @@ export const PROTOCOL_SPEC: ProtocolSpec = {
     'packages/ide-protocol/src/types.ts',
     'packages/ide-protocol/src/compose-diagnostics.ts',
     'tools/repokit/src/commands/protocol-projection.ts',
+    // ADR-321 — the document `sharpee world-index` writes. Read from the package
+    // that produces it: `document.ts` is that package's wire contract, and no
+    // TypeScript on the IDE side reads it, so it has no second home to be read
+    // from (David's ruling on the Chord Ava layout plan's R-9, 2026-12-06).
+    'packages/world-index/src/document.ts',
   ],
   roots: [
     // ADR-184 — the project-introspection manifest.
@@ -104,6 +109,40 @@ export const PROTOCOL_SPEC: ProtocolSpec = {
     { ts: 'IdeIRActionDef', as: 'ActionDef', nestUnder: 'ComposeStoryIR' },
     { ts: 'IdeIRPhrases', as: 'PhraseBook', nestUnder: 'ComposeStoryIR' },
     { ts: 'IdeIRPhraseName', as: 'PhraseEntry', nestUnder: 'ComposeStoryIR' },
+    // ADR-321 — the world-index document. `WorldIndexResponse`, the union of
+    // these two, is not a root: a union of records has no native form, and a
+    // reader looks at `ok` to choose which one to decode.
+    { ts: 'WorldIndexDocument' },
+    { ts: 'WorldIndexFailure' },
+    { ts: 'FailureCause' },
+    // What shape is the place?
+    { ts: 'SerializedMap' },
+    { ts: 'PlacedRoom' },
+    { ts: 'Cell' },
+    { ts: 'ResolvedCollision' },
+    { ts: 'DirectionSkew' },
+    // Can the player get to what was authored?
+    { ts: 'ReachResult' },
+    { ts: 'ObstacleKind' },
+    { ts: 'BlockedEdge' },
+    { ts: 'StrandedThing' },
+    { ts: 'BrokenExit' },
+    { ts: 'NothingToRead' },
+    { ts: 'LiftedObstacle' },
+    // What was named that isn't there yet?
+    { ts: 'IncompleteResult' },
+    { ts: 'ProseKind' },
+    { ts: 'ProseSite' },
+    { ts: 'MissingWordFinding' },
+    { ts: 'AmbiguousFinding' },
+    { ts: 'NoObjectFinding' },
+    { ts: 'MentionRole' },
+    { ts: 'MentionEdge' },
+    // The naming surface, the filters, the declarations and the unnamed tools.
+    { ts: 'VocabularySurface' },
+    { ts: 'ExtractorFilters' },
+    { ts: 'EntityDeclaration' },
+    { ts: 'UnnamedTool' },
   ],
   doubleFields: [],
   substitutions: { StoryIR: 'IdeStoryIR' },

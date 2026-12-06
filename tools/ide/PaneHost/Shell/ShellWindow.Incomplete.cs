@@ -1,5 +1,7 @@
-// The window's half of the World tab's Incomplete view: loading its analysis, applying a
-// card's offers to the story through the editor, and taking a card to its source.
+// The window's half of Research's candidate list (questions 3 and 4; it was the World tab's
+// Incomplete view): applying a card's offers to the story through the editor, and taking a
+// card or a finding to its source. The analysis itself is loaded once for both World
+// sub-panes, by LoadWorldViews.
 //
 // Ported from MainWindow.swift's `applyWorldOffer` and `resolve(_:in:)`. An offer is
 // computed against the BUFFER and anchored to text rather than to the analysis's line
@@ -23,34 +25,14 @@ namespace PaneHost.Shell;
 
 public partial class ShellWindow
 {
-    /// <summary>Connects the Incomplete view's requests to the editor.</summary>
+    /// <summary>Research's candidate list, which the offers and the probe below work through.</summary>
+    private WorldIncompleteView WorldIncomplete => WorldResearch.Candidates;
+
+    /// <summary>Connects the candidate list's requests to the editor.</summary>
     private void WireIncomplete()
     {
         WorldIncomplete.RevealDestination = RevealWorldDestinationAsync;
         WorldIncomplete.ApplyOffer = ApplyWorldOfferAsync;
-    }
-
-    /// <summary>
-    /// Points the Incomplete view at one world index. A document this head cannot read leaves
-    /// the view saying so, and the reason goes to the log.
-    /// </summary>
-    /// <param name="worldIndexPath">The JSON `sharpee world-index` wrote.</param>
-    private void LoadIncomplete(string worldIndexPath)
-    {
-        try
-        {
-            var document = WorldIndexDocument.Read(File.ReadAllText(worldIndexPath));
-            WorldIncomplete.Show(document, _project?.StoryFile);
-            var counts = document.Incomplete.Counts;
-            _log.Line($"world incomplete: {counts.MissingWord} missing word, {counts.Ambiguous} ambiguous, "
-                      + $"{counts.NoObject} no object, {counts.Undescribed} undescribed; "
-                      + $"{WorldIncomplete.Ignores.Ignored.Count} dismissed");
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
-        {
-            WorldIncomplete.ShowEmpty();
-            _log.Line($"world incomplete unavailable: {ex.GetType().Name}: {ex.Message}");
-        }
     }
 
     /// <summary>
@@ -157,8 +139,9 @@ public partial class ShellWindow
             return;
         }
 
-        WorldTabs.ActiveIndex = 2;
-        ShowWorldSubPane(2);
+        WorldTabs.ActiveIndex = (int)WorldSubPane.Research;
+        ShowWorldSubPane((int)WorldSubPane.Research);
+        WorldResearch.Open(WorldQuestion.Nouns);
         var counts = document.Incomplete.Counts;
         var path = Path.Combine(RepoPaths.DevOut, project.Id + ".world-index.json");
         var wire = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))?["incomplete"]?["counts"];
@@ -166,9 +149,8 @@ public partial class ShellWindow
         var viewCounts = string.Join("/", Enum.GetValues<WorldFindingClass>()
             .Select(c => WorldCandidates.Rows(document, c).Count));
         _log.Line($"  incomplete counts: view {viewCounts}, document .incomplete.counts {wireCounts} "
-                  + $"— equal={viewCounts == wireCounts}; tabs: {string.Join(" | ", view.ClassTitles)}; "
-                  + $"world strip: {WorldTabs.Tabs[2]}");
-        foreach (var findingClass in Enum.GetValues<WorldFindingClass>())
+                  + $"— equal={viewCounts == wireCounts}; tabs: {string.Join(" | ", view.ClassTitles)}");
+        foreach (var findingClass in view.Classes)
         {
             view.SelectClass(findingClass);
             _log.Line($"  incomplete {findingClass}: {string.Join(" | ", view.BandTitles)}");

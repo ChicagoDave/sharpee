@@ -25,8 +25,14 @@
 // RevealDestination. The view keeps the session's record of what was done (D25) so a card
 // answers for itself until the next build.
 //
-// Public interface: WorldIncompleteView (Show, ShowEmpty, CandidateCount, Counts,
-// SelectedClass, SelectedBand, Showing, SelectClass, SelectBand, SelectShowing,
+// IT IS NO LONGER A TAB (ADR-411 D7). It is the candidate list behind two Research questions,
+// and ShowClasses says which: question 3 lists the undescribed things as one ranked list with
+// no class strip and no band tabs, its final form; question 4 lists the three classes read
+// from prose, with the class strip and the band tabs it has always had, until the layout
+// plan's Phase 7 gives it D7's words and headings.
+//
+// Public interface: WorldIncompleteView (Show, ShowEmpty, ShowClasses, Classes, CandidateCount,
+// Counts, SelectedClass, SelectedBand, Showing, SelectClass, SelectBand, SelectShowing,
 // ListedRows, Ignores, PerformAsync, RevealDestination, ApplyOffer).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
@@ -35,11 +41,12 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
+using PaneHost.Protocol;
 using PaneHost.Theme;
 
 namespace PaneHost.Shell;
 
-/// <summary>The World pane's Incomplete sub-pane.</summary>
+/// <summary>The candidate list behind Research's questions 3 and 4.</summary>
 public sealed class WorldIncompleteView : Grid
 {
     private readonly TabStripView _classStrip = new();
@@ -58,8 +65,9 @@ public sealed class WorldIncompleteView : Grid
     private WorldIndexDocument? _document;
     private WorldIgnoreStore _ignores = new(null);
     private WorldCandidateSession _session = new();
+    private IReadOnlyList<WorldFindingClass> _classes = WorldCandidates.NounClasses;
     private WorldFindingClass _selected = WorldFindingClass.MissingWord;
-    private WorldMentionRole _band = WorldMentionRole.Tool;
+    private MentionRole _band = MentionRole.Tool;
     private WorldShowing _showing = WorldShowing.Remaining;
     private List<WorldCandidateRow> _listed = new();
 
@@ -79,16 +87,31 @@ public sealed class WorldIncompleteView : Grid
     internal WorldIndexDocument? Document => _document;
 
     /// <summary>The document's class counts; null before an analysis.</summary>
-    internal WorldIncompleteCounts? Counts => _document?.Incomplete.Counts;
+    internal IncompleteResultCounts? Counts => _document?.Incomplete.Counts;
 
     /// <summary>The number the World strip badges: the three prose classes together.</summary>
     public int CandidateCount => Counts is { } counts ? WorldCandidates.CandidateCount(counts) : 0;
+
+    /// <summary>The classes this list holds: one for question 3, three for question 4.</summary>
+    internal IReadOnlyList<WorldFindingClass> Classes => _classes;
+
+    /// <summary>Whether the list is split by class and by band, as question 4's is.</summary>
+    private bool IsBanded => _classes.Count > 1;
+
+    /// <summary>Whether the class strip is drawn: only for a list of several classes.</summary>
+    internal bool ShowsClassStrip => _classStrip.IsVisible;
+
+    /// <summary>Whether the band tabs are drawn: only for a list of several classes.</summary>
+    internal bool ShowsBandStrip => _bandStrip.IsVisible;
+
+    /// <summary>What the list says in place of its cards, or null while it has cards to show.</summary>
+    internal string? PlaceholderText => _placeholder.IsVisible ? _placeholder.Text : null;
 
     /// <summary>The class shown.</summary>
     internal WorldFindingClass SelectedClass => _selected;
 
     /// <summary>The band shown.</summary>
-    internal WorldMentionRole SelectedBand => _band;
+    internal MentionRole SelectedBand => _band;
 
     /// <summary>Which list is shown.</summary>
     internal WorldShowing Showing => _showing;
@@ -107,9 +130,9 @@ public sealed class WorldIncompleteView : Grid
 
     public WorldIncompleteView()
     {
-        RowDefinitions = new RowDefinitions("30,30,*");
+        RowDefinitions = new RowDefinitions("Auto,30,*");
 
-        _classStrip.Selected += index => SelectClass((WorldFindingClass)index);
+        _classStrip.Selected += index => SelectClass(_classes[index]);
         _bandStrip.Selected += index => SelectBand(WorldMentionRoles.Bands[index]);
         Children.Add(_classStrip);
 
@@ -167,15 +190,30 @@ public sealed class WorldIncompleteView : Grid
         Render();
     }
 
-    /// <summary>Shows one class.</summary>
+    /// <summary>
+    /// Sets which classes this list holds — the list behind one Research question. One class
+    /// is shown as a single ranked list; several are shown with the class strip and band tabs.
+    /// The class shown is kept when the new list still holds it.
+    /// </summary>
+    /// <param name="classes">The classes, in strip order; at least one.</param>
+    internal void ShowClasses(IReadOnlyList<WorldFindingClass> classes)
+    {
+        if (classes.Count == 0) throw new ArgumentException("a candidate list holds at least one class", nameof(classes));
+        _classes = classes;
+        if (!_classes.Contains(_selected)) _selected = _classes[0];
+        Render();
+    }
+
+    /// <summary>Shows one class; one this list does not hold is ignored.</summary>
     internal void SelectClass(WorldFindingClass findingClass)
     {
+        if (!_classes.Contains(findingClass)) return;
         _selected = findingClass;
         Render();
     }
 
     /// <summary>Shows one role band.</summary>
-    internal void SelectBand(WorldMentionRole band)
+    internal void SelectBand(MentionRole band)
     {
         _band = band;
         Render();
@@ -247,8 +285,11 @@ public sealed class WorldIncompleteView : Grid
             return;
         }
 
-        _classStrip.Tabs = WorldCandidates.TabTitles(document.Incomplete.Counts);
-        _classStrip.ActiveIndex = (int)_selected;
+        var titles = WorldCandidates.TabTitles(document.Incomplete.Counts);
+        _classStrip.Tabs = _classes.Select(c => titles[(int)c]).ToList();
+        _classStrip.ActiveIndex = _classes.ToList().IndexOf(_selected);
+        _classStrip.IsVisible = IsBanded;
+        _bandStrip.IsVisible = IsBanded;
         _classStrip.InvalidateVisual();
         _showingSwitch.IsVisible = true;
         for (var i = 0; i < _showingButtons.Length; i++) _showingButtons[i].IsChecked = i == (int)_showing;
@@ -263,13 +304,16 @@ public sealed class WorldIncompleteView : Grid
         _bandStrip.ActiveIndex = WorldMentionRoles.Bands.ToList().IndexOf(_band);
         _bandStrip.InvalidateVisual();
 
-        _listed = shown.Where(r => r.Band == _band)
+        // One class is one list, every band in it, ranked as the rows arrive (most urgent first).
+        _listed = shown.Where(r => !IsBanded || r.Band == _band)
             .Select(r => r with { IsIgnored = _ignores.Contains(r.Phrase) })
             .ToList();
         _cards.Children.Clear();
         foreach (var row in _listed) _cards.Children.Add(Card(row));
         _scroll.IsVisible = _listed.Count > 0;
-        _placeholder.Text = WorldCandidates.EmptyMessage(_selected, _showing);
+        _placeholder.Text = IsBanded
+            ? WorldCandidates.EmptyMessage(_selected, _showing)
+            : _showing == WorldShowing.Ignored ? "Nothing has been ignored." : WorldResearch.NothingFound;
         _placeholder.IsVisible = _listed.Count == 0;
     }
 

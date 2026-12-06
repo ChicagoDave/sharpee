@@ -10,7 +10,7 @@
 
 **Kind**: technical
 
-**Scope**: tools/ide/PaneHost, tools/ide/PaneHost.Tests, tools/ide/web/testing-surface, tools/ide/project.yml, tools/ide/check-real-pages.sh, tools/ide/check-real-pages-test.sh, tools/ide/linux/run-in-container.sh, tools/ide/web/docs-tab/build.mjs, tools/ide/build-docs-tab.sh, tools/ide/build-testing-surface.sh, tools/ide/vendor-play-themes.sh, tools/ide/package-avalonia.sh, tools/ide/package-avalonia-linux.sh, tools/ide/package-avalonia-linux-test.sh, tools/ide/art/make-app-icon.sh, tools/ide/README.md, sonar-project.properties, .sonarcloud.properties
+**Scope**: tools/ide/PaneHost, tools/ide/PaneHost.Tests, tools/ide/web/testing-surface, tools/ide/project.yml, tools/ide/check-real-pages.sh, tools/ide/check-real-pages-test.sh, tools/ide/linux/run-in-container.sh, tools/ide/web/docs-tab/build.mjs, tools/ide/build-docs-tab.sh, tools/ide/build-testing-surface.sh, tools/ide/vendor-play-themes.sh, tools/ide/package-avalonia.sh, tools/ide/package-avalonia-linux.sh, tools/ide/package-avalonia-linux-test.sh, tools/ide/art/make-app-icon.sh, tools/ide/README.md, sonar-project.properties, .sonarcloud.properties, tools/repokit/src/commands, tools/ide/SharpeeIDE/Generated
 
 ## Parent
 
@@ -115,6 +115,8 @@ Research asks eight questions, worded as drawn on the canvas. David, shown the e
 
 Questions 5 to 8 read fields `world-index` already records and the app does not read today.
 
+**Amended 2026-12-06 (session e052e2; David's ruling R-6 of 2026-12-05 on the layout plan, "A").** Question 2's answer comes from `unnamedTools`, the things the mechanics need that nothing the author wrote names, and not from Reach's "nothing to read". "Nothing to read" is listed once, under question 3, as undescribed. David was told the edge case this drops: a reachable thing that has only a first-time description is in "nothing to read" (`packages/world-index/src/reach.ts` tests `descriptionKey` alone) and is left out of undescribed (`packages/world-index/src/undescribed.ts`), so Research does not list it. Built in `tools/ide/PaneHost/Shell/WorldResearch.cs`.
+
 Inside question 4, the words are those drawn on the canvas. David, shown today's names beside the drawn ones: "a" (as drawn; 2026-12-04, session 73a653).
 
 | | Was (`WorldCandidates.cs`) | Is |
@@ -213,6 +215,7 @@ The "Play after build" setting is removed. Every build loads into Play, and no b
 - `WorldReachView` and `WorldIncompleteView` stop being views with tabs of their own and become lists behind Research questions. The cards' offers stay, under the names D7 gives them.
 - Research shows data `world-index` already records and the app does not read (D7, questions 5 to 8): what unlocks what (`reach.lifted`), what the story depends on (`reach.progression`), the words each thing answers to (`vocabulary`), and directions that disagree (`map.skews`, `map.collisions`, `map.unplaced`). That is four new list views in the IDE, and reading existing fields is an IDE change. A question the analyzer cannot answer today would be a `packages/world-index` change and needs its own discussion first.
 - Question 2's list cannot jump to the source until a "nothing to read" finding carries a source line (issue 892).
+  - **Amended 2026-12-06 (session e052e2).** This no longer holds. By R-6, question 2 does not list "nothing to read". Every Research row now jumps through the document's `declarations` table, which gives each thing's name and where it was declared, so a row needs no source line of its own; the thing "nothing to read" names is question 3's row and jumps to its declaration. Whether that closes issue 892 was put to David the same day; he ruled that it does ("a", to "Close 892 as answered. No `packages/world-index` change is needed."), and the issue was closed.
 - ADR-324's and ADR-358's acceptance lines that name where Problems or Game Errors appear no longer hold.
 - The plan `docs/work/ide-error-surfaces/plan-20261204-remove-bottom-panel.md` was written to remove one panel. This record is a larger job and that plan is replanned against it.
 - ADR-181 asks that a Game Errors change update its mock first. The canvas board "a game error is a third tab" is that mock.

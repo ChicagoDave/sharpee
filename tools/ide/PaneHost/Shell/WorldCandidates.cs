@@ -25,6 +25,8 @@
 // Offers, OfferTitle).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
+using PaneHost.Protocol;
+
 namespace PaneHost.Shell;
 
 /// <summary>The four classes, in the order the strip shows them.</summary>
@@ -111,7 +113,7 @@ internal sealed record WorldCandidateRow
     /// <summary>The author's name for the thing the phrase matched, when it matched one.</summary>
     public string? TargetName { get; init; }
     /// <summary>The role band the row sits in.</summary>
-    public WorldMentionRole Band { get; init; } = WorldMentionRole.AtmosphereInfo;
+    public MentionRole Band { get; init; } = MentionRole.AtmosphereInfo;
     /// <summary>The words the prose used that the matched thing does not answer to — one button each.</summary>
     public IReadOnlyList<string> UnknownWords { get; init; } = Array.Empty<string>();
     /// <summary>Whether this candidate can be declared into existence as scenery.</summary>
@@ -168,7 +170,7 @@ internal static class WorldCandidates
     /// <summary>The class tabs, each carrying its count from the document.</summary>
     /// <param name="counts">The document's `.incomplete.counts`.</param>
     /// <returns>One title per class, in <see cref="WorldFindingClass"/> order.</returns>
-    public static IReadOnlyList<string> TabTitles(WorldIncompleteCounts counts) => new[]
+    public static IReadOnlyList<string> TabTitles(IncompleteResultCounts counts) => new[]
     {
         $"Missing word · {counts.MissingWord}",
         $"Ambiguous · {counts.Ambiguous}",
@@ -180,8 +182,26 @@ internal static class WorldCandidates
     /// The number the World strip's Incomplete tab carries: the three prose classes, as the
     /// macOS head badges it — Undescribed is read from declarations, not prose.
     /// </summary>
-    public static int CandidateCount(WorldIncompleteCounts counts) =>
+    public static int CandidateCount(IncompleteResultCounts counts) =>
         counts.MissingWord + counts.Ambiguous + counts.NoObject;
+
+    /// <summary>The three classes read from prose: the list behind Research's question 4.</summary>
+    public static readonly IReadOnlyList<WorldFindingClass> NounClasses = new[]
+    {
+        WorldFindingClass.MissingWord, WorldFindingClass.Ambiguous, WorldFindingClass.NoObject,
+    };
+
+    /// <summary>
+    /// How many cards of these classes the author has not ignored: the count a Research
+    /// answer is read from (ADR-411 D7 — an ignored item does not count toward an answer).
+    /// </summary>
+    /// <param name="document">The analysis.</param>
+    /// <param name="classes">The classes the question lists.</param>
+    /// <param name="ignores">The story's ignore list.</param>
+    /// <returns>The rows left once ignored phrases are taken out.</returns>
+    public static int RemainingCount(
+        WorldIndexDocument document, IEnumerable<WorldFindingClass> classes, WorldIgnoreStore ignores) =>
+        classes.Sum(c => Rows(document, c).Count(r => !ignores.Contains(r.Phrase)));
 
     /// <summary>The rows for one class, each in its band, ranked.</summary>
     /// <param name="document">The analysis.</param>
@@ -190,8 +210,8 @@ internal static class WorldCandidates
     public static IReadOnlyList<WorldCandidateRow> Rows(WorldIndexDocument document, WorldFindingClass findingClass)
     {
         var incomplete = document.Incomplete;
-        string NameOf(string id) => document.Declarations.TryGetValue(id, out var d) ? d.Name : id;
-        WorldEntityDeclaration? Declared(string id) => document.Declarations.GetValueOrDefault(id);
+        string NameOf(string id) => document.NameOf(id);
+        EntityDeclaration? Declared(string id) => document.Declarations.GetValueOrDefault(id);
 
         switch (findingClass)
         {
@@ -211,10 +231,10 @@ internal static class WorldCandidates
                             Title = Title(f.Phrase, f.Site),
                             Detail = $"a player typing it reaches nothing — {name} answers to {known}, not {missing} "
                                 + $"(matched on “{f.Matched}”)",
-                            Line = f.Site.Line,
+                            Line = f.Site.Line(),
                             Phrase = f.Phrase,
-                            Passage = f.Site.Span,
-                            Declaration = target?.Span,
+                            Passage = f.Site.Span?.ToWorldSpan(),
+                            Declaration = target?.Span?.ToWorldSpan(),
                             Explanation = $"Your prose calls it “{f.Phrase}”. That matched {name} on the word “{f.Matched}”, "
                                 + $"but the thing does not answer to {missing} — so a player typing “{f.Phrase}” reaches "
                                 + $"nothing. It answers to {known}.",
@@ -233,10 +253,10 @@ internal static class WorldCandidates
                         Class = findingClass,
                         Title = Title(f.Phrase, f.Site),
                         Detail = $"a player typing it is asked which one — {names} all answer to “{f.Matched}”",
-                        Line = f.Site.Line,
+                        Line = f.Site.Line(),
                         Phrase = f.Phrase,
-                        Passage = f.Site.Span,
-                        Declaration = first is null ? null : Declared(first)?.Span,
+                        Passage = f.Site.Span?.ToWorldSpan(),
+                        Declaration = first is null ? null : Declared(first)?.Span?.ToWorldSpan(),
                         Explanation = $"“{f.Phrase}” reaches {f.Candidates.Count} things — {names} — which all answer to "
                             + $"“{f.Matched}”. A player typing it is asked which one they mean.",
                         TargetName = first is null ? null : Declared(first)?.Name,
@@ -247,7 +267,7 @@ internal static class WorldCandidates
                 // Not read from prose: things the story DECLARES and never describes, ranked by
                 // role like everything else, with one offer — the line their description goes on.
                 return Banded(incomplete.Undescribed,
-                    id => document.Roles.TryGetValue(id, out var role) ? role : WorldMentionRole.AtmosphereInfo,
+                    id => document.Roles.TryGetValue(id, out var role) ? role : MentionRole.AtmosphereInfo,
                     _ => 1,
                     id =>
                     {
@@ -260,7 +280,7 @@ internal static class WorldCandidates
                             Detail = "declared, and never described",
                             Line = thing?.Span?.Line,
                             Phrase = name,
-                            Passage = thing?.Span,
+                            Passage = thing?.Span?.ToWorldSpan(),
                             Explanation = $"A player who examines {name} is told there is nothing special about it. "
                                 + "That is a fine answer for a thing that exists to be mentioned — ignore this if you "
                                 + "meant it — and a hole for anything else.",
@@ -283,9 +303,9 @@ internal static class WorldCandidates
                         Detail = occurrences[f.Phrase] > 1
                             ? $"named {occurrences[f.Phrase]} times — no thing in the story answers to it"
                             : "no thing in the story answers to it — a player typing it is told so",
-                        Line = f.Site.Line,
+                        Line = f.Site.Line(),
                         Phrase = f.Phrase,
-                        Passage = f.Site.Span,
+                        Passage = f.Site.Span?.ToWorldSpan(),
                         Explanation = $"Nothing in the story answers to “{f.Phrase}”. A player typing it is told so. "
                             + "If it is scenery you meant to leave as words, ignore it; if it is a thing, declaring it "
                             + "here writes the create block and leaves you the description.",
@@ -300,7 +320,7 @@ internal static class WorldCandidates
     /// recurrence (most-named first), then the order the findings arrived.
     /// </summary>
     private static IReadOnlyList<WorldCandidateRow> Banded<TFinding>(
-        IReadOnlyList<TFinding> findings, Func<TFinding, WorldMentionRole> role,
+        IReadOnlyList<TFinding> findings, Func<TFinding, MentionRole> role,
         Func<TFinding, int> occurrences, Func<TFinding, WorldCandidateRow> make) =>
         findings.Select((finding, offset) => (finding, offset, role: role(finding), count: occurrences(finding)))
             .OrderBy(x => x.role.Rank())
@@ -316,7 +336,7 @@ internal static class WorldCandidates
     /// <param name="site">The passage the phrase came from.</param>
     /// <param name="document">The analysis, for the owner's name and room.</param>
     /// <returns>The placement, or null when the passage has no declared owner.</returns>
-    public static WorldRoomPlacement? Placement(WorldProseSite site, WorldIndexDocument document)
+    public static WorldRoomPlacement? Placement(ProseSite site, WorldIndexDocument document)
     {
         if (site.Owner is not { } owner || !document.Declarations.TryGetValue(owner, out var host)) return null;
         var room = host.Room is { } id && document.Declarations.TryGetValue(id, out var r) ? r.Name : null;
@@ -324,11 +344,11 @@ internal static class WorldCandidates
     }
 
     /// <summary>A band's heading, in the author's words.</summary>
-    public static string BandTitle(WorldMentionRole role) => role switch
+    public static string BandTitle(MentionRole role) => role switch
     {
         // "Story", not "Progression": the author's word for what the game turns on.
-        WorldMentionRole.ProgressionInfo => "Story",
-        WorldMentionRole.Tool => "Tools",
+        MentionRole.ProgressionInfo => "Story",
+        MentionRole.Tool => "Tools",
         _ => "Atmosphere",
     };
 
@@ -337,10 +357,10 @@ internal static class WorldCandidates
     /// says what fires it as well, because "in Mrs Kettle" and "in Mrs Kettle · on talking"
     /// are different lines of the same entity (Amendment 1, D10).
     /// </summary>
-    public static string Title(string phrase, WorldProseSite site)
+    public static string Title(string phrase, ProseSite site)
     {
-        var where = site.Label;
-        if (site.Kind == WorldProseKind.Response && site.FiredBy is { } firedBy && firedBy != site.Label)
+        var where = site.Label();
+        if (site.Kind == ProseKind.Response && site.FiredBy is { } firedBy && firedBy != where)
             where += $" · {firedBy}";
         return $"“{phrase}” in {where}";
     }

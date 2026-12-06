@@ -99,7 +99,7 @@ export function checkProtocolTypes(root: string): string[] {
 export class ProtocolCommand implements Command {
   readonly name = 'protocol';
   readonly summary =
-    "Regenerate the native shells' protocol types from @sharpee/ide-protocol (--check: freshness gate)";
+    "Regenerate the native shells' protocol types from the TypeScript wire contract (--check: freshness gate)";
 
   run(args: string[]): number {
     const root = findRepoRoot();
@@ -111,7 +111,7 @@ export class ProtocolCommand implements Command {
       }
       console.error(
         `protocol --check: STALE — ${stale.join(', ')} ` +
-          'does not match @sharpee/ide-protocol. Run `repokit protocol` and commit the result.',
+          'does not match the TypeScript wire contract. Run `repokit protocol` and commit the result.',
       );
       return 1;
     }

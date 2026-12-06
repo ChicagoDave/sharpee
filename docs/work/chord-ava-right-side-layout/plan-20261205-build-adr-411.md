@@ -255,6 +255,10 @@ Two facts change what R-9's cell above recommends:
 
 **The recommendation is now (iii)**, replacing the (ii) written before this list was made: each side keeps the types it owns, and the IDE's contracts keep one door. Not checked: whether the generator accepts these shapes. ADR-408 D4 records that it refuses a union of object types, and `WorldIndexResponse` is one; `declarations` is an index signature, which ADR-352 D5 says is refused unless the spec names it. A refusal is the gate at the top of Phase 6.
 
+**Ruled 2026-12-06 (session e052e2, Phase 6's entry gate): form (i).** David, "a", to: "A. The generator reads world-index directly. The spec gains `packages/world-index/src/document.ts` as a source. Nothing changes under `packages/`." He was offered B, form (iii), with its cost listed (a new `packages/ide-protocol/src/world-index.ts`, `@sharpee/world-index` in its dependencies and its `tsconfig.json` references). Two facts found that day reversed the recommendation above: no TypeScript on the IDE side reads the document (`grep -rl "world-index" tools/ide/web` returns nothing), so the re-export's only reader would be the generator; and the re-export makes world-index, and world-model behind it, a published dependency of ide-protocol.
+
+**What the generator refused (2026-12-06, a scratch script loading `tools/repokit/dist/commands/protocol-model.js` with a trial spec):** `WorldIndexResponse` as a root (the spec names its two members instead); `ok: true` and `ok: false`; the `[string, string]` pair in `SerializedMap.connections`. It accepted `declarations` and `roles` as maps. It accepted `LiftedObstacle extends BlockedEdge` and `MentionEdge extends ResolvedMention` and dropped their inherited fields without an error. Phase 6 fixes all four in the generator (`tools/repokit/src/commands/protocol-model.ts`), with no change under `packages/`.
+
 ## Dated notes on other records
 
 Written by the phase that lands each change, as ADR-355 D6 sets the precedent, or in Phase 1 once the ruling behind it is taken. `adr-index.sh` is re-run after any header change, including Scope.
@@ -307,7 +311,7 @@ Each phase checks the list against the tree before deleting. Anything not on the
 - **D13: a build that fails after a clean check has nothing to put in Problems.** The author sees only "build failed" until they look at the Build tab. Phase 8 carries this into its session summary unchanged.
 - ADR-324 D3 (an underline names itself) stands and is not built in Chord Ava (`tools/ide/PaneHost/Shell/DiagnosticUnderlines.cs`). It is not part of ADR-411.
 - **Issues:**
-  - 892 may already be answered by `declarations` (see the citations); put to David in Phase 6.
+  - 892 may already be answered by `declarations` (see the citations); put to David in Phase 6. **Ruled 2026-12-06 (session e052e2):** answered. David, "a", to "Close 892 as answered. No `packages/world-index` change is needed." The issue is closed.
   - 893 (Research has no "Can the story be finished?").
   - 894 (whether a real build's source map points at a `.story` line).
   - 889, 867, 887 and 888 are placed in Phase 9.
@@ -326,6 +330,7 @@ Each phase checks the list against the tree before deleting. Anything not on the
 - **On failure:** a failing gate is reported and waits. It is never re-run as a retry, and baseline failures are named, not fixed in passing.
   - **One exception, ruled 2026-12-05 (session 8b2853, Phase 2).** David, "b", to: "for the rest of this plan I fix and rerun without asking when the cause is in test code I wrote or in an expected value my approved change moved. A failure that points at product code still stops." Each such fix is named in the phase's record.
   - **Not covered by that ruling:** a compile error in product code. David was offered standing leave for those the same day and answered "A", the one fix in front of him, so each still stops and waits.
+  - **A second exception, for Phase 6 only, ruled 2026-12-06 (session e052e2).** David, "b", to: "Fix compile errors in this phase's new code without asking. For the rest of Phase 6, a compile error in a file I wrote or changed this session is fixed and rebuilt, and each is named in the phase record. A failing test that points at product code still stops." It ends with Phase 6; from Phase 7 a compile error in product code stops and waits again.
 - **The judge's own tests** (from Phase 2): `bash tools/ide/check-real-pages-test.sh`, whenever `tools/ide/check-real-pages.sh` or the probe's lines in `tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs` change. It launches nothing.
 - **Reinstalling:** no phase before Phase 9 needs a rebuilt and reinstalled app. Phases 2 to 8 demonstrate on the checkout build. Phase 4 also runs one unsigned macOS package build, which is not installed. Phase 9 needs a packaged 3.0.0 that David installs.
 
@@ -648,8 +653,19 @@ The order is real where stated:
   - `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes the extended real-path cases on lodge and scullery, each answer quoted against the story's own list.
   - `bash tools/ide/check-real-pages.sh` exits 0.
   - AC-8 in part (question 4's ignore case waits for Phase 7).
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-06)
+- **Demonstrated**: 2026-12-06, session e052e2, on `chord-ava-right-side-layout`, uncommitted over `7d67be44a`. The pin was re-read first: 4.3.0 in both `tools/ide/PaneHost/Shell/ChordVersionCheck.cs:34` and `packages/chord/src/version.ts:431`. Every count below is this session's own run of the named command on the final code.
+  - **The entry gate.** R-9 was ruled form (i) by David's "a" (recorded under "What R-9's forms would move"), so nothing changed under `packages/`. The generator's refusals were fixed in `tools/repokit/src/commands/protocol-model.ts`.
+  - **Generated types:** `./repokit protocol --check` printed "generated protocol types match the TypeScript wire contract". `npx vitest run` in `tools/repokit`: 152 passing, 1 skipped, 0 failures; of those, `protocol.test.ts` is 23 passing (14 before, 9 added).
+  - **Mac:** `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`, with DOTNET_ROOT and the three real-path variables set: "Failed: 0, Passed: 851, Skipped: 0, Total: 851" (839 before).
+    - Rewritten: `WorldReachViewTests.cs`, 10 cases to 13. Five cases about the Reach tab's headline went with the headline, and the "nothing written" row case went with R-6; neither is on the approved deletion list, and David was told with the phase report. The section, wording and reader cases are new or follow.
+    - Added to `WorldIncompleteRealPathTests.cs`: 9 cases. Lodge's answers are 0, 0, 0, 35, 0, 2, 2, 13 and scullery's are 0, 0, 1, 15, 0, 0, 0, 8, each equal to the length of the same file's own lists read as plain JSON.
+  - **Linux:** `bash tools/ide/linux/run-in-container.sh test`: "Failed: 0, Passed: 851, Skipped: 0, Total: 851". A first attempt did not start because the command lacked the two fixture variables, and a run on the code before the last five tests gave 846.
+  - **Real pages:** `bash tools/ide/check-real-pages.sh --timeout 420` printed its three "passed" lines and no failure; its exit code was not seen, because the command was piped. A second `--app-exit-state` run on a copy of orchard with the log kept was judged by `check-real-pages.sh --log`, exit 0. That log's World probe reads "world tabs: Map | Research", lists the eight questions with their answers (56 nouns and 17 things with words; the rest "Nothing found"), and opens each question.
+  - **Mutation check:** 0 RED, 2 YELLOW, 7 unasserted mutations or rejections, and one defect (a question could be opened with no analysis and sprang open on the next build). All closed in the phase: `Open` is refused with no analysis, and five cases were added for the map after a load, an unreadable document, the candidate list's shape per question, question 4's ignore count, and a finding row that names nowhere.
+  - **Fixed under the Phase 6 compile exception (David's "b"):** one, a missing `using Avalonia.Controls.Primitives;` in the new `WorldResearchView.cs`.
+  - **AC-8 in part,** as planned: question 4's words and headings wait for Phase 7.
+  - **Not shown:** the yellow explainer and the question rows were read back through the view in the headless window, not looked at in the app. David reads them at AC-12.
+- **Status**: DONE
 
 ### Phase 7: Question 4 — the nouns list in D7's words
 - **Tier**: Medium
@@ -674,7 +690,7 @@ The order is real where stated:
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-8, AC-9 and AC-10.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-06)
 
 ### Phase 8: A build checks first, resets what the column shows, and keeps the author's place
 - **Tier**: Medium

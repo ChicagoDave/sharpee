@@ -298,9 +298,9 @@ public partial class ShellWindow : Window
 
         RightTabs.Selected += index => _ = ShowRightTabAsync((RightTab)index);
 
-        WorldTabs.Tabs = new[] { "Map", "Reach", "Incomplete" };
+        WorldTabs.Tabs = WorldSubPaneTitles;
         WorldTabs.Selected += ShowWorldSubPane;
-        WorldReach.FindingActivated += line => _ = RevealAsync(new IndexSpan(null, line, 1));
+        WorldResearch.Findings.FindingActivated += destination => _ = RevealWorldDestinationAsync(destination);
         WireIncomplete();
         WirePlayErrors();
         WireRightColumn();
@@ -2276,22 +2276,35 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Points every World sub-pane at one world index and relabels the strip. One call
-    /// site, because a map showing one story's rooms beside another story's findings is
-    /// the failure two load calls eventually produce.
+    /// Points both World sub-panes at one world index. The document is read once, through the
+    /// one typed reader, and handed to both: a map showing one story's rooms beside another
+    /// story's answers is the failure two reads eventually produce. A document this head
+    /// cannot read leaves the map as it was and Research saying there is no analysis, and
+    /// the reason goes to the log.
     /// </summary>
     /// <param name="worldIndexPath">The JSON `sharpee world-index` wrote.</param>
     internal void LoadWorldViews(string worldIndexPath)
     {
-        WorldMap.Load(worldIndexPath);
-        WorldReach.Load(worldIndexPath);
-        LoadIncomplete(worldIndexPath);
-        LabelWorldSubPanes(worldIndexPath);
-        _log.Line($"world reach: {WorldReach.Headline}; {WorldReach.RowCount} finding row(s)");
+        try
+        {
+            var document = WorldIndexReader.Read(File.ReadAllText(worldIndexPath));
+            WorldMap.Load(document);
+            WorldResearch.Show(document, _project?.StoryFile);
+            _log.Line("world research: " + string.Join("; ", WorldResearch.Answers.Select(a => $"{a.Text} {a.Count}"))
+                      + $"; {WorldResearch.Candidates.Ignores.Ignored.Count} ignored");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            WorldResearch.ShowEmpty();
+            _log.Line($"world analysis unavailable: {ex.GetType().Name}: {ex.Message}");
+        }
     }
 
-    /// <summary>The World pane's sub-panes, in the order they are shown.</summary>
-    private enum WorldSubPane { Map, Reach, Incomplete }
+    /// <summary>The World pane's sub-panes, in the order they are shown (ADR-411 D7).</summary>
+    private enum WorldSubPane { Map, Research }
+
+    /// <summary>The World strip's titles: the sub-panes' names, as D7 gives them.</summary>
+    private static readonly string[] WorldSubPaneTitles = Enum.GetNames<WorldSubPane>();
 
     /// <summary>
     /// Shows one World sub-pane. Each keeps its own view and its own scroll position, so
@@ -2302,41 +2315,7 @@ public partial class ShellWindow : Window
     {
         var pane = (WorldSubPane)index;
         WorldScroll.IsVisible = pane == WorldSubPane.Map;
-        WorldReachScroll.IsVisible = pane == WorldSubPane.Reach;
-        WorldIncomplete.IsVisible = pane == WorldSubPane.Incomplete;
-    }
-
-    /// <summary>
-    /// Relabels the sub-pane strip with what each view holds — the map's room count, the
-    /// analyzer's finding count, and the Incomplete view's candidates (its three prose
-    /// classes, as the macOS head badges them). The counts are the author's reason to open
-    /// one of them, so they belong on the tab rather than inside it.
-    /// </summary>
-    /// <param name="worldIndexPath">The JSON `sharpee world-index` wrote, or null.</param>
-    private void LabelWorldSubPanes(string? worldIndexPath)
-    {
-        var findings = 0;
-        var candidates = WorldIncomplete.CandidateCount;
-        if (worldIndexPath is not null)
-        {
-            try
-            {
-                var index = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(worldIndexPath));
-                findings = index?["reach"]?["findingCount"]?.GetValue<int>() ?? 0;
-            }
-            catch (Exception ex)
-            {
-                _log.Line($"world sub-pane counts unavailable: {ex.GetType().Name}: {ex.Message}");
-            }
-        }
-
-        WorldTabs.Tabs = new[]
-        {
-            $"Map · {WorldMap.RoomCount}",
-            $"Reach · {findings}",
-            $"Incomplete · {candidates}",
-        };
-        WorldTabs.InvalidateVisual();
+        WorldResearch.IsVisible = pane == WorldSubPane.Research;
     }
 
     /// <summary>
@@ -2564,29 +2543,42 @@ public partial class ShellWindow : Window
             }
         }
 
-        // The WORLD PANE's three sub-panes, switched in the real window.
+        // The WORLD PANE's two sub-panes, switched in the real window.
         RightTabs.ActiveIndex = (int)RightTab.World;
         await ShowRightTabAsync(RightTab.World);
         await Frames();
         _log.Line($"  world tabs: {string.Join(" | ", WorldTabs.Tabs)}");
-        foreach (var pane in new[] { WorldSubPane.Map, WorldSubPane.Reach, WorldSubPane.Incomplete })
+        foreach (var pane in Enum.GetValues<WorldSubPane>())
         {
             WorldTabs.ActiveIndex = (int)pane;
             ShowWorldSubPane((int)pane);
             await Frames();
-            _log.Line($"  world sub-pane {pane}: map={WorldScroll.IsVisible}, "
-                      + $"reach={WorldReachScroll.IsVisible}, incomplete={WorldIncomplete.IsVisible}");
+            _log.Line($"  world sub-pane {pane}: map={WorldScroll.IsVisible}, research={WorldResearch.IsVisible}");
         }
-        _log.Line($"  world reach: {WorldReach.Headline}");
-        _log.Line($"  world reach rows: {WorldReach.RowCount} finding(s) listed");
 
-        // Switching away and back must not cost either view its state.
+        // RESEARCH: the eight questions and their answers, then each question opened in the
+        // real window — its explainer's heading, and how many rows its list drew.
+        _log.Line($"  research explainer: {WorldResearch.ExplainerBody}");
+        foreach (var answer in WorldResearch.Answers)
+            _log.Line($"  research: {answer.Text} — {answer.Answer} ({answer.Count})");
+        foreach (var answer in WorldResearch.Answers)
+        {
+            WorldResearch.Open(answer.Question);
+            await Frames();
+            var listed = WorldResearch.Candidates.IsVisible
+                ? $"{WorldResearch.Candidates.ListedRows.Count} card(s) in the candidate list"
+                : $"{WorldResearch.Findings.RowCount} row(s) in the findings list";
+            _log.Line($"  research opened: {WorldResearch.ExplainerHeading} — {listed}");
+        }
+
+        // Switching away and back must not cost Research its open question, or the map its rooms.
         ShowWorldSubPane((int)WorldSubPane.Map);
         await Frames();
-        ShowWorldSubPane((int)WorldSubPane.Reach);
+        ShowWorldSubPane((int)WorldSubPane.Research);
         await Frames();
-        _log.Line($"  world reach after a round trip: {WorldReach.RowCount} finding(s), "
+        _log.Line($"  research after a round trip: open question \"{WorldResearch.ExplainerHeading}\", "
                   + $"map still holds {WorldMap.RoomCount} room(s)");
+        WorldResearch.Close();
 
         // The INCOMPLETE VIEW: its counts against the document's, a card's fix applied and
         // checked, a declaration and the fix it takes, a reveal, and a dismissal that must

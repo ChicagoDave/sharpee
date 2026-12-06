@@ -6,16 +6,17 @@
 // start room stroked 2 px accent, displaced rooms dashed mauve, rooms play
 // never reaches faded.
 //
-// Fed by the REAL analyzer: `sharpee compose` → `sharpee world-index`, the same
-// JSON the IDE's World tab reads. Nothing here is synthetic.
+// Fed by the REAL analyzer: `sharpee compose` → `sharpee world-index`, read through the
+// one typed document Research reads too (WorldIndexReader; the generated
+// PaneHost.Protocol.WorldIndexDocument). Nothing here is synthetic.
 //
 // Public interface: WorldMapView (Load, RoomCount, ConnectionCount, DisplacedCount).
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
-using System.Text.Json;
 using Avalonia;
 using Avalonia.Media;
+using PaneHost.Protocol;
 using PaneHost.Theme;
 
 namespace PaneHost.Shell;
@@ -45,52 +46,31 @@ public sealed class WorldMapView : DrawnSurface
     public int LevelCount => _rooms.Select(r => r.Z).Distinct().Count();
     public int DoorCount => _links.Count(l => l.Door is not null);
 
-    /// <summary>Reads a world-index document and lays the map out. Repaints.</summary>
-    /// <exception cref="JsonException">The file is not world-index JSON.</exception>
-    /// <exception cref="WorldIndexSchemaException">
-    /// The document's schema is not <see cref="WorldIndexSchema.Current"/>; the map is left as it was.
-    /// </exception>
-    public void Load(string worldIndexPath)
+    /// <summary>Lays one analysis's map out. Repaints.</summary>
+    /// <param name="document">The analysis, as <see cref="WorldIndexReader.Read"/> returned it.</param>
+    internal void Load(WorldIndexDocument document)
     {
-        using var json = JsonDocument.Parse(File.ReadAllText(worldIndexPath));
-        WorldIndexSchema.Require(json.RootElement);
-        var map = json.RootElement.GetProperty("map");
-        var start = map.GetProperty("start").GetString();
-
-        var displaced = map.GetProperty("collisions").EnumerateArray()
-            .Select(c => c.GetProperty("room").GetString()!).ToHashSet();
-
-        // reach.rooms is {total, reachable[], unreached[]} — a summary object, not a list.
-        var reached = json.RootElement.TryGetProperty("reach", out var reach)
-            && reach.TryGetProperty("rooms", out var reachRooms)
-            && reachRooms.TryGetProperty("reachable", out var reachable)
-            ? reachable.EnumerateArray().Select(r => r.GetString()!).ToHashSet()
-            : new HashSet<string>();
+        var map = document.Map;
+        var displaced = map.Collisions.Select(c => c.Room).ToHashSet();
+        var reached = document.Reach.Rooms.Reachable.ToHashSet();
 
         _rooms.Clear();
-        foreach (var position in map.GetProperty("positions").EnumerateArray())
+        foreach (var position in map.Positions)
         {
-            var id = position.GetProperty("room").GetString()!;
-            var cell = position.GetProperty("cell");
             _rooms.Add(new MapRoom(
-                id,
-                cell.GetProperty("x").GetInt32(),
-                cell.GetProperty("y").GetInt32(),
-                cell.GetProperty("z").GetInt32(),
-                id == start,
-                displaced.Contains(id),
-                reached.Count == 0 || reached.Contains(id)));
+                position.Room, position.Cell.X, position.Cell.Y, position.Cell.Z,
+                position.Room == map.Start,
+                displaced.Contains(position.Room),
+                reached.Count == 0 || reached.Contains(position.Room)));
         }
 
         _links.Clear();
-        foreach (var connection in map.GetProperty("connections").EnumerateArray())
-        {
-            var pair = connection.GetProperty("rooms").EnumerateArray().Select(r => r.GetString()!).ToArray();
-            var via = connection.GetProperty("via");
-            _links.Add(new MapLink(pair[0], pair[1], via.ValueKind == JsonValueKind.String ? via.GetString() : null));
-        }
+        // A connection's `rooms` is a pair on the wire; one that is not is skipped, not guessed at.
+        foreach (var connection in map.Connections.Where(c => c.Rooms.Count == 2))
+            _links.Add(new MapLink(connection.Rooms[0], connection.Rooms[1], connection.Via));
 
         LayoutBoxes();
+        InvalidateMeasure();
         InvalidateVisual();
     }
 

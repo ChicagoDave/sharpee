@@ -69,6 +69,12 @@ public static class ThemeTokens
     /// <summary>Ink for a note about something the author still owes, such as a room with no description (ADR-360 D7, D8).</summary>
     public static readonly SolidColorBrush Warning = Define("warning", 0xDF8E1D, 0xF9E2AF);
 
+    /// <summary>
+    /// The yellow behind a tab's explainer (ADR-411 D8). The light value is the layout
+    /// canvas's own; the dark one is the same yellow, dimmed to sit on the dark chrome.
+    /// </summary>
+    public static readonly SolidColorBrush ExplainerBackground = Define("explainerBackground", 0xFFF3BF, 0x4A4324);
+
     public static int TokenCount => All.Count;
 
     /// <summary>The current hex value of one token, for the flip probe to read back.</summary>

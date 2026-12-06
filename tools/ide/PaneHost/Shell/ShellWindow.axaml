@@ -142,9 +142,10 @@
                     <!-- The Publish tab: `sharpee publish` to a chosen zip, streamed (PublishView.cs). -->
                     <shell:PublishView x:Name="PublishPane" IsVisible="False" />
                     <!--
-                      The World tab's three sub-panes, as the shipping app segments them
-                      (SharpeeIDE/World/WorldView.swift): Map, Reach, Incomplete. Incomplete
-                      is the candidate list and its fix workflow (WorldIncompleteView.cs).
+                      The World tab's two sub-panes (ADR-411 D7): Map, and Research — the
+                      questions an author asks of the story, with the list behind each
+                      (WorldResearchView.cs). Reach and Incomplete are no longer tabs; what
+                      they showed is the lists behind Research's questions.
                     -->
                     <Grid x:Name="WorldPane" IsVisible="False" RowDefinitions="30,*">
                         <shell:TabStripView x:Name="WorldTabs" Grid.Row="0" />
@@ -153,11 +154,7 @@
                                           HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                                 <shell:WorldMapView x:Name="WorldMap" />
                             </ScrollViewer>
-                            <ScrollViewer x:Name="WorldReachScroll" IsVisible="False"
-                                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                                <shell:WorldReachView x:Name="WorldReach" />
-                            </ScrollViewer>
-                            <shell:WorldIncompleteView x:Name="WorldIncomplete" IsVisible="False" />
+                            <shell:WorldResearchView x:Name="WorldResearch" IsVisible="False" />
                         </Panel>
                     </Grid>
                 </Panel>

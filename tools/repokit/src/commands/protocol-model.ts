@@ -8,6 +8,10 @@
  * deliberate — a stale `dist/` would make the gate report freshness against
  * yesterday's protocol.
  *
+ * Three TypeScript-side promises have no wire form and are read through: an
+ * interface that extends another is one flat record, a same-typed tuple is an
+ * array, and a literal `true` or `false` is a boolean.
+ *
  * Everything this reader does not understand is an error naming the type and
  * field, never a dropped field: a generator that silently omits what it cannot
  * translate produces a decoder that is wrong in exactly the way hand-mirroring
@@ -43,6 +47,12 @@ export interface FieldModel {
   type: TypeRef;
   /** Doc comment text, already stripped of the JSDoc frame. */
   doc?: string;
+  /**
+   * The one value the wire ever carries here, for a field typed `typeof CONST`
+   * (a schema name or version). Emitted as a constant beside the field, so a
+   * shell's schema gate reads the contract's value and is never hand-bumped.
+   */
+  literal?: string | number;
 }
 
 /** An emitted record type. */
@@ -108,6 +118,10 @@ function programOptions(root: string): ts.CompilerOptions {
     paths: {
       '@sharpee/chord': [join(root, 'packages/chord/src/index.ts')],
       '@sharpee/chord/*': [join(root, 'packages/chord/src/*')],
+      // The world-index document's module names one if-domain type in a
+      // function signature; reading it from source keeps the gate independent
+      // of whether `dist/` has been built.
+      '@sharpee/if-domain': [join(root, 'packages/if-domain/src/index.ts')],
     },
   };
 }
@@ -241,9 +255,40 @@ class ModelReader {
     nestUnder: string | undefined,
     order: number,
   ): StructModel {
-    const tsName = declaration.name.text;
     const owner = nestUnder ? `${nestUnder}.${name}` : name;
+    const fields = this.readInterfaceFields(declaration, owner);
+    return { kind: 'struct', order, name, nestUnder, doc: docOf(declaration), fields };
+  }
+
+  /**
+   * An interface's fields, the ones it inherits first.
+   *
+   * The wire has no inheritance: `LiftedObstacle extends BlockedEdge` crosses as
+   * one flat record, so each base interface's fields are read into the struct
+   * ahead of its own. Reading `declaration.members` alone would drop every
+   * inherited field without an error, which is the one thing this reader
+   * promises never to do.
+   *
+   * @param declaration the interface to read
+   * @param owner the qualified native type an anonymous shape nests under
+   * @throws if a base is not a plain interface, or a field is declared twice
+   */
+  private readInterfaceFields(declaration: ts.InterfaceDeclaration, owner: string): FieldModel[] {
+    const tsName = declaration.name.text;
     const fields: FieldModel[] = [];
+    for (const clause of declaration.heritageClauses ?? []) {
+      for (const base of clause.types) {
+        const baseDeclaration = this.resolve(this.checker.getSymbolAtLocation(base.expression))
+          ?.declarations?.[0];
+        if (!baseDeclaration || !ts.isInterfaceDeclaration(baseDeclaration) || base.typeArguments?.length) {
+          throw new ProtocolModelError(
+            `${tsName} extends '${base.getText()}', which is not a plain interface — only a ` +
+              "plain interface's fields can be read into the record that extends it",
+          );
+        }
+        fields.push(...this.readInterfaceFields(baseDeclaration, owner));
+      }
+    }
     for (const member of declaration.members) {
       if (ts.isIndexSignatureDeclaration(member)) {
         if (!this.spec.indexSignatureIgnoredOn.includes(tsName)) {
@@ -261,13 +306,26 @@ class ModelReader {
         throw new ProtocolModelError(`${tsName} has a property whose name is not an identifier`);
       }
       const fieldName = member.name.text;
+      if (fields.some((f) => f.name === fieldName)) {
+        throw new ProtocolModelError(
+          `${tsName}.${fieldName} is declared again over an inherited field — the record would carry it twice`,
+        );
+      }
       let type = this.readType(member.type, `${tsName}.${fieldName}`, owner);
       if (member.questionToken && type.kind !== 'optional') {
         type = { kind: 'optional', inner: type };
       }
-      fields.push({ name: fieldName, type, doc: docOf(member) });
+      fields.push({ name: fieldName, type, doc: docOf(member), literal: this.literalOf(member.type) });
     }
-    return { kind: 'struct', order, name, nestUnder, doc: docOf(declaration), fields };
+    return fields;
+  }
+
+  /** The constant a `typeof CONST` field always carries, or undefined for any other type. */
+  private literalOf(node: ts.TypeNode): string | number | undefined {
+    if (!ts.isTypeQueryNode(node)) return undefined;
+    const type = this.checker.getTypeAtLocation(node);
+    if (type.isStringLiteral() || type.isNumberLiteral()) return type.value;
+    return undefined;
   }
 
   /** A type alias to a union of string literals becomes an enum. */
@@ -325,6 +383,16 @@ class ModelReader {
       return this.readType(node.type, path, owner);
     }
     if (ts.isParenthesizedTypeNode(node)) return this.readType(node.type, path, owner);
+    // `ok: true` and `ok: false` are how a TypeScript union names its
+    // discriminator. On the wire each is a boolean; which record to decode is
+    // the reader's own question, asked before it decodes either.
+    if (
+      ts.isLiteralTypeNode(node) &&
+      (node.literal.kind === ts.SyntaxKind.TrueKeyword || node.literal.kind === ts.SyntaxKind.FalseKeyword)
+    ) {
+      return { kind: 'primitive', name: 'bool' };
+    }
+    if (ts.isTupleTypeNode(node)) return this.readTuple(node, path, owner);
     if (ts.isUnionTypeNode(node)) return this.readUnion(node, path, owner);
     if (ts.isTypeLiteralNode(node)) return this.readAnonymousShape(node, path, owner);
     if (ts.isTypeQueryNode(node)) return this.readTypeQuery(node, path);
@@ -333,6 +401,33 @@ class ModelReader {
       `${path}: unsupported type '${node.getText()}' — the wire model covers primitives, ` +
         'records, arrays, string maps, closed string sets and optionality',
     );
+  }
+
+  /**
+   * A tuple whose elements all share one type is an array on the wire
+   * (`[string, string]` is two strings in a JSON array). The fixed length is a
+   * TypeScript-side promise with no native form, as `readonly` is. A tuple of
+   * mixed types has no array to become, and is refused.
+   */
+  private readTuple(node: ts.TupleTypeNode, path: string, owner: string): TypeRef {
+    const elements = node.elements.map((element) => {
+      if (ts.isNamedTupleMember(element)) {
+        if (element.questionToken || element.dotDotDotToken) return undefined;
+        return this.readType(element.type, path, owner);
+      }
+      if (ts.isOptionalTypeNode(element) || ts.isRestTypeNode(element)) return undefined;
+      return this.readType(element, path, owner);
+    });
+    const first = elements[0];
+    const sameType =
+      first !== undefined && elements.every((e) => e !== undefined && JSON.stringify(e) === JSON.stringify(first));
+    if (!sameType) {
+      throw new ProtocolModelError(
+        `${path}: a tuple translates only when every element has the same type, and ` +
+          `'${node.getText()}' does not`,
+      );
+    }
+    return { kind: 'array', element: first };
   }
 
   /** Integer unless the spec pins this field as a float. */
@@ -377,7 +472,7 @@ class ModelReader {
       if (member.questionToken && type.kind !== 'optional') {
         type = { kind: 'optional', inner: type };
       }
-      fields.push({ name: fieldName, type, doc: docOf(member) });
+      fields.push({ name: fieldName, type, doc: docOf(member), literal: this.literalOf(member.type) });
     }
     this.decls.push({ kind: 'struct', order, name, nestUnder: owner, fields });
     return { kind: 'named', name: qualified };

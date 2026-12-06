@@ -221,11 +221,17 @@ call site. And the C# emission **flattens** nesting the Swift emission keeps
 (`ComposeStoryIRMeta`, not `ComposeStoryIR.Meta`), because C# forbids a nested type and a
 property sharing a name and most of these shapes are named after the property that carries them.
 
-## The World tab's Incomplete view lists the analyzer's candidates, not the macOS head's
+## Research's noun list holds the analyzer's candidates, not the macOS head's
 
-The Incomplete view (`Shell/WorldIncompleteView.cs`) shows the `sharpee world-index`
-document's findings exactly as the analyzer wrote them, so its class counts are the
-document's `.incomplete.counts`. The macOS head goes on to re-head every passage with
+World is two tabs, Map and Research (ADR-411 D7). Research lists eight questions about the
+story, each answered from the last build, and a click opens the list behind one
+(`Shell/WorldResearch.cs`, `Shell/WorldResearchView.cs`). Both tabs read one typed document:
+`Shell/WorldIndexDocument.cs` decodes `sharpee world-index`'s output into the generated
+`PaneHost.Protocol.WorldIndexDocument`, and nothing reads it as untyped JSON.
+
+The candidate list behind questions 3 and 4 (`Shell/WorldIncompleteView.cs`, once the
+Incomplete tab) shows the `sharpee world-index` document's findings exactly as the analyzer
+wrote them, so its class counts are the document's `.incomplete.counts`. The macOS head goes on to re-head every passage with
 Apple's `NLTagger` (`SharpeeIDE/World/WorldProseChunker.swift`) and unions what that adds.
 There is no cross-platform NLTagger, and by David's ruling (d) on question 3 (2026-11-29)
 that pass is not ported. The document's English extractor already carries a portable
