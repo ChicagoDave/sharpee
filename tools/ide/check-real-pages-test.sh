@@ -50,6 +50,7 @@ cat > "$GOOD" <<'LOG'
 [  55.978s]   tests: log row clicked (main line): Tests came forward=True, settled=True, Cards title "Cards (main line)", names that line=True, changed from "Cards (wait)"=True, showing cards
 [  55.978s]   tests: the row's line's visit ended: driver: boot line orcmain1: ended on its own cards
 [  55.988s]   tests: failures only switched in the log (no failures): Lines narrowed=True, 0 of 4 line(s) listed; off again: widened=True, 4 line(s) listed, as before=True
+[  56.293s]   tests: a build reset the run: build Built, new Tests page=True, settled=True, handed a last run=false, work tab moved=False, report group folded
 [  56.294s]   tests: run reset: page answered reset; strip emptied=True, strip verdict "", log verdict "not run yet", Lines tinted before=5 after=0, saved last run before=True after=False
 [  56.296s] app exit state: done
 LOG
@@ -278,6 +279,26 @@ judged "fails when the log's switch did not narrow the Lines tab" \
 with_line_changed "off again: widened=True, 4 line(s) listed, as before=True" "off again: widened=True, 0 line(s) listed, as before=False" "$SCRATCH/not-widened.log"
 judged "fails when switching it off did not bring the lines back" \
   1 "did not narrow the Lines tab and widen it again" "$SCRATCH/not-widened.log"
+
+without "tests: a build reset the run" "$SCRATCH/no-build.log"
+judged "fails when no build was made to reset the run" \
+  1 "never builds to reset the run" "$SCRATCH/no-build.log"
+
+with_line_changed "build Built, new Tests page=True" "build StoppedAtCheck, new Tests page=False" "$SCRATCH/build-stopped.log"
+judged "fails when the build that resets the run stopped at its check" \
+  1 "did not end as a clean build does" "$SCRATCH/build-stopped.log"
+
+with_line_changed "handed a last run=false" "handed a last run=true" "$SCRATCH/build-handed-run.log"
+judged "fails when the page the build loaded was handed the last run" \
+  1 "did not end as a clean build does" "$SCRATCH/build-handed-run.log"
+
+with_line_changed "work tab moved=False" "work tab moved=True" "$SCRATCH/build-moved-tab.log"
+judged "fails when the build moved the work tab" \
+  1 "did not end as a clean build does" "$SCRATCH/build-moved-tab.log"
+
+with_line_changed "work tab moved=False, report group folded" "work tab moved=False, report group open on Problems" "$SCRATCH/build-group-open.log"
+judged "fails when a clean build left the report group open" \
+  1 "did not end as a clean build does" "$SCRATCH/build-group-open.log"
 
 without "tests: run reset" "$SCRATCH/no-reset.log"
 judged "fails when the run was never reset" \

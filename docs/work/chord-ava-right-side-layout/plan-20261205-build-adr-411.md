@@ -741,8 +741,45 @@ The order is real where stated:
   - `bash tools/ide/check-real-pages.sh` exits 0.
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-11 and AC-13.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-06)
+- **Demonstrated**: 2026-12-06, session 16e0f0, on `chord-ava-right-side-layout`, uncommitted over `8530f0000`. The pin was re-read first: 4.3.0 in both `tools/ide/PaneHost/Shell/ChordVersionCheck.cs:34` and `packages/chord/src/version.ts:431`. Every count below is this session's own run of the named command on the final code, except where a line says otherwise.
+  - **Mac.** `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`, with DOTNET_ROOT and the three real-path variables set, printed "Passed!  - Failed:     0, Passed:   875, Skipped:     0, Total:   875". Phase 7 ended at 856: 5 cases removed and 24 added.
+    - AC-13, in `BuildResetRouteTests.cs` (new, 19 cases), over the vendored toolchain's real `sharpee compose`, `sharpee build` and `sharpee world-index` on a scratch copy of `test-stories/scullery`: `a_build_whose_check_finds_an_error_stops_empties_the_column_and_leaves_the_author_where_they_were`, `a_clean_build_folds_the_group_loads_the_new_build_everywhere_and_leaves_the_author_where_they_were`, `building_the_same_source_twice_leaves_the_column_showing_the_same_thing_and_play_the_new_build_each_time`, and `the_header_has_no_play_after_build_control` in `PlayHeaderTests.cs`.
+    - AC-11's remaining clause: `opening_an_unbuilt_story_builds_it_and_opens_on_play_with_the_group_folded`, and on open per R-2 `opening_a_story_whose_check_finds_errors_opens_the_group_on_problems_and_keeps_the_last_good_build`.
+    - The rest of the 19: a build refused while a command runs resets nothing; a check by itself resets nothing; a build's check reads the saved file; Build pressed with no toolchain; a Tests page that never answers the reset; a build that finishes after its story was left; an open never resets the story being left; a host with no toolchain opens without a build and restores the last run; the IFID at open (three cases); Docs when an unbuilt story's open stops at its check; the old Play page's error refused during an open; the button reads "Check".
+    - Also added: 2 in `TestingSessionTests.cs` (a page loaded after a build is handed no last run), 1 in `ShellWindowRouteTests.cs` (`a_build_that_fails_after_a_clean_check_says_so_resets_what_it_can_and_keeps_the_last_good_build`, made to fail by a folder sitting where the bundle's `game.js` is written), 1 in `ShellStatePlaySettingsTests.cs` (2.0.2's `playAfterBuild` entry is left as it was), 1 in `PlayHeaderTests.cs`.
+    - Removed, per the approved list (the "Play after build" cases): `play_after_build_is_on_until_turned_off_and_remembered`, `opening_a_story_loads_play_even_with_play_after_build_off`, `the_headers_toggle_reaches_shell_state_and_dresses_the_next_window`, `a_remembered_toggle_shows_without_being_reported_as_a_toggle`, `with_play_after_build_off_a_real_build_leaves_play_alone_and_shows_build`.
+    - Rewritten to follow the change: `restart_keeps_the_header_lit_and_works_again_after_every_build`; `a_build_whose_check_fails_says_so_and_does_not_serve_the_panes_again`; `a_toolchain_command_opens_no_group_and_its_output_is_in_the_build_tab` (now a clean build); two cases that used `PlayAfterBuild` only as "another key" now use another setting.
+  - **`grep -rn "PlayAfterBuild" tools/ide/PaneHost tools/ide/PaneHost.Tests`** over the `.cs` and `.axaml` files, leaving out `bin` and `obj`, printed nothing.
+  - **Real pages.** `bash tools/ide/check-real-pages.sh --timeout 420` exited 0 with its three "passed" lines. The judge now also requires the probe's build line to read "build Built, new Tests page=True, settled=True, handed a last run=false, work tab moved=False, report group folded", so that run's log held it. A kept-log run made earlier in the session, before the mutation check's fixes and with the build line in its first wording, read: "tests: a build reset the run: build Built, new Tests page=True, settled=True, work tab Tests → Tests, report group folded" and "tests: run reset: page answered reset; strip emptied=True, strip verdict "", log verdict "not run yet", Lines tinted before=5 after=0, saved last run before=True after=False". `bash tools/ide/check-real-pages-test.sh` printed "61 passed, 0 failed" (56 before; one log for each of the five ways the build line can be wrong).
+  - **Linux.** `bash tools/ide/linux/run-in-container.sh test` printed "Passed!  - Failed:     0, Passed:   875, Skipped:     0, Total:   875", the Mac's count.
+  - **Generated types.** `./repokit protocol --check` printed "generated protocol types match the TypeScript wire contract". It was run before the last shell edits; none of them touches a wire type.
+  - **The surface's gates were not run:** nothing under `tools/ide/web/testing-surface/` changed. The page already had the one reset (`resetRun` on its entry, Phase 5); this phase calls it.
+  - **How the run is emptied (R-1).** Two routes to the one reset, because a build does not always leave a page to ask. A page showing the story is asked for its own `resetRun()` at the start of every build. A page a build loads is handed its view without `lastRun` (`TestingSession.Build`, `afterBuild`), which also covers an open, where the panes hold no page of the story yet. The saved last run is still written by the page. It now comes back only when a story opens on a host that has no toolchain.
+  - **Opening builds (R-2), and what came with it.**
+    - On a host with no toolchain the story opens on the build it has and the Build tab is told nothing.
+    - **David, "whichever options have the least friction"**, to two questions put to him after the first full run. **Claude's reading, not his words:** the options that put least in an author's way, which were the two recommended. (1) The story being left keeps its Tests page current until the new one is served, so a tree it saves late still lands in its own story (GH #855), and only its Play page is put aside, so an error it throws during the next story's build is refused. (2) A story with no IFID is given one by the shell before the open's build, the way a save does, so the build does not change the file under the editor. Checked first on a scratch copy of lodge: a second `sharpee build` left the `.story` file and its config with the same checksums.
+    - An unbuilt story whose open stops at its check opens on Docs, with the report group open on Problems.
+  - **Claude's choices, not David's rulings.** He was told each with the phase report.
+    - A build's check reads the saved file, because the build does. Build does not save first, as in 2.0.2, so an unsaved edit is neither checked nor built by it.
+    - A build whose check cannot run stops there, and Problems is emptied.
+    - A build that fails after a clean check folds the report group.
+    - The button's control is named `CheckButton` as well as reading "Check".
+    - `StartPanesAsync` no longer moves the work tab; an open chooses it afterwards (`ShowOpeningTabAsync`).
+  - **The mutation check** reported 5 defects, 2 YELLOW and 9 unasserted branches. Closed in the phase, with tests, except as named:
+    - Defects closed: a build or check that finishes after its story was left shows nothing in the other story's window; the wait for the Tests page's reset is bounded (5 s); the build's read of the story file and the IFID write at open report a failure and leave the window as it was; a broken config at open is said in the log only.
+    - Not closed, filed as issue 904: what a second open should do while a command for the first story is still running (today it opens without a build). The older gap it names stays too: a build's tail runs after the one-command guard is released.
+    - **Not asserted by any test:** a build whose check cannot run, since no real input makes `sharpee compose` fail that way for a build on demand; and the editor's underlines after a build's check, which no test seam reads.
+    - The judge's YELLOW is closed by the five failing logs above. What no real page proves: the hand-off of no last run when the page's own reset did not happen, because on the real pages the reset always does. The headless case `a_clean_build_…` proves the shell's half with the page answering `busy`.
+  - **Fixed and rerun under the gate section's exception**, each in test code written this session or in an expected value the approved change moved:
+    - a missing `using` in `PlayHeaderTests.cs`;
+    - five expectations moved by "an open builds" and "a broken story stops at the check" (`a_second_command_while_one_is_running_is_refused`, `checking_reads_the_unsaved_buffer_not_the_file_on_disk`, `building_a_story_with_the_real_toolchain_serves_its_fresh_bundle_under_a_new_load`, and the two rewritten above);
+    - `WorldIncompleteRealPathTests.cs`'s helper, which analysed a story before opening it; the open's IFID line moved every line below the header, so it now analyses after;
+    - this session's own new cases: a room with no exit that the map does not count, a reset counted too early, and two wording checks that depended on timing.
+  - **Two failures pointed at product code and stopped for David** (the #855 case and the IFID reload); his answer is above.
+  - **Outside the Files list:** `tools/ide/PaneHost/Hosting/PaneServer.cs` (an internal `SessionJson` the tests read), `tools/ide/check-real-pages.sh`, `tools/ide/check-real-pages-test.sh`, and ADR-357's D4 as well as D11.
+  - **Dated notes written:** ADR-357 D4 and D11. No header changed.
+  - **The open item carried unchanged:** a build that fails after a clean check has nothing to put in Problems; the author sees "build failed" and the Build tab's output.
+- **Status**: DONE
 
 ### Phase 9: Ship Chord Ava 3.0.0
 - **Tier**: Medium
@@ -785,4 +822,4 @@ The order is real where stated:
   - The download page offers 3.0.0.
   - Closes AC-12.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-06)

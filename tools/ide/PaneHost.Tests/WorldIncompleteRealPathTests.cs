@@ -898,11 +898,12 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
     /// <summary>A window with one scratch story open and its real analysis loaded into the World views.</summary>
     private async Task<ShellWindow> StoryWindowAsync(string story)
     {
-        var analysis = await AnalyzeAsync(story);
         var window = new ShellWindow(new RecordingPaneDoor(), Path.Combine(_scratch, "app-data"), runStartup: false);
         window.Show();
         await window.OpenProjectAsync(StoryProject.Resolve(story)!);
-        window.LoadWorldViews(analysis);
+        // Analysed after the open, not before it: opening gives a story with no IFID its
+        // `ifid:` line, which moves every line below the header, and a card's place is a line.
+        window.LoadWorldViews(await AnalyzeAsync(story));
         return window;
     }
 

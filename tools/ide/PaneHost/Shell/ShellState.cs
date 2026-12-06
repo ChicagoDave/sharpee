@@ -9,11 +9,12 @@
 // IT IS A CONVENIENCE, NEVER A SOURCE OF TRUTH. A missing, unreadable or stale file is a
 // normal state: the shell opens with nothing and says so. Nothing here throws outward.
 //
-// Also the Play header's two settings, Play after build and the theme pick, which the macOS
-// head keeps in its own per-user state for the same reason; and each story's open files, so
-// switching stories swaps the editor's set rather than discarding it (#390).
+// Also the Play header's theme pick, which the macOS head keeps in its own per-user state
+// for the same reason; and each story's open files, so switching stories swaps the editor's
+// set rather than discarding it (#390). A `playAfterBuild` entry that 2.0.2 wrote is left in
+// the file unread: its setting is gone (ADR-411 D11, D13).
 //
-// Public interface: ShellState — LastStoryFile, Recent, PlayAfterBuild, ReopenLastStory,
+// Public interface: ShellState — LastStoryFile, Recent, ReopenLastStory,
 // Appearance, FontFamily, FontScale, PlayThemeChoice, Layout, OpenFilesOf, RememberOpenFiles, StoryOpenFiles.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
@@ -103,17 +104,6 @@ public static class ShellState
                 json["recent"] = new JsonArray(recent.Take(RecentLimit).Select(p => (JsonNode)p!).ToArray());
             });
         }
-    }
-
-    /// <summary>
-    /// Whether a successful build loads into the Play pane — the Play header's "Play after
-    /// build" toggle. On unless the author turned it off; the macOS head keeps the same
-    /// value in its session state.
-    /// </summary>
-    public static bool PlayAfterBuild
-    {
-        get => ReadObject()?["playAfterBuild"] is JsonValue stored && stored.TryGetValue<bool>(out var on) ? on : true;
-        set => Update(json => json["playAfterBuild"] = value);
     }
 
     /// <summary>

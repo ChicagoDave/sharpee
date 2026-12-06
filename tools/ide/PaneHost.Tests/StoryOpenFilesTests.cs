@@ -151,13 +151,13 @@ public sealed class StoryOpenFilesTests : IDisposable
     {
         var a = Story("a");
         var b = Story("b");
-        ShellState.PlayAfterBuild = false;
+        ShellState.PlayThemeChoice = "paper";
 
         ShellState.RememberOpenFiles(a.StoryFile, new[] { a.StoryFile }, 0);
         ShellState.RememberOpenFiles(b.StoryFile, new[] { b.StoryFile, Path.Combine(b.Folder, "rooms.chord") }, 1);
 
         Assert.Equal(new[] { a.StoryFile }, ShellState.OpenFilesOf(a.StoryFile).Files);
         Assert.Equal(1, ShellState.OpenFilesOf(b.StoryFile).Active);
-        Assert.False(ShellState.PlayAfterBuild);
+        Assert.Equal("paper", ShellState.PlayThemeChoice);
     }
 }

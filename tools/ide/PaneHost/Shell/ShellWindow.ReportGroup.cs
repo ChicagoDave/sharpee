@@ -11,9 +11,12 @@
 // (ShellWindow.TestRun.cs).
 //
 // WHO FOLDS IT. Between builds only the author does: the chevron folds and unfolds, and a
-// click on a tab of a folded group opens it there. The shell only ever opens it
-// (OpenReportGroupOn), on a check that finds problems, on a failing test run and on a game
-// error. Whether the group is open is not stored: a story opens with it folded (ADR-411 D11).
+// click on a tab of a folded group opens it there. Between builds the shell only ever opens
+// it (OpenReportGroupOn), on a check that finds problems, on a failing test run and on a
+// game error. A build sets it by its result (ShowBuildResultInReportGroup, ADR-411 D13):
+// open on Problems when its check listed any, folded when it listed none. Whether the group
+// is open is not stored: a story opens with a build, so it opens folded unless that build's
+// check found problems (ADR-411 D11).
 //
 // Public interface (internal, the route tests' seam): ReportTab, ReportTabsShown,
 // SelectedReportTab, ReportGroupOpen, ReportBadge, SetReportGroupOpen, OpenReportGroupOn.
@@ -173,5 +176,17 @@ public partial class ShellWindow
 
         SelectReportTab(tabs.Contains(_reportTab) ? _reportTab : ReportTab.Problems);
         ReportTabs.InvalidateVisual();
+    }
+
+    /// <summary>
+    /// Sets the report group by a build's result (ADR-411 D13): open on Problems when that
+    /// build's check listed any, folded when it listed none. The check itself opens the
+    /// group on Problems when it lists any (CheckAsync, D10), so what is left to do here is
+    /// the fold. A build that failed after a clean check lists none, so it folds too; its
+    /// output is in the Build tab. This is the one place the shell folds the group by itself.
+    /// </summary>
+    private void ShowBuildResultInReportGroup()
+    {
+        if (ReportCount(ReportTab.Problems) == 0) SetReportGroupOpen(false);
     }
 }

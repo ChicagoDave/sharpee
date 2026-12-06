@@ -143,4 +143,32 @@ public sealed class TestingSessionTests : IDisposable
         Directory.CreateDirectory(empty);
         Assert.Null(TestingSession.BuildIdentity(empty, null));
     }
+
+    // ADR-411 D13: a run belongs to the build it ran against.
+    [Fact]
+    public void a_page_loaded_after_a_build_is_handed_its_view_without_the_last_run()
+    {
+        var stored = new System.Text.Json.Nodes.JsonObject
+        {
+            ["active"] = "sclside2",
+            ["collapsed"] = new System.Text.Json.Nodes.JsonArray("fork1"),
+            [TestingSession.LastRunKey] = new System.Text.Json.Nodes.JsonObject { ["verdicts"] = 3 },
+        };
+
+        var afterBuild = TestingSession.Build("scullery", null, "b1", stored, afterBuild: true);
+        var reopened = TestingSession.Build("scullery", null, "b1", stored);
+
+        // The run is left out; the author's place is handed over as it was.
+        var view = (System.Text.Json.Nodes.JsonObject)afterBuild["view"]!;
+        Assert.False(view.ContainsKey(TestingSession.LastRunKey));
+        Assert.Equal("sclside2", (string)view["active"]!);
+        Assert.Equal("fork1", (string)view["collapsed"]![0]!);
+        // Without a build the page restores it, and the sidecar's own object is never edited.
+        Assert.Equal(3, (int)reopened["view"]![TestingSession.LastRunKey]!["verdicts"]!);
+        Assert.Equal(3, (int)stored[TestingSession.LastRunKey]!["verdicts"]!);
+    }
+
+    [Fact]
+    public void a_session_with_no_stored_view_has_none_after_a_build_either() =>
+        Assert.Null(TestingSession.Build("scullery", null, "b1", null, afterBuild: true)["view"]);
 }

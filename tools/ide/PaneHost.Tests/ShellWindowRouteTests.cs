@@ -524,8 +524,10 @@ public sealed class ShellWindowRouteTests : IDisposable
         return StoryProject.Resolve(Path.Combine(folder, "scullery.story"))!;
     }
 
+    // A story that does not compile is stopped by the build's own check (ADR-411 D13), so
+    // `sharpee build` never runs on it.
     [Fact]
-    public Task a_build_that_fails_says_so_and_does_not_serve_the_panes_again() =>
+    public Task a_build_whose_check_fails_says_so_and_does_not_serve_the_panes_again() =>
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var (window, door) = Window();
@@ -533,12 +535,53 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.OpenProjectAsync(broken);
             var served = door.Opened.Count;
 
-            await window.BuildAsync();
+            var outcome = await window.BuildAsync();
 
-            Assert.Equal("build failed", window.BuildPill.Text);
+            Assert.Equal(ShellWindow.BuildOutcome.StoppedAtCheck, outcome);
+            Assert.Equal("gate errors", window.BuildPill.Text);
+            Assert.Contains("build: the check found errors, so the story was not built.", window.BuildLog.Text);
+            Assert.DoesNotContain("$ sharpee build", window.BuildLog.Text);
             Assert.False(broken.IsBuilt);
             Assert.Equal(served, door.Opened.Count);
             Assert.DoesNotContain("✓ Build succeeded.", window.BuildLog.Text);
+            window.Close();
+        }));
+
+    // The other way a build fails: its check is clean and `sharpee build` itself fails —
+    // here because the bundle's output file cannot be written. The game error and the
+    // report group are still reset, Problems lists nothing, and the panes keep the last
+    // good build.
+    [Fact]
+    public Task a_build_that_fails_after_a_clean_check_says_so_resets_what_it_can_and_keeps_the_last_good_build() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var (window, door) = Window();
+            var project = Scullery();
+            await window.OpenProjectAsync(project);
+            Assert.True(project.IsBuilt);
+            var bundleFile = Path.Combine(project.WebBundle!, "game.js");
+            File.Delete(bundleFile);
+            Directory.CreateDirectory(bundleFile);
+            window.AddPlayError(PlayErrorSymbolicator.Symbolicate("RoomIds is not defined", Path.Combine(_scratch, "no-bundle")));
+            await Settle();
+            Assert.True(window.ReportGroupOpen);
+            var served = door.Opened.Count;
+            var rooms = window.WorldMap.RoomCount;
+
+            var outcome = await window.BuildAsync();
+
+            Assert.Equal(ShellWindow.BuildOutcome.Failed, outcome);
+            // The Tests page was asked to reset its run before the build was tried.
+            Assert.Single(door.Scripts, s => ReferenceEquals(s.View, window.TestingWeb) && s.Script == ShellWindow.ResetRunScript);
+            Assert.Equal("build failed", window.BuildPill.Text);
+            Assert.Contains("— build exited 1", window.BuildLog.Text);
+            Assert.DoesNotContain("build: the check found errors", window.BuildLog.Text);
+            Assert.Empty(window.ProblemRows);
+            Assert.Equal(0, window.PlayErrorCount);
+            Assert.False(window.ReportGroupOpen);
+            Assert.Equal(served, door.Opened.Count);
+            Assert.True(window.PlayHeader.IsStoryLoaded);
+            Assert.Equal(rooms, window.WorldMap.RoomCount);
             window.Close();
         }));
 
@@ -558,7 +601,9 @@ public sealed class ShellWindowRouteTests : IDisposable
 
             Assert.Contains("build: another command is already running.", window.BuildLog.Text);
             Assert.Contains("check: another command is already running.", window.BuildLog.Text);
-            Assert.Equal(1, window.BuildLog.Text!.Split('\n').Count(l => l.StartsWith("$ sharpee build")));
+            // Two builds ran: the open's own (ADR-411 D11) and the first one pressed. The
+            // second press was refused.
+            Assert.Equal(2, window.BuildLog.Text!.Split('\n').Count(l => l.StartsWith("$ sharpee build")));
             Assert.True(project.IsBuilt);
             window.Close();
         }));
@@ -590,7 +635,11 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.ComposeAsync();
 
             Assert.Equal("gate errors", window.BuildPill.Text);
-            Assert.DoesNotContain(": 0 problem(s)", window.BuildLog.Text);
+            // The open's build checked the clean file; the check asked for here is the last
+            // one in the Build tab, and it read the buffer's broken line.
+            var lastCheck = window.BuildLog.Text!.Split('\n').Last(line => line.StartsWith("— check exited", StringComparison.Ordinal));
+            Assert.DoesNotContain(": 0 problem(s)", lastCheck);
+            Assert.NotEmpty(window.ProblemRows);
             Assert.Equal(onDisk, File.ReadAllText(project.StoryFile));
             window.Close();
         }));
@@ -681,12 +730,16 @@ public sealed class ShellWindowRouteTests : IDisposable
             {
                 var (window, door) = Window();
                 var project = Scullery();
-                await window.OpenProjectAsync(project);
                 Assert.False(project.IsBuilt);
-                Assert.DoesNotContain(door.Navigations, n => n.View == window.TestingWeb);
+                // Opening builds (ADR-411 D11): the open serves the story's first bundle.
+                await window.OpenProjectAsync(project);
+                Assert.True(project.IsBuilt);
+                Assert.Single(door.Opened);
+                var firstLoad = door.Opened[^1].LoadId;
 
                 await window.BuildAsync();
 
+                Assert.NotEqual(firstLoad, door.Opened[^1].LoadId);
                 Assert.True(project.IsBuilt);
                 Assert.Equal("built", window.BuildPill.Text);
                 Assert.Contains("✓ Build succeeded.", window.BuildLog.Text);

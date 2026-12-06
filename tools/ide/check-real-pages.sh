@@ -67,6 +67,7 @@ readonly TESTS_ROW='tests: log row clicked ('
 readonly TESTS_ROW_VISIT="tests: the row's line's visit ended: "
 readonly TESTS_SWITCH='tests: failures only switched in the log ('
 readonly TESTS_RESET='tests: run reset: '
+readonly TESTS_BUILD='tests: a build reset the run: '
 readonly TESTS_STARTED='tests: run from the strip with '
 readonly TESTS_FINISHED='tests: run finished='
 readonly TESTS_LOG='tests: test run log: verdict "'
@@ -203,6 +204,18 @@ judge_tests() {
   case "$switched" in
     *'Lines narrowed=True, '*' off again: widened=True, '*', as before=True') ;;
     *) fails "the Test run log's 'failures only' switch did not narrow the Lines tab and widen it again: $(said "$switched"). Log: $log" ;;
+  esac
+
+  # The reset is made by a build (ADR-411 D13): a clean one, which loads a new
+  # Tests page, hands it no last run, leaves the work tab where it was and folds
+  # the report group.
+  local built
+  built="$(grep -F -m1 -- "$TESTS_BUILD" "$log" || true)"
+  [ -n "$built" ] \
+    || fails "the log never builds to reset the run. Log: $log"
+  case "$built" in
+    *'build Built, new Tests page=True, settled=True, handed a last run=false, work tab moved=False, report group folded') ;;
+    *) fails "the build that resets the run did not end as a clean build does: $(said "$built"). Log: $log" ;;
   esac
 
   # The reset empties everything the run produced, together (the plan's R-1).

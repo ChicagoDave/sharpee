@@ -40,6 +40,9 @@ public sealed class PaneServer
     private readonly string? _docsRoot;
     private readonly string _sessionJson;
 
+    /// <summary>The testing session this server bakes into the Testing page, as it was handed to the constructor. Read by the route tests.</summary>
+    internal string SessionJson => _sessionJson;
+
     /// <summary>
     /// This server's identity, fresh for every instance: 32 hex digits the injected shim
     /// stamps on each post (<see cref="HostShimScript"/>), so a host can tell which load

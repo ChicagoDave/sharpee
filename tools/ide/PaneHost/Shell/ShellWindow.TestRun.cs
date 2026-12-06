@@ -13,13 +13,18 @@
 // The one thing the shell knows by itself is a run's outcome, and a failing one opens the
 // group on Test run (FinishSurfaceRunAsync).
 //
+// A BUILD EMPTIES THE RUN, AND THE PAGE DOES THE EMPTYING (ADR-411 D13). The shell asks the
+// page for its own reset (ResetTestRunAsync) and reads the answer; the strip and the log
+// then follow the snapshot the page posts.
+//
 // SNAPSHOTS ARE DELIVERED IN ORDER, AND ONLY THE NEWEST OF A BATCH. Each snapshot replaces
 // the last, so an older one arriving after a newer one would leave the log showing a run
 // the page no longer holds. They go through a PaneRelay like the run's lines do, and a
 // batch that built up while one was in flight is delivered as its last entry alone.
 //
 // Public interface (internal, the route tests' seam): TestRunVerdict, TestRunFailed,
-// TestRunButtonLabel, TestRunButtonEnabled, PressTestRunButton. The exit-state run's probes:
+// TestRunButtonLabel, TestRunButtonEnabled, PressTestRunButton, ResetRunScript,
+// LastRunResetAnswer. The exit-state run's probes:
 // ProbeTestsAsync, ProbeTestRunLogAsync.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
@@ -75,6 +80,63 @@ public partial class ShellWindow
         ReportTabs.StatusFailed = false;
         RefreshTestRunStrip();
     }
+
+    /// <summary>
+    /// Calls the Testing page's own reset (web/testing-surface/src/main.ts, clearRun), which
+    /// empties everything its last run produced together: the log, the colours on Lines, the
+    /// failure list and the saved last run. It answers `reset`, or `busy` while a run is in
+    /// flight; this script answers `unavailable` when the page has not booted far enough to
+    /// offer it.
+    /// </summary>
+    internal const string ResetRunScript =
+        "(function(){var s=window.__sharpeeTestingSurface;"
+        + "return s&&typeof s.resetRun==='function'?s.resetRun():'unavailable';})()";
+
+    /// <summary>
+    /// What the Testing page answered the last build's reset with; null when that build
+    /// found no page of the story to ask. Read by the route tests and the exit-state probe.
+    /// </summary>
+    internal string? LastRunResetAnswer { get; private set; }
+
+    /// <summary>
+    /// Empties the test run for a build (ADR-411 D13; the plan's ruling R-1) by asking the
+    /// page that owns it. The shell empties nothing of the run by itself: the strip and the
+    /// log follow the snapshot the page posts after its reset, so the three cannot disagree.
+    ///
+    /// Only a page showing <paramref name="project"/> is asked. When a story is opening the
+    /// panes hold no page of it yet, and nothing is asked: the page the build then loads is
+    /// handed no last run (StartPanesAsync, afterBuild), which is the same reset from the
+    /// other side.
+    /// </summary>
+    /// <param name="project">The story being built.</param>
+    private async Task ResetTestRunAsync(StoryProject project)
+    {
+        LastRunResetAnswer = null;
+        if (_testingLoad is not { } load || load.Project != project || !_door.IsOpen)
+        {
+            _log.Line($"test run: no Tests page of {project.Id} to reset for this build");
+            return;
+        }
+
+        // Bounded: the build holds the one-command guard while it waits, and a page that
+        // never answers must not hold a build for ever. The page a successful build loads
+        // is handed no last run either way.
+        try
+        {
+            LastRunResetAnswer = await AnswerAsync(TestingWeb, ResetRunScript).WaitAsync(ResetAnswerLimit);
+        }
+        catch (TimeoutException)
+        {
+            LastRunResetAnswer = NoResetAnswer;
+        }
+        _log.Line($"test run: reset for a build — the Tests page answered {LastRunResetAnswer}");
+    }
+
+    /// <summary>How long a build waits for the Tests page to answer its reset.</summary>
+    internal static TimeSpan ResetAnswerLimit { get; set; } = TimeSpan.FromSeconds(5);
+
+    /// <summary>What <see cref="LastRunResetAnswer"/> reads when the Tests page did not answer within <see cref="ResetAnswerLimit"/>.</summary>
+    internal const string NoResetAnswer = "no answer";
 
     /// <summary>
     /// Sets the Run button from what the shell knows: it reads "Running…" and is off while a
@@ -244,10 +306,11 @@ public partial class ShellWindow
     /// <summary>
     /// What the author does in the real Test run log, and the run's reset (ADR-411 D4, D13;
     /// the plan's R-1): a row clicked in the log shows that line's cards in the Tests tab;
-    /// the log's "failures only" switch narrows the Lines tab and widens it again; and the
-    /// Testing page's reset empties the strip, the log, the colours on Lines and the saved
-    /// last run together. It runs last of the Tests probes, because it ends with no run to
-    /// read. Each line it logs starts "tests:", and tools/ide/check-real-pages.sh reads them.
+    /// the log's "failures only" switch narrows the Lines tab and widens it again; and a
+    /// build empties the strip, the log, the colours on Lines and the saved last run
+    /// together, through the Testing page's own reset. It runs last of the Tests probes,
+    /// because it ends with no run to read. Each line it logs starts "tests:", and
+    /// tools/ide/check-real-pages.sh reads them.
     /// </summary>
     /// <param name="showing">The id of the line the Tests tab is showing, so the row clicked is another line's.</param>
     private async Task ProbeTestRunLogAsync(string showing)
@@ -297,18 +360,34 @@ public partial class ShellWindow
         _log.Line($"  tests: failures only switched in the log ({failing}): Lines narrowed={narrowed}, {whileNarrowed} of {listed} line(s) listed; "
                   + $"off again: widened={widened}, {afterSwitch} line(s) listed, as before={afterSwitch == listed}");
 
-        // THE RESET (R-1): everything the run produced, emptied together by the page that owns it.
+        // THE RESET (ADR-411 D13; R-1), made the way an author makes it: by building. The
+        // build asks the page that owns the run to empty it, and the page the build then
+        // loads is handed no last run. What is read back is the new page and the sidecar.
         const string tinted = "String(document.querySelectorAll('#ts-outline .ts-outline-pill[class*=\"ts-verdict-\"]').length)";
         var tintedBefore = await AnswerAsync(TestingWeb, tinted);
-        var savedBefore = _testingLoad?.Store.ViewState?["lastRun"] is not null;
-        var answer = await AnswerAsync(TestingWeb,
-            "(function(){var s=window.__sharpeeTestingSurface;return s&&typeof s.resetRun==='function'?s.resetRun():'unavailable';})()");
+        var savedBefore = _testingLoad?.Store.ViewState?[TestingSession.LastRunKey] is not null;
+        var tabBefore = _rightTab;
+        var loadBefore = _testingLoad?.LoadId;
+        var outcome = await BuildAsync();
+        var answer = LastRunResetAnswer ?? "not asked";
         var emptied = await WaitForAsync(() => TestRunVerdict.Length == 0, TimeSpan.FromSeconds(10));
+        var rebooted = false;
+        for (var wait = 0; wait < 300 && !rebooted; wait++)
+        {
+            rebooted = await AnswerAsync(TestingWeb, "String(!!window.__sharpeeTestingSurface&&!document.body.classList.contains('ts-busy'))") == "true";
+            if (!rebooted) await Task.Delay(200);
+        }
         await _logRelay.WhenDrainedAsync();
         await Task.Delay(300);
         var logAfter = await AnswerAsync(TestRunWeb,
             "(function(){var v=document.querySelector('#ts-run-results .ts-verdict-text');return v?v.textContent:'none';})()");
-        var savedAfter = _testingLoad?.Store.ViewState?["lastRun"] is not null;
+        var savedAfter = _testingLoad?.Store.ViewState?[TestingSession.LastRunKey] is not null;
+        // Read off the page the build loaded: the session it was booted with.
+        var handedRun = await AnswerAsync(TestingWeb,
+            "(function(){var s=window.__SHARPEE_TESTING_SESSION__;return s?String(!!(s.view&&s.view.lastRun)):'no session';})()");
+        _log.Line($"  tests: a build reset the run: build {outcome}, new Tests page={_testingLoad?.LoadId != loadBefore}, "
+                  + $"settled={rebooted}, handed a last run={handedRun}, work tab moved={tabBefore != _rightTab}, "
+                  + $"report group {(ReportGroupOpen ? $"open on {ReportTabTitle(_reportTab)}" : "folded")}");
         _log.Line($"  tests: run reset: page answered {answer}; strip emptied={emptied}, strip verdict \"{TestRunVerdict}\", "
                   + $"log verdict \"{logAfter}\", Lines tinted before={tintedBefore} after={await AnswerAsync(TestingWeb, tinted)}, "
                   + $"saved last run before={savedBefore} after={savedAfter}");

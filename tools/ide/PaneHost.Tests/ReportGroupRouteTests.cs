@@ -471,18 +471,17 @@ public sealed class ReportGroupRouteTests : IDisposable
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var window = Window();
-            var folder = Path.Combine(_scratch, "broken");
-            Directory.CreateDirectory(folder);
-            File.WriteAllText(Path.Combine(folder, "broken.story"), "this is not a story header\n");
-            await window.OpenProjectAsync(StoryProject.Resolve(Path.Combine(folder, "broken.story"))!);
+            await window.OpenProjectAsync(Scullery());
 
             await window.BuildAsync();
 
             // The bottom panel used to open for every command, to show its Log tab. The
-            // output is the Build tab's now, and the report group is left folded.
-            Assert.Equal("build failed", window.BuildPill.Text);
+            // output is the Build tab's now, and a command with nothing to report leaves
+            // the report group folded. (A build whose check finds problems opens it on
+            // Problems; that is BuildResetRouteTests'.)
+            Assert.Equal("built", window.BuildPill.Text);
             Assert.Contains("$ sharpee build", window.BuildLog.Text);
-            Assert.Contains("— build exited", window.BuildLog.Text);
+            Assert.Contains("— build exited 0", window.BuildLog.Text);
             Assert.False(window.ReportGroupOpen);
             window.Close();
         }));

@@ -317,7 +317,7 @@ public partial class ShellWindow : Window
         DarkButton.Click += (_, _) => AppearancePreference.Choice = AppearanceChoice.Dark;
         WireFont();
         BuildButton.Click += (_, _) => _ = BuildAsync();
-        ComposeButton.Click += (_, _) => _ = ComposeAsync();
+        CheckButton.Click += (_, _) => _ = ComposeAsync();
 
         InstallMenu();
         PaintChrome();
@@ -738,6 +738,7 @@ public partial class ShellWindow : Window
         _log.Line("startup: no story to open — the landing page, over an empty shell");
         ShowEmptyState();
         await StartPanesAsync();
+        await ShowOpeningTabAsync();
         // Not awaited: the gate lasts until the author chooses, and the rest of startup
         // (the version check, later open requests) must not wait on that.
         _ = RunLaunchGateAsync();
@@ -763,6 +764,12 @@ public partial class ShellWindow : Window
     /// <summary>
     /// Makes <paramref name="project"/> the open story: project pane, editor, panes, title,
     /// and the memory of it for the next launch.
+    ///
+    /// Opening a story builds it, checking first (ADR-411 D11, D13): Problems, Play, Tests,
+    /// Research and the Map all come from that build, so the column shows the story as its
+    /// source stands and not as it was last built. When the build stops at its check or
+    /// fails, the panes load the last good build if there is one. A host with no toolchain
+    /// cannot build, and opens the story on whatever build it already has.
     /// </summary>
     /// <param name="project">The story to open; already resolved from a path.</param>
     internal async Task OpenProjectAsync(StoryProject project)
@@ -779,6 +786,13 @@ public partial class ShellWindow : Window
             await LeaveStoryAsync();
             _project = project;
             _activeDocument = -1;
+            // The pages still in the panes are the story just left, and they stay there
+            // while this story builds. Its Tests page keeps its load until the new one is
+            // served, so a tree or view it saves late still lands in its own story
+            // (GH #855). Its Play page is put aside now: an error it throws during this
+            // story's build is refused, not listed as this story's.
+            _playLoad = null;
+            PlayHeader.SetLoaded(false);
             ProjectPane.Load(project.Folder);
             LoadIndex(project);
             _log.Line($"project pane: {ProjectPane.FileCount} file(s) from {project.Folder}");
@@ -788,9 +802,20 @@ public partial class ShellWindow : Window
             PublishPane.SetStory(project.StoryFile);
 
             await RestoreOpenFilesAsync(project);
-            await StartPanesAsync();
+
+            // A build that reaches its end has already served the panes and worked out the
+            // World views. Any other outcome leaves that to here, from the last good build.
+            var outcome = await BuildOnOpenAsync(project);
+            // Another story was opened while this one built: the window is that story's
+            // now, and its own open serves it.
+            if (_project != project) return;
+            if (outcome != BuildOutcome.Built)
+            {
+                await StartPanesAsync(afterBuild: outcome != BuildOutcome.NotRun);
+                if (project.IsBuilt) await LoadWorldMapAsync(project);
+            }
+            await ShowOpeningTabAsync();
             await ReplayLayoutAsync(storedLayout, project);
-            if (project.IsBuilt) await LoadWorldMapAsync(project);
         }
         finally
         {
@@ -1319,23 +1344,18 @@ public partial class ShellWindow : Window
     /// Serves the open story's built bundle through the door, replacing whatever the door
     /// was serving before. A story that has not been built yet is reported rather than
     /// served: the Play and Testing panes have nothing to show until `sharpee build` runs.
+    ///
+    /// Play is always loaded, and no work tab is moved (ADR-411 D13): which tab shows is the
+    /// author's, and an open chooses it by itself afterwards (<see cref="ShowOpeningTabAsync"/>).
     /// </summary>
     /// <param name="afterBuild">
-    /// True when a build just succeeded: the Play pane then loads the new bundle only when
-    /// the Play header's "Play after build" is on, as the macOS head's reloadAfterBuild does.
+    /// True when a build of the open story just ran, whatever came of it. The Testing page
+    /// is then handed no last run to restore, because a run belongs to the build it ran
+    /// against (<see cref="TestingSession.Build"/>).
     /// </param>
     private async Task StartPanesAsync(bool afterBuild = false)
     {
-        _door.Close();
-
-        // From here until the new page is served, the testing pane shows no story's page:
-        // a post still in flight from the old one is refused rather than routed (GH #855).
-        _testingLoad = null;
-        _playLoad = null;
-        PlayHeader.SetLoaded(false);
-        // The run belonged to the page being replaced: the strip and the log show none until
-        // the new page posts its own.
-        ForgetTestRun();
+        ClosePanes();
 
         // With no story — and with one that is not built yet — the door still opens, on the
         // docs alone. Docs is the one pane that needs no story, and a person with nothing
@@ -1353,8 +1373,6 @@ public partial class ShellWindow : Window
             await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
             // The log needs no story's bundle, so its tab is never a blank view.
             await LoadTestRunLogAsync();
-            RightTabs.ActiveIndex = (int)RightTab.Docs;
-            await ShowRightTabAsync(RightTab.Docs);
             return;
         }
 
@@ -1372,7 +1390,8 @@ public partial class ShellWindow : Window
         store.Load();
         var session = TestingSession.Build(project.Id, tree,
             TestingSession.BuildIdentity(project.Folder, HostServices.Current.ToolchainShim),
-            store.ViewState);
+            store.ViewState,
+            afterBuild);
 
         // The load is current from the moment its server opens, not from when the page
         // finishes loading: the page posts during its own load (a restored view, a tree it
@@ -1385,26 +1404,48 @@ public partial class ShellWindow : Window
             PlayThemesRoot = RepoPaths.PlayThemes,
         };
         _testingLoad = new TestingLoad(server.LoadId, project, store);
-        var loadPlay = !afterBuild || ShellState.PlayAfterBuild;
-        if (loadPlay) SetPlayLoad(server.LoadId, built);
+        SetPlayLoad(server.LoadId, built);
         _door.Open(server);
-        _log.Line($"panes: door open for {project.Id}, load {server.LoadId} — {_door.Mechanism}");
+        _log.Line($"panes: door open for {project.Id}, load {server.LoadId} — {_door.Mechanism}"
+                  + (afterBuild ? ", after a build: no last run handed to the Tests page" : string.Empty));
 
         // Each pane is loaded ONCE, here. Switching tabs afterwards only changes which view
         // is visible, so the testing pane keeps its replay instead of redoing it.
-        var play = loadPlay && await NavigateAsync(PlayWeb, _door.PaneUri(PaneServer.PlayScheme, "index.html"), TimeSpan.FromSeconds(15));
+        var play = await NavigateAsync(PlayWeb, _door.PaneUri(PaneServer.PlayScheme, "index.html"), TimeSpan.FromSeconds(15));
         PlayHeader.SetLoaded(play);
         var docs = await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
         // The log before the page that feeds it, so the page's first snapshot has a reader.
         var testRunLog = await LoadTestRunLogAsync();
         var testing = await NavigateAsync(TestingWeb, _door.PaneUri(PaneServer.PlayScheme, "index-testing.html"), TimeSpan.FromSeconds(20));
         RefreshTestRunStrip();
-        _log.Line($"panes: loaded — play={(loadPlay ? play.ToString() : "skipped (Play after build is off)")}, docs={docs}, "
-                  + $"test run log={testRunLog}, testing={testing}");
+        _log.Line($"panes: loaded — play={play}, docs={docs}, test run log={testRunLog}, testing={testing}");
+    }
 
-        // With Play after build off, the build's own tab stays forward rather than a Play pane
-        // still showing the previous build.
-        var front = loadPlay ? RightTab.Play : RightTab.Build;
+    /// <summary>
+    /// Takes the panes' pages out of use: the door closes and no load is current. From here
+    /// until a new page is served the panes show no story's page, so a post still in flight
+    /// from an old one is refused rather than routed (GH #855). The run the strip showed
+    /// belonged to the Testing page being put aside, so the strip shows none until a new
+    /// page posts its own.
+    /// </summary>
+    private void ClosePanes()
+    {
+        _door.Close();
+        _testingLoad = null;
+        _playLoad = null;
+        PlayHeader.SetLoaded(false);
+        ForgetTestRun();
+    }
+
+    /// <summary>
+    /// Brings forward the work tab a story opens on (ADR-411 D11): Play when there is a
+    /// build to play, Docs when there is not, or when no story is open. Only an open calls
+    /// this; a build never moves the tab (D13). A layout stored for the same story is
+    /// replayed after it and may choose another.
+    /// </summary>
+    private async Task ShowOpeningTabAsync()
+    {
+        var front = _project?.WebBundle is null ? RightTab.Docs : RightTab.Play;
         RightTabs.ActiveIndex = (int)front;
         await ShowRightTabAsync(front);
     }
@@ -1415,16 +1456,214 @@ public partial class ShellWindow : Window
     // the Build tab as they arrive, and leave the exit code in the status bar. They are
     // the reason an installed app can do anything to a story at all.
 
-    /// <summary>Builds the open story to a browser app, then serves the fresh bundle.</summary>
-    internal async Task BuildAsync()
+    /// <summary>How a build ended.</summary>
+    internal enum BuildOutcome
     {
-        if (_project is not { } project) { Report("build: nothing is open."); return; }
+        /// <summary>No build ran: nothing is open, another command is running, or the host has no toolchain. Nothing was reset.</summary>
+        NotRun,
 
-        // A new build supersedes the last one's game errors, as in the macOS head.
-        ClearPlayErrors();
+        /// <summary>The build's check found errors, or could not run, and the story was not built.</summary>
+        StoppedAtCheck,
 
-        var exit = await RunToolchainAsync("build", new[] { "build", project.StoryFile }, project.Folder);
-        if (exit != 0) { BuildPill.Text = "build failed"; return; }
+        /// <summary>The check passed and `sharpee build` failed.</summary>
+        Failed,
+
+        /// <summary>The story was built, and the panes serve the new build.</summary>
+        Built,
+
+        /// <summary>Another story was opened while this one built. Nothing of the build's result was shown.</summary>
+        Abandoned,
+    }
+
+    /// <summary>How a check ended.</summary>
+    private enum CheckOutcome
+    {
+        /// <summary>The check ran and found no error. It may have listed warnings.</summary>
+        Passed,
+
+        /// <summary>The check ran and found at least one error.</summary>
+        FoundErrors,
+
+        /// <summary>The check did not run to a result this head can read. Problems was not refilled.</summary>
+        CouldNotRun,
+
+        /// <summary>Another story was opened while the check ran. Its result was not shown.</summary>
+        StoryLeft,
+    }
+
+    /// <summary>
+    /// Builds the open story (ADR-411 D13). Every build resets what the right column shows
+    /// and fills it again from itself; see <see cref="BuildProjectAsync"/>.
+    /// </summary>
+    /// <returns>How the build ended; <see cref="BuildOutcome.NotRun"/> when nothing is open.</returns>
+    internal async Task<BuildOutcome> BuildAsync()
+    {
+        if (_project is not { } project) { Report("build: nothing is open."); return BuildOutcome.NotRun; }
+        return await BuildProjectAsync(project);
+    }
+
+    /// <summary>
+    /// The build an open makes (ADR-411 D11; the plan's ruling R-2). A host with no toolchain
+    /// cannot build, and says so in the log only: the story opens on the build it has, and
+    /// the Build tab is not handed a complaint the author did nothing to cause. Before the
+    /// build the story is given its identity (<see cref="ReconcileIdentityOnOpenAsync"/>).
+    /// </summary>
+    /// <param name="project">The story being opened; already the window's open story.</param>
+    /// <returns>How the build ended.</returns>
+    private async Task<BuildOutcome> BuildOnOpenAsync(StoryProject project)
+    {
+        if (HostServices.Current.ToolchainShim is null)
+        {
+            _log.Line($"open: this build carries no toolchain — {project.Id} opens without a build");
+            return BuildOutcome.NotRun;
+        }
+        await ReconcileIdentityOnOpenAsync(project);
+        return await BuildProjectAsync(project);
+    }
+
+    /// <summary>
+    /// Gives a story its identity before the open's build, the way a save does (ADR-309 D3).
+    /// A first build writes the IFID into a story that has none; done by the CLI, that
+    /// changes the file under the editor, which reloads it and asks an author who was
+    /// already typing whether to keep their edits. Done here first, through the buffer, the
+    /// build finds the identity in place and leaves the file alone.
+    ///
+    /// The story file is written only when its header had to change. The change is not
+    /// left on the undo stack: the author did not make it.
+    /// </summary>
+    /// <param name="project">The story being opened; its open files have just been read from disk.</param>
+    private async Task ReconcileIdentityOnOpenAsync(StoryProject project)
+    {
+        var story = project.StoryFile;
+        // Null when the story's own tab was closed when it was last left: the file is then
+        // reconciled as text, with no buffer to follow it.
+        var open = _documents.FirstOrDefault(d => string.Equals(d.Path, story, StringComparison.Ordinal));
+        try
+        {
+            // An open buffer was read from disk by this open, so it is the file.
+            var source = open?.Document.Text ?? await File.ReadAllTextAsync(story);
+            var outcome = StoryIdentity.Reconcile(source, story);
+            if (outcome.BrokenConfig is { } broken)
+            {
+                // Said in the log only: the author did nothing here, and a save says it to them.
+                _log.Line($"identity: {Path.GetFileName(StoryConfigStore.PathFor(story))}: {broken} — {project.Id} opens without its identity reconciled");
+                return;
+            }
+            if (outcome.ConfigCreated is { } created)
+                _log.Line($"identity: {created} {outcome.Ifid} into {Path.GetFileName(StoryConfigStore.PathFor(story))}, at open");
+            if (!outcome.SourceChanged) return;
+
+            // The file first: if it cannot be written, the buffer is left saying what the file says.
+            if (open is not null) open.KnownDiskText = outcome.Source;
+            await File.WriteAllTextAsync(story, outcome.Source);
+            if (open is null || outcome.Ifid is not { } ifid || StoryHeaderIFID.Edit(ifid, source) is not { } edit) return;
+
+            open.Document.Replace(edit.Offset, edit.Length, edit.Text);
+            open.Document.UndoStack.ClearAll();
+            open.Dirty = false;
+            RefreshEditorTabs();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            if (open is not null) open.KnownDiskText = open.Document.Text;
+            _log.Line($"identity: {Path.GetFileName(story)} could not be given its identity at open — {ex.GetType().Name}: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// One build of <paramref name="project"/>, in the order ADR-411 D13 sets:
+    ///
+    /// 1. What the column showed of the last build is emptied: the game errors, and the test
+    ///    run, which the Testing page that owns it resets (<see cref="ResetTestRunAsync"/>).
+    /// 2. The check runs over the story file as it is on disk — the text the build is about
+    ///    to read — and Problems holds that check's list. Errors stop the build here.
+    /// 3. `sharpee build` runs. When it fails, Play, Tests, Research and the Map keep the last
+    ///    good build.
+    /// 4. On success the panes load the new build and the World views are worked out again.
+    ///    No work tab is moved.
+    /// 5. The report group is set by the result (<see cref="ShowBuildResultInReportGroup"/>).
+    ///
+    /// The whole of 1 to 3 holds the one-command-at-a-time guard, so a second build or a
+    /// check started meanwhile is refused and resets nothing.
+    /// </summary>
+    /// <param name="project">The window's open story.</param>
+    /// <returns>How the build ended.</returns>
+    private async Task<BuildOutcome> BuildProjectAsync(StoryProject project)
+    {
+        if (_running)
+        {
+            Report("build: another command is already running.");
+            return BuildOutcome.NotRun;
+        }
+        if (HostServices.Current.ToolchainShim is not { } shim)
+        {
+            Report("build: this build carries no toolchain, so it cannot run `sharpee`.");
+            return BuildOutcome.NotRun;
+        }
+
+        int exit;
+        _running = true;
+        try
+        {
+            // Read before anything is reset: a story file that cannot be read is said so,
+            // and the column is left as it was.
+            string onDisk;
+            try
+            {
+                onDisk = await File.ReadAllTextAsync(project.StoryFile);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Report($"build: {Path.GetFileName(project.StoryFile)} could not be read — {ex.Message}");
+                return BuildOutcome.NotRun;
+            }
+            // Another story was opened while the file was read: nothing of this one is reset or built.
+            if (_project != project) return BuildOutcome.Abandoned;
+
+            // A new build supersedes the last one's game errors and its test run.
+            ClearPlayErrors();
+            await ResetTestRunAsync(project);
+
+            var check = await CheckAsync(project, shim, onDisk);
+            if (check == CheckOutcome.StoryLeft) return BuildOutcome.Abandoned;
+            if (check != CheckOutcome.Passed)
+            {
+                if (check == CheckOutcome.CouldNotRun)
+                {
+                    // Problems holds this build's check and nothing older (D13): a check
+                    // that gave no list leaves none.
+                    _composeRun = null;
+                    RenderProblems();
+                    RefreshUnderlines();
+                }
+                Report(check == CheckOutcome.FoundErrors
+                    ? "build: the check found errors, so the story was not built."
+                    : "build: the check could not run, so the story was not built.");
+                ShowBuildResultInReportGroup();
+                return BuildOutcome.StoppedAtCheck;
+            }
+
+            exit = await RunCommandAsync("build", new[] { "build", project.StoryFile }, project.Folder, shim);
+        }
+        finally
+        {
+            _running = false;
+        }
+
+        // The author opened another story while this one built. What this build made is
+        // not that story's: none of it is shown in the window that now holds the other.
+        if (_project != project)
+        {
+            Report($"— the build of {project.Id} finished after it was left; nothing of it is shown");
+            return BuildOutcome.Abandoned;
+        }
+
+        if (exit != 0)
+        {
+            BuildPill.Text = "build failed";
+            ShowBuildResultInReportGroup();
+            return BuildOutcome.Failed;
+        }
 
         BuildPill.Text = "built";
 
@@ -1457,6 +1696,8 @@ public partial class ShellWindow : Window
         // Re-resolve rather than trust the pre-build answer: the bundle exists now.
         await StartPanesAsync(afterBuild: true);
         await LoadWorldMapAsync(project);
+        ShowBuildResultInReportGroup();
+        return BuildOutcome.Built;
     }
 
     /// <summary>
@@ -1511,6 +1752,9 @@ public partial class ShellWindow : Window
     /// the result as the Problems list and the editor's underlines (ADR-258 D5). The check
     /// itself, snapshot and site mapping included, is ComposeCheck's; the run it returns
     /// keeps the text it composed, and a fix is offered only while the buffer still reads it.
+    ///
+    /// A check run by itself is not a build (ADR-411 D13): it refills Problems and the Index,
+    /// opens the report group when it finds problems, and resets nothing else.
     /// </summary>
     internal async Task ComposeAsync()
     {
@@ -1522,10 +1766,30 @@ public partial class ShellWindow : Window
             return;
         }
 
-        var story = project.StoryFile;
-        var content = BufferOf(story) ?? await File.ReadAllTextAsync(story);
-
         _running = true;
+        try
+        {
+            var content = BufferOf(project.StoryFile) ?? await File.ReadAllTextAsync(project.StoryFile);
+            await CheckAsync(project, shim, content);
+        }
+        finally
+        {
+            _running = false;
+        }
+    }
+
+    /// <summary>
+    /// Runs the check over <paramref name="content"/> and shows what it found: Problems, the
+    /// editor's underlines, the Index, the pill, and the report group opened on Problems when
+    /// there is anything to list. The caller holds the one-command-at-a-time guard.
+    /// </summary>
+    /// <param name="project">The window's open story.</param>
+    /// <param name="shim">The toolchain to run.</param>
+    /// <param name="content">The story text to check: the editor's buffer for a check by itself, the file on disk for a build's.</param>
+    /// <returns>How the check ended. <see cref="CheckOutcome.CouldNotRun"/> leaves Problems as it was.</returns>
+    private async Task<CheckOutcome> CheckAsync(StoryProject project, string shim, string content)
+    {
+        var story = project.StoryFile;
         _commandCts = new CancellationTokenSource();
         Report($"$ sharpee compose {Path.GetFileName(story)} --json");
         StatusText.Text = "check…";
@@ -1540,15 +1804,23 @@ public partial class ShellWindow : Window
                                        or System.ComponentModel.Win32Exception)
         {
             Report($"check could not run: {ex.GetType().Name}: {ex.Message}");
+            if (_project != project) return CheckOutcome.StoryLeft;
             StatusText.Text = "check failed";
             BuildPill.Text = "check failed";
-            return;
+            return CheckOutcome.CouldNotRun;
         }
         finally
         {
-            _running = false;
             _commandCts?.Dispose();
             _commandCts = null;
+        }
+
+        // The author opened another story while this one was checked: its problems, its
+        // index and its pill are not that story's.
+        if (_project != project)
+        {
+            Report($"— the check of {project.Id} finished after it was left; its result is not shown");
+            return CheckOutcome.StoryLeft;
         }
 
         var exit = result.Exit;
@@ -1560,7 +1832,7 @@ public partial class ShellWindow : Window
             RefreshFromIr();
             StatusText.Text = "check failed";
             BuildPill.Text = "check failed";
-            return;
+            return CheckOutcome.CouldNotRun;
         }
 
         _composeRun = run;
@@ -1576,6 +1848,7 @@ public partial class ShellWindow : Window
         // A check that finds problems opens the report group on them; a clean one opens
         // nothing and folds nothing (ADR-411 D10). The work tab stays where the author has it.
         if (records.Count > 0) OpenReportGroupOn(ReportTab.Problems);
+        return exit == 0 ? CheckOutcome.Passed : CheckOutcome.FoundErrors;
     }
 
     /// <summary>The open buffer of a file, or null when it is not open.</summary>
@@ -1873,6 +2146,27 @@ public partial class ShellWindow : Window
         }
 
         _running = true;
+        try
+        {
+            return await RunCommandAsync(label, arguments, workingDirectory, shim);
+        }
+        finally
+        {
+            _running = false;
+        }
+    }
+
+    /// <summary>
+    /// Runs one `sharpee` command to its end, streaming its output into the Build tab and
+    /// leaving its outcome in the status bar. The caller holds the one-command-at-a-time guard.
+    /// </summary>
+    /// <param name="label">What to call this command in the log and status bar.</param>
+    /// <param name="arguments">Arguments for the `sharpee` shim.</param>
+    /// <param name="workingDirectory">Where to run it — the story's folder.</param>
+    /// <param name="shim">The toolchain to run.</param>
+    /// <returns>The process exit code, or -1 when it was cancelled or could not start.</returns>
+    private async Task<int> RunCommandAsync(string label, IReadOnlyList<string> arguments, string workingDirectory, string shim)
+    {
         _commandCts = new CancellationTokenSource();
         Report($"$ sharpee {string.Join(' ', arguments)}");
         StatusText.Text = $"{label}…";
@@ -1904,7 +2198,6 @@ public partial class ShellWindow : Window
         }
         finally
         {
-            _running = false;
             _commandCts?.Dispose();
             _commandCts = null;
         }

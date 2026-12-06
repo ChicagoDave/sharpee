@@ -207,3 +207,131 @@
 **Progressive update**: checkpoint 2026-12-06 07:04 — Phase 7 done and Phase 8 current recorded; David's "1a" and "2a" quoted; issue 902 closed; Phase 7 gates marked against the event log.
 
 **Progressive update**: session completed 2026-12-06 07:10 — terminal write at `/devarch:finalize`; Status promoted from IN-FLIGHT to COMPLETE (unverified); event log re-checked (no new rows); 903 and 896 still open, nothing filed or closed.
+
+## Activity Log (auto-captured)
+```
+[11:42:09] EDIT: File changed via Bash — docs/context/session-20261205-2254-chord-ava-right-side-layout.md
+[11:42:21] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -5
+[11:44:29] EDIT: File written — /private/tmp/claude-501/s/908292553808/scratchpad/probe-generator.js
+[11:46:06] EDIT: File written — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[11:46:59] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:46:59] EDIT: File changed via Bash — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[11:46:59] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:50:00] EDIT: File changed via Bash — tools/repokit/src/commands/protocol-model.ts
+[11:50:26] EDIT: File edited — tools/repokit/src/commands/protocol-csharp.ts
+[11:50:26] EDIT: File edited — tools/repokit/src/commands/protocol-csharp.ts
+[11:50:26] EDIT: File edited — tools/repokit/src/commands/protocol-swift.ts
+[11:50:26] EDIT: File edited — tools/repokit/src/commands/protocol-swift.ts
+[11:50:26] EDIT: File edited — tools/repokit/src/commands/protocol-spec.ts
+[11:50:27] EDIT: File edited — tools/repokit/src/commands/protocol-spec.ts
+[11:50:33] EDIT: File changed via Bash — tools/repokit/src/commands/protocol-csharp.ts
+[11:50:33] EDIT: File changed via Bash — tools/repokit/src/commands/protocol-spec.ts
+[11:50:33] EDIT: File changed via Bash — tools/repokit/src/commands/protocol-swift.ts
+[11:50:33] EDIT: File changed via Bash — tools/repokit/src/commands/protocol.ts
+[11:50:55] EDIT: File written — tools/repokit/src/commands/protocol-refusal-fixture.ts
+[11:50:56] EDIT: File edited — tools/repokit/src/commands/protocol.test.ts
+[11:50:56] EDIT: File edited — tools/repokit/src/commands/protocol.test.ts
+[11:51:02] BUILD: Build passed — cd /Users/david/repos/sharpee/tools/repokit && npx tsc -p tsconfig.json && cd /U
+[11:51:02] EDIT: File changed via Bash — tools/ide/PaneHost/Generated/SharpeeProtocol.cs
+[11:51:02] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Generated/SharpeeProtocol.swift
+[11:51:02] EDIT: File changed via Bash — tools/repokit/src/commands/protocol-refusal-fixture.ts
+[11:51:02] EDIT: File changed via Bash — tools/repokit/src/commands/protocol.test.ts
+[11:51:21] TEST: Tests passed — 1 passed 23 passed
+[11:53:11] EDIT: File written — tools/ide/PaneHost/Shell/WorldIndexDocument.cs
+[11:53:11] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldIndexDocument.cs
+[11:53:11] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldIndexSchema.cs
+[11:53:29] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:29] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:30] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:30] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:30] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:30] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:30] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:31] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:31] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:31] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:31] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:53:41] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:54:01] EDIT: File written — tools/ide/PaneHost/Shell/WorldReachView.cs
+[11:55:05] EDIT: File written — tools/ide/PaneHost/Shell/WorldResearch.cs
+[11:55:05] EDIT: File edited — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[11:55:30] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldReachView.cs
+[11:55:30] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldResearch.cs
+[11:55:46] EDIT: File edited — tools/ide/PaneHost/Theme/ThemeTokens.cs
+[11:55:47] EDIT: File written — tools/ide/PaneHost/Shell/ExplainerView.cs
+[11:56:09] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ExplainerView.cs
+[11:56:09] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldIncompleteView.cs
+[11:56:09] EDIT: File changed via Bash — tools/ide/PaneHost/Theme/ThemeTokens.cs
+[11:56:38] EDIT: File written — tools/ide/PaneHost/Shell/WorldResearchView.cs
+[11:57:30] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Incomplete.cs
+[11:57:30] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[11:57:30] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:57:30] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:57:30] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldResearchView.cs
+[11:57:39] BUILD: Build passed — cd /Users/david/repos/sharpee && DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.30
+[12:10:39] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[12:10:39] EDIT: File edited — tools/ide/PaneHost/Shell/WorldResearchView.cs
+[12:10:44] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[12:12:02] EDIT: File edited — tools/ide/PaneHost/Shell/WorldResearch.cs
+[12:12:02] EDIT: File written — tools/ide/PaneHost.Tests/WorldIndexFixture.cs
+[12:12:59] EDIT: File written — tools/ide/PaneHost.Tests/WorldReachViewTests.cs
+[12:13:08] EDIT: File edited — tools/ide/PaneHost.Tests/WorldReachViewTests.cs
+[12:13:09] EDIT: File edited — tools/ide/PaneHost.Tests/WorldReachViewTests.cs
+[12:13:43] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[12:13:43] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldIndexFixture.cs
+[12:13:43] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldReachViewTests.cs
+[12:14:47] EDIT: File edited — tools/ide/PaneHost/Shell/WorldResearchView.cs
+[12:14:47] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[12:17:20] EDIT: File changed via Bash — docs/architecture/adrs/INDEX.md
+[12:17:20] EDIT: File changed via Bash — docs/architecture/adrs/adr-352-protocol-type-generation.md
+[12:17:20] EDIT: File changed via Bash — docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md
+[12:17:20] EDIT: File changed via Bash — tools/ide/PaneHost/README.md
+[12:17:42] TEST: Tests passed — 14 passed 152 passed
+[12:20:09] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[12:27:01] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[12:27:10] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[12:28:23] EDIT: File edited — docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md
+[12:28:23] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[12:28:23] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[12:33:26] EDIT: File written — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[12:34:24] TEST: Tests failed — 7 passed 70 passed
+[12:34:32] EDIT: File written — .commit-files
+[12:34:33] EDIT: File written — .commit-msg
+[12:34:34] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[12:47:15] EDIT: File changed via Bash — packages/devkit/src/commands/world-index.test.ts
+[12:47:15] EDIT: File changed via Bash — packages/world-index/src/document.ts
+[12:47:15] EDIT: File changed via Bash — packages/world-index/src/loader-semantics.ts
+[12:47:15] EDIT: File changed via Bash — packages/world-index/tests/locate.test.ts
+[12:47:33] EDIT: File written — packages/world-index/tests/declarations.test.ts
+[12:47:40] EDIT: File changed via Bash — packages/world-index/tests/declarations.test.ts
+[12:48:00] EDIT: File changed via Bash — tools/ide/PaneHost/Generated/SharpeeProtocol.cs
+[12:48:00] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Generated/SharpeeProtocol.swift
+[12:49:50] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[12:52:32] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[12:52:32] EDIT: File changed via Bash — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[12:52:32] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[12:53:02] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldCandidates.cs
+[12:53:26] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldIncompleteView.cs
+[12:54:05] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldIndexSchemaTests.cs
+[12:54:05] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldReachViewTests.cs
+[12:54:05] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Incomplete.cs
+[12:55:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[12:55:50] TEST: Tests passed — 1 passed 10 passed
+[12:55:50] EDIT: File changed via Bash — docs/architecture/adrs/INDEX.md
+[12:55:50] EDIT: File changed via Bash — docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md
+[13:03:35] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[13:03:39] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[13:06:12] EDIT: File written — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:11:20] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:11:20] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:11:20] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:11:21] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:11:21] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:11:21] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:11:21] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:11:28] EDIT: File edited — docs/context/session-20261206-0541-chord-ava-right-side-layout.md
+[13:12:44] TEST: Tests failed — 25 passed 228 passed
+[13:12:50] EDIT: File written — .commit-files
+[13:12:51] EDIT: File written — .commit-msg
+[13:12:55] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

@@ -1,14 +1,12 @@
-// The window's half of the Play header (parity row 48): Restart reboots the Play page, the
-// theme pick is remembered and restyles the running page in place, and "Play after build" is
-// remembered and decides whether a build loads into Play.
+// The window's half of the Play header (parity row 48): Restart reboots the Play page, and
+// the theme pick is remembered and restyles the running page in place.
 //
 // THE MACOS HEAD'S BEHAVIOUR (SharpeeIDE/Play/PlayViewController.swift): Restart reloads from
 // origin, a fresh boot because the surface script clears storage first; a theme pick is
 // persisted, baked into the next boot's script, and applied live — a played session is never
-// restarted for a theme change; the toggle is persisted with the session.
+// restarted for a theme change.
 //
-// Public interface (internal, the route tests' seam): RestartPlayAsync, ApplyThemeChoiceAsync,
-// SetPlayAfterBuild.
+// Public interface (internal, the route tests' seam): RestartPlayAsync, ApplyThemeChoiceAsync.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using PaneHost.Hosting;
@@ -17,14 +15,12 @@ namespace PaneHost.Shell;
 
 public partial class ShellWindow
 {
-    /// <summary>Fills the header from what was remembered and wires its three controls.</summary>
+    /// <summary>Fills the header from what was remembered and wires its two controls.</summary>
     private void WirePlayHeader()
     {
         PlayHeader.SetThemes(PlayThemeCatalog.Themes(RepoPaths.PlayThemes), ShellState.PlayThemeChoice);
-        PlayHeader.SetPlayAfterBuild(ShellState.PlayAfterBuild);
         PlayHeader.RestartRequested += () => _ = RestartPlayAsync();
         PlayHeader.ThemeSelected += id => _ = ApplyThemeChoiceAsync(id);
-        PlayHeader.PlayAfterBuildToggled += SetPlayAfterBuild;
     }
 
     /// <summary>
@@ -57,14 +53,6 @@ public partial class ShellWindow
         return applied;
     }
 
-    /// <summary>The toggle: remembered, and read by the next build.</summary>
-    /// <param name="on">True to load each successful build into Play.</param>
-    internal void SetPlayAfterBuild(bool on)
-    {
-        ShellState.PlayAfterBuild = on;
-        _log.Line($"play: play after build {(on ? "on" : "off")}");
-    }
-
     /// <summary>
     /// The `--app-exit-state` probe for parity row 48: the header's controls, a theme picked
     /// and read back from the real page, the pinned seed and the cleared storage read from the
@@ -75,7 +63,7 @@ public partial class ShellWindow
         RightTabs.ActiveIndex = (int)RightTab.Play;
         await ShowRightTabAsync(RightTab.Play);
         _log.Line($"  play header: visible={PlayHeader.IsVisible}, loaded={PlayHeader.IsStoryLoaded}, restart={PlayHeader.CanRestart}, "
-                  + $"play after build={PlayHeader.PlayAfterBuild}, themes {string.Join(" | ", PlayHeader.ThemeTitles)}");
+                  + $"themes {string.Join(" | ", PlayHeader.ThemeTitles)}");
 
         var seed = await EvaluateAsync(PlayWeb, "String(window.__SHARPEE_PLAY_SEED__)");
         var menu = await EvaluateAsync(PlayWeb,
