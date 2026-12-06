@@ -3,8 +3,7 @@
 // bottom panel; three groups top to bottom; the six work tabs in order; the top group's
 // two tabs and its fold; and the editor in view whichever tab is selected.
 //
-// AC-1's "every report tab" covers the report tabs that exist: Problems, and Game errors
-// once there is one. Test run joins the strip with its log, and its case joins then.
+// AC-1's "every report tab" covers Problems, Test run, and Game errors once there is one.
 //
 // STUB JUSTIFICATION (rule 13a): the pane door is RecordingPaneDoor, scaffolding for
 // LoopbackPaneDoor and the web engine behind it; the window, its grids and its strips are
@@ -144,9 +143,15 @@ public sealed class RightColumnRouteTests : IDisposable
                 Assert.Same(panes[(int)tab], Assert.Single(panes, p => p.IsVisible));
             }
 
-            // The report tabs that exist: Problems, then Game errors once there is one.
+            // The report tabs: Problems, Test run, then Game errors once there is one.
             window.OpenReportGroupOn(ShellWindow.ReportTab.Problems);
             TheEditorIsInView("the Problems report tab selected");
+            window.OpenReportGroupOn(ShellWindow.ReportTab.TestRun);
+            TheEditorIsInView("the Test run report tab selected");
+            // The log is in the report group's body, and it is the one report surface showing.
+            Assert.True(window.TestRunWeb.IsVisible);
+            Assert.False(window.ProblemsScroll.IsVisible);
+            Assert.Contains(window.ReportBody, window.TestRunWeb.GetLogicalAncestors());
             window.AddPlayError(PlayErrorSymbolicator.Symbolicate("RoomIds is not defined", Path.Combine(_scratch, "no-bundle")));
             await Settle();
             Assert.Equal(ShellWindow.ReportTab.GameErrors, window.SelectedReportTab);
@@ -190,7 +195,7 @@ public sealed class RightColumnRouteTests : IDisposable
 
             Assert.Equal(new[] { "Project", "Index" }, window.TopTabs.Tabs);
             Assert.Equal(new[] { "Play", "Tests", "World", "Build", "Docs", "Publish" }, window.RightTabs.Tabs);
-            Assert.Equal(new[] { "Problems" }, window.ReportTabs.Tabs);
+            Assert.Equal(new[] { "Problems", "Test run" }, window.ReportTabs.Tabs);
             Assert.DoesNotContain("Diagnosis", window.RightTabs.Tabs);
             Assert.DoesNotContain("Index", window.RightTabs.Tabs);
             Assert.DoesNotContain("Testing", window.RightTabs.Tabs);

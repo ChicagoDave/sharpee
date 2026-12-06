@@ -37,11 +37,21 @@ cat > "$GOOD" <<'LOG'
 [   7.902s]   report group before the error: folded on Problems, tabs Problems
 [   7.910s]   game errors: the Play page threw (thrown), with 0 listed before it
 [   8.490s] play console: “The world has no getLastCreatedEntityId method”, 1 frame(s), 0 resolved
-[   8.501s]   game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Game errors
+[   8.501s]   game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Test run, Game errors
 [   8.501s]   game error: “The world has no getLastCreatedEntityId method” — raw “TypeError: world.getLastCreatedEntityId is not a function.”, 1 frame(s), 0 resolved
 [   8.501s]   game error explanation: shown=True, sections title / What happened / How to fix / Original error
-[   9.001s]   run button: before=Run, on click=Running…
-[   9.623s] app exit state: done
+[  24.678s]   tests: tabs Lines | Cards (take honeycomb); run column elements in the Tests page: 0
+[  24.784s]   tests: Lines tab clicked: showing lines, cards pane hidden=true, 4 line(s) listed
+[  39.806s]   tests: picked line 4 of 4 (wait), settled=True; Cards title "Cards (wait)", names the picked line=True, showing cards, 17 card(s) shown
+[  39.806s]   tests: the picked line's visit ended: driver: boot line orcwait1: ok
+[  39.909s]   tests: run from the strip with Play selected: before Run, verdict "✓ All 4 lines pass"; started=True, button read Running=True
+[  40.821s]   tests: run finished=True, work tab still Play; strip verdict "✓ All 4 lines pass", button Run; report group folded
+[  40.821s]   tests: test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True, sections derived rules, coverage, lens
+[  55.978s]   tests: log row clicked (main line): Tests came forward=True, settled=True, Cards title "Cards (main line)", names that line=True, changed from "Cards (wait)"=True, showing cards
+[  55.978s]   tests: the row's line's visit ended: driver: boot line orcmain1: ended on its own cards
+[  55.988s]   tests: failures only switched in the log (no failures): Lines narrowed=True, 0 of 4 line(s) listed; off again: widened=True, 4 line(s) listed, as before=True
+[  56.294s]   tests: run reset: page answered reset; strip emptied=True, strip verdict "", log verdict "not run yet", Lines tinted before=5 after=0, saved last run before=True after=False
+[  56.296s] app exit state: done
 LOG
 
 # judged <name> <expected exit> <expected text> <log> — the judge's exit code,
@@ -94,7 +104,7 @@ without "game errors: the Play page threw" "$SCRATCH/no-throw.log"
 judged "fails when the Play page never threw, even with an error listed" \
   1 "the real Play page never threw" "$SCRATCH/no-throw.log"
 
-with_line_changed "game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Game errors" \
+with_line_changed "game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Test run, Game errors" \
   "game errors: FAILED — the Play page threw and no error was listed" "$SCRATCH/probe-failed.log"
 judged "fails when the probe says nothing arrived" \
   1 "the Play page threw and no error was listed" "$SCRATCH/probe-failed.log"
@@ -115,6 +125,187 @@ judged "fails when the report group opened on another tab" \
 { grep -F -- "game errors: 1 listed in the Game errors tab" "$GOOD"; grep -vF -- "game errors: 1 listed in the Game errors tab" "$GOOD"; } > "$SCRATCH/listed-first.log"
 judged "fails when the error was listed before the page threw" \
   1 "lists nothing in the Game errors tab" "$SCRATCH/listed-first.log"
+
+# ── The Tests tab and the Test run log (ADR-411 AC-3, AC-4) ─────────────────
+
+judged "quotes the Cards title of the picked line on a pass" \
+  0 'passed — tests: picked line 4 of 4 (wait), settled=True; Cards title "Cards (wait)"' "$GOOD"
+
+judged "quotes the Test run log's verdict on a pass" \
+  0 'passed — tests: test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True' "$GOOD"
+
+without "  tests: " "$SCRATCH/no-tests.log"
+judged "fails when the Tests probe never ran, even with the game error listed" \
+  1 "never showed its Lines and Cards tabs" "$SCRATCH/no-tests.log"
+
+with_line_changed "tests: picked line 4 of 4 (wait), settled=True" \
+  "tests: FAILED — the Lines tab lists 1 line(s); picking a line other than the first needs two" "$SCRATCH/tests-failed.log"
+judged "fails when the story has one line and the probe says so" \
+  1 "the Tests probe could not do its work" "$SCRATCH/tests-failed.log"
+
+with_line_changed "run column elements in the Tests page: 0" "run column elements in the Tests page: 3" "$SCRATCH/run-column.log"
+judged "fails when the Tests page still holds a run column" \
+  1 "still holds a run column" "$SCRATCH/run-column.log"
+
+with_line_changed "Lines tab clicked: showing lines, cards pane hidden=true" "Lines tab clicked: showing cards, cards pane hidden=false" "$SCRATCH/lines-not-shown.log"
+judged "fails when the Lines tab never came forward for its click" \
+  1 "the Lines tab did not come forward when it was clicked" "$SCRATCH/lines-not-shown.log"
+
+without "tests: Lines tab clicked" "$SCRATCH/no-lines-line.log"
+judged "fails when the log never reads the Lines tab back" \
+  1 "the Lines tab did not come forward when it was clicked" "$SCRATCH/no-lines-line.log"
+
+without "tests: picked line" "$SCRATCH/no-pick.log"
+judged "fails when no line was picked in Lines" \
+  1 "picks no line in the Lines tab" "$SCRATCH/no-pick.log"
+
+with_line_changed "(wait), settled=True" "(wait), settled=False" "$SCRATCH/not-settled.log"
+judged "fails when the picked line never finished loading" \
+  1 "never finished loading" "$SCRATCH/not-settled.log"
+
+with_line_changed 'Cards title "Cards (wait)", names the picked line=True' 'Cards title "Cards (main line)", names the picked line=False' "$SCRATCH/still-main.log"
+judged "fails when the Cards tab still names the main line" \
+  1 "still names the main line" "$SCRATCH/still-main.log"
+
+with_line_changed 'Cards title "Cards (wait)", names the picked line=True' 'Cards title "Cards (east)", names the picked line=False' "$SCRATCH/other-line.log"
+judged "fails when the Cards title names a line that was not the one picked" \
+  1 "did not show its cards under a title naming it" "$SCRATCH/other-line.log"
+
+with_line_changed "showing cards, 17 card(s) shown" "showing lines, 17 card(s) shown" "$SCRATCH/still-lines.log"
+judged "fails when picking a line left the Lines tab showing" \
+  1 "did not show its cards under a title naming it" "$SCRATCH/still-lines.log"
+
+with_line_changed "showing cards, 17 card(s) shown" "showing cards, 0 card(s) shown" "$SCRATCH/no-cards.log"
+judged "fails when the picked line shows no cards" \
+  1 "shows no cards" "$SCRATCH/no-cards.log"
+
+# The visit that binds the picked line's own cards. The stalled one is the
+# trace the app wrote on 2026-12-06 before the driver's wait was fixed: the
+# title and the tab had already changed, and the visit had bound nothing.
+with_line_changed "boot line orcwait1: ok" "boot line orcwait1: no opening in 15s" "$SCRATCH/visit-stalled.log"
+judged "fails when the picked line's visit stalled waiting for the opening" \
+  1 "the visit to the line picked in Lines did not finish" "$SCRATCH/visit-stalled.log"
+
+with_line_changed "boot line orcwait1: ok" 'boot line orcwait1: step "wait" never landed' "$SCRATCH/visit-step.log"
+judged "fails when a step of the picked line's visit never landed" \
+  1 "the visit to the line picked in Lines did not finish" "$SCRATCH/visit-step.log"
+
+with_line_changed "visit ended: driver: boot line orcwait1: ok" "visit ended: <no trace>" "$SCRATCH/visit-no-trace.log"
+judged "fails when the driver said nothing about the picked line's visit" \
+  1 "the visit to the line picked in Lines did not finish" "$SCRATCH/visit-no-trace.log"
+
+without "the picked line's visit ended" "$SCRATCH/visit-unsaid.log"
+judged "fails when the log does not say how the picked line's visit ended" \
+  1 "does not say how the visit to the line picked in Lines ended" "$SCRATCH/visit-unsaid.log"
+
+with_line_changed "boot line orcwait1: ok" "boot line orcwait1: ended during its prefix" "$SCRATCH/visit-ended.log"
+judged "passes a picked line whose visit reached the story's ending" \
+  0 "passed — tests: picked line 4 of 4 (wait)" "$SCRATCH/visit-ended.log"
+
+with_line_changed "boot line orcmain1: ended on its own cards" "boot line orcmain1: no restart fence in 15s" "$SCRATCH/row-visit-stalled.log"
+judged "fails when the visit a log row asked for did not finish" \
+  1 "the visit to the line whose row was clicked in the Test run log did not finish" "$SCRATCH/row-visit-stalled.log"
+
+without "tests: run from the strip" "$SCRATCH/no-run.log"
+judged "fails when no run was started from the strip" \
+  1 "starts no run from the report group's strip" "$SCRATCH/no-run.log"
+
+with_line_changed "started=True, button read" "started=False, button read" "$SCRATCH/not-started.log"
+judged "fails when the strip's Run button started nothing" \
+  1 "did not start a run with Play selected" "$SCRATCH/not-started.log"
+
+with_line_changed "started=True, button read Running=True" "started=True, button read Running=False" "$SCRATCH/never-running.log"
+judged "fails when the strip's button never read Running during the run" \
+  1 "never read Running while the run was in flight" "$SCRATCH/never-running.log"
+
+with_line_changed "run from the strip with Play selected" "run from the strip with Tests selected" "$SCRATCH/from-tests.log"
+judged "fails when the run was started with the Tests tab selected" \
+  1 "did not start a run with Play selected" "$SCRATCH/from-tests.log"
+
+with_line_changed "run finished=True, work tab still Play" "run finished=False, work tab still Play" "$SCRATCH/unfinished.log"
+judged "fails when the run never finished" \
+  1 "did not finish with Play still selected" "$SCRATCH/unfinished.log"
+
+with_line_changed "run finished=True, work tab still Play" "run finished=True, work tab still Tests" "$SCRATCH/moved-tab.log"
+judged "fails when the run moved the author to the Tests tab" \
+  1 "did not finish with Play still selected" "$SCRATCH/moved-tab.log"
+
+with_line_changed 'strip verdict "✓ All 4 lines pass", button Run' 'strip verdict "", button Run' "$SCRATCH/no-strip-verdict.log"
+judged "fails when the strip shows no verdict after the run" \
+  1 "the strip shows no verdict" "$SCRATCH/no-strip-verdict.log"
+
+without "tests: test run log:" "$SCRATCH/no-log-line.log"
+judged "fails when nothing was read back from the Test run log's page" \
+  1 "reads nothing back from the Test run log's page" "$SCRATCH/no-log-line.log"
+
+with_line_changed 'test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True' \
+  'test run log: verdict "none", 0 line row(s), same as the strip=False' "$SCRATCH/blank-log.log"
+judged "fails when the Test run log's page drew nothing" \
+  1 "drew no verdict for the run" "$SCRATCH/blank-log.log"
+
+with_line_changed '4 line row(s), same as the strip=True' '0 line row(s), same as the strip=True' "$SCRATCH/no-rows.log"
+judged "fails when the Test run log drew a verdict and no rows" \
+  1 "drew no row for any line" "$SCRATCH/no-rows.log"
+
+with_line_changed 'test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True' \
+  'test run log: verdict "✗ 1 of 4 lines fails", 4 line row(s), same as the strip=False' "$SCRATCH/disagree.log"
+judged "fails when the log and the strip word the verdict differently" \
+  1 "do not word the verdict the same" "$SCRATCH/disagree.log"
+
+# ── What the author does in the log, and the run's reset ────────────────────
+
+without "tests: log row clicked" "$SCRATCH/no-row.log"
+judged "fails when no row was clicked in the Test run log" \
+  1 "clicks no row in the Test run log" "$SCRATCH/no-row.log"
+
+with_line_changed "Tests came forward=True, settled=True" "Tests came forward=False, settled=True" "$SCRATCH/row-no-tests.log"
+judged "fails when a row's click left the Tests tab behind" \
+  1 "did not show that line's cards in the Tests tab" "$SCRATCH/row-no-tests.log"
+
+with_line_changed 'Cards title "Cards (main line)", names that line=True, changed from "Cards (wait)"=True' \
+  'Cards title "Cards (wait)", names that line=False, changed from "Cards (wait)"=False' "$SCRATCH/row-no-change.log"
+judged "fails when a row's click left the Cards tab on the line it was showing" \
+  1 "did not show that line's cards in the Tests tab" "$SCRATCH/row-no-change.log"
+
+without "tests: failures only switched in the log" "$SCRATCH/no-switch.log"
+judged "fails when the log's switch was never moved" \
+  1 "never moves the Test run log's 'failures only' switch" "$SCRATCH/no-switch.log"
+
+with_line_changed "Lines narrowed=True, 0 of 4 line(s) listed" "Lines narrowed=False, 4 of 4 line(s) listed" "$SCRATCH/not-narrowed.log"
+judged "fails when the log's switch did not narrow the Lines tab" \
+  1 "did not narrow the Lines tab and widen it again" "$SCRATCH/not-narrowed.log"
+
+with_line_changed "off again: widened=True, 4 line(s) listed, as before=True" "off again: widened=True, 0 line(s) listed, as before=False" "$SCRATCH/not-widened.log"
+judged "fails when switching it off did not bring the lines back" \
+  1 "did not narrow the Lines tab and widen it again" "$SCRATCH/not-widened.log"
+
+without "tests: run reset" "$SCRATCH/no-reset.log"
+judged "fails when the run was never reset" \
+  1 "never resets the run" "$SCRATCH/no-reset.log"
+
+with_line_changed "page answered reset; strip emptied=True" "page answered unavailable; strip emptied=False" "$SCRATCH/reset-unavailable.log"
+judged "fails when the page offers no reset" \
+  1 "left part of the run behind" "$SCRATCH/reset-unavailable.log"
+
+with_line_changed 'strip emptied=True, strip verdict ""' 'strip emptied=False, strip verdict "✓ All 4 lines pass"' "$SCRATCH/reset-strip.log"
+judged "fails when the reset left the verdict on the strip" \
+  1 "left part of the run behind" "$SCRATCH/reset-strip.log"
+
+with_line_changed 'log verdict "not run yet"' 'log verdict "✓ All 4 lines pass"' "$SCRATCH/reset-log.log"
+judged "fails when the reset left the run in the log" \
+  1 "left part of the run behind" "$SCRATCH/reset-log.log"
+
+with_line_changed "Lines tinted before=5 after=0" "Lines tinted before=5 after=5" "$SCRATCH/reset-tint.log"
+judged "fails when the reset left the colours on Lines" \
+  1 "left part of the run behind" "$SCRATCH/reset-tint.log"
+
+with_line_changed "saved last run before=True after=False" "saved last run before=True after=True" "$SCRATCH/reset-saved.log"
+judged "fails when the reset left the saved last run" \
+  1 "left part of the run behind" "$SCRATCH/reset-saved.log"
+
+with_line_changed "Lines tinted before=5 after=0" "Lines tinted before=0 after=0" "$SCRATCH/reset-vacuous.log"
+judged "fails when there was no run for the reset to empty" \
+  1 "had nothing to empty" "$SCRATCH/reset-vacuous.log"
 
 judged "refuses a log that is not there, as misuse" \
   2 "no log at" "$SCRATCH/absent.log"

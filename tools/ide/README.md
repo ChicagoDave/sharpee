@@ -86,7 +86,7 @@ bash tools/ide/linux/run-in-container.sh image         # once, and after a Docke
 bash tools/ide/vendor-toolchain.sh ~/Library/Caches/net.sharpee.panehost/linux/stage --target linux --arch x86_64
 bash tools/ide/linux/run-in-container.sh build         # compile the solution
 bash tools/ide/linux/run-in-container.sh publish       # a self-contained linux-x64 app
-bash tools/ide/linux/run-in-container.sh exit-state test-stories/scullery   # launch it under Xvfb
+bash tools/ide/linux/run-in-container.sh exit-state test-stories/orchard    # launch it under Xvfb
 ```
 
 To release:

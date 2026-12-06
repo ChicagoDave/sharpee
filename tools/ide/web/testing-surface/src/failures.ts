@@ -10,11 +10,12 @@
  * stepping itself (select the line, scroll to the card, focus the derived
  * row) is main.ts's, through the D9 landing.
  *
- * Public interface: FailureStop, failureStopsOf, filterStops, stepIndex,
- *   failureCountText, narrowedLineIds.
+ * Public interface: FailureStop, FailureWalk, failureStopsOf, filterStops, stepIndex,
+ *   failureCountText, failureHeaderOf, narrowedLineIds.
  * Owner context: tools/ide — the testing play surface's web bundle.
  */
 import type { CommandOutcome, RunColumnState, TranscriptRunResult } from './run';
+import type { RunLogFailures } from './run-snapshot';
 
 /** One place next/previous stops: a derived-tier failure, or a failing card. */
 export type FailureStop =
@@ -121,6 +122,40 @@ export function failureCountText(stops: readonly FailureStop[]): string {
   const stale = stops.filter((stop) => stop.stale).length;
   const text = `${stops.length} failing`;
   return stale > 0 ? `${text}, ${stale} edited since run` : text;
+}
+
+/** Where the failure walk stands and what its switch shows, as the Testing page holds it. */
+export interface FailureWalk {
+  /** Position in the FILTERED stop list; undefined before a walk has started. */
+  index: number | undefined;
+  /** The "failures only" switch is on. */
+  only: boolean;
+  /** The text in the switch's filter field. */
+  query: string;
+}
+
+/**
+ * The failure header as the Test run log shows it (ADR-411 D4): the count
+ * over the filtered stops, whether next and previous have anywhere to go,
+ * the switch and its text, and — when the walk stands on a derived failure —
+ * that failure's index in the run's derived rows, which is the row the log
+ * marks. A walk standing on a card, or nowhere, names no row: the card is
+ * shown in the Tests tab.
+ *
+ * @param run the folded run
+ * @param walk where the walk stands
+ * @returns the header; `derivedStop` is absent unless the walk is on a derived stop
+ */
+export function failureHeaderOf(run: RunColumnState, walk: FailureWalk): RunLogFailures {
+  const stops = filterStops(failureStopsOf(run), walk.query);
+  const at = walk.index !== undefined ? stops[walk.index] : undefined;
+  return {
+    count: failureCountText(stops),
+    canStep: stops.length > 0,
+    only: walk.only,
+    query: walk.query,
+    ...(at?.kind === 'derived' ? { derivedStop: at.index } : {}),
+  };
 }
 
 /**

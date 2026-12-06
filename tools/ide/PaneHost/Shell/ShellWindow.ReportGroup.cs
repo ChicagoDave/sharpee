@@ -1,19 +1,19 @@
-// The window's report group (ADR-411 D2, D5, D6, D10): the strip and body at the bottom of
-// the right column that hold Problems and, only while there is one, Game errors. It folds
-// to its strip, and it opens by itself on the tab that has the news.
+// The window's report group (ADR-411 D2, D4, D5, D6, D10): the strip and body at the bottom
+// of the right column that hold Problems, Test run and, only while there is one, Game
+// errors. It folds to its strip, and it opens by itself on the tab that has the news.
 //
 // THE TABS ARE DATA, DERIVED FROM WHAT THERE IS TO REPORT. Which tabs the strip shows and
 // what each badge counts are worked out in one place (RefreshReportTabs) from the last
 // check's records and the listed game errors, every time either changes. Nothing sets a
 // tab or a badge piecemeal, so a tab cannot be shown empty and a redraw of one list cannot
-// lose the other's count.
+// lose the other's count. Test run is always in the strip: its log says "not run yet"
+// until a run is made, and its verdict is the strip's status line, not a badge
+// (ShellWindow.TestRun.cs).
 //
 // WHO FOLDS IT. Between builds only the author does: the chevron folds and unfolds, and a
 // click on a tab of a folded group opens it there. The shell only ever opens it
-// (OpenReportGroupOn), on a check that finds problems and on a game error. Whether the
-// group is open is not stored: a story opens with it folded (ADR-411 D11).
-//
-// Test run joins this strip, between Problems and Game errors, with the log that fills it.
+// (OpenReportGroupOn), on a check that finds problems, on a failing test run and on a game
+// error. Whether the group is open is not stored: a story opens with it folded (ADR-411 D11).
 //
 // Public interface (internal, the route tests' seam): ReportTab, ReportTabsShown,
 // SelectedReportTab, ReportGroupOpen, ReportBadge, SetReportGroupOpen, OpenReportGroupOn.
@@ -29,6 +29,9 @@ public partial class ShellWindow
         /// <summary>The last check's diagnostics. Always in the strip.</summary>
         Problems,
 
+        /// <summary>The log of the last test run (ADR-411 D4). Always in the strip.</summary>
+        TestRun,
+
         /// <summary>The running story's errors. In the strip only while at least one is listed.</summary>
         GameErrors,
     }
@@ -40,7 +43,7 @@ public partial class ShellWindow
     private double _reportHeight = DefaultReportHeight;
 
     /// <summary>The tabs in the strip now, in strip order.</summary>
-    private IReadOnlyList<ReportTab> _reportTabs = new[] { ReportTab.Problems };
+    private IReadOnlyList<ReportTab> _reportTabs = new[] { ReportTab.Problems, ReportTab.TestRun };
 
     /// <summary>The tab whose surface the body shows.</summary>
     private ReportTab _reportTab = ReportTab.Problems;
@@ -66,14 +69,19 @@ public partial class ShellWindow
     private static string ReportTabTitle(ReportTab tab) => tab switch
     {
         ReportTab.Problems => "Problems",
+        ReportTab.TestRun => "Test run",
         ReportTab.GameErrors => "Game errors",
         _ => throw new ArgumentOutOfRangeException(nameof(tab), tab, "not a report tab."),
     };
 
-    /// <summary>What a report tab holds now: its badge, and for Game errors whether it is in the strip at all.</summary>
+    /// <summary>
+    /// What a report tab counts on its badge. Test run counts nothing: what a run found is
+    /// said by the strip's verdict, in the Testing page's own words.
+    /// </summary>
     private int ReportCount(ReportTab tab) => tab switch
     {
         ReportTab.Problems => _composeRun?.Records.Count ?? 0,
+        ReportTab.TestRun => 0,
         ReportTab.GameErrors => GameErrors.ErrorCount,
         _ => throw new ArgumentOutOfRangeException(nameof(tab), tab, "not a report tab."),
     };
@@ -88,7 +96,7 @@ public partial class ShellWindow
 
     /// <summary>
     /// Wires the strip to the group and puts the group in its starting state: folded, with
-    /// Problems its only tab.
+    /// Problems and Test run its tabs.
     /// </summary>
     private void WireReportGroup()
     {
@@ -97,6 +105,7 @@ public partial class ShellWindow
         ReportTabs.ChevronPressed += () => SetReportGroupOpen(!ReportGroupOpen);
         ReportTabs.Chevron = ReportColumnGroup.ChevronWhenFolded;
         RightColumn.RowDefinitions[ReportRow].MinHeight = GroupFoldRules.StripHeight;
+        WireTestRun();
         RefreshReportTabs();
     }
 
@@ -134,24 +143,26 @@ public partial class ShellWindow
         SetReportGroupOpen(true);
     }
 
-    /// <summary>Shows one report tab's surface and hides the other's, and marks it active on the strip.</summary>
+    /// <summary>Shows one report tab's surface and hides the others', and marks it active on the strip.</summary>
     /// <param name="tab">The tab to show; the caller has checked it is in the strip.</param>
     private void SelectReportTab(ReportTab tab)
     {
         _reportTab = tab;
         ReportTabs.ActiveIndex = IndexOfReportTab(tab);
         ProblemsScroll.IsVisible = tab == ReportTab.Problems;
+        TestRunWeb.IsVisible = tab == ReportTab.TestRun;
         GameErrorsPane.IsVisible = tab == ReportTab.GameErrors;
     }
 
     /// <summary>
-    /// Works the strip out again from what there is to report: Problems always, Game errors
-    /// only while an error is listed, each badge its tab's count. When the selected tab has
-    /// left the strip the selection falls to Problems. The group's fold is not changed.
+    /// Works the strip out again from what there is to report: Problems and Test run always,
+    /// Game errors only while an error is listed, each badge its tab's count. When the
+    /// selected tab has left the strip the selection falls to Problems. The group's fold is
+    /// not changed.
     /// </summary>
     private void RefreshReportTabs()
     {
-        var tabs = new List<ReportTab> { ReportTab.Problems };
+        var tabs = new List<ReportTab> { ReportTab.Problems, ReportTab.TestRun };
         if (ReportCount(ReportTab.GameErrors) > 0) tabs.Add(ReportTab.GameErrors);
         _reportTabs = tabs;
 

@@ -14,13 +14,20 @@
 // step of the lock gesture, which the host spawns and whose one-object stdout it hands back
 // through `lockResult`.
 //
+// Two posts carry the run to the report group's Test run log and back (ADR-411 D4):
+// `{runLog:{…}}` is the Testing page's snapshot of its one run, which the host passes to the
+// log view as text, reading only the strip's verdict; `{logGesture:{…}}` is what the author
+// did in the log, which the host passes to the Testing page the same way.
+//
 // Public interface: TestingSurfacePosts.ReadOpenSource, TestingSurfacePosts.PhraseSelection,
 // TestingSurfacePosts.ReadTreeWrite,
 // TestingSurfacePosts.ReadLock, TestingSurfacePosts.ReadApplyFix, TestingSurfacePosts.ReadViewState,
+// TestingSurfacePosts.ReadRunLog, TestingSurfacePosts.ReadLogGesture,
 // TestingSurfacePosts.ResolvePostedFile,
 // TestingSurfacePosts.IsTreeFileName,
 // TestingSurfacePosts.ApplyTreeWrite, TestingSurfacePosts.SnapshotTree,
-// TestingSurfacePosts.RestoreTree, OpenSourceRequest, ApplyFixRequest, SourcePhrase, TreeWrite, TreeRestore.
+// TestingSurfacePosts.RestoreTree, OpenSourceRequest, ApplyFixRequest, SourcePhrase, TreeWrite,
+// TreeRestore, RunLogPost, LogGesturePost.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text;
@@ -61,6 +68,18 @@ internal readonly record struct TreeRestore(int Rewritten, int Removed);
 
 /// <summary>A lens card's edit (ADR-409 D7.4): the file its spans name (null = the story file) and the fix.</summary>
 internal sealed record ApplyFixRequest(string? File, ComposeFix Fix);
+
+/// <summary>One run as the Testing page posted it for the Test run log (ADR-411 D4).</summary>
+/// <param name="SnapshotJson">The snapshot, as JSON text, for the log view; this host does not read inside it.</param>
+/// <param name="Verdict">The strip's verdict in the page's own words; empty until a run is made.</param>
+/// <param name="Failed">True when the verdict is a failing one.</param>
+/// <param name="InFlight">True while a run is in flight.</param>
+internal sealed record RunLogPost(string SnapshotJson, string Verdict, bool Failed, bool InFlight);
+
+/// <summary>What the author did in the Test run log, for the Testing page (ADR-411 D4).</summary>
+/// <param name="Json">The gesture, as JSON text.</param>
+/// <param name="ShowsCard">True when the gesture asks to be shown a card, so the Tests tab comes forward.</param>
+internal sealed record LogGesturePost(string Json, bool ShowsCard);
 
 /// <summary>Readers for the surface's keyed posts.</summary>
 internal static class TestingSurfacePosts
@@ -321,6 +340,54 @@ internal static class TestingSurfacePosts
             rewritten++;
         }
         return new TreeRestore(rewritten, removed);
+    }
+
+    /// <summary>
+    /// The `runLog` snapshot in a post (ADR-411 D4): the one run as the Testing page hands
+    /// it to the Test run log, or null when the post is anything else. This host reads only
+    /// the strip's three fields; the snapshot itself is passed on as the text it arrived as,
+    /// because its shape is the bundle's (web/testing-surface/src/run-snapshot.ts) and the
+    /// log is its reader. A snapshot whose strip is missing or mistyped is "not this".
+    /// </summary>
+    /// <param name="body">The raw JSON the page posted.</param>
+    /// <returns>The snapshot and its strip, or null.</returns>
+    public static RunLogPost? ReadRunLog(string body)
+    {
+        try
+        {
+            if (JsonNode.Parse(body)?["runLog"] is not JsonObject snapshot) return null;
+            if (snapshot["strip"] is not JsonObject strip) return null;
+            if (strip["verdict"] is not JsonValue verdictValue || !verdictValue.TryGetValue<string>(out var verdict)) return null;
+            if (strip["tone"] is not JsonValue toneValue || !toneValue.TryGetValue<string>(out var tone)) return null;
+            if (strip["inFlight"] is not JsonValue flightValue || !flightValue.TryGetValue<bool>(out var inFlight)) return null;
+            return new RunLogPost(snapshot.ToJsonString(), verdict, tone == "fail", inFlight);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// The `logGesture` in a post (ADR-411 D4): what the author did in the Test run log, to
+    /// be handed to the Testing page, or null when the post is anything else. The gesture is
+    /// passed on as text; this host reads only whether it asks to be shown a card (a row's
+    /// `visit`, or a `step` to the next or previous failure), which is when the Tests tab
+    /// comes forward.
+    /// </summary>
+    /// <param name="body">The raw JSON the log posted.</param>
+    /// <returns>The gesture, or null.</returns>
+    public static LogGesturePost? ReadLogGesture(string body)
+    {
+        try
+        {
+            if (JsonNode.Parse(body)?["logGesture"] is not JsonObject gesture) return null;
+            return new LogGesturePost(gesture.ToJsonString(), gesture.ContainsKey("visit") || gesture.ContainsKey("step"));
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     /// <summary>

@@ -54,6 +54,47 @@ public class PaneServerTests
         Assert.Contains("command-input", html);
     }
 
+    // The Test run log's page (ADR-411 D4): made by the server, with the shim, the flag that
+    // makes the surface's bundle boot as the log, and the surface's own script and stylesheet
+    // — the real checked-in ones, which the page's two URLs resolve to on the same server.
+    [Fact]
+    public void serves_the_test_run_log_page_with_the_shim_the_log_flag_and_the_surface()
+    {
+        var panes = Build();
+
+        var r = panes.Resolve(PaneServer.PlayScheme, "sharpee-play://app/" + PaneServer.TestRunLogPage);
+
+        Assert.Equal(200, r.Status);
+        Assert.Equal("text/html; charset=utf-8", r.ContentType);
+        var html = Text(r);
+        var shimAt = html.IndexOf("__sharpeeShim", StringComparison.Ordinal);
+        var flagAt = html.IndexOf("window." + PaneServer.TestRunLogFlag + " = true", StringComparison.Ordinal);
+        var scriptAt = html.IndexOf("src=\"" + PaneServer.TestingSurfacePrefix + "surface.js\"", StringComparison.Ordinal);
+        Assert.True(shimAt > 0, "shim not injected");
+        Assert.True(flagAt > shimAt, "the log flag is not set");
+        Assert.True(scriptAt > flagAt, "the flag must be set before the surface's script loads");
+        Assert.Contains("href=\"" + PaneServer.TestingSurfacePrefix + "surface.css\"", html);
+        Assert.Contains("load: '" + panes.LoadId + "'", html);
+        // It is the log's page and not the Testing page: no session, and no play client's input.
+        Assert.DoesNotContain("__SHARPEE_TESTING_SESSION__", html);
+        Assert.DoesNotContain("command-input\"", html);
+        // The bundle those URLs serve is the one that reads the flag.
+        var js = panes.Resolve(PaneServer.PlayScheme, "sharpee-play://app/" + PaneServer.TestingSurfacePrefix + "surface.js");
+        Assert.Equal(200, js.Status);
+        Assert.Contains(PaneServer.TestRunLogFlag, Text(js));
+    }
+
+    [Fact]
+    public void serves_the_test_run_log_page_with_no_story_bundle_and_refuses_it_with_no_surface()
+    {
+        var noStory = new PaneServer(null, RepoPaths.TestingSurface, RepoPaths.DocsTab, "{}");
+        var noSurface = new PaneServer(null, null, RepoPaths.DocsTab, "{}");
+
+        Assert.Equal(200, noStory.Resolve(PaneServer.PlayScheme, "sharpee-play://app/" + PaneServer.TestRunLogPage).Status);
+        Assert.Equal(404, noStory.Resolve(PaneServer.PlayScheme, "sharpee-play://app/index-testing.html").Status);
+        Assert.Equal(404, noSurface.Resolve(PaneServer.PlayScheme, "sharpee-play://app/" + PaneServer.TestRunLogPage).Status);
+    }
+
     [Fact]
     public void serves_the_surfaces_own_assets_under_the_reserved_prefix()
     {

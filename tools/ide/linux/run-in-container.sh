@@ -360,7 +360,10 @@ cmd_publish() {
 # Xvfb on a fresh copy of the story and let it drive its own authoring loop.
 # Succeeds only when the head's log holds "app exit state: done", the head
 # then exits 0 by itself inside the limit, AND tools/ide/check-real-pages.sh
-# passes that log: the real Play page's game error reached the Game errors tab.
+# passes that log: the real Play page's game error reached the Game errors tab,
+# and the real Tests tab and Test run log did what that script judges. The
+# judge picks a line other than the first, so the story's test tree needs at
+# least two lines: test-stories/orchard has four, test-stories/scullery one.
 #
 # The first argument says WHAT is launched, and the two differ in everything
 # that makes the second a proof of the artifact:

@@ -109,6 +109,8 @@ export class OutlineView {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'ts-outline-pill ts-outline-root';
+    // The line's id, as the Test run log's rows carry it (`data-ts-line`).
+    button.dataset.tsLine = root.lineId;
     if (activeLine === root.lineId) button.classList.add('ts-outline-here');
     button.append(
       span('ts-outline-name', MAIN_LINE_NAME),
@@ -147,6 +149,7 @@ export class OutlineView {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'ts-outline-pill ts-outline-line';
+    button.dataset.tsLine = line.lineId;
     button.style.marginLeft = `${depth * 16}px`;
     if (line.lineId === activeLine) button.classList.add('ts-outline-here');
 

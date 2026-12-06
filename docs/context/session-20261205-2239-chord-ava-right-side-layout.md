@@ -171,3 +171,583 @@ There is nothing to play until Phase 8 makes opening a story build it (R-2).
 
 **Progressive update**: checkpoint 2026-12-05 23:15 — full-form rewrite for the Phase 3 commit: Phase Context, rulings in David's words, evidence marked against the event log, Status IN-FLIGHT.
 **Progressive update**: checkpoint 2026-12-05 23:43 — Phase 3's commit `8eefb4f1b` and Phase 4 folded into every structured section; the Linux packager count corroborated by an event row; Phase 5 named next; Status IN-FLIGHT.
+
+## Activity Log (auto-captured)
+```
+[04:39:33] BUILD: Build passed — sed -n 422,470p docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-41
+[04:39:52] EDIT: File written — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[04:40:24] EDIT: File changed via Bash — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[04:43:54] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[04:44:20] EDIT: File written — tools/ide/PaneHost/Shell/ShellLayout.cs
+[04:44:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[04:45:11] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.RightColumn.cs
+[04:45:11] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.TopGroup.cs
+[04:45:28] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[04:45:28] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[04:45:28] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[04:45:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellLayout.cs
+[04:45:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellState.cs
+[04:45:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[04:45:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.RightColumn.cs
+[04:45:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.TopGroup.cs
+[04:45:55] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.Layout.cs
+[04:46:37] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:37] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:38] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:40] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:54] EDIT: File edited — tools/ide/PaneHost/Shell/ProjectPaneView.cs
+[04:46:54] EDIT: File edited — tools/ide/PaneHost/Shell/ProjectPaneView.cs
+[04:46:54] EDIT: File edited — tools/ide/PaneHost/Theme/ThemeTokens.cs
+[04:46:55] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ProjectPaneView.cs
+[04:46:55] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Layout.cs
+[04:46:55] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[04:46:55] EDIT: File changed via Bash — tools/ide/PaneHost/Theme/ThemeTokens.cs
+[04:47:18] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[04:47:19] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[04:47:19] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[04:47:19] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[04:47:19] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[04:47:36] EDIT: File edited — tools/ide/PaneHost/Shell/StoryIndex.cs
+[04:47:37] EDIT: File edited — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[04:47:37] EDIT: File edited — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[04:47:37] EDIT: File edited — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[04:47:37] EDIT: File edited — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[04:47:37] EDIT: File edited — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[04:47:40] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[04:47:40] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[04:47:40] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/StoryIndex.cs
+[04:48:34] EDIT: File edited — tools/ide/PaneHost.Tests/PlayHeaderTests.cs
+[04:48:34] EDIT: File edited — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:48:34] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[04:48:34] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[04:48:34] EDIT: File edited — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[04:48:35] EDIT: File edited — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[04:48:35] EDIT: File edited — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[04:48:35] EDIT: File edited — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[04:48:35] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[04:48:36] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[04:48:36] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[04:49:06] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PlayHeaderTests.cs
+[04:49:06] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PublishTests.cs
+[04:49:06] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[04:49:06] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[04:49:06] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[04:50:19] EDIT: File written — tools/ide/PaneHost.Tests/fixtures/shell-state-2-0-2.json
+[04:50:20] EDIT: File written — tools/ide/PaneHost.Tests/ShellLayoutTests.cs
+[04:50:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellLayoutTests.cs
+[04:50:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/fixtures/shell-state-2-0-2.json
+[04:52:20] EDIT: File edited — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[04:52:20] EDIT: File written — tools/ide/PaneHost.Tests/RightColumnRouteTests.cs
+[04:52:52] EDIT: File written — tools/ide/PaneHost.Tests/IndexRoomLensRealPathTests.cs
+[04:52:54] BUILD: Build failed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[04:52:54] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/IndexRoomLensRealPathTests.cs
+[04:52:54] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/RightColumnRouteTests.cs
+[04:53:19] EDIT: File edited — tools/ide/PaneHost/Shell/TabStripView.cs
+[04:53:19] EDIT: File edited — tools/ide/PaneHost/Shell/TabStripView.cs
+[04:53:19] EDIT: File edited — tools/ide/PaneHost/Shell/TabStripView.cs
+[04:53:20] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[04:53:22] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[04:53:22] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/TabStripView.cs
+[04:55:09] EDIT: File changed via Bash — docs/context/session-20261205-2254-chord-ava-right-side-layout.md
+[04:55:21] EDIT: File edited — tools/ide/PaneHost.Tests/IndexRoomLensRealPathTests.cs
+[04:55:22] EDIT: File edited — tools/ide/PaneHost.Tests/WindowsMenuShapeTests.cs
+[04:55:22] EDIT: File edited — tools/ide/PaneHost.Tests/RightColumnRouteTests.cs
+[04:55:22] EDIT: File edited — tools/ide/PaneHost.Tests/RightColumnRouteTests.cs
+[04:56:20] EDIT: File written — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[04:58:54] EDIT: File edited — tools/ide/PaneHost.Tests/IndexRoomLensRealPathTests.cs
+[04:58:54] EDIT: File edited — tools/ide/PaneHost.Tests/IndexRoomLensRealPathTests.cs
+[04:58:54] EDIT: File edited — tools/ide/PaneHost.Tests/ShellLayoutTests.cs
+[04:58:55] EDIT: File edited — tools/ide/PaneHost.Tests/RightColumnRouteTests.cs
+[04:59:13] EDIT: File edited — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[05:00:09] EDIT: File edited — tools/ide/PaneHost/Shell/ProjectPaneView.cs
+[05:00:09] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ProjectPaneLayoutTests.cs
+[05:00:09] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ProjectPaneLayout.cs
+[05:00:17] EDIT: File edited — tools/ide/PaneHost/Shell/GroupFold.cs
+[05:01:10] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/GroupFold.cs
+[05:01:55] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[05:05:29] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[05:05:29] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[05:06:01] EDIT: File edited — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[05:06:02] EDIT: File edited — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[05:06:05] EDIT: File edited — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[05:16:29] EDIT: File written — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[05:17:35] TEST: Tests failed — 2 failed 212 passed 70 failed 1673 passed
+[05:17:59] EDIT: File written — .commit-files
+[05:17:59] EDIT: File written — .commit-msg
+[05:18:01] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_128x128.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_128x128@2x.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_16x16.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_16x16@2x.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_256x256.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_256x256@2x.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_32x32.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_32x32@2x.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_512x512.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/app-icon/icon_512x512@2x.png
+[05:18:48] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/docs-index.json
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/docs.css
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/docs.js
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/images/chord-writer/app-icon.png
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/images/chord-writer/documentation.png
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/images/chord-writer/play-themes.png
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/images/chord-writer/play.png
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/images/chord-writer/publish.png
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/images/chord-writer/testing.png
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/index.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord-writer.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord-writer__building-playing-and-testing.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord-writer__publishing.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord-writer__your-first-story.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__containers-and-locks.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__containers-and-locks__locking-and-unlocking-with-a-key.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__containers-and-locks__opening-with-a-tool-in-the-command.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__devices-and-tools.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__devices-and-tools__cutting.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__devices-and-tools__digging.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__devices-and-tools__switching-on-and-off.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__devices-and-tools__turning.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__manipulation.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__manipulation__putting-and-inserting.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__manipulation__taking-and-dropping.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__meta.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__movement.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__senses.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__senses__examining-and-searching.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__senses__listening-and-smelling.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__social.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__social__asking-and-telling.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__social__attacking.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__social__giving-and-showing.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__social__throwing.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__cookbook__wearing.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__conditions.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__on-and-after.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__refusals.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__requirements.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__the-statements.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__the-when-suffix.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__topic-tables.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__what-a-clause-can-bind.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__while-once-before-after.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__conscience.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__continuation-prompts.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__conversation-threads.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__exchanges.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__feelings-and-knowledge.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__goals.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__greetings.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__influence-and-face-acts.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__initiative.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__manner.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__mood.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__personality-and-temperament.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__principles.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__topic-recency.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__chapters.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__death.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__each-blocks.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__endings.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__hunger.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__ordinal-blocks.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__scoring.html
+[05:18:49] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__select-on-a-value.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__select-with-a-strategy.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__sequences.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__state-machines.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__flow__timers.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__project__multi-file-stories.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__reading.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__tooling.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__tooling__claims.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__tooling__migrating-from-removed-constructs.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__tooling__reading-diagnostics.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__tooling__sharpee-compose.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__tooling__sharpee-test.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__comments.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__define-action.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__define-condition.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__define-phrase.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__define-phrasebook.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__define-phrases.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__define-pronouns.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__define-trait.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__extend-action.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__remove-from-action.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__use.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__creating-things.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__doors.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__exits-and-blocked-exits.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__expanses.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__kinds-traits-and-settings.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__people.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__per-entity-phrase-overrides.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__placing-and-wearing.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__prose-paragraphs-and-markers.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__regions.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__sailing.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__scores-live-on-owners.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__sound-music-and-images.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__starting-state.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__states.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__the-first-visit-description.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__the-player-role.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__the-story-header.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__vehicles.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__reference__grammar.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__containers.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__containers__locking-and-unlocking.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__containers__openable-lockable-door.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__containers__opening-and-closing.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__death.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__death__deadly-exits-and-rooms.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__death__kill-the-player.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__death__traits.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__devices.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__devices__switching-on-and-off.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__devices__traits.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__cutting-and-digging.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__giving-and-showing.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__lowering-and-raising.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__pushing-pulling-touching.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__putting-and-inserting.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__removing.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__taking-and-dropping.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__throwing.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__manipulation__traits.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__meta.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__meta__information.html
+[05:18:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__meta__saving-state.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__meta__turns-and-undo.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__movement.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__movement__climbing.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__movement__entering-and-exiting.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__movement__going.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__movement__traits.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__npcs.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__npcs__attacking-and-combat.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__npcs__eating-and-drinking.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__npcs__hiding.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__npcs__talking-asking-telling.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__npcs__traits.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__plugins.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__plugins__extensions.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__plugins__npc-and-state-machine-plugins.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__plugins__scheduler.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__plugins__turn-plugins-and-priority.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__reference.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__senses.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__senses__listening-and-smelling.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__senses__looking-and-examining.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__senses__searching-and-reading.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__senses__traits.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__traits.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__traits__structural-traits.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__wearing.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__wearing__traits.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__wearing__wearing-and-taking-off.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/learn__fernhill.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/learn__fernhill__browser.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/learn__fernhill__endings.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/learn__fernhill__people.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/learn__fernhill__state.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/learn__fernhill__things.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/learn__fernhill__time.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/learn__fernhill__world.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/play-themes/manifest.json
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/play-themes/modern-dark.css
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/play-themes/paper.css
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/play-themes/retro-terminal.css
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/play-themes/system-6.css
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/play-themes/system-6/fonts/ChicagoFLF.woff2
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/play-themes/system-6/fonts/FindersKeepers.woff2
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/testing-surface/surface.css
+[05:18:51] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/testing-surface/surface.js
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_128x128.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_16x16.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_16x16@2x.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_32x32.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/docs-index.json
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/docs.css
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/docs.js
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/images/chord-writer/app-icon.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/images/chord-writer/documentation.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/images/chord-writer/play-themes.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/images/chord-writer/play.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/images/chord-writer/publish.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/images/chord-writer/testing.png
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/index.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord-writer.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord-writer__building-playing-and-testing.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord-writer__publishing.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord-writer__your-first-story.html
+[05:18:51] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__containers-and-locks.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__containers-and-locks__locking-and-unlocking-with-a-key.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__containers-and-locks__opening-with-a-tool-in-the-command.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__devices-and-tools.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__devices-and-tools__cutting.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__devices-and-tools__digging.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__devices-and-tools__switching-on-and-off.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__devices-and-tools__turning.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__manipulation.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__manipulation__putting-and-inserting.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__manipulation__taking-and-dropping.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__meta.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__movement.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__senses.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__senses__examining-and-searching.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__senses__listening-and-smelling.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__social.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__social__asking-and-telling.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__social__attacking.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__social__giving-and-showing.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__social__throwing.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__cookbook__wearing.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__conditions.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__on-and-after.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__refusals.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__requirements.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__the-statements.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__the-when-suffix.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__topic-tables.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__what-a-clause-can-bind.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__behavior__while-once-before-after.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__conscience.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__continuation-prompts.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__conversation-threads.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__exchanges.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__feelings-and-knowledge.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__goals.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__greetings.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__influence-and-face-acts.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__initiative.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__manner.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__mood.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__personality-and-temperament.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__principles.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__characters-and-conversation__topic-recency.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__chapters.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__death.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__each-blocks.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__endings.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__hunger.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__ordinal-blocks.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__scoring.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__select-on-a-value.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__select-with-a-strategy.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__sequences.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__state-machines.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__flow__timers.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__project__multi-file-stories.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__reading.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__tooling.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__tooling__claims.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__tooling__migrating-from-removed-constructs.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__tooling__reading-diagnostics.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__tooling__sharpee-compose.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__tooling__sharpee-test.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__comments.html
+[05:18:52] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__define-action.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__define-condition.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__define-phrase.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__define-phrasebook.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__define-phrases.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__define-pronouns.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__define-trait.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__extend-action.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__remove-from-action.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__vocabulary__use.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__creating-things.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__doors.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__exits-and-blocked-exits.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__expanses.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__kinds-traits-and-settings.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__people.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__per-entity-phrase-overrides.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__placing-and-wearing.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__prose-paragraphs-and-markers.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__regions.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__sailing.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__scores-live-on-owners.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__sound-music-and-images.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__starting-state.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__states.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__the-first-visit-description.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__the-player-role.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__the-story-header.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__guide__world__vehicles.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__reference__grammar.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__containers.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__containers__locking-and-unlocking.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__containers__openable-lockable-door.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__containers__opening-and-closing.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__death.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__death__deadly-exits-and-rooms.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__death__kill-the-player.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__death__traits.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__devices.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__devices__switching-on-and-off.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__devices__traits.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__cutting-and-digging.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__giving-and-showing.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__lowering-and-raising.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__pushing-pulling-touching.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__putting-and-inserting.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__removing.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__taking-and-dropping.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__throwing.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__manipulation__traits.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__meta.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__meta__information.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__meta__saving-state.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__meta__turns-and-undo.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__movement.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__movement__climbing.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__movement__entering-and-exiting.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__movement__going.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__movement__traits.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__npcs.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__npcs__attacking-and-combat.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__npcs__eating-and-drinking.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__npcs__hiding.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__npcs__talking-asking-telling.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__npcs__traits.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__plugins.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__plugins__extensions.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__plugins__npc-and-state-machine-plugins.html
+[05:18:53] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__plugins__scheduler.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__plugins__turn-plugins-and-priority.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__reference.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__senses.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__senses__listening-and-smelling.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__senses__looking-and-examining.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__senses__searching-and-reading.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__senses__traits.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__traits.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__traits__structural-traits.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__wearing.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__wearing__traits.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/chord__stdlib__wearing__wearing-and-taking-off.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/learn__fernhill.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/learn__fernhill__browser.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/learn__fernhill__endings.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/learn__fernhill__people.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/learn__fernhill__state.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/learn__fernhill__things.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/learn__fernhill__time.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/docs-tab/pages/learn__fernhill__world.html
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/play-themes/manifest.json
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/play-themes/modern-dark.css
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/play-themes/paper.css
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/play-themes/retro-terminal.css
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/play-themes/system-6.css
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/play-themes/system-6/fonts/ChicagoFLF.woff2
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/play-themes/system-6/fonts/FindersKeepers.woff2
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/testing-surface/surface.css
+[05:18:54] EDIT: File changed via Bash — tools/ide/SharpeeIDE/Resources/testing-surface/surface.js
+[05:19:25] EDIT: File edited — tools/ide/web/testing-surface/build.mjs
+[05:19:25] EDIT: File edited — tools/ide/web/testing-surface/build.mjs
+[05:19:26] EDIT: File edited — tools/ide/web/docs-tab/build.mjs
+[05:19:26] EDIT: File edited — tools/ide/web/docs-tab/build.mjs
+[05:19:26] EDIT: File edited — tools/ide/vendor-play-themes.sh
+[05:19:26] EDIT: File edited — tools/ide/vendor-play-themes.sh
+[05:19:26] EDIT: File edited — tools/ide/vendor-play-themes.sh
+[05:19:27] EDIT: File edited — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[05:19:27] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[05:19:27] EDIT: File changed via Bash — tools/ide/vendor-play-themes.sh
+[05:19:27] EDIT: File changed via Bash — tools/ide/web/docs-tab/build.mjs
+[05:19:27] EDIT: File changed via Bash — tools/ide/web/testing-surface/build.mjs
+[05:20:10] EDIT: File edited — tools/ide/art/make-app-icon.sh
+[05:20:11] EDIT: File edited — tools/ide/art/make-app-icon.sh
+[05:20:11] EDIT: File edited — tools/ide/art/make-app-icon.sh
+[05:20:11] EDIT: File edited — tools/ide/art/make-app-icon.sh
+[05:20:11] EDIT: File edited — tools/ide/art/make-app-icon.sh
+[05:20:12] EDIT: File edited — tools/ide/package-avalonia.sh
+[05:20:12] EDIT: File edited — tools/ide/package-avalonia.sh
+[05:20:12] EDIT: File edited — tools/ide/package-avalonia-linux.sh
+[05:20:12] EDIT: File edited — tools/ide/linux/run-in-container.sh
+[05:20:13] EDIT: File edited — tools/ide/package-avalonia-linux-test.sh
+[05:20:13] EDIT: File edited — tools/ide/package-avalonia-linux-test.sh
+[05:20:13] EDIT: File edited — tools/ide/package-avalonia-linux-test.sh
+[05:20:13] EDIT: File edited — tools/ide/package-avalonia-linux-test.sh
+[05:20:14] EDIT: File edited — tools/ide/package-avalonia-linux-test.sh
+[05:20:14] EDIT: File edited — tools/ide/build-testing-surface.sh
+[05:20:14] EDIT: File edited — tools/ide/build-docs-tab.sh
+[05:20:14] EDIT: File edited — sonar-project.properties
+[05:20:15] EDIT: File edited — .sonarcloud.properties
+[05:20:25] EDIT: File edited — tools/ide/package-avalonia.sh
+[05:20:25] EDIT: File edited — tools/ide/package-avalonia-linux.sh
+[05:20:26] EDIT: File changed via Bash — .sonarcloud.properties
+[05:20:26] EDIT: File changed via Bash — sonar-project.properties
+[05:20:26] EDIT: File changed via Bash — tools/ide/art/make-app-icon.sh
+[05:20:26] EDIT: File changed via Bash — tools/ide/build-docs-tab.sh
+[05:20:26] EDIT: File changed via Bash — tools/ide/build-testing-surface.sh
+[05:20:26] EDIT: File changed via Bash — tools/ide/linux/run-in-container.sh
+[05:20:26] EDIT: File changed via Bash — tools/ide/package-avalonia-linux-test.sh
+[05:20:26] EDIT: File changed via Bash — tools/ide/package-avalonia-linux.sh
+[05:20:26] EDIT: File changed via Bash — tools/ide/package-avalonia.sh
+[05:21:04] EDIT: File edited — docs/architecture/adrs/adr-361-chord-syntax-is-closed-hatches-are-removed.md
+[05:21:05] EDIT: File edited — docs/architecture/adrs/adr-361-chord-syntax-is-closed-hatches-are-removed.md
+[05:21:05] EDIT: File edited — docs/architecture/adrs/adr-397-never-is-removed-from-the-claims-language.md
+[05:21:05] EDIT: File edited — docs/architecture/adrs/adr-397-never-is-removed-from-the-claims-language.md
+[05:21:05] EDIT: File edited — docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md
+[05:21:06] EDIT: File edited — docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md
+[05:21:06] EDIT: File edited — tools/ide/README.md
+[05:21:06] EDIT: File edited — tools/ide/README.md
+[05:21:17] EDIT: File changed via Bash — docs/architecture/adrs/INDEX.md
+[05:21:17] EDIT: File changed via Bash — docs/architecture/adrs/adr-361-chord-syntax-is-closed-hatches-are-removed.md
+[05:21:17] EDIT: File changed via Bash — docs/architecture/adrs/adr-397-never-is-removed-from-the-claims-language.md
+[05:21:17] EDIT: File changed via Bash — docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md
+[05:21:17] EDIT: File changed via Bash — tools/ide/README.md
+[05:21:39] EDIT: File edited — tools/ide/PaneHost/Hosting/RepoPaths.cs
+[05:21:39] EDIT: File edited — tools/ide/art/make-app-icon.sh
+[05:21:39] EDIT: File edited — tools/ide/vendor-play-themes.sh
+[05:21:40] EDIT: File edited — tools/ide/web/docs-tab/build.mjs
+[05:21:40] EDIT: File edited — tools/ide/README.md
+[05:21:50] TEST: Tests passed — 61 passing
+[05:28:34] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[05:28:44] EDIT: File edited — tools/ide/README.md
+[05:28:44] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[05:28:49] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[05:29:20] EDIT: File edited — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[05:43:01] EDIT: File changed via Bash — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[05:43:11] EDIT: File changed via Bash — docs/context/.session-state-30629e.json.UiYMyz
+[05:44:32] EDIT: File written — docs/context/session-20261205-2239-chord-ava-right-side-layout.md
+[05:45:26] EDIT: File written — .commit-files
+[05:45:27] EDIT: File written — .commit-msg
+[05:45:28] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+```

@@ -582,8 +582,30 @@ The order is real where stated:
   - `bash tools/ide/check-real-pages.sh` exits 0 with the Cards title, the log's verdict and the Game errors line quoted from the log.
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-1, AC-3, AC-4, AC-6 and AC-7.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-05)
+- **Demonstrated**: 2026-12-06, session d45e72, on `chord-ava-right-side-layout`, uncommitted over `c6acf888d`. The pin was re-read first: 4.3.0 in both `tools/ide/PaneHost/Shell/ChordVersionCheck.cs:34` and `packages/chord/src/version.ts` (`CHORD_LANGUAGE_VERSION`). Every count below is this session's own run of the named command on the final code.
+  - **Surface.** `npx vitest run --root tools/ide/web/testing-surface` printed "Test Files 32 passed (32), Tests 342 passed (342)"; the baseline is 296. `npx tsc -p tools/ide/web/testing-surface/tsconfig.json` printed nothing. `bash tools/ide/build-testing-surface.sh` rebuilt the bundle. Added: `tabs.test.ts` (6, AC-3's tab model and title), `boot-mode.test.ts` (4), `run-snapshot.test.ts` (26: the round trip, a second run replacing the first, a cleared run, the strip, `failureHeaderOf`, `RunSnapshotOutbox`), `turn-pacer.test.ts` (10). `tests/lock-gesture-real-path.test.ts` is unchanged and passes.
+  - **Mac.** `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`, with DOTNET_ROOT and the three real-path variables set, printed "Passed!  - Failed:     0, Passed:   839, Skipped:     0, Total:   839". Phase 4 ended at 809; 30 added.
+    - AC-4's strip, in `TestRunRouteTests.cs`: `the_strip_carries_a_run_button_and_no_verdict_and_the_button_is_off_until_a_storys_page_is_loaded`, `a_snapshot_from_the_testing_page_sets_the_strips_verdict_and_reaches_the_log_as_it_was_posted`, `a_second_runs_snapshot_replaces_the_first_on_the_strip_and_in_the_log`, `the_folded_strips_run_button_starts_a_run_and_leaves_the_work_tab_showing` (Play, World, Build).
+    - AC-6's "two tabs with no game error": the first of those, and the tab lists in `PlayErrorsRouteTests.cs` and `ReportGroupRouteTests.cs`.
+    - AC-7: `a_failing_run_opens_the_folded_group_on_test_run` and `a_passing_run_opens_nothing` (both through the vendored toolchain's real `sharpee test --tree --json`, the first on a tree with a claim planted to fail), `a_failing_run_changes_a_group_open_on_problems_to_test_run_at_the_height_it_had`, `open_on_test_run_the_group_changes_to_game_errors_when_a_game_error_arrives`, `between_builds_a_passing_run_does_not_fold_a_group_a_failing_run_opened`.
+    - AC-1 over Test run: `the_editor_stays_in_view_with_every_work_tab_and_every_report_tab_selected_in_turn` in `RightColumnRouteTests.cs`.
+    - `TestingSurfacePostsTests.cs` is unchanged and passes.
+  - **Real pages.** `bash tools/ide/check-real-pages.sh --timeout 420` (its default story is now `test-stories/orchard`) exited 0 and printed "passed — tests: picked line 4 of 4 (wait), settled=True; Cards title "Cards (wait)", names the picked line=True, showing cards, 17 card(s) shown", "passed — tests: test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True, sections derived rules, coverage, lens" and "passed — game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Test run, Game errors". `bash tools/ide/check-real-pages-test.sh` printed "56 passed, 0 failed" (13 before the phase), one log per defect the judge must catch.
+  - **Linux.** `bash tools/ide/linux/run-in-container.sh test` printed "Passed!  - Failed:     0, Passed:   839, Skipped:     0, Total:   839", the Mac's count. The container's `exit-state` was not run.
+  - **A defect found and fixed in the phase, at David's "a"** (to "Fix the visit in this phase"). A line visit in the Testing page stalled: on orchard the page's driver traced "boot line orccomb1: no opening in 15s" after 15.1 s, and the same run from a scratch worktree at `c6acf888d` printed the same trace, so it predated this work. With it, picking a line changed the tab and the title and bound none of the line's own cards (15 shown, the path's). The cause: the host relays records in batches, and the new game's opening can arrive in the same batch as the restart fence, before the driver has begun waiting for it. `tools/ide/web/testing-surface/src/turn-pacer.ts` (new) keeps a turn that lands between a driver fence and the driver's next wait. After it, the same run traces "boot line orccomb1: ok" after 0.1 s and the picked line shows 17 cards. The judge now requires each visit's trace to end `ok` or at the story's ending.
+  - **Changes from the deliverable as written.**
+    - The strip shows the verdict and the Run button whether the group is folded or open, because the log has no Run button of its own.
+    - The snapshot carries only what the log draws: each line keeps the one command its first failure names, and the baseline stays with the page.
+    - A row or a step in the log brings the Tests tab forward; the switch and its filter leave the work tab alone.
+    - No explainer: R-5 names neither Lines nor Cards, so the probe logs no explainer count.
+    - The real-page judge asks for more than the deliverable lists, because mutation-verification found each unproven: the Lines tab read back after its click, the strip's button reading Running, a row clicked in the log, the log's "failures only" switch both ways, and the page's reset.
+    - `tools/ide/check-real-pages.sh` defaults to `test-stories/orchard` (four lines); `test-stories/scullery` has one line and now fails the judge by design. `tools/ide/PaneHost/README.md`, `tools/ide/README.md` and the comment in `tools/ide/linux/run-in-container.sh` name orchard.
+    - Outside the Files list: `tools/ide/check-real-pages-test.sh`, `tools/ide/linux/run-in-container.sh` (a comment), `tools/ide/README.md`, `tools/ide/PaneHost/README.md`.
+  - **R-1 in this phase is Claude's reading, not David's words.** The page has the one reset (`resetRun` on its entry: the log, the colours on Lines, the failure list and the saved last run together), and the real-page run proves it empties all four. No build calls it; that is Phase 8's "the page resets the run as R-1 says". Until then a rebuild reloads the page and the last run is restored from the sidecar, as in 2.0.2. David was told this with the phase report and can correct it.
+  - **Fixed and rerun under the gate section's exception:** three assertions that Game errors is the strip's second tab (`ReportGroupRouteTests.cs` twice, `PlayErrorsRouteTests.cs` once; it is the third), and this session's own snapshot fixture, whose `cause` lacked fields the wire guard requires.
+  - **The mutation check** reported no RED, 3 YELLOW and 7 uncovered. Closed, except two things no real page proves: a step to a derived failure marking its row in the log, and the switch's filter text. Orchard has no failing derived rule to step to; `failureHeaderOf`'s cases cover the stop at the data level.
+  - **Dated notes written:** ADR-357 D6 and D10, ADR-408 D1 and its Consequences line, ADR-367 D6, ADR-277 D2. No header changed.
+- **Status**: DONE
 
 ### Phase 6: World becomes Map and Research, read from one generated document
 - **Tier**: Large
@@ -627,7 +649,7 @@ The order is real where stated:
   - `bash tools/ide/check-real-pages.sh` exits 0.
   - AC-8 in part (question 4's ignore case waits for Phase 7).
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-06)
 
 ### Phase 7: Question 4 — the nouns list in D7's words
 - **Tier**: Medium

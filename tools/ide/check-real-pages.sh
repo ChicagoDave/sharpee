@@ -1,31 +1,47 @@
 #!/usr/bin/env bash
 # check-real-pages.sh — the one judge of what Chord Ava's REAL pages did in an
-# `--app-exit-state` run (ADR-411 D12, AC-6).
+# `--app-exit-state` run (ADR-411 D12; AC-3, AC-4, AC-6).
 #
 # Purpose: the headless tests have no web engine, so the only check that runs
-# the real Play page is the app's own exit-state run, which has the page throw
-# and logs what reached the window. Until this script nothing read that log.
-# It passes a run only when the log shows ONE error listed in the report
-# group's Game errors tab, with the group open on that tab, AFTER the Play page
-# itself threw.
+# the real pages is the app's own exit-state run, which drives them and logs
+# what reached the window. Until this script nothing read that log. It passes
+# a run only when the log shows both of these:
+#   - THE GAME ERROR: ONE error listed in the report group's Game errors tab,
+#     with the group open on that tab, AFTER the Play page itself threw.
+#   - THE TESTS TAB AND THE TEST RUN LOG: the Testing page showed its Lines and
+#     Cards tabs and no run column; a line other than the first was picked in
+#     Lines, its cards showed under a Cards title naming it, and the page's
+#     driver finished the visit that binds them; a run started
+#     from the report group's strip with Play selected finished with Play
+#     still selected; the Test run log's own page drew that run's verdict, in
+#     the strip's words, over a row per line; a row clicked in the log showed
+#     that line's cards; the log's "failures only" switch narrowed Lines and
+#     widened it again; and the page's reset emptied the strip, the log, the
+#     colours on Lines and the saved last run together.
 #
 # Public interface:
 #   check-real-pages.sh [<story-folder>] [--timeout SECONDS]
 #       Run the checkout build's `--app-exit-state` on a scratch copy of the
-#       story (default: test-stories/scullery) and judge its log. This opens
-#       the app's window for a few seconds. Needs DOTNET_ROOT and
-#       SHARPEE_IDE_TOOLCHAIN in the environment (tools/ide/PaneHost/README.md).
+#       story (default: test-stories/orchard, whose tree has more than one
+#       line) and judge its log. This opens the app's window for a minute or
+#       so. Needs DOTNET_ROOT and SHARPEE_IDE_TOOLCHAIN in the environment
+#       (tools/ide/PaneHost/README.md).
 #   check-real-pages.sh --log <shell-log.txt>
 #       Judge a log a run already wrote. tools/ide/linux/run-in-container.sh
 #       calls this form on its own run's log, so the Mac and the container are
 #       judged by the same lines.
 #
-#   Exit 0: the run passed, and the Game errors line is printed.
+#   Exit 0: the run passed; the Cards title, the Test run log's verdict and
+#           the Game errors line are printed.
 #   Exit 1: the log does not show it; the reason is on standard error.
 #   Exit 2: the script was misused or could not run the app at all.
 #
+# THE STORY NEEDS TWO LINES. Picking a line other than the first is part of
+# what is judged, so a story whose test tree is one line fails here by design.
+#
 # THE LINES IT READS are written by ProbePlayErrorsAsync in
-# tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs. Change the wording there
+# tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs and by ProbeTestsAsync in
+# tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs. Change the wording there
 # and here together; check-real-pages-test.sh holds a log of each kind.
 #
 # Owner context: tools/ide — the Avalonia desktop head's local gates.
@@ -41,11 +57,175 @@ readonly OPEN_ON='report group open on Game errors'
 readonly PROBE_FAILED='game errors: FAILED'
 readonly DONE='app exit state: done'
 
+readonly TESTS_FAILED='tests: FAILED'
+readonly TESTS_TABS='tests: tabs Lines | Cards ('
+readonly TESTS_NO_RUN_COLUMN='run column elements in the Tests page: 0'
+readonly TESTS_LINES='tests: Lines tab clicked: '
+readonly TESTS_PICKED='tests: picked line '
+readonly TESTS_PICKED_VISIT="tests: the picked line's visit ended: "
+readonly TESTS_ROW='tests: log row clicked ('
+readonly TESTS_ROW_VISIT="tests: the row's line's visit ended: "
+readonly TESTS_SWITCH='tests: failures only switched in the log ('
+readonly TESTS_RESET='tests: run reset: '
+readonly TESTS_STARTED='tests: run from the strip with '
+readonly TESTS_FINISHED='tests: run finished='
+readonly TESTS_LOG='tests: test run log: verdict "'
+
 misuse() { printf 'check-real-pages: %s\n' "$*" >&2; exit 2; }
 fails()  { printf 'check-real-pages: FAILED — %s\n' "$*" >&2; exit 1; }
 
-# judge_log <log> — exit 0 with the Game errors line printed, or exit 1 saying
-# what the log lacks. Reads the log and nothing else.
+# said <line> — a log line without its leading timestamp, for quoting.
+said() { printf '%s' "$1" | sed 's/^\[[^]]*\] *//'; }
+
+# judge_visit <log> <line prefix> <which line> — how the Testing page's driver
+# said a line's visit ended. A visit passes when the driver ends it `ok`, or
+# says the story ended on the way (a line that reaches an Ending is finished,
+# not failed). Anything else — a turn that never landed, no opening, no trace
+# at all — is a visit that left the line's own cards unbound.
+judge_visit() {
+  local log="$1" prefix="$2" which="$3" ended
+  ended="$(grep -F -m1 -- "$prefix" "$log" || true)"
+  [ -n "$ended" ] \
+    || fails "the log does not say how the visit to $which ended. Log: $log"
+  case "$ended" in
+    *': ok'|*': ended on its own cards'|*': ended during its prefix') ;;
+    *) fails "the visit to $which did not finish: $(said "$ended"). Log: $log" ;;
+  esac
+}
+
+# judge_tests <log> — the Tests tab and the Test run log on the real pages
+# (ADR-411 AC-3, AC-4). Exit 1 saying what the log lacks; on a pass, sets
+# TESTS_PICKED_LINE and TESTS_LOG_LINE to the two lines worth quoting.
+judge_tests() {
+  local log="$1"
+
+  if grep -qF -- "$TESTS_FAILED" "$log"; then
+    fails "the Tests probe could not do its work: $(said "$(grep -F -m1 -- "$TESTS_FAILED" "$log")"). Log: $log"
+  fi
+
+  local tabs
+  tabs="$(grep -F -m1 -- "$TESTS_TABS" "$log" || true)"
+  [ -n "$tabs" ] \
+    || fails "the log has no '$TESTS_TABS' line, so the real Testing page never showed its Lines and Cards tabs. Log: $log"
+  case "$tabs" in
+    *"$TESTS_NO_RUN_COLUMN") ;;
+    *) fails "the Tests page still holds a run column: $(said "$tabs"). Log: $log" ;;
+  esac
+
+  # The Lines tab must have come forward for its click: without this, "its
+  # cards showed" below would also be true of a page that never left Cards.
+  local lines
+  lines="$(grep -F -m1 -- "$TESTS_LINES" "$log" || true)"
+  case "$lines" in
+    *'showing lines, cards pane hidden=true,'*) ;;
+    *) fails "the Lines tab did not come forward when it was clicked: $(said "${lines:-no such line}"). Log: $log" ;;
+  esac
+
+  local picked
+  picked="$(grep -F -m1 -- "$TESTS_PICKED" "$log" || true)"
+  [ -n "$picked" ] \
+    || fails "the log picks no line in the Lines tab. Log: $log"
+  case "$picked" in
+    *'settled=True'*) ;;
+    *) fails "the picked line never finished loading: $(said "$picked"). Log: $log" ;;
+  esac
+  case "$picked" in
+    *'Cards title "Cards (main line)"'*)
+      fails "a line other than the first was picked and the Cards tab still names the main line: $(said "$picked"). Log: $log" ;;
+  esac
+  case "$picked" in
+    *'Cards title "Cards ('*')", names the picked line=True, showing cards, '*) ;;
+    *) fails "picking a line did not show its cards under a title naming it: $(said "$picked"). Log: $log" ;;
+  esac
+  case "$picked" in
+    *', 0 card(s) shown') fails "the picked line shows no cards: $(said "$picked"). Log: $log" ;;
+  esac
+
+  # The title and the tab change before the visit runs, so they do not say the
+  # line's own cards arrived: the page's driver says how the visit ended.
+  judge_visit "$log" "$TESTS_PICKED_VISIT" "the line picked in Lines"
+
+  local started
+  started="$(grep -F -m1 -- "$TESTS_STARTED" "$log" || true)"
+  [ -n "$started" ] \
+    || fails "the log starts no run from the report group's strip. Log: $log"
+  case "$started" in
+    *'with Play selected:'*'started=True'*) ;;
+    *) fails "the strip's Run button did not start a run with Play selected: $(said "$started"). Log: $log" ;;
+  esac
+  case "$started" in
+    *'button read Running=True') ;;
+    *) fails "the strip's button never read Running while the run was in flight: $(said "$started"). Log: $log" ;;
+  esac
+
+  local finished
+  finished="$(grep -F -m1 -- "$TESTS_FINISHED" "$log" || true)"
+  case "$finished" in
+    *'run finished=True, work tab still Play;'*) ;;
+    *) fails "the run started from the strip did not finish with Play still selected: $(said "${finished:-no such line}"). Log: $log" ;;
+  esac
+  case "$finished" in
+    *'strip verdict ""'*) fails "the run finished and the strip shows no verdict: $(said "$finished"). Log: $log" ;;
+  esac
+
+  local drawn
+  drawn="$(grep -F -m1 -- "$TESTS_LOG" "$log" || true)"
+  [ -n "$drawn" ] \
+    || fails "the log reads nothing back from the Test run log's page. Log: $log"
+  case "$drawn" in
+    *'verdict "none"'*|*'verdict "not run yet"'*|*'verdict "no tests yet"'*|*'verdict ""'*)
+      fails "the Test run log drew no verdict for the run: $(said "$drawn"). Log: $log" ;;
+  esac
+  case "$drawn" in
+    *'", 0 line row(s),'*) fails "the Test run log drew no row for any line: $(said "$drawn"). Log: $log" ;;
+  esac
+  case "$drawn" in
+    *'same as the strip=True'*) ;;
+    *) fails "the Test run log and the strip do not word the verdict the same: $(said "$drawn"). Log: $log" ;;
+  esac
+
+  # What the author does in the log reaches the Testing page (ADR-411 D4).
+  local row
+  row="$(grep -F -m1 -- "$TESTS_ROW" "$log" || true)"
+  [ -n "$row" ] \
+    || fails "the log clicks no row in the Test run log. Log: $log"
+  case "$row" in
+    *'Tests came forward=True, settled=True, Cards title "Cards ('*')", names that line=True, changed from "'*'"=True, showing cards') ;;
+    *) fails "a row clicked in the Test run log did not show that line's cards in the Tests tab: $(said "$row"). Log: $log" ;;
+  esac
+
+  judge_visit "$log" "$TESTS_ROW_VISIT" "the line whose row was clicked in the Test run log"
+
+  local switched
+  switched="$(grep -F -m1 -- "$TESTS_SWITCH" "$log" || true)"
+  [ -n "$switched" ] \
+    || fails "the log never moves the Test run log's 'failures only' switch. Log: $log"
+  case "$switched" in
+    *'Lines narrowed=True, '*' off again: widened=True, '*', as before=True') ;;
+    *) fails "the Test run log's 'failures only' switch did not narrow the Lines tab and widen it again: $(said "$switched"). Log: $log" ;;
+  esac
+
+  # The reset empties everything the run produced, together (the plan's R-1).
+  local reset
+  reset="$(grep -F -m1 -- "$TESTS_RESET" "$log" || true)"
+  [ -n "$reset" ] \
+    || fails "the log never resets the run. Log: $log"
+  case "$reset" in
+    *'Lines tinted before=0 '*|*'saved last run before=False'*)
+      fails "the run's reset had nothing to empty, so it proves nothing: $(said "$reset"). Log: $log" ;;
+  esac
+  case "$reset" in
+    *'page answered reset; strip emptied=True, strip verdict "", log verdict "not run yet", Lines tinted before='*' after=0, saved last run before=True after=False') ;;
+    *) fails "the run's reset left part of the run behind: $(said "$reset"). Log: $log" ;;
+  esac
+
+  TESTS_PICKED_LINE="$(said "$picked")"
+  TESTS_LOG_LINE="$(said "$drawn")"
+}
+
+# judge_log <log> — exit 0 with the Cards title, the Test run log's verdict and
+# the Game errors line printed, or exit 1 saying what the log lacks. Reads the
+# log and nothing else.
 judge_log() {
   local log="$1"
   [ -f "$log" ] || misuse "no log at '$log'."
@@ -74,7 +254,13 @@ judge_log() {
     *) fails "the error was listed, but the report group did not open on Game errors: ${listed#*] }. Log: $log" ;;
   esac
 
-  printf 'check-real-pages: passed — %s\n' "$(printf '%s' "$listed" | sed 's/^\[[^]]*\] *//')"
+  TESTS_PICKED_LINE=""
+  TESTS_LOG_LINE=""
+  judge_tests "$log"
+
+  printf 'check-real-pages: passed — %s\n' "$TESTS_PICKED_LINE"
+  printf 'check-real-pages: passed — %s\n' "$TESTS_LOG_LINE"
+  printf 'check-real-pages: passed — %s\n' "$(said "$listed")"
 }
 
 # run_and_judge <story-folder> <limit> — the checkout build's exit-state run on
@@ -138,5 +324,5 @@ if [ -n "$log" ]; then
   [ -z "$story_folder" ] || misuse "--log judges a log; it takes no story folder. $USAGE"
   judge_log "$log"
 else
-  run_and_judge "${story_folder:-$REPO_ROOT/test-stories/scullery}" "$limit"
+  run_and_judge "${story_folder:-$REPO_ROOT/test-stories/orchard}" "$limit"
 fi

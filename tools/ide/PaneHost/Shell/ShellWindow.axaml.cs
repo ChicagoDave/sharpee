@@ -209,8 +209,11 @@ public partial class ShellWindow : Window
     /// <summary>The host→page half of the testing round trip; see <see cref="PaneRelay"/>.</summary>
     private readonly PaneRelay _relay;
 
-    /// <summary>The run column's own delivery queue — same ordering problem, different entry point.</summary>
+    /// <summary>The run's own delivery queue into the Testing page — same ordering problem, different entry point.</summary>
     private readonly PaneRelay _runRelay;
+
+    /// <summary>The Test run log's delivery queue: the Testing page's snapshots, in the order it posted them (ShellWindow.TestRun.cs).</summary>
+    private readonly PaneRelay _logRelay;
 
     /// <summary>How many messages each shim handler has posted to the host this run.</summary>
     private readonly Dictionary<string, int> _paneMessages = new();
@@ -282,9 +285,12 @@ public partial class ShellWindow : Window
         _door.Configure(PlayWeb);
         _door.Configure(TestingWeb);
         _door.Configure(DocsWeb);
+        _door.Configure(TestRunWeb);
         _relay = new PaneRelay(script => _door.EvaluateAsync(TestingWeb, script), _log.Line);
         _runRelay = new PaneRelay(
             script => _door.EvaluateAsync(TestingWeb, script), _log.Line, RunLineBatch);
+        _logRelay = new PaneRelay(
+            script => _door.EvaluateAsync(TestRunWeb, script), _log.Line, RunSnapshotBatch);
         _door.MessageReceived += OnPaneMessage;
 
         RightTabs.Tabs = Enum.GetNames<RightTab>();
@@ -1327,6 +1333,9 @@ public partial class ShellWindow : Window
         _testingLoad = null;
         _playLoad = null;
         PlayHeader.SetLoaded(false);
+        // The run belonged to the page being replaced: the strip and the log show none until
+        // the new page posts its own.
+        ForgetTestRun();
 
         // With no story — and with one that is not built yet — the door still opens, on the
         // docs alone. Docs is the one pane that needs no story, and a person with nothing
@@ -1342,6 +1351,8 @@ public partial class ShellWindow : Window
                 Report($"{_project.Id} is not built yet. Story ▸ Build ({MenuShapes.Modifier(_menuShape)}+B) builds it.");
 
             await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
+            // The log needs no story's bundle, so its tab is never a blank view.
+            await LoadTestRunLogAsync();
             RightTabs.ActiveIndex = (int)RightTab.Docs;
             await ShowRightTabAsync(RightTab.Docs);
             return;
@@ -1384,8 +1395,12 @@ public partial class ShellWindow : Window
         var play = loadPlay && await NavigateAsync(PlayWeb, _door.PaneUri(PaneServer.PlayScheme, "index.html"), TimeSpan.FromSeconds(15));
         PlayHeader.SetLoaded(play);
         var docs = await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
+        // The log before the page that feeds it, so the page's first snapshot has a reader.
+        var testRunLog = await LoadTestRunLogAsync();
         var testing = await NavigateAsync(TestingWeb, _door.PaneUri(PaneServer.PlayScheme, "index-testing.html"), TimeSpan.FromSeconds(20));
-        _log.Line($"panes: loaded — play={(loadPlay ? play.ToString() : "skipped (Play after build is off)")}, docs={docs}, testing={testing}");
+        RefreshTestRunStrip();
+        _log.Line($"panes: loaded — play={(loadPlay ? play.ToString() : "skipped (Play after build is off)")}, docs={docs}, "
+                  + $"test run log={testRunLog}, testing={testing}");
 
         // With Play after build off, the build's own tab stays forward rather than a Play pane
         // still showing the previous build.
@@ -1776,48 +1791,59 @@ public partial class ShellWindow : Window
         Report("cancel: requested.");
     }
 
-    /// <summary>Test ▸ Run Tests: runs the story's suite as a tree in the Testing tab, its results streamed.</summary>
+    /// <summary>
+    /// Test ▸ Run Tests and the report group's Run button: runs the story's suite as a tree,
+    /// its results streamed to the Testing page and shown in the Test run log. The work tab
+    /// the author is on does not change (ADR-411 D4: a run can be started and read from any
+    /// tab).
+    /// </summary>
     /// <param name="awaitFinish">
     /// True to return only once the run has finished (the `--app-exit-state` probe logs its
-    /// streamed result); the menu item returns as soon as the run has started.
+    /// streamed result); the menu item and the button return as soon as the run has started.
     /// </param>
-    internal async Task RunTestsAsync(bool awaitFinish = false)
+    /// <returns>True when the run started; false when there was nothing to run or the page refused.</returns>
+    internal async Task<bool> RunTestsAsync(bool awaitFinish = false)
     {
-        if (_project is not { } project) { Report("tests: nothing is open."); return; }
-
-        // Test ▸ Run Tests runs the story's suite as a tree through the Testing tab's own Run
-        // button, so the page's guards stay authoritative and the results stream into its run
-        // column (`sharpee test … --tree --json`, RunTreeTestsForSurfaceAsync). It is the only
-        // run the IDE offers — the macOS head's runTestsInSurface. A flat `sharpee test <folder>`
-        // into the log was what this ran before: it fails every transcript that continues a parent.
-        RightTabs.ActiveIndex = (int)RightTab.Tests;
-        await ShowRightTabAsync(RightTab.Tests);
+        if (_project is not { } project) { Report("tests: nothing is open."); return false; }
         if (!project.IsBuilt)
         {
-            Report("tests: build the story first — the Testing tab runs its suite against the built story.");
-            return;
+            Report("tests: build the story first — the suite runs against the built story.");
+            return false;
         }
 
+        // The run goes through the Testing page's own guarded run, so the page's guards stay
+        // authoritative (one run at a time, never during a replay) and there is one run path:
+        // the page begins the run and asks for the stream (`sharpee test … --tree --json`,
+        // RunTreeTestsForSurfaceAsync). It is the only run the IDE offers. A flat
+        // `sharpee test <folder>` was what this ran once: it fails every transcript that
+        // continues a parent.
         var finished = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _surfaceRunFinished = finished;
-        var clicked = await EvaluateAsync(TestingWeb, RunButtonClick);
-        if (clicked != "\"clicked\"" && clicked != "clicked")
+        var answer = (await EvaluateAsync(TestingWeb, StartRunScript)).Trim('"');
+        if (answer != "started")
         {
             _surfaceRunFinished = null;
-            Report("tests: the Testing tab's Run button is not ready — open the Testing tab once the story has loaded.");
-            return;
+            Report(answer == "busy"
+                ? "tests: a run or a replay is under way — run again when it has finished."
+                : "tests: the Tests page is not ready — run again once the story has loaded.");
+            return false;
         }
-        Report("tests: running the suite in the Testing tab");
-        if (!awaitFinish) return;
+        Report("tests: running the suite");
+        if (!awaitFinish) return true;
 
         var ok = await finished.Task.WaitAsync(TimeSpan.FromMinutes(10));
-        Report($"— tests {(ok ? "passed" : "failed")}: {_runRelay.Delivered} line(s) streamed into the Testing tab");
+        Report($"— tests {(ok ? "passed" : "failed")}: {_runRelay.Delivered} line(s) streamed into the Tests page");
+        return true;
     }
 
-    /// <summary>Presses the Testing tab's Run button, answering whether it was there and enabled.</summary>
-    internal const string RunButtonClick =
-        "(function(){var b=document.getElementById('ts-run-btn');"
-        + "if(!b||b.disabled)return 'unavailable';b.click();return 'clicked';})()";
+    /// <summary>
+    /// Calls the Testing page's guarded run (web/testing-surface/src/main.ts, startRun): it
+    /// answers `started` or `busy`, and this script answers `unavailable` when the page has
+    /// not booted far enough to offer it.
+    /// </summary>
+    internal const string StartRunScript =
+        "(function(){var s=window.__sharpeeTestingSurface;"
+        + "return s&&typeof s.run==='function'?s.run():'unavailable';})()";
 
     /// <summary>Completed with the run's outcome when a Run Tests started from the menu finishes.</summary>
     private TaskCompletionSource<bool>? _surfaceRunFinished;
@@ -1915,12 +1941,16 @@ public partial class ShellWindow : Window
         // it wrote that page's view state, tree files or fixes into the wrong story (GH #855).
         // The macOS head never meets this: it builds a new surface, view and sidecar per
         // story (MainWindow.swift ensureTestingSurface), so a late post reaches the old one.
+        //
+        // The Test run log is the same story's page in a second view, served by the same
+        // server, so its posts are held to the same load.
         var fromTesting = ReferenceEquals(message.View, TestingWeb);
-        var load = fromTesting ? _testingLoad : null;
-        if (fromTesting && (load is null || !string.Equals(message.Load, load.LoadId, StringComparison.Ordinal)))
+        var fromLog = ReferenceEquals(message.View, TestRunWeb);
+        var load = fromTesting || fromLog ? _testingLoad : null;
+        if ((fromTesting || fromLog) && (load is null || !string.Equals(message.Load, load.LoadId, StringComparison.Ordinal)))
         {
-            _refusedTestingLoads.Add(message.Load);
-            _log.Line($"testing: refused a {message.Handler} post from load {message.Load ?? "<none>"} — "
+            if (fromTesting) _refusedTestingLoads.Add(message.Load);
+            _log.Line($"{(fromLog ? "test run log" : "testing")}: refused a {message.Handler} post from load {message.Load ?? "<none>"} — "
                       + $"the pane shows {load?.LoadId ?? "no story's page"}");
             return;
         }
@@ -1946,25 +1976,60 @@ public partial class ShellWindow : Window
             // current, and its click must not reveal or fix a line in the new story.
             var acting = load is not null && load.Project == _project;
 
+            // THE TEST RUN LOG POSTS THREE THINGS AND NO OTHERS (ADR-411 D4): a gesture for the
+            // Testing page, a source request and a lens edit. It folds nothing and owns nothing,
+            // so a run request, a tree write, a view state or a lock step arriving from its view
+            // is not acted on, whatever its body says. The Testing page is the tree's only
+            // writer and the sidecar's only author.
+            if (fromLog)
+            {
+                if (message.Handler != "testingSurface" || !acting)
+                {
+                    // Nothing to route: a console line, or a click from a story no longer open.
+                }
+                else if (TestingSurfacePosts.ReadLogGesture(message.Body) is { } gesture)
+                {
+                    _ = ForwardLogGestureAsync(gesture);
+                }
+                else if (TestingSurfacePosts.ReadOpenSource(message.Body) is { } logOpen)
+                {
+                    _ = RevealAsync(new IndexSpan(logOpen.File, logOpen.Line, 1), logOpen.Phrase);
+                }
+                else if (TestingSurfacePosts.ReadApplyFix(message.Body) is { } logFix)
+                {
+                    _ = ApplyLensFixAsync(logFix);
+                }
+                else
+                {
+                    _log.Line($"test run log: a {Trim(message.Body, 60)} post is not one the log makes — not acted on");
+                }
+            }
             // The page's view state persists to the sidecar (#586), as the shipping app's
             // TestingSurfaceViewController does with its `state` posts.
-            if (message.Handler == "testingSurface"
+            else if (message.Handler == "testingSurface"
                 && load is not null
                 && TestingSurfacePosts.ReadViewState(message.Body) is { } state)
             {
                 load.Store.UpdateViewState(state);
             }
-
-            // The surface's Run button. Its post had no handler here at all, so the button
-            // could only sit at "Running…" — the shipping app answers it in
-            // TestingSurfaceViewController.startRun.
-            if (message.Handler == "testingSurface"
+            // The run as the Testing page holds it now (ADR-411 D4): the strip takes its
+            // verdict, and the snapshot goes to the Test run log as the text it arrived as.
+            else if (message.Handler == "testingSurface"
+                && fromTesting
+                && TestingSurfacePosts.ReadRunLog(message.Body) is { } runLog)
+            {
+                ShowRunSnapshot(runLog);
+            }
+            // The page asks for the run it has just begun: the report group's Run button and
+            // Test ▸ Run Tests both go through the page's own guarded run (RunTestsAsync), and
+            // this is its request for the stream.
+            else if (message.Handler == "testingSurface"
                 && acting
                 && LooksLikeRunRequest(message.Body))
             {
                 _ = RunTreeTestsForSurfaceAsync();
             }
-            // A span clicked in the run column (GH #524 Phase 2): the same reveal the Index
+            // A span clicked in a page of the testing surface (GH #524 Phase 2): the same reveal the Index
             // tab's rows use — the file is relative to the story folder, null for the story.
             // A lens card's request also names its phrase, which the reveal selects (ADR-408 D9).
             else if (message.Handler == "testingSurface"
@@ -2018,8 +2083,8 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// True when a `testingSurface` post is the run column's request. The surface posts
-    /// `{run:true}`; every other post on this handler is view state.
+    /// True when a `testingSurface` post is the Testing page's request for a run's stream.
+    /// The page posts `{run:true}` once it has begun a run.
     /// </summary>
     /// <param name="body">The raw JSON the page posted.</param>
     private static bool LooksLikeRunRequest(string body)
@@ -2035,7 +2100,7 @@ public partial class ShellWindow : Window
         }
     }
 
-    /// <summary>One batch of NDJSON run lines, folded into the run column in arrival order.</summary>
+    /// <summary>One batch of NDJSON run lines, folded by the Testing page in arrival order.</summary>
     /// <param name="batch">Raw NDJSON lines, each already a JSON string literal.</param>
     private static string RunLineBatch(IReadOnlyList<string> batch) =>
         "for (var l of [" + string.Join(",", batch) + "])"
@@ -2043,14 +2108,14 @@ public partial class ShellWindow : Window
         + " && window.__sharpeeTestingSurface.runLine(l)";
 
     /// <summary>
-    /// Ends the run column, so the Run button leaves "Running…" whatever happened. The exit
+    /// Ends the run in the Testing page, so the Run button leaves "Running…" whatever happened. The exit
     /// is sequenced behind the stream: the process returns before the relay's final batch
     /// has reached the page, and an exit that overtakes `run-end` makes the surface report
     /// a stream that "ended without completing" over one it received whole (GH #535).
     /// </summary>
     /// <param name="ok">True when the run finished and passed.</param>
     /// <param name="note">Why it did not start or did not pass, or null.</param>
-    private async Task FinishSurfaceRunAsync(bool ok, string? note = null)
+    internal async Task FinishSurfaceRunAsync(bool ok, string? note = null)
     {
         await _runRelay.WhenDrainedAsync();
         _surfaceRunFinished?.TrySetResult(ok);
@@ -2060,6 +2125,11 @@ public partial class ShellWindow : Window
         await _door.EvaluateAsync(TestingWeb,
             "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.runExit"
             + $" && window.__sharpeeTestingSurface.runExit({arguments})");
+
+        // A failing run is news, and its tab is Test run (ADR-411 D10): the group opens on
+        // it, or changes to it from another tab. A passing run opens nothing and folds
+        // nothing. The outcome is the host's own: the run's exit, or why it never started.
+        if (!ok) OpenReportGroupOn(ReportTab.TestRun);
     }
 
     /// <summary>
@@ -2129,8 +2199,9 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Runs the story's tree document for the testing surface's own Run button, streaming
-    /// the CLI's NDJSON into the run column line by line.
+    /// Runs the story's tree document for a run the Testing page has begun, streaming the
+    /// CLI's NDJSON into the page line by line; the page folds it and posts what the Test
+    /// run log draws.
     ///
     /// The arguments are the shipping app's (Test/TestRunner.swift, treeRunArguments):
     /// `--capture-output` is what puts the story's words on a passing turn, and
@@ -2536,67 +2607,43 @@ public partial class ShellWindow : Window
         // PUBLISH: a real `sharpee publish` through the tab, to a zip outside the story.
         await ProbePublishAsync(project);
 
-        // The RUN BUTTON, clicked in the page — the path the menu item never exercises.
-        // Its post had no handler at all until 2026-09-18, so the button could only sit at
-        // "Running…"; this clicks the real element and reads the real button back.
-        await ShowRightTabAsync(RightTab.Tests);
-        var beforeLabel = await EvaluateAsync(TestingWeb,
-            "(document.getElementById('ts-run-btn')||{}).textContent");
-        // The surface declines a run while its own driver is replaying (onRun bails on
-        // driverBusy/replayActive), so the click is retried until it takes rather than
-        // reported as a refusal the host caused.
-        var clicked = "not-attempted";
-        for (var attempt = 0; attempt < 60; attempt++)
-        {
-            clicked = await EvaluateAsync(TestingWeb,
-                "(function(){var b=document.getElementById('ts-run-btn');"
-                + "if(!b) return 'no-button'; b.click(); return b.textContent;})()") ?? "null";
-            if (clicked.Contains("Running", StringComparison.Ordinal)) break;
-            await Task.Delay(500);
-        }
-        _log.Line($"  run button: before={beforeLabel}, on click={clicked}");
+        // THE TESTS TAB AND THE TEST RUN LOG, on the real pages (ADR-411 AC-3, AC-4): the two
+        // tabs, a line picked in Lines, and a run started from the report group's strip with
+        // Play selected — the path the menu item above never exercises, because it goes
+        // through the strip's own button.
+        var showingLine = await ProbeTestsAsync();
 
-        var settled = false;
-        for (var wait = 0; wait < 600 && !settled; wait++)
-        {
-            var label = await EvaluateAsync(TestingWeb,
-                "(document.getElementById('ts-run-btn')||{}).textContent");
-            settled = label is not null && !label.Contains("Running", StringComparison.Ordinal);
-            if (!settled) await Task.Delay(200);
-        }
-        var afterLabel = await EvaluateAsync(TestingWeb,
-            "(document.getElementById('ts-run-btn')||{}).textContent");
-        var column = await EvaluateAsync(TestingWeb,
+        // The whole of what the log drew, and the exit behind the stream (GH #535): a note
+        // here after a stream that ended with `run-end` means the exit signal overtook the
+        // relay's last batch.
+        var column = await EvaluateAsync(TestRunWeb,
             "JSON.stringify({rows:document.querySelectorAll('#ts-run-results *').length,"
             + "text:(document.getElementById('ts-run-results')||{}).innerText||''})");
-        _log.Line($"  run button: settled={settled}, after={afterLabel}, relayed={_runRelay.Delivered} line(s)");
-        _log.Line($"  run column: {Trim(column, 200)}");
-        // The exit must land behind the stream (GH #535): a note here after a stream that
-        // ended with `run-end` means the exit signal overtook the relay's last batch.
-        var runNote = await EvaluateAsync(TestingWeb,
+        _log.Line($"  test run log: {Trim(column, 200)} (relayed {_runRelay.Delivered} line(s) to the Tests page)");
+        var runNote = await EvaluateAsync(TestRunWeb,
             "(function(){var n=document.querySelector('#ts-run-results .ts-run-note');"
             + "return n ? n.textContent : '<none>';})()");
         _log.Line($"  run note after exit: {runNote} (relay drained before runExit: {_runRelay.WhenDrainedAsync().IsCompleted})");
 
-        // The DERIVED TIER in the run column (GH #524): the three ratios and the section
-        // headers read back from the page, then a real span link clicked — its post travels
+        // The DERIVED TIER in the log (GH #524): the three ratios and the section headers
+        // read back from the log's page, then a real span link clicked — its post travels
         // OnPaneMessage → RevealAsync, so the editor's caret must land on the span's line.
         // The sections fold while they hold no failure (finding C-4); open derived and
         // coverage so their ratios and span links are on the page to read and click.
-        await EvaluateAsync(TestingWeb,
+        await EvaluateAsync(TestRunWeb,
             "['derived','coverage'].forEach(function(k){var f=document.querySelector('[data-ts-section=\"'+k+'\"]');"
             + "if(f&&f.dataset.tsOpen!=='true') f.querySelector('.ts-fold-head').click();}); true");
-        var ratios = await EvaluateAsync(TestingWeb,
+        var ratios = await EvaluateAsync(TestRunWeb,
             "Array.from(document.querySelectorAll('.ts-cov-ratio, .ts-derived-ratio')).map(function(e){return e.textContent;}).join('|')");
-        var sections = await EvaluateAsync(TestingWeb,
+        var sections = await EvaluateAsync(TestRunWeb,
             "Array.from(document.querySelectorAll('.ts-fold-title')).map(function(e){return e.textContent;}).join('|')");
         _log.Line($"  derived tier: ratios={ratios}, sections={Trim(sections ?? "<none>", 160)}");
-        var link = await EvaluateAsync(TestingWeb,
+        var link = await EvaluateAsync(TestRunWeb,
             "(function(){var a=document.querySelector('#ts-run-results .ts-src');"
             + "if(!a) return 'none'; a.click(); return a.textContent;})()") ?? "null";
         if (link is "none" or "null")
         {
-            _log.Line("  span click: no span link in the run column");
+            _log.Line("  span click: no span link in the test run log");
         }
         else
         {
@@ -2613,6 +2660,11 @@ public partial class ShellWindow : Window
             _log.Line($"  span click: \"{link}\" → {Path.GetFileName(_documents[_activeDocument].Path)}:{caretLine} "
                       + (caretLine == wanted ? "(revealed)" : $"(NOT revealed — wanted {wanted})"));
         }
+
+        // WHAT THE AUTHOR DOES IN THE LOG, and the run's reset: a row clicked there shows its
+        // line's cards, the switch narrows Lines, and the page's reset empties everything the
+        // run produced. Last of the Tests probes: it ends with no run left to read.
+        if (showingLine is not null) await ProbeTestRunLogAsync(showingLine);
 
         // Once more on the way out: the panes stayed live through every step above and may
         // have written again, and the run leaves no card of its own in the story's tree.

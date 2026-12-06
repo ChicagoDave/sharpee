@@ -39,7 +39,7 @@ import { endingOf, endingIdOf, blocksCommand, endedPromptOf } from './ending.js'
 import { visitPlanOf, type LineVisit, type ReplayStep } from './visit.js';
 import { verdictOfResult } from './line-verdict.js';
 import { outlineOf, positionOf } from './outline.js';
-import { failureCountText, failureStopsOf, filterStops, narrowedLineIds, stepIndex } from './failures.js';
+import { failureHeaderOf, failureStopsOf, filterStops, narrowedLineIds, stepIndex } from './failures.js';
 import { OutlineView, renderPosition } from './outline-view.js';
 import type { AutoAssertionPolicy } from '@sharpee/branch-tester/types';
 import { admitBootDocument } from './boot-document';
@@ -56,9 +56,11 @@ import { diffTreeFiles, turnOfCard, type TreeFiles } from '@sharpee/branch-teste
 import { showListPicker, showNotice, showStatePicker, type StateFact } from './picker';
 import { applyLockWritten, decodeLockResult, lockArgumentsOf, type LockStep } from './lock';
 import { showLockSheet } from './lock-sheet';
-import { beginRun, createRunState, finishRun, foldRunLine, type RunVisitTarget } from './run';
-import { applyFixPost, openSourcePost } from './lens';
+import { beginRun, createRunState, finishRun, foldRunLine, resetRun, type RunVisitTarget } from './run';
+import { RUN_LOG_POST, RunSnapshotOutbox, readRunLogGesture, runLogSnapshotOf, type RunLogSnapshot } from './run-snapshot';
 import { captureBaseline, evaluateStaleness as judgeStaleness, restoreRun, storedRunOf, type StoredRun } from './staleness';
+import { tabAfterLinePick } from './tabs';
+import { TurnPacer } from './turn-pacer';
 import { busyLabel } from './busy';
 
 /** One world-digest entity as the feed carries it. */
@@ -148,6 +150,18 @@ interface DeliverShim {
    * ADR-367 D7) and this is the CLI's stdout — one JSON object.
    */
   lockResult?(text: string): void;
+  /**
+   * Start a run, when one can start (ADR-411 D4): the report group's Run
+   * button and Test ▸ Run Tests call this. Answers `started` or `busy`.
+   */
+  run?(): 'started' | 'busy';
+  /**
+   * Empty everything the last run produced (ADR-411 D13, the plan's R-1): a
+   * build calls this. Answers `reset`, or `busy` while a run is in flight.
+   */
+  resetRun?(): 'reset' | 'busy';
+  /** What the author did in the Test run log, as the log posted it (`RunLogGesture`, as JSON). */
+  logGesture?(text: string): void;
 }
 
 const surfaceWindow = window as unknown as {
@@ -359,7 +373,11 @@ function performUndo(): void {
 }
 
 const outline = new OutlineView({
+  // Picking a line in Lines shows its cards (ADR-411 D3): the Cards tab comes
+  // forward, and the line is visited unless it is the one already in view.
   onSelectLine(lineId) {
+    if (replayActive || driverBusy) return;
+    cards.showTab(tabAfterLinePick());
     void selectLine(lineId);
   },
 });
@@ -500,58 +518,6 @@ const cards = new CardsView(model, {
   onSelectLine(lineId) {
     void selectLine(lineId);
   },
-  onVisitFailure(target) {
-    void visitFailure(target);
-  },
-  onStepFailure(delta) {
-    void stepFailure(delta);
-  },
-  onFailuresOnly(on) {
-    failNav.only = on;
-    if (!on) failNav.query = '';
-    cards.render();
-    renderOutline();
-  },
-  onFailureFilter(query) {
-    failNav.query = query;
-    failNav.index = undefined;   // the filtered list is a new walk
-    cards.render();
-    renderOutline();
-  },
-  failureNav() {
-    const stops = filterStops(failureStopsOf(runState), failNav.query);
-    return { count: failureCountText(stops), canStep: stops.length > 0, only: failNav.only, query: failNav.query };
-  },
-  onRun() {
-    // One run at a time, and never during a driver replay — the run reads
-    // the document on disk, which a mid-replay session hasn't finished
-    // writing.
-    if (runState.inFlight || driverBusy || replayActive) return;
-    failNav.index = undefined;   // a new run is a new list
-    beginRun(runState);
-    // The baseline (ADR-357 D11): what this run runs against. The build id
-    // is the one the page knows now; the host overwrites it through
-    // `runStart` with the id it hashes just before the spawn.
-    runState.baseline = captureBaseline(model, currentBuild);
-    cards.render();
-    postToBridge({ run: true });
-  },
-  runColumn: () => runState,
-  onOpenSource(file, line, range) {
-    // A span in the run column is a place in the author's source: the host
-    // opens the editor there (GH #524 Phase 2). `file` is relative to the
-    // story file's directory, or null for the story file itself — the host
-    // resolves it, since only the host knows where the story lives. A lens
-    // card adds the phrase's range (ADR-408 D9): the column and the length
-    // in UTF-16 code units; a request without one opens the line (AC-6).
-    postToBridge({ openSource: openSourcePost(file, line, range) });
-  },
-  onApplyFix(fix) {
-    // A Singular/plural card's edit (ADR-409 D7.4): the host applies it to
-    // the source exactly as it applies a compose diagnostic's fix; the next
-    // Run's lens shows whether the finding cleared (AC-12).
-    postToBridge({ applyFix: applyFixPost(fix) });
-  },
   assertionLines: assertionLinesFor,
   characterExplain: characterExplainFor,
   onAssertCharacter(ordinal, fragments, channel) {
@@ -581,7 +547,12 @@ const cards = new CardsView(model, {
   },
 });
 
-// ── the run column: fold the relayed NDJSON stream ────────────────────────
+// ── the run: fold the relayed NDJSON stream, and post what the log draws ──
+//
+// This page is the one owner of a run (ADR-411 D3, D4): it folds the stream,
+// keeps the baseline, judges staleness and walks the failure list. The Test
+// run log in the report group is another web view that folds nothing; it
+// draws the snapshot posted here after every change (`run-snapshot.ts`).
 
 const runState = createRunState();
 /** Where next/previous failure stands (ADR-357 D6/D10) and what the switch
@@ -589,10 +560,108 @@ const runState = createRunState();
  *  has started (next goes to the first stop, previous to the last). */
 const failNav: { index: number | undefined; only: boolean; query: string } = { index: undefined, only: false, query: '' };
 
+/** The run as the log draws it, from the run and the tree as they stand now. */
+function runSnapshot(): RunLogSnapshot {
+  const lines = model.lineIds()
+    .filter((id) => (id === model.mainLine ? model.hasOpening : true))
+    .map((id) => ({
+      id,
+      label: model.labelOf(id),
+      pending: model.isPending(id),
+      turns: model.ownCommandsOf(id).length,
+    }));
+  return runLogSnapshotOf(runState, lines, model.hasOpening, failureHeaderOf(runState, failNav));
+}
+
+/** The run's way out to the Test run log: one post per task, none for an unchanged run. */
+const runSnapshots = new RunSnapshotOutbox(
+  runSnapshot,
+  (text) => postToHost('testingSurface', `{"${RUN_LOG_POST}":${text}}`),
+  (work) => queueMicrotask(work),
+);
+
+/** Asks for the run's snapshot to be posted for the Test run log. */
+function postRunSnapshot(): void {
+  runSnapshots.request();
+}
+
+/** The run changed: Lines is tinted from it (ADR-357 D4) and the log is told. */
+function renderRun(): void {
+  renderOutline();
+  postRunSnapshot();
+}
+
+/**
+ * Starts a run of the story's tree at the pinned seed, when one can start:
+ * one run at a time, and never during a driver replay — the run reads the
+ * document on disk, which a mid-replay session hasn't finished writing. The
+ * report group's Run button and Test ▸ Run Tests both call this through the
+ * host (ADR-411 D4), so the guards stay here, with the run's owner.
+ *
+ * @returns `started` when the run was asked of the host; `busy` when a run
+ *   is in flight or the driver is replaying, and nothing was asked
+ */
+function startRun(): 'started' | 'busy' {
+  if (runState.inFlight || driverBusy || replayActive) return 'busy';
+  failNav.index = undefined;   // a new run is a new list
+  beginRun(runState);
+  // The baseline (ADR-357 D11): what this run runs against. The build id
+  // is the one the page knows now; the host overwrites it through
+  // `runStart` with the id it hashes just before the spawn.
+  runState.baseline = captureBaseline(model, currentBuild);
+  renderRun();
+  postToBridge({ run: true });
+  return 'started';
+}
+
+/**
+ * Empties everything the last run produced, together (the plan's ruling R-1
+ * on ADR-411 D13): the log, the colours on Lines, the failure list and the
+ * saved last run. One reset, here, because this page owns the run; a view
+ * that cleared only its own part would leave two views of one run
+ * disagreeing. Refused while a run is in flight: those results are not yet
+ * the run's.
+ *
+ * @returns `reset`, or `busy` when a run is in flight and nothing changed
+ */
+function clearRun(): 'reset' | 'busy' {
+  if (runState.inFlight) return 'busy';
+  resetRun(runState);
+  failNav.index = undefined;
+  failNav.only = false;
+  failNav.query = '';
+  lastStoredRun = undefined;
+  renderRun();
+  postState();
+  return 'reset';
+}
+
+/**
+ * Acts on what the author did in the Test run log, which the host passes
+ * through as text (`RunLogGesture`): a row or a step shows a card here, and
+ * the switch and its field narrow Lines.
+ */
+function deliverLogGesture(text: string): void {
+  const gesture = readRunLogGesture(text);
+  if (gesture === undefined) return;
+  if ('visit' in gesture) {
+    void visitFailure(gesture.visit);
+  } else if ('step' in gesture) {
+    void stepFailure(gesture.step);
+  } else if ('failuresOnly' in gesture) {
+    failNav.only = gesture.failuresOnly;
+    if (!gesture.failuresOnly) failNav.query = '';
+    renderRun();
+  } else {
+    failNav.query = gesture.failureFilter;
+    failNav.index = undefined;   // the filtered list is a new walk
+    renderRun();
+  }
+}
+
 function deliverRunLine(text: string): void {
   foldRunLine(runState, text);
-  cards.render();
-  renderOutline();
+  renderRun();
 }
 
 /** The lock in flight (ADR-367 D7): which card asked, and the step the host is running. */
@@ -645,8 +714,7 @@ function deliverRunExit(ok: boolean, note?: string): void {
   // The finished run is judged at once (the author may have edited while
   // it ran) and stored in the sidecar, so a reload brings it back (D11).
   evaluateStaleness();
-  cards.render();
-  renderOutline();
+  renderRun();
   postState();
 }
 
@@ -660,8 +728,7 @@ function deliverRunStart(build: string): void {
 function deliverBuildChanged(build: string): void {
   currentBuild = build;
   evaluateStaleness();
-  cards.render();
-  renderOutline();
+  renderRun();
 }
 
 /** Re-judge the run column against the tree and build now in front of the author (D11). */
@@ -705,11 +772,11 @@ function update(): void {
       evaluateStaleness();
     }
     cards.render();
-    renderOutline();
+    renderRun();
     postState();
   } else {
     cards.render();
-    renderOutline();
+    renderRun();
   }
 }
 
@@ -802,8 +869,8 @@ function installDialogHooks(): void {
 
 /** The last folded record's ordinal — the restart-ack strip reads it. */
 let lastDeliveredOrdinal: number | undefined;
-/** Resolvers waiting on the next delivered turn (the replay driver). */
-let nextTurnWaiters: (() => void)[] = [];
+/** The replay driver's wait for the next delivered turn (`turn-pacer.ts`). */
+const turns = new TurnPacer();
 /** Resolvers waiting on the next restart fence (the replay driver). */
 let fenceWaiters: (() => void)[] = [];
 
@@ -857,6 +924,12 @@ function deliver(raw: unknown): void {
     if (expectDriverFence) {
       // A driver fork/switch boot — a fresh line, never a dead session.
       expectDriverFence = false;
+      // The new game's opening follows this fence unasked, and the host can
+      // deliver it in this same batch, before the driver's code after its
+      // fence wait has run. So it is suppressed from here, not from there
+      // (its card exists), and kept for the driver's next wait (`turn-pacer.ts`).
+      suppressDelivery = true;
+      turns.holdForDriver();
       const waiters = fenceWaiters;
       fenceWaiters = [];
       for (const resolve of waiters) resolve();
@@ -894,9 +967,7 @@ function deliver(raw: unknown): void {
   if (suppressDelivery) {
     // A replayed prefix turn: its card already exists — swallow, but pace
     // the driver's typing loop.
-    const waiters = nextTurnWaiters;
-    nextTurnWaiters = [];
-    for (const resolve of waiters) resolve();
+    turns.landed();
     return;
   }
 
@@ -944,16 +1015,10 @@ function deliver(raw: unknown): void {
   update();
   cards.scrollToLatest();
 
-  const waiters = nextTurnWaiters;
-  nextTurnWaiters = [];
-  for (const resolve of waiters) resolve();
+  turns.landed();
 }
 
-const awaitNextTurn = (timeoutMs: number): Promise<boolean> =>
-  new Promise(resolve => {
-    const timer = setTimeout(() => resolve(false), timeoutMs);
-    nextTurnWaiters.push(() => { clearTimeout(timer); resolve(true); });
-  });
+const awaitNextTurn = (timeoutMs: number): Promise<boolean> => turns.next(timeoutMs);
 
 const awaitFence = (timeoutMs: number): Promise<boolean> =>
   new Promise(resolve => {
@@ -1092,6 +1157,7 @@ async function driveFreshBoot(
     dropBeforeFence = false;
     expectDriverFence = false;
     suppressDelivery = false;
+    turns.release();
     armedOutcomeKey = null;
     replayActive = false;
     driverBusy = wasBusy;
@@ -1150,8 +1216,9 @@ async function selectLine(lineId: string): Promise<void> {
  */
 /** Next (`1`) or previous (`-1`) failure: one list, derived failures first
  *  (D10). A card stop is the D9 landing — the line made live, the card
- *  scrolled and marked. A derived stop focuses its run-column row and stays
- *  in the Testing tab. Inert on an empty list (AC-9). */
+ *  scrolled and marked. A derived failure has no card: its row is in the
+ *  Test run log, which marks it from the snapshot (`failureHeader`). Inert
+ *  on an empty list (AC-9). */
 async function stepFailure(delta: 1 | -1): Promise<void> {
   if (replayActive || driverBusy) return;
   const stops = filterStops(failureStopsOf(runState), failNav.query);
@@ -1159,19 +1226,19 @@ async function stepFailure(delta: 1 | -1): Promise<void> {
   if (index === undefined) return;
   failNav.index = index;
   const stop = stops[index];
-  if (stop.kind === 'derived') {
-    cards.focusDerivedRow(stop.index);
-    return;
-  }
+  postRunSnapshot();   // the log shows where the walk stands
+  if (stop.kind === 'derived') return;
   await visitFailure({ lineId: stop.lineId, ...(stop.cardId !== undefined ? { cardId: stop.cardId } : {}) });
 }
 
-/** The run-column click (ADR-357 D8 step 2, D9): make the line live, then
- *  land on the failing card the wire named; the line's top when it named
- *  none or the card is no longer on the board. */
+/** A row of the Test run log was clicked, or the walk stepped to a card
+ *  (ADR-357 D8 step 2, D9): show the cards, make the line live, then land on
+ *  the failing card the wire named; the line's top when it named none or the
+ *  card is no longer on the board. */
 async function visitFailure(target: RunVisitTarget): Promise<void> {
   if (replayActive || driverBusy) return;
   const { lineId, cardId } = target;
+  cards.showTab(tabAfterLinePick());
   if (lineId !== model.activeLine) {
     await selectLine(lineId);
     if (model.activeLine !== lineId) return;   // the line no longer exists
@@ -1281,6 +1348,9 @@ surfaceWindow.__sharpeeTestingSurface = {
   runStart: deliverRunStart,
   buildChanged: deliverBuildChanged,
   lockResult: deliverLockResult,
+  run: startRun,
+  resetRun: clearRun,
+  logGesture: deliverLogGesture,
 };
 
 cards.ensureLayout();
@@ -1337,6 +1407,12 @@ if (admission.notice) cards.setNotice(admission.notice);
 
 watchPrompt();
 for (const record of queued) deliver(record);
+
+// The page as it boots, before any replay: the Cards tab titled for the line
+// the tree opens on, Lines tinted from a restored run, and the run's first
+// snapshot posted so the Test run log shows this page's run and no other's.
+cards.render();
+renderRun();
 
 if (loadedDocument && model.document.cards.length > 0) {
   const active = bootSession?.view?.active;

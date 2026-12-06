@@ -87,62 +87,84 @@ public sealed class ShellWindowRouteTests : IDisposable
     // ── Test ▸ Run Tests (parity row 41) ────────────────────────────────────
 
     [Fact]
-    public Task run_tests_presses_the_testing_tabs_run_button_so_the_tree_run_streams_there() =>
+    public Task run_tests_calls_the_testing_pages_own_run_and_leaves_the_work_tab_where_it_was() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             await window.OpenProjectAsync(Story("larder", built: true));
-            door.Answer = (view, script) => script == ShellWindow.RunButtonClick ? "\"clicked\"" : null;
+            door.Answer = (view, script) => script == ShellWindow.StartRunScript ? "\"started\"" : null;
+            Assert.Equal((int)ShellWindow.RightTab.Play, window.RightTabs.ActiveIndex);
 
-            await window.RunTestsAsync();
+            var started = await window.RunTestsAsync();
 
-            Assert.True(window.TestingWeb.IsVisible, "Run Tests brings the Testing tab forward");
-            Assert.Equal((int)ShellWindow.RightTab.Tests, window.RightTabs.ActiveIndex);
-            var click = Assert.Single(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
-            Assert.Same(window.TestingWeb, click.View);
+            Assert.True(started);
+            var call = Assert.Single(door.Scripts, s => s.Script == ShellWindow.StartRunScript);
+            Assert.Same(window.TestingWeb, call.View);
+            // A run can be started from any tab (ADR-411 D4): Play is still the tab showing.
+            Assert.Equal((int)ShellWindow.RightTab.Play, window.RightTabs.ActiveIndex);
+            Assert.True(window.PlayWeb.IsVisible);
+            Assert.False(window.TestingWeb.IsVisible);
             Assert.DoesNotContain(door.Scripts, s => s.Script.Contains("sharpee test", StringComparison.Ordinal));
             window.Close();
         });
 
     [Fact]
-    public Task run_tests_on_an_unbuilt_story_says_to_build_and_presses_nothing() =>
+    public Task run_tests_on_an_unbuilt_story_says_to_build_and_calls_nothing() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             await window.OpenProjectAsync(Story("pantry", built: false));
 
-            await window.RunTestsAsync();
+            var started = await window.RunTestsAsync();
 
-            Assert.DoesNotContain(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
+            Assert.False(started);
+            Assert.DoesNotContain(door.Scripts, s => s.Script == ShellWindow.StartRunScript);
             Assert.Contains("tests: build the story first", window.BuildLog.Text, StringComparison.Ordinal);
             window.Close();
         });
 
     [Fact]
-    public Task run_tests_with_no_run_button_on_the_page_reports_it_is_not_ready() =>
+    public Task run_tests_on_a_page_that_offers_no_run_reports_it_is_not_ready() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             await window.OpenProjectAsync(Story("larder", built: true));
-            door.Answer = (_, script) => script == ShellWindow.RunButtonClick ? "\"unavailable\"" : null;
+            door.Answer = (_, script) => script == ShellWindow.StartRunScript ? "\"unavailable\"" : null;
 
-            await window.RunTestsAsync(awaitFinish: true);
+            var started = await window.RunTestsAsync(awaitFinish: true);
 
-            Assert.Single(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
-            Assert.Contains("Run button is not ready", window.BuildLog.Text, StringComparison.Ordinal);
+            Assert.False(started);
+            Assert.Single(door.Scripts, s => s.Script == ShellWindow.StartRunScript);
+            Assert.Contains("the Tests page is not ready", window.BuildLog.Text, StringComparison.Ordinal);
+            window.Close();
+        });
+
+    [Fact]
+    public Task run_tests_while_the_page_is_running_or_replaying_says_so_and_starts_nothing() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            door.Answer = (_, script) => script == ShellWindow.StartRunScript ? "\"busy\"" : null;
+
+            var started = await window.RunTestsAsync(awaitFinish: true);
+
+            Assert.False(started);
+            Assert.Contains("a run or a replay is under way", window.BuildLog.Text, StringComparison.Ordinal);
             window.Close();
         });
 
     // ── the window itself ──────────────────────────────────────────────────
 
     [Fact]
-    public Task the_window_builds_headless_and_configures_its_three_panes_on_the_door() =>
+    public Task the_window_builds_headless_and_configures_its_four_panes_on_the_door() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             await Task.Yield();
 
-            Assert.Equal(3, door.ConfiguredCount);
+            // Play, Tests, Docs, and the Test run log.
+            Assert.Equal(4, door.ConfiguredCount);
             window.Close();
         });
 
@@ -382,7 +404,7 @@ public sealed class ShellWindowRouteTests : IDisposable
     // ── #484: open, save, build, pane switch ───────────────────────────────
 
     [Fact]
-    public Task opening_a_built_story_serves_its_bundle_to_all_three_panes_and_remembers_it() =>
+    public Task opening_a_built_story_serves_its_bundle_to_all_four_panes_and_remembers_it() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
@@ -392,14 +414,17 @@ public sealed class ShellWindowRouteTests : IDisposable
 
             Assert.Single(door.Opened);
             Assert.True(door.IsOpen);
+            // The Test run log loads before the Testing page that feeds it.
             Assert.Equal(
                 new[]
                 {
                     $"{PaneServer.PlayScheme}/index.html",
                     $"{PaneServer.DocsScheme}/index.html",
+                    $"{PaneServer.PlayScheme}/{PaneServer.TestRunLogPage}",
                     $"{PaneServer.PlayScheme}/index-testing.html",
                 },
                 door.Navigations.Select(n => n.Uri.AbsolutePath.TrimStart('/')));
+            Assert.Same(window.TestRunWeb, door.Navigations[^2].View);
             Assert.Same(window.TestingWeb, door.Navigations[^1].View);
             Assert.Equal(LarderText, window.Editor.Text);
             Assert.Equal(larder.StoryFile, ShellState.LastStoryFile);
@@ -408,15 +433,20 @@ public sealed class ShellWindowRouteTests : IDisposable
         });
 
     [Fact]
-    public Task opening_an_unbuilt_story_serves_the_docs_pane_alone() =>
+    public Task opening_an_unbuilt_story_serves_the_docs_pane_and_the_test_run_log_and_no_story_page() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
 
             await window.OpenProjectAsync(Story("pantry", built: false));
 
-            Assert.Equal(new[] { $"{PaneServer.DocsScheme}/index.html" }, door.Navigations.Select(n => n.Uri.AbsolutePath.TrimStart('/')));
+            // Neither needs the story's bundle: the docs, and the log, which says "not run yet".
+            Assert.Equal(
+                new[] { $"{PaneServer.DocsScheme}/index.html", $"{PaneServer.PlayScheme}/{PaneServer.TestRunLogPage}" },
+                door.Navigations.Select(n => n.Uri.AbsolutePath.TrimStart('/')));
             Assert.Same(window.DocsWeb, door.Navigations[0].View);
+            Assert.Same(window.TestRunWeb, door.Navigations[1].View);
+            Assert.False(window.TestRunButtonEnabled, "there is no Testing page to run in");
             Assert.True(window.DocsWeb.IsVisible);
             Assert.False(window.TestingWeb.IsVisible);
             Assert.Equal("not built", window.BuildPill.Text);
@@ -594,12 +624,13 @@ public sealed class ShellWindowRouteTests : IDisposable
             window.Close();
         }));
 
-    // Row 41's real path: Run Tests presses the Testing tab's Run button; the page posts its run
-    // request (the recording door answers the click by posting it, as the page's button does);
-    // the real toolchain's `sharpee test … --tree --json` streams into the run column line by
+    // Row 41's real path: Run Tests calls the Testing page's own run; the page posts its run
+    // request (the recording door answers the call by posting it, as the page's run does);
+    // the real toolchain's `sharpee test … --tree --json` streams into the page line by
     // line, every line whole, closed by `run-end`, and the exit lands behind the stream.
+    // A passing run leaves the report group folded (ADR-411 D10).
     [Fact]
-    public Task running_a_built_storys_tests_streams_the_tree_run_into_the_testing_tab() =>
+    public Task running_a_built_storys_tests_streams_the_tree_run_into_the_testing_page() =>
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var (window, door) = Window();
@@ -607,15 +638,16 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.BuildAsync();
             door.Answer = (view, script) =>
             {
-                if (script != ShellWindow.RunButtonClick) return null;
+                if (script != ShellWindow.StartRunScript) return null;
                 var load = door.Opened[^1].LoadId;
                 Dispatcher.UIThread.Post(() => door.Post(window.TestingWeb, "testingSurface", "{\"run\":true}", load));
-                return "\"clicked\"";
+                return "\"started\"";
             };
 
             await window.RunTestsAsync(awaitFinish: true);
 
             Assert.Equal("tests passed", window.StatusText.Text);
+            Assert.False(window.ReportGroupOpen, "a passing run opens nothing");
             var lines = door.Scripts
                 .Where(s => s.Script.Contains("runLine(l)", StringComparison.Ordinal))
                 .SelectMany(s => RunLinesOf(s.Script))
@@ -626,7 +658,7 @@ public sealed class ShellWindowRouteTests : IDisposable
             var exit = door.Scripts.FindIndex(s => s.Script.Contains("runExit(true)", StringComparison.Ordinal));
             var lastBatch = door.Scripts.FindLastIndex(s => s.Script.Contains("runLine(l)", StringComparison.Ordinal));
             Assert.True(exit > lastBatch, "the exit lands behind the stream's last batch");
-            Assert.Contains("line(s) streamed into the Testing tab", window.BuildLog.Text);
+            Assert.Contains("line(s) streamed into the Tests page", window.BuildLog.Text);
             window.Close();
         }));
 

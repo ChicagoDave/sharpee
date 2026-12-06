@@ -44,10 +44,11 @@ public sealed class ReportGroupRouteTests : IDisposable
     /// </summary>
     private const int WorkRow = 2, SplitterRow = 3, ReportRow = 4;
 
-    private static readonly ShellWindow.ReportTab[] ProblemsOnly = { ShellWindow.ReportTab.Problems };
+    /// <summary>The strip with no game error: the two tabs that are always there (ADR-411 AC-6).</summary>
+    private static readonly ShellWindow.ReportTab[] ProblemsOnly = { ShellWindow.ReportTab.Problems, ShellWindow.ReportTab.TestRun };
 
     private static readonly ShellWindow.ReportTab[] ProblemsAndGameErrors =
-        { ShellWindow.ReportTab.Problems, ShellWindow.ReportTab.GameErrors };
+        { ShellWindow.ReportTab.Problems, ShellWindow.ReportTab.TestRun, ShellWindow.ReportTab.GameErrors };
 
     /// <summary>A thing placed in a room the story does not have: the check reports it, at its last line.</summary>
     private const string BrokenEdit = "\ncreate the jug\n  a thing\n  in the Nowhere\n";
@@ -98,7 +99,7 @@ public sealed class ReportGroupRouteTests : IDisposable
     // ── Where it is, and what is gone ───────────────────────────────────────
 
     [Fact]
-    public Task the_report_group_starts_folded_under_the_work_tabs_with_problems_its_only_tab() =>
+    public Task the_report_group_starts_folded_under_the_work_tabs_with_problems_and_test_run_its_two_tabs() =>
         HeadlessShell.RunAsync(() =>
         {
             var window = Window();
@@ -112,7 +113,7 @@ public sealed class ReportGroupRouteTests : IDisposable
             Assert.Same(window.ReportGroup, window.ReportTabs.Parent);
 
             Assert.Equal(ProblemsOnly, window.ReportTabsShown);
-            Assert.Equal(new[] { "Problems" }, window.ReportTabs.Tabs);
+            Assert.Equal(new[] { "Problems", "Test run" }, window.ReportTabs.Tabs);
             Assert.Equal(ShellWindow.ReportTab.Problems, window.SelectedReportTab);
             Assert.Equal(0, window.ReportBadge(ShellWindow.ReportTab.Problems));
 
@@ -366,7 +367,8 @@ public sealed class ReportGroupRouteTests : IDisposable
             await Settle();
             Assert.True(window.ReportGroupOpen);
             Assert.Equal(ShellWindow.ReportTab.GameErrors, window.SelectedReportTab);
-            Assert.Equal(1, window.ReportTabs.ActiveIndex);
+            // Problems, Test run, Game errors: the third tab.
+            Assert.Equal(2, window.ReportTabs.ActiveIndex);
             Assert.False(window.ProblemsScroll.IsVisible);
             window.Editor.Document.Insert(window.Editor.Document.TextLength, BrokenEdit);
 
@@ -438,7 +440,8 @@ public sealed class ReportGroupRouteTests : IDisposable
 
             Assert.True(window.ReportGroupOpen);
             Assert.Equal(ShellWindow.ReportTab.GameErrors, window.SelectedReportTab);
-            Assert.Equal(1, window.ReportTabs.ActiveIndex);
+            // Problems, Test run, Game errors: the third tab.
+            Assert.Equal(2, window.ReportTabs.ActiveIndex);
             Assert.True(window.GameErrorsPane.IsVisible);
             Assert.False(window.ProblemsScroll.IsVisible);
             window.Close();

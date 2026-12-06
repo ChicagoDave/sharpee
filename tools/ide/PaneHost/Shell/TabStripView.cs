@@ -10,8 +10,15 @@
 // holding a chevron that points the way the body will go. The strip only draws it and
 // reports the press; whether the group is open is the window's to know.
 //
+// A STRIP CAN CARRY A STATUS LINE AND A BUTTON (ADR-411 D4). The report group's strip keeps
+// the last test verdict and the Run button, so a run can be started and read with the group
+// folded. They sit at the right, left of the chevron, and give way to the tabs when the
+// strip is too narrow for both. The strip draws them and reports the press; what the
+// verdict says and what Run does are the window's.
+//
 // Public interface: TabStripView (Tabs, ActiveIndex, Badges, Selected, Chevron,
-// ChevronPressed, PressAt), StripChevron.
+// ChevronPressed, Status, StatusFailed, ActionLabel, ActionEnabled, ActionPressed,
+// ActionBounds, PressAt), StripChevron.
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
@@ -53,6 +60,13 @@ public sealed class TabStripView : DrawnSurface
     private const double Inset = 12;
     private const double AccentBar = 2;
     private const double BadgeHeight = 14;
+
+    /// <summary>The button's height, and the room either side of its label.</summary>
+    private const double ActionHeight = 18;
+    private const double ActionInset = 10;
+
+    /// <summary>The room between the status line and whatever is on either side of it.</summary>
+    private const double StatusGap = 10;
     /// <summary>A point under panel text, as the macOS head's tab strip draws its titles.</summary>
     private static double FontSize => FontPreference.PanelSize - 1;
 
@@ -63,11 +77,28 @@ public sealed class TabStripView : DrawnSurface
     public static readonly StyledProperty<StripChevron> ChevronProperty =
         AvaloniaProperty.Register<TabStripView, StripChevron>(nameof(Chevron));
 
+    /// <summary>The status line at the strip's right.</summary>
+    public static readonly StyledProperty<string> StatusProperty =
+        AvaloniaProperty.Register<TabStripView, string>(nameof(Status), string.Empty);
+
+    /// <summary>Whether the status line is drawn in the failure ink.</summary>
+    public static readonly StyledProperty<bool> StatusFailedProperty =
+        AvaloniaProperty.Register<TabStripView, bool>(nameof(StatusFailed));
+
+    /// <summary>The button's label; empty for no button.</summary>
+    public static readonly StyledProperty<string> ActionLabelProperty =
+        AvaloniaProperty.Register<TabStripView, string>(nameof(ActionLabel), string.Empty);
+
+    /// <summary>Whether the button answers a press.</summary>
+    public static readonly StyledProperty<bool> ActionEnabledProperty =
+        AvaloniaProperty.Register<TabStripView, bool>(nameof(ActionEnabled), true);
+
     static TabStripView()
     {
         // The property that changes what is painted must invalidate the paint —
         // Avalonia's equivalent of WPF's FrameworkPropertyMetadata AffectsRender.
-        AffectsRender<TabStripView>(ActiveIndexProperty, ChevronProperty);
+        AffectsRender<TabStripView>(ActiveIndexProperty, ChevronProperty,
+            StatusProperty, StatusFailedProperty, ActionLabelProperty, ActionEnabledProperty);
     }
 
     /// <summary>One tab as it is laid out: where it starts, how wide it is, its shaped title and its badge count.</summary>
@@ -96,6 +127,59 @@ public sealed class TabStripView : DrawnSurface
 
     /// <summary>Raised when the chevron's zone is clicked while a chevron is drawn.</summary>
     public event Action? ChevronPressed;
+
+    /// <summary>
+    /// A line of status drawn at the strip's right, left of its button and chevron: the
+    /// report group's last test verdict (ADR-411 D4). Empty draws nothing.
+    /// </summary>
+    public string Status
+    {
+        get => GetValue(StatusProperty);
+        set => SetValue(StatusProperty, value);
+    }
+
+    /// <summary>True to draw <see cref="Status"/> in the failure ink; false for the strip's own text ink.</summary>
+    public bool StatusFailed
+    {
+        get => GetValue(StatusFailedProperty);
+        set => SetValue(StatusFailedProperty, value);
+    }
+
+    /// <summary>
+    /// The label of a button drawn at the strip's right, left of the chevron: the report
+    /// group's Run (ADR-411 D4). Empty draws no button.
+    /// </summary>
+    public string ActionLabel
+    {
+        get => GetValue(ActionLabelProperty);
+        set => SetValue(ActionLabelProperty, value);
+    }
+
+    /// <summary>False draws the button dimmed, and a press on it does nothing.</summary>
+    public bool ActionEnabled
+    {
+        get => GetValue(ActionEnabledProperty);
+        set => SetValue(ActionEnabledProperty, value);
+    }
+
+    /// <summary>Raised when the button is pressed while it is drawn and enabled.</summary>
+    public event Action? ActionPressed;
+
+    /// <summary>
+    /// Where the button lies on the strip as it is now, in the strip's own coordinates; null
+    /// when no button is drawn. The paint and the press both read it.
+    /// </summary>
+    internal Rect? ActionBounds
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(ActionLabel)) return null;
+            var label = Text(ActionLabel, FontSize, ThemeTokens.StatusBarText);
+            var width = ActionInset + label.Width + ActionInset;
+            var right = Bounds.Width - (Chevron != StripChevron.None ? ChevronZone : Inset);
+            return new Rect(right - width, (BarHeight - ActionHeight) / 2, width, ActionHeight);
+        }
+    }
 
     public TabStripView() => MinHeight = BarHeight;
 
@@ -153,9 +237,40 @@ public sealed class TabStripView : DrawnSurface
             }
         }
 
+        var tabsEnd = boxes.Count > 0 ? boxes[^1].Left + boxes[^1].Width : 0;
+        DrawStatusAndAction(context, tabsEnd);
+
         if (Chevron != StripChevron.None) DrawChevron(context, width);
 
         context.FillRectangle(ThemeTokens.Border, new Rect(0, BarHeight - 1, width, 1));
+    }
+
+    /// <summary>
+    /// Draws the button and, to its left, the status line. Both give way to the tabs: a
+    /// status line that would run into the last tab is not drawn, and neither is a button
+    /// that would, because a tab the author cannot read or press is the worse loss.
+    /// </summary>
+    /// <param name="tabsEnd">Where the last tab ends.</param>
+    private void DrawStatusAndAction(DrawingContext context, double tabsEnd)
+    {
+        var statusRight = Bounds.Width - (Chevron != StripChevron.None ? ChevronZone : Inset);
+        if (ActionBounds is { } button)
+        {
+            if (button.Left < tabsEnd + StatusGap) return;
+            var label = Text(ActionLabel, FontSize, ThemeTokens.StatusBarText);
+            using (context.PushOpacity(ActionEnabled ? 1 : 0.45))
+            {
+                context.DrawRectangle(ThemeTokens.Accent, null, new RoundedRect(button, 4));
+                context.DrawText(label, new Point(button.Left + ActionInset, button.Top + (button.Height - label.Height) / 2));
+            }
+            statusRight = button.Left - StatusGap;
+        }
+
+        if (string.IsNullOrEmpty(Status)) return;
+        var status = Text(Status, FontSize, StatusFailed ? ThemeTokens.BadgeBackground : ThemeTokens.ForegroundDim);
+        var left = statusRight - status.Width;
+        if (left < tabsEnd + StatusGap) return;
+        context.DrawText(status, new Point(left, (BarHeight - status.Height) / 2));
     }
 
     /// <summary>Draws the chevron centred in its zone: an 8 by 4 px open angle, as the layout mocks draw it.</summary>
@@ -195,7 +310,16 @@ public sealed class TabStripView : DrawnSurface
             return;
         }
 
+        // The button, where it is drawn: a press on it is never a press on a tab, and a
+        // button drawn dimmed swallows the press without raising anything.
         var boxes = LayOutTabs();
+        var tabsEnd = boxes.Count > 0 ? boxes[^1].Left + boxes[^1].Width : 0;
+        if (ActionBounds is { } button && button.Left >= tabsEnd + StatusGap && x >= button.Left && x <= button.Right)
+        {
+            if (ActionEnabled) ActionPressed?.Invoke();
+            return;
+        }
+
         for (var i = 0; i < boxes.Count; i++)
         {
             if (x > boxes[i].Left + boxes[i].Width) continue;

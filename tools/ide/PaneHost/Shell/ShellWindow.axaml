@@ -168,8 +168,9 @@
                 <GridSplitter x:Name="ReportSplitter" Grid.Row="3" Classes="horizontal" IsVisible="False" />
 
                 <!--
-                  THE REPORT GROUP (ADR-411 D5, D6): Problems, and Game errors only while
-                  there is one. The strip's tabs are data, set by ShellWindow.ReportGroup.cs.
+                  THE REPORT GROUP (ADR-411 D4, D5, D6): Problems, Test run, and Game errors
+                  only while there is one. The strip's tabs are data, set by
+                  ShellWindow.ReportGroup.cs; its verdict and Run button by ShellWindow.TestRun.cs.
                 -->
                 <Grid x:Name="ReportGroup" Grid.Row="4" RowDefinitions="30,*">
                     <shell:TabStripView x:Name="ReportTabs" Grid.Row="0" />
@@ -180,6 +181,12 @@
                                       HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                             <StackPanel x:Name="ProblemsList" Margin="6,2" Spacing="1" />
                         </ScrollViewer>
+                        <!--
+                          The Test run tab: the log of the last run (ADR-411 D4). A web view
+                          of its own that draws the run the Testing page owns; it loads the
+                          testing surface's bundle and no play client (PaneServer.TestRunLogPage).
+                        -->
+                        <NativeWebView x:Name="TestRunWeb" IsVisible="False" />
                         <!--
                           The Game errors tab: the running story's errors, symbolicated through
                           the bundle's source map and translated (ADR-181), listed over the

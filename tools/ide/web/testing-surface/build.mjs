@@ -81,7 +81,9 @@ const sourceOnlyInputs = {
 
 /** esbuild options shared by the one-shot and watch paths. */
 const options = {
-  entryPoints: [resolve(here, 'src/main.ts')],
+  // One bundle, two pages: the entry boots the Testing page or the Test run
+  // log, whichever the host's page asked for (src/boot-mode.ts).
+  entryPoints: [resolve(here, 'src/entry.ts')],
   outfile: resolve(outDir, 'surface.js'),
   // Pinned, and load-bearing: esbuild renders its per-module comment banners
   // RELATIVE to absWorkingDir, which defaults to process.cwd(). Xcode's

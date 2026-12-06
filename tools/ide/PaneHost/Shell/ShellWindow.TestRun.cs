@@ -1,0 +1,361 @@
+// The window's side of the Test run log (ADR-411 D3, D4, D10): the report group's Test run
+// tab, the verdict and Run button on that group's strip, and the two things the shell
+// carries between the Testing page and the log.
+//
+// THE TESTING PAGE OWNS THE RUN. It folds the stream, keeps the baseline, judges staleness
+// and walks the failure list. This file folds nothing and decides nothing about a run:
+//   - the page's snapshot of its run arrives as a `runLog` post and is passed to the log
+//     view as the text it arrived as; the shell reads only the strip's verdict out of it,
+//     which is the page's own wording, so the strip and the log cannot say different things;
+//   - what the author does in the log arrives as a `logGesture` post and is passed to the
+//     page the same way, by id; a gesture that asks to be shown a card brings Tests forward;
+//   - the Run button calls the page's own guarded run (RunTestsAsync), from any work tab.
+// The one thing the shell knows by itself is a run's outcome, and a failing one opens the
+// group on Test run (FinishSurfaceRunAsync).
+//
+// SNAPSHOTS ARE DELIVERED IN ORDER, AND ONLY THE NEWEST OF A BATCH. Each snapshot replaces
+// the last, so an older one arriving after a newer one would leave the log showing a run
+// the page no longer holds. They go through a PaneRelay like the run's lines do, and a
+// batch that built up while one was in flight is delivered as its last entry alone.
+//
+// Public interface (internal, the route tests' seam): TestRunVerdict, TestRunFailed,
+// TestRunButtonLabel, TestRunButtonEnabled, PressTestRunButton. The exit-state run's probes:
+// ProbeTestsAsync, ProbeTestRunLogAsync.
+// Owner context: tools/ide — the Avalonia desktop head's shell.
+
+using System.Text.Json;
+using PaneHost.Hosting;
+
+namespace PaneHost.Shell;
+
+public partial class ShellWindow
+{
+    /// <summary>The strip's button while no run is in flight.</summary>
+    private const string RunLabel = "Run";
+
+    /// <summary>The strip's button while a run is in flight, as the page's own button read.</summary>
+    private const string RunningLabel = "Running…";
+
+    /// <summary>True while the Testing page says a run is in flight.</summary>
+    private bool _testRunInFlight;
+
+    /// <summary>The verdict on the report group's strip, in the Testing page's own words; empty until a run is made.</summary>
+    internal string TestRunVerdict => ReportTabs.Status;
+
+    /// <summary>True when the strip's verdict is a failing one.</summary>
+    internal bool TestRunFailed => ReportTabs.StatusFailed;
+
+    /// <summary>What the strip's Run button reads.</summary>
+    internal string TestRunButtonLabel => ReportTabs.ActionLabel;
+
+    /// <summary>True when a press on the strip's Run button starts a run.</summary>
+    internal bool TestRunButtonEnabled => ReportTabs.ActionEnabled;
+
+    /// <summary>Presses the strip's Run button as a click on it does: nothing while it is off.</summary>
+    /// <returns>True when a run started.</returns>
+    internal Task<bool> PressTestRunButton() =>
+        TestRunButtonEnabled ? RunTestsAsync() : Task.FromResult(false);
+
+    /// <summary>Puts the Run button on the report group's strip and the strip in its starting state: no verdict.</summary>
+    private void WireTestRun()
+    {
+        ReportTabs.ActionPressed += () => _ = RunTestsAsync();
+        ForgetTestRun();
+    }
+
+    /// <summary>
+    /// Forgets the run the strip was showing: no verdict, no run in flight. Called when the
+    /// Testing page is about to be replaced, because the run was that page's; the log's page
+    /// is reloaded with it and shows nothing until the new page posts.
+    /// </summary>
+    private void ForgetTestRun()
+    {
+        _testRunInFlight = false;
+        ReportTabs.Status = string.Empty;
+        ReportTabs.StatusFailed = false;
+        RefreshTestRunStrip();
+    }
+
+    /// <summary>
+    /// Sets the Run button from what the shell knows: it reads "Running…" and is off while a
+    /// run is in flight, and it is off while no story's Testing page is loaded to run in.
+    /// </summary>
+    private void RefreshTestRunStrip()
+    {
+        ReportTabs.ActionLabel = _testRunInFlight ? RunningLabel : RunLabel;
+        ReportTabs.ActionEnabled = !_testRunInFlight && _testingLoad is not null;
+    }
+
+    /// <summary>
+    /// Takes the Testing page's snapshot of its run: the strip shows its verdict, and the
+    /// snapshot is queued for the Test run log.
+    /// </summary>
+    /// <param name="post">The snapshot post, as <see cref="TestingSurfacePosts.ReadRunLog"/> read it.</param>
+    private void ShowRunSnapshot(RunLogPost post)
+    {
+        _testRunInFlight = post.InFlight;
+        ReportTabs.Status = post.Verdict;
+        ReportTabs.StatusFailed = post.Failed;
+        RefreshTestRunStrip();
+
+        // A string literal, so the log's entry receives the snapshot as the text it was posted as.
+        _logRelay.Enqueue(JsonSerializer.Serialize(post.SnapshotJson));
+    }
+
+    /// <summary>One batch of snapshots for the log view: the newest alone, because each replaces the last.</summary>
+    /// <param name="batch">Snapshots in the order the page posted them, each a JSON string literal.</param>
+    private static string RunSnapshotBatch(IReadOnlyList<string> batch) =>
+        "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.runSnapshot"
+        + " && window.__sharpeeTestingSurface.runSnapshot(" + batch[^1] + ")";
+
+    /// <summary>
+    /// Loads the Test run log's page into its view. It is loaded before the Testing page
+    /// that feeds it (StartPanesAsync), and the page's boot queues anything handed to it
+    /// before the bundle has run, so the Testing page's first snapshot has a reader.
+    /// </summary>
+    /// <returns>True when the page loaded.</returns>
+    private Task<bool> LoadTestRunLogAsync() =>
+        NavigateAsync(TestRunWeb, _door.PaneUri(PaneServer.PlayScheme, PaneServer.TestRunLogPage), TimeSpan.FromSeconds(15));
+
+    /// <summary>
+    /// Passes what the author did in the Test run log to the Testing page, which owns the
+    /// run and the failure walk. A gesture that asks to be shown a card brings the Tests tab
+    /// forward first, so the click shows what it asked for.
+    /// </summary>
+    /// <param name="gesture">The gesture post, as <see cref="TestingSurfacePosts.ReadLogGesture"/> read it.</param>
+    private async Task ForwardLogGestureAsync(LogGesturePost gesture)
+    {
+        if (gesture.ShowsCard && _rightTab != RightTab.Tests)
+        {
+            RightTabs.ActiveIndex = (int)RightTab.Tests;
+            await ShowRightTabAsync(RightTab.Tests);
+        }
+        await _door.EvaluateAsync(TestingWeb,
+            "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.logGesture"
+            + " && window.__sharpeeTestingSurface.logGesture(" + JsonSerializer.Serialize(gesture.Json) + ")");
+    }
+
+    // ── The real pages, driven by the `--app-exit-state` run ───────────────────────────────
+
+    /// <summary>The story's lines as the real Lines tab lists them: each pill's line id.</summary>
+    private const string LinePillsScript =
+        "JSON.stringify(Array.from(document.querySelectorAll('#ts-outline .ts-outline-pill[data-ts-line]'))"
+        + ".map(function(p){return p.dataset.tsLine;}))";
+
+    /// <summary>
+    /// The Tests tab on the real pages (ADR-411 AC-3, AC-4): the two tabs, a line other than
+    /// the first picked in Lines and the Cards title and cards it shows, then a run started
+    /// from the strip with Play selected and what the real Test run log drew of it. Every
+    /// line it logs starts "tests:", and tools/ide/check-real-pages.sh fails a run whose log
+    /// lacks them; change the wording there and here together.
+    /// </summary>
+    /// <returns>The id of the line picked, which the Tests tab is left showing; null when the story has too few lines to pick one.</returns>
+    private async Task<string?> ProbeTestsAsync()
+    {
+        // The Testing page, and its two tabs.
+        RightTabs.ActiveIndex = (int)RightTab.Tests;
+        await ShowRightTabAsync(RightTab.Tests);
+        await Frames();
+        var tabs = await AnswerAsync(TestingWeb,
+            "Array.from(document.querySelectorAll('#ts-tabs .ts-tab')).map(function(t){return t.textContent;}).join(' | ')");
+        var runColumn = await AnswerAsync(TestingWeb,
+            "String(document.querySelectorAll('.ts-run-col, #ts-run-results, #ts-run-btn').length)");
+        _log.Line($"  tests: tabs {tabs}; run column elements in the Tests page: {runColumn}");
+
+        // Lines: open every fork so each line has a pill, then pick one that is not the first.
+        await EvaluateAsync(TestingWeb, "document.getElementById('ts-tab-lines').click(); true");
+        for (var pass = 0; pass < 6; pass++)
+        {
+            var opened = await AnswerAsync(TestingWeb,
+                "(function(){var n=0;document.querySelectorAll('#ts-outline .ts-outline-fork[aria-expanded=\"false\"]')"
+                + ".forEach(function(f){f.click();n++;});return String(n);})()");
+            if (opened is "0" or "null") break;
+            await Task.Delay(100);
+        }
+        var lineIds = ReadStringList(await AnswerAsync(TestingWeb, LinePillsScript));
+        // Read back, not assumed: the click must have brought the Lines tab forward and
+        // hidden the cards, or "its cards showed" below would be true of a page that never moved.
+        var afterLinesClick = await AnswerAsync(TestingWeb, SelectedTabScript);
+        var cardsHidden = await AnswerAsync(TestingWeb, "String((document.getElementById('ts-pane-cards')||{}).hidden===true)");
+        _log.Line($"  tests: Lines tab clicked: showing {afterLinesClick}, cards pane hidden={cardsHidden}, {lineIds.Count} line(s) listed");
+        if (lineIds.Count < 2)
+        {
+            _log.Line($"  tests: FAILED — the Lines tab lists {lineIds.Count} line(s); picking a line other than the first needs two");
+            return null;
+        }
+        // The line is picked by its id (ADR-355 D5), read back off the pill that was clicked.
+        var picked = lineIds[^1];
+        var pickedName = await AnswerAsync(TestingWeb,
+            "(function(){var id=" + JsonSerializer.Serialize(picked) + ";"
+            + "var p=Array.from(document.querySelectorAll('#ts-outline .ts-outline-pill[data-ts-line]'))"
+            + ".filter(function(e){return e.dataset.tsLine===id;})[0];"
+            + "if(!p)return 'missing';var n=p.querySelector('.ts-outline-cmd');p.click();return n?n.textContent:'';})()");
+
+        // The visit replays the line; the page is ready again when its busy bar hides.
+        await Task.Delay(300);
+        var settled = false;
+        for (var wait = 0; wait < 300 && !settled; wait++)
+        {
+            settled = await AnswerAsync(TestingWeb, "String(document.body.classList.contains('ts-busy'))") == "false";
+            if (!settled) await Task.Delay(200);
+        }
+        var cardsTitle = await AnswerAsync(TestingWeb, CardsTitleScript);
+        var showing = await AnswerAsync(TestingWeb, SelectedTabScript);
+        var cards = await AnswerAsync(TestingWeb,
+            "String(Array.from(document.querySelectorAll('#ts-cards [data-ts-ordinal]')).filter(function(c){return c.style.display!=='none';}).length)");
+        _log.Line($"  tests: picked line {lineIds.Count} of {lineIds.Count} ({pickedName}), settled={settled}; "
+                  + $"Cards title \"{cardsTitle}\", names the picked line={cardsTitle == $"Cards ({pickedName})"}, "
+                  + $"showing {showing}, {cards} card(s) shown");
+        _log.Line($"  tests: the picked line's visit ended: {LastDriverTrace()}");
+
+        // The run, started from the strip with Play selected.
+        SetReportGroupOpen(false);
+        RightTabs.ActiveIndex = (int)RightTab.Play;
+        await ShowRightTabAsync(RightTab.Play);
+        await Frames();
+        var before = $"{TestRunButtonLabel}, verdict \"{TestRunVerdict}\"";
+        var started = false;
+        // The page declines a run while its own driver is replaying, so the press is
+        // repeated until it takes rather than reported as a refusal the host caused.
+        for (var attempt = 0; attempt < 60 && !started; attempt++)
+        {
+            started = await PressTestRunButton();
+            if (!started) await Task.Delay(500);
+        }
+        var sawRunning = await WaitForAsync(() => TestRunButtonLabel == RunningLabel, TimeSpan.FromSeconds(10));
+        _log.Line($"  tests: run from the strip with {_rightTab} selected: before {before}; started={started}, "
+                  + $"button read Running={sawRunning}");
+        var finished = await WaitForAsync(() => !_testRunInFlight && _surfaceRunFinished is null, TimeSpan.FromMinutes(5));
+        await _logRelay.WhenDrainedAsync();
+        await Task.Delay(300);
+
+        var logVerdict = await AnswerAsync(TestRunWeb,
+            "(function(){var v=document.querySelector('#ts-run-results .ts-verdict-text');return v?v.textContent:'none';})()");
+        var logRows = await AnswerAsync(TestRunWeb, "String(document.querySelectorAll('#ts-run-results .ts-line-row').length)");
+        var logSections = await AnswerAsync(TestRunWeb,
+            "Array.from(document.querySelectorAll('#ts-run-results .ts-fold-title')).map(function(e){return e.textContent;}).join(', ')");
+        _log.Line($"  tests: run finished={finished}, work tab still {_rightTab}; strip verdict \"{TestRunVerdict}\", "
+                  + $"button {TestRunButtonLabel}; report group {(ReportGroupOpen ? $"open on {ReportTabTitle(_reportTab)}" : "folded")}");
+        _log.Line($"  tests: test run log: verdict \"{logVerdict}\", {logRows} line row(s), "
+                  + $"same as the strip={logVerdict == TestRunVerdict}, sections {logSections}");
+        return picked;
+    }
+
+    /// <summary>
+    /// What the author does in the real Test run log, and the run's reset (ADR-411 D4, D13;
+    /// the plan's R-1): a row clicked in the log shows that line's cards in the Tests tab;
+    /// the log's "failures only" switch narrows the Lines tab and widens it again; and the
+    /// Testing page's reset empties the strip, the log, the colours on Lines and the saved
+    /// last run together. It runs last of the Tests probes, because it ends with no run to
+    /// read. Each line it logs starts "tests:", and tools/ide/check-real-pages.sh reads them.
+    /// </summary>
+    /// <param name="showing">The id of the line the Tests tab is showing, so the row clicked is another line's.</param>
+    private async Task ProbeTestRunLogAsync(string showing)
+    {
+        // A ROW, clicked in the log's own page, from another work tab.
+        RightTabs.ActiveIndex = (int)RightTab.Play;
+        await ShowRightTabAsync(RightTab.Play);
+        var titleBefore = await AnswerAsync(TestingWeb, CardsTitleScript);
+        var rowName = await AnswerAsync(TestRunWeb,
+            "(function(){var id=" + JsonSerializer.Serialize(showing) + ";"
+            + "var r=Array.from(document.querySelectorAll('#ts-run-results .ts-line-row.ts-run-row-visit'))"
+            + ".filter(function(e){return e.dataset.tsLine!==id;})[0];"
+            + "if(!r)return 'missing';var n=r.querySelector('.ts-name');r.click();return n?n.textContent:'';})()");
+        var came = await WaitForAsync(() => _rightTab == RightTab.Tests, TimeSpan.FromSeconds(10));
+        await Task.Delay(300);
+        var settled = false;
+        for (var wait = 0; wait < 300 && !settled; wait++)
+        {
+            settled = await AnswerAsync(TestingWeb, "String(document.body.classList.contains('ts-busy'))") == "false";
+            if (!settled) await Task.Delay(200);
+        }
+        var titleAfter = await AnswerAsync(TestingWeb, CardsTitleScript);
+        _log.Line($"  tests: log row clicked ({rowName}): Tests came forward={came}, settled={settled}, "
+                  + $"Cards title \"{titleAfter}\", names that line={titleAfter == $"Cards ({rowName})"}, "
+                  + $"changed from \"{titleBefore}\"={titleAfter != titleBefore}, showing {await AnswerAsync(TestingWeb, SelectedTabScript)}");
+        _log.Line($"  tests: the row's line's visit ended: {LastDriverTrace()}");
+
+        // THE SWITCH, moved in the log; the Lines tab is the one it narrows.
+        var listed = ReadStringList(await AnswerAsync(TestingWeb, LinePillsScript)).Count;
+        await EvaluateAsync(TestRunWeb, "document.getElementById('ts-fail-only').click(); true");
+        var narrowed = false;
+        for (var wait = 0; wait < 50 && !narrowed; wait++)
+        {
+            narrowed = await AnswerAsync(TestingWeb, "String(!!document.querySelector('#ts-outline .ts-outline-narrowed'))") == "true";
+            if (!narrowed) await Task.Delay(100);
+        }
+        var whileNarrowed = ReadStringList(await AnswerAsync(TestingWeb, LinePillsScript)).Count;
+        var failing = await AnswerAsync(TestRunWeb, "(document.getElementById('ts-fail-count')||{}).textContent");
+        await EvaluateAsync(TestRunWeb, "document.getElementById('ts-fail-only').click(); true");
+        var widened = false;
+        for (var wait = 0; wait < 50 && !widened; wait++)
+        {
+            widened = await AnswerAsync(TestingWeb, "String(!document.querySelector('#ts-outline .ts-outline-narrowed'))") == "true";
+            if (!widened) await Task.Delay(100);
+        }
+        var afterSwitch = ReadStringList(await AnswerAsync(TestingWeb, LinePillsScript)).Count;
+        _log.Line($"  tests: failures only switched in the log ({failing}): Lines narrowed={narrowed}, {whileNarrowed} of {listed} line(s) listed; "
+                  + $"off again: widened={widened}, {afterSwitch} line(s) listed, as before={afterSwitch == listed}");
+
+        // THE RESET (R-1): everything the run produced, emptied together by the page that owns it.
+        const string tinted = "String(document.querySelectorAll('#ts-outline .ts-outline-pill[class*=\"ts-verdict-\"]').length)";
+        var tintedBefore = await AnswerAsync(TestingWeb, tinted);
+        var savedBefore = _testingLoad?.Store.ViewState?["lastRun"] is not null;
+        var answer = await AnswerAsync(TestingWeb,
+            "(function(){var s=window.__sharpeeTestingSurface;return s&&typeof s.resetRun==='function'?s.resetRun():'unavailable';})()");
+        var emptied = await WaitForAsync(() => TestRunVerdict.Length == 0, TimeSpan.FromSeconds(10));
+        await _logRelay.WhenDrainedAsync();
+        await Task.Delay(300);
+        var logAfter = await AnswerAsync(TestRunWeb,
+            "(function(){var v=document.querySelector('#ts-run-results .ts-verdict-text');return v?v.textContent:'none';})()");
+        var savedAfter = _testingLoad?.Store.ViewState?["lastRun"] is not null;
+        _log.Line($"  tests: run reset: page answered {answer}; strip emptied={emptied}, strip verdict \"{TestRunVerdict}\", "
+                  + $"log verdict \"{logAfter}\", Lines tinted before={tintedBefore} after={await AnswerAsync(TestingWeb, tinted)}, "
+                  + $"saved last run before={savedBefore} after={savedAfter}");
+    }
+
+    /// <summary>
+    /// The Testing page's driver's last word on its own work (`driver: boot line … : ok`, or
+    /// why a visit did not finish), as it posted it on `testingConsole`. A visit that stalls
+    /// still leaves the page settled, so the title and the tab alone do not say how it ended.
+    /// </summary>
+    private string LastDriverTrace() => Trim(_lastPost.GetValueOrDefault("testingConsole", "<no trace>"), 120);
+
+    /// <summary>The Cards tab's title, read off the real Testing page.</summary>
+    private const string CardsTitleScript = "(document.getElementById('ts-tab-cards')||{}).textContent";
+
+    /// <summary>Which of the Testing page's two tabs is selected: `lines`, `cards`, or `none`.</summary>
+    private const string SelectedTabScript =
+        "(function(){var t=document.querySelector('#ts-tabs .ts-tab-selected');return t?t.dataset.tsTab:'none';})()";
+
+    /// <summary>
+    /// Runs script in a pane's view and answers with the text it returned. A door may hand a
+    /// string back as it is or as a JSON string literal; either reads the same here.
+    /// </summary>
+    private async Task<string> AnswerAsync(Avalonia.Controls.NativeWebView view, string script)
+    {
+        var answer = await EvaluateAsync(view, script);
+        if (!answer.StartsWith('"')) return answer;
+        try
+        {
+            return JsonSerializer.Deserialize<string>(answer) ?? answer;
+        }
+        catch (JsonException)
+        {
+            return answer;
+        }
+    }
+
+    /// <summary>A JSON array of strings a page answered with; empty when the answer is anything else.</summary>
+    private static IReadOnlyList<string> ReadStringList(string answer)
+    {
+        try
+        {
+            return JsonSerializer.Deserialize<List<string>>(answer) ?? new List<string>();
+        }
+        catch (JsonException)
+        {
+            return Array.Empty<string>();
+        }
+    }
+}

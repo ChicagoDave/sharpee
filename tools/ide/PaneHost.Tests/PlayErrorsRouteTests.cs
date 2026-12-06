@@ -76,10 +76,11 @@ public sealed class PlayErrorsRouteTests : IDisposable
         + "buildWorld@sharpee-play://app/game.js:1:0\n"
         + "boot@sharpee-play://app/vendor.js:9:3";
 
-    private static readonly ShellWindow.ReportTab[] ProblemsOnly = { ShellWindow.ReportTab.Problems };
+    /// <summary>The strip with no game error: the two tabs that are always there (ADR-411 AC-6).</summary>
+    private static readonly ShellWindow.ReportTab[] ProblemsOnly = { ShellWindow.ReportTab.Problems, ShellWindow.ReportTab.TestRun };
 
     private static readonly ShellWindow.ReportTab[] ProblemsAndGameErrors =
-        { ShellWindow.ReportTab.Problems, ShellWindow.ReportTab.GameErrors };
+        { ShellWindow.ReportTab.Problems, ShellWindow.ReportTab.TestRun, ShellWindow.ReportTab.GameErrors };
 
     [Fact]
     public Task a_current_pages_error_adds_the_game_errors_tab_listed_explained_and_opened() =>
@@ -90,7 +91,7 @@ public sealed class PlayErrorsRouteTests : IDisposable
             await window.OpenProjectAsync(larder);
             // With no game error the strip has no Game errors tab, and the group is folded.
             Assert.Equal(ProblemsOnly, window.ReportTabsShown);
-            Assert.Equal(new[] { "Problems" }, window.ReportTabs.Tabs);
+            Assert.Equal(new[] { "Problems", "Test run" }, window.ReportTabs.Tabs);
             Assert.False(window.ReportGroupOpen);
 
             door.Post(window.PlayWeb, PaneServer.PlayConsoleHandler, ThrownInBuild, door.Opened[^1].LoadId);
@@ -104,10 +105,11 @@ public sealed class PlayErrorsRouteTests : IDisposable
 
             // The tab joins the strip with its count, and the group opens on it (D6, D10).
             Assert.Equal(ProblemsAndGameErrors, window.ReportTabsShown);
-            Assert.Equal(new[] { "Problems", "Game errors" }, window.ReportTabs.Tabs);
+            Assert.Equal(new[] { "Problems", "Test run", "Game errors" }, window.ReportTabs.Tabs);
             Assert.Equal(1, window.ReportBadge(ShellWindow.ReportTab.GameErrors));
             Assert.Equal(ShellWindow.ReportTab.GameErrors, window.SelectedReportTab);
-            Assert.Equal(1, window.ReportTabs.ActiveIndex);
+            // Problems, Test run, Game errors: the third tab.
+            Assert.Equal(2, window.ReportTabs.ActiveIndex);
             Assert.True(window.ReportGroupOpen);
             Assert.True(window.GameErrorsPane.IsVisible);
             Assert.False(window.ProblemsScroll.IsVisible);
@@ -253,7 +255,7 @@ public sealed class PlayErrorsRouteTests : IDisposable
             Assert.Equal(0, window.PlayErrorCount);
             Assert.Null(window.GameErrorExplanation.Shown);
             Assert.Equal(ProblemsOnly, window.ReportTabsShown);
-            Assert.Equal(new[] { "Problems" }, window.ReportTabs.Tabs);
+            Assert.Equal(new[] { "Problems", "Test run" }, window.ReportTabs.Tabs);
             Assert.Equal(0, window.ReportBadge(ShellWindow.ReportTab.GameErrors));
             // The group was open on the tab that went: it shows Problems, and is not folded
             // for the author (between builds only they fold it).
@@ -313,7 +315,7 @@ public sealed class PlayErrorsRouteTests : IDisposable
                 Assert.Equal(0, window.PlayErrorCount);
                 Assert.Null(window.GameErrorExplanation.Shown);
                 Assert.Equal(ProblemsOnly, window.ReportTabsShown);
-                Assert.Equal(new[] { "Problems" }, window.ReportTabs.Tabs);
+                Assert.Equal(new[] { "Problems", "Test run" }, window.ReportTabs.Tabs);
                 window.Close();
             }
             finally

@@ -7,8 +7,8 @@
 // instead of window.parent, and the host drives the page with InvokeScript
 // instead of posting into an iframe.
 //
-// Public interface: PaneServer (Resolve, LoadId, HostShimScript, PlayConsoleHookScript),
-// PaneResponse, the scheme and handler constants.
+// Public interface: PaneServer (Resolve, LoadId, HostShimScript, PlayConsoleHookScript,
+// TestRunLogPage, TestRunLogBootScript), PaneResponse, the scheme and handler constants.
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
@@ -28,6 +28,12 @@ public sealed class PaneServer
 
     /// <summary>Reserved prefix the testing surface's own assets load under — IDE files, never story files.</summary>
     public const string TestingSurfacePrefix = "ide-testing-surface/";
+
+    /// <summary>The Test run log's page under <see cref="PlayScheme"/>: served by this server, not read from the story's bundle.</summary>
+    public const string TestRunLogPage = "test-run-log.html";
+
+    /// <summary>The global that makes the testing surface's bundle boot as the Test run log (boot-mode.ts, TEST_RUN_LOG_FLAG).</summary>
+    public const string TestRunLogFlag = "__SHARPEE_TEST_RUN_LOG__";
 
     private readonly string? _bundleRoot;
     private readonly string? _testingSurfaceRoot;
@@ -80,6 +86,8 @@ public sealed class PaneServer
                     return Serve(_testingSurfaceRoot, path.Substring(TestingSurfacePrefix.Length));
                 if (path == "index-testing.html")
                     return Injected(_bundleRoot, path, head: HostShimScript(LoadId) + BootScript(_sessionJson), tail: AssetInjectorScript);
+                if (path == TestRunLogPage)
+                    return TestRunLog();
                 if (path == "index.html")
                     return Injected(_bundleRoot, path,
                         head: HostShimScript(LoadId) + PlayConsoleHookScript + (PlaySurfaceScript?.Invoke() ?? string.Empty),
@@ -142,6 +150,24 @@ public sealed class PaneServer
             var bodyEnd = html.LastIndexOf("</body>", StringComparison.OrdinalIgnoreCase);
             if (bodyEnd >= 0) html = html.Insert(bodyEnd, "<script>" + tail + "</script>\n");
         }
+        return new PaneResponse(200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(html));
+    }
+
+    /// <summary>
+    /// The Test run log's page (ADR-411 D4): the testing surface's own bundle on a page of
+    /// this server's making, with no story file in it. The story's bundle is not read, so
+    /// the page is served with no story built, and it loads no play client. 404 when this
+    /// server has no testing-surface assets to point it at.
+    /// </summary>
+    private PaneResponse TestRunLog()
+    {
+        if (_testingSurfaceRoot is null) return NotFound();
+        var html = "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Test run</title>\n"
+                   + "<script>" + HostShimScript(LoadId) + TestRunLogBootScript + "</script>\n"
+                   + "<link rel=\"stylesheet\" href=\"" + TestingSurfacePrefix + "surface.css\">\n"
+                   + "</head>\n<body>\n"
+                   + "<script src=\"" + TestingSurfacePrefix + "surface.js\"></script>\n"
+                   + "</body>\n</html>\n";
         return new PaneResponse(200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(html));
     }
 
@@ -353,6 +379,18 @@ public sealed class PaneServer
   try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
   window.__sharpeeTestingSurface = { q: [], deliver: function (record) { this.q.push(record); } };
   window.__SHARPEE_TESTING_SESSION__ = session;
+})();
+";
+
+    /// <summary>
+    /// The Test run log's document-start boot. The flag tells the testing surface's bundle
+    /// to boot as the log and not as the Testing page (web/testing-surface/src/boot-mode.ts);
+    /// the entry queues any snapshot the host hands over before the bundle has run.
+    /// </summary>
+    public const string TestRunLogBootScript = @"
+(function () {
+  window." + TestRunLogFlag + @" = true;
+  window.__sharpeeTestingSurface = { q: [], runSnapshot: function (text) { this.q.push(text); } };
 })();
 ";
 
