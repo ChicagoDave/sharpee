@@ -1,6 +1,6 @@
 #!/bin/bash
 # build-docs-tab.sh
-# Bundles the author documentation into SharpeeIDE/Resources/docs-tab/ — the
+# Bundles the author documentation into PaneHost/Resources/docs-tab/ — the
 # corpus go-live Phase 2 chose (website/src/app/chord + learn), reduced from MDX,
 # rendered to HTML fragments, with the tab's own script esbuilt beside it. Run as
 # an Xcode pre-build step so the app never ships documentation older than the

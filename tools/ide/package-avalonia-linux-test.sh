@@ -92,8 +92,8 @@ begin() {
 
   mkdir -p "$CASE/home" "$OUT" "$ARTIFACT_DIR" "$IDE/linux" \
     "$IDE/editor-bridge/dist" "$IDE/web/docs-tab" \
-    "$IDE/SharpeeIDE/Resources/testing-surface" "$IDE/SharpeeIDE/Resources/docs-tab" \
-    "$IDE/SharpeeIDE/Resources/play-themes" \
+    "$IDE/PaneHost/Resources/testing-surface" "$IDE/PaneHost/Resources/docs-tab" \
+    "$IDE/PaneHost/Resources/play-themes" \
     "$TREE/packages/devkit/dist" "$TREE/packages/chord/src"
   : > "$CALLS"
 
@@ -104,12 +104,12 @@ begin() {
   printf "export const CHORD_LANGUAGE_VERSION = '%s';\n" "$CHORD_VERSION" > "$TREE/packages/chord/src/version.ts"
   printf '// placeholder\n' > "$IDE/editor-bridge/build.mjs"
   printf '// placeholder\n' > "$IDE/web/docs-tab/build.mjs"
-  printf 'surface\n' > "$IDE/SharpeeIDE/Resources/testing-surface/index.html"
-  printf 'theme\n' > "$IDE/SharpeeIDE/Resources/play-themes/theme.css"
+  printf 'surface\n' > "$IDE/PaneHost/Resources/testing-surface/index.html"
+  printf 'theme\n' > "$IDE/PaneHost/Resources/play-themes/theme.css"
   # What an earlier build left on disk. Each LOOKS current, which is the trap:
   # the packager must rebuild both and never take either on trust.
   printf 'a bridge from an earlier build\n' > "$IDE/editor-bridge/dist/lexer-server.js"
-  printf '{"chordLanguageVersion":"%s","pages":[]}\n' "$CHORD_VERSION" > "$IDE/SharpeeIDE/Resources/docs-tab/docs-index.json"
+  printf '{"chordLanguageVersion":"%s","pages":[]}\n' "$CHORD_VERSION" > "$IDE/PaneHost/Resources/docs-tab/docs-index.json"
   printf '%s\n' "$STALE_TEXT" > "$ARTIFACT"
 
   stub "$CASE/bin-docker/docker" <<'STUB'
@@ -138,8 +138,8 @@ case "${STUB_DOCS:-ok}" in
   fail) echo "docs tab: the build threw" >&2; exit 1 ;;
   skipped) echo "warning: node not found, the Documentation tab was not rebuilt"; exit 0 ;;
 esac
-printf '{"chordLanguageVersion":"%s","pages":[]}\n' "${STUB_DOCS_INDEX_CHORD:-6.6.6}" > "$here/SharpeeIDE/Resources/docs-tab/docs-index.json"
-echo "docs tab: 167 pages in nav order, 12 images (Chord ${STUB_DOCS_LINE_CHORD:-6.6.6}) -> tools/ide/SharpeeIDE/Resources/docs-tab"
+printf '{"chordLanguageVersion":"%s","pages":[]}\n' "${STUB_DOCS_INDEX_CHORD:-6.6.6}" > "$here/PaneHost/Resources/docs-tab/docs-index.json"
+echo "docs tab: 167 pages in nav order, 12 images (Chord ${STUB_DOCS_LINE_CHORD:-6.6.6}) -> tools/ide/PaneHost/Resources/docs-tab"
 STUB
 
   stub "$IDE/vendor-toolchain.sh" <<'STUB'
@@ -331,7 +331,7 @@ ENVIRONMENT=(STUB_PUBLISH=hollow)
 stops "the publish reported success and left no" "container pack"
 
 begin "a product asset is missing"
-rm -r "$IDE/SharpeeIDE/Resources/play-themes"
+rm -r "$IDE/PaneHost/Resources/play-themes"
 stops "missing product asset" "container pack"
 
 begin "the toolchain has no node to stage"

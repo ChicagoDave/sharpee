@@ -4,7 +4,7 @@
  * Purpose: the surface is TypeScript a WKWebView cannot load directly, so one
  *   esbuild pass produces the two files the app bundles and the Play scheme
  *   handler serves into the testing page (ADR-306 Phase 3):
- *   `Resources/testing-surface/surface.js` and `surface.css`.
+ *   `tools/ide/PaneHost/Resources/testing-surface/surface.js` and `surface.css`.
  *
  * Usage: `node tools/ide/web/testing-surface/build.mjs [--watch]`
  * Owner context: tools/ide — the testing play surface's web bundle.
@@ -18,7 +18,7 @@ import { findNonSourceInputs } from './bundle-inputs.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../../../..');
-const outDir = resolve(repoRoot, 'tools/ide/SharpeeIDE/Resources/testing-surface');
+const outDir = resolve(repoRoot, 'tools/ide/PaneHost/Resources/testing-surface');
 
 // The synthesis module's channel-prose extractor, from SOURCE for the same
 // reason web/testing-tab bundles the grammar from source: `dist-esm/` goes

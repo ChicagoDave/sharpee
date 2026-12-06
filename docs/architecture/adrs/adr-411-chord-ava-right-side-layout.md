@@ -10,7 +10,7 @@
 
 **Kind**: technical
 
-**Scope**: tools/ide/PaneHost, tools/ide/PaneHost.Tests, tools/ide/web/testing-surface, tools/ide/project.yml, tools/ide/check-real-pages.sh, tools/ide/check-real-pages-test.sh, tools/ide/linux/run-in-container.sh
+**Scope**: tools/ide/PaneHost, tools/ide/PaneHost.Tests, tools/ide/web/testing-surface, tools/ide/project.yml, tools/ide/check-real-pages.sh, tools/ide/check-real-pages-test.sh, tools/ide/linux/run-in-container.sh, tools/ide/web/docs-tab/build.mjs, tools/ide/build-docs-tab.sh, tools/ide/build-testing-surface.sh, tools/ide/vendor-play-themes.sh, tools/ide/package-avalonia.sh, tools/ide/package-avalonia-linux.sh, tools/ide/package-avalonia-linux-test.sh, tools/ide/art/make-app-icon.sh, tools/ide/README.md, sonar-project.properties, .sonarcloud.properties
 
 ## Parent
 
@@ -248,6 +248,7 @@ Named from the code as read on 2026-12-04. The implementing plan may find more; 
 - `tools/ide/project.yml` holds the version line. It moves to 3.0.0 at the release, not when this lands.
 - A new script that runs the `--app-exit-state` run and checks its game-error lines (D12). `tools/ide/linux/run-in-container.sh` is where that run is launched from today.
 - A bundled Documentation page that describes the window follows the layout. Whether one does is not established: a grep of `tools/ide` (outside the Swift head and build output) for "Game Errors", "Diagnosis tab" and "bottom panel" in `.md` and `.html` files matched nothing on 2026-12-04, and where the Documentation tab's pages come from was not traced. The plan checks.
+- **Added 2026-12-05 (session 30629e, plan Phase 4; ruling R-10).** Chord Ava's product assets moved out of the retired Swift head's folder: the testing-surface bundle, the Docs tab bundle, the play themes and the ten app-icon images are under `tools/ide/PaneHost/Resources/` (`testing-surface/`, `docs-tab/`, `play-themes/`, `app-icon/`), where they are built, read from a checkout and packaged from. The scripts that build and package them, the two analysis exclusion files and `tools/ide/README.md` joined Scope that day. Nothing about the window changes with this move.
 - `packages/world-index` is not affected. Issue 892 (a source line on "nothing to read") is a change there and is discussed separately.
 
 ## Acceptance Criteria

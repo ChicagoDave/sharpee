@@ -173,10 +173,16 @@ open tools/ide/SharpeeIDE.xcodeproj      # then ⌘R
 
 `SharpeeIDE.xcodeproj` is generated and gitignored; edit `project.yml` and
 regenerate. Every build runs four pre-build scripts that rewrite derived
-bundles under `SharpeeIDE/Resources/` in place (`build-docs-tab.sh`,
-`vendor-play-themes.sh`, `build-testing-surface.sh`,
-`vendor-story-templates.sh`). Those bundles are committed, so a build can leave
-a diff; commit what it produces.
+bundles in place (`build-docs-tab.sh`, `vendor-play-themes.sh`,
+`build-testing-surface.sh`, `vendor-story-templates.sh`). Those bundles are
+committed, so a build can leave a diff; commit what it produces.
+
+Since 2026-12-05 the first three write into `PaneHost/Resources/`, Chord Ava's
+own folder, and the app-icon images live there too. `project.yml` still names
+`docs-tab`, `testing-surface` and `play-themes` as folder resources of the
+macOS head, so the retired macOS head no longer builds from this checkout
+(issue 896). Only `vendor-story-templates.sh` still writes into the macOS
+head's own resources folder.
 
 Avalonia head:
 
@@ -196,7 +202,8 @@ dotnet run --project tools/ide/PaneHost/PaneHost.csproj
 | `SharpeeIDE/Build/`, `Play/`, `Test/`, `TestingSurface/`, `Publish/` | Build, Play, the test runner, the Testing tab's surface, Publish |
 | `SharpeeIDE/Docs/`, `World/`, `Project/`, `Launch/`, `Workspace/`, `Updates/` | Documentation tab, World tab, project pane, launch flow, story detection and headers, Sparkle updates |
 | `SharpeeIDE/Generated/` | `SharpeeProtocol.swift`, generated; never edited by hand |
-| `SharpeeIDE/Resources/` | Asset catalog and the derived bundles: `docs-tab`, `testing-surface`, `play-themes`, `story-templates` |
+| `SharpeeIDE/` `Resources` folder | What the retired head keeps: its asset catalog's two `Contents.json` files and its `story-templates` mirror |
+| `PaneHost/Resources/` | Chord Ava's product assets, committed: the derived bundles `docs-tab`, `testing-surface` and `play-themes`, and `app-icon` (the ten icon images) |
 | `SharpeeIDETests/` | macOS head test suite |
 | `PaneHost/` | Avalonia head: `Shell/`, `Hosting/`, `Editor/`, `Theme/`, and `Generated/SharpeeProtocol.cs` |
 | `PaneHost.Tests/` | Avalonia head test suite (xunit) |

@@ -525,8 +525,23 @@ The order is real where stated:
   - `bash tools/ide/package-avalonia-linux-test.sh` passes.
   - After `./repokit build`, `bash tools/ide/package-avalonia.sh --arch arm64 --no-sign` (the primer's rehearsal command, `tools/ide/README.md:74`) completes. It stops with "missing product asset" (`tools/ide/package-avalonia.sh:196`) or "no app icon source" (`:110`) if anything is not found. It is a rehearsal bundle that cannot ship, and it is not installed.
   - Closes no acceptance criterion.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-05)
+- **Demonstrated**: 2026-12-05, session 30629e, on `chord-ava-right-side-layout`, uncommitted over `8eefb4f1b`. The pin is 4.3.0 in both places, re-read this session.
+  - **The move.** `git status --short` showed 196 renames into `tools/ide/PaneHost/Resources/`: `testing-surface/` (2), `docs-tab/` (177), `play-themes/` (7) and `app-icon/` (10). `tools/ide/SharpeeIDE/Resources/` now holds `Assets.xcassets` (its two `Contents.json` files) and `story-templates`.
+  - **The builds write to the new folder.** `bash tools/ide/build-testing-surface.sh` printed "testing-surface bundled → …/tools/ide/PaneHost/Resources/testing-surface"; `bash tools/ide/build-docs-tab.sh` printed "docs tab: 167 pages in nav order, 6 excluded by EXCLUDED_GROUPS/EXCLUDED_PAGES, 6 images (Chord 4.3.0) -> tools/ide/PaneHost/Resources/docs-tab". Afterwards `git status --short tools/ide/SharpeeIDE/Resources` showed only the renames out of it, and nothing written there.
+  - **The search.** `git grep -n "SharpeeIDE/Resources" -- tools/ide sonar-project.properties .sonarcloud.properties ':!tools/ide/SharpeeIDE' ':!tools/ide/SharpeeIDETests' ':!tools/ide/project.yml' ':!tools/ide/vendor-story-templates.sh'` prints nothing. The comments this phase wrote about where the assets used to live, and `tools/ide/README.md`'s row for the folder the retired head keeps, are worded without the path, so the search stays a test of readers and writers.
+  - **Mac.** `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` printed "Passed!  - Failed:     0, Passed:   809, Skipped:     0, Total:   809", Phase 3's count.
+  - **Real pages.** `bash tools/ide/check-real-pages.sh` exited 0 with "check-real-pages: passed — game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Game errors".
+  - **The Linux packager's tests.** `bash tools/ide/package-avalonia-linux-test.sh` printed "61 passing, 0 failures".
+  - **The macOS rehearsal.** After `./repokit build` ("=== build complete ==="), `bash tools/ide/package-avalonia.sh --arch arm64 --no-sign` ended "package-avalonia: OK (arm64)". The app it built holds `testing-surface`, `docs-tab`, `play-themes` and `ChordAva.icns` under `Contents/Resources`. It was not installed.
+  - **Linux.** `bash tools/ide/linux/run-in-container.sh test` printed "Passed!  - Failed:     0, Passed:   809, Skipped:     0, Total:   809".
+  - **Other records.** ADR-361 and ADR-397 name the folder in their Scope lines: each Scope now gives the new path and carries a dated line. ADR-404 names it only in its account of past work (line 34) and is left as written. ADR-411's Scope gains the eleven edited paths outside it, with a dated line under Affected. `adr-index.sh` was re-run.
+  - **Changes from the deliverable as written.**
+    - `tools/ide/art/make-app-icon.sh` no longer writes `Contents.json`: that file is Xcode metadata that stays with the retired head, and the script's target is now a plain folder of images.
+    - The packagers' variable `SWIFT_RESOURCES` is `PRODUCT_ASSETS`.
+    - The Docs rebuild changed one committed page, `docs-tab/pages/chord-writer.html`: its status-bar example reads "Chord Writer 2.0.2" where the committed bundle said 2.0.1. The website page had moved on and the bundle had not been rebuilt since.
+    - `tools/ide/README.md` says, where it describes the macOS head's build, that the head no longer builds from this checkout (issue 896).
+    - The container's Linux `pack`, which reads the 512 px icon from its new path, was not run; this phase did not ask for it.
+- **Status**: DONE
 
 ### Phase 5: Tests becomes Lines and Cards, and the run becomes a log the page owns
 - **Tier**: Large
@@ -568,7 +583,7 @@ The order is real where stated:
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-1, AC-3, AC-4, AC-6 and AC-7.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-05)
 
 ### Phase 6: World becomes Map and Research, read from one generated document
 - **Tier**: Large

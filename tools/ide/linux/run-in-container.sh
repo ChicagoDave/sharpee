@@ -116,7 +116,7 @@ readonly NUGET_VOLUME="chord-ava-linux-nuget"
 readonly PACK_ID="ChordAva"
 readonly PACK_TITLE="Chord Ava"
 readonly MAIN_EXE="PaneHost"
-readonly ICON="/src/tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png"
+readonly ICON="/src/tools/ide/PaneHost/Resources/app-icon/icon_512x512.png"
 readonly USAGE="usage: run-in-container.sh image | build | test | publish [--version X.Y.Z] | exit-state <story-folder> [--timeout SECONDS] | pack [--version X.Y.Z] | packaged-toolchain | packaged-exit-state <story-folder> [--timeout SECONDS] | packaged-distributions <story-folder> [--timeout SECONDS]"
 
 # The image a packed app is proven in (./Dockerfile.runtime): GTK, WebKitGTK

@@ -185,23 +185,28 @@ public static class RepoPaths
 
     // --- Product assets: shipped in the bundle, read from the checkout in dev -----
 
-    /// <summary>The testing-surface assets, shared with the Swift app (ADR-341 D3/AC-3: panes built once).</summary>
+    // In a checkout the three live under tools/ide/PaneHost/Resources/, the app's own
+    // folder, so the checkout and the bundle read alike: <resources>/<name>. Until
+    // 2026-12-05 they lived in the retired Swift head's own resources folder (ADR-411
+    // plan, ruling R-10).
+
+    /// <summary>The testing-surface assets, built once from one source (ADR-341 D3/AC-3).</summary>
     public static string TestingSurface => ProductAsset(
         bundled: new[] { "testing-surface" },
-        checkout: new[] { "tools", "ide", "SharpeeIDE", "Resources", "testing-surface" });
+        checkout: new[] { "tools", "ide", "PaneHost", "Resources", "testing-surface" });
 
-    /// <summary>The docs-tab assets, shared with the Swift app.</summary>
+    /// <summary>The docs-tab assets, as `build-docs-tab.sh` writes them.</summary>
     public static string DocsTab => ProductAsset(
         bundled: new[] { "docs-tab" },
-        checkout: new[] { "tools", "ide", "SharpeeIDE", "Resources", "docs-tab" });
+        checkout: new[] { "tools", "ide", "PaneHost", "Resources", "docs-tab" });
 
     /// <summary>
-    /// The built-in Play themes — platform-browser's set as `vendor-play-themes.sh` mirrors it
-    /// for the Swift app — which the Play header offers and the Play page backfills.
+    /// The built-in Play themes — platform-browser's set as `vendor-play-themes.sh` mirrors
+    /// it — which the Play header offers and the Play page backfills.
     /// </summary>
     public static string PlayThemes => ProductAsset(
         bundled: new[] { "play-themes" },
-        checkout: new[] { "tools", "ide", "SharpeeIDE", "Resources", "play-themes" });
+        checkout: new[] { "tools", "ide", "PaneHost", "Resources", "play-themes" });
 
     /// <summary>
     /// The editor's lexer bridge, built from `tools/ide/editor-bridge` by its own `build.mjs`.
