@@ -314,7 +314,7 @@ struct WorldIndexDocument: Codable, Equatable, Sendable {
     /// The wire schema this document conforms to.
     let schema: String
     /// The value the wire's `schema` always carries.
-    static let schemaValue = "world-index/4"
+    static let schemaValue = "world-index/5"
     /// The analyzer package's version, for diagnostics only.
     let analyzerVersion: String
     /// Always true — the discriminator.
@@ -375,7 +375,7 @@ struct WorldIndexFailure: Codable, Equatable, Sendable {
     /// The wire schema this document conforms to.
     let schema: String
     /// The value the wire's `schema` always carries.
-    static let schemaValue = "world-index/4"
+    static let schemaValue = "world-index/5"
     /// The analyzer package's version, for diagnostics only.
     let analyzerVersion: String
     /// Always false — the discriminator.
@@ -780,6 +780,12 @@ struct EntityDeclaration: Codable, Equatable, Sendable {
     /// room Shakespeare is in (ADR-321 Amendment 3). Null when nothing places the entity at
     /// all.
     let room: String?
+    /// Whether the author declared it as scenery. A passage that describes a room or a
+    /// piece of scenery and a passage that describes an item are read differently by an
+    /// author checking their nouns, and a room is already recognisable here (its `room` is
+    /// itself). This is the other half of that question, published so no consumer derives
+    /// it.
+    let scenery: Bool
 }
 
 /// A thing the mechanics require, that nothing in the story announces.

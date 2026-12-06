@@ -678,6 +678,11 @@ The order is real where stated:
     - The Story, Tools and Atmosphere tabs (`:329-332`) and the class row go.
     - A "Not in the game" noun takes its group from the description it sits in.
   - The All / Remaining / Ignored switch stays inside the list.
+  - **Read and ruled 2026-12-06 (session e052e2), before the C# work:**
+    - "The class row go" above is wrong against the record. The canvas's chosen board "Research, one question opened" keeps one row of three kind tabs (its note: "Three tabs: Synonyms (was Missing word), Ambiguous, Not in the game (was No object) … One row of tabs. Today's has three."), and ADR-411 D7's table renames the kinds and turns only the Story, Tools, Atmosphere row into headings. The kind row stays, with three kinds; the band row goes. David was told.
+    - The same board draws one card per passage with a row per noun, a grey line describing the kind, and "0 ignored" in place of the switch. D7 and this plan keep today's cards and the switch, so those are not built. David was told.
+    - **Nouns in text that belongs to no thing** (lodge 3, orchard 10): David, "2a", to "A third heading, shown only when it has something: 'In other text', after the two D7 names."
+    - **`WorldIndexSchemaTests`' cross-head constant case (issue 902):** David, "1a", to "Remove the case. Chord Ava's constant is now generated, so there is nothing hand-bumped left to keep in step. The other three cases in that file stay."
   - **Tests:**
     - If R-7 ruled (a), world-index's own test for the new field.
     - The extended real-path cases for AC-9 and for AC-8's question 4 ignore case. The ambiguous case keeps its committed document fragment, under the existing stub justification in `tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs`.
@@ -689,8 +694,20 @@ The order is real where stated:
   - `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes the AC-8, AC-9 and AC-10 cases.
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-8, AC-9 and AC-10.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-06)
+- **Demonstrated**: 2026-12-06, session e052e2, on `chord-ava-right-side-layout`, uncommitted over `28dbb52a9`. The pin is 4.3.0 in both places, re-read this session. Every count below is this session's own run of the named command on the final code.
+  - **The platform field (R-7):** `declarations` carries `scenery` and the schema is `world-index/5`. `pnpm --filter '@sharpee/world-index' exec vitest run`: 268 passing, 1 skipped, 0 failures, with the new `tests/declarations.test.ts` (4 cases on lodge: exactly the notice and the valve are scenery). `pnpm --filter '@sharpee/devkit' exec vitest run src/commands/world-index.test.ts`: 10 passing. Four hard-coded `world-index/4` expectations moved to 5. `./repokit protocol` regenerated both targets and `--check` printed "generated protocol types match the TypeScript wire contract".
+  - **The staged toolchains** were rebuilt with `bash tools/ide/vendor-toolchain.sh … --force`, Mac and Linux, so the real-path tests read the new analyzer. The Mac one prints `world-index/5` for lodge, with `scenery` true on the notice and the valve.
+  - **Mac:** `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`, with DOTNET_ROOT and the three real-path variables set: "Failed: 0, Passed: 856, Skipped: 0, Total: 856" (851 before). Removed, at David's "1a": `WorldIndexSchemaTests`' cross-head constant case. Added to `WorldIncompleteRealPathTests.cs`, 6 cases:
+    - AC-9: lodge's 31 nouns not in the game sit 9, 19 and 3 under the three headings and its 4 synonyms 1, 3 and 0, each equal to a count worked out from the same file read as plain JSON; a passage is grouped by what its owner is declared as; the card's buttons read "Add as scenery", "In prose", "Ignore" and "Stop ignoring"; the list has exactly one tab strip, titled "Synonyms · 4", "Ambiguous · 0", "Not in the game · 31".
+    - AC-8, question 4's ignore case, on scullery: with all 15 nouns ignored the answer reads "Nothing found" and the Ignored view lists all 15 under their headings.
+    - AC-10: the window holds exactly one explainer, Research's, in a row above everything else Research shows, on the question list, with each of the eight questions open, and with no analysis; neither list holds one.
+  - **Linux:** `bash tools/ide/linux/run-in-container.sh test`: "Failed: 0, Passed: 856, Skipped: 0, Total: 856".
+  - **Real pages:** `dotnet run … --app-exit-state` on a copy of orchard exited 0, and `bash tools/ide/check-real-pages.sh --log` on its log exited 0 with its three "passed" lines. The log's World probe reads "tabs: Synonyms · 14 | Ambiguous · 0 | Not in the game · 42" and "In item descriptions · 8 | In room and scenery descriptions · 24 | In other text · 10" for the nouns not in the game.
+  - **Mutation check:** 0 RED, 2 YELLOW, 4 unasserted branches, no defect. All closed with test changes.
+  - **No compile error** needed fixing; the Phase 6 exception was not used.
+  - **Not built, and David was told:** the chosen board's one card per passage, its grey line describing the kind, and "0 ignored" in place of the switch.
+  - **Not shown:** the headings and tabs were read back through the view in a headless window and from the real app's log, not looked at on screen. David reads them at AC-12.
+- **Status**: DONE
 
 ### Phase 8: A build checks first, resets what the column shows, and keeps the author's place
 - **Tier**: Medium
@@ -725,7 +742,7 @@ The order is real where stated:
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-11 and AC-13.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-06)
 
 ### Phase 9: Ship Chord Ava 3.0.0
 - **Tier**: Medium

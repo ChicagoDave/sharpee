@@ -25,13 +25,13 @@ namespace PaneHost.Tests;
 public sealed class WorldReachViewTests
 {
     private const string Declarations = """
-    { "hall": { "name": "Great Hall", "span": { "line": 10, "column": 1, "endLine": 14, "endColumn": 9 }, "room": "hall" },
-      "vault": { "name": "Vault", "span": { "line": 20, "column": 1, "endLine": 22, "endColumn": 9 }, "room": "vault" },
-      "cellar": { "name": "Wine Cellar", "span": { "line": 30, "column": 1, "endLine": 31, "endColumn": 9 }, "room": "cellar" },
-      "alley": { "name": "Alley", "span": null, "room": "alley" },
-      "sword": { "name": "rusty sword", "span": { "line": 40, "column": 1, "endLine": 41, "endColumn": 9 }, "room": null },
-      "key": { "name": "iron key", "span": { "line": 50, "column": 1, "endLine": 51, "endColumn": 9 }, "room": "cellar" },
-      "grate": { "name": "iron grate", "span": { "line": 60, "column": 1, "endLine": 61, "endColumn": 9 }, "room": "hall" } }
+    { "hall": { "name": "Great Hall", "span": { "line": 10, "column": 1, "endLine": 14, "endColumn": 9 }, "room": "hall", "scenery": false },
+      "vault": { "name": "Vault", "span": { "line": 20, "column": 1, "endLine": 22, "endColumn": 9 }, "room": "vault", "scenery": false },
+      "cellar": { "name": "Wine Cellar", "span": { "line": 30, "column": 1, "endLine": 31, "endColumn": 9 }, "room": "cellar", "scenery": false },
+      "alley": { "name": "Alley", "span": null, "room": "alley", "scenery": false },
+      "sword": { "name": "rusty sword", "span": { "line": 40, "column": 1, "endLine": 41, "endColumn": 9 }, "room": null, "scenery": false },
+      "key": { "name": "iron key", "span": { "line": 50, "column": 1, "endLine": 51, "endColumn": 9 }, "room": "cellar", "scenery": false },
+      "grate": { "name": "iron grate", "span": { "line": 60, "column": 1, "endLine": 61, "endColumn": 9 }, "room": "hall", "scenery": true } }
     """;
 
     private const string Findings = """

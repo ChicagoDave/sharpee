@@ -153,7 +153,7 @@ public partial class ShellWindow
         foreach (var findingClass in view.Classes)
         {
             view.SelectClass(findingClass);
-            _log.Line($"  incomplete {findingClass}: {string.Join(" | ", view.BandTitles)}");
+            _log.Line($"  incomplete {findingClass}: {string.Join(" | ", view.ListedHeadings)}");
         }
 
         // A dismissal must outlive the window: the first no-object phrase, dismissed once and left.
@@ -198,7 +198,6 @@ public partial class ShellWindow
         if (noObjects.FirstOrDefault(r => r.Room?.Room is not null && !view.Ignores.Contains(r.Phrase)) is { } thing)
         {
             view.SelectClass(WorldFindingClass.NoObject);
-            view.SelectBand(thing.Band);
             view.SelectShowing(WorldShowing.Remaining);
             await view.PerformAsync(WorldCandidateOffer.DefineScenery, thing);
             var declared = view.ListedRows.FirstOrDefault(r => r.Phrase == thing.Phrase && r.NeedsDescription);

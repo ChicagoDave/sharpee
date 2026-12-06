@@ -10,7 +10,7 @@
 
 **Kind**: technical
 
-**Scope**: tools/ide/PaneHost, tools/ide/PaneHost.Tests, tools/ide/web/testing-surface, tools/ide/project.yml, tools/ide/check-real-pages.sh, tools/ide/check-real-pages-test.sh, tools/ide/linux/run-in-container.sh, tools/ide/web/docs-tab/build.mjs, tools/ide/build-docs-tab.sh, tools/ide/build-testing-surface.sh, tools/ide/vendor-play-themes.sh, tools/ide/package-avalonia.sh, tools/ide/package-avalonia-linux.sh, tools/ide/package-avalonia-linux-test.sh, tools/ide/art/make-app-icon.sh, tools/ide/README.md, sonar-project.properties, .sonarcloud.properties, tools/repokit/src/commands, tools/ide/SharpeeIDE/Generated
+**Scope**: tools/ide/PaneHost, tools/ide/PaneHost.Tests, tools/ide/web/testing-surface, tools/ide/project.yml, tools/ide/check-real-pages.sh, tools/ide/check-real-pages-test.sh, tools/ide/linux/run-in-container.sh, tools/ide/web/docs-tab/build.mjs, tools/ide/build-docs-tab.sh, tools/ide/build-testing-surface.sh, tools/ide/vendor-play-themes.sh, tools/ide/package-avalonia.sh, tools/ide/package-avalonia-linux.sh, tools/ide/package-avalonia-linux-test.sh, tools/ide/art/make-app-icon.sh, tools/ide/README.md, sonar-project.properties, .sonarcloud.properties, tools/repokit/src/commands, tools/ide/SharpeeIDE/Generated, packages/world-index, packages/devkit/src/commands/world-index.test.ts
 
 ## Parent
 
@@ -127,6 +127,8 @@ Inside question 4, the words are those drawn on the canvas. David, shown today's
 | Button | Define as scenery | Add as scenery |
 | Button | Ignore | Ignore |
 | Groups | Story, Tools, Atmosphere, a row of tabs | "In item descriptions" and "In room and scenery descriptions", headings in one list |
+
+**Amended 2026-12-06 (session e052e2).** Two things were settled while this was built. Which descriptions belong to scenery is published by the analyzer: each entry of `declarations` carries `scenery`, and the schema moved to `world-index/5` (David's ruling R-7 on the layout plan, "A and this forces a minor patch version bump"). And some nouns sit in text that belongs to no thing, such as a story-level rule's reply (3 in lodge, 10 in orchard); they go under a third heading, "In other text", shown only when a story has any (David, "2a", to "A third heading, shown only when it has something: 'In other text', after the two D7 names."). The three kinds stay one row of tabs, as the canvas's chosen board draws them; only the Story, Tools, Atmosphere row became headings.
 
 A noun that is not in the game points at no thing, so its group comes from the description it sits in. The buttons the canvas does not draw ("In prose", "Show" the match, "Stop ignoring") keep today's names. Undescribed is no longer a kind here; it is question 3.
 
@@ -253,6 +255,7 @@ Named from the code as read on 2026-12-04. The implementing plan may find more; 
 - A bundled Documentation page that describes the window follows the layout. Whether one does is not established: a grep of `tools/ide` (outside the Swift head and build output) for "Game Errors", "Diagnosis tab" and "bottom panel" in `.md` and `.html` files matched nothing on 2026-12-04, and where the Documentation tab's pages come from was not traced. The plan checks.
 - **Added 2026-12-05 (session 30629e, plan Phase 4; ruling R-10).** Chord Ava's product assets moved out of the retired Swift head's folder: the testing-surface bundle, the Docs tab bundle, the play themes and the ten app-icon images are under `tools/ide/PaneHost/Resources/` (`testing-surface/`, `docs-tab/`, `play-themes/`, `app-icon/`), where they are built, read from a checkout and packaged from. The scripts that build and package them, the two analysis exclusion files and `tools/ide/README.md` joined Scope that day. Nothing about the window changes with this move.
 - `packages/world-index` is not affected. Issue 892 (a source line on "nothing to read") is a change there and is discussed separately.
+  - **Amended 2026-12-06 (session e052e2).** It is affected after all, by R-7: `declarations` gained `scenery` and the schema became `world-index/5` (`packages/world-index/src/document.ts`), with the package's own test. Issue 892 was closed as answered the same day.
 
 ## Acceptance Criteria
 

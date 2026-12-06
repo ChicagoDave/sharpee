@@ -107,8 +107,9 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         Assert.Equal(counts.NoObject, WorldCandidates.Rows(document, WorldFindingClass.NoObject).Count);
         Assert.Equal(counts.Undescribed, WorldCandidates.Rows(document, WorldFindingClass.Undescribed).Count);
 
-        Assert.Equal(new[] { "Missing word · 4", "Ambiguous · 0", "No object · 31", "Undescribed · 0" },
-            WorldCandidates.TabTitles(counts));
+        // Question 4's kinds, in D7's words. Undescribed is not one of them: it is question 3.
+        Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 31" },
+            WorldCandidates.KindTitles(counts));
         Assert.Equal(35, WorldCandidates.CandidateCount(counts));
     }
 
@@ -465,6 +466,10 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             Assert.Null(research.ExplainerHeading);
             Assert.False(research.Candidates.IsVisible);
             Assert.Equal(5, window.WorldMap.RoomCount);
+            // Still exactly one explainer, the tab's own, and the lists say why they are empty.
+            Assert.Equal(WorldResearch.TabExplainer, Assert.Single(Explainers(window)).Body);
+            Assert.Equal("Build the story to answer these questions.", research.Candidates.PlaceholderText);
+            Assert.Empty(research.Candidates.ListedRows);
 
             // With no analysis nothing opens: the request is refused and leaves nothing behind.
             Assert.False(research.Open(WorldQuestion.Reach));
@@ -537,21 +542,22 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             var research = window.WorldResearch;
             var list = research.Candidates;
 
-            // Question 4: three classes, with the class strip and the band tabs.
+            // Question 4: three kinds as one row of tabs, and the list under headings.
             Assert.True(research.Open(WorldQuestion.Nouns));
             Assert.Equal(WorldCandidates.NounClasses, list.Classes);
             Assert.True(list.ShowsClassStrip);
-            Assert.True(list.ShowsBandStrip);
+            Assert.Equal(new[] { "Synonyms · 0", "Ambiguous · 0", "Not in the game · 15" }, list.ClassTitles);
             list.SelectClass(WorldFindingClass.NoObject);
-            // The whetstone is a tool; a band that is not its own would hide it in a banded list.
-            list.SelectBand(MentionRole.AtmosphereInfo);
             Assert.Equal(WorldFindingClass.NoObject, list.SelectedClass);
+            Assert.Equal(new[] { "In item descriptions · 5", "In room and scenery descriptions · 10" }, list.ListedHeadings);
+            Assert.Equal(15, list.ListedRows.Count);
 
-            // Question 3: one class, no strips, and every band in the one list.
+            // Question 3: one class, no tabs and no headings, every thing in the one list.
             Assert.True(research.Open(WorldQuestion.Descriptions));
             Assert.Equal(WorldFindingClass.Undescribed, list.SelectedClass);
             Assert.False(list.ShowsClassStrip);
-            Assert.False(list.ShowsBandStrip);
+            Assert.Empty(list.ClassTitles);
+            Assert.Empty(list.ListedHeadings);
             var card = Assert.Single(list.ListedRows);
             Assert.Equal(MentionRole.Tool, card.Band);
             Assert.Null(list.PlaceholderText);
@@ -621,6 +627,199 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             window.Close();
         }));
 
+    // ── question 4 as D7 draws it (ADR-411 AC-9, and AC-8's ignore case) ────
+
+    /// <summary>
+    /// How many of one kind's findings sit under each heading, worked out from the analyzer's
+    /// file read as plain JSON: a passage's owner is a room when its `room` is itself, scenery
+    /// when its declaration says so, an item otherwise, and no thing when there is no owner.
+    /// </summary>
+    private static int[] GroupLengths(string worldIndexPath, string kind)
+    {
+        var wire = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(worldIndexPath))!;
+        var declarations = wire["declarations"]!.AsObject();
+        var lengths = new int[3];
+        foreach (var finding in wire["incomplete"]![kind]!.AsArray())
+        {
+            var owner = (string?)finding!["site"]!["owner"];
+            if (owner is null || declarations[owner] is not { } declared) lengths[2]++;
+            else if ((string?)declared["room"] == owner || (bool)declared["scenery"]!) lengths[1]++;
+            else lengths[0]++;
+        }
+        return lengths;
+    }
+
+    [Fact]
+    public async Task each_noun_sits_under_the_heading_of_the_description_it_is_in()
+    {
+        var path = await AnalyzeAsync(CopyStory("lodge"));
+        var document = WorldIndexReader.Read(await File.ReadAllTextAsync(path));
+        int[] Grouped(WorldFindingClass kind) => WorldCandidates.Groups
+            .Select(group => WorldCandidates.Rows(document, kind).Count(r => r.Group == group)).ToArray();
+
+        Assert.Equal(new[] { "In item descriptions", "In room and scenery descriptions", "In other text" },
+            WorldCandidates.Groups.Select(WorldCandidates.GroupTitle));
+        // Lodge, 2026-12-06: of 31 nouns not in the game, 9 are in item descriptions, 19 in
+        // room and scenery descriptions, and 3 in replies that belong to no thing.
+        Assert.Equal(GroupLengths(path, "noObject"), Grouped(WorldFindingClass.NoObject));
+        Assert.Equal(new[] { 9, 19, 3 }, Grouped(WorldFindingClass.NoObject));
+        Assert.Equal(GroupLengths(path, "missingWord"), Grouped(WorldFindingClass.MissingWord));
+        Assert.Equal(new[] { 1, 3, 0 }, Grouped(WorldFindingClass.MissingWord));
+
+        // The fact is the analyzer's: the notice is scenery, the brandy is not, a room is its own room.
+        Assert.True(document.Declarations["notice"].Scenery);
+        Assert.False(document.Declarations["brandy"].Scenery);
+        var onScenery = document.Incomplete.NoObject.First(f => f.Site.Owner == "notice");
+        Assert.Equal(WorldNounGroup.RoomsAndScenery, WorldCandidates.GroupOf(onScenery.Site, document));
+        var inRoom = document.Incomplete.NoObject.First(f => f.Site.Owner == "porch");
+        Assert.Equal(WorldNounGroup.RoomsAndScenery, WorldCandidates.GroupOf(inRoom.Site, document));
+        var ownerless = document.Incomplete.NoObject.First(f => f.Site.Owner is null);
+        Assert.Equal(WorldNounGroup.OtherText, WorldCandidates.GroupOf(ownerless.Site, document));
+    }
+
+    [Fact]
+    public void a_passage_is_grouped_by_what_its_owner_is_declared_as()
+    {
+        var document = WorldIndexFixture.Document(("declarations", """
+            { "hall": { "name": "Hall", "span": null, "room": "hall", "scenery": false },
+              "brandy": { "name": "brandy", "span": null, "room": "hall", "scenery": false },
+              "notice": { "name": "notice", "span": null, "room": "hall", "scenery": true } }
+            """));
+        ProseSite OwnedBy(string? owner) =>
+            new() { Key = "k", Kind = ProseKind.Description, Owner = owner, Text = "t" };
+
+        Assert.Equal(WorldNounGroup.Items, WorldCandidates.GroupOf(OwnedBy("brandy"), document));
+        Assert.Equal(WorldNounGroup.RoomsAndScenery, WorldCandidates.GroupOf(OwnedBy("notice"), document));
+        Assert.Equal(WorldNounGroup.RoomsAndScenery, WorldCandidates.GroupOf(OwnedBy("hall"), document));
+        // No owner, and an owner nothing declares: text that belongs to no thing.
+        Assert.Equal(WorldNounGroup.OtherText, WorldCandidates.GroupOf(OwnedBy(null), document));
+        Assert.Equal(WorldNounGroup.OtherText, WorldCandidates.GroupOf(OwnedBy("ghost"), document));
+    }
+
+    [Fact]
+    public async Task a_card_offers_add_as_scenery_and_ignore_in_those_words()
+    {
+        var document = await LodgeAsync();
+        var roof = WorldCandidates.Rows(document, WorldFindingClass.NoObject).Single(r => r.Phrase == "tin roof");
+
+        Assert.Equal(new[] { "Add as scenery", "In prose", "Ignore" },
+            WorldCandidates.Offers(roof).Select(offer => WorldCandidates.OfferTitle(offer, roof)));
+        var ignored = roof with { IsIgnored = true };
+        Assert.Equal(new[] { "In prose", "Stop ignoring" },
+            WorldCandidates.Offers(ignored).Select(offer => WorldCandidates.OfferTitle(offer, ignored)));
+    }
+
+    [Fact]
+    public Task question_four_is_one_row_of_kinds_over_a_list_with_headings_and_no_role_tabs() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            var list = NounsList(window);
+
+            // One row of tabs, the kinds; no Story, Tools or Atmosphere tab anywhere in the list.
+            var strips = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(list).OfType<TabStripView>().ToList();
+            var strip = Assert.Single(strips);
+            Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 31" }, strip.Tabs);
+            Assert.Equal(strip.Tabs, list.ClassTitles);
+
+            // Synonyms is up first: its nouns under the headings that hold some.
+            Assert.Equal(WorldFindingClass.MissingWord, list.SelectedClass);
+            Assert.Equal(new[] { "In item descriptions · 1", "In room and scenery descriptions · 3" }, list.ListedHeadings);
+
+            // Not in the game: all three headings, items first, and every row under its own.
+            list.SelectClass(WorldFindingClass.NoObject);
+            Assert.Equal(new[] { "In item descriptions · 9", "In room and scenery descriptions · 19", "In other text · 3" },
+                list.ListedHeadings);
+            Assert.Equal(31, list.ListedRows.Count);
+            Assert.Equal(list.ListedRows.OrderBy(r => r.Group).Select(r => r.Group), list.ListedRows.Select(r => r.Group));
+            // Inside a heading the rows still rank by role, most urgent first. Not vacuous: at
+            // least one heading holds rows of more than one role.
+            foreach (var group in WorldCandidates.Groups)
+            {
+                var ranks = list.ListedRows.Where(r => r.Group == group).Select(r => r.Band.Rank()).ToList();
+                Assert.Equal(ranks.OrderBy(rank => rank), ranks);
+            }
+            Assert.Contains(WorldCandidates.Groups, group =>
+                list.ListedRows.Where(r => r.Group == group).Select(r => r.Band).Distinct().Count() > 1);
+
+            // Ambiguous holds nothing in lodge: no heading is drawn over nothing.
+            list.SelectClass(WorldFindingClass.Ambiguous);
+            Assert.Empty(list.ListedHeadings);
+            Assert.Equal("Nothing found", list.PlaceholderText);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task ignoring_every_noun_makes_question_four_read_nothing_found_and_its_ignored_list_still_shows_them() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await StoryWindowAsync(CopyStory("scullery"));
+            var research = window.WorldResearch;
+            var question = (int)WorldQuestion.Nouns;
+            Assert.Equal((15, "Click to see the list."), (research.Answers[question].Count, research.Answers[question].Answer));
+
+            var list = NounsList(window);
+            list.SelectClass(WorldFindingClass.NoObject);
+            // Ignoring is by phrase, so one press can take several rows; press until none is left.
+            while (list.ListedRows.Count > 0)
+                await list.PerformAsync(WorldCandidateOffer.Ignore, list.ListedRows[0]);
+            Assert.Empty(list.ListedHeadings);
+            Assert.Equal("Nothing found", list.PlaceholderText);
+
+            Click(research.BackButton);
+            Assert.Equal((0, "Nothing found"), (research.Answers[question].Count, research.Answers[question].Answer));
+            Assert.Equal("Nothing found", research.DrawnAnswers[question]);
+
+            // The list's Ignored view still shows all fifteen, under their headings, to bring back.
+            Click(research.QuestionButtons[question]);
+            list.SelectShowing(WorldShowing.Ignored);
+            Assert.Equal(15, list.ListedRows.Count);
+            Assert.All(list.ListedRows, row => Assert.True(row.IsIgnored));
+            Assert.Equal(new[] { "In item descriptions · 5", "In room and scenery descriptions · 10" }, list.ListedHeadings);
+            window.Close();
+        }));
+
+    // ── one yellow explainer per tab (ADR-411 D8, AC-10) ────────────────────
+
+    private static List<ExplainerView> Explainers(Avalonia.LogicalTree.ILogical root) =>
+        Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(root).OfType<ExplainerView>().ToList();
+
+    [Fact]
+    public Task research_has_exactly_one_explainer_above_its_content_and_no_other_tab_or_item_has_one() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            var research = window.WorldResearch;
+
+            // The whole window holds one explainer, and it is Research's: no other tab has one
+            // (the layout plan's R-5: only Research and its opened questions are drawn with one).
+            var only = Assert.Single(Explainers(window));
+            Assert.Same(only, Assert.Single(Explainers(research)));
+            // Above its content: Research's first child, in a row above the way back and
+            // above each of the bodies it can show.
+            Assert.Same(research, only.Parent);
+            Assert.Same(only, research.Children[0]);
+            var row = Avalonia.Controls.Grid.GetRow(only);
+            Assert.True(Avalonia.Controls.Grid.GetRow(research.BackButton) > row);
+            Assert.True(Avalonia.Controls.Grid.GetRow(research.Candidates) > Avalonia.Controls.Grid.GetRow(research.BackButton));
+            Assert.All(research.Children.Where(child => !ReferenceEquals(child, only)),
+                child => Assert.True(Avalonia.Controls.Grid.GetRow(child) > row));
+
+            // On the question list, and with each question open, there is still exactly one,
+            // and neither list — no card, no row — carries one of its own.
+            Assert.Equal(WorldResearch.TabExplainer, only.Body);
+            foreach (var question in WorldResearch.Questions)
+            {
+                Assert.True(research.Open(question));
+                Assert.Same(only, Assert.Single(Explainers(window)));
+                Assert.Equal(WorldResearch.Text(question), only.Heading);
+                Assert.Equal(WorldResearch.Explainer(question), only.Body);
+                Assert.Empty(Explainers(research.Candidates));
+                Assert.Empty(Explainers(research.Findings));
+            }
+            window.Close();
+        }));
+
     // ── wording that needs no story ────────────────────────────────────────
 
     [Fact]
@@ -648,8 +847,9 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
                 """),
             ("roles", """{ "hall": "progression-info" }"""),
             ("declarations", """
-                { "brass-key": { "name": "brass key", "span": { "line": 9, "column": 1, "endLine": 9, "endColumn": 21 }, "room": "hall" },
-                  "iron-key": { "name": "iron key", "span": null, "room": null } }
+                { "hall": { "name": "Hall", "span": null, "room": "hall", "scenery": false },
+                  "brass-key": { "name": "brass key", "span": { "line": 9, "column": 1, "endLine": 9, "endColumn": 21 }, "room": "hall", "scenery": false },
+                  "iron-key": { "name": "iron key", "span": null, "room": null, "scenery": false } }
                 """));
         var row = Assert.Single(WorldCandidates.Rows(document, WorldFindingClass.Ambiguous));
 
@@ -657,6 +857,8 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         Assert.Equal("brass key", row.TargetName);
         Assert.Equal(9, row.Declaration!.Line);
         Assert.Equal(MentionRole.ProgressionInfo, row.Band);
+        // The phrase sits in the Hall's own description, and a room is its own room.
+        Assert.Equal(WorldNounGroup.RoomsAndScenery, row.Group);
     }
 
     [Fact]
@@ -711,9 +913,8 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             var window = await LodgeWindowAsync();
             var view = NounsList(window);
             // Question 4's list holds the three classes read from prose; Undescribed is question 3.
-            Assert.Equal(new[] { "Missing word · 4", "Ambiguous · 0", "No object · 31" }, view.ClassTitles);
+            Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 31" }, view.ClassTitles);
             var study = WorldCandidates.Rows(view.Document!, WorldFindingClass.MissingWord).Single(r => r.Phrase == "small study");
-            view.SelectBand(study.Band);
             Assert.Contains(view.ListedRows, r => r.Phrase == "small study");
 
             await view.PerformAsync(WorldCandidateAction.AddWord("small"), study);
@@ -739,7 +940,6 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             var view = NounsList(window);
             var roof = WorldCandidates.Rows(view.Document!, WorldFindingClass.NoObject).Single(r => r.Phrase == "tin roof");
             view.SelectClass(WorldFindingClass.NoObject);
-            view.SelectBand(roof.Band);
 
             await view.PerformAsync(WorldCandidateOffer.DefineScenery, roof);
             await Settle();
@@ -770,7 +970,6 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             var first = await LodgeWindowAsync(story);
             var firstList = NounsList(first);
             firstList.SelectClass(WorldFindingClass.NoObject);
-            firstList.SelectBand(MentionRole.AtmosphereInfo);
             var row = firstList.ListedRows[0];
             await firstList.PerformAsync(WorldCandidateOffer.Ignore, row);
             Assert.DoesNotContain(firstList.ListedRows, r => r.Phrase == row.Phrase);
@@ -779,12 +978,10 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             var second = await LodgeWindowAsync(story);
             var view = NounsList(second);
             view.SelectClass(WorldFindingClass.NoObject);
-            view.SelectBand(MentionRole.AtmosphereInfo);
             Assert.DoesNotContain(view.ListedRows, r => r.Phrase == row.Phrase);
             view.SelectShowing(WorldShowing.Ignored);
             // Dismissal is by phrase, story-wide: every passage naming it is dismissed with it.
-            var named = view.Document!.Incomplete.NoObject.Count(f => f.Phrase == row.Phrase
-                && view.Document!.RoleAt(f.Site) == MentionRole.AtmosphereInfo);
+            var named = view.Document!.Incomplete.NoObject.Count(f => f.Phrase == row.Phrase);
             Assert.Equal(named, view.ListedRows.Count);
             Assert.All(view.ListedRows, dismissed =>
             {

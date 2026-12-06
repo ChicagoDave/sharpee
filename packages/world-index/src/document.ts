@@ -40,6 +40,7 @@ import { collectProse, type ProseSite } from './prose.js';
 import { layoutMap, type Cell, type DirectionSkew, type ResolvedCollision } from './map.js';
 import { deriveReach, type ReachResult } from './reach.js';
 import { holderIndex, roomOf } from './containment.js';
+import { isScenery } from './loader-semantics.js';
 import { roleTable, type MentionRole } from './roles.js';
 import { deriveUnnamedTools, type UnnamedTool } from './unnamed.js';
 import { buildVocabularyIndex, publishVocabulary, type VocabularySurface } from './vocabulary.js';
@@ -79,8 +80,15 @@ import { buildVocabularyIndex, publishVocabulary, type VocabularySurface } from 
  * that ignores `at` reads the same answer it always did — no bump. The
  * `uncompilable-story` failure cause arrives with it, and only a `.story` input
  * can produce it.
+ *
+ * `world-index/5` (2026-12-06 — which things are scenery): every entry of
+ * `declarations` carries `scenery`. An addition, and bumped for the same reason
+ * `unnamedTools` was: the field is required, and a reader that groups passages
+ * by it would file every thing under "item" if an older analyzer left it out.
+ * The analyzer already read the fact (portability is withdrawn by it); this
+ * publishes it, so a consumer never reads the IR's traits to work it out.
  */
-export const WORLD_INDEX_SCHEMA = 'world-index/4';
+export const WORLD_INDEX_SCHEMA = 'world-index/5';
 
 /** One room's placement on the compass grid. */
 export interface PlacedRoom {
@@ -216,6 +224,15 @@ export interface EntityDeclaration {
    * (ADR-321 Amendment 3). Null when nothing places the entity at all.
    */
   room: string | null;
+  /**
+   * Whether the author declared it as scenery.
+   *
+   * A passage that describes a room or a piece of scenery and a passage that
+   * describes an item are read differently by an author checking their nouns,
+   * and a room is already recognisable here (its `room` is itself). This is the
+   * other half of that question, published so no consumer derives it.
+   */
+  scenery: boolean;
 }
 
 /**
@@ -236,6 +253,7 @@ function declarationsOf(ir: StoryIR): Record<string, EntityDeclaration> {
       name: entity.name ?? entity.id,
       span: entity.span ?? null,
       room: roomOf(containment, entity.id) ?? null,
+      scenery: isScenery(entity),
     };
   }
   return declarations;

@@ -65,7 +65,7 @@ describe('sharpee world-index', () => {
 
     const { code, document } = runCapturing([ir]);
     expect(code).toBe(0);
-    expect(document.schema).toBe('world-index/4');
+    expect(document.schema).toBe('world-index/5');
     expect(document.ok).toBe(true);
     expect(document).toHaveProperty('map');
     expect(document).toHaveProperty('reach');
@@ -122,7 +122,7 @@ describe('sharpee world-index', () => {
     const { code, document, lines } = runCapturing([SCULLERY]);
     expect(code).toBe(0);
     expect(lines).toBe(1);
-    expect(document.schema).toBe('world-index/4');
+    expect(document.schema).toBe('world-index/5');
     expect(document.ok).toBe(true);
 
     const whetstone = phraseRecords(document).find(

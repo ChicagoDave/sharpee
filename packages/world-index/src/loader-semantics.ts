@@ -134,7 +134,22 @@ export function doorStartsLocked(entity: IREntity, isDoor: boolean): boolean {
  */
 export function isPortableByDefault(entity: IREntity, isPlaceOrDoor: boolean): boolean {
   if (isPlaceOrDoor) return false;
-  return !(entity.traits ?? []).some((composed) => composed.name === 'scenery');
+  return !isScenery(entity);
+}
+
+/**
+ * Whether the author declared a thing as scenery.
+ *
+ * The one reading of the `scenery` composition: portability above is withdrawn
+ * by it, and the document publishes it on each declaration so a consumer can
+ * tell a passage that describes scenery from one that describes an item without
+ * reading the IR's traits itself.
+ *
+ * @param entity the IR entity to test
+ * @returns true when the entity carries the `scenery` trait
+ */
+export function isScenery(entity: IREntity): boolean {
+  return (entity.traits ?? []).some((composed) => composed.name === 'scenery');
 }
 
 /**

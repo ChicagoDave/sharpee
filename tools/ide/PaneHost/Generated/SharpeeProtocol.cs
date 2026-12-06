@@ -545,7 +545,7 @@ public sealed record WorldIndexDocument
     public required string Schema { get; init; }
 
     /// <summary>The value the wire's `schema` always carries.</summary>
-    public const string SchemaValue = "world-index/4";
+    public const string SchemaValue = "world-index/5";
 
     /// <summary>The analyzer package's version, for diagnostics only.</summary>
     [JsonPropertyName("analyzerVersion")]
@@ -649,7 +649,7 @@ public sealed record WorldIndexFailure
     public required string Schema { get; init; }
 
     /// <summary>The value the wire's `schema` always carries.</summary>
-    public const string SchemaValue = "world-index/4";
+    public const string SchemaValue = "world-index/5";
 
     /// <summary>The analyzer package's version, for diagnostics only.</summary>
     [JsonPropertyName("analyzerVersion")]
@@ -1358,6 +1358,15 @@ public sealed record EntityDeclaration
     /// </summary>
     [JsonPropertyName("room")]
     public string? Room { get; init; }
+
+    /// <summary>
+    /// Whether the author declared it as scenery. A passage that describes a room or a piece of
+    /// scenery and a passage that describes an item are read differently by an author checking
+    /// their nouns, and a room is already recognisable here (its `room` is itself). This is the
+    /// other half of that question, published so no consumer derives it.
+    /// </summary>
+    [JsonPropertyName("scenery")]
+    public required bool Scenery { get; init; }
 }
 
 /// <summary>A thing the mechanics require, that nothing in the story announces.</summary>
