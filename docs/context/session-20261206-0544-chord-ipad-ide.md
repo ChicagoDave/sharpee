@@ -20,7 +20,7 @@
 - `pre-session-audit` ran and was relayed; `dev-context-detector` regenerated `docs/context/project-profile.md` (now `**Generated**: 2026-12-06`, was 2026-11-24) after the session gate refused its first Write and was cleared (rule 4a); `docs/core-concepts/README.md` was read.
 
 ### Seven rulings recorded in `docs/work/ipad-concept/`
-- README carries all seven, D3's amendment, and a "Still open after the 2026-12-06 rulings" list; `06`, `07` (questions 10, 11), `09` and `11` carry matching Status/Ruled notes; landed in e32ce9221 (07:11 CST, local, not pushed).
+- README carries all seven, D3's amendment, and a "Still open after the 2026-12-06 rulings" list; `06`, `07` (questions 10, 11), `09` and `11` carry matching Status/Ruled notes; landed in e32ce9221 (07:11 CST); screens 13 to 19 and the keyboard landed in 4ebe5115c (07:28 CST).
 
 ### Screens 13 to 19 on the design canvas (outside the repository)
 - Added to the "Editor" page of https://claude.ai/artifact/Y2AWR2cseapkSWVsiVevGv: 13 first open, 14 Play reaches the ending and offers to keep the walkthrough, 15 the walkthrough stops, 16 Watch it, 17 the share check with one part failing, 18 Play with the keyboard up, 19 MAP naming a room with the keyboard up [reported by session: publish results returned versions 1796562928-358c, 1796563282-03b6, 1796563523-c65c; none rendered or looked at].
@@ -52,8 +52,8 @@ Grades 3 to 8, over grades 3 to 5 (Claude's recommendation) and grades 2 to 5; t
 ### 8. The CREATE row stays while a pill is typed (David, "CREATE row stays")
 Asked whether the CREATE row should fold away while a child types into a pill or stay as on screen 3: in STORY and MAP the top bar, the CREATE row and the instruction bar all stay with the keyboard up.
 
-### 9. Commit test gate waived for e32ce9221 (David, "a")
-`git-assess.sh` returned Tests: FAIL — `ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL Command "turbo" not found`, SUITE EXIT: 254 — so no test ran (no `node_modules` here); David chose waiving for this commit over installing dependencies first or leaving it uncommitted. No hook was skipped; the failed gate result stands as recorded [reported by session].
+### 9. Commit test gate waived (David, "a", then "b")
+`git-assess.sh` returned Tests: FAIL — `ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL Command "turbo" not found`, SUITE EXIT: 254 — so no test ran (no `node_modules` here). For e32ce9221 David chose "a", waive for this commit (over installing dependencies first, or leaving it uncommitted). For 4ebe5115c, which failed the same way, he chose "b": waive the gate for every documentation-only commit in this worktree for the rest of this session, with no more asking, while any commit that touches code still stops for him (over this commit only, and over installing dependencies first). No hook was skipped; each failed gate result stands as recorded [reported by session].
 
 ## Open Items
 
@@ -85,7 +85,7 @@ Asked whether the CREATE row should fold away while a child types into a pill or
 
 ## Notes
 
-**Session duration**: ~1.75 hours so far (05:44 to 07:26 CST).
+**Session duration**: ~1.75 hours so far (05:44 to 07:31 CST).
 
 **Approach**: Each ruling posed as a lettered choice; David answered each with one letter, and the docs record what he was shown and what was told but not corrected.
 
@@ -105,7 +105,7 @@ Asked whether the CREATE row should fold away while a child types into a pill or
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: e32ce9221 (local, not pushed) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261206-0544-chord-ipad-ide.md`
+- **Commits**: e32ce9221, 4ebe5115c (local) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261206-0544-chord-ipad-ide.md`. That commit is then pushed with the branch to origin as `chord-ipad-ide`, which is not on origin yet (push pending at this write). The push newly publishes c78deb28b, e32ce9221, 4ebe5115c and the next commit; 1e97fb665 and 28f6f2f3f are already on origin through `chord-ava-right-side-layout` [reported by session].
 
 ## Dependency/Prerequisite Check
 
@@ -122,9 +122,10 @@ Asked whether the CREATE row should fold away while a child types into a pill or
 
 ## Test Coverage Delta
 
-- No test changes this session; no suite ran (commit gate: `Command "turbo" not found`, EXIT 254, 2026-12-06 ~07:10 CST [reported by session]).
+- No test changes this session; no suite ran (commit gate: `Command "turbo" not found`, EXIT 254, 2026-12-06 ~07:10 and ~07:28 CST [reported by session]).
 
 ---
 
 **Progressive update**: checkpoint 2026-12-06 06:59 — first write: recap repair, session start, seven iPad concept rulings recorded.
 **Progressive update**: checkpoint 2026-12-06 07:26 — e32ce9221 landed with the test gate waived; canvas screens 13 to 19, the keyboard findings, and the CREATE-row ruling.
+**Progressive update**: checkpoint 2026-12-06 07:31 — 4ebe5115c landed; the gate waiver now covers every documentation-only commit for the rest of the session ("b"); first push of `chord-ipad-ide` pending.
