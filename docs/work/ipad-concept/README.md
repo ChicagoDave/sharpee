@@ -143,6 +143,51 @@ in September; C, a first story built together. Three are the walkthrough
 walkthrough that stopped working, and "Watch it". They were drawn without
 sight of the first canvas, so the two do not share a look.
 
+Screens 13 to 17 were added to its "Editor" page on 2026-12-06, after that
+day's rulings, under the heading "After the rulings: first open, the
+walkthrough, sharing": 13 first open (the example story and a blank new
+story), 14 Play reaches the ending and offers to keep the walkthrough, 15 the
+walkthrough stops (in STORY), 16 Watch it, 17 the share check with one part
+failing. Whether David has opened them is not known. What in them is Claude's
+choice and not
+ruled: Share and Watch it sit in the top bar beside Play; the example story
+has a "Look inside" button that opens it in STORY and MAP; the notice of a
+stopped walkthrough takes the instruction bar's place, with a card listing
+the moves; the share check's three lines read "No pills left", "The story
+plays" and "The walkthrough reaches an ending"; and the Back Garden's
+description. The walkthrough has six moves, with `open oak door`, because the
+probe in `11` showed an unlocked door still has to be opened; the set-aside
+screen listed five. Screens 14 to 17 show the Pantry Key as the story being
+written, as screens 9 to 12 do, though it is now also the example.
+
+**The keyboard** (David, 2026-12-06, after screens 13 to 17 were posted to
+him; whether he had opened them is not known): "one thing
+you're not accounting for is the built-in keyboard that pops up from the
+bottom and will hide a sizable portion of the screen". Only screen 3 had
+drawn it. The keyboard is up whenever a child types into a text pill, and in
+Play it is up nearly all the time, because every turn is typed. Screen 18,
+"Play with the keyboard up", was added the same day: the instruction bar and
+the "left out" line fold into one thin strip, and what is left above the
+keyboard shows the latest turn and the command line. It draws the keyboard
+400 points tall on a 1194 by 834 screen; screen 3 drew 330 plus the app's own
+52-point bar. Neither height was checked against Apple's figures. Screen 9
+still shows Play with no keyboard. The other typing screens were then read
+against a 400-point keyboard, by their markup and not rendered. Screen 7
+(MAP, CREATE A ROOM) breaks: the room being named starts 454 points down and
+the keyboard's top edge is at 434, so the whole card is covered. Screen 19,
+"MAP, naming a room with the keyboard up", was added for it: the map moves up
+so the room being named sits in the 260 points left above the keyboard.
+Screen 10 (STORY, changing a description) holds: the line being typed ends
+404 points down, though the block below it is covered and the screen does not
+draw the keyboard. On screens 11 and 12 the open control is a picker, which
+needs no keyboard; their text pills are not open.
+Ruled the same day (David, "CREATE row stays", to "Should the CREATE row fold
+away while a child is typing into a pill, or stay as on screen 3?"): in STORY
+and MAP the top bar, the CREATE row and the instruction bar all stay while a
+pill is being typed, as screen 3 draws them. Not decided: whether a paired
+hardware keyboard, common on school iPads, gets the taller layout screen 9
+shows.
+
 ## Decisions taken
 
 | # | Decision | Where |
