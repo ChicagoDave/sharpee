@@ -44,6 +44,12 @@ public sealed class TabStripView : DrawnSurface
     /// <summary>The width of the chevron's zone at the strip's right edge; the zone is the target.</summary>
     internal const double ChevronZone = 44;
 
+    /// <summary>What the strip is painted on, and the ink its fold chevron is drawn in: the two a chevron must stand out between.</summary>
+    internal static ISolidColorBrush StripBackground => ThemeTokens.RailBackground;
+
+    /// <inheritdoc cref="StripBackground"/>
+    internal static ISolidColorBrush ChevronInk => ThemeTokens.ForegroundDim;
+
     private const double Inset = 12;
     private const double AccentBar = 2;
     private const double BadgeHeight = 14;
@@ -120,7 +126,7 @@ public sealed class TabStripView : DrawnSurface
     protected override void Draw(DrawingContext context)
     {
         var width = Bounds.Width;
-        context.FillRectangle(ThemeTokens.RailBackground, new Rect(0, 0, width, BarHeight));
+        context.FillRectangle(StripBackground, new Rect(0, 0, width, BarHeight));
 
         var boxes = LayOutTabs();
         for (var i = 0; i < boxes.Count; i++)
@@ -159,7 +165,7 @@ public sealed class TabStripView : DrawnSurface
         var centreY = BarHeight / 2;
         // The angle's point is below its ends when it points down, above them when up.
         var point = Chevron == StripChevron.Down ? 2 : -2;
-        var pen = new Pen(ThemeTokens.ForegroundDim, 1.6, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round);
+        var pen = new Pen(ChevronInk, 1.6, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round);
         context.DrawLine(pen, new Point(centreX - 4, centreY - point), new Point(centreX, centreY + point));
         context.DrawLine(pen, new Point(centreX, centreY + point), new Point(centreX + 4, centreY - point));
     }

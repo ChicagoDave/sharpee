@@ -12,13 +12,14 @@
 // last story is remembered across launches (ShellState) and reopened when Settings says so;
 // otherwise the launch stops at the landing page (LaunchGate, GH #479) over the empty shell.
 //
-// ITS PARTS: chrome band, rail, project pane, editor over its tab bar, a right column
-// carrying the work tabs (the real web panes and the World map among them) over the report
-// group (ShellWindow.ReportGroup.cs), and a status bar. It began as a mirror of
-// MainWindow.swift; the bottom panel that mirror had is gone (ADR-411 D2), and its
-// Problems and Game errors lists live in the report group.
+// ITS PARTS: chrome band, the editor over its tab bar, one right-hand column, and a status
+// bar (ADR-411 D1, D2). The column is three groups (ShellWindow.RightColumn.cs): Project
+// and Index (ShellWindow.TopGroup.cs); the work tabs Play, Tests, World, Build, Docs and
+// Publish, the real web panes and the World map among them; and the report group
+// (ShellWindow.ReportGroup.cs). It began as a mirror of MainWindow.swift; the rail, the
+// left pane and the bottom panel that mirror had are gone.
 //
-// IT CARRIES THE PANES, NOT JUST A VIEW OF THEM. The right panel's Play, Testing and
+// IT CARRIES THE PANES, NOT JUST A VIEW OF THEM. The right column's Play, Tests and
 // Docs tabs navigate through the door, and the host relays each turn record the client
 // posts back into the testing surface (PaneRelay) — without that relay the panes load
 // and then sit inert, because the surface advances only on records handed to it.
@@ -296,7 +297,7 @@ public partial class ShellWindow : Window
         WorldReach.FindingActivated += line => _ = RevealAsync(new IndexSpan(null, line, 1));
         WireIncomplete();
         WirePlayErrors();
-        WireReportGroup();
+        WireRightColumn();
         WirePublish();
         WirePlayHeader();
         IndexPane.RowActivated += span => _ = RevealAsync(span);
@@ -309,7 +310,6 @@ public partial class ShellWindow : Window
         LightButton.Click += (_, _) => AppearancePreference.Choice = AppearanceChoice.Light;
         DarkButton.Click += (_, _) => AppearancePreference.Choice = AppearanceChoice.Dark;
         WireFont();
-        ProjectToggle.Click += (_, _) => SetProjectPaneVisible(!ProjectPane.IsVisible);
         BuildButton.Click += (_, _) => _ = BuildAsync();
         ComposeButton.Click += (_, _) => _ = ComposeAsync();
 
@@ -385,7 +385,9 @@ public partial class ShellWindow : Window
         var view = Menu("View",
             // "D1", not "1": KeyGesture.Parse reads a bare digit as the Key enum's numeric
             // value, so "Cmd+1" was Cmd+Cancel and the item never had a working key.
-            Item("Project Pane", "Cmd+D1", () => SetProjectPaneVisible(!ProjectPane.IsVisible)),
+            // Folds and unfolds the top group; it was "Project Pane" while the list had a
+            // pane of its own on the left (ADR-411 D2).
+            Item("Project and Index", "Cmd+D1", () => SetTopGroupOpen(!TopGroupOpen)),
             Separator(),
             Item("Word Wrap", null, () => Editor.WordWrap = !Editor.WordWrap),
             Separator(),
@@ -403,7 +405,7 @@ public partial class ShellWindow : Window
 
         var test = Menu("Test",
             Item("Run Tests", "Cmd+U", () => _ = RunTestsAsync()),
-            Item("Testing Play Surface", "Cmd+Alt+U", () => { RightTabs.ActiveIndex = (int)RightTab.Testing; _ = ShowRightTabAsync(RightTab.Testing); }),
+            Item("Testing Play Surface", "Cmd+Alt+U", () => { RightTabs.ActiveIndex = (int)RightTab.Tests; _ = ShowRightTabAsync(RightTab.Tests); }),
             Separator(),
             AutoAssertionMenu(),
             Separator(),
@@ -599,10 +601,6 @@ public partial class ShellWindow : Window
     {
         Background = ThemeTokens.EditorBackground;
         Chrome.Background = ThemeTokens.RailBackground;
-        Rail.Background = ThemeTokens.RailBackground;
-        // The rail's glyph is a plain Button, so without this it keeps
-        // FluentTheme's own foreground — near-black ink on the 0x16171D dark rail.
-        ProjectToggle.Foreground = ThemeTokens.Foreground;
         StatusBar.Background = ThemeTokens.Accent;
         BuildPill.Foreground = ThemeTokens.StatusBarText;
         StatusText.Foreground = ThemeTokens.StatusBarText;
@@ -613,34 +611,6 @@ public partial class ShellWindow : Window
         // The colorizer's runs hold ThemeTokens' brushes, whose colours just flipped in place;
         // AvaloniaEdit caches its built visual lines, so they are rebuilt to draw the new ones.
         Editor.TextArea.TextView.Redraw();
-    }
-
-    /// <summary>The project column's width before a collapse, restored when the pane reopens.</summary>
-    private double _projectWidth = 220;
-
-    /// <summary>
-    /// Shows or hides the project pane by moving the grid's project column to zero,
-    /// not merely by hiding its child. The column is a fixed track, so a hidden child
-    /// leaves its 220 px standing and the pane reads as blank rather than closed.
-    /// The shipping app hides the same way, by driving the divider to the rail
-    /// (tools/ide/SharpeeIDE/MainWindow.swift, applyProjectPaneVisible).
-    /// </summary>
-    /// <param name="visible">true to show the pane at its last width, false to collapse it.</param>
-    internal void SetProjectPaneVisible(bool visible)
-    {
-        if (visible == ProjectPane.IsVisible) return;
-
-        // The decision — which widths, and what to reopen at — is ProjectPaneLayoutRules';
-        // this method only binds the answer to the grid.
-        var layout = ProjectPaneLayoutRules.For(visible, _projectWidth, Body.ColumnDefinitions[1].ActualWidth);
-        _projectWidth = layout.RememberedWidth;
-
-        ProjectPane.IsVisible = visible;
-        ProjectSplitter.IsVisible = visible;
-        Body.ColumnDefinitions[1].Width = new GridLength(layout.PaneWidth, GridUnitType.Pixel);
-        Body.ColumnDefinitions[2].Width = new GridLength(layout.SplitterWidth, GridUnitType.Pixel);
-        _log.Line($"project pane: {(visible ? $"shown at {_projectWidth:0}px" : "collapsed")}");
-        PersistLayout();
     }
 
     /// <summary>Stops the editor's lexer service with the window, so its node process does not outlive it.</summary>
@@ -1372,8 +1342,8 @@ public partial class ShellWindow : Window
                 Report($"{_project.Id} is not built yet. Story ▸ Build ({MenuShapes.Modifier(_menuShape)}+B) builds it.");
 
             await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
-            RightTabs.ActiveIndex = (int)RightTab.Documentation;
-            await ShowRightTabAsync(RightTab.Documentation);
+            RightTabs.ActiveIndex = (int)RightTab.Docs;
+            await ShowRightTabAsync(RightTab.Docs);
             return;
         }
 
@@ -1820,8 +1790,8 @@ public partial class ShellWindow : Window
         // column (`sharpee test … --tree --json`, RunTreeTestsForSurfaceAsync). It is the only
         // run the IDE offers — the macOS head's runTestsInSurface. A flat `sharpee test <folder>`
         // into the log was what this ran before: it fails every transcript that continues a parent.
-        RightTabs.ActiveIndex = (int)RightTab.Testing;
-        await ShowRightTabAsync(RightTab.Testing);
+        RightTabs.ActiveIndex = (int)RightTab.Tests;
+        await ShowRightTabAsync(RightTab.Tests);
         if (!project.IsBuilt)
         {
             Report("tests: build the story first — the Testing tab runs its suite against the built story.");
@@ -2299,14 +2269,15 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// The right panel's tabs, in the order they are shown. Named because they used to be
-    /// bare integers in a dozen call sites, which is a renumbering hunt every time a tab is
-    /// inserted. The strip's titles are these names (<c>Enum.GetNames</c>), so the strip and
-    /// the enum cannot drift apart. The order is the shipping app's
-    /// (SharpeeIDE/Play/RightPanelViewController.swift), less its Diagnosis tab: a game
-    /// error is explained in the report group's Game errors tab (ADR-411 D6).
+    /// The work tabs, in the order they are shown (ADR-411 D2). Named because they used to
+    /// be bare integers in a dozen call sites, which is a renumbering hunt every time a tab
+    /// is inserted. The strip's titles are these names (<c>Enum.GetNames</c>), so the strip
+    /// and the enum cannot drift apart, and the saved layout stores a tab by this name
+    /// (ShellLayout.WorkTab). The Index is not a work tab: it is in the top group
+    /// (<see cref="TopTab"/>). A game error is explained in the report group's Game errors
+    /// tab (ADR-411 D6).
     /// </summary>
-    internal enum RightTab { Build, Play, Testing, Index, Documentation, Publish, World }
+    internal enum RightTab { Play, Tests, World, Build, Docs, Publish }
 
     /// <summary>Total page→host messages received this run, across all handlers.</summary>
     private int PaneMessageCount => _paneMessages.Values.Sum();
@@ -2324,10 +2295,9 @@ public partial class ShellWindow : Window
         BuildLog.IsVisible = tab == RightTab.Build;
         PlayWeb.IsVisible = tab == RightTab.Play;
         PlayHeader.IsVisible = tab == RightTab.Play;
-        TestingWeb.IsVisible = tab == RightTab.Testing;
-        IndexScroll.IsVisible = tab == RightTab.Index;
+        TestingWeb.IsVisible = tab == RightTab.Tests;
         PublishPane.IsVisible = tab == RightTab.Publish;
-        DocsWeb.IsVisible = tab == RightTab.Documentation;
+        DocsWeb.IsVisible = tab == RightTab.Docs;
         WorldPane.IsVisible = tab == RightTab.World;
         _rightTab = tab;
         PersistLayout();
@@ -2338,8 +2308,8 @@ public partial class ShellWindow : Window
     private NativeWebView? ViewFor(RightTab tab) => tab switch
     {
         RightTab.Play => PlayWeb,
-        RightTab.Testing => TestingWeb,
-        RightTab.Documentation => DocsWeb,
+        RightTab.Tests => TestingWeb,
+        RightTab.Docs => DocsWeb,
         _ => null,
     };
 
@@ -2460,11 +2430,11 @@ public partial class ShellWindow : Window
         RightTabs.ActiveIndex = (int)RightTab.Play;
         await ShowRightTabAsync(RightTab.Play);
         await Task.Delay(300);
-        RightTabs.ActiveIndex = (int)RightTab.Documentation;
-        await ShowRightTabAsync(RightTab.Documentation);
+        RightTabs.ActiveIndex = (int)RightTab.Docs;
+        await ShowRightTabAsync(RightTab.Docs);
         await Task.Delay(300);
-        RightTabs.ActiveIndex = (int)RightTab.Testing;
-        await ShowRightTabAsync(RightTab.Testing);
+        RightTabs.ActiveIndex = (int)RightTab.Tests;
+        await ShowRightTabAsync(RightTab.Tests);
         await Task.Delay(1500);
         var cardsAfter = await EvaluateAsync(TestingWeb, "document.querySelectorAll('[class*=card]').length");
         var recordsAfter = _paneMessages.GetValueOrDefault("turnEvents");
@@ -2497,10 +2467,11 @@ public partial class ShellWindow : Window
         await RunTestsAsync(awaitFinish: true);
         _log.Line($"  tests: status={StatusText.Text}, streamed={_runRelay.Delivered} line(s)");
 
-        // The INDEX TAB, shown and navigated — the tab is only an index if a row takes you
-        // to the declaration, so a row is actually activated and the editor read back.
-        RightTabs.ActiveIndex = (int)RightTab.Index;
-        await ShowRightTabAsync(RightTab.Index);
+        // The INDEX TAB of the top group, shown and navigated — the tab is only an index if a
+        // row takes you to the declaration, so a row is actually activated and the editor
+        // read back.
+        ShowTopTab(TopTab.Index);
+        SetTopGroupOpen(true);
         await Frames();
         _log.Line($"  index: {IndexPane.RowCount} declaration(s) listed, visible={IndexScroll.IsVisible}");
 
@@ -2568,7 +2539,7 @@ public partial class ShellWindow : Window
         // The RUN BUTTON, clicked in the page — the path the menu item never exercises.
         // Its post had no handler at all until 2026-09-18, so the button could only sit at
         // "Running…"; this clicks the real element and reads the real button back.
-        await ShowRightTabAsync(RightTab.Testing);
+        await ShowRightTabAsync(RightTab.Tests);
         var beforeLabel = await EvaluateAsync(TestingWeb,
             "(document.getElementById('ts-run-btn')||{}).textContent");
         // The surface declines a run while its own driver is replaying (onRun bails on
@@ -2752,8 +2723,8 @@ public partial class ShellWindow : Window
         foreach (var (name, tab) in new[]
                  {
                      ("Play", RightTab.Play),
-                     ("Docs", RightTab.Documentation),
-                     ("Testing", RightTab.Testing),
+                     ("Docs", RightTab.Docs),
+                     ("Testing", RightTab.Tests),
                  })
         {
             RightTabs.ActiveIndex = (int)tab;

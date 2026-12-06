@@ -4,9 +4,8 @@
 // A group is a tab strip over a body, in one grid row with a splitter row beside it. The
 // rules worth protecting are that a folded group is exactly its strip and takes its
 // splitter away with it (a live grip over a folded group is a band that answers to nothing),
-// and that a fold never becomes the height the group reopens at. They are the project
-// pane's rules (ProjectPaneLayoutRules) with one difference: a folded group keeps its
-// strip, where the collapsed pane keeps nothing.
+// and that a fold never becomes the height the group reopens at. Both of the column's
+// folding groups use them: the top group (Project and Index) and the report group.
 //
 // Public interface: GroupFold, GroupFoldRules.For.
 // Owner context: tools/ide — the Avalonia desktop head's shell.

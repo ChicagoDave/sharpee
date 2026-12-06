@@ -212,19 +212,22 @@ public static class ShellState
             };
         });
 
+    /// <summary>The entry 3.0.0 keeps its layout under. Not `layout`, which is 2.0.2's and is never read or written (ADR-411 D11).</summary>
+    private const string LayoutKey = "windowLayout";
+
     /// <summary>
-    /// The shell's remembered visual state — window frame, pane widths, pane visibility and
-    /// the right panel's tab (<see cref="ShellLayout"/>) — or null when none was ever saved
-    /// or the state file cannot be read. Setting it replaces what was stored and keeps every
-    /// other key.
+    /// The shell's remembered visual state — window frame, divide, the top group's fold and
+    /// the work tab (<see cref="ShellLayout"/>) — or null when none was ever saved or the
+    /// state file cannot be read. Setting it replaces what was stored and keeps every other
+    /// key, a `layout` entry left by 2.0.2 among them.
     /// </summary>
     public static ShellLayout? Layout
     {
-        get => ReadObject()?["layout"] is JsonObject stored ? ShellLayout.FromJson(stored) : null;
+        get => ReadObject()?[LayoutKey] is JsonObject stored ? ShellLayout.FromJson(stored) : null;
         set => Update(json =>
         {
-            if (value is null) json.Remove("layout");
-            else json["layout"] = value.ToJson();
+            if (value is null) json.Remove(LayoutKey);
+            else json[LayoutKey] = value.ToJson();
         });
     }
 

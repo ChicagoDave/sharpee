@@ -19,8 +19,6 @@
 // SelectedReportTab, ReportGroupOpen, ReportBadge, SetReportGroupOpen, OpenReportGroupOn.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
-using Avalonia.Controls;
-
 namespace PaneHost.Shell;
 
 public partial class ShellWindow
@@ -34,12 +32,6 @@ public partial class ShellWindow
         /// <summary>The running story's errors. In the strip only while at least one is listed.</summary>
         GameErrors,
     }
-
-    /// <summary>The right column's rows: the work tabs' panes, the report group's splitter, the report group.</summary>
-    private const int WorkRow = 1, ReportSplitterRow = 2, ReportRow = 3;
-
-    /// <summary>The least the work tabs' panes keep when the report group's splitter is dragged up.</summary>
-    private const double MinimumWorkHeight = 120;
 
     /// <summary>The report group's height when open, before the author has dragged it: the layout mocks' 300 px.</summary>
     private const double DefaultReportHeight = 300;
@@ -103,33 +95,26 @@ public partial class ShellWindow
         // A click on a tab is the author asking to read it, so it also unfolds a folded group.
         ReportTabs.Selected += index => OpenReportGroupOn(_reportTabs[index]);
         ReportTabs.ChevronPressed += () => SetReportGroupOpen(!ReportGroupOpen);
-        ReportTabs.Chevron = StripChevron.Up;
-        RightColumn.RowDefinitions[WorkRow].MinHeight = MinimumWorkHeight;
+        ReportTabs.Chevron = ReportColumnGroup.ChevronWhenFolded;
         RightColumn.RowDefinitions[ReportRow].MinHeight = GroupFoldRules.StripHeight;
         RefreshReportTabs();
     }
 
+    /// <summary>The report group as the column's grid holds it. Its chevron points down while open: a fold takes the body down into the strip.</summary>
+    private ColumnGroup ReportColumnGroup =>
+        new(ReportRow, ReportSplitterRow, ReportBody, ReportSplitter, ReportTabs, StripChevron.Down, StripChevron.Up);
+
     /// <summary>
-    /// Unfolds the report group to the height it last had, or folds it to its strip. The
-    /// row and its splitter's row move together, so the grip is never live over a folded
-    /// group, and the height the group reopens at is never the folded one (GroupFoldRules).
-    /// The chevron points the way the body will go next: down while open, up while folded.
+    /// Unfolds the report group to the height it last had, or folds it to its strip
+    /// (FoldGroup, ShellWindow.RightColumn.cs). Its fold is not part of the saved layout, so
+    /// nothing is stored.
     /// </summary>
     /// <param name="open">true to show the body, false to fold to the strip.</param>
     internal void SetReportGroupOpen(bool open)
     {
         if (open == ReportGroupOpen) return;
 
-        var rows = RightColumn.RowDefinitions;
-        var fold = GroupFoldRules.For(open, _reportHeight, rows[ReportRow].ActualHeight);
-        _reportHeight = fold.RememberedHeight;
-
-        ReportBody.IsVisible = open;
-        ReportSplitter.IsVisible = open;
-        rows[ReportRow].MinHeight = open ? GroupFoldRules.MinimumOpenHeight : GroupFoldRules.StripHeight;
-        rows[ReportRow].Height = new GridLength(fold.GroupHeight, GridUnitType.Pixel);
-        rows[ReportSplitterRow].Height = new GridLength(fold.SplitterHeight, GridUnitType.Pixel);
-        ReportTabs.Chevron = open ? StripChevron.Down : StripChevron.Up;
+        _reportHeight = FoldGroup(ReportColumnGroup, open, _reportHeight);
         _log.Line($"report group: {(open ? $"open at {_reportHeight:0}px on {ReportTabTitle(_reportTab)}" : "folded")}");
     }
 

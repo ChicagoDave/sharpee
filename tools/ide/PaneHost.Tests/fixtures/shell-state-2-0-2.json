@@ -1,0 +1,30 @@
+{
+  "lastStoryFile": "/fixture/stories/harbor/harbor.story",
+  "recent": [
+    "/fixture/stories/harbor/harbor.story",
+    "/fixture/stories/larder/larder.story"
+  ],
+  "openFiles": {
+    "/fixture/stories/harbor/harbor.story": {
+      "files": [
+        "/fixture/stories/harbor/harbor.story",
+        "/fixture/stories/harbor/notes.story"
+      ],
+      "active": 1
+    }
+  },
+  "layout": {
+    "projectPaneVisible": false,
+    "bottomPanelVisible": true,
+    "window": {
+      "x": 120,
+      "y": 80,
+      "width": 1180,
+      "height": 760
+    },
+    "projectPaneWidth": 300,
+    "playPaneWidth": 520,
+    "rightPanelTab": 7,
+    "storyFile": "/fixture/stories/harbor/harbor.story"
+  }
+}

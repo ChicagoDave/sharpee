@@ -283,6 +283,7 @@ Written by the phase that lands each change, as ADR-355 D6 sets the precedent, o
 
 Each phase checks the list against the tree before deleting. Anything not on the approved list goes to David first.
 - **Whole files:** none planned outright. Any file removed while a view becomes a list or a reader is generated is added to this list and approved before it goes.
+  - **Added 2026-12-05 (session 30629e, Phase 3), approved by David's "a"** to "Add the line, delete the two unused files, and run the gates": `tools/ide/PaneHost/Shell/ProjectPaneLayout.cs` and `tools/ide/PaneHost.Tests/ProjectPaneLayoutTests.cs` (5 tests). The left pane's show-and-hide arithmetic had no caller once the project list moved into the top group, whose fold is `GroupFoldRules` with its own tests (`GroupFoldTests.cs`).
 - **Paths moved (R-10, ruled yes; Phase 4):** `tools/ide/SharpeeIDE/Resources/testing-surface/` (2 tracked files), `tools/ide/SharpeeIDE/Resources/docs-tab/` (177), `tools/ide/SharpeeIDE/Resources/play-themes/` (7), and the ten icon PNGs in `tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/`. The old paths are deleted. `tools/ide/SharpeeIDE/Resources/story-templates/` and the asset catalog's two `Contents.json` files stay with the retired head.
 - **Code:**
   - the rail and its buttons (`tools/ide/PaneHost/Shell/ShellWindow.axaml:74-77`);
@@ -450,8 +451,30 @@ The order is real where stated:
   - `bash tools/ide/check-real-pages.sh` still exits 0.
   - `bash tools/ide/linux/run-in-container.sh test` matches the baseline.
   - Closes AC-2; AC-1 and AC-11 in part.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-05)
+- **Demonstrated**: 2026-12-05, session 30629e, on `chord-ava-right-side-layout`, uncommitted over `55b11d945`. The pin was re-read first: 4.3.0 in both `tools/ide/PaneHost/Shell/ChordVersionCheck.cs:34` and `packages/chord/src/version.ts:431`.
+  - **Mac.** `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`, with DOTNET_ROOT and the three real-path variables set, printed "Passed!  - Failed:     0, Passed:   809, Skipped:     0, Total:   809". Phase 2 ended at 787: 5 cases removed (`ProjectPaneLayoutTests.cs`, deleted with David's approval; see the deletion list) and 27 added (12 in `RightColumnRouteTests.cs`, 8 in `IndexRoomLensRealPathTests.cs`, 7 more in `ShellLayoutTests.cs`).
+    - AC-2 passes in `RightColumnRouteTests.cs`: `the_column_holds_three_groups_top_to_bottom_with_the_six_work_tabs_in_order`, `the_top_and_the_report_group_each_fold_to_a_strip_and_unfold_again`, and, for the half split, `ShellLayoutTests.a_window_with_nothing_saved_gives_the_editor_and_the_column_half_each` (695 px each of a 1400 px window).
+    - AC-1 so far passes in `the_body_is_the_editor_a_divide_and_one_right_column` and `the_editor_stays_in_view_with_every_work_tab_and_every_report_tab_selected_in_turn` (six work tabs, Problems, Game errors, and the Index). Test run joins it in Phase 5.
+    - AC-11 passes in `ShellLayoutTests.a_2_0_2_state_file_opens_at_the_defaults_and_keeps_its_recent_stories_and_open_files`, which reads `tools/ide/PaneHost.Tests/fixtures/shell-state-2-0-2.json` from disk: the window is 1400 by 900 with the divide at 0.5, not the fixture's 1180 by 760; the top group is open and Play is selected, not the fixture's hidden pane and eighth tab; the two recent stories and harbor's two open files with the second active come back; and the fixture's `layout` entry is byte-for-byte unchanged afterwards. The "report group folded after a clean build" clause waits for Phase 8.
+    - The room lens (R-11) passes in `IndexRoomLensRealPathTests.cs`, over the real CLI's compile of `packages/chord/tests/fixtures/maze-sixteen.story` and a one-room story with no prose: "heading and description from the Maze 61 … the Maze 71", "own heading and description", "heading from its name · own description", and "heading from its name · no description" with the row marked.
+    - Tests that follow a surface, by file: `ShellLayoutTests.cs` (rewritten for the new record); `ShellWindowRouteTests.cs` (`collapsing_the_project_pane_…` is `folding_the_top_group_takes_its_row_to_its_strip_and_unfolding_restores_it`; `the_rail_glyphs_ink_…` is `the_fold_chevrons_ink_differs_from_its_strip_in_either_palette`; the tab theory's names); `WindowsMenuShapeTests.cs` (the item's name; `ctrl_1_hides_the_project_pane_once` is `ctrl_1_folds_the_project_and_index_group_once`); `ReportGroupRouteTests.cs` (the column's row numbers, the six tab names, the top strip's chevron); `PublishTests.cs` (6 work tabs, not 7); `PlayHeaderTests.cs` (one tab name).
+  - **Real pages.** `bash tools/ide/check-real-pages.sh` exited 0 and printed "check-real-pages: passed — game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Game errors". That run's probe opens the Index in the top group.
+  - **Linux.** `bash tools/ide/linux/run-in-container.sh test` printed "Passed!  - Failed:     0, Passed:   809, Skipped:     0, Total:   809", the Mac's count.
+  - **Issue 886** (the rail button's glyph) has nothing left to fix: `git grep -n "ProjectToggle\|x:Name=\"Rail\"" -- tools/ide/PaneHost` prints nothing.
+  - **What the plan left to this phase, as built.**
+    - `divide` is the editor's share of the width the editor and the right column have between them (0 to 1, used only between 0.15 and 0.85), because both columns are star-sized; neither can be dragged under 240 px.
+    - The top group opens at 250 px (the canvas's `Main` board) and its chevron points up while open, down while folded (the `ProblemsBottom` board). The work tabs keep at least 150 px, strip included.
+    - Which of Project and Index is showing, and the groups' heights, are not saved; the plan names four entries and these are not among them.
+    - A story with no saved layout opens with the top group open (D11's defaults), where 2.0.2 opened it as the window stood. An unbuilt story still opens on Docs: there is nothing to play until Phase 8 makes an open build (R-2).
+    - No explainer: R-5 names none of Project, Index, Build, Docs or Publish.
+    - `Test ▸ Testing Play Surface` keeps its name and now selects Tests. View ▸ Project Pane is View ▸ Project and Index on the key it had; no key was added (R-4).
+  - **Changes from the deliverable as written.**
+    - Removed with the surfaces the approved list names, though not cited there line by line: `SetProjectPaneVisible`, `_projectWidth`, `ProjectColumnIndex`, and the old record's `ProjectPaneWidth`, `PlayPaneWidth`, `ProjectPaneVisible`, `RightPanelTab` and `UsablePaneWidth`. David was told in the phase report.
+    - Added: `ShellWindow.TopGroup.cs` and `ShellWindow.RightColumn.cs` (the column's rows and `FoldGroup`, the one binding of `GroupFoldRules` to the grid, which `SetReportGroupOpen` now uses too); `ThemeTokens.Warning`, a light and dark pair (ADR-297), for the room with no description; `TabStripView.StripBackground` and `ChevronInk`; `IndexPaneView.Rows`; `ProjectPaneView` measures its own height inside the group's scroll viewer.
+    - The rail-glyph test could not follow the rail, so it reads the top strip's chevron ink against its strip.
+  - **Stopped once, on product code.** The first full Mac run was 807 passed, 5 failed. Four causes were on the test side and were fixed and rerun under the gate section's exception: the bare story lacked `end before`; the Ctrl+1 test still read the left pane; the Index pane's place was read from visual ancestors, which it has none of until its tab shows; and one compile error, the rail-glyph test naming the removed rail. The fifth pointed at product code: `ProjectPaneView.Load` did not call `InvalidateMeasure()`, so the list kept its empty height inside the scroll viewer. It waited for David, who answered "a"; the line went in and the run above followed.
+  - **The mutation check's findings are closed** with `a_room_that_is_also_another_kind_reads_its_kind_and_then_its_lens`, `a_dragged_grip_leaves_the_work_tabs_and_an_open_group_their_least_heights`, a save count across an open that replays a fold, and a lens-phrase check in place of an assertion that could not fail. Left as it reported them: no test draws the warning ink, and `MeasureOverride`'s infinite-width branch has none.
+- **Status**: DONE
 
 ### Phase 4: Move the product assets out of the retired head's folder
 - **Tier**: Small
@@ -503,7 +526,7 @@ The order is real where stated:
   - After `./repokit build`, `bash tools/ide/package-avalonia.sh --arch arm64 --no-sign` (the primer's rehearsal command, `tools/ide/README.md:74`) completes. It stops with "missing product asset" (`tools/ide/package-avalonia.sh:196`) or "no app icon source" (`:110`) if anything is not found. It is a rehearsal bundle that cannot ship, and it is not installed.
   - Closes no acceptance criterion.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-05)
 
 ### Phase 5: Tests becomes Lines and Cards, and the run becomes a log the page owns
 - **Tier**: Large

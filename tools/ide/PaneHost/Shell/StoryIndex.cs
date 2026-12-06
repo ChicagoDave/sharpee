@@ -15,7 +15,10 @@
 //   - entities and actions sort by name, case-insensitively; phrases keep the IR's order;
 //   - an empty section is omitted rather than shown empty;
 //   - a thing's row carries what it answers to: its aka words and the forms the compiler
-//     gave it, written or worked out, read off the IR and never worked out here.
+//     gave it, written or worked out, read off the IR and never worked out here;
+//   - a room's row carries the room lens (ADR-360 D8): where its heading and description
+//     come from, read off the IR's two text-source fields and never worked out here. A
+//     room with no description is marked, because LOOK there shows only its name.
 //
 //
 // READ THROUGH THE GENERATED TYPES (#657, ADR-352). The IR is decoded into
@@ -25,7 +28,8 @@
 // instead of returning null at run time. An IR missing a member the projection requires does
 // not decode, and yields no index.
 //
-// Public interface: StoryIndex.Read, StoryIndex.NamingSummary, StoryIndexDocument, IndexSection, IndexRow, IndexSpan.
+// Public interface: StoryIndex.Read, StoryIndex.NamingSummary, StoryIndex.RoomLensOf, RoomLens,
+// RoomTextSource, StoryIndexDocument, IndexSection, IndexRow, IndexSpan.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json;
@@ -48,7 +52,50 @@ internal readonly record struct IndexSpan(string? File, int Line, int Column);
 /// <param name="Detail">A dim qualifier — its other kinds, "playable", a module path — or null.</param>
 /// <param name="IsCode">True for rows that are identifiers rather than prose names.</param>
 /// <param name="Span">Where it was written, or null when the IR carries no span.</param>
-internal sealed record IndexRow(string Title, string? Detail, bool IsCode, IndexSpan? Span);
+/// <param name="IsWarning">True when the detail marks something the author still owes: a room with no description.</param>
+internal sealed record IndexRow(string Title, string? Detail, bool IsCode, IndexSpan? Span, bool IsWarning = false);
+
+/// <summary>Where one of a room's two texts comes from (ADR-360 D8).</summary>
+/// <param name="Kind">Its own block, a region's `rooms` group, or nothing written.</param>
+/// <param name="First">The group's first created name; empty unless <paramref name="Kind"/> is a group.</param>
+/// <param name="Last">The group's last created name; empty unless <paramref name="Kind"/> is a group.</param>
+internal readonly record struct RoomTextSource(ComposeStoryIRTextSourceFrom Kind, string First, string Last);
+
+/// <summary>
+/// Where one room's heading and description come from (ADR-360 D8). Built from the IR's
+/// <c>roomNameSource</c> and <c>descriptionSource</c> fields alone: the analyzer decided these
+/// once, and the Index shows them without looking at the phrasebook or the region (ADR-360
+/// AC-9). Ported from SharpeeIDE/Compose/StoryIndex.swift's <c>RoomLens</c>, wording included.
+/// </summary>
+/// <param name="Heading">Where the `room name` heading comes from; nothing written means the room's name is the heading.</param>
+/// <param name="Description">Where the description comes from; nothing written means LOOK shows only the name.</param>
+internal readonly record struct RoomLens(RoomTextSource Heading, RoomTextSource Description)
+{
+    /// <summary>True for a room with no description: the case the compiler warns about, which the Index marks.</summary>
+    public bool HasNoDescription => Description.Kind == ComposeStoryIRTextSourceFrom.None;
+
+    /// <summary>The one-line reading of both sources, for the row's detail.</summary>
+    public string Summary
+    {
+        get
+        {
+            const ComposeStoryIRTextSourceFrom own = ComposeStoryIRTextSourceFrom.Own, group = ComposeStoryIRTextSourceFrom.Group;
+            if (Heading.Kind == own && Description.Kind == own) return "own heading and description";
+            if (Heading.Kind == group && Heading == Description)
+                return $"heading and description from {Heading.First} … {Heading.Last}";
+            return $"{Phrase(Heading, "heading", "heading from its name")} · {Phrase(Description, "description", "no description")}";
+        }
+    }
+
+    /// <summary>One source in words: "own heading", "description from the Maze 61 … the Maze 71", or what nothing written means.</summary>
+    private static string Phrase(RoomTextSource source, string noun, string whenNothingWritten) => source.Kind switch
+    {
+        ComposeStoryIRTextSourceFrom.Own => $"own {noun}",
+        ComposeStoryIRTextSourceFrom.Group => $"{noun} from {source.First} … {source.Last}",
+        ComposeStoryIRTextSourceFrom.None => whenNothingWritten,
+        _ => throw new ArgumentOutOfRangeException(nameof(source), source.Kind, "not a text source the IR writes."),
+    };
+}
 
 /// <summary>The six kinds of thing a story declares, in the order they are shown.</summary>
 internal enum IndexSectionKind { Rooms, Regions, Things, People, Actions, Phrases }
@@ -140,7 +187,12 @@ internal static class StoryIndex
             if (kinds.Contains("room"))
             {
                 var extra = string.Join(", ", kinds.Where(k => k != "room"));
-                rooms.Add(new IndexRow(name, extra.Length == 0 ? null : extra, false, span));
+                var lens = RoomLensOf(entity);
+                var parts = new[] { extra.Length == 0 ? null : extra, lens?.Summary }
+                    .Where(p => p is not null)
+                    .ToArray();
+                rooms.Add(new IndexRow(name, parts.Length == 0 ? null : string.Join(" · ", parts), false, span,
+                    IsWarning: lens?.HasNoDescription ?? false));
             }
             else if (kinds.Contains("region"))
             {
@@ -240,6 +292,27 @@ internal static class StoryIndex
             if (answers.Count > 0) parts.Add("also answers to " + string.Join(", ", answers));
         }
         return parts.Count == 0 ? null : string.Join(" · ", parts);
+    }
+
+    /// <summary>The room lens for an entity, read off its two text-source fields (ADR-360 D8).</summary>
+    /// <param name="entity">An IR entity; rooms carry both fields.</param>
+    /// <returns>The lens, or null when the IR carries neither field or only one of them (a non-room).</returns>
+    internal static RoomLens? RoomLensOf(ComposeStoryIREntity entity) =>
+        entity.RoomNameSource is { } heading && entity.DescriptionSource is { } description
+            ? new RoomLens(SourceOf(heading), SourceOf(description))
+            : null;
+
+    /// <summary>
+    /// One text source off the wire. The analyzer writes the group's two names whenever
+    /// `from` is 'group'; a short list is a wire defect, shown as a group with a name
+    /// missing rather than hidden.
+    /// </summary>
+    private static RoomTextSource SourceOf(ComposeStoryIRTextSource wire)
+    {
+        if (wire.From != ComposeStoryIRTextSourceFrom.Group) return new RoomTextSource(wire.From, string.Empty, string.Empty);
+
+        var names = wire.Group ?? Array.Empty<string>();
+        return new RoomTextSource(wire.From, names.Count > 0 ? names[0] : string.Empty, names.Count > 0 ? names[^1] : string.Empty);
     }
 
     /// <summary>A row's location, from the IR's span.</summary>

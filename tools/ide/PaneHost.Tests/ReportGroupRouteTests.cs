@@ -37,8 +37,12 @@ public sealed class ReportGroupRouteTests : IDisposable
         try { Directory.Delete(_scratch, recursive: true); } catch { /* a leftover temp dir is not a failure */ }
     }
 
-    /// <summary>The right column's rows, as ShellWindow.axaml lays them out: work strip, work panes, splitter, report group.</summary>
-    private const int SplitterRow = 2, ReportRow = 3;
+    /// <summary>
+    /// Three of the right column's five rows, as ShellWindow.axaml lays them out: the top
+    /// group and its splitter are rows 0 and 1, then the work tabs, the report group's
+    /// splitter and the report group.
+    /// </summary>
+    private const int WorkRow = 2, SplitterRow = 3, ReportRow = 4;
 
     private static readonly ShellWindow.ReportTab[] ProblemsOnly = { ShellWindow.ReportTab.Problems };
 
@@ -103,7 +107,8 @@ public sealed class ReportGroupRouteTests : IDisposable
             // It is the last row of the right column, under the work tabs and their panes.
             Assert.Same(column, window.ReportGroup.Parent);
             Assert.Equal(ReportRow, Grid.GetRow(window.ReportGroup));
-            Assert.Equal(0, Grid.GetRow(window.RightTabs));
+            Assert.Equal(WorkRow, Grid.GetRow(window.WorkGroup));
+            Assert.Same(window.WorkGroup, window.RightTabs.Parent);
             Assert.Same(window.ReportGroup, window.ReportTabs.Parent);
 
             Assert.Equal(ProblemsOnly, window.ReportTabsShown);
@@ -131,7 +136,7 @@ public sealed class ReportGroupRouteTests : IDisposable
             foreach (var gone in new[] { "BottomPanel", "BottomTabs", "BottomText", "BottomSplitter", "BottomToggle", "DiagnosisPane" })
                 Assert.Null(window.FindControl<Control>(gone));
             Assert.Equal(
-                new[] { "Build", "Play", "Testing", "Index", "Documentation", "Publish", "World" },
+                new[] { "Play", "Tests", "World", "Build", "Docs", "Publish" },
                 window.RightTabs.Tabs);
             // The editor's column holds the tab bar and the editor, and nothing under them.
             var editorColumn = window.FindControl<Grid>("EditorColumn")!;
@@ -263,8 +268,11 @@ public sealed class ReportGroupRouteTests : IDisposable
         HeadlessShell.RunAsync(() =>
         {
             var window = Window();
-            // The work tabs fold nothing; only the report group's strip carries the control.
+            // The work tabs fold nothing; the strips of the two groups that fold carry the
+            // control, each pointing the way its body goes next: the open top group's up,
+            // the folded report group's up.
             Assert.Equal(StripChevron.None, window.RightTabs.Chevron);
+            Assert.Equal(StripChevron.Up, window.TopTabs.Chevron);
             Assert.Equal(StripChevron.Up, window.ReportTabs.Chevron);
             window.Close();
             return Task.CompletedTask;

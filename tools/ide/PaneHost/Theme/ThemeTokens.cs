@@ -66,6 +66,9 @@ public static class ThemeTokens
     /// <summary>The badge red the tab strip's counts use — not a Theme.swift token; the spike's own.</summary>
     public static readonly SolidColorBrush BadgeBackground = Define("badgeBackground", 0xD20F39, 0xF38BA8);
 
+    /// <summary>Ink for a note about something the author still owes, such as a room with no description (ADR-360 D7, D8).</summary>
+    public static readonly SolidColorBrush Warning = Define("warning", 0xDF8E1D, 0xF9E2AF);
+
     public static int TokenCount => All.Count;
 
     /// <summary>The current hex value of one token, for the flip probe to read back.</summary>

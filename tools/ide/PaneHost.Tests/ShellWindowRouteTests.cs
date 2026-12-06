@@ -97,7 +97,7 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.RunTestsAsync();
 
             Assert.True(window.TestingWeb.IsVisible, "Run Tests brings the Testing tab forward");
-            Assert.Equal((int)ShellWindow.RightTab.Testing, window.RightTabs.ActiveIndex);
+            Assert.Equal((int)ShellWindow.RightTab.Tests, window.RightTabs.ActiveIndex);
             var click = Assert.Single(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
             Assert.Same(window.TestingWeb, click.View);
             Assert.DoesNotContain(door.Scripts, s => s.Script.Contains("sharpee test", StringComparison.Ordinal));
@@ -679,9 +679,13 @@ public sealed class ShellWindowRouteTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public Task the_rail_glyphs_ink_differs_from_the_rail_in_either_palette(bool dark) =>
+    public Task the_fold_chevrons_ink_differs_from_its_strip_in_either_palette(bool dark) =>
         HeadlessShell.RunAsync(async () =>
         {
+            // The rail and its glyph are gone (ADR-411 D2); what shows and hides the project
+            // list now is the chevron on the top group's strip, so the defect this guards
+            // against (a control drawn in ink that vanishes into its background) is read
+            // off that strip.
             var wasDark = ThemeTokens.IsDark;
             try
             {
@@ -689,11 +693,12 @@ public sealed class ShellWindowRouteTests : IDisposable
                 ThemeTokens.Apply(dark);
                 await Settle();
 
-                var ink = Assert.IsAssignableFrom<ISolidColorBrush>(window.ProjectToggle.Foreground).Color;
-                var rail = Assert.IsAssignableFrom<ISolidColorBrush>(window.Rail.Background).Color;
+                Assert.NotEqual(StripChevron.None, window.TopTabs.Chevron);
+                var ink = TabStripView.ChevronInk.Color;
+                var rail = TabStripView.StripBackground.Color;
                 // The probe's threshold: a summed channel distance under 90 read as invisible.
                 Assert.True(Math.Abs(ink.R - rail.R) + Math.Abs(ink.G - rail.G) + Math.Abs(ink.B - rail.B) > 90,
-                    $"ink {ink} on rail {rail} in the {(dark ? "dark" : "light")} palette");
+                    $"ink {ink} on strip {rail} in the {(dark ? "dark" : "light")} palette");
                 window.Close();
             }
             finally
@@ -703,33 +708,38 @@ public sealed class ShellWindowRouteTests : IDisposable
         });
 
     [Fact]
-    public Task collapsing_the_project_pane_takes_its_column_to_zero_and_reopening_restores_it() =>
+    public Task folding_the_top_group_takes_its_row_to_its_strip_and_unfolding_restores_it() =>
         HeadlessShell.RunAsync(async () =>
         {
+            // The project list's fold, where it lives now: the top group's row of the right
+            // column, measured off the laid-out window, the work tabs taking what it gives up.
             var (window, _) = Window();
             window.UpdateLayout();
-            var shown = window.Body.ColumnDefinitions[1].ActualWidth;
-            var editorShown = window.Body.ColumnDefinitions[3].ActualWidth;
-            Assert.True(shown > 0, "the project column has no width before the collapse");
+            var rows = window.RightColumn.RowDefinitions;
+            var shown = rows[0].ActualHeight;
+            var workShown = rows[2].ActualHeight;
+            Assert.Equal(250, shown);
 
-            window.SetProjectPaneVisible(false);
+            window.SetTopGroupOpen(false);
             await Settle();
             window.UpdateLayout();
-            Assert.Equal(0, window.Body.ColumnDefinitions[1].ActualWidth);
-            Assert.True(window.Body.ColumnDefinitions[3].ActualWidth > editorShown, "the editor did not take the space");
+            Assert.Equal(30, rows[0].ActualHeight);
+            Assert.Equal(0, rows[1].ActualHeight);
+            Assert.Equal(workShown + (shown - 30) + 10, rows[2].ActualHeight);
 
-            window.SetProjectPaneVisible(true);
+            window.SetTopGroupOpen(true);
             await Settle();
             window.UpdateLayout();
-            Assert.Equal(shown, window.Body.ColumnDefinitions[1].ActualWidth);
+            Assert.Equal(shown, rows[0].ActualHeight);
+            Assert.Equal(workShown, rows[2].ActualHeight);
             window.Close();
         });
 
     [Theory]
     [InlineData((int)ShellWindow.RightTab.Build)]
     [InlineData((int)ShellWindow.RightTab.Play)]
-    [InlineData((int)ShellWindow.RightTab.Testing)]
-    [InlineData((int)ShellWindow.RightTab.Documentation)]
+    [InlineData((int)ShellWindow.RightTab.Tests)]
+    [InlineData((int)ShellWindow.RightTab.Docs)]
     public Task switching_the_right_pane_shows_that_pane_alone(int index) =>
         HeadlessShell.RunAsync(async () =>
         {
@@ -742,8 +752,8 @@ public sealed class ShellWindowRouteTests : IDisposable
 
             Assert.Equal(tab == ShellWindow.RightTab.Build, window.BuildLog.IsVisible);
             Assert.Equal(tab == ShellWindow.RightTab.Play, window.PlayWeb.IsVisible);
-            Assert.Equal(tab == ShellWindow.RightTab.Testing, window.TestingWeb.IsVisible);
-            Assert.Equal(tab == ShellWindow.RightTab.Documentation, window.DocsWeb.IsVisible);
+            Assert.Equal(tab == ShellWindow.RightTab.Tests, window.TestingWeb.IsVisible);
+            Assert.Equal(tab == ShellWindow.RightTab.Docs, window.DocsWeb.IsVisible);
             window.Close();
         });
 }

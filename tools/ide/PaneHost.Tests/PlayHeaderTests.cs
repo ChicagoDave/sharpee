@@ -197,7 +197,7 @@ public sealed class PlayHeaderRouteTests : IDisposable
 
             Assert.True(window.PlayHeader.IsStoryLoaded);
             Assert.True(window.PlayHeader.IsVisible);
-            await window.ShowRightTabAsync(ShellWindow.RightTab.Testing);
+            await window.ShowRightTabAsync(ShellWindow.RightTab.Tests);
             Assert.False(window.PlayHeader.IsVisible);
             window.Close();
         });
