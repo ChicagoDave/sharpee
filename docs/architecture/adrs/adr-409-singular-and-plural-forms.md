@@ -212,6 +212,8 @@ It reads its guess from lang-en-us's `singularize`/`pluralize` (ADR-407 D5), whi
 
 *(Amendment 1, David, 2026-11-24, session 4a60b3, after acceptance. Reminder: "this is an effort to make the IDE v1.0.0 worthy". Then "a", all four of the following.)* Both Chord Writer heads, SharpeeIDE and PaneHost, ship each of these. A capability in one head only is not done (ADR-408 D1).
 
+> **The Swift head was retired on 2026-12-04 (noted 2026-12-05, session ae59f3).** David: "for now, let's retire the Swift work. it's unofficially reference material", then "we don't need parity anymore - the Ava IDE seems to be feature complete" (`docs/work/avalonia-feature-complete/parity.md`, "Parity retired"). Chord Ava (`tools/ide/PaneHost`) is the only head built toward. "Both heads" in this decision now reads "Chord Ava", and the rule that a capability in one head only is not done no longer binds. What was built in SharpeeIDE under this decision stays as reference material.
+
 1. **The pin moves with the language.** Both heads' Chord version check and lexer corpus move to 4.2.0 in the same phase as the grammar, never after it. Chord Writer never refuses a story the toolchain accepts, and `singular`, `plural` and `of` are highlighted.
 2. **The refusal carries a fix, and Chord Writer applies it.**
    - Chord's `Diagnostic` (`packages/chord/src/diagnostics.ts`) gains an optional, generic `fix` field, which other diagnostics may use later:

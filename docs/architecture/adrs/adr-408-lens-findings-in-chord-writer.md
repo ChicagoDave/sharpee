@@ -57,6 +57,8 @@ Four things in the code shaped this record.
 
 **D1 — Findings appear in the Testing tab** (David, 2026-11-23). They form a section of the testing surface's run column, beside the claims and derived tiers. The World tab's Incomplete view is left as it is: it stays a static, whole-story candidate list (ADR-321 D6), and the lens's section carries its own soundness line. Both heads show the section because both host the page.
 
+> **The Swift head was retired on 2026-12-04 (noted 2026-12-05, session ae59f3).** David: "for now, let's retire the Swift work. it's unofficially reference material", then "we don't need parity anymore - the Ava IDE seems to be feature complete" (`docs/work/avalonia-feature-complete/parity.md`, "Parity retired"). Chord Ava (`tools/ide/PaneHost`) is the only head built toward, so "both heads" in D1, D2, D9, AC-3 and AC-6 now reads "Chord Ava", and the SharpeeIDETests halves of AC-3 and AC-6 no longer gate. Where the section sits is a separate change: ADR-411 D4 moves the run column to the report group's Test run log, and the plan phase that moves it writes that line here.
+
 **D2 — "Highlight" means a card that selects the phrase in the author's source.**
 - Activating a finding's card opens the editor on the passage its key names and selects the phrase inside that passage's span.
 - Persistent in-editor marks on each such phrase are a separable later step. If built, they must be distinct from compose underlines and name themselves on hover (ADR-324 D1, D3, D7), in both heads.
