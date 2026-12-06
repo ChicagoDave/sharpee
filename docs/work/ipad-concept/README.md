@@ -148,8 +148,10 @@ day's rulings, under the heading "After the rulings: first open, the
 walkthrough, sharing": 13 first open (the example story and a blank new
 story), 14 Play reaches the ending and offers to keep the walkthrough, 15 the
 walkthrough stops (in STORY), 16 Watch it, 17 the share check with one part
-failing. Whether David has opened them is not known. What in them is Claude's
-choice and not
+failing. David, 2026-12-06, after screens 18 and 19 were added and asked to
+look at 13 to 19: "screens look good". He changed none of the choices listed
+next, which were in front of him when the screens were posted; none was put
+to him as a question of its own. What in them is Claude's choice and not
 ruled: Share and Watch it sit in the top bar beside Play; the example story
 has a "Look inside" button that opens it in STORY and MAP; the notice of a
 stopped walkthrough takes the instruction bar's place, with a card listing
@@ -222,8 +224,18 @@ to be readable at eight and not babyish at thirteen (`07`, question 10).
 
 Still open after the 2026-12-06 rulings: the metadata file's name; the
 sharing check beyond its three starting parts; many children on one iPad
-(`07`, question 12); a story with no ending yet (`09`, Open 3); the HELP
-manual, which waits for the screens; and the publishing server (`06`).
+(`07`, question 12); a story with no ending yet (`09`, Open 3); and the
+publishing server (`06`).
+
+**The HELP manual waits for the built app** (David, 2026-12-06, asked whether
+the UX was settled enough to start it): "the manual can't be done until we
+build the app and I test it". This replaces "once we nail down the UX" above:
+settled screens are not enough, and nothing of the manual is drafted before
+the app exists and he has tested it. Screen 8 stays an empty shell. Not drawn
+anywhere as of that answer: removing a room, actor or object; what a story
+with no ending yet shows where the walkthrough would be; several children's
+stories on one iPad; and whether a child can change the example story after
+Look inside.
 
 ## Documents
 
