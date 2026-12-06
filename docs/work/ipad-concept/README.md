@@ -45,7 +45,8 @@ draft has to hold the block's text as typed, because a child can also break a
 block by typing in it, not only by leaving a pill; and what the editor shows
 is the `.story` file and the drafts merged, so the screen and the file on
 disk are not the same text.
-**The alternative, not chosen between yet** (David, same day): "the
+**The alternative, chosen later that day** (David, same day; see "Pill ids
+in the `.story` text: ruled" below): "the
 alternative is we place guids into open pills and those guids are noted in
 the meta file". Each open pill is a token in the `.story` text, and the
 metadata file maps the token to what the pill asks. The editor's text and the
@@ -55,11 +56,51 @@ is open, so Play has to leave out any block that still holds a token, and a
 story sent out unfinished carries tokens. Checked 2026-12-06
 (`10-pill-ids-probe.md`): a letter-led id such as `pill-1007` parses in every
 place tried, a bare GUID does not, and two places need `the` before the id.
+**Pill ids in the `.story` text: ruled** (David, 2026-12-06, "a" to a choice
+between "A. An id in the `.story` text" and "B. A draft in the metadata
+file"). Each open pill is a letter-led id in the text, and the metadata file
+maps the id to what the pill asks. The screen and the file on disk are the
+same text. Claude's reading of what follows, not yet put to David: "syntax
+complete" holds at the parser and not at the compiler
+(`10-pill-ids-probe.md`), so Play needs a rule for a story with open pills,
+and the one in `11-what-play-builds.md` was ruled next (below); and with no free
+typing a child cannot break a block, so there are no drafts to keep and the
+metadata file holds the pill map and nothing else known yet. Still not ruled:
+the file's name, and whether a story with open pills can leave the app.
+**What Play builds while pills are open: ruled** (David, 2026-12-06, "a" to
+"A. Hold the line out", over "B. Stand-ins" and "C. Play waits"). Play builds
+the file without each line that holds a pill standing for a thing, a place or
+a room, leaves an ending out whole, does not start when the player's actor
+has no room, and says on the Play screen what was left out
+(`11-what-play-builds.md`). Both readings in the paragraph above were told to
+David with that question and not corrected.
+**Five CREATE buttons: ruled** (David, 2026-12-06, "a" to "A. Five buttons:
+ROOM, ACTOR, OBJECT, DOOR, ENDING", over "B. Four buttons: add ENDING only"
+and "C. Three buttons, as you said"). He was pointed to screens 11 and 12 on
+the second canvas with the question; whether he opened them is not known.
+Told to him with it and not corrected: the OBJECT button writes `singular`
+with no pill, and a child taps it to change it to `plural`.
+**Sharing: ruled** (David, 2026-12-06, "b" to "B. Sharable once a check
+passes", over "A. Not sharable for now"). The app sends the `.story` file out
+through Files or AirDrop, with no server and no accounts, and only when the
+story passes a check. Told to him with it as the check Claude would start
+from, and not corrected: no open pills, the story builds, and the kept
+walkthrough reaches an ending; a story that fails is told which of the three
+is missing. The check is not designed beyond that. The publishing server in
+`06-distribution.md` is not part of this ruling and stays undecided.
+**First open: ruled** (David, 2026-12-06, "a" to "A. One finished story to
+play, beside a blank new story", over "B. Blank, as ruled in September" and
+"C. A first story built together"). This amends D3: the child's own story
+still starts blank, with the five CREATE buttons, and there is still no
+guided first run. Told to him with it and not corrected: the example is the
+Pantry Key, the two-room story with a door, a key and an ending used in the
+probes (`10`, `11`). Its text is Claude's probe text; David has not read it
+as a story a child would be shown.
 **No free typing: ruled** (David, 2026-12-06, "yes" to "Is show-only the way
 you want to go?"). The text is shown, each part a child wrote reopens as a
 pill, and Chord's own words are written only by buttons. Free editing is
-Chord Ava's. Sharing is still open between "not sharable for now" and a check
-that must pass. Following from it, Claude drew two more buttons a winnable
+Chord Ava's. Sharing was ruled later that day (see "Sharing: ruled" below).
+Following from it, Claude drew two more buttons a winnable
 story needs, CREATE AN ENDING and CREATE A DOOR (screens 11 and 12), written
 from `test-stories/orchard/orchard.story` (the `after the player entering …
 win` block and its phrase) and `packages/chord/tests/fixtures/door-vignette.story`
@@ -108,7 +149,7 @@ sight of the first canvas, so the two do not share a look.
 |---|---|---|
 | D1 | The `.story` text is the source of truth. The editor writes surgical inserts and replacements over ranges; it never reprints the file. | `02-architecture.md` |
 | D2 | Audience is children, framed as entertainment or extra credit — a way into IF. Explicitly **not** a classroom tool. **Amended 2026-12-05**: an adult brings it to the child. David: "this would be something a teacher might find and try in the classroom or for parents to show their kids". | `01-concept.md` |
-| D3 | The blank canvas stays blank. No starter world, no ghost cards, no guided first run. | `01-concept.md` |
+| D3 | The blank canvas stays blank. No starter world, no ghost cards, no guided first run. **Amended 2026-12-06**: the app opens with one finished story to play, kept apart from the child's own story, which still starts blank (David, "a"; see "First open: ruled" above). | `01-concept.md` |
 | D4 | A checklist of the absolute floor sits beside the blank page, and turns into suggestions once met. | `05-checklist-and-diagnostics.md` |
 | D5 | The UI uses Chord's own vocabulary — `room`, `thing`, `person`, `playable`, `exit`, `description`, `phrase`, `on`, `score`, `award`, `randomly` — not softened equivalents. | `08-vocabulary.md` |
 | D6 | The opening moment is a first-class Start Card on the canvas, not a marker on a room. | `03-interaction-model.md` |
@@ -122,9 +163,22 @@ Two shapes are on the table — a publishing server with filtering, or
 export-to-iCloud only with the platform left to a potential buyer. See
 `06-distribution.md`. Everything else parked is in `07-open-questions.md`.
 
-Testing is proposed and not decided: no Tests surface, one kept walkthrough.
-See `09-walkthrough.md`. The age band is not ruled either; grades 3 to 5 is
-Claude's working assumption (`07`, question 10).
+Testing is ruled (David, 2026-12-06, "a" to "A. One kept walkthrough"): no
+Tests surface, one kept walkthrough per story, kept with a tap. See
+`09-walkthrough.md`, whose Status line says what he was shown.
+
+The age band is ruled (David, 2026-12-06, "c" to "C. Grades 3 to 8, running
+up through middle school", over "A. Grades 3 to 5" and "B. Grades 2 to 5").
+So the app is no longer only for elementary school, which is how it was
+raised on 2026-12-05. Told to him with the choice: older kids are likely to
+reach the limit of five buttons quickly, and they are the ones "graduate to
+Chord Ava" is for. Claude's reading, not put to him: the words on screen have
+to be readable at eight and not babyish at thirteen (`07`, question 10).
+
+Still open after the 2026-12-06 rulings: the metadata file's name; the
+sharing check beyond its three starting parts; many children on one iPad
+(`07`, question 12); a story with no ending yet (`09`, Open 3); the HELP
+manual, which waits for the screens; and the publishing server (`06`).
 
 ## Documents
 

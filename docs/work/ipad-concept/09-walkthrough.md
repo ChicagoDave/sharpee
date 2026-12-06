@@ -1,7 +1,15 @@
 # 09 — The walkthrough, in place of testing
 
 **Created**: 2026-12-05
-**Status**: PROPOSED by Claude. David has not ruled on any of it.
+**Status**: RULED (David, 2026-12-06, "a" to "A. One kept walkthrough", over
+"B. No testing at all"). Proposed by Claude. What he was shown: no Tests tab
+and no word "test", the offer to keep a playthrough that reaches an ending,
+the hidden replay after every change, the one-sentence notice with Show me
+and Play from here, Watch it, no comparing of wording, and the two things
+under "Not built, not checked" that the replay depends on. Told to him with
+it and not corrected: one walkthrough per story, kept with a tap (Open 1 and
+2 below). Open 3 and "The questions that need no walkthrough" were not put to
+him.
 
 David, 2026-12-05: "removing the testing or consider how we might
 super-simplify it".

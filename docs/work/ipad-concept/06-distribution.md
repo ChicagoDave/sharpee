@@ -2,6 +2,11 @@
 
 **Created**: 2026-09-11
 **Status**: UNDECIDED — this is the open fork with the largest consequences
+**2026-12-06**: David ruled that a story leaves the app as a `.story` file
+once a check passes (README, "Sharing: ruled"). That is the shape of Option A
+below, the file leaves and there is no server, with a check in front of it.
+Option B, the publishing server, is still undecided. The text below is left
+as written in September.
 
 Two shapes. They are not increments of each other; the second is not a smaller
 first.

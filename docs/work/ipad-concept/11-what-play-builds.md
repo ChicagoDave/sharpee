@@ -1,7 +1,12 @@
 # 11 — What Play builds while pills are open
 
 **Created**: 2026-12-06
-**Status**: PROPOSED by Claude from three probes. David has not ruled on it.
+**Status**: The rule is RULED (David, 2026-12-06, "a" to "A. Hold the line
+out", over "B. Stand-ins" and "C. Play waits"). Proposed by Claude from three
+probes. What he was shown: the rule, that the Play screen says what was left
+out, and the first six rows of the table below. The last row, `singular`
+written with no pill, was told to him with the next question (the five CREATE
+buttons, same day) and not corrected.
 
 `10-pill-ids-probe.md` found two kinds of pill. A text pill (a name, a
 description, what the story says) compiles as it stands and comes out in the

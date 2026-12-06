@@ -85,6 +85,11 @@ commands, and writing one means typing sentences. Below third grade that needs
 a product with no typing, which is no longer Chord. The September text already
 writes for "a nine-year-old". Not ruled.
 
+**Ruled 2026-12-06** (David, "c" to "C. Grades 3 to 8, running up through
+middle school", over grades 3 to 5 and grades 2 to 5): ages 8 to 13 or so.
+Claude's working assumption above was not taken. See the README, "The age
+band is ruled".
+
 ## 11. The blank canvas and the adult's first five minutes (added 2026-12-05)
 
 D3 keeps the canvas blank and rules out a starter world and a shelf of stories.
@@ -94,6 +99,10 @@ show a child and no way to judge the app. One finished story to play, kept
 apart from the child's own blank canvas, would answer that without touching
 what D3 protects. D3 was David's ruling after a disagreement, so this is his to
 reopen or leave.
+
+**Ruled 2026-12-06** (David, "a" to "A. One finished story to play, beside a
+blank new story"): the app opens with one example story to play, and the
+child's own story still starts blank. See the README, "First open: ruled".
 
 ## 12. Many children, one iPad (added 2026-12-05)
 
