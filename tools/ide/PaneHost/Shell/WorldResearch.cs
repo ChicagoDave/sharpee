@@ -252,7 +252,7 @@ internal static class WorldResearch
             : null;
 
     /// <summary>Where an entity was declared, as a place to jump to; null when the document has no span for it.</summary>
-    private static WorldFindingDestination? Declared(WorldIndexDocument document, string? id) =>
+    internal static WorldFindingDestination? Declared(WorldIndexDocument document, string? id) =>
         id is not null && document.Declarations.TryGetValue(id, out var declared) && declared.Span is { } span
             ? new WorldFindingDestination(null, null, span.ToWorldSpan(), null, AtDeclaration: true)
             : null;

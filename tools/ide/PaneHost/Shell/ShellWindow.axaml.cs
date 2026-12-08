@@ -269,8 +269,11 @@ public partial class ShellWindow : Window
         // bracket beside the caret marks its partner — AutoIndenter.swift and
         // BracketMatcher.swift, ported (parity rows 27, 28).
         Editor.TextArea.IndentationStrategy = new ChordIndentationStrategy();
+
+        WireIndentation();
         Editor.TextArea.TextView.BackgroundRenderers.Add(_brackets);
         Editor.TextArea.Caret.PositionChanged += (_, _) => RefreshBracketMatch();
+        WireReveal();
 
         // The compose diagnostics surface (ADR-258 D5, ADR-409 D7.2): underlines in the
         // editor, and a context menu that offers the fix under the pointer and Fix All.
@@ -301,6 +304,7 @@ public partial class ShellWindow : Window
         WorldTabs.Tabs = WorldSubPaneTitles;
         WorldTabs.Selected += ShowWorldSubPane;
         WorldResearch.Findings.FindingActivated += destination => _ = RevealWorldDestinationAsync(destination);
+        WorldMap.RoomActivated += destination => _ = RevealWorldDestinationAsync(destination);
         WireIncomplete();
         WirePlayErrors();
         WireRightColumn();
@@ -1051,6 +1055,7 @@ public partial class ShellWindow : Window
     /// Opens the file a declaration was written in and puts the caret on it — what makes
     /// the Index an index rather than a list. The IR names a span's file relative to the
     /// story folder, so it is resolved against that rather than the process's directory.
+    /// The line it lands on is banded (ShellWindow.Reveal.cs).
     /// </summary>
     /// <param name="span">Where the selected declaration was written.</param>
     /// <param name="phrase">
@@ -1073,19 +1078,13 @@ public partial class ShellWindow : Window
         await OpenAsync(path);
 
         // A span from an older build can name a line the file no longer has; the document
-        // is still the right one to have opened, so the caret simply stays put.
-        var line = Math.Clamp(span.Line, 1, Editor.Document.LineCount);
-        var offset = Editor.Document.GetLineByNumber(line).Offset
-                     + Math.Max(0, Math.Min(span.Column - 1, Editor.Document.GetLineByNumber(line).Length));
-        Editor.CaretOffset = offset;
-        if (phrase is { } wanted
-            && TestingSurfacePosts.PhraseSelection(Editor.Document.Text, span.Line, wanted) is { } selection)
-        {
-            Editor.Select(selection.Offset, selection.Length);
-            _log.Line($"index: selected {Path.GetFileName(path)}:{span.Line}:{wanted.Column} +{wanted.Length}");
-        }
-        Editor.ScrollToLine(line);
-        Editor.Focus();
+        // is still the right one to have opened, so the reveal clamps to its last line.
+        (int Offset, int Length)? selection = phrase is { } wanted
+            ? TestingSurfacePosts.PhraseSelection(Editor.Document.Text, span.Line, wanted)
+            : null;
+        if (selection is not null)
+            _log.Line($"index: selected {Path.GetFileName(path)}:{span.Line}:{phrase!.Value.Column} +{phrase.Value.Length}");
+        var line = ShowRevealed(span.Line, span.Column, selection);
         _log.Line($"index: revealed {Path.GetFileName(path)}:{line}:{span.Column}");
     }
 
@@ -1929,15 +1928,17 @@ public partial class ShellWindow : Window
     /// <exception cref="ArgumentOutOfRangeException">The list has no such row.</exception>
     internal Task ActivateProblemAsync(int row) => RevealRecordAsync(_problemRows[row]);
 
-    /// <summary>Opens a record's file and selects its range (its line, for the story-config record).</summary>
-    private async Task RevealRecordAsync(ComposeDiagnosticRecord record)
+    /// <summary>
+    /// Opens a record's file, selects its range (its line, for the story-config record) and
+    /// bands the line it lands on (ShellWindow.Reveal.cs).
+    /// </summary>
+    /// <param name="record">The record to show. One with no range (the story-config record) lands on its line's first column.</param>
+    internal async Task RevealRecordAsync(ComposeDiagnosticRecord record)
     {
         await OpenAsync(record.File);
         if (!string.Equals(_openFile, record.File, StringComparison.Ordinal)) return;
-        if (record.Span is { } span && ComposeProblems.SpanRange(span, Editor.Document.Text) is { } range)
-            Editor.Select(range.Offset, range.Length);
-        Editor.ScrollToLine(record.Line);
-        Editor.Focus();
+        ShowRevealed(record.Line, 1,
+            record.Span is { } span ? ComposeProblems.SpanRange(span, Editor.Document.Text) : null);
     }
 
     /// <summary>
@@ -2885,6 +2886,9 @@ public partial class ShellWindow : Window
         // THE PLAY HEADER: its controls, the surface chrome read back from the real page, a
         // theme picked and restored, and a Restart.
         await ProbePlayHeaderAsync();
+
+        // THE EDITOR'S INDENTATION: a two-space level measured in the real text layout.
+        await ProbeIndentationAsync(project);
 
         // HEADER EDITS: Shipped Themes and Auto-Assertion through the editor, then undone.
         await ProbeHeaderEditsAsync(project);

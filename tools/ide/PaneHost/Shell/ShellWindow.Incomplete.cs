@@ -94,7 +94,8 @@ public partial class ShellWindow
     /// <summary>
     /// Takes the editor to where a card points: the matched thing's declaration, or the
     /// phrase inside its passage — read from the story on disk, which is what the analysis
-    /// read — falling back to the passage's first line, then to a bare line.
+    /// read — falling back to the passage's first line, then to a bare line. The line it
+    /// lands on is banded (ShellWindow.Reveal.cs). A room of the Map comes here too.
     /// </summary>
     /// <param name="destination">Where the card can take the reader.</param>
     internal async Task RevealWorldDestinationAsync(WorldFindingDestination destination)
@@ -113,10 +114,7 @@ public partial class ShellWindow
         var end = document.GetLineByNumber(endLine);
         var from = start.Offset + Math.Clamp(span.Column - 1, 0, start.Length);
         var to = end.Offset + Math.Clamp(span.EndColumn - 1, 0, end.Length);
-        Editor.CaretOffset = from;
-        if (to > from) Editor.Select(from, to - from);
-        Editor.ScrollToLine(line);
-        Editor.Focus();
+        ShowRevealed(line, span.Column, to > from ? (from, to - from) : null);
         _log.Line($"world: revealed {Path.GetFileName(project.StoryFile)}:{line}:{span.Column}"
                   + (to > from ? $" +{to - from}" : ""));
     }

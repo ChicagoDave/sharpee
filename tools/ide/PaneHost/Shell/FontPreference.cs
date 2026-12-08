@@ -1,9 +1,15 @@
 // The reader-facing type choice for the story pane (the editor) and the panels' text (parity
-// row 9): a port of tools/ide/SharpeeIDE/UI/FontPreference.swift. Family Courier / SF Mono /
-// Arial / Georgia, size Small / Medium / Large / Extra Large, persisted in the shell's state
-// file, and announced through Changed so live surfaces redraw. Chord is prose, so the editor
-// is allowed a proportional serif. Code-like identifiers (phrase keys, diagnostic codes) stay
-// fixed pitch and only scale with the size.
+// row 9): a port of tools/ide/SharpeeIDE/UI/FontPreference.swift. Family Courier / SF Mono,
+// size Small / Medium / Large / Extra Large, persisted in the shell's state file, and
+// announced through Changed so live surfaces redraw. Code-like identifiers (phrase keys,
+// diagnostic codes) stay fixed pitch and only scale with the size.
+//
+// EVERY FAMILY IS FIXED PITCH, and Courier is the default (David, 2026-12-08, reading the
+// 3.0.0 package: "I just switch to Courier and it's 100% better"; on Arial and Georgia,
+// "remove them"). The Swift head offered Arial and Georgia and opened in Georgia, on the
+// reasoning that Chord is prose; a Chord file's structure is its indentation, and a
+// proportional face draws that too narrow to read. A stored choice of either now reads as
+// the default.
 //
 // ONE POINT SIZE PER SCALE, everywhere the IDE speaks (David's ruling in the macOS head): the
 // story pane aligns with the other panes, with no per-surface scales.
@@ -29,12 +35,6 @@ public enum FontFamilyChoice
 
     /// <summary>SF Mono, or the platform's fixed-pitch face where it is not installed.</summary>
     SfMono,
-
-    /// <summary>Arial.</summary>
-    Arial,
-
-    /// <summary>Georgia.</summary>
-    Georgia,
 }
 
 /// <summary>The View ▸ Font sizes, in menu order.</summary>
@@ -61,7 +61,7 @@ public static class FontPreference
 
     /// <summary>The families the Font submenu is built from, in order.</summary>
     public static IReadOnlyList<FontFamilyChoice> Families { get; } =
-        new[] { FontFamilyChoice.Courier, FontFamilyChoice.SfMono, FontFamilyChoice.Arial, FontFamilyChoice.Georgia };
+        new[] { FontFamilyChoice.Courier, FontFamilyChoice.SfMono };
 
     /// <summary>The sizes the Font submenu is built from, in order.</summary>
     public static IReadOnlyList<FontScale> Scales { get; } =
@@ -81,10 +81,8 @@ public static class FontPreference
     /// <summary>The menu title of <paramref name="family"/>.</summary>
     public static string DisplayName(FontFamilyChoice family) => family switch
     {
-        FontFamilyChoice.Courier => "Courier",
         FontFamilyChoice.SfMono => "SF Mono",
-        FontFamilyChoice.Arial => "Arial",
-        _ => "Georgia",
+        _ => "Courier",
     };
 
     /// <summary>The menu title of <paramref name="scale"/>.</summary>
@@ -107,34 +105,31 @@ public static class FontPreference
 
     /// <summary>
     /// The faces tried for <paramref name="family"/>, first to last, as a font-family list.
-    /// A fixed-pitch family names only fixed-pitch fallbacks.
+    /// Every family names only fixed-pitch fallbacks.
     /// </summary>
     public static string FaceChain(FontFamilyChoice family) => family switch
     {
-        FontFamilyChoice.Courier => "Courier New, Courier, " + MonoChain,
         FontFamilyChoice.SfMono => "SF Mono, " + MonoChain,
-        FontFamilyChoice.Arial => "Arial, Helvetica, sans-serif",
-        _ => "Georgia, Times New Roman, serif",
+        _ => "Courier New, Courier, " + MonoChain,
     };
 
-    /// <summary>The chosen family; Georgia when nothing readable is stored (the story pane reads like a book).</summary>
+    /// <summary>
+    /// The chosen family; Courier when nothing readable is stored. A value this head no
+    /// longer offers ("arial", "georgia") is not readable, so it reads as Courier too.
+    /// </summary>
     public static FontFamilyChoice Family
     {
         get => ShellState.FontFamily switch
         {
-            "courier" => FontFamilyChoice.Courier,
             "sfMono" => FontFamilyChoice.SfMono,
-            "arial" => FontFamilyChoice.Arial,
-            _ => FontFamilyChoice.Georgia,
+            _ => FontFamilyChoice.Courier,
         };
         set
         {
             ShellState.FontFamily = value switch
             {
-                FontFamilyChoice.Courier => "courier",
                 FontFamilyChoice.SfMono => "sfMono",
-                FontFamilyChoice.Arial => "arial",
-                _ => "georgia",
+                _ => "courier",
             };
             Changed?.Invoke();
         }

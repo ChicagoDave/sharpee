@@ -24,6 +24,8 @@
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's test suite.
 
+using Avalonia;
+using Avalonia.Headless;
 using Avalonia.Threading;
 using PaneHost.Hosting;
 using PaneHost.Protocol;
@@ -407,6 +409,180 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             Assert.Equal("Can the player reach every room and every thing?", research.ExplainerHeading);
             Assert.Equal(0, research.Findings.RowCount);
             Assert.Equal("Nothing found", research.Findings.EmptyText);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_click_on_a_room_of_the_map_opens_its_declaration_and_bands_that_line() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            var map = window.WorldMap;
+            var declarations = window.WorldResearch.Document!.Declarations;
+            var editor = window.Editor;
+            int CaretLine() => editor.Document.GetLineByOffset(editor.CaretOffset).LineNumber;
+
+            // Nothing is banded before any jump.
+            Assert.Null(window.Revealed.Line);
+            Assert.Equal(5, map.RoomIds.Count);
+
+            // A press inside each room's box lands on that room's own declaration line, and bands it.
+            foreach (var room in map.RoomIds)
+            {
+                var box = map.RoomBox(room)!.Value;
+                Assert.Equal(room, map.RoomAt(box.Center));
+                var declared = declarations[room].Span!;
+
+                editor.CaretOffset = 0;
+                Assert.Null(window.Revealed.Line);
+                Assert.True(map.PressAt(box.Center));
+                await Until(() => window.Revealed.Line == declared.Line);
+
+                Assert.Equal(declared.Line, CaretLine());
+                Assert.Equal(declared.Line, window.Revealed.Line);
+                Assert.Same(editor.Document, window.Revealed.Document);
+            }
+
+            // Two rooms are not declared on one line, so the loop above told them apart.
+            Assert.Equal(map.RoomIds.Count, map.RoomIds.Select(r => declarations[r].Span!.Line).Distinct().Count());
+
+            // Moving the caret takes the band away.
+            Assert.NotNull(window.Revealed.Line);
+            editor.CaretOffset = 0;
+            Assert.Null(window.Revealed.Line);
+
+            // So does an edit that leaves the caret where it is.
+            Assert.True(map.ActivateRoom(map.RoomIds[0]));
+            await Until(() => window.Revealed.Line is not null);
+            Assert.NotNull(window.Revealed.Line);
+            var caret = editor.CaretOffset;
+            editor.Document.Insert(editor.Document.TextLength, "\n");
+            Assert.Equal(caret, editor.CaretOffset);
+            Assert.Null(window.Revealed.Line);
+
+            // A press on no room, and a room the map does not hold, open nothing and band nothing.
+            editor.CaretOffset = 0;
+            Assert.Null(map.RoomAt(new Avalonia.Point(-5, -5)));
+            Assert.False(map.PressAt(new Avalonia.Point(-5, -5)));
+            Assert.False(map.ActivateRoom("no-such-room"));
+            await Settle();
+            Assert.Equal(0, editor.CaretOffset);
+            Assert.Null(window.Revealed.Line);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_real_click_on_a_room_opens_it_and_the_pointer_is_a_hand_only_over_a_room_that_opens() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            window.RightTabs.ActiveIndex = (int)ShellWindow.RightTab.World;
+            await window.ShowRightTabAsync(ShellWindow.RightTab.World);
+            PressWorldTab(window, "Map");
+            await Settle();
+            var map = window.WorldMap;
+            var editor = window.Editor;
+            var room = map.RoomIds[0];
+            var declared = window.WorldResearch.Document!.Declarations[room].Span!;
+            Avalonia.Point InWindow(Avalonia.Point inMap) => map.TranslatePoint(inMap, window)!.Value;
+            var onRoom = InWindow(map.RoomBox(room)!.Value.Center);
+            // Inside the map, above every room: the band header's own strip.
+            var offRoom = InWindow(new Avalonia.Point(map.RoomBox(room)!.Value.Center.X, 2));
+            Assert.Null(map.RoomAt(new Avalonia.Point(map.RoomBox(room)!.Value.Center.X, 2)));
+
+            // The pointer over a room is a hand; off it, an arrow again.
+            window.MouseMove(onRoom);
+            Assert.Same(WorldMapView.HandCursor, map.Cursor);
+            window.MouseMove(offRoom);
+            Assert.Same(Avalonia.Input.Cursor.Default, map.Cursor);
+
+            // The other button opens nothing.
+            editor.CaretOffset = 0;
+            window.MouseDown(onRoom, Avalonia.Input.MouseButton.Right);
+            window.MouseUp(onRoom, Avalonia.Input.MouseButton.Right);
+            await Settle();
+            Assert.Equal(0, editor.CaretOffset);
+            Assert.Null(window.Revealed.Line);
+
+            // A press off every room opens nothing.
+            window.MouseDown(offRoom, Avalonia.Input.MouseButton.Left);
+            window.MouseUp(offRoom, Avalonia.Input.MouseButton.Left);
+            await Settle();
+            Assert.Equal(0, editor.CaretOffset);
+            Assert.Null(window.Revealed.Line);
+
+            // The main button on the room opens its declaration and bands the line.
+            window.MouseDown(onRoom, Avalonia.Input.MouseButton.Left);
+            window.MouseUp(onRoom, Avalonia.Input.MouseButton.Left);
+            await Until(() => window.Revealed.Line == declared.Line);
+            Assert.Equal(declared.Line, editor.Document.GetLineByOffset(editor.CaretOffset).LineNumber);
+            Assert.Equal(declared.Line, window.Revealed.Line);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_room_the_analysis_gives_no_place_for_opens_nothing_and_the_others_still_open() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            window.RightTabs.ActiveIndex = (int)ShellWindow.RightTab.World;
+            await window.ShowRightTabAsync(ShellWindow.RightTab.World);
+            PressWorldTab(window, "Map");
+            await Settle();
+            var map = window.WorldMap;
+            var editor = window.Editor;
+            var unplaced = map.RoomIds[0];
+            var placed = map.RoomIds[1];
+            Assert.True(map.ActivateRoom(unplaced), "the room opens while the analysis names its place");
+            // The jump it started lands before anything else is asked of the editor.
+            await Until(() => window.Revealed.Line is not null);
+            Assert.NotNull(window.Revealed.Line);
+
+            // The same analysis with one room's span taken out.
+            var path = Path.Combine(_scratch, "lodge", "lodge.world-index.json");
+            var analysis = System.Text.Json.Nodes.JsonNode.Parse(await File.ReadAllTextAsync(path))!;
+            Assert.True(analysis["declarations"]![unplaced]!.AsObject().Remove("span"));
+            var spanless = Path.Combine(_scratch, "lodge-spanless.world-index.json");
+            await File.WriteAllTextAsync(spanless, analysis.ToJsonString());
+            window.LoadWorldViews(spanless);
+            await Settle();
+            Assert.Contains(unplaced, map.RoomIds);
+
+            editor.CaretOffset = 0;
+            var center = map.RoomBox(unplaced)!.Value.Center;
+            Assert.Equal(unplaced, map.RoomAt(center));
+            Assert.False(map.ActivateRoom(unplaced));
+            Assert.False(map.PressAt(center));
+            await Settle();
+            Assert.Equal(0, editor.CaretOffset);
+            Assert.Null(window.Revealed.Line);
+
+            // No hand over it either: nothing would open.
+            window.MouseMove(map.TranslatePoint(center, window)!.Value);
+            Assert.Same(Avalonia.Input.Cursor.Default, map.Cursor);
+
+            // A room that still has its place opens as before.
+            Assert.True(map.PressAt(map.RoomBox(placed)!.Value.Center));
+            await Until(() => window.Revealed.Line is not null);
+            Assert.Equal(window.WorldResearch.Document!.Declarations[placed].Span!.Line, window.Revealed.Line);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_research_row_bands_the_line_it_jumps_to() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = await LodgeWindowAsync();
+            var research = window.WorldResearch;
+            Assert.True(research.Open(WorldQuestion.Unlocks));
+            Assert.Null(window.Revealed.Line);
+
+            Assert.True(research.Findings.ActivateRow(0));
+            await Until(() => window.Revealed.Line is not null);
+
+            var hall = research.Document!.Declarations["hall"].Span!;
+            Assert.Equal(hall.Line, window.Revealed.Line);
+            Assert.Same(window.Editor.Document, window.Revealed.Document);
             window.Close();
         }));
 
@@ -883,6 +1059,20 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
     {
         for (var i = 0; i < 3; i++)
             await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+    }
+
+    /// <summary>
+    /// Yields to the UI thread until <paramref name="done"/> holds, for up to five seconds. A
+    /// jump into the source reads the story from disk first, so it lands some turns of the
+    /// dispatcher later; a fixed number of yields loses that race when the machine is busy.
+    /// </summary>
+    private static async Task Until(Func<bool> done)
+    {
+        for (var i = 0; i < 250 && !done(); i++)
+        {
+            await Settle();
+            await Task.Delay(20);
+        }
     }
 
     /// <summary>Opens Research's question 4 in a window and returns its list: the candidate list.</summary>

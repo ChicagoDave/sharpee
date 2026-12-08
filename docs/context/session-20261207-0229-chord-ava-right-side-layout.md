@@ -99,3 +99,16 @@ None this session.
 
 **Progressive update**: session completed 2026-12-07 01:01 PST — first write, terminal: Phase 9 step 1 package built twice (2.0.2, then labelled 3.0.0) and handed to David; Status BLOCKED on his AC-12 corrections; open items unchanged, none filed or closed.
 **Progressive update**: session completed 2026-12-08 01:55 PST — second terminal write on `/devarch:finalize` after a 25-hour idle gap with nothing run or edited: added `/devarch:finalize` to David's words, recorded the gap, re-checked the event log (still no test or build rows for the session's claims) and the six open items (all still open); Status stays BLOCKED, none filed or closed.
+
+## Activity Log (auto-captured)
+```
+[08:30:24] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -5
+[09:01:57] EDIT: File written — docs/context/session-20261207-0229-chord-ava-right-side-layout.md
+[09:02:05] EDIT: File changed via Bash — docs/context/session-20261207-0229-chord-ava-right-side-layout.md
+[09:55:37] EDIT: File written — docs/context/session-20261207-0229-chord-ava-right-side-layout.md
+[09:55:45] EDIT: File edited — docs/context/session-20261207-0229-chord-ava-right-side-layout.md
+[09:56:59] TEST: Tests failed — 7 passed 70 passed
+[09:58:48] EDIT: File written — .commit-files
+[09:58:48] EDIT: File written — .commit-msg
+[09:58:55] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

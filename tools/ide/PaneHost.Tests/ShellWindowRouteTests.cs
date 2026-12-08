@@ -221,6 +221,48 @@ public sealed class ShellWindowRouteTests : IDisposable
             window.Close();
         });
 
+    [Fact]
+    public Task a_source_post_bands_the_line_it_lands_on_and_keeps_the_phrase_selected() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            Assert.Null(window.Revealed.Line);
+
+            door.Post(window.TestingWeb, "testingSurface", WhetstonePost, door.Opened[^1].LoadId);
+            await Settle();
+
+            // The band is on the phrase's line, and the selection the card asked for is still there.
+            Assert.Equal(3, window.Revealed.Line);
+            Assert.Same(window.Editor.Document, window.Revealed.Document);
+            Assert.Equal("whetstone", window.Editor.SelectedText);
+
+            // The author clicking elsewhere takes the band away.
+            window.Editor.CaretOffset = 0;
+            Assert.Null(window.Revealed.Line);
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_source_post_for_a_line_the_file_no_longer_has_lands_on_its_last_line() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            var document = window.Editor.Document;
+            Assert.True(document.LineCount < 9999);
+
+            // A place from an older build than the text: far past the end, phrase and all.
+            door.Post(window.TestingWeb, "testingSurface",
+                "{\"openSource\":{\"file\":null,\"line\":9999,\"column\":999,\"length\":9}}", door.Opened[^1].LoadId);
+            await Settle();
+
+            Assert.Equal(document.LineCount, window.Editor.TextArea.Caret.Line);
+            Assert.Equal(document.LineCount, window.Revealed.Line);
+            Assert.Equal(string.Empty, window.Editor.SelectedText);
+            window.Close();
+        });
+
     // ── #855: a post from the previous story's page is refused ─────────────
 
     [Fact]

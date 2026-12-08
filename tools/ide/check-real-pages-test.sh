@@ -40,6 +40,8 @@ cat > "$GOOD" <<'LOG'
 [   8.501s]   game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Test run, Game errors
 [   8.501s]   game error: “The world has no getLastCreatedEntityId method” — raw “TypeError: world.getLastCreatedEntityId is not a function.”, 1 frame(s), 0 resolved
 [   8.501s]   game error explanation: shown=True, sections title / What happened / How to fix / Original error
+[   8.612s]   play theme: at boot the page wore paper → picked modern-dark, the page wore modern-dark → story default again, the page wears paper; pick worn=True, story theme back=True
+[   8.701s]   editor indent: line 9, one 2-space level draws 31.2 px, four characters (“east”) draw 31.2 px, font Courier; level as wide as four characters=True
 [  24.678s]   tests: tabs Lines | Cards (take honeycomb); run column elements in the Tests page: 0
 [  24.784s]   tests: Lines tab clicked: showing lines, cards pane hidden=true, 4 line(s) listed
 [  39.806s]   tests: picked line 4 of 4 (wait), settled=True; Cards title "Cards (wait)", names the picked line=True, showing cards, 17 card(s) shown
@@ -126,6 +128,63 @@ judged "fails when the report group opened on another tab" \
 { grep -F -- "game errors: 1 listed in the Game errors tab" "$GOOD"; grep -vF -- "game errors: 1 listed in the Game errors tab" "$GOOD"; } > "$SCRATCH/listed-first.log"
 judged "fails when the error was listed before the page threw" \
   1 "lists nothing in the Game errors tab" "$SCRATCH/listed-first.log"
+
+# ── Story Default after a pick, on the real Play page (AC-12 correction C-4) ─
+
+judged "passes a run whose Story Default put the story's theme back" \
+  0 "passed — play theme: at boot the page wore paper → picked modern-dark" "$GOOD"
+
+# The verdict says back, the values say otherwise: a probe that took its baseline
+# from the code under test would write exactly this.
+with_line_changed "the page wears paper; pick worn=True, story theme back=True" \
+  "the page wears modern-dark; pick worn=True, story theme back=True" "$SCRATCH/theme-verdict-lies.log"
+judged "fails when the line's values disagree with its own verdict" \
+  1 "wears 'modern-dark', not the 'paper' it wore at boot" "$SCRATCH/theme-verdict-lies.log"
+
+with_line_changed "story theme back=True" "story theme back=not judged, the page booted in a remembered pick" "$SCRATCH/theme-not-judged.log"
+judged "fails when the page booted in a remembered pick and nothing was judged" \
+  1 "did not put the story's own theme back" "$SCRATCH/theme-not-judged.log"
+
+without "play theme: at boot the page wore " "$SCRATCH/no-theme.log"
+judged "fails when Story Default was never picked after another theme" \
+  1 "Story Default was never picked after another theme" "$SCRATCH/no-theme.log"
+
+# The defect David reported on 2026-12-08: the pick stayed on the page.
+with_line_changed "the page wears paper; pick worn=True, story theme back=True" \
+  "the page wears modern-dark; pick worn=True, story theme back=False" "$SCRATCH/theme-stuck.log"
+judged "fails when the pick stayed on the page after Story Default" \
+  1 "did not put the story's own theme back" "$SCRATCH/theme-stuck.log"
+
+with_line_changed "the page wore modern-dark → story default again, the page wears paper; pick worn=True" \
+  "the page wore paper → story default again, the page wears paper; pick worn=False" "$SCRATCH/pick-not-worn.log"
+judged "fails when the pick itself never reached the page" \
+  1 "did not put the story's own theme back" "$SCRATCH/pick-not-worn.log"
+
+# ── The editor's indentation, in the real text layout (AC-12 correction C-6) ─
+
+judged "passes a run whose indent level drew as wide as four characters" \
+  0 "passed — editor indent: line 9, one 2-space level draws 31.2 px" "$GOOD"
+
+without "editor indent: " "$SCRATCH/no-indent.log"
+judged "fails when no indented line was measured" \
+  1 "no indented line of the story was measured" "$SCRATCH/no-indent.log"
+
+# What two spaces draw with no widening: half of four characters.
+with_line_changed "level draws 31.2 px, four characters (“east”) draw 31.2 px, font Courier; level as wide as four characters=True" \
+  "level draws 15.6 px, four characters (“east”) draw 31.2 px, font Courier; level as wide as four characters=False" "$SCRATCH/indent-narrow.log"
+judged "fails when a level drew as narrow as its two spaces" \
+  1 "did not draw an indent level as wide as four characters" "$SCRATCH/indent-narrow.log"
+
+# A layout that gave a run of spaces no width at all.
+with_line_changed "level draws 31.2 px, four characters (“east”) draw 31.2 px, font Courier; level as wide as four characters=True" \
+  "level draws 0 px, four characters (“east”) draw 31.2 px, font Courier; level as wide as four characters=False" "$SCRATCH/indent-none.log"
+judged "fails when a level drew no width" \
+  1 "did not draw an indent level as wide as four characters" "$SCRATCH/indent-none.log"
+
+with_line_changed "editor indent: line 9, one 2-space level draws 31.2 px, four characters (“east”) draw 31.2 px, font Courier; level as wide as four characters=True" \
+  "editor indent: the story has no indented line to measure" "$SCRATCH/indent-nothing.log"
+judged "fails when the story had nothing indented to measure" \
+  1 "no indented line of the story was measured" "$SCRATCH/indent-nothing.log"
 
 # ── The Tests tab and the Test run log (ADR-411 AC-3, AC-4) ─────────────────
 

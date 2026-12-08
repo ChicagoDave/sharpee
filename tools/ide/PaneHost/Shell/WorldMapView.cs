@@ -10,11 +10,17 @@
 // one typed document Research reads too (WorldIndexReader; the generated
 // PaneHost.Protocol.WorldIndexDocument). Nothing here is synthetic.
 //
-// Public interface: WorldMapView (Load, RoomCount, ConnectionCount, DisplacedCount).
+// A click on a room opens where the story declares it: the view raises RoomActivated with the
+// declaration the same document names for Research's rows, and the shell takes the editor
+// there. A room the document has no span for, a passage and a door line open nothing.
+//
+// Public interface: WorldMapView (Load, RoomCount, ConnectionCount, DisplacedCount, RoomIds,
+// RoomAt, RoomBox, PressAt, ActivateRoom, RoomActivated).
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
 using Avalonia;
+using Avalonia.Input;
 using Avalonia.Media;
 using PaneHost.Protocol;
 using PaneHost.Theme;
@@ -38,7 +44,14 @@ public sealed class WorldMapView : DrawnSurface
     private readonly List<MapRoom> _rooms = new();
     private readonly List<MapLink> _links = new();
     private readonly Dictionary<string, Rect> _boxes = new();
+    private readonly Dictionary<string, WorldFindingDestination> _declared = new();
     private Size _content = new(400, 200);
+
+    /// <summary>Raised with a room's declaration when a room that has one is clicked.</summary>
+    internal event Action<WorldFindingDestination>? RoomActivated;
+
+    /// <summary>The ids of the rooms drawn, in the document's order.</summary>
+    internal IReadOnlyList<string> RoomIds => _rooms.Select(r => r.Id).ToList();
 
     public int RoomCount => _rooms.Count;
     public int ConnectionCount => _links.Count;
@@ -55,6 +68,7 @@ public sealed class WorldMapView : DrawnSurface
         var reached = document.Reach.Rooms.Reachable.ToHashSet();
 
         _rooms.Clear();
+        _declared.Clear();
         foreach (var position in map.Positions)
         {
             _rooms.Add(new MapRoom(
@@ -62,6 +76,8 @@ public sealed class WorldMapView : DrawnSurface
                 position.Room == map.Start,
                 displaced.Contains(position.Room),
                 reached.Count == 0 || reached.Contains(position.Room)));
+            if (WorldResearch.Declared(document, position.Room) is { } declared)
+                _declared[position.Room] = declared;
         }
 
         _links.Clear();
@@ -111,6 +127,49 @@ public sealed class WorldMapView : DrawnSurface
     }
 
     protected override Size MeasureOverride(Size availableSize) => _content;
+
+    /// <summary>Where a room's box is drawn, in the view's own coordinates; null for a room the map does not hold.</summary>
+    /// <param name="roomId">The room's id.</param>
+    internal Rect? RoomBox(string roomId) => _boxes.TryGetValue(roomId, out var box) ? box : null;
+
+    /// <summary>The room whose box holds a point; null over a passage, a band header or empty ground.</summary>
+    /// <param name="point">A point in the view's own coordinates.</param>
+    internal string? RoomAt(Point point) =>
+        _rooms.Select(r => r.Id).FirstOrDefault(id => _boxes.TryGetValue(id, out var box) && box.Contains(point));
+
+    /// <summary>Opens a room's declaration, as a click on its box does.</summary>
+    /// <param name="roomId">The room's id.</param>
+    /// <returns>True when the map holds the room, the document names where it is declared, and the request was raised.</returns>
+    internal bool ActivateRoom(string roomId)
+    {
+        if (!_boxes.ContainsKey(roomId) || !_declared.TryGetValue(roomId, out var declared)) return false;
+        RoomActivated?.Invoke(declared);
+        return true;
+    }
+
+    /// <summary>What a click at a point does: on a room it opens the room's declaration; anywhere else, nothing.</summary>
+    /// <param name="point">Where the pointer pressed, in the view's own coordinates.</param>
+    /// <returns>True when the press opened a declaration.</returns>
+    internal bool PressAt(Point point) => RoomAt(point) is { } room && ActivateRoom(room);
+
+    /// <summary>A click with the main button on a room opens its declaration; anywhere else, or with another button, it does nothing.</summary>
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
+        if (PressAt(e.GetPosition(this))) e.Handled = true;
+    }
+
+    /// <summary>The pointer is a hand over a room that a click would open, and an arrow elsewhere.</summary>
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        var opens = RoomAt(e.GetPosition(this)) is { } room && _declared.ContainsKey(room);
+        Cursor = opens ? HandCursor : Cursor.Default;
+    }
+
+    /// <summary>The pointer shown over a room a click would open.</summary>
+    internal static readonly Cursor HandCursor = new(StandardCursorType.Hand);
 
     protected override void Draw(DrawingContext context)
     {

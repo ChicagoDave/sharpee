@@ -40,7 +40,9 @@
 # what is judged, so a story whose test tree is one line fails here by design.
 #
 # THE LINES IT READS are written by ProbePlayErrorsAsync in
-# tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs and by ProbeTestsAsync in
+# tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs, by ProbePlayHeaderAsync in
+# tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs, by ProbeIndentationAsync in
+# tools/ide/PaneHost/Shell/ShellWindow.Indent.cs and by ProbeTestsAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs. Change the wording there
 # and here together; check-real-pages-test.sh holds a log of each kind.
 #
@@ -56,6 +58,11 @@ readonly LISTED='game errors: 1 listed in the Game errors tab'
 readonly OPEN_ON='report group open on Game errors'
 readonly PROBE_FAILED='game errors: FAILED'
 readonly DONE='app exit state: done'
+
+readonly PLAY_THEME='play theme: at boot the page wore '
+readonly PLAY_THEME_BACK='pick worn=True, story theme back=True'
+readonly EDITOR_INDENT='editor indent: line '
+readonly EDITOR_INDENT_WIDE='level as wide as four characters=True'
 
 readonly TESTS_FAILED='tests: FAILED'
 readonly TESTS_TABS='tests: tabs Lines | Cards ('
@@ -267,6 +274,35 @@ judge_log() {
     *) fails "the error was listed, but the report group did not open on Game errors: ${listed#*] }. Log: $log" ;;
   esac
 
+  # Story Default, picked after another theme, puts the story's own theme back
+  # on the running Play page (AC-12 correction C-4).
+  local theme
+  theme="$(grep -F -m1 -- "$PLAY_THEME" "$log" || true)"
+  [ -n "$theme" ] \
+    || fails "the log has no '$PLAY_THEME' line, so Story Default was never picked after another theme on the real Play page. Log: $log"
+  case "$theme" in
+    *"$PLAY_THEME_BACK") ;;
+    *) fails "Story Default did not put the story's own theme back on the Play page: $(said "$theme"). Log: $log" ;;
+  esac
+  # The line's own two values are read as well as its verdict: what the page
+  # wore at boot, before any pick, and what it wears after Story Default.
+  local at_boot wears
+  at_boot="$(printf '%s' "$theme" | sed -n 's/.*at boot the page wore \([^ ]*\) → picked.*/\1/p')"
+  wears="$(printf '%s' "$theme" | sed -n 's/.*story default again, the page wears \([^;]*\);.*/\1/p')"
+  [ -n "$at_boot" ] && [ "$at_boot" = "$wears" ] \
+    || fails "after Story Default the Play page wears '$wears', not the '$at_boot' it wore at boot: $(said "$theme"). Log: $log"
+
+  # The editor draws one two-space indent level as wide as four characters, in
+  # the real text layout (AC-12 correction C-6).
+  local indent
+  indent="$(grep -F -m1 -- "$EDITOR_INDENT" "$log" || true)"
+  [ -n "$indent" ] \
+    || fails "the log has no '$EDITOR_INDENT' line, so no indented line of the story was measured in the real editor. Log: $log"
+  case "$indent" in
+    *"$EDITOR_INDENT_WIDE") ;;
+    *) fails "the editor did not draw an indent level as wide as four characters: $(said "$indent"). Log: $log" ;;
+  esac
+
   TESTS_PICKED_LINE=""
   TESTS_LOG_LINE=""
   judge_tests "$log"
@@ -274,6 +310,8 @@ judge_log() {
   printf 'check-real-pages: passed — %s\n' "$TESTS_PICKED_LINE"
   printf 'check-real-pages: passed — %s\n' "$TESTS_LOG_LINE"
   printf 'check-real-pages: passed — %s\n' "$(said "$listed")"
+  printf 'check-real-pages: passed — %s\n' "$(said "$theme")"
+  printf 'check-real-pages: passed — %s\n' "$(said "$indent")"
 }
 
 # run_and_judge <story-folder> <limit> — the checkout build's exit-state run on

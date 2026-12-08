@@ -55,8 +55,9 @@ public partial class ShellWindow
 
     /// <summary>
     /// The `--app-exit-state` probe for parity row 48: the header's controls, a theme picked
-    /// and read back from the real page, the pinned seed and the cleared storage read from the
-    /// page, and a Restart that boots it again. The author's own pick is put back afterwards.
+    /// and read back from the real page, Story Default picked after it and the story's own
+    /// theme read back, the pinned seed and the cleared storage read from the page, and a
+    /// Restart that boots it again. The author's own pick is put back afterwards.
     /// </summary>
     private async Task ProbePlayHeaderAsync()
     {
@@ -78,6 +79,21 @@ public partial class ShellWindow
         await ApplyThemeChoiceAsync(remembered);
         _log.Line($"  play theme: picked modern-dark → data-theme={picked}, stylesheet linked={cssLinked}, "
                   + $"remembered pick restored to {remembered ?? "Story Default"}");
+
+        // Story Default after a pick, on the running page: the story's own theme comes back
+        // (check-real-pages.sh reads this line). The baseline is what the page wore at boot,
+        // read above before any pick: with nothing remembered, that is the story's own theme.
+        // It is never asked of the code under test, which would agree with itself. The pick
+        // is one the page was not already wearing.
+        var other = theme == "modern-dark" ? "retro-terminal" : "modern-dark";
+        var wore = await ApplyThemeChoiceAsync(other);
+        var again = await ApplyThemeChoiceAsync(null);
+        var back = remembered is null
+            ? (again == theme && again != other).ToString()
+            : "not judged, the page booted in a remembered pick";
+        _log.Line($"  play theme: at boot the page wore {theme} → picked {other}, the page wore {wore} → story default again, "
+                  + $"the page wears {again}; pick worn={wore == other}, story theme back={back}");
+        await ApplyThemeChoiceAsync(remembered);
 
         await EvaluateAsync(PlayWeb, "localStorage.setItem('exit-state-marker','1'); 'set'");
         var restarted = await RestartPlayAsync();

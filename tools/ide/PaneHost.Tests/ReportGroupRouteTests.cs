@@ -303,6 +303,77 @@ public sealed class ReportGroupRouteTests : IDisposable
             window.Close();
         });
 
+    // ── Jumps into the source band the line they land on (AC-12 correction C-2) ──
+
+    [Fact]
+    public Task an_index_row_opens_its_declaration_and_bands_the_line_and_another_file_takes_the_band_away() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var window = Window();
+            await window.OpenProjectAsync(Scullery());
+            await window.ComposeAsync();
+            Assert.Equal("gate-clean", window.BuildPill.Text);
+            var editor = window.Editor;
+            var spans = window.IndexPane.RowSpans;
+
+            // A row whose declaration is not on the line the caret already sits on.
+            var row = spans.ToList().FindIndex(s => s is { Line: > 1 });
+            Assert.True(row >= 0, "the Index lists no declaration below the first line");
+            var span = spans[row]!.Value;
+            editor.CaretOffset = 0;
+            Assert.Null(window.Revealed.Line);
+
+            Assert.True(window.IndexPane.ActivateRow(row));
+            await Settle();
+            Assert.Equal(span.Line, editor.Document.GetLineByOffset(editor.CaretOffset).LineNumber);
+            Assert.Equal(span.Line, window.Revealed.Line);
+            Assert.Same(editor.Document, window.Revealed.Document);
+
+            // A header and a row the list does not have open nothing and leave the band where it is.
+            var header = spans.ToList().FindIndex(s => s is null);
+            Assert.True(header >= 0, "the Index has no header row");
+            Assert.False(window.IndexPane.ActivateRow(header));
+            Assert.False(window.IndexPane.ActivateRow(-1));
+            Assert.False(window.IndexPane.ActivateRow(spans.Count));
+            await Settle();
+            Assert.Equal(span.Line, window.Revealed.Line);
+
+            // Another file in the editor: the band belonged to the document that left.
+            var notes = Path.Combine(_scratch, "notes.txt");
+            await File.WriteAllTextAsync(notes, "one\ntwo\nthree\n");
+            await window.OpenAsync(notes);
+            Assert.NotSame(window.Revealed.Document, editor.Document);
+            Assert.Null(window.Revealed.Line);
+            Assert.Null(window.Revealed.Document);
+            window.Close();
+        }));
+
+    [Fact]
+    public Task a_problem_with_no_range_lands_on_its_line_and_bands_it() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var window = Window();
+            var scullery = Scullery();
+            await window.OpenProjectAsync(scullery);
+            var editor = window.Editor;
+            editor.CaretOffset = 0;
+
+            await window.RevealRecordAsync(new PaneHost.Protocol.ComposeDiagnosticRecord
+            {
+                Severity = Enum.GetValues<PaneHost.Protocol.ComposeSeverity>()[0],
+                Code = "story.config",
+                Message = "A record with a line and no range.",
+                File = scullery.StoryFile,
+                Line = 4,
+            });
+
+            Assert.Equal(4, editor.TextArea.Caret.Line);
+            Assert.Equal(1, editor.TextArea.Caret.Column);
+            Assert.Equal(string.Empty, editor.SelectedText);
+            Assert.Equal(4, window.Revealed.Line);
+            window.Close();
+        });
+
     // ── Opening on the news (D10) ───────────────────────────────────────────
 
     [Fact]
@@ -341,6 +412,7 @@ public sealed class ReportGroupRouteTests : IDisposable
             window.Editor.TextArea.Caret.Line = 1;
             await window.ActivateProblemAsync(row);
             Assert.Equal(brokenLine, window.Editor.Document.GetLineByOffset(window.Editor.SelectionStart).LineNumber);
+            Assert.Equal(brokenLine, window.Revealed.Line);
 
             // Folded by the author, the strip still shows the count.
             window.SetReportGroupOpen(false);

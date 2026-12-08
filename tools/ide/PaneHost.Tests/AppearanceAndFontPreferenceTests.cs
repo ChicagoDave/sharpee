@@ -168,21 +168,36 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
     [Fact]
     public void the_families_and_sizes_drive_the_menu_in_order()
     {
-        Assert.Equal(new[] { "Courier", "SF Mono", "Arial", "Georgia" }, FontPreference.Families.Select(FontPreference.DisplayName));
+        Assert.Equal(new[] { "Courier", "SF Mono" }, FontPreference.Families.Select(FontPreference.DisplayName));
         Assert.Equal(new[] { "Small", "Medium", "Large", "Extra Large" }, FontPreference.Scales.Select(FontPreference.DisplayName));
         Assert.Equal(new double[] { 11, 13, 15, 17 }, FontPreference.Scales.Select(FontPreference.PointSize));
     }
 
     [Fact]
-    public void the_default_is_georgia_at_medium_and_corrupt_values_fall_back_to_it()
+    public void the_default_is_courier_at_medium_and_corrupt_values_fall_back_to_it()
     {
-        Assert.Equal(FontFamilyChoice.Georgia, FontPreference.Family);
+        Assert.Equal(FontFamilyChoice.Courier, FontPreference.Family);
         Assert.Equal(FontScale.Md, FontPreference.Scale);
 
+        // A stored SF Mono first, so that falling back to Courier is a change and not the starting state.
+        File.WriteAllText(StateFile, new JsonObject { ["fontFamily"] = "sfMono" }.ToJsonString());
+        Assert.Equal(FontFamilyChoice.SfMono, FontPreference.Family);
+
         File.WriteAllText(StateFile, new JsonObject { ["fontFamily"] = "papyrus", ["fontScale"] = "huge" }.ToJsonString());
-        Assert.Equal(FontFamilyChoice.Georgia, FontPreference.Family);
+        Assert.Equal(FontFamilyChoice.Courier, FontPreference.Family);
         Assert.Equal(FontScale.Md, FontPreference.Scale);
         Assert.Equal(13, FontPreference.PanelSize);
+    }
+
+    [Theory]
+    [InlineData("georgia")]
+    [InlineData("arial")]
+    public void a_stored_proportional_family_this_head_no_longer_offers_reads_as_courier(string retired)
+    {
+        File.WriteAllText(StateFile, new JsonObject { ["fontFamily"] = retired }.ToJsonString());
+
+        Assert.Equal(FontFamilyChoice.Courier, FontPreference.Family);
+        Assert.StartsWith("Courier New, ", FontPreference.FaceChain(FontPreference.Family));
     }
 
     [Fact]
@@ -206,12 +221,12 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
                 Assert.Equal(scale, FontPreference.Scale);
                 Assert.Equal(FontPreference.PointSize(scale), FontPreference.PanelSize);
             }
-            Assert.Equal(8, announced);
-            Assert.Equal("georgia", Stored()["fontFamily"]!.GetValue<string>());
+            Assert.Equal(6, announced);
+            Assert.Equal("sfMono", Stored()["fontFamily"]!.GetValue<string>());
             Assert.Equal("xl", Stored()["fontScale"]!.GetValue<string>());
 
-            FontPreference.Family = FontFamilyChoice.SfMono;
-            Assert.Equal("sfMono", Stored()["fontFamily"]!.GetValue<string>());
+            FontPreference.Family = FontFamilyChoice.Courier;
+            Assert.Equal("courier", Stored()["fontFamily"]!.GetValue<string>());
             }
             finally
             {
@@ -224,21 +239,20 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
     private static string Chain(Avalonia.Media.FontFamily family) => string.Join(", ", family.FamilyNames);
 
     [Fact]
-    public void a_fixed_pitch_family_falls_back_to_fixed_pitch_faces_only()
+    public void every_family_falls_back_to_fixed_pitch_faces_only()
     {
         // SF Mono is not registered system-wide on macOS, so its chain must not end in a
-        // proportional face; nor may Courier's.
-        foreach (var family in new[] { FontFamilyChoice.SfMono, FontFamilyChoice.Courier })
+        // proportional face; nor may Courier's. Every family the menu offers is held to it.
+        foreach (var family in FontPreference.Families)
         {
             var chain = FontPreference.FaceChain(family);
             Assert.EndsWith(FontPreference.MonoChain, chain);
             Assert.DoesNotContain("serif", chain.Replace("monospace", ""));
             Assert.DoesNotContain("Arial", chain);
+            Assert.DoesNotContain("Georgia", chain);
         }
         Assert.StartsWith("SF Mono, ", FontPreference.FaceChain(FontFamilyChoice.SfMono));
         Assert.StartsWith("Courier New, ", FontPreference.FaceChain(FontFamilyChoice.Courier));
-        Assert.StartsWith("Arial, ", FontPreference.FaceChain(FontFamilyChoice.Arial));
-        Assert.StartsWith("Georgia, ", FontPreference.FaceChain(FontFamilyChoice.Georgia));
     }
 
     [Fact]
@@ -262,12 +276,12 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
     public Task the_window_opens_in_the_stored_font_and_a_choice_reaches_the_editor_and_the_build_log() =>
         HeadlessShell.RunAsync(() =>
         {
-            FontPreference.Family = FontFamilyChoice.Arial;
+            FontPreference.Family = FontFamilyChoice.SfMono;
             FontPreference.Scale = FontScale.Lg;
             var window = Window();
             try
             {
-                Assert.Equal(FontPreference.FaceChain(FontFamilyChoice.Arial), Chain(window.Editor.FontFamily));
+                Assert.Equal(FontPreference.FaceChain(FontFamilyChoice.SfMono), Chain(window.Editor.FontFamily));
                 Assert.Equal(15, window.Editor.FontSize);
 
                 FontPreference.Family = FontFamilyChoice.Courier;
@@ -295,16 +309,16 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
         HeadlessShell.RunAsync(() =>
         {
             var window = Window();
-            Assert.Equal(new[] { "Courier", "SF Mono", "Arial", "Georgia" }, window.FontFamilyItems.Select(i => i.Item.Header));
+            Assert.Equal(new[] { "Courier", "SF Mono" }, window.FontFamilyItems.Select(i => i.Item.Header));
             Assert.Equal(new[] { "Small", "Medium", "Large", "Extra Large" }, window.FontScaleItems.Select(i => i.Item.Header));
-            Assert.Equal(new[] { false, false, false, true }, window.FontFamilyItems.Select(i => i.Item.IsChecked));
+            Assert.Equal(new[] { true, false }, window.FontFamilyItems.Select(i => i.Item.IsChecked));
             Assert.Equal(new[] { false, true, false, false }, window.FontScaleItems.Select(i => i.Item.IsChecked));
 
             FontPreference.Family = FontFamilyChoice.SfMono;
             FontPreference.Scale = FontScale.Sm;
             window.RefreshFontMenu();
 
-            Assert.Equal(new[] { false, true, false, false }, window.FontFamilyItems.Select(i => i.Item.IsChecked));
+            Assert.Equal(new[] { false, true }, window.FontFamilyItems.Select(i => i.Item.IsChecked));
             Assert.Equal(new[] { true, false, false, false }, window.FontScaleItems.Select(i => i.Item.IsChecked));
             window.Close();
             return Task.CompletedTask;

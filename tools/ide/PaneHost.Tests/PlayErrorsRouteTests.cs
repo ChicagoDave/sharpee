@@ -158,6 +158,7 @@ public sealed class PlayErrorsRouteTests : IDisposable
             await Settle();
             Assert.Equal(new SourceLocation(larder.StoryFile, 2, 0), opened);
             Assert.Equal(2, window.Editor.TextArea.Caret.Line);
+            Assert.Equal(2, window.Revealed.Line);
 
             // An unresolved frame opens nothing.
             Assert.Null(window.GameErrors.Activate(0, frame: 1));

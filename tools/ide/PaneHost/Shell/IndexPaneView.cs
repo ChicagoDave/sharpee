@@ -10,7 +10,7 @@
 // The rows come from StoryIndex, which is also what the build banner counts, so this tab
 // and that banner cannot drift apart.
 //
-// Public interface: IndexPaneView (Load, Clear, RowActivated, RowCount).
+// Public interface: IndexPaneView (Load, Clear, RowActivated, RowCount, RowSpans, ActivateRow).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using Avalonia;
@@ -175,6 +175,25 @@ public sealed class IndexPaneView : DrawnSurface
 
         _selected = index;
         InvalidateVisual();
-        if (e.ClickCount >= 2 && line.Span is { } span) RowActivated?.Invoke(span);
+        if (e.ClickCount >= 2) ActivateRow(index);
+    }
+
+    /// <summary>Where each row's declaration was written, in row order; null for a header and for a row with no place.</summary>
+    internal IReadOnlyList<IndexSpan?> RowSpans => _lines.Select(l => l.IsHeader ? null : l.Span).ToList();
+
+    /// <summary>
+    /// Opens where a row's declaration was written, as a double click on the row does. A
+    /// header, a row with no place, and an index the list does not have open nothing.
+    /// </summary>
+    /// <param name="index">The row's index, headers counted.</param>
+    /// <returns>True when the row named a place and the request was raised.</returns>
+    internal bool ActivateRow(int index)
+    {
+        if (index < 0 || index >= _lines.Count) return false;
+        if (_lines[index] is not { IsHeader: false, Span: { } span }) return false;
+        _selected = index;
+        InvalidateVisual();
+        RowActivated?.Invoke(span);
+        return true;
     }
 }
