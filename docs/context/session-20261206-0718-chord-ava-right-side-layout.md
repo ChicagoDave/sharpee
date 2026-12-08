@@ -141,3 +141,149 @@ A build's check reads the saved file because the build does (Build does not save
 **Progressive update**: checkpoint 2026-12-06 12:33 — first write: Phase 8 built, flipped DONE and Phase 9 CURRENT; issues 905 and 906 filed for the two carried items with no store entry.
 
 **Progressive update**: session completed 2026-12-06 12:49 — terminal write on `/devarch:finalize`: Status promoted from IN-FLIGHT to COMPLETE (unverified), event log re-checked (no new test or build rows), David's words recorded in full; open items unchanged (904, 905, 906, 903, 895, 896), none closed.
+
+## Activity Log (auto-captured)
+```
+[13:18:55] BUILD: Build passed — ls tsconfig.json packages/*/tsconfig.json 2>/dev/null | head -2; grep -rlE "BUIL
+[13:26:16] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSession.cs
+[13:26:17] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSession.cs
+[13:26:17] EDIT: File edited — tools/ide/PaneHost/Shell/TestingSession.cs
+[13:26:27] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/TestingSession.cs
+[13:26:47] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:26:47] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:26:48] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:26:48] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:27:10] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:27:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:27:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:27:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:27:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:27:45] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:10] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:10] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:26] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:26] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:27] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:27] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:40] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[13:28:40] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[13:28:55] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[13:28:55] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[13:28:55] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[13:29:26] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[13:29:26] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[13:29:26] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[13:29:26] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[13:30:07] EDIT: File edited — tools/ide/PaneHost/Shell/PlayHeaderView.cs
+[13:30:07] EDIT: File edited — tools/ide/PaneHost/Shell/PlayHeaderView.cs
+[13:30:07] EDIT: File edited — tools/ide/PaneHost/Shell/PlayHeaderView.cs
+[13:30:07] EDIT: File edited — tools/ide/PaneHost/Shell/PlayHeaderView.cs
+[13:30:08] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[13:30:08] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[13:30:08] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[13:30:08] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[13:30:08] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[13:30:09] EDIT: File edited — tools/ide/PaneHost/Shell/ShellState.cs
+[13:30:18] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[13:30:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/PlayHeaderView.cs
+[13:30:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellState.cs
+[13:30:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[13:30:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[13:30:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[13:30:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml
+[13:31:21] EDIT: File edited — tools/ide/PaneHost.Tests/ShellStatePlaySettingsTests.cs
+[13:31:21] EDIT: File edited — tools/ide/PaneHost.Tests/ShellStatePlaySettingsTests.cs
+[13:31:21] EDIT: File edited — tools/ide/PaneHost.Tests/ShellStatePlaySettingsTests.cs
+[13:31:21] EDIT: File edited — tools/ide/PaneHost.Tests/ShellStatePlaySettingsTests.cs
+[13:31:22] EDIT: File edited — tools/ide/PaneHost.Tests/StoryOpenFilesTests.cs
+[13:31:22] EDIT: File edited — tools/ide/PaneHost.Tests/StoryOpenFilesTests.cs
+[13:31:22] EDIT: File edited — tools/ide/PaneHost.Tests/ShellMenuAndReloadRouteTests.cs
+[13:31:22] EDIT: File edited — tools/ide/PaneHost.Tests/ShellMenuAndReloadRouteTests.cs
+[13:31:22] EDIT: File edited — tools/ide/PaneHost.Tests/ShellMenuAndReloadRouteTests.cs
+[13:31:23] EDIT: File edited — tools/ide/PaneHost.Tests/PlayHeaderTests.cs
+[13:31:23] EDIT: File edited — tools/ide/PaneHost.Tests/PlayHeaderTests.cs
+[13:31:23] EDIT: File edited — tools/ide/PaneHost.Tests/WindowTitleTests.cs
+[13:31:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PlayHeaderTests.cs
+[13:31:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellMenuAndReloadRouteTests.cs
+[13:31:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellStatePlaySettingsTests.cs
+[13:31:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/StoryOpenFilesTests.cs
+[13:31:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WindowTitleTests.cs
+[13:33:47] EDIT: File edited — tools/ide/PaneHost/Hosting/PaneServer.cs
+[13:33:48] EDIT: File written — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[13:34:22] EDIT: File edited — tools/ide/PaneHost.Tests/TestingSessionTests.cs
+[13:34:24] BUILD: Build failed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[13:34:29] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[13:34:29] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/TestingSessionTests.cs
+[13:34:29] EDIT: File changed via Bash — tools/ide/PaneHost/Hosting/PaneServer.cs
+[13:34:36] EDIT: File edited — tools/ide/PaneHost.Tests/PlayHeaderTests.cs
+[13:34:38] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/Cellar/dotnet/10.0.300/libexec dotnet build tools/ide/
+[13:35:09] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[13:35:09] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[13:39:15] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[13:39:15] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[13:39:15] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[13:39:15] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[13:39:16] EDIT: File edited — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[13:39:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[13:39:33] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[13:39:57] EDIT: File edited — docs/architecture/adrs/adr-357-finding-your-way-in-a-large-test-tree.md
+[13:39:58] EDIT: File edited — docs/architecture/adrs/adr-357-finding-your-way-in-a-large-test-tree.md
+[13:39:58] EDIT: File changed via Bash — docs/architecture/adrs/adr-357-finding-your-way-in-a-large-test-tree.md
+[17:58:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[17:58:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[17:59:05] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[17:59:05] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:01:23] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[18:03:15] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[18:03:46] TEST: Tests passed — 56 passed 0 failed
+[18:11:49] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:11:50] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:11:50] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:11:50] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:11:50] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:11:50] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:11:50] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:11:51] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[18:11:51] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[18:12:00] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[18:12:19] EDIT: File edited — tools/ide/check-real-pages.sh
+[18:12:19] EDIT: File edited — tools/ide/check-real-pages.sh
+[18:12:19] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[18:12:19] EDIT: File changed via Bash — tools/ide/check-real-pages-test.sh
+[18:12:19] EDIT: File changed via Bash — tools/ide/check-real-pages.sh
+[18:13:04] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[18:13:04] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:13:05] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:13:05] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[18:13:05] EDIT: File edited — tools/ide/PaneHost.Tests/ShellStatePlaySettingsTests.cs
+[18:13:30] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:13:30] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:16:23] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:16:23] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:16:23] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:16:23] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[18:18:40] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:20:58] EDIT: File edited — tools/ide/PaneHost.Tests/BuildResetRouteTests.cs
+[18:23:11] TEST: Tests passed — 61 passed 0 failed
+[18:31:01] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[18:31:11] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[18:31:18] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[18:31:19] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[18:31:19] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[18:31:19] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[18:33:49] EDIT: File written — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:33:55] EDIT: File changed via Bash — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:50:26] EDIT: File edited — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:50:26] EDIT: File edited — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:50:26] EDIT: File edited — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:50:27] EDIT: File edited — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:50:27] EDIT: File edited — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:50:27] EDIT: File edited — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:50:32] EDIT: File edited — docs/context/session-20261206-0718-chord-ava-right-side-layout.md
+[18:51:47] TEST: Tests failed — 2 failed 212 passed 70 failed 1673 passed
+[18:51:55] EDIT: File written — .commit-files
+[18:51:55] EDIT: File written — .commit-msg
+[18:52:00] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```
