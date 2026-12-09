@@ -143,3 +143,132 @@ A single click (not a double click) on a map room; the band stays until the care
 ---
 
 **Progressive update**: session completed 2026-12-08 12:08 — AC-12 round 1 recorded; C-1, C-2, C-4, C-6 and C-7's default built; suite 892 green; issue 908 filed.
+
+## Activity Log (auto-captured)
+```
+[10:39:39] EDIT: File changed via Bash — branch-stories/fernhill/fernhill.story
+[11:23:53] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:23:57] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:24:49] EDIT: File written — tools/ide/PaneHost/Editor/RevealedLine.cs
+[11:25:18] EDIT: File changed via Bash — tools/ide/PaneHost/Editor/RevealedLine.cs
+[11:25:40] EDIT: File edited — tools/ide/PaneHost/Shell/WorldResearch.cs
+[11:25:40] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:25:40] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:25:40] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:25:41] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:25:54] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.Reveal.cs
+[11:26:16] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:26:16] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:26:17] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:26:17] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Incomplete.cs
+[11:26:17] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Incomplete.cs
+[11:26:17] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:26:17] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:26:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Incomplete.cs
+[11:26:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Reveal.cs
+[11:26:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:26:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:26:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/WorldResearch.cs
+[11:26:50] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:26:50] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[11:27:30] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[11:27:31] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[11:27:31] EDIT: File edited — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[11:27:31] EDIT: File written — tools/ide/PaneHost.Tests/RevealedLineTests.cs
+[11:27:42] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[11:27:42] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[11:27:46] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec dotnet build tools/ide/PaneHost.Tes
+[11:27:46] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[11:27:46] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/RevealedLineTests.cs
+[11:27:46] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[11:27:46] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[11:28:57] EDIT: File edited — tools/ide/PaneHost/Shell/PlaySurface.cs
+[11:29:19] EDIT: File edited — tools/ide/PaneHost/Shell/PlaySurface.cs
+[11:29:19] EDIT: File edited — tools/ide/PaneHost/Shell/PlaySurface.cs
+[11:29:32] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/PlaySurface.cs
+[11:29:47] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[11:29:47] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[11:30:09] EDIT: File edited — tools/ide/check-real-pages.sh
+[11:30:10] EDIT: File edited — tools/ide/check-real-pages.sh
+[11:30:10] EDIT: File edited — tools/ide/check-real-pages.sh
+[11:30:10] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[11:30:10] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[11:30:19] TEST: Tests passed — 65 passed 0 failed
+[11:30:19] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[11:30:19] EDIT: File changed via Bash — tools/ide/check-real-pages-test.sh
+[11:30:19] EDIT: File changed via Bash — tools/ide/check-real-pages.sh
+[11:31:35] EDIT: File edited — tools/ide/PaneHost/Shell/PlaySurface.cs
+[11:31:54] EDIT: File written — /private/tmp/claude-501/s/288018250536/scratchpad/theme-chrome-check.js
+[19:20:02] EDIT: File edited — tools/ide/PaneHost/Shell/PlaySurface.cs
+[19:23:22] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[19:23:22] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[19:23:22] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[19:23:22] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[19:23:22] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[19:23:52] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[19:23:52] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[19:23:53] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[19:23:53] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[19:23:53] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[19:24:24] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[19:24:24] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/FontPreference.cs
+[19:25:06] EDIT: File written — tools/ide/PaneHost/Editor/WideIndent.cs
+[19:25:06] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[19:25:41] EDIT: File edited — tools/ide/PaneHost.Tests/EditorHighlightRouteTests.cs
+[19:25:54] EDIT: File edited — tools/ide/PaneHost.Tests/EditorHighlightRouteTests.cs
+[19:25:54] EDIT: File edited — tools/ide/PaneHost.Tests/EditorHighlightRouteTests.cs
+[19:25:57] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec dotnet build tools/ide/PaneHost.Tes
+[19:25:57] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/EditorHighlightRouteTests.cs
+[19:25:57] EDIT: File changed via Bash — tools/ide/PaneHost/Editor/WideIndent.cs
+[19:26:32] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[19:26:32] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[19:26:32] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.Indent.cs
+[19:26:52] EDIT: File edited — tools/ide/check-real-pages.sh
+[19:26:52] EDIT: File edited — tools/ide/check-real-pages.sh
+[19:26:53] EDIT: File edited — tools/ide/check-real-pages.sh
+[19:26:53] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[19:26:53] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[19:27:01] TEST: Tests passed — 70 passed 0 failed
+[19:27:01] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Indent.cs
+[19:30:33] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[19:34:27] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs
+[19:34:27] EDIT: File edited — tools/ide/check-real-pages.sh
+[19:34:28] EDIT: File edited — tools/ide/check-real-pages.sh
+[19:34:28] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[19:34:28] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[19:34:33] EDIT: File edited — tools/ide/PaneHost/Shell/PlaySurface.cs
+[19:34:50] EDIT: File edited — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[19:34:51] EDIT: File edited — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[19:34:51] EDIT: File edited — tools/ide/PaneHost.Tests/PlayErrorsRouteTests.cs
+[19:35:02] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PlayErrorsRouteTests.cs
+[19:35:02] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/IndexPaneView.cs
+[19:35:36] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[19:35:36] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[19:35:36] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:35:44] EDIT: File edited — tools/ide/PaneHost/Shell/WorldMapView.cs
+[19:35:44] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:36:07] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:36:08] EDIT: File edited — tools/ide/PaneHost.Tests/ReportGroupRouteTests.cs
+[19:36:08] EDIT: File edited — tools/ide/PaneHost.Tests/ShellWindowRouteTests.cs
+[19:36:08] EDIT: File edited — tools/ide/PaneHost.Tests/EditorHighlightRouteTests.cs
+[19:36:08] EDIT: File edited — tools/ide/PaneHost.Tests/EditorHighlightRouteTests.cs
+[19:36:18] BUILD: Build passed — cd /Users/david/repos/sharpee && DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec do
+[19:36:26] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:36:27] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec dotnet build tools/ide/PaneHost.Tes
+[19:39:22] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:39:22] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:39:22] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:39:23] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:39:23] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:39:23] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:39:23] EDIT: File edited — tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs
+[19:41:48] TEST: Tests passed — 72 passed 0 failed
+[19:42:12] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[20:07:14] TEST: Tests passed — 72 passed 0 failed
+[20:08:42] EDIT: File written — docs/context/session-20261208-0222-chord-ava-right-side-layout.md
+[20:08:48] EDIT: File changed via Bash — docs/context/session-20261208-0222-chord-ava-right-side-layout.md
+[20:10:02] TEST: Tests failed — 1 passed 8 passed
+[20:10:12] EDIT: File written — .commit-files
+[20:10:13] EDIT: File written — .commit-msg
+[20:10:19] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

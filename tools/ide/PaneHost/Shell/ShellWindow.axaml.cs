@@ -2917,19 +2917,33 @@ public partial class ShellWindow : Window
         // The DERIVED TIER in the log (GH #524): the three ratios and the section headers
         // read back from the log's page, then a real span link clicked — its post travels
         // OnPaneMessage → RevealAsync, so the editor's caret must land on the span's line.
-        // The sections fold while they hold no failure (finding C-4); open derived and
-        // coverage so their ratios and span links are on the page to read and click.
-        await EvaluateAsync(TestRunWeb,
-            "['derived','coverage'].forEach(function(k){var f=document.querySelector('[data-ts-section=\"'+k+'\"]');"
-            + "if(f&&f.dataset.tsOpen!=='true') f.querySelector('.ts-fold-head').click();}); true");
+        // The categories are tabs (AC-12 round 1, C-5), and every tab's pane is on the page,
+        // so the ratios are read where they are, whichever tab is showing.
         var ratios = await EvaluateAsync(TestRunWeb,
             "Array.from(document.querySelectorAll('.ts-cov-ratio, .ts-derived-ratio')).map(function(e){return e.textContent;}).join('|')");
         var sections = await EvaluateAsync(TestRunWeb,
-            "Array.from(document.querySelectorAll('.ts-fold-title')).map(function(e){return e.textContent;}).join('|')");
-        _log.Line($"  derived tier: ratios={ratios}, sections={Trim(sections ?? "<none>", 160)}");
-        var link = await EvaluateAsync(TestRunWeb,
-            "(function(){var a=document.querySelector('#ts-run-results .ts-src');"
-            + "if(!a) return 'none'; a.click(); return a.textContent;})()") ?? "null";
+            "Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab-title')).map(function(e){return e.textContent;}).join('|')");
+        _log.Line($"  derived tier: ratios={ratios}, tabs={Trim(sections ?? "<none>", 160)}");
+        // The span link is clicked where an author could: the tab whose pane holds the first
+        // link is brought forward (which redraws the log), and the link is found again in
+        // that pane and clicked there. What is read back is that pane being displayed.
+        var linkTab = await AnswerAsync(TestRunWeb,
+            "(function(){var a=document.querySelector('#ts-run-results .ts-log-pane .ts-src'); if(!a) return 'none';"
+            + "var id=a.closest('.ts-log-pane').dataset.tsSection; document.getElementById('ts-log-tab-'+id).click(); return id;})()");
+        await Task.Delay(100);
+        var link = "none";
+        var linkPane = "no tab";
+        if (linkTab is not ("none" or "null"))
+        {
+            var id = System.Text.Json.JsonSerializer.Serialize(linkTab);
+            linkPane = await AnswerAsync(TestRunWeb,
+                "(function(){var p=document.getElementById('ts-log-pane-'+" + id + ");"
+                + "var t=document.querySelector('#ts-log-tab-'+" + id + "+' .ts-log-tab-title');"
+                + "return (t?t.textContent:'?')+' tab, its pane shown='+(p&&getComputedStyle(p).display!=='none'?'True':'False');})()");
+            link = await AnswerAsync(TestRunWeb,
+                "(function(){var a=document.querySelector('#ts-log-pane-'+" + id + "+' .ts-src');"
+                + "if(!a) return 'none'; a.click(); return a.textContent;})()");
+        }
         if (link is "none" or "null")
         {
             _log.Line("  span click: no span link in the test run log");
@@ -2946,7 +2960,7 @@ public partial class ShellWindow : Window
                 if (caretLine == wanted) break;
                 await Task.Delay(100);
             }
-            _log.Line($"  span click: \"{link}\" → {Path.GetFileName(_documents[_activeDocument].Path)}:{caretLine} "
+            _log.Line($"  span click: \"{link}\" in the {linkPane} → {Path.GetFileName(_documents[_activeDocument].Path)}:{caretLine} "
                       + (caretLine == wanted ? "(revealed)" : $"(NOT revealed — wanted {wanted})"));
         }
 

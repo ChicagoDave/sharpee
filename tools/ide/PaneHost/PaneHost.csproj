@@ -20,6 +20,17 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The bundled font families (FontPreference.Bundled), compiled into the assembly so a
+         checkout, the macOS app and the Linux package all find them at the same avares://
+         address with no path to resolve. Each family's licence, and a note of any change
+         made to its files, travels with it. Regular and Bold only: the app draws no italic
+         text, and Courier Prime's italic faces join "fi" and "fl" into one glyph each, which
+         a fixed-pitch editor must not do. -->
+    <AvaloniaResource Include="Fonts\**\*.ttf" Exclude="Fonts\**\*Italic.ttf" />
+    <AvaloniaResource Include="Fonts\**\*.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.1.2" />
     <PackageReference Include="Avalonia.AvaloniaEdit" Version="12.0.0" />
     <PackageReference Include="Avalonia.Controls.WebView" Version="12.1.0" />

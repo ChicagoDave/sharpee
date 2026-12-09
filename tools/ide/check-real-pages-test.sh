@@ -31,6 +31,7 @@ fail() { failed=$((failed + 1)); printf '  ✗ %s — %s\n' "$1" "$2"; }
 readonly GOOD="$SCRATCH/good.log"
 cat > "$GOOD" <<'LOG'
 [   0.412s] ── app exit state: the authoring loop, on a real story ──
+[   0.431s]   fonts: bundled 5 of 5 drawn in their own face at one width (Courier Prime, iA Writer Mono S, IBM Plex Mono, Atkinson Hyperlegible Mono, Fira Code); Fira Code "->" shaped to glyphs 16 33, the characters' own are 16 33; controls: a misnamed chain drew in Menlo (iiii 31.3 px, MMMM 31.3 px), caught=True; Inter drew in Inter (iiii 12.6 px, MMMM 43.2 px), caught=True; all in their own face=True, Fira Code ligatures off=True
 [   2.118s]   opened: id=scullery, 3 file(s) in the pane, editor 62 lines, built=False
 [   6.796s]   tab switch Testing→Play→Docs→Testing: cards 6 → 6, turn records 4 → 4 (no replay — the pane was shown, not reloaded)
 [   7.902s]   work tabs: 7 tab(s) — Build, Play, Testing, Index, Documentation, Publish, World
@@ -48,7 +49,9 @@ cat > "$GOOD" <<'LOG'
 [  39.806s]   tests: the picked line's visit ended: driver: boot line orcwait1: ok
 [  39.909s]   tests: run from the strip with Play selected: before Run, verdict "✓ All 4 lines pass"; started=True, button read Running=True
 [  40.821s]   tests: run finished=True, work tab still Play; strip verdict "✓ All 4 lines pass", button Run; report group folded
-[  40.821s]   tests: test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True, sections derived rules, coverage, lens
+[  40.821s]   tests: test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True, tabs Lines, Derived rules, Coverage, Lens
+[  40.955s]   tests: test run log tabs: Lines | Derived rules [3 pass] | Coverage [endings 1/1 · rooms 4/4] | Lens [nothing to write]; folding sections left: 0; showing Lines; panes shown: Lines; picked Lens: showing Lens; panes shown: Lens, that tab alone=True; after a new snapshot (drawn=True, switch put back=True): showing Lens; panes shown: Lens, still that tab alone=True; picked Lines again: showing Lines; panes shown: Lines, Lines alone=True
+[  41.213s]   span click: "orchard.story:41" in the Coverage tab, its pane shown=True → orchard.story:41 (revealed)
 [  55.978s]   tests: log row clicked (main line): Tests came forward=True, settled=True, Cards title "Cards (main line)", names that line=True, changed from "Cards (wait)"=True, showing cards
 [  55.978s]   tests: the row's line's visit ended: driver: boot line orcmain1: ended on its own cards
 [  55.988s]   tests: failures only switched in the log (no failures): Lines narrowed=True, 0 of 4 line(s) listed; off again: widened=True, 4 line(s) listed, as before=True
@@ -185,6 +188,125 @@ with_line_changed "editor indent: line 9, one 2-space level draws 31.2 px, four 
   "editor indent: the story has no indented line to measure" "$SCRATCH/indent-nothing.log"
 judged "fails when the story had nothing indented to measure" \
   1 "no indented line of the story was measured" "$SCRATCH/indent-nothing.log"
+
+# ── The bundled font families, on the real font manager (AC-12 round 1, C-7) ─
+
+judged "passes a run whose bundled families all drew in their own face" \
+  0 "passed — fonts: bundled 5 of 5 drawn in their own face at one width" "$GOOD"
+
+without "fonts: bundled " "$SCRATCH/no-fonts.log"
+judged "fails when the bundled families were never resolved" \
+  1 "the bundled font families were never resolved on the real font manager" "$SCRATCH/no-fonts.log"
+
+# A chain that asks for a name its files do not carry: the family falls back to
+# the system's fixed-pitch face, and the menu item looks like it works.
+with_line_changed "bundled 5 of 5 drawn in their own face at one width (Courier Prime, iA Writer Mono S, IBM Plex Mono, Atkinson Hyperlegible Mono, Fira Code); Fira Code" \
+  "bundled 4 of 5 drawn in their own face at one width (Courier Prime, IBM Plex Mono, Atkinson Hyperlegible Mono, Fira Code); iA Writer Mono drew in Menlo (iiii 31.3 px, MMMM 31.3 px); Fira Code" "$SCRATCH/font-fallback-counted.log"
+with_line_changed "all in their own face=True" "all in their own face=False" "$SCRATCH/font-fallback.log"
+judged "fails when a bundled family fell back to another face" \
+  1 "a bundled font family did not draw in its own face" "$SCRATCH/font-fallback.log"
+
+# The count says four and the verdict still says all: the verdict is not taken alone.
+judged "fails when the line's count disagrees with its own verdict" \
+  1 "only 4 of 5 bundled font families drew in their own face" "$SCRATCH/font-fallback-counted.log"
+
+with_line_changed "bundled 5 of 5 drawn" "bundled 0 of 0 drawn" "$SCRATCH/font-none.log"
+judged "fails when there was no bundled family to resolve" \
+  1 "only 0 of 0 bundled font families drew in their own face" "$SCRATCH/font-none.log"
+
+# What Fira Code as upstream ships it does: the arrow becomes other glyphs.
+with_line_changed "Fira Code ligatures off=True" "Fira Code ligatures off=False" "$SCRATCH/font-ligatures.log"
+judged "fails when Fira Code joins the arrow's characters" \
+  1 "Fira Code still joins characters into ligatures" "$SCRATCH/font-ligatures.log"
+
+# The check's own controls: a judgement that calls the misnamed chain sound, or
+# cannot resolve the proportional face it is meant to refuse, proves nothing.
+with_line_changed "a misnamed chain drew in Menlo (iiii 31.3 px, MMMM 31.3 px), caught=True" \
+  "a misnamed chain drew in Fira Code (iiii 31.3 px, MMMM 31.3 px), caught=False" "$SCRATCH/font-control-missed.log"
+judged "fails when the font check called a misnamed chain sound" \
+  1 "the font check did not catch its own controls" "$SCRATCH/font-control-missed.log"
+
+with_line_changed "Inter drew in Inter (iiii 12.6 px, MMMM 43.2 px), caught=True" \
+  "Inter drew in Inter (iiii 31.3 px, MMMM 31.3 px), caught=False" "$SCRATCH/font-control-width.log"
+judged "fails when the font check called a proportional face one width" \
+  1 "the font check did not catch its own controls" "$SCRATCH/font-control-width.log"
+
+# Caught, but only because the control face was not there to measure.
+with_line_changed "Inter drew in Inter (iiii 12.6 px, MMMM 43.2 px), caught=True" \
+  "Inter has no face, caught=True" "$SCRATCH/font-control-absent.log"
+judged "fails when the proportional control was never measured" \
+  1 "the font check did not catch its own controls" "$SCRATCH/font-control-absent.log"
+
+# ── The Test run log's tabs (AC-12 round 1, C-5) ────────────────────────────
+
+judged "quotes the Test run log's tabs on a pass" \
+  0 "passed — tests: test run log tabs: Lines | Derived rules" "$GOOD"
+
+without "tests: test run log tabs" "$SCRATCH/no-log-tabs.log"
+judged "fails when the Test run log's tabs were never read" \
+  1 "never reads the Test run log's tabs" "$SCRATCH/no-log-tabs.log"
+
+with_line_changed "test run log tabs: Lines | Derived rules" "test run log tabs: Derived rules" "$SCRATCH/log-tabs-no-lines.log"
+judged "fails when the log's tabs do not start with Lines" \
+  1 "does not show its categories as tabs after Lines" "$SCRATCH/log-tabs-no-lines.log"
+
+# The log as it was before the correction: sections that fold.
+with_line_changed "folding sections left: 0" "folding sections left: 6" "$SCRATCH/log-still-folds.log"
+judged "fails when the log still draws folding sections" \
+  1 "still draws a folding section" "$SCRATCH/log-still-folds.log"
+
+with_line_changed "picked Lens: showing Lens; panes shown: Lens, that tab alone=True" \
+  "picked Lens: showing Lens; panes shown: Lines, Lens, that tab alone=False" "$SCRATCH/log-two-panes.log"
+judged "fails when a picked tab's pane showed beside another" \
+  1 "did not show that tab's pane alone" "$SCRATCH/log-two-panes.log"
+
+with_line_changed "picked Lens: showing Lens; panes shown: Lens, that tab alone=True" \
+  "picked Lens: showing Lines; panes shown: Lines, that tab alone=False" "$SCRATCH/log-pick-ignored.log"
+judged "fails when picking a tab left the lines showing" \
+  1 "did not show that tab's pane alone" "$SCRATCH/log-pick-ignored.log"
+
+with_line_changed "picked Lines again: showing Lines; panes shown: Lines, Lines alone=True" \
+  "picked Lines again: showing Lens; panes shown: Lens, Lines alone=False" "$SCRATCH/log-lines-not-back.log"
+judged "fails when picking Lines again did not bring the lines back" \
+  1 "did not show the lines alone" "$SCRATCH/log-lines-not-back.log"
+
+# Titles drawn without their counts: every " [..]" taken off the tabs line.
+sed '/test run log tabs/s/ \[[^]]*\]//g' "$GOOD" > "$SCRATCH/log-tabs-no-counts.log"
+cmp -s "$GOOD" "$SCRATCH/log-tabs-no-counts.log" && { echo "the no-counts log is the good log" >&2; exit 1; }
+judged "fails when no tab's title carries its counts" \
+  1 "no tab of the Test run log carries its counts in its title" "$SCRATCH/log-tabs-no-counts.log"
+
+with_line_changed "showing Lines; panes shown: Lines; picked Lens" "showing Lines; panes shown: Lines, Lens; picked Lens" "$SCRATCH/log-arrived-two.log"
+judged "fails when the log arrived showing two panes" \
+  1 "did not arrive showing one tab's pane alone" "$SCRATCH/log-arrived-two.log"
+
+with_line_changed "showing Lines; panes shown: Lines; picked Lens" "showing none; panes shown: ; picked Lens" "$SCRATCH/log-arrived-none.log"
+judged "fails when the log arrived with no tab selected" \
+  1 "did not arrive showing one tab's pane alone" "$SCRATCH/log-arrived-none.log"
+
+# The defect a redraw-per-snapshot log would have: the pick lasts until the page posts again.
+with_line_changed "after a new snapshot (drawn=True, switch put back=True): showing Lens; panes shown: Lens, still that tab alone=True" \
+  "after a new snapshot (drawn=True, switch put back=True): showing Lines; panes shown: Lines, still that tab alone=False" "$SCRATCH/log-pick-lost.log"
+judged "fails when a new snapshot took the log off the picked tab" \
+  1 "a new snapshot took the Test run log off the tab the author picked" "$SCRATCH/log-pick-lost.log"
+
+with_line_changed "(drawn=True, switch put back=True)" "(drawn=False, switch put back=True)" "$SCRATCH/log-no-snapshot.log"
+judged "fails when no new snapshot was drawn after the pick" \
+  1 "no new snapshot was drawn after a tab was picked" "$SCRATCH/log-no-snapshot.log"
+
+# ── A span link clicked in the log ───────────────────────────────────────────
+
+without "span click: " "$SCRATCH/no-span.log"
+judged "fails when no span link was clicked in the log" \
+  1 "clicks no span link in the Test run log" "$SCRATCH/no-span.log"
+
+with_line_changed "its pane shown=True" "its pane shown=False" "$SCRATCH/span-hidden.log"
+judged "fails when the span link clicked was in a hidden pane" \
+  1 "was not in a pane that was showing" "$SCRATCH/span-hidden.log"
+
+with_line_changed "orchard.story:41 (revealed)" "orchard.story:1 (NOT revealed — wanted 41)" "$SCRATCH/span-not-revealed.log"
+judged "fails when the span link did not open the editor on its line" \
+  1 "did not open the editor on its line" "$SCRATCH/span-not-revealed.log"
 
 # ── The Tests tab and the Test run log (ADR-411 AC-3, AC-4) ─────────────────
 

@@ -42,9 +42,12 @@
 # THE LINES IT READS are written by ProbePlayErrorsAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs, by ProbePlayHeaderAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs, by ProbeIndentationAsync in
-# tools/ide/PaneHost/Shell/ShellWindow.Indent.cs and by ProbeTestsAsync in
-# tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs. Change the wording there
-# and here together; check-real-pages-test.sh holds a log of each kind.
+# tools/ide/PaneHost/Shell/ShellWindow.Indent.cs, by ReportBundledFonts in
+# tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs, by RunAppExitStateAsync in
+# tools/ide/PaneHost/Shell/ShellWindow.axaml.cs (the span click) and by ProbeTestsAsync
+# and ProbeLogTabsAsync in tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs. Change
+# the wording there and here together; check-real-pages-test.sh holds a log of
+# each kind.
 #
 # Owner context: tools/ide — the Avalonia desktop head's local gates.
 set -uo pipefail
@@ -78,6 +81,10 @@ readonly TESTS_BUILD='tests: a build reset the run: '
 readonly TESTS_STARTED='tests: run from the strip with '
 readonly TESTS_FINISHED='tests: run finished='
 readonly TESTS_LOG='tests: test run log: verdict "'
+readonly TESTS_LOG_TABS='tests: test run log tabs: '
+readonly SPAN_CLICK='span click: '
+
+readonly FONTS='fonts: bundled '
 
 misuse() { printf 'check-real-pages: %s\n' "$*" >&2; exit 2; }
 fails()  { printf 'check-real-pages: FAILED — %s\n' "$*" >&2; exit 1; }
@@ -103,7 +110,7 @@ judge_visit() {
 
 # judge_tests <log> — the Tests tab and the Test run log on the real pages
 # (ADR-411 AC-3, AC-4). Exit 1 saying what the log lacks; on a pass, sets
-# TESTS_PICKED_LINE and TESTS_LOG_LINE to the two lines worth quoting.
+# TESTS_PICKED_LINE, TESTS_LOG_LINE and TESTS_TABS_LINE to the lines worth quoting.
 judge_tests() {
   local log="$1"
 
@@ -190,6 +197,67 @@ judge_tests() {
   case "$drawn" in
     *'same as the strip=True'*) ;;
     *) fails "the Test run log and the strip do not word the verdict the same: $(said "$drawn"). Log: $log" ;;
+  esac
+
+  # The log's categories are tabs (AC-12 round 1, C-5): Lines first, no folding
+  # section left, and a tab picked shows its pane alone.
+  local tabs_line
+  tabs_line="$(grep -F -m1 -- "$TESTS_LOG_TABS" "$log" || true)"
+  [ -n "$tabs_line" ] \
+    || fails "the log never reads the Test run log's tabs. Log: $log"
+  case "$tabs_line" in
+    *"${TESTS_LOG_TABS}Lines | "*) ;;
+    *) fails "the Test run log does not show its categories as tabs after Lines: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  case "$tabs_line" in
+    *'; folding sections left: 0; '*) ;;
+    *) fails "the Test run log still draws a folding section: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  # A title carries its counts: at least one tab of the strip draws them.
+  local strip
+  strip="$(printf '%s' "$tabs_line" | sed -n 's/.*test run log tabs: \(.*\); folding sections left.*/\1/p')"
+  case "$strip" in
+    *' ['*']'*) ;;
+    *) fails "no tab of the Test run log carries its counts in its title: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  # On arrival one tab is selected and its pane alone shows.
+  local arrived_on arrived_panes
+  arrived_on="$(printf '%s' "$tabs_line" | sed -n 's/.*; showing \([^;]*\); panes shown: \([^;]*\); picked .*/\1/p')"
+  arrived_panes="$(printf '%s' "$tabs_line" | sed -n 's/.*; showing \([^;]*\); panes shown: \([^;]*\); picked .*/\2/p')"
+  [ -n "$arrived_on" ] && [ "$arrived_on" != none ] && [ "$arrived_on" = "$arrived_panes" ] \
+    || fails "the Test run log did not arrive showing one tab's pane alone (selected '$arrived_on', panes shown '$arrived_panes'): $(said "$tabs_line"). Log: $log"
+  case "$tabs_line" in
+    *', that tab alone=True; '*) ;;
+    *) fails "picking a tab in the Test run log did not show that tab's pane alone: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  # The pick is the author's, and holds when the Testing page posts again.
+  case "$tabs_line" in
+    *'; after a new snapshot (drawn=True, switch put back=True): '*) ;;
+    *) fails "no new snapshot was drawn after a tab was picked, so nothing shows the pick holds: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  case "$tabs_line" in
+    *', still that tab alone=True; '*) ;;
+    *) fails "a new snapshot took the Test run log off the tab the author picked: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  case "$tabs_line" in
+    *', Lines alone=True') ;;
+    *) fails "picking Lines again in the Test run log did not show the lines alone: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  TESTS_TABS_LINE="$(said "$tabs_line")"
+
+  # A span link in the log, clicked in a pane that is showing, opens the editor
+  # on its line.
+  local span
+  span="$(grep -F -m1 -- "$SPAN_CLICK" "$log" || true)"
+  [ -n "$span" ] \
+    || fails "the log clicks no span link in the Test run log. Log: $log"
+  case "$span" in
+    *' tab, its pane shown=True → '*) ;;
+    *) fails "the span link clicked in the Test run log was not in a pane that was showing: $(said "$span"). Log: $log" ;;
+  esac
+  case "$span" in
+    *' (revealed)') ;;
+    *) fails "a span link clicked in the Test run log did not open the editor on its line: $(said "$span"). Log: $log" ;;
   esac
 
   # What the author does in the log reaches the Testing page (ADR-411 D4).
@@ -303,12 +371,46 @@ judge_log() {
     *) fails "the editor did not draw an indent level as wide as four characters: $(said "$indent"). Log: $log" ;;
   esac
 
+  # Every bundled font family draws in its own face on the real font manager,
+  # and Fira Code joins no characters (AC-12 round 1, C-7). A chain that asks
+  # for a name its files do not carry falls back without a word; this is read
+  # back because nothing else would say so.
+  local fonts
+  fonts="$(grep -F -m1 -- "$FONTS" "$log" || true)"
+  [ -n "$fonts" ] \
+    || fails "the log has no '$FONTS' line, so the bundled font families were never resolved on the real font manager. Log: $log"
+  # The line's own count is read as well as its verdict: every family, and at
+  # least one of them.
+  local drew of
+  drew="$(printf '%s' "$fonts" | sed -n 's/.*fonts: bundled \([0-9][0-9]*\) of \([0-9][0-9]*\) drawn.*/\1/p')"
+  of="$(printf '%s' "$fonts" | sed -n 's/.*fonts: bundled \([0-9][0-9]*\) of \([0-9][0-9]*\) drawn.*/\2/p')"
+  [ -n "$drew" ] && [ -n "$of" ] && [ "$of" != 0 ] && [ "$drew" = "$of" ] \
+    || fails "only ${drew:-?} of ${of:-?} bundled font families drew in their own face: $(said "$fonts"). Log: $log"
+  case "$fonts" in
+    *'; all in their own face=True, '*) ;;
+    *) fails "a bundled font family did not draw in its own face: $(said "$fonts"). Log: $log" ;;
+  esac
+  # The same judgement was handed a chain with the wrong name and a proportional
+  # face, and caught both: without this, "all in their own face" could be the
+  # word of a judgement that calls anything sound.
+  case "$fonts" in
+    *'; controls: a misnamed chain drew in '*', caught=True; Inter drew in Inter ('*', caught=True; all in their own face='*) ;;
+    *) fails "the font check did not catch its own controls (a misnamed chain, and the proportional Inter): $(said "$fonts"). Log: $log" ;;
+  esac
+  case "$fonts" in
+    *', Fira Code ligatures off=True') ;;
+    *) fails "Fira Code still joins characters into ligatures: $(said "$fonts"). Log: $log" ;;
+  esac
+
   TESTS_PICKED_LINE=""
   TESTS_LOG_LINE=""
+  TESTS_TABS_LINE=""
   judge_tests "$log"
 
   printf 'check-real-pages: passed — %s\n' "$TESTS_PICKED_LINE"
   printf 'check-real-pages: passed — %s\n' "$TESTS_LOG_LINE"
+  printf 'check-real-pages: passed — %s\n' "$TESTS_TABS_LINE"
+  printf 'check-real-pages: passed — %s\n' "$(said "$fonts")"
   printf 'check-real-pages: passed — %s\n' "$(said "$listed")"
   printf 'check-real-pages: passed — %s\n' "$(said "$theme")"
   printf 'check-real-pages: passed — %s\n' "$(said "$indent")"

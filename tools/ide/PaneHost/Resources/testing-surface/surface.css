@@ -863,25 +863,27 @@ body.ts-busy .ts-outline-here::after {
 .ts-line-row .ts-why.ts-fail { color: var(--ts-fail); }
 .ts-line-row .ts-got { color: var(--ts-fg-dim); white-space: pre-wrap; }
 .ts-line-row.ts-stale .ts-line-mark { opacity: 0.45; }
-.ts-run-fold { border-top: 1px solid var(--ts-border); }
-.ts-run-fold:first-of-type { margin-top: 10px; }
-.ts-run-fold:last-child { border-bottom: 1px solid var(--ts-border); }
-.ts-fold-head {
-  width: 100%; margin: 0; padding: 7px 0; border: none; background: transparent; cursor: pointer;
-  font: inherit; font-size: 10.5px; text-align: left; align-items: baseline; gap: 6px; justify-content: flex-start;
-  border-bottom: none;
+/* The log's tabs (AC-12 round 1, C-5): Lines, Claims, Derived rules, Coverage,
+   Lens. They share the Lines and Cards tabs' look; a title carries its counts,
+   so the strip wraps where the group is narrow, and it stays in view while
+   its pane scrolls. */
+.ts-log-tabs {
+  display: flex; flex-wrap: wrap; margin-top: 8px;
+  position: sticky; top: -8px; z-index: 1;
+  background: var(--ts-block-bg);
+  border-bottom: 1px solid var(--ts-border);
 }
-.ts-fold-head .ts-caret { width: 10px; flex: none; }
-.ts-fold-title { flex: 1; }
-.ts-fold-summary { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 11px; }
-.ts-fold-body { padding: 0 0 8px 16px; }
+.ts-log-tab { max-width: none; display: flex; align-items: baseline; gap: 6px; }
+.ts-log-tab-counts { font-size: 11px; }
+.ts-log-pane { padding: 6px 0 8px; }
+.ts-log-pane[hidden] { display: none; }
 .ts-derived-ratio { font-size: 10.5px; color: var(--ts-fg-dim); padding: 0 0 4px; }
 .ts-count-warn { color: var(--ts-warn); font-weight: 700; }
 
 /* ── the lens section (finding C-5): what to write leads, the rest folds ── */
 .ts-lens-never { font-size: 10.5px; color: var(--ts-fg-dim); padding: 0 0 6px; }
 .ts-lens-empty { font-size: 11px; color: var(--ts-fg); padding: 6px 8px; border: 1px dashed var(--ts-border); border-radius: 4px; }
-.ts-fold-body > .ts-lens-card { border: 1px solid var(--ts-border); border-radius: 4px; background: var(--ts-play-bg); padding: 7px 9px; margin-bottom: 6px; }
+.ts-log-pane > .ts-lens-card { border: 1px solid var(--ts-border); border-radius: 4px; background: var(--ts-play-bg); padding: 7px 9px; margin-bottom: 6px; }
 .ts-lens-fix { font-size: 11px; color: var(--ts-fg); margin-top: 2px; }
 .ts-lens-action { font: inherit; font-size: 11px; color: var(--ts-accent); background: transparent; border: 1px solid var(--ts-accent); border-radius: 4px; padding: 2px 8px; cursor: pointer; margin-top: 4px; }
 .ts-lens-fold { margin-top: 6px; border-top: 1px dashed var(--ts-border); }

@@ -2,8 +2,9 @@
  * run-log.ts — the Test run log's DOM layer (ADR-411 D4).
  *
  * Purpose: draws one run in the report group's Test run tab: the failure
- *   header, the verdict, one row per line of the tree, and the claims,
- *   derived rules, coverage and lens sections. This is the run column the
+ *   header, the verdict, and the log's tabs (`log-tabs.ts`): one row per line
+ *   of the tree, then claims, derived rules, coverage and the lens, a tab
+ *   each. This is the run column the
  *   Testing page drew beside its cards until ADR-411 moved it; the drawing
  *   code is the same, and it now draws from a `RunLogSnapshot` the Testing
  *   page posts rather than from the page's own model. It folds nothing and
@@ -26,13 +27,14 @@ import {
   type DerivedSummary,
   type SourceSpan,
 } from './derived';
-import { claimBadgeText, claimLockText, claimLockVisit, claimNameText, claimWhyText, claimsCountsOf, claimsHeaderText, type ClaimRow } from './claims';
+import { claimBadgeText, claimLockText, claimLockVisit, claimNameText, claimWhyText, type ClaimRow } from './claims';
 import type { ComposeFix } from '@sharpee/ide-protocol';
 import {
   LENS_NEVER_GATES, LENS_NOTHING_TO_WRITE, lensAbsenceText, lensCardLines, lensCardRequest, lensDescriptionRequest,
-  lensFixOffer, lensFoldStripsOf, lensFoldText, lensHeaderSummary, lensSoundnessLines, lensSourceLabel, lensSourceRequest,
+  lensFixOffer, lensFoldStripsOf, lensFoldText, lensSoundnessLines, lensSourceLabel, lensSourceRequest,
   lensStatusOf, lensWriteRowsOf, type LensFindingRow, type LensStatus, type SourceRange, type SourceRequest,
 } from './lens';
+import { logTabsOf, selectedLogTab, walkTabAfter, type LogTab, type LogTabId } from './log-tabs';
 import {
   firstFailureOutput, firstFailureText, runRowVisitTarget, runRowsOf, type RunColumnRow, type RunColumnState, type RunVisitTarget,
 } from './run';
@@ -63,10 +65,13 @@ export class RunLogView {
   /** Coverage rows the author closed — `branches`, `endings`, `rooms`
    *  (open by default while they have gaps) — view ephemera. */
   private closedCoverage = new Set<string>();
-  /** Sections the author opened or closed — `claims`, `derived`,
-   *  `coverage`, `lens` — overriding each one's default (open only while it
-   *  holds a failure). View ephemera, never persisted. */
-  private sectionChoice = new Map<string, boolean>();
+  /** The tab the author last picked, overriding the default (the first tab
+   *  that holds a failure, else Lines). View ephemera, never persisted. */
+  private tabChoice: LogTabId | undefined;
+  /** The tab the failure walk is asking for while it stands on a derived
+   *  rule's failure; it wins over the author's pick until the walk moves on
+   *  or the author picks a tab. View ephemera. */
+  private walkTab: LogTabId | undefined;
   /** Whether the lens section's fold (the findings not to write, and what the
    *  lens did not check) is open. View ephemera. */
   private lensFoldOpen = false;
@@ -109,16 +114,28 @@ export class RunLogView {
 
   /**
    * Shows one run: the snapshot replaces whatever was shown, so a second run
-   * replaces the first (ADR-411 D10). What the author opened and closed in
-   * the sections is kept.
+   * replaces the first (ADR-411 D10). The tab the author picked is kept. When
+   * the failure walk has just landed on a derived-rules failure, the Derived
+   * rules tab comes forward and that row is brought into view; when the walk
+   * moves on, the author's tab is back (`walkTabAfter`).
    *
    * @param snapshot the run as the Testing page posted it
    */
   show(snapshot: RunLogSnapshot): void {
     this.snapshot = snapshot;
     this.run = runStateOfSnapshot(snapshot);
+    const stop = snapshot.failures.derivedStop;
+    const moved = stop !== this.shownDerivedStop;
+    this.walkTab = walkTabAfter(this.shownDerivedStop, stop, this.walkTab);
+    this.shownDerivedStop = stop;
     this.renderRunColumn();
-    this.showDerivedStop();
+    // A derived failure has no card to show, so next and previous land on its
+    // row here. Keyboard focus is not moved (the plan's R-4: no keyboard
+    // design here).
+    if (moved && stop !== undefined) {
+      document.querySelector<HTMLElement>(`.ts-derived-row[data-ts-derived-index="${stop}"]`)
+        ?.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   /**
@@ -127,9 +144,11 @@ export class RunLogView {
    * with its mark and its own turn count. A failing row adds its first
    * failure, what the story printed there, the cause when the wire named
    * one, and `+n more`; passing checks are never repeated here (the cards
-   * show them). Below the lines, four sections, each one header with its
-   * summary, closed unless it holds a failure or the author opened it:
-   * claims, derived rules, coverage, the lens. A pending branch shows a dash.
+   * show them). The lines are the first of the log's tabs; claims, derived
+   * rules, coverage and the lens are a tab each when they have something to
+   * show, each title carrying its counts (AC-12 round 1, C-5). The tab that
+   * shows is the one the author picked, else the first that holds a failure,
+   * else Lines. A pending branch shows a dash.
    */
   private renderRunColumn(): void {
     const results = document.getElementById('ts-run-results');
@@ -179,59 +198,85 @@ export class RunLogView {
     }
     results.appendChild(verdictEl);
 
-    results.appendChild(this.sectionHeader('lines', []));
-    for (const entry of entries) results.appendChild(this.lineRow(entry));
+    // The tabs (`log-tabs.ts`): Lines always, then each category that has
+    // something to show. Every tab's pane is on the page and all but the
+    // selected one are hidden, so picking a tab draws nothing new.
+    const tabs = logTabsOf(run, entries);
+    const selected = selectedLogTab(tabs, this.walkTab ?? this.tabChoice);
+    results.appendChild(this.tabStrip(tabs, selected));
 
-    // The claims tier (ADR-365 D6, ADR-367 D6), only when the manifest named
-    // a fragment. Verdicts never gate (D9): an unproven claim is not a failure.
-    if (run.claims.length > 0 || run.claimsSummary !== undefined) {
-      const countClass = { held: 'ts-count-pass', unproven: 'ts-count-skip' } as const;
-      const header = claimsHeaderText(run.claimsSummary, run.claims).replace(/^claims:\s*/, '');
-      const broken = run.claims.some((claim) => (claim.locks ?? []).some((lock) => lock.outcome !== 'held'));
-      this.collapsible(results, 'claims', 'claims',
-        run.claimsSummary !== undefined
-          ? [[header, run.claims.every((claim) => claim.verdict === 'held') ? 'ts-count-pass' : 'ts-count-skip']]
-          : claimsCountsOf(run.claimsSummary, run.claims).map((entry): [string, string] => [entry.text, countClass[entry.verdict]]),
-        broken,
-        (host) => this.renderClaimsRows(host, run.claims));
+    const bodies: Record<LogTabId, (host: HTMLElement) => void> = {
+      lines: (host) => { for (const entry of entries) host.appendChild(this.lineRow(entry)); },
+      claims: (host) => this.renderClaimsRows(host, run.claims),
+      // The derived tier's rule-path ratio lives in its own tab, not in
+      // Coverage, so the number appears once (finding C-6).
+      derived: (host) => this.renderDerivedRows(host, run.derived, run.derivedSummary, run.derivedStale === true),
+      coverage: (host) => {
+        if (run.derivedSummary !== undefined) this.renderCoverageStrip(host, run.derivedSummary, run.derivedStale === true);
+      },
+      lens: (host) => {
+        const lens = lensStatusOf(run);
+        if (lens.kind === 'refused' || lens.kind === 'reported' || lens.kind === 'absent') {
+          this.renderLensSection(host, lens, run.lensFindings);
+        }
+      },
+    };
+    for (const tab of tabs) {
+      const pane = document.createElement('div');
+      pane.className = 'ts-log-pane';
+      pane.id = `ts-log-pane-${tab.id}`;
+      pane.dataset.tsSection = tab.id;
+      pane.setAttribute('role', 'tabpanel');
+      pane.setAttribute('aria-labelledby', `ts-log-tab-${tab.id}`);
+      pane.hidden = tab.id !== selected;
+      bodies[tab.id](pane);
+      results.appendChild(pane);
     }
+  }
 
-    // The derived tier (ADR-356): its rule-path ratio lives here, not in
-    // Coverage, so the number appears once (finding C-6). A failure or an
-    // error opens the section.
-    if (run.derived.length > 0 || run.derivedSummary !== undefined) {
-      const groups = groupDerivedRows(run.derived);
-      const counts: Array<[string, string]> = [];
-      if (groups.passed > 0) counts.push([`${groups.passed} pass`, 'ts-count-pass']);
-      if (groups.failed > 0) counts.push([`${groups.failed} fail`, 'ts-count-fail']);
-      if (groups.errors > 0) counts.push([`${groups.errors} error${groups.errors === 1 ? '' : 's'}`, 'ts-count-fail']);
-      if (groups.skipped > 0) counts.push([`${groups.skipped} skipped`, 'ts-count-skip']);
-      // The derived tier reads the story, so only a build change makes its
-      // results stale (ADR-357 D11): said in the header, open or closed.
-      if (run.derivedStale === true) counts.push(['story rebuilt since — unverified', 'ts-count-skip']);
-      this.collapsible(results, 'derived', 'derived rules', counts, groups.failed + groups.errors > 0,
-        (host) => this.renderDerivedRows(host, run.derived, run.derivedSummary, run.derivedStale === true));
+  /**
+   * The log's tab strip: one button per tab, its title and then its counts,
+   * the selected one marked. Picking a tab is the author's choice and holds
+   * for the session, as an opened section's did.
+   */
+  private tabStrip(tabs: readonly LogTab[], selected: LogTabId): HTMLElement {
+    const strip = document.createElement('div');
+    strip.className = 'ts-log-tabs';
+    strip.id = 'ts-log-tabs';
+    strip.setAttribute('role', 'tablist');
+    for (const tab of tabs) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `ts-tab ts-log-tab${tab.id === selected ? ' ts-tab-selected' : ''}`;
+      button.id = `ts-log-tab-${tab.id}`;
+      button.dataset.tsLogTab = tab.id;
+      button.setAttribute('role', 'tab');
+      button.setAttribute('aria-selected', String(tab.id === selected));
+      button.setAttribute('aria-controls', `ts-log-pane-${tab.id}`);
+      const title = document.createElement('span');
+      title.className = 'ts-log-tab-title';
+      title.textContent = tab.title;
+      button.appendChild(title);
+      if (tab.counts.length > 0) {
+        const counts = document.createElement('span');
+        counts.className = 'ts-log-tab-counts';
+        for (const count of tab.counts) {
+          const span = document.createElement('span');
+          span.className = count.className;
+          span.textContent = count.text;
+          if (counts.childElementCount > 0) counts.append(' · ');
+          counts.appendChild(span);
+        }
+        button.appendChild(counts);
+      }
+      button.addEventListener('click', () => {
+        this.tabChoice = tab.id;
+        this.walkTab = undefined;
+        this.renderRunColumn();
+      });
+      strip.appendChild(button);
     }
-
-    if (run.derivedSummary) {
-      const summary = run.derivedSummary;
-      const parts: string[] = [];
-      if (summary.endings.declared > 0) parts.push(`endings ${summary.endings.reached}/${summary.endings.declared}`);
-      if (summary.rooms.declared > 0) parts.push(`rooms ${summary.rooms.entered}/${summary.rooms.declared}`);
-      if (run.derivedStale === true) parts.push('story rebuilt since — unverified');
-      this.collapsible(results, 'coverage', 'coverage', [[parts.join(' · '), 'ts-count-skip']], false,
-        (host) => this.renderCoverageStrip(host, summary, run.derivedStale === true));
-    }
-
-    // The examinable lens (ADR-408 D1, D8; finding C-5). It never gates
-    // (D7), so it never opens by itself; its summary says what to write.
-    const lens = lensStatusOf(run);
-    if (lens.kind === 'refused' || lens.kind === 'reported' || lens.kind === 'absent') {
-      const summary = lensHeaderSummary(lens, run.lensFindings);
-      const toWrite = lens.kind === 'reported' && lensWriteRowsOf(run.lensFindings).length > 0;
-      this.collapsible(results, 'lens', 'lens', [[summary, toWrite ? 'ts-count-warn' : 'ts-count-skip']], false,
-        (host) => this.renderLensSection(host, lens, run.lensFindings));
-    }
+    return strip;
   }
 
   /**
@@ -322,61 +367,7 @@ export class RunLogView {
     return line;
   }
 
-  /**
-   * One run-column section that folds (finding C-4): a header button with a
-   * caret, the title and its summary, then the body when open. A section is
-   * open when the author opened it, else when `holdsFailure` (the default),
-   * and an author's choice holds for the session.
-   */
-  private collapsible(
-    results: HTMLElement,
-    key: string,
-    title: string,
-    summary: Array<[text: string, className: string]>,
-    holdsFailure: boolean,
-    body: (host: HTMLElement) => void,
-  ): void {
-    const open = this.sectionChoice.get(key) ?? holdsFailure;
-    const section = document.createElement('div');
-    section.className = 'ts-run-fold';
-    section.dataset.tsSection = key;
-    section.dataset.tsOpen = String(open);
-    const head = document.createElement('button');
-    head.type = 'button';
-    head.className = 'ts-run-section ts-fold-head';
-    head.setAttribute('aria-expanded', String(open));
-    const caret = document.createElement('span');
-    caret.className = 'ts-caret';
-    caret.textContent = open ? '▾' : '▸';
-    const name = document.createElement('span');
-    name.className = 'ts-fold-title';
-    name.textContent = title;
-    const right = document.createElement('span');
-    right.className = 'ts-fold-summary';
-    for (const [text, className] of summary) {
-      if (text.length === 0) continue;
-      const span = document.createElement('span');
-      span.className = className;
-      span.textContent = text;
-      if (right.childElementCount > 0) right.append(' · ');
-      right.appendChild(span);
-    }
-    head.append(caret, name, right);
-    head.addEventListener('click', () => {
-      this.sectionChoice.set(key, !open);
-      this.renderRunColumn();
-    });
-    section.appendChild(head);
-    if (open) {
-      const host = document.createElement('div');
-      host.className = 'ts-fold-body';
-      body(host);
-      section.appendChild(host);
-    }
-    results.appendChild(section);
-  }
-
-  /** A section header in the run column: a title, right-aligned counts. */
+  /** A section header inside a tab: a title, right-aligned counts. */
   private sectionHeader(
     title: string,
     counts: Array<[text: string, className: string]>,
@@ -753,30 +744,9 @@ export class RunLogView {
     }
   }
 
-  /** The derived stop last brought into view, so a snapshot that leaves the walk where it was does not scroll again. */
+  /** The derived row the failure walk stood on at the last snapshot (`failures.derivedStop`),
+   *  so a snapshot that leaves the walk where it was neither changes tab nor scrolls again. */
   private shownDerivedStop: number | undefined;
-
-  /**
-   * Brings the derived-tier row the failure walk stands on into view: a
-   * derived failure has no card to show, so next and previous land on its row
-   * here. The walk is the Testing page's; the snapshot says where it stands
-   * (`failures.derivedStop`), and the row is marked where it is drawn. A row
-   * is drawn only inside the derived section, so a section the author closed
-   * is opened for it. Keyboard focus is not moved (the plan's R-4: no
-   * keyboard design here).
-   */
-  private showDerivedStop(): void {
-    const index = this.snapshot.failures.derivedStop;
-    if (index === this.shownDerivedStop) return;
-    this.shownDerivedStop = index;
-    if (index === undefined) return;
-    if (this.sectionChoice.get('derived') === false) {
-      this.sectionChoice.set('derived', true);
-      this.renderRunColumn();
-    }
-    document.querySelector<HTMLElement>(`.ts-derived-row[data-ts-derived-index="${index}"]`)
-      ?.scrollIntoView({ block: 'nearest' });
-  }
 
   /**
    * The claims section's body (ADR-365 D6, ADR-367 D6; GH #555): the ratio

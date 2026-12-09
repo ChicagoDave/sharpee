@@ -25,7 +25,7 @@
 // Public interface (internal, the route tests' seam): TestRunVerdict, TestRunFailed,
 // TestRunButtonLabel, TestRunButtonEnabled, PressTestRunButton, ResetRunScript,
 // LastRunResetAnswer. The exit-state run's probes:
-// ProbeTestsAsync, ProbeTestRunLogAsync.
+// ProbeTestsAsync, ProbeLogTabsAsync, ProbeTestRunLogAsync.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json;
@@ -294,13 +294,89 @@ public partial class ShellWindow
         var logVerdict = await AnswerAsync(TestRunWeb,
             "(function(){var v=document.querySelector('#ts-run-results .ts-verdict-text');return v?v.textContent:'none';})()");
         var logRows = await AnswerAsync(TestRunWeb, "String(document.querySelectorAll('#ts-run-results .ts-line-row').length)");
-        var logSections = await AnswerAsync(TestRunWeb,
-            "Array.from(document.querySelectorAll('#ts-run-results .ts-fold-title')).map(function(e){return e.textContent;}).join(', ')");
+        var logTabs = await AnswerAsync(TestRunWeb, LogTabTitlesScript);
         _log.Line($"  tests: run finished={finished}, work tab still {_rightTab}; strip verdict \"{TestRunVerdict}\", "
                   + $"button {TestRunButtonLabel}; report group {(ReportGroupOpen ? $"open on {ReportTabTitle(_reportTab)}" : "folded")}");
         _log.Line($"  tests: test run log: verdict \"{logVerdict}\", {logRows} line row(s), "
-                  + $"same as the strip={logVerdict == TestRunVerdict}, sections {logSections}");
+                  + $"same as the strip={logVerdict == TestRunVerdict}, tabs {logTabs}");
+        await ProbeLogTabsAsync();
         return picked;
+    }
+
+    /// <summary>The Test run log's tab titles, in strip order, read off the real page.</summary>
+    private const string LogTabTitlesScript =
+        "Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab-title')).map(function(e){return e.textContent;}).join(', ')";
+
+    /// <summary>
+    /// What the real Test run log shows: the selected tab's title, then the titles of the
+    /// tabs whose panes the page's own styles display. One pane showing and it the selected
+    /// tab's reads "X; panes shown: X".
+    /// </summary>
+    private const string LogTabShowingScript =
+        "(function(){var s=document.querySelector('#ts-log-tabs .ts-log-tab[aria-selected=\"true\"] .ts-log-tab-title');"
+        + "var shown=Array.from(document.querySelectorAll('#ts-run-results .ts-log-pane')).filter(function(p){return getComputedStyle(p).display!=='none';})"
+        + ".map(function(p){var t=document.querySelector('#ts-log-tab-'+p.dataset.tsSection+' .ts-log-tab-title');return t?t.textContent:p.dataset.tsSection;});"
+        + "return (s?s.textContent:'none')+'; panes shown: '+shown.join(', ');})()";
+
+    /// <summary>
+    /// The Test run log's tabs on the real page (AC-12 round 1, C-5): the categories are
+    /// tabs with their counts in the titles, one pane shows at a time, and a click on a tab
+    /// shows that tab's pane and hides the rest. The last tab is picked, then Lines again,
+    /// so the log is left as it was found. It logs one "tests: test run log tabs:" line,
+    /// which tools/ide/check-real-pages.sh judges; change the wording there and here together.
+    /// </summary>
+    private async Task ProbeLogTabsAsync()
+    {
+        // A tab's whole text is its title and then its counts.
+        var strip = await AnswerAsync(TestRunWeb,
+            "Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab')).map(function(t){"
+            + "var n=t.querySelector('.ts-log-tab-title'),c=t.querySelector('.ts-log-tab-counts');"
+            + "return (n?n.textContent:'')+(c?' ['+c.textContent+']':'');}).join(' | ')");
+        var folds = await AnswerAsync(TestRunWeb, "String(document.querySelectorAll('#ts-run-results .ts-run-fold, #ts-run-results .ts-fold-head').length)");
+        var atFirst = await AnswerAsync(TestRunWeb, LogTabShowingScript);
+        var last = await AnswerAsync(TestRunWeb,
+            "(function(){var t=document.querySelectorAll('#ts-log-tabs .ts-log-tab');if(t.length<2)return 'none';"
+            + "var l=t[t.length-1];var n=l.querySelector('.ts-log-tab-title').textContent;l.click();return n;})()");
+        await Task.Delay(100);
+        var afterPick = await AnswerAsync(TestRunWeb, LogTabShowingScript);
+
+        // THE PICK HOLDS ACROSS A NEW SNAPSHOT. The log is redrawn whole each time the Testing
+        // page posts, so a pick that only survived until the next post would look right
+        // above. The "failures only" switch makes the page post: the filter field beside it
+        // is shown by the snapshot that says the switch is on, and by nothing else, so the
+        // field appearing is that snapshot having been drawn. The switch is put back after.
+        await EvaluateAsync(TestRunWeb, "document.getElementById('ts-fail-only').click(); true");
+        var redrawn = await WaitForLogFilterAsync(shown: true);
+        var afterSnapshot = await AnswerAsync(TestRunWeb, LogTabShowingScript);
+        await EvaluateAsync(TestRunWeb, "document.getElementById('ts-fail-only').click(); true");
+        var putBack = await WaitForLogFilterAsync(shown: false);
+
+        await EvaluateAsync(TestRunWeb, "(function(){var t=document.getElementById('ts-log-tab-lines'); if(t) t.click(); return true;})()");
+        await Task.Delay(100);
+        var afterLines = await AnswerAsync(TestRunWeb, LogTabShowingScript);
+        _log.Line($"  tests: test run log tabs: {strip}; folding sections left: {folds}; showing {atFirst}; "
+                  + $"picked {last}: showing {afterPick}, that tab alone={afterPick == $"{last}; panes shown: {last}"}; "
+                  + $"after a new snapshot (drawn={redrawn}, switch put back={putBack}): showing {afterSnapshot}, "
+                  + $"still that tab alone={afterSnapshot == $"{last}; panes shown: {last}"}; "
+                  + $"picked Lines again: showing {afterLines}, Lines alone={afterLines == "Lines; panes shown: Lines"}");
+    }
+
+    /// <summary>
+    /// Waits for the Test run log to draw a snapshot that says its "failures only" switch
+    /// is on, or off: the filter field beside the switch is shown and hidden by that
+    /// snapshot alone (run-log.ts, renderFailureNav).
+    /// </summary>
+    /// <param name="shown">True to wait for the field to be shown, false for hidden.</param>
+    /// <returns>True when the page drew it within five seconds.</returns>
+    private async Task<bool> WaitForLogFilterAsync(bool shown)
+    {
+        var wanted = shown ? "false" : "true";
+        for (var wait = 0; wait < 50; wait++)
+        {
+            if (await AnswerAsync(TestRunWeb, "String((document.getElementById('ts-fail-filter')||{}).hidden)") == wanted) return true;
+            await Task.Delay(100);
+        }
+        return false;
     }
 
     /// <summary>
@@ -320,7 +396,10 @@ public partial class ShellWindow
         await ShowRightTabAsync(RightTab.Play);
         var titleBefore = await AnswerAsync(TestingWeb, CardsTitleScript);
         var rowName = await AnswerAsync(TestRunWeb,
+            // The Lines tab is brought forward first: an earlier probe left another tab
+            // showing, and the row clicked must be one the author could see.
             "(function(){var id=" + JsonSerializer.Serialize(showing) + ";"
+            + "var t=document.getElementById('ts-log-tab-lines'); if(t) t.click();"
             + "var r=Array.from(document.querySelectorAll('#ts-run-results .ts-line-row.ts-run-row-visit'))"
             + ".filter(function(e){return e.dataset.tsLine!==id;})[0];"
             + "if(!r)return 'missing';var n=r.querySelector('.ts-name');r.click();return n?n.textContent:'';})()");

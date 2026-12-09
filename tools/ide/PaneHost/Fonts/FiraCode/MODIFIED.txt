@@ -1,0 +1,16 @@
+Fira Code, as bundled with Chord Ava — a Modified Version under the SIL Open Font License 1.1
+(OFL.txt, beside this file).
+
+Original Version: Fira Code 6.2, static TrueType files FiraCode-Regular.ttf and
+FiraCode-Bold.ttf, from https://github.com/tonsky/FiraCode/releases/tag/6.2
+Copyright (c) 2014, The Fira Code Project Authors (https://github.com/tonsky/FiraCode)
+
+What was changed, 2026-12-08, by tools/ide/strip-font-ligatures.py:
+  - the contextual-alternates feature (`calt`), which draws the programming ligatures,
+    was removed from each file's GSUB feature list, so "->" and "!=" are drawn as the
+    two characters they are;
+  - the DSIG table was dropped, because a signature over the original bytes no longer holds.
+
+Nothing else was changed: the glyphs, the metrics, the names and every other feature are
+as the Fira Code Project Authors released them. Fira Code declares no Reserved Font Name.
+The authors of Fira Code do not endorse this Modified Version.
