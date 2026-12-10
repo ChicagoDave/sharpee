@@ -113,6 +113,9 @@ public partial class ShellWindow : Window
     /// <summary>The editor's diagnostic underlines for the active document.</summary>
     private readonly DiagnosticUnderlines _underlines = new();
 
+    /// <summary>How many underlines the editor draws now, for the route tests to read back.</summary>
+    internal int UnderlineCount => _underlines.MarkCount;
+
     /// <summary>The matched-bracket mark beside the caret.</summary>
     private readonly BracketHighlight _brackets = new();
 
@@ -274,6 +277,7 @@ public partial class ShellWindow : Window
         Editor.TextArea.TextView.BackgroundRenderers.Add(_brackets);
         Editor.TextArea.Caret.PositionChanged += (_, _) => RefreshBracketMatch();
         WireReveal();
+        WireEditCheck();
 
         // The compose diagnostics surface (ADR-258 D5, ADR-409 D7.2): underlines in the
         // editor, and a context menu that offers the fix under the pointer and Fix All.
@@ -1114,6 +1118,8 @@ public partial class ShellWindow : Window
                 _underlines.Clear();
                 Editor.TextArea.TextView.InvalidateLayer(_underlines.Layer);
             }
+            // A pause after this edit checks the story again (ShellWindow.EditCheck.cs).
+            NoteEditForCheck(opened);
         };
 
         _documents.Add(opened);
@@ -1180,9 +1186,13 @@ public partial class ShellWindow : Window
         SwitchToDocument(Math.Min(index, _documents.Count - 1));
     }
 
-    /// <summary>Drops every open document and stops watching its file.</summary>
+    /// <summary>
+    /// Drops every open document and stops watching its file. A check waiting on an edit to
+    /// one of them is dropped with them.
+    /// </summary>
     private void ForgetDocuments()
     {
+        _editCheck.Drop();
         foreach (var document in _documents) StopWatching(document);
         _documents.Clear();
     }
@@ -1589,6 +1599,7 @@ public partial class ShellWindow : Window
     /// <returns>How the build ended.</returns>
     private async Task<BuildOutcome> BuildProjectAsync(StoryProject project)
     {
+        await StopEditCheckAsync();
         if (_running)
         {
             Report("build: another command is already running.");
@@ -1758,6 +1769,7 @@ public partial class ShellWindow : Window
     internal async Task ComposeAsync()
     {
         if (_project is not { } project) { Report("check: nothing is open."); return; }
+        await StopEditCheckAsync();
         if (_running) { Report("check: another command is already running."); return; }
         if (HostServices.Current.ToolchainShim is not { } shim)
         {
@@ -1822,32 +1834,56 @@ public partial class ShellWindow : Window
             return CheckOutcome.StoryLeft;
         }
 
+        var shown = ShowCheck(project, result);
+        Report(shown.Summary);
+        // A check the author asked for, or a build's, that finds problems opens the report
+        // group on them; a clean one opens nothing and folds nothing (ADR-411 D10). The work
+        // tab stays where the author has it. The check while typing never opens it
+        // (ShellWindow.EditCheck.cs).
+        if (shown.Problems > 0) OpenReportGroupOn(ReportTab.Problems);
+        return shown.Outcome;
+    }
+
+    /// <summary>What <see cref="ShowCheck"/> left on the window.</summary>
+    /// <param name="Outcome">How the check ended: passed, found errors, or gave no list.</param>
+    /// <param name="Problems">How many records Problems now lists from this check; 0 when it gave no list.</param>
+    /// <param name="Summary">One line saying how the check ended, for whichever log its caller writes to.</param>
+    private readonly record struct CheckShown(CheckOutcome Outcome, int Problems, string Summary);
+
+    /// <summary>
+    /// Shows what a finished check found, for every kind of check: Problems and its count on
+    /// the strip, the editor's underlines, the Index, the status line and the pill. A check
+    /// that printed no payload this head can read leaves Problems as it was and marks the
+    /// Index stale. It never opens or folds the report group: whether to is its caller's.
+    /// </summary>
+    /// <param name="project">The window's open story, which the check was of.</param>
+    /// <param name="result">The finished check.</param>
+    /// <returns>How the check ended, the count Problems now lists, and a line for the caller's log.</returns>
+    private CheckShown ShowCheck(StoryProject project, ComposeCheck.Result result)
+    {
+        var story = project.StoryFile;
         var exit = result.Exit;
         if (result.Run is not { } run)
         {
-            Report($"— check exited {exit} without a compose payload this head can read");
             // A pipeline failure says nothing new about the source: the last good IR stays, stale.
             _irTree.Apply(story, null);
             RefreshFromIr();
             StatusText.Text = "check failed";
             BuildPill.Text = "check failed";
-            return CheckOutcome.CouldNotRun;
+            return new CheckShown(CheckOutcome.CouldNotRun, 0,
+                $"— check exited {exit} without a compose payload this head can read");
         }
 
         _composeRun = run;
         // A clean compile replaces the Index's IR; a failed one keeps the last good one, stale.
         _irTree.Apply(story, result.Ir);
         RefreshFromIr();
-        var records = run.Records;
-        Report($"— check exited {exit}: {records.Count} problem(s)");
         StatusText.Text = exit == 0 ? "check ok" : $"check failed ({exit})";
         BuildPill.Text = exit == 0 ? "gate-clean" : "gate errors";
         RenderProblems();
         RefreshUnderlines();
-        // A check that finds problems opens the report group on them; a clean one opens
-        // nothing and folds nothing (ADR-411 D10). The work tab stays where the author has it.
-        if (records.Count > 0) OpenReportGroupOn(ReportTab.Problems);
-        return exit == 0 ? CheckOutcome.Passed : CheckOutcome.FoundErrors;
+        return new CheckShown(exit == 0 ? CheckOutcome.Passed : CheckOutcome.FoundErrors, run.Records.Count,
+            $"— check exited {exit}: {run.Records.Count} problem(s)");
     }
 
     /// <summary>The open buffer of a file, or null when it is not open.</summary>
@@ -2133,6 +2169,7 @@ public partial class ShellWindow : Window
     /// <returns>The process exit code, or -1 when no toolchain is available or it could not start.</returns>
     private async Task<int> RunToolchainAsync(string label, IReadOnlyList<string> arguments, string workingDirectory)
     {
+        await StopEditCheckAsync();
         if (_running)
         {
             Report($"{label}: another command is already running.");
@@ -2457,6 +2494,7 @@ public partial class ShellWindow : Window
             await HandBack(ErrorObject("This build carries no toolchain, so it cannot lock a claim."));
             return;
         }
+        await StopEditCheckAsync();
         if (_running)
         {
             await HandBack(ErrorObject("Another command is already running."));
@@ -2465,6 +2503,8 @@ public partial class ShellWindow : Window
 
         // The CLI reads the tree and the story from disk.
         await SaveAsync();
+        // The save can have moved the buffer (the story's identity), which starts a new wait.
+        await StopEditCheckAsync();
         _running = true;
         _commandCts = new CancellationTokenSource();
         try
@@ -2515,6 +2555,7 @@ public partial class ShellWindow : Window
             await FinishSurfaceRunAsync(false, "This build carries no toolchain, so it cannot run tests.");
             return;
         }
+        await StopEditCheckAsync();
         if (_running)
         {
             await FinishSurfaceRunAsync(false, "Another command is already running.");
@@ -2523,6 +2564,8 @@ public partial class ShellWindow : Window
 
         // The run reads disk, so unsaved edits would test stale source.
         await SaveAsync();
+        // The save can have moved the buffer (the story's identity), which starts a new wait.
+        await StopEditCheckAsync();
 
         // The build id BEFORE the spawn (ADR-357 D11): it becomes the run's baseline, so a
         // save between here and the spawn marks the result stale rather than current.

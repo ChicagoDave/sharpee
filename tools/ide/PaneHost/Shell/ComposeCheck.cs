@@ -45,12 +45,14 @@ public static class ComposeCheck
         var onDisk = File.Exists(storyFile) ? await File.ReadAllTextAsync(storyFile, cancellation) : null;
         var folder = Path.GetDirectoryName(storyFile)!;
         var snapshot = string.Equals(content, onDisk, StringComparison.Ordinal) ? null : Path.Combine(folder, SnapshotName);
-        if (snapshot is not null) await File.WriteAllTextAsync(snapshot, content, cancellation);
 
         var stdout = new System.Text.StringBuilder();
         int exit;
         try
         {
+            // Inside the try: a check stopped while the snapshot is being written (the check
+            // while typing is stopped by every newer edit) must still take the file away.
+            if (snapshot is not null) await File.WriteAllTextAsync(snapshot, content, cancellation);
             exit = await host.RunAsync(executable, prefix.Concat(new[] { "compose", snapshot ?? storyFile, "--json" }).ToList(),
                 folder, line => stdout.AppendLine(line), onStderr, cancellation);
         }

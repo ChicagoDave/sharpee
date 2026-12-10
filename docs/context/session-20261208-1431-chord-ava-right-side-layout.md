@@ -160,3 +160,149 @@ The failure walk no longer overwrites the author's pick for good; `walkTabAfter`
 ---
 
 **Progressive update**: session completed 2026-12-08 15:58 — C-5 tabs and five bundled comparison fonts built, gates extended, package rebuilt at `ac-12-3.0.0-round-1/`; issues 909 and 910 filed; blocked on David's C-3 answer and font picks.
+
+## Activity Log (auto-captured)
+```
+[22:48:21] EDIT: File written — tools/ide/strip-font-ligatures.py
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/AtkinsonHyperlegibleMono/AtkinsonHyperlegibleMono-Bold.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/AtkinsonHyperlegibleMono/AtkinsonHyperlegibleMono-BoldItalic.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/AtkinsonHyperlegibleMono/AtkinsonHyperlegibleMono-Italic.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/AtkinsonHyperlegibleMono/AtkinsonHyperlegibleMono-Regular.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/AtkinsonHyperlegibleMono/OFL.txt
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/CourierPrime/CourierPrime-Bold.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/CourierPrime/CourierPrime-BoldItalic.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/CourierPrime/CourierPrime-Italic.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/CourierPrime/CourierPrime-Regular.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/CourierPrime/OFL.txt
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/FiraCode/FiraCode-Bold.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/FiraCode/FiraCode-Regular.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/FiraCode/OFL.txt
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IAWriterMono/OFL.txt
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IAWriterMono/iAWriterMonoS-Bold.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IAWriterMono/iAWriterMonoS-BoldItalic.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IAWriterMono/iAWriterMonoS-Italic.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IAWriterMono/iAWriterMonoS-Regular.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IBMPlexMono/IBMPlexMono-Bold.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IBMPlexMono/IBMPlexMono-BoldItalic.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IBMPlexMono/IBMPlexMono-Italic.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IBMPlexMono/IBMPlexMono-Regular.ttf
+[22:48:22] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/IBMPlexMono/OFL.txt
+[22:48:22] EDIT: File changed via Bash — tools/ide/strip-font-ligatures.py
+[22:48:57] EDIT: File edited — tools/ide/PaneHost/PaneHost.csproj
+[22:48:57] EDIT: File written — tools/ide/PaneHost/Fonts/FiraCode/MODIFIED.txt
+[22:48:57] EDIT: File written — tools/ide/PaneHost/Fonts/README.md
+[22:49:11] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/FiraCode/MODIFIED.txt
+[22:49:11] EDIT: File changed via Bash — tools/ide/PaneHost/Fonts/README.md
+[22:49:11] EDIT: File changed via Bash — tools/ide/PaneHost/PaneHost.csproj
+[22:49:50] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/FontPreference.cs
+[22:50:15] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[22:50:15] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[22:50:15] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs
+[22:50:15] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs
+[22:50:21] BUILD: Build passed — cd /Users/david/repos/sharpee && DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec do
+[22:50:51] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[22:51:43] EDIT: File written — tools/ide/PaneHost.Tests/BundledFontsTests.cs
+[22:51:43] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/BundledFontsTests.cs
+[22:51:48] TEST: Tests ran (status unverified) — DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec dotnet test tools/ide/PaneHost.Test
+[22:52:01] TEST: Tests ran (status unverified) — DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec dotnet test tools/ide/PaneHost.Test
+[22:52:14] TEST: Tests ran (status unverified) — DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec dotnet test tools/ide/PaneHost.Test
+[22:52:44] EDIT: File edited — tools/ide/PaneHost.Tests/BundledFontsTests.cs
+[22:52:44] EDIT: File edited — tools/ide/PaneHost.Tests/BundledFontsTests.cs
+[22:54:00] EDIT: File edited — tools/ide/PaneHost/PaneHost.csproj
+[22:54:00] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[22:54:01] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[22:54:01] EDIT: File edited — tools/ide/PaneHost.Tests/BundledFontsTests.cs
+[22:54:01] EDIT: File edited — tools/ide/PaneHost/Fonts/README.md
+[22:54:01] EDIT: File edited — tools/ide/PaneHost/Fonts/README.md
+[22:55:17] EDIT: File written — tools/ide/web/testing-surface/src/log-tabs.ts
+[22:55:59] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[22:56:00] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[22:56:00] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[22:56:00] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[22:56:00] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[22:56:01] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[22:56:01] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[22:56:12] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[22:56:13] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[22:56:13] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/log-tabs.ts
+[22:56:13] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/run-log.ts
+[22:56:13] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/surface.css
+[22:57:17] EDIT: File written — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[22:57:22] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[22:57:30] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[22:57:31] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[22:57:31] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[22:57:47] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:57:47] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[22:58:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[22:58:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[22:58:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[22:58:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[22:58:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[22:58:45] EDIT: File edited — tools/ide/check-real-pages.sh
+[22:58:46] EDIT: File edited — tools/ide/check-real-pages.sh
+[22:58:46] EDIT: File edited — tools/ide/check-real-pages.sh
+[22:58:46] EDIT: File edited — tools/ide/check-real-pages.sh
+[22:58:46] EDIT: File edited — tools/ide/check-real-pages.sh
+[22:59:21] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[22:59:21] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[22:59:22] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[22:59:34] EDIT: File edited — tools/ide/check-real-pages.sh
+[22:59:34] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[22:59:38] TEST: Tests passed — 85 passed 0 failed
+[22:59:38] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[22:59:38] EDIT: File changed via Bash — tools/ide/check-real-pages-test.sh
+[22:59:38] EDIT: File changed via Bash — tools/ide/check-real-pages.sh
+[22:59:45] TEST: Tests passed — 33 passed 357 passed
+[22:59:50] BUILD: Build passed — npx tsc --noEmit -p tools/ide/web/testing-surface/tsconfig.json; echo "tsc exit 
+[22:59:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/testing-surface/surface.css
+[22:59:50] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/testing-surface/surface.js
+[23:03:25] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[23:03:54] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[23:06:49] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[23:06:49] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[23:06:49] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[23:06:49] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[23:06:49] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[23:06:50] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[23:06:50] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[23:06:50] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[23:07:17] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[23:07:17] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[23:07:17] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[23:07:17] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[23:07:35] EDIT: File edited — tools/ide/PaneHost/Shell/FontPreference.cs
+[23:07:35] EDIT: File edited — tools/ide/PaneHost.Tests/AppearanceAndFontPreferenceTests.cs
+[23:07:55] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs
+[23:07:55] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs
+[23:07:55] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs
+[23:08:29] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[23:08:29] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:08:30] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:08:51] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[23:08:51] EDIT: File edited — tools/ide/check-real-pages.sh
+[23:08:52] EDIT: File edited — tools/ide/check-real-pages.sh
+[23:09:32] EDIT: File edited — tools/ide/check-real-pages.sh
+[23:09:32] EDIT: File edited — tools/ide/check-real-pages.sh
+[23:09:32] EDIT: File edited — tools/ide/check-real-pages.sh
+[23:09:32] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[23:09:33] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[23:09:33] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[23:09:33] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[23:09:41] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[23:09:51] TEST: Tests passed — 96 passed 0 failed 33 passed 362 passed
+[23:12:44] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[23:12:45] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[23:16:36] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[23:57:03] TEST: Tests passed — 96 passed 0 failed
+[23:57:07] TEST: Tests passed — 33 passed 362 passed
+[23:57:40] BUILD: Build passed — cd /Users/david/repos/sharpee; npx tsc --noEmit -p tools/ide/web/testing-surface
+[23:57:45] BUILD: Build passed — npx tsc --noEmit -p tools/ide/web/testing-surface/tsconfig.json && echo TSC_OK
+[23:58:37] EDIT: File written — docs/context/session-20261208-1431-chord-ava-right-side-layout.md
+[23:58:43] EDIT: File edited — docs/context/session-20261208-1431-chord-ava-right-side-layout.md
+[23:58:49] EDIT: File changed via Bash — docs/context/session-20261208-1431-chord-ava-right-side-layout.md
+[00:00:07] TEST: Tests failed — 7 passed 70 passed
+[00:00:15] EDIT: File written — .commit-files
+[00:00:15] EDIT: File written — .commit-msg
+[00:00:21] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

@@ -12,8 +12,10 @@
 //
 // WHO FOLDS IT. Between builds only the author does: the chevron folds and unfolds, and a
 // click on a tab of a folded group opens it there. Between builds the shell only ever opens
-// it (OpenReportGroupOn), on a check that finds problems, on a failing test run and on a
-// game error. A build sets it by its result (ShowBuildResultInReportGroup, ADR-411 D13):
+// it (OpenReportGroupOn), on a check the author asked for that finds problems, on a failing
+// test run and on a game error. The check that runs while the author types opens nothing:
+// it changes the count on the Problems tab and leaves the group as it is
+// (ShellWindow.EditCheck.cs). A build sets it by its result (ShowBuildResultInReportGroup, ADR-411 D13):
 // open on Problems when its check listed any, folded when it listed none. Whether the group
 // is open is not stored: a story opens with a build, so it opens folded unless that build's
 // check found problems (ADR-411 D11).

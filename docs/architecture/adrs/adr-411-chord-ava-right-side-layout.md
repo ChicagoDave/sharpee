@@ -148,6 +148,8 @@ The group unfolds by itself, on the tab that has the news, in three cases: a che
 
 As first written, this decision also said the group never folds by itself. D13 replaces that: between builds nothing folds it but the author, and a build sets it open or folded by its result.
 
+**Dated note, 2026-12-10 (session f3a759): the check that runs while the author types opens nothing.** AC-12 round 1's correction C-3 added a check that runs after a short pause in typing, on the unsaved text. Asked whether that check should leave the Problems group closed and update only its count, David: "yes, keep it closed and update the count". So "a check that finds compile problems opens Problems" is about a check the author asked for (the Check button, a fix applied) and a build's check. The check while typing changes the count on the Problems tab, the list, the underlines, the Index and the pill, and leaves the group folded or open as it found it, on the tab the author has.
+
 The first two are what the bottom panel does today (`ShellWindow.axaml.cs` lines 1611 to 1616, `ShellWindow.PlayErrors.cs` lines 104 to 110). The third is new. The bottom panel also opens for every toolchain command, to show its Log tab; that trigger goes with the panel, and the Build tab keeps that output.
 
 The Test run log shows only the last run, as the Testing surface's third column does today. David, offered that or earlier runs kept above the newest: "1" (2026-12-04, session 73a653).
