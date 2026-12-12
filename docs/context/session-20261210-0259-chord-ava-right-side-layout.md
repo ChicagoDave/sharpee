@@ -139,3 +139,71 @@ No command is refused because a typed check is running; an edit made during a co
 ---
 
 **Progressive update**: session completed 2026-12-10 03:47 — C-3 (check while typing, Problems stays folded) built and tested, 908 → 928; issues 911 and 912 filed; blocked on David's font picks and the re-check question.
+
+## Activity Log (auto-captured)
+```
+[11:04:21] EDIT: File written — docs/context/project-profile.md
+[11:04:29] EDIT: File changed via Bash — docs/context/project-profile.md
+[11:09:56] EDIT: File written — tools/ide/PaneHost/Shell/EditCheckScheduler.cs
+[11:10:18] EDIT: File written — tools/ide/PaneHost/Shell/ShellWindow.EditCheck.cs
+[11:10:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:10:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:10:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:10:39] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:10:52] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:10:52] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:10:52] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:10:52] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:10:52] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:11:02] EDIT: File edited — tools/ide/PaneHost/Shell/ComposeCheck.cs
+[11:11:02] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[11:11:10] BUILD: Build passed — DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec dotnet build tools/ide/PaneHost/Pan
+[11:11:10] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ComposeCheck.cs
+[11:11:10] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/EditCheckScheduler.cs
+[11:11:10] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.EditCheck.cs
+[11:11:10] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.ReportGroup.cs
+[11:11:10] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:14:11] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.axaml.cs
+[11:14:11] EDIT: File written — tools/ide/PaneHost.Tests/EditCheckSchedulerTests.cs
+[11:15:01] EDIT: File written — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:15:20] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:15:53] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:18:11] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:18:11] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/EditCheckSchedulerTests.cs
+[11:18:49] EDIT: File edited — docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md
+[11:18:58] EDIT: File changed via Bash — docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md
+[11:24:28] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.EditCheck.cs
+[11:24:55] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:24:56] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:24:56] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:24:56] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:24:56] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:24:56] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:25:24] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:25:25] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:25:38] EDIT: File edited — tools/ide/PaneHost.Tests/EditCheckRouteTests.cs
+[11:26:08] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.EditCheck.cs
+[11:26:08] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.EditCheck.cs
+[11:26:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.EditCheck.cs
+[11:26:43] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.EditCheck.cs
+[11:29:31] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:29:31] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:29:47] EDIT: File written — /private/tmp/claude-501/s/330434663713/scratchpad/issue-check-unauthorized.md
+[11:48:23] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:48:23] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:48:23] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:48:23] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:48:23] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:48:24] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:48:24] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:48:24] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:49:12] EDIT: File written — docs/context/session-20261210-0259-chord-ava-right-side-layout.md
+[11:49:19] EDIT: File changed via Bash — docs/context/session-20261210-0259-chord-ava-right-side-layout.md
+[11:50:35] TEST: Tests failed — 1 passed 8 passed
+[11:50:59] EDIT: File written — .commit-files
+[11:50:59] EDIT: File written — .commit-msg
+[11:51:04] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+[11:33:22] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:33:25] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[11:33:29] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+```

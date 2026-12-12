@@ -232,7 +232,7 @@
     const subjects = /* @__PURE__ */ new Map();
     const shapes = /* @__PURE__ */ new Map();
     let passed = 0;
-    let failed = 0;
+    let failed2 = 0;
     let skipped = 0;
     let errors = 0;
     for (const row of rows) {
@@ -246,7 +246,7 @@
           break;
         }
         case "failed":
-          failed += 1;
+          failed2 += 1;
           failures.push(row);
           break;
         case "error":
@@ -268,7 +268,7 @@
       subjects: [...subjects].map(([subject, list]) => ({ subject, rows: list })),
       shapes: [...shapes].map(([shape, list]) => ({ shape, rows: list })),
       passed,
-      failed,
+      failed: failed2,
       skipped,
       errors
     };
@@ -377,49 +377,78 @@
   });
 
   // tools/ide/web/testing-surface/src/log-tabs.ts
+  function failureRowsOf(rows) {
+    return rows.filter((row) => failed(row) || hasStatus(row, "unreached"));
+  }
+  function linesStateOf(rows) {
+    const failing = rows.filter(failed).length;
+    if (failing > 0) return { text: failText(failing), className: FAIL };
+    const unreached = rows.filter((row) => hasStatus(row, "unreached")).length;
+    if (unreached > 0) return { text: `${unreached} not reached`, className: WARN };
+    const passing = rows.filter((row) => hasStatus(row, "passed")).length;
+    return { text: passing > 0 ? `${passing} pass` : "", className: PASS };
+  }
   function logTabsOf(run, rows) {
     const tabs = [];
-    const add = (id, counts, holdsFailure) => {
+    const add = (id, state, counts, holdsFailure) => {
       tabs.push({
         id,
         title: TITLES[id],
+        state,
         counts: counts.filter(([text3]) => text3.length > 0).map(([text3, className]) => ({ text: text3, className })),
         holdsFailure
       });
     };
-    add("lines", [], rows.some((row) => row.kind === "result" && (row.result.status === "failed" || row.result.status === "error")));
+    add("lines", linesStateOf(rows), [], rows.some(failed));
     if (run.claims.length > 0 || run.claimsSummary !== void 0) {
-      const countClass = { held: "ts-count-pass", unproven: "ts-count-skip" };
+      const countClass = { held: PASS, unproven: QUIET };
       const header = claimsHeaderText(run.claimsSummary, run.claims).replace(/^claims:\s*/, "");
-      const broken = run.claims.some((claim) => (claim.locks ?? []).some((lock) => lock.outcome !== "held"));
+      const allHeld = run.claims.every((claim) => claim.verdict === "held");
+      const broken = run.claims.reduce(
+        (count, claim) => count + (claim.locks ?? []).filter((lock) => lock.outcome !== "held").length,
+        0
+      );
+      const state = broken > 0 ? { text: `${broken} lock${broken === 1 ? "" : "s"} broken`, className: FAIL } : run.claimsSummary !== void 0 ? { text: `${run.claimsSummary.held} of ${run.claimsSummary.declared} held`, className: allHeld ? PASS : QUIET } : { text: `${run.claims.length} so far`, className: QUIET };
       add(
         "claims",
-        run.claimsSummary !== void 0 ? [[header, run.claims.every((claim) => claim.verdict === "held") ? "ts-count-pass" : "ts-count-skip"]] : claimsCountsOf(run.claimsSummary, run.claims).map((entry) => [entry.text, countClass[entry.verdict]]),
-        broken
+        state,
+        run.claimsSummary !== void 0 ? [[header, allHeld ? PASS : QUIET]] : claimsCountsOf(run.claimsSummary, run.claims).map((entry) => [entry.text, countClass[entry.verdict]]),
+        broken > 0
       );
     }
     if (run.derived.length > 0 || run.derivedSummary !== void 0) {
       const groups = groupDerivedRows(run.derived);
+      const failing = groups.failed + groups.errors;
       const counts = [];
-      if (groups.passed > 0) counts.push([`${groups.passed} pass`, "ts-count-pass"]);
-      if (groups.failed > 0) counts.push([`${groups.failed} fail`, "ts-count-fail"]);
-      if (groups.errors > 0) counts.push([`${groups.errors} error${groups.errors === 1 ? "" : "s"}`, "ts-count-fail"]);
-      if (groups.skipped > 0) counts.push([`${groups.skipped} skipped`, "ts-count-skip"]);
-      if (run.derivedStale === true) counts.push(["story rebuilt since \u2014 unverified", "ts-count-skip"]);
-      add("derived", counts, groups.failed + groups.errors > 0);
+      if (groups.passed > 0) counts.push([`${groups.passed} pass`, PASS]);
+      if (groups.failed > 0) counts.push([`${groups.failed} fail`, FAIL]);
+      if (groups.errors > 0) counts.push([`${groups.errors} error${groups.errors === 1 ? "" : "s"}`, FAIL]);
+      if (groups.skipped > 0) counts.push([`${groups.skipped} skipped`, QUIET]);
+      if (run.derivedStale === true) counts.push(["story rebuilt since \u2014 unverified", QUIET]);
+      const state = failing > 0 ? { text: failText(failing), className: FAIL } : groups.passed > 0 ? { text: `${groups.passed} pass`, className: PASS } : { text: groups.skipped > 0 ? `${groups.skipped} skipped` : "", className: QUIET };
+      add("derived", state, counts, failing > 0);
     }
     if (run.derivedSummary !== void 0) {
-      const summary = run.derivedSummary;
+      const { endings, rooms } = run.derivedSummary;
       const parts = [];
-      if (summary.endings.declared > 0) parts.push(`endings ${summary.endings.reached}/${summary.endings.declared}`);
-      if (summary.rooms.declared > 0) parts.push(`rooms ${summary.rooms.entered}/${summary.rooms.declared}`);
+      if (endings.declared > 0) parts.push(`endings ${endings.reached}/${endings.declared}`);
+      if (rooms.declared > 0) parts.push(`rooms ${rooms.entered}/${rooms.declared}`);
+      const short = endings.reached < endings.declared ? `endings ${endings.reached}/${endings.declared}` : rooms.entered < rooms.declared ? `rooms ${rooms.entered}/${rooms.declared}` : void 0;
+      const state = short !== void 0 ? { text: short, className: QUIET } : { text: parts.length > 0 ? "complete" : "", className: PASS };
       if (run.derivedStale === true) parts.push("story rebuilt since \u2014 unverified");
-      add("coverage", [[parts.join(" \xB7 "), "ts-count-skip"]], false);
+      add("coverage", state, [[parts.join(" \xB7 "), QUIET]], false);
     }
     const lens = lensStatusOf(run);
     if (lens.kind === "refused" || lens.kind === "reported" || lens.kind === "absent") {
+      const summary = lensHeaderSummary(lens, run.lensFindings);
       const toWrite = lens.kind === "reported" && lensWriteRowsOf(run.lensFindings).length > 0;
-      add("lens", [[lensHeaderSummary(lens, run.lensFindings), toWrite ? "ts-count-warn" : "ts-count-skip"]], false);
+      const nothing = lens.kind === "reported" && !toWrite;
+      add(
+        "lens",
+        { text: nothing ? "nothing" : summary, className: toWrite ? WARN : QUIET },
+        [[summary, toWrite ? WARN : QUIET]],
+        false
+      );
     }
     return tabs;
   }
@@ -432,7 +461,7 @@
     if (choice !== void 0 && tabs.some((tab) => tab.id === choice)) return choice;
     return (tabs.find((tab) => tab.holdsFailure) ?? tabs[0]).id;
   }
-  var TITLES;
+  var TITLES, PASS, FAIL, WARN, QUIET, failed, hasStatus, failText;
   var init_log_tabs = __esm({
     "tools/ide/web/testing-surface/src/log-tabs.ts"() {
       "use strict";
@@ -442,10 +471,17 @@
       TITLES = {
         lines: "Lines",
         claims: "Claims",
-        derived: "Derived rules",
+        derived: "Story rules",
         coverage: "Coverage",
-        lens: "Lens"
+        lens: "Writing"
       };
+      PASS = "ts-count-pass";
+      FAIL = "ts-count-fail";
+      WARN = "ts-count-warn";
+      QUIET = "ts-count-skip";
+      failed = (row) => row.kind === "result" && (row.result.status === "failed" || row.result.status === "error");
+      hasStatus = (row, status) => row.kind === "result" && row.result.status === status;
+      failText = (count) => `${count} fail${count === 1 ? "s" : ""}`;
     }
   });
 
@@ -1074,7 +1110,7 @@
   });
 
   // tools/ide/web/testing-surface/src/run-log.ts
-  var RunLogView;
+  var NO_FAILING_LINE, RunLogView;
   var init_run_log = __esm({
     "tools/ide/web/testing-surface/src/run-log.ts"() {
       "use strict";
@@ -1084,6 +1120,7 @@
       init_log_tabs();
       init_run();
       init_run_snapshot();
+      NO_FAILING_LINE = "No line fails. The Lines tab in Tests lists every line with its mark.";
       RunLogView = class {
         constructor(delegate) {
           this.delegate = delegate;
@@ -1095,7 +1132,7 @@
          *  (open by default while they have gaps) — view ephemera. */
         closedCoverage = /* @__PURE__ */ new Set();
         /** The tab the author last picked, overriding the default (the first tab
-         *  that holds a failure, else Lines). View ephemera, never persisted. */
+         *  that holds a failure, else the first tab). View ephemera, never persisted. */
         tabChoice;
         /** The tab the failure walk is asking for while it stands on a derived
          *  rule's failure; it wins over the author's pick until the walk moves on
@@ -1154,15 +1191,16 @@
         }
         /**
          * The run (finding C-4; the August design's §7): it answers "do my
-         * tests pass?" first — one verdict line, then one row per line of the tree
-         * with its mark and its own turn count. A failing row adds its first
-         * failure, what the story printed there, the cause when the wire named
-         * one, and `+n more`; passing checks are never repeated here (the cards
-         * show them). The lines are the first of the log's tabs; claims, derived
-         * rules, coverage and the lens are a tab each when they have something to
-         * show, each title carrying its counts (AC-12 round 1, C-5). The tab that
-         * shows is the one the author picked, else the first that holds a failure,
-         * else Lines. A pending branch shows a dash.
+         * tests pass?" first. The verdict's words are the report group's strip's
+         * to say; here one row of cells says each category's state (`log-tabs.ts`):
+         * Lines always, then claims, story rules, coverage and writing, each when
+         * it has something to show (AC-12 round 1, C-5). The log lists no line
+         * that passed: the Tests tab's Lines tab marks every line with its verdict.
+         * A line that failed, errored or could not be reached is a row in the
+         * Lines tab here: its mark, its name and turn count, its first failure,
+         * what the story printed there, the cause when the wire named one, and
+         * `+n more`. The tab that shows is the one the author picked, else the
+         * first that holds a failure, else Lines.
          */
         renderRunColumn() {
           const results = document.getElementById("ts-run-results");
@@ -1182,15 +1220,14 @@
             results.appendChild(note);
           }
           const entries = runRowsOf(run, snapshot.lines);
+          const tabs = logTabsOf(run, entries);
+          const selected = selectedLogTab(tabs, this.walkTab ?? this.tabChoice);
+          results.appendChild(this.tabStrip(tabs, selected));
           const verdict = snapshot.verdict;
           const verdictEl = document.createElement("div");
           verdictEl.className = "ts-run-verdict";
           verdictEl.dataset.tsVerdict = verdict.tone;
           verdictEl.dataset.tsRunDone = String(run.tally !== void 0);
-          const verdictText = document.createElement("div");
-          verdictText.className = `ts-verdict-text${verdict.tone === "none" ? "" : ` ts-${verdict.tone}`}`;
-          verdictText.textContent = verdict.text;
-          verdictEl.appendChild(verdictText);
           if (verdict.detail.length > 0) {
             const detail = document.createElement("div");
             detail.className = "ts-verdict-detail";
@@ -1198,12 +1235,18 @@
             verdictEl.appendChild(detail);
           }
           results.appendChild(verdictEl);
-          const tabs = logTabsOf(run, entries);
-          const selected = selectedLogTab(tabs, this.walkTab ?? this.tabChoice);
-          results.appendChild(this.tabStrip(tabs, selected));
           const bodies = {
+            // Only the lines that need explaining are rows here; with none, one
+            // sentence says where every line is listed.
             lines: (host) => {
-              for (const entry of entries) host.appendChild(this.lineRow(entry));
+              const failing = failureRowsOf(entries);
+              for (const entry of failing) host.appendChild(this.lineRow(entry));
+              if (failing.length === 0) {
+                const none = document.createElement("div");
+                none.className = "ts-lines-none";
+                none.textContent = NO_FAILING_LINE;
+                host.appendChild(none);
+              }
             },
             claims: (host) => this.renderClaimsRows(host, run.claims),
             // The derived tier's rule-path ratio lives in its own tab, not in
@@ -1232,9 +1275,11 @@
           }
         }
         /**
-         * The log's tab strip: one button per tab, its title and then its counts,
-         * the selected one marked. Picking a tab is the author's choice and holds
-         * for the session, as an opened section's did.
+         * The log's tab strip: one cell per tab, in one row of equal widths, the
+         * selected one marked. A cell is the tab's title and, under it, its state,
+         * so every category's state shows without a click; the fuller counts are
+         * the cell's tooltip. Picking a tab is the author's choice and holds for
+         * the session, as an opened section's did.
          */
         tabStrip(tabs, selected) {
           const strip = document.createElement("div");
@@ -1253,19 +1298,11 @@
             const title = document.createElement("span");
             title.className = "ts-log-tab-title";
             title.textContent = tab.title;
-            button.appendChild(title);
-            if (tab.counts.length > 0) {
-              const counts = document.createElement("span");
-              counts.className = "ts-log-tab-counts";
-              for (const count of tab.counts) {
-                const span2 = document.createElement("span");
-                span2.className = count.className;
-                span2.textContent = count.text;
-                if (counts.childElementCount > 0) counts.append(" \xB7 ");
-                counts.appendChild(span2);
-              }
-              button.appendChild(counts);
-            }
+            const state = document.createElement("span");
+            state.className = `ts-log-tab-state ${tab.state.className}`;
+            state.textContent = tab.state.text;
+            button.append(title, state);
+            if (tab.counts.length > 0) button.title = tab.counts.map((count) => count.text).join(" \xB7 ");
             button.addEventListener("click", () => {
               this.tabChoice = tab.id;
               this.walkTab = void 0;
@@ -1582,7 +1619,7 @@
             note.textContent = "story rebuilt since this run \u2014 unverified";
             strip.appendChild(note);
           }
-          const ratioRow = (key, name, numerator, denominator, failed, hasDetail) => {
+          const ratioRow = (key, name, numerator, denominator, failed2, hasDetail) => {
             const open = hasDetail && !this.closedCoverage.has(key);
             const rowEl = document.createElement("button");
             rowEl.type = "button";
@@ -1596,8 +1633,8 @@
             label.textContent = name;
             const bar = document.createElement("span");
             bar.className = "ts-cov-bar";
-            const passWidth = denominator > 0 ? (numerator - failed) / denominator * 100 : 0;
-            const failWidth = denominator > 0 ? failed / denominator * 100 : 0;
+            const passWidth = denominator > 0 ? (numerator - failed2) / denominator * 100 : 0;
+            const failWidth = denominator > 0 ? failed2 / denominator * 100 : 0;
             const pass = document.createElement("span");
             pass.className = "ts-cov-pass";
             pass.style.width = `${Math.max(0, passWidth)}%`;
@@ -1695,6 +1732,8 @@
         /** The failure header: count, step buttons, the switch and its field (ADR-357 D6). */
         renderFailureNav() {
           const nav = this.snapshot.failures;
+          const row = document.getElementById("ts-fail-nav");
+          if (row) row.hidden = !nav.canStep && !nav.only;
           const count = document.getElementById("ts-fail-count");
           if (count) count.textContent = nav.count;
           for (const id of ["ts-fail-prev", "ts-fail-next"]) {

@@ -845,11 +845,13 @@ body.ts-busy .ts-outline-here::after {
 .ts-lens-card .ts-lens-offer { font-size: 10px; padding-top: 1px; }
 
 /* ── the run column's verdict, line rows and folding sections (finding C-4) ── */
-.ts-run-verdict { padding: 4px 0 10px; border-bottom: 1px solid var(--ts-border); display: flex; flex-direction: column; gap: 2px; }
-.ts-verdict-text { font-size: 14px; font-weight: 700; color: var(--ts-fg); }
-.ts-verdict-text.ts-pass { color: var(--ts-assert); }
-.ts-verdict-text.ts-fail { color: var(--ts-fail); }
+/* The verdict's words are the report group's strip's; this element holds only
+   the verdict's detail, and takes no room when there is none. */
+.ts-run-verdict { padding: 6px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.ts-run-verdict:empty { display: none; }
 .ts-verdict-detail { font-size: 10.5px; color: var(--ts-fg-dim); }
+.ts-fail-nav[hidden] { display: none; }
+.ts-lines-none { font-size: 11px; color: var(--ts-fg-dim); padding: 4px 0; }
 .ts-line-row { padding: 3px 0; border-bottom: none; }
 .ts-line-row .ts-head { display: flex; gap: 6px; align-items: baseline; }
 .ts-line-row .ts-name { flex: 1; font-weight: 400; font-size: 11.5px; }
@@ -863,18 +865,32 @@ body.ts-busy .ts-outline-here::after {
 .ts-line-row .ts-why.ts-fail { color: var(--ts-fail); }
 .ts-line-row .ts-got { color: var(--ts-fg-dim); white-space: pre-wrap; }
 .ts-line-row.ts-stale .ts-line-mark { opacity: 0.45; }
-/* The log's tabs (AC-12 round 1, C-5): Lines, Claims, Derived rules, Coverage,
-   Lens. They share the Lines and Cards tabs' look; a title carries its counts,
-   so the strip wraps where the group is narrow, and it stays in view while
-   its pane scrolls. */
+/* The log's tabs (AC-12 round 1, C-5): Lines, Claims, Story rules, Coverage,
+   Writing. One row of cells of equal width that never wraps: a cell is the
+   tab's title and, under it, its state, each cut with an ellipsis when the
+   group is too narrow for it. The row is drawn like the app's own strips
+   (the interface font, the selected tab underlined) and spans the page; it
+   stays in view while its pane scrolls. */
 .ts-log-tabs {
-  display: flex; flex-wrap: wrap; margin-top: 8px;
+  display: flex; flex-wrap: nowrap; margin: 0 -12px;
   position: sticky; top: -8px; z-index: 1;
-  background: var(--ts-block-bg);
+  background: var(--ts-rail-bg);
   border-bottom: 1px solid var(--ts-border);
 }
-.ts-log-tab { max-width: none; display: flex; align-items: baseline; gap: 6px; }
-.ts-log-tab-counts { font-size: 11px; }
+.ts-log-tabs:first-child { margin-top: -8px; }
+.ts-log-tab {
+  flex: 1 1 0; min-width: 0; max-width: none;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+  padding: 5px 10px;
+  border-top: none; border-bottom: 2px solid transparent;
+  text-align: left;
+}
+.ts-log-tab.ts-tab-selected { border-bottom-color: var(--ts-accent); }
+.ts-log-tab-title, .ts-log-tab-state { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-log-tab-title { font-size: 12px; }
+.ts-log-tab.ts-tab-selected .ts-log-tab-title { font-weight: 600; }
+.ts-log-tab-state { font-size: 11px; min-height: 14px; }
 .ts-log-pane { padding: 6px 0 8px; }
 .ts-log-pane[hidden] { display: none; }
 .ts-derived-ratio { font-size: 10.5px; color: var(--ts-fg-dim); padding: 0 0 4px; }

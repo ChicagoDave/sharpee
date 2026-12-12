@@ -320,18 +320,40 @@ public partial class ShellWindow
 
     /// <summary>
     /// The Test run log's tabs on the real page (AC-12 round 1, C-5): the categories are
-    /// tabs with their counts in the titles, one pane shows at a time, and a click on a tab
-    /// shows that tab's pane and hides the rest. The last tab is picked, then Lines again,
-    /// so the log is left as it was found. It logs one "tests: test run log tabs:" line,
-    /// which tools/ide/check-real-pages.sh judges; change the wording there and here together.
+    /// tabs in one row, each its title alone, the counts open the panes, one pane shows at a
+    /// time, and a click on a tab shows that tab's pane and hides the rest. The last tab is
+    /// picked, then Lines again, so the log is left as it was found. It logs one
+    /// "tests: test run log tabs:" line, which tools/ide/check-real-pages.sh judges; change
+    /// the wording there and here together.
     /// </summary>
     private async Task ProbeLogTabsAsync()
     {
-        // A tab's whole text is its title and then its counts.
         var strip = await AnswerAsync(TestRunWeb,
-            "Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab')).map(function(t){"
-            + "var n=t.querySelector('.ts-log-tab-title'),c=t.querySelector('.ts-log-tab-counts');"
-            + "return (n?n.textContent:'')+(c?' ['+c.textContent+']':'');}).join(' | ')");
+            "Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab-title')).map(function(e){return e.textContent;}).join(' | ')");
+        // A tab is its title alone: its whole text, less the mark a failure puts before
+        // it, is the title. Counts drawn in a tab again would make this False.
+        var titlesAlone = await AnswerAsync(TestRunWeb,
+            "(function(){var t=Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab'));"
+            + "return t.length>0&&t.every(function(b){var n=b.querySelector('.ts-log-tab-title'),m=b.querySelector('.ts-log-tab-mark');"
+            + "return n!==null&&b.textContent===(m?m.textContent:'')+n.textContent;})?'True':'False';})()");
+        // ONE ROW, AT ANY WIDTH. Every tab has the same top as the page stands, and still
+        // has it with the strip squeezed to 120 px, which is narrower than any two tabs: a
+        // strip that wraps puts each tab on its own row there, however wide this window
+        // happens to be. The strip's width is put back. The page is read where it stands,
+        // and while its group is folded or on another tab it is 0 px wide, so the first
+        // reading can be a squeezed one too; the line says the width it found and the
+        // width the tabs need.
+        var oneRow = await AnswerAsync(TestRunWeb,
+            "(function(){var s=document.getElementById('ts-log-tabs');if(!s)return 'no strip';"
+            + "var tops=function(){return Array.from(s.querySelectorAll('.ts-log-tab')).map(function(t){return Math.round(t.getBoundingClientRect().top);});};"
+            + "var same=function(a){return a.length>1&&a.every(function(v){return v===a[0];});};"
+            + "var wide=tops();var was=s.style.width;s.style.width='120px';var narrow=tops();s.style.width=was;"
+            + "return 'one row='+(same(wide)?'True':'False')+', in a strip 120 px wide='+(same(narrow)?'True':'False')"
+            + "+'; the strip is '+s.clientWidth+' px wide and its tabs '+s.scrollWidth+' px';})()");
+        var paneCounts = await AnswerAsync(TestRunWeb,
+            "Array.from(document.querySelectorAll('#ts-run-results .ts-log-pane')).map(function(p){"
+            + "var c=p.querySelector('.ts-log-pane-counts'),n=document.querySelector('#ts-log-tab-'+p.dataset.tsSection+' .ts-log-tab-title');"
+            + "return c?(n?n.textContent:p.dataset.tsSection)+' ['+c.textContent+']':'';}).filter(function(x){return x.length>0;}).join(', ')");
         var folds = await AnswerAsync(TestRunWeb, "String(document.querySelectorAll('#ts-run-results .ts-run-fold, #ts-run-results .ts-fold-head').length)");
         var atFirst = await AnswerAsync(TestRunWeb, LogTabShowingScript);
         var last = await AnswerAsync(TestRunWeb,
@@ -354,7 +376,8 @@ public partial class ShellWindow
         await EvaluateAsync(TestRunWeb, "(function(){var t=document.getElementById('ts-log-tab-lines'); if(t) t.click(); return true;})()");
         await Task.Delay(100);
         var afterLines = await AnswerAsync(TestRunWeb, LogTabShowingScript);
-        _log.Line($"  tests: test run log tabs: {strip}; folding sections left: {folds}; showing {atFirst}; "
+        _log.Line($"  tests: test run log tabs: {strip}; titles alone={titlesAlone}; {oneRow}; "
+                  + $"counts in the panes: {paneCounts}; folding sections left: {folds}; showing {atFirst}; "
                   + $"picked {last}: showing {afterPick}, that tab alone={afterPick == $"{last}; panes shown: {last}"}; "
                   + $"after a new snapshot (drawn={redrawn}, switch put back={putBack}): showing {afterSnapshot}, "
                   + $"still that tab alone={afterSnapshot == $"{last}; panes shown: {last}"}; "

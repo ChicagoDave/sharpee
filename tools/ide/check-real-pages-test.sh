@@ -50,7 +50,7 @@ cat > "$GOOD" <<'LOG'
 [  39.909s]   tests: run from the strip with Play selected: before Run, verdict "✓ All 4 lines pass"; started=True, button read Running=True
 [  40.821s]   tests: run finished=True, work tab still Play; strip verdict "✓ All 4 lines pass", button Run; report group folded
 [  40.821s]   tests: test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True, tabs Lines, Derived rules, Coverage, Lens
-[  40.955s]   tests: test run log tabs: Lines | Derived rules [3 pass] | Coverage [endings 1/1 · rooms 4/4] | Lens [nothing to write]; folding sections left: 0; showing Lines; panes shown: Lines; picked Lens: showing Lens; panes shown: Lens, that tab alone=True; after a new snapshot (drawn=True, switch put back=True): showing Lens; panes shown: Lens, still that tab alone=True; picked Lines again: showing Lines; panes shown: Lines, Lines alone=True
+[  40.955s]   tests: test run log tabs: Lines | Derived rules | Coverage | Lens; titles alone=True; one row=True, in a strip 120 px wide=True; the strip is 0 px wide and its tabs 319 px; counts in the panes: Derived rules [3 pass], Coverage [endings 1/1 · rooms 4/4], Lens [nothing to write]; folding sections left: 0; showing Lines; panes shown: Lines; picked Lens: showing Lens; panes shown: Lens, that tab alone=True; after a new snapshot (drawn=True, switch put back=True): showing Lens; panes shown: Lens, still that tab alone=True; picked Lines again: showing Lines; panes shown: Lines, Lines alone=True
 [  41.213s]   span click: "orchard.story:41" in the Coverage tab, its pane shown=True → orchard.story:41 (revealed)
 [  55.978s]   tests: log row clicked (main line): Tests came forward=True, settled=True, Cards title "Cards (main line)", names that line=True, changed from "Cards (wait)"=True, showing cards
 [  55.978s]   tests: the row's line's visit ended: driver: boot line orcmain1: ended on its own cards
@@ -270,11 +270,30 @@ with_line_changed "picked Lines again: showing Lines; panes shown: Lines, Lines 
 judged "fails when picking Lines again did not bring the lines back" \
   1 "did not show the lines alone" "$SCRATCH/log-lines-not-back.log"
 
-# Titles drawn without their counts: every " [..]" taken off the tabs line.
-sed '/test run log tabs/s/ \[[^]]*\]//g' "$GOOD" > "$SCRATCH/log-tabs-no-counts.log"
-cmp -s "$GOOD" "$SCRATCH/log-tabs-no-counts.log" && { echo "the no-counts log is the good log" >&2; exit 1; }
-judged "fails when no tab's title carries its counts" \
-  1 "no tab of the Test run log carries its counts in its title" "$SCRATCH/log-tabs-no-counts.log"
+# The strip as David read it on 2026-12-11: a tab to a row once the group is
+# narrow, though one row in a window wide enough to hold them.
+with_line_changed "one row=True, in a strip 120 px wide=True" "one row=True, in a strip 120 px wide=False" "$SCRATCH/log-tabs-wrap-narrow.log"
+judged "fails when the log's tabs wrap in a narrow strip" \
+  1 "the Test run log's tabs are not one row at any width" "$SCRATCH/log-tabs-wrap-narrow.log"
+
+with_line_changed "one row=True, in a strip 120 px wide=True" "one row=False, in a strip 120 px wide=False" "$SCRATCH/log-tabs-wrap.log"
+judged "fails when the log's tabs are not one row" \
+  1 "the Test run log's tabs are not one row at any width" "$SCRATCH/log-tabs-wrap.log"
+
+with_line_changed "Lens; titles alone=True; one row" "Lens; one row" "$SCRATCH/log-tabs-row-unread.log"
+judged "fails when nothing says each tab is its title alone" \
+  1 "a tab of the Test run log carries more than its title" "$SCRATCH/log-tabs-row-unread.log"
+
+# A tab drawn with its counts again.
+with_line_changed "titles alone=True" "titles alone=False" "$SCRATCH/log-tabs-with-counts.log"
+judged "fails when a tab carries its counts" \
+  1 "a tab of the Test run log carries more than its title" "$SCRATCH/log-tabs-with-counts.log"
+
+# Panes drawn without their counts: every " [..]" taken off the tabs line.
+sed '/test run log tabs/s/ \[[^]]*\]//g' "$GOOD" > "$SCRATCH/log-panes-no-counts.log"
+cmp -s "$GOOD" "$SCRATCH/log-panes-no-counts.log" && { echo "the no-counts log is the good log" >&2; exit 1; }
+judged "fails when no pane opens with its counts" \
+  1 "no pane of the Test run log opens with its category's counts" "$SCRATCH/log-panes-no-counts.log"
 
 with_line_changed "showing Lines; panes shown: Lines; picked Lens" "showing Lines; panes shown: Lines, Lens; picked Lens" "$SCRATCH/log-arrived-two.log"
 judged "fails when the log arrived showing two panes" \

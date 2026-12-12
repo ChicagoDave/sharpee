@@ -34,11 +34,14 @@ import {
   lensFixOffer, lensFoldStripsOf, lensFoldText, lensSoundnessLines, lensSourceLabel, lensSourceRequest,
   lensStatusOf, lensWriteRowsOf, type LensFindingRow, type LensStatus, type SourceRange, type SourceRequest,
 } from './lens';
-import { logTabsOf, selectedLogTab, walkTabAfter, type LogTab, type LogTabId } from './log-tabs';
+import { failureRowsOf, logTabsOf, selectedLogTab, walkTabAfter, type LogTab, type LogTabId } from './log-tabs';
 import {
   firstFailureOutput, firstFailureText, runRowVisitTarget, runRowsOf, type RunColumnRow, type RunColumnState, type RunVisitTarget,
 } from './run';
 import { emptyRunLogSnapshot, runStateOfSnapshot, type RunLogSnapshot } from './run-snapshot';
+
+/** What the Lines tab says when no line needs explaining. */
+export const NO_FAILING_LINE = 'No line fails. The Lines tab in Tests lists every line with its mark.';
 
 /** Gesture sink — the log's entry module posts each of these to the host. */
 export interface RunLogDelegate {
@@ -66,7 +69,7 @@ export class RunLogView {
    *  (open by default while they have gaps) — view ephemera. */
   private closedCoverage = new Set<string>();
   /** The tab the author last picked, overriding the default (the first tab
-   *  that holds a failure, else Lines). View ephemera, never persisted. */
+   *  that holds a failure, else the first tab). View ephemera, never persisted. */
   private tabChoice: LogTabId | undefined;
   /** The tab the failure walk is asking for while it stands on a derived
    *  rule's failure; it wins over the author's pick until the walk moves on
@@ -140,15 +143,16 @@ export class RunLogView {
 
   /**
    * The run (finding C-4; the August design's §7): it answers "do my
-   * tests pass?" first — one verdict line, then one row per line of the tree
-   * with its mark and its own turn count. A failing row adds its first
-   * failure, what the story printed there, the cause when the wire named
-   * one, and `+n more`; passing checks are never repeated here (the cards
-   * show them). The lines are the first of the log's tabs; claims, derived
-   * rules, coverage and the lens are a tab each when they have something to
-   * show, each title carrying its counts (AC-12 round 1, C-5). The tab that
-   * shows is the one the author picked, else the first that holds a failure,
-   * else Lines. A pending branch shows a dash.
+   * tests pass?" first. The verdict's words are the report group's strip's
+   * to say; here one row of cells says each category's state (`log-tabs.ts`):
+   * Lines always, then claims, story rules, coverage and writing, each when
+   * it has something to show (AC-12 round 1, C-5). The log lists no line
+   * that passed: the Tests tab's Lines tab marks every line with its verdict.
+   * A line that failed, errored or could not be reached is a row in the
+   * Lines tab here: its mark, its name and turn count, its first failure,
+   * what the story printed there, the cause when the wire named one, and
+   * `+n more`. The tab that shows is the one the author picked, else the
+   * first that holds a failure, else Lines.
    */
   private renderRunColumn(): void {
     const results = document.getElementById('ts-run-results');
@@ -177,19 +181,24 @@ export class RunLogView {
     // derived label stay two rows (GH #494).
     const entries = runRowsOf(run, snapshot.lines);
 
-    // The verdict is the Testing page's own (`runHeadlineOf`), carried in the
-    // snapshot, so this headline and the report group's strip read alike.
+    // The tabs (`log-tabs.ts`): Lines always, then each category that has
+    // something to show, each a cell that says its own state. Every tab's
+    // pane is on the page and all but the selected one are hidden, so picking
+    // a tab draws nothing new.
+    const tabs = logTabsOf(run, entries);
+    const selected = selectedLogTab(tabs, this.walkTab ?? this.tabChoice);
+    results.appendChild(this.tabStrip(tabs, selected));
+
+    // The verdict's words are said once, by the report group's strip, which
+    // the snapshot's verdict also feeds; they are not repeated here. This
+    // element carries the verdict's tone and whether the run closed cleanly
+    // (`run-end` folded), which the real-path harnesses wait on, and shows
+    // the verdict's detail when it has one.
     const verdict = snapshot.verdict;
     const verdictEl = document.createElement('div');
     verdictEl.className = 'ts-run-verdict';
     verdictEl.dataset.tsVerdict = verdict.tone;
-    // The run closed cleanly (`run-end` folded): what the real-path harnesses
-    // wait on, as they once waited on the footer tally this verdict replaced.
     verdictEl.dataset.tsRunDone = String(run.tally !== undefined);
-    const verdictText = document.createElement('div');
-    verdictText.className = `ts-verdict-text${verdict.tone === 'none' ? '' : ` ts-${verdict.tone}`}`;
-    verdictText.textContent = verdict.text;
-    verdictEl.appendChild(verdictText);
     if (verdict.detail.length > 0) {
       const detail = document.createElement('div');
       detail.className = 'ts-verdict-detail';
@@ -198,15 +207,19 @@ export class RunLogView {
     }
     results.appendChild(verdictEl);
 
-    // The tabs (`log-tabs.ts`): Lines always, then each category that has
-    // something to show. Every tab's pane is on the page and all but the
-    // selected one are hidden, so picking a tab draws nothing new.
-    const tabs = logTabsOf(run, entries);
-    const selected = selectedLogTab(tabs, this.walkTab ?? this.tabChoice);
-    results.appendChild(this.tabStrip(tabs, selected));
-
     const bodies: Record<LogTabId, (host: HTMLElement) => void> = {
-      lines: (host) => { for (const entry of entries) host.appendChild(this.lineRow(entry)); },
+      // Only the lines that need explaining are rows here; with none, one
+      // sentence says where every line is listed.
+      lines: (host) => {
+        const failing = failureRowsOf(entries);
+        for (const entry of failing) host.appendChild(this.lineRow(entry));
+        if (failing.length === 0) {
+          const none = document.createElement('div');
+          none.className = 'ts-lines-none';
+          none.textContent = NO_FAILING_LINE;
+          host.appendChild(none);
+        }
+      },
       claims: (host) => this.renderClaimsRows(host, run.claims),
       // The derived tier's rule-path ratio lives in its own tab, not in
       // Coverage, so the number appears once (finding C-6).
@@ -235,9 +248,11 @@ export class RunLogView {
   }
 
   /**
-   * The log's tab strip: one button per tab, its title and then its counts,
-   * the selected one marked. Picking a tab is the author's choice and holds
-   * for the session, as an opened section's did.
+   * The log's tab strip: one cell per tab, in one row of equal widths, the
+   * selected one marked. A cell is the tab's title and, under it, its state,
+   * so every category's state shows without a click; the fuller counts are
+   * the cell's tooltip. Picking a tab is the author's choice and holds for
+   * the session, as an opened section's did.
    */
   private tabStrip(tabs: readonly LogTab[], selected: LogTabId): HTMLElement {
     const strip = document.createElement('div');
@@ -256,19 +271,11 @@ export class RunLogView {
       const title = document.createElement('span');
       title.className = 'ts-log-tab-title';
       title.textContent = tab.title;
-      button.appendChild(title);
-      if (tab.counts.length > 0) {
-        const counts = document.createElement('span');
-        counts.className = 'ts-log-tab-counts';
-        for (const count of tab.counts) {
-          const span = document.createElement('span');
-          span.className = count.className;
-          span.textContent = count.text;
-          if (counts.childElementCount > 0) counts.append(' · ');
-          counts.appendChild(span);
-        }
-        button.appendChild(counts);
-      }
+      const state = document.createElement('span');
+      state.className = `ts-log-tab-state ${tab.state.className}`;
+      state.textContent = tab.state.text;
+      button.append(title, state);
+      if (tab.counts.length > 0) button.title = tab.counts.map((count) => count.text).join(' · ');
       button.addEventListener('click', () => {
         this.tabChoice = tab.id;
         this.walkTab = undefined;
@@ -729,6 +736,10 @@ export class RunLogView {
   /** The failure header: count, step buttons, the switch and its field (ADR-357 D6). */
   private renderFailureNav(): void {
     const nav = this.snapshot.failures;
+    // The row is there only while it has something to do: a failure to step
+    // to, or the switch left on, which the author must be able to turn off.
+    const row = document.getElementById('ts-fail-nav');
+    if (row) row.hidden = !nav.canStep && !nav.only;
     const count = document.getElementById('ts-fail-count');
     if (count) count.textContent = nav.count;
     for (const id of ['ts-fail-prev', 'ts-fail-next']) {

@@ -199,8 +199,9 @@ judge_tests() {
     *) fails "the Test run log and the strip do not word the verdict the same: $(said "$drawn"). Log: $log" ;;
   esac
 
-  # The log's categories are tabs (AC-12 round 1, C-5): Lines first, no folding
-  # section left, and a tab picked shows its pane alone.
+  # The log's categories are tabs (AC-12 round 1, C-5): Lines first, in one row
+  # at any width, each tab its title alone, no folding section left, and a tab
+  # picked shows its pane alone.
   local tabs_line
   tabs_line="$(grep -F -m1 -- "$TESTS_LOG_TABS" "$log" || true)"
   [ -n "$tabs_line" ] \
@@ -213,12 +214,23 @@ judge_tests() {
     *'; folding sections left: 0; '*) ;;
     *) fails "the Test run log still draws a folding section: $(said "$tabs_line"). Log: $log" ;;
   esac
-  # A title carries its counts: at least one tab of the strip draws them.
-  local strip
-  strip="$(printf '%s' "$tabs_line" | sed -n 's/.*test run log tabs: \(.*\); folding sections left.*/\1/p')"
-  case "$strip" in
+  # The tabs are one row, as the page stands and with the strip squeezed
+  # narrower than two tabs. A strip that wraps reads as a list: that is what
+  # the titles that carried their counts did (David, 2026-12-11).
+  case "$tabs_line" in
+    *'; one row=True, in a strip 120 px wide=True; '*) ;;
+    *) fails "the Test run log's tabs are not one row at any width: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  case "$tabs_line" in
+    *'; titles alone=True; '*) ;;
+    *) fails "a tab of the Test run log carries more than its title: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  # The counts open the panes: at least one pane draws them.
+  local pane_counts
+  pane_counts="$(printf '%s' "$tabs_line" | sed -n 's/.*; counts in the panes: \(.*\); folding sections left.*/\1/p')"
+  case "$pane_counts" in
     *' ['*']'*) ;;
-    *) fails "no tab of the Test run log carries its counts in its title: $(said "$tabs_line"). Log: $log" ;;
+    *) fails "no pane of the Test run log opens with its category's counts: $(said "$tabs_line"). Log: $log" ;;
   esac
   # On arrival one tab is selected and its pane alone shows.
   local arrived_on arrived_panes
