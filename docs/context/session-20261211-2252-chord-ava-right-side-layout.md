@@ -180,3 +180,219 @@ The two titles ("Story rules", "Writing"); the Coverage cell showing the first m
 **Progressive update**: 2026-12-12 — the real-page gate updated for the cells and passing; issue 914 filed; four refinements built (appended by the main session over `06e207b7c`).
 
 **Progressive update**: session completed 2026-12-12 02:55 — second terminal write: the gate work and the four refinements folded into the sections, vitest 372 and gate tests 111 re-run by the writer, Status INCOMPLETE.
+
+## Activity Log (auto-captured)
+```
+[04:52:43] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -5
+[04:53:19] EDIT: File written — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[05:01:38] EDIT: File changed via Bash — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[05:04:53] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[05:04:53] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[05:04:53] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[05:04:54] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[05:04:54] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[05:04:54] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[05:05:28] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[05:05:28] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[05:05:28] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[05:05:28] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/log-tabs.ts
+[05:05:28] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/run-log.ts
+[05:05:28] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/surface.css
+[05:05:40] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[05:05:40] EDIT: File edited — tools/ide/check-real-pages.sh
+[05:05:40] EDIT: File edited — tools/ide/check-real-pages.sh
+[05:05:56] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[05:05:56] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[05:05:56] EDIT: File changed via Bash — tools/ide/check-real-pages-test.sh
+[05:05:56] EDIT: File changed via Bash — tools/ide/check-real-pages.sh
+[05:05:56] EDIT: File changed via Bash — tools/ide/check-real-pages-test.sh
+[05:05:56] EDIT: File changed via Bash — tools/ide/check-real-pages.sh
+[05:06:09] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[05:06:10] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/testing-surface/surface.css
+[05:06:10] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/testing-surface/surface.js
+[05:06:10] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[05:06:18] TEST: Tests passed — 33 passed 362 passed
+[05:06:23] TEST: Tests passed — 100 passed 0 failed
+[05:09:31] EDIT: File edited — tools/ide/PaneHost/Resources/testing-surface/surface.css
+[05:10:04] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[05:10:05] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[05:10:31] TEST: Tests passed — 100 passed 0 failed
+[05:10:53] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[05:10:53] EDIT: File edited — tools/ide/check-real-pages.sh
+[05:10:53] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[05:11:06] BUILD: Build passed — npx tsc --noEmit -p tools/ide/web/testing-surface/tsconfig.json && echo "tsc exi
+[05:12:58] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/LogTabsWrapped.dc.html
+[05:13:09] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/LogTabsOneRow.dc.html
+[05:13:20] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/LogTabsAppStrip.dc.html
+[05:13:31] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/LogTabsInGroupStrip.dc.html
+[05:13:43] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[05:13:45] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[05:13:54] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[05:14:26] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[05:14:27] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[05:14:27] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[05:14:27] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[05:53:05] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/LogTabsWrapped.dc.html
+[05:53:07] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/LogTabsOneRow.dc.html
+[05:53:09] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/LogTabsAppStrip.dc.html
+[05:53:10] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/LogTabsInGroupStrip.dc.html
+[05:53:13] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[05:53:14] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[05:55:40] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/dump/dump.ts
+[05:55:44] BUILD: Build failed — cd /Users/david/repos/sharpee && npx esbuild /private/tmp/claude-501/s/236852273
+[05:56:46] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/dump/make_boards.py
+[05:56:56] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[05:56:58] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[05:57:08] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[05:57:25] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[06:08:22] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[06:08:23] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[06:08:28] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[06:08:39] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[06:49:03] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[06:49:48] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[06:49:48] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:49] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:49] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:49] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:49] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:50] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:50] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:50] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:50] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[06:49:55] BUILD: Build passed — cd /Users/david/repos/sharpee && npx tsc --noEmit -p tools/ide/web/testing-surfa
+[06:50:07] TEST: Tests passed — 33 passed 367 passed
+[06:50:27] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[06:50:28] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[06:54:07] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[07:33:11] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[07:46:42] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/dump/make_cells.py
+[07:46:49] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[07:46:50] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[07:46:58] EDIT: File edited — /private/tmp/claude-501/s/236852273254/scratchpad/canvas/project/canvas.json
+[07:47:06] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[07:54:41] EDIT: File written — tools/ide/web/testing-surface/src/log-tabs.ts
+[07:55:04] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[07:55:04] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[07:55:04] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[07:55:05] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[07:55:12] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[07:55:13] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[07:55:40] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[07:55:40] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[07:55:40] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[07:56:32] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:56:58] EDIT: File written — docs/brainstorm/phrase-studio/README.md
+[07:57:05] EDIT: File edited — docs/brainstorm/phrase-studio/README.md
+[07:57:31] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:57:32] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:57:32] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:57:32] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:57:32] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:57:33] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:57:33] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:57:33] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[07:57:36] BUILD: Build passed — cd /Users/david/repos/sharpee && npx tsc --noEmit -p tools/ide/web/testing-surfa
+[07:57:36] EDIT: File changed via Bash — docs/brainstorm/phrase-studio/README.md
+[07:57:46] TEST: Tests passed — 33 passed 372 passed
+[07:58:27] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[07:58:27] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[07:59:45] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/issue-gate.md
+[08:02:36] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[08:04:14] EDIT: File written — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[08:04:20] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[08:04:20] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[08:05:15] EDIT: File written — .commit-files
+[08:05:15] EDIT: File written — .commit-msg
+[08:05:19] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+[08:07:48] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[08:07:48] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[08:07:48] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[08:07:48] EDIT: File edited — tools/ide/web/testing-surface/src/run-log.ts
+[08:07:49] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/run-log.ts
+[08:08:19] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:08:19] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:08:19] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:08:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:08:20] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:08:31] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:08:32] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:08:32] EDIT: File edited — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:09:01] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:01] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:25] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:26] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:26] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:26] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:26] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:27] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:27] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:40] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:40] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:09:51] EDIT: File edited — tools/ide/linux/run-in-container.sh
+[08:09:59] BUILD: Build passed — cd /Users/david/repos/sharpee && npx tsc --noEmit -p tools/ide/web/testing-surfa
+[08:09:59] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/testing-surface/surface.js
+[08:09:59] EDIT: File changed via Bash — tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs
+[08:09:59] EDIT: File changed via Bash — tools/ide/check-real-pages.sh
+[08:09:59] EDIT: File changed via Bash — tools/ide/linux/run-in-container.sh
+[08:10:26] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:10:27] TEST: Tests failed — 1 failing
+[08:11:33] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:33] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:33] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:33] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:34] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:34] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:34] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:34] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:35] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:55] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:56] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:56] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:56] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:56] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:11:57] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:12:01] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee && bash tools/ide/check-real-pages-test.sh | grep 
+[08:12:01] EDIT: File changed via Bash — tools/ide/check-real-pages-test.sh
+[08:12:13] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:12:20] TEST: Tests passed — 105 passed 0 failed
+[08:12:42] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:12:49] TEST: Tests failed — 110 passed 1 failed
+[08:12:49] EDIT: File changed via Bash — test-stories/orchard/orchard.tests/orccomb1.json
+[08:13:05] EDIT: File edited — tools/ide/check-real-pages.sh
+[08:13:13] TEST: Tests passed — 111 passed 0 failed
+[08:16:29] EDIT: File written — /private/tmp/claude-501/s/236852273254/scratchpad/issue-gate-passing.md
+[08:16:54] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[08:16:57] EDIT: File changed via Bash — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[08:17:05] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[08:17:44] EDIT: File changed via Bash — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[08:17:48] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[08:40:33] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[08:40:33] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[08:40:33] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[08:40:33] EDIT: File edited — tools/ide/web/testing-surface/src/log-tabs.ts
+[08:40:34] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/log-tabs.ts
+[08:40:50] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[08:40:50] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[08:40:50] EDIT: File edited — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[08:40:50] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[08:40:51] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[08:40:51] EDIT: File edited — tools/ide/check-real-pages-test.sh
+[08:41:07] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[08:41:08] EDIT: File edited — tools/ide/web/testing-surface/src/surface.css
+[08:41:20] BUILD: Build passed — cd /Users/david/repos/sharpee && npx tsc --noEmit -p tools/ide/web/testing-surfa
+[08:41:20] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/testing-surface/surface.css
+[08:41:20] EDIT: File changed via Bash — tools/ide/web/testing-surface/src/surface.css
+[08:41:20] EDIT: File changed via Bash — tools/ide/web/testing-surface/tests/log-tabs.test.ts
+[08:48:39] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[08:48:39] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[08:50:02] EDIT: File edited — docs/work/chord-ava-right-side-layout/plan-20261205-build-adr-411.md
+[08:53:28] TEST: Tests passed — 33 passed 372 passed
+[08:53:34] TEST: Tests passed — 111 passed 0 failed
+[08:54:46] EDIT: File written — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[08:54:51] EDIT: File edited — docs/context/session-20261211-2252-chord-ava-right-side-layout.md
+[08:55:55] TEST: Tests failed — 7 passed 70 passed
+[08:56:55] EDIT: File written — .commit-files
+[08:56:55] EDIT: File written — .commit-msg
+[08:56:59] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

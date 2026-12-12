@@ -77,6 +77,20 @@ The log shows what the column shows today: the verdict, one row per line, a fail
 
 What a test run finds stays in the log and is not a Research question: rooms no test entered, endings no test reached, rule paths no test exercised, and missing singular or plural forms. Research answers come from the last build; these come from the last test run, which can be older than the build or not exist. David, offered the log, Research, or the log with a linking row in Research: "a" (they stay in the Test run log; 2026-12-04, session 73a653). Research carries no row for them.
 
+**Dated note, 2026-12-12 (sessions de5772 and 9f0eef): the log's parts are tabs, drawn as one row of cells, and its text is set as the cards' is.** Reading the AC-12 package, David: "The test run categories are still listed vertically and I asked for tabs" (2026-12-11). What was built, at his "build it" to two boards drawn from a second opinion he had asked for (2026-12-12, session de5772):
+
+- **One row of cells is the tab row.** Lines, Claims, Story rules, Coverage and Writing, each a title and under it a short state ("11 pass", "8 of 8 held", "endings 2/3", "no suggestions"). A cell is shown only for a part the run reported. The row never wraps; a title or a state too long for its cell ends in an ellipsis.
+- **Lines lists only the lines that failed, errored or were not reached**, and says one sentence when there are none. So "one row per line" above and in AC-4 now reads: one row per line that did not pass. Every line's pass or fail is on the Tests tab's Lines tab.
+- **"Story rules" and "Writing" are the titles of what this record calls the derived rules and the lens.** They were Claude's choice. David was not asked to rule on them one by one; he read them in every build of 2026-12-12 before his words below.
+- **The verdict's words are drawn once, by the group's strip**, and not again inside the log.
+
+Then, on the text (2026-12-12, session 9f0eef), David: "the font on the test tab text is faint", "make the main text black and the right panel needs to be darker too", and, of a trial that made every line semibold, "it's all muddles (both lines of a claim look the same where the claim shoud be bold and the detail should be normal)". What stands:
+
+- **The log's text is set as the cards' is**: 13 px, the text's own colour, regular weight. A name (a claim, a story rule, a writing card, a failing line) is bold; what is said under it is not. The cells' second line is 12 px.
+- **In the light theme the app's main and secondary text are black and its faintest text is near black** (`tools/ide/PaneHost/Theme/ThemeTokens.cs`, and the same values in the testing page's and the Docs tab's stylesheets). The editor draws its text in the same main colour, so its text is black too. The dark theme's two greys moved a step toward its text. The testing page's pass green is darker in the light theme.
+
+Of the build that holds all of this, David: "I think we can cut it now" (2026-12-12, session 9f0eef).
+
 ### D5 — Problems lives in the report group
 
 Compile problems are a tab in the report group, beside Test run. David chose this over Problems inside Build (ADR-324 D2) and Problems as its own work tab (ADR-358 D5): "yep - I like C too".

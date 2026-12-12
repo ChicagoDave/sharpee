@@ -71,7 +71,7 @@ describe('the console form reads lens-words', () => {
 
   it('ends with the soundness footer, exactly as the module declares it', () => {
     expect(lines.slice(-(LENS_SOUNDNESS_FOOTER.length + 1), -1)).toEqual([...LENS_SOUNDNESS_FOOTER]);
-    expect(LENS_SOUNDNESS_FOOTER.join(' ')).toContain('Absence is not proof');
+    expect(LENS_SOUNDNESS_FOOTER.join(' ')).toContain('A clean list is not proof');
   });
 });
 

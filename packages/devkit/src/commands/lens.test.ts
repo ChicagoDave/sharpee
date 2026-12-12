@@ -53,7 +53,7 @@ describe('sharpee lens examinable — the real path', () => {
     // Re-recorded 2026-11-28 (thing-answers-both-numbers Phase 4): orchard's 6
     // plurals now resolve, so no Number form class remains.
     expect(stdout).toContain('by class          Not answered 40, Described 6\n');
-    expect(stdout).toContain('Absence is not proof');
+    expect(stdout).toContain('A clean list is not proof');
   }, 120_000);
 
   it('reports scullery\'s whetstone as answering with no text, as a format-4 JSON document, and exits 0 with findings present', async () => {

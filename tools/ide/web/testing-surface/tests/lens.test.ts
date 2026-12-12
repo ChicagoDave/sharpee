@@ -128,7 +128,7 @@ describe('a run with no lens events names why (ADR-408 AC-4)', () => {
     expect(state.inFlight).toBe(false);
     expect(lensStatusOf(state)).toEqual({ kind: 'absent', absence: 'toolchain-without-lens' });
     expect(lensAbsenceText('toolchain-without-lens')).toBe(
-      'This project\'s sharpee does not run the examinable lens. Update the toolchain to see nouns the player reads but cannot use.',
+      'This project\'s Sharpee is too old to check the writing. Update it to see the things your story mentions that a player cannot examine.',
     );
   });
 
@@ -249,7 +249,7 @@ describe('the lens section\'s cards (ADR-408 D2, D9, D10)', () => {
     expect(lensSoundnessLines(reported)).toEqual([
       'seed 42 · budget 30 s · every route typed',
       'rooms reached 2 of 2 declared',
-      expect.stringContaining('Absence is not proof'),
+      expect.stringContaining('A clean list is not proof'),
     ]);
     const short = { ...reported, reach: { ...reported.reach!, roomsReached: 1, stoppedBy: 'budget' as const, unreached: [{ roomId: 'larder', room: 'Larder', reason: 'the time budget ran out' }] } };
     expect(lensSoundnessLines(short).slice(0, 3)).toEqual([

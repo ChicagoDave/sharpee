@@ -66,9 +66,9 @@
         state: "state text"
       };
       LENS_SOUNDNESS_FOOTER = [
-        "Findings are real: each phrase was executed through the engine in the state",
-        "a route first reached its room in. Absence is not proof: rooms no route",
-        "reached, and prose only shown in other states, were not examined."
+        "Each finding was really typed into your story, in the room as it is when a",
+        "player first walks in. A clean list is not proof: rooms the check could not",
+        "walk to, and text that only shows in other states, were not checked."
       ];
     }
   });
@@ -93,7 +93,7 @@
     return state.inFlight ? { kind: "running" } : { kind: "not-run" };
   }
   function lensAbsenceText(absence) {
-    return absence === "toolchain-without-lens" ? "This project's sharpee does not run the examinable lens. Update the toolchain to see nouns the player reads but cannot use." : "The run stopped before the examinable lens; it runs once the tree runs.";
+    return absence === "toolchain-without-lens" ? "This project's Sharpee is too old to check the writing. Update it to see the things your story mentions that a player cannot examine." : "The run stopped before the writing check. The check runs once the tests themselves can run.";
   }
   function openSourcePost(file, line, range) {
     return range === void 0 ? { file, line } : { file, line, column: range.column, length: range.length };
@@ -198,7 +198,7 @@
       init_lens_words();
       LENS_STRIP_ORDER = ["resolved-default", "singular-plural", "not-in-scope", "ambiguous", "unclassified"];
       LENS_WRITE_KINDS = ["resolved-default", "singular-plural"];
-      LENS_NOTHING_TO_WRITE = "Nothing to act on: no thing the prose names is missing its description, and no singular or plural form is missing.";
+      LENS_NOTHING_TO_WRITE = "Nothing to write. Everything your story mentions has its own description, and every name has both its singular and its plural.";
       LENS_NEVER_GATES = "never fails a run";
     }
   });
