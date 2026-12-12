@@ -1,7 +1,7 @@
 # Session Plan: The Avalonia head of Chord Writer is feature-complete against the macOS head
 
 **Created**: 2026-11-29
-**Plan Status**: ACTIVE
+**Plan Status**: DONE (2026-12-12, session 208556. Phases 1 to 6 are DONE. Phase 7, the Windows work, is ABANDONED here and carried into `docs/work/chord-ava-windows/plan-20261212-windows-build.md` at David's answer "a" to that plan's decision D-1. Phase 8 was ABANDONED on 2026-12-04. Every phase is terminal, so the plan is archived to `docs/work/archive/avalonia-feature-complete/`.)
 **Superseded by**: docs/work/chord-manual-4-3-0/plan-20261201-chord-manual-4-3-0.md (David, 2026-12-01: "still live". The current-plan pointer moves to the Chord 4.3.0 manual; every phase here is untouched, and Phase 7 stays CURRENT and resumable once the Windows PC is reachable after 2026-12-04.)
 **Overall scope**: Bring the Avalonia head (`tools/ide/PaneHost/`) to feature parity with the macOS head (`tools/ide/SharpeeIDE/`, the reference implementation), as ADR-341 D1 and AC-1 define parity: every feature of the macOS head is built in the Avalonia head or recorded as an owned, dated gap, on macOS and on Windows (David's Q1 ruling, 2026-11-29). Phase 1 audits every feature and David ranks the gaps. The build phases are then rewritten from his ranking, and the plan ends at his acceptance.
 **Bounded contexts touched**: Chord Writer (`tools/ide/`): mainly the Avalonia head, measured against the macOS head. The shared web panes under `tools/ide/web/` are touched only where a host contract needs it. `packages/` is touched only after a discussion with David.
@@ -277,7 +277,7 @@ Standing constraints for every phase:
 - **Exit state**: Rows 54 to 59 read "built" in `docs/work/avalonia-feature-complete/parity.md`, each with output quoted from the PC. The signed installer has been run on a clean machine, and David has checked the Windows chrome.
 - **Demonstration**: Quoted from the PC over SSH: one run of `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with its "Passed!" line; one `--app-exit-state` run ending `app exit state: done`; the toolchain's `sharpee --version`; and the signed `Setup.exe`'s signature check and install log from the clean machine. David's dated result on the Windows chrome is recorded.
 - **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-30)
+- **Status**: ABANDONED (2026-12-12, session 208556, carried into `docs/work/chord-ava-windows/plan-20261212-windows-build.md`. Offered "mark it ABANDONED, carried into this plan" or "leave it live and have this plan cite it" as that plan's decision D-1, David: "a". Rows 54 to 58 go with it. Row 59 (#452, #453, #454) is not carried and stays as those three open issues. Nothing in this phase was demonstrated here: rows 54 and 57 read "partial" in `parity.md` from 2026-11-30, written and tested on the Mac only. It was CURRENT from 2026-11-30.)
 
 ### Phase 8: Parity evidence and David's acceptance
 - **Tier**: Medium

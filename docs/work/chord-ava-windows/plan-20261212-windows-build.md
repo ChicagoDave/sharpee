@@ -1,0 +1,346 @@
+# Session Plan: Chord Ava for Windows x64 — built, packed and proven on David's Windows PC, collected and published from the Mac
+
+**Created**: 2026-12-12
+**Revised**: 2026-12-12, session 208556. The plan was rewritten from "everything that can run on the Mac runs there" to two machines. A Claude Code session on David's Windows PC makes the head's code changes and builds, packs, installs and runs the app. The Mac session only collects the file beside the 3.0.0 macOS and Linux files and deploys it. David's words: "before we do this, I _can_ run the plan on windows if that's better", then, to "Do you want me to have the planner revise the plan so a session on the PC does the code changes, the pack, the install and the run, and the Mac does only the collection and the deploy?": "yes, revise the plan for the PC". That answers D-3. Because of it, D-2 shrinks, D-5's Azure route needs no third-party signer, and the Velopack gate becomes decision D-8.
+**Plan Status**: ACTIVE
+**Overall scope**: Take the Avalonia head (`tools/ide/PaneHost`) to a released Windows x64 installer. A Claude Code session on David's Windows PC does the head's Windows changes, the native `win-x64` publish, the `vpk` pack, the install on a clean machine, and the installed app's run, in which a story is opened, built and a turn played. The Mac session collects that exact file into the 3.0.0 release folder and offers it on sharpee.net. A last PC phase proves a reader's download. Tracking issue: #915.
+**Bounded contexts touched**: N/A — packaging and release tooling for Chord Ava (`tools/ide`, `website/`). There is no domain-model change, and nothing under `packages/` is planned.
+**Key domain language**: N/A (technical terms used throughout: head, bundle marker, toolchain, Setup.exe, exit-state run, clean machine, hand-off folder, release folder)
+
+## References consulted
+- `docs/architecture/adrs/INDEX.md` — the ADR index, rebuilt for this plan by `adr-index.sh`. It has 415 records: 32 OPEN, 151 IMPLEMENTED, 52 ABANDONED, 7 IGNORE and 173 unclassified, with 4 `technical` and 0 `product` by Kind. Seven were opened: ADR-409 and ADR-410 (OPEN, technical); ADR-411 (OPEN); and ADR-279, 280, 341 and 351 (unclassified). They were picked because their titles, Summaries or Scope lines name Windows, packaging, Chord Ava, `tools/ide/PaneHost` or `tools/ide/PaneHost.Tests`. The other 29 OPEN records were triaged by Summary: unbuilt engine, language and client features, or the superseded IDE framing of ADR-154. ADR-112 concerns signing *story* builds, not the app. The remaining unclassified records have no Summary line, so they were triaged by title only (the backfill is #766). ABANDONED and IGNORE records were not opened.
+- `docs/architecture/adrs/adr-341-chord-writer-windows.md` — Building on a Windows host now honours D7's "Built on a Windows host (no cross-compile …)" (line 56). Three clauses still differ from this plan, and they are D-2:
+  - D7's signing step "run by the publishing workflow on its Windows runner";
+  - D7's "installer with an update channel that mirrors Sparkle's role on macOS";
+  - AC-7's "signed installer built by the publishing workflow on a Windows runner" (line 76), which covers the build as well as the signing.
+
+  Still in force: D6's x64 only (Windows on ARM deferred indefinitely), D6's real project folders under `Documents\<Story Title>\`, and Q-3's choice of Azure Trusted Signing under David's account (2026-09-08), now option (c) of D-5. D1, D2 and AC-6 carry dated "no longer holds" notes.
+- `docs/architecture/adrs/adr-351-chord-writer-host-shape.md` — DRAFT. D2 carries Chord Writer forward on Avalonia + Velopack as one codebase for all three systems, so the Windows app is `tools/ide/PaneHost` and not a second codebase. Its Phase 7 record (`docs/work/archive/avalonia-ide-evaluation/phase-7-windows-check.md:121`) found `vpk pack --azureTrustedSignFile` in vpk 1.2.0 on Windows. The Consequences say "`tools/winide` stays reserved and empty" (D-7). It still owes "a signed installer and an actual install run, both needing David's Azure Trusted Signing identity and his machine". This plan is that run.
+- `docs/architecture/adrs/adr-279-chord-writer-packaging.md` — The app bundles its exact toolchain (D4), so the packed `sharpee --version` must read the workspace's own line. Amendment A2 makes sharpee.net the front door and the file host (`website/deploy-remote.sh --downloads`). No GitHub release is used.
+- `docs/architecture/adrs/adr-280-chord-writer-project-model.md` — Amendment A1 (lines 174-176): "`StoryLocationMirror.folderName` is the single folder-naming rule, and `StoryHome` delegates to it so the app cannot grow a second one." That text names the Swift head's method. The C# head keeps the same shape: `StoryHome.ProjectDirectory` delegates to `StoryLocationMirror.FolderName` (`tools/ide/PaneHost/Shell/StoryHome.cs:55`). So the Windows character rule goes inside `FolderName`, never beside it. The default home is `Documents/<Story Title>/`.
+- `docs/architecture/adrs/adr-409-singular-and-plural-forms.md` — OPEN, technical; its Scope names `tools/ide/PaneHost` and `tools/ide/PaneHost.Tests`. Its PaneHost obligations (D7, AC-9 to AC-11: the version check and lexer corpus at the Chord version, the singular/plural fix and its World Index marks) are language-surface work, owned by its own implementing plan. **It constrains nothing here** beyond what the packagers already enforce: the packed app must carry the workspace's own Chord version (the Documentation tab's `chordLanguageVersion` check and the toolchain's version line). This plan changes no lexer corpus, template or language surface.
+- `docs/architecture/adrs/adr-410-create-line-holds-name-and-aka.md` — OPEN, technical; its Scope names `tools/ide/PaneHost` and `tools/ide/PaneHost.Tests`. Its PaneHost obligation (line 78: the IDE heads' New Story template, generators and lexer corpus write the head form) is language work. **It constrains nothing here.** The Windows hand check's New Story uses whatever template the bundled devkit carries, and this plan does not edit it.
+- `docs/architecture/adrs/adr-411-chord-ava-right-side-layout.md` — OPEN. D11 makes this release Chord Ava 3.0.0. Its Scope includes `tools/ide/check-real-pages.sh`, which Phase 1 extends with one required line.
+- `docs/context/project-profile.md` — The stack is .NET 10, Avalonia 12.1.2, AvaloniaEdit 12.0.0 and Avalonia.Controls.WebView 12.1.0. `tools/ide/PaneHost.sln` sits outside the pnpm and turbo graph. No CI gates. **Line 13 wrongly says 2.0.2 shipped "for macOS, Windows and Linux"**: no Windows file has ever shipped. Phase 4 corrects it.
+- `docs/context/session-20261212-1312-main.md` — Open items: when that summary was written the 3.0.0 macOS and Linux files were built but not yet uploaded. They were uploaded and sharpee.net deployed later the same day, in session 208556 (the outgoing plan's Phase 9, step 5, "Published"), so the 3.0.0 release folder and the live download page are what Phase 4 adds the Windows file to. #915 is the long-term item this plan answers.
+- `docs/work/archive/avalonia-feature-complete/plan-20261129-avalonia-feature-complete.md` and `docs/work/archive/avalonia-feature-complete/parity.md` — **That plan's Phase 7 is carried into this one.** Phase 7 (line 262) covered the same Windows work, parity rows 54 to 59, and was CURRENT from 2026-11-30 until David's answer to D-1 on 2026-12-12; it now reads ABANDONED, carried here, and that plan is archived. It also carries two of David's rulings:
+  - "2 a" (`docs/work/archive/avalonia-feature-complete/parity.md:232`, 2026-11-29): Windows work over SSH. It was never set up, and D-3 below replaces it.
+  - "Row 55" (2026-12-01): Windows ships on `LoopbackPaneDoor`, and no WebView2 door is built.
+- `docs/work/archive/avalonia-ide-evaluation/phase-7-windows-check.md` — On 2026-09-14, on Windows 11 Pro 10.0.26200 x64, `PaneHost` built with 0 warnings and 0 errors, and vpk produced `Setup.exe`, a portable zip and a delta package in 8.4 s. That pack was of a spike whose `Main` called `VelopackApp.Build().Run()`. Line 125: vpk on Windows "refuses to pack an app that does not call `VelopackApp.Build().Run()` in `Main` … It is a hard gate, not a warning" (D-8).
+- `docs/work/archive/chord-writer-avalonia-production/evidence/phase-3b-toolchain-portability.md` — Ruling of 2026-09-16: "cross-assemble from macOS, defer Authenticode signing to the Windows box". The cross-assembled win32 toolchain was checked on the Mac only. Line 145 lists as unproven "Whether pnpm's junctions on Windows survive the seal's symlink-escape scan".
+- `docs/proposals/` — Scanned. No accepted item bears on Windows packaging.
+- Product ADRs not consulted (no Scope intersection): none
+
+## Measured or read for this plan (2026-12-12, on the Mac)
+
+- `~/.dotnet/tools/vpk "[win]" pack -h` printed "Directive enabled for cross-compiling from OSX (current os) to Windows."
+- **The VelopackApp check exists only for Windows targets.** `--skipVeloAppCheck` ("Skip the VelopackApp builder verification") appears in the `-H` listing of `vpk "[win]" pack`. It does not appear in the macOS pack's listing or in `vpk "[linux]" pack`'s. So the macOS and Linux packagers do not get past the gate; they never meet it. `tools/ide/package-avalonia.sh` passes no skip flag (its vpk arguments are listed under step 6), and the Linux pack line in `tools/ide/linux/run-in-container.sh` passes none either. `PaneHost` references no Velopack package, so the Windows pack will meet the gate.
+- `tools/ide/vendor-toolchain.sh` refuses any host but Darwin (`tools/ide/vendor-toolchain.sh:118`), by design: "Refusing elsewhere is not portability theatre". Its host-esbuild detection (`tools/ide/vendor-toolchain.sh:304`) assumes a darwin host. It also leans on `file -b`, `shasum`, `perl`, `unzip` and `pnpm`.
+- `tools/ide/toolchain-realpath-test.sh` is POSIX-shaped. It looks for `bin/sharpee` and scrubs the environment with `env -i` (`tools/ide/toolchain-realpath-test.sh:59`), which on Windows would also remove `SystemRoot` and `ComSpec`.
+- `tools/ide/check-real-pages.sh` runs the checkout build with `dotnet run` (`tools/ide/check-real-pages.sh:506`). Its `--plant` and `--log` forms judge a run made elsewhere, which is how the Linux container is judged.
+- The head's Windows state:
+  - `RepoPaths#CurrentBundleLayout` returns `BundleLayout.None` on Windows (`tools/ide/PaneHost/Hosting/RepoPaths.cs:319`), so an installed app would throw resolving its assets (parity row 54).
+  - `RepoPaths#DefaultDevOut` gives Windows a macOS `Library/Caches` path.
+  - `StoryLocationMirror#FolderName` rewrites only `/`, `:` and `\`.
+  - No `.ico` exists, and no `ApplicationIcon` is set.
+  - The Windows branches that exist were written on the Mac and have never run on Windows: `ToolchainResolution` (`sharpee.cmd`, `node.exe`, the process PATH at `tools/ide/PaneHost/Hosting/ToolchainResolution.cs:111`), `NativeHostServices#NeedsCommandProcessor`, `FileReveal` (`explorer.exe /select,`) and `MenuShape.Windows`.
+- `tools/ide/README.md:59` names .NET SDK 10.0.300, but no `global.json` pins it. The September PC run used 10.0.401 and recorded it as a deviation.
+- `tools/ide/release-collect.sh` takes `--kind exe` unchanged.
+- `docs/context/.current-plan` is tracked in git, so a pushed commit carries this plan and its pointer to the PC.
+
+## Two machines, one plan
+
+- **Who runs what.** Phases 1, 2, 3 and 5 run on the PC, in a Claude Code session that has none of this conversation; each phase is written to stand alone. Phase 4 runs on the Mac. The gitignored release folder (`tools/ide/release-avalonia/`) lives only on the Mac, and `website/deploy-remote.sh` rides the Mac's SSH master connection to the server.
+- **Who writes which record.** Each phase's own session writes its `**Demonstrated**` line in this file: the PC session for Phases 1, 2, 3 and 5, the Mac session for Phase 4. Each also runs `plan-phase.sh flip` and `advance` for its phase, if DevArch's scripts run on its machine (Phase 1 step 1 records whether they do on the PC). If they do not, the PC session writes the Demonstrated line and the Mac session runs the flip and advance after it pulls.
+- **Git.** Every session pulls `main` before it starts. When a phase's evidence is written, the session asks David to commit and push. Commits happen only at David's word; they carry all changes unless he says otherwise, on `main`, since this is release work. The other machine reads the evidence from `origin/main`.
+- **Files that cross between machines.** Each one crosses with a SHA-256 written beside it on the sending machine and checked on arrival before it is used. David carries it, by Remote Desktop folder redirection or a share, unless he says otherwise:
+  1. *Mac → PC, only if D-9 falls back to the Mac:* the win32 toolchain as a `.tar.gz` named with the commit it was assembled at.
+  2. *PC → Mac, the end of Phase 3:* the hand-off folder. It holds the release Setup.exe, the clean-machine result (shell log, toolchain lines, machine facts, signature status), and a `SHA256SUMS` file in `sha256sum` format, which the Mac checks with `shasum -a 256 -c`.
+  3. *Mac → PC, after Phase 4:* no file crosses. The Mac writes the published file's SHA-256 into Phase 4's Demonstrated line and pushes. The PC reads it from origin and compares it with the file it downloads from sharpee.net.
+
+## Decisions needed from David
+
+Answered:
+
+- **D-3 (answered 2026-12-12, session 208556): Claude Code runs on the PC**, option (c) of the first draft. David: "before we do this, I _can_ run the plan on windows if that's better", then "yes, revise the plan for the PC". This replaces "2 a" (`docs/work/archive/avalonia-feature-complete/parity.md:232`, 2026-11-29: Windows work over SSH), which was never set up.
+
+- **D-1 (answered 2026-12-12, session 208556): the feature-complete plan's Phase 7 is ABANDONED there and carried into this plan**, option (a). Offered (a) "mark it ABANDONED, carried into this plan" or (b) "leave it live and have this plan cite it", David: "a". That phase now reads ABANDONED, its plan reads DONE (Phases 1 to 6 DONE, 7 and 8 ABANDONED), and the plan was moved by hand to `docs/work/archive/avalonia-feature-complete/`. Row 59 (#452, #453, #454, the repository's own test gates run on Windows) is not carried: it changes `packages/` and `scripts/` and concerns building the repository on Windows, not the app. Whether it gets its own plan is David's call, and he has not been asked.
+
+Not answered. Each names the phase it blocks:
+
+- **D-8 (blocks Phase 2): the Velopack app check.** vpk on Windows refuses to pack an app whose `Main` does not call `VelopackApp.Build().Run()`. This was measured on Windows on 2026-09-14 (`docs/work/archive/avalonia-ide-evaluation/phase-7-windows-check.md:125`). `PaneHost` has never called it, and the macOS and Linux packagers never meet the check (see "Measured" above). Options:
+  - (a) Add the Velopack package at a pinned version and call `VelopackApp.Build().Run()` first thing in `Main`. Setup's install and uninstall hooks are then handled, which is what the September spike did. This adds a package to the pinned set, the same kind of decision as Row 55's upgrade. Phase 2 checks whether the package and the call can be limited to Windows. If they reach macOS and Linux, they change those builds' startup, and D-6 returns.
+  - (b) Pack with `--skipVeloAppCheck`. No code changes. Setup still runs the app with its install and uninstall hook arguments, which `PaneHost` does not know. Whether the window opens during install and uninstall, and whether Setup waits on it, is unmeasured, and Phase 2 measures it.
+- **D-4 (blocks Phase 2): the clean machine.** The installed app must lean on nothing it does not ship. Options:
+  - (a) Windows Sandbox on the PC. It is built into Windows 11 Pro, disposable, and has no Git Bash, .NET SDK or Node. The PC session can start it with a `.wsb` configuration that maps the hand-off folder and runs the runner at logon, so no hands are needed. Whether its image carries the WebView2 runtime is checked, not assumed.
+  - (b) The PC itself. It has the .NET SDK, Node and a checkout, so the run proves less. The run's log names the toolchain tier it used, so a leak through PATH would show.
+  - (c) Another Windows machine.
+- **D-9 (raised in Phase 1, only if the probe needs it): where the win32 toolchain is assembled.** See Phase 1 step 2. If making `tools/ide/vendor-toolchain.sh` run on Windows takes more than lifting the host guard and teaching the host-esbuild detection about Windows, it re-opens the 2026-09-16 ruling. The fallback is the Mac assembling the toolchain and sending it across as hand-off 1.
+- **D-2 (blocks Phase 3): ADR-341 D7 and AC-7.** Building on the PC honours D7's "no cross-compile". Three clauses still differ:
+  1. D7's signing "run by the publishing workflow on its Windows runner" (this plan signs, if at all, by hand on the PC, with no CI);
+  2. D7's "installer with an update channel that mirrors Sparkle's role on macOS" (this plan ships Setup.exe with no update feed, as the macOS and Linux files ship);
+  3. AC-7's "built by the publishing workflow on a Windows runner".
+
+  Options:
+  - (a) Proceed, and record the change in a new ADR that supersedes those clauses, written in Phase 4.
+  - (b) Proceed, and add a dated note to ADR-341.
+  - (c) Keep D7. Publishing CI is the one CI exception this project allows, so a Windows-runner workflow that builds and signs is permitted. Phase 3 would become that workflow, and the update channel would need a plan of its own.
+
+  Recommended: (a). David's standing practice is to supersede an ADR rather than work around it.
+- **D-5 (blocks Phase 3): signing.** ADR-341 Q-3 already chose (c) on 2026-09-08. With the pack on Windows, vpk's own `--azureTrustedSignFile` is available (`docs/work/archive/avalonia-ide-evaluation/phase-7-windows-check.md:121`), so that route needs no third-party signer. Confirm or change it:
+  - (a) Unsigned. Free. SmartScreen shows "Windows protected your PC" and needs "More info" then "Run anyway", and browsers may warn on the download. The download page says so and publishes the SHA-256, as the Linux tile does.
+  - (b) A code-signing certificate from a commercial certificate authority. Roughly a few hundred US dollars a year (check current prices). The key must sit on a hardware token or a cloud HSM, so signing happens on the PC with the token present, through vpk's signtool parameters. SmartScreen reputation builds with downloads rather than arriving with the certificate.
+  - (c) Azure Trusted Signing (Q-3's choice). A monthly Azure fee (the Basic tier was about US$10 a month at last public pricing; check the current name, terms and individual-developer eligibility at sign-up), a one-time identity validation of David, and a signing account and certificate profile described in a `metadata.json`. No key on any machine. Signing runs on the PC through `vpk pack --azureTrustedSignFile`; what that needs installed on the PC is checked at setup.
+
+  With any route, SmartScreen behaviour for a new publisher is observed in Phase 5, not promised.
+- **D-6 (blocks Phase 3): the version.** This plan assumes **Windows joins 3.0.0**. Phase 1 changes shared source files, but every behaviour change is a Windows-only branch or exists only in an `--app-exit-state` run, so macOS and Linux behave as their 3.0.0 files do. The Windows 3.0.0 is still built from later source than those files. Options:
+  - (a) Windows ships as 3.0.0 (assumed).
+  - (b) All three move to 3.0.1, and the macOS and Linux files are rebuilt.
+  - (c) Windows alone ships as 3.0.1. A release folder holds one version (`tools/ide/release-collect.sh:39`), and the download card builds every file name from one version (`website/src/components/download-card.tsx:71`), so the card would need a version per file.
+
+  If D-8 (a) reaches macOS and Linux, or D-5 adds shared code, (a) no longer describes those files honestly, and this question comes back.
+- **D-7 (blocks Phase 4's records): `tools/winide`.** It is a reserved, empty directory with one README (`tools/winide/README.md`), written for the WPF mirror that ADR-351 D2 replaced with one codebase. Options:
+  - (a) Delete it. Deletion is David's to confirm.
+  - (b) Keep it, with its README rewritten to point at `tools/ide/PaneHost`.
+
+  Either way, ADR-351's "stays reserved and empty" and ADR-341's Scope line get a dated note. Recommended: (a).
+
+## Open issues these phases bear on
+
+- **#478 (OPEN)**, `RepoPaths.Node` and the platform leaf. Closed by Phase 1's Windows evidence, where the editor bridge runs under the vendored `node.exe` in a real run.
+- **#865 (OPEN)**, the login-PATH and bundle toolchain tiers not exercised in an installed app. Phase 2's installed run logs the tier it resolved (`tools/ide/PaneHost/Shell/ShellWindow.axaml.cs:2735`). On the clean machine that is the bundle tier, which is #865's evidence for Windows. The login-PATH tier on Windows is the process PATH, and Phase 2 records it only if the PC has a `sharpee` on PATH. The evidence is posted to #865, which stays open for macOS unless that evidence exists already.
+- **#914 (OPEN)**, the real-page gate does not judge a run in which every line passes. Phase 1 extends the gate with a played-turn line on the planted run. It adds no all-pass run, so it does not touch #914, which stays open.
+- **#462 (OPEN)**. Item 1 is the macOS bundle post-processing before notarization, which `tools/ide/package-avalonia.sh`'s relocation recipe already does (ADR-351 Q-5). It does not bear on Windows, and the Windows install layout in Phase 1 does not close it.
+- **#915.** Closed by Phase 5.
+- **#452, #453, #454.** Left open (D-1).
+
+## Out of scope
+
+- Windows on ARM (ADR-341 D6, deferred indefinitely).
+- An update feed (no Chord Ava head has one; see D-2).
+- The WebView2 pane door (the "Row 55" ruling keeps `LoopbackPaneDoor`).
+- Keyboard-shortcut design (issue 897; a shortcut finding on Windows is recorded there).
+- CI, unless D-2 (c) is chosen.
+- Anything under `packages/` without a discussion gate first.
+
+## Phases
+
+### Phase 1: The PC is ready, and the head runs on Windows from a checkout (PC)
+- **Tier**: Large
+- **Budget**: 400
+- **Machine**: the Windows PC, in a Claude Code session started fresh. Read this whole plan first; it is the only context that session has.
+- **Domain focus**: The PC's prerequisites, the win32 toolchain assembled and run on Windows, and the head's Windows install layout and path rules, run for real on Windows from a checkout.
+- **Entry state**:
+  - David has answered D-1 (he has: "a", 2026-12-12).
+  - This plan and `docs/context/.current-plan` are on `origin/main`: the Mac session's commit carrying them has been pushed at David's word.
+  - David is reachable for stop-and-ask questions.
+- **Deliverable**:
+  1. **Prerequisites, checked and recorded before anything else. Nothing is installed without David's yes; a missing item stops the phase and is reported.** Record each with its output:
+     - Windows edition, version and build, and the architecture;
+     - Git and Git Bash versions;
+     - the checkout's path, a clean `git status`, and `HEAD` equal to `origin/main` after `git pull`;
+     - Node and pnpm versions (pnpm 10.13.1 is the workspace's);
+     - `./repokit build` exiting 0 (it is a bash shim, so Git Bash is required);
+     - `dotnet --list-sdks`, against the 10.0.300 that `tools/ide/README.md:59` names (a different 10.0 SDK is a recorded deviation, as in September, not a stop);
+     - vpk 1.2.0 under the user's `.dotnet\tools`;
+     - the WebView2 runtime version;
+     - whether `gh` is installed and signed in;
+     - whether DevArch's hooks fire in this session and whether `~/.claude/scripts/plan-phase.sh` runs under Git Bash;
+     - if D-4 is (a), whether the Windows Sandbox feature is on.
+
+     Evidence that this PC built the repository before: issue 454 records full `turbo run test:ci --continue` gates "on the Windows clone" on 2026-09-12, and the Phase 7 record above built `PaneHost` and packed with vpk there on 2026-09-14. That is three months old, so treat it as likely, not verified.
+  2. **The toolchain assembly, measured.** As written, `tools/ide/vendor-toolchain.sh` stops on any host but Darwin (line 118), and its host-esbuild detection assumes darwin (line 304). The probe:
+     - In the working tree only, uncommitted, lift the host guard and make the host-esbuild detection recognise Windows.
+     - Run `vendor-toolchain.sh <dir> --target win32 --arch x86_64` under Git Bash, and record each step's result, including the open question of whether pnpm on Windows leaves junctions that the seal's symlink scan does or does not see.
+     - If the run is clean with only those two changes, **ask David** whether to commit them, because they amend the 2026-09-16 design.
+     - If it needs more, restore the file and **stop and ask: that is D-9**. The fallback is hand-off 1: the Mac assembles the toolchain at the PC's `HEAD`, writes the `.tar.gz` and its SHA-256, David carries it, and the PC checks the hash and refuses an archive named for another commit.
+  3. **The toolchain runs on Windows.** The assembled `bin\sharpee.cmd --version` prints the workspace's line, "Sharpee <packages/devkit version> · Chord <CHORD_LANGUAGE_VERSION>". The toolchain scaffolds and builds a story with nothing else on PATH. `tools/ide/toolchain-realpath-test.sh` gains a win32 branch: it finds `bin/sharpee.cmd`, and its scrub keeps `SystemRoot`, `ComSpec`, `TEMP` and `PATHEXT` with a System32-only PATH. It also gains a committed fixture it must fail on (a toolchain whose `node.exe` is missing). A defect in devkit on Windows (#448 closed but never ran in a shipped toolchain) is a `packages/` change and stops at a discussion gate with David.
+  4. **The head recognises an installed Windows app.** A Windows package layout in `tools/ide/PaneHost/Hosting/RepoPaths.cs` reads the marker file the Linux package uses (`chord-ava.bundle`, beside the executable). Tests sit beside `tools/ide/PaneHost.Tests/LinuxHostTests.cs` and include the refusal: a folder without the marker is not a package.
+  5. **Windows path rules.**
+     - `DefaultDevOut` gives Windows its local app-data directory.
+     - The Windows character rule goes **inside** `StoryLocationMirror.FolderName`, the single folder-naming rule that ADR-280 A1 requires and `StoryHome` delegates to. It covers `< > " | ? *`, a trailing dot or space, and the reserved device names (CON, PRN, AUX, NUL, COM1 and the rest). It is a parameter of the platform, so macOS and Linux naming is unchanged, and both rules are tested on Windows and on the Mac.
+  6. **App identity.** `tools/ide/make-windows-icon.py` (new) uses the standard library only. It writes an `.ico` from `tools/ide/PaneHost/Resources/app-icon/`, which the packager passes as `ApplicationIcon` and to vpk as `--icon`.
+  7. **A played turn in the exit-state run.** Today `RunAppExitStateAsync` (`tools/ide/PaneHost/Shell/ShellWindow.axaml.cs:2730`) loads the Play page and makes it throw, but types no command. It now types one command into the real Play page and logs the transcript growing. `tools/ide/check-real-pages.sh` requires that line, and `tools/ide/check-real-pages-test.sh` gains a log fixture without it that must fail. This does not touch #914.
+  8. **Real runs on Windows, from the checkout, with `SHARPEE_IDE_TOOLCHAIN` set to the win32 toolchain:**
+     - `PaneHost.Tests` with the three real-path variables, in a story folder under Documents (parity row 58). This is the first run of the batch-shim spawn path and of `FileReveal`'s Explorer command on Windows.
+     - `bash tools/ide/check-real-pages.sh` on a planted copy of `test-stories/orchard`, which opens a story, builds it, plays a turn and runs its tests on Windows.
+  9. **Defects.** A defect found inside `tools/ide` is fixed in this phase. A failed build or test is reported and waits for David; it is never retried in a loop. Anything under `packages/` stops at a discussion gate. Anything larger than the budget is filed.
+  10. **#478 is closed** on step 8's evidence, by `gh` here if step 1 found it, otherwise by the Mac session after it pulls.
+- **Files**: `tools/ide/vendor-toolchain.sh`, `tools/ide/toolchain-realpath-test.sh`, `tools/ide/PaneHost/Hosting/RepoPaths.cs`, `tools/ide/PaneHost/Shell/StoryLocationMirror.cs`, `tools/ide/PaneHost/Shell/ShellWindow.axaml.cs`, `tools/ide/PaneHost.Tests/`, `tools/ide/check-real-pages.sh`, `tools/ide/check-real-pages-test.sh`, `tools/ide/make-windows-icon.py` (new), `tools/ide/README.md`
+- **Exit state**:
+  - The PC's prerequisites are recorded.
+  - The win32 toolchain is assembled (on the PC, or on the Mac by D-9), runs on Windows, and reports the workspace's version line.
+  - The head's Windows layout and folder-name rule exist inside the one naming rule and are tested.
+  - `PaneHost.Tests` and the real-page gate pass on Windows from a checkout, with a played turn judged.
+  - Nothing is packed yet, so no installed-app claim is made.
+- **Demonstration**: quoted from the PC, inline:
+  - the prerequisite record;
+  - `sharpee.cmd --version` printing the workspace's line, and the scaffolded story's build finishing;
+  - `bash tools/ide/toolchain-realpath-test.sh` passing on the win32 toolchain and failing on its fixture;
+  - `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` printing "Passed!" with "Failed: 0";
+  - `bash tools/ide/check-real-pages.sh` exiting 0, with the played-turn line in its log;
+  - `bash tools/ide/check-real-pages-test.sh` printing 0 failed, with the no-turn fixture refused.
+- **Demonstrated**: 
+- **Status**: CURRENT (since 2026-12-12)
+
+### Phase 2: The installer — packed on Windows, installed on a clean machine, and run (PC)
+- **Tier**: Large
+- **Budget**: 400
+- **Machine**: the Windows PC. Pull `main` and read this plan first.
+- **Domain focus**: The Windows packager and the rule 13a real path: the packed installer installed and launched on real Windows, with a story opened, built and a turn played.
+- **Entry state**:
+  - Phase 1 is DONE and its evidence is on `origin/main`.
+  - David has answered D-8 and D-4.
+  - David is available at the PC for the hand check. This phase needs his time, so it is said here.
+- **Deliverable**:
+  1. **Velopack per D-8.** Either the package and the `Main` call (checked for whether they can be confined to Windows), or the skip flag with the hook behaviour measured in step 5.
+  2. **The packager, `tools/ide/package-avalonia-windows.sh` (new), in bash under Git Bash.** Why bash and not PowerShell: it calls helpers that already exist in bash and have one owner each (`tools/ide/build-docs-tab.sh`, `tools/ide/stage-font-licences.sh`, `tools/ide/check-real-pages.sh --plant`, `tools/ide/toolchain-realpath-test.sh`, and `tools/ide/vendor-toolchain.sh` if D-9 kept it on the PC). A PowerShell packager would shell out to bash for each one or duplicate them. Git Bash is already required here by `./repokit`. And the stand-in test technique of `tools/ide/package-avalonia-linux-test.sh` carries over unchanged. It refuses to run on any host but Windows. It:
+     - builds the editor bridge and the Documentation tab, with the Linux packager's freshness assertions;
+     - takes the toolchain from Phase 1's assembly (or a checked hand-off 1);
+     - runs `dotnet publish -r win-x64 --self-contained -p:Version=<version>` with the `.ico`;
+     - stages the product assets, the toolchain, the marker and the font licences;
+     - packs with vpk (unsigned here; signing is Phase 3);
+     - names the result ChordAva-<version>-x86_64-Setup.exe under `tools/ide/release-avalonia/` on the PC.
+
+     **Its proofs are runtime proofs.** The toolchain is extracted from vpk's full package, which holds the packed bytes, as the Linux packager proves the toolchain inside its AppImage. That toolchain's `sharpee.cmd --version` must equal the workspace's line, and `tools/ide/toolchain-realpath-test.sh` must scaffold and build a story with it. The structural checks that remain: the marker, the licences, and no symlink or junction in the payload.
+  3. **The packager's tests, `tools/ide/package-avalonia-windows-test.sh` (new)**, run on the PC under Git Bash with stand-ins for the build steps. Its committed failing fixtures are each refused by name:
+     - no marker staged;
+     - a packed toolchain whose version line is not the workspace's;
+     - a packed toolchain that cannot build the scaffolded story;
+     - a symlink or junction left in the payload;
+     - a host that is not Windows.
+  4. **The clean-machine run.**
+     - `tools/ide/windows/run-installed.ps1` (new) is in PowerShell, because the clean machine has nothing else (D-4 (a): no Git Bash, no .NET, no Node). It runs Setup.exe (its own options are read from its help first; if it cannot install silently, it runs as an author would) and records Setup.exe's SHA-256. It runs the installed toolchain's `sharpee.cmd --version`. It launches the installed app with `--app-exit-state` on the copy of `test-stories/orchard` planted by `check-real-pages.sh --plant`, waits for it to exit, and writes the shell log, the toolchain lines, the machine facts (Windows build, WebView2 version) and any `node.exe` still running after exit into a result folder.
+     - `tools/ide/windows/run-clean.sh` (new) runs on the PC. It stages the hand-off folder. For D-4 (a) it writes a `.wsb` that maps that folder and runs the runner at logon, starts Windows Sandbox, and waits for the result. Then it judges the log with `tools/ide/check-real-pages.sh --log`, the same judge the Mac and the Linux container use.
+  5. **What Setup does,** recorded: the install location, the Start-menu entry, whether the app's window opened during install or uninstall (relevant to D-8 (b)), and uninstall.
+  6. **David's hand check at the PC**, dated in this plan:
+     - the window, title bar and menus (parity row 57: Settings and Exit under File, About under Help, Ctrl gestures as written);
+     - New Story under Documents (noting whether Documents is redirected to OneDrive);
+     - build;
+     - one command typed in Play and answered;
+     - Show in Explorer;
+     - uninstall from Settings ▸ Apps.
+
+     Shortcut findings go to issue 897.
+  7. **Defects.** A defect inside `tools/ide` is fixed in this phase, then re-packed and re-run. A failed build or test is reported and waits for David; it is never retried in a loop. Anything under `packages/` stops at a discussion gate. Anything larger than the budget is filed.
+  8. **The evidence for #865** (the bundle tier, from the installed run's toolchain line) is posted to that issue.
+- **Files**: `tools/ide/package-avalonia-windows.sh` (new), `tools/ide/package-avalonia-windows-test.sh` (new), `tools/ide/windows/run-installed.ps1` (new), `tools/ide/windows/run-clean.sh` (new), `tools/ide/toolchain-realpath-test.sh`, `tools/ide/PaneHost/`, `tools/ide/README.md`
+- **Exit state**:
+  - An unsigned Setup.exe packed on Windows is installed on the clean machine.
+  - The installed app's exit-state run (open, build, panes, a played turn, tests) passes `check-real-pages.sh --log`.
+  - The packed toolchain reports the workspace's version line and builds a story.
+  - David's hand check is recorded with its date.
+  - This is the real-path test for the integration.
+- **Demonstration**: quoted from the PC, inline:
+  - `bash tools/ide/package-avalonia-windows-test.sh` printing 0 failed, with each fixture refused by name;
+  - the packager ending with "package-avalonia-windows: OK (x86_64)", the file's bytes and sha256, and its packed-toolchain proof lines;
+  - `bash tools/ide/check-real-pages.sh --log` on the clean machine's shell log exiting 0, the log ending with "app exit state: done";
+  - the installed toolchain's version line;
+  - the Windows build, the WebView2 version and the Setup.exe SHA-256;
+  - David's dated hand-check line.
+- **Demonstrated**: 
+- **Status**: PENDING
+
+### Phase 3: The release file — signed or deliberately unsigned — proven and handed to the Mac (PC)
+- **Tier**: Medium
+- **Budget**: 250
+- **Machine**: the Windows PC. Pull `main` and read this plan first.
+- **Domain focus**: Signing as D-5 rules, the release pack at D-6's version, and the hand-off folder that carries the exact proven file to the Mac.
+- **Entry state**:
+  - Phase 2 is DONE.
+  - David has ruled D-2, D-5 and D-6.
+  - If he chose signing, the certificate token or the Azure account, certificate profile and `metadata.json` are on the PC.
+  - If D-2 is (c), this phase is rewritten as the publishing workflow before it starts.
+- **Deliverable**:
+  1. **Signing per D-5.**
+     - Unsigned: nothing is built. The decision is written into the packager's header, as the Linux packager records "UNSIGNED, DELIBERATELY".
+     - A certificate: vpk's signtool parameters.
+     - Azure Trusted Signing: `vpk pack --azureTrustedSignFile`.
+
+     With signing on, the runner records `Get-AuthenticodeSignature` reading Valid on Setup.exe and on the installed executable.
+  2. **The Chord Writer pages name Windows.** Where `website/src/app/chord-writer/content.mdx` and `website/src/app/chord-writer/publishing/content.mdx` name Linux's keys and paths, they name Windows too. This lands before the release pack, so the Documentation tab inside the Windows file says Windows. (The download page is excluded from that tab, `tools/ide/web/docs-tab/build.mjs:82`.) The rebuilt `tools/ide/PaneHost/Resources/docs-tab/` is committed.
+  3. **The release run.** Pack at D-6's version, run on the clean machine through `tools/ide/windows/run-clean.sh`, judged.
+  4. **The hand-off folder** (hand-off 2, PC → Mac). It holds the release Setup.exe and the result folder (shell log, toolchain lines, machine facts, signature status, the PC's commit), plus `SHA256SUMS` over every file in it. `run-clean.sh` writes it only after the judge has passed. David carries it to the Mac.
+  5. **The README.** `tools/ide/README.md` gains the Windows build and release sections, with the hand-off.
+- **Files**: `tools/ide/package-avalonia-windows.sh`, `tools/ide/package-avalonia-windows-test.sh`, `tools/ide/windows/run-installed.ps1`, `tools/ide/windows/run-clean.sh`, `website/src/app/chord-writer/content.mdx`, `website/src/app/chord-writer/publishing/content.mdx`, `tools/ide/PaneHost/Resources/docs-tab/`, `tools/ide/README.md`
+- **Exit state**:
+  - The release Setup.exe, at D-6's version, signed or deliberately unsigned as D-5 ruled, has passed the judge on the clean machine.
+  - The hand-off folder holding exactly that file and its result is on the Mac.
+- **Demonstration**: quoted from the PC, inline:
+  - `bash tools/ide/check-real-pages.sh --log` on the release run's log exiting 0;
+  - the hand-off folder's `SHA256SUMS`;
+  - if D-5 chose signing, Status "Valid" for both files;
+  - on the Mac, `shasum -a 256 -c SHA256SUMS` in the arrived folder printing OK for every line.
+- **Demonstrated**: 
+- **Status**: PENDING
+
+### Phase 4: Collected beside 3.0.0 and offered on sharpee.net (Mac)
+- **Tier**: Medium
+- **Budget**: 250
+- **Machine**: the Mac. Pull `main` first.
+- **Domain focus**: The Mac's collection driver, the download page, the deploy, and the records.
+- **Entry state**:
+  - Phase 3 is DONE, and the hand-off folder is on the Mac.
+  - David has answered D-7 and has given his go to deploy.
+- **Deliverable**:
+  1. **The collection driver, `tools/ide/release-avalonia-windows.sh` (new).** It is a driver, not a second pipeline, and it runs on the Mac. It takes the hand-off folder and collects only when all of these hold:
+     - `shasum -a 256 -c` passes over `SHA256SUMS`;
+     - the result's log passes `tools/ide/check-real-pages.sh --log` again, here;
+     - the result's toolchain line equals the Mac checkout's workspace line;
+     - the file name carries the version;
+     - when D-5 chose signing, the recorded signature status is Valid.
+
+     It then calls `tools/ide/release-collect.sh` with `--kind exe`, so nothing is collected that has not launched on Windows.
+  2. **The driver's tests, `tools/ide/release-avalonia-windows-test.sh` (new)**, run on the Mac. Committed failing fixtures, each refused:
+     - a `SHA256SUMS` line that does not match;
+     - a log that fails the judge;
+     - a wrong version line;
+     - an unsigned result when signing is required;
+     - a file name without the version.
+
+     A scratch release folder's `dmg` and `AppImage` files are untouched in every case.
+  3. **The judge's new line, proven on macOS.** Phase 1 changed the exit-state run and its judge, so `bash tools/ide/check-real-pages.sh` runs once on the Mac before collecting.
+  4. **Collect into the 3.0.0 release folder** (or D-6's), beside the three files already there.
+  5. **The download page.**
+     - `website/src/components/download-card.tsx` gains a Windows tile: label "Windows", format `.exe`, the measured size, and a requirement line naming only the Windows versions the file ran on.
+     - If unsigned, the tile carries the SHA-256 and one SmartScreen sentence.
+     - `website/src/app/chord-writer/download/content.mdx` gains "Installing on Windows".
+  6. **The deploy.** With David's go, run `website/deploy-remote.sh --downloads` on that version's downloads folder. Its own check fetches every uploaded file through Apache at the public address and must print 200 for each. The published Setup.exe's SHA-256 is written into this phase's Demonstrated line and pushed at David's word, for Phase 5.
+  7. **The records.**
+     - ADR-341 D7 and AC-7, as D-2 rules.
+     - ADR-351's `tools/winide` consequence, and `tools/winide/README.md`, as D-7 rules. Nothing is deleted without David's confirmation.
+     - `tools/ide/README.md`.
+     - Line 13 of `docs/context/project-profile.md` is corrected.
+     - The ADR index is rebuilt if any header changed.
+- **Files**: `tools/ide/release-avalonia-windows.sh` (new), `tools/ide/release-avalonia-windows-test.sh` (new), `website/src/components/download-card.tsx`, `website/src/app/chord-writer/download/content.mdx`, `docs/architecture/adrs/adr-341-chord-writer-windows.md`, `docs/architecture/adrs/adr-351-chord-writer-host-shape.md`, `docs/architecture/adrs/`, `tools/winide/`, `tools/ide/README.md`, `docs/context/project-profile.md`
+- **Exit state**:
+  - The release folder holds the Windows Setup.exe beside the macOS and Linux files, and CHECKSUMS.txt covers all four.
+  - sharpee.net serves the page and every file.
+  - The published hash is on `origin/main` for the PC.
+- **Demonstration**:
+  - `bash tools/ide/release-avalonia-windows-test.sh` prints 0 failed, with each fixture refused by name.
+  - `bash tools/ide/check-real-pages.sh` exits 0 on the Mac.
+  - The driver ends with "Done — Chord Ava <version> for Windows" and prints a four-line CHECKSUMS.txt.
+  - The deploy's check prints 200 for each file.
+  - `curl -sS https://sharpee.net/chord-writer/download` returns a page that links the Windows Setup.exe.
+- **Demonstrated**: 
+- **Status**: PENDING
+
+### Phase 5: A reader's download, proven on Windows (PC)
+- **Tier**: Small
+- **Budget**: 100
+- **Machine**: the Windows PC. Pull `main` first: Phase 4's Demonstrated line holds the hash to compare.
+- **Domain focus**: The deploy's real path. The file a reader gets from sharpee.net is the file that was proven, and it installs and runs on Windows.
+- **Entry state**: Phase 4 is DONE and pushed.
+- **Deliverable**:
+  1. On the clean machine, download the Windows file from sharpee.net. Check its SHA-256 against Phase 4's recorded line.
+  2. Install it and run `tools/ide/windows/run-installed.ps1` on it. The judge's pass, and SmartScreen's behaviour as a reader meets it, are recorded inline.
+  3. Close #915 with the evidence, by `gh` here if Phase 1 found it, otherwise by the Mac session after it pulls.
+- **Files**: none beyond this plan's record
+- **Exit state**: A reader's download from sharpee.net matches the published hash, installs, and passes the same judge on Windows. #915 is closed.
+- **Demonstration**: quoted from the PC, inline:
+  - the downloaded file's SHA-256 next to Phase 4's line, equal;
+  - `bash tools/ide/check-real-pages.sh --log` on that run's log exiting 0;
+  - `gh issue view 915 --repo ChicagoDave/sharpee` showing CLOSED.
+- **Demonstrated**: 
+- **Status**: PENDING
