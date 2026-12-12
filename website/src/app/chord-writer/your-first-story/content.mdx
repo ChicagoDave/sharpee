@@ -1,64 +1,83 @@
-Chord Writer opens on a launcher: the product name, your five most recent
-projects, and three choices. **Create Story** starts something new, **Open**
-finds a project already on disk, and **Close Chord Writer** quits.
+Chord Ava opens on a launcher: its name, your five most recent projects, and
+three buttons. **Create Story** starts something new, **Open…** finds a project
+already on disk, and **Close Chord Ava** quits.
 
-There is no way to dismiss the launcher without choosing. An open app with no
-project and no route back to the launcher is the state it exists to prevent.
+The launcher stays until you pick one of them.
 
 ## Create the story
 
-**File → New Story…** (`Cmd-N`) asks for two things: a title and a folder. The
-folder follows the title as you type it, so a story called *The Orchard* is
-proposed at `~/The Orchard`, and it stops following the moment you edit it
-yourself.
+**Create Story** asks for two things: a title and a location. From an open
+window, **File → New Story…** (`Cmd-N`) asks the same.
 
-What lands on disk is one file:
+The location follows the title as you type it, so a story called *The Orchard*
+is proposed at `Documents/The Orchard`. It stops following once you edit the
+location yourself.
+
+What lands on disk:
 
 ```text
 The Orchard/
   the-orchard.story
+  the-orchard.config.json
+  .gitignore
 ```
 
-That is the entire project. No `package.json`, no `src/`, no `tsconfig.json`,
-no dependency install. A `.story` file needs none of them, and Chord Writer
-does not write files your story will not use.
+The `.story` file is your story, and the only file you write. The config file
+holds the story's identity. Chord Ava maintains it, so keep it with the story
+and never edit it by hand.
+
+There is no `package.json`, no `src/`, no `tsconfig.json`, and nothing to
+install. A `.story` file needs none of them.
 
 <Callout title="This differs from the command line">
   `sharpee init` still writes a package.json for a Chord project, because a
   command-line project is often the start of something with TypeScript in it.
-  Chord Writer scaffolds the smaller thing on purpose.
+  Chord Ava scaffolds the smaller thing on purpose.
 </Callout>
+
+Chord Ava then opens the new story and builds it. The story file is in the
+editor on the left, and everything else is in the column on the right.
 
 ## Write, and watch Problems
 
-Open the `.story` file from the project pane and start writing. You do not need
-to build to find out whether it compiles.
+Start writing. You do not need to build to find out whether the story
+compiles.
 
-Chord Writer composes the story continuously while you type, a moment after you
-stop, and lists what it finds in the **Problems** tab in the bottom dock. It
-composes the buffer you are looking at rather than the last saved version, so
-an unsaved edit is checked like any other. Clicking a problem takes you to the
-line that caused it.
+Chord Ava checks the story a moment after you stop typing. It checks what is
+in the editor, saved or not. What it finds is underlined in the editor and
+listed in **Problems**, in the report group at the bottom of the right column.
 
-Once a compose succeeds, two things update. The window title becomes the
-story's own title, taken from the story header rather than the folder name. And
-the **Index** tab fills in with what your story actually defines: its rooms,
-things, people, and the rest, read out of the composed story rather than
-scraped from the text.
+The check that runs while you type does not open that group. It updates the
+count on the Problems tab and leaves the group as you had it. Open the group
+with the arrow on its strip to read the list, and click a problem to go to its
+line.
+
+Once a check succeeds, two things update. The window's title becomes the
+story's own title, taken from the story header and not from the folder's name.
+And the **Index** tab, at the top of the right column, lists what your story
+defines: its rooms, things, people, and the rest.
 
 ## Build and play
 
-**Build → Build** (`Cmd-B`) builds the story. The right panel switches to
-**Build** and streams the output. If the build succeeds, the panel switches
-again to **Play**, and the game is running.
+**Build → Build** (`Cmd-B`), or the **Build** button at the top of the window,
+builds the story. A build reads the file as it was last saved, so save first
+(`Cmd-S`).
+
+A build checks the story before anything else. If the check finds errors, the
+build stops and the report group opens on Problems. If it finds none, the story
+is built and loaded into **Play**.
+
+A build does not move you to another tab, so click **Play** if you are
+somewhere else. The build's output is in the **Build** tab.
 
 **Build → Cancel Build** (`Cmd-.`) stops a build in progress.
 
-Play in the panel exactly as a player would. Runtime errors go to the **Game
-Errors** tab in the bottom dock rather than into the transcript, so a broken
-rule does not interrupt the game text you are reading.
+Play in the tab exactly as a player would. If the running game raises an
+error, the game text is left alone. A **Game errors** tab appears in the report
+group, with the error, what happened and how to fix it. It goes away on the
+next build.
 
 ## Next
 
 [Building, playing, and testing](/chord-writer/building-playing-and-testing) covers the
-loop in full, including the test tree.
+loop in full, including your tests and the World tab.

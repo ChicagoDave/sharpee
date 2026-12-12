@@ -238,8 +238,9 @@ describe('the real site', () => {
 
     expect(pages.filter((p) => !walked.has(p.href)).map((p) => p.href)).toEqual([]);
     expect([...walked].filter((h) => !shipped.has(h) && !excluded.has(h))).toEqual([]);
-    // 4 pages in Chord › Getting Started, plus /chord-writer/download.
-    expect(excluded.size).toBe(5);
+    // 5 pages in Chord › Getting Started (the manual's page joined the group on
+    // 2026-11-19), plus /chord-writer/download.
+    expect(excluded.size).toBe(6);
     expect(shipped.size).toBe(walked.size - excluded.size);
   });
 

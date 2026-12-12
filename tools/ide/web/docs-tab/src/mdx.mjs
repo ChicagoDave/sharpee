@@ -96,7 +96,9 @@ export function reduceMdx(source, { grammarBlocks, versions }) {
     return caption ? `${img}\n\n*${caption}*` : img;
   });
 
-  // <StatusBarExample [title="…"] /> — Chord Writer's own status-bar line, with
+  // <StatusBarExample [title="…"] /> — Chord Ava's own status-bar line, as the
+  // app prints it (AppIdentity.StatusBarLabel) and as the website component
+  // draws it (status-bar-example.tsx), with
   // the repository's real version numbers in it. The website component reads
   // `website/src/lib/versions.json`; so does this build, so the two pages cannot
   // disagree about what shipped. It renders through the website's CodeBlock,
@@ -107,7 +109,9 @@ export function reduceMdx(source, { grammarBlocks, versions }) {
         throw new Error(`<StatusBarExample>: versions.json has no \`${field}\``);
       }
     }
-    const line = `Chord Writer ${versions.chordWriter} \u00B7 Sharpee ${versions.sharpee} / Chord ${versions.chord}`;
+    // `chordWriter` is the versions file's key for the app's version line
+    // (tools/ide/project.yml); the app shipped at it is Chord Ava.
+    const line = `Chord Ava ${versions.chordWriter} \u00B7 Sharpee ${versions.sharpee} / Chord ${versions.chord}`;
     const fence = '```\n' + line + '\n```';
     const title = attrs.match(/\btitle="([^"]*)"/)?.[1];
     return title ? `**${title}**\n\n${fence}` : fence;

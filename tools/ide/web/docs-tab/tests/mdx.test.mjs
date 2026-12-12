@@ -39,6 +39,19 @@ export const grammarBlocks: Record<string, string> = {
 });
 
 describe('reduceMdx', () => {
+  it('prints the status-bar line as Chord Ava prints it, from the versions it is handed', () => {
+    // AppIdentity.StatusBarLabel: the product name and its version, then the toolchain.
+    const versions = { chordWriter: '3.0.0', sharpee: '5.8.1', chord: '4.3.0' };
+    const { markdown, unsupported } = reduceMdx('<StatusBarExample />', { grammarBlocks, versions });
+    expect(markdown).toBe('```\nChord Ava 3.0.0 · Sharpee 5.8.1 / Chord 4.3.0\n```');
+    expect(unsupported).toEqual([]);
+  });
+
+  it('REJECTS a status-bar line when the versions file lacks one of its three numbers', () => {
+    const versions = { chordWriter: '3.0.0', sharpee: '5.8.1' };
+    expect(() => reduceMdx('<StatusBarExample />', { grammarBlocks, versions })).toThrow(/no `chord`/);
+  });
+
   it('expands GrammarBlock into a verbatim chord fence', () => {
     const { markdown } = reduce('<GrammarBlock action="if.action.looking" />');
     expect(markdown).toBe(

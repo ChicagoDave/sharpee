@@ -1,28 +1,41 @@
-<p>On the command line these are four commands. In Chord Writer they are two menus and four tabs, running the same toolchain underneath.</p>
-<h2 id="compose-happens-on-its-own">Compose happens on its own</h2>
-<p>Composing is not something you invoke. Chord Writer composes the story you are editing a moment after you stop typing, and keeps <strong>Problems</strong> current.</p>
-<p>Problems lists structured compile diagnostics, not raw compiler text. Each one points at a place in your story, and clicking it takes you there. Some carry a fix you can apply directly.</p>
-<p>When an error needs more than a line to explain, the <strong>Diagnosis</strong> tab in the right panel carries the longer version.</p>
+<p>Chord Ava runs the same toolchain as the command line. This page covers the loop you will spend your time in: check, build, play, test, and look at the world you have made.</p>
+<h2 id="the-check-runs-on-its-own">The check runs on its own</h2>
+<p>You do not ask for a check. Chord Ava checks the story a moment after you stop typing, on what is in the editor, saved or not. It underlines what it finds and keeps <strong>Problems</strong> current.</p>
+<p>Problems is a tab in the report group, at the bottom of the right column. Each problem points at a place in your story, and clicking it takes you there. Some carry a fix you can apply with a button.</p>
+<p>The check that runs while you type never opens the report group. It updates the count on the Problems tab. The <strong>Check</strong> button at the top of the window runs the same check when you ask, and opens the group if it finds anything.</p>
 <h2 id="build">Build</h2>
-<p><strong>Build → Build</strong> (<code>Cmd-B</code>) builds the story, and <strong>Build → Cancel Build</strong> (<code>Cmd-.</code>) stops one in progress.</p>
-<p>The right panel switches to <strong>Build</strong> when a build starts, so you are looking at the output while it happens rather than finding it afterwards. On a build that succeeds and goes on to run, the panel switches to <strong>Play</strong>.</p>
+<p><strong>Build → Build</strong> (<code>Cmd-B</code>) builds the story, and <strong>Build → Cancel Build</strong> (<code>Cmd-.</code>) stops one in progress. A build reads the file as it was last saved, so save first (<code>Cmd-S</code>).</p>
+<p>Every build checks first. If the check finds errors, the build stops there and the report group opens on Problems. If it finds none, the story is built and every tab in the right column is filled again from the new build.</p>
+<p>The build's output is in the <strong>Build</strong> tab. A build does not move you to it, or to Play: you stay on the tab you were on.</p>
 <h2 id="play">Play</h2>
-<p>The <strong>Play</strong> tab is the game, running, in the panel. Type as a player types.</p>
-<p>Errors raised by the running game go to the <strong>Game Errors</strong> tab in the bottom dock instead of into the game text. This keeps the transcript readable as a transcript: what a player would have seen, uninterrupted, with the machinery kept somewhere else.</p>
-<p>The picker beside <strong>Restart</strong> previews your story under any built-in theme without touching what you wrote. It is app chrome, not a story edit: leaving it on <strong>Story Default</strong> plays the theme your story header asks for, and picking one overrides only this pane, only for you.</p>
-<p>![](images/chord-writer/play-themes.png)</p>
-<p><em>The same story, one pick later: Paper instead of the story's own Retro Terminal.</em></p>
+<p>The <strong>Play</strong> tab is the game, running. Type as a player types. <strong>Restart</strong> starts the story again from its beginning.</p>
+<p>An error raised by the running game does not go into the game text. A <strong>Game errors</strong> tab appears in the report group and the group opens on it. The tab lists the error with what happened, how to fix it, and the original error. The next build clears it, and the tab goes.</p>
+<p>The picker beside <strong>Restart</strong> shows your story under any built-in theme without changing what you wrote. <strong>Story Default</strong> plays the theme your story header asks for. Picking another changes only this tab, only for you.</p>
 <h2 id="index">Index</h2>
-<p>The <strong>Index</strong> tab lists what your story defines, read out of the composed story rather than parsed from the source. It is one rendering of one composed result, which is why there is no separate structure view in the project pane.</p>
-<h2 id="testing">Testing</h2>
-<p>The <strong>Testing</strong> tab is where your tests live — and where they are made. Playing in the Testing tab <strong>is</strong> recording: every turn you type becomes a card, and Chord Writer writes down what the story actually said as that card's claims. Under the default policy that is the room's name and description; declare <code>auto-assertion:</code> in your story header to choose differently, and add or remove claims on any card by hand.</p>
-<p>The whole tree saves beside your story as <strong><code>&lt;story-id&gt;.tests.json</code></strong> — one document, the single source of truth for your tests. There are no test files to name, arrange, or keep in sync; the tree is the suite.</p>
-<p>Branch from any card to test an alternative path — the branch replays your story to that point and diverges from there. Cards group by the region their room belongs to, and groups collapse as the suite grows.</p>
-<p><strong>Test → Run Tests</strong> replays the whole tree fresh from boot at the story's pinned seed and evaluates exactly what the document says; <strong>Test → Cancel Test Run</strong> stops a run. Every card and every claim gets its own verdict in the run column, and the tally counts both: cards and assertions, passing and failing.</p>
-<p>![](images/chord-writer/testing.png)</p>
-<p><em>Cards on the left carry the turn and its claims; the run column on the right carries the verdicts, card by card, down to the tally.</em></p>
-<blockquote><p><strong>Story edits show up as seams</strong></p>
-<p>Your tests record what the story said when you played it. Change a room's description and the next run fails exactly one claim — the one recorded against the old text, at the card where it was recorded. That is the suite doing its job: re-record that turn, or edit the claim, and the seam closes.</p></blockquote>
-<p>The same run works from the command line: <code>sharpee test</code> in the project directory finds the document and replays it against your compiled story. The document's shape and every claim family it can carry are on the <a href="/chord/guide/tooling/sharpee-test"><code>sharpee test</code></a> page.</p>
+<p>The <strong>Index</strong> tab, at the top of the right column, lists what your story defines. It is read from the checked story and not from the text, so it shows what the story holds and not what the file looks like. Click an entry to go to its line.</p>
+<h2 id="tests">Tests</h2>
+<p>The <strong>Tests</strong> tab is where your tests are made and where they are kept. It has two tabs of its own, <strong>Lines</strong> and <strong>Cards</strong>.</p>
+<p><strong>Cards is where you record.</strong> Type commands there as a player would. Every turn becomes a card, and Chord Ava writes down what the story said as that card's claims. To start with, a claim is the room's name and description. <strong>Test → Auto-Assertion</strong> picks a different rule for the story. The buttons under a card add a claim by hand: text the turn must contain or must not, its whole output, something true of the world after it, or an event it raised.</p>
+<p><strong>Branch…</strong> on a card tries a different command from that point. What follows becomes a new line beside the first. The <strong>✕</strong> on a card deletes that turn and everything after it.</p>
+<p>Cards are grouped by the region their room belongs to, and a group folds.</p>
+<p><strong>Lines lists every line you have recorded.</strong> Pick one and Cards shows its cards. The Cards tab's title always names the line it is showing. After a run, each line here is marked as passing or failing.</p>
+<p>Your tests are saved beside your story, in a folder named <code>&lt;story-id&gt;.tests</code>. You never name or arrange the files in it; the app writes them as you play. Keep the folder with the story in version control.</p>
+<h2 id="running-the-tests">Running the tests</h2>
+<p>The <strong>Run</strong> button on the report group's strip runs your tests from any tab. So does <strong>Test → Run Tests</strong> (<code>Cmd-U</code>). <strong>Test → Cancel Test Run</strong> stops a run.</p>
+<p>A run saves your story, then plays every line again from the story's start, at the story's pinned seed, and checks each claim against what the story says now.</p>
+<p>The result is on the strip. The details are in the <strong>Test run</strong> tab, as one row of cells. Each cell says where that part stands, and a click shows its list.</p>
+<table><thead><tr><th>Cell</th><th>What it tells you</th></tr></thead><tbody><tr><td>Lines</td><td>How many lines fail. Its list holds only the lines that failed, hit an error, or were never reached.</td></tr><tr><td>Claims</td><td>The facts you locked on cards, and whether each still holds</td></tr><tr><td>Story rules</td><td>The rules your story declares, and whether each one the run tried passed</td></tr><tr><td>Coverage</td><td>How many of your endings and rooms the tests reached</td></tr><tr><td>Writing</td><td>Things your story mentions that a player cannot examine, and names missing a singular or a plural</td></tr></tbody></table>
+<p>A cell is there only when the run had something to report for it. A run that fails opens the report group on Test run. Click a failing line and Tests comes forward on that line's cards. The arrows step to the previous and next failure.</p>
+<blockquote><p><strong>A changed story shows up as a failed claim</strong></p>
+<p>Your tests record what the story said when you played it. Change a room's description and the next run fails one claim: the one recorded against the old text, on the card where it was recorded. Play that turn again, or edit the claim, and it passes.</p></blockquote>
+<p>A build clears the last run, because a run belongs to the build it ran against. Run the tests again after you build.</p>
+<p>The same run works from the command line: <code>sharpee test</code> in the project directory finds the tests and replays them against your built story. Every kind of claim a test can carry is on the <a href="/chord/guide/tooling/sharpee-test"><code>sharpee test</code></a> page.</p>
+<h2 id="world">World</h2>
+<p>The <strong>World</strong> tab has two tabs of its own, and both come from the last build.</p>
+<p><strong>Map</strong> draws your rooms and the ways between them. Click a room and the editor goes to the line where it is declared.</p>
+<p><strong>Research</strong> is a list of questions an author asks of a story:</p>
+<ul><li>Can the player reach every room and every thing?</li><li>Does the story mention everything the player needs?</li><li>Does everything have a description?</li><li>Can the player use the nouns in your descriptions?</li><li>Do the directions make sense?</li><li>What unlocks what?</li><li>Which things matter to finishing the story?</li><li>What can the player call each thing?</li></ul>
+<p>Each question has an answer. <strong>Nothing found</strong> means there is nothing to look at. <strong>Click to see the list.</strong> means there is, and a click opens it. A row in a list takes you to the place in your story it is about.</p>
+<p>These are things to look at, not errors. Where a list offers <strong>Ignore</strong>, an ignored item stops counting toward the answer, and the list can still show you what you ignored.</p>
 <h2 id="next">Next</h2>
 <p><a href="/chord-writer/publishing">Publishing</a> covers packaging a story for release.</p>

@@ -1,6 +1,6 @@
-Chord Writer is a desktop app for macOS and Linux for writing parser-based
-interactive fiction in Chord. You write the story, and the app composes it as
-you type, builds it, plays it, runs its test tree, and packages it for release.
+Chord Ava is a desktop app for macOS and Linux for writing parser-based
+interactive fiction in Chord. You write the story, and the app checks it as
+you type, builds it, plays it, runs its tests, and packages it for release.
 
 ## What you need
 
@@ -8,7 +8,7 @@ A Mac running macOS 12 or later, Apple silicon or Intel. Or an x86_64 Linux
 desktop with WebKitGTK 4.1 installed; the download page names the package for
 your distribution.
 
-That is the whole list. Chord Writer carries the entire Sharpee toolchain inside
+That is the whole list. Chord Ava carries the entire Sharpee toolchain inside
 the app itself — a Node runtime and the command-line tool, vendored at build
 time — so there is no `npm install`, no global CLI, and no Node on your machine
 to keep current. Building works on a machine that has never seen a terminal.
@@ -26,54 +26,93 @@ and the toolchain it resolved second:
 
 <StatusBarExample />
 
-Those versions move independently. Chord Writer is versioned as an app; Sharpee
+Those versions move independently. Chord Ava is versioned as an app; Sharpee
 and Chord are versioned as a platform and a language.
 
 ## The window
 
-Four regions, each with a fixed job.
+The window is two halves. The editor is on the left, and one column on the
+right holds everything else. Your story stays in view the whole time: nothing
+opens over it. Drag the divide between the two halves to give either more room.
 
-<Screenshot
-  name="chord-writer/play"
-  caption="The project pane, the editor, and the right panel on Play — the story built and running beside its source."
-/>
+**The editor** is a tabbed text editor. Opening a file from the project list
+opens a tab.
 
-**The project pane**, on the left, shows your story as typed groups: Story,
-Walkthroughs, Assets, Feelies, Web Template, and Other. These are
-lenses over the folder rather than a mirror of it, so a file's position in the
-tree does not tell you which directory it sits in on disk. Anything that
-matches no group lands in Other, so nothing is ever hidden from you.
+**The right column** is three groups, one above the other.
 
-**The editor**, in the middle, is a tabbed text editor. Opening a file from the
-project pane opens a tab.
+## Project and Index
 
-**The right panel** carries seven tabs:
+The top group has two tabs.
+
+**Project** lists your story's files in groups: Story, Walkthroughs, Assets,
+Web Template, and Other. The groups sort the files by what they are for, so a
+file's place in the list does not tell you which folder it sits in on disk.
+Anything that fits no group is under Other, so no file is hidden from you.
+Double-click a file to open it.
+
+**Index** lists everything your story defines: its rooms, things, people, and
+the rest. Click an entry and the editor goes to the line where it is declared.
+
+**View → Project and Index** (`Cmd-1`) folds this group down to its tabs when
+you want the room, and opens it again.
+
+## The work tabs
+
+The middle group is where you spend your time.
 
 | Tab | What it shows |
 | --- | --- |
-| Build | Output from the build, as it runs |
 | Play | The running game |
-| Testing | Your test tree — recorded as you play — and its results |
-| Index | Everything your story defines, read out of the composed story |
-| Diagnosis | A longer explanation of an error you hit |
-| Documentation | This documentation, bundled into the app |
+| Tests | Your tests: the lines you have recorded, and each line's turns as cards |
+| World | A map of your rooms, and questions about your story with their answers |
+| Build | Output from the build, as it runs |
+| Docs | This documentation, bundled into the app |
 | Publish | Packaging a release |
 
-**The bottom dock** carries two: Problems, which lists compile diagnostics for
-the story you are editing, and Game Errors, which collects runtime errors from
-the game while you play it.
+The Docs tab is these pages, built into the app, so they match the app you
+have and need no connection.
 
-The Documentation tab is these pages, built into the app:
+## The report group
 
-<Screenshot
-  name="chord-writer/documentation"
-  caption="The same author documentation as this site, bundled at build time — so it is never older than the app, and never needs a connection."
-/>
+The bottom group is where the app tells you something went wrong. It is folded
+to one strip until there is something to read, and the arrow on the strip opens
+and folds it.
 
-<Callout title="Why build output is not in the dock">
-  Build output sits beside Play rather than in the bottom dock because you read
-  it in the same breath as you play. The dock is for problems you have not
-  addressed yet.
+| Tab | What it shows |
+| --- | --- |
+| Problems | What the check found in your story. The tab carries the count. |
+| Test run | The results of the last test run |
+| Game errors | An error from the running game. This tab is there only while there is one. |
+
+The strip also carries the last test result and a **Run** button, so you can
+run your tests and read the result from any tab.
+
+The group opens by itself when something goes wrong: a build or a check that
+finds problems opens Problems, an error in the running game opens Game errors,
+and a test run that fails opens Test run. A click on a problem or a failing
+test takes the editor to the line, with the line highlighted.
+
+## Across the top and bottom
+
+At the top of the window are **Build** and **Check** on the left, and **Light**
+and **Dark** on the right. Check looks for problems without building.
+
+The status bar at the bottom says what the app is doing and names the versions
+you are running.
+
+## A build starts the column over
+
+Every build empties what the right column shows and fills it again from that
+build: Problems, Play, Tests, the map and the answers in World. The last test
+run is cleared, because it belonged to the build it ran against. A build that
+finds no problems folds the report group.
+
+A build does not move you. You stay on the tab you were on, with the same line
+picked in Tests and the same question open in World.
+
+<Callout title="On Linux, Cmd is Ctrl">
+  These pages name shortcuts as a Mac shows them. On Linux every `Cmd` shortcut
+  is the same key with `Ctrl`.
 </Callout>
 
 ## Next

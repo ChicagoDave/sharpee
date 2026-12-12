@@ -1,20 +1,28 @@
-<p>Chord Writer opens on a launcher: the product name, your five most recent projects, and three choices. <strong>Create Story</strong> starts something new, <strong>Open</strong> finds a project already on disk, and <strong>Close Chord Writer</strong> quits.</p>
-<p>There is no way to dismiss the launcher without choosing. An open app with no project and no route back to the launcher is the state it exists to prevent.</p>
+<p>Chord Ava opens on a launcher: its name, your five most recent projects, and three buttons. <strong>Create Story</strong> starts something new, <strong>Open…</strong> finds a project already on disk, and <strong>Close Chord Ava</strong> quits.</p>
+<p>The launcher stays until you pick one of them.</p>
 <h2 id="create-the-story">Create the story</h2>
-<p><strong>File → New Story…</strong> (<code>Cmd-N</code>) asks for two things: a title and a folder. The folder follows the title as you type it, so a story called <em>The Orchard</em> is proposed at <code>~/The Orchard</code>, and it stops following the moment you edit it yourself.</p>
-<p>What lands on disk is one file:</p>
+<p><strong>Create Story</strong> asks for two things: a title and a location. From an open window, <strong>File → New Story…</strong> (<code>Cmd-N</code>) asks the same.</p>
+<p>The location follows the title as you type it, so a story called <em>The Orchard</em> is proposed at <code>Documents/The Orchard</code>. It stops following once you edit the location yourself.</p>
+<p>What lands on disk:</p>
 <pre><code class="language-text">The Orchard/
-  the-orchard.story</code></pre>
-<p>That is the entire project. No <code>package.json</code>, no <code>src/</code>, no <code>tsconfig.json</code>, no dependency install. A <code>.story</code> file needs none of them, and Chord Writer does not write files your story will not use.</p>
+  the-orchard.story
+  the-orchard.config.json
+  .gitignore</code></pre>
+<p>The <code>.story</code> file is your story, and the only file you write. The config file holds the story's identity. Chord Ava maintains it, so keep it with the story and never edit it by hand.</p>
+<p>There is no <code>package.json</code>, no <code>src/</code>, no <code>tsconfig.json</code>, and nothing to install. A <code>.story</code> file needs none of them.</p>
 <blockquote><p><strong>This differs from the command line</strong></p>
-<p><code>sharpee init</code> still writes a package.json for a Chord project, because a command-line project is often the start of something with TypeScript in it. Chord Writer scaffolds the smaller thing on purpose.</p></blockquote>
+<p><code>sharpee init</code> still writes a package.json for a Chord project, because a command-line project is often the start of something with TypeScript in it. Chord Ava scaffolds the smaller thing on purpose.</p></blockquote>
+<p>Chord Ava then opens the new story and builds it. The story file is in the editor on the left, and everything else is in the column on the right.</p>
 <h2 id="write-and-watch-problems">Write, and watch Problems</h2>
-<p>Open the <code>.story</code> file from the project pane and start writing. You do not need to build to find out whether it compiles.</p>
-<p>Chord Writer composes the story continuously while you type, a moment after you stop, and lists what it finds in the <strong>Problems</strong> tab in the bottom dock. It composes the buffer you are looking at rather than the last saved version, so an unsaved edit is checked like any other. Clicking a problem takes you to the line that caused it.</p>
-<p>Once a compose succeeds, two things update. The window title becomes the story's own title, taken from the story header rather than the folder name. And the <strong>Index</strong> tab fills in with what your story actually defines: its rooms, things, people, and the rest, read out of the composed story rather than scraped from the text.</p>
+<p>Start writing. You do not need to build to find out whether the story compiles.</p>
+<p>Chord Ava checks the story a moment after you stop typing. It checks what is in the editor, saved or not. What it finds is underlined in the editor and listed in <strong>Problems</strong>, in the report group at the bottom of the right column.</p>
+<p>The check that runs while you type does not open that group. It updates the count on the Problems tab and leaves the group as you had it. Open the group with the arrow on its strip to read the list, and click a problem to go to its line.</p>
+<p>Once a check succeeds, two things update. The window's title becomes the story's own title, taken from the story header and not from the folder's name. And the <strong>Index</strong> tab, at the top of the right column, lists what your story defines: its rooms, things, people, and the rest.</p>
 <h2 id="build-and-play">Build and play</h2>
-<p><strong>Build → Build</strong> (<code>Cmd-B</code>) builds the story. The right panel switches to <strong>Build</strong> and streams the output. If the build succeeds, the panel switches again to <strong>Play</strong>, and the game is running.</p>
+<p><strong>Build → Build</strong> (<code>Cmd-B</code>), or the <strong>Build</strong> button at the top of the window, builds the story. A build reads the file as it was last saved, so save first (<code>Cmd-S</code>).</p>
+<p>A build checks the story before anything else. If the check finds errors, the build stops and the report group opens on Problems. If it finds none, the story is built and loaded into <strong>Play</strong>.</p>
+<p>A build does not move you to another tab, so click <strong>Play</strong> if you are somewhere else. The build's output is in the <strong>Build</strong> tab.</p>
 <p><strong>Build → Cancel Build</strong> (<code>Cmd-.</code>) stops a build in progress.</p>
-<p>Play in the panel exactly as a player would. Runtime errors go to the <strong>Game Errors</strong> tab in the bottom dock rather than into the transcript, so a broken rule does not interrupt the game text you are reading.</p>
+<p>Play in the tab exactly as a player would. If the running game raises an error, the game text is left alone. A <strong>Game errors</strong> tab appears in the report group, with the error, what happened and how to fix it. It goes away on the next build.</p>
 <h2 id="next">Next</h2>
-<p><a href="/chord-writer/building-playing-and-testing">Building, playing, and testing</a> covers the loop in full, including the test tree.</p>
+<p><a href="/chord-writer/building-playing-and-testing">Building, playing, and testing</a> covers the loop in full, including your tests and the World tab.</p>

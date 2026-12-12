@@ -1,91 +1,144 @@
-On the command line these are four commands. In Chord Writer they are two menus
-and four tabs, running the same toolchain underneath.
+Chord Ava runs the same toolchain as the command line. This page covers the
+loop you will spend your time in: check, build, play, test, and look at the
+world you have made.
 
-## Compose happens on its own
+## The check runs on its own
 
-Composing is not something you invoke. Chord Writer composes the story you are
-editing a moment after you stop typing, and keeps **Problems** current.
+You do not ask for a check. Chord Ava checks the story a moment after you stop
+typing, on what is in the editor, saved or not. It underlines what it finds and
+keeps **Problems** current.
 
-Problems lists structured compile diagnostics, not raw compiler text. Each one
-points at a place in your story, and clicking it takes you there. Some carry a
-fix you can apply directly.
+Problems is a tab in the report group, at the bottom of the right column. Each
+problem points at a place in your story, and clicking it takes you there. Some
+carry a fix you can apply with a button.
 
-When an error needs more than a line to explain, the **Diagnosis** tab in the
-right panel carries the longer version.
+The check that runs while you type never opens the report group. It updates
+the count on the Problems tab. The **Check** button at the top of the window
+runs the same check when you ask, and opens the group if it finds anything.
 
 ## Build
 
 **Build → Build** (`Cmd-B`) builds the story, and **Build → Cancel Build**
-(`Cmd-.`) stops one in progress.
+(`Cmd-.`) stops one in progress. A build reads the file as it was last saved,
+so save first (`Cmd-S`).
 
-The right panel switches to **Build** when a build starts, so you are looking
-at the output while it happens rather than finding it afterwards. On a build
-that succeeds and goes on to run, the panel switches to **Play**.
+Every build checks first. If the check finds errors, the build stops there and
+the report group opens on Problems. If it finds none, the story is built and
+every tab in the right column is filled again from the new build.
+
+The build's output is in the **Build** tab. A build does not move you to it, or
+to Play: you stay on the tab you were on.
 
 ## Play
 
-The **Play** tab is the game, running, in the panel. Type as a player types.
+The **Play** tab is the game, running. Type as a player types. **Restart**
+starts the story again from its beginning.
 
-Errors raised by the running game go to the **Game Errors** tab in the bottom
-dock instead of into the game text. This keeps the transcript readable as a
-transcript: what a player would have seen, uninterrupted, with the machinery
-kept somewhere else.
+An error raised by the running game does not go into the game text. A **Game
+errors** tab appears in the report group and the group opens on it. The tab
+lists the error with what happened, how to fix it, and the original error. The
+next build clears it, and the tab goes.
 
-The picker beside **Restart** previews your story under any built-in theme
-without touching what you wrote. It is app chrome, not a story edit: leaving it
-on **Story Default** plays the theme your story header asks for, and picking one
-overrides only this pane, only for you.
-
-<Screenshot
-  name="chord-writer/play-themes"
-  caption="The same story, one pick later: Paper instead of the story's own Retro Terminal."
-/>
+The picker beside **Restart** shows your story under any built-in theme without
+changing what you wrote. **Story Default** plays the theme your story header
+asks for. Picking another changes only this tab, only for you.
 
 ## Index
 
-The **Index** tab lists what your story defines, read out of the composed story
-rather than parsed from the source. It is one rendering of one composed result,
-which is why there is no separate structure view in the project pane.
+The **Index** tab, at the top of the right column, lists what your story
+defines. It is read from the checked story and not from the text, so it shows
+what the story holds and not what the file looks like. Click an entry to go to
+its line.
 
-## Testing
+## Tests
 
-The **Testing** tab is where your tests live — and where they are made.
-Playing in the Testing tab **is** recording: every turn you type becomes a
-card, and Chord Writer writes down what the story actually said as that
-card's claims. Under the default policy that is the room's name and
-description; declare `auto-assertion:` in your story header to choose
-differently, and add or remove claims on any card by hand.
+The **Tests** tab is where your tests are made and where they are kept. It has
+two tabs of its own, **Lines** and **Cards**.
 
-The whole tree saves beside your story as **`<story-id>.tests.json`** — one
-document, the single source of truth for your tests. There are no test files
-to name, arrange, or keep in sync; the tree is the suite.
+**Cards is where you record.** Type commands there as a player would. Every
+turn becomes a card, and Chord Ava writes down what the story said as that
+card's claims. To start with, a claim is the room's name and description.
+**Test → Auto-Assertion** picks a different rule for the story. The buttons
+under a card add a claim by hand: text the turn must contain or must not, its
+whole output, something true of the world after it, or an event it raised.
 
-Branch from any card to test an alternative path — the branch replays your
-story to that point and diverges from there. Cards group by the region their
-room belongs to, and groups collapse as the suite grows.
+**Branch…** on a card tries a different command from that point. What follows
+becomes a new line beside the first. The **✕** on a card deletes that turn and
+everything after it.
 
-**Test → Run Tests** replays the whole tree fresh from boot at the story's
-pinned seed and evaluates exactly what the document says; **Test → Cancel
-Test Run** stops a run. Every card and every claim gets its own verdict in
-the run column, and the tally counts both: cards and assertions, passing and
-failing.
+Cards are grouped by the region their room belongs to, and a group folds.
 
-<Screenshot
-  name="chord-writer/testing"
-  caption="Cards on the left carry the turn and its claims; the run column on the right carries the verdicts, card by card, down to the tally."
-/>
+**Lines lists every line you have recorded.** Pick one and Cards shows its
+cards. The Cards tab's title always names the line it is showing. After a run,
+each line here is marked as passing or failing.
 
-<Callout title="Story edits show up as seams">
+Your tests are saved beside your story, in a folder named `<story-id>.tests`.
+You never name or arrange the files in it; the app writes them as you play.
+Keep the folder with the story in version control.
+
+## Running the tests
+
+The **Run** button on the report group's strip runs your tests from any tab.
+So does **Test → Run Tests** (`Cmd-U`). **Test → Cancel Test Run** stops a run.
+
+A run saves your story, then plays every line again from the story's start, at
+the story's pinned seed, and checks each claim against what the story says now.
+
+The result is on the strip. The details are in the **Test run** tab, as one row
+of cells. Each cell says where that part stands, and a click shows its list.
+
+| Cell | What it tells you |
+| --- | --- |
+| Lines | How many lines fail. Its list holds only the lines that failed, hit an error, or were never reached. |
+| Claims | The facts you locked on cards, and whether each still holds |
+| Story rules | The rules your story declares, and whether each one the run tried passed |
+| Coverage | How many of your endings and rooms the tests reached |
+| Writing | Things your story mentions that a player cannot examine, and names missing a singular or a plural |
+
+A cell is there only when the run had something to report for it. A run that
+fails opens the report group on Test run. Click a failing line and Tests comes
+forward on that line's cards. The arrows step to the previous and next failure.
+
+<Callout title="A changed story shows up as a failed claim">
   Your tests record what the story said when you played it. Change a room's
-  description and the next run fails exactly one claim — the one recorded
-  against the old text, at the card where it was recorded. That is the suite
-  doing its job: re-record that turn, or edit the claim, and the seam closes.
+  description and the next run fails one claim: the one recorded against the
+  old text, on the card where it was recorded. Play that turn again, or edit
+  the claim, and it passes.
 </Callout>
 
+A build clears the last run, because a run belongs to the build it ran
+against. Run the tests again after you build.
+
 The same run works from the command line: `sharpee test` in the project
-directory finds the document and replays it against your compiled story.
-The document's shape and every claim family it can carry are on the
+directory finds the tests and replays them against your built story. Every
+kind of claim a test can carry is on the
 [`sharpee test`](/chord/guide/tooling/sharpee-test) page.
+
+## World
+
+The **World** tab has two tabs of its own, and both come from the last build.
+
+**Map** draws your rooms and the ways between them. Click a room and the
+editor goes to the line where it is declared.
+
+**Research** is a list of questions an author asks of a story:
+
+- Can the player reach every room and every thing?
+- Does the story mention everything the player needs?
+- Does everything have a description?
+- Can the player use the nouns in your descriptions?
+- Do the directions make sense?
+- What unlocks what?
+- Which things matter to finishing the story?
+- What can the player call each thing?
+
+Each question has an answer. **Nothing found** means there is nothing to look
+at. **Click to see the list.** means there is, and a click opens it. A row in a
+list takes you to the place in your story it is about.
+
+These are things to look at, not errors. Where a list offers **Ignore**, an
+ignored item stops counting toward the answer, and the list can still show you
+what you ignored.
 
 ## Next
 

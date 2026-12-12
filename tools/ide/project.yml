@@ -216,9 +216,17 @@ targets:
         # whatever GLib does to the SIGCHLD handler, so it no longer waits for
         # ever at launch where GLib is older than 2.74, which is Ubuntu 22.04
         # (#885). Nothing else changed since 2.0.1. A patch: a repair.
+        # 3.0.0 — Chord Ava's right side rebuilt (ADR-411; David, 2026-12-12:
+        # "I think we can cut it now"): one right-hand column, Problems and
+        # Game errors in a report group at the bottom right, Tests as Lines
+        # and Cards with the Test run log as a row of cells, World as Map and
+        # Research, a check while typing, and Courier as the default font with
+        # five bundled families beside it. Built for macOS and Linux; Windows
+        # is its own plan (#915). A major: the window an author works in is
+        # laid out differently.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "2.0.2"
-        CFBundleVersion: "10"
+        CFBundleShortVersionString: "3.0.0"
+        CFBundleVersion: "11"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified
