@@ -13,23 +13,29 @@
 #     Lines, its cards showed under a Cards title naming it, and the page's
 #     driver finished the visit that binds them; a run started
 #     from the report group's strip with Play selected finished with Play
-#     still selected; the Test run log's own page drew that run's verdict, in
-#     the strip's words, over a row per line; a row clicked in the log showed
-#     that line's cards; the log's "failures only" switch narrowed Lines and
-#     widened it again; and the page's reset emptied the strip, the log, the
-#     colours on Lines and the saved last run together.
+#     still selected; the Test run log's own page carried that run's verdict
+#     and left its words to the strip; its categories were one row of cells,
+#     each a title and its state, Lines first and saying how many lines fail,
+#     and it opened on Lines; the failing line's row, clicked in the log,
+#     showed that line's cards; the log's "failures only" switch narrowed
+#     Lines and widened it again; and the page's reset emptied the strip, the
+#     log, the colours on Lines and the saved last run together.
 #
 # Public interface:
 #   check-real-pages.sh [<story-folder>] [--timeout SECONDS]
 #       Run the checkout build's `--app-exit-state` on a scratch copy of the
 #       story (default: test-stories/orchard, whose tree has more than one
-#       line) and judge its log. This opens the app's window for a minute or
-#       so. Needs DOTNET_ROOT and SHARPEE_IDE_TOOLCHAIN in the environment
-#       (tools/ide/PaneHost/README.md).
+#       line) with a failing line planted in the copy, and judge its log. This
+#       opens the app's window for a minute or so. Needs DOTNET_ROOT and
+#       SHARPEE_IDE_TOOLCHAIN in the environment (tools/ide/PaneHost/README.md).
 #   check-real-pages.sh --log <shell-log.txt>
 #       Judge a log a run already wrote. tools/ide/linux/run-in-container.sh
 #       calls this form on its own run's log, so the Mac and the container are
 #       judged by the same lines.
+#   check-real-pages.sh --plant <story-copy>
+#       Plant the failing line in a COPY of the orchard test story, and do
+#       nothing else. For a run made by hand or by another script, whose log
+#       the --log form will judge: the copy is planted before the app opens it.
 #
 #   Exit 0: the run passed; the Cards title, the Test run log's verdict and
 #           the Game errors line are printed.
@@ -38,6 +44,11 @@
 #
 # THE STORY NEEDS TWO LINES. Picking a line other than the first is part of
 # what is judged, so a story whose test tree is one line fails here by design.
+#
+# AND ONE OF THEM MUST FAIL, and not the last. The Test run log lists only the
+# lines that need explaining, so a run in which every line passes has no row to
+# click. The orchard copy gets a failing line planted (plant_failing_line); any
+# other story must bring its own.
 #
 # THE LINES IT READS are written by ProbePlayErrorsAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs, by ProbePlayHeaderAsync in
@@ -54,7 +65,7 @@ set -uo pipefail
 
 readonly IDE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 readonly REPO_ROOT="$(cd -- "$IDE_DIR/../.." && pwd)"
-readonly USAGE="usage: check-real-pages.sh [<story-folder>] [--timeout SECONDS] | check-real-pages.sh --log <shell-log.txt>"
+readonly USAGE="usage: check-real-pages.sh [<story-folder>] [--timeout SECONDS] | check-real-pages.sh --log <shell-log.txt> | check-real-pages.sh --plant <story-copy>"
 
 readonly THREW='game errors: the Play page threw'
 readonly LISTED='game errors: 1 listed in the Game errors tab'
@@ -80,7 +91,7 @@ readonly TESTS_RESET='tests: run reset: '
 readonly TESTS_BUILD='tests: a build reset the run: '
 readonly TESTS_STARTED='tests: run from the strip with '
 readonly TESTS_FINISHED='tests: run finished='
-readonly TESTS_LOG='tests: test run log: verdict "'
+readonly TESTS_LOG='tests: test run log: tone '
 readonly TESTS_LOG_TABS='tests: test run log tabs: '
 readonly SPAN_CLICK='span click: '
 
@@ -187,28 +198,39 @@ judge_tests() {
   drawn="$(grep -F -m1 -- "$TESTS_LOG" "$log" || true)"
   [ -n "$drawn" ] \
     || fails "the log reads nothing back from the Test run log's page. Log: $log"
+  # The verdict's words are the strip's alone (David, 2026-12-12): the page
+  # carries the same verdict's tone and draws no verdict text of its own.
   case "$drawn" in
-    *'verdict "none"'*|*'verdict "not run yet"'*|*'verdict "no tests yet"'*|*'verdict ""'*)
-      fails "the Test run log drew no verdict for the run: $(said "$drawn"). Log: $log" ;;
+    *'as the strip says=True'*) ;;
+    *) fails "the Test run log's page does not carry the verdict the strip words: $(said "$drawn"). Log: $log" ;;
   esac
   case "$drawn" in
-    *'", 0 line row(s),'*) fails "the Test run log drew no row for any line: $(said "$drawn"). Log: $log" ;;
+    *'verdict texts drawn in the page: 0,'*) ;;
+    *) fails "the Test run log's page repeats the verdict the strip already says: $(said "$drawn"). Log: $log" ;;
   esac
+  # The log lists only the lines that need explaining, and the story this run
+  # is given holds a failing line, so there is a row for it.
   case "$drawn" in
-    *'same as the strip=True'*) ;;
-    *) fails "the Test run log and the strip do not word the verdict the same: $(said "$drawn"). Log: $log" ;;
+    *', 0 line row(s),'*) fails "the Test run log drew no row for the failing line: $(said "$drawn"). Log: $log" ;;
   esac
 
-  # The log's categories are tabs (AC-12 round 1, C-5): Lines first, in one row
-  # at any width, each tab its title alone, no folding section left, and a tab
-  # picked shows its pane alone.
+  # The log's categories are tabs (AC-12 round 1, C-5): one row of cells at any
+  # width, Lines first, each cell a title and its state, no pane repeating the
+  # counts, no folding section left, and a tab picked shows its pane alone.
   local tabs_line
   tabs_line="$(grep -F -m1 -- "$TESTS_LOG_TABS" "$log" || true)"
   [ -n "$tabs_line" ] \
     || fails "the log never reads the Test run log's tabs. Log: $log"
   case "$tabs_line" in
-    *"${TESTS_LOG_TABS}Lines | "*) ;;
+    *"${TESTS_LOG_TABS}Lines ["*'] | '*) ;;
     *) fails "the Test run log does not show its categories as tabs after Lines: $(said "$tabs_line"). Log: $log" ;;
+  esac
+  # The Lines cell says its own state, and with a failing line that is how many fail.
+  local lines_cell
+  lines_cell="$(printf '%s' "$tabs_line" | sed -n 's/.*test run log tabs: Lines \[\([^]]*\)\].*/\1/p')"
+  case "$lines_cell" in
+    [1-9]*' fails'|[1-9]*' fail') ;;
+    *) fails "the Lines cell of the Test run log does not say how many lines fail (it says '$lines_cell'): $(said "$tabs_line"). Log: $log" ;;
   esac
   case "$tabs_line" in
     *'; folding sections left: 0; '*) ;;
@@ -216,21 +238,20 @@ judge_tests() {
   esac
   # The tabs are one row, as the page stands and with the strip squeezed
   # narrower than two tabs. A strip that wraps reads as a list: that is what
-  # the titles that carried their counts did (David, 2026-12-11).
+  # the titles that carried their whole counts did (David, 2026-12-11).
   case "$tabs_line" in
     *'; one row=True, in a strip 120 px wide=True; '*) ;;
     *) fails "the Test run log's tabs are not one row at any width: $(said "$tabs_line"). Log: $log" ;;
   esac
+  # A cell is a title and a state, so every category's state shows without a
+  # click, and no pane says the counts a second time.
   case "$tabs_line" in
-    *'; titles alone=True; '*) ;;
-    *) fails "a tab of the Test run log carries more than its title: $(said "$tabs_line"). Log: $log" ;;
+    *'; each a title and a state=True; '*) ;;
+    *) fails "a tab of the Test run log is not a title and its state: $(said "$tabs_line"). Log: $log" ;;
   esac
-  # The counts open the panes: at least one pane draws them.
-  local pane_counts
-  pane_counts="$(printf '%s' "$tabs_line" | sed -n 's/.*; counts in the panes: \(.*\); folding sections left.*/\1/p')"
-  case "$pane_counts" in
-    *' ['*']'*) ;;
-    *) fails "no pane of the Test run log opens with its category's counts: $(said "$tabs_line"). Log: $log" ;;
+  case "$tabs_line" in
+    *'; counts lines left: 0; '*) ;;
+    *) fails "a pane of the Test run log repeats the counts its cell already says: $(said "$tabs_line"). Log: $log" ;;
   esac
   # On arrival one tab is selected and its pane alone shows.
   local arrived_on arrived_panes
@@ -238,6 +259,9 @@ judge_tests() {
   arrived_panes="$(printf '%s' "$tabs_line" | sed -n 's/.*; showing \([^;]*\); panes shown: \([^;]*\); picked .*/\2/p')"
   [ -n "$arrived_on" ] && [ "$arrived_on" != none ] && [ "$arrived_on" = "$arrived_panes" ] \
     || fails "the Test run log did not arrive showing one tab's pane alone (selected '$arrived_on', panes shown '$arrived_panes'): $(said "$tabs_line"). Log: $log"
+  # A failing line is the first thing the log has to say: it opens on Lines.
+  [ "$arrived_on" = Lines ] \
+    || fails "a line failed and the Test run log opened on '$arrived_on', not on Lines: $(said "$tabs_line"). Log: $log"
   case "$tabs_line" in
     *', that tab alone=True; '*) ;;
     *) fails "picking a tab in the Test run log did not show that tab's pane alone: $(said "$tabs_line"). Log: $log" ;;
@@ -315,7 +339,7 @@ judge_tests() {
       fails "the run's reset had nothing to empty, so it proves nothing: $(said "$reset"). Log: $log" ;;
   esac
   case "$reset" in
-    *'page answered reset; strip emptied=True, strip verdict "", log verdict "not run yet", Lines tinted before='*' after=0, saved last run before=True after=False') ;;
+    *'page answered reset; strip emptied=True, strip verdict "", the log says "not run yet" with 0 tab(s) and 0 line row(s) left, Lines tinted before='*' after=0, saved last run before=True after=False') ;;
     *) fails "the run's reset left part of the run behind: $(said "$reset"). Log: $log" ;;
   esac
 
@@ -428,9 +452,36 @@ judge_log() {
   printf 'check-real-pages: passed — %s\n' "$(said "$indent")"
 }
 
+# What the planted expectation asks for: a sentence no story prints.
+readonly PLANTED='a sentence the story never prints, planted to fail'
+
+# plant_failing_line <story-copy> — makes one line of a COPY of the orchard
+# test story fail, by changing what its "take honeycomb" line expects ("Taken.")
+# to a sentence the story never prints. The Test run log lists only the lines
+# that need explaining, so a run in which every line passes has no row to
+# click and no failure to open on; the judge needs both. Any other story is
+# left as it is and must bring its own failing line, in a line that is not its
+# last. Never run on a tracked story: the caller hands it a copy.
+plant_failing_line() {
+  local copy="${1%/}"
+  [ -d "$copy" ] || misuse "no folder at '$copy'."
+  local tree="$copy/orchard.tests/orccomb1.json"
+  [ -f "$tree" ] || return 0
+  # Git is asked, not the path's spelling: a path written with `..` or through
+  # a link names the tracked file as surely as its plain path does.
+  if git -C "$copy" ls-files --error-unmatch -- orchard.tests/orccomb1.json >/dev/null 2>&1; then
+    misuse "'$copy' is a tracked story; plant a failing line in a copy of it."
+  fi
+  grep -qF -- '"Taken."' "$tree" \
+    || misuse "'$tree' no longer expects \"Taken.\", so there is nothing to plant the failing line on."
+  sed 's/"Taken\."/"'"$PLANTED"'"/' "$tree" > "$tree.planted" && mv "$tree.planted" "$tree"
+  grep -qF -- "$PLANTED" "$tree" || misuse "could not plant the failing line in '$tree'."
+}
+
 # run_and_judge <story-folder> <limit> — the checkout build's exit-state run on
-# a scratch copy of the story, then judge_log on what it wrote. The scratch is
-# removed when the run passes and left, with its path printed, when it does not.
+# a scratch copy of the story with a failing line planted in it, then judge_log
+# on what it wrote. The scratch is removed when the run passes and left, with
+# its path printed, when it does not.
 run_and_judge() {
   local story_folder="${1%/}" limit="$2"
   [ -d "$story_folder" ] || misuse "no folder at '$story_folder'."
@@ -448,6 +499,7 @@ run_and_judge() {
   # A fresh copy: the run builds the story and edits its tree, and the original
   # (a tracked test story) is never the thing it writes to.
   cp -R "$story_folder" "$scratch/$name"
+  plant_failing_line "$scratch/$name"
   local log="$scratch/dev/shell-log.txt"
 
   printf 'check-real-pages: --app-exit-state on a copy of %s (limit %ss); the app window opens\n' "$name" "$limit"
@@ -474,10 +526,12 @@ run_and_judge() {
 
 story_folder=""
 log=""
+plant=""
 limit=300
 while [ $# -gt 0 ]; do
   case "$1" in
     --log)     [ $# -ge 2 ] || misuse "--log needs a file. $USAGE"; log="$2"; shift 2 ;;
+    --plant)   [ $# -ge 2 ] || misuse "--plant needs a story copy. $USAGE"; plant="$2"; shift 2 ;;
     --timeout) [ $# -ge 2 ] || misuse "--timeout needs a value. $USAGE"; limit="$2"; shift 2 ;;
     -*)        misuse "unknown argument '$1'. $USAGE" ;;
     *)         [ -z "$story_folder" ] || misuse "unexpected extra argument '$1'. $USAGE"; story_folder="$1"; shift ;;
@@ -485,7 +539,10 @@ while [ $# -gt 0 ]; do
 done
 case "$limit" in ''|*[!0-9]*) misuse "--timeout takes whole seconds." ;; esac
 
-if [ -n "$log" ]; then
+if [ -n "$plant" ]; then
+  [ -z "$story_folder" ] && [ -z "$log" ] || misuse "--plant takes a story copy and nothing else. $USAGE"
+  plant_failing_line "$plant"
+elif [ -n "$log" ]; then
   [ -z "$story_folder" ] || misuse "--log judges a log; it takes no story folder. $USAGE"
   judge_log "$log"
 else

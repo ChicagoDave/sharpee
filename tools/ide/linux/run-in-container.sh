@@ -416,6 +416,11 @@ cmd_exit_state() {
   rm -rf "$OUT/stories/$name" "$OUT/$dev_out"
   mkdir -p "$OUT/stories"
   cp -R "$story_folder" "$OUT/stories/$name"
+  # The judge needs a failing line in the story: the Test run log lists only the
+  # lines that need explaining, and its row is clicked. check-real-pages.sh
+  # plants it in the copy, as it does for its own run on the Mac.
+  bash "$IDE_DIR/check-real-pages.sh" --plant "$OUT/stories/$name" \
+    || die "could not plant the failing line in the copy of $name (above)."
 
   local status=0
   if [ "$target" = publish ]; then

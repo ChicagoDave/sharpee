@@ -47,16 +47,16 @@ cat > "$GOOD" <<'LOG'
 [  24.784s]   tests: Lines tab clicked: showing lines, cards pane hidden=true, 4 line(s) listed
 [  39.806s]   tests: picked line 4 of 4 (wait), settled=True; Cards title "Cards (wait)", names the picked line=True, showing cards, 17 card(s) shown
 [  39.806s]   tests: the picked line's visit ended: driver: boot line orcwait1: ok
-[  39.909s]   tests: run from the strip with Play selected: before Run, verdict "✓ All 4 lines pass"; started=True, button read Running=True
-[  40.821s]   tests: run finished=True, work tab still Play; strip verdict "✓ All 4 lines pass", button Run; report group folded
-[  40.821s]   tests: test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True, tabs Lines, Derived rules, Coverage, Lens
-[  40.955s]   tests: test run log tabs: Lines | Derived rules | Coverage | Lens; titles alone=True; one row=True, in a strip 120 px wide=True; the strip is 0 px wide and its tabs 319 px; counts in the panes: Derived rules [3 pass], Coverage [endings 1/1 · rooms 4/4], Lens [nothing to write]; folding sections left: 0; showing Lines; panes shown: Lines; picked Lens: showing Lens; panes shown: Lens, that tab alone=True; after a new snapshot (drawn=True, switch put back=True): showing Lens; panes shown: Lens, still that tab alone=True; picked Lines again: showing Lines; panes shown: Lines, Lines alone=True
+[  39.909s]   tests: run from the strip with Play selected: before Run, verdict "✗ 1 of 4 lines fails"; started=True, button read Running=True
+[  40.821s]   tests: run finished=True, work tab still Play; strip verdict "✗ 1 of 4 lines fails", button Run; report group open on Test run
+[  40.821s]   tests: test run log: tone fail, as the strip says=True, verdict texts drawn in the page: 0, 1 line row(s), tabs Lines, Story rules, Coverage, Writing
+[  40.955s]   tests: test run log tabs: Lines [1 fails] | Story rules [16 pass] | Coverage [endings 2/3] | Writing [no suggestions]; each a title and a state=True; one row=True, in a strip 120 px wide=True; the strip is 862 px wide and its tabs 862 px; counts lines left: 0; folding sections left: 0; showing Lines; panes shown: Lines; picked Writing: showing Writing; panes shown: Writing, that tab alone=True; after a new snapshot (drawn=True, switch put back=True): showing Writing; panes shown: Writing, still that tab alone=True; picked Lines again: showing Lines; panes shown: Lines, Lines alone=True
 [  41.213s]   span click: "orchard.story:41" in the Coverage tab, its pane shown=True → orchard.story:41 (revealed)
-[  55.978s]   tests: log row clicked (main line): Tests came forward=True, settled=True, Cards title "Cards (main line)", names that line=True, changed from "Cards (wait)"=True, showing cards
-[  55.978s]   tests: the row's line's visit ended: driver: boot line orcmain1: ended on its own cards
-[  55.988s]   tests: failures only switched in the log (no failures): Lines narrowed=True, 0 of 4 line(s) listed; off again: widened=True, 4 line(s) listed, as before=True
+[  55.978s]   tests: log row clicked (take honeycomb): Tests came forward=True, settled=True, Cards title "Cards (take honeycomb)", names that line=True, changed from "Cards (wait)"=True, showing cards
+[  55.978s]   tests: the row's line's visit ended: driver: boot line orccomb1: ok
+[  55.988s]   tests: failures only switched in the log (1 failing): Lines narrowed=True, 1 of 4 line(s) listed; off again: widened=True, 4 line(s) listed, as before=True
 [  56.293s]   tests: a build reset the run: build Built, new Tests page=True, settled=True, handed a last run=false, work tab moved=False, report group folded
-[  56.294s]   tests: run reset: page answered reset; strip emptied=True, strip verdict "", log verdict "not run yet", Lines tinted before=5 after=0, saved last run before=True after=False
+[  56.294s]   tests: run reset: page answered reset; strip emptied=True, strip verdict "", the log says "not run yet" with 0 tab(s) and 0 line row(s) left, Lines tinted before=5 after=0, saved last run before=True after=False
 [  56.296s] app exit state: done
 LOG
 
@@ -240,13 +240,13 @@ judged "fails when the proportional control was never measured" \
 # ── The Test run log's tabs (AC-12 round 1, C-5) ────────────────────────────
 
 judged "quotes the Test run log's tabs on a pass" \
-  0 "passed — tests: test run log tabs: Lines | Derived rules" "$GOOD"
+  0 "passed — tests: test run log tabs: Lines [1 fails] | Story rules [16 pass]" "$GOOD"
 
 without "tests: test run log tabs" "$SCRATCH/no-log-tabs.log"
 judged "fails when the Test run log's tabs were never read" \
   1 "never reads the Test run log's tabs" "$SCRATCH/no-log-tabs.log"
 
-with_line_changed "test run log tabs: Lines | Derived rules" "test run log tabs: Derived rules" "$SCRATCH/log-tabs-no-lines.log"
+with_line_changed "test run log tabs: Lines" "test run log tabs: Rows" "$SCRATCH/log-tabs-no-lines.log"
 judged "fails when the log's tabs do not start with Lines" \
   1 "does not show its categories as tabs after Lines" "$SCRATCH/log-tabs-no-lines.log"
 
@@ -255,18 +255,18 @@ with_line_changed "folding sections left: 0" "folding sections left: 6" "$SCRATC
 judged "fails when the log still draws folding sections" \
   1 "still draws a folding section" "$SCRATCH/log-still-folds.log"
 
-with_line_changed "picked Lens: showing Lens; panes shown: Lens, that tab alone=True" \
-  "picked Lens: showing Lens; panes shown: Lines, Lens, that tab alone=False" "$SCRATCH/log-two-panes.log"
+with_line_changed "picked Writing: showing Writing; panes shown: Writing, that tab alone=True" \
+  "picked Writing: showing Writing; panes shown: Lines, Writing, that tab alone=False" "$SCRATCH/log-two-panes.log"
 judged "fails when a picked tab's pane showed beside another" \
   1 "did not show that tab's pane alone" "$SCRATCH/log-two-panes.log"
 
-with_line_changed "picked Lens: showing Lens; panes shown: Lens, that tab alone=True" \
-  "picked Lens: showing Lines; panes shown: Lines, that tab alone=False" "$SCRATCH/log-pick-ignored.log"
+with_line_changed "picked Writing: showing Writing; panes shown: Writing, that tab alone=True" \
+  "picked Writing: showing Lines; panes shown: Lines, that tab alone=False" "$SCRATCH/log-pick-ignored.log"
 judged "fails when picking a tab left the lines showing" \
   1 "did not show that tab's pane alone" "$SCRATCH/log-pick-ignored.log"
 
 with_line_changed "picked Lines again: showing Lines; panes shown: Lines, Lines alone=True" \
-  "picked Lines again: showing Lens; panes shown: Lens, Lines alone=False" "$SCRATCH/log-lines-not-back.log"
+  "picked Lines again: showing Writing; panes shown: Writing, Lines alone=False" "$SCRATCH/log-lines-not-back.log"
 judged "fails when picking Lines again did not bring the lines back" \
   1 "did not show the lines alone" "$SCRATCH/log-lines-not-back.log"
 
@@ -280,31 +280,40 @@ with_line_changed "one row=True, in a strip 120 px wide=True" "one row=False, in
 judged "fails when the log's tabs are not one row" \
   1 "the Test run log's tabs are not one row at any width" "$SCRATCH/log-tabs-wrap.log"
 
-with_line_changed "Lens; titles alone=True; one row" "Lens; one row" "$SCRATCH/log-tabs-row-unread.log"
-judged "fails when nothing says each tab is its title alone" \
-  1 "a tab of the Test run log carries more than its title" "$SCRATCH/log-tabs-row-unread.log"
+with_line_changed "; each a title and a state=True; one row" "; one row" "$SCRATCH/log-tabs-row-unread.log"
+judged "fails when nothing says each tab is a title and a state" \
+  1 "a tab of the Test run log is not a title and its state" "$SCRATCH/log-tabs-row-unread.log"
 
-# A tab drawn with its counts again.
-with_line_changed "titles alone=True" "titles alone=False" "$SCRATCH/log-tabs-with-counts.log"
-judged "fails when a tab carries its counts" \
-  1 "a tab of the Test run log carries more than its title" "$SCRATCH/log-tabs-with-counts.log"
+# A tab drawn as its title alone again, or with something more than its state.
+with_line_changed "each a title and a state=True" "each a title and a state=False" "$SCRATCH/log-tabs-no-state.log"
+judged "fails when a tab is not a title and its state" \
+  1 "a tab of the Test run log is not a title and its state" "$SCRATCH/log-tabs-no-state.log"
 
-# Panes drawn without their counts: every " [..]" taken off the tabs line.
-sed '/test run log tabs/s/ \[[^]]*\]//g' "$GOOD" > "$SCRATCH/log-panes-no-counts.log"
-cmp -s "$GOOD" "$SCRATCH/log-panes-no-counts.log" && { echo "the no-counts log is the good log" >&2; exit 1; }
-judged "fails when no pane opens with its counts" \
-  1 "no pane of the Test run log opens with its category's counts" "$SCRATCH/log-panes-no-counts.log"
+# A pane that opens with the counts line again.
+with_line_changed "counts lines left: 0" "counts lines left: 3" "$SCRATCH/log-panes-repeat-counts.log"
+judged "fails when a pane repeats the counts its cell says" \
+  1 "repeats the counts its cell already says" "$SCRATCH/log-panes-repeat-counts.log"
 
-with_line_changed "showing Lines; panes shown: Lines; picked Lens" "showing Lines; panes shown: Lines, Lens; picked Lens" "$SCRATCH/log-arrived-two.log"
+# The Lines cell, with a line failing, saying something other than how many fail.
+with_line_changed "1 fails" "3 pass" "$SCRATCH/log-lines-cell-pass.log"
+judged "fails when the Lines cell does not say how many lines fail" \
+  1 "does not say how many lines fail" "$SCRATCH/log-lines-cell-pass.log"
+
+with_line_changed "showing Lines; panes shown: Lines; picked Writing" "showing Lines; panes shown: Lines, Writing; picked Writing" "$SCRATCH/log-arrived-two.log"
 judged "fails when the log arrived showing two panes" \
   1 "did not arrive showing one tab's pane alone" "$SCRATCH/log-arrived-two.log"
 
-with_line_changed "showing Lines; panes shown: Lines; picked Lens" "showing none; panes shown: ; picked Lens" "$SCRATCH/log-arrived-none.log"
+with_line_changed "showing Lines; panes shown: Lines; picked Writing" "showing none; panes shown: ; picked Writing" "$SCRATCH/log-arrived-none.log"
 judged "fails when the log arrived with no tab selected" \
   1 "did not arrive showing one tab's pane alone" "$SCRATCH/log-arrived-none.log"
 
+# A line failed and the log opened on another tab, leaving the failure behind a click.
+with_line_changed "showing Lines; panes shown: Lines; picked Writing" "showing Coverage; panes shown: Coverage; picked Writing" "$SCRATCH/log-arrived-elsewhere.log"
+judged "fails when a line failed and the log did not open on Lines" \
+  1 "opened on 'Coverage', not on Lines" "$SCRATCH/log-arrived-elsewhere.log"
+
 # The defect a redraw-per-snapshot log would have: the pick lasts until the page posts again.
-with_line_changed "after a new snapshot (drawn=True, switch put back=True): showing Lens; panes shown: Lens, still that tab alone=True" \
+with_line_changed "after a new snapshot (drawn=True, switch put back=True): showing Writing; panes shown: Writing, still that tab alone=True" \
   "after a new snapshot (drawn=True, switch put back=True): showing Lines; panes shown: Lines, still that tab alone=False" "$SCRATCH/log-pick-lost.log"
 judged "fails when a new snapshot took the log off the picked tab" \
   1 "a new snapshot took the Test run log off the tab the author picked" "$SCRATCH/log-pick-lost.log"
@@ -333,7 +342,7 @@ judged "quotes the Cards title of the picked line on a pass" \
   0 'passed — tests: picked line 4 of 4 (wait), settled=True; Cards title "Cards (wait)"' "$GOOD"
 
 judged "quotes the Test run log's verdict on a pass" \
-  0 'passed — tests: test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True' "$GOOD"
+  0 'passed — tests: test run log: tone fail, as the strip says=True, verdict texts drawn in the page: 0, 1 line row(s)' "$GOOD"
 
 without "  tests: " "$SCRATCH/no-tests.log"
 judged "fails when the Tests probe never ran, even with the game error listed" \
@@ -403,9 +412,14 @@ with_line_changed "boot line orcwait1: ok" "boot line orcwait1: ended during its
 judged "passes a picked line whose visit reached the story's ending" \
   0 "passed — tests: picked line 4 of 4 (wait)" "$SCRATCH/visit-ended.log"
 
-with_line_changed "boot line orcmain1: ended on its own cards" "boot line orcmain1: no restart fence in 15s" "$SCRATCH/row-visit-stalled.log"
+with_line_changed "boot line orccomb1: ok" "boot line orccomb1: no restart fence in 15s" "$SCRATCH/row-visit-stalled.log"
 judged "fails when the visit a log row asked for did not finish" \
   1 "the visit to the line whose row was clicked in the Test run log did not finish" "$SCRATCH/row-visit-stalled.log"
+
+# A line whose own cards reach the story's ending ends its visit there, and that is a finished visit.
+with_line_changed "boot line orccomb1: ok" "boot line orccomb1: ended on its own cards" "$SCRATCH/row-visit-ended.log"
+judged "passes a clicked row whose line's visit ended on its own cards" \
+  0 "passed — tests: picked line 4 of 4 (wait)" "$SCRATCH/row-visit-ended.log"
 
 without "tests: run from the strip" "$SCRATCH/no-run.log"
 judged "fails when no run was started from the strip" \
@@ -431,7 +445,7 @@ with_line_changed "run finished=True, work tab still Play" "run finished=True, w
 judged "fails when the run moved the author to the Tests tab" \
   1 "did not finish with Play still selected" "$SCRATCH/moved-tab.log"
 
-with_line_changed 'strip verdict "✓ All 4 lines pass", button Run' 'strip verdict "", button Run' "$SCRATCH/no-strip-verdict.log"
+with_line_changed 'strip verdict "✗ 1 of 4 lines fails", button Run' 'strip verdict "", button Run' "$SCRATCH/no-strip-verdict.log"
 judged "fails when the strip shows no verdict after the run" \
   1 "the strip shows no verdict" "$SCRATCH/no-strip-verdict.log"
 
@@ -439,19 +453,24 @@ without "tests: test run log:" "$SCRATCH/no-log-line.log"
 judged "fails when nothing was read back from the Test run log's page" \
   1 "reads nothing back from the Test run log's page" "$SCRATCH/no-log-line.log"
 
-with_line_changed 'test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True' \
-  'test run log: verdict "none", 0 line row(s), same as the strip=False' "$SCRATCH/blank-log.log"
+with_line_changed 'test run log: tone fail, as the strip says=True, verdict texts drawn in the page: 0, 1 line row(s)' \
+  'test run log: tone none, as the strip says=False, verdict texts drawn in the page: 0, 0 line row(s)' "$SCRATCH/blank-log.log"
 judged "fails when the Test run log's page drew nothing" \
-  1 "drew no verdict for the run" "$SCRATCH/blank-log.log"
+  1 "does not carry the verdict the strip words" "$SCRATCH/blank-log.log"
 
-with_line_changed '4 line row(s), same as the strip=True' '0 line row(s), same as the strip=True' "$SCRATCH/no-rows.log"
-judged "fails when the Test run log drew a verdict and no rows" \
-  1 "drew no row for any line" "$SCRATCH/no-rows.log"
+with_line_changed '1 line row(s), tabs' '0 line row(s), tabs' "$SCRATCH/no-rows.log"
+judged "fails when a line failed and the Test run log drew no row for it" \
+  1 "drew no row for the failing line" "$SCRATCH/no-rows.log"
 
-with_line_changed 'test run log: verdict "✓ All 4 lines pass", 4 line row(s), same as the strip=True' \
-  'test run log: verdict "✗ 1 of 4 lines fails", 4 line row(s), same as the strip=False' "$SCRATCH/disagree.log"
-judged "fails when the log and the strip word the verdict differently" \
-  1 "do not word the verdict the same" "$SCRATCH/disagree.log"
+# The page drawing a run that passed while the strip says one failed.
+with_line_changed 'tone fail, as the strip says=True' 'tone pass, as the strip says=False' "$SCRATCH/disagree.log"
+judged "fails when the log's page and the strip carry different verdicts" \
+  1 "does not carry the verdict the strip words" "$SCRATCH/disagree.log"
+
+# The verdict's words drawn in the page again, under the strip that says them.
+with_line_changed 'verdict texts drawn in the page: 0,' 'verdict texts drawn in the page: 1,' "$SCRATCH/verdict-twice.log"
+judged "fails when the page repeats the verdict the strip says" \
+  1 "repeats the verdict the strip already says" "$SCRATCH/verdict-twice.log"
 
 # ── What the author does in the log, and the run's reset ────────────────────
 
@@ -463,7 +482,7 @@ with_line_changed "Tests came forward=True, settled=True" "Tests came forward=Fa
 judged "fails when a row's click left the Tests tab behind" \
   1 "did not show that line's cards in the Tests tab" "$SCRATCH/row-no-tests.log"
 
-with_line_changed 'Cards title "Cards (main line)", names that line=True, changed from "Cards (wait)"=True' \
+with_line_changed 'Cards title "Cards (take honeycomb)", names that line=True, changed from "Cards (wait)"=True' \
   'Cards title "Cards (wait)", names that line=False, changed from "Cards (wait)"=False' "$SCRATCH/row-no-change.log"
 judged "fails when a row's click left the Cards tab on the line it was showing" \
   1 "did not show that line's cards in the Tests tab" "$SCRATCH/row-no-change.log"
@@ -472,7 +491,7 @@ without "tests: failures only switched in the log" "$SCRATCH/no-switch.log"
 judged "fails when the log's switch was never moved" \
   1 "never moves the Test run log's 'failures only' switch" "$SCRATCH/no-switch.log"
 
-with_line_changed "Lines narrowed=True, 0 of 4 line(s) listed" "Lines narrowed=False, 4 of 4 line(s) listed" "$SCRATCH/not-narrowed.log"
+with_line_changed "Lines narrowed=True, 1 of 4 line(s) listed" "Lines narrowed=False, 4 of 4 line(s) listed" "$SCRATCH/not-narrowed.log"
 judged "fails when the log's switch did not narrow the Lines tab" \
   1 "did not narrow the Lines tab and widen it again" "$SCRATCH/not-narrowed.log"
 
@@ -512,9 +531,13 @@ with_line_changed 'strip emptied=True, strip verdict ""' 'strip emptied=False, s
 judged "fails when the reset left the verdict on the strip" \
   1 "left part of the run behind" "$SCRATCH/reset-strip.log"
 
-with_line_changed 'log verdict "not run yet"' 'log verdict "✓ All 4 lines pass"' "$SCRATCH/reset-log.log"
+with_line_changed 'the log says "not run yet" with 0 tab(s)' 'the log says "none" with 4 tab(s)' "$SCRATCH/reset-log.log"
 judged "fails when the reset left the run in the log" \
   1 "left part of the run behind" "$SCRATCH/reset-log.log"
+
+with_line_changed 'and 0 line row(s) left' 'and 1 line row(s) left' "$SCRATCH/reset-log-row.log"
+judged "fails when the reset left the failing line's row in the log" \
+  1 "left part of the run behind" "$SCRATCH/reset-log-row.log"
 
 with_line_changed "Lines tinted before=5 after=0" "Lines tinted before=5 after=5" "$SCRATCH/reset-tint.log"
 judged "fails when the reset left the colours on Lines" \
@@ -546,6 +569,69 @@ if [ "$status" = 2 ]; then pass "refuses a flag it does not know"; else fail "re
 status=0
 out="$(bash "$SCRIPT" --log "$GOOD" --timeout soon 2>&1)" || status=$?
 if [ "$status" = 2 ]; then pass "refuses a timeout that is not whole seconds"; else fail "refuses a timeout that is not whole seconds" "exit $status: $out"; fi
+
+# ── --plant: the failing line the judge needs, planted in a story copy ──────
+
+readonly ORCHARD="$HERE/../../test-stories/orchard"
+readonly PLANTED_TREE="orchard.tests/orccomb1.json"
+
+mkdir -p "$SCRATCH/plant"
+cp -R "$ORCHARD" "$SCRATCH/plant/orchard"
+# The precondition: the copy expects what the tracked story expects, so the change read back is the plant's.
+if grep -qF -- '"Taken."' "$SCRATCH/plant/orchard/$PLANTED_TREE" && ! grep -qF -- 'planted to fail' "$SCRATCH/plant/orchard/$PLANTED_TREE"; then
+  status=0
+  out="$(bash "$SCRIPT" --plant "$SCRATCH/plant/orchard" 2>&1)" || status=$?
+  if [ "$status" = 0 ] \
+     && grep -qF -- '"a sentence the story never prints, planted to fail"' "$SCRATCH/plant/orchard/$PLANTED_TREE" \
+     && ! grep -qF -- '"Taken."' "$SCRATCH/plant/orchard/$PLANTED_TREE"; then
+    pass "--plant changes what the copy's take honeycomb line expects to a sentence the story never prints"
+  else
+    fail "--plant changes what the copy's take honeycomb line expects to a sentence the story never prints" "exit $status: $out"
+  fi
+  # Every other file of the copy is as the tracked story has it.
+  if diff -r -x orccomb1.json "$ORCHARD" "$SCRATCH/plant/orchard" >/dev/null; then
+    pass "--plant leaves every other file of the copy alone"
+  else
+    fail "--plant leaves every other file of the copy alone" "$(diff -r -q -x orccomb1.json "$ORCHARD" "$SCRATCH/plant/orchard" | head -3)"
+  fi
+else
+  fail "--plant changes what the copy's take honeycomb line expects to a sentence the story never prints" "the orchard test story no longer expects \"Taken.\" in $PLANTED_TREE"
+fi
+
+# Planting twice finds nothing left to plant on, and says so.
+status=0
+out="$(bash "$SCRIPT" --plant "$SCRATCH/plant/orchard" 2>&1)" || status=$?
+case "$status:$out" in
+  2:*'nothing to plant the failing line on'*) pass "--plant refuses a copy whose line no longer expects Taken., as misuse" ;;
+  *) fail "--plant refuses a copy whose line no longer expects Taken., as misuse" "exit $status: $out" ;;
+esac
+
+# The tracked story is never the thing planted in, and is unchanged by the refusal.
+before="$(cksum < "$ORCHARD/$PLANTED_TREE")"
+status=0
+out="$(bash "$SCRIPT" --plant "$ORCHARD" 2>&1)" || status=$?
+case "$status:$out" in
+  2:*'is a tracked story'*)
+    if [ "$(cksum < "$ORCHARD/$PLANTED_TREE")" = "$before" ]; then pass "--plant refuses the tracked story and leaves it unchanged"
+    else fail "--plant refuses the tracked story and leaves it unchanged" "the tracked tree file changed"; fi ;;
+  *) fail "--plant refuses the tracked story and leaves it unchanged" "exit $status: $out" ;;
+esac
+
+# A story that is not orchard is left as it is: it must bring its own failing line.
+mkdir -p "$SCRATCH/plant/other/other.tests"
+printf '%s\n' '{"cards":[{"assertions":{"contains":["Taken."]}}]}' > "$SCRATCH/plant/other/other.tests/othmain1.json"
+before="$(cksum < "$SCRATCH/plant/other/other.tests/othmain1.json")"
+status=0
+out="$(bash "$SCRIPT" --plant "$SCRATCH/plant/other" 2>&1)" || status=$?
+if [ "$status" = 0 ] && [ "$(cksum < "$SCRATCH/plant/other/other.tests/othmain1.json")" = "$before" ]; then
+  pass "--plant leaves a story that is not orchard as it is"
+else
+  fail "--plant leaves a story that is not orchard as it is" "exit $status: $out"
+fi
+
+status=0
+out="$(bash "$SCRIPT" --plant "$SCRATCH/plant/orchard" --log "$GOOD" 2>&1)" || status=$?
+if [ "$status" = 2 ]; then pass "refuses --plant together with --log"; else fail "refuses --plant together with --log" "exit $status: $out"; fi
 
 printf '\n%d passed, %d failed\n' "$passed" "$failed"
 [ "$failed" = 0 ]

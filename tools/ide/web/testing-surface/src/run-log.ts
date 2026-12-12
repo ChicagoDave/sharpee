@@ -43,6 +43,9 @@ import { emptyRunLogSnapshot, runStateOfSnapshot, type RunLogSnapshot } from './
 /** What the Lines tab says when no line needs explaining. */
 export const NO_FAILING_LINE = 'No line fails. The Lines tab in Tests lists every line with its mark.';
 
+/** The same, while the run has not closed. */
+export const NO_FAILING_LINE_SO_FAR = 'No line has failed so far.';
+
 /** Gesture sink — the log's entry module posts each of these to the host. */
 export interface RunLogDelegate {
   /** A row was clicked: show its line, on the failing card when the wire named it (ADR-357 D8 step 2, D9). */
@@ -181,6 +184,22 @@ export class RunLogView {
     // derived label stay two rows (GH #494).
     const entries = runRowsOf(run, snapshot.lines);
 
+    // Before a run has reported anything there is nothing for a cell to say,
+    // and after a reset the strip says nothing either: the page says where
+    // the run stands in the verdict's own words ("not run yet", "running…").
+    const verdict = snapshot.verdict;
+    const nothingYet = entries.every((entry) => entry.kind !== 'result')
+      && run.derived.length === 0 && run.derivedSummary === undefined
+      && run.claims.length === 0 && run.claimsSummary === undefined
+      && run.tally === undefined;
+    if (nothingYet) {
+      const pending = document.createElement('span');
+      pending.className = 'ts-pending-note';
+      pending.textContent = verdict.text;
+      results.appendChild(pending);
+      return;
+    }
+
     // The tabs (`log-tabs.ts`): Lines always, then each category that has
     // something to show, each a cell that says its own state. Every tab's
     // pane is on the page and all but the selected one are hidden, so picking
@@ -194,7 +213,6 @@ export class RunLogView {
     // element carries the verdict's tone and whether the run closed cleanly
     // (`run-end` folded), which the real-path harnesses wait on, and shows
     // the verdict's detail when it has one.
-    const verdict = snapshot.verdict;
     const verdictEl = document.createElement('div');
     verdictEl.className = 'ts-run-verdict';
     verdictEl.dataset.tsVerdict = verdict.tone;
@@ -216,7 +234,8 @@ export class RunLogView {
         if (failing.length === 0) {
           const none = document.createElement('div');
           none.className = 'ts-lines-none';
-          none.textContent = NO_FAILING_LINE;
+          // While the run is still going, "no line fails" is only so far.
+          none.textContent = run.tally === undefined ? NO_FAILING_LINE_SO_FAR : NO_FAILING_LINE;
           host.appendChild(none);
         }
       },

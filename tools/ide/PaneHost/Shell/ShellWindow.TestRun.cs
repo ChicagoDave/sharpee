@@ -291,14 +291,20 @@ public partial class ShellWindow
         await _logRelay.WhenDrainedAsync();
         await Task.Delay(300);
 
-        var logVerdict = await AnswerAsync(TestRunWeb,
-            "(function(){var v=document.querySelector('#ts-run-results .ts-verdict-text');return v?v.textContent:'none';})()");
+        // The verdict's words are the strip's alone: the page carries the verdict's tone and
+        // draws no verdict text of its own. The tone is compared with the mark the strip's
+        // words open with, so a page drawing another run than the strip names is caught.
+        var logTone = await AnswerAsync(TestRunWeb,
+            "(function(){var v=document.querySelector('#ts-run-results .ts-run-verdict');return v?v.dataset.tsVerdict:'none';})()");
+        var repeated = await AnswerAsync(TestRunWeb, "String(document.querySelectorAll('#ts-run-results .ts-verdict-text').length)");
+        var stripTone = TestRunVerdict.StartsWith('✓') ? "pass" : TestRunVerdict.StartsWith('✗') ? "fail" : "none";
+        // The log lists only the lines that need explaining, so its rows are the failing lines.
         var logRows = await AnswerAsync(TestRunWeb, "String(document.querySelectorAll('#ts-run-results .ts-line-row').length)");
         var logTabs = await AnswerAsync(TestRunWeb, LogTabTitlesScript);
         _log.Line($"  tests: run finished={finished}, work tab still {_rightTab}; strip verdict \"{TestRunVerdict}\", "
                   + $"button {TestRunButtonLabel}; report group {(ReportGroupOpen ? $"open on {ReportTabTitle(_reportTab)}" : "folded")}");
-        _log.Line($"  tests: test run log: verdict \"{logVerdict}\", {logRows} line row(s), "
-                  + $"same as the strip={logVerdict == TestRunVerdict}, tabs {logTabs}");
+        _log.Line($"  tests: test run log: tone {logTone}, as the strip says={logTone != "none" && logTone == stripTone}, "
+                  + $"verdict texts drawn in the page: {repeated}, {logRows} line row(s), tabs {logTabs}");
         await ProbeLogTabsAsync();
         return picked;
     }
@@ -320,22 +326,25 @@ public partial class ShellWindow
 
     /// <summary>
     /// The Test run log's tabs on the real page (AC-12 round 1, C-5): the categories are
-    /// tabs in one row, each its title alone, the counts open the panes, one pane shows at a
-    /// time, and a click on a tab shows that tab's pane and hides the rest. The last tab is
-    /// picked, then Lines again, so the log is left as it was found. It logs one
-    /// "tests: test run log tabs:" line, which tools/ide/check-real-pages.sh judges; change
-    /// the wording there and here together.
+    /// cells in one row, each a title and, under it, its state; no pane repeats the counts;
+    /// one pane shows at a time, and a click on a tab shows that tab's pane and hides the
+    /// rest. The last tab is picked, then Lines again, so the log is left as it was found.
+    /// It logs one "tests: test run log tabs:" line, which tools/ide/check-real-pages.sh
+    /// judges; change the wording there and here together.
     /// </summary>
     private async Task ProbeLogTabsAsync()
     {
+        // Each cell as an author reads it: its title, then its state.
         var strip = await AnswerAsync(TestRunWeb,
-            "Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab-title')).map(function(e){return e.textContent;}).join(' | ')");
-        // A tab is its title alone: its whole text, less the mark a failure puts before
-        // it, is the title. Counts drawn in a tab again would make this False.
-        var titlesAlone = await AnswerAsync(TestRunWeb,
+            "Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab')).map(function(t){"
+            + "var n=t.querySelector('.ts-log-tab-title'),s=t.querySelector('.ts-log-tab-state');"
+            + "return (n?n.textContent:'')+' ['+(s?s.textContent:'')+']';}).join(' | ')");
+        // A cell is a title and a state and nothing else: both are there, the state says
+        // something, and the cell's whole text is the two together.
+        var titleAndState = await AnswerAsync(TestRunWeb,
             "(function(){var t=Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab'));"
-            + "return t.length>0&&t.every(function(b){var n=b.querySelector('.ts-log-tab-title'),m=b.querySelector('.ts-log-tab-mark');"
-            + "return n!==null&&b.textContent===(m?m.textContent:'')+n.textContent;})?'True':'False';})()");
+            + "return t.length>0&&t.every(function(b){var n=b.querySelector('.ts-log-tab-title'),s=b.querySelector('.ts-log-tab-state');"
+            + "return n!==null&&s!==null&&s.textContent.length>0&&b.textContent===n.textContent+s.textContent;})?'True':'False';})()");
         // ONE ROW, AT ANY WIDTH. Every tab has the same top as the page stands, and still
         // has it with the strip squeezed to 120 px, which is narrower than any two tabs: a
         // strip that wraps puts each tab on its own row there, however wide this window
@@ -350,10 +359,8 @@ public partial class ShellWindow
             + "var wide=tops();var was=s.style.width;s.style.width='120px';var narrow=tops();s.style.width=was;"
             + "return 'one row='+(same(wide)?'True':'False')+', in a strip 120 px wide='+(same(narrow)?'True':'False')"
             + "+'; the strip is '+s.clientWidth+' px wide and its tabs '+s.scrollWidth+' px';})()");
-        var paneCounts = await AnswerAsync(TestRunWeb,
-            "Array.from(document.querySelectorAll('#ts-run-results .ts-log-pane')).map(function(p){"
-            + "var c=p.querySelector('.ts-log-pane-counts'),n=document.querySelector('#ts-log-tab-'+p.dataset.tsSection+' .ts-log-tab-title');"
-            + "return c?(n?n.textContent:p.dataset.tsSection)+' ['+c.textContent+']':'';}).filter(function(x){return x.length>0;}).join(', ')");
+        // The cell carries the state, so no pane opens with a line of counts.
+        var countLines = await AnswerAsync(TestRunWeb, "String(document.querySelectorAll('#ts-run-results .ts-log-pane-counts').length)");
         var folds = await AnswerAsync(TestRunWeb, "String(document.querySelectorAll('#ts-run-results .ts-run-fold, #ts-run-results .ts-fold-head').length)");
         var atFirst = await AnswerAsync(TestRunWeb, LogTabShowingScript);
         var last = await AnswerAsync(TestRunWeb,
@@ -376,8 +383,8 @@ public partial class ShellWindow
         await EvaluateAsync(TestRunWeb, "(function(){var t=document.getElementById('ts-log-tab-lines'); if(t) t.click(); return true;})()");
         await Task.Delay(100);
         var afterLines = await AnswerAsync(TestRunWeb, LogTabShowingScript);
-        _log.Line($"  tests: test run log tabs: {strip}; titles alone={titlesAlone}; {oneRow}; "
-                  + $"counts in the panes: {paneCounts}; folding sections left: {folds}; showing {atFirst}; "
+        _log.Line($"  tests: test run log tabs: {strip}; each a title and a state={titleAndState}; {oneRow}; "
+                  + $"counts lines left: {countLines}; folding sections left: {folds}; showing {atFirst}; "
                   + $"picked {last}: showing {afterPick}, that tab alone={afterPick == $"{last}; panes shown: {last}"}; "
                   + $"after a new snapshot (drawn={redrawn}, switch put back={putBack}): showing {afterSnapshot}, "
                   + $"still that tab alone={afterSnapshot == $"{last}; panes shown: {last}"}; "
@@ -420,7 +427,10 @@ public partial class ShellWindow
         var titleBefore = await AnswerAsync(TestingWeb, CardsTitleScript);
         var rowName = await AnswerAsync(TestRunWeb,
             // The Lines tab is brought forward first: an earlier probe left another tab
-            // showing, and the row clicked must be one the author could see.
+            // showing, and the row clicked must be one the author could see. The log lists
+            // only the lines that need explaining, so there is a row to click only when a
+            // line fails: the story this run is given must hold a failing line that is not
+            // the one the Tests tab is showing (check-real-pages.sh plants one).
             "(function(){var id=" + JsonSerializer.Serialize(showing) + ";"
             + "var t=document.getElementById('ts-log-tab-lines'); if(t) t.click();"
             + "var r=Array.from(document.querySelectorAll('#ts-run-results .ts-line-row.ts-run-row-visit'))"
@@ -481,8 +491,12 @@ public partial class ShellWindow
         }
         await _logRelay.WhenDrainedAsync();
         await Task.Delay(300);
+        // With no run the page has no cells: it says where the run stands, and nothing else.
         var logAfter = await AnswerAsync(TestRunWeb,
-            "(function(){var v=document.querySelector('#ts-run-results .ts-verdict-text');return v?v.textContent:'none';})()");
+            "(function(){var p=document.querySelector('#ts-run-results .ts-pending-note');return p?p.textContent:'none';})()");
+        var logLeft = await AnswerAsync(TestRunWeb,
+            "(function(){var r=document.getElementById('ts-run-results');if(!r)return 'no page';"
+            + "return r.querySelectorAll('.ts-log-tab').length+' tab(s) and '+r.querySelectorAll('.ts-line-row').length+' line row(s)';})()");
         var savedAfter = _testingLoad?.Store.ViewState?[TestingSession.LastRunKey] is not null;
         // Read off the page the build loaded: the session it was booted with.
         var handedRun = await AnswerAsync(TestingWeb,
@@ -491,7 +505,7 @@ public partial class ShellWindow
                   + $"settled={rebooted}, handed a last run={handedRun}, work tab moved={tabBefore != _rightTab}, "
                   + $"report group {(ReportGroupOpen ? $"open on {ReportTabTitle(_reportTab)}" : "folded")}");
         _log.Line($"  tests: run reset: page answered {answer}; strip emptied={emptied}, strip verdict \"{TestRunVerdict}\", "
-                  + $"log verdict \"{logAfter}\", Lines tinted before={tintedBefore} after={await AnswerAsync(TestingWeb, tinted)}, "
+                  + $"the log says \"{logAfter}\" with {logLeft} left, Lines tinted before={tintedBefore} after={await AnswerAsync(TestingWeb, tinted)}, "
                   + $"saved last run before={savedBefore} after={savedAfter}");
     }
 

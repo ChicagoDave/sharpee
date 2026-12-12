@@ -76,7 +76,12 @@ const TITLES: Record<LogTabId, string> = {
 const PASS = 'ts-count-pass';
 const FAIL = 'ts-count-fail';
 const WARN = 'ts-count-warn';
+/** Something worth reading that is neither a failure nor a pass: coverage that is short. */
+const INFO = 'ts-count-info';
 const QUIET = 'ts-count-skip';
+
+/** What the Writing cell says when the lens ran and found nothing to write. "nothing" read as if the check had not run. */
+const NO_SUGGESTIONS = 'no suggestions';
 
 /** True for a line the run failed on or could not run at all. */
 const failed = (row: RunColumnRow): boolean =>
@@ -178,12 +183,13 @@ export function logTabsOf(run: RunColumnState, rows: readonly RunColumnRow[]): L
     if (endings.declared > 0) parts.push(`endings ${endings.reached}/${endings.declared}`);
     if (rooms.declared > 0) parts.push(`rooms ${rooms.entered}/${rooms.declared}`);
     // The cell has room for one measure: the first that is short, endings
-    // before rooms; when neither is, it says so.
+    // before rooms; when neither is, it says so. Short coverage is not a
+    // failure, and it is information, so it is not drawn as faint text.
     const short = endings.reached < endings.declared
       ? `endings ${endings.reached}/${endings.declared}`
       : rooms.entered < rooms.declared ? `rooms ${rooms.entered}/${rooms.declared}` : undefined;
     const state: LogTabCount = short !== undefined
-      ? { text: short, className: QUIET }
+      ? { text: short, className: INFO }
       : { text: parts.length > 0 ? 'complete' : '', className: PASS };
     if (run.derivedStale === true) parts.push('story rebuilt since — unverified');
     add('coverage', state, [[parts.join(' · '), QUIET]], false);
@@ -196,7 +202,7 @@ export function logTabsOf(run: RunColumnState, rows: readonly RunColumnRow[]): L
     const summary = lensHeaderSummary(lens, run.lensFindings);
     const toWrite = lens.kind === 'reported' && lensWriteRowsOf(run.lensFindings).length > 0;
     const nothing = lens.kind === 'reported' && !toWrite;
-    add('lens', { text: nothing ? 'nothing' : summary, className: toWrite ? WARN : QUIET },
+    add('lens', { text: nothing ? NO_SUGGESTIONS : summary, className: toWrite ? WARN : QUIET },
       [[summary, toWrite ? WARN : QUIET]], false);
   }
 

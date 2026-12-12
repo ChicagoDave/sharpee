@@ -434,7 +434,7 @@
       if (endings.declared > 0) parts.push(`endings ${endings.reached}/${endings.declared}`);
       if (rooms.declared > 0) parts.push(`rooms ${rooms.entered}/${rooms.declared}`);
       const short = endings.reached < endings.declared ? `endings ${endings.reached}/${endings.declared}` : rooms.entered < rooms.declared ? `rooms ${rooms.entered}/${rooms.declared}` : void 0;
-      const state = short !== void 0 ? { text: short, className: QUIET } : { text: parts.length > 0 ? "complete" : "", className: PASS };
+      const state = short !== void 0 ? { text: short, className: INFO } : { text: parts.length > 0 ? "complete" : "", className: PASS };
       if (run.derivedStale === true) parts.push("story rebuilt since \u2014 unverified");
       add("coverage", state, [[parts.join(" \xB7 "), QUIET]], false);
     }
@@ -445,7 +445,7 @@
       const nothing = lens.kind === "reported" && !toWrite;
       add(
         "lens",
-        { text: nothing ? "nothing" : summary, className: toWrite ? WARN : QUIET },
+        { text: nothing ? NO_SUGGESTIONS : summary, className: toWrite ? WARN : QUIET },
         [[summary, toWrite ? WARN : QUIET]],
         false
       );
@@ -461,7 +461,7 @@
     if (choice !== void 0 && tabs.some((tab) => tab.id === choice)) return choice;
     return (tabs.find((tab) => tab.holdsFailure) ?? tabs[0]).id;
   }
-  var TITLES, PASS, FAIL, WARN, QUIET, failed, hasStatus, failText;
+  var TITLES, PASS, FAIL, WARN, INFO, QUIET, NO_SUGGESTIONS, failed, hasStatus, failText;
   var init_log_tabs = __esm({
     "tools/ide/web/testing-surface/src/log-tabs.ts"() {
       "use strict";
@@ -478,7 +478,9 @@
       PASS = "ts-count-pass";
       FAIL = "ts-count-fail";
       WARN = "ts-count-warn";
+      INFO = "ts-count-info";
       QUIET = "ts-count-skip";
+      NO_SUGGESTIONS = "no suggestions";
       failed = (row) => row.kind === "result" && (row.result.status === "failed" || row.result.status === "error");
       hasStatus = (row, status) => row.kind === "result" && row.result.status === status;
       failText = (count) => `${count} fail${count === 1 ? "s" : ""}`;
@@ -1110,7 +1112,7 @@
   });
 
   // tools/ide/web/testing-surface/src/run-log.ts
-  var NO_FAILING_LINE, RunLogView;
+  var NO_FAILING_LINE, NO_FAILING_LINE_SO_FAR, RunLogView;
   var init_run_log = __esm({
     "tools/ide/web/testing-surface/src/run-log.ts"() {
       "use strict";
@@ -1121,6 +1123,7 @@
       init_run();
       init_run_snapshot();
       NO_FAILING_LINE = "No line fails. The Lines tab in Tests lists every line with its mark.";
+      NO_FAILING_LINE_SO_FAR = "No line has failed so far.";
       RunLogView = class {
         constructor(delegate) {
           this.delegate = delegate;
@@ -1220,10 +1223,18 @@
             results.appendChild(note);
           }
           const entries = runRowsOf(run, snapshot.lines);
+          const verdict = snapshot.verdict;
+          const nothingYet = entries.every((entry) => entry.kind !== "result") && run.derived.length === 0 && run.derivedSummary === void 0 && run.claims.length === 0 && run.claimsSummary === void 0 && run.tally === void 0;
+          if (nothingYet) {
+            const pending = document.createElement("span");
+            pending.className = "ts-pending-note";
+            pending.textContent = verdict.text;
+            results.appendChild(pending);
+            return;
+          }
           const tabs = logTabsOf(run, entries);
           const selected = selectedLogTab(tabs, this.walkTab ?? this.tabChoice);
           results.appendChild(this.tabStrip(tabs, selected));
-          const verdict = snapshot.verdict;
           const verdictEl = document.createElement("div");
           verdictEl.className = "ts-run-verdict";
           verdictEl.dataset.tsVerdict = verdict.tone;
@@ -1244,7 +1255,7 @@
               if (failing.length === 0) {
                 const none = document.createElement("div");
                 none.className = "ts-lines-none";
-                none.textContent = NO_FAILING_LINE;
+                none.textContent = run.tally === void 0 ? NO_FAILING_LINE_SO_FAR : NO_FAILING_LINE;
                 host.appendChild(none);
               }
             },

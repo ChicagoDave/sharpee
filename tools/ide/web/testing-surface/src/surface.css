@@ -571,6 +571,8 @@ body.ts-active .sharpee-window { display: none; }
 .ts-count-pass { color: var(--ts-assert); }
 .ts-count-fail { color: var(--ts-fail); }
 .ts-count-skip { color: var(--ts-fg-faint); }
+/* Worth reading and neither a pass nor a failure (coverage that is short): the text's own colour, not the faint one. */
+.ts-count-info { color: var(--ts-fg); }
 .ts-src { color: var(--ts-accent); text-decoration: none; }
 .ts-src:hover { text-decoration: underline; }
 .ts-derived-row { padding: 5px 0 3px; border-bottom: 1px solid var(--ts-border); }
@@ -852,6 +854,30 @@ body.ts-busy .ts-outline-here::after {
 .ts-verdict-detail { font-size: 10.5px; color: var(--ts-fg-dim); }
 .ts-fail-nav[hidden] { display: none; }
 .ts-lines-none { font-size: 11px; color: var(--ts-fg-dim); padding: 4px 0; }
+
+/* In the Test run log, what is read as prose is set as prose: the sentences
+   the report says, and what the story printed. Names, commands, links into
+   the source and counts stay in the fixed-width face they are written in. */
+body.ts-log .ts-why,
+body.ts-log .ts-run-cause,
+body.ts-log .ts-failure,
+body.ts-log .ts-claim-lock,
+body.ts-log .ts-lines-none,
+body.ts-log .ts-hint,
+body.ts-log .ts-cov-stale,
+body.ts-log .ts-derived-ratio,
+body.ts-log .ts-verdict-detail,
+body.ts-log .ts-pending-note,
+body.ts-log .ts-run-note,
+body.ts-log .ts-fail-nav,
+body.ts-log .ts-lens-never,
+body.ts-log .ts-lens-note,
+body.ts-log .ts-lens-empty,
+body.ts-log .ts-lens-fix,
+body.ts-log .ts-lens-soundness,
+body.ts-log .ts-lens-fold-head {
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+}
 .ts-line-row { padding: 3px 0; border-bottom: none; }
 .ts-line-row .ts-head { display: flex; gap: 6px; align-items: baseline; }
 .ts-line-row .ts-name { flex: 1; font-weight: 400; font-size: 11.5px; }

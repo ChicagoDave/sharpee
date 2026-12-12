@@ -216,10 +216,11 @@ describe('logTabsOf — what a cell says under its title', () => {
     const coverageOf = (endings: [number, number], rooms: [number, number]) =>
       stateOf(tabsOf(runOf([...lineRun('passed'), derived('vine · a'), summary(endings, rooms)])), 'coverage');
 
-    expect(coverageOf([1, 2], [2, 3])).toEqual({ text: 'endings 1/2', className: 'ts-count-skip' });
-    expect(coverageOf([2, 2], [2, 3])).toEqual({ text: 'rooms 2/3', className: 'ts-count-skip' });
+    // Short coverage is information, not a failure and not faint text.
+    expect(coverageOf([1, 2], [2, 3])).toEqual({ text: 'endings 1/2', className: 'ts-count-info' });
+    expect(coverageOf([2, 2], [2, 3])).toEqual({ text: 'rooms 2/3', className: 'ts-count-info' });
     // A story that declares no ending has only rooms to be short of.
-    expect(coverageOf([0, 0], [3, 4])).toEqual({ text: 'rooms 3/4', className: 'ts-count-skip' });
+    expect(coverageOf([0, 0], [3, 4])).toEqual({ text: 'rooms 3/4', className: 'ts-count-info' });
     expect(coverageOf([2, 2], [3, 3])).toEqual({ text: 'complete', className: 'ts-count-pass' });
   });
 
@@ -228,7 +229,8 @@ describe('logTabsOf — what a cell says under its title', () => {
     const nothing = tabsOf(runOf([...lineRun('passed'), lensSummary(), runEnd()]));
 
     expect(stateOf(toWrite, 'lens')).toEqual({ text: '1 to write', className: 'ts-count-warn' });
-    expect(stateOf(nothing, 'lens')).toEqual({ text: 'nothing', className: 'ts-count-skip' });
+    // "nothing" read as if the check had not run; the lens ran and has no suggestion.
+    expect(stateOf(nothing, 'lens')).toEqual({ text: 'no suggestions', className: 'ts-count-skip' });
   });
 });
 
