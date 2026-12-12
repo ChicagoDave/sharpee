@@ -1,8 +1,9 @@
 /*
  * surface.css — the testing play surface's chrome (ADR-306 Phase 3).
  *
- * Layers the cards / source / run columns over the testing page
- * (index-testing.html). Palette = tools/ide/SharpeeIDE/Theme.swift verbatim,
+ * Layers the Lines and Cards tabs over the testing page
+ * (index-testing.html), and styles the Test run log's own page (ADR-411 D3,
+ * D4). Palette = tools/ide/SharpeeIDE/Theme.swift verbatim,
  * light and dark — same values as the design mock
  * (docs/work/testing/mock-testing-play-surface.html). Prose inside a card
  * keeps the client's own classes and engine.css styling; everything ts-*
@@ -15,11 +16,11 @@
   --ts-block-bg: #EFF1F5;
   --ts-rail-bg:  #DCE0E8;
   --ts-border:   #ACB0BE;
-  --ts-fg:       #4C4F69;
-  --ts-fg-dim:   #6C6F85;
-  --ts-fg-faint: #9CA0B0;
+  --ts-fg:       #000000;
+  --ts-fg-dim:   #000000;
+  --ts-fg-faint: #24273A;
   --ts-accent:   #1E66F5;
-  --ts-assert:   #40A02B;
+  --ts-assert:   #1F6E14;
   --ts-fail:     #D20F39;
   --ts-warn:     #DF8E1D;
 }
@@ -30,8 +31,8 @@
     --ts-rail-bg:  #16171D;
     --ts-border:   #3A3C48;
     --ts-fg:       #D8D9E0;
-    --ts-fg-dim:   #8E90A0;
-    --ts-fg-faint: #5C5F6D;
+    --ts-fg-dim:   #A6A8B6;
+    --ts-fg-faint: #8E90A0;
     --ts-accent:   #89B4FA;
     --ts-assert:   #A6E3A1;
     --ts-fail:     #F38BA8;
@@ -54,13 +55,46 @@ body.ts-active .sharpee-window { display: none; }
   position: fixed;
   inset: 0;
   display: flex;
+  flex-direction: column;
 }
 
-/* ── left: the cards column — rail gradient, cards, the prompt ────────── */
+/* ── the two tabs: Lines and Cards (ADR-411 D3) ───────────────────────── */
+
+.ts-tabs {
+  flex: none;
+  display: flex;
+  background: var(--ts-rail-bg);
+  border-bottom: 1px solid var(--ts-border);
+}
+.ts-tab {
+  font: 12px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+  background: transparent;
+  border: none;
+  border-top: 2px solid transparent;
+  padding: 5px 12px 6px;
+  cursor: pointer;
+  /* A long line name ends in an ellipsis; the title keeps its "Cards (". */
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-tab-selected {
+  color: var(--ts-fg);
+  background: var(--ts-play-bg);
+  border-top-color: var(--ts-accent);
+}
+/* A hidden tab's pane takes no room: `hidden` loses to the panes' own
+   `display: flex` without this. */
+#ts-root > [hidden] { display: none; }
+
+/* ── the Cards tab — cards, the prompt ────────────────────────────────── */
 
 .ts-left {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -340,7 +374,8 @@ body.ts-active .sharpee-window { display: none; }
   padding: 3px 8px;
   outline: none;
 }
-.ts-actions input::placeholder { color: var(--ts-fg-faint); }
+/* A placeholder must not read as typed text: half the text's own colour. */
+.ts-actions input::placeholder { color: color-mix(in srgb, var(--ts-fg) 50%, transparent); }
 
 /* Contains-by-selection: select prose in a card and Add contains floats. */
 #ts-add-contains {
@@ -431,18 +466,6 @@ body.ts-active .sharpee-window { display: none; }
   padding: 4px 8px;
 }
 
-.ts-col-head {
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--ts-border);
-  color: var(--ts-fg-faint);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 /* Chip delete (two acts: arm, confirm). Quiet until hovered. */
 .ts-branch-chip { position: relative; }
 .ts-branch-chip .ts-chip-delete {
@@ -459,57 +482,52 @@ body.ts-active .sharpee-window { display: none; }
   background: var(--ts-fail); border-radius: 3px; font-weight: 700;
 }
 
-/* ── right: the run column (design §7) ── */
+/* ── the Test run log (design §7; ADR-411 D4): its own page, in the report
+      group. The failure header over the results, the whole width. ── */
 
-.ts-run-col {
-  flex: 0 0 280px;
-  border-left: 1px solid var(--ts-border);
-  background: var(--ts-block-bg);
+#ts-log-root {
+  position: fixed;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  background: var(--ts-block-bg);
 }
-.ts-run-btn {
-  font: 11px ui-monospace, "SF Mono", Menlo, monospace;
-  color: var(--ts-play-bg);
-  background: var(--ts-accent);
-  border: none;
-  border-radius: 4px;
-  padding: 3px 12px;
-}
-.ts-run-btn:disabled { opacity: 0.45; }
+/* The log's text is set as the cards' is: the page's own 13 px, in the text's
+   own colour, at regular weight. A name is bold; what is said under it is not. */
 #ts-run-results { flex: 1; overflow-y: auto; padding: 8px 12px; }
 .ts-run-row { padding: 6px 0; border-bottom: 1px solid var(--ts-border); }
 .ts-run-row:last-child { border-bottom: none; }
-.ts-run-row .ts-name { font-size: 11.5px; font-weight: 700; }
-.ts-run-row .ts-badge { float: right; font-size: 10.5px; color: var(--ts-fg-faint); }
+.ts-run-row .ts-name { font-size: 13px; font-weight: 700; }
+.ts-run-row .ts-badge { float: right; font-size: 13px; color: var(--ts-fg-faint); }
 .ts-run-row .ts-badge.ts-pass { color: var(--ts-assert); font-weight: 700; }
 .ts-run-row .ts-badge.ts-fail { color: var(--ts-fail); font-weight: 700; }
 /* ADR-357 D11: a stale result keeps its badge but dims it — unverified since an edit, not gone. */
-.ts-cov-stale { font-size: 10px; color: var(--ts-fg-faint); font-style: italic; padding: 0 0 2px; }
+.ts-cov-stale { font-size: 13px; color: var(--ts-fg-faint); font-style: italic; padding: 0 0 2px; }
 .ts-run-row .ts-badge.ts-stale { opacity: 0.45; text-decoration: underline dotted; }
-.ts-run-row .ts-why { font-size: 10.5px; color: var(--ts-fg-dim); margin-top: 2px; }
+.ts-run-row .ts-why { font-size: 13px; color: var(--ts-fg-dim); margin-top: 2px; }
 /* A failed row visits its line (ADR-357 D8 step 2): it reads as a button. */
 .ts-run-row-visit { cursor: pointer; margin: 0 -6px; padding-left: 6px; padding-right: 6px; border-radius: 4px; }
 .ts-run-row-visit:hover, .ts-run-row-visit:focus-visible { background: rgba(127, 127, 127, 0.12); outline: none; }
 /* Failure navigation (ADR-357 D6/D10): next/previous, the count, the switch and its filter. */
-.ts-fail-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 12px; border-bottom: 1px solid var(--ts-border); font-size: 10.5px; color: var(--ts-fg-dim); }
+.ts-fail-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 12px; border-bottom: 1px solid var(--ts-border); font-size: 13px; color: var(--ts-fg-dim); }
 .ts-fail-step { font: inherit; font-size: 13px; line-height: 1; padding: 0 6px; border: 1px solid var(--ts-border); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
 .ts-fail-step:disabled { opacity: 0.35; cursor: default; }
 .ts-fail-count { flex: 1; }
 .ts-fail-only-label { white-space: nowrap; cursor: pointer; }
-.ts-fail-filter { flex-basis: 100%; font: inherit; font-size: 10.5px; padding: 2px 6px; border: 1px solid var(--ts-border); border-radius: 4px; background: transparent; color: inherit; }
+.ts-fail-filter { flex-basis: 100%; font: inherit; font-size: 13px; padding: 2px 6px; border: 1px solid var(--ts-border); border-radius: 4px; background: transparent; color: inherit; }
 .ts-derived-row:focus { outline: none; box-shadow: 0 0 0 2px rgba(255, 150, 60, 0.9); border-radius: 4px; }
+/* The derived failure next and previous stand on: it has no card to show, so its row is marked here. */
+.ts-derived-row.ts-derived-stop { box-shadow: 0 0 0 2px rgba(255, 150, 60, 0.9); border-radius: 4px; }
 .ts-outline-narrowed { font-weight: 700; }
 /* The card a run-column click landed on (ADR-357 D9): a fading ring so the eye finds it. */
 .ts-card-landed { animation: ts-landed 1.6s ease-out 1; }
 @keyframes ts-landed { 0% { box-shadow: 0 0 0 3px rgba(255, 150, 60, 0.9); } 100% { box-shadow: 0 0 0 3px rgba(255, 150, 60, 0); } }
 /* F-15: the cause behind a refusal, two plain sentences under what the story printed. */
 .ts-run-cause {
-  margin: 0 0 1px 16px; font-size: 10px; color: var(--ts-fg); line-height: 1.4;
+  margin: 0 0 1px 16px; font-size: 13px; color: var(--ts-fg); line-height: 1.4;
 }
 .ts-run-cause:last-child { margin-bottom: 4px; }
-.ts-run-note { padding: 6px 0; font-size: 10.5px; color: var(--ts-fail); }
+.ts-run-note { padding: 6px 0; font-size: 13px; color: var(--ts-fail); }
 
 /* ── the derived tier (ADR-356 D5 on the wire, GH #524 Phase 2) ──
    A coverage strip above the tree's rows, then the derived rules: failures
@@ -524,7 +542,7 @@ body.ts-active .sharpee-window { display: none; }
   color: var(--ts-fg-dim); font-weight: 700;
 }
 .ts-run-section {
-  padding: 8px 0 4px; margin-top: 8px; font-size: 10.5px;
+  padding: 8px 0 4px; margin-top: 8px; font-size: 11px;
   border-bottom: 1px solid var(--ts-border);
   display: flex; justify-content: space-between; gap: 8px;
 }
@@ -535,9 +553,9 @@ body.ts-active .sharpee-window { display: none; }
   font: inherit; color: inherit; text-align: left; cursor: pointer;
 }
 .ts-cov-row .ts-caret, .ts-group-head .ts-caret {
-  font-size: 9px; color: var(--ts-fg-faint); width: 8px; flex: none;
+  font-size: 10px; color: var(--ts-fg-faint); width: 8px; flex: none;
 }
-.ts-cov-row .ts-cov-name { font-size: 11px; width: 66px; flex: none; }
+.ts-cov-row .ts-cov-name { font-size: 13px; width: 78px; flex: none; }
 .ts-cov-bar {
   flex: 1; height: 5px; border-radius: 3px; background: var(--ts-rail-bg);
   overflow: hidden; display: flex;
@@ -545,51 +563,53 @@ body.ts-active .sharpee-window { display: none; }
 .ts-cov-bar .ts-cov-pass { background: var(--ts-assert); }
 .ts-cov-bar .ts-cov-fail { background: var(--ts-fail); }
 .ts-cov-row .ts-cov-ratio {
-  font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
-  width: 52px; text-align: right; flex: none;
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+  width: 62px; text-align: right; flex: none;
 }
 .ts-cov-detail {
   padding: 0 0 2px 14px; display: flex; flex-direction: column; gap: 1px;
-  font-size: 10.5px; color: var(--ts-fg-dim);
+  font-size: 13px; color: var(--ts-fg-dim);
 }
-.ts-cov-detail .ts-hint { font-size: 10px; color: var(--ts-fg-faint); padding-left: 14px; }
+.ts-cov-detail .ts-hint { font-size: 13px; color: var(--ts-fg-faint); padding-left: 14px; }
 .ts-count-pass { color: var(--ts-assert); }
 .ts-count-fail { color: var(--ts-fail); }
 .ts-count-skip { color: var(--ts-fg-faint); }
+/* Worth reading and neither a pass nor a failure (coverage that is short): the text's own colour, not the faint one. */
+.ts-count-info { color: var(--ts-fg); }
 .ts-src { color: var(--ts-accent); text-decoration: none; }
 .ts-src:hover { text-decoration: underline; }
 .ts-derived-row { padding: 5px 0 3px; border-bottom: 1px solid var(--ts-border); }
 .ts-derived-row:last-child { border-bottom: none; }
 .ts-derived-row .ts-head { display: flex; justify-content: space-between; gap: 8px; }
-.ts-derived-row .ts-name { font-size: 11.5px; font-weight: 700; }
-.ts-derived-row .ts-badge { font-size: 10.5px; font-weight: 700; flex: none; }
+.ts-derived-row .ts-name { font-size: 13px; font-weight: 700; }
+.ts-derived-row .ts-badge { font-size: 13px; font-weight: 700; flex: none; }
 .ts-derived-row .ts-badge.ts-fail { color: var(--ts-fail); }
 .ts-derived-row .ts-badge.ts-error { color: var(--ts-warn); }
-.ts-derived-row .ts-arrange { font-size: 10px; color: var(--ts-fg-faint); padding-left: 12px; white-space: pre-wrap; }
-.ts-derived-row .ts-failure { font-size: 10.5px; color: var(--ts-fail); padding: 1px 0 0 12px; white-space: pre-wrap; }
-.ts-derived-row .ts-site { font-size: 10px; padding-left: 12px; }
+.ts-derived-row .ts-arrange { font-size: 13px; color: var(--ts-fg-faint); padding-left: 12px; white-space: pre-wrap; }
+.ts-derived-row .ts-failure { font-size: 13px; color: var(--ts-fail); padding: 1px 0 0 12px; white-space: pre-wrap; }
+.ts-derived-row .ts-site { font-size: 13px; padding-left: 12px; }
 .ts-claim-row { padding: 5px 0 3px; border-bottom: 1px solid var(--ts-border); }
 .ts-claim-row:last-child { border-bottom: none; }
 .ts-claim-row .ts-head { display: flex; justify-content: space-between; gap: 8px; }
-.ts-claim-row .ts-name { font-size: 11.5px; font-weight: 700; }
-.ts-claim-row .ts-badge { font-size: 10.5px; font-weight: 700; flex: none; }
+.ts-claim-row .ts-name { font-size: 13px; font-weight: 700; }
+.ts-claim-row .ts-badge { font-size: 13px; font-weight: 700; flex: none; }
 .ts-claim-row .ts-badge.ts-pass { color: var(--ts-assert); }
 .ts-claim-row .ts-badge.ts-fail { color: var(--ts-fail); }
 .ts-claim-row .ts-badge.ts-open { color: var(--ts-fg-faint); }
-.ts-claim-row .ts-why { font-size: 10.5px; color: var(--ts-fg-dim); margin-top: 2px; white-space: pre-wrap; }
-.ts-claim-row .ts-claim-lock { font-size: 10.5px; color: var(--ts-fg-dim); padding: 1px 0 0 12px; }
+.ts-claim-row .ts-why { font-size: 13px; color: var(--ts-fg-dim); margin-top: 2px; white-space: pre-wrap; }
+.ts-claim-row .ts-claim-lock { font-size: 13px; color: var(--ts-fg-dim); padding: 1px 0 0 12px; }
 .ts-claim-row .ts-claim-lock.ts-broken { color: var(--ts-fail); }
 .ts-group { padding: 5px 0 2px; border-bottom: 1px solid var(--ts-border); }
 .ts-group:last-child { border-bottom: none; }
-.ts-group-head .ts-subject { font-size: 11.5px; font-weight: 700; flex: 1; }
-.ts-group-head .ts-shape { font-size: 11px; font-style: italic; flex: 1; }
-.ts-group-head .ts-count { font-size: 10.5px; font-weight: 700; flex: none; }
+.ts-group-head .ts-subject { font-size: 13px; font-weight: 700; flex: 1; }
+.ts-group-head .ts-shape { font-size: 13px; font-style: italic; flex: 1; }
+.ts-group-head .ts-count { font-size: 13px; font-weight: 700; flex: none; }
 .ts-group-list {
   padding: 2px 0 2px 14px; display: flex; flex-direction: column; gap: 1px;
-  font-size: 10.5px; color: var(--ts-fg-dim);
+  font-size: 13px; color: var(--ts-fg-dim);
 }
 .ts-group-list .ts-pass { color: var(--ts-assert); }
-.ts-group-list .ts-hint { font-size: 10px; color: var(--ts-fg-faint); padding-top: 2px; }
+.ts-group-list .ts-hint { font-size: 13px; color: var(--ts-fg-faint); padding-top: 2px; }
 .ts-pending-note { color: var(--ts-fg-faint); font-style: italic; }
 
 /* Region group headers (David 2026-08-10): derived grouping, collapsible. */
@@ -630,11 +650,10 @@ body.ts-active .sharpee-window { display: none; }
   border-radius: 4px;
 }
 
-/* ── left: the outline column — the tree's fork points (ADR-353) ──────── */
+/* ── the Lines tab — the tree's fork points (ADR-353) ─────────────────── */
 
 .ts-outline-col {
-  flex: 0 0 258px;
-  border-right: 1px solid var(--ts-border);
+  flex: 1;
   background: var(--ts-block-bg);
   display: flex;
   flex-direction: column;
@@ -817,59 +836,101 @@ body.ts-busy .ts-outline-here::after {
 .ts-lock-actions .ts-lock-keep { color: var(--ts-accent); border-color: var(--ts-accent); }
 .ts-picker-notice { font-size: 11px; color: var(--ts-fail); padding: 2px 8px 6px; white-space: pre-wrap; }
 /* The examinable lens's section (ADR-408 D1): never gating, so no pass/fail colour. */
-.ts-lens-soundness { font-size: 10.5px; color: var(--ts-fg-dim); padding: 2px 0 0; white-space: pre-wrap; }
-.ts-lens-note { font-size: 10.5px; color: var(--ts-fg-faint); padding: 2px 0 2px 12px; white-space: pre-wrap; }
+.ts-lens-soundness { font-size: 13px; color: var(--ts-fg-dim); padding: 2px 0 0; white-space: pre-wrap; }
+.ts-lens-note { font-size: 13px; color: var(--ts-fg-faint); padding: 2px 0 2px 12px; white-space: pre-wrap; }
 .ts-lens-strip { padding: 5px 0 2px; border-bottom: 1px solid var(--ts-border); }
 .ts-lens-strip:last-child { border-bottom: none; }
-.ts-lens-strip-title { font-size: 11px; font-weight: 700; color: var(--ts-fg-dim); padding-bottom: 2px; }
+.ts-lens-strip-title { font-size: 13px; font-weight: 700; color: var(--ts-fg-dim); padding-bottom: 2px; }
 .ts-lens-card { padding: 4px 0 3px 12px; }
 .ts-lens-card .ts-head { display: flex; justify-content: space-between; gap: 8px; }
-.ts-lens-card .ts-name { font-size: 11.5px; font-weight: 700; }
-.ts-lens-card .ts-badge { font-size: 10.5px; font-weight: 700; flex: none; color: var(--ts-fg-faint); }
-.ts-lens-card .ts-why { font-size: 10.5px; color: var(--ts-fg-dim); margin-top: 2px; }
-.ts-lens-card .ts-site { font-size: 10px; padding-top: 1px; }
-.ts-lens-card .ts-lens-offer { font-size: 10px; padding-top: 1px; }
+.ts-lens-card .ts-name { font-size: 13px; font-weight: 700; }
+.ts-lens-card .ts-badge { font-size: 13px; font-weight: 700; flex: none; color: var(--ts-fg-faint); }
+.ts-lens-card .ts-why { font-size: 13px; color: var(--ts-fg-dim); margin-top: 2px; }
+.ts-lens-card .ts-site { font-size: 13px; padding-top: 1px; }
+.ts-lens-card .ts-lens-offer { font-size: 13px; padding-top: 1px; }
 
 /* ── the run column's verdict, line rows and folding sections (finding C-4) ── */
-.ts-run-verdict { padding: 4px 0 10px; border-bottom: 1px solid var(--ts-border); display: flex; flex-direction: column; gap: 2px; }
-.ts-verdict-text { font-size: 14px; font-weight: 700; color: var(--ts-fg); }
-.ts-verdict-text.ts-pass { color: var(--ts-assert); }
-.ts-verdict-text.ts-fail { color: var(--ts-fail); }
-.ts-verdict-detail { font-size: 10.5px; color: var(--ts-fg-dim); }
+/* The verdict's words are the report group's strip's; this element holds only
+   the verdict's detail, and takes no room when there is none. */
+.ts-run-verdict { padding: 6px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.ts-run-verdict:empty { display: none; }
+.ts-verdict-detail { font-size: 13px; color: var(--ts-fg-dim); }
+.ts-fail-nav[hidden] { display: none; }
+.ts-lines-none { font-size: 13px; color: var(--ts-fg-dim); padding: 4px 0; }
+
+/* In the Test run log, what is read as prose is set as prose: the sentences
+   the report says, and what the story printed. Names, commands, links into
+   the source and counts stay in the fixed-width face they are written in. */
+body.ts-log .ts-why,
+body.ts-log .ts-run-cause,
+body.ts-log .ts-failure,
+body.ts-log .ts-claim-lock,
+body.ts-log .ts-lines-none,
+body.ts-log .ts-hint,
+body.ts-log .ts-cov-stale,
+body.ts-log .ts-derived-ratio,
+body.ts-log .ts-verdict-detail,
+body.ts-log .ts-pending-note,
+body.ts-log .ts-run-note,
+body.ts-log .ts-fail-nav,
+body.ts-log .ts-lens-never,
+body.ts-log .ts-lens-note,
+body.ts-log .ts-lens-empty,
+body.ts-log .ts-lens-fix,
+body.ts-log .ts-lens-soundness,
+body.ts-log .ts-lens-fold-head {
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+}
 .ts-line-row { padding: 3px 0; border-bottom: none; }
 .ts-line-row .ts-head { display: flex; gap: 6px; align-items: baseline; }
-.ts-line-row .ts-name { flex: 1; font-weight: 400; font-size: 11.5px; }
+.ts-line-row .ts-name { flex: 1; font-weight: 400; font-size: 13px; }
 .ts-line-mark { width: 10px; flex: none; color: var(--ts-fg-faint); }
 .ts-line-passed .ts-line-mark { color: var(--ts-assert); }
 .ts-line-failed .ts-line-mark, .ts-line-error .ts-line-mark { color: var(--ts-fail); font-weight: 700; }
 .ts-line-failed, .ts-line-error { background: color-mix(in srgb, var(--ts-fail) 8%, transparent); border-radius: 4px; margin: 2px -6px; padding: 5px 6px; }
 .ts-line-failed .ts-name, .ts-line-error .ts-name { font-weight: 700; }
-.ts-line-turns { font-size: 10.5px; color: var(--ts-fg-dim); flex: none; }
+.ts-line-turns { font-size: 13px; color: var(--ts-fg-dim); flex: none; }
 .ts-line-row .ts-why { padding-left: 16px; }
 .ts-line-row .ts-why.ts-fail { color: var(--ts-fail); }
 .ts-line-row .ts-got { color: var(--ts-fg-dim); white-space: pre-wrap; }
 .ts-line-row.ts-stale .ts-line-mark { opacity: 0.45; }
-.ts-run-fold { border-top: 1px solid var(--ts-border); }
-.ts-run-fold:first-of-type { margin-top: 10px; }
-.ts-run-fold:last-child { border-bottom: 1px solid var(--ts-border); }
-.ts-fold-head {
-  width: 100%; margin: 0; padding: 7px 0; border: none; background: transparent; cursor: pointer;
-  font: inherit; font-size: 10.5px; text-align: left; align-items: baseline; gap: 6px; justify-content: flex-start;
-  border-bottom: none;
+/* The log's tabs (AC-12 round 1, C-5): Lines, Claims, Story rules, Coverage,
+   Writing. One row of cells of equal width that never wraps: a cell is the
+   tab's title and, under it, its state, each cut with an ellipsis when the
+   group is too narrow for it. The row is drawn like the app's own strips
+   (the interface font, the selected tab underlined) and spans the page; it
+   stays in view while its pane scrolls. */
+.ts-log-tabs {
+  display: flex; flex-wrap: nowrap; margin: 0 -12px;
+  position: sticky; top: -8px; z-index: 1;
+  background: var(--ts-rail-bg);
+  border-bottom: 1px solid var(--ts-border);
 }
-.ts-fold-head .ts-caret { width: 10px; flex: none; }
-.ts-fold-title { flex: 1; }
-.ts-fold-summary { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 11px; }
-.ts-fold-body { padding: 0 0 8px 16px; }
-.ts-derived-ratio { font-size: 10.5px; color: var(--ts-fg-dim); padding: 0 0 4px; }
+.ts-log-tabs:first-child { margin-top: -8px; }
+.ts-log-tab {
+  flex: 1 1 0; min-width: 0; max-width: none;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+  padding: 5px 10px;
+  border-top: none; border-bottom: 2px solid transparent;
+  text-align: left;
+}
+.ts-log-tab.ts-tab-selected { border-bottom-color: var(--ts-accent); }
+.ts-log-tab-title, .ts-log-tab-state { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-log-tab-title { font-size: 13px; }
+.ts-log-tab.ts-tab-selected .ts-log-tab-title { font-weight: 600; }
+.ts-log-tab-state { font-size: 12px; min-height: 15px; }
+.ts-log-pane { padding: 6px 0 8px; }
+.ts-log-pane[hidden] { display: none; }
+.ts-derived-ratio { font-size: 13px; color: var(--ts-fg-dim); padding: 0 0 4px; }
 .ts-count-warn { color: var(--ts-warn); font-weight: 700; }
 
 /* ── the lens section (finding C-5): what to write leads, the rest folds ── */
-.ts-lens-never { font-size: 10.5px; color: var(--ts-fg-dim); padding: 0 0 6px; }
-.ts-lens-empty { font-size: 11px; color: var(--ts-fg); padding: 6px 8px; border: 1px dashed var(--ts-border); border-radius: 4px; }
-.ts-fold-body > .ts-lens-card { border: 1px solid var(--ts-border); border-radius: 4px; background: var(--ts-play-bg); padding: 7px 9px; margin-bottom: 6px; }
-.ts-lens-fix { font-size: 11px; color: var(--ts-fg); margin-top: 2px; }
-.ts-lens-action { font: inherit; font-size: 11px; color: var(--ts-accent); background: transparent; border: 1px solid var(--ts-accent); border-radius: 4px; padding: 2px 8px; cursor: pointer; margin-top: 4px; }
+.ts-lens-never { font-size: 13px; color: var(--ts-fg-dim); padding: 0 0 6px; }
+.ts-lens-empty { font-size: 13px; color: var(--ts-fg); padding: 6px 8px; border: 1px dashed var(--ts-border); border-radius: 4px; }
+.ts-log-pane > .ts-lens-card { border: 1px solid var(--ts-border); border-radius: 4px; background: var(--ts-play-bg); padding: 7px 9px; margin-bottom: 6px; }
+.ts-lens-fix { font-size: 13px; color: var(--ts-fg); margin-top: 2px; }
+.ts-lens-action { font: inherit; font-size: 13px; color: var(--ts-accent); background: transparent; border: 1px solid var(--ts-accent); border-radius: 4px; padding: 2px 8px; cursor: pointer; margin-top: 4px; }
 .ts-lens-fold { margin-top: 6px; border-top: 1px dashed var(--ts-border); }
-.ts-lens-fold-head { width: 100%; border: none; background: transparent; padding: 6px 0; font: inherit; font-size: 11px; color: var(--ts-fg-dim); text-align: left; cursor: pointer; }
+.ts-lens-fold-head { width: 100%; border: none; background: transparent; padding: 6px 0; font: inherit; font-size: 13px; color: var(--ts-fg-dim); text-align: left; cursor: pointer; }
 .ts-lens-fold-body { padding: 0 0 6px 12px; }

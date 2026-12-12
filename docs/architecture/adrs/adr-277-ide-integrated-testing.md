@@ -197,6 +197,13 @@ Nothing is added to the bottom dock.
 > PaneHost through `TestingSurfacePosts.PhraseSelection` and `Editor.Select`. A
 > request with only a line opens the line as before.
 
+> **Note (2026-12-06, session d45e72, ADR-411 D4, plan Phase 5):** the run column
+> is the report group's Test run log. "In one pane" no longer holds for the live
+> results: the Tests tab holds the tree as two tabs, Lines and Cards (ADR-411 D3),
+> and the results are a log in the report group at the bottom of the right column,
+> with the last verdict and the Run button on that group's strip. That group is
+> not the bottom dock this decision kept clear, which ADR-411 D2 removed.
+
 ### D3 — Walkthrough chains are first-class runs
 
 A chain run maps to `sharpee test --chain --stop-on-failure <ordered files>`.

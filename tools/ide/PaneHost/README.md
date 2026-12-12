@@ -129,6 +129,34 @@ stdout, `schemaVersion` 2, no diagnostics, and a non-blank `ir.meta.title`:
 "$SHARPEE_IDE_TOOLCHAIN/bin/sharpee" compose "$SHARPEE_IDE_CAPABILITY_STORY" --json
 ```
 
+## The real pages
+
+The headless tests have no web engine, so nothing in `dotnet test` runs a real page. One
+script does: it runs the checkout build's `--app-exit-state` on a scratch copy of a test
+story and passes only when the log shows both of these (ADR-411 D12; AC-3, AC-4, AC-6):
+
+- **The game error.** The Play page itself throws, and one error is listed in the Game
+  errors tab with the report group open on it.
+- **The Tests tab and the Test run log.** The Testing page shows its Lines and Cards tabs
+  and no run column; a line other than the first is picked in Lines and its cards show
+  under a Cards title naming it; a run started from the report group's strip with Play
+  selected finishes with Play still selected; and the Test run log's own page draws that
+  run's verdict, in the strip's words, over a row per line.
+
+```bash
+bash tools/ide/check-real-pages.sh                    # test-stories/orchard; the app window opens
+bash tools/ide/check-real-pages.sh --log <shell-log>  # judge a log a run already wrote
+bash tools/ide/check-real-pages-test.sh               # the judge's own tests; no app is launched
+```
+
+It needs `DOTNET_ROOT` and `SHARPEE_IDE_TOOLCHAIN` set, and it is a local gate: it opens a
+window, so it is not part of `dotnet test`. The container's `exit-state` (below) calls the
+`--log` form on its own run, so the Mac and Linux are judged by the same lines.
+
+The story needs a test tree of at least two lines, because picking a line other than the
+first is part of what is judged. `test-stories/orchard` has four; `test-stories/scullery`
+has one, and a run on it fails the judge by design.
+
 ## Linux
 
 Linux x86_64 is built, tested and launched in a container on the Mac, through one script.
@@ -140,7 +168,7 @@ bash tools/ide/vendor-toolchain.sh ~/Library/Caches/net.sharpee.panehost/linux/s
 bash tools/ide/linux/run-in-container.sh image       # once, and after a Dockerfile change
 bash tools/ide/linux/run-in-container.sh test        # PaneHost.Tests on Linux
 bash tools/ide/linux/run-in-container.sh publish     # self-contained linux-x64
-bash tools/ide/linux/run-in-container.sh exit-state test-stories/scullery
+bash tools/ide/linux/run-in-container.sh exit-state test-stories/orchard
 ```
 
 `test` needs the same two capability-fixture variables as the Mac run; it copies the fixture
@@ -193,11 +221,17 @@ call site. And the C# emission **flattens** nesting the Swift emission keeps
 (`ComposeStoryIRMeta`, not `ComposeStoryIR.Meta`), because C# forbids a nested type and a
 property sharing a name and most of these shapes are named after the property that carries them.
 
-## The World tab's Incomplete view lists the analyzer's candidates, not the macOS head's
+## Research's noun list holds the analyzer's candidates, not the macOS head's
 
-The Incomplete view (`Shell/WorldIncompleteView.cs`) shows the `sharpee world-index`
-document's findings exactly as the analyzer wrote them, so its class counts are the
-document's `.incomplete.counts`. The macOS head goes on to re-head every passage with
+World is two tabs, Map and Research (ADR-411 D7). Research lists eight questions about the
+story, each answered from the last build, and a click opens the list behind one
+(`Shell/WorldResearch.cs`, `Shell/WorldResearchView.cs`). Both tabs read one typed document:
+`Shell/WorldIndexDocument.cs` decodes `sharpee world-index`'s output into the generated
+`PaneHost.Protocol.WorldIndexDocument`, and nothing reads it as untyped JSON.
+
+The candidate list behind questions 3 and 4 (`Shell/WorldIncompleteView.cs`, once the
+Incomplete tab) shows the `sharpee world-index` document's findings exactly as the analyzer
+wrote them, so its class counts are the document's `.incomplete.counts`. The macOS head goes on to re-head every passage with
 Apple's `NLTagger` (`SharpeeIDE/World/WorldProseChunker.swift`) and unions what that adds.
 There is no cross-platform NLTagger, and by David's ruling (d) on question 3 (2026-11-29)
 that pass is not ported. The document's English extractor already carries a portable

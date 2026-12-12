@@ -53,6 +53,8 @@ message** — translation never makes the error *worse* than showing the origina
 The author-facing presentation (Game Errors tab: translated title → fix → stack →
 original) is specified by `docs/work/sharpee-ide/mock-bottom-panel.html`.
 
+> **Replaced by ADR-411 (2026-12-04), for Chord Ava.** That file describes a bottom panel that is removed. The specification is the canvas board "a game error is a third tab", named in ADR-411's Parent.
+
 ## Consequences
 
 - **The IDE owns a curated error knowledge base.** New rules are added in

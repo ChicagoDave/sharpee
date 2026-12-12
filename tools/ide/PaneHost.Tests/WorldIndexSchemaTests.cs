@@ -60,7 +60,7 @@ public sealed class WorldIndexSchemaTests
 
         var refusal = Assert.Throws<WorldIndexSchemaException>(() => WorldIndexSchema.Require(Root(document)));
         Assert.Equal("world-index/3", refusal.Found);
-        Assert.Equal("The analyzer speaks world-index/3; this version of Chord Writer reads world-index/4. "
+        Assert.Equal($"The analyzer speaks world-index/3; this version of Chord Writer reads {WorldIndexSchema.Current}. "
                      + "Update one to match the other.", refusal.Message);
     }
 
@@ -73,14 +73,5 @@ public sealed class WorldIndexSchemaTests
         var refusal = Assert.Throws<WorldIndexSchemaException>(() => WorldIndexSchema.Require(Root(document)));
         Assert.Null(refusal.Found);
         Assert.Contains("names no schema", refusal.Message);
-    }
-
-    [Fact]
-    public void the_gate_reads_the_schema_the_swift_head_reads()
-    {
-        // The two heads hand-bump the same constant; a bump in one and not the other fails here.
-        var swift = File.ReadAllText(Path.Combine(RepoPaths.RepoRoot,
-            "tools", "ide", "SharpeeIDE", "World", "WorldIndexDocument.swift"));
-        Assert.Contains($"let worldIndexSchema = \"{WorldIndexSchema.Current}\"", swift);
     }
 }

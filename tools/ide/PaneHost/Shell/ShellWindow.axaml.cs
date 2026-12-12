@@ -12,13 +12,14 @@
 // last story is remembered across launches (ShellState) and reopened when Settings says so;
 // otherwise the launch stops at the landing page (LaunchGate, GH #479) over the empty shell.
 //
-// It mirrors MainWindow.swift closely enough for a felt comparison — chrome
-// band, rail, project pane, editor over its tab bar, right panel carrying the
-// real web panes and the World map, bottom panel, status bar — and mounts
-// Phase 1's pane hosting and Phase 3's editor inside it, so the thing being
-// judged is a shell rather than a harness.
+// ITS PARTS: chrome band, the editor over its tab bar, one right-hand column, and a status
+// bar (ADR-411 D1, D2). The column is three groups (ShellWindow.RightColumn.cs): Project
+// and Index (ShellWindow.TopGroup.cs); the work tabs Play, Tests, World, Build, Docs and
+// Publish, the real web panes and the World map among them; and the report group
+// (ShellWindow.ReportGroup.cs). It began as a mirror of MainWindow.swift; the rail, the
+// left pane and the bottom panel that mirror had are gone.
 //
-// IT CARRIES THE PANES, NOT JUST A VIEW OF THEM. The right panel's Play, Testing and
+// IT CARRIES THE PANES, NOT JUST A VIEW OF THEM. The right column's Play, Tests and
 // Docs tabs navigate through the door, and the host relays each turn record the client
 // posts back into the testing surface (PaneRelay) — without that relay the panes load
 // and then sit inert, because the surface advances only on records handed to it.
@@ -111,6 +112,9 @@ public partial class ShellWindow : Window
 
     /// <summary>The editor's diagnostic underlines for the active document.</summary>
     private readonly DiagnosticUnderlines _underlines = new();
+
+    /// <summary>How many underlines the editor draws now, for the route tests to read back.</summary>
+    internal int UnderlineCount => _underlines.MarkCount;
 
     /// <summary>The matched-bracket mark beside the caret.</summary>
     private readonly BracketHighlight _brackets = new();
@@ -208,8 +212,11 @@ public partial class ShellWindow : Window
     /// <summary>The host→page half of the testing round trip; see <see cref="PaneRelay"/>.</summary>
     private readonly PaneRelay _relay;
 
-    /// <summary>The run column's own delivery queue — same ordering problem, different entry point.</summary>
+    /// <summary>The run's own delivery queue into the Testing page — same ordering problem, different entry point.</summary>
     private readonly PaneRelay _runRelay;
+
+    /// <summary>The Test run log's delivery queue: the Testing page's snapshots, in the order it posted them (ShellWindow.TestRun.cs).</summary>
+    private readonly PaneRelay _logRelay;
 
     /// <summary>How many messages each shim handler has posted to the host this run.</summary>
     private readonly Dictionary<string, int> _paneMessages = new();
@@ -265,8 +272,12 @@ public partial class ShellWindow : Window
         // bracket beside the caret marks its partner — AutoIndenter.swift and
         // BracketMatcher.swift, ported (parity rows 27, 28).
         Editor.TextArea.IndentationStrategy = new ChordIndentationStrategy();
+
+        WireIndentation();
         Editor.TextArea.TextView.BackgroundRenderers.Add(_brackets);
         Editor.TextArea.Caret.PositionChanged += (_, _) => RefreshBracketMatch();
+        WireReveal();
+        WireEditCheck();
 
         // The compose diagnostics surface (ADR-258 D5, ADR-409 D7.2): underlines in the
         // editor, and a context menu that offers the fix under the pointer and Fix All.
@@ -281,26 +292,29 @@ public partial class ShellWindow : Window
         _door.Configure(PlayWeb);
         _door.Configure(TestingWeb);
         _door.Configure(DocsWeb);
+        _door.Configure(TestRunWeb);
         _relay = new PaneRelay(script => _door.EvaluateAsync(TestingWeb, script), _log.Line);
         _runRelay = new PaneRelay(
             script => _door.EvaluateAsync(TestingWeb, script), _log.Line, RunLineBatch);
+        _logRelay = new PaneRelay(
+            script => _door.EvaluateAsync(TestRunWeb, script), _log.Line, RunSnapshotBatch);
         _door.MessageReceived += OnPaneMessage;
 
         RightTabs.Tabs = Enum.GetNames<RightTab>();
-        BottomTabs.Tabs = new[] { "Problems", "Game Errors", "Log" };
         EditorTabs.Documents = Array.Empty<string>();
 
         RightTabs.Selected += index => _ = ShowRightTabAsync((RightTab)index);
 
-        WorldTabs.Tabs = new[] { "Map", "Reach", "Incomplete" };
+        WorldTabs.Tabs = WorldSubPaneTitles;
         WorldTabs.Selected += ShowWorldSubPane;
-        WorldReach.FindingActivated += line => _ = RevealAsync(new IndexSpan(null, line, 1));
+        WorldResearch.Findings.FindingActivated += destination => _ = RevealWorldDestinationAsync(destination);
+        WorldMap.RoomActivated += destination => _ = RevealWorldDestinationAsync(destination);
         WireIncomplete();
         WirePlayErrors();
+        WireRightColumn();
         WirePublish();
         WirePlayHeader();
         IndexPane.RowActivated += span => _ = RevealAsync(span);
-        BottomTabs.Selected += ShowBottomTab;
         ProjectPane.FileSelected += path => _ = OpenAsync(path);
         EditorTabs.Selected += SwitchToDocument;
         EditorTabs.Closed += index => _ = CloseDocumentAsync(index);
@@ -310,10 +324,8 @@ public partial class ShellWindow : Window
         LightButton.Click += (_, _) => AppearancePreference.Choice = AppearanceChoice.Light;
         DarkButton.Click += (_, _) => AppearancePreference.Choice = AppearanceChoice.Dark;
         WireFont();
-        ProjectToggle.Click += (_, _) => SetProjectPaneVisible(!ProjectPane.IsVisible);
-        BottomToggle.Click += (_, _) => SetBottomPanelVisible(!BottomPanel.IsVisible);
         BuildButton.Click += (_, _) => _ = BuildAsync();
-        ComposeButton.Click += (_, _) => _ = ComposeAsync();
+        CheckButton.Click += (_, _) => _ = ComposeAsync();
 
         InstallMenu();
         PaintChrome();
@@ -387,7 +399,9 @@ public partial class ShellWindow : Window
         var view = Menu("View",
             // "D1", not "1": KeyGesture.Parse reads a bare digit as the Key enum's numeric
             // value, so "Cmd+1" was Cmd+Cancel and the item never had a working key.
-            Item("Project Pane", "Cmd+D1", () => SetProjectPaneVisible(!ProjectPane.IsVisible)),
+            // Folds and unfolds the top group; it was "Project Pane" while the list had a
+            // pane of its own on the left (ADR-411 D2).
+            Item("Project and Index", "Cmd+D1", () => SetTopGroupOpen(!TopGroupOpen)),
             Separator(),
             Item("Word Wrap", null, () => Editor.WordWrap = !Editor.WordWrap),
             Separator(),
@@ -405,7 +419,7 @@ public partial class ShellWindow : Window
 
         var test = Menu("Test",
             Item("Run Tests", "Cmd+U", () => _ = RunTestsAsync()),
-            Item("Testing Play Surface", "Cmd+Alt+U", () => { RightTabs.ActiveIndex = (int)RightTab.Testing; _ = ShowRightTabAsync(RightTab.Testing); }),
+            Item("Testing Play Surface", "Cmd+Alt+U", () => { RightTabs.ActiveIndex = (int)RightTab.Tests; _ = ShowRightTabAsync(RightTab.Tests); }),
             Separator(),
             AutoAssertionMenu(),
             Separator(),
@@ -601,11 +615,6 @@ public partial class ShellWindow : Window
     {
         Background = ThemeTokens.EditorBackground;
         Chrome.Background = ThemeTokens.RailBackground;
-        Rail.Background = ThemeTokens.RailBackground;
-        // The rail's two glyphs are plain Buttons, so without this they keep
-        // FluentTheme's own foreground — near-black ink on the 0x16171D dark rail.
-        ProjectToggle.Foreground = ThemeTokens.Foreground;
-        BottomToggle.Foreground = ThemeTokens.Foreground;
         StatusBar.Background = ThemeTokens.Accent;
         BuildPill.Foreground = ThemeTokens.StatusBarText;
         StatusText.Foreground = ThemeTokens.StatusBarText;
@@ -613,52 +622,9 @@ public partial class ShellWindow : Window
         StoryTitle.Foreground = ThemeTokens.Foreground;
         Editor.Background = ThemeTokens.EditorBackground;
         Editor.Foreground = ThemeTokens.Foreground;
-        BottomText.Background = ThemeTokens.EditorBackground;
-        BottomText.Foreground = ThemeTokens.Foreground;
         // The colorizer's runs hold ThemeTokens' brushes, whose colours just flipped in place;
         // AvaloniaEdit caches its built visual lines, so they are rebuilt to draw the new ones.
         Editor.TextArea.TextView.Redraw();
-    }
-
-    /// <summary>The project column's width before a collapse, restored when the pane reopens.</summary>
-    private double _projectWidth = 220;
-
-    /// <summary>
-    /// Shows or hides the project pane by moving the grid's project column to zero,
-    /// not merely by hiding its child. The column is a fixed track, so a hidden child
-    /// leaves its 220 px standing and the pane reads as blank rather than closed.
-    /// The shipping app hides the same way, by driving the divider to the rail
-    /// (tools/ide/SharpeeIDE/MainWindow.swift, applyProjectPaneVisible).
-    /// </summary>
-    /// <param name="visible">true to show the pane at its last width, false to collapse it.</param>
-    internal void SetProjectPaneVisible(bool visible)
-    {
-        if (visible == ProjectPane.IsVisible) return;
-
-        // The decision — which widths, and what to reopen at — is ProjectPaneLayoutRules';
-        // this method only binds the answer to the grid.
-        var layout = ProjectPaneLayoutRules.For(visible, _projectWidth, Body.ColumnDefinitions[1].ActualWidth);
-        _projectWidth = layout.RememberedWidth;
-
-        ProjectPane.IsVisible = visible;
-        ProjectSplitter.IsVisible = visible;
-        Body.ColumnDefinitions[1].Width = new GridLength(layout.PaneWidth, GridUnitType.Pixel);
-        Body.ColumnDefinitions[2].Width = new GridLength(layout.SplitterWidth, GridUnitType.Pixel);
-        _log.Line($"project pane: {(visible ? $"shown at {_projectWidth:0}px" : "collapsed")}");
-        PersistLayout();
-    }
-
-    /// <summary>
-    /// Shows or hides the bottom panel and the splitter that resizes it together, so the
-    /// grip never overhangs the editor while there is nothing below it to drag.
-    /// </summary>
-    /// <param name="visible">true to show the panel and its splitter, false to hide both.</param>
-    internal void SetBottomPanelVisible(bool visible)
-    {
-        if (visible == BottomPanel.IsVisible) return;
-        BottomPanel.IsVisible = visible;
-        BottomSplitter.IsVisible = visible;
-        PersistLayout();
     }
 
     /// <summary>Stops the editor's lexer service with the window, so its node process does not outlive it.</summary>
@@ -697,8 +663,6 @@ public partial class ShellWindow : Window
             {
                 _log.Line("world map: no world index configured (SHARPEE_IDE_WORLD_INDEX unset) — drawing empty");
             }
-
-            SetBadge(BottomTabs, BottomProblemsTab, 0);
 
             await StartEditorAsync();
 
@@ -782,6 +746,7 @@ public partial class ShellWindow : Window
         _log.Line("startup: no story to open — the landing page, over an empty shell");
         ShowEmptyState();
         await StartPanesAsync();
+        await ShowOpeningTabAsync();
         // Not awaited: the gate lasts until the author chooses, and the rest of startup
         // (the version check, later open requests) must not wait on that.
         _ = RunLaunchGateAsync();
@@ -807,6 +772,12 @@ public partial class ShellWindow : Window
     /// <summary>
     /// Makes <paramref name="project"/> the open story: project pane, editor, panes, title,
     /// and the memory of it for the next launch.
+    ///
+    /// Opening a story builds it, checking first (ADR-411 D11, D13): Problems, Play, Tests,
+    /// Research and the Map all come from that build, so the column shows the story as its
+    /// source stands and not as it was last built. When the build stops at its check or
+    /// fails, the panes load the last good build if there is one. A host with no toolchain
+    /// cannot build, and opens the story on whatever build it already has.
     /// </summary>
     /// <param name="project">The story to open; already resolved from a path.</param>
     internal async Task OpenProjectAsync(StoryProject project)
@@ -823,6 +794,13 @@ public partial class ShellWindow : Window
             await LeaveStoryAsync();
             _project = project;
             _activeDocument = -1;
+            // The pages still in the panes are the story just left, and they stay there
+            // while this story builds. Its Tests page keeps its load until the new one is
+            // served, so a tree or view it saves late still lands in its own story
+            // (GH #855). Its Play page is put aside now: an error it throws during this
+            // story's build is refused, not listed as this story's.
+            _playLoad = null;
+            PlayHeader.SetLoaded(false);
             ProjectPane.Load(project.Folder);
             LoadIndex(project);
             _log.Line($"project pane: {ProjectPane.FileCount} file(s) from {project.Folder}");
@@ -832,9 +810,20 @@ public partial class ShellWindow : Window
             PublishPane.SetStory(project.StoryFile);
 
             await RestoreOpenFilesAsync(project);
-            await StartPanesAsync();
+
+            // A build that reaches its end has already served the panes and worked out the
+            // World views. Any other outcome leaves that to here, from the last good build.
+            var outcome = await BuildOnOpenAsync(project);
+            // Another story was opened while this one built: the window is that story's
+            // now, and its own open serves it.
+            if (_project != project) return;
+            if (outcome != BuildOutcome.Built)
+            {
+                await StartPanesAsync(afterBuild: outcome != BuildOutcome.NotRun);
+                if (project.IsBuilt) await LoadWorldMapAsync(project);
+            }
+            await ShowOpeningTabAsync();
             await ReplayLayoutAsync(storedLayout, project);
-            if (project.IsBuilt) await LoadWorldMapAsync(project);
         }
         finally
         {
@@ -1070,6 +1059,7 @@ public partial class ShellWindow : Window
     /// Opens the file a declaration was written in and puts the caret on it — what makes
     /// the Index an index rather than a list. The IR names a span's file relative to the
     /// story folder, so it is resolved against that rather than the process's directory.
+    /// The line it lands on is banded (ShellWindow.Reveal.cs).
     /// </summary>
     /// <param name="span">Where the selected declaration was written.</param>
     /// <param name="phrase">
@@ -1092,19 +1082,13 @@ public partial class ShellWindow : Window
         await OpenAsync(path);
 
         // A span from an older build can name a line the file no longer has; the document
-        // is still the right one to have opened, so the caret simply stays put.
-        var line = Math.Clamp(span.Line, 1, Editor.Document.LineCount);
-        var offset = Editor.Document.GetLineByNumber(line).Offset
-                     + Math.Max(0, Math.Min(span.Column - 1, Editor.Document.GetLineByNumber(line).Length));
-        Editor.CaretOffset = offset;
-        if (phrase is { } wanted
-            && TestingSurfacePosts.PhraseSelection(Editor.Document.Text, span.Line, wanted) is { } selection)
-        {
-            Editor.Select(selection.Offset, selection.Length);
-            _log.Line($"index: selected {Path.GetFileName(path)}:{span.Line}:{wanted.Column} +{wanted.Length}");
-        }
-        Editor.ScrollToLine(line);
-        Editor.Focus();
+        // is still the right one to have opened, so the reveal clamps to its last line.
+        (int Offset, int Length)? selection = phrase is { } wanted
+            ? TestingSurfacePosts.PhraseSelection(Editor.Document.Text, span.Line, wanted)
+            : null;
+        if (selection is not null)
+            _log.Line($"index: selected {Path.GetFileName(path)}:{span.Line}:{phrase!.Value.Column} +{phrase.Value.Length}");
+        var line = ShowRevealed(span.Line, span.Column, selection);
         _log.Line($"index: revealed {Path.GetFileName(path)}:{line}:{span.Column}");
     }
 
@@ -1134,6 +1118,8 @@ public partial class ShellWindow : Window
                 _underlines.Clear();
                 Editor.TextArea.TextView.InvalidateLayer(_underlines.Layer);
             }
+            // A pause after this edit checks the story again (ShellWindow.EditCheck.cs).
+            NoteEditForCheck(opened);
         };
 
         _documents.Add(opened);
@@ -1200,9 +1186,13 @@ public partial class ShellWindow : Window
         SwitchToDocument(Math.Min(index, _documents.Count - 1));
     }
 
-    /// <summary>Drops every open document and stops watching its file.</summary>
+    /// <summary>
+    /// Drops every open document and stops watching its file. A check waiting on an edit to
+    /// one of them is dropped with them.
+    /// </summary>
     private void ForgetDocuments()
     {
+        _editCheck.Drop();
         foreach (var document in _documents) StopWatching(document);
         _documents.Clear();
     }
@@ -1363,20 +1353,18 @@ public partial class ShellWindow : Window
     /// Serves the open story's built bundle through the door, replacing whatever the door
     /// was serving before. A story that has not been built yet is reported rather than
     /// served: the Play and Testing panes have nothing to show until `sharpee build` runs.
+    ///
+    /// Play is always loaded, and no work tab is moved (ADR-411 D13): which tab shows is the
+    /// author's, and an open chooses it by itself afterwards (<see cref="ShowOpeningTabAsync"/>).
     /// </summary>
     /// <param name="afterBuild">
-    /// True when a build just succeeded: the Play pane then loads the new bundle only when
-    /// the Play header's "Play after build" is on, as the macOS head's reloadAfterBuild does.
+    /// True when a build of the open story just ran, whatever came of it. The Testing page
+    /// is then handed no last run to restore, because a run belongs to the build it ran
+    /// against (<see cref="TestingSession.Build"/>).
     /// </param>
     private async Task StartPanesAsync(bool afterBuild = false)
     {
-        _door.Close();
-
-        // From here until the new page is served, the testing pane shows no story's page:
-        // a post still in flight from the old one is refused rather than routed (GH #855).
-        _testingLoad = null;
-        _playLoad = null;
-        PlayHeader.SetLoaded(false);
+        ClosePanes();
 
         // With no story — and with one that is not built yet — the door still opens, on the
         // docs alone. Docs is the one pane that needs no story, and a person with nothing
@@ -1392,8 +1380,8 @@ public partial class ShellWindow : Window
                 Report($"{_project.Id} is not built yet. Story ▸ Build ({MenuShapes.Modifier(_menuShape)}+B) builds it.");
 
             await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
-            RightTabs.ActiveIndex = (int)RightTab.Documentation;
-            await ShowRightTabAsync(RightTab.Documentation);
+            // The log needs no story's bundle, so its tab is never a blank view.
+            await LoadTestRunLogAsync();
             return;
         }
 
@@ -1411,7 +1399,8 @@ public partial class ShellWindow : Window
         store.Load();
         var session = TestingSession.Build(project.Id, tree,
             TestingSession.BuildIdentity(project.Folder, HostServices.Current.ToolchainShim),
-            store.ViewState);
+            store.ViewState,
+            afterBuild);
 
         // The load is current from the moment its server opens, not from when the page
         // finishes loading: the page posts during its own load (a restored view, a tree it
@@ -1424,22 +1413,48 @@ public partial class ShellWindow : Window
             PlayThemesRoot = RepoPaths.PlayThemes,
         };
         _testingLoad = new TestingLoad(server.LoadId, project, store);
-        var loadPlay = !afterBuild || ShellState.PlayAfterBuild;
-        if (loadPlay) SetPlayLoad(server.LoadId, built);
+        SetPlayLoad(server.LoadId, built);
         _door.Open(server);
-        _log.Line($"panes: door open for {project.Id}, load {server.LoadId} — {_door.Mechanism}");
+        _log.Line($"panes: door open for {project.Id}, load {server.LoadId} — {_door.Mechanism}"
+                  + (afterBuild ? ", after a build: no last run handed to the Tests page" : string.Empty));
 
         // Each pane is loaded ONCE, here. Switching tabs afterwards only changes which view
         // is visible, so the testing pane keeps its replay instead of redoing it.
-        var play = loadPlay && await NavigateAsync(PlayWeb, _door.PaneUri(PaneServer.PlayScheme, "index.html"), TimeSpan.FromSeconds(15));
+        var play = await NavigateAsync(PlayWeb, _door.PaneUri(PaneServer.PlayScheme, "index.html"), TimeSpan.FromSeconds(15));
         PlayHeader.SetLoaded(play);
         var docs = await NavigateAsync(DocsWeb, _door.PaneUri(PaneServer.DocsScheme, "index.html"), TimeSpan.FromSeconds(15));
+        // The log before the page that feeds it, so the page's first snapshot has a reader.
+        var testRunLog = await LoadTestRunLogAsync();
         var testing = await NavigateAsync(TestingWeb, _door.PaneUri(PaneServer.PlayScheme, "index-testing.html"), TimeSpan.FromSeconds(20));
-        _log.Line($"panes: loaded — play={(loadPlay ? play.ToString() : "skipped (Play after build is off)")}, docs={docs}, testing={testing}");
+        RefreshTestRunStrip();
+        _log.Line($"panes: loaded — play={play}, docs={docs}, test run log={testRunLog}, testing={testing}");
+    }
 
-        // With Play after build off, the build's own tab stays forward rather than a Play pane
-        // still showing the previous build.
-        var front = loadPlay ? RightTab.Play : RightTab.Build;
+    /// <summary>
+    /// Takes the panes' pages out of use: the door closes and no load is current. From here
+    /// until a new page is served the panes show no story's page, so a post still in flight
+    /// from an old one is refused rather than routed (GH #855). The run the strip showed
+    /// belonged to the Testing page being put aside, so the strip shows none until a new
+    /// page posts its own.
+    /// </summary>
+    private void ClosePanes()
+    {
+        _door.Close();
+        _testingLoad = null;
+        _playLoad = null;
+        PlayHeader.SetLoaded(false);
+        ForgetTestRun();
+    }
+
+    /// <summary>
+    /// Brings forward the work tab a story opens on (ADR-411 D11): Play when there is a
+    /// build to play, Docs when there is not, or when no story is open. Only an open calls
+    /// this; a build never moves the tab (D13). A layout stored for the same story is
+    /// replayed after it and may choose another.
+    /// </summary>
+    private async Task ShowOpeningTabAsync()
+    {
+        var front = _project?.WebBundle is null ? RightTab.Docs : RightTab.Play;
         RightTabs.ActiveIndex = (int)front;
         await ShowRightTabAsync(front);
     }
@@ -1447,19 +1462,218 @@ public partial class ShellWindow : Window
     // ── The toolchain commands ───────────────────────────────────────────────
     //
     // All three run the vendored `sharpee` shim the bundle ships, stream both pipes into
-    // the bottom panel as they arrive, and leave the exit code in the status bar. They are
+    // the Build tab as they arrive, and leave the exit code in the status bar. They are
     // the reason an installed app can do anything to a story at all.
 
-    /// <summary>Builds the open story to a browser app, then serves the fresh bundle.</summary>
-    internal async Task BuildAsync()
+    /// <summary>How a build ended.</summary>
+    internal enum BuildOutcome
     {
-        if (_project is not { } project) { Report("build: nothing is open."); return; }
+        /// <summary>No build ran: nothing is open, another command is running, or the host has no toolchain. Nothing was reset.</summary>
+        NotRun,
 
-        // A new build supersedes the last one's game errors, as in the macOS head.
-        ClearPlayErrors();
+        /// <summary>The build's check found errors, or could not run, and the story was not built.</summary>
+        StoppedAtCheck,
 
-        var exit = await RunToolchainAsync("build", new[] { "build", project.StoryFile }, project.Folder);
-        if (exit != 0) { BuildPill.Text = "build failed"; return; }
+        /// <summary>The check passed and `sharpee build` failed.</summary>
+        Failed,
+
+        /// <summary>The story was built, and the panes serve the new build.</summary>
+        Built,
+
+        /// <summary>Another story was opened while this one built. Nothing of the build's result was shown.</summary>
+        Abandoned,
+    }
+
+    /// <summary>How a check ended.</summary>
+    private enum CheckOutcome
+    {
+        /// <summary>The check ran and found no error. It may have listed warnings.</summary>
+        Passed,
+
+        /// <summary>The check ran and found at least one error.</summary>
+        FoundErrors,
+
+        /// <summary>The check did not run to a result this head can read. Problems was not refilled.</summary>
+        CouldNotRun,
+
+        /// <summary>Another story was opened while the check ran. Its result was not shown.</summary>
+        StoryLeft,
+    }
+
+    /// <summary>
+    /// Builds the open story (ADR-411 D13). Every build resets what the right column shows
+    /// and fills it again from itself; see <see cref="BuildProjectAsync"/>.
+    /// </summary>
+    /// <returns>How the build ended; <see cref="BuildOutcome.NotRun"/> when nothing is open.</returns>
+    internal async Task<BuildOutcome> BuildAsync()
+    {
+        if (_project is not { } project) { Report("build: nothing is open."); return BuildOutcome.NotRun; }
+        return await BuildProjectAsync(project);
+    }
+
+    /// <summary>
+    /// The build an open makes (ADR-411 D11; the plan's ruling R-2). A host with no toolchain
+    /// cannot build, and says so in the log only: the story opens on the build it has, and
+    /// the Build tab is not handed a complaint the author did nothing to cause. Before the
+    /// build the story is given its identity (<see cref="ReconcileIdentityOnOpenAsync"/>).
+    /// </summary>
+    /// <param name="project">The story being opened; already the window's open story.</param>
+    /// <returns>How the build ended.</returns>
+    private async Task<BuildOutcome> BuildOnOpenAsync(StoryProject project)
+    {
+        if (HostServices.Current.ToolchainShim is null)
+        {
+            _log.Line($"open: this build carries no toolchain — {project.Id} opens without a build");
+            return BuildOutcome.NotRun;
+        }
+        await ReconcileIdentityOnOpenAsync(project);
+        return await BuildProjectAsync(project);
+    }
+
+    /// <summary>
+    /// Gives a story its identity before the open's build, the way a save does (ADR-309 D3).
+    /// A first build writes the IFID into a story that has none; done by the CLI, that
+    /// changes the file under the editor, which reloads it and asks an author who was
+    /// already typing whether to keep their edits. Done here first, through the buffer, the
+    /// build finds the identity in place and leaves the file alone.
+    ///
+    /// The story file is written only when its header had to change. The change is not
+    /// left on the undo stack: the author did not make it.
+    /// </summary>
+    /// <param name="project">The story being opened; its open files have just been read from disk.</param>
+    private async Task ReconcileIdentityOnOpenAsync(StoryProject project)
+    {
+        var story = project.StoryFile;
+        // Null when the story's own tab was closed when it was last left: the file is then
+        // reconciled as text, with no buffer to follow it.
+        var open = _documents.FirstOrDefault(d => string.Equals(d.Path, story, StringComparison.Ordinal));
+        try
+        {
+            // An open buffer was read from disk by this open, so it is the file.
+            var source = open?.Document.Text ?? await File.ReadAllTextAsync(story);
+            var outcome = StoryIdentity.Reconcile(source, story);
+            if (outcome.BrokenConfig is { } broken)
+            {
+                // Said in the log only: the author did nothing here, and a save says it to them.
+                _log.Line($"identity: {Path.GetFileName(StoryConfigStore.PathFor(story))}: {broken} — {project.Id} opens without its identity reconciled");
+                return;
+            }
+            if (outcome.ConfigCreated is { } created)
+                _log.Line($"identity: {created} {outcome.Ifid} into {Path.GetFileName(StoryConfigStore.PathFor(story))}, at open");
+            if (!outcome.SourceChanged) return;
+
+            // The file first: if it cannot be written, the buffer is left saying what the file says.
+            if (open is not null) open.KnownDiskText = outcome.Source;
+            await File.WriteAllTextAsync(story, outcome.Source);
+            if (open is null || outcome.Ifid is not { } ifid || StoryHeaderIFID.Edit(ifid, source) is not { } edit) return;
+
+            open.Document.Replace(edit.Offset, edit.Length, edit.Text);
+            open.Document.UndoStack.ClearAll();
+            open.Dirty = false;
+            RefreshEditorTabs();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            if (open is not null) open.KnownDiskText = open.Document.Text;
+            _log.Line($"identity: {Path.GetFileName(story)} could not be given its identity at open — {ex.GetType().Name}: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// One build of <paramref name="project"/>, in the order ADR-411 D13 sets:
+    ///
+    /// 1. What the column showed of the last build is emptied: the game errors, and the test
+    ///    run, which the Testing page that owns it resets (<see cref="ResetTestRunAsync"/>).
+    /// 2. The check runs over the story file as it is on disk — the text the build is about
+    ///    to read — and Problems holds that check's list. Errors stop the build here.
+    /// 3. `sharpee build` runs. When it fails, Play, Tests, Research and the Map keep the last
+    ///    good build.
+    /// 4. On success the panes load the new build and the World views are worked out again.
+    ///    No work tab is moved.
+    /// 5. The report group is set by the result (<see cref="ShowBuildResultInReportGroup"/>).
+    ///
+    /// The whole of 1 to 3 holds the one-command-at-a-time guard, so a second build or a
+    /// check started meanwhile is refused and resets nothing.
+    /// </summary>
+    /// <param name="project">The window's open story.</param>
+    /// <returns>How the build ended.</returns>
+    private async Task<BuildOutcome> BuildProjectAsync(StoryProject project)
+    {
+        await StopEditCheckAsync();
+        if (_running)
+        {
+            Report("build: another command is already running.");
+            return BuildOutcome.NotRun;
+        }
+        if (HostServices.Current.ToolchainShim is not { } shim)
+        {
+            Report("build: this build carries no toolchain, so it cannot run `sharpee`.");
+            return BuildOutcome.NotRun;
+        }
+
+        int exit;
+        _running = true;
+        try
+        {
+            // Read before anything is reset: a story file that cannot be read is said so,
+            // and the column is left as it was.
+            string onDisk;
+            try
+            {
+                onDisk = await File.ReadAllTextAsync(project.StoryFile);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Report($"build: {Path.GetFileName(project.StoryFile)} could not be read — {ex.Message}");
+                return BuildOutcome.NotRun;
+            }
+            // Another story was opened while the file was read: nothing of this one is reset or built.
+            if (_project != project) return BuildOutcome.Abandoned;
+
+            // A new build supersedes the last one's game errors and its test run.
+            ClearPlayErrors();
+            await ResetTestRunAsync(project);
+
+            var check = await CheckAsync(project, shim, onDisk);
+            if (check == CheckOutcome.StoryLeft) return BuildOutcome.Abandoned;
+            if (check != CheckOutcome.Passed)
+            {
+                if (check == CheckOutcome.CouldNotRun)
+                {
+                    // Problems holds this build's check and nothing older (D13): a check
+                    // that gave no list leaves none.
+                    _composeRun = null;
+                    RenderProblems();
+                    RefreshUnderlines();
+                }
+                Report(check == CheckOutcome.FoundErrors
+                    ? "build: the check found errors, so the story was not built."
+                    : "build: the check could not run, so the story was not built.");
+                ShowBuildResultInReportGroup();
+                return BuildOutcome.StoppedAtCheck;
+            }
+
+            exit = await RunCommandAsync("build", new[] { "build", project.StoryFile }, project.Folder, shim);
+        }
+        finally
+        {
+            _running = false;
+        }
+
+        // The author opened another story while this one built. What this build made is
+        // not that story's: none of it is shown in the window that now holds the other.
+        if (_project != project)
+        {
+            Report($"— the build of {project.Id} finished after it was left; nothing of it is shown");
+            return BuildOutcome.Abandoned;
+        }
+
+        if (exit != 0)
+        {
+            BuildPill.Text = "build failed";
+            ShowBuildResultInReportGroup();
+            return BuildOutcome.Failed;
+        }
 
         BuildPill.Text = "built";
 
@@ -1492,6 +1706,8 @@ public partial class ShellWindow : Window
         // Re-resolve rather than trust the pre-build answer: the bundle exists now.
         await StartPanesAsync(afterBuild: true);
         await LoadWorldMapAsync(project);
+        ShowBuildResultInReportGroup();
+        return BuildOutcome.Built;
     }
 
     /// <summary>
@@ -1546,10 +1762,14 @@ public partial class ShellWindow : Window
     /// the result as the Problems list and the editor's underlines (ADR-258 D5). The check
     /// itself, snapshot and site mapping included, is ComposeCheck's; the run it returns
     /// keeps the text it composed, and a fix is offered only while the buffer still reads it.
+    ///
+    /// A check run by itself is not a build (ADR-411 D13): it refills Problems and the Index,
+    /// opens the report group when it finds problems, and resets nothing else.
     /// </summary>
     internal async Task ComposeAsync()
     {
         if (_project is not { } project) { Report("check: nothing is open."); return; }
+        await StopEditCheckAsync();
         if (_running) { Report("check: another command is already running."); return; }
         if (HostServices.Current.ToolchainShim is not { } shim)
         {
@@ -1557,10 +1777,30 @@ public partial class ShellWindow : Window
             return;
         }
 
-        var story = project.StoryFile;
-        var content = BufferOf(story) ?? await File.ReadAllTextAsync(story);
-
         _running = true;
+        try
+        {
+            var content = BufferOf(project.StoryFile) ?? await File.ReadAllTextAsync(project.StoryFile);
+            await CheckAsync(project, shim, content);
+        }
+        finally
+        {
+            _running = false;
+        }
+    }
+
+    /// <summary>
+    /// Runs the check over <paramref name="content"/> and shows what it found: Problems, the
+    /// editor's underlines, the Index, the pill, and the report group opened on Problems when
+    /// there is anything to list. The caller holds the one-command-at-a-time guard.
+    /// </summary>
+    /// <param name="project">The window's open story.</param>
+    /// <param name="shim">The toolchain to run.</param>
+    /// <param name="content">The story text to check: the editor's buffer for a check by itself, the file on disk for a build's.</param>
+    /// <returns>How the check ended. <see cref="CheckOutcome.CouldNotRun"/> leaves Problems as it was.</returns>
+    private async Task<CheckOutcome> CheckAsync(StoryProject project, string shim, string content)
+    {
+        var story = project.StoryFile;
         _commandCts = new CancellationTokenSource();
         Report($"$ sharpee compose {Path.GetFileName(story)} --json");
         StatusText.Text = "check…";
@@ -1575,45 +1815,75 @@ public partial class ShellWindow : Window
                                        or System.ComponentModel.Win32Exception)
         {
             Report($"check could not run: {ex.GetType().Name}: {ex.Message}");
+            if (_project != project) return CheckOutcome.StoryLeft;
             StatusText.Text = "check failed";
             BuildPill.Text = "check failed";
-            return;
+            return CheckOutcome.CouldNotRun;
         }
         finally
         {
-            _running = false;
             _commandCts?.Dispose();
             _commandCts = null;
         }
 
+        // The author opened another story while this one was checked: its problems, its
+        // index and its pill are not that story's.
+        if (_project != project)
+        {
+            Report($"— the check of {project.Id} finished after it was left; its result is not shown");
+            return CheckOutcome.StoryLeft;
+        }
+
+        var shown = ShowCheck(project, result);
+        Report(shown.Summary);
+        // A check the author asked for, or a build's, that finds problems opens the report
+        // group on them; a clean one opens nothing and folds nothing (ADR-411 D10). The work
+        // tab stays where the author has it. The check while typing never opens it
+        // (ShellWindow.EditCheck.cs).
+        if (shown.Problems > 0) OpenReportGroupOn(ReportTab.Problems);
+        return shown.Outcome;
+    }
+
+    /// <summary>What <see cref="ShowCheck"/> left on the window.</summary>
+    /// <param name="Outcome">How the check ended: passed, found errors, or gave no list.</param>
+    /// <param name="Problems">How many records Problems now lists from this check; 0 when it gave no list.</param>
+    /// <param name="Summary">One line saying how the check ended, for whichever log its caller writes to.</param>
+    private readonly record struct CheckShown(CheckOutcome Outcome, int Problems, string Summary);
+
+    /// <summary>
+    /// Shows what a finished check found, for every kind of check: Problems and its count on
+    /// the strip, the editor's underlines, the Index, the status line and the pill. A check
+    /// that printed no payload this head can read leaves Problems as it was and marks the
+    /// Index stale. It never opens or folds the report group: whether to is its caller's.
+    /// </summary>
+    /// <param name="project">The window's open story, which the check was of.</param>
+    /// <param name="result">The finished check.</param>
+    /// <returns>How the check ended, the count Problems now lists, and a line for the caller's log.</returns>
+    private CheckShown ShowCheck(StoryProject project, ComposeCheck.Result result)
+    {
+        var story = project.StoryFile;
         var exit = result.Exit;
         if (result.Run is not { } run)
         {
-            Report($"— check exited {exit} without a compose payload this head can read");
             // A pipeline failure says nothing new about the source: the last good IR stays, stale.
             _irTree.Apply(story, null);
             RefreshFromIr();
             StatusText.Text = "check failed";
             BuildPill.Text = "check failed";
-            return;
+            return new CheckShown(CheckOutcome.CouldNotRun, 0,
+                $"— check exited {exit} without a compose payload this head can read");
         }
 
         _composeRun = run;
         // A clean compile replaces the Index's IR; a failed one keeps the last good one, stale.
         _irTree.Apply(story, result.Ir);
         RefreshFromIr();
-        var records = run.Records;
-        Report($"— check exited {exit}: {records.Count} problem(s)");
         StatusText.Text = exit == 0 ? "check ok" : $"check failed ({exit})";
         BuildPill.Text = exit == 0 ? "gate-clean" : "gate errors";
         RenderProblems();
         RefreshUnderlines();
-        if (records.Count > 0)
-        {
-            SetBottomPanelVisible(true);
-            BottomTabs.ActiveIndex = 0;
-            ShowBottomTab(0);
-        }
+        return new CheckShown(exit == 0 ? CheckOutcome.Passed : CheckOutcome.FoundErrors, run.Records.Count,
+            $"— check exited {exit}: {run.Records.Count} problem(s)");
     }
 
     /// <summary>The open buffer of a file, or null when it is not open.</summary>
@@ -1628,43 +1898,21 @@ public partial class ShellWindow : Window
     private IReadOnlyList<ComposeDiagnosticRecord> CurrentFixes() =>
         ComposeProblems.CurrentFixes(_composeRun, BufferOf, IsDirty);
 
-    /// <summary>The bottom panel's tabs, in strip order: Problems, Game Errors, Log.</summary>
-    internal const int BottomProblemsTab = 0, BottomGameErrorsTab = 1, BottomLogTab = 2;
-
-    /// <summary>Shows the Problems list, the Game Errors list, or the command log.</summary>
-    /// <param name="index">The bottom tab chosen.</param>
-    internal void ShowBottomTab(int index)
-    {
-        ProblemsScroll.IsVisible = index == BottomProblemsTab;
-        GameErrors.IsVisible = index == BottomGameErrorsTab;
-        BottomText.IsVisible = index == BottomLogTab;
-    }
-
-    /// <summary>Sets one tab's badge and keeps the strip's others, then redraws the strip.</summary>
-    /// <param name="strip">The tab strip.</param>
-    /// <param name="index">The tab whose badge changes.</param>
-    /// <param name="count">The count to show; 0 hides the badge.</param>
-    private static void SetBadge(TabStripView strip, int index, int count)
-    {
-        var badges = new Dictionary<int, int>(strip.Badges) { [index] = count };
-        strip.Badges = badges;
-        strip.InvalidateVisual();
-    }
-
     /// <summary>
     /// Redraws the Problems list from the last check: one row per record, its severity
     /// dot, code, message and site; a row with a current fix carries a button titled by
-    /// the fix's label. Double-tapping a row reveals its range in the editor.
+    /// the fix's label. Double-tapping a row reveals its range in the editor. The report
+    /// group's strip is worked out again with it, so the Problems badge is this list's count.
     /// </summary>
     internal void RenderProblems()
     {
         ProblemsList.Children.Clear();
+        _problemRows.Clear();
         // Panel text in the author's font; the diagnostic code stays fixed pitch.
         Avalonia.Controls.Documents.TextElement.SetFontFamily(ProblemsList, FontPreference.PanelFamily);
         var panelSize = FontPreference.PanelSize;
         var records = _composeRun?.Records ?? Array.Empty<ComposeDiagnosticRecord>();
-        SetBadge(BottomTabs, BottomProblemsTab, records.Count);
-        BottomTabs.InvalidateVisual();
+        RefreshReportTabs();
         if (records.Count == 0)
         {
             ProblemsList.Children.Add(new TextBlock { Text = "No problems", FontSize = panelSize - 1, Foreground = ThemeTokens.ForegroundDim, Margin = new Thickness(4) });
@@ -1689,7 +1937,9 @@ public partial class ShellWindow : Window
                 },
             };
             var record = row.Record;
-            text.DoubleTapped += (_, _) => _ = RevealRecordAsync(record);
+            var index = _problemRows.Count;
+            _problemRows.Add(record);
+            text.DoubleTapped += (_, _) => _ = ActivateProblemAsync(index);
             line.Children.Add(text);
             if (row.FixLabel is { } label && current.Contains(record))
             {
@@ -1702,15 +1952,29 @@ public partial class ShellWindow : Window
         }
     }
 
-    /// <summary>Opens a record's file and selects its range (its line, for the story-config record).</summary>
-    private async Task RevealRecordAsync(ComposeDiagnosticRecord record)
+    /// <summary>The records the Problems list shows, in row order.</summary>
+    private readonly List<ComposeDiagnosticRecord> _problemRows = new();
+
+    /// <summary>The records the Problems list shows, in row order, for the route tests to read back.</summary>
+    internal IReadOnlyList<ComposeDiagnosticRecord> ProblemRows => _problemRows;
+
+    /// <summary>A Problems row's double-tap: opens that row's record in the editor, on its line.</summary>
+    /// <param name="row">The row's position in <see cref="ProblemRows"/>.</param>
+    /// <returns>A task that completes when the editor shows the record's place.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The list has no such row.</exception>
+    internal Task ActivateProblemAsync(int row) => RevealRecordAsync(_problemRows[row]);
+
+    /// <summary>
+    /// Opens a record's file, selects its range (its line, for the story-config record) and
+    /// bands the line it lands on (ShellWindow.Reveal.cs).
+    /// </summary>
+    /// <param name="record">The record to show. One with no range (the story-config record) lands on its line's first column.</param>
+    internal async Task RevealRecordAsync(ComposeDiagnosticRecord record)
     {
         await OpenAsync(record.File);
         if (!string.Equals(_openFile, record.File, StringComparison.Ordinal)) return;
-        if (record.Span is { } span && ComposeProblems.SpanRange(span, Editor.Document.Text) is { } range)
-            Editor.Select(range.Offset, range.Length);
-        Editor.ScrollToLine(record.Line);
-        Editor.Focus();
+        ShowRevealed(record.Line, 1,
+            record.Span is { } span ? ComposeProblems.SpanRange(span, Editor.Document.Text) : null);
     }
 
     /// <summary>
@@ -1837,54 +2101,67 @@ public partial class ShellWindow : Window
         Report("cancel: requested.");
     }
 
-    /// <summary>Test ▸ Run Tests: runs the story's suite as a tree in the Testing tab, its results streamed.</summary>
+    /// <summary>
+    /// Test ▸ Run Tests and the report group's Run button: runs the story's suite as a tree,
+    /// its results streamed to the Testing page and shown in the Test run log. The work tab
+    /// the author is on does not change (ADR-411 D4: a run can be started and read from any
+    /// tab).
+    /// </summary>
     /// <param name="awaitFinish">
     /// True to return only once the run has finished (the `--app-exit-state` probe logs its
-    /// streamed result); the menu item returns as soon as the run has started.
+    /// streamed result); the menu item and the button return as soon as the run has started.
     /// </param>
-    internal async Task RunTestsAsync(bool awaitFinish = false)
+    /// <returns>True when the run started; false when there was nothing to run or the page refused.</returns>
+    internal async Task<bool> RunTestsAsync(bool awaitFinish = false)
     {
-        if (_project is not { } project) { Report("tests: nothing is open."); return; }
-
-        // Test ▸ Run Tests runs the story's suite as a tree through the Testing tab's own Run
-        // button, so the page's guards stay authoritative and the results stream into its run
-        // column (`sharpee test … --tree --json`, RunTreeTestsForSurfaceAsync). It is the only
-        // run the IDE offers — the macOS head's runTestsInSurface. A flat `sharpee test <folder>`
-        // into the log was what this ran before: it fails every transcript that continues a parent.
-        RightTabs.ActiveIndex = (int)RightTab.Testing;
-        await ShowRightTabAsync(RightTab.Testing);
+        if (_project is not { } project) { Report("tests: nothing is open."); return false; }
         if (!project.IsBuilt)
         {
-            Report("tests: build the story first — the Testing tab runs its suite against the built story.");
-            return;
+            Report("tests: build the story first — the suite runs against the built story.");
+            return false;
         }
 
+        // The run goes through the Testing page's own guarded run, so the page's guards stay
+        // authoritative (one run at a time, never during a replay) and there is one run path:
+        // the page begins the run and asks for the stream (`sharpee test … --tree --json`,
+        // RunTreeTestsForSurfaceAsync). It is the only run the IDE offers. A flat
+        // `sharpee test <folder>` was what this ran once: it fails every transcript that
+        // continues a parent.
         var finished = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _surfaceRunFinished = finished;
-        var clicked = await EvaluateAsync(TestingWeb, RunButtonClick);
-        if (clicked != "\"clicked\"" && clicked != "clicked")
+        var answer = (await EvaluateAsync(TestingWeb, StartRunScript)).Trim('"');
+        if (answer != "started")
         {
             _surfaceRunFinished = null;
-            Report("tests: the Testing tab's Run button is not ready — open the Testing tab once the story has loaded.");
-            return;
+            Report(answer == "busy"
+                ? "tests: a run or a replay is under way — run again when it has finished."
+                : "tests: the Tests page is not ready — run again once the story has loaded.");
+            return false;
         }
-        Report("tests: running the suite in the Testing tab");
-        if (!awaitFinish) return;
+        Report("tests: running the suite");
+        if (!awaitFinish) return true;
 
         var ok = await finished.Task.WaitAsync(TimeSpan.FromMinutes(10));
-        Report($"— tests {(ok ? "passed" : "failed")}: {_runRelay.Delivered} line(s) streamed into the Testing tab");
+        Report($"— tests {(ok ? "passed" : "failed")}: {_runRelay.Delivered} line(s) streamed into the Tests page");
+        return true;
     }
 
-    /// <summary>Presses the Testing tab's Run button, answering whether it was there and enabled.</summary>
-    internal const string RunButtonClick =
-        "(function(){var b=document.getElementById('ts-run-btn');"
-        + "if(!b||b.disabled)return 'unavailable';b.click();return 'clicked';})()";
+    /// <summary>
+    /// Calls the Testing page's guarded run (web/testing-surface/src/main.ts, startRun): it
+    /// answers `started` or `busy`, and this script answers `unavailable` when the page has
+    /// not booted far enough to offer it.
+    /// </summary>
+    internal const string StartRunScript =
+        "(function(){var s=window.__sharpeeTestingSurface;"
+        + "return s&&typeof s.run==='function'?s.run():'unavailable';})()";
 
     /// <summary>Completed with the run's outcome when a Run Tests started from the menu finishes.</summary>
     private TaskCompletionSource<bool>? _surfaceRunFinished;
 
     /// <summary>
-    /// Runs one vendored-toolchain command, streaming its output into the bottom panel.
+    /// Runs one vendored-toolchain command, streaming its output into the Build tab. It
+    /// opens no panel to show that output: the Build tab keeps it, and the author is left
+    /// on the tab they chose (ADR-411 D10).
     /// </summary>
     /// <param name="label">What to call this command in the log and status bar.</param>
     /// <param name="arguments">Arguments for the `sharpee` shim.</param>
@@ -1892,6 +2169,7 @@ public partial class ShellWindow : Window
     /// <returns>The process exit code, or -1 when no toolchain is available or it could not start.</returns>
     private async Task<int> RunToolchainAsync(string label, IReadOnlyList<string> arguments, string workingDirectory)
     {
+        await StopEditCheckAsync();
         if (_running)
         {
             Report($"{label}: another command is already running.");
@@ -1906,8 +2184,28 @@ public partial class ShellWindow : Window
         }
 
         _running = true;
+        try
+        {
+            return await RunCommandAsync(label, arguments, workingDirectory, shim);
+        }
+        finally
+        {
+            _running = false;
+        }
+    }
+
+    /// <summary>
+    /// Runs one `sharpee` command to its end, streaming its output into the Build tab and
+    /// leaving its outcome in the status bar. The caller holds the one-command-at-a-time guard.
+    /// </summary>
+    /// <param name="label">What to call this command in the log and status bar.</param>
+    /// <param name="arguments">Arguments for the `sharpee` shim.</param>
+    /// <param name="workingDirectory">Where to run it — the story's folder.</param>
+    /// <param name="shim">The toolchain to run.</param>
+    /// <returns>The process exit code, or -1 when it was cancelled or could not start.</returns>
+    private async Task<int> RunCommandAsync(string label, IReadOnlyList<string> arguments, string workingDirectory, string shim)
+    {
         _commandCts = new CancellationTokenSource();
-        SetBottomPanelVisible(true);
         Report($"$ sharpee {string.Join(' ', arguments)}");
         StatusText.Text = $"{label}…";
         BuildPill.Text = label + "…";
@@ -1938,21 +2236,18 @@ public partial class ShellWindow : Window
         }
         finally
         {
-            _running = false;
             _commandCts?.Dispose();
             _commandCts = null;
         }
     }
 
     /// <summary>
-    /// Appends one line to the bottom panel, the Build tab and the run log, and scrolls both
-    /// to it. The Build tab is the shipping app's home for this output; the bottom panel is
-    /// this shell's, and both show the same stream rather than two partial ones.
+    /// Appends one line to the Build tab and the run log, and scrolls the tab to it. The
+    /// Build tab is the one home for command output (ADR-411 D10).
     /// </summary>
+    /// <param name="line">The line to append.</param>
     private void Report(string line)
     {
-        BottomText.Text = BottomText.Text is { Length: > 0 } existing ? existing + "\n" + line : line;
-        BottomText.CaretIndex = BottomText.Text.Length;
         BuildLog.Text = BuildLog.Text is { Length: > 0 } log ? log + "\n" + line : line;
         BuildLog.CaretIndex = BuildLog.Text.Length;
         _log.Line(line);
@@ -1968,7 +2263,7 @@ public partial class ShellWindow : Window
     {
         var count = _paneMessages[message.Handler] = _paneMessages.GetValueOrDefault(message.Handler) + 1;
 
-        // The Play pane's console hook: a runtime error for Game Errors and Diagnosis.
+        // The Play pane's console hook: a runtime error for the report group's Game errors tab.
         if (RoutePlayConsole(message)) return;
 
         // A testing-pane post belongs to the load that served its page, and only the
@@ -1977,12 +2272,16 @@ public partial class ShellWindow : Window
         // it wrote that page's view state, tree files or fixes into the wrong story (GH #855).
         // The macOS head never meets this: it builds a new surface, view and sidecar per
         // story (MainWindow.swift ensureTestingSurface), so a late post reaches the old one.
+        //
+        // The Test run log is the same story's page in a second view, served by the same
+        // server, so its posts are held to the same load.
         var fromTesting = ReferenceEquals(message.View, TestingWeb);
-        var load = fromTesting ? _testingLoad : null;
-        if (fromTesting && (load is null || !string.Equals(message.Load, load.LoadId, StringComparison.Ordinal)))
+        var fromLog = ReferenceEquals(message.View, TestRunWeb);
+        var load = fromTesting || fromLog ? _testingLoad : null;
+        if ((fromTesting || fromLog) && (load is null || !string.Equals(message.Load, load.LoadId, StringComparison.Ordinal)))
         {
-            _refusedTestingLoads.Add(message.Load);
-            _log.Line($"testing: refused a {message.Handler} post from load {message.Load ?? "<none>"} — "
+            if (fromTesting) _refusedTestingLoads.Add(message.Load);
+            _log.Line($"{(fromLog ? "test run log" : "testing")}: refused a {message.Handler} post from load {message.Load ?? "<none>"} — "
                       + $"the pane shows {load?.LoadId ?? "no story's page"}");
             return;
         }
@@ -2008,25 +2307,60 @@ public partial class ShellWindow : Window
             // current, and its click must not reveal or fix a line in the new story.
             var acting = load is not null && load.Project == _project;
 
+            // THE TEST RUN LOG POSTS THREE THINGS AND NO OTHERS (ADR-411 D4): a gesture for the
+            // Testing page, a source request and a lens edit. It folds nothing and owns nothing,
+            // so a run request, a tree write, a view state or a lock step arriving from its view
+            // is not acted on, whatever its body says. The Testing page is the tree's only
+            // writer and the sidecar's only author.
+            if (fromLog)
+            {
+                if (message.Handler != "testingSurface" || !acting)
+                {
+                    // Nothing to route: a console line, or a click from a story no longer open.
+                }
+                else if (TestingSurfacePosts.ReadLogGesture(message.Body) is { } gesture)
+                {
+                    _ = ForwardLogGestureAsync(gesture);
+                }
+                else if (TestingSurfacePosts.ReadOpenSource(message.Body) is { } logOpen)
+                {
+                    _ = RevealAsync(new IndexSpan(logOpen.File, logOpen.Line, 1), logOpen.Phrase);
+                }
+                else if (TestingSurfacePosts.ReadApplyFix(message.Body) is { } logFix)
+                {
+                    _ = ApplyLensFixAsync(logFix);
+                }
+                else
+                {
+                    _log.Line($"test run log: a {Trim(message.Body, 60)} post is not one the log makes — not acted on");
+                }
+            }
             // The page's view state persists to the sidecar (#586), as the shipping app's
             // TestingSurfaceViewController does with its `state` posts.
-            if (message.Handler == "testingSurface"
+            else if (message.Handler == "testingSurface"
                 && load is not null
                 && TestingSurfacePosts.ReadViewState(message.Body) is { } state)
             {
                 load.Store.UpdateViewState(state);
             }
-
-            // The surface's Run button. Its post had no handler here at all, so the button
-            // could only sit at "Running…" — the shipping app answers it in
-            // TestingSurfaceViewController.startRun.
-            if (message.Handler == "testingSurface"
+            // The run as the Testing page holds it now (ADR-411 D4): the strip takes its
+            // verdict, and the snapshot goes to the Test run log as the text it arrived as.
+            else if (message.Handler == "testingSurface"
+                && fromTesting
+                && TestingSurfacePosts.ReadRunLog(message.Body) is { } runLog)
+            {
+                ShowRunSnapshot(runLog);
+            }
+            // The page asks for the run it has just begun: the report group's Run button and
+            // Test ▸ Run Tests both go through the page's own guarded run (RunTestsAsync), and
+            // this is its request for the stream.
+            else if (message.Handler == "testingSurface"
                 && acting
                 && LooksLikeRunRequest(message.Body))
             {
                 _ = RunTreeTestsForSurfaceAsync();
             }
-            // A span clicked in the run column (GH #524 Phase 2): the same reveal the Index
+            // A span clicked in a page of the testing surface (GH #524 Phase 2): the same reveal the Index
             // tab's rows use — the file is relative to the story folder, null for the story.
             // A lens card's request also names its phrase, which the reveal selects (ADR-408 D9).
             else if (message.Handler == "testingSurface"
@@ -2080,8 +2414,8 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// True when a `testingSurface` post is the run column's request. The surface posts
-    /// `{run:true}`; every other post on this handler is view state.
+    /// True when a `testingSurface` post is the Testing page's request for a run's stream.
+    /// The page posts `{run:true}` once it has begun a run.
     /// </summary>
     /// <param name="body">The raw JSON the page posted.</param>
     private static bool LooksLikeRunRequest(string body)
@@ -2097,7 +2431,7 @@ public partial class ShellWindow : Window
         }
     }
 
-    /// <summary>One batch of NDJSON run lines, folded into the run column in arrival order.</summary>
+    /// <summary>One batch of NDJSON run lines, folded by the Testing page in arrival order.</summary>
     /// <param name="batch">Raw NDJSON lines, each already a JSON string literal.</param>
     private static string RunLineBatch(IReadOnlyList<string> batch) =>
         "for (var l of [" + string.Join(",", batch) + "])"
@@ -2105,14 +2439,14 @@ public partial class ShellWindow : Window
         + " && window.__sharpeeTestingSurface.runLine(l)";
 
     /// <summary>
-    /// Ends the run column, so the Run button leaves "Running…" whatever happened. The exit
+    /// Ends the run in the Testing page, so the Run button leaves "Running…" whatever happened. The exit
     /// is sequenced behind the stream: the process returns before the relay's final batch
     /// has reached the page, and an exit that overtakes `run-end` makes the surface report
     /// a stream that "ended without completing" over one it received whole (GH #535).
     /// </summary>
     /// <param name="ok">True when the run finished and passed.</param>
     /// <param name="note">Why it did not start or did not pass, or null.</param>
-    private async Task FinishSurfaceRunAsync(bool ok, string? note = null)
+    internal async Task FinishSurfaceRunAsync(bool ok, string? note = null)
     {
         await _runRelay.WhenDrainedAsync();
         _surfaceRunFinished?.TrySetResult(ok);
@@ -2122,6 +2456,11 @@ public partial class ShellWindow : Window
         await _door.EvaluateAsync(TestingWeb,
             "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.runExit"
             + $" && window.__sharpeeTestingSurface.runExit({arguments})");
+
+        // A failing run is news, and its tab is Test run (ADR-411 D10): the group opens on
+        // it, or changes to it from another tab. A passing run opens nothing and folds
+        // nothing. The outcome is the host's own: the run's exit, or why it never started.
+        if (!ok) OpenReportGroupOn(ReportTab.TestRun);
     }
 
     /// <summary>
@@ -2155,6 +2494,7 @@ public partial class ShellWindow : Window
             await HandBack(ErrorObject("This build carries no toolchain, so it cannot lock a claim."));
             return;
         }
+        await StopEditCheckAsync();
         if (_running)
         {
             await HandBack(ErrorObject("Another command is already running."));
@@ -2163,6 +2503,8 @@ public partial class ShellWindow : Window
 
         // The CLI reads the tree and the story from disk.
         await SaveAsync();
+        // The save can have moved the buffer (the story's identity), which starts a new wait.
+        await StopEditCheckAsync();
         _running = true;
         _commandCts = new CancellationTokenSource();
         try
@@ -2191,8 +2533,9 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Runs the story's tree document for the testing surface's own Run button, streaming
-    /// the CLI's NDJSON into the run column line by line.
+    /// Runs the story's tree document for a run the Testing page has begun, streaming the
+    /// CLI's NDJSON into the page line by line; the page folds it and posts what the Test
+    /// run log draws.
     ///
     /// The arguments are the shipping app's (Test/TestRunner.swift, treeRunArguments):
     /// `--capture-output` is what puts the story's words on a passing turn, and
@@ -2212,6 +2555,7 @@ public partial class ShellWindow : Window
             await FinishSurfaceRunAsync(false, "This build carries no toolchain, so it cannot run tests.");
             return;
         }
+        await StopEditCheckAsync();
         if (_running)
         {
             await FinishSurfaceRunAsync(false, "Another command is already running.");
@@ -2220,6 +2564,8 @@ public partial class ShellWindow : Window
 
         // The run reads disk, so unsaved edits would test stale source.
         await SaveAsync();
+        // The save can have moved the buffer (the story's identity), which starts a new wait.
+        await StopEditCheckAsync();
 
         // The build id BEFORE the spawn (ADR-357 D11): it becomes the run's baseline, so a
         // save between here and the spawn marks the result stale rather than current.
@@ -2267,22 +2613,35 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Points every World sub-pane at one world index and relabels the strip. One call
-    /// site, because a map showing one story's rooms beside another story's findings is
-    /// the failure two load calls eventually produce.
+    /// Points both World sub-panes at one world index. The document is read once, through the
+    /// one typed reader, and handed to both: a map showing one story's rooms beside another
+    /// story's answers is the failure two reads eventually produce. A document this head
+    /// cannot read leaves the map as it was and Research saying there is no analysis, and
+    /// the reason goes to the log.
     /// </summary>
     /// <param name="worldIndexPath">The JSON `sharpee world-index` wrote.</param>
     internal void LoadWorldViews(string worldIndexPath)
     {
-        WorldMap.Load(worldIndexPath);
-        WorldReach.Load(worldIndexPath);
-        LoadIncomplete(worldIndexPath);
-        LabelWorldSubPanes(worldIndexPath);
-        _log.Line($"world reach: {WorldReach.Headline}; {WorldReach.RowCount} finding row(s)");
+        try
+        {
+            var document = WorldIndexReader.Read(File.ReadAllText(worldIndexPath));
+            WorldMap.Load(document);
+            WorldResearch.Show(document, _project?.StoryFile);
+            _log.Line("world research: " + string.Join("; ", WorldResearch.Answers.Select(a => $"{a.Text} {a.Count}"))
+                      + $"; {WorldResearch.Candidates.Ignores.Ignored.Count} ignored");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException)
+        {
+            WorldResearch.ShowEmpty();
+            _log.Line($"world analysis unavailable: {ex.GetType().Name}: {ex.Message}");
+        }
     }
 
-    /// <summary>The World pane's sub-panes, in the order they are shown.</summary>
-    private enum WorldSubPane { Map, Reach, Incomplete }
+    /// <summary>The World pane's sub-panes, in the order they are shown (ADR-411 D7).</summary>
+    private enum WorldSubPane { Map, Research }
+
+    /// <summary>The World strip's titles: the sub-panes' names, as D7 gives them.</summary>
+    private static readonly string[] WorldSubPaneTitles = Enum.GetNames<WorldSubPane>();
 
     /// <summary>
     /// Shows one World sub-pane. Each keeps its own view and its own scroll position, so
@@ -2293,51 +2652,19 @@ public partial class ShellWindow : Window
     {
         var pane = (WorldSubPane)index;
         WorldScroll.IsVisible = pane == WorldSubPane.Map;
-        WorldReachScroll.IsVisible = pane == WorldSubPane.Reach;
-        WorldIncomplete.IsVisible = pane == WorldSubPane.Incomplete;
+        WorldResearch.IsVisible = pane == WorldSubPane.Research;
     }
 
     /// <summary>
-    /// Relabels the sub-pane strip with what each view holds — the map's room count, the
-    /// analyzer's finding count, and the Incomplete view's candidates (its three prose
-    /// classes, as the macOS head badges them). The counts are the author's reason to open
-    /// one of them, so they belong on the tab rather than inside it.
+    /// The work tabs, in the order they are shown (ADR-411 D2). Named because they used to
+    /// be bare integers in a dozen call sites, which is a renumbering hunt every time a tab
+    /// is inserted. The strip's titles are these names (<c>Enum.GetNames</c>), so the strip
+    /// and the enum cannot drift apart, and the saved layout stores a tab by this name
+    /// (ShellLayout.WorkTab). The Index is not a work tab: it is in the top group
+    /// (<see cref="TopTab"/>). A game error is explained in the report group's Game errors
+    /// tab (ADR-411 D6).
     /// </summary>
-    /// <param name="worldIndexPath">The JSON `sharpee world-index` wrote, or null.</param>
-    private void LabelWorldSubPanes(string? worldIndexPath)
-    {
-        var findings = 0;
-        var candidates = WorldIncomplete.CandidateCount;
-        if (worldIndexPath is not null)
-        {
-            try
-            {
-                var index = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(worldIndexPath));
-                findings = index?["reach"]?["findingCount"]?.GetValue<int>() ?? 0;
-            }
-            catch (Exception ex)
-            {
-                _log.Line($"world sub-pane counts unavailable: {ex.GetType().Name}: {ex.Message}");
-            }
-        }
-
-        WorldTabs.Tabs = new[]
-        {
-            $"Map · {WorldMap.RoomCount}",
-            $"Reach · {findings}",
-            $"Incomplete · {candidates}",
-        };
-        WorldTabs.InvalidateVisual();
-    }
-
-    /// <summary>
-    /// The right panel's tabs, in the order they are shown. Named because they used to be
-    /// bare integers in a dozen call sites, which is a renumbering hunt every time a tab is
-    /// inserted. The strip's titles are these names (<c>Enum.GetNames</c>), so the strip and
-    /// the enum cannot drift apart. The order is the shipping app's
-    /// (SharpeeIDE/Play/RightPanelViewController.swift).
-    /// </summary>
-    internal enum RightTab { Build, Play, Testing, Index, Diagnosis, Documentation, Publish, World }
+    internal enum RightTab { Play, Tests, World, Build, Docs, Publish }
 
     /// <summary>Total page→host messages received this run, across all handlers.</summary>
     private int PaneMessageCount => _paneMessages.Values.Sum();
@@ -2355,11 +2682,9 @@ public partial class ShellWindow : Window
         BuildLog.IsVisible = tab == RightTab.Build;
         PlayWeb.IsVisible = tab == RightTab.Play;
         PlayHeader.IsVisible = tab == RightTab.Play;
-        TestingWeb.IsVisible = tab == RightTab.Testing;
-        IndexScroll.IsVisible = tab == RightTab.Index;
-        DiagnosisPane.IsVisible = tab == RightTab.Diagnosis;
+        TestingWeb.IsVisible = tab == RightTab.Tests;
         PublishPane.IsVisible = tab == RightTab.Publish;
-        DocsWeb.IsVisible = tab == RightTab.Documentation;
+        DocsWeb.IsVisible = tab == RightTab.Docs;
         WorldPane.IsVisible = tab == RightTab.World;
         _rightTab = tab;
         PersistLayout();
@@ -2370,8 +2695,8 @@ public partial class ShellWindow : Window
     private NativeWebView? ViewFor(RightTab tab) => tab switch
     {
         RightTab.Play => PlayWeb,
-        RightTab.Testing => TestingWeb,
-        RightTab.Documentation => DocsWeb,
+        RightTab.Tests => TestingWeb,
+        RightTab.Docs => DocsWeb,
         _ => null,
     };
 
@@ -2492,11 +2817,11 @@ public partial class ShellWindow : Window
         RightTabs.ActiveIndex = (int)RightTab.Play;
         await ShowRightTabAsync(RightTab.Play);
         await Task.Delay(300);
-        RightTabs.ActiveIndex = (int)RightTab.Documentation;
-        await ShowRightTabAsync(RightTab.Documentation);
+        RightTabs.ActiveIndex = (int)RightTab.Docs;
+        await ShowRightTabAsync(RightTab.Docs);
         await Task.Delay(300);
-        RightTabs.ActiveIndex = (int)RightTab.Testing;
-        await ShowRightTabAsync(RightTab.Testing);
+        RightTabs.ActiveIndex = (int)RightTab.Tests;
+        await ShowRightTabAsync(RightTab.Tests);
         await Task.Delay(1500);
         var cardsAfter = await EvaluateAsync(TestingWeb, "document.querySelectorAll('[class*=card]').length");
         var recordsAfter = _paneMessages.GetValueOrDefault("turnEvents");
@@ -2529,10 +2854,11 @@ public partial class ShellWindow : Window
         await RunTestsAsync(awaitFinish: true);
         _log.Line($"  tests: status={StatusText.Text}, streamed={_runRelay.Delivered} line(s)");
 
-        // The INDEX TAB, shown and navigated — the tab is only an index if a row takes you
-        // to the declaration, so a row is actually activated and the editor read back.
-        RightTabs.ActiveIndex = (int)RightTab.Index;
-        await ShowRightTabAsync(RightTab.Index);
+        // The INDEX TAB of the top group, shown and navigated — the tab is only an index if a
+        // row takes you to the declaration, so a row is actually activated and the editor
+        // read back.
+        ShowTopTab(TopTab.Index);
+        SetTopGroupOpen(true);
         await Frames();
         _log.Line($"  index: {IndexPane.RowCount} declaration(s) listed, visible={IndexScroll.IsVisible}");
 
@@ -2554,42 +2880,58 @@ public partial class ShellWindow : Window
             }
         }
 
-        // The WORLD PANE's three sub-panes, switched in the real window.
+        // The WORLD PANE's two sub-panes, switched in the real window.
         RightTabs.ActiveIndex = (int)RightTab.World;
         await ShowRightTabAsync(RightTab.World);
         await Frames();
         _log.Line($"  world tabs: {string.Join(" | ", WorldTabs.Tabs)}");
-        foreach (var pane in new[] { WorldSubPane.Map, WorldSubPane.Reach, WorldSubPane.Incomplete })
+        foreach (var pane in Enum.GetValues<WorldSubPane>())
         {
             WorldTabs.ActiveIndex = (int)pane;
             ShowWorldSubPane((int)pane);
             await Frames();
-            _log.Line($"  world sub-pane {pane}: map={WorldScroll.IsVisible}, "
-                      + $"reach={WorldReachScroll.IsVisible}, incomplete={WorldIncomplete.IsVisible}");
+            _log.Line($"  world sub-pane {pane}: map={WorldScroll.IsVisible}, research={WorldResearch.IsVisible}");
         }
-        _log.Line($"  world reach: {WorldReach.Headline}");
-        _log.Line($"  world reach rows: {WorldReach.RowCount} finding(s) listed");
 
-        // Switching away and back must not cost either view its state.
+        // RESEARCH: the eight questions and their answers, then each question opened in the
+        // real window — its explainer's heading, and how many rows its list drew.
+        _log.Line($"  research explainer: {WorldResearch.ExplainerBody}");
+        foreach (var answer in WorldResearch.Answers)
+            _log.Line($"  research: {answer.Text} — {answer.Answer} ({answer.Count})");
+        foreach (var answer in WorldResearch.Answers)
+        {
+            WorldResearch.Open(answer.Question);
+            await Frames();
+            var listed = WorldResearch.Candidates.IsVisible
+                ? $"{WorldResearch.Candidates.ListedRows.Count} card(s) in the candidate list"
+                : $"{WorldResearch.Findings.RowCount} row(s) in the findings list";
+            _log.Line($"  research opened: {WorldResearch.ExplainerHeading} — {listed}");
+        }
+
+        // Switching away and back must not cost Research its open question, or the map its rooms.
         ShowWorldSubPane((int)WorldSubPane.Map);
         await Frames();
-        ShowWorldSubPane((int)WorldSubPane.Reach);
+        ShowWorldSubPane((int)WorldSubPane.Research);
         await Frames();
-        _log.Line($"  world reach after a round trip: {WorldReach.RowCount} finding(s), "
+        _log.Line($"  research after a round trip: open question \"{WorldResearch.ExplainerHeading}\", "
                   + $"map still holds {WorldMap.RoomCount} room(s)");
+        WorldResearch.Close();
 
         // The INCOMPLETE VIEW: its counts against the document's, a card's fix applied and
         // checked, a declaration and the fix it takes, a reveal, and a dismissal that must
         // still be there on the next launch.
         await ProbeIncompleteAsync(project);
 
-        // GAME ERRORS AND DIAGNOSIS: the Play page throws, its own console hook posts, and
-        // the error is listed, badged and explained.
+        // GAME ERRORS: the Play page throws, its own console hook posts, and the error is
+        // listed and explained in the report group's Game errors tab, which it opens.
         await ProbePlayErrorsAsync();
 
         // THE PLAY HEADER: its controls, the surface chrome read back from the real page, a
         // theme picked and restored, and a Restart.
         await ProbePlayHeaderAsync();
+
+        // THE EDITOR'S INDENTATION: a two-space level measured in the real text layout.
+        await ProbeIndentationAsync(project);
 
         // HEADER EDITS: Shipped Themes and Auto-Assertion through the editor, then undone.
         await ProbeHeaderEditsAsync(project);
@@ -2597,67 +2939,57 @@ public partial class ShellWindow : Window
         // PUBLISH: a real `sharpee publish` through the tab, to a zip outside the story.
         await ProbePublishAsync(project);
 
-        // The RUN BUTTON, clicked in the page — the path the menu item never exercises.
-        // Its post had no handler at all until 2026-09-18, so the button could only sit at
-        // "Running…"; this clicks the real element and reads the real button back.
-        await ShowRightTabAsync(RightTab.Testing);
-        var beforeLabel = await EvaluateAsync(TestingWeb,
-            "(document.getElementById('ts-run-btn')||{}).textContent");
-        // The surface declines a run while its own driver is replaying (onRun bails on
-        // driverBusy/replayActive), so the click is retried until it takes rather than
-        // reported as a refusal the host caused.
-        var clicked = "not-attempted";
-        for (var attempt = 0; attempt < 60; attempt++)
-        {
-            clicked = await EvaluateAsync(TestingWeb,
-                "(function(){var b=document.getElementById('ts-run-btn');"
-                + "if(!b) return 'no-button'; b.click(); return b.textContent;})()") ?? "null";
-            if (clicked.Contains("Running", StringComparison.Ordinal)) break;
-            await Task.Delay(500);
-        }
-        _log.Line($"  run button: before={beforeLabel}, on click={clicked}");
+        // THE TESTS TAB AND THE TEST RUN LOG, on the real pages (ADR-411 AC-3, AC-4): the two
+        // tabs, a line picked in Lines, and a run started from the report group's strip with
+        // Play selected — the path the menu item above never exercises, because it goes
+        // through the strip's own button.
+        var showingLine = await ProbeTestsAsync();
 
-        var settled = false;
-        for (var wait = 0; wait < 600 && !settled; wait++)
-        {
-            var label = await EvaluateAsync(TestingWeb,
-                "(document.getElementById('ts-run-btn')||{}).textContent");
-            settled = label is not null && !label.Contains("Running", StringComparison.Ordinal);
-            if (!settled) await Task.Delay(200);
-        }
-        var afterLabel = await EvaluateAsync(TestingWeb,
-            "(document.getElementById('ts-run-btn')||{}).textContent");
-        var column = await EvaluateAsync(TestingWeb,
+        // The whole of what the log drew, and the exit behind the stream (GH #535): a note
+        // here after a stream that ended with `run-end` means the exit signal overtook the
+        // relay's last batch.
+        var column = await EvaluateAsync(TestRunWeb,
             "JSON.stringify({rows:document.querySelectorAll('#ts-run-results *').length,"
             + "text:(document.getElementById('ts-run-results')||{}).innerText||''})");
-        _log.Line($"  run button: settled={settled}, after={afterLabel}, relayed={_runRelay.Delivered} line(s)");
-        _log.Line($"  run column: {Trim(column, 200)}");
-        // The exit must land behind the stream (GH #535): a note here after a stream that
-        // ended with `run-end` means the exit signal overtook the relay's last batch.
-        var runNote = await EvaluateAsync(TestingWeb,
+        _log.Line($"  test run log: {Trim(column, 200)} (relayed {_runRelay.Delivered} line(s) to the Tests page)");
+        var runNote = await EvaluateAsync(TestRunWeb,
             "(function(){var n=document.querySelector('#ts-run-results .ts-run-note');"
             + "return n ? n.textContent : '<none>';})()");
         _log.Line($"  run note after exit: {runNote} (relay drained before runExit: {_runRelay.WhenDrainedAsync().IsCompleted})");
 
-        // The DERIVED TIER in the run column (GH #524): the three ratios and the section
-        // headers read back from the page, then a real span link clicked — its post travels
+        // The DERIVED TIER in the log (GH #524): the three ratios and the section headers
+        // read back from the log's page, then a real span link clicked — its post travels
         // OnPaneMessage → RevealAsync, so the editor's caret must land on the span's line.
-        // The sections fold while they hold no failure (finding C-4); open derived and
-        // coverage so their ratios and span links are on the page to read and click.
-        await EvaluateAsync(TestingWeb,
-            "['derived','coverage'].forEach(function(k){var f=document.querySelector('[data-ts-section=\"'+k+'\"]');"
-            + "if(f&&f.dataset.tsOpen!=='true') f.querySelector('.ts-fold-head').click();}); true");
-        var ratios = await EvaluateAsync(TestingWeb,
+        // The categories are tabs (AC-12 round 1, C-5), and every tab's pane is on the page,
+        // so the ratios are read where they are, whichever tab is showing.
+        var ratios = await EvaluateAsync(TestRunWeb,
             "Array.from(document.querySelectorAll('.ts-cov-ratio, .ts-derived-ratio')).map(function(e){return e.textContent;}).join('|')");
-        var sections = await EvaluateAsync(TestingWeb,
-            "Array.from(document.querySelectorAll('.ts-fold-title')).map(function(e){return e.textContent;}).join('|')");
-        _log.Line($"  derived tier: ratios={ratios}, sections={Trim(sections ?? "<none>", 160)}");
-        var link = await EvaluateAsync(TestingWeb,
-            "(function(){var a=document.querySelector('#ts-run-results .ts-src');"
-            + "if(!a) return 'none'; a.click(); return a.textContent;})()") ?? "null";
+        var sections = await EvaluateAsync(TestRunWeb,
+            "Array.from(document.querySelectorAll('#ts-log-tabs .ts-log-tab-title')).map(function(e){return e.textContent;}).join('|')");
+        _log.Line($"  derived tier: ratios={ratios}, tabs={Trim(sections ?? "<none>", 160)}");
+        // The span link is clicked where an author could: the tab whose pane holds the first
+        // link is brought forward (which redraws the log), and the link is found again in
+        // that pane and clicked there. What is read back is that pane being displayed.
+        var linkTab = await AnswerAsync(TestRunWeb,
+            "(function(){var a=document.querySelector('#ts-run-results .ts-log-pane .ts-src'); if(!a) return 'none';"
+            + "var id=a.closest('.ts-log-pane').dataset.tsSection; document.getElementById('ts-log-tab-'+id).click(); return id;})()");
+        await Task.Delay(100);
+        var link = "none";
+        var linkPane = "no tab";
+        if (linkTab is not ("none" or "null"))
+        {
+            var id = System.Text.Json.JsonSerializer.Serialize(linkTab);
+            linkPane = await AnswerAsync(TestRunWeb,
+                "(function(){var p=document.getElementById('ts-log-pane-'+" + id + ");"
+                + "var t=document.querySelector('#ts-log-tab-'+" + id + "+' .ts-log-tab-title');"
+                + "return (t?t.textContent:'?')+' tab, its pane shown='+(p&&getComputedStyle(p).display!=='none'?'True':'False');})()");
+            link = await AnswerAsync(TestRunWeb,
+                "(function(){var a=document.querySelector('#ts-log-pane-'+" + id + "+' .ts-src');"
+                + "if(!a) return 'none'; a.click(); return a.textContent;})()");
+        }
         if (link is "none" or "null")
         {
-            _log.Line("  span click: no span link in the run column");
+            _log.Line("  span click: no span link in the test run log");
         }
         else
         {
@@ -2671,9 +3003,14 @@ public partial class ShellWindow : Window
                 if (caretLine == wanted) break;
                 await Task.Delay(100);
             }
-            _log.Line($"  span click: \"{link}\" → {Path.GetFileName(_documents[_activeDocument].Path)}:{caretLine} "
+            _log.Line($"  span click: \"{link}\" in the {linkPane} → {Path.GetFileName(_documents[_activeDocument].Path)}:{caretLine} "
                       + (caretLine == wanted ? "(revealed)" : $"(NOT revealed — wanted {wanted})"));
         }
+
+        // WHAT THE AUTHOR DOES IN THE LOG, and the run's reset: a row clicked there shows its
+        // line's cards, the switch narrows Lines, and the page's reset empties everything the
+        // run produced. Last of the Tests probes: it ends with no run left to read.
+        if (showingLine is not null) await ProbeTestRunLogAsync(showingLine);
 
         // Once more on the way out: the panes stayed live through every step above and may
         // have written again, and the run leaves no card of its own in the story's tree.
@@ -2784,8 +3121,8 @@ public partial class ShellWindow : Window
         foreach (var (name, tab) in new[]
                  {
                      ("Play", RightTab.Play),
-                     ("Docs", RightTab.Documentation),
-                     ("Testing", RightTab.Testing),
+                     ("Docs", RightTab.Docs),
+                     ("Testing", RightTab.Tests),
                  })
         {
             RightTabs.ActiveIndex = (int)tab;

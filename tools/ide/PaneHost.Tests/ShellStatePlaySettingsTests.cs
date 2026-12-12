@@ -1,6 +1,7 @@
-// The Play header's two remembered settings in ShellState — Play after build and the theme
-// pick — and the rule that writing one key keeps every other: before they existed, setting
-// LastStoryFile rewrote the whole file.
+// The Play header's remembered setting in ShellState — the theme pick — and the rule that
+// writing one key keeps every other: before it existed, setting LastStoryFile rewrote the
+// whole file. That rule is also what leaves 2.0.2's `playAfterBuild` entry where it is,
+// unread, now that its setting is gone (ADR-411 D11, D13).
 //
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's test suite.
@@ -30,14 +31,14 @@ public sealed class ShellStatePlaySettingsTests : IDisposable
     private JsonObject Stored() => (JsonObject)JsonNode.Parse(File.ReadAllText(Path.Combine(_dir, "shell-state.json")))!;
 
     [Fact]
-    public void play_after_build_is_on_until_turned_off_and_remembered()
+    public void an_entry_2_0_2_wrote_for_the_setting_that_is_gone_is_left_as_it_was()
     {
-        Assert.True(ShellState.PlayAfterBuild);
-        ShellState.PlayAfterBuild = false;
-        Assert.False(ShellState.PlayAfterBuild);
+        File.WriteAllText(Path.Combine(_dir, "shell-state.json"), "{\"playAfterBuild\":false}");
+
+        ShellState.PlayThemeChoice = "paper";
+
+        Assert.Equal("paper", ShellState.PlayThemeChoice);
         Assert.False(Stored()["playAfterBuild"]!.GetValue<bool>());
-        ShellState.PlayAfterBuild = true;
-        Assert.True(ShellState.PlayAfterBuild);
     }
 
     [Fact]
@@ -57,12 +58,12 @@ public sealed class ShellStatePlaySettingsTests : IDisposable
         var story = Path.Combine(_dir, "harbor.story");
         File.WriteAllText(story, "story\n");
         ShellState.PlayThemeChoice = "modern-dark";
-        ShellState.PlayAfterBuild = false;
+        ShellState.ReopenLastStory = true;
 
         ShellState.LastStoryFile = story;
 
         Assert.Equal("modern-dark", ShellState.PlayThemeChoice);
-        Assert.False(ShellState.PlayAfterBuild);
+        Assert.True(ShellState.ReopenLastStory);
         Assert.Equal(story, ShellState.LastStoryFile);
         Assert.Equal(new[] { story }, ShellState.Recent);
 
@@ -74,7 +75,12 @@ public sealed class ShellStatePlaySettingsTests : IDisposable
     public void an_unreadable_file_reads_as_the_defaults()
     {
         File.WriteAllText(Path.Combine(_dir, "shell-state.json"), "{ not json");
-        Assert.True(ShellState.PlayAfterBuild);
+        Assert.False(ShellState.ReopenLastStory);
         Assert.Null(ShellState.PlayThemeChoice);
+
+        // And a setting written over it starts a readable file, holding that setting.
+        ShellState.PlayThemeChoice = "paper";
+        Assert.Equal("paper", ShellState.PlayThemeChoice);
+        Assert.Equal("paper", Stored()["playThemeChoice"]!.GetValue<string>());
     }
 }

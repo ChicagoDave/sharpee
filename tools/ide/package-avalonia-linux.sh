@@ -74,7 +74,7 @@ case "$VERSION" in *[!0-9.]*) die "'$VERSION' is not a version." ;; esac
 readonly OUT="${CHORD_AVA_LINUX_OUT:-$HOME/Library/Caches/net.sharpee.panehost/linux/out}"
 readonly TOOLCHAIN="${CHORD_AVA_LINUX_TOOLCHAIN:-$HOME/Library/Caches/net.sharpee.panehost/linux/stage/toolchain}"
 readonly PUBLISH="$OUT/publish"
-readonly SWIFT_RESOURCES="$IDE_DIR/SharpeeIDE/Resources"
+readonly PRODUCT_ASSETS="$IDE_DIR/PaneHost/Resources"
 readonly ARTIFACT="$ARTIFACT_DIR/$PACK_ID-$VERSION-$ARCH.AppImage"
 
 # vendor-toolchain.sh writes to <its argument>/toolchain, and this script gives
@@ -131,7 +131,7 @@ case "$DOCS_BUILD_OUTPUT" in
      die "build-docs-tab.sh exited 0 without building the bundle for Chord $CHORD_VERSION (output above).
   The bundle on disk is from an earlier build and must not be shipped as this one's." ;;
 esac
-DOCS_CHORD_VERSION="$(sed -n 's/.*"chordLanguageVersion":"\([0-9][0-9.]*\)".*/\1/p' "$SWIFT_RESOURCES/docs-tab/docs-index.json" | head -1)"
+DOCS_CHORD_VERSION="$(sed -n 's/.*"chordLanguageVersion":"\([0-9][0-9.]*\)".*/\1/p' "$PRODUCT_ASSETS/docs-tab/docs-index.json" | head -1)"
 [ "$DOCS_CHORD_VERSION" = "$CHORD_VERSION" ] || die "the Documentation tab bundle documents Chord '${DOCS_CHORD_VERSION:-unknown}', and the workspace is Chord $CHORD_VERSION."
 echo "    docs-tab documents Chord $DOCS_CHORD_VERSION, the workspace's own"
 
@@ -154,9 +154,9 @@ bash "$CONTAINER" publish --version "$VERSION" || die "the Linux publish failed.
 # else's test story.
 step "Staging product assets, the toolchain and the bundle marker"
 for asset in testing-surface docs-tab play-themes; do
-  [ -d "$SWIFT_RESOURCES/$asset" ] || die "missing product asset: $SWIFT_RESOURCES/$asset"
+  [ -d "$PRODUCT_ASSETS/$asset" ] || die "missing product asset: $PRODUCT_ASSETS/$asset"
   rm -rf "${PUBLISH:?}/$asset"
-  cp -a "$SWIFT_RESOURCES/$asset" "$PUBLISH/$asset"
+  cp -a "$PRODUCT_ASSETS/$asset" "$PUBLISH/$asset"
 done
 mkdir -p "$PUBLISH/editor-bridge"
 cp "$LEXER_SRC" "$PUBLISH/editor-bridge/lexer-server.js"

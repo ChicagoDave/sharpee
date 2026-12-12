@@ -57,6 +57,10 @@ Four things in the code shaped this record.
 
 **D1 — Findings appear in the Testing tab** (David, 2026-11-23). They form a section of the testing surface's run column, beside the claims and derived tiers. The World tab's Incomplete view is left as it is: it stays a static, whole-story candidate list (ADR-321 D6), and the lens's section carries its own soundness line. Both heads show the section because both host the page.
 
+> **The Swift head was retired on 2026-12-04 (noted 2026-12-05, session ae59f3).** David: "for now, let's retire the Swift work. it's unofficially reference material", then "we don't need parity anymore - the Ava IDE seems to be feature complete" (`docs/work/avalonia-feature-complete/parity.md`, "Parity retired"). Chord Ava (`tools/ide/PaneHost`) is the only head built toward, so "both heads" in D1, D2, D9, AC-3 and AC-6 now reads "Chord Ava", and the SharpeeIDETests halves of AC-3 and AC-6 no longer gate. Where the section sits is a separate change: ADR-411 D4 moves the run column to the report group's Test run log, and the plan phase that moves it writes that line here.
+
+> **The run column is the report group's Test run log (ADR-411 D4; noted 2026-12-06, session d45e72, plan Phase 5).** The lens's section is drawn there, after the claims, derived rules and coverage sections, by the same code (`tools/ide/web/testing-surface/src/run-log.ts`). The log is a web view of its own that posts on the same door, so a card's source request with a range (D9) and a Singular/plural card's edit reach the host as they did.
+
 **D2 — "Highlight" means a card that selects the phrase in the author's source.**
 - Activating a finding's card opens the editor on the passage its key names and selects the phrase inside that passage's span.
 - Persistent in-editor marks on each such phrase are a separable later step. If built, they must be distinct from compose underlines and name themselves on hover (ADR-324 D1, D3, D7), in both heads.
@@ -131,7 +135,7 @@ Four things in the code shaped this record.
 
 - A lens is now a package feature. The next lens in ADR-294 D23's family borrows the same walk, observer and contract, and lives beside this one.
 - branch-tester's walk serves two clients, claims under a set and lenses with none. A change to its identity or candidates is checked against both.
-- The Testing tab's run column gains a section that never gates. Its vocabulary comes from branch-tester, as the claims tier's does, so the CLI and the tab cannot drift.
+- The Testing tab's run column gains a section that never gates. Its vocabulary comes from branch-tester, as the claims tier's does, so the CLI and the tab cannot drift. *(Noted 2026-12-06, session d45e72: the run column is the report group's Test run log, ADR-411 D4; the section moved with it.)*
 - The spike's examinable lens and its suite go, after David confirms the deletion list. The declared-state lens and the planner stay in `tools/explorer-probe` until they earn packages of their own.
 - Both heads answer a range in a source request (D9), which any later surface can use.
 - devkit's test command gains a tier, and every Run pays the lens's own budget (D8). A story that wants the full walk runs `sharpee lens examinable` on its own.

@@ -4,6 +4,9 @@
 // Template and Other rather than showing a raw directory listing, and indents
 // 14 px per level. Fed by fernhill's real folder, read-only.
 //
+// It is the Project tab of the right column's top group (ADR-411 D2), inside a scroll
+// viewer; until 3.0.0 it was a pane of its own on the window's left.
+//
 // Public interface: ProjectPaneView (Load, FileSelected, FileCount).
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
@@ -68,14 +71,29 @@ public sealed class ProjectPaneView : DrawnSurface
         Group("Other", top.Where(f => !f.EndsWith(".story") && !f.EndsWith(".config.json")
                                       && !Path.GetFileName(f).StartsWith("WALKTHROUGH")));
 
+        // The list's height is its row count, and the scroll viewer around it only asks
+        // again when told the answer changed.
+        InvalidateMeasure();
         InvalidateVisual();
     }
 
     private static IEnumerable<string> SafeFiles(string directory) =>
         Directory.Exists(directory) ? Directory.GetFiles(directory) : Array.Empty<string>();
 
-    protected override Size MeasureOverride(Size availableSize) =>
-        new(availableSize.Width, Math.Max(_rows.Count * RowHeight + Pad, availableSize.Height));
+    /// <summary>
+    /// The rows' own size, and only as tall as the viewport when the viewport has a height
+    /// at all. The top group scrolls this list (ADR-411 D2), and a ScrollViewer measures with
+    /// infinite height, which must never be returned: Avalonia refuses it with "Invalid size
+    /// returned for Measure" and takes the window down (IndexPaneView has the same rule).
+    /// </summary>
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        var height = _rows.Count * RowHeight + Pad;
+        var width = double.IsInfinity(availableSize.Width) ? 0 : availableSize.Width;
+        return new Size(
+            width,
+            double.IsInfinity(availableSize.Height) ? height : Math.Max(height, availableSize.Height));
+    }
 
     protected override void Draw(DrawingContext context)
     {

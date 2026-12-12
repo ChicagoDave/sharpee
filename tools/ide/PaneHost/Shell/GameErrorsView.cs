@@ -1,16 +1,18 @@
-// The bottom panel's Game Errors tab: a compact list of symbolicated, translated Play runtime
-// errors. Each error is one row — its Sharpee-speak title in red and its file:line — with
-// its stack frames under it. Selecting a row focuses the error (the window shows it in
-// Diagnosis); double-tapping a row or a frame opens that place in the editor.
+// The list half of the report group's Game errors tab (ADR-411 D6): a compact list of
+// symbolicated, translated Play runtime errors. Each error is one row — its Sharpee-speak
+// title in red and its file:line — with its stack frames under it. Selecting a row focuses
+// the error (the window explains it under the list, in the same tab); double-tapping a row
+// or a frame opens that place in the editor.
 //
 // Ported from SharpeeIDE/Build/GameErrorsView.swift: the same row text, the same "at …"
 // frame lines (accent when resolved, faint when not), the same "No game errors" empty state,
 // and each new error arriving expanded. The fix, the explanation and the original error are
-// Diagnosis's to show, not this list's, as in the macOS head.
+// ErrorDiagnosisView's to show, not this list's. The empty state is not seen in the window:
+// the tab is in the strip only while the list holds an error.
 //
 // Public interface: GameErrorsView (AddError, Clear, ErrorCount, Errors, FocusError, Activate,
 // IsExpanded, SetExpanded, OpenLocation, ErrorFocused).
-// Owner context: tools/ide — the Avalonia desktop head's shell (bottom panel).
+// Owner context: tools/ide — the Avalonia desktop head's shell (report group).
 
 using Avalonia;
 using Avalonia.Controls;

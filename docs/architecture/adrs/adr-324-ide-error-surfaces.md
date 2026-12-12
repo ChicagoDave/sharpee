@@ -88,6 +88,8 @@ Every surface below owns one kind. No surface shows both.
 
 ### D2 — The Build tab owns compile-time
 
+> **Replaced by ADR-411 D5 (2026-12-04), for Chord Ava.** Problems is a tab in the report group at the bottom of the right column, not part of the Build tab.
+
 The Problems list moves into the right panel's Build tab, beside the raw build output it
 already duplicates. Build becomes "what happened when I compiled": the structured, clickable
 list of compose diagnostics, and the raw log.
@@ -109,6 +111,8 @@ is wrong without leaving the source. This is the capability the auto-reveal in
 
 ### D4 — Diagnosis becomes the runtime surface, list and all
 
+> **Replaced by ADR-411 D6 (2026-12-04), for Chord Ava.** The list and the explanation are one Game errors tab in the report group, shown only while there is an error. The Diagnosis tab is removed.
+
 The Diagnosis tab takes the Game Errors list as its own: the list of runtime faults on top,
 the selected fault's explanation below it. `ErrorDiagnosisView`'s content — translated title,
 how-to-fix, clickable frames, original error — is kept as-is; it gains the list that gives it
@@ -125,6 +129,8 @@ Removed: `BottomPanelViewController`, the rail's hammer button and its `onBuildT
 state.
 
 ### D6 — A runtime fault must be producible on demand
+
+> **Replaced by ADR-411 D12 (2026-12-04).** ADR-361 removed hatches, so the fixture below cannot exist. The Game errors tab is tested by the route tests and by a script over the app's exit-state run.
 
 The IDE ships a way to cause one. A fixture story with a hatch that throws, kept beside the
 IDE's other test fixtures, so the runtime surface can be exercised, demonstrated, and
@@ -166,6 +172,8 @@ whoever accepts this ADR amends ADR-258 D5 in the same commit, noting that the l
 moved to the Build tab by ADR-324 D2. An unowned flip is how Status lines in this corpus
 became untrustworthy; this ADR does not add another.
 
+> **Replaced by ADR-411 D10 (2026-12-04), for Chord Ava.** The paragraph below was written about the Swift head. In Chord Ava a check that finds problems opens the Problems list.
+
 **The auto-reveal in `handleComposeOutcome` is retired by D3**, not merely relocated. Once an
 underline can name itself, force-opening a panel on the clean → not-clean edge is no longer
 compensating for anything.
@@ -174,6 +182,8 @@ compensating for anything.
 test asserting Problems' location need to follow rather than be deleted.
 
 ## Acceptance
+
+> **AC-1, AC-4 and AC-6 are replaced by ADR-411 (2026-12-04), for Chord Ava**: by its AC-5 (where Problems is listed), AC-6 (the Game errors tab) and D12 (how a game error is caused for a test).
 
 - **AC-1** — Compose diagnostics appear in exactly one list, in the Build tab, with severity,
   code, message, site, and click-to-span behaviour unchanged from the current Problems tab.

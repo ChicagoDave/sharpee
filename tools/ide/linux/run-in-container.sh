@@ -116,7 +116,7 @@ readonly NUGET_VOLUME="chord-ava-linux-nuget"
 readonly PACK_ID="ChordAva"
 readonly PACK_TITLE="Chord Ava"
 readonly MAIN_EXE="PaneHost"
-readonly ICON="/src/tools/ide/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset/icon_512x512.png"
+readonly ICON="/src/tools/ide/PaneHost/Resources/app-icon/icon_512x512.png"
 readonly USAGE="usage: run-in-container.sh image | build | test | publish [--version X.Y.Z] | exit-state <story-folder> [--timeout SECONDS] | pack [--version X.Y.Z] | packaged-toolchain | packaged-exit-state <story-folder> [--timeout SECONDS] | packaged-distributions <story-folder> [--timeout SECONDS]"
 
 # The image a packed app is proven in (./Dockerfile.runtime): GTK, WebKitGTK
@@ -358,8 +358,12 @@ cmd_publish() {
 
 # cmd_exit_state <story-folder> [--timeout SECONDS] — launch the publish under
 # Xvfb on a fresh copy of the story and let it drive its own authoring loop.
-# Succeeds only when the head's log holds "app exit state: done" AND the head
-# then exits 0 by itself, inside the limit.
+# Succeeds only when the head's log holds "app exit state: done", the head
+# then exits 0 by itself inside the limit, AND tools/ide/check-real-pages.sh
+# passes that log: the real Play page's game error reached the Game errors tab,
+# and the real Tests tab and Test run log did what that script judges. The
+# judge picks a line other than the first, so the story's test tree needs at
+# least two lines: test-stories/orchard has four, test-stories/scullery one.
 #
 # The first argument says WHAT is launched, and the two differ in everything
 # that makes the second a proof of the artifact:
@@ -412,6 +416,11 @@ cmd_exit_state() {
   rm -rf "$OUT/stories/$name" "$OUT/$dev_out"
   mkdir -p "$OUT/stories"
   cp -R "$story_folder" "$OUT/stories/$name"
+  # The judge needs a failing line in the story: the Test run log lists only the
+  # lines that need explaining, and its row is clicked. check-real-pages.sh
+  # plants it in the copy, as it does for its own run on the Mac.
+  bash "$IDE_DIR/check-real-pages.sh" --plant "$OUT/stories/$name" \
+    || die "could not plant the failing line in the copy of $name (above)."
 
   local status=0
   if [ "$target" = publish ]; then
@@ -437,6 +446,12 @@ cmd_exit_state() {
     || die "the run did not reach 'app exit state: done' (exit $status). Its log: $log"
   [ "$status" = 0 ] \
     || die "the run logged 'app exit state: done' and then exited $status. Its log: $log"
+  # Reaching the end says the loop ran, not what the real pages did in it. The
+  # log's game-error lines are judged by the same script the Mac run uses
+  # (ADR-411 D12): one error listed in the Game errors tab, with the report
+  # group open on it, after the Play page itself threw.
+  bash "$IDE_DIR/check-real-pages.sh" --log "$log" \
+    || die "the run reached 'app exit state: done', but its real pages did not pass check-real-pages.sh (above). Its log: $log"
   if [ "$target" = packaged ]; then
     # What makes this the package's proof and not the checkout's: the app knew
     # it was installed, and the toolchain it resolved is the one inside it.
@@ -456,7 +471,7 @@ cmd_exit_state() {
     fi
     grep -E 'bundled:|toolchain:|child exits:' "$log" | sed 's/^/    /'
   fi
-  printf '\nrun-in-container: %s exit-state reached "app exit state: done" and exited 0 — %s\n' "$target" "$log"
+  printf '\nrun-in-container: %s exit-state reached "app exit state: done", exited 0, and its real pages passed — %s\n' "$target" "$log"
 }
 
 # cmd_packaged_distributions <story-folder> [--timeout SECONDS] — launch the

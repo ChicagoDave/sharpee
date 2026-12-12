@@ -1,7 +1,6 @@
 // The routes the first Phase 4 cases left unasserted (rule 15's mutation check, 2026-11-30):
-// opening a story loads Play whatever "Play after build" says; the header's toggle reaches
-// ShellState and dresses the next window; Restart's header state and its refusal after a
-// build that skipped Play; Story Default's live and baked script; a header edit with the
+// Restart's header state, and Restart after each build now that every build loads into
+// Play (ADR-411 D13); Story Default's live and baked script; a header edit with the
 // story's tab closed; the menus' check and availability state; and the import commands'
 // refusals and their fragment landing as the active document.
 //
@@ -67,40 +66,7 @@ public sealed class ShellMenuAndReloadRouteTests : IDisposable
     // ── the Play header ────────────────────────────────────────────────────
 
     [Fact]
-    public Task opening_a_story_loads_play_even_with_play_after_build_off() =>
-        HeadlessShell.RunAsync(async () =>
-        {
-            ShellState.PlayAfterBuild = false;
-            var (window, door) = Window();
-            Assert.False(window.PlayHeader.PlayAfterBuild);
-
-            await window.OpenProjectAsync(Story("larder", Harbor, built: true));
-
-            Assert.Equal(1, PlayNavigations(door, window));
-            Assert.True(window.PlayHeader.IsStoryLoaded);
-            Assert.Equal((int)ShellWindow.RightTab.Play, window.RightTabs.ActiveIndex);
-            window.Close();
-        });
-
-    [Fact]
-    public Task the_headers_toggle_reaches_shell_state_and_dresses_the_next_window() =>
-        HeadlessShell.RunAsync(async () =>
-        {
-            var (first, _) = Window();
-            Assert.True(first.PlayHeader.PlayAfterBuild);
-            var toggle = first.PlayHeader.Children.OfType<Avalonia.Controls.CheckBox>().Single();
-            toggle.IsChecked = false;
-            await Settle();
-            Assert.False(ShellState.PlayAfterBuild);
-            first.Close();
-
-            var (second, _) = Window();
-            Assert.False(second.PlayHeader.PlayAfterBuild);
-            second.Close();
-        });
-
-    [Fact]
-    public Task restart_keeps_the_header_lit_and_is_refused_after_a_build_that_skipped_play() =>
+    public Task restart_keeps_the_header_lit_and_works_again_after_every_build() =>
         HeadlessShell.RunAsync(async () =>
         {
             var folder = Path.Combine(_scratch, "lodge");
@@ -117,12 +83,14 @@ public sealed class ShellMenuAndReloadRouteTests : IDisposable
                 Assert.True(await window.RestartPlayAsync());
                 Assert.True(window.PlayHeader.IsStoryLoaded);
 
-                window.SetPlayAfterBuild(false);
+                // Every build loads into Play (ADR-411 D13), so Restart is there after each one.
+                var loads = PlayNavigations(door, window);
                 await window.BuildAsync();
-                var before = PlayNavigations(door, window);
-                Assert.False(await window.RestartPlayAsync());
-                Assert.Equal(before, PlayNavigations(door, window));
-                Assert.False(window.PlayHeader.IsStoryLoaded);
+                Assert.Equal(loads + 1, PlayNavigations(door, window));
+                Assert.True(window.PlayHeader.IsStoryLoaded);
+                Assert.True(await window.RestartPlayAsync());
+                Assert.Equal(loads + 2, PlayNavigations(door, window));
+                Assert.True(window.PlayHeader.IsStoryLoaded);
                 window.Close();
             }
             finally

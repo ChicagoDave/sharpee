@@ -13,6 +13,7 @@
 // Public interface: xunit test classes, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's test suite.
 
+using Avalonia.Controls;
 using Avalonia.Threading;
 using PaneHost.Hosting;
 using PaneHost.Shell;
@@ -135,17 +136,19 @@ public sealed class PlayHeaderViewTests
             return Task.CompletedTask;
         });
 
+    // ADR-411 D13: the header is the dot, Restart and the theme picker. The toggle that chose
+    // whether a build loaded into Play is gone with what it chose.
     [Fact]
-    public Task a_remembered_toggle_shows_without_being_reported_as_a_toggle() =>
+    public Task the_header_has_no_play_after_build_control() =>
         HeadlessShell.RunAsync(() =>
         {
             var header = new PlayHeaderView();
-            var toggles = new List<bool>();
-            header.PlayAfterBuildToggled += toggles.Add;
-            Assert.True(header.PlayAfterBuild);
-            header.SetPlayAfterBuild(false);
-            Assert.False(header.PlayAfterBuild);
-            Assert.Empty(toggles);
+
+            Assert.Empty(header.Children.OfType<CheckBox>());
+            Assert.Single(header.Children.OfType<Button>());
+            Assert.Single(header.Children.OfType<ComboBox>());
+            Assert.DoesNotContain(header.Children.OfType<ContentControl>(),
+                control => control.Content is string text && text.Contains("after build", StringComparison.OrdinalIgnoreCase));
             return Task.CompletedTask;
         });
 }
@@ -197,7 +200,7 @@ public sealed class PlayHeaderRouteTests : IDisposable
 
             Assert.True(window.PlayHeader.IsStoryLoaded);
             Assert.True(window.PlayHeader.IsVisible);
-            await window.ShowRightTabAsync(ShellWindow.RightTab.Testing);
+            await window.ShowRightTabAsync(ShellWindow.RightTab.Tests);
             Assert.False(window.PlayHeader.IsVisible);
             window.Close();
         });
@@ -275,40 +278,4 @@ public sealed class PlayHeaderRouteTests : IDisposable
             window.Close();
         });
 
-    [Fact]
-    public Task with_play_after_build_off_a_real_build_leaves_play_alone_and_shows_build() =>
-        HeadlessShell.RunAsync(async () =>
-        {
-            var folder = Path.Combine(_scratch, "lodge");
-            Directory.CreateDirectory(folder);
-            var story = Path.Combine(folder, "lodge.story");
-            File.Copy(Path.Combine(RepoPaths.RepoRoot, "test-stories", "lodge", "lodge.story"), story);
-            var previous = HostServices.Current;
-            HostServices.Current = new NativeHostServices(CapabilityPaths.ToolchainRoot);
-            try
-            {
-                var (window, door) = Window();
-                await window.OpenProjectAsync(StoryProject.Resolve(story)!);
-                window.SetPlayAfterBuild(false);
-                Assert.False(ShellState.PlayAfterBuild);
-                var before = PlayNavigations(door, window);
-
-                await window.BuildAsync();
-
-                Assert.Equal(before, PlayNavigations(door, window));
-                Assert.False(window.PlayHeader.IsStoryLoaded);
-                Assert.Equal((int)ShellWindow.RightTab.Build, window.RightTabs.ActiveIndex);
-
-                window.SetPlayAfterBuild(true);
-                await window.BuildAsync();
-                Assert.Equal(before + 1, PlayNavigations(door, window));
-                Assert.True(window.PlayHeader.IsStoryLoaded);
-                Assert.Equal((int)ShellWindow.RightTab.Play, window.RightTabs.ActiveIndex);
-                window.Close();
-            }
-            finally
-            {
-                HostServices.Current = previous;
-            }
-        });
 }

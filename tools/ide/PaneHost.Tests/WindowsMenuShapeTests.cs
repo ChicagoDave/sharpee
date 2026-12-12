@@ -135,7 +135,7 @@ public sealed class WindowsMenuShapeTests : IDisposable
             Assert.Equal(new KeyGesture(Key.Y, KeyModifiers.Control), gestures["Redo"]);
             Assert.Equal(new KeyGesture(Key.OemComma, KeyModifiers.Control), gestures["Settings…"]);
             Assert.Equal(new KeyGesture(Key.U, KeyModifiers.Control | KeyModifiers.Alt), gestures["Testing Play Surface"]);
-            Assert.Equal(new KeyGesture(Key.D1, KeyModifiers.Control), gestures["Project Pane"]);
+            Assert.Equal(new KeyGesture(Key.D1, KeyModifiers.Control), gestures["Project and Index"]);
             Assert.Equal(new KeyGesture(Key.OemPeriod, KeyModifiers.Control), gestures["Cancel Build"]);
             Assert.DoesNotContain("Minimize", gestures.Keys);
             window.Close();
@@ -153,7 +153,7 @@ public sealed class WindowsMenuShapeTests : IDisposable
             Assert.All(gestures.Values, g => Assert.True(g.KeyModifiers.HasFlag(KeyModifiers.Meta)));
             Assert.Equal(new KeyGesture(Key.Z, KeyModifiers.Meta | KeyModifiers.Shift), gestures["Redo"]);
             Assert.Equal(new KeyGesture(Key.M, KeyModifiers.Meta), gestures["Minimize"]);
-            Assert.Equal(new KeyGesture(Key.D1, KeyModifiers.Meta), gestures["Project Pane"]);
+            Assert.Equal(new KeyGesture(Key.D1, KeyModifiers.Meta), gestures["Project and Index"]);
             Assert.Equal(new KeyGesture(Key.OemPeriod, KeyModifiers.Meta), gestures["Cancel Build"]);
             window.Close();
             return Task.CompletedTask;
@@ -190,21 +190,23 @@ public sealed class WindowsMenuShapeTests : IDisposable
         });
 
     [Fact]
-    public Task ctrl_1_hides_the_project_pane_once() =>
+    public Task ctrl_1_folds_the_project_and_index_group_once() =>
         HeadlessShell.RunAsync(() =>
         {
+            // The key that hid the left project pane folds the top group that holds the
+            // project list now (ADR-411 D2); the binding is the one that was there.
             var window = Window(MenuShape.Windows);
             Dispatcher.UIThread.RunJobs();
-            Assert.True(window.ProjectPane.IsVisible);
+            Assert.True(window.TopGroupOpen);
 
             var flips = 0;
-            window.ProjectPane.PropertyChanged += (_, e) => { if (e.Property == Visual.IsVisibleProperty) flips++; };
+            window.TopBody.PropertyChanged += (_, e) => { if (e.Property == Visual.IsVisibleProperty) flips++; };
 
             window.KeyPressQwerty(PhysicalKey.Digit1, RawInputModifiers.Control);
             Dispatcher.UIThread.RunJobs();
 
-            // Hidden, and by one change: the drawn menu and the window binding do not both act.
-            Assert.False(window.ProjectPane.IsVisible);
+            // Folded, and by one change: the drawn menu and the window binding do not both act.
+            Assert.False(window.TopGroupOpen);
             Assert.Equal(1, flips);
             window.Close();
             return Task.CompletedTask;

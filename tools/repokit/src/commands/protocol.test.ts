@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { findRepoRoot } from '../repo';
 import { buildProtocolModel } from './protocol-model';
-import { PROTOCOL_SPEC } from './protocol-spec';
+import { PROTOCOL_SPEC, ProtocolSpec } from './protocol-spec';
 import {
   CSHARP_OUTPUT_PATH,
   SWIFT_OUTPUT_PATH,
@@ -144,5 +144,89 @@ describe('the reader refuses what it cannot translate', () => {
   it('rejects an index signature the spec has not accounted for', () => {
     const spec = { ...PROTOCOL_SPEC, indexSignatureIgnoredOn: [] };
     expect(() => buildProtocolModel(root, spec)).toThrow(/index signature/);
+  });
+
+  /** A spec over the refusal fixture alone, naming the given roots. */
+  const fixtureSpec = (...roots: string[]): ProtocolSpec => ({
+    sources: ['tools/repokit/src/commands/protocol-refusal-fixture.ts'],
+    roots: roots.map((ts) => ({ ts })),
+    doubleFields: [],
+    substitutions: {},
+    indexSignatureIgnoredOn: [],
+  });
+
+  it('rejects a tuple whose elements differ, which has no array to become', () => {
+    expect(() => buildProtocolModel(root, fixtureSpec('MixedPair'))).toThrow(
+      /MixedPair\.pair: a tuple translates only when every element has the same type/,
+    );
+  });
+
+  it('rejects an interface that extends a generic base', () => {
+    expect(() => buildProtocolModel(root, fixtureSpec('BoxedName'))).toThrow(
+      /BoxedName extends 'Boxed<string>', which is not a plain interface/,
+    );
+  });
+
+  it('rejects a field declared again over an inherited one', () => {
+    expect(() => buildProtocolModel(root, fixtureSpec('Renamed'))).toThrow(
+      /Renamed\.name is declared again over an inherited field/,
+    );
+  });
+
+  it('rejects a union of records as a root', () => {
+    expect(() => buildProtocolModel(root, fixtureSpec('EitherRecord'))).toThrow(
+      /'EitherRecord' is a type alias to something other than a union of string literals/,
+    );
+  });
+});
+
+describe('the world-index document (ADR-321)', () => {
+  const model = buildProtocolModel(root, PROTOCOL_SPEC);
+  const fieldsOf = (name: string): string[] => {
+    const decl = model.decls.find((d) => d.name === name && !d.nestUnder);
+    if (!decl || decl.kind !== 'struct') throw new Error(`no struct ${name} in the model`);
+    return decl.fields.map((f) => f.name);
+  };
+
+  it('reads an inherited field into the record that extends its base', () => {
+    // `LiftedObstacle extends BlockedEdge`: before this was read, the record
+    // came out as `pass, requires` and nine fields were gone with no error.
+    expect(fieldsOf('LiftedObstacle')).toEqual([
+      'from', 'to', 'direction', 'obstacle', 'door', 'key', 'keyRoom', 'reason', 'line',
+      'pass', 'requires',
+    ]);
+    expect(fieldsOf('MentionEdge')).toEqual(['phrase', 'entity', 'site', 'at', 'role']);
+  });
+
+  it('reads the discriminator of each outcome as a boolean', () => {
+    for (const name of ['WorldIndexDocument', 'WorldIndexFailure']) {
+      const decl = model.decls.find((d) => d.name === name);
+      const ok = decl?.kind === 'struct' ? decl.fields.find((f) => f.name === 'ok') : undefined;
+      expect(ok?.type).toEqual({ kind: 'primitive', name: 'bool' });
+    }
+  });
+
+  it('reads a pair of room ids as an array of strings', () => {
+    const connections = model.decls.find((d) => d.name === 'Connections' && d.nestUnder === 'SerializedMap');
+    const rooms = connections?.kind === 'struct' ? connections.fields.find((f) => f.name === 'rooms') : undefined;
+    expect(rooms?.type).toEqual({ kind: 'array', element: { kind: 'primitive', name: 'string' } });
+  });
+
+  it('emits the schema name as a constant both shells read, so no gate is bumped by hand', () => {
+    const [swift, csharp] = generateProtocolSources(root);
+    const schema = readFileSync(join(root, 'packages/world-index/src/document.ts'), 'utf8')
+      .match(/export const WORLD_INDEX_SCHEMA = '([^']+)'/)?.[1];
+    expect(schema).toBeDefined();
+    expect(csharp.source).toContain(`public const string SchemaValue = "${schema}";`);
+    expect(swift.source).toContain(`static let schemaValue = "${schema}"`);
+  });
+
+  it('emits both outcomes, and the role and passage-kind words as closed sets', () => {
+    const [, csharp] = generateProtocolSources(root);
+    expect(csharp.source).toContain('public sealed record WorldIndexDocument');
+    expect(csharp.source).toContain('public sealed record WorldIndexFailure');
+    expect(csharp.source).toContain('[JsonStringEnumMemberName("progression-info")]');
+    expect(csharp.source).toContain('[JsonStringEnumMemberName("first-visit")]');
+    expect(csharp.source).toContain('IReadOnlyDictionary<string, EntityDeclaration> Declarations');
   });
 });

@@ -1,0 +1,936 @@
+/*
+ * surface.css — the testing play surface's chrome (ADR-306 Phase 3).
+ *
+ * Layers the Lines and Cards tabs over the testing page
+ * (index-testing.html), and styles the Test run log's own page (ADR-411 D3,
+ * D4). Palette = tools/ide/SharpeeIDE/Theme.swift verbatim,
+ * light and dark — same values as the design mock
+ * (docs/work/testing/mock-testing-play-surface.html). Prose inside a card
+ * keeps the client's own classes and engine.css styling; everything ts-*
+ * here is IDE chrome, never shipped to authors' players.
+ * Owner context: tools/ide — the testing play surface's web bundle.
+ */
+
+:root {
+  --ts-play-bg:  #E6E9EF;
+  --ts-block-bg: #EFF1F5;
+  --ts-rail-bg:  #DCE0E8;
+  --ts-border:   #ACB0BE;
+  --ts-fg:       #000000;
+  --ts-fg-dim:   #000000;
+  --ts-fg-faint: #24273A;
+  --ts-accent:   #1E66F5;
+  --ts-assert:   #1F6E14;
+  --ts-fail:     #D20F39;
+  --ts-warn:     #DF8E1D;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ts-play-bg:  #13141A;
+    --ts-block-bg: #1E1F26;
+    --ts-rail-bg:  #16171D;
+    --ts-border:   #3A3C48;
+    --ts-fg:       #D8D9E0;
+    --ts-fg-dim:   #A6A8B6;
+    --ts-fg-faint: #8E90A0;
+    --ts-accent:   #89B4FA;
+    --ts-assert:   #A6E3A1;
+    --ts-fail:     #F38BA8;
+    --ts-warn:     #F9E2AF;
+  }
+}
+
+/* The surface takes the page over: the client's own window chrome hides
+   (its #text-content keeps receiving turns as a staging area the cards
+   drain), the input bar is reparented into the cards column. */
+body.ts-active {
+  display: block;
+  background: var(--ts-play-bg);
+  color: var(--ts-fg);
+  font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+}
+body.ts-active .sharpee-window { display: none; }
+
+#ts-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── the two tabs: Lines and Cards (ADR-411 D3) ───────────────────────── */
+
+.ts-tabs {
+  flex: none;
+  display: flex;
+  background: var(--ts-rail-bg);
+  border-bottom: 1px solid var(--ts-border);
+}
+.ts-tab {
+  font: 12px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+  background: transparent;
+  border: none;
+  border-top: 2px solid transparent;
+  padding: 5px 12px 6px;
+  cursor: pointer;
+  /* A long line name ends in an ellipsis; the title keeps its "Cards (". */
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-tab-selected {
+  color: var(--ts-fg);
+  background: var(--ts-play-bg);
+  border-top-color: var(--ts-accent);
+}
+/* A hidden tab's pane takes no room: `hidden` loses to the panes' own
+   `display: flex` without this. */
+#ts-root > [hidden] { display: none; }
+
+/* ── the Cards tab — cards, the prompt ────────────────────────────────── */
+
+.ts-left {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* No gutter rail, no margin line (David 2026-08-10) — the cards column
+   starts at the pane edge; the region headers' dashed rule is the only
+   horizontal structure. */
+.ts-session {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--ts-play-bg);
+}
+#ts-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px;
+  max-width: 76ch;
+}
+
+.ts-turn { display: flex; align-items: flex-start; }
+
+.ts-card-column { flex: 1; min-width: 0; margin-left: 13px; }
+.ts-block {
+  background: var(--ts-block-bg);
+  border: 1px solid var(--ts-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.ts-turn.ts-selected .ts-block { border-color: var(--ts-accent); }
+.ts-turn.ts-segment-start { margin-top: 16px; }
+
+.ts-meta {
+  color: var(--ts-fg-faint);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+/* END STATE (ADR-356 D4): the mark on the card the story ended on. */
+.ts-end-state {
+  margin-left: 6px;
+  color: var(--ts-warn);
+  font-weight: 700;
+}
+/* The turn's prose: the client's real elements, engine.css styling kept.
+   Echo styling piggybacks on the client's own command class names. */
+.ts-prose p { margin: 0 0 8px; }
+.ts-prose > :last-child { margin-bottom: 0; }
+
+.ts-strip-note {
+  color: var(--ts-fg-faint);
+  font-size: 10px;
+  margin: 0 0 4px 2px;
+}
+.ts-title-strip { display: flex; gap: 6px; margin-bottom: 6px; }
+.ts-auto-name {
+  flex: 1;
+  min-width: 0;
+  font: 700 12px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg);
+  background: var(--ts-block-bg);
+  border: 1px solid var(--ts-accent);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: default;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-auto-name .ts-saved {
+  font-weight: 400;
+  font-size: 10px;
+  color: var(--ts-fg-faint);
+  margin-left: 8px;
+}
+.ts-title-strip button, .ts-actions button {
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+  background: var(--ts-block-bg);
+  border: 1px solid var(--ts-border);
+  border-radius: 6px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.ts-title-strip button:hover, .ts-actions button:hover {
+  color: var(--ts-fg);
+  border-color: var(--ts-fg-faint);
+}
+/* The turn's assertions (David 2026-08-09): the transcript's own lines,
+   under the prose, above the action row, behind their own rule line. */
+.ts-asserts {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ts-border);
+}
+.ts-assert-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+  /* Assertions read green (David 2026-08-09, per the mock) — the same
+     token the run column's PASS badge wears. [SKIP] and literal block
+     lines stay faint below. */
+  color: var(--ts-assert);
+  padding: 1px 0;
+}
+.ts-assert-line .ts-assert-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ts-assert-skip .ts-assert-text,
+.ts-assert-block .ts-assert-text { color: var(--ts-fg-faint); }
+.ts-assert-delete {
+  visibility: hidden;
+  font: 10px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-faint);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+.ts-assert-line:hover .ts-assert-delete { visibility: visible; }
+.ts-assert-delete:hover { color: var(--ts-fail); }
+/* The [SKIP] hint on character-bearing turns — always visible (it exists
+   for discoverability), link-toned toward the assert green on hover. */
+.ts-skip-npc-hint {
+  font: 10px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+  background: transparent;
+  border: none;
+  padding: 0 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ts-skip-npc-hint:hover { color: var(--ts-assert); }
+
+/* "Explain this NPC's turn" (ADR-318 D11): the turn's character-model rows,
+   under the assertions behind the same rule-line idiom. Observation chrome —
+   never document content. */
+.ts-character {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ts-border);
+}
+.ts-npc-toggle { white-space: nowrap; }
+.ts-character-npc {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ts-accent);
+  padding: 3px 0 1px;
+}
+.ts-character-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+  padding: 1px 0 1px 10px;
+}
+.ts-character-line .ts-character-text {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ts-character-line:hover .ts-character-text { color: var(--ts-fg); }
+.ts-character-line.ts-warn .ts-character-text { color: var(--ts-warn); font-weight: 700; }
+.ts-character-assert {
+  visibility: hidden;
+  font: 10px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+  background: transparent;
+  border: 1px solid var(--ts-border);
+  border-radius: 4px;
+  padding: 0 6px;
+  cursor: pointer;
+}
+.ts-character-line:hover .ts-character-assert { visibility: visible; }
+.ts-character-assert:hover { color: var(--ts-assert); border-color: var(--ts-assert); }
+.ts-character-raw {
+  font: 10px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-faint);
+  padding: 1px 0 3px 20px;
+  overflow-wrap: anywhere;
+}
+
+/* The client's input bar rides in the surface's chrome — a dark story
+   theme paints its prompt (and typed text) white, which vanishes on the
+   surface's light background (David 2026-08-09). The surface owns the
+   row's legibility. */
+.ts-input-row .sharpee-input-prompt { color: var(--ts-accent); }
+.ts-input-row #command-input {
+  color: var(--ts-fg);
+  caret-color: var(--ts-fg);
+}
+
+.ts-actions {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ts-border);
+  display: flex;
+  flex-wrap: wrap;   /* the inline prompt takes its own full-width row */
+  gap: 6px;
+}
+.ts-actions button { background: transparent; border-radius: 4px; padding: 2px 8px; }
+/* Finding C-7: only the selected card shows its controls; every other card is
+   the story's words and its assertions. */
+.ts-turn:not(.ts-card-selected) .ts-actions { display: none; }
+.ts-turn.ts-card-selected > .ts-card-column > .ts-block { border-color: var(--ts-accent); box-shadow: 0 0 0 1px var(--ts-accent); }
+.ts-block:focus { outline: none; }
+.ts-block:focus-visible { box-shadow: 0 0 0 2px var(--ts-accent); }
+.ts-actions { align-items: center; }
+.ts-actions-label { font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ts-fg-dim); padding-right: 2px; }
+.ts-actions-gap { flex: 1 1 auto; }
+
+/* A collapsed transcript: one named summary card standing in for its range. */
+.ts-block.ts-summary { cursor: pointer; border-color: var(--ts-accent); }
+.ts-summary-title { font-weight: 700; }
+.ts-summary-span { color: var(--ts-fg-dim); font-size: 11px; margin-top: 2px; }
+
+/* A branch point (design §6): sibling transcripts side by side under one
+   parent — main line first, then each alternate; the selected chip is the
+   lineage the column shows (and plays — view is live). */
+.ts-branch-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.ts-branch-chip {
+  flex: 1;
+  min-width: 150px;
+  background: var(--ts-block-bg);
+  border: 1px solid var(--ts-border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.ts-branch-chip:hover { border-color: var(--ts-fg-faint); }
+.ts-branch-chip.ts-chip-selected {
+  border-color: var(--ts-accent);
+  cursor: default;
+}
+.ts-chip-title { font-size: 12px; font-weight: 700; }
+.ts-chip-span { color: var(--ts-fg-dim); font-size: 10.5px; margin-top: 2px; }
+
+.ts-input-row { display: flex; border-top: 1px solid var(--ts-border); }
+/* The client's own input bar rides here; neutralize its window styling. */
+.ts-input-row .sharpee-input-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--ts-play-bg);
+  border: none;
+}
+.ts-input-row .sharpee-input-field {
+  flex: 1;
+  font: 13px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+/* Card action buttons (gestures — design §5). */
+.ts-actions button.ts-active {
+  color: var(--ts-accent);
+  border-color: var(--ts-accent);
+}
+.ts-actions input {
+  /* A full row of its own (the parent wraps) — the placeholder must never
+     clip against the sibling buttons (David 2026-08-09). */
+  flex: 1 1 100%;
+  min-width: 200px;
+  font: 11px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg);
+  background: var(--ts-play-bg);
+  border: 1px solid var(--ts-accent);
+  border-radius: 4px;
+  padding: 3px 8px;
+  outline: none;
+}
+/* A placeholder must not read as typed text: half the text's own colour. */
+.ts-actions input::placeholder { color: color-mix(in srgb, var(--ts-fg) 50%, transparent); }
+
+/* Contains-by-selection: select prose in a card and Add contains floats. */
+#ts-add-contains {
+  position: fixed;
+  display: none;
+  z-index: 30;
+  font: 11px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-play-bg);
+  background: var(--ts-accent);
+  border: none;
+  border-radius: 4px;
+  padding: 3px 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* Pickers (design §5 / D6): the author asserts from a LIST of what the
+   world or the turn actually holds — never a blank field. */
+.ts-picker {
+  position: fixed;
+  z-index: 20;
+  min-width: 260px;
+  max-width: 340px;
+  background: var(--ts-block-bg);
+  border: 1px solid var(--ts-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  padding: 4px;
+}
+.ts-picker-head {
+  color: var(--ts-fg-faint);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 8px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ts-picker-group-toggle {
+  font: 10px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+  background: transparent;
+  border: 1px solid var(--ts-border);
+  border-radius: 4px;
+  padding: 1px 7px;
+  cursor: pointer;
+}
+.ts-picker-group-toggle.ts-active {
+  color: var(--ts-accent);
+  border-color: var(--ts-accent);
+}
+.ts-picker-filter {
+  width: calc(100% - 16px);
+  margin: 0 8px 6px;
+  font: 11px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg);
+  background: var(--ts-play-bg);
+  border: 1px solid var(--ts-border);
+  border-radius: 4px;
+  padding: 3px 8px;
+  outline: none;
+}
+.ts-picker-list { max-height: 260px; overflow-y: auto; }
+.ts-picker .ts-item {
+  font-size: 11px;
+  color: var(--ts-fg);
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ts-picker .ts-item:hover { background: var(--ts-rail-bg); color: var(--ts-accent); }
+.ts-picker-section {
+  font-size: 10px;
+  color: var(--ts-fg-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 8px 3px;
+  cursor: pointer;
+}
+.ts-picker-empty {
+  font-size: 11px;
+  color: var(--ts-fg-faint);
+  font-style: italic;
+  padding: 4px 8px;
+}
+
+/* Chip delete (two acts: arm, confirm). Quiet until hovered. */
+.ts-branch-chip { position: relative; }
+.ts-branch-chip .ts-chip-delete {
+  visibility: hidden;
+  position: absolute; top: 4px; right: 6px;
+  font: 10px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-faint); background: transparent;
+  border: 0; padding: 1px 4px; cursor: pointer;
+}
+.ts-branch-chip:hover .ts-chip-delete { visibility: visible; }
+.ts-branch-chip .ts-chip-delete:hover { color: var(--ts-fail); }
+.ts-branch-chip .ts-chip-delete.ts-armed {
+  visibility: visible; color: var(--ts-play-bg);
+  background: var(--ts-fail); border-radius: 3px; font-weight: 700;
+}
+
+/* ── the Test run log (design §7; ADR-411 D4): its own page, in the report
+      group. The failure header over the results, the whole width. ── */
+
+#ts-log-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ts-block-bg);
+}
+/* The log's text is set as the cards' is: the page's own 13 px, in the text's
+   own colour, at regular weight. A name is bold; what is said under it is not. */
+#ts-run-results { flex: 1; overflow-y: auto; padding: 8px 12px; }
+.ts-run-row { padding: 6px 0; border-bottom: 1px solid var(--ts-border); }
+.ts-run-row:last-child { border-bottom: none; }
+.ts-run-row .ts-name { font-size: 13px; font-weight: 700; }
+.ts-run-row .ts-badge { float: right; font-size: 13px; color: var(--ts-fg-faint); }
+.ts-run-row .ts-badge.ts-pass { color: var(--ts-assert); font-weight: 700; }
+.ts-run-row .ts-badge.ts-fail { color: var(--ts-fail); font-weight: 700; }
+/* ADR-357 D11: a stale result keeps its badge but dims it — unverified since an edit, not gone. */
+.ts-cov-stale { font-size: 13px; color: var(--ts-fg-faint); font-style: italic; padding: 0 0 2px; }
+.ts-run-row .ts-badge.ts-stale { opacity: 0.45; text-decoration: underline dotted; }
+.ts-run-row .ts-why { font-size: 13px; color: var(--ts-fg-dim); margin-top: 2px; }
+/* A failed row visits its line (ADR-357 D8 step 2): it reads as a button. */
+.ts-run-row-visit { cursor: pointer; margin: 0 -6px; padding-left: 6px; padding-right: 6px; border-radius: 4px; }
+.ts-run-row-visit:hover, .ts-run-row-visit:focus-visible { background: rgba(127, 127, 127, 0.12); outline: none; }
+/* Failure navigation (ADR-357 D6/D10): next/previous, the count, the switch and its filter. */
+.ts-fail-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 12px; border-bottom: 1px solid var(--ts-border); font-size: 13px; color: var(--ts-fg-dim); }
+.ts-fail-step { font: inherit; font-size: 13px; line-height: 1; padding: 0 6px; border: 1px solid var(--ts-border); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+.ts-fail-step:disabled { opacity: 0.35; cursor: default; }
+.ts-fail-count { flex: 1; }
+.ts-fail-only-label { white-space: nowrap; cursor: pointer; }
+.ts-fail-filter { flex-basis: 100%; font: inherit; font-size: 13px; padding: 2px 6px; border: 1px solid var(--ts-border); border-radius: 4px; background: transparent; color: inherit; }
+.ts-derived-row:focus { outline: none; box-shadow: 0 0 0 2px rgba(255, 150, 60, 0.9); border-radius: 4px; }
+/* The derived failure next and previous stand on: it has no card to show, so its row is marked here. */
+.ts-derived-row.ts-derived-stop { box-shadow: 0 0 0 2px rgba(255, 150, 60, 0.9); border-radius: 4px; }
+.ts-outline-narrowed { font-weight: 700; }
+/* The card a run-column click landed on (ADR-357 D9): a fading ring so the eye finds it. */
+.ts-card-landed { animation: ts-landed 1.6s ease-out 1; }
+@keyframes ts-landed { 0% { box-shadow: 0 0 0 3px rgba(255, 150, 60, 0.9); } 100% { box-shadow: 0 0 0 3px rgba(255, 150, 60, 0); } }
+/* F-15: the cause behind a refusal, two plain sentences under what the story printed. */
+.ts-run-cause {
+  margin: 0 0 1px 16px; font-size: 13px; color: var(--ts-fg); line-height: 1.4;
+}
+.ts-run-cause:last-child { margin-bottom: 4px; }
+.ts-run-note { padding: 6px 0; font-size: 13px; color: var(--ts-fail); }
+
+/* ── the derived tier (ADR-356 D5 on the wire, GH #524 Phase 2) ──
+   A coverage strip above the tree's rows, then the derived rules: failures
+   open, passes by subject, SKIPPED by shape — a SKIP is shown, grouped,
+   never styled as a failure (D5a). Every span is a link into the editor. */
+.ts-cov {
+  padding: 2px 0 8px; border-bottom: 1px solid var(--ts-border);
+  display: flex; flex-direction: column; gap: 5px;
+}
+.ts-run-section {
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ts-fg-dim); font-weight: 700;
+}
+.ts-run-section {
+  padding: 8px 0 4px; margin-top: 8px; font-size: 11px;
+  border-bottom: 1px solid var(--ts-border);
+  display: flex; justify-content: space-between; gap: 8px;
+}
+.ts-run-section.ts-dashed { border-bottom-style: dashed; margin-top: 4px; }
+.ts-cov-row, .ts-group-head {
+  display: flex; align-items: center; gap: 6px; width: 100%;
+  border: none; background: transparent; padding: 0; margin: 0;
+  font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.ts-cov-row .ts-caret, .ts-group-head .ts-caret {
+  font-size: 10px; color: var(--ts-fg-faint); width: 8px; flex: none;
+}
+.ts-cov-row .ts-cov-name { font-size: 13px; width: 78px; flex: none; }
+.ts-cov-bar {
+  flex: 1; height: 5px; border-radius: 3px; background: var(--ts-rail-bg);
+  overflow: hidden; display: flex;
+}
+.ts-cov-bar .ts-cov-pass { background: var(--ts-assert); }
+.ts-cov-bar .ts-cov-fail { background: var(--ts-fail); }
+.ts-cov-row .ts-cov-ratio {
+  font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+  width: 62px; text-align: right; flex: none;
+}
+.ts-cov-detail {
+  padding: 0 0 2px 14px; display: flex; flex-direction: column; gap: 1px;
+  font-size: 13px; color: var(--ts-fg-dim);
+}
+.ts-cov-detail .ts-hint { font-size: 13px; color: var(--ts-fg-faint); padding-left: 14px; }
+.ts-count-pass { color: var(--ts-assert); }
+.ts-count-fail { color: var(--ts-fail); }
+.ts-count-skip { color: var(--ts-fg-faint); }
+/* Worth reading and neither a pass nor a failure (coverage that is short): the text's own colour, not the faint one. */
+.ts-count-info { color: var(--ts-fg); }
+.ts-src { color: var(--ts-accent); text-decoration: none; }
+.ts-src:hover { text-decoration: underline; }
+.ts-derived-row { padding: 5px 0 3px; border-bottom: 1px solid var(--ts-border); }
+.ts-derived-row:last-child { border-bottom: none; }
+.ts-derived-row .ts-head { display: flex; justify-content: space-between; gap: 8px; }
+.ts-derived-row .ts-name { font-size: 13px; font-weight: 700; }
+.ts-derived-row .ts-badge { font-size: 13px; font-weight: 700; flex: none; }
+.ts-derived-row .ts-badge.ts-fail { color: var(--ts-fail); }
+.ts-derived-row .ts-badge.ts-error { color: var(--ts-warn); }
+.ts-derived-row .ts-arrange { font-size: 13px; color: var(--ts-fg-faint); padding-left: 12px; white-space: pre-wrap; }
+.ts-derived-row .ts-failure { font-size: 13px; color: var(--ts-fail); padding: 1px 0 0 12px; white-space: pre-wrap; }
+.ts-derived-row .ts-site { font-size: 13px; padding-left: 12px; }
+.ts-claim-row { padding: 5px 0 3px; border-bottom: 1px solid var(--ts-border); }
+.ts-claim-row:last-child { border-bottom: none; }
+.ts-claim-row .ts-head { display: flex; justify-content: space-between; gap: 8px; }
+.ts-claim-row .ts-name { font-size: 13px; font-weight: 700; }
+.ts-claim-row .ts-badge { font-size: 13px; font-weight: 700; flex: none; }
+.ts-claim-row .ts-badge.ts-pass { color: var(--ts-assert); }
+.ts-claim-row .ts-badge.ts-fail { color: var(--ts-fail); }
+.ts-claim-row .ts-badge.ts-open { color: var(--ts-fg-faint); }
+.ts-claim-row .ts-why { font-size: 13px; color: var(--ts-fg-dim); margin-top: 2px; white-space: pre-wrap; }
+.ts-claim-row .ts-claim-lock { font-size: 13px; color: var(--ts-fg-dim); padding: 1px 0 0 12px; }
+.ts-claim-row .ts-claim-lock.ts-broken { color: var(--ts-fail); }
+.ts-group { padding: 5px 0 2px; border-bottom: 1px solid var(--ts-border); }
+.ts-group:last-child { border-bottom: none; }
+.ts-group-head .ts-subject { font-size: 13px; font-weight: 700; flex: 1; }
+.ts-group-head .ts-shape { font-size: 13px; font-style: italic; flex: 1; }
+.ts-group-head .ts-count { font-size: 13px; font-weight: 700; flex: none; }
+.ts-group-list {
+  padding: 2px 0 2px 14px; display: flex; flex-direction: column; gap: 1px;
+  font-size: 13px; color: var(--ts-fg-dim);
+}
+.ts-group-list .ts-pass { color: var(--ts-assert); }
+.ts-group-list .ts-hint { font-size: 13px; color: var(--ts-fg-faint); padding-top: 2px; }
+.ts-pending-note { color: var(--ts-fg-faint); font-style: italic; }
+
+/* Region group headers (David 2026-08-10): derived grouping, collapsible. */
+.ts-region-header {
+  padding: 8px 0 4px; margin-top: 4px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ts-fg-dim);
+  border-bottom: 1px solid var(--ts-border);
+  cursor: pointer; user-select: none;
+}
+.ts-region-header:hover { color: var(--ts-fg); }
+.ts-region-header.ts-region-collapsed { border-bottom-style: dashed; }
+
+/* ── ADR-307: tail-cut ✕ and the refused-document notice ─────────────── */
+.ts-card-delete {
+  float: right;
+  visibility: hidden;
+  border: none;
+  background: none;
+  color: var(--ts-fg-faint);
+  font: 11px ui-monospace, "SF Mono", Menlo, monospace;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.ts-block:hover .ts-card-delete { visibility: visible; }
+.ts-card-delete:hover { color: var(--ts-fail); }
+.ts-card-delete.ts-armed {
+  visibility: visible;
+  color: var(--ts-fail);
+  font-weight: 700;
+}
+.ts-notice {
+  margin: 8px 0;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--ts-fail);
+  border: 1px solid var(--ts-fail);
+  border-radius: 4px;
+}
+
+/* ── the Lines tab — the tree's fork points (ADR-353) ─────────────────── */
+
+.ts-outline-col {
+  flex: 1;
+  background: var(--ts-block-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#ts-outline { flex: 1; overflow-y: auto; padding: 8px 10px 14px; }
+.ts-outline-summary {
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-faint);
+  padding: 2px 4px 9px;
+}
+.ts-outline-pill {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--ts-play-bg);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ts-outline-pill:hover { filter: brightness(1.12); }
+/* A fork heading is a live control, not a disabled bar (finding C-2): an
+   outline, not a grey fill, and the same text colour as a line. */
+.ts-outline-fork { background: transparent; border: 1px solid var(--ts-border); font-weight: 600; color: var(--ts-fg); }
+.ts-outline-line { flex-direction: column; align-items: stretch; gap: 3px; }
+.ts-outline-here { outline: 1px solid var(--ts-accent); }
+/* Last-run verdicts (ADR-357 D4): a stripe on the pill's leading edge.
+   Unreached is dashed so it never reads as a softer fail; stale is dotted
+   and faint because it is unverified, not a result. No result: no stripe. */
+.ts-outline-pill.ts-verdict-pass      { box-shadow: inset 4px 0 0 var(--ts-assert); }
+.ts-outline-pill.ts-verdict-fail      { box-shadow: inset 4px 0 0 var(--ts-fail); }
+.ts-outline-pill.ts-verdict-unreached { border-left: 4px dashed var(--ts-warn); }
+.ts-outline-pill.ts-verdict-stale     { border-left: 4px dotted var(--ts-fg-faint); }
+/* The verdict's glyph (#557): pass and fail differ by shape, not colour alone. */
+.ts-verdict-mark { flex: none; width: 1em; text-align: center; font-weight: 700; }
+.ts-verdict-mark-pass { color: var(--ts-assert); }
+.ts-verdict-mark-fail { color: var(--ts-fail); }
+.ts-verdict-mark-unreached { color: var(--ts-warn); }
+.ts-verdict-mark-stale { color: var(--ts-fg-faint); }
+/* The position indicator (ADR-357 D7): where the visited line sits. */
+.ts-position {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--ts-border);
+  background: var(--ts-block-bg);
+  font: 11px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+}
+.ts-position:empty { display: none; }
+.ts-position-root { color: var(--ts-fg-faint); }
+.ts-position-sep, .ts-position-arrow { color: var(--ts-fg-faint); }
+.ts-position-name { color: var(--ts-fg); font-weight: 600; }
+/* While the driver replays, the pill being loaded spins (busy.ts). */
+body.ts-busy .ts-outline-here { position: relative; padding-right: 24px; }
+body.ts-busy .ts-outline-here::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ts-border);
+  border-top-color: var(--ts-accent);
+  border-radius: 50%;
+  animation: ts-spin 0.8s linear infinite;
+}
+
+/* The busy bar: a spinner and a step count across the top of the cards
+   column, so a long replay reads as progress rather than a stall. */
+.ts-busy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-bottom: 1px solid var(--ts-border);
+  background: var(--ts-block-bg);
+  color: var(--ts-fg-dim);
+  font-size: 12px;
+}
+.ts-busy[hidden] { display: none; }
+.ts-spinner {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border: 2px solid var(--ts-border);
+  border-top-color: var(--ts-accent);
+  border-radius: 50%;
+  animation: ts-spin 0.8s linear infinite;
+}
+@keyframes ts-spin { to { transform: rotate(360deg); } }
+@keyframes ts-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .ts-spinner,
+  body.ts-busy .ts-outline-here::after { animation: ts-pulse 1.6s ease-in-out infinite; }
+}
+.ts-outline-row { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.ts-outline-sub { font-size: 10.5px; }
+.ts-outline-twisty { font-size: 9px; color: var(--ts-fg-faint); flex: 0 0 auto; }
+.ts-outline-name { font-size: 12px; font-weight: 700; }
+.ts-outline-cmd {
+  font: 11.5px ui-monospace, "SF Mono", Menlo, monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-outline-arrow { color: var(--ts-fg-faint); font-size: 10.5px; flex: 0 0 auto; }
+.ts-outline-loc {
+  font-size: 10.5px;
+  color: var(--ts-fg-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-outline-unasserted { opacity: 0.66; }
+.ts-outline-spacer { flex: 1 1 auto; }
+.ts-outline-turns {
+  font-size: 10.5px;
+  color: var(--ts-fg-faint);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+.ts-outline-shared {
+  font: 10px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-faint);
+  background: var(--ts-border);
+  border-radius: 5px;
+  padding: 1px 4px;
+  flex: 0 0 auto;
+}
+.ts-outline-tail {
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ts-outline-shape { opacity: 0.8; font-style: italic; }
+
+/* The lock (ADR-367 D7): the LOCK mark on a card, and the sheet's chips. */
+.ts-lock-mark {
+  margin-left: 6px;
+  color: var(--ts-accent);
+  font-weight: 700;
+}
+.ts-lock-sheet { max-width: 420px; }
+.ts-lock-fact { font-size: 11.5px; font-weight: 700; padding: 0 8px 6px; }
+.ts-lock-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 8px 6px; }
+.ts-lock-chip {
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-faint);
+  background: transparent;
+  border: 1px solid var(--ts-border);
+  border-radius: 10px;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+.ts-lock-chip.ts-on { color: var(--ts-fg); border-color: var(--ts-accent); }
+.ts-lock-chip.ts-trimmed { text-decoration: line-through; }
+.ts-lock-chip.ts-trimmed.ts-on { text-decoration: none; }
+.ts-lock-actions { display: flex; justify-content: flex-end; gap: 6px; padding: 4px 8px 4px; }
+.ts-lock-actions button {
+  font: 10.5px ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ts-fg-dim);
+  background: transparent;
+  border: 1px solid var(--ts-border);
+  border-radius: 4px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+.ts-lock-actions .ts-lock-keep { color: var(--ts-accent); border-color: var(--ts-accent); }
+.ts-picker-notice { font-size: 11px; color: var(--ts-fail); padding: 2px 8px 6px; white-space: pre-wrap; }
+/* The examinable lens's section (ADR-408 D1): never gating, so no pass/fail colour. */
+.ts-lens-soundness { font-size: 13px; color: var(--ts-fg-dim); padding: 2px 0 0; white-space: pre-wrap; }
+.ts-lens-note { font-size: 13px; color: var(--ts-fg-faint); padding: 2px 0 2px 12px; white-space: pre-wrap; }
+.ts-lens-strip { padding: 5px 0 2px; border-bottom: 1px solid var(--ts-border); }
+.ts-lens-strip:last-child { border-bottom: none; }
+.ts-lens-strip-title { font-size: 13px; font-weight: 700; color: var(--ts-fg-dim); padding-bottom: 2px; }
+.ts-lens-card { padding: 4px 0 3px 12px; }
+.ts-lens-card .ts-head { display: flex; justify-content: space-between; gap: 8px; }
+.ts-lens-card .ts-name { font-size: 13px; font-weight: 700; }
+.ts-lens-card .ts-badge { font-size: 13px; font-weight: 700; flex: none; color: var(--ts-fg-faint); }
+.ts-lens-card .ts-why { font-size: 13px; color: var(--ts-fg-dim); margin-top: 2px; }
+.ts-lens-card .ts-site { font-size: 13px; padding-top: 1px; }
+.ts-lens-card .ts-lens-offer { font-size: 13px; padding-top: 1px; }
+
+/* ── the run column's verdict, line rows and folding sections (finding C-4) ── */
+/* The verdict's words are the report group's strip's; this element holds only
+   the verdict's detail, and takes no room when there is none. */
+.ts-run-verdict { padding: 6px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.ts-run-verdict:empty { display: none; }
+.ts-verdict-detail { font-size: 13px; color: var(--ts-fg-dim); }
+.ts-fail-nav[hidden] { display: none; }
+.ts-lines-none { font-size: 13px; color: var(--ts-fg-dim); padding: 4px 0; }
+
+/* In the Test run log, what is read as prose is set as prose: the sentences
+   the report says, and what the story printed. Names, commands, links into
+   the source and counts stay in the fixed-width face they are written in. */
+body.ts-log .ts-why,
+body.ts-log .ts-run-cause,
+body.ts-log .ts-failure,
+body.ts-log .ts-claim-lock,
+body.ts-log .ts-lines-none,
+body.ts-log .ts-hint,
+body.ts-log .ts-cov-stale,
+body.ts-log .ts-derived-ratio,
+body.ts-log .ts-verdict-detail,
+body.ts-log .ts-pending-note,
+body.ts-log .ts-run-note,
+body.ts-log .ts-fail-nav,
+body.ts-log .ts-lens-never,
+body.ts-log .ts-lens-note,
+body.ts-log .ts-lens-empty,
+body.ts-log .ts-lens-fix,
+body.ts-log .ts-lens-soundness,
+body.ts-log .ts-lens-fold-head {
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+}
+.ts-line-row { padding: 3px 0; border-bottom: none; }
+.ts-line-row .ts-head { display: flex; gap: 6px; align-items: baseline; }
+.ts-line-row .ts-name { flex: 1; font-weight: 400; font-size: 13px; }
+.ts-line-mark { width: 10px; flex: none; color: var(--ts-fg-faint); }
+.ts-line-passed .ts-line-mark { color: var(--ts-assert); }
+.ts-line-failed .ts-line-mark, .ts-line-error .ts-line-mark { color: var(--ts-fail); font-weight: 700; }
+.ts-line-failed, .ts-line-error { background: color-mix(in srgb, var(--ts-fail) 8%, transparent); border-radius: 4px; margin: 2px -6px; padding: 5px 6px; }
+.ts-line-failed .ts-name, .ts-line-error .ts-name { font-weight: 700; }
+.ts-line-turns { font-size: 13px; color: var(--ts-fg-dim); flex: none; }
+.ts-line-row .ts-why { padding-left: 16px; }
+.ts-line-row .ts-why.ts-fail { color: var(--ts-fail); }
+.ts-line-row .ts-got { color: var(--ts-fg-dim); white-space: pre-wrap; }
+.ts-line-row.ts-stale .ts-line-mark { opacity: 0.45; }
+/* The log's tabs (AC-12 round 1, C-5): Lines, Claims, Story rules, Coverage,
+   Writing. One row of cells of equal width that never wraps: a cell is the
+   tab's title and, under it, its state, each cut with an ellipsis when the
+   group is too narrow for it. The row is drawn like the app's own strips
+   (the interface font, the selected tab underlined) and spans the page; it
+   stays in view while its pane scrolls. */
+.ts-log-tabs {
+  display: flex; flex-wrap: nowrap; margin: 0 -12px;
+  position: sticky; top: -8px; z-index: 1;
+  background: var(--ts-rail-bg);
+  border-bottom: 1px solid var(--ts-border);
+}
+.ts-log-tabs:first-child { margin-top: -8px; }
+.ts-log-tab {
+  flex: 1 1 0; min-width: 0; max-width: none;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  font-family: -apple-system, system-ui, "Segoe UI", sans-serif;
+  padding: 5px 10px;
+  border-top: none; border-bottom: 2px solid transparent;
+  text-align: left;
+}
+.ts-log-tab.ts-tab-selected { border-bottom-color: var(--ts-accent); }
+.ts-log-tab-title, .ts-log-tab-state { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts-log-tab-title { font-size: 13px; }
+.ts-log-tab.ts-tab-selected .ts-log-tab-title { font-weight: 600; }
+.ts-log-tab-state { font-size: 12px; min-height: 15px; }
+.ts-log-pane { padding: 6px 0 8px; }
+.ts-log-pane[hidden] { display: none; }
+.ts-derived-ratio { font-size: 13px; color: var(--ts-fg-dim); padding: 0 0 4px; }
+.ts-count-warn { color: var(--ts-warn); font-weight: 700; }
+
+/* ── the lens section (finding C-5): what to write leads, the rest folds ── */
+.ts-lens-never { font-size: 13px; color: var(--ts-fg-dim); padding: 0 0 6px; }
+.ts-lens-empty { font-size: 13px; color: var(--ts-fg); padding: 6px 8px; border: 1px dashed var(--ts-border); border-radius: 4px; }
+.ts-log-pane > .ts-lens-card { border: 1px solid var(--ts-border); border-radius: 4px; background: var(--ts-play-bg); padding: 7px 9px; margin-bottom: 6px; }
+.ts-lens-fix { font-size: 13px; color: var(--ts-fg); margin-top: 2px; }
+.ts-lens-action { font: inherit; font-size: 13px; color: var(--ts-accent); background: transparent; border: 1px solid var(--ts-accent); border-radius: 4px; padding: 2px 8px; cursor: pointer; margin-top: 4px; }
+.ts-lens-fold { margin-top: 6px; border-top: 1px dashed var(--ts-border); }
+.ts-lens-fold-head { width: 100%; border: none; background: transparent; padding: 6px 0; font: inherit; font-size: 13px; color: var(--ts-fg-dim); text-align: left; cursor: pointer; }
+.ts-lens-fold-body { padding: 0 0 6px 12px; }

@@ -9,8 +9,11 @@
 // regardless, so the pane recorded cards at one seed that `sharpee test --tree` replayed at
 // another (GH #540).
 //
+// A page loaded because a build just ran is handed its view without the last run (ADR-411
+// D13): the run was the earlier build's.
+//
 // Public interface: TestingSession.Build, TestingSession.ReadTree, TestingSession.ManifestSeed,
-// TestingSession.FreshTreeSeed, TestingSession.ManifestFileName.
+// TestingSession.FreshTreeSeed, TestingSession.ManifestFileName, TestingSession.LastRunKey.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json;
@@ -32,8 +35,14 @@ internal static class TestingSession
     /// <param name="tree">The tree directory's files by name (<see cref="ReadTree"/>), or null when the story has none.</param>
     /// <param name="build">The host's current build id (ADR-357 D11), or null when the project has no source.</param>
     /// <param name="view">The view-state sidecar's snapshot (<see cref="TestingSessionStore.ViewState"/>), or null when there is none.</param>
+    /// <param name="afterBuild">
+    /// True when the page is being loaded because a build of the story just ran. The view is
+    /// then handed over without its last run: a run belongs to the build it ran against, so a
+    /// page loaded for another build restores none (ADR-411 D13). The author's place in the
+    /// view — the active line, the folds — is handed over as it is.
+    /// </param>
     /// <returns>The session object the boot script reads `seed` from and the surface reads whole.</returns>
-    public static JsonObject Build(string storyId, JsonObject? tree, string? build = null, JsonObject? view = null)
+    public static JsonObject Build(string storyId, JsonObject? tree, string? build = null, JsonObject? view = null, bool afterBuild = false)
     {
         var seed = tree?[ManifestFileName] is JsonValue manifest && manifest.TryGetValue<string>(out var text)
             ? ManifestSeed(text)
@@ -49,9 +58,17 @@ internal static class TestingSession
         if (build is not null) session["build"] = build;
         // The page's last view (ADR-307 D7): the active line, folds, and since D11 the last
         // run and its baseline, which the surface restores and judges against `build`.
-        if (view is not null) session["view"] = view.DeepClone();
+        if (view is not null)
+        {
+            var handed = (JsonObject)view.DeepClone();
+            if (afterBuild) handed.Remove(LastRunKey);
+            session["view"] = handed;
+        }
         return session;
     }
+
+    /// <summary>The view state's entry for the last finished run, as the Testing page stores it (ADR-357 D11).</summary>
+    public const string LastRunKey = "lastRun";
 
     /// <summary>Directories a project may hold that are never story source.</summary>
     private static readonly HashSet<string> SkippedDirectories = new(StringComparer.Ordinal) { "node_modules", "dist", ".git", "bin", "obj" };

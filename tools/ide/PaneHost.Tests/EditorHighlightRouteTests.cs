@@ -147,6 +147,112 @@ public sealed class EditorHighlightRouteTests : IDisposable
             }
         });
 
+    /// <summary>The number of the first line that reads exactly <paramref name="text"/>.</summary>
+    private static int LineReading(ShellWindow window, string text)
+    {
+        var document = window.Editor.Document;
+        for (var number = 1; number <= document.LineCount; number++)
+            if (document.GetText(document.GetLineByNumber(number)) == text) return number;
+        Assert.Fail($"no line reads \"{text}\"");
+        return 0;
+    }
+
+    [Fact]
+    public Task indentation_is_drawn_twice_as_wide_and_the_text_and_columns_are_untouched() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            const string text = "story: Larder\n\na    b c\n  one\n    two\n";
+            var window = await OpenAsync(text);
+            try
+            {
+                var view = window.Editor.TextArea.TextView;
+                await Until(() => view.VisualLinesValid);
+                view.EnsureVisualLines();
+                double X(int line, int column) => view.GetVisualPosition(
+                    new AvaloniaEdit.TextViewPosition(line, column), AvaloniaEdit.Rendering.VisualYPosition.LineTop).X;
+
+                var reference = LineReading(window, "a    b c");
+                var one = LineReading(window, "  one");
+                var two = LineReading(window, "    two");
+
+                // The yardstick is a letter: in a fixed-pitch face a space that is not widened
+                // is exactly as wide as one. Only leading spaces are widened, so the four
+                // after "a" and the one between "b" and "c" are measured against it.
+                var letter = X(reference, 2) - X(reference, 1);
+                Assert.True(letter > 0, "the headless text layout gave a letter no width");
+                var fourSpaces = X(reference, 6) - X(reference, 2);
+                Assert.Equal(4 * letter, fourSpaces, 3);
+                Assert.Equal(letter, X(reference, 8) - X(reference, 7), 3);
+
+                // One two-space level is as wide as those four; two levels, as wide as eight.
+                Assert.Equal(fourSpaces, X(one, 3) - X(one, 1), 3);
+                Assert.Equal(2 * fourSpaces, X(two, 5) - X(two, 1), 3);
+                // Each leading space is its own stop, half a level wide.
+                Assert.Equal(fourSpaces / 2, X(one, 2) - X(one, 1), 3);
+
+                // The document and its columns are what they were.
+                Assert.Equal("  one", window.Editor.Document.GetText(window.Editor.Document.GetLineByNumber(one)));
+                window.Editor.CaretOffset = window.Editor.Document.GetLineByNumber(one).Offset + 2;
+                Assert.Equal(3, window.Editor.TextArea.Caret.Column);
+                Assert.Equal('o', window.Editor.Document.GetCharAt(window.Editor.CaretOffset));
+            }
+            finally
+            {
+                window.Close();
+            }
+        });
+
+    [Fact]
+    public Task tab_inserts_a_level_of_spaces_and_shift_tab_takes_one_away_and_no_tab_character_is_written() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            const string text = "story: Larder\n\ncreate the jar\n";
+            var window = await OpenAsync(text);
+            try
+            {
+                var document = window.Editor.Document;
+                var line = LineReading(window, "create the jar");
+                string Line() => document.GetText(document.GetLineByNumber(line));
+
+                window.Editor.CaretOffset = document.GetLineByNumber(line).Offset;
+                window.Editor.TextArea.Focus();
+
+                // Shift+Tab on a line with no indentation has nothing to take away. The Tab
+                // after it is what the wait is on, so the Shift+Tab has been handled by then.
+                window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.Shift);
+                window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.None);
+                await Until(() => Line() != "create the jar");
+                Assert.Equal("  create the jar", Line());
+
+                window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.None);
+                await Until(() => Line() != "  create the jar");
+                Assert.Equal("    create the jar", Line());
+
+                // From the middle of a level, Tab goes to the next level, not two spaces on.
+                document.Insert(document.GetLineByNumber(line).Offset, " ");
+                window.Editor.CaretOffset = document.GetLineByNumber(line).Offset + 5;
+                window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.None);
+                await Until(() => Line() != "     create the jar");
+                Assert.Equal("      create the jar", Line());
+
+                window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.Shift);
+                await Until(() => Line() != "      create the jar");
+                Assert.Equal("    create the jar", Line());
+
+                // Tab inside the line's text, after "create": spaces to the next level there too.
+                window.Editor.CaretOffset = document.GetLineByNumber(line).Offset + "    create".Length;
+                window.KeyPressQwerty(PhysicalKey.Tab, RawInputModifiers.None);
+                await Until(() => Line() != "    create the jar");
+                Assert.Equal("    create   the jar", Line());
+
+                Assert.DoesNotContain('\t', document.Text);
+            }
+            finally
+            {
+                window.Close();
+            }
+        });
+
     [Fact]
     public Task a_caret_beside_a_bracket_marks_its_partner_and_moving_off_clears_it() =>
         HeadlessShell.RunAsync(async () =>

@@ -13,7 +13,7 @@ using System.Text.RegularExpressions;
 
 namespace PaneHost.Shell;
 
-/// <summary>An error rendered for an author: what the Game Errors row and the Diagnosis tab show.</summary>
+/// <summary>An error rendered for an author: what the Game errors tab's row and its explanation show.</summary>
 /// <param name="Title">A short plain-language restatement.</param>
 /// <param name="Explanation">What happened, in IF-authoring terms; null when no rule matched.</param>
 /// <param name="Fix">How to fix it; null when no rule matched.</param>

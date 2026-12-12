@@ -2,8 +2,12 @@
 //
 // ADR-297's live flip is the reason the brushes are mutable and shared: every
 // drawn surface holds the same instance, so changing a token's Color is the
-// whole repaint path — no rebuild, no reload, no re-parse. The values are
-// tools/ide/SharpeeIDE/Theme.swift's, light and dark, verbatim.
+// whole repaint path — no rebuild, no reload, no re-parse. The values began as
+// tools/ide/SharpeeIDE/Theme.swift's, light and dark. The three text colours
+// have since moved (2026-12-12): the light theme's main and secondary text
+// are black and its faintest text is near black; the dark theme's two greys
+// moved a step toward its text. The testing page and the Docs tab carry the same values
+// (web/testing-surface/src/surface.css, web/docs-tab/src/docs.css).
 //
 // Public interface: ThemeTokens (the brushes, Apply, IsDark, Changed).
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
@@ -41,9 +45,9 @@ public static class ThemeTokens
     public static readonly SolidColorBrush EditorBackground = Define("editorBackground", 0xEFF1F5, 0x1E1F26);
     public static readonly SolidColorBrush PlayBackground = Define("playBackground", 0xE6E9EF, 0x13141A);
     public static readonly SolidColorBrush Border = Define("border", 0xACB0BE, 0x3A3C48);
-    public static readonly SolidColorBrush Foreground = Define("foreground", 0x4C4F69, 0xD8D9E0);
-    public static readonly SolidColorBrush ForegroundDim = Define("foregroundDim", 0x6C6F85, 0x8E90A0);
-    public static readonly SolidColorBrush ForegroundFaint = Define("foregroundFaint", 0x9CA0B0, 0x5C5F6D);
+    public static readonly SolidColorBrush Foreground = Define("foreground", 0x000000, 0xD8D9E0);
+    public static readonly SolidColorBrush ForegroundDim = Define("foregroundDim", 0x000000, 0xA6A8B6);
+    public static readonly SolidColorBrush ForegroundFaint = Define("foregroundFaint", 0x24273A, 0x8E90A0);
     public static readonly SolidColorBrush Accent = Define("accent", 0x1E66F5, 0x89B4FA);
     public static readonly SolidColorBrush StatusBarText = Define("statusBarText", 0xEFF1F5, 0x11131A);
 
@@ -65,6 +69,15 @@ public static class ThemeTokens
 
     /// <summary>The badge red the tab strip's counts use — not a Theme.swift token; the spike's own.</summary>
     public static readonly SolidColorBrush BadgeBackground = Define("badgeBackground", 0xD20F39, 0xF38BA8);
+
+    /// <summary>Ink for a note about something the author still owes, such as a room with no description (ADR-360 D7, D8).</summary>
+    public static readonly SolidColorBrush Warning = Define("warning", 0xDF8E1D, 0xF9E2AF);
+
+    /// <summary>
+    /// The yellow behind a tab's explainer (ADR-411 D8). The light value is the layout
+    /// canvas's own; the dark one is the same yellow, dimmed to sit on the dark chrome.
+    /// </summary>
+    public static readonly SolidColorBrush ExplainerBackground = Define("explainerBackground", 0xFFF3BF, 0x4A4324);
 
     public static int TokenCount => All.Count;
 

@@ -9,11 +9,12 @@
 // IT IS A CONVENIENCE, NEVER A SOURCE OF TRUTH. A missing, unreadable or stale file is a
 // normal state: the shell opens with nothing and says so. Nothing here throws outward.
 //
-// Also the Play header's two settings, Play after build and the theme pick, which the macOS
-// head keeps in its own per-user state for the same reason; and each story's open files, so
-// switching stories swaps the editor's set rather than discarding it (#390).
+// Also the Play header's theme pick, which the macOS head keeps in its own per-user state
+// for the same reason; and each story's open files, so switching stories swaps the editor's
+// set rather than discarding it (#390). A `playAfterBuild` entry that 2.0.2 wrote is left in
+// the file unread: its setting is gone (ADR-411 D11, D13).
 //
-// Public interface: ShellState — LastStoryFile, Recent, PlayAfterBuild, ReopenLastStory,
+// Public interface: ShellState — LastStoryFile, Recent, ReopenLastStory,
 // Appearance, FontFamily, FontScale, PlayThemeChoice, Layout, OpenFilesOf, RememberOpenFiles, StoryOpenFiles.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
@@ -103,17 +104,6 @@ public static class ShellState
                 json["recent"] = new JsonArray(recent.Take(RecentLimit).Select(p => (JsonNode)p!).ToArray());
             });
         }
-    }
-
-    /// <summary>
-    /// Whether a successful build loads into the Play pane — the Play header's "Play after
-    /// build" toggle. On unless the author turned it off; the macOS head keeps the same
-    /// value in its session state.
-    /// </summary>
-    public static bool PlayAfterBuild
-    {
-        get => ReadObject()?["playAfterBuild"] is JsonValue stored && stored.TryGetValue<bool>(out var on) ? on : true;
-        set => Update(json => json["playAfterBuild"] = value);
     }
 
     /// <summary>
@@ -212,19 +202,22 @@ public static class ShellState
             };
         });
 
+    /// <summary>The entry 3.0.0 keeps its layout under. Not `layout`, which is 2.0.2's and is never read or written (ADR-411 D11).</summary>
+    private const string LayoutKey = "windowLayout";
+
     /// <summary>
-    /// The shell's remembered visual state — window frame, pane widths, pane visibility and
-    /// the right panel's tab (<see cref="ShellLayout"/>) — or null when none was ever saved
-    /// or the state file cannot be read. Setting it replaces what was stored and keeps every
-    /// other key.
+    /// The shell's remembered visual state — window frame, divide, the top group's fold and
+    /// the work tab (<see cref="ShellLayout"/>) — or null when none was ever saved or the
+    /// state file cannot be read. Setting it replaces what was stored and keeps every other
+    /// key, a `layout` entry left by 2.0.2 among them.
     /// </summary>
     public static ShellLayout? Layout
     {
-        get => ReadObject()?["layout"] is JsonObject stored ? ShellLayout.FromJson(stored) : null;
+        get => ReadObject()?[LayoutKey] is JsonObject stored ? ShellLayout.FromJson(stored) : null;
         set => Update(json =>
         {
-            if (value is null) json.Remove("layout");
-            else json["layout"] = value.ToJson();
+            if (value is null) json.Remove(LayoutKey);
+            else json[LayoutKey] = value.ToJson();
         });
     }
 

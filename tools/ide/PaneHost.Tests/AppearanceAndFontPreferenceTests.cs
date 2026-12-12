@@ -165,24 +165,48 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
 
     // ── Font (FontFamilyTests.swift, FontPreference.swift) ──────────────────
 
+    /// <summary>The Font menu's families, in order: the two system ones, then the five bundled for David's comparison.</summary>
+    private static readonly string[] FamilyTitles =
+    {
+        "Courier", "SF Mono", "Courier Prime", "iA Writer Mono", "IBM Plex Mono", "Atkinson Hyperlegible Mono", "Fira Code",
+    };
+
+    /// <summary>The family items' check marks when the one at <paramref name="index"/> is the stored family.</summary>
+    private static bool[] CheckedAt(int index) => FamilyTitles.Select((_, at) => at == index).ToArray();
+
     [Fact]
     public void the_families_and_sizes_drive_the_menu_in_order()
     {
-        Assert.Equal(new[] { "Courier", "SF Mono", "Arial", "Georgia" }, FontPreference.Families.Select(FontPreference.DisplayName));
+        Assert.Equal(FamilyTitles, FontPreference.Families.Select(FontPreference.DisplayName));
         Assert.Equal(new[] { "Small", "Medium", "Large", "Extra Large" }, FontPreference.Scales.Select(FontPreference.DisplayName));
         Assert.Equal(new double[] { 11, 13, 15, 17 }, FontPreference.Scales.Select(FontPreference.PointSize));
     }
 
     [Fact]
-    public void the_default_is_georgia_at_medium_and_corrupt_values_fall_back_to_it()
+    public void the_default_is_courier_at_medium_and_corrupt_values_fall_back_to_it()
     {
-        Assert.Equal(FontFamilyChoice.Georgia, FontPreference.Family);
+        Assert.Equal(FontFamilyChoice.Courier, FontPreference.Family);
         Assert.Equal(FontScale.Md, FontPreference.Scale);
 
+        // A stored SF Mono first, so that falling back to Courier is a change and not the starting state.
+        File.WriteAllText(StateFile, new JsonObject { ["fontFamily"] = "sfMono" }.ToJsonString());
+        Assert.Equal(FontFamilyChoice.SfMono, FontPreference.Family);
+
         File.WriteAllText(StateFile, new JsonObject { ["fontFamily"] = "papyrus", ["fontScale"] = "huge" }.ToJsonString());
-        Assert.Equal(FontFamilyChoice.Georgia, FontPreference.Family);
+        Assert.Equal(FontFamilyChoice.Courier, FontPreference.Family);
         Assert.Equal(FontScale.Md, FontPreference.Scale);
         Assert.Equal(13, FontPreference.PanelSize);
+    }
+
+    [Theory]
+    [InlineData("georgia")]
+    [InlineData("arial")]
+    public void a_stored_proportional_family_this_head_no_longer_offers_reads_as_courier(string retired)
+    {
+        File.WriteAllText(StateFile, new JsonObject { ["fontFamily"] = retired }.ToJsonString());
+
+        Assert.Equal(FontFamilyChoice.Courier, FontPreference.Family);
+        Assert.StartsWith("Courier New, ", FontPreference.FaceChain(FontPreference.Family));
     }
 
     [Fact]
@@ -206,12 +230,12 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
                 Assert.Equal(scale, FontPreference.Scale);
                 Assert.Equal(FontPreference.PointSize(scale), FontPreference.PanelSize);
             }
-            Assert.Equal(8, announced);
-            Assert.Equal("georgia", Stored()["fontFamily"]!.GetValue<string>());
+            Assert.Equal(FontPreference.Families.Count + FontPreference.Scales.Count, announced);
+            Assert.Equal("firaCode", Stored()["fontFamily"]!.GetValue<string>());
             Assert.Equal("xl", Stored()["fontScale"]!.GetValue<string>());
 
-            FontPreference.Family = FontFamilyChoice.SfMono;
-            Assert.Equal("sfMono", Stored()["fontFamily"]!.GetValue<string>());
+            FontPreference.Family = FontFamilyChoice.Courier;
+            Assert.Equal("courier", Stored()["fontFamily"]!.GetValue<string>());
             }
             finally
             {
@@ -220,25 +244,70 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
             return Task.CompletedTask;
         });
 
+    // The words are written out here, not read from the table: a typo in the table would
+    // otherwise be written and read back by the same typo.
+    [Theory]
+    [InlineData(FontFamilyChoice.Courier, "courier")]
+    [InlineData(FontFamilyChoice.SfMono, "sfMono")]
+    [InlineData(FontFamilyChoice.CourierPrime, "courierPrime")]
+    [InlineData(FontFamilyChoice.IaWriterMono, "iaWriterMono")]
+    [InlineData(FontFamilyChoice.IbmPlexMono, "ibmPlexMono")]
+    [InlineData(FontFamilyChoice.AtkinsonHyperlegibleMono, "atkinsonHyperlegibleMono")]
+    [InlineData(FontFamilyChoice.FiraCode, "firaCode")]
+    public Task each_family_is_stored_under_its_own_word_and_that_word_reads_back_as_it(FontFamilyChoice family, string word) =>
+        HeadlessShell.RunAsync(() =>
+        {
+            // Another family first, so the write under test changes the file.
+            var other = family == FontFamilyChoice.SfMono ? FontFamilyChoice.Courier : FontFamilyChoice.SfMono;
+            FontPreference.Family = other;
+            Assert.NotEqual(word, Stored()["fontFamily"]!.GetValue<string>());
+
+            FontPreference.Family = family;
+            Assert.Equal(word, Stored()["fontFamily"]!.GetValue<string>());
+
+            // The word alone, as a file written by an earlier launch holds it.
+            Store("fontFamily", word);
+            Assert.Equal(family, FontPreference.Family);
+            return Task.CompletedTask;
+        });
+
+    [Fact]
+    public void the_family_table_is_sound_and_a_table_with_a_fault_is_named()
+    {
+        var sound = Enum.GetValues<FontFamilyChoice>().Select(choice => (choice, choice.ToString())).ToArray();
+        Assert.Null(FontPreference.CatalogProblem(sound));
+
+        // A choice with no row: it could be picked and never drawn.
+        var missing = sound.Where(row => row.choice != FontFamilyChoice.FiraCode);
+        Assert.Equal("FontPreference.Catalog must hold exactly one row for FiraCode; it holds 0.", FontPreference.CatalogProblem(missing));
+
+        // A choice with two rows.
+        var twice = sound.Append((FontFamilyChoice.Courier, "courierAgain"));
+        Assert.Equal("FontPreference.Catalog must hold exactly one row for Courier; it holds 2.", FontPreference.CatalogProblem(twice));
+
+        // Two families under one word: the second would read back as the first.
+        var shared = sound.Select(row => row.choice == FontFamilyChoice.SfMono ? (row.choice, "Courier") : row);
+        Assert.Equal("FontPreference.Catalog stores two families under the word \"Courier\".", FontPreference.CatalogProblem(shared));
+    }
+
     /// <summary>A control's font family as the comma-separated chain it was built from.</summary>
     private static string Chain(Avalonia.Media.FontFamily family) => string.Join(", ", family.FamilyNames);
 
     [Fact]
-    public void a_fixed_pitch_family_falls_back_to_fixed_pitch_faces_only()
+    public void every_family_falls_back_to_fixed_pitch_faces_only()
     {
         // SF Mono is not registered system-wide on macOS, so its chain must not end in a
-        // proportional face; nor may Courier's.
-        foreach (var family in new[] { FontFamilyChoice.SfMono, FontFamilyChoice.Courier })
+        // proportional face; nor may Courier's. Every family the menu offers is held to it.
+        foreach (var family in FontPreference.Families)
         {
             var chain = FontPreference.FaceChain(family);
             Assert.EndsWith(FontPreference.MonoChain, chain);
             Assert.DoesNotContain("serif", chain.Replace("monospace", ""));
             Assert.DoesNotContain("Arial", chain);
+            Assert.DoesNotContain("Georgia", chain);
         }
         Assert.StartsWith("SF Mono, ", FontPreference.FaceChain(FontFamilyChoice.SfMono));
         Assert.StartsWith("Courier New, ", FontPreference.FaceChain(FontFamilyChoice.Courier));
-        Assert.StartsWith("Arial, ", FontPreference.FaceChain(FontFamilyChoice.Arial));
-        Assert.StartsWith("Georgia, ", FontPreference.FaceChain(FontFamilyChoice.Georgia));
     }
 
     [Fact]
@@ -259,15 +328,15 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
         });
 
     [Fact]
-    public Task the_window_opens_in_the_stored_font_and_a_choice_reaches_the_editor_and_the_logs() =>
+    public Task the_window_opens_in_the_stored_font_and_a_choice_reaches_the_editor_and_the_build_log() =>
         HeadlessShell.RunAsync(() =>
         {
-            FontPreference.Family = FontFamilyChoice.Arial;
+            FontPreference.Family = FontFamilyChoice.SfMono;
             FontPreference.Scale = FontScale.Lg;
             var window = Window();
             try
             {
-                Assert.Equal(FontPreference.FaceChain(FontFamilyChoice.Arial), Chain(window.Editor.FontFamily));
+                Assert.Equal(FontPreference.FaceChain(FontFamilyChoice.SfMono), Chain(window.Editor.FontFamily));
                 Assert.Equal(15, window.Editor.FontSize);
 
                 FontPreference.Family = FontFamilyChoice.Courier;
@@ -278,8 +347,6 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
                 Assert.Equal(17, window.Editor.FontSize);
                 Assert.Equal(courier, Chain(window.BuildLog.FontFamily));
                 Assert.Equal(17, window.BuildLog.FontSize);
-                Assert.Equal(courier, Chain(window.BottomText.FontFamily));
-                Assert.Equal(17, window.BottomText.FontSize);
             }
             finally
             {
@@ -297,17 +364,23 @@ public sealed class AppearanceAndFontPreferenceTests : IDisposable
         HeadlessShell.RunAsync(() =>
         {
             var window = Window();
-            Assert.Equal(new[] { "Courier", "SF Mono", "Arial", "Georgia" }, window.FontFamilyItems.Select(i => i.Item.Header));
+            Assert.Equal(FamilyTitles, window.FontFamilyItems.Select(i => i.Item.Header));
             Assert.Equal(new[] { "Small", "Medium", "Large", "Extra Large" }, window.FontScaleItems.Select(i => i.Item.Header));
-            Assert.Equal(new[] { false, false, false, true }, window.FontFamilyItems.Select(i => i.Item.IsChecked));
+            Assert.Equal(CheckedAt(0), window.FontFamilyItems.Select(i => i.Item.IsChecked));
             Assert.Equal(new[] { false, true, false, false }, window.FontScaleItems.Select(i => i.Item.IsChecked));
 
             FontPreference.Family = FontFamilyChoice.SfMono;
             FontPreference.Scale = FontScale.Sm;
             window.RefreshFontMenu();
 
-            Assert.Equal(new[] { false, true, false, false }, window.FontFamilyItems.Select(i => i.Item.IsChecked));
+            Assert.Equal(CheckedAt(1), window.FontFamilyItems.Select(i => i.Item.IsChecked));
             Assert.Equal(new[] { true, false, false, false }, window.FontScaleItems.Select(i => i.Item.IsChecked));
+
+            // A bundled family, picked through its own menu item, is the one checked.
+            var fira = window.FontFamilyItems.Single(i => i.Family == FontFamilyChoice.FiraCode);
+            FontPreference.Family = fira.Family;
+            window.RefreshFontMenu();
+            Assert.Equal(CheckedAt(FamilyTitles.Length - 1), window.FontFamilyItems.Select(i => i.Item.IsChecked));
             window.Close();
             return Task.CompletedTask;
         });

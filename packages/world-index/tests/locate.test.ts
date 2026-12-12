@@ -150,7 +150,7 @@ describe('a .story input publishes each phrase at its own span', () => {
   it("places scullery's whetstone at line 19, columns 3 to 12", () => {
     const document = analysis(analyzeStoryIR(SCULLERY, 'test', lookup, compileFile));
     expect(document.schema).toBe(WORLD_INDEX_SCHEMA);
-    expect(document.schema).toBe('world-index/4');
+    expect(document.schema).toBe('world-index/5');
 
     const whetstone = document.incomplete.edges.find(
       (edge) => edge.phrase === 'whetstone' && edge.site.key === 'scullery.description',
@@ -253,7 +253,7 @@ describe('a built IR publishes no `at`', () => {
 
     const directory = scratch({ 'scullery.ir.json': JSON.stringify(compileFile(SCULLERY)) });
     const fromIR = analysis(analyzeStoryIR(join(directory, 'scullery.ir.json'), 'test', lookup, compileFile));
-    expect(fromIR.schema).toBe('world-index/4');
+    expect(fromIR.schema).toBe('world-index/5');
     const all = records(fromIR.incomplete);
     expect(all.length).toBe(records(fromSource.incomplete).length);
     expect(all.filter((record) => 'at' in record)).toEqual([]);

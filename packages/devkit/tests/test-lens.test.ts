@@ -91,7 +91,7 @@ describe('sharpee test — the examinable lens tier on scullery (ADR-408 D8, OB-
     const heading = stderr.indexOf('Examinable lens:');
     expect(heading).toBeGreaterThan(0);
     expect(stderr.slice(heading).join('\n')).toContain('from: Scullery description at scullery.story:18');
-    expect(stderr.slice(heading).join('\n')).toContain('Absence is not proof');
+    expect(stderr.slice(heading).join('\n')).toContain('A clean list is not proof');
   }, 120_000);
 });
 

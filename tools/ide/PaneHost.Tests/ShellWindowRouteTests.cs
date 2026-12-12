@@ -87,62 +87,84 @@ public sealed class ShellWindowRouteTests : IDisposable
     // ── Test ▸ Run Tests (parity row 41) ────────────────────────────────────
 
     [Fact]
-    public Task run_tests_presses_the_testing_tabs_run_button_so_the_tree_run_streams_there() =>
+    public Task run_tests_calls_the_testing_pages_own_run_and_leaves_the_work_tab_where_it_was() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             await window.OpenProjectAsync(Story("larder", built: true));
-            door.Answer = (view, script) => script == ShellWindow.RunButtonClick ? "\"clicked\"" : null;
+            door.Answer = (view, script) => script == ShellWindow.StartRunScript ? "\"started\"" : null;
+            Assert.Equal((int)ShellWindow.RightTab.Play, window.RightTabs.ActiveIndex);
 
-            await window.RunTestsAsync();
+            var started = await window.RunTestsAsync();
 
-            Assert.True(window.TestingWeb.IsVisible, "Run Tests brings the Testing tab forward");
-            Assert.Equal((int)ShellWindow.RightTab.Testing, window.RightTabs.ActiveIndex);
-            var click = Assert.Single(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
-            Assert.Same(window.TestingWeb, click.View);
+            Assert.True(started);
+            var call = Assert.Single(door.Scripts, s => s.Script == ShellWindow.StartRunScript);
+            Assert.Same(window.TestingWeb, call.View);
+            // A run can be started from any tab (ADR-411 D4): Play is still the tab showing.
+            Assert.Equal((int)ShellWindow.RightTab.Play, window.RightTabs.ActiveIndex);
+            Assert.True(window.PlayWeb.IsVisible);
+            Assert.False(window.TestingWeb.IsVisible);
             Assert.DoesNotContain(door.Scripts, s => s.Script.Contains("sharpee test", StringComparison.Ordinal));
             window.Close();
         });
 
     [Fact]
-    public Task run_tests_on_an_unbuilt_story_says_to_build_and_presses_nothing() =>
+    public Task run_tests_on_an_unbuilt_story_says_to_build_and_calls_nothing() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             await window.OpenProjectAsync(Story("pantry", built: false));
 
-            await window.RunTestsAsync();
+            var started = await window.RunTestsAsync();
 
-            Assert.DoesNotContain(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
-            Assert.Contains("tests: build the story first", window.BottomText.Text, StringComparison.Ordinal);
+            Assert.False(started);
+            Assert.DoesNotContain(door.Scripts, s => s.Script == ShellWindow.StartRunScript);
+            Assert.Contains("tests: build the story first", window.BuildLog.Text, StringComparison.Ordinal);
             window.Close();
         });
 
     [Fact]
-    public Task run_tests_with_no_run_button_on_the_page_reports_it_is_not_ready() =>
+    public Task run_tests_on_a_page_that_offers_no_run_reports_it_is_not_ready() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             await window.OpenProjectAsync(Story("larder", built: true));
-            door.Answer = (_, script) => script == ShellWindow.RunButtonClick ? "\"unavailable\"" : null;
+            door.Answer = (_, script) => script == ShellWindow.StartRunScript ? "\"unavailable\"" : null;
 
-            await window.RunTestsAsync(awaitFinish: true);
+            var started = await window.RunTestsAsync(awaitFinish: true);
 
-            Assert.Single(door.Scripts, s => s.Script == ShellWindow.RunButtonClick);
-            Assert.Contains("Run button is not ready", window.BottomText.Text, StringComparison.Ordinal);
+            Assert.False(started);
+            Assert.Single(door.Scripts, s => s.Script == ShellWindow.StartRunScript);
+            Assert.Contains("the Tests page is not ready", window.BuildLog.Text, StringComparison.Ordinal);
+            window.Close();
+        });
+
+    [Fact]
+    public Task run_tests_while_the_page_is_running_or_replaying_says_so_and_starts_nothing() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            door.Answer = (_, script) => script == ShellWindow.StartRunScript ? "\"busy\"" : null;
+
+            var started = await window.RunTestsAsync(awaitFinish: true);
+
+            Assert.False(started);
+            Assert.Contains("a run or a replay is under way", window.BuildLog.Text, StringComparison.Ordinal);
             window.Close();
         });
 
     // ── the window itself ──────────────────────────────────────────────────
 
     [Fact]
-    public Task the_window_builds_headless_and_configures_its_three_panes_on_the_door() =>
+    public Task the_window_builds_headless_and_configures_its_four_panes_on_the_door() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
             await Task.Yield();
 
-            Assert.Equal(3, door.ConfiguredCount);
+            // Play, Tests, Docs, and the Test run log.
+            Assert.Equal(4, door.ConfiguredCount);
             window.Close();
         });
 
@@ -196,6 +218,48 @@ public sealed class ShellWindowRouteTests : IDisposable
 
             Assert.Equal("whetstone", window.Editor.SelectedText);
             Assert.Equal(3, window.Editor.TextArea.Caret.Line);
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_source_post_bands_the_line_it_lands_on_and_keeps_the_phrase_selected() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            Assert.Null(window.Revealed.Line);
+
+            door.Post(window.TestingWeb, "testingSurface", WhetstonePost, door.Opened[^1].LoadId);
+            await Settle();
+
+            // The band is on the phrase's line, and the selection the card asked for is still there.
+            Assert.Equal(3, window.Revealed.Line);
+            Assert.Same(window.Editor.Document, window.Revealed.Document);
+            Assert.Equal("whetstone", window.Editor.SelectedText);
+
+            // The author clicking elsewhere takes the band away.
+            window.Editor.CaretOffset = 0;
+            Assert.Null(window.Revealed.Line);
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_source_post_for_a_line_the_file_no_longer_has_lands_on_its_last_line() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, door) = Window();
+            await window.OpenProjectAsync(Story("larder", built: true));
+            var document = window.Editor.Document;
+            Assert.True(document.LineCount < 9999);
+
+            // A place from an older build than the text: far past the end, phrase and all.
+            door.Post(window.TestingWeb, "testingSurface",
+                "{\"openSource\":{\"file\":null,\"line\":9999,\"column\":999,\"length\":9}}", door.Opened[^1].LoadId);
+            await Settle();
+
+            Assert.Equal(document.LineCount, window.Editor.TextArea.Caret.Line);
+            Assert.Equal(document.LineCount, window.Revealed.Line);
+            Assert.Equal(string.Empty, window.Editor.SelectedText);
             window.Close();
         });
 
@@ -382,7 +446,7 @@ public sealed class ShellWindowRouteTests : IDisposable
     // ── #484: open, save, build, pane switch ───────────────────────────────
 
     [Fact]
-    public Task opening_a_built_story_serves_its_bundle_to_all_three_panes_and_remembers_it() =>
+    public Task opening_a_built_story_serves_its_bundle_to_all_four_panes_and_remembers_it() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
@@ -392,14 +456,17 @@ public sealed class ShellWindowRouteTests : IDisposable
 
             Assert.Single(door.Opened);
             Assert.True(door.IsOpen);
+            // The Test run log loads before the Testing page that feeds it.
             Assert.Equal(
                 new[]
                 {
                     $"{PaneServer.PlayScheme}/index.html",
                     $"{PaneServer.DocsScheme}/index.html",
+                    $"{PaneServer.PlayScheme}/{PaneServer.TestRunLogPage}",
                     $"{PaneServer.PlayScheme}/index-testing.html",
                 },
                 door.Navigations.Select(n => n.Uri.AbsolutePath.TrimStart('/')));
+            Assert.Same(window.TestRunWeb, door.Navigations[^2].View);
             Assert.Same(window.TestingWeb, door.Navigations[^1].View);
             Assert.Equal(LarderText, window.Editor.Text);
             Assert.Equal(larder.StoryFile, ShellState.LastStoryFile);
@@ -408,15 +475,20 @@ public sealed class ShellWindowRouteTests : IDisposable
         });
 
     [Fact]
-    public Task opening_an_unbuilt_story_serves_the_docs_pane_alone() =>
+    public Task opening_an_unbuilt_story_serves_the_docs_pane_and_the_test_run_log_and_no_story_page() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, door) = Window();
 
             await window.OpenProjectAsync(Story("pantry", built: false));
 
-            Assert.Equal(new[] { $"{PaneServer.DocsScheme}/index.html" }, door.Navigations.Select(n => n.Uri.AbsolutePath.TrimStart('/')));
+            // Neither needs the story's bundle: the docs, and the log, which says "not run yet".
+            Assert.Equal(
+                new[] { $"{PaneServer.DocsScheme}/index.html", $"{PaneServer.PlayScheme}/{PaneServer.TestRunLogPage}" },
+                door.Navigations.Select(n => n.Uri.AbsolutePath.TrimStart('/')));
             Assert.Same(window.DocsWeb, door.Navigations[0].View);
+            Assert.Same(window.TestRunWeb, door.Navigations[1].View);
+            Assert.False(window.TestRunButtonEnabled, "there is no Testing page to run in");
             Assert.True(window.DocsWeb.IsVisible);
             Assert.False(window.TestingWeb.IsVisible);
             Assert.Equal("not built", window.BuildPill.Text);
@@ -494,8 +566,10 @@ public sealed class ShellWindowRouteTests : IDisposable
         return StoryProject.Resolve(Path.Combine(folder, "scullery.story"))!;
     }
 
+    // A story that does not compile is stopped by the build's own check (ADR-411 D13), so
+    // `sharpee build` never runs on it.
     [Fact]
-    public Task a_build_that_fails_says_so_and_does_not_serve_the_panes_again() =>
+    public Task a_build_whose_check_fails_says_so_and_does_not_serve_the_panes_again() =>
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var (window, door) = Window();
@@ -503,12 +577,53 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.OpenProjectAsync(broken);
             var served = door.Opened.Count;
 
-            await window.BuildAsync();
+            var outcome = await window.BuildAsync();
 
-            Assert.Equal("build failed", window.BuildPill.Text);
+            Assert.Equal(ShellWindow.BuildOutcome.StoppedAtCheck, outcome);
+            Assert.Equal("gate errors", window.BuildPill.Text);
+            Assert.Contains("build: the check found errors, so the story was not built.", window.BuildLog.Text);
+            Assert.DoesNotContain("$ sharpee build", window.BuildLog.Text);
             Assert.False(broken.IsBuilt);
             Assert.Equal(served, door.Opened.Count);
             Assert.DoesNotContain("✓ Build succeeded.", window.BuildLog.Text);
+            window.Close();
+        }));
+
+    // The other way a build fails: its check is clean and `sharpee build` itself fails —
+    // here because the bundle's output file cannot be written. The game error and the
+    // report group are still reset, Problems lists nothing, and the panes keep the last
+    // good build.
+    [Fact]
+    public Task a_build_that_fails_after_a_clean_check_says_so_resets_what_it_can_and_keeps_the_last_good_build() =>
+        HeadlessShell.RunAsync(() => WithToolchain(async () =>
+        {
+            var (window, door) = Window();
+            var project = Scullery();
+            await window.OpenProjectAsync(project);
+            Assert.True(project.IsBuilt);
+            var bundleFile = Path.Combine(project.WebBundle!, "game.js");
+            File.Delete(bundleFile);
+            Directory.CreateDirectory(bundleFile);
+            window.AddPlayError(PlayErrorSymbolicator.Symbolicate("RoomIds is not defined", Path.Combine(_scratch, "no-bundle")));
+            await Settle();
+            Assert.True(window.ReportGroupOpen);
+            var served = door.Opened.Count;
+            var rooms = window.WorldMap.RoomCount;
+
+            var outcome = await window.BuildAsync();
+
+            Assert.Equal(ShellWindow.BuildOutcome.Failed, outcome);
+            // The Tests page was asked to reset its run before the build was tried.
+            Assert.Single(door.Scripts, s => ReferenceEquals(s.View, window.TestingWeb) && s.Script == ShellWindow.ResetRunScript);
+            Assert.Equal("build failed", window.BuildPill.Text);
+            Assert.Contains("— build exited 1", window.BuildLog.Text);
+            Assert.DoesNotContain("build: the check found errors", window.BuildLog.Text);
+            Assert.Empty(window.ProblemRows);
+            Assert.Equal(0, window.PlayErrorCount);
+            Assert.False(window.ReportGroupOpen);
+            Assert.Equal(served, door.Opened.Count);
+            Assert.True(window.PlayHeader.IsStoryLoaded);
+            Assert.Equal(rooms, window.WorldMap.RoomCount);
             window.Close();
         }));
 
@@ -528,7 +643,9 @@ public sealed class ShellWindowRouteTests : IDisposable
 
             Assert.Contains("build: another command is already running.", window.BuildLog.Text);
             Assert.Contains("check: another command is already running.", window.BuildLog.Text);
-            Assert.Equal(1, window.BuildLog.Text!.Split('\n').Count(l => l.StartsWith("$ sharpee build")));
+            // Two builds ran: the open's own (ADR-411 D11) and the first one pressed. The
+            // second press was refused.
+            Assert.Equal(2, window.BuildLog.Text!.Split('\n').Count(l => l.StartsWith("$ sharpee build")));
             Assert.True(project.IsBuilt);
             window.Close();
         }));
@@ -560,7 +677,11 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.ComposeAsync();
 
             Assert.Equal("gate errors", window.BuildPill.Text);
-            Assert.DoesNotContain(": 0 problem(s)", window.BuildLog.Text);
+            // The open's build checked the clean file; the check asked for here is the last
+            // one in the Build tab, and it read the buffer's broken line.
+            var lastCheck = window.BuildLog.Text!.Split('\n').Last(line => line.StartsWith("— check exited", StringComparison.Ordinal));
+            Assert.DoesNotContain(": 0 problem(s)", lastCheck);
+            Assert.NotEmpty(window.ProblemRows);
             Assert.Equal(onDisk, File.ReadAllText(project.StoryFile));
             window.Close();
         }));
@@ -594,12 +715,13 @@ public sealed class ShellWindowRouteTests : IDisposable
             window.Close();
         }));
 
-    // Row 41's real path: Run Tests presses the Testing tab's Run button; the page posts its run
-    // request (the recording door answers the click by posting it, as the page's button does);
-    // the real toolchain's `sharpee test … --tree --json` streams into the run column line by
+    // Row 41's real path: Run Tests calls the Testing page's own run; the page posts its run
+    // request (the recording door answers the call by posting it, as the page's run does);
+    // the real toolchain's `sharpee test … --tree --json` streams into the page line by
     // line, every line whole, closed by `run-end`, and the exit lands behind the stream.
+    // A passing run leaves the report group folded (ADR-411 D10).
     [Fact]
-    public Task running_a_built_storys_tests_streams_the_tree_run_into_the_testing_tab() =>
+    public Task running_a_built_storys_tests_streams_the_tree_run_into_the_testing_page() =>
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var (window, door) = Window();
@@ -607,15 +729,16 @@ public sealed class ShellWindowRouteTests : IDisposable
             await window.BuildAsync();
             door.Answer = (view, script) =>
             {
-                if (script != ShellWindow.RunButtonClick) return null;
+                if (script != ShellWindow.StartRunScript) return null;
                 var load = door.Opened[^1].LoadId;
                 Dispatcher.UIThread.Post(() => door.Post(window.TestingWeb, "testingSurface", "{\"run\":true}", load));
-                return "\"clicked\"";
+                return "\"started\"";
             };
 
             await window.RunTestsAsync(awaitFinish: true);
 
             Assert.Equal("tests passed", window.StatusText.Text);
+            Assert.False(window.ReportGroupOpen, "a passing run opens nothing");
             var lines = door.Scripts
                 .Where(s => s.Script.Contains("runLine(l)", StringComparison.Ordinal))
                 .SelectMany(s => RunLinesOf(s.Script))
@@ -626,7 +749,7 @@ public sealed class ShellWindowRouteTests : IDisposable
             var exit = door.Scripts.FindIndex(s => s.Script.Contains("runExit(true)", StringComparison.Ordinal));
             var lastBatch = door.Scripts.FindLastIndex(s => s.Script.Contains("runLine(l)", StringComparison.Ordinal));
             Assert.True(exit > lastBatch, "the exit lands behind the stream's last batch");
-            Assert.Contains("line(s) streamed into the Testing tab", window.BuildLog.Text);
+            Assert.Contains("line(s) streamed into the Tests page", window.BuildLog.Text);
             window.Close();
         }));
 
@@ -649,12 +772,16 @@ public sealed class ShellWindowRouteTests : IDisposable
             {
                 var (window, door) = Window();
                 var project = Scullery();
-                await window.OpenProjectAsync(project);
                 Assert.False(project.IsBuilt);
-                Assert.DoesNotContain(door.Navigations, n => n.View == window.TestingWeb);
+                // Opening builds (ADR-411 D11): the open serves the story's first bundle.
+                await window.OpenProjectAsync(project);
+                Assert.True(project.IsBuilt);
+                Assert.Single(door.Opened);
+                var firstLoad = door.Opened[^1].LoadId;
 
                 await window.BuildAsync();
 
+                Assert.NotEqual(firstLoad, door.Opened[^1].LoadId);
                 Assert.True(project.IsBuilt);
                 Assert.Equal("built", window.BuildPill.Text);
                 Assert.Contains("✓ Build succeeded.", window.BuildLog.Text);
@@ -679,9 +806,13 @@ public sealed class ShellWindowRouteTests : IDisposable
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public Task the_rail_glyphs_ink_differs_from_the_rail_in_either_palette(bool dark) =>
+    public Task the_fold_chevrons_ink_differs_from_its_strip_in_either_palette(bool dark) =>
         HeadlessShell.RunAsync(async () =>
         {
+            // The rail and its glyph are gone (ADR-411 D2); what shows and hides the project
+            // list now is the chevron on the top group's strip, so the defect this guards
+            // against (a control drawn in ink that vanishes into its background) is read
+            // off that strip.
             var wasDark = ThemeTokens.IsDark;
             try
             {
@@ -689,11 +820,12 @@ public sealed class ShellWindowRouteTests : IDisposable
                 ThemeTokens.Apply(dark);
                 await Settle();
 
-                var ink = Assert.IsAssignableFrom<ISolidColorBrush>(window.ProjectToggle.Foreground).Color;
-                var rail = Assert.IsAssignableFrom<ISolidColorBrush>(window.Rail.Background).Color;
+                Assert.NotEqual(StripChevron.None, window.TopTabs.Chevron);
+                var ink = TabStripView.ChevronInk.Color;
+                var rail = TabStripView.StripBackground.Color;
                 // The probe's threshold: a summed channel distance under 90 read as invisible.
                 Assert.True(Math.Abs(ink.R - rail.R) + Math.Abs(ink.G - rail.G) + Math.Abs(ink.B - rail.B) > 90,
-                    $"ink {ink} on rail {rail} in the {(dark ? "dark" : "light")} palette");
+                    $"ink {ink} on strip {rail} in the {(dark ? "dark" : "light")} palette");
                 window.Close();
             }
             finally
@@ -703,33 +835,38 @@ public sealed class ShellWindowRouteTests : IDisposable
         });
 
     [Fact]
-    public Task collapsing_the_project_pane_takes_its_column_to_zero_and_reopening_restores_it() =>
+    public Task folding_the_top_group_takes_its_row_to_its_strip_and_unfolding_restores_it() =>
         HeadlessShell.RunAsync(async () =>
         {
+            // The project list's fold, where it lives now: the top group's row of the right
+            // column, measured off the laid-out window, the work tabs taking what it gives up.
             var (window, _) = Window();
             window.UpdateLayout();
-            var shown = window.Body.ColumnDefinitions[1].ActualWidth;
-            var editorShown = window.Body.ColumnDefinitions[3].ActualWidth;
-            Assert.True(shown > 0, "the project column has no width before the collapse");
+            var rows = window.RightColumn.RowDefinitions;
+            var shown = rows[0].ActualHeight;
+            var workShown = rows[2].ActualHeight;
+            Assert.Equal(250, shown);
 
-            window.SetProjectPaneVisible(false);
+            window.SetTopGroupOpen(false);
             await Settle();
             window.UpdateLayout();
-            Assert.Equal(0, window.Body.ColumnDefinitions[1].ActualWidth);
-            Assert.True(window.Body.ColumnDefinitions[3].ActualWidth > editorShown, "the editor did not take the space");
+            Assert.Equal(30, rows[0].ActualHeight);
+            Assert.Equal(0, rows[1].ActualHeight);
+            Assert.Equal(workShown + (shown - 30) + 10, rows[2].ActualHeight);
 
-            window.SetProjectPaneVisible(true);
+            window.SetTopGroupOpen(true);
             await Settle();
             window.UpdateLayout();
-            Assert.Equal(shown, window.Body.ColumnDefinitions[1].ActualWidth);
+            Assert.Equal(shown, rows[0].ActualHeight);
+            Assert.Equal(workShown, rows[2].ActualHeight);
             window.Close();
         });
 
     [Theory]
     [InlineData((int)ShellWindow.RightTab.Build)]
     [InlineData((int)ShellWindow.RightTab.Play)]
-    [InlineData((int)ShellWindow.RightTab.Testing)]
-    [InlineData((int)ShellWindow.RightTab.Documentation)]
+    [InlineData((int)ShellWindow.RightTab.Tests)]
+    [InlineData((int)ShellWindow.RightTab.Docs)]
     public Task switching_the_right_pane_shows_that_pane_alone(int index) =>
         HeadlessShell.RunAsync(async () =>
         {
@@ -742,8 +879,8 @@ public sealed class ShellWindowRouteTests : IDisposable
 
             Assert.Equal(tab == ShellWindow.RightTab.Build, window.BuildLog.IsVisible);
             Assert.Equal(tab == ShellWindow.RightTab.Play, window.PlayWeb.IsVisible);
-            Assert.Equal(tab == ShellWindow.RightTab.Testing, window.TestingWeb.IsVisible);
-            Assert.Equal(tab == ShellWindow.RightTab.Documentation, window.DocsWeb.IsVisible);
+            Assert.Equal(tab == ShellWindow.RightTab.Tests, window.TestingWeb.IsVisible);
+            Assert.Equal(tab == ShellWindow.RightTab.Docs, window.DocsWeb.IsVisible);
             window.Close();
         });
 }

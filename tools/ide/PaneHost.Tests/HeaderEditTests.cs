@@ -217,7 +217,7 @@ public sealed class HeaderEditRouteTests : IDisposable
             Assert.False(window.HeaderEditsApply);
             Assert.Null(window.ShippedThemeIds());
             Assert.False(await window.ToggleShippedThemeAsync("paper"));
-            Assert.Contains("Couldn’t update shipped themes", window.BottomText.Text);
+            Assert.Contains("Couldn’t update shipped themes", window.BuildLog.Text);
             Assert.Equal("grammar\n  verb take\n", window.Editor.Document.Text);
             window.Close();
         });

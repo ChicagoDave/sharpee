@@ -1,13 +1,19 @@
-// The World tab's Incomplete view (ADR-321 D5, D6, D12, D21-D26): phrases the author's own
-// prose names that the parser cannot resolve, as cards the author can act on.
+// The candidate list behind Research's questions 3 and 4 (ADR-411 D7; ADR-321 D5, D6, D12,
+// D21-D26): things the story declares and never describes, and nouns the author's own prose
+// uses that the game does not know, as cards the author can act on. It was the World tab's
+// Incomplete view; it is no longer a tab.
 //
 // IT IS A CANDIDATE LIST, NEVER AN ERROR LIST (D6). The wording says where a player will
 // reach for something; nothing here blocks a build or claims a defect.
 //
-// THE LAYOUT IS THE MACOS HEAD'S (SharpeeIDE/World/WorldIncompleteView.swift): a strip of
-// the four classes with their counts, a strip of the three role bands beside an
-// All / Remaining / Ignored switch, and the cards. The bands are tabs, not headings (D21,
-// David's ruling) — being able to not read a band is the point of the split.
+// THE LAYOUT IS ADR-411 D7'S, AS THE CANVAS'S CHOSEN BOARD DRAWS IT. ShowClasses says which
+// question's list this is:
+//   - Question 4 (three kinds): ONE row of tabs, the kinds — Synonyms, Ambiguous, Not in the
+//     game — then the All / Remaining / Ignored switch, then one list under headings that say
+//     where each noun appears: "In item descriptions", "In room and scenery descriptions",
+//     and "In other text" when the story has any (David's ruling, 2026-12-06). The Story,
+//     Tools, Atmosphere tabs are gone; a row's role still ranks it inside its heading.
+//   - Question 3 (one class, Undescribed): no tabs and no headings, the switch and one list.
 //
 // WHAT THIS HEAD DOES NOT PORT (David's Q3 ruling (d), 2026-11-29). The macOS head re-reads
 // every passage with Apple's NLTagger and unions what it finds with the analyzer's findings
@@ -15,9 +21,7 @@
 // document's findings as they are — they already carry ADR-407's portable `compromise`
 // tagger. The macOS head therefore lists more candidates than this one for the same story:
 // +97 on fernhill and +11 on lodge, measured in docs/work/avalonia-feature-complete/parity.md.
-// The role bands (D12) do not depend on the tagger — they come from the document's role
-// table — so they are ported whole. Moving the refinement into packages/lang-en-us, where
-// both heads would get it, is a later platform discussion.
+// Moving the refinement into packages/lang-en-us is a later platform discussion.
 //
 // THE CARD OFFERS, IT DOES NOT DO. Dismissals are this view's own business (the ignore list
 // beside the story, D22). Every other button is an edit to the story or a jump into it, and
@@ -25,9 +29,10 @@
 // RevealDestination. The view keeps the session's record of what was done (D25) so a card
 // answers for itself until the next build.
 //
-// Public interface: WorldIncompleteView (Show, ShowEmpty, CandidateCount, Counts,
-// SelectedClass, SelectedBand, Showing, SelectClass, SelectBand, SelectShowing,
-// ListedRows, Ignores, PerformAsync, RevealDestination, ApplyOffer).
+// Public interface: WorldIncompleteView (Show, ShowEmpty, ShowClasses, Classes, CandidateCount,
+// Counts, SelectedClass, Showing, SelectClass, SelectShowing, ListedRows, ListedHeadings,
+// ClassTitles, ShowsClassStrip, PlaceholderText, Ignores, PerformAsync, RevealDestination,
+// ApplyOffer).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using Avalonia;
@@ -35,15 +40,15 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
+using PaneHost.Protocol;
 using PaneHost.Theme;
 
 namespace PaneHost.Shell;
 
-/// <summary>The World pane's Incomplete sub-pane.</summary>
+/// <summary>The candidate list behind Research's questions 3 and 4.</summary>
 public sealed class WorldIncompleteView : Grid
 {
     private readonly TabStripView _classStrip = new();
-    private readonly TabStripView _bandStrip = new();
     private readonly StackPanel _showingSwitch = new() { Orientation = Orientation.Horizontal, Spacing = 2, Margin = new Thickness(0, 0, 8, 0) };
     private readonly ToggleButton[] _showingButtons;
     private readonly StackPanel _cards = new() { Spacing = 6, Margin = new Thickness(8) };
@@ -58,10 +63,11 @@ public sealed class WorldIncompleteView : Grid
     private WorldIndexDocument? _document;
     private WorldIgnoreStore _ignores = new(null);
     private WorldCandidateSession _session = new();
+    private IReadOnlyList<WorldFindingClass> _classes = WorldCandidates.NounClasses;
     private WorldFindingClass _selected = WorldFindingClass.MissingWord;
-    private WorldMentionRole _band = WorldMentionRole.Tool;
     private WorldShowing _showing = WorldShowing.Remaining;
     private List<WorldCandidateRow> _listed = new();
+    private List<string> _headings = new();
 
     /// <summary>
     /// Takes the editor to a card's phrase, or to the thing it matched. Set by the window,
@@ -79,42 +85,54 @@ public sealed class WorldIncompleteView : Grid
     internal WorldIndexDocument? Document => _document;
 
     /// <summary>The document's class counts; null before an analysis.</summary>
-    internal WorldIncompleteCounts? Counts => _document?.Incomplete.Counts;
+    internal IncompleteResultCounts? Counts => _document?.Incomplete.Counts;
 
     /// <summary>The number the World strip badges: the three prose classes together.</summary>
     public int CandidateCount => Counts is { } counts ? WorldCandidates.CandidateCount(counts) : 0;
 
+    /// <summary>The classes this list holds: one for question 3, three for question 4.</summary>
+    internal IReadOnlyList<WorldFindingClass> Classes => _classes;
+
+    /// <summary>Whether the list has kinds to pick from and headings to sit under, as question 4's has.</summary>
+    private bool IsGrouped => _classes.Count > 1;
+
+    /// <summary>Whether the kind tabs are drawn: only for a list of several classes.</summary>
+    internal bool ShowsClassStrip => _classStrip.IsVisible;
+
+    /// <summary>What the list says in place of its cards, or null while it has cards to show.</summary>
+    internal string? PlaceholderText => _placeholder.IsVisible ? _placeholder.Text : null;
+
     /// <summary>The class shown.</summary>
     internal WorldFindingClass SelectedClass => _selected;
-
-    /// <summary>The band shown.</summary>
-    internal WorldMentionRole SelectedBand => _band;
 
     /// <summary>Which list is shown.</summary>
     internal WorldShowing Showing => _showing;
 
-    /// <summary>The rows the cards are showing now, in order.</summary>
+    /// <summary>The rows the cards are showing now, in the order they are drawn.</summary>
     internal IReadOnlyList<WorldCandidateRow> ListedRows => _listed;
+
+    /// <summary>
+    /// The headings drawn in the list, top to bottom, each with its count ("In item
+    /// descriptions · 4"). Empty for a list with no headings, and a heading with nothing
+    /// under it is not drawn.
+    /// </summary>
+    internal IReadOnlyList<string> ListedHeadings => _headings;
 
     /// <summary>The open story's dismissals.</summary>
     internal WorldIgnoreStore Ignores => _ignores;
 
-    /// <summary>The class strip's titles, for the probe to log.</summary>
+    /// <summary>The kind tabs' titles, each with its count.</summary>
     internal IReadOnlyList<string> ClassTitles => _classStrip.Tabs;
-
-    /// <summary>The band strip's titles, for the probe to log.</summary>
-    internal IReadOnlyList<string> BandTitles => _bandStrip.Tabs;
 
     public WorldIncompleteView()
     {
-        RowDefinitions = new RowDefinitions("30,30,*");
+        RowDefinitions = new RowDefinitions("Auto,30,*");
 
-        _classStrip.Selected += index => SelectClass((WorldFindingClass)index);
-        _bandStrip.Selected += index => SelectBand(WorldMentionRoles.Bands[index]);
+        _classStrip.Selected += index => SelectClass(_classes[index]);
         Children.Add(_classStrip);
 
+        // The switch's own row. The Story, Tools, Atmosphere tabs used to share it.
         var bandRow = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Background = ThemeTokens.RailBackground };
-        bandRow.Children.Add(_bandStrip);
         _showingButtons = new[] { "All", "Remaining", "Ignored" }.Select((label, index) =>
         {
             var button = new ToggleButton { Content = label, FontSize = 10.5, Padding = new Thickness(7, 1), VerticalAlignment = VerticalAlignment.Center };
@@ -145,7 +163,7 @@ public sealed class WorldIncompleteView : Grid
     }
 
     /// <summary>
-    /// Renders one story's candidate list, keeping the selected class, band and list. A new
+    /// Renders one story's candidate list, keeping the selected class and list. A new
     /// analysis knows what the author did, so the session's own record is cleared.
     /// </summary>
     /// <param name="document">The analysis.</param>
@@ -167,17 +185,25 @@ public sealed class WorldIncompleteView : Grid
         Render();
     }
 
-    /// <summary>Shows one class.</summary>
-    internal void SelectClass(WorldFindingClass findingClass)
+    /// <summary>
+    /// Sets which classes this list holds — the list behind one Research question. One class
+    /// is shown as a single ranked list; several are shown as kind tabs over a list with
+    /// headings. The class shown is kept when the new list still holds it.
+    /// </summary>
+    /// <param name="classes">The classes, in strip order; at least one.</param>
+    internal void ShowClasses(IReadOnlyList<WorldFindingClass> classes)
     {
-        _selected = findingClass;
+        if (classes.Count == 0) throw new ArgumentException("a candidate list holds at least one class", nameof(classes));
+        _classes = classes;
+        if (!_classes.Contains(_selected)) _selected = _classes[0];
         Render();
     }
 
-    /// <summary>Shows one role band.</summary>
-    internal void SelectBand(WorldMentionRole band)
+    /// <summary>Shows one class; one this list does not hold is ignored.</summary>
+    internal void SelectClass(WorldFindingClass findingClass)
     {
-        _band = band;
+        if (!_classes.Contains(findingClass)) return;
+        _selected = findingClass;
         Render();
     }
 
@@ -228,50 +254,75 @@ public sealed class WorldIncompleteView : Grid
         }
     }
 
-    /// <summary>Redraws the strips and the cards from the document and the session.</summary>
+    /// <summary>Redraws the kind tabs, the headings and the cards from the document and the session.</summary>
     private void Render()
     {
         Avalonia.Controls.Documents.TextElement.SetFontFamily(_cards, FontPreference.PanelFamily);
+        _listed = new List<WorldCandidateRow>();
+        _headings = new List<string>();
+        _cards.Children.Clear();
         if (_document is not { } document)
         {
             _classStrip.Tabs = Array.Empty<string>();
-            _bandStrip.Tabs = Array.Empty<string>();
-            _classStrip.InvalidateVisual();
-            _bandStrip.InvalidateVisual();
+            _classStrip.IsVisible = false;
             _showingSwitch.IsVisible = false;
-            _listed = new List<WorldCandidateRow>();
-            _cards.Children.Clear();
             _scroll.IsVisible = false;
-            _placeholder.Text = "Build the story to derive its candidate list.";
+            _placeholder.Text = "Build the story to answer these questions.";
             _placeholder.IsVisible = true;
             return;
         }
 
-        _classStrip.Tabs = WorldCandidates.TabTitles(document.Incomplete.Counts);
-        _classStrip.ActiveIndex = (int)_selected;
+        // The kind tabs, for a list with kinds to pick from. The titles are in NounClasses order.
+        var titles = WorldCandidates.KindTitles(document.Incomplete.Counts);
+        _classStrip.Tabs = IsGrouped
+            ? _classes.Select(c => titles[WorldCandidates.NounClasses.ToList().IndexOf(c)]).ToList()
+            : Array.Empty<string>();
+        _classStrip.ActiveIndex = Math.Max(0, _classes.ToList().IndexOf(_selected));
+        _classStrip.IsVisible = IsGrouped;
         _classStrip.InvalidateVisual();
         _showingSwitch.IsVisible = true;
         for (var i = 0; i < _showingButtons.Length; i++) _showingButtons[i].IsChecked = i == (int)_showing;
 
+        // The rows arrive ranked (most urgent role first, then recurrence, then arrival), and
+        // keep that order inside each heading.
         var shown = WorldCandidates.Rows(document, _selected)
             .Select(_session.Advance)
             .Where(r => WorldCandidates.Shows(r, _showing, _ignores))
-            .ToList();
-        _bandStrip.Tabs = WorldMentionRoles.Bands
-            .Select(band => $"{WorldCandidates.BandTitle(band)} · {shown.Count(r => r.Band == band)}")
-            .ToList();
-        _bandStrip.ActiveIndex = WorldMentionRoles.Bands.ToList().IndexOf(_band);
-        _bandStrip.InvalidateVisual();
-
-        _listed = shown.Where(r => r.Band == _band)
             .Select(r => r with { IsIgnored = _ignores.Contains(r.Phrase) })
             .ToList();
-        _cards.Children.Clear();
-        foreach (var row in _listed) _cards.Children.Add(Card(row));
+        if (IsGrouped)
+        {
+            foreach (var group in WorldCandidates.Groups)
+            {
+                var under = shown.Where(r => r.Group == group).ToList();
+                if (under.Count == 0) continue;
+                var heading = $"{WorldCandidates.GroupTitle(group)} · {under.Count}";
+                _headings.Add(heading);
+                _cards.Children.Add(Heading(heading));
+                foreach (var row in under) _cards.Children.Add(Card(row));
+                _listed.AddRange(under);
+            }
+        }
+        else
+        {
+            foreach (var row in shown) _cards.Children.Add(Card(row));
+            _listed.AddRange(shown);
+        }
+
         _scroll.IsVisible = _listed.Count > 0;
-        _placeholder.Text = WorldCandidates.EmptyMessage(_selected, _showing);
+        _placeholder.Text = _showing == WorldShowing.Ignored ? "Nothing has been ignored." : WorldResearch.NothingFound;
         _placeholder.IsVisible = _listed.Count == 0;
     }
+
+    /// <summary>One heading in the list: where the nouns under it appear, and how many there are.</summary>
+    private static TextBlock Heading(string text) => new()
+    {
+        Text = text,
+        FontSize = FontPreference.PanelSize - 1,
+        FontWeight = FontWeight.SemiBold,
+        Foreground = ThemeTokens.ForegroundDim,
+        Margin = new Thickness(2, 6, 2, 0),
+    };
 
     /// <summary>
     /// One card: the headline (struck through when dismissed, faint when spent), the sentence

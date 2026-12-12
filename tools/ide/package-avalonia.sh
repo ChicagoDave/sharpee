@@ -60,7 +60,7 @@ PACK_ID="${PACK_ID:-ChordAva}"
 PACK_TITLE="${PACK_TITLE:-Chord Ava}"
 BUNDLE_ID="${BUNDLE_ID:-net.sharpee.chord-ava}"
 readonly MAIN_EXE="PaneHost"
-readonly ICONSET_SRC="$IDE_DIR/SharpeeIDE/Resources/Assets.xcassets/AppIcon.appiconset"
+readonly ICONSET_SRC="$IDE_DIR/PaneHost/Resources/app-icon"
 
 die() { echo "package-avalonia: $*" >&2; exit 1; }
 step() { printf '\n  → %s\n' "$*"; }
@@ -157,7 +157,7 @@ bash "$IDE_DIR/vendor-toolchain.sh" "$PUBLISH" --arch "$ARCH"
 # null for it in a bundle and the shell opens empty. A shipped app must not carry
 # someone else's test story.
 step "Staging product assets"
-readonly SWIFT_RESOURCES="$IDE_DIR/SharpeeIDE/Resources"
+readonly PRODUCT_ASSETS="$IDE_DIR/PaneHost/Resources"
 
 # THE DOCS BUNDLE IS REBUILT HERE, EVERY RUN, AND ITS VERSION ASSERTED. It is a
 # committed bundle that only the Swift head's Xcode pre-build step ever rebuilt,
@@ -186,15 +186,15 @@ case "$DOCS_BUILD_OUTPUT" in
      die "build-docs-tab.sh exited 0 without building the bundle for Chord $WORKSPACE_CHORD_VERSION (output above).
   The bundle on disk is from an earlier build and must not be shipped as this one's." ;;
 esac
-DOCS_CHORD_VERSION="$(sed -n 's/.*"chordLanguageVersion":"\([0-9][0-9.]*\)".*/\1/p' "$SWIFT_RESOURCES/docs-tab/docs-index.json" | head -1)"
+DOCS_CHORD_VERSION="$(sed -n 's/.*"chordLanguageVersion":"\([0-9][0-9.]*\)".*/\1/p' "$PRODUCT_ASSETS/docs-tab/docs-index.json" | head -1)"
 [ "$DOCS_CHORD_VERSION" = "$WORKSPACE_CHORD_VERSION" ] || die "the Documentation tab bundle documents Chord '${DOCS_CHORD_VERSION:-unknown}', and the workspace is Chord $WORKSPACE_CHORD_VERSION.
   build-docs-tab.sh did not rebuild it (it only warns when it finds no node).
   A release must not carry documentation for a language its own compiler does not speak."
 echo "    docs-tab documents Chord $DOCS_CHORD_VERSION, the workspace's own"
 
 for asset in testing-surface docs-tab play-themes; do
-  [ -d "$SWIFT_RESOURCES/$asset" ] || die "missing product asset: $SWIFT_RESOURCES/$asset"
-  cp -a "$SWIFT_RESOURCES/$asset" "$PUBLISH/$asset"
+  [ -d "$PRODUCT_ASSETS/$asset" ] || die "missing product asset: $PRODUCT_ASSETS/$asset"
+  cp -a "$PRODUCT_ASSETS/$asset" "$PUBLISH/$asset"
 done
 
 # BUILT HERE, EVERY RUN — never taken from disk. dist/ is gitignored and nothing

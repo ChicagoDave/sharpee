@@ -6,9 +6,10 @@
         Width="1400" Height="900"
         Title="Chord Ava">
     <!--
-      MainWindow.swift's shell: a 28 px chrome band, a 40 px rail, the project
-      pane, the editor over its tab bar, a right panel with the real web panes,
-      a bottom panel, and a 22 px status bar. Every custom surface below is a
+      The shell: a 28 px chrome band, the editor over its tab bar, one right-hand
+      column of three groups (Project and Index; the work tabs, the real web panes
+      among them; the report group), and a 22 px status bar. There is no rail, no
+      left pane and no bottom panel (ADR-411 D2). Every custom surface below is a
       DrawnSurface — Render(DrawingContext), not a composed element tree.
     -->
     <Window.Resources>
@@ -56,7 +57,7 @@
         <Grid x:Name="Chrome" Grid.Row="1" ColumnDefinitions="Auto,*,Auto">
             <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="10,0" Spacing="10">
                 <Button x:Name="BuildButton" Content="Build" Padding="8,1" FontSize="11" />
-                <Button x:Name="ComposeButton" Content="Compose" Padding="8,1" FontSize="11" />
+                <Button x:Name="CheckButton" Content="Check" Padding="8,1" FontSize="11" />
             </StackPanel>
             <!-- Spans the whole band so its centre is the window's centre, not the centre of
                  what the buttons leave over; the equal side margins keep a long title off them. -->
@@ -69,54 +70,65 @@
             </StackPanel>
         </Grid>
 
-        <!-- body -->
-        <Grid x:Name="Body" Grid.Row="2" ColumnDefinitions="40,220,10,*,10,440">
-            <StackPanel x:Name="Rail" Grid.Column="0" Orientation="Vertical" Spacing="8" Margin="0,8">
-                <Button x:Name="ProjectToggle" Content="▤" FontSize="16" Width="40" Height="32" Background="Transparent" />
-                <Button x:Name="BottomToggle" Content="⚒" FontSize="16" Width="40" Height="32" Background="Transparent" />
-            </StackPanel>
-
-            <shell:ProjectPaneView x:Name="ProjectPane" Grid.Column="1" />
-            <GridSplitter x:Name="ProjectSplitter" Grid.Column="2" Classes="vertical" />
-
-            <Grid x:Name="EditorColumn" Grid.Column="3" RowDefinitions="28,*,10,Auto">
+        <!--
+          THE BODY: the editor, the divide, and the right column (ADR-411 D1, D2). The two
+          columns are both star-sized, so they start at half the window each and keep their
+          shares when the window is resized; the author drags the divide between them
+          (ShellWindow.Layout.cs stores the editor's share).
+        -->
+        <Grid x:Name="Body" Grid.Row="2" ColumnDefinitions="*,10,*">
+            <Grid x:Name="EditorColumn" Grid.Column="0" RowDefinitions="28,*">
                 <shell:EditorTabBarView x:Name="EditorTabs" Grid.Row="0" />
                     <!-- Word wrap on by default: a story's prose lines run long, and the
                      alternative is horizontal scrolling to read a sentence. View ▸ Word Wrap
                      turns it off. -->
                 <edit:TextEditor x:Name="Editor" Grid.Row="1" WordWrap="True"
                                  ShowLineNumbers="True" />
-                <!-- Hidden with the panel it resizes: a live grip over a closed panel is
-                     12 px of the editor's bottom edge that does not answer to clicks. -->
-                <GridSplitter x:Name="BottomSplitter" Grid.Row="2" Classes="horizontal" IsVisible="False" />
-                <Grid x:Name="BottomPanel" Grid.Row="3" Height="200" IsVisible="False"
-                      RowDefinitions="30,*">
-                    <shell:TabStripView x:Name="BottomTabs" Grid.Row="0" />
-                    <TextBox x:Name="BottomText" Grid.Row="1" AcceptsReturn="True" IsReadOnly="True"
-                             FontFamily="Menlo" FontSize="11" BorderThickness="0" IsVisible="False" />
-                    <!-- The Problems tab: the last check's diagnostics, one row each, a row
-                         with a fix carrying its button (ADR-258 D5, ADR-409 D7.2). -->
-                    <ScrollViewer x:Name="ProblemsScroll" Grid.Row="1"
-                                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                        <StackPanel x:Name="ProblemsList" Margin="6,2" Spacing="1" />
-                    </ScrollViewer>
-                    <!-- The Game Errors tab: Play runtime errors, symbolicated through the
-                         bundle's source map and translated (ADR-181; GameErrorsView.cs). -->
-                    <shell:GameErrorsView x:Name="GameErrors" Grid.Row="1" IsVisible="False" />
-                </Grid>
             </Grid>
 
-            <GridSplitter x:Name="RightSplitter" Grid.Column="4" Classes="vertical" />
+            <GridSplitter x:Name="RightSplitter" Grid.Column="1" Classes="vertical" />
 
-            <Grid Grid.Column="5" RowDefinitions="30,*">
-                <shell:TabStripView x:Name="RightTabs" Grid.Row="0" />
+            <!--
+              THE RIGHT COLUMN: three groups, top to bottom (ADR-411 D2): Project and Index,
+              the work tabs, the report group. Each group's row holds its strip and its body
+              together, because a splitter resizes the rows either side of itself and a strip
+              must not be one of them. The top group starts open at the layout mocks' 250 px;
+              the report group starts folded, its row the strip's 30 px and its splitter's row
+              zero (GroupFoldRules; ShellWindow.RightColumn.cs sets the rows from then on).
+            -->
+            <Grid x:Name="RightColumn" Grid.Column="2" RowDefinitions="250,10,*,0,30">
                 <!--
+                  THE TOP GROUP (ADR-411 D2): the project list and the Index, two tabs on one
+                  strip, folding to that strip (ShellWindow.TopGroup.cs).
+                -->
+                <Grid x:Name="TopGroup" Grid.Row="0" RowDefinitions="30,*">
+                    <shell:TabStripView x:Name="TopTabs" Grid.Row="0" />
+                    <Panel x:Name="TopBody" Grid.Row="1">
+                        <ScrollViewer x:Name="ProjectScroll"
+                                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <shell:ProjectPaneView x:Name="ProjectPane" />
+                        </ScrollViewer>
+                        <ScrollViewer x:Name="IndexScroll" IsVisible="False"
+                                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <shell:IndexPaneView x:Name="IndexPane" />
+                        </ScrollViewer>
+                    </Panel>
+                </Grid>
+
+                <!-- Hidden with the body it resizes, as the report group's is. -->
+                <GridSplitter x:Name="TopSplitter" Grid.Row="1" Classes="horizontal" />
+
+                <!--
+                  THE WORK TABS: Play, Tests, World, Build, Docs, Publish (ADR-411 D2).
+
                   ONE VIEW PER PANE, not one view re-navigated. Switching tabs used to
-                  navigate a single web view, so coming back to Testing reloaded the page
+                  navigate a single web view, so coming back to Tests reloaded the page
                   and replayed the whole tree again — seconds of work to see something that
                   was already on screen a moment ago (GH #487). Each pane now keeps its own view and
                   its own state; switching tabs only changes which one is visible.
                 -->
+                <Grid x:Name="WorkGroup" Grid.Row="2" RowDefinitions="30,*">
+                <shell:TabStripView x:Name="RightTabs" Grid.Row="0" />
                 <Panel Grid.Row="1">
                     <!-- The build log, which the shipping app shows in its own Build tab. -->
                     <TextBox x:Name="BuildLog" IsVisible="False" AcceptsReturn="True" IsReadOnly="True"
@@ -126,19 +138,14 @@
                     <shell:PlayHeaderView x:Name="PlayHeader" IsVisible="False" VerticalAlignment="Top" />
                     <NativeWebView x:Name="PlayWeb" IsVisible="False" Margin="0,30,0,0" />
                     <NativeWebView x:Name="TestingWeb" IsVisible="False" />
-                    <ScrollViewer x:Name="IndexScroll" IsVisible="False"
-                                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                        <shell:IndexPaneView x:Name="IndexPane" />
-                    </ScrollViewer>
-                    <!-- The Diagnosis tab: the focused game error, explained (ErrorDiagnosisView.cs). -->
-                    <shell:ErrorDiagnosisView x:Name="DiagnosisPane" IsVisible="False" />
                     <NativeWebView x:Name="DocsWeb" IsVisible="False" />
                     <!-- The Publish tab: `sharpee publish` to a chosen zip, streamed (PublishView.cs). -->
                     <shell:PublishView x:Name="PublishPane" IsVisible="False" />
                     <!--
-                      The World tab's three sub-panes, as the shipping app segments them
-                      (SharpeeIDE/World/WorldView.swift): Map, Reach, Incomplete. Incomplete
-                      is the candidate list and its fix workflow (WorldIncompleteView.cs).
+                      The World tab's two sub-panes (ADR-411 D7): Map, and Research — the
+                      questions an author asks of the story, with the list behind each
+                      (WorldResearchView.cs). Reach and Incomplete are no longer tabs; what
+                      they showed is the lists behind Research's questions.
                     -->
                     <Grid x:Name="WorldPane" IsVisible="False" RowDefinitions="30,*">
                         <shell:TabStripView x:Name="WorldTabs" Grid.Row="0" />
@@ -147,14 +154,49 @@
                                           HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                                 <shell:WorldMapView x:Name="WorldMap" />
                             </ScrollViewer>
-                            <ScrollViewer x:Name="WorldReachScroll" IsVisible="False"
-                                          HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                                <shell:WorldReachView x:Name="WorldReach" />
-                            </ScrollViewer>
-                            <shell:WorldIncompleteView x:Name="WorldIncomplete" IsVisible="False" />
+                            <shell:WorldResearchView x:Name="WorldResearch" IsVisible="False" />
                         </Panel>
                     </Grid>
                 </Panel>
+                </Grid>
+
+                <!-- Hidden with the body it resizes: a live grip over a folded group is a
+                     band of the column that does not answer to clicks. -->
+                <GridSplitter x:Name="ReportSplitter" Grid.Row="3" Classes="horizontal" IsVisible="False" />
+
+                <!--
+                  THE REPORT GROUP (ADR-411 D4, D5, D6): Problems, Test run, and Game errors
+                  only while there is one. The strip's tabs are data, set by
+                  ShellWindow.ReportGroup.cs; its verdict and Run button by ShellWindow.TestRun.cs.
+                -->
+                <Grid x:Name="ReportGroup" Grid.Row="4" RowDefinitions="30,*">
+                    <shell:TabStripView x:Name="ReportTabs" Grid.Row="0" />
+                    <Panel x:Name="ReportBody" Grid.Row="1" IsVisible="False">
+                        <!-- The Problems tab: the last check's diagnostics, one row each, a row
+                             with a fix carrying its button (ADR-258 D5, ADR-409 D7.2). -->
+                        <ScrollViewer x:Name="ProblemsScroll"
+                                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="ProblemsList" Margin="6,2" Spacing="1" />
+                        </ScrollViewer>
+                        <!--
+                          The Test run tab: the log of the last run (ADR-411 D4). A web view
+                          of its own that draws the run the Testing page owns; it loads the
+                          testing surface's bundle and no play client (PaneServer.TestRunLogPage).
+                        -->
+                        <NativeWebView x:Name="TestRunWeb" IsVisible="False" />
+                        <!--
+                          The Game errors tab: the running story's errors, symbolicated through
+                          the bundle's source map and translated (ADR-181), listed over the
+                          explanation of the one that is selected. The list takes only the
+                          height its rows need, up to a third of the mocked group; the
+                          explanation has the rest.
+                        -->
+                        <Grid x:Name="GameErrorsPane" IsVisible="False" RowDefinitions="Auto,*">
+                            <shell:GameErrorsView x:Name="GameErrors" Grid.Row="0" MaxHeight="110" />
+                            <shell:ErrorDiagnosisView x:Name="GameErrorExplanation" Grid.Row="1" />
+                        </Grid>
+                    </Panel>
+                </Grid>
             </Grid>
         </Grid>
 

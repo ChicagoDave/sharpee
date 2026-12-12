@@ -1,14 +1,16 @@
-// The Play pane's header bar: a status dot (green when a story is loaded), Restart, the theme
-// picker (IDE chrome over the play surface, never what the story ships), and "Play after
-// build". That is the whole header. A pure view — the window owns what each control does.
+// The Play pane's header bar: a status dot (green when a story is loaded), Restart, and the
+// theme picker (IDE chrome over the play surface, never what the story ships). That is the
+// whole header. A pure view — the window owns what each control does.
 //
-// Ported from SharpeeIDE/Play/PlayHeaderView.swift: the same controls in the same order, the
-// same "Story Default" first entry, the same tooltips, Restart disabled while nothing is loaded,
-// and an id no longer in the catalog selecting Story Default.
+// Ported from SharpeeIDE/Play/PlayHeaderView.swift: the same "Story Default" first entry, the
+// same tooltips, Restart disabled while nothing is loaded, and an id no longer in the catalog
+// selecting Story Default. That head's "Play after build" toggle is not here: every build
+// loads into Play and no build moves the work tab, so it had nothing left to choose
+// (ADR-411 D13).
 //
 // Public interface: PlayHeaderView (BarHeight, StoryDefaultTitle, SetLoaded, IsStoryLoaded,
-// SetPlayAfterBuild, PlayAfterBuild, SetThemes, ThemeTitles, SelectedThemeId, SelectTheme,
-// CanRestart, RequestRestart, RestartRequested, PlayAfterBuildToggled, ThemeSelected).
+// SetThemes, ThemeTitles, SelectedThemeId, SelectTheme, CanRestart, RequestRestart,
+// RestartRequested, ThemeSelected).
 // Owner context: tools/ide — the Avalonia desktop head's shell (Play).
 
 using Avalonia;
@@ -35,23 +37,16 @@ public sealed class PlayHeaderView : DockPanel
         Content = "Restart", FontSize = 11, Padding = new Thickness(8, 1), VerticalAlignment = VerticalAlignment.Center,
     };
     private readonly ComboBox _themes = new() { FontSize = 11, MinWidth = 140, Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-    private readonly CheckBox _playAfterBuild = new()
-    {
-        Content = "Play after build", FontSize = 11, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center,
-    };
     private IReadOnlyList<PlayTheme> _catalog = Array.Empty<PlayTheme>();
     private bool _quiet;
 
     /// <summary>Restart was asked for.</summary>
     public event Action? RestartRequested;
 
-    /// <summary>"Play after build" was toggled, with its new value.</summary>
-    public event Action<bool>? PlayAfterBuildToggled;
-
     /// <summary>A theme was picked: its id, or null for Story Default.</summary>
     public event Action<string?>? ThemeSelected;
 
-    /// <summary>Builds the bar: nothing loaded, Restart disabled, Play after build on.</summary>
+    /// <summary>Builds the bar: nothing loaded, Restart disabled.</summary>
     public PlayHeaderView()
     {
         Height = BarHeight;
@@ -60,23 +55,16 @@ public sealed class PlayHeaderView : DockPanel
         SetDock(_dot, Dock.Left);
         SetDock(_restart, Dock.Left);
         SetDock(_themes, Dock.Left);
-        SetDock(_playAfterBuild, Dock.Right);
         Children.Add(_dot);
         Children.Add(_restart);
         Children.Add(_themes);
-        Children.Add(_playAfterBuild);
         Children.Add(new Panel());
 
         _restart.Click += (_, _) => RequestRestart();
-        _playAfterBuild.IsCheckedChanged += (_, _) =>
-        {
-            if (!_quiet) PlayAfterBuildToggled?.Invoke(PlayAfterBuild);
-        };
         _themes.SelectionChanged += (_, _) =>
         {
             if (!_quiet) ThemeSelected?.Invoke(SelectedThemeId);
         };
-        SetPlayAfterBuild(true);
         SetLoaded(false);
         ThemeTokens.Changed += () => SetLoaded(IsStoryLoaded);
     }
@@ -86,9 +74,6 @@ public sealed class PlayHeaderView : DockPanel
 
     /// <summary>Whether Restart is offered.</summary>
     public bool CanRestart => _restart.IsEnabled;
-
-    /// <summary>The toggle's state.</summary>
-    public bool PlayAfterBuild => _playAfterBuild.IsChecked == true;
 
     /// <summary>The picker's labels, in order, Story Default first.</summary>
     public IReadOnlyList<string> ThemeTitles => new[] { StoryDefaultTitle }.Concat(_catalog.Select(t => t.Name)).ToList();
@@ -104,16 +89,6 @@ public sealed class PlayHeaderView : DockPanel
         _dot.Fill = loaded ? Brushes.LimeGreen : ThemeTokens.ForegroundFaint;
         _restart.IsEnabled = loaded;
         Background = ThemeTokens.RailBackground;
-        _playAfterBuild.Foreground = ThemeTokens.ForegroundDim;
-    }
-
-    /// <summary>Shows a remembered toggle value without reporting it as a toggle.</summary>
-    /// <param name="on">The value.</param>
-    public void SetPlayAfterBuild(bool on)
-    {
-        _quiet = true;
-        _playAfterBuild.IsChecked = on;
-        _quiet = false;
     }
 
     /// <summary>

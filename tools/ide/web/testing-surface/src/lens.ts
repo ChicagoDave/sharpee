@@ -121,8 +121,8 @@ export function lensStatusOf(state: {
  */
 export function lensAbsenceText(absence: LensAbsence): string {
   return absence === 'toolchain-without-lens'
-    ? 'This project\'s sharpee does not run the examinable lens. Update the toolchain to see nouns the player reads but cannot use.'
-    : 'The run stopped before the examinable lens; it runs once the tree runs.';
+    ? 'This project\'s Sharpee is too old to check the writing. Update it to see the things your story mentions that a player cannot examine.'
+    : 'The run stopped before the writing check. The check runs once the tests themselves can run.';
 }
 
 /** The phrase's range on a source request (ADR-408 D9): a 1-based column and a length in UTF-16 code units. */
@@ -259,7 +259,7 @@ export function lensFoldText(rows: readonly LensFindingRow[]): string {
 }
 
 /** The section's empty-state sentence: a reported lens with nothing to write. */
-export const LENS_NOTHING_TO_WRITE = 'Nothing to act on: no thing the prose names is missing its description, and no singular or plural form is missing.';
+export const LENS_NOTHING_TO_WRITE = 'Nothing to write. Everything your story mentions has its own description, and every name has both its singular and its plural.';
 
 /** The line under the section's title: a lens never gates (ADR-408 D7). */
 export const LENS_NEVER_GATES = 'never fails a run';

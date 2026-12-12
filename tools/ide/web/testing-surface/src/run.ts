@@ -28,7 +28,7 @@
  * Public interface: RunColumnState, TranscriptRunResult, FirstFailure,
  *   createRunState, beginRun, foldRunLine, finishRun, resetRun, runRowsOf,
  *   RunColumnLine, RunColumnRow, RunVisitTarget, runRowVisitTarget,
- *   firstFailureText, RunVerdict, runVerdictOf, firstFailureOutput.
+ *   firstFailureText, RunVerdict, runVerdictOf, runHeadlineOf, firstFailureOutput.
  * Owner context: tools/ide — the testing play surface's web bundle.
  */
 
@@ -605,6 +605,30 @@ export function runVerdictOf(
     return { text: total === 1 ? '✓ The 1 line passes' : `✓ All ${total} lines pass`, tone: 'pass', detail: detailText };
   }
   return { text: `${passing} of ${plural(total, 'line')} pass${passing === 1 ? 'es' : ''}`, tone: 'none', detail: detailText };
+}
+
+/**
+ * The run's rows and its verdict together, from one folded run: the one
+ * place the verdict's inputs (the rule counts, the seed a tier reported) are
+ * gathered, so the Test run log and the report group's strip are worded from
+ * the same call (ADR-411 D4).
+ *
+ * @param state the folded run
+ * @param lines the model's lines, as `runRowsOf` takes them
+ * @returns the rows in display order and the verdict over them
+ */
+export function runHeadlineOf(
+  state: RunColumnState,
+  lines: readonly RunColumnLine[],
+): { rows: RunColumnRow[]; verdict: RunVerdict } {
+  const rows = runRowsOf(state, lines);
+  const seed = state.lensSummary?.seed ?? state.claimsSummary?.seed;
+  const verdict = runVerdictOf(rows, {
+    inFlight: state.inFlight,
+    ...(state.tally?.rules !== undefined ? { rules: state.tally.rules } : {}),
+    ...(seed !== undefined ? { seed } : {}),
+  });
+  return { rows, verdict };
 }
 
 /**

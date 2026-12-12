@@ -1,6 +1,6 @@
 #!/bin/bash
 # build-testing-surface.sh
-# Bundles the testing play surface's TypeScript into SharpeeIDE/Resources/testing-surface/
+# Bundles the testing play surface's TypeScript into PaneHost/Resources/testing-surface/
 # (ADR-306 Phase 3). Run as an Xcode pre-build step so the app never ships a bundle
 # older than the source next to it, and runnable by hand during design work:
 #

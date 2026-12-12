@@ -5,8 +5,10 @@
  *   (`website/src/app/chord/**\/content.mdx` and `.../learn/**`), reduces the
  *   MDX to markdown, renders it to HTML fragments, and emits them alongside a
  *   navigation index — plus one esbuild pass for the tab's own script. The
- *   result is `SharpeeIDE/Resources/docs-tab/`, which project.yml copies whole
- *   into the app, exactly as it does for the Testing tab (ADR-301 D1).
+ *   result is `tools/ide/PaneHost/Resources/docs-tab/`, which Chord Ava reads
+ *   from the checkout and its packagers copy whole into the app, exactly as
+ *   they do for the Testing tab (ADR-301 D1). Until 2026-12-05 it was written
+ *   into the retired Swift head's own resources folder (ADR-411 plan, R-10).
  *
  *   Why not the website's own Next build: it would put `npm install` +
  *   `next build` inside an Xcode pre-build phase. project.yml already draws
@@ -37,7 +39,7 @@ import { shippedNav } from './src/nav-bridge.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../../../..');
 const appDir = resolve(repoRoot, 'website/src/app');
-const outDir = resolve(repoRoot, 'tools/ide/SharpeeIDE/Resources/docs-tab');
+const outDir = resolve(repoRoot, 'tools/ide/PaneHost/Resources/docs-tab');
 // Everything is written HERE and moved into place only once the whole build has
 // succeeded. Writing directly into outDir cost a shipped release: on 2026-08-11
 // an unhandled-component throw fired after the output had already been wiped,

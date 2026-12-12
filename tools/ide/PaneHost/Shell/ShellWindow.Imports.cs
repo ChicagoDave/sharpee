@@ -10,7 +10,7 @@
 // name, so a refusal comes first; then it moves the whole declarations the selection touches
 // into the fragment and puts the import line in their place. A refused name re-asks.
 //
-// One difference: a refusal is reported in the bottom panel's log, since this head has no
+// One difference: a refusal is reported in the Build tab's log, since this head has no
 // alert sheet; the wording is the macOS head's.
 //
 // Public interface (internal, the route tests' seam): ImportCommandsApply, NewImportAsync,

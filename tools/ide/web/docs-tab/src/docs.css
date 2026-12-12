@@ -16,9 +16,9 @@
   --project: #E6E9EF;
   --editor: #EFF1F5;
   --border: #ACB0BE;
-  --fg: #4C4F69;
-  --fg-dim: #6C6F85;
-  --fg-faint: #9CA0B0;
+  --fg: #000000;
+  --fg-dim: #000000;
+  --fg-faint: #24273A;
   --accent: #1E66F5;
   --code-bg: #DCE0E8;
   --sel-soft: #1E66F51a;
@@ -35,8 +35,8 @@
     --editor: #1E1F26;
     --border: #3A3C48;
     --fg: #D8D9E0;
-    --fg-dim: #8E90A0;
-    --fg-faint: #5C5F6D;
+    --fg-dim: #A6A8B6;
+    --fg-faint: #8E90A0;
     --accent: #89B4FA;
     --code-bg: #16171D;
     --sel-soft: #89B4FA1a;
@@ -50,8 +50,8 @@
   --editor: #1E1F26;
   --border: #3A3C48;
   --fg: #D8D9E0;
-  --fg-dim: #8E90A0;
-  --fg-faint: #5C5F6D;
+  --fg-dim: #A6A8B6;
+  --fg-faint: #8E90A0;
   --accent: #89B4FA;
   --code-bg: #16171D;
   --sel-soft: #89B4FA1a;

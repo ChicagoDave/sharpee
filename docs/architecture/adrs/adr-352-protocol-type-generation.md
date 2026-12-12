@@ -4,6 +4,8 @@
 
 **Scope**: `tools/repokit/src/commands/protocol*` (the generator), `tools/ide/SharpeeIDE/Generated/` and `tools/ide/PaneHost/Generated/` (its targets), and the hand-written code beside each target. **No `packages/` change** — the generator reads `packages/ide-protocol` and `packages/chord` and writes nothing to either.
 
+**Scope, dated 2026-12-06 (session e052e2; ADR-411's layout plan, ruling R-9).** The generator also reads `packages/world-index/src/document.ts`, the document `sharpee world-index` writes (ADR-321), and writes nothing there. David ruled that the generator reads the package that produces the document, with no re-export through `packages/ide-protocol`: no TypeScript on the IDE side reads that document, so a re-export would have one reader, the generator. The reader gained three forms that day, each a TypeScript-side promise with no wire form: an interface that extends another is read as one flat record (it had been dropping the inherited fields without an error), a tuple whose elements share a type is an array, and a literal `true` or `false` is a boolean. A field typed `typeof CONST` now also emits that constant beside it, so a shell's schema gate reads the contract's value. A union of records is still refused; the spec names the document's two outcomes separately.
+
 ## Date: 2026-09-16
 
 ## Parent

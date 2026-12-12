@@ -5,25 +5,33 @@
 // WorldFindingTable.swift and WorldCandidateCard.swift, wording included: an author reading
 // the two heads should not be told the same finding in two different ways.
 //
-//   - A row per finding, in four classes: Missing word, Ambiguous, No object, Undescribed.
-//   - Each row carries its role band (D12) — Story, Tools, Atmosphere — and the bands are
-//     TABS, not headings (David's ruling, D21). Within a band rows rank by recurrence, then
-//     by arrival.
+//   - A row per finding, in four classes. Three are read from prose and are question 4's
+//     kinds, named as ADR-411 D7 names them: Synonyms (a real thing, called by a word it does
+//     not answer to), Ambiguous, and Not in the game. The fourth, Undescribed, is question 3.
+//   - Each noun row carries the GROUP its passage belongs to (ADR-411 D7): an item's
+//     description, a room's or a piece of scenery's, or text that belongs to no thing. The
+//     groups are HEADINGS in one list. They replaced the Story, Tools, Atmosphere tabs; the
+//     role band (D12) is still on each row and still ranks it: most urgent first, then by
+//     recurrence, then by arrival.
+//   - Which group a passage is in comes from the document: a room is its own `room`, and
+//     `scenery` is published on each declaration (world-index/5). Nothing is worked out here.
 //   - Each card carries its own fix (D23): a button per word the prose used, one to declare
 //     a thing nothing answers to, one to show the phrase, one to show the thing, one to
 //     dismiss. Fixes come first and the dismissal last.
 //   - A card answers for itself between builds (D25): each accepted word leaves it, the last
 //     one completes it, and a declared thing turns it into a description card (D26's shape).
 //
-// The class tab counts are the document's own `.incomplete.counts`: this head reads the
+// The kind tab counts are the document's own `.incomplete.counts`: this head reads the
 // analyzer's findings without the macOS head's NLTagger pass (David's Q3 ruling (d)), so the
 // list is the document's list and the numbers are the document's numbers.
 //
-// Public interface: WorldFindingClass, WorldShowing, WorldCandidateOffer,
+// Public interface: WorldFindingClass, WorldNounGroup, WorldShowing, WorldCandidateOffer,
 // WorldCandidateAction, WorldFindingDestination, WorldCandidateRow, WorldCandidates
-// (Rows, TabTitles, CandidateCount, BandTitle, Title, Placement, Shows, EmptyMessage,
-// Offers, OfferTitle).
+// (Rows, NounClasses, RemainingCount, KindTitles, CandidateCount, GroupOf, GroupTitle,
+// Groups, Title, Placement, Shows, Offers, OfferTitle).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
+
+using PaneHost.Protocol;
 
 namespace PaneHost.Shell;
 
@@ -38,6 +46,20 @@ internal enum WorldFindingClass
     NoObject,
     /// <summary>A thing declared and never described (Amendment 3).</summary>
     Undescribed,
+}
+
+/// <summary>
+/// Where a noun appears: the heading its row sits under in question 4's list (ADR-411 D7).
+/// In the order the headings are shown.
+/// </summary>
+internal enum WorldNounGroup
+{
+    /// <summary>In the description of a thing that is neither a room nor scenery.</summary>
+    Items,
+    /// <summary>In the description of a room, or of a thing declared as scenery.</summary>
+    RoomsAndScenery,
+    /// <summary>In text that belongs to no thing, such as a story-level rule's reply.</summary>
+    OtherText,
 }
 
 /// <summary>What the list is showing of what it holds.</summary>
@@ -110,8 +132,10 @@ internal sealed record WorldCandidateRow
     public string? Explanation { get; init; }
     /// <summary>The author's name for the thing the phrase matched, when it matched one.</summary>
     public string? TargetName { get; init; }
-    /// <summary>The role band the row sits in.</summary>
-    public WorldMentionRole Band { get; init; } = WorldMentionRole.AtmosphereInfo;
+    /// <summary>The role the row ranks by (D12): most urgent first within its group.</summary>
+    public MentionRole Band { get; init; } = MentionRole.AtmosphereInfo;
+    /// <summary>Where the noun appears: the heading the row sits under in question 4's list.</summary>
+    public WorldNounGroup Group { get; init; } = WorldNounGroup.OtherText;
     /// <summary>The words the prose used that the matched thing does not answer to — one button each.</summary>
     public IReadOnlyList<string> UnknownWords { get; init; } = Array.Empty<string>();
     /// <summary>Whether this candidate can be declared into existence as scenery.</summary>
@@ -165,23 +189,71 @@ internal sealed record WorldCandidateRow
 /// <summary>The Incomplete view's derivations.</summary>
 internal static class WorldCandidates
 {
-    /// <summary>The class tabs, each carrying its count from the document.</summary>
+    /// <summary>
+    /// Question 4's kind tabs, in D7's words, each carrying its count from the document.
+    /// </summary>
     /// <param name="counts">The document's `.incomplete.counts`.</param>
-    /// <returns>One title per class, in <see cref="WorldFindingClass"/> order.</returns>
-    public static IReadOnlyList<string> TabTitles(WorldIncompleteCounts counts) => new[]
+    /// <returns>One title per kind, in <see cref="NounClasses"/> order.</returns>
+    public static IReadOnlyList<string> KindTitles(IncompleteResultCounts counts) => new[]
     {
-        $"Missing word · {counts.MissingWord}",
+        $"Synonyms · {counts.MissingWord}",
         $"Ambiguous · {counts.Ambiguous}",
-        $"No object · {counts.NoObject}",
-        $"Undescribed · {counts.Undescribed}",
+        $"Not in the game · {counts.NoObject}",
+    };
+
+    /// <summary>The headings of question 4's list, in the order they are shown.</summary>
+    public static readonly IReadOnlyList<WorldNounGroup> Groups = Enum.GetValues<WorldNounGroup>();
+
+    /// <summary>A group's heading. The first two are ADR-411 D7's words.</summary>
+    /// <param name="group">The group.</param>
+    /// <returns>Its heading.</returns>
+    public static string GroupTitle(WorldNounGroup group) => group switch
+    {
+        WorldNounGroup.Items => "In item descriptions",
+        WorldNounGroup.RoomsAndScenery => "In room and scenery descriptions",
+        _ => "In other text",
     };
 
     /// <summary>
-    /// The number the World strip's Incomplete tab carries: the three prose classes, as the
-    /// macOS head badges it — Undescribed is read from declarations, not prose.
+    /// Which heading a noun sits under: the group of the passage it was read from. A passage
+    /// that belongs to a room (its `room` is itself) or to a thing declared as scenery is the
+    /// second group; one that belongs to any other declared thing is the first; one that
+    /// belongs to no declared thing is the third.
     /// </summary>
-    public static int CandidateCount(WorldIncompleteCounts counts) =>
+    /// <param name="site">The passage the noun was read from.</param>
+    /// <param name="document">The analysis, for the owner's declaration.</param>
+    /// <returns>The group.</returns>
+    public static WorldNounGroup GroupOf(ProseSite site, WorldIndexDocument document)
+    {
+        if (site.Owner is not { } owner || !document.Declarations.TryGetValue(owner, out var declared))
+            return WorldNounGroup.OtherText;
+        return declared.Room == owner || declared.Scenery ? WorldNounGroup.RoomsAndScenery : WorldNounGroup.Items;
+    }
+
+    /// <summary>
+    /// How many nouns the document counts: the three kinds read from prose together.
+    /// Undescribed is read from declarations, not prose, and is question 3's.
+    /// </summary>
+    public static int CandidateCount(IncompleteResultCounts counts) =>
         counts.MissingWord + counts.Ambiguous + counts.NoObject;
+
+    /// <summary>The three classes read from prose: the list behind Research's question 4.</summary>
+    public static readonly IReadOnlyList<WorldFindingClass> NounClasses = new[]
+    {
+        WorldFindingClass.MissingWord, WorldFindingClass.Ambiguous, WorldFindingClass.NoObject,
+    };
+
+    /// <summary>
+    /// How many cards of these classes the author has not ignored: the count a Research
+    /// answer is read from (ADR-411 D7 — an ignored item does not count toward an answer).
+    /// </summary>
+    /// <param name="document">The analysis.</param>
+    /// <param name="classes">The classes the question lists.</param>
+    /// <param name="ignores">The story's ignore list.</param>
+    /// <returns>The rows left once ignored phrases are taken out.</returns>
+    public static int RemainingCount(
+        WorldIndexDocument document, IEnumerable<WorldFindingClass> classes, WorldIgnoreStore ignores) =>
+        classes.Sum(c => Rows(document, c).Count(r => !ignores.Contains(r.Phrase)));
 
     /// <summary>The rows for one class, each in its band, ranked.</summary>
     /// <param name="document">The analysis.</param>
@@ -190,8 +262,8 @@ internal static class WorldCandidates
     public static IReadOnlyList<WorldCandidateRow> Rows(WorldIndexDocument document, WorldFindingClass findingClass)
     {
         var incomplete = document.Incomplete;
-        string NameOf(string id) => document.Declarations.TryGetValue(id, out var d) ? d.Name : id;
-        WorldEntityDeclaration? Declared(string id) => document.Declarations.GetValueOrDefault(id);
+        string NameOf(string id) => document.NameOf(id);
+        EntityDeclaration? Declared(string id) => document.Declarations.GetValueOrDefault(id);
 
         switch (findingClass)
         {
@@ -208,13 +280,14 @@ internal static class WorldCandidates
                         return new WorldCandidateRow
                         {
                             Class = findingClass,
+                            Group = GroupOf(f.Site, document),
                             Title = Title(f.Phrase, f.Site),
                             Detail = $"a player typing it reaches nothing — {name} answers to {known}, not {missing} "
                                 + $"(matched on “{f.Matched}”)",
-                            Line = f.Site.Line,
+                            Line = f.Site.Line(),
                             Phrase = f.Phrase,
-                            Passage = f.Site.Span,
-                            Declaration = target?.Span,
+                            Passage = f.Site.Span?.ToWorldSpan(),
+                            Declaration = target?.Span?.ToWorldSpan(),
                             Explanation = $"Your prose calls it “{f.Phrase}”. That matched {name} on the word “{f.Matched}”, "
                                 + $"but the thing does not answer to {missing} — so a player typing “{f.Phrase}” reaches "
                                 + $"nothing. It answers to {known}.",
@@ -231,12 +304,13 @@ internal static class WorldCandidates
                     return new WorldCandidateRow
                     {
                         Class = findingClass,
+                        Group = GroupOf(f.Site, document),
                         Title = Title(f.Phrase, f.Site),
                         Detail = $"a player typing it is asked which one — {names} all answer to “{f.Matched}”",
-                        Line = f.Site.Line,
+                        Line = f.Site.Line(),
                         Phrase = f.Phrase,
-                        Passage = f.Site.Span,
-                        Declaration = first is null ? null : Declared(first)?.Span,
+                        Passage = f.Site.Span?.ToWorldSpan(),
+                        Declaration = first is null ? null : Declared(first)?.Span?.ToWorldSpan(),
                         Explanation = $"“{f.Phrase}” reaches {f.Candidates.Count} things — {names} — which all answer to "
                             + $"“{f.Matched}”. A player typing it is asked which one they mean.",
                         TargetName = first is null ? null : Declared(first)?.Name,
@@ -247,7 +321,7 @@ internal static class WorldCandidates
                 // Not read from prose: things the story DECLARES and never describes, ranked by
                 // role like everything else, with one offer — the line their description goes on.
                 return Banded(incomplete.Undescribed,
-                    id => document.Roles.TryGetValue(id, out var role) ? role : WorldMentionRole.AtmosphereInfo,
+                    id => document.Roles.TryGetValue(id, out var role) ? role : MentionRole.AtmosphereInfo,
                     _ => 1,
                     id =>
                     {
@@ -260,7 +334,7 @@ internal static class WorldCandidates
                             Detail = "declared, and never described",
                             Line = thing?.Span?.Line,
                             Phrase = name,
-                            Passage = thing?.Span,
+                            Passage = thing?.Span?.ToWorldSpan(),
                             Explanation = $"A player who examines {name} is told there is nothing special about it. "
                                 + "That is a fine answer for a thing that exists to be mentioned — ignore this if you "
                                 + "meant it — and a hole for anything else.",
@@ -279,13 +353,14 @@ internal static class WorldCandidates
                     new WorldCandidateRow
                     {
                         Class = findingClass,
+                        Group = GroupOf(f.Site, document),
                         Title = Title(f.Phrase, f.Site),
                         Detail = occurrences[f.Phrase] > 1
                             ? $"named {occurrences[f.Phrase]} times — no thing in the story answers to it"
                             : "no thing in the story answers to it — a player typing it is told so",
-                        Line = f.Site.Line,
+                        Line = f.Site.Line(),
                         Phrase = f.Phrase,
-                        Passage = f.Site.Span,
+                        Passage = f.Site.Span?.ToWorldSpan(),
                         Explanation = $"Nothing in the story answers to “{f.Phrase}”. A player typing it is told so. "
                             + "If it is scenery you meant to leave as words, ignore it; if it is a thing, declaring it "
                             + "here writes the create block and leaves you the description.",
@@ -300,7 +375,7 @@ internal static class WorldCandidates
     /// recurrence (most-named first), then the order the findings arrived.
     /// </summary>
     private static IReadOnlyList<WorldCandidateRow> Banded<TFinding>(
-        IReadOnlyList<TFinding> findings, Func<TFinding, WorldMentionRole> role,
+        IReadOnlyList<TFinding> findings, Func<TFinding, MentionRole> role,
         Func<TFinding, int> occurrences, Func<TFinding, WorldCandidateRow> make) =>
         findings.Select((finding, offset) => (finding, offset, role: role(finding), count: occurrences(finding)))
             .OrderBy(x => x.role.Rank())
@@ -316,31 +391,22 @@ internal static class WorldCandidates
     /// <param name="site">The passage the phrase came from.</param>
     /// <param name="document">The analysis, for the owner's name and room.</param>
     /// <returns>The placement, or null when the passage has no declared owner.</returns>
-    public static WorldRoomPlacement? Placement(WorldProseSite site, WorldIndexDocument document)
+    public static WorldRoomPlacement? Placement(ProseSite site, WorldIndexDocument document)
     {
         if (site.Owner is not { } owner || !document.Declarations.TryGetValue(owner, out var host)) return null;
         var room = host.Room is { } id && document.Declarations.TryGetValue(id, out var r) ? r.Name : null;
         return new WorldRoomPlacement(room, host.Name);
     }
 
-    /// <summary>A band's heading, in the author's words.</summary>
-    public static string BandTitle(WorldMentionRole role) => role switch
-    {
-        // "Story", not "Progression": the author's word for what the game turns on.
-        WorldMentionRole.ProgressionInfo => "Story",
-        WorldMentionRole.Tool => "Tools",
-        _ => "Atmosphere",
-    };
-
     /// <summary>
     /// A finding's headline: the phrase, then where the author will find it — response prose
     /// says what fires it as well, because "in Mrs Kettle" and "in Mrs Kettle · on talking"
     /// are different lines of the same entity (Amendment 1, D10).
     /// </summary>
-    public static string Title(string phrase, WorldProseSite site)
+    public static string Title(string phrase, ProseSite site)
     {
-        var where = site.Label;
-        if (site.Kind == WorldProseKind.Response && site.FiredBy is { } firedBy && firedBy != site.Label)
+        var where = site.Label();
+        if (site.Kind == ProseKind.Response && site.FiredBy is { } firedBy && firedBy != where)
             where += $" · {firedBy}";
         return $"“{phrase}” in {where}";
     }
@@ -359,19 +425,6 @@ internal static class WorldCandidates
             // opposite reason: there is nothing left to do about it.
             WorldShowing.Remaining => !dismissed && !row.IsDone,
             _ => dismissed,
-        };
-    }
-
-    /// <summary>What to say when a band holds nothing.</summary>
-    public static string EmptyMessage(WorldFindingClass findingClass, WorldShowing showing = WorldShowing.Remaining)
-    {
-        if (showing == WorldShowing.Ignored) return "Nothing in this band has been ignored.";
-        return findingClass switch
-        {
-            WorldFindingClass.MissingWord => "Every phrase the prose uses for a real thing is a phrase that thing answers to.",
-            WorldFindingClass.Ambiguous => "No phrase in the prose reaches two things at once.",
-            WorldFindingClass.NoObject => "Every noun phrase the prose names has something behind it.",
-            _ => "Every thing the story declares has something to say when it is examined.",
         };
     }
 
@@ -404,7 +457,7 @@ internal static class WorldCandidates
     public static string OfferTitle(WorldCandidateAction action, WorldCandidateRow row) => action.Offer switch
     {
         WorldCandidateOffer.AddWord => $"+ {action.Word}",
-        WorldCandidateOffer.DefineScenery => "Define as scenery",
+        WorldCandidateOffer.DefineScenery => "Add as scenery",
         WorldCandidateOffer.Ignore => "Ignore",
         WorldCandidateOffer.Unignore => "Stop ignoring",
         WorldCandidateOffer.ShowPhrase => "In prose",

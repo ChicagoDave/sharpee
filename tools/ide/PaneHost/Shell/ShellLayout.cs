@@ -1,19 +1,25 @@
-// The shell's remembered visual state (parity row 15a): the window's frame, the two pane
-// widths, whether the project pane and the bottom panel are shown, and the right panel's
-// tab. The rest of what the macOS head's SessionState.swift keeps; open files and the active
-// tab are ShellState's per-story `openFiles` (rows 15 and 31).
+// The shell's remembered visual state, as Chord Ava 3.0.0 stores it (ADR-411 D11): the
+// window's frame, where the divide between the editor and the right column sits, whether
+// the Project and Index group is open, and which work tab is selected.
 //
-// TWO KINDS OF STATE, AS IN THE macOS HEAD. Geometry (the frame, the pane widths) is the
-// window's and applies at every launch, whatever opens. Pane visibility and the right
-// panel's tab were saved with a story open and are replayed only when that same story is
-// the one opening (ReplaysFor): replaying them onto a different story would give it another
-// story's working arrangement.
+// NOTHING 2.0.2 SAVED IS READ. 2.0.2 kept its layout under the state file's `layout` entry,
+// in another shape (two pane widths, two shown flags, a tab index). This record is stored
+// under `windowLayout`, so an old entry can never be read as a new one, and no code reads,
+// writes or translates `layout`.
 //
-// The project tree's expanded folders, which SessionState also keeps, have no counterpart:
-// this head's project pane is a flat list in typed groups with nothing to expand.
+// TWO KINDS OF STATE. The frame and the divide are the window's and apply at every launch,
+// whatever opens. The top group's fold and the work tab were saved with a story open and
+// are replayed only when that same story is the one opening (ReplaysFor); any other story
+// opens at the defaults.
+//
+// THE WORK TAB IS STORED BY NAME, never by index, so a tab added, removed or moved in a
+// later version cannot make a stored value name a different tab.
+//
+// NOT STORED: whether the report group is open (a story opens with it folded), which of
+// Project and Index is showing, and the groups' heights.
 //
 // Public interface: ShellLayout, ShellLayout.WindowFrame, ShellLayout.ReplaysFor,
-// ShellLayout.UsableSize; stored through ShellState.Layout.
+// ShellLayout.UsableSize, ShellLayout.UsableDivide; stored through ShellState.Layout.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json.Nodes;
@@ -22,19 +28,18 @@ namespace PaneHost.Shell;
 
 /// <summary>The shell's visual state as it is stored between runs.</summary>
 /// <param name="Frame">The window's position and size, or null before one was ever saved.</param>
-/// <param name="ProjectPaneWidth">The project pane's width when shown, or null before one was saved.</param>
-/// <param name="PlayPaneWidth">The right panel's width, or null before one was saved.</param>
-/// <param name="ProjectPaneVisible">Whether the project pane was shown.</param>
-/// <param name="BottomPanelVisible">Whether the bottom panel was shown.</param>
-/// <param name="RightPanelTab">The right panel's selected tab index, or null.</param>
+/// <param name="Divide">
+/// The editor's share of the width the editor and the right column have between them, from
+/// 0 to 1, or null before one was saved.
+/// </param>
+/// <param name="TopGroupOpen">Whether the Project and Index group showed its body.</param>
+/// <param name="WorkTab">The selected work tab's name as the strip shows it, or null.</param>
 /// <param name="StoryFile">The story open when this was saved, or null when none was.</param>
 public sealed record ShellLayout(
     ShellLayout.WindowFrame? Frame,
-    double? ProjectPaneWidth,
-    double? PlayPaneWidth,
-    bool ProjectPaneVisible,
-    bool BottomPanelVisible,
-    int? RightPanelTab,
+    double? Divide,
+    bool TopGroupOpen,
+    string? WorkTab,
     string? StoryFile)
 {
     /// <summary>The narrowest and shortest a restored window may be; a stored size below it is not used.</summary>
@@ -43,8 +48,11 @@ public sealed record ShellLayout(
     /// <summary>The widest and tallest a stored size may claim to be and still be believed.</summary>
     public const double MaximumExtent = 20000;
 
-    /// <summary>The narrowest a restored pane may be.</summary>
-    public const double MinimumPaneWidth = 80;
+    /// <summary>The divide a window starts at: the editor and the right column half each (ADR-411 D2).</summary>
+    public const double DefaultDivide = 0.5;
+
+    /// <summary>The least and the most of the width a restored divide may give the editor.</summary>
+    public const double MinimumDivide = 0.15, MaximumDivide = 0.85;
 
     /// <summary>A window's place on the desktop.</summary>
     /// <param name="X">The left edge, in the platform's screen pixels.</param>
@@ -54,7 +62,7 @@ public sealed record ShellLayout(
     public sealed record WindowFrame(int X, int Y, double Width, double Height);
 
     /// <summary>
-    /// True when the pane visibility and right-panel tab in this layout belong to
+    /// True when the top group's fold and the work tab in this layout belong to
     /// <paramref name="storyFile"/> and may be replayed onto it.
     /// </summary>
     /// <param name="storyFile">The story being opened.</param>
@@ -69,24 +77,22 @@ public sealed record ShellLayout(
             ? (frame.Width, frame.Height)
             : null;
 
-    /// <summary>A stored pane width when it is one a pane can sensibly take, else null.</summary>
-    /// <param name="stored">The stored width.</param>
-    public static double? UsablePaneWidth(double? stored) =>
-        stored is >= MinimumPaneWidth and <= MaximumExtent ? stored : null;
+    /// <summary>A stored divide when it leaves both the editor and the column room, else null.</summary>
+    /// <param name="stored">The stored share.</param>
+    public static double? UsableDivide(double? stored) =>
+        stored is >= MinimumDivide and <= MaximumDivide ? stored : null;
 
     /// <summary>Writes the layout as the JSON object ShellState stores.</summary>
     internal JsonObject ToJson()
     {
         var json = new JsonObject
         {
-            ["projectPaneVisible"] = ProjectPaneVisible,
-            ["bottomPanelVisible"] = BottomPanelVisible,
+            ["topGroupOpen"] = TopGroupOpen,
         };
         if (Frame is { } frame)
-            json["window"] = new JsonObject { ["x"] = frame.X, ["y"] = frame.Y, ["width"] = frame.Width, ["height"] = frame.Height };
-        if (ProjectPaneWidth is { } project) json["projectPaneWidth"] = project;
-        if (PlayPaneWidth is { } play) json["playPaneWidth"] = play;
-        if (RightPanelTab is { } tab) json["rightPanelTab"] = tab;
+            json["frame"] = new JsonObject { ["x"] = frame.X, ["y"] = frame.Y, ["width"] = frame.Width, ["height"] = frame.Height };
+        if (Divide is { } divide) json["divide"] = divide;
+        if (WorkTab is not null) json["workTab"] = WorkTab;
         if (StoryFile is not null) json["storyFile"] = StoryFile;
         return json;
     }
@@ -101,20 +107,19 @@ public sealed record ShellLayout(
         static double? Number(JsonNode? node) => node is JsonValue value && value.TryGetValue<double>(out var number) ? number : null;
         static int? Whole(JsonNode? node) => node is JsonValue value && value.TryGetValue<int>(out var number) ? number : null;
         static bool Flag(JsonNode? node, bool otherwise) => node is JsonValue value && value.TryGetValue<bool>(out var flag) ? flag : otherwise;
+        static string? Words(JsonNode? node) => node is JsonValue value && value.TryGetValue<string>(out var text) ? text : null;
 
         WindowFrame? frame = null;
-        if (json["window"] is JsonObject window
+        if (json["frame"] is JsonObject window
             && Whole(window["x"]) is { } x && Whole(window["y"]) is { } y
             && Number(window["width"]) is { } width && Number(window["height"]) is { } height)
             frame = new WindowFrame(x, y, width, height);
 
         return new ShellLayout(
             frame,
-            Number(json["projectPaneWidth"]),
-            Number(json["playPaneWidth"]),
-            Flag(json["projectPaneVisible"], otherwise: true),
-            Flag(json["bottomPanelVisible"], otherwise: false),
-            Whole(json["rightPanelTab"]),
-            json["storyFile"] is JsonValue story && story.TryGetValue<string>(out var path) ? path : null);
+            Number(json["divide"]),
+            Flag(json["topGroupOpen"], otherwise: true),
+            Words(json["workTab"]),
+            Words(json["storyFile"]));
     }
 }

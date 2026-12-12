@@ -240,12 +240,12 @@ public sealed class WindowTitleTests : IDisposable
             window.StoryTitle.Text = string.Join(" ", Enumerable.Repeat("An Exceedingly Long Title", 12));
 
             var strip = StripIn(window);
-            var compose = window.FindControl<Button>("ComposeButton")!;
+            var check = window.FindControl<Button>("CheckButton")!;
             var light = window.FindControl<Button>("LightButton")!;
-            var composeRight = compose.TranslatePoint(new Point(compose.Bounds.Width, 0), window)!.Value.X;
+            var checkRight = check.TranslatePoint(new Point(check.Bounds.Width, 0), window)!.Value.X;
             var lightLeft = light.TranslatePoint(new Point(0, 0), window)!.Value.X;
 
-            Assert.True(strip.Left > composeRight, $"the title starts at {strip.Left}, under Compose ending at {composeRight}");
+            Assert.True(strip.Left > checkRight, $"the title starts at {strip.Left}, under Check ending at {checkRight}");
             Assert.True(strip.Right < lightLeft, $"the title ends at {strip.Right}, under Light starting at {lightLeft}");
             Assert.Equal(350, strip.Middle, 2.0);
             window.Close();
