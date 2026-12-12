@@ -10,9 +10,9 @@ SPOILERS: this is the whole story, start to finish.
 ------------------------------------------------------------------------
 
 The Ides of March
-Story v0.1.0
 The last three days before Julius Caesar opens the new Globe. You are Henslowe's man, slipped in among the hired players. Bring the clown to the Admiral's Men and the play-book across Bankside, and let no one see your face beneath the face.
 By Sharpee Platform
+Story v0.1.0
 
 Yard
 The yard of the Globe, open to the sky, ringed by three galleries of new timber. Empty of groundlings, it is a field of trodden hazelnut shells. The stage stands north; the way out to Bankside and the tavern is south.
@@ -21,9 +21,13 @@ You can see Will Kemp here.
 
 > talk to kemp
 
+He sketches half a jig step on the spot, done before it began.
+
 The clown looks you over the way he looks over a crowd: all at once, and none of it missed. "A new face among the hired men. Well, the house eats faces. Kemp." He does not bow; the name is the bow.
 
 > ask kemp about the grievance
+
+He pitches it up and out, playing you like a full yard.
 
 The mirth drops off him like a mask coming down. "Set down for them, is what I am to speak now. SET DOWN. Seven years I filled this company's purse out of my own legs, and the new house has no room in it for Kemp." He looks at the unfinished galleries. "Well. Rooms can be found elsewhere."
 
@@ -33,6 +37,8 @@ Stage
 The stage of the new Globe, raw oak still pale from the saw. Two pillars painted like marble hold up the heavens, and the house's first play is chalked on the plot-board: JULIUS CAESAR. The tiring-house door stands west; the yard is south, over the lip of the boards.
 
 You can see a property sword, Richard Burbage, and a first hired man here.
+
+"As he was valiant, I honour him. But, as he was ambitious, I slew him." Burbage lets the line die clean, then nods once at the house, satisfied with its acoustics if nothing else.
 
 > wait
 
@@ -52,13 +58,19 @@ Time passes...
 
 > talk to burbage
 
+He keeps half his attention on the stage even now, walking the play in his head.
+
 The tragedian stops mid-thought and turns the whole of his attention on you, which is like standing where the light falls. "I do not know your face."
 
 > ask burbage about norwich
 
+He weighs the words before he spends them, like coin.
+
 "Norwich." He turns the word over once, finds it ordinary, and hands it back. "Well, the provinces keep better discipline than the town. See you bring it with you." The full weight of his attention releases you, mostly.
 
 > tell burbage about norwich
+
+He keeps half his attention on the stage even now, walking the play in his head.
 
 "So you said." The word goes into whatever ledger Burbage keeps behind his eyes. "Norwich men are punctual, at least. Be that."
 
@@ -82,6 +94,11 @@ Your Lodging
 A rented room over a chandler's shop: a pallet, a candle, and a loose board under which a man might keep what is not his. The tavern is west.
 
 Night takes Bankside. You lie on the pallet composing your report to Henslowe in your head, and the house's first day of rehearsal turns over into its second. Morning finds you back at the Globe, in the yard, with two days left.
+
+Yard
+The yard of the Globe, open to the sky, ringed by three galleries of new timber. Empty of groundlings, it is a field of trodden hazelnut shells. The stage stands north; the way out to Bankside and the tavern is south.
+
+You can see Will Kemp here.
 
 > look
 
@@ -133,7 +150,7 @@ Time passes...
 
 Time passes...
 
-You hear: "Kemp turns the pot once in his hands and looks south, over the tavern roof, toward where the Rose sits across Bankside with its old boards and its faithful yard. "The Rose," he says, low, as if the word had been sitting between you this whole while. "Say what you came to say, then. All of it, plainly. And understand me, friend — once begun, this is the only talk I have in me until it is finished.""
+Kemp turns the pot once in his hands and looks south, over the tavern roof, toward where the Rose sits across Bankside with its old boards and its faithful yard. "The Rose," he says, low, as if the word had been sitting between you this whole while. "Say what you came to say, then. All of it, plainly. And understand me, friend — once begun, this is the only talk I have in me until it is finished."
 
 > tell me more
 
@@ -149,7 +166,7 @@ You hear: "Kemp turns the pot once in his hands and looks south, over the tavern
 
 Kemp takes your hand before the word is done. "Sworn, then. The Rose will have jigs again, and the Globe may keep its Romans."
 
-You hear: ""Done, then, and done plainly." He claps his hands once, the sound of a house letting go its breath. "Tell Philip: the clown comes to the Rose, jigs and all, and the Globe may bury its Caesar with full honours. This talk is finished, friend — and finished WELL.""
+"Done, then, and done plainly." He claps his hands once, the sound of a house letting go its breath. "Tell Philip: the clown comes to the Rose, jigs and all, and the Globe may bury its Caesar with full honours. This talk is finished, friend — and finished WELL."
 
 > east
 
@@ -158,6 +175,9 @@ A rented room over a chandler's shop: a pallet, a candle, and a loose board unde
 
 The second night. Across the river the city sleeps easy; on this bank, nobody does. Morning comes cold and clear: the last day of rehearsal. Tomorrow, Caesar opens the Globe, and everything not carried across Bankside by then stays here for good.
 
+Yard
+The yard of the Globe, open to the sky, ringed by three galleries of new timber. Empty of groundlings, it is a field of trodden hazelnut shells. The stage stands north; the way out to Bankside and the tavern is south.
+
 > north
 
 Stage
@@ -165,7 +185,7 @@ The stage of the new Globe, raw oak still pale from the saw. Two pillars painted
 
 You can see a property sword, a first hired man, Richard Burbage, William Shakespeare, and Will Kemp here.
 
-You hear: "Burbage plants you on your mark with two fingers on your shoulder, as if setting a property in its place. "Attend. You enter with the second citizens, stage left, spear UP — this is a forum, not a hedgerow. You stand where I set you and you look at Caesar. Not at the house. Caesar.""
+Burbage plants you on your mark with two fingers on your shoulder, as if setting a property in its place. "Attend. You enter with the second citizens, stage left, spear UP — this is a forum, not a hedgerow. You stand where I set you and you look at Caesar. Not at the house. Caesar."
 
 > west
 
@@ -185,7 +205,7 @@ The stage of the new Globe, raw oak still pale from the saw. Two pillars painted
 
 You can see a property sword, a first hired man, Richard Burbage, William Shakespeare, and Will Kemp here.
 
-You hear: ""Your cue is 'Peace, ho! Caesar speaks.'" He gives the line its full weight, and the boards give it back. "Not before, on pain of my attention. Not after, on pain of the same. The house opens TODAY, and today every man in it is exactly where the play says he is.""
+"As I was saying — and I say it once more because it was not finished." Burbage picks the drill up exactly where it stopped, a man who has never in his life lost a cue.
 
 > south
 

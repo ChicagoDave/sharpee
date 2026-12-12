@@ -4,7 +4,7 @@
       "assertions": {
         "contains": [
           "\"Yes, he says. Plain as a bell.\" Kemp leans in, and the yard drops out of his voice entirely. \"You are no more a Norwich man than I am a Roman, and only Henslowe's own would carry this errand. GOOD. A lie in the offer would have insulted me; a liar bearing it means the silver is real.\" He puts out his hand. \"Tell Philip the clown is his. Sworn.\"",
-          "You hear: \"\"Done, then, and done plainly.\" He claps his hands once, the sound of a house letting go its breath. \"Tell Philip: the clown comes to the Rose, jigs and all, and the Globe may bury its Caesar with full honours. This talk is finished, friend — and finished WELL.\"\""
+          "\"Done, then, and done plainly.\" He claps his hands once, the sound of a house letting go its breath. \"Tell Philip: the clown comes to the Rose, jigs and all, and the Globe may bury its Caesar with full honours. This talk is finished, friend — and finished WELL.\""
         ]
       },
       "command": "yes",
@@ -26,7 +26,7 @@
       "assertions": {
         "contains": [
           "Stage",
-          "You hear: \"Burbage plants you on your mark with two fingers on your shoulder, as if setting a property in its place. \"Attend. You enter with the second citizens, stage left, spear UP — this is a forum, not a hedgerow. You stand where I set you and you look at Caesar. Not at the house. Caesar.\"\""
+          "Burbage plants you on your mark with two fingers on your shoulder, as if setting a property in its place. \"Attend. You enter with the second citizens, stage left, spear UP — this is a forum, not a hedgerow. You stand where I set you and you look at Caesar. Not at the house. Caesar.\""
         ]
       },
       "command": "north",
@@ -58,7 +58,7 @@
       "assertions": {
         "contains": [
           "Stage",
-          "You hear: \"\"Your cue is 'Peace, ho! Caesar speaks.'\" He gives the line its full weight, and the boards give it back. \"Not before, on pain of my attention. Not after, on pain of the same. The house opens TODAY, and today every man in it is exactly where the play says he is.\"\""
+          "\"As I was saying — and I say it once more because it was not finished.\" Burbage picks the drill up exactly where it stopped, a man who has never in his life lost a cue."
         ]
       },
       "command": "east",

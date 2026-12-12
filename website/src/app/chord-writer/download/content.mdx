@@ -80,7 +80,7 @@ The sample story: complete, playable, and small enough to read in a sitting.
 It is the same story the [Fernhill tutorial](/learn/fernhill) builds chapter by
 chapter, so you can read the finished source alongside the explanation.
 
-**[Download The Folly at Fernhill (.zip, 58 KB)](/downloads/the-folly-at-fernhill.zip)**
+**[Download The Folly at Fernhill (.zip, 70 KB)](/downloads/the-folly-at-fernhill.zip)**
 
 Opening it:
 
@@ -96,8 +96,10 @@ Inside the folder:
 | File | What it is |
 | --- | --- |
 | `fernhill.story` | The whole story. The only file you write. |
-| `fernhill.tests.json` | Its tests, recorded by playing in the Testing tab. |
+| `fernhill.tests/` | Its tests, recorded by playing in the Tests tab. The app writes the files in this folder; you never name or arrange them. |
+| `fernhill.claims.chord` | Facts the tests check the finished story can still reach, such as "the story can be won". |
 | `fernhill.config.json` | The story's identity. The tool maintains it; keep it in version control and never edit it by hand. |
+| `fernhill.world-ignore.json` | What has been set aside with **Ignore** in the World tab's Research lists. The app maintains it. |
 | `assets/` | Audio and images the story plays. |
 | `browser/index.html` | A custom page for the browser build. |
 | `WALKTHROUGH.txt` | The complete solution, with every response the game gives. Total spoilers. |
@@ -132,7 +134,7 @@ conversations they steer back to whether you want them to or not. It is the
 worked example for
 [Characters & Conversation](/chord/guide/characters-and-conversation).
 
-**[Download The Ides of March (.zip, 20 KB)](/downloads/the-ides-of-march.zip)**
+**[Download The Ides of March (.zip, 24 KB)](/downloads/the-ides-of-march.zip)**
 
 Open it exactly as you open Fernhill: unzip, move the folder somewhere you
 keep your work, then **Open…** it in Chord Ava and press **⌘B** (**Ctrl+B**
@@ -143,8 +145,9 @@ Inside the folder:
 | File | What it is |
 | --- | --- |
 | `ides-of-march.story` | The whole story. The only file you write. |
-| `ides-of-march.tests.json` | Its tests, recorded by playing in the Testing tab. |
+| `ides-of-march.tests/` | Its tests, recorded by playing in the Tests tab. The app writes the files in this folder; you never name or arrange them. |
 | `ides-of-march.config.json` | The story's identity. The tool maintains it; keep it in version control and never edit it by hand. |
+| `ides-of-march.world-ignore.json` | What has been set aside with **Ignore** in the World tab's Research lists. The app maintains it. |
 | `WALKTHROUGH.txt` | The complete solution, with every response the game gives. Total spoilers. |
 
 Two conversations are worth reading in the source before you play. Kemp's

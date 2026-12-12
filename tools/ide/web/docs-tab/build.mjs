@@ -50,7 +50,7 @@ const outDir = resolve(repoRoot, 'tools/ide/PaneHost/Resources/docs-tab');
 const stageDir = `${outDir}.staging`;
 const pagesDir = join(stageDir, 'pages');
 
-/** URL prefixes under `website/src/app` that hold documentation Chord Writer ships. */
+/** URL prefixes under `website/src/app` that hold documentation Chord Ava ships. */
 const SECTIONS = ['chord-writer', 'chord', 'learn'];
 
 /**
@@ -59,14 +59,14 @@ const SECTIONS = ['chord-writer', 'chord', 'learn'];
  * "Tutorial", which is exactly the kind of thing deriving structure from file
  * paths got wrong.
  */
-const NAV_SECTIONS = ['Chord Writer', 'Chord', 'Tutorial'];
+const NAV_SECTIONS = ['Chord Ava', 'Chord', 'Tutorial'];
 
 /**
  * Groups dropped from the shipped set. This is a DECISION, not an oversight:
  * Chord's Getting Started group is `npm install -g @sharpee/devkit`,
  * `sharpee init`, and `sharpee play` — instructions for a tool the reader is
- * not using, since Chord Writer bundles its own toolchain and scaffolds from a
- * menu. The Chord Writer section supersedes it. Removing this entry puts three
+ * not using, since Chord Ava bundles its own toolchain and scaffolds from a
+ * menu. The Chord Ava section supersedes it. Removing this entry puts three
  * command-line pages back in front of an author who has no terminal open.
  */
 const EXCLUDED_GROUPS = [{ section: 'Chord', group: 'Getting Started' }];
@@ -76,7 +76,7 @@ const EXCLUDED_GROUPS = [{ section: 'Chord', group: 'Getting Started' }];
  * wanted whole. Also a DECISION: `/chord-writer/download` offers the Apple
  * Silicon and Intel DMGs, which is noise inside the app those DMGs installed —
  * and its `<DownloadRow>` renders site-relative `/downloads/*.dmg` links that
- * would resolve to nothing in the tab's WebView. The rest of Chord Writer ›
+ * would resolve to nothing in the tab's WebView. The rest of Chord Ava ›
  * Getting Started (Overview, Your first story, Building, Publishing) ships.
  */
 const EXCLUDED_PAGES = ['/chord-writer/download'];

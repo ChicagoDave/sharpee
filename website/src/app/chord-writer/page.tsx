@@ -3,7 +3,7 @@ import Content from "./content.mdx";
 
 export default function Page() {
   return (
-    <DocPage title="Chord Writer">
+    <DocPage title="Chord Ava">
       <Content />
     </DocPage>
   );

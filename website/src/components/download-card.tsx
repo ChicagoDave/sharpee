@@ -51,8 +51,8 @@ type Download = {
 // From 2.0.0 the app is Chord Ava (the Avalonia head). tools/ide/release-
 // avalonia.sh names the disk images ChordAva-<version>-<arch>.dmg and
 // tools/ide/release-avalonia-linux.sh names ChordAva-<version>-x86_64.AppImage.
-// Measured from the 2.0.2 release folder of 2026-12-03: 111,613,825 bytes
-// (arm64), 119,375,687 (Intel) and 112,531,960 (Linux). macOS 12 is the
+// Measured from the 3.0.0 release folder of 2026-12-12: 110,682,500 bytes
+// (arm64), 118,750,777 (Intel) and 113,236,472 (Linux). macOS 12 is the
 // minimum the packaged .NET runtime declares (minos 12.0).
 
 /**
@@ -60,9 +60,11 @@ type Download = {
  * a `sha256sum` check. The requirement line names only the distribution
  * releases the packed app was launched on: Ubuntu 22.04, 24.04 and 26.04, and
  * Debian 12 and 13. Ubuntu 22.04 joined at 2.0.2, which is the first release
- * that starts there (#885; named on David's ruling, 2026-12-04). Its basis is
- * narrower than the others': the app's unpacked contents launched in a 22.04
- * container, and the AppImage file itself has been started only on 24.04.
+ * that starts there (#885; named on David's ruling, 2026-12-04). For 3.0.0 the
+ * basis is the survey of 2026-12-12, which launched the file's unpacked
+ * contents in a container of each of the five. The survey never starts the
+ * AppImage file itself (tools/ide/linux/run-in-container.sh says why), and
+ * #887 still asks for that on a real 22.04 system.
  * Fedora 45 does not launch and is not named.
  */
 const LINUX: Download & { sha256: string; packageName: string } = {
@@ -71,7 +73,7 @@ const LINUX: Download & { sha256: string; packageName: string } = {
   requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+",
   format: ".AppImage",
   size: "113 MB",
-  sha256: "0ecf9e2133d1994b848fc817f075957f34bcb249d4a545b48b4cf5f965747980",
+  sha256: "f0ac9916afce86225898d04ae7b76ce9de358fdf176e3ee934d37b49857a906b",
   packageName: "libwebkit2gtk-4.1-0",
 };
 
@@ -86,7 +88,7 @@ const DOWNLOADS: Download[] = [
     label: "Apple silicon",
     requirement: "M1 or later · macOS 12+",
     format: ".dmg",
-    size: "112 MB",
+    size: "111 MB",
   },
   {
     file: `ChordAva-${versions.chordWriter}-x86_64.dmg`,

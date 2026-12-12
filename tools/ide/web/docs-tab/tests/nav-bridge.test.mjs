@@ -20,7 +20,7 @@ import { shippedNav } from '../src/nav-bridge.mjs';
 
 const NAV_FIXTURE = [
   {
-    title: 'Chord Writer',
+    title: 'Chord Ava',
     version: '1.0.0',
     groups: [
       {
@@ -63,7 +63,7 @@ const NAV_FIXTURE = [
 
 const shipAll = (excludedGroups = []) =>
   shippedNav(NAV_FIXTURE, {
-    sections: ['Chord Writer', 'Chord', 'Tutorial'],
+    sections: ['Chord Ava', 'Chord', 'Tutorial'],
     excludedGroups,
   });
 
@@ -121,14 +121,14 @@ describe('shippedNav — what does not ship', () => {
 
   it('drops an excluded group only from the named section', () => {
     // Both sections have a group called "Getting Started"; excluding Chord's
-    // must not take Chord Writer's with it.
+    // must not take Chord Ava's with it.
     const { pages } = shipAll([{ section: 'Chord', group: 'Getting Started' }]);
     expect(pages.map((p) => p.href)).toContain('/chord-writer');
   });
 
   it('omits a section that was not asked for', () => {
-    const { pages } = shippedNav(NAV_FIXTURE, { sections: ['Chord Writer'] });
-    expect(pages.every((p) => p.section === 'Chord Writer')).toBe(true);
+    const { pages } = shippedNav(NAV_FIXTURE, { sections: ['Chord Ava'] });
+    expect(pages.every((p) => p.section === 'Chord Ava')).toBe(true);
   });
 });
 
@@ -166,7 +166,7 @@ describe('shippedNav — the rail tree', () => {
 
   it('keeps sections in the order they were requested', () => {
     const { tree } = shipAll();
-    expect(tree.map((s) => s.title)).toEqual(['Chord Writer', 'Chord', 'Tutorial']);
+    expect(tree.map((s) => s.title)).toEqual(['Chord Ava', 'Chord', 'Tutorial']);
   });
 
   it('omits an excluded group from the tree, not just from the page list', () => {
@@ -191,7 +191,7 @@ const appDir = resolve(repoRoot, 'website/src/app');
 // docs-tab suite is not in `pnpm test:ci`. Keep them in step by hand until the
 // constants move somewhere both files can import.
 const SECTIONS = ['chord-writer', 'chord', 'learn'];
-const NAV_SECTIONS = ['Chord Writer', 'Chord', 'Tutorial'];
+const NAV_SECTIONS = ['Chord Ava', 'Chord', 'Tutorial'];
 const EXCLUDED_GROUPS = [{ section: 'Chord', group: 'Getting Started' }];
 const EXCLUDED_PAGES = ['/chord-writer/download'];
 
@@ -244,7 +244,7 @@ describe('the real site', () => {
     expect(shipped.size).toBe(walked.size - excluded.size);
   });
 
-  it('opens on Chord Writer rather than the alphabetically first page', async () => {
+  it('opens on Chord Ava rather than the alphabetically first page', async () => {
     const nav = await loadRealNav();
     const { pages } = shippedNav(nav, { sections: NAV_SECTIONS, excludedGroups: EXCLUDED_GROUPS, excludedPages: EXCLUDED_PAGES });
 

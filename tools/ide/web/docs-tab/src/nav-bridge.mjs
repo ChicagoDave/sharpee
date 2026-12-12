@@ -4,7 +4,7 @@
  *
  * Purpose: the website's `src/lib/nav.ts` is the one place the site's hierarchy
  *   lives — its own header says so, and its rail, breadcrumbs and pager all
- *   derive from it. This module applies Chord Writer's two filters to that
+ *   derive from it. This module applies Chord Ava's two filters to that
  *   model (which sections ship, which groups are superseded) and returns both
  *   the ordered leaf list the bundler emits and the nested tree the tab renders.
  *
@@ -25,7 +25,7 @@
  */
 
 /**
- * Filters the site's navigation to what Chord Writer ships.
+ * Filters the site's navigation to what Chord Ava ships.
  *
  * @param {Array} nav The website's `NAV` export.
  * @param {{sections: string[], excludedGroups: Array<{section: string, group: string}>, excludedPages: string[]}} options

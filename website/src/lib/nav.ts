@@ -30,7 +30,7 @@ export interface NavSection {
    * `scripts/sync-versions.mjs` regenerates from the repository at prebuild.
    * These were hand-copied once and went stale nine times across eight
    * sessions. Omit the field entirely for a section whose version is not worth
-   * a badge — Chord Writer's was dropped for that reason (an app version on a
+   * a badge — Chord Ava's was dropped for that reason (an app version on a
    * docs sidebar, already stated authoritatively on the download page).
    */
   version?: string;
@@ -43,7 +43,7 @@ import versions from './versions.json';
 
 export const NAV: NavSection[] = [
   {
-    title: 'Chord Writer',
+    title: 'Chord Ava',
     groups: [
       {
         title: 'Getting Started',
@@ -63,7 +63,7 @@ export const NAV: NavSection[] = [
     // The Chord LANGUAGE version (`CHORD_LANGUAGE_VERSION`), currently 3.3.0.
     // Not a package version, and not tied to one — each section shows
     // the version of the thing it documents, which is why this, Sharpee's, and
-    // Chord Writer's move independently.
+    // Chord Ava's move independently.
     version: versions.chord,
     groups: [
       {

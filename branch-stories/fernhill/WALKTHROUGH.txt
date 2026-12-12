@@ -10,9 +10,9 @@ SPOILERS: this is the whole story, start to finish.
 ------------------------------------------------------------------------
 
 The Folly at Fernhill
-Story v0.3.0
 One cold winter night to find the deed that keeps Fernhill in the family.
 By The Sharpee Project
+Story v0.3.0
 
 Iron Gates
 The cab is already grinding away down the lane, its lamps swallowed by the dark. An auction notice is nailed to the left-hand gate, ruffling in the wind: FERNHILL HOUSE AND GROUNDS, BY ORDER OF THE ESTATE, AT DAWN.
@@ -40,11 +40,11 @@ Brick, low, and bitter with old coal dust. The estate's boiler sits cold as a to
 
 You can see a nailed crate and a furnace poker here.
 
-The wind comes off the downs and worries at the bare limes.
-
 > turn stopcock
 
 You crank the stopcock a hard quarter-turn.
+
+The wind comes off the downs and worries at the bare limes.
 
 Somewhere inside the iron, water gurgles down into the jacket.
 
@@ -71,14 +71,14 @@ A paved court before the front door, holding a dry fountain crusted with last su
 
 You can see Tobias here.
 
-A gust rattles every pane in the greenhouse at once.
-
 > north
 
 Entrance Hall
 The heart of the house: a cold marble floor, a dead fireplace under a wide mantel, and a tall case clock standing silent against the stairs. Doors lead west to the study and east to the kitchen; a colder passage runs north.
 
 You can see a grey overcoat and Mrs Kettle here.
+
+On the mantel you see a framed photograph.
 
 You step out of the wind, and your ears sing in the sudden quiet.
 
@@ -91,9 +91,7 @@ Mrs Kettle blocks your way!
 Kitchen
 Copper pans hang in ranks over the cold range. The pantry door stands in the north wall.
 
-You can see a garden shears and a sherry bottle here.
-
-The Smoke follows you.
+You can see garden shears and a sherry bottle here.
 
 > take shears
 
@@ -110,17 +108,15 @@ The heart of the house: a cold marble floor, a dead fireplace under a wide mante
 
 You can see a grey overcoat and Mrs Kettle here.
 
-The Smoke follows you.
+On the mantel you see a framed photograph.
 
 Mrs Kettle blocks your way!
-
-Somewhere beyond the grounds the last light goes out of the sky. Midnight is coming on.
 
 > give sherry to kettle
 
 Mrs Kettle turns the bottle to read the label, and something in her shoulders comes down an inch. "Her ladyship's oloroso. Well." She steps away from the study door. "Five minutes, mind."
 
-Far off in the village, the church bell counts another quarter hour gone.
+Somewhere beyond the grounds the last light goes out of the sky. Midnight is coming on.
 
 > south
 
@@ -129,14 +125,12 @@ A paved court before the front door, holding a dry fountain crusted with last su
 
 The cold finds you the moment you step out, and means it.
 
-The Smoke follows you.
+Far off in the village, the church bell counts another quarter hour gone.
 
 > west
 
 Greenhouse
 Glass panes furred with frost on both sides. Staging benches run the length of the house, and a door in the north wall — glass too — leads up toward the folly, if it would open.
-
-The Smoke follows you.
 
 > prune vine
 
@@ -146,14 +140,12 @@ You take the dead growth off in three clean cuts, and the vine answers the warmt
 
 Taken.
 
-A gust rattles every pane in the greenhouse at once.
-
 > north
 
 Folly Hill
 The hill rises behind the greenhouse, and on its crown stands the folly: a little stone temple, fire-scarred about the windows, that nobody has entered in twenty years.
 
-The Smoke follows you.
+A gust rattles every pane in the greenhouse at once.
 
 > open folly door
 
@@ -170,13 +162,9 @@ The warped door's first draught in twenty years drags across the floor — and w
 
 You step out of the wind, and your ears sing in the sudden quiet.
 
-The Smoke follows you.
-
 It is racing you.
 
 The fuse hisses on, eating its slow way toward the fireworks.
-
-Far off in the village, the church bell counts another quarter hour gone.
 
 > cut fuse with shears
 
@@ -186,7 +174,9 @@ The shears bite through the waxed cord. The spark train staggers, gutters, and d
 
 You open the deed box.
 
-Inside the deed box you see deed.
+In the deed box you see a deed.
+
+Far off in the village, the church bell counts another quarter hour gone.
 
 > take deed
 
@@ -201,30 +191,22 @@ The hill rises behind the greenhouse, and on its crown stands the folly: a littl
 
 The cold again, familiar now.
 
-The Smoke follows you.
-
 > south
 
 Greenhouse
 Glass panes furred with frost on both sides. Staging benches run the length of the house, and a door in the north wall — glass too — leads up toward the folly, if it would open.
-
-The Smoke follows you.
 
 > east
 
 Fountain Court
 A paved court before the front door, holding a dry fountain crusted with last summer's leaves. The greenhouse glimmers palely to the west; a squat brick shed hunches to the east; the front door of the house is north.
 
-You can see Tobias here.
-
-The Smoke follows you.
+Tobias enters from the east.
 
 > south
 
 Gravel Drive
 The drive curves between bare lime trees, gravel crunching underfoot. The house looms ahead to the north; the gates are back south.
-
-The Smoke follows you.
 
 > south
 
@@ -232,6 +214,4 @@ Iron Gates
 Wrought-iron gates stand open on one hinge apiece, rust freckling the scrollwork. The gravel drive runs north toward the dark shape of the house.
 
 You come down the drive with the deed of Fernhill inside your coat, and the iron gates, for the first time tonight, look like they are holding the world out rather than you in. At dawn the hammer will fall on nothing: the proof came out of the fire after all.
-
-The Smoke follows you.
 
