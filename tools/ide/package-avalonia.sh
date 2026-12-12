@@ -214,6 +214,13 @@ mkdir -p "$PUBLISH/editor-bridge"
 cp "$LEXER_SRC" "$PUBLISH/editor-bridge/lexer-server.js"
 echo "    testing-surface, docs-tab, play-themes, editor-bridge/lexer-server.js"
 
+# THE BUNDLED FONTS' LICENCES, AS FILES A PERSON CAN OPEN (issue 909). The
+# assembly carries them where nobody can read them; the SIL Open Font License
+# asks that they be easy for the user to view. stage-font-licences.sh refuses a
+# family that has no licence, and step 7 checks the packed bundle holds them.
+bash "$IDE_DIR/stage-font-licences.sh" "$PUBLISH" \
+  || die "the bundled fonts' licences could not be staged (reason above). A font must not ship without its licence."
+
 # --- 3. Icon -------------------------------------------------------
 # Built from the asset catalog at package time rather than committed as a
 # derived .icns, so the two cannot drift. The appiconset's filenames already
@@ -370,6 +377,13 @@ echo "    bundled toolchain is the workspace's own: $BUNDLED_VERSION_LINE"
 bash "$IDE_DIR/toolchain-realpath-test.sh" "$APP" \
   || die "the bundled toolchain failed the real-path test (output above).
   This bundle cannot build a story outside the repository and must not ship."
+
+# --- 8. The fonts' licences are in the packed bundle ----------------
+# Read from the bundle that was packed, not from the publish directory they
+# were staged into: the relocation in step 5 is what puts them there.
+step "Checking the bundled fonts' licences"
+bash "$IDE_DIR/stage-font-licences.sh" --check "$APP/Contents/Resources" \
+  || die "the packed bundle does not hold the bundled fonts' licences (reason above) and must not ship."
 
 echo
 echo "package-avalonia: OK ($ARCH) — $OUT/Releases"

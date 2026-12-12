@@ -341,6 +341,10 @@ signature `dotnet publish` gave it, and Apple silicon will not launch arm64 code
 whose signature does not match (#702). No update feed exists for this head.
 It also rebuilds the Documentation tab bundle and stops when that bundle was not
 built in the same run for the workspace's Chord version (#880).
+It stages the bundled fonts' licence texts as plain files in
+`Contents/Resources/font-licences/` (`stage-font-licences.sh`, #909) and stops
+when the packed bundle does not hold them; the Linux packager stages the same
+folder beside the app.
 `release-avalonia.sh` drives it for both architectures, notarizes, builds the
 disk images and hands them to `release-collect.sh`.
 

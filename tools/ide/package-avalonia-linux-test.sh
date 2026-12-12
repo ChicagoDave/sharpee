@@ -93,11 +93,16 @@ begin() {
   mkdir -p "$CASE/home" "$OUT" "$ARTIFACT_DIR" "$IDE/linux" \
     "$IDE/editor-bridge/dist" "$IDE/web/docs-tab" \
     "$IDE/PaneHost/Resources/testing-surface" "$IDE/PaneHost/Resources/docs-tab" \
-    "$IDE/PaneHost/Resources/play-themes" \
+    "$IDE/PaneHost/Resources/play-themes" "$IDE/PaneHost/Fonts/Sample" \
     "$TREE/packages/devkit/dist" "$TREE/packages/chord/src"
   : > "$CALLS"
 
   cp "$HERE/$SCRIPT_NAME" "$IDE/$SCRIPT_NAME"
+  # The real licence stager, not a stand-in: it only copies and compares files,
+  # so it runs as it is over one bundled family this suite writes.
+  cp "$HERE/stage-font-licences.sh" "$IDE/stage-font-licences.sh"
+  printf 'font bytes\n' > "$IDE/PaneHost/Fonts/Sample/Sample-Regular.ttf"
+  printf 'the licence of Sample\n' > "$IDE/PaneHost/Fonts/Sample/OFL.txt"
   printf '      properties:\n        CFBundleShortVersionString: "%s"\n' "$APP_VERSION" > "$IDE/project.yml"
   printf '{\n  "name": "@sharpee/devkit",\n  "version": "%s",\n  "private": false\n}\n' "$SHARPEE_VERSION" > "$TREE/packages/devkit/package.json"
   printf '// built\n' > "$TREE/packages/devkit/dist/cli.js"
@@ -338,6 +343,11 @@ begin "the toolchain has no node to stage"
 ENVIRONMENT=(STUB_VENDOR=no-node)
 stops "/publish/toolchain/node/bin/node" "container pack"
 
+begin "a bundled font family has no licence text"
+rm "$IDE/PaneHost/Fonts/Sample/OFL.txt"
+stops "the bundled fonts' licences could not be staged" "container pack"
+check "and the family is named" says "the bundled family 'Sample' has no OFL.txt"
+
 begin "the pack fails"
 ENVIRONMENT=(STUB_PACK=fail)
 stops "the Linux pack failed" "container packaged-toolchain"
@@ -375,13 +385,15 @@ container pack --version $APP_VERSION
 container packaged-toolchain"
 # The stand-in's AppImage lists what was beside the app when the pack ran.
 for staged in ./testing-surface/index.html ./docs-tab/docs-index.json ./play-themes/theme.css \
-              ./editor-bridge/lexer-server.js ./toolchain/bin/sharpee ./toolchain/node/bin/node ./chord-ava.bundle; do
+              ./editor-bridge/lexer-server.js ./toolchain/bin/sharpee ./toolchain/node/bin/node ./chord-ava.bundle \
+              ./font-licences/Sample/OFL.txt ./font-licences/README.txt; do
   check "staged before the pack: $staged" grep -qxF -- "$staged" "$ARTIFACT"
 done
 check "the marker names the version and platform" grep -qxF "Chord Ava $APP_VERSION (linux-x86_64)" "$ARTIFACT"
 check "an earlier staged toolchain was replaced, not added to" sh -c "! grep -qxF ./toolchain/stale '$ARTIFACT'"
 check "an earlier staged asset folder was replaced, not added to" sh -c "! grep -qxF ./docs-tab/stale '$ARTIFACT'"
 check "the staged bridge is the one this run built" test "$(cat "$OUT/publish/editor-bridge/lexer-server.js")" = "the bridge this run built"
+check "the staged font licence is the bundled family's own text" test "$(cat "$OUT/publish/font-licences/Sample/OFL.txt")" = "the licence of Sample"
 check "it says the packed toolchain is the workspace's own" prints "packed toolchain is the workspace's own: Sharpee $SHARPEE_VERSION · Chord $CHORD_VERSION"
 check "its OK line names the artifact" prints "package-avalonia-linux: OK (x86_64) — $ARTIFACT"
 check "and the artifact's real size and SHA-256" prints "    $(wc -c < "$ARTIFACT" | tr -d ' ') bytes, sha256 $(shasum -a 256 "$ARTIFACT" | cut -d' ' -f1)"

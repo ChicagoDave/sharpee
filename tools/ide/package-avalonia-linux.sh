@@ -169,6 +169,12 @@ for staged in testing-surface docs-tab play-themes editor-bridge/lexer-server.js
   [ -e "$PUBLISH/$staged" ] || die "staging left no $PUBLISH/$staged."
 done
 echo "    testing-surface, docs-tab, play-themes, editor-bridge/lexer-server.js, toolchain, $BUNDLE_MARKER"
+# The bundled fonts' licences, as files a person can open (issue 909): staged
+# beside the app, then checked there, which is the folder the pack takes whole.
+bash "$IDE_DIR/stage-font-licences.sh" "$PUBLISH" \
+  || die "the bundled fonts' licences could not be staged (reason above). A font must not ship without its licence."
+bash "$IDE_DIR/stage-font-licences.sh" --check "$PUBLISH" \
+  || die "staging left the bundled fonts' licences incomplete (reason above)."
 
 # --- 4. Pack, in the container -------------------------------------
 step "Packing with vpk (unsigned)"

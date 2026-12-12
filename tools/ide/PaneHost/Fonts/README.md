@@ -53,8 +53,13 @@ reserve their names must stay that way, or be renamed.
   above). The other eight have no `calt` or `liga` feature. Courier Prime's italic faces
   do have `liga`, which is one reason no italic face is bundled.
 
-## Before a release that ships any of these
+## Where an author reads the licences
 
-The licences are inside the assembly, where an author cannot read them. The licence asks
-that they be easy for the user to view, so a published package needs the kept families'
-licence texts somewhere visible: a folder in the package, or a window in the app.
+The licences compiled into the assembly are where no person can read them, and the licence
+asks that they be easy for the user to view. So every package also carries them as plain
+files (David, 2026-12-12, to "a folder in the package" or "a window in the app": "a"; issue
+909). `tools/ide/stage-font-licences.sh` copies each family's `OFL.txt`, and Fira Code's
+`MODIFIED.txt`, into a `font-licences` folder: `Contents/Resources/font-licences/` in the
+macOS app, and beside the app in the Linux AppImage. It refuses a family that has no
+`OFL.txt`, and each package script checks the folder in what it built. A family added here
+needs nothing more than its `OFL.txt`; a family removed here leaves the package with it.
