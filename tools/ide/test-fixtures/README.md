@@ -5,6 +5,16 @@ built by `./repokit`, discovered by any story sweep, or shipped in the app or th
 DMG — the directory sits outside `tools/ide/project.yml`'s
 `sources: - path: SharpeeIDETests`, so XcodeGen never enumerates it either.
 
+## `real-pages-passing-log.txt`
+
+Not a story, and named `.txt` because the repository ignores `*.log`: the log
+of a Chord Ava launch whose real pages pass
+`check-real-pages.sh`. `linux/run-in-container-test.sh` appends it to the log
+its stand-in launches leave, because the container script hands every finished
+launch's log to that judge. It is a copy of the passing log written inside
+`check-real-pages-test.sh`, which fails when the two differ; change them
+together.
+
 ## `fernhill-frozen/`
 
 A frozen snapshot of `branch-stories/fernhill` taken **2026-08-07**, holding only

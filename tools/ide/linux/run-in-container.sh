@@ -413,8 +413,14 @@ cmd_exit_state() {
 
   # A fresh copy: the run builds the story and edits its tree, and the
   # original (a tracked test story) is never the thing it writes to.
-  rm -rf "$OUT/stories/$name" "$OUT/$dev_out"
-  mkdir -p "$OUT/stories"
+  rm -rf "$OUT/stories/$name"
+  # The log folder is handed to the launch already there and empty: made here if
+  # it is missing, and emptied, never removed, if it is not. The app makes the
+  # folder itself and then writes its log into it, and a container that still
+  # saw a folder the host had just removed skipped the make and died on the
+  # write, before it logged a line (three of six releases, 2026-12-12).
+  mkdir -p "$OUT/stories" "$OUT/$dev_out"
+  find "$OUT/$dev_out" -mindepth 1 -delete
   cp -R "$story_folder" "$OUT/stories/$name"
   # The judge needs a failing line in the story: the Test run log lists only the
   # lines that need explaining, and its row is clicked. check-real-pages.sh

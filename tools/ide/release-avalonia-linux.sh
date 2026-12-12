@@ -6,7 +6,9 @@
 #   release-avalonia-linux.sh [--version X.Y.Z] [--story DIR] [--skip-distributions]
 #     --version             the app's version (default: tools/ide/project.yml's)
 #     --story               the story folder the launch proofs open
-#                           (default: test-stories/scullery; it is copied, never written to)
+#                           (default: test-stories/orchard; it is copied, never written to).
+#                           Its test tree needs two lines or more: the real-page
+#                           judge picks a line other than the first.
 #     --skip-distributions  do not repeat the per-distribution launches (they
 #                           take about twenty minutes and inform the page's
 #                           requirement line, not this artifact's fitness)
@@ -46,7 +48,10 @@ say()  { printf '\n=== %s\n' "$*"; }
 # --- Arguments -----------------------------------------------------
 readonly USAGE="usage: release-avalonia-linux.sh [--version X.Y.Z] [--story DIR] [--skip-distributions]"
 VERSION=""
-STORY="$REPO_ROOT/test-stories/scullery"
+# orchard, not scullery: the launch is judged by check-real-pages.sh, which
+# picks a line other than the first and plants its failing line in orchard's
+# tree. scullery's tree has one line and fails that judge by design (#899).
+STORY="$REPO_ROOT/test-stories/orchard"
 DISTRIBUTIONS=1
 while [ $# -gt 0 ]; do
   case "$1" in

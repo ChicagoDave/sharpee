@@ -91,7 +91,7 @@ begin() {
   DOWNLOADS="$RELEASE_ROOT/$APP_VERSION/downloads"
   CHECKSUMS="$RELEASE_ROOT/$APP_VERSION/CHECKSUMS.txt"
   LAUNCHED="$OUT/pack/Releases/ChordAva.AppImage"
-  STORY="$TREE/test-stories/scullery"
+  STORY="$TREE/test-stories/orchard"
   ENVIRONMENT=()
   SEARCH_PATH="$CASE/bin:/usr/bin:/bin"
 
@@ -101,7 +101,7 @@ begin() {
   cp "$HERE/$SCRIPT_NAME" "$IDE/$SCRIPT_NAME"
   cp "$HERE/release-collect.sh" "$IDE/release-collect.sh"
   printf '      properties:\n        CFBundleShortVersionString: "%s"\n' "$APP_VERSION" > "$IDE/project.yml"
-  printf 'story\n' > "$STORY/scullery.story"
+  printf 'story\n' > "$STORY/orchard.story"
 
   stub "$CASE/bin/docker" <<'STUB'
 #!/bin/bash

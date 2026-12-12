@@ -633,5 +633,15 @@ status=0
 out="$(bash "$SCRIPT" --plant "$SCRATCH/plant/orchard" --log "$GOOD" 2>&1)" || status=$?
 if [ "$status" = 2 ]; then pass "refuses --plant together with --log"; else fail "refuses --plant together with --log" "exit $status: $out"; fi
 
+# linux/run-in-container-test.sh hands its stand-in launches the same passing
+# log from a file. The two are one log: a line the judge comes to need is added
+# to both, or that suite's launches are refused for a reason it is not testing.
+echo "the shared passing log"
+if cmp -s "$GOOD" "$HERE/test-fixtures/real-pages-passing-log.txt"; then
+  pass "test-fixtures/real-pages-passing-log.txt is this suite's passing log, byte for byte"
+else
+  fail "test-fixtures/real-pages-passing-log.txt is this suite's passing log, byte for byte" "the two differ; copy this suite's good log over the file"
+fi
+
 printf '\n%d passed, %d failed\n' "$passed" "$failed"
 [ "$failed" = 0 ]

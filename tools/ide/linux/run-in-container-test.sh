@@ -212,6 +212,10 @@ pass() { passed=$((passed + 1)); printf '  ✓ %s\n' "$1"; }
 fail() { failed=$((failed + 1)); printf '  ✗ %s — %s\n' "$1" "$2"; }
 
 readonly STAND_IN_PATH="$SCRATCH/stand-in:/usr/bin:/bin"
+# The log of a launch whose real pages pass check-real-pages.sh, shared with
+# that script's own suite, which asserts it is byte for byte its passing log.
+export STAND_IN_REAL_PAGES="$HERE/../test-fixtures/real-pages-passing-log.txt"
+[ -f "$STAND_IN_REAL_PAGES" ] || { echo "no passing log at $STAND_IN_REAL_PAGES" >&2; exit 1; }
 mkdir -p "$SCRATCH/stand-in"
 cat > "$SCRATCH/stand-in/docker" <<'STAND_IN'
 #!/bin/bash
@@ -242,7 +246,15 @@ done
 result="${STAND_IN_LAUNCH:-good}"
 [ "$dev_out" = "dev-packaged-${STAND_IN_HANGING:-none}" ] && result=hang
 [ "$result" = no-log ] && exit 1
-mkdir -p "$out/$dev_out"
+if [ "$result" = needs-log-folder ]; then
+  # As the packed app did on three releases on 2026-12-12: given no folder it
+  # could write its log in, it died before it logged a line. This stand-in
+  # never makes the folder, so only the script's own can let it finish.
+  [ -d "$out/$dev_out" ] && [ -z "$(ls -A "$out/$dev_out")" ] || exit 134
+  result=good
+else
+  mkdir -p "$out/$dev_out"
+fi
 log="$out/$dev_out/shell-log.txt"
 bundled="True"
 toolchain="/out/pack/extracted/usr/bin/toolchain/bin/sharpee (tier: bundled)"
@@ -259,7 +271,10 @@ case "$result" in
 esac
 printf '[   2.433s]   toolchain: %s\n[   2.434s]   bundled: %s\n' "$toolchain" "$bundled" > "$log"
 [ -z "$keeper" ] || printf '[   2.435s]   child exits: %s\n' "$keeper" >> "$log"
-printf '[  22.143s] app exit state: done\n' >> "$log"
+# The rest of a launch's log: what its real pages did, down to "app exit state:
+# done". The script hands every finished launch's log to check-real-pages.sh,
+# so a log without these lines is refused there before the checks under test.
+cat "$STAND_IN_REAL_PAGES" >> "$log"
 exit "$status"
 STAND_IN
 chmod +x "$SCRATCH/stand-in/docker"
@@ -295,7 +310,7 @@ refuses "any subcommand with the Docker engine not running" "the Docker engine i
   env PATH="$STAND_IN_PATH" STAND_IN_ENGINE=down bash "$SCRIPT" build
 
 launch "a packed launch that completes" 0 \
-  'packaged exit-state reached "app exit state: done" and exited 0' good
+  'packaged exit-state reached "app exit state: done", exited 0, and its real pages passed' good
 launch "a packed launch that leaves no log" 1 \
   "the run left no log at" no-log
 launch "a packed launch that hangs until the limit ends it" 1 \
@@ -307,11 +322,43 @@ launch "a packed app that does not know it is installed" 1 \
 launch "a packed app that resolved a toolchain outside its package" 1 \
   "the packed app did not resolve the toolchain inside its own package" toolchain-elsewhere
 launch "a packed app whose keeper found GLib holding the child-exit signal" 0 \
-  'packaged exit-state reached "app exit state: done" and exited 0' keeper-held-by-glib
+  'packaged exit-state reached "app exit state: done", exited 0, and its real pages passed' keeper-held-by-glib
 launch "a packed app whose child-exit keeper refused" 1 \
   "the packed app's child-exit keeper is not watching (not kept (the SIGCHLD handler belongs to /out/pack/extracted/usr/bin/PaneHost, not to .NET))" keeper-refused
 launch "a packed app that logs no child-exit line" 1 \
   "the packed app's child-exit keeper is not watching (the log has no 'child exits:' line)" keeper-absent
+launch "a packed launch is handed its log folder, there and empty, when none existed" 0 \
+  'packaged exit-state reached "app exit state: done", exited 0, and its real pages passed' needs-log-folder
+
+# An earlier run's log folder: the next launch gets the same folder, emptied.
+# The old log said "done", so a launch that leaves no log must not pass on it.
+earlier_out="$(packed_out earlier-log)"
+earlier_folder="$earlier_out/dev-packaged-exit-state"
+mkdir -p "$earlier_folder/nested"
+printf '[   2.434s]   bundled: True\n[  22.143s] app exit state: done\n' > "$earlier_folder/shell-log.txt"
+printf 'left by an earlier run\n' > "$earlier_folder/nested/other.txt"
+status=0
+output="$(PATH="$STAND_IN_PATH" CHORD_AVA_LINUX_OUT="$earlier_out" STAND_IN_LAUNCH=no-log \
+  bash "$SCRIPT" packaged-exit-state "$SCRATCH/fixture" 2>&1)" || status=$?
+if [ "$status" = 1 ] && case "$output" in *"the run left no log at"*) true ;; *) false ;; esac; then
+  pass "a launch that leaves no log does not pass on an earlier run's log"
+else
+  fail "a launch that leaves no log does not pass on an earlier run's log" "exit $status: $output"
+fi
+if [ -d "$earlier_folder" ] && [ -z "$(ls -A "$earlier_folder")" ]; then
+  pass "the earlier run's log folder is still there, and empty"
+else
+  fail "the earlier run's log folder is still there, and empty" "it holds: $(ls -A "$earlier_folder" 2>&1)"
+fi
+printf 'left by an earlier run\n' > "$earlier_folder/shell-log.txt"
+status=0
+output="$(PATH="$STAND_IN_PATH" CHORD_AVA_LINUX_OUT="$earlier_out" STAND_IN_LAUNCH=needs-log-folder \
+  bash "$SCRIPT" packaged-exit-state "$SCRATCH/fixture" 2>&1)" || status=$?
+if [ "$status" = 0 ]; then
+  pass "a launch after an earlier run is handed the folder emptied"
+else
+  fail "a launch after an earlier run is handed the folder emptied" "exit $status: $output"
+fi
 
 # survey_refuses <name> <expected stderr text> [arguments...] — a refusal by
 # packaged-distributions with a packed AppImage present: exit 1, the message,
