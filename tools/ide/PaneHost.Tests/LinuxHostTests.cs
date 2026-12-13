@@ -88,10 +88,10 @@ public sealed class LinuxHostTests : IDisposable
     {
         Assert.Equal(
             Path.Combine("/var/cache/ada", "net.sharpee.panehost", "dev"),
-            RepoPaths.DefaultDevOut(linux: true, home: "/home/ada", xdgCacheHome: "/var/cache/ada"));
+            RepoPaths.DefaultDevOut(OSPlatform.Linux, home: "/home/ada", xdgCacheHome: "/var/cache/ada", localAppData: null));
         Assert.Equal(
             Path.Combine("/home/ada", ".cache", "net.sharpee.panehost", "dev"),
-            RepoPaths.DefaultDevOut(linux: true, home: "/home/ada", xdgCacheHome: null));
+            RepoPaths.DefaultDevOut(OSPlatform.Linux, home: "/home/ada", xdgCacheHome: null, localAppData: null));
     }
 
     [Theory]
@@ -102,7 +102,7 @@ public sealed class LinuxHostTests : IDisposable
     {
         Assert.Equal(
             Path.Combine("/home/ada", ".cache", "net.sharpee.panehost", "dev"),
-            RepoPaths.DefaultDevOut(linux: true, home: "/home/ada", xdgCacheHome));
+            RepoPaths.DefaultDevOut(OSPlatform.Linux, home: "/home/ada", xdgCacheHome, localAppData: null));
     }
 
     [Fact]
@@ -110,7 +110,7 @@ public sealed class LinuxHostTests : IDisposable
     {
         Assert.Equal(
             Path.Combine("/Users/ada", "Library", "Caches", "net.sharpee.panehost", "dev"),
-            RepoPaths.DefaultDevOut(linux: false, home: "/Users/ada", xdgCacheHome: "/var/cache/ada"));
+            RepoPaths.DefaultDevOut(OSPlatform.OSX, home: "/Users/ada", xdgCacheHome: "/var/cache/ada", localAppData: null));
     }
 
     // ── The default author ──────────────────────────────────────────────────

@@ -147,7 +147,12 @@ public sealed class ToolchainTierTests : IDisposable
         var path = ToolchainResolution.LoginShellPath();
 
         Assert.False(string.IsNullOrEmpty(path));
-        Assert.Contains("/usr/bin", path!.Split(':'));
+        // Windows has no login shell: the answer is the process's own PATH, `;`-separated,
+        // and its system directory is System32.
+        var system = OperatingSystem.IsWindows() ? Environment.SystemDirectory : "/usr/bin";
+        Assert.Contains(system,
+            path!.Split(Path.PathSeparator).Select(d => d.TrimEnd('\\', '/')),
+            OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
         Assert.DoesNotContain("<<<", path);
     }
 

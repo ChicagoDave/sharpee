@@ -4,10 +4,12 @@
 // port of StoryLocationMirror.swift: the sheet owns the fields, this owns the rule.
 //
 // Public interface: StoryLocationMirror (Root, IsMirroring, MirroredLocation,
-// AuthorEditedLocation), StoryLocationMirror.FolderName, FallbackFolderName, MaxFolderNameBytes.
+// AuthorEditedLocation), StoryLocationMirror.FolderName (for the running platform, or a
+// named one), FallbackFolderName, MaxFolderNameBytes.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Globalization;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace PaneHost.Shell;
@@ -60,10 +62,25 @@ public sealed class StoryLocationMirror
     /// cannot carry is rewritten.
     /// </summary>
     /// <param name="title">The raw title.</param>
-    /// <returns>A creatable, non-hidden, non-empty path component.</returns>
-    public static string FolderName(string title)
+    /// <returns>A creatable, non-hidden, non-empty path component, by the running platform's rule.</returns>
+    public static string FolderName(string title) => FolderName(title, FileReveal.Current);
+
+    /// <summary>
+    /// <see cref="FolderName(string)"/> for a named platform. This is the one folder-naming
+    /// rule (ADR-280 A1); the platform is its parameter, not a second rule beside it.
+    /// macOS and Linux share one answer. Windows adds what NTFS and the Win32 path layer
+    /// refuse: the characters <c>&lt; &gt; " | ? *</c>, a trailing dot or space, and the
+    /// reserved device names (CON, PRN, AUX, NUL, COM1 to COM9, LPT1 to LPT9, and the
+    /// rest of <see cref="IsWindowsDeviceName"/>).
+    /// </summary>
+    /// <param name="title">The raw title.</param>
+    /// <param name="platform">The platform whose filesystem the folder is made on.</param>
+    /// <returns>A creatable, non-hidden, non-empty path component on that platform.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="title"/> is null.</exception>
+    public static string FolderName(string title, OSPlatform platform)
     {
         ArgumentNullException.ThrowIfNull(title);
+        var windows = platform == OSPlatform.Windows;
 
         var rewritten = new StringBuilder();
         foreach (var rune in title.EnumerateRunes())
@@ -71,6 +88,12 @@ public sealed class StoryLocationMirror
             // `/` is the POSIX separator and `:` the one Finder still presents; `\` is the
             // Windows separator. Each becomes a dash, so "Fire/Ice" stays two readable words.
             if (rune.Value is '/' or ':' or '\\') rewritten.Append('-');
+            // Windows only. `<`, `>` and `|` sit between words like a separator, so they
+            // become a dash too ("Cat|Dog" is "Cat-Dog"). `"`, `?` and `*` are attached to
+            // a word, so they are dropped ("Who Goes There?" keeps its words and loses
+            // only the mark).
+            else if (windows && rune.Value is '<' or '>' or '|') rewritten.Append('-');
+            else if (windows && rune.Value is '"' or '?' or '*') { }
             // A control character becomes a space, so a title pasted across two lines does
             // not come back with its words run together.
             else if (Rune.GetUnicodeCategory(rune) is UnicodeCategory.Control or UnicodeCategory.Format) rewritten.Append(' ');
@@ -87,7 +110,40 @@ public sealed class StoryLocationMirror
         // Interior ones stay: "Fire/Ice" is meant to come back "Fire-Ice".
         name = TrimEdges(name);
         name = Truncated(name, MaxFolderNameBytes);
+        if (windows)
+        {
+            // Truncation can cut just after an interior dot, and Windows silently drops a
+            // trailing dot or space, so the folder made would not be the folder named.
+            name = name.TrimEnd('.', ' ');
+            // "Con" is a fine title and no folder at all: the device name wins, whatever
+            // the case and whatever follows a dot. An underscore after the device name
+            // makes it an ordinary name ("Con_", "Aux_.Power").
+            if (IsWindowsDeviceName(name))
+            {
+                var dot = name.IndexOf('.');
+                var stem = (dot < 0 ? name : name[..dot]).TrimEnd(' ');
+                name = stem + "_" + (dot < 0 ? "" : name[dot..]);
+            }
+        }
         return name.Length == 0 ? FallbackFolderName : name;
+    }
+
+    /// <summary>
+    /// True when Windows would open a device instead of a file of this name: the part before
+    /// the first dot, trailing spaces aside and whatever its case, is CON, PRN, AUX, NUL,
+    /// CONIN$, CONOUT$, or COM or LPT followed by one of 1 to 9 or the superscript digits
+    /// ¹ ² ³ (which Windows also reserves).
+    /// </summary>
+    /// <param name="name">A single path component.</param>
+    /// <returns>Whether the name is reserved.</returns>
+    internal static bool IsWindowsDeviceName(string name)
+    {
+        var dot = name.IndexOf('.');
+        var stem = (dot < 0 ? name : name[..dot]).TrimEnd(' ').ToUpperInvariant();
+        if (stem is "CON" or "PRN" or "AUX" or "NUL" or "CONIN$" or "CONOUT$") return true;
+        return stem.Length == 4
+            && (stem.StartsWith("COM", StringComparison.Ordinal) || stem.StartsWith("LPT", StringComparison.Ordinal))
+            && stem[3] is (>= '1' and <= '9') or '¹' or '²' or '³';
     }
 
     private static string TrimEdges(string name)

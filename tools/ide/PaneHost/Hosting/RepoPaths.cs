@@ -3,7 +3,7 @@
 // TWO HOMES, NOT ONE. PaneHost runs from a developer's checkout and from an installed
 // app, and the assets live in different places in each. Product assets (the web panes,
 // the editor bridge, the vendored toolchain) ship inside the installed app — in
-// Contents/Resources of a macOS .app, beside the executable in a Linux package — and
+// Contents/Resources of a macOS .app, beside the executable in a Linux or Windows package — and
 // are resolved there when bundled. The development story is checkout-only and is therefore
 // NULLABLE rather than assumed — a shipped app must not carry someone else's test story,
 // so absence is a supported state, not an error. Resolving GH #474: before this, every
@@ -17,6 +17,8 @@
 // staging directory; none of that can live in the repository.
 // Public interface: RepoPaths (static) — IsBundled, RepoRoot, DevOut, ApplicationData, one member per asset.
 // Owner context: tools/ide — the Avalonia desktop head's host layer.
+
+using System.Runtime.InteropServices;
 
 namespace PaneHost.Hosting;
 
@@ -54,16 +56,25 @@ public static class RepoPaths
     internal const string LinuxBundleMarker = "chord-ava.bundle";
 
     /// <summary>
+    /// The file the Windows packager writes beside the app's executable: the same file as
+    /// <see cref="LinuxBundleMarker"/>, by construction and not by a second literal. A
+    /// marker for the same reason as on Linux: the installer chooses the install directory
+    /// (under the user's local app data), and a portable copy sits wherever it was
+    /// unzipped, so there is no shape to recognize.
+    /// </summary>
+    internal const string WindowsBundleMarker = LinuxBundleMarker;
+
+    /// <summary>
     /// The directory an installed app's product assets are resolved under, else null:
     /// <c>Contents/Resources</c> in a macOS .app, and the executable's own directory in a
-    /// Linux package. The macOS relocated layout (build-relocated-app.sh) puts the whole
+    /// Linux or Windows package. The macOS relocated layout (build-relocated-app.sh) puts the whole
     /// payload in Resources, so the running assembly's own directory IS Resources and the
     /// app's Info.plist is one level up. The name says "Resources" on every platform because
     /// that is the role, whatever the directory is called.
     /// </summary>
     public static string? BundleResources => LazyBundleResources.Value;
 
-    /// <summary>True when running from an installed app (a macOS .app, a Linux package) rather than a checkout.</summary>
+    /// <summary>True when running from an installed app (a macOS .app, a Linux or Windows package) rather than a checkout.</summary>
     public static bool IsBundled => BundleResources is not null;
 
     /// <summary>The repository root, or null when running outside a checkout.</summary>
@@ -92,9 +103,12 @@ public static class RepoPaths
             if (!string.IsNullOrWhiteSpace(overridden)) return overridden;
 
             return DefaultDevOut(
-                OperatingSystem.IsLinux(),
+                OperatingSystem.IsLinux() ? OSPlatform.Linux
+                    : OperatingSystem.IsWindows() ? OSPlatform.Windows
+                    : OSPlatform.OSX,
                 Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                Environment.GetEnvironmentVariable("XDG_CACHE_HOME"));
+                Environment.GetEnvironmentVariable("XDG_CACHE_HOME"),
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
         }
     }
 
@@ -102,16 +116,27 @@ public static class RepoPaths
     /// The per-user cache directory <see cref="DevOut"/> falls back to. On Linux it is the
     /// XDG cache: <c>$XDG_CACHE_HOME</c> when that is an absolute path, else
     /// <c>~/.cache</c> (the XDG Base Directory rule; a relative value is ignored, as the
-    /// specification requires). Elsewhere it is the macOS caches directory, which is what
-    /// every platform got before Linux was given its own.
+    /// specification requires). On Windows it is the local app-data directory, or
+    /// <c>AppData\Local</c> under the home directory when Windows reports none. On macOS
+    /// it is the caches directory, which is what every platform got before each was given
+    /// its own.
     /// </summary>
-    /// <param name="linux">True on Linux.</param>
+    /// <param name="platform">The platform to answer for.</param>
     /// <param name="home">The user's home directory.</param>
-    /// <param name="xdgCacheHome">The value of <c>XDG_CACHE_HOME</c>, or null when unset.</param>
+    /// <param name="xdgCacheHome">The value of <c>XDG_CACHE_HOME</c>, or null when unset. Read on Linux only.</param>
+    /// <param name="localAppData">The local app-data directory, or null or empty when there is none. Read on Windows only.</param>
     /// <returns>The directory; it is not created here.</returns>
-    internal static string DefaultDevOut(bool linux, string home, string? xdgCacheHome)
+    internal static string DefaultDevOut(OSPlatform platform, string home, string? xdgCacheHome, string? localAppData)
     {
-        if (!linux) return Path.Combine(home, "Library", "Caches", "net.sharpee.panehost", "dev");
+        if (platform == OSPlatform.Windows)
+        {
+            var local = !string.IsNullOrWhiteSpace(localAppData)
+                ? localAppData
+                : Path.Combine(home, "AppData", "Local");
+            return Path.Combine(local, "net.sharpee.panehost", "dev");
+        }
+
+        if (platform != OSPlatform.Linux) return Path.Combine(home, "Library", "Caches", "net.sharpee.panehost", "dev");
 
         var cache = !string.IsNullOrWhiteSpace(xdgCacheHome) && Path.IsPathRooted(xdgCacheHome)
             ? xdgCacheHome
@@ -319,15 +344,17 @@ public static class RepoPaths
     internal static BundleLayout CurrentBundleLayout =>
         OperatingSystem.IsMacOS() ? BundleLayout.MacApp
         : OperatingSystem.IsLinux() ? BundleLayout.LinuxPackage
+        : OperatingSystem.IsWindows() ? BundleLayout.WindowsPackage
         : BundleLayout.None;
 
     /// <summary>
     /// Decides whether <paramref name="baseDirectory"/> is an installed app's asset
     /// directory, by the one rule its platform has. The rule is per platform on purpose: a
     /// macOS bundle is recognized by its shape and its Info.plist, a Linux package by
-    /// <see cref="LinuxBundleMarker"/>, and neither rule is tried on the other's platform,
-    /// so a stray marker cannot make a .app's Resources something else and a directory that
-    /// happens to be called Contents/Resources is not a package on Linux.
+    /// <see cref="LinuxBundleMarker"/>, a Windows package by <see cref="WindowsBundleMarker"/>,
+    /// and no rule is tried on another's platform, so a stray marker cannot make a .app's
+    /// Resources something else and a directory that happens to be called Contents/Resources
+    /// is not a package on Linux or Windows.
     /// </summary>
     /// <param name="baseDirectory">The running assembly's directory.</param>
     /// <param name="layout">The platform's layout.</param>
@@ -345,6 +372,9 @@ public static class RepoPaths
 
             case BundleLayout.LinuxPackage:
                 return File.Exists(Path.Combine(resources, LinuxBundleMarker)) ? resources : null;
+
+            case BundleLayout.WindowsPackage:
+                return File.Exists(Path.Combine(resources, WindowsBundleMarker)) ? resources : null;
 
             default:
                 return null;
@@ -393,9 +423,12 @@ internal enum BundleLayout
     /// <summary>A Linux package: the payload beside the executable, with <see cref="RepoPaths.LinuxBundleMarker"/> in it.</summary>
     LinuxPackage,
 
+    /// <summary>A Windows package: the payload beside the executable, with <see cref="RepoPaths.WindowsBundleMarker"/> in it.</summary>
+    WindowsPackage,
+
     /// <summary>
-    /// No installed layout is recognized on this platform yet, so the app always resolves
-    /// from a checkout. Windows is here until its own installer defines one.
+    /// No installed layout is recognized on this platform, so the app always resolves
+    /// from a checkout. None of the three platforms the app is released for is here.
     /// </summary>
     None,
 }

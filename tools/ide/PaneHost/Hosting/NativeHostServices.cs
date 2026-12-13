@@ -134,6 +134,10 @@ public sealed class NativeHostServices : IHostServices
         });
 
         await process.WaitForExitAsync(cancellation).ConfigureAwait(false);
+        // A token that fired while the process was still starting kills it in the
+        // registration above, and WaitForExitAsync does not look at the token for a
+        // process that has already exited. A killed process's exit code is not a result.
+        cancellation.ThrowIfCancellationRequested();
         return process.ExitCode;
     }
 

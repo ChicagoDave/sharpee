@@ -39,8 +39,34 @@ internal static class HeadlessShell
         // Before any window exists: ShellWindow opens its probe log at construction.
         Directory.CreateDirectory(ScratchRoot);
         Environment.SetEnvironmentVariable("SHARPEE_IDE_DEV_OUT", Path.Combine(ScratchRoot, "dev"));
+        if (OperatingSystem.IsWindows()) UseHeadlessWebViews();
         return HeadlessUnitTestSession.StartNew(typeof(HeadlessApp));
     });
+
+    /// <summary>
+    /// Windows only: makes every <see cref="NativeWebView"/> take the WebView package's own
+    /// headless adapter instead of WebView2. WebView2 needs a single-threaded COM thread, and
+    /// the session's thread is not one and cannot be made one (HeadlessUnitTestSession takes no
+    /// thread), so each window test otherwise ends in RPC_E_CHANGED_MODE at teardown.
+    /// The switch is internal to Avalonia.Controls.WebView (measured on 12.1.0) and has no
+    /// public setter, so it is set by reflection. macOS and Linux are left as they were.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">
+    /// The pinned package no longer has the switch; the suite stops here, by name, and never
+    /// falls back to the adapter that cannot run on this thread.
+    /// </exception>
+    private static void UseHeadlessWebViews()
+    {
+        const string type = "Avalonia.Controls.WebViewAdapter", name = "UseHeadless";
+        var property = typeof(NativeWebView).Assembly.GetType(type)?.GetProperty(
+            name, System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+        if (property is null || property.PropertyType != typeof(bool) || !property.CanWrite)
+            throw new InvalidOperationException(
+                $"Avalonia.Controls.WebView has no writable static bool {type}.{name}; the headless window tests cannot run on Windows without it (HeadlessShell.cs).");
+        property.SetValue(null, true);
+        if (property.GetValue(null) is not true)
+            throw new InvalidOperationException($"{type}.{name} did not take the value true.");
+    }
 
     /// <summary>Runs <paramref name="body"/> on the headless UI thread and waits for it.</summary>
     /// <param name="body">The test body; it may await.</param>

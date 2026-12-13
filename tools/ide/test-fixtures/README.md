@@ -15,6 +15,15 @@ launch's log to that judge. It is a copy of the passing log written inside
 `check-real-pages-test.sh`, which fails when the two differ; change them
 together.
 
+## `toolchain-win32-no-node/`
+
+Not a story: a win32 toolchain whose `node.exe` is missing. It holds only
+`bin/sharpee.cmd`, a copy of the batch launcher `vendor-toolchain.sh` writes.
+`toolchain-realpath-test.sh` must fail on it, and
+`toolchain-realpath-test-test.sh` asserts that it does, and that the copy still
+equals the assembler's launcher; change them together. Never add a `node/`
+folder here.
+
 ## `fernhill-frozen/`
 
 A frozen snapshot of `branch-stories/fernhill` taken **2026-08-07**, holding only

@@ -11,10 +11,12 @@
  */
 import { mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../../..');
-const esbuild = await import(resolve(repo, 'node_modules/esbuild/lib/main.js'));
+// A file URL, not a path: on Windows import() reads the drive letter of an
+// absolute path as a URL scheme and refuses it.
+const esbuild = await import(pathToFileURL(resolve(repo, 'node_modules/esbuild/lib/main.js')).href);
 const out = resolve(here, 'dist');
 await mkdir(out, { recursive: true });
 

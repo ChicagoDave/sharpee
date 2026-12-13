@@ -279,6 +279,9 @@ pnpm --filter '@sharpee/chord' test:ci lexer-golden
 # Packaging
 bash tools/ide/vendor-toolchain.sh <resources-dir> --arch arm64
 bash tools/ide/toolchain-realpath-test.sh <toolchain-dir | resources-dir | .app>
+# The real-path test's own refusals. On Windows (Git Bash) it runs the win32
+# fixture whose node.exe is missing; elsewhere it checks that fixture is refused.
+bash tools/ide/toolchain-realpath-test-test.sh
 bash tools/ide/dmg/dmg-layout-test.sh
 bash tools/ide/sparkle/update-realpath-test.sh <stapled-app>
 

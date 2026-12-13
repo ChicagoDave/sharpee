@@ -5,9 +5,11 @@
 # Purpose: the headless tests have no web engine, so the only check that runs
 # the real pages is the app's own exit-state run, which drives them and logs
 # what reached the window. Until this script nothing read that log. It passes
-# a run only when the log shows both of these:
+# a run only when the log shows all of these:
 #   - THE GAME ERROR: ONE error listed in the report group's Game errors tab,
 #     with the group open on that tab, AFTER the Play page itself threw.
+#   - A PLAYED TURN: a command typed into the Play page's own input was taken,
+#     and the page's transcript is longer after it than before.
 #   - THE TESTS TAB AND THE TEST RUN LOG: the Testing page showed its Lines and
 #     Cards tabs and no run column; a line other than the first was picked in
 #     Lines, its cards showed under a Cards title naming it, and the page's
@@ -52,7 +54,8 @@
 #
 # THE LINES IT READS are written by ProbePlayErrorsAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs, by ProbePlayHeaderAsync in
-# tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs, by ProbeIndentationAsync in
+# tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs, by ProbePlayTurnAsync in
+# tools/ide/PaneHost/Shell/ShellWindow.PlayTurn.cs, by ProbeIndentationAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.Indent.cs, by ReportBundledFonts in
 # tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs, by RunAppExitStateAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.axaml.cs (the span click) and by ProbeTestsAsync
@@ -75,6 +78,9 @@ readonly DONE='app exit state: done'
 
 readonly PLAY_THEME='play theme: at boot the page wore '
 readonly PLAY_THEME_BACK='pick worn=True, story theme back=True'
+readonly PLAY_TURN='play turn: typed '
+readonly PLAY_TURN_FAILED='play turn: FAILED'
+readonly PLAY_TURN_TAKEN=', grew=True, input emptied=True'
 readonly EDITOR_INDENT='editor indent: line '
 readonly EDITOR_INDENT_WIDE='level as wide as four characters=True'
 
@@ -396,6 +402,27 @@ judge_log() {
   [ -n "$at_boot" ] && [ "$at_boot" = "$wears" ] \
     || fails "after Story Default the Play page wears '$wears', not the '$at_boot' it wore at boot: $(said "$theme"). Log: $log"
 
+  # A turn was played: a command typed into the real Play page's own input was
+  # taken, and the page's transcript is longer after it than before. A page
+  # that loads and is never played says nothing about the story's bundle.
+  if grep -qF -- "$PLAY_TURN_FAILED" "$log"; then
+    fails "no turn could be played on the real Play page: $(said "$(grep -F -m1 -- "$PLAY_TURN_FAILED" "$log")"). Log: $log"
+  fi
+  local turn
+  turn="$(grep -F -m1 -- "$PLAY_TURN" "$log" || true)"
+  [ -n "$turn" ] \
+    || fails "the log has no '$PLAY_TURN' line, so no command was typed into the real Play page. Log: $log"
+  # The line's own two lengths are read as well as its verdict.
+  local turn_before turn_after
+  turn_before="$(printf '%s' "$turn" | sed -n 's/.*; transcript \([0-9][0-9]*\) → \([0-9][0-9]*\) character(s), .*/\1/p')"
+  turn_after="$(printf '%s' "$turn" | sed -n 's/.*; transcript \([0-9][0-9]*\) → \([0-9][0-9]*\) character(s), .*/\2/p')"
+  [ -n "$turn_before" ] && [ -n "$turn_after" ] && [ "$turn_after" -gt "$turn_before" ] \
+    || fails "the Play page's transcript did not grow after the typed command (${turn_before:-?} → ${turn_after:-?} character(s)): $(said "$turn"). Log: $log"
+  case "$turn" in
+    *"$PLAY_TURN_TAKEN") ;;
+    *) fails "the command typed into the Play page was not taken: $(said "$turn"). Log: $log" ;;
+  esac
+
   # The editor draws one two-space indent level as wide as four characters, in
   # the real text layout (AC-12 correction C-6).
   local indent
@@ -449,6 +476,7 @@ judge_log() {
   printf 'check-real-pages: passed — %s\n' "$(said "$fonts")"
   printf 'check-real-pages: passed — %s\n' "$(said "$listed")"
   printf 'check-real-pages: passed — %s\n' "$(said "$theme")"
+  printf 'check-real-pages: passed — %s\n' "$(said "$turn")"
   printf 'check-real-pages: passed — %s\n' "$(said "$indent")"
 }
 
@@ -490,7 +518,11 @@ run_and_judge() {
   [ -n "$story_file" ] || misuse "'$story_folder' holds no .story file."
   [ -n "${DOTNET_ROOT:-}" ] || misuse "DOTNET_ROOT is not set (tools/ide/PaneHost/README.md)."
   [ -n "${SHARPEE_IDE_TOOLCHAIN:-}" ] || misuse "SHARPEE_IDE_TOOLCHAIN is not set (tools/ide/PaneHost/README.md)."
-  [ -x "$SHARPEE_IDE_TOOLCHAIN/bin/sharpee" ] || misuse "no toolchain at '$SHARPEE_IDE_TOOLCHAIN'."
+  # One launcher per toolchain (vendor-toolchain.sh): bin/sharpee, or on a
+  # win32 toolchain bin/sharpee.cmd — judged by size, because Git Bash answers
+  # -x false for a .cmd.
+  [ -x "$SHARPEE_IDE_TOOLCHAIN/bin/sharpee" ] || [ -s "$SHARPEE_IDE_TOOLCHAIN/bin/sharpee.cmd" ] \
+    || misuse "no toolchain at '$SHARPEE_IDE_TOOLCHAIN'."
   command -v dotnet >/dev/null 2>&1 || misuse "dotnet is not on PATH."
 
   local scratch name

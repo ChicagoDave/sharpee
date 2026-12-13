@@ -2930,6 +2930,10 @@ public partial class ShellWindow : Window
         // theme picked and restored, and a Restart.
         await ProbePlayHeaderAsync();
 
+        // A PLAYED TURN: one command typed into the real Play page, freshly restarted by the
+        // header probe, and the transcript read before and after it.
+        await ProbePlayTurnAsync();
+
         // THE EDITOR'S INDENTATION: a two-space level measured in the real text layout.
         await ProbeIndentationAsync(project);
 

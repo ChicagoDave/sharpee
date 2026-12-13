@@ -189,13 +189,22 @@ public sealed class StoryScaffoldTests : IDisposable
     [InlineData("The Lost Key", "The Lost Key")]
     [InlineData("  Spaces & Symbols!! ", "Spaces & Symbols!!")]
     [InlineData("Act 1: Arrival", "Act 1- Arrival")]
-    [InlineData("***", "***")]
     [InlineData("   ", "My Story")]
     public void the_project_directory_uses_the_one_folder_naming_rule(string title, string folder)
     {
         // Spelled out, not compared with the function the implementation calls.
         Assert.Equal(folder, Path.GetFileName(StoryHome.ProjectDirectory(title, _root)));
         Assert.Equal(folder, StoryLocationMirror.FolderName(title));
+    }
+
+    [Fact]
+    public void the_project_directory_takes_the_running_platforms_side_of_that_rule()
+    {
+        // Until 2026-12-13 this was a row above that expected "***" everywhere. Windows
+        // cannot make that folder, so there the title sanitises to nothing.
+        var folder = OperatingSystem.IsWindows() ? "My Story" : "***";
+
+        Assert.Equal(folder, Path.GetFileName(StoryHome.ProjectDirectory("***", _root)));
     }
 
     [Fact]

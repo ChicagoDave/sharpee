@@ -42,6 +42,7 @@ cat > "$GOOD" <<'LOG'
 [   8.501s]   game error: “The world has no getLastCreatedEntityId method” — raw “TypeError: world.getLastCreatedEntityId is not a function.”, 1 frame(s), 0 resolved
 [   8.501s]   game error explanation: shown=True, sections title / What happened / How to fix / Original error
 [   8.612s]   play theme: at boot the page wore paper → picked modern-dark, the page wore modern-dark → story default again, the page wears paper; pick worn=True, story theme back=True
+[   9.874s]   play turn: typed "look" and pressed Enter in the Play page's input; transcript 412 → 655 character(s), the page answered "> look Orchard Rows of old apple trees run down to the wall. …", grew=True, input emptied=True
 [   8.701s]   editor indent: line 9, one 2-space level draws 31.2 px, four characters (“east”) draw 31.2 px, font Courier; level as wide as four characters=True
 [  24.678s]   tests: tabs Lines | Cards (take honeycomb); run column elements in the Tests page: 0
 [  24.784s]   tests: Lines tab clicked: showing lines, cards pane hidden=true, 4 line(s) listed
@@ -162,6 +163,40 @@ with_line_changed "the page wore modern-dark → story default again, the page w
   "the page wore paper → story default again, the page wears paper; pick worn=False" "$SCRATCH/pick-not-worn.log"
 judged "fails when the pick itself never reached the page" \
   1 "did not put the story's own theme back" "$SCRATCH/pick-not-worn.log"
+
+# ── A played turn, on the real Play page ────────────────────────────────────
+
+judged "passes a run whose typed command made the transcript grow" \
+  0 "passed — play turn: typed \"look\" and pressed Enter in the Play page's input; transcript 412 → 655 character(s)" "$GOOD"
+
+without "play turn: " "$SCRATCH/no-turn.log"
+judged "fails when no command was typed into the Play page" \
+  1 "no command was typed into the real Play page" "$SCRATCH/no-turn.log"
+
+# The verdict says it grew, the lengths say otherwise.
+with_line_changed "transcript 412 → 655 character(s)" "transcript 412 → 412 character(s)" "$SCRATCH/turn-verdict-lies.log"
+judged "fails when the turn's lengths disagree with its own verdict" \
+  1 "did not grow after the typed command (412 → 412 character(s))" "$SCRATCH/turn-verdict-lies.log"
+
+with_line_changed "transcript 412 → 655 character(s)" "transcript 412 → 398 character(s)" "$SCRATCH/turn-shrank.log"
+judged "fails when the transcript is shorter after the command" \
+  1 "did not grow after the typed command (412 → 398 character(s))" "$SCRATCH/turn-shrank.log"
+
+# The page answered nothing: the command never reached the engine.
+with_line_changed "transcript 412 → 655 character(s), the page answered \"> look Orchard Rows of old apple trees run down to the wall. …\", grew=True, input emptied=True" \
+  "transcript 412 → 412 character(s), the page answered \"\", grew=False, input emptied=False" "$SCRATCH/turn-unanswered.log"
+judged "fails when the page answered nothing" \
+  1 "did not grow after the typed command" "$SCRATCH/turn-unanswered.log"
+
+# Text arrived, and the input still holds the command: the page did not take it.
+with_line_changed "grew=True, input emptied=True" "grew=True, input emptied=False" "$SCRATCH/turn-not-taken.log"
+judged "fails when the input still holds the command" \
+  1 "the command typed into the Play page was not taken" "$SCRATCH/turn-not-taken.log"
+
+with_line_changed "play turn: typed \"look\" and pressed Enter in the Play page's input; transcript 412 → 655 character(s), the page answered \"> look Orchard Rows of old apple trees run down to the wall. …\", grew=True, input emptied=True" \
+  "play turn: FAILED — the Play page has no command input that accepts typing" "$SCRATCH/turn-failed.log"
+judged "fails when the probe says no turn could be played" \
+  1 "no turn could be played on the real Play page" "$SCRATCH/turn-failed.log"
 
 # ── The editor's indentation, in the real text layout (AC-12 correction C-6) ─
 
@@ -632,6 +667,23 @@ fi
 status=0
 out="$(bash "$SCRIPT" --plant "$SCRATCH/plant/orchard" --log "$GOOD" 2>&1)" || status=$?
 if [ "$status" = 2 ]; then pass "refuses --plant together with --log"; else fail "refuses --plant together with --log" "exit $status: $out"; fi
+
+# The run form names its toolchain by a launcher: bin/sharpee, or bin/sharpee.cmd
+# on a win32 toolchain. A folder with neither, or with an empty .cmd, is no
+# toolchain, and the run stops there, before anything is launched. The accepting
+# half is a real run's to prove: it launches the app.
+echo "the toolchain's launcher"
+mkdir -p "$SCRATCH/tc-none/bin" "$SCRATCH/tc-empty-cmd/bin" "$SCRATCH/tc-story"
+: > "$SCRATCH/tc-empty-cmd/bin/sharpee.cmd"
+: > "$SCRATCH/tc-story/t.story"
+for tc in tc-none tc-empty-cmd; do
+  status=0
+  out="$(DOTNET_ROOT="$SCRATCH" SHARPEE_IDE_TOOLCHAIN="$SCRATCH/$tc" bash "$SCRIPT" "$SCRATCH/tc-story" 2>&1)" || status=$?
+  case "$status:$out" in
+    2:*'no toolchain at'*) pass "the run refuses $tc (no launcher), as misuse" ;;
+    *) fail "the run refuses $tc (no launcher), as misuse" "exit $status: $out" ;;
+  esac
+done
 
 # linux/run-in-container-test.sh hands its stand-in launches the same passing
 # log from a file. The two are one log: a line the judge comes to need is added
