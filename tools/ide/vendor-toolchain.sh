@@ -3,12 +3,15 @@
 # vendor-toolchain.sh — assemble the self-contained Sharpee toolchain that
 # Chord Writer ships inside its own app bundle (ADR-279 D4).
 #
-# Owner context: tools/ide — packaging. It RUNS on macOS only (it is bash, and
-# the darwin targets codesign), which is why it lives beside the Xcode project
+# Owner context: tools/ide — packaging. It RUNS on macOS (it is bash, and the
+# darwin targets codesign), which is why it lives beside the Xcode project
 # rather than in repokit (ADR-187/ADR-279 D3: repokit stays Node-only and
 # IDE-ignorant). It ASSEMBLES for macOS, Windows, and Linux alike: the Windows
 # and Linux toolchains are cross-assembled here on the macOS build host, and
 # Authenticode signing is deferred to the Windows box (David, 2026-09-16).
+# It also runs on WINDOWS UNDER GIT BASH, for --target win32 alone (David,
+# 2026-12-13: "make the assembler run on Windows"), so the Windows installer's
+# toolchain is assembled on the machine that packs it.
 #
 # Public interface:
 #   vendor-toolchain.sh <resources-dir> [--target darwin|win32|linux]
@@ -61,8 +64,12 @@
 # -------------------------------------------------------------------
 set -euo pipefail
 
-readonly IDE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-readonly REPO_ROOT="$(cd -- "$IDE_DIR/../.." && pwd)"
+# On a Git Bash host these are taken in Windows form (C:/...), because both are
+# spliced into inline node code below, where Git Bash converts nothing and Node
+# on Windows cannot read /c/... . `pwd -W` exists only there; elsewhere it fails
+# and plain pwd answers.
+readonly IDE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && { pwd -W 2>/dev/null || pwd; })"
+readonly REPO_ROOT="$(cd -- "$IDE_DIR/../.." && { pwd -W 2>/dev/null || pwd; })"
 readonly VENDOR_DIR="$IDE_DIR/vendor/node"
 
 # The vendored runtime. Committed as the official nodejs.org .tar.xz (~26MB)
@@ -112,13 +119,25 @@ done
 [ -z "$expect" ] || die "--$expect needs a value ($USAGE)"
 [ -n "$RESOURCES" ] || die "missing <resources-dir> ($USAGE)"
 
-# Cross-assembly runs here, on macOS. Refusing elsewhere is not portability
-# theatre: steps 4.6 (codesign) and the `file`-based arch assertions are macOS
-# tools, and a half-assembled toolchain must never look like success.
-[ "$(uname -s)" = "Darwin" ] || die "this assembler runs on macOS only (found $(uname -s)).
-  Windows and Linux toolchains are CROSS-assembled here, on the macOS build host."
+# Two hosts, and refusing every other is not portability theatre: a
+# half-assembled toolchain must never look like success.
+#   macOS               assembles every target (cross-assembly for win32, linux)
+#   Windows, Git Bash   assembles win32 ONLY (David, 2026-12-13, D-9 of the
+#                       Windows plan). The darwin target needs codesign, and
+#                       the cross-target esbuild graft splices a Git Bash /tmp
+#                       path into inline node code, which Node on Windows
+#                       cannot read; neither has ever run there.
+case "$(uname -s)" in
+  Darwin) HOST_OS="darwin" ;;
+  MINGW*|MSYS*) HOST_OS="win32" ;;
+  *) die "this assembler runs on macOS, or on Windows under Git Bash (found $(uname -s))." ;;
+esac
+readonly HOST_OS
 
 [ -n "$TARGET" ] || TARGET="darwin"
+[ "$HOST_OS" = "darwin" ] || [ "$TARGET" = "win32" ] || die "a Windows host assembles
+  --target win32 only (got '$TARGET'). The darwin and linux toolchains are
+  assembled on the macOS build host."
 
 # Default to the build host's own arch so the in-repo dev loop is unchanged by
 # the addition of per-arch builds. Release packaging always passes --arch
@@ -284,6 +303,32 @@ pnpm --filter @sharpee/platform-browser deploy --prod --legacy $LINKER_FLAG "$ST
 [ -f "$STAGING/platform-browser/styles/engine.css" ] \
   || die "deployed platform-browser has no styles/engine.css (resolveEngineStylesDir would throw)."
 
+if [ "$HOST_OS" = "win32" ]; then
+  # On a Windows host pnpm links the deploy's workspace packages as JUNCTIONS
+  # into the checkout, and Git Bash's `cp -R` does not copy a junction as a
+  # link: it copies everything behind it (measured 2026-12-13 — three junctions
+  # became whole packages with src/, tests/ and 110 links into the checkout).
+  # On macOS the same links survive the copy and step 4.5 prunes them. Here
+  # they are dropped BEFORE the copy, under 4.5's own condition: only when the
+  # devkit closure already holds the sealed package. `rm -f`, never -r: it
+  # removes the junction and cannot descend into the checkout behind it.
+  dropped=0
+  while IFS= read -r link; do
+    [ -n "$link" ] || continue
+    spec="${link#"$STAGING/platform-browser/node_modules/"}"
+    [ -e "$STAGING/devkit/node_modules/$spec" ] || die "platform-browser's deploy links '$spec'
+  into the checkout and the devkit closure has no sealed copy of it. The
+  dependency closure is incomplete — deploy the missing package into the seal."
+    rm -f "$link" || die "could not remove the workspace junction $link"
+    dropped=$(( dropped + 1 ))
+  done <<EOF
+$(find "$STAGING/platform-browser/node_modules" -type l 2>/dev/null)
+EOF
+  [ -z "$(find "$STAGING/platform-browser" -type l 2>/dev/null | head -1)" ] \
+    || die "links survive in the platform-browser deploy after the workspace junctions were dropped."
+  echo "    dropped $dropped workspace junction(s); each has a sealed copy in the devkit closure"
+fi
+
 rm -rf "$STAGING/devkit/node_modules/@sharpee/platform-browser"
 mkdir -p "$STAGING/devkit/node_modules/@sharpee"
 cp -R "$STAGING/platform-browser" "$STAGING/devkit/node_modules/@sharpee/platform-browser"
@@ -305,6 +350,8 @@ host_arch="$(uname -m)"
 case "$host_arch" in aarch64) host_arch="arm64" ;; esac
 host_esbuild="@esbuild/darwin-arm64"
 [ "$host_arch" = "x86_64" ] && host_esbuild="@esbuild/darwin-x64"
+# On a Windows host pnpm resolves esbuild's optional dependency for Windows.
+[ "$HOST_OS" = "win32" ] && host_esbuild="@esbuild/win32-x64"
 
 if [ "$ESBUILD_PKG" != "$host_esbuild" ]; then
   step "Grafting $ESBUILD_PKG (target arch differs from build host)"
@@ -628,6 +675,18 @@ EOF
   [ -z "$remaining" ] || die "symlinks survive in a win32 toolchain:
 $remaining"
   echo "    $pruned_bin removed — zero symlinks remain"
+
+  # Assembled on a Windows host, .bin holds no links: pnpm writes each shim
+  # there as three real files (name, name.CMD, name.ps1). They are removed for
+  # the reason the links are — nothing on the build path spawns through them —
+  # and so the toolchain has one shape whichever host assembled it: .bin
+  # directories with nothing in them. A no-op on macOS, where the loop above
+  # already emptied them.
+  shim_files="$(find "$TOOLCHAIN.incoming" -type f -path '*/node_modules/.bin/*' 2>/dev/null | wc -l | tr -d ' ')"
+  find "$TOOLCHAIN.incoming" -type f -path '*/node_modules/.bin/*' -delete
+  [ -z "$(find "$TOOLCHAIN.incoming" -path '*/node_modules/.bin/*' 2>/dev/null | head -1)" ] \
+    || die "entries survive under node_modules/.bin in a win32 toolchain."
+  [ "$shim_files" -eq 0 ] || echo "    $shim_files .bin shim file(s) removed (Windows host)"
 fi
 
 # --- 4.6 Sign the vendored Mach-O binaries --------------------------
@@ -715,8 +774,16 @@ rm -rf "$TOOLCHAIN.outgoing"
 # --- 5. Post-conditions ---------------------------------------------
 # The no-silent-✓ gate: assert the artifacts the app depends on are present
 # and executable before reporting success.
-[ -x "$TOOLCHAIN/bin/${LAUNCHER_FILE}" ] \
-  || die "assembled toolchain has no executable bin/${LAUNCHER_FILE}."
+# The cmd launcher is judged by size, not by the executable bit: Windows runs a
+# .cmd by its extension, and Git Bash answers -x false for one whatever chmod
+# said (measured 2026-12-13), so -x there would refuse a good toolchain.
+if [ "$LAUNCHER" = "cmd" ]; then
+  [ -s "$TOOLCHAIN/bin/${LAUNCHER_FILE}" ] \
+    || die "assembled toolchain has no bin/${LAUNCHER_FILE}."
+else
+  [ -x "$TOOLCHAIN/bin/${LAUNCHER_FILE}" ] \
+    || die "assembled toolchain has no executable bin/${LAUNCHER_FILE}."
+fi
 [ -s "$TOOLCHAIN/node/bin/${NODE_LEAF}" ] \
   || die "assembled toolchain has no node/bin/${NODE_LEAF}."
 [ -f "$TOOLCHAIN/devkit/dist/cli.js" ] || die "assembled toolchain has no devkit/dist/cli.js."
