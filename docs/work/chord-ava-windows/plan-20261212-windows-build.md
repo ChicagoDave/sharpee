@@ -461,8 +461,21 @@ Not answered (D-8 and D-4 below are answered above and kept as they were asked).
   - the installed toolchain's version line;
   - the Windows build, the WebView2 version and the Setup.exe SHA-256;
   - David's dated hand-check line.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-13)
+- **Demonstrated**: On the PC, 2026-12-13 and 2026-12-14, sessions 72f58b and bd86f1; each line's full record is under its step above. The PC sessions wrote those records and left this line blank for the flip, which is the Mac's; the Mac session (208556, 2026-12-14) assembled the PC lines below from them word for word and re-ran none of them [reported by the PC's sessions, unverified by the Mac]. David, 2026-12-14, to the Mac session: "phase 2 on windows is complete". [reported by session, unverified — the PC's runs and David's hand check have no row in the Mac's event log; of the Mac's block, only `package-avalonia-windows-test.sh` has a row ("Tests passed — 2 passing", 2026-12-14T17:14:53Z), and the macOS and Linux suite and gate lines were read back from their run logs by the session-208556 summary writer]
+  - `bash tools/ide/package-avalonia-windows-test.sh`: "71 passing, 0 failures", exit 0, with the five refusals by name: no marker, a wrong version line, a toolchain that cannot build the scaffolded story, a junction left in the payload, and a host that is not Windows (step 3).
+  - The packager, on the installer that ships from this phase (the re-pack after step 7's fix): `bash tools/ide/package-avalonia-windows.sh` exited 0, "package-avalonia-windows: OK (x86_64)", 117878297 bytes, sha256 `aa59cec6c857d6b8c529d000a45225b1653ba4d326cf2173119e313d997b17fa`, "PASS — the bundled toolchain is self-contained (ADR-279 Acceptance 6)", "packed toolchain is the workspace's own: Sharpee 5.8.1 · Chord 4.3.0" (step 4; the first pack was 117878262 bytes, sha256 `0fef35a3…8c9a`, step 2).
+  - The clean machine, on that installer: `bash tools/ide/windows/run-clean.sh … --uninstall` exited 0 with "run-clean: OK — the installed app passed on the clean machine" (step 5), which includes `check-real-pages.sh --log` passing on the installed app's log; the run before it, judged by hand after David's own second copy of the app tripped the script, printed the same eight "check-real-pages: passed" lines, with "app exit state: done" in the log (step 4).
+  - The installed toolchain: "Sharpee 5.8.1 · Chord 4.3.0", and the app's log reads "(tier: bundled)" (step 4).
+  - The machine: Windows Sandbox, "Microsoft Windows 11 Enterprise 10.0.26100 build 26100 64-bit", WebView2 runtime 158.0.4370.61, with none of node, dotnet, git, bash, sharpee or pnpm on its PATH; Setup.exe sha256 `aa59cec6…17fa` (step 4).
+  - David's hand check, 2026-12-14, in that sandbox on that installer: "everything in the hand check worked" (step 6).
+  - A defect found and fixed on the way: the toolchain's UTF-8 output was mis-decoded on Windows ("an A with an emlaut in every story rule"); `NativeHostServices.RunAsync` now reads both pipes as UTF-8, with a test; the installed app's log reads "✓ sign · on reading" after the fix (steps 4 and 7).
+  - Not shown by any of this: the app installed on a machine that is not the sandbox; a window during uninstall, and whether uninstall removed the two shortcuts; the judge reading any of the toolchain's text (it passed the mis-decoded build); a signed installer (Phase 3).
+  - **On the Mac, 2026-12-14, session 208556, at `655bf754e`; the PC's Phase 2 commit changed nothing under `packages/`.** The shared files it changed are `NativeHostServices.cs`, `PaneHost.csproj`, `Program.cs` and two tests.
+    - macOS: `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables: "Passed!  - Failed:     0, Passed:   987, Skipped:     0, Total:   987, Duration: 2 m 26 s". That run includes `the_app_references_velopack_on_a_windows_build_and_on_no_other` on a host that is not Windows, the branch step 1 listed as not done. `bash tools/ide/check-real-pages.sh` exited 0 with eight "check-real-pages: passed" lines, the played turn among them.
+    - Linux, in the container: `bash tools/ide/linux/run-in-container.sh test`: "Passed!  - Failed:     0, Passed:   987, Skipped:     0, Total:   987, Duration: 8 m 29 s". `publish` exited 0, and `exit-state test-stories/orchard` ended "publish exit-state reached "app exit state: done", exited 0, and its real pages passed", eight passed lines, the played turn among them.
+    - `bash tools/ide/package-avalonia-windows-test.sh` on the Mac: "2 passing, 0 failures", the host refusal, which is the half step 3 listed as not run; and `bash tools/ide/package-avalonia-windows.sh` on the Mac refused with "this packager runs on a Windows host under Git Bash (found Darwin)".
+    - `tools/ide/package-avalonia-windows.sh` and `tools/ide/windows/run-clean.sh` were committed from Windows without the executable bit; it is set here, as `tools/ide/package-avalonia-linux.sh` has it.
+- **Status**: DONE
 
 ### Phase 3: The release file — signed or deliberately unsigned — proven and handed to the Mac (PC)
 - **Tier**: Medium
@@ -495,7 +508,7 @@ Not answered (D-8 and D-4 below are answered above and kept as they were asked).
   - if D-5 chose signing, Status "Valid" for both files;
   - on the Mac, `shasum -a 256 -c SHA256SUMS` in the arrived folder printing OK for every line.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-14)
 
 ### Phase 4: Collected beside 3.0.0 and offered on sharpee.net (Mac)
 - **Tier**: Medium
