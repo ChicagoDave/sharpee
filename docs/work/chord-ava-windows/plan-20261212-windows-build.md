@@ -2,8 +2,9 @@
 
 **Created**: 2026-12-12
 **Revised**: 2026-12-12, session 208556. The plan was rewritten from "everything that can run on the Mac runs there" to two machines. A Claude Code session on David's Windows PC makes the head's code changes and builds, packs, installs and runs the app. The Mac session only collects the file beside the 3.0.0 macOS and Linux files and deploys it. David's words: "before we do this, I _can_ run the plan on windows if that's better", then, to "Do you want me to have the planner revise the plan so a session on the PC does the code changes, the pack, the install and the run, and the Mac does only the collection and the deploy?": "yes, revise the plan for the PC". That answers D-3. Because of it, D-2 shrinks, D-5's Azure route needs no third-party signer, and the Velopack gate becomes decision D-8.
+**Revised**: 2026-12-14, session aacb03 (on the Mac). David ruled D-6 as (b): all three platforms move to 3.0.1. Phase 3 gains the version line and packs at 3.0.1 from a pushed commit. Phase 4 rebuilds the macOS and Linux files at that commit, collects all four into a 3.0.1 release folder, and grows from Medium to Large.
 **Plan Status**: ACTIVE
-**Overall scope**: Take the Avalonia head (`tools/ide/PaneHost`) to a released Windows x64 installer. A Claude Code session on David's Windows PC does the head's Windows changes, the native `win-x64` publish, the `vpk` pack, the install on a clean machine, and the installed app's run, in which a story is opened, built and a turn played. The Mac session collects that exact file into the 3.0.0 release folder and offers it on sharpee.net. A last PC phase proves a reader's download. Tracking issue: #915.
+**Overall scope**: Take the Avalonia head (`tools/ide/PaneHost`) to a released Windows x64 installer. A Claude Code session on David's Windows PC does the head's Windows changes, the native `win-x64` publish, the `vpk` pack, the install on a clean machine, and the installed app's run, in which a story is opened, built and a turn played. The Mac session rebuilds the macOS and Linux files at 3.0.1 from the same commit (D-6), collects that exact Windows file beside them in the 3.0.1 release folder, and offers all four on sharpee.net. A last PC phase proves a reader's download. Tracking issue: #915.
 **Bounded contexts touched**: N/A — packaging and release tooling for Chord Ava (`tools/ide`, `website/`). There is no domain-model change, and nothing under `packages/` is planned.
 **Key domain language**: N/A (technical terms used throughout: head, bundle marker, toolchain, Setup.exe, exit-state run, clean machine, hand-off folder, release folder)
 
@@ -72,7 +73,16 @@ Answered:
 
 - **D-4 (answered 2026-12-13, session 72f58b, on the PC): Windows Sandbox**, option (a). Offered Windows Sandbox, this PC, or another Windows machine, David: "Windows Sandbox". The feature is off on this PC (Phase 1 step 1), and turning it on is David's (elevated, and usually a restart), before Phase 2 step 4.
 
-Not answered (D-8 and D-4 below are answered above and kept as they were asked). Each names the phase it blocks:
+- **D-6 (answered 2026-12-14, session aacb03, on the Mac): all three platforms move to 3.0.1, and the macOS and Linux files are rebuilt**, option (b). The question came back as its last line below said it would. `git diff 73a566f04 655bf754e -- tools/ide/PaneHost/Hosting/NativeHostServices.cs` shows two changes to `RunAsync`, which every platform runs: Phase 1's `cancellation.ThrowIfCancellationRequested()` after `WaitForExitAsync` (a run cancelled while the process was starting used to return the killed process's exit code and now throws), and Phase 2's UTF-8 on both pipes. The published macOS and Linux 3.0.0 files were built before both. Offered (a) Windows ships as 3.0.0, (b) all three move to 3.0.1, or (c) Windows alone ships as 3.0.1, with (b) recommended, David: "b". Phase 3 moves the version line and packs at 3.0.1. Phase 4 rebuilds the macOS and Linux files at the PC's release commit and collects all four into `tools/ide/release-avalonia/3.0.1/`.
+
+- **D-5 (answered 2026-12-14, session aacb03, on the Mac): Azure Trusted Signing**, option (c), which ADR-341 Q-3 chose on 2026-09-08. Told that D-5 was next, David: "we already covered this - I have an Azure account and we did all the setup - I just need to connect it to the Windows box". The setup was done from a Claude Desktop session. Its record is kept out of the repository on David's word ("move the Azure details to .azure and scrub anything that might get pushed"): the checkout's `.azure/` folder on the Mac, which git ignores whole (`.gitignore:220-224`), holds the runbook, the sign-in, and the metadata file that `vpk pack --azureTrustedSignFile` reads. No account name, id, address or secret from that folder is written into this plan, a session record, a log or a commit. The PC gets none of it by a pull: David carries the folder to the PC checkout.
+
+  - The runbook's per-release route signs one executable with a different tool, driven from the Mac, and predates D-3 and D-8. This plan packs on the PC and signs through `vpk`, which covers Setup.exe and the files it installs. The runbook's setup holds, and Phase 3 step 1 rewrites its per-release section once a signature reads Valid.
+  - The runbook's open items stand as of this date: a secret rotation that is David's to run, and the first signature, which nobody has made or verified (`docs/work/archive/avalonia-ide-evaluation/phase-7-windows-check.md:123`). What `vpk` needs installed on the PC to sign is unknown. Phase 3 step 1 records what the PC needed and the first Valid signature.
+
+- **D-2 (answered 2026-12-14, session aacb03, on the Mac): proceed, and a new ADR supersedes the three clauses**, option (a). Offered (a) a new ADR that supersedes ADR-341 D7's signing and update-channel clauses and AC-7, written in Phase 4, (b) a dated note on ADR-341, or (c) keep ADR-341 as written and make Phase 3 a Windows-runner publishing workflow, with (a) recommended, David: "a". Phase 3 runs as planned: packed and signed by hand on the PC, no CI, no update feed. Phase 4 step 8 writes the ADR.
+
+Not answered (every decision below is answered above, except D-7, and is kept as it was asked). Each names the phase it blocks:
 
 - **D-8 (blocks Phase 2): the Velopack app check.** vpk on Windows refuses to pack an app whose `Main` does not call `VelopackApp.Build().Run()`. This was measured on Windows on 2026-09-14 (`docs/work/archive/avalonia-ide-evaluation/phase-7-windows-check.md:125`). `PaneHost` has never called it, and the macOS and Linux packagers never meet the check (see "Measured" above). Options:
   - (a) Add the Velopack package at a pinned version and call `VelopackApp.Build().Run()` first thing in `Main`. Setup's install and uninstall hooks are then handled, which is what the September spike did. This adds a package to the pinned set, the same kind of decision as Row 55's upgrade. Phase 2 checks whether the package and the call can be limited to Windows. If they reach macOS and Linux, they change those builds' startup, and D-6 returns.
@@ -481,26 +491,27 @@ Not answered (D-8 and D-4 below are answered above and kept as they were asked).
 - **Tier**: Medium
 - **Budget**: 250
 - **Machine**: the Windows PC. Pull `main` and read this plan first.
-- **Domain focus**: Signing as D-5 rules, the release pack at D-6's version, and the hand-off folder that carries the exact proven file to the Mac.
+- **Domain focus**: Signing as D-5 rules, the version line and the release pack at 3.0.1 (D-6), and the hand-off folder that carries the exact proven file to the Mac.
 - **Entry state**:
   - Phase 2 is DONE.
-  - David has ruled D-2, D-5 and D-6.
-  - If he chose signing, the certificate token or the Azure account, certificate profile and `metadata.json` are on the PC.
-  - If D-2 is (c), this phase is rewritten as the publishing workflow before it starts.
+  - All three rulings are in, each dated 2026-12-14. D-2: proceed, with a superseding ADR in Phase 4. D-5: Azure Trusted Signing. D-6: 3.0.1 for all three platforms.
+  - The Azure account is connected to the PC (D-5): David has copied the Mac's `.azure/` folder into the PC checkout, and the PC signs in as that folder's runbook describes, with the secret current after David's last rotation. `git status` on the PC does not show the folder.
 - **Deliverable**:
   1. **Signing per D-5.**
      - Unsigned: nothing is built. The decision is written into the packager's header, as the Linux packager records "UNSIGNED, DELIBERATELY".
      - A certificate: vpk's signtool parameters.
      - Azure Trusted Signing: `vpk pack --azureTrustedSignFile`.
 
-     With signing on, the runner records `Get-AuthenticodeSignature` reading Valid on Setup.exe and on the installed executable.
-  2. **The Chord Writer pages name Windows.** Where `website/src/app/chord-writer/content.mdx` and `website/src/app/chord-writer/publishing/content.mdx` name Linux's keys and paths, they name Windows too. This lands before the release pack, so the Documentation tab inside the Windows file says Windows. (The download page is excluded from that tab, `tools/ide/web/docs-tab/build.mjs:82`.) The rebuilt `tools/ide/PaneHost/Resources/docs-tab/` is committed.
-  3. **The release run.** Pack at D-6's version, run on the clean machine through `tools/ide/windows/run-clean.sh`, judged.
-  4. **The hand-off folder** (hand-off 2, PC → Mac). It holds the release Setup.exe and the result folder (shell log, toolchain lines, machine facts, signature status, the PC's commit), plus `SHA256SUMS` over every file in it. `run-clean.sh` writes it only after the judge has passed. David carries it to the Mac.
-  5. **The README.** `tools/ide/README.md` gains the Windows build and release sections, with the hand-off.
-- **Files**: `tools/ide/package-avalonia-windows.sh`, `tools/ide/package-avalonia-windows-test.sh`, `tools/ide/windows/run-installed.ps1`, `tools/ide/windows/run-clean.sh`, `website/src/app/chord-writer/content.mdx`, `website/src/app/chord-writer/publishing/content.mdx`, `tools/ide/PaneHost/Resources/docs-tab/`, `tools/ide/README.md`
+     With signing on, the runner records `Get-AuthenticodeSignature` reading Valid on Setup.exe and on the installed executable. Once it does, the runbook in the PC's `.azure/` folder has its per-release section rewritten to this route and its open items brought up to date (D-5). Git does not carry that change, so David copies the runbook back to the Mac. No value from the folder goes into the packager, its output as recorded here, or a commit: the packager reads the folder at run time.
+  2. **The version line moves to 3.0.1** (D-6). In `tools/ide/project.yml`, `CFBundleShortVersionString` moves to "3.0.1" and `CFBundleVersion` moves on from "11", under a dated comment in the form of the earlier ones. The comment names the two repairs to how the app runs the toolchain (a run cancelled while starting no longer returns the killed process's exit code; the toolchain's text is read as UTF-8) and that Windows is built for the first time. `node website/scripts/sync-versions.mjs` then rewrites `website/src/lib/versions.json`, which the Documentation tab's build reads. This comes before step 3's rebuild, so the tab quotes 3.0.1. From this commit until Phase 4's deploy, main's download page names 3.0.1 files that are not yet published, so the site is not deployed in between.
+  3. **The Chord Writer pages name Windows.** Where `website/src/app/chord-writer/content.mdx` and `website/src/app/chord-writer/publishing/content.mdx` name Linux's keys and paths, they name Windows too. This lands before the release pack, so the Documentation tab inside the Windows file says Windows. (The download page is excluded from that tab, `tools/ide/web/docs-tab/build.mjs:82`.) The rebuilt `tools/ide/PaneHost/Resources/docs-tab/` is committed.
+  4. **The README.** `tools/ide/README.md` gains the Windows build and release sections, with the hand-off.
+  5. **The release run.** Steps 1 to 4 are committed and pushed first, and the pack is made at that commit with a clean tree, because the Mac builds the macOS and Linux 3.0.1 files at the same commit (D-6). Pack at 3.0.1, run on the clean machine through `tools/ide/windows/run-clean.sh`, judged.
+  6. **The hand-off folder** (hand-off 2, PC → Mac). It holds the release Setup.exe and the result folder (shell log, toolchain lines, machine facts, signature status, the PC's commit, which is the release commit of step 5), plus `SHA256SUMS` over every file in it. `run-clean.sh` writes it only after the judge has passed. David carries it to the Mac.
+- **Files**: `tools/ide/project.yml`, `website/src/lib/versions.json`, `tools/ide/package-avalonia-windows.sh`, `tools/ide/package-avalonia-windows-test.sh`, `tools/ide/windows/run-installed.ps1`, `tools/ide/windows/run-clean.sh`, `website/src/app/chord-writer/content.mdx`, `website/src/app/chord-writer/publishing/content.mdx`, `tools/ide/PaneHost/Resources/docs-tab/`, `tools/ide/README.md`
 - **Exit state**:
-  - The release Setup.exe, at D-6's version, signed or deliberately unsigned as D-5 ruled, has passed the judge on the clean machine.
+  - The release Setup.exe, at 3.0.1, signed or deliberately unsigned as D-5 ruled, has passed the judge on the clean machine.
+  - The commit it was packed at is on `origin/main`, and the hand-off result names it.
   - The hand-off folder holding exactly that file and its result is on the Mac.
 - **Demonstration**: quoted from the PC, inline:
   - `bash tools/ide/check-real-pages.sh --log` on the release run's log exiting 0;
@@ -510,16 +521,18 @@ Not answered (D-8 and D-4 below are answered above and kept as they were asked).
 - **Demonstrated**: 
 - **Status**: CURRENT (since 2026-12-14)
 
-### Phase 4: Collected beside 3.0.0 and offered on sharpee.net (Mac)
-- **Tier**: Medium
-- **Budget**: 250
+### Phase 4: macOS and Linux rebuilt at 3.0.1, all four files collected and offered on sharpee.net (Mac)
+- **Tier**: Large
+- **Budget**: 400
 - **Machine**: the Mac. Pull `main` first.
-- **Domain focus**: The Mac's collection driver, the download page, the deploy, and the records.
+- **Domain focus**: The macOS and Linux release builds at 3.0.1 (D-6), the Mac's collection driver, the download page, the deploy, and the records.
 - **Entry state**:
   - Phase 3 is DONE, and the hand-off folder is on the Mac.
   - David has answered D-7 and has given his go to deploy.
+  - The Developer ID certificate, the notary credential and `vpk` 1.2.0 are on the Mac, and the Docker engine is running.
 - **Deliverable**:
-  1. **The collection driver, `tools/ide/release-avalonia-windows.sh` (new).** It is a driver, not a second pipeline, and it runs on the Mac. It takes the hand-off folder and collects only when all of these hold:
+  1. **The macOS and Linux files, rebuilt at 3.0.1 (D-6).** They are built at the commit the hand-off result names. If main has moved past it, `git diff --stat <that commit> HEAD` must list only files under `docs/`. Anything else stops the phase and is named to David. `NOTARY_ISSUER=<issuer id> bash tools/ide/release-avalonia.sh` packages, notarizes and staples both macOS slices, and `bash tools/ide/release-avalonia-linux.sh` packs the AppImage and launches the packed app. Each hands its files to `tools/ide/release-collect.sh`, which starts `tools/ide/release-avalonia/3.0.1/`. The 3.0.0 folder is left as it is. #887 and #888 were filed against earlier files and now ask the same of the 3.0.1 files. Whether either is run before the deploy is David's to say at step 7.
+  2. **The collection driver, `tools/ide/release-avalonia-windows.sh` (new).** It is a driver, not a second pipeline, and it runs on the Mac. It takes the hand-off folder and collects only when all of these hold:
      - `shasum -a 256 -c` passes over `SHA256SUMS`;
      - the result's log passes `tools/ide/check-real-pages.sh --log` again, here;
      - the result's toolchain line equals the Mac checkout's workspace line;
@@ -527,7 +540,7 @@ Not answered (D-8 and D-4 below are answered above and kept as they were asked).
      - when D-5 chose signing, the recorded signature status is Valid.
 
      It then calls `tools/ide/release-collect.sh` with `--kind exe`, so nothing is collected that has not launched on Windows.
-  2. **The driver's tests, `tools/ide/release-avalonia-windows-test.sh` (new)**, run on the Mac. Committed failing fixtures, each refused:
+  3. **The driver's tests, `tools/ide/release-avalonia-windows-test.sh` (new)**, run on the Mac. Committed failing fixtures, each refused:
      - a `SHA256SUMS` line that does not match;
      - a log that fails the judge;
      - a wrong version line;
@@ -535,25 +548,28 @@ Not answered (D-8 and D-4 below are answered above and kept as they were asked).
      - a file name without the version.
 
      A scratch release folder's `dmg` and `AppImage` files are untouched in every case.
-  3. **The judge's new line, proven on macOS.** Phase 1 changed the exit-state run and its judge, so `bash tools/ide/check-real-pages.sh` runs once on the Mac before collecting.
-  4. **Collect into the 3.0.0 release folder** (or D-6's), beside the three files already there.
-  5. **The download page.**
+  4. **The judge's new line, proven on macOS.** Phase 1 changed the exit-state run and its judge, so `bash tools/ide/check-real-pages.sh` runs once on the Mac before collecting.
+  5. **Collect the Windows file into the 3.0.1 release folder**, beside the three files step 1 put there.
+  6. **The download page.**
      - `website/src/components/download-card.tsx` gains a Windows tile: label "Windows", format `.exe`, the measured size, and a requirement line naming only the Windows versions the file ran on.
      - If unsigned, the tile carries the SHA-256 and one SmartScreen sentence.
+     - The three existing tiles move to the 3.0.1 files: their measured sizes, the Linux tile's SHA-256, and the comments that give each number's basis (`website/src/components/download-card.tsx:54-76`). The Linux requirement line names only the distributions the 3.0.1 file's contents were launched on.
      - `website/src/app/chord-writer/download/content.mdx` gains "Installing on Windows".
-  6. **The deploy.** With David's go, run `website/deploy-remote.sh --downloads` on that version's downloads folder. Its own check fetches every uploaded file through Apache at the public address and must print 200 for each. The published Setup.exe's SHA-256 is written into this phase's Demonstrated line and pushed at David's word, for Phase 5.
-  7. **The records.**
-     - ADR-341 D7 and AC-7, as D-2 rules.
+  7. **The deploy.** With David's go, run `website/deploy-remote.sh --downloads` on the 3.0.1 downloads folder. Its own check fetches every uploaded file through Apache at the public address and must print 200 for each. The upload is `rsync -a` with no `--delete` (`website/deploy-remote.sh:99`), so the three 3.0.0 files stay on the server with no page linking them. Removing them is a deletion and David's to order. The published Setup.exe's SHA-256 is written into this phase's Demonstrated line and pushed at David's word, for Phase 5.
+  8. **The records.**
+     - A new ADR, as D-2 ruled. It supersedes three clauses of ADR-341 and no more: D7's signing "run by the publishing workflow on its Windows runner", D7's "installer with an update channel that mirrors Sparkle's role on macOS", and AC-7's "built by the publishing workflow on a Windows runner". It records what was done instead: packed and signed by hand on the PC, and Setup.exe with no update feed, as the macOS and Linux files ship. ADR-341 gains a dated pointer to it at each of the three clauses.
      - ADR-351's `tools/winide` consequence, and `tools/winide/README.md`, as D-7 rules. Nothing is deleted without David's confirmation.
      - `tools/ide/README.md`.
      - Line 13 of `docs/context/project-profile.md` is corrected.
      - The ADR index is rebuilt if any header changed.
 - **Files**: `tools/ide/release-avalonia-windows.sh` (new), `tools/ide/release-avalonia-windows-test.sh` (new), `website/src/components/download-card.tsx`, `website/src/app/chord-writer/download/content.mdx`, `docs/architecture/adrs/adr-341-chord-writer-windows.md`, `docs/architecture/adrs/adr-351-chord-writer-host-shape.md`, `docs/architecture/adrs/`, `tools/winide/`, `tools/ide/README.md`, `docs/context/project-profile.md`
 - **Exit state**:
-  - The release folder holds the Windows Setup.exe beside the macOS and Linux files, and CHECKSUMS.txt covers all four.
+  - The 3.0.1 release folder holds the Windows Setup.exe beside the rebuilt macOS and Linux files, all four built at one commit, and CHECKSUMS.txt covers all four.
   - sharpee.net serves the page and every file.
   - The published hash is on `origin/main` for the PC.
 - **Demonstration**:
+  - `git rev-parse HEAD` at the macOS and Linux builds, next to the commit in the hand-off result: equal, or the `git diff --stat` between them listing only `docs/`.
+  - `tools/ide/release-avalonia/3.0.1/downloads/` listing `ChordAva-3.0.1-arm64.dmg`, `ChordAva-3.0.1-x86_64.dmg` and `ChordAva-3.0.1-x86_64.AppImage` after step 1.
   - `bash tools/ide/release-avalonia-windows-test.sh` prints 0 failed, with each fixture refused by name.
   - `bash tools/ide/check-real-pages.sh` exits 0 on the Mac.
   - The driver ends with "Done — Chord Ava <version> for Windows" and prints a four-line CHECKSUMS.txt.

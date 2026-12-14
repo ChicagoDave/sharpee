@@ -217,6 +217,8 @@ tools/ide/DerivedData/
 # in a source tree that has none. Run the script to restore them.
 tools/ide/.sparkle-tools/
 
-# Azure Trusted Signing sign-in for the Windows installer (ADR-279, parity row 56).
-# Holds credentials; never committed.
-.azure/cert-signin.json
+# Everything about signing the Windows installer with Azure (ADR-279, parity
+# row 56): the sign-in, which holds credentials, the signing metadata file, and
+# the runbook, which names the account and the machines. The whole folder stays
+# on the machine it is on; never committed.
+.azure/
