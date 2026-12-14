@@ -8,8 +8,12 @@
 // puts a real `sharpee` on a scratch PATH directory, a script that starts `node` by name and
 // so only runs if the spawn was given that PATH, and runs `--version` through the real
 // NativeHostServices.RunAsync against the staged toolchain (SHARPEE_IDE_TOOLCHAIN; the case
-// fails, it does not skip, when that is unset). These cases are Unix-shaped and are not run
-// on Windows, where there is no login shell to ask and the leaf is `sharpee.cmd` (Phase 7).
+// fails, it does not skip, when that is unset).
+//
+// ON WINDOWS (first run 2026-12-13) the same cases run with the platform's own shapes: the
+// leaf is `sharpee.cmd`, the scripts are batch files, the PATH is `;`-separated, there is no
+// login shell (the process PATH is the answer) and no executable bit (a file that exists is
+// a candidate, which the not-executable case asserts instead).
 //
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's test suite.
@@ -18,12 +22,14 @@ using PaneHost.Hosting;
 
 namespace PaneHost.Tests;
 
-[System.Runtime.Versioning.UnsupportedOSPlatform("windows")]
 public sealed class ToolchainTierTests : IDisposable
 {
     private const UnixFileMode Executable =
         UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute
         | UnixFileMode.GroupRead | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherExecute;
+
+    /// <summary>The shim's filename on this platform, as the app names it.</summary>
+    private static string Shim => ToolchainResolution.ShimLeaf;
 
     private readonly string _scratch = Path.Combine(Path.GetTempPath(), "panehost-toolchain-" + Guid.NewGuid().ToString("N"));
 
@@ -34,27 +40,35 @@ public sealed class ToolchainTierTests : IDisposable
         try { Directory.Delete(_scratch, recursive: true); } catch { /* a leftover temp dir is not a failure */ }
     }
 
-    /// <summary>A toolchain directory with a `bin/sharpee` in it, executable or not.</summary>
+    /// <summary>A toolchain directory with a `bin/sharpee` (the platform's leaf) in it, executable or not.</summary>
     private string Toolchain(string name, bool executable = true)
     {
         var root = Path.Combine(_scratch, name);
-        WriteScript(Path.Combine(root, "bin", "sharpee"), "#!/bin/sh\necho toolchain\n", executable);
+        WriteScript(Path.Combine(root, "bin", Shim), Script("echo toolchain"), executable);
         return root;
     }
 
-    /// <summary>A PATH directory with a `sharpee` in it, executable or not.</summary>
+    /// <summary>A PATH directory with a `sharpee` (the platform's leaf) in it, executable or not.</summary>
     private string PathEntry(string name, bool executable = true)
     {
         var directory = Path.Combine(_scratch, name);
-        WriteScript(Path.Combine(directory, "sharpee"), "#!/bin/sh\necho global\n", executable);
+        WriteScript(Path.Combine(directory, Shim), Script("echo global"), executable);
         return directory;
     }
 
+    /// <summary>A script of the given lines: a batch file on Windows, a `/bin/sh` script elsewhere.</summary>
+    private static string Script(params string[] lines) =>
+        OperatingSystem.IsWindows()
+            ? "@echo off\r\n" + string.Join("\r\n", lines) + "\r\n"
+            : "#!/bin/sh\n" + string.Join("\n", lines) + "\n";
+
+    /// <summary>Writes a script. The executable bit is set or left off everywhere but Windows, which has none.</summary>
     private static void WriteScript(string path, string text, bool executable = true)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, text);
-        File.SetUnixFileMode(path, executable ? Executable : UnixFileMode.UserRead | UnixFileMode.UserWrite);
+        if (!OperatingSystem.IsWindows())
+            File.SetUnixFileMode(path, executable ? Executable : UnixFileMode.UserRead | UnixFileMode.UserWrite);
     }
 
     private static Func<string?> Never => () => throw new InvalidOperationException("the login shell must not be asked");
@@ -69,7 +83,7 @@ public sealed class ToolchainTierTests : IDisposable
 
         var resolved = ToolchainResolution.Resolve(configured, Never, bundled);
 
-        Assert.Equal(new ToolchainResolution(Path.Combine(configured, "bin", "sharpee"), ToolchainTier.Environment, null), resolved);
+        Assert.Equal(new ToolchainResolution(Path.Combine(configured, "bin", Shim), ToolchainTier.Environment, null), resolved);
         Assert.Equal("SHARPEE_IDE_TOOLCHAIN", resolved.TierLabel);
     }
 
@@ -80,12 +94,12 @@ public sealed class ToolchainTierTests : IDisposable
         var global = PathEntry("globalbin");
         var later = PathEntry("laterbin");
         var bundled = Toolchain("bundled");
-        var path = string.Join(':', empty, global, later);
+        var path = string.Join(Path.PathSeparator, empty, global, later);
 
         var resolved = ToolchainResolution.Resolve(null, () => path, bundled);
 
         // The first directory on the PATH that holds one, as a shell would find it.
-        Assert.Equal(new ToolchainResolution(Path.Combine(global, "sharpee"), ToolchainTier.LoginPath, path), resolved);
+        Assert.Equal(new ToolchainResolution(Path.Combine(global, Shim), ToolchainTier.LoginPath, path), resolved);
         Assert.Equal("login PATH", resolved.TierLabel);
     }
 
@@ -97,7 +111,7 @@ public sealed class ToolchainTierTests : IDisposable
 
         var resolved = ToolchainResolution.Resolve(null, () => empty, bundled);
 
-        Assert.Equal(new ToolchainResolution(Path.Combine(bundled, "bin", "sharpee"), ToolchainTier.Bundle, null), resolved);
+        Assert.Equal(new ToolchainResolution(Path.Combine(bundled, "bin", Shim), ToolchainTier.Bundle, null), resolved);
         Assert.Equal("bundled", resolved.TierLabel);
         Assert.Equal(resolved, ToolchainResolution.Resolve(null, () => null, bundled));
     }
@@ -110,6 +124,16 @@ public sealed class ToolchainTierTests : IDisposable
         var bundled = Toolchain("bundled");
 
         var resolved = ToolchainResolution.Resolve(configured, () => global, bundled);
+
+        if (OperatingSystem.IsWindows())
+        {
+            // Windows has no executable bit: a shim that exists is a candidate, so the first
+            // tier answers, and the PATH's alone when the variable names nothing.
+            Assert.Equal(new ToolchainResolution(Path.Combine(configured, "bin", Shim), ToolchainTier.Environment, null), resolved);
+            Assert.Equal(new ToolchainResolution(Path.Combine(global, Shim), ToolchainTier.LoginPath, global),
+                ToolchainResolution.Resolve(null, () => global, bundled));
+            return;
+        }
 
         Assert.Equal(ToolchainTier.Bundle, resolved.Tier);
         Assert.Equal(Path.Combine(bundled, "bin", "sharpee"), resolved.Shim);
@@ -165,7 +189,7 @@ public sealed class ToolchainTierTests : IDisposable
 
         var host = new NativeHostServices(configured);
 
-        Assert.Equal(Path.Combine(configured, "bin", "sharpee"), host.ToolchainShim);
+        Assert.Equal(Path.Combine(configured, "bin", Shim), host.ToolchainShim);
         Assert.Equal("SHARPEE_IDE_TOOLCHAIN", host.ToolchainTier);
         Assert.Null(new NativeHostServices(null).ToolchainShim);
         Assert.Equal("none", new NativeHostServices(null).ToolchainTier);
@@ -179,13 +203,29 @@ public sealed class ToolchainTierTests : IDisposable
         // that PATH; and it reports HOME, which must survive the PATH being replaced.
         var staged = CapabilityPaths.ToolchainRoot;
         var global = Path.Combine(_scratch, "globalbin");
-        WriteScript(Path.Combine(global, "node"),
-            $"#!/bin/sh\nexec \"{Path.Combine(staged, "node", "bin", "node")}\" \"$@\"\n");
-        WriteScript(Path.Combine(global, "sharpee"),
-            "#!/bin/sh\necho \"home=$HOME\"\nnode --version\nexec \"" + Path.Combine(staged, "bin", "sharpee") + "\" \"$@\"\n");
-        var path = global + ":/usr/bin:/bin";
+        // On Windows the pair is batch files: `node.cmd` is what the name `node` finds on the
+        // scratch PATH, and the home variable is USERPROFILE.
+        var stagedNode = Path.Combine(staged, "node", "bin", ToolchainResolution.NodeLeaf);
+        var stagedShim = Path.Combine(staged, "bin", Shim);
+        string path, homeVariable;
+        if (OperatingSystem.IsWindows())
+        {
+            homeVariable = "USERPROFILE";
+            WriteScript(Path.Combine(global, "node.cmd"), Script($"\"{stagedNode}\" %*"));
+            WriteScript(Path.Combine(global, Shim),
+                Script("echo home=%USERPROFILE%", "call node --version", $"call \"{stagedShim}\" %*"));
+            path = global + Path.PathSeparator + Environment.SystemDirectory;
+        }
+        else
+        {
+            homeVariable = "HOME";
+            WriteScript(Path.Combine(global, "node"), Script($"exec \"{stagedNode}\" \"$@\""));
+            WriteScript(Path.Combine(global, Shim),
+                Script("echo \"home=$HOME\"", "node --version", "exec \"" + stagedShim + "\" \"$@\""));
+            path = global + ":/usr/bin:/bin";
+        }
         var host = new NativeHostServices(staged, () => ToolchainResolution.Resolve(null, () => path, null));
-        Assert.Equal(Path.Combine(global, "sharpee"), host.ToolchainShim);
+        Assert.Equal(Path.Combine(global, Shim), host.ToolchainShim);
         Assert.Equal("login PATH", host.ToolchainTier);
 
         var stdout = new List<string>();
@@ -194,7 +234,7 @@ public sealed class ToolchainTierTests : IDisposable
             line => { lock (stdout) stdout.Add(line); }, line => { lock (stderr) stderr.Add(line); }, CancellationToken.None);
 
         Assert.True(exit == 0, $"exit {exit}: {string.Join('\n', stdout.Concat(stderr))}");
-        Assert.Contains("home=" + Environment.GetEnvironmentVariable("HOME"), stdout);
+        Assert.Contains("home=" + Environment.GetEnvironmentVariable(homeVariable), stdout);
         Assert.Contains(CapabilityPaths.VendoredNodeVersion, stdout);
         Assert.Contains(stdout, line => line.Contains("Sharpee", StringComparison.OrdinalIgnoreCase));
     }

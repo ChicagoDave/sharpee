@@ -507,7 +507,14 @@ public sealed class ShellLayoutTests : IDisposable
             var fixture = File.ReadAllText(Path.Combine(
                 RepoPaths.RepoRoot, "tools", "ide", "PaneHost.Tests", "fixtures", "shell-state-2-0-2.json"));
             Assert.Contains("\"rightPanelTab\": 7", fixture);
-            File.WriteAllText(StatePath, fixture.Replace("/fixture/stories", JsonSerializer.Serialize(stories).Trim('"')));
+            // Each path is spelled as this platform spells one, root and tail alike: the app
+            // matches a recent story by its spelling, and on Windows a `/` tail under a `C:\`
+            // root is a second spelling of the file the test then opens.
+            var root = JsonSerializer.Serialize(stories).Trim('"');
+            var separator = JsonSerializer.Serialize(Path.DirectorySeparatorChar.ToString()).Trim('"');
+            File.WriteAllText(StatePath, System.Text.RegularExpressions.Regex.Replace(
+                fixture, "/fixture/stories((?:/[^\"/]+)*)",
+                path => root + path.Groups[1].Value.Replace("/", separator)));
             var oldLayout = StoredState()["layout"]!.ToJsonString();
             Assert.Equal(1180, StoredState()["layout"]!["window"]!["width"]!.GetValue<double>());
 

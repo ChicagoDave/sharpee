@@ -6,7 +6,9 @@
 // a hung `sharpee claim`, spawned through the real NativeHostServices. The hang does not
 // reproduce on the real CLI today (lodge with `put`, 2026-11-28), and what is under test is
 // the host's deadline, not the claim walk. The real CLI on the host's spawn path is covered by
-// the toolchain-gated HostCapabilityTests.
+// the toolchain-gated HostCapabilityTests. On Windows, which has no `/bin`, the stand-ins are
+// the same three shapes run by `node` (RepoPaths.Node): one process that writes its pid and
+// waits, one that waits, one that prints a line.
 //
 // Public interface: xunit test classes, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
@@ -28,15 +30,37 @@ public sealed class LockStepTests
     private static string Message(string json) =>
         JsonDocument.Parse(json).RootElement.GetProperty("message").GetString() ?? "";
 
+    /// <summary>A real process that writes its own pid to <paramref name="pidFile"/> and then waits 30 s.</summary>
+    private static (string Executable, string[] Arguments) HungStepWritingItsPid(string pidFile) =>
+        OperatingSystem.IsWindows()
+            ? (RepoPaths.Node, new[]
+            {
+                "-e", "require('fs').writeFileSync(process.argv[1], String(process.pid)); setTimeout(() => {}, 30000);",
+                pidFile,
+            })
+            : ("/bin/sh", new[] { "-c", $"echo $$ > '{pidFile}'; exec sleep 30" });
+
+    /// <summary>A real process that waits 30 s and prints nothing.</summary>
+    private static (string Executable, string[] Arguments) HungStep() =>
+        OperatingSystem.IsWindows()
+            ? (RepoPaths.Node, new[] { "-e", "setTimeout(() => {}, 30000);" })
+            : ("/bin/sleep", new[] { "30" });
+
+    /// <summary>A real process that prints <paramref name="line"/> and exits.</summary>
+    private static (string Executable, string[] Arguments) StepThatPrints(string line) =>
+        OperatingSystem.IsWindows()
+            ? (RepoPaths.Node, new[] { "-e", "console.log(process.argv[1]);", line })
+            : ("/bin/echo", new[] { line });
+
     [Fact]
     public async Task AStepThatNeverAnswersIsKilledAtTheLimitAndNamed()
     {
         var limit = TimeSpan.FromSeconds(1);
         var pidFile = Path.Combine(Path.GetTempPath(), "lockstep-" + Guid.NewGuid().ToString("N") + ".pid");
+        var (executable, arguments) = HungStepWritingItsPid(pidFile);
         var clock = Stopwatch.StartNew();
 
-        var result = await LockStep.RunAsync(Host, "/bin/sh",
-            new[] { "-c", $"echo $$ > '{pidFile}'; exec sleep 30" }, Path.GetTempPath(),
+        var result = await LockStep.RunAsync(Host, executable, arguments, Path.GetTempPath(),
             _ => { }, CancellationToken.None, limit);
 
         clock.Stop();
@@ -64,7 +88,9 @@ public sealed class LockStepTests
     {
         using var cancel = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
 
-        var result = await LockStep.RunAsync(Host, "/bin/sleep", new[] { "30" }, Path.GetTempPath(),
+        var (executable, arguments) = HungStep();
+
+        var result = await LockStep.RunAsync(Host, executable, arguments, Path.GetTempPath(),
             _ => { }, cancel.Token, TimeSpan.FromSeconds(20));
 
         Assert.Equal("error", Kind(result));
@@ -74,7 +100,9 @@ public sealed class LockStepTests
     [Fact]
     public async Task AStepThatAnswersIsHandedBackWhole()
     {
-        var result = await LockStep.RunAsync(Host, "/bin/echo", new[] { "{\"kind\":\"offer\"}" },
+        var (executable, arguments) = StepThatPrints("{\"kind\":\"offer\"}");
+
+        var result = await LockStep.RunAsync(Host, executable, arguments,
             Path.GetTempPath(), _ => { }, CancellationToken.None, TimeSpan.FromSeconds(20));
 
         Assert.Equal("offer", Kind(result));

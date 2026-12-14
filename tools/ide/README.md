@@ -264,6 +264,10 @@ xcodebuild test -project tools/ide/SharpeeIDE.xcodeproj -scheme SharpeeIDE \
 
 # Avalonia head. The capability tests need a vendored toolchain and a story
 # folder in Documents, and fail by name when the variables are unset.
+# The route and story-index tests read branch-stories/fernhill/dist/, which is
+# gitignored build output: on a fresh clone, build it first with the staged
+# toolchain's `sharpee build fernhill.story` (sharpee.cmd on Windows) from
+# branch-stories/fernhill. `./repokit build fernhill --browser` writes elsewhere.
 SHARPEE_IDE_TOOLCHAIN=<resources-dir>/toolchain \
 SHARPEE_IDE_CAPABILITY_FIXTURE=<story folder in Documents> \
 SHARPEE_IDE_CAPABILITY_STORY=<that folder's .story file> \

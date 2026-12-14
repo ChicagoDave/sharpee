@@ -126,8 +126,8 @@ public sealed class StoryBuildReportTests
         var report = StoryBuildReport.From(await ComposeIrAsync(Story));
 
         Assert.NotNull(report);
-        Assert.Contains("  1 room · 1 region · 1 thing\n", report);
-        Assert.Contains("  2 people · 1 action · 2 phrases\n", report);
+        Assert.Contains("  1 room · 1 region · 1 thing" + Environment.NewLine, report);
+        Assert.Contains("  2 people · 1 action · 2 phrases" + Environment.NewLine, report);
     }
 
     [Fact]
@@ -162,8 +162,8 @@ public sealed class StoryBuildReportTests
     {
         var report = StoryBuildReport.From(await ComposeIrAsync(Story));
 
-        Assert.Contains("  A Story\n", report);
-        Assert.Contains("  by Ada, Grace · a-story 1.2.0\n", report);
+        Assert.Contains("  A Story" + Environment.NewLine, report);
+        Assert.Contains("  by Ada, Grace · a-story 1.2.0" + Environment.NewLine, report);
     }
 
     [Fact]
@@ -177,7 +177,7 @@ public sealed class StoryBuildReportTests
         var report = StoryBuildReport.From(index! with { Authors = Array.Empty<string>() });
 
         Assert.DoesNotContain(" by ", report);
-        Assert.Contains("  a-story 1.2.0\n", report);
+        Assert.Contains("  a-story 1.2.0" + Environment.NewLine, report);
     }
 
     [Fact]

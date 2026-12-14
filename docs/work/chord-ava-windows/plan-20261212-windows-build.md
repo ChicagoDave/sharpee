@@ -260,6 +260,50 @@ Not answered. Each names the phase it blocks:
      - The fifth full run printed "Failed!  - Failed: 15, Passed: 970, Skipped: 0, Total: 985, Duration: 7 m 19 s". The 15, which wait for David: `ToolchainTierTests` 6 ("Unix file modes are not supported on this platform", in the tests' own `WriteScript`), `LockStepTests` 3 (`/bin/sh`, `/bin/sleep`, `/bin/echo`), `StoryBuildReportTests` 3, `SubprocessTests` 1 (`/bin/ps`), `ShellLayoutTests` 1, `StoryIdentityTests` 1.
      - Not done: the Mac and Linux suites after the `HeadlessShell.cs` and `build.mjs` changes (the switch is not set there; the file URL form is the same on every platform).
 
+     **The first real-page run on Windows, 2026-12-13, session e28456 (on the PC): it failed, and waits for David. Not re-run; nothing is fixed.**
+     - `bash tools/ide/check-real-pages.sh`, with `DOTNET_ROOT` set to `C:/Program Files/dotnet` and `SHARPEE_IDE_TOOLCHAIN` to the staged toolchain, exited 1: "FAILED — Story Default did not put the story's own theme back on the Play page: … pick worn=False, story theme back=True". The app opened the planted orchard copy, built it, ran its tests and logged "app exit state: done" at 48.5 s. The toolchain line reads "(tier: SHARPEE_IDE_TOOLCHAIN)".
+     - Two lines of the log fail the judge. The judge stops at the first, so the second was read from the log:
+       1. "play theme: at boot the page wore "paper" → picked modern-dark, the page wore "modern-dark" → …; pick worn=False". On Windows the web view answers a string as a JSON string literal, quotes included. `ProbePlayHeaderAsync` (`tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs:88-95`) compares those raw answers with plain strings. The page did wear the picked theme; the probe's comparison is wrong on Windows. `AnswerAsync` (`ShellWindow.TestRun.cs:530`) already exists for this.
+       2. "play turn: FAILED — the Play page has no command input that accepts typing", after its 15 s wait. Step 7's probe looks for `#sharpee-input-field` and `#sharpee-main`. platform-browser makes those only for a page with none of its own (`packages/platform-browser/src/BrowserClient.ts:519`, `:550-557`); the built page's are `#command-input` and `#text-content`. Wrong on every platform, and this was its first run anywhere.
+     - Every other judged line reads as a pass in that log: game errors (1 listed), fonts (5 of 5), editor indent, the Tests tabs, the picked line's visit ("ok"), the run from the strip, the Test run log and its tabs, the span click, the row click, the failures-only switch, the build reset and the run reset. The judge itself has not said so, because it stopped at the theme line.
+     - Seen: New Story's default home here is `~\OneDrive\Documents\…`, so Documents is redirected to OneDrive on this PC (Phase 2's hand check asks).
+
+     **Both probes fixed, and the real-page run passes on Windows (same session, on David's "yes, fix both probes and re-run check-real-pages"). Uncommitted.**
+     - `ShellWindow.PlayHeader.cs`: `ApplyThemeChoiceAsync` and the probe's boot-theme read go through `AnswerAsync`, so the theme id is plain on every platform. The log's "play: theme … data-theme=" lines lose their quotes on Windows, as on the Mac.
+     - `ShellWindow.PlayTurn.cs`: the probe uses the page's own `#command-input` and `#text-content`, and falls back to `#sharpee-input-field` and `#sharpee-main` for a page that has none.
+     - `bash tools/ide/check-real-pages.sh` exited 0 with eight "passed" lines, among them:
+       - "play theme: at boot the page wore paper → picked modern-dark, the page wore modern-dark → story default again, the page wears paper; pick worn=True, story theme back=True"
+       - "play turn: typed "look" and pressed Enter in the Play page's input; transcript 128 → 224 character(s), the page answered "> look Gate The orchard gate stands open on the lane. A pain …", grew=True, input emptied=True"
+       - "tests: picked line 4 of 4 (wait), settled=True; Cards title "Cards (wait)", names the picked line=True, showing cards, 17 card(s) shown"
+       - "game errors: 1 listed in the Game errors tab, badge 1, report group open on Game errors, tabs Problems, Test run, Game errors"
+     - This is the first time a built story's bundle was played in the web view on Windows, and the first run of step 7's probe that typed anything.
+     - Not done: the same run on the Mac and in the Linux container after the two probe changes. Step 7's probe has still never passed there.
+     - `dotnet test … --filter` over `PlayHeaderTests` and `ShellMenuAndReloadRouteTests`, the callers of the changed theme method, printed "Passed!  - Failed: 0, Passed: 7, Skipped: 0, Total: 7".
+
+     **The 15 remaining suite failures, read (same session). Nothing changed; they wait for David.** `dotnet test … --no-build --filter` over their six classes printed "Failed!  - Failed: 15, Passed: 55, Skipped: 0, Total: 70", the same 15. By cause, read from each message and the test's source:
+     - `ToolchainTierTests` 6: the tests' own `WriteScript` (`ToolchainTierTests.cs:57`) calls `File.SetUnixFileMode` and writes `#!/bin/sh` scripts named `sharpee`. No app code is reached.
+     - `LockStepTests` 3 and `HostCapabilityTests`' `SubprocessTests.cancellation_kills_the_process_and_throws` 1: the tests start `/bin/sh`, `/bin/sleep`, `/bin/echo` and `/bin/ps` as their stand-in processes. No app code fails.
+     - `StoryBuildReportTests` 3: the tests expect lines ending `\n`; `StoryBuildReport.From` builds its text with `AppendLine` (`StoryBuildReport.cs:50-62`), which is `\r\n` on Windows. Whether the report should carry the platform's line ending or `\n` everywhere is a choice; nothing that reads the report was traced.
+     - `StoryIdentityTests` 1: the test expects `Path.Combine("/s", "harbor.config.json")`, which keeps the `/`; `StoryConfigStore.PathFor` answers `\s\harbor.config.json`. The same file on Windows; the test's expected string is POSIX-spelled.
+     - `ShellLayoutTests` 1 (`a_2_0_2_state_file_…`, line 538): the recent list holds three entries where two are expected. The committed fixture's paths use `/` under a root replaced with a `C:\…` path, so each is spelled with both separators. Likely the opened story's path, spelled with `\` alone, was added beside its mixed spelling. Not confirmed: the run's output cuts the three values short. If so, it also says recent stories are matched by spelling, which on Windows would list one file twice under two spellings.
+
+     **Fourteen of the 15 fixed in the tests, and the suite is at 984 of 985 (same session, on David's "yes, fix the 14 tests and re-run the suite"). Uncommitted. No app file changed.**
+     - `ToolchainTierTests.cs`: the helpers write the platform's leaf (`ToolchainResolution.ShimLeaf`) as a batch file on Windows and set no file mode there; PATHs are joined with `Path.PathSeparator`; the spawn case's pair on Windows is `node.cmd` and `sharpee.cmd` on a scratch PATH with System32, reporting `USERPROFILE`. The not-executable case asserts the Windows rule instead (a shim that exists is a candidate), since Windows has no executable bit. The class's "not run on Windows" header and attribute are gone. The Unix scripts are byte-for-byte what they were.
+     - `LockStepTests.cs`: on Windows the three stand-in processes are run by `node` (`RepoPaths.Node`): one that writes its pid and waits, one that waits, one that prints a line.
+     - `HostCapabilityTests.cs`: on Windows the running command lines are read from `Win32_Process` through `powershell.exe`.
+     - `StoryBuildReportTests.cs`: the five expected lines end with `Environment.NewLine`. The report keeps the platform's line ending.
+     - `StoryIdentityTests.cs`: the folder is spelled with the platform's separator on both sides.
+     - The sixth full run printed "Failed!  - Failed: 1, Passed: 984, Skipped: 0, Total: 985, Duration: 7 m 33 s". The one is `ShellLayoutTests.a_2_0_2_state_file_opens_at_the_defaults_and_keeps_its_recent_stories_and_open_files`.
+     - **That one, read from source; it waits for David.** `ShellState.LastStoryFile`'s setter drops the opened story from the old recent list with `string.Equals(p, value, StringComparison.Ordinal)` (`tools/ide/PaneHost/Shell/ShellState.cs:100`). The test's state file names harbor as `C:\…\stories/harbor/harbor.story` (the fixture's `/` under a Windows root); the story is opened as `C:\…\stories\harbor\harbor.story`; both exist, so both stay listed. In the test this is the fixture's spelling, and a 2.0.2 state file cannot exist on Windows, since 2.0.2 never shipped there. In the app the same line means one story opened under two spellings (another case, `/` for `\`) is listed twice on Windows. Not reproduced in the app.
+     - Not done: the Mac and Linux suites after these five test files changed.
+
+     **The last case fixed in the test, and the suite passes on Windows (same session, on David's "yes, fix the ShellLayoutTests fixture spelling and re-run the suite"). Uncommitted.**
+     - `ShellLayoutTests.cs`: the 2.0.2 fixture's paths are written with the platform's separator, root and tail alike. On macOS and Linux the state file is byte-for-byte what it was.
+     - The seventh full run printed "Passed!  - Failed: 0, Passed: 985, Skipped: 0, Total: 985, Duration: 7 m 31 s".
+     - `tools/ide/README.md` now names fernhill's build as a prerequisite of the suite.
+     - Open, for David: `ShellState.cs:100` matches a recent story by exact spelling, so on Windows one story opened under two spellings would be listed twice. Not reproduced in the app, not changed, not filed (the issue store is not written from this clone).
+     - Not done: the Mac and Linux suites after this session's six test files and two probe files changed.
+
   9. **Defects.** A defect found inside `tools/ide` is fixed in this phase. A failed build or test is reported and waits for David; it is never retried in a loop. Anything under `packages/` stops at a discussion gate. Anything larger than the budget is filed.
   10. **#478 is closed** on step 8's evidence, by `gh` here if step 1 found it, otherwise by the Mac session after it pulls.
 - **Files**: `tools/ide/vendor-toolchain.sh`, `tools/ide/toolchain-realpath-test.sh`, `tools/ide/PaneHost/Hosting/RepoPaths.cs`, `tools/ide/PaneHost/Shell/StoryLocationMirror.cs`, `tools/ide/PaneHost/Shell/ShellWindow.axaml.cs`, `tools/ide/PaneHost.Tests/`, `tools/ide/check-real-pages.sh`, `tools/ide/check-real-pages-test.sh`, `tools/ide/make-windows-icon.py` (new), `tools/ide/README.md`
@@ -276,7 +320,14 @@ Not answered. Each names the phase it blocks:
   - `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` printing "Passed!" with "Failed: 0";
   - `bash tools/ide/check-real-pages.sh` exiting 0, with the played-turn line in its log;
   - `bash tools/ide/check-real-pages-test.sh` printing 0 failed, with the no-turn fixture refused.
-- **Demonstrated**: 
+- **Demonstrated**: On the PC, 2026-12-13, sessions d9d6bd, a32e07, 8544b4 and e28456; each line's full record is under its step above. Steps 6 (the `.ico`, moved to the Mac) and 10 (closing #478) are not done, and the phase flip is the Mac's.
+  - The prerequisite record: step 1 (Windows 11 Pro 10.0.26300, .NET SDK 10.0.401, Node v24.19.0, pnpm 10.13.1, vpk 1.2.0, WebView2 158.0.4370.61; `./repokit build` exited 0).
+  - `sharpee.cmd --version` printed "Sharpee 5.8.1 · Chord 4.3.0"; the scaffolded story's build printed "sharpee build → mystory/game.js (1807854 bytes)" (step 3).
+  - `bash tools/ide/toolchain-realpath-test.sh` on the win32 toolchain: "PASS — the bundled toolchain is self-contained (ADR-279 Acceptance 6)."; on its fixture, exit 1 with "FAIL: bundled 'sharpee --version' exited non-zero" (step 3).
+  - `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`: "Passed!  - Failed: 0, Passed: 985, Skipped: 0, Total: 985, Duration: 7 m 31 s" (step 8, session e28456).
+  - `bash tools/ide/check-real-pages.sh` exited 0, with "play turn: typed "look" and pressed Enter in the Play page's input; transcript 128 → 224 character(s), the page answered "> look Gate The orchard gate stands open on the lane. A pain …", grew=True, input emptied=True" (step 8, session e28456).
+  - `bash tools/ide/check-real-pages-test.sh`: "121 passed, 0 failed", the no-turn log among the refused (steps 7 and 8, session 8544b4; not run again after session e28456's probe changes, which change no wording the judge reads).
+  - Not run anywhere but this PC: nothing above has been run on macOS or Linux since these sessions' changes to shared files.
 - **Status**: CURRENT (since 2026-12-12)
 
 ### Phase 2: The installer — packed on Windows, installed on a clean machine, and run (PC)

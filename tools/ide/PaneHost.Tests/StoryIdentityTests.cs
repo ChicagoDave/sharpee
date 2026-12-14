@@ -118,8 +118,13 @@ public sealed class StoryIdentityTests : IDisposable
     private void WriteConfig(string text) => File.WriteAllText(Path.Combine(_dir, "harbor.config.json"), text);
 
     [Fact]
-    public void the_config_is_named_by_the_storys_stem_beside_it() =>
-        Assert.Equal(Path.Combine("/s", "harbor.config.json"), StoryConfigStore.PathFor(Path.Combine("/s", "harbor.story")));
+    public void the_config_is_named_by_the_storys_stem_beside_it()
+    {
+        // The folder is spelled with the platform's own separator: Windows hands a path back
+        // with `\`, so "/s" would come back as "\s", the same folder under another spelling.
+        var folder = Path.DirectorySeparatorChar + "s";
+        Assert.Equal(Path.Combine(folder, "harbor.config.json"), StoryConfigStore.PathFor(Path.Combine(folder, "harbor.story")));
+    }
 
     [Fact]
     public void an_existing_header_value_is_adopted_verbatim()

@@ -48,7 +48,9 @@ public partial class ShellWindow
     {
         ShellState.PlayThemeChoice = themeId;
         if (_playLoad is null || !_door.IsOpen) return null;
-        var applied = await EvaluateAsync(PlayWeb, PlaySurface.LiveThemeScript(themeId));
+        // AnswerAsync, not EvaluateAsync: WebView2 hands a string back as a JSON string
+        // literal, and callers compare this with a plain theme id.
+        var applied = await AnswerAsync(PlayWeb, PlaySurface.LiveThemeScript(themeId));
         _log.Line($"play: theme {themeId ?? "Story Default"} — the page reads data-theme={applied}");
         return applied;
     }
@@ -69,7 +71,7 @@ public partial class ShellWindow
         var seed = await EvaluateAsync(PlayWeb, "String(window.__SHARPEE_PLAY_SEED__)");
         var menu = await EvaluateAsync(PlayWeb,
             "(function(){ var m = document.getElementById('menu-bar'); return m ? getComputedStyle(m).display : 'absent'; })()");
-        var theme = await EvaluateAsync(PlayWeb, "document.documentElement.getAttribute('data-theme')");
+        var theme = await AnswerAsync(PlayWeb, "document.documentElement.getAttribute('data-theme')");
         _log.Line($"  play surface: seed={seed}, client menu bar display={menu}, data-theme={theme}");
 
         var remembered = ShellState.PlayThemeChoice;

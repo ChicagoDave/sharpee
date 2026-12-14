@@ -191,9 +191,14 @@ public class SubprocessTests
         Assert.DoesNotContain(sentinel, RunningCommandLines());
     }
 
+    /// <summary>Every running process's command line: `ps` off Windows, the process table through PowerShell on it.</summary>
     private static string RunningCommandLines()
     {
-        using var ps = Process.Start(new ProcessStartInfo("/bin/ps", "-axo command")
+        var listing = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo("powershell.exe",
+                "-NoProfile -NonInteractive -Command \"Get-CimInstance Win32_Process | ForEach-Object { $_.CommandLine }\"")
+            : new ProcessStartInfo("/bin/ps", "-axo command");
+        using var ps = Process.Start(new ProcessStartInfo(listing.FileName, listing.Arguments)
         {
             RedirectStandardOutput = true,
             UseShellExecute = false,

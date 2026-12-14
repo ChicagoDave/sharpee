@@ -17,13 +17,26 @@ public partial class ShellWindow
     /// <summary>The command the probe types: one every story's parser takes, and that always prints.</summary>
     private const string PlayTurnCommand = "look";
 
+    // The built page brings its own input and transcript (devkit's templates/browser/index.html:
+    // #command-input, #text-content). platform-browser's BrowserClient makes
+    // #sharpee-input-field and #sharpee-main only for a page that has none, so the page's
+    // own come first.
+
+    /// <summary>JavaScript naming the Play page's command input, or null.</summary>
+    private const string PlayInputElement =
+        "(document.getElementById('command-input')||document.getElementById('sharpee-input-field'))";
+
+    /// <summary>JavaScript naming the Play page's transcript element, or an empty object.</summary>
+    private const string PlayTranscriptElement =
+        "(document.getElementById('text-content')||document.getElementById('sharpee-main')||{})";
+
     /// <summary>How long the Play page's transcript is, in characters, as the page draws it.</summary>
     private const string PlayTranscriptLengthScript =
-        "String(((document.getElementById('sharpee-main')||{}).innerText||'').length)";
+        "String((" + PlayTranscriptElement + ".innerText||'').length)";
 
     /// <summary>Whether the Play page has its command input, and it accepts typing.</summary>
     private const string PlayInputReadyScript =
-        "(function(){var i=document.getElementById('sharpee-input-field');return String(!!i&&!i.disabled);})()";
+        "(function(){var i=" + PlayInputElement + ";return String(!!i&&!i.disabled);})()";
 
     /// <summary>
     /// The `--app-exit-state` probe for a played turn: waits for the Play page's opening to
@@ -65,7 +78,7 @@ public partial class ShellWindow
 
         var command = System.Text.Json.JsonSerializer.Serialize(PlayTurnCommand);
         await EvaluateAsync(PlayWeb,
-            "(function(){var i=document.getElementById('sharpee-input-field'); i.focus(); i.value=" + command + ";"
+            "(function(){var i=" + PlayInputElement + "; i.focus(); i.value=" + command + ";"
             + "i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); return 'typed';})()");
 
         var after = before;
@@ -77,9 +90,9 @@ public partial class ShellWindow
         if (after > before) after = Math.Max(after, await SettledPlayTranscriptLengthAsync());
 
         var answered = await AnswerAsync(PlayWeb,
-            "((document.getElementById('sharpee-main')||{}).innerText||'').slice(" + before + ").replace(/\\s+/g,' ').trim()");
+            "(" + PlayTranscriptElement + ".innerText||'').slice(" + before + ").replace(/\\s+/g,' ').trim()");
         var emptied = await AnswerAsync(PlayWeb,
-            "String((document.getElementById('sharpee-input-field')||{}).value==='')") == "true";
+            "String((" + PlayInputElement + "||{}).value==='')") == "true";
         _log.Line($"  play turn: typed \"{PlayTurnCommand}\" and pressed Enter in the Play page's input; "
                   + $"transcript {before} → {after} character(s), the page answered \"{Trim(answered, 60)}\", "
                   + $"grew={after > before}, input emptied={emptied}");
