@@ -203,7 +203,7 @@ dotnet run --project tools/ide/PaneHost/PaneHost.csproj
 | `SharpeeIDE/Docs/`, `World/`, `Project/`, `Launch/`, `Workspace/`, `Updates/` | Documentation tab, World tab, project pane, launch flow, story detection and headers, Sparkle updates |
 | `SharpeeIDE/Generated/` | `SharpeeProtocol.swift`, generated; never edited by hand |
 | `SharpeeIDE/` `Resources` folder | What the retired head keeps: its asset catalog's two `Contents.json` files and its `story-templates` mirror |
-| `PaneHost/Resources/` | Chord Ava's product assets, committed: the derived bundles `docs-tab`, `testing-surface` and `play-themes`, and `app-icon` (the ten icon images) |
+| `PaneHost/Resources/` | Chord Ava's product assets, committed: the derived bundles `docs-tab`, `testing-surface` and `play-themes`, and `app-icon` (the ten icon images, and `chord-ava.ico`, the Windows icon that `make-windows-icon.py` writes from five of them on the Mac) |
 | `SharpeeIDETests/` | macOS head test suite |
 | `PaneHost/` | Avalonia head: `Shell/`, `Hosting/`, `Editor/`, `Theme/`, and `Generated/SharpeeProtocol.cs` |
 | `PaneHost.Tests/` | Avalonia head test suite (xunit) |

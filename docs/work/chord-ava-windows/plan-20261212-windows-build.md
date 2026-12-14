@@ -224,6 +224,7 @@ Not answered. Each names the phase it blocks:
 
   6. **App identity.** `tools/ide/make-windows-icon.py` (new) uses the standard library only. It writes an `.ico` from `tools/ide/PaneHost/Resources/app-icon/`, which the packager passes as `ApplicationIcon` and to vpk as `--icon`.
      **Moved to the Mac, 2026-12-13, session a32e07.** This PC has no Python. Offered "the Mac generates and commits the `.ico`, or Python gets installed on this PC", David: "the Mac generates the .ico". So the Mac session writes `make-windows-icon.py`, runs it, and commits the `.ico`; the PC pulls it. Setting `ApplicationIcon` and passing `--icon` to vpk are the packager's (Phase 2) and wait for that file. Nothing was written for this step on the PC.
+     **Written on the Mac, 2026-12-13, session 208556. Uncommitted.** `python3 tools/ide/make-windows-icon.py` wrote `tools/ide/PaneHost/Resources/app-icon/chord-ava.ico`, 167275 bytes, five sizes: 16, 32, 64 and 128 as 32-bit bitmaps with a transparency mask (1128, 4264, 16936 and 67624 bytes), and 256 as the PNG file itself (77237 bytes). Each comes from the committed image of exactly that size; nothing is resized, and there is no 24 or 48 pixel picture because no source image has that size, so Windows scales one of the others where it wants those. `file` on it printed "MS Windows icon resource - 5 icons, 16x16, 32 bits/pixel, 32x32, 32 bits/pixel", and `sips -g format` printed "format: ico". `bash tools/ide/make-windows-icon-test.sh` (new) printed "make-windows-icon-test: 15 passed, 0 failed": the layout, a known pixel's position and mask bit, a byte-identical second run, the committed file equal to a fresh one, and three refusals (a missing image, a wrong-sized image, a PNG with no alpha channel), each with no file written. Not done: no Windows program has read the file; Phase 2's packager and hand check are the first.
 
   7. **A played turn in the exit-state run.** Today `RunAppExitStateAsync` (`tools/ide/PaneHost/Shell/ShellWindow.axaml.cs:2730`) loads the Play page and makes it throw, but types no command. It now types one command into the real Play page and logs the transcript growing. `tools/ide/check-real-pages.sh` requires that line, and `tools/ide/check-real-pages-test.sh` gains a log fixture without it that must fail. This does not touch #914.
      **Written, 2026-12-13, session a32e07 (on the PC). Uncommitted. The probe compiles and the judge's suite passes; the probe itself has not run in the app. Step 8's run is where it first does.**
@@ -321,7 +322,7 @@ Not answered. Each names the phase it blocks:
   - `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` printing "Passed!" with "Failed: 0";
   - `bash tools/ide/check-real-pages.sh` exiting 0, with the played-turn line in its log;
   - `bash tools/ide/check-real-pages-test.sh` printing 0 failed, with the no-turn fixture refused.
-- **Demonstrated**: On the PC, 2026-12-13, sessions d9d6bd, a32e07, 8544b4 and e28456; each line's full record is under its step above. Steps 6 (the `.ico`, moved to the Mac) and 10 (closing #478) are not done, and the phase flip is the Mac's.
+- **Demonstrated**: On the PC, 2026-12-13, sessions d9d6bd, a32e07, 8544b4 and e28456; each line's full record is under its step above. When the PC wrote this line, steps 6 (the `.ico`, moved to the Mac) and 10 (closing #478) were not done and the phase flip was the Mac's; step 10 followed in `85475175c`, and step 6 and the macOS and Linux runs are the Mac's block at the end of this list (session 208556). [reported by session, unverified — the PC's runs have no row in the Mac's event log; of the Mac's block, only `check-real-pages-test.sh` and `toolchain-realpath-test-test.sh` have a row ("9 passed 0 failed 121 passed 0 failed", 2026-12-14T05:01:13Z), and the macOS and Linux suite and gate lines were read back from their run logs by the session-208556 summary writer]
   - The prerequisite record: step 1 (Windows 11 Pro 10.0.26300, .NET SDK 10.0.401, Node v24.19.0, pnpm 10.13.1, vpk 1.2.0, WebView2 158.0.4370.61; `./repokit build` exited 0).
   - `sharpee.cmd --version` printed "Sharpee 5.8.1 · Chord 4.3.0"; the scaffolded story's build printed "sharpee build → mystory/game.js (1807854 bytes)" (step 3).
   - `bash tools/ide/toolchain-realpath-test.sh` on the win32 toolchain: "PASS — the bundled toolchain is self-contained (ADR-279 Acceptance 6)."; on its fixture, exit 1 with "FAIL: bundled 'sharpee --version' exited non-zero" (step 3).
@@ -329,7 +330,17 @@ Not answered. Each names the phase it blocks:
   - `bash tools/ide/check-real-pages.sh` exited 0, with "play turn: typed "look" and pressed Enter in the Play page's input; transcript 128 → 224 character(s), the page answered "> look Gate The orchard gate stands open on the lane. A pain …", grew=True, input emptied=True" (step 8, session e28456).
   - `bash tools/ide/check-real-pages-test.sh`: "121 passed, 0 failed", the no-turn log among the refused (steps 7 and 8, session 8544b4; not run again after session e28456's probe changes, which change no wording the judge reads).
   - Not run anywhere but this PC: nothing above has been run on macOS or Linux since these sessions' changes to shared files.
-- **Status**: CURRENT (since 2026-12-12)
+  - **On the Mac, 2026-12-13, session 208556, at `85475175c` (the PC's last commit) with the deep-dive commit on top; the PC changed nothing under `packages/`.**
+    - `bash tools/ide/vendor-toolchain.sh <a fresh folder> --target darwin --arch arm64` ended "vendor-toolchain: OK (darwin/arm64) — 194M", with "seal verified" and "2 signed (Developer ID, hardened runtime, timestamped)"; its `bin/sharpee --version` printed "Sharpee 5.8.1 · Chord 4.3.0". The suite and the gate below ran against that toolchain. (The Mac's usual staged toolchain still reads 5.8.0 and was left alone.)
+    - `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` with the three real-path variables: "Passed!  - Failed:     0, Passed:   985, Skipped:     0, Total:   985, Duration: 2 m 29 s".
+    - `bash tools/ide/check-real-pages.sh` exited 0, with "play turn: typed "look" and pressed Enter in the Play page's input; transcript 128 → 224 character(s), the page answered "> look Gate The orchard gate stands open on the lane. A pain …", grew=True, input emptied=True". This is the first pass of step 7's probe on macOS.
+    - `bash tools/ide/toolchain-realpath-test.sh` on that toolchain: "PASS — the bundled toolchain is self-contained (ADR-279 Acceptance 6)." `bash tools/ide/toolchain-realpath-test-test.sh`: "9 passed, 0 failed". `bash tools/ide/check-real-pages-test.sh`: "121 passed, 0 failed".
+    - Step 6's icon is written here (see step 6).
+    - **Linux, in the container on the Mac, same session and commit** (Docker engine 29.10.1; the first attempts got a 500 from `docker info` until Docker Desktop's engine was up). `bash tools/ide/vendor-toolchain.sh <a fresh folder> --target linux --arch x86_64` ended "vendor-toolchain: OK (linux/x86_64) — 207M" with "seal verified"; the two runs below used that toolchain.
+      - `bash tools/ide/linux/run-in-container.sh test`: "Passed!  - Failed:     0, Passed:   985, Skipped:     0, Total:   985, Duration: 8 m 37 s" (collections in series).
+      - `bash tools/ide/linux/run-in-container.sh publish` exited 0 ("224 entries, 108M"), then `bash tools/ide/linux/run-in-container.sh exit-state test-stories/orchard` ended "publish exit-state reached "app exit state: done", exited 0, and its real pages passed", with "play turn: typed "look" and pressed Enter in the Play page's input; transcript 125 → 219 character(s), the page answered "> look Gate The orchard gate stands open on the lane. A pain …", grew=True, input emptied=True". This is the first pass of step 7's probe on Linux.
+    - So every shared file these sessions changed has now run on Windows, macOS and Linux. Not run: the packed macOS and Linux 3.0.0 files, which predate these changes and are untouched by them.
+- **Status**: DONE
 
 ### Phase 2: The installer — packed on Windows, installed on a clean machine, and run (PC)
 - **Tier**: Large
@@ -387,7 +398,7 @@ Not answered. Each names the phase it blocks:
   - the Windows build, the WebView2 version and the Setup.exe SHA-256;
   - David's dated hand-check line.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-13)
 
 ### Phase 3: The release file — signed or deliberately unsigned — proven and handed to the Mac (PC)
 - **Tier**: Medium
