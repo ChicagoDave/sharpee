@@ -306,6 +306,7 @@ Not answered. Each names the phase it blocks:
 
   9. **Defects.** A defect found inside `tools/ide` is fixed in this phase. A failed build or test is reported and waits for David; it is never retried in a loop. Anything under `packages/` stops at a discussion gate. Anything larger than the budget is filed.
   10. **#478 is closed** on step 8's evidence, by `gh` here if step 1 found it, otherwise by the Mac session after it pulls.
+     **Done, 2026-12-13, session e28456 (on the PC), on David's "yes, commit and push, then close #478".** Closed by `gh` after commit 2a0e5f14b reached `origin/main`, with a comment naming the evidence: the full suite passing on Windows with the win32 toolchain set, which includes `ChordLexerServiceRealPathTests` starting the lexer service under `RepoPaths.Node`. The exit-state log does not name the bridge's node, so the suite is the evidence, not that log; the comment says so.
 - **Files**: `tools/ide/vendor-toolchain.sh`, `tools/ide/toolchain-realpath-test.sh`, `tools/ide/PaneHost/Hosting/RepoPaths.cs`, `tools/ide/PaneHost/Shell/StoryLocationMirror.cs`, `tools/ide/PaneHost/Shell/ShellWindow.axaml.cs`, `tools/ide/PaneHost.Tests/`, `tools/ide/check-real-pages.sh`, `tools/ide/check-real-pages-test.sh`, `tools/ide/make-windows-icon.py` (new), `tools/ide/README.md`
 - **Exit state**:
   - The PC's prerequisites are recorded.
