@@ -99,6 +99,11 @@ public sealed class NativeHostServices : IHostServices
             WorkingDirectory = workingDirectory ?? string.Empty,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
+            // The toolchain writes UTF-8. Left unset, Windows decodes the pipes in the
+            // machine's code page, and every "·", "—" and "✓" arrives as two or three
+            // wrong characters.
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8,
             UseShellExecute = false,
             CreateNoWindow = true,
         };

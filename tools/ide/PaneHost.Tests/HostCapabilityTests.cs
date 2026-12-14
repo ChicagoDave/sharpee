@@ -148,6 +148,28 @@ public class SubprocessTests
     }
 
     [Fact]
+    public async Task both_pipes_are_read_as_utf8_whatever_the_machines_code_page()
+    {
+        var host = Host();
+        var stdout = new List<string>();
+        var stderr = new List<string>();
+
+        // The script is plain ASCII (JavaScript escapes), so only the child's output
+        // carries the characters: a middle dot, an em dash and a check mark, as the
+        // toolchain's rule lines do.
+        const string script =
+            "console.log('sign \\u00b7 on reading \\u2014 \\u2713');"
+            + "console.error('gate \\u00b7 after entering \\u2014 \\u25cc');";
+
+        var exit = await host.RunAsync(host.ToolchainNode!, new[] { "-e", script }, null,
+            stdout.Add, stderr.Add, CancellationToken.None);
+
+        Assert.Equal(0, exit);
+        Assert.Equal(new[] { "sign · on reading — ✓" }, stdout);
+        Assert.Equal(new[] { "gate · after entering — ◌" }, stderr);
+    }
+
+    [Fact]
     public async Task stdout_lines_arrive_while_the_process_is_still_running()
     {
         var host = Host();

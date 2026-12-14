@@ -25,6 +25,25 @@ public sealed class WindowsHostTests : IDisposable
 
     public void Dispose() => Directory.Delete(_scratch, recursive: true);
 
+    // ── Velopack is a Windows-build dependency and nothing else's ───────────
+
+    [Fact]
+    public void the_app_references_velopack_on_a_windows_build_and_on_no_other()
+    {
+        // D-8 a: vpk on Windows needs the app to call VelopackApp, and the macOS and Linux
+        // files must not change for it. A compiled call leaves an assembly reference, so the
+        // reference is the evidence both ways. The real path is the Windows packager: vpk's
+        // own check at pack time, and Setup's hooks in the installed run.
+        var references = typeof(PaneHost.Program).Assembly.GetReferencedAssemblies()
+            .Select(a => a.Name)
+            .ToArray();
+
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            Assert.Contains("Velopack", references);
+        else
+            Assert.DoesNotContain("Velopack", references);
+    }
+
     // ── The installed layout ────────────────────────────────────────────────
 
     [Fact]

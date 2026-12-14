@@ -42,4 +42,17 @@
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
   </ItemGroup>
+
+  <!-- Velopack, on a Windows host only (the Windows plan's D-8 a, 2026-12-13). vpk on Windows
+       refuses to pack an app whose Main does not call VelopackApp.Build().Run(); the macOS and
+       Linux packers have no such check. The Windows file is only ever built on Windows
+       (ADR-341 D7, no cross-compile), so the host is the condition: a macOS or Linux build
+       neither references the package nor compiles the call (Program.cs, #if VELOPACK), and
+       WindowsHostTests pins that on whichever machine runs the suite. The version is vpk's. -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <DefineConstants>$(DefineConstants);VELOPACK</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <PackageReference Include="Velopack" Version="1.2.0" />
+  </ItemGroup>
 </Project>
