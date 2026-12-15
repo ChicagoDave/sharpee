@@ -5,7 +5,7 @@
  * Chord Ava ships as SEPARATE PER-PLATFORM FILES (ADR-279 D4): each carries a
  * bundled Node runtime and devkit closure for exactly one processor and one
  * operating system, so there is no universal build and the reader has to
- * choose. A row of tiles makes that a choice between three things; three
+ * choose. A row of tiles makes that a choice between four things; four
  * sentences with links in them makes it a reading comprehension exercise.
  *
  * The registry pattern mirrors src/components/screenshot.tsx: one entry per
@@ -51,21 +51,25 @@ type Download = {
 // From 2.0.0 the app is Chord Ava (the Avalonia head). tools/ide/release-
 // avalonia.sh names the disk images ChordAva-<version>-<arch>.dmg and
 // tools/ide/release-avalonia-linux.sh names ChordAva-<version>-x86_64.AppImage.
-// Measured from the 3.0.0 release folder of 2026-12-12: 110,682,500 bytes
-// (arm64), 118,750,777 (Intel) and 113,236,472 (Linux). macOS 12 is the
-// minimum the packaged .NET runtime declares (minos 12.0).
+// From 3.0.1 there is a Windows file too, which tools/ide/package-avalonia-
+// windows.sh names ChordAva-<version>-x86_64-Setup.exe on the Windows PC and
+// tools/ide/release-avalonia-windows.sh collects on the Mac.
+// Measured from the 3.0.1 release folder of 2026-12-14: 110,997,762 bytes
+// (arm64), 118,783,598 (Intel), 118,231,232 (Windows) and 113,236,472 (Linux).
+// macOS 12 is the minimum the packaged .NET runtime declares (minos 12.0).
 
 /**
  * The Linux download. Unsigned, so its SHA-256 is published on the page beside
  * a `sha256sum` check. The requirement line names only the distribution
  * releases the packed app was launched on: Ubuntu 22.04, 24.04 and 26.04, and
  * Debian 12 and 13. Ubuntu 22.04 joined at 2.0.2, which is the first release
- * that starts there (#885; named on David's ruling, 2026-12-04). For 3.0.0 the
- * basis is the survey of 2026-12-12, which launched the file's unpacked
- * contents in a container of each of the five. The survey never starts the
- * AppImage file itself (tools/ide/linux/run-in-container.sh says why), and
- * #887 still asks for that on a real 22.04 system.
- * Fedora 45 does not launch and is not named.
+ * that starts there (#885; named on David's ruling, 2026-12-04). For 3.0.1 the
+ * basis is the release run's survey of 2026-12-14, which launched the file's
+ * unpacked contents in a container of each of the five. The survey never
+ * starts the AppImage file itself (tools/ide/linux/run-in-container.sh says
+ * why), and #887 still asks for that on a real 22.04 system.
+ * Fedora 45 does not launch ("No usable version of libssl was found") and is
+ * not named.
  */
 const LINUX: Download & { sha256: string; packageName: string } = {
   file: `ChordAva-${versions.chordWriter}-x86_64.AppImage`,
@@ -73,14 +77,29 @@ const LINUX: Download & { sha256: string; packageName: string } = {
   requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+",
   format: ".AppImage",
   size: "113 MB",
-  sha256: "f0ac9916afce86225898d04ae7b76ce9de358fdf176e3ee934d37b49857a906b",
+  sha256: "57465c99aa20dbaa3f30fbba6a762d9e9342484d5de015f821a4bbeff1b4799e",
   packageName: "libwebkit2gtk-4.1-0",
 };
 
 /**
+ * The Windows download. Signed (Azure Trusted Signing; ADR-412), so the page
+ * publishes no checksum for it, as it publishes none for the notarized disk
+ * images. The requirement line names only the Windows the installed file ran
+ * on: 64-bit Windows 11 (build 26100, in Windows Sandbox, on 2026-12-14). It
+ * has not been run on Windows 10 or on Windows on ARM, so neither is named.
+ */
+const WINDOWS: Download = {
+  file: `ChordAva-${versions.chordWriter}-x86_64-Setup.exe`,
+  label: "Windows",
+  requirement: "64-bit · Windows 11",
+  format: ".exe",
+  size: "118 MB",
+};
+
+/**
  * Apple silicon first: it is the majority of Macs sold since 2020 and the
- * build we exercise natively. Intel is offered, not led with, and Linux
- * follows the two Macs.
+ * build we exercise natively. Intel is offered, not led with. Windows and
+ * Linux follow the two Macs.
  */
 const DOWNLOADS: Download[] = [
   {
@@ -97,13 +116,18 @@ const DOWNLOADS: Download[] = [
     format: ".dmg",
     size: "119 MB",
   },
+  WINDOWS,
   LINUX,
 ];
 
-/** The download tiles, one per file: two columns, three where there is room. */
+/**
+ * The download tiles, one per file, in two columns: the two Macs on one row
+ * and Windows and Linux on the next. (Three columns left the fourth tile alone
+ * on a row of its own.)
+ */
 export function DownloadRow() {
   return (
-    <div className="not-prose my-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="not-prose my-6 grid gap-4 sm:grid-cols-2">
       {DOWNLOADS.map((d) => (
         <a
           key={d.file}

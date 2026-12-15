@@ -5,15 +5,16 @@ Two downloads: the app you write in, and a finished story to open in it.
 Chord Ava carries the whole Sharpee toolchain inside the app itself — a Node
 runtime and the command-line tool, vendored at build time — so installing it is
 the only step. That bundled toolchain is built for one processor and one
-operating system, which is why there are three downloads rather than one:
+operating system, which is why there are four downloads rather than one:
 
 <DownloadRow />
 
 <Callout title="Not sure which?">
   On a Mac: Apple menu → **About This Mac**. A "Chip" line naming an M-series
   processor means Apple silicon; a "Processor" line naming an Intel one means
-  Intel. Both Mac builds need macOS 12 or later. On Linux, `uname -m` must print
-  `x86_64`. All three are the same app apart from the machine they run on.
+  Intel. Both Mac builds need macOS 12 or later. The Windows build is for 64-bit
+  Windows 11. On Linux, `uname -m` must print `x86_64`. All four are the same
+  app apart from the machine they run on.
 </Callout>
 
 ### Installing on a Mac
@@ -24,6 +25,20 @@ operating system, which is why there are three downloads rather than one:
 
 That is all of it. No `npm install`, no global CLI, and no Node on your machine
 to keep current — building works on a Mac that has never seen a terminal.
+
+### Installing on Windows
+
+1. Run the downloaded `Setup.exe` file.
+2. It installs Chord Ava for your own user account, and puts a **Chord Ava**
+   shortcut on the Desktop and in the Start menu.
+3. Launch Chord Ava from either shortcut.
+
+The installer and the app are signed by David Cornelson. To see that for
+yourself before running it, right-click the file, choose **Properties**, and
+open the **Digital Signatures** tab.
+
+Chord Ava shows its pages with Microsoft's WebView2, which is part of
+Windows 11, so there is nothing else to install.
 
 ### Installing on Linux
 
@@ -88,8 +103,8 @@ Opening it:
 2. Move that folder wherever you keep your work — your Documents folder is a
    fine choice.
 3. In Chord Ava, choose **Open…** and select the folder.
-4. Press **⌘B** (**Ctrl+B** on Linux). The story builds and starts in the Play
-   tab.
+4. Press **⌘B** (**Ctrl+B** on Windows and Linux). The story builds and starts
+   in the Play tab.
 
 Inside the folder:
 
@@ -138,7 +153,7 @@ worked example for
 
 Open it exactly as you open Fernhill: unzip, move the folder somewhere you
 keep your work, then **Open…** it in Chord Ava and press **⌘B** (**Ctrl+B**
-on Linux).
+on Windows and Linux).
 
 Inside the folder:
 

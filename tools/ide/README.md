@@ -31,7 +31,7 @@ must read the workspace's own line) and stop when it does not match.
 | Chord Writer (Swift head) | macOS | Xcode, from the generated project | `release-all.sh` | `release/<version>/`: a disk image and a Sparkle payload per architecture |
 | Chord Ava for macOS | macOS | `dotnet build`, `dotnet run` | `release-avalonia.sh` | `release-avalonia/<version>/downloads/ChordAva-<version>-<arch>.dmg`, arm64 and x86_64 |
 | Chord Ava for Linux | a container on the Mac | `linux/run-in-container.sh` | `release-avalonia-linux.sh` | `release-avalonia/<version>/downloads/ChordAva-<version>-x86_64.AppImage` |
-| Chord Ava for Windows | the Windows PC (Git Bash) | `dotnet build`, `dotnet run` | `package-avalonia-windows.sh`, then `windows/run-clean.sh --release` | `release-avalonia/windows-x86_64/ChordAva-<version>-x86_64-Setup.exe`, and the hand-off folder carried to the Mac |
+| Chord Ava for Windows | the Windows PC (Git Bash) | `dotnet build`, `dotnet run` | `package-avalonia-windows.sh`, then `windows/run-clean.sh --release`; on the Mac, `release-avalonia-windows.sh` | `release-avalonia/windows-x86_64/ChordAva-<version>-x86_64-Setup.exe`, and the hand-off folder carried to the Mac |
 
 Every release script reads the version from `project.yml`
 (`CFBundleShortVersionString`), so one edit there versions every artifact.
@@ -321,6 +321,11 @@ bash tools/ide/linux/run-in-container-test.sh
 # sandbox, so nothing is signed, no Azure call is made and no installer runs.
 bash tools/ide/package-avalonia-windows-test.sh
 bash tools/ide/windows/run-clean-test.sh
+
+# The Windows collection driver, on the Mac, against scratch folders. The
+# driver, release-collect.sh and the real-page judge are the real files; the
+# hand-off folders are made by hand, so no installer runs.
+bash tools/ide/release-avalonia-windows-test.sh
 ```
 
 `vendor-toolchain.sh` signs the vendored binaries with the Developer ID
@@ -447,10 +452,21 @@ only then, the script writes the folder: the Setup.exe, `result/` (the shell
 log, the toolchain line, the machine's facts, the signature status, and the
 commit), and `SHA256SUMS` over every file. It refuses a folder with anything
 in it, a tree with changed tracked files, and a commit that is not on
-`origin/main`. David carries the folder to the Mac, where
-`shasum -a 256 -c SHA256SUMS` must print OK for every line before the file is
-handed to `release-collect.sh`. The macOS and Linux files for the same version
-are built on the Mac at the commit `result/commit.txt` names.
+`origin/main`. David carries the folder to the Mac, where one command collects
+it:
+
+```bash
+bash tools/ide/release-avalonia-windows.sh <the hand-off folder>
+```
+
+That driver builds and signs nothing. It hands the Setup.exe to
+`release-collect.sh --kind exe` only when every file in the folder is named in
+`SHA256SUMS` and matches its line, the clean machine's record is of that
+Setup.exe, both signatures read Valid and timestamped, the installed
+toolchain's version line is the workspace's, and the log passes
+`check-real-pages.sh --log` again on the Mac. A refusal leaves the release
+folder as it was. The macOS and Linux files for the same version are built on
+the Mac at the commit `result/commit.txt` names.
 
 **One release folder.** Every driver hands its finished artifacts to
 `release-collect.sh <version> --kind <extension> <artifact>...`, which adds or replaces them under

@@ -6,6 +6,8 @@
 
 **Scope**: **`tools/winide`** — the Windows application directory (named by the plan; see the amendment above, which retires this line's former "no abbreviations" qualifier) — the three web panes under `tools/ide/web/` and the Play pane's host seam, a protocol-type generator for `@sharpee/ide-protocol` consumers (D5), and `tools/ide/SharpeeIDE` only where a pane's host contract is extracted from it or its mirrored types move to the generator. No Chord change, no `packages/` change beyond the generator's read of `ide-protocol`, no change to the macOS app's product surface. Linux is out of scope.
 
+**Note, 2026-12-14 (session aacb03; David, on the Windows plan's decision D-7: "delete tools/winide").** `tools/winide` no longer exists: it was deleted that day (commit `91cb3ddbe`). ADR-351 D2 had already replaced the separate Windows codebase this record planned with the one Avalonia codebase in `tools/ide/PaneHost`, so the directory was never built in. Three places here still name it and record what was true when they were written: the 2026-09-11 amendment above, the Scope line above, and AC-2, whose `grep -rn 'ide-protocol' tools/winide` names a directory that is gone.
+
 ## Date: 2026-09-08
 
 ## Parent
