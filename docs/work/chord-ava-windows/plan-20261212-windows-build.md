@@ -528,6 +528,14 @@ Not answered (every decision below is answered above, except D-7, and is kept as
   - **Step 5, the release run, at `d57bb27ed2fc4efcb0616476365c7ea169ea1de1` with no tracked file changed before or after the pack.** `bash tools/ide/package-avalonia-windows.sh`: exit 0, "Code-signed 34/34 files", "Code-signed 1/1 files", both signatures Valid, "package-avalonia-windows: OK (x86_64)", 118231232 bytes, sha256 `38122a5aae519dc4c5cd205390e895554c260793ae25b6388b5c56e867a0b620`. Then `bash tools/ide/windows/run-clean.sh …/ChordAva-3.0.1-x86_64-Setup.exe --release <folder>`: exit 0, "the sandbox finished after about 80s", eight "check-real-pages: passed" lines, "run-clean: OK — the installed app passed on the clean machine", on that same file by its sha256. The run did not uninstall; the rehearsal above did.
   - **Step 6, the hand-off folder, written by that run after the judge passed:** `C:\Users\Public\transfers\chord-ava-3.0.1-windows` (113M; written to `%LOCALAPPDATA%\net.sharpee.panehost\windows\release-3.0.1` and moved whole at David's word, "move the installer to the transfers folder", with all nine lines OK again after the move), "commit: d57bb27ed2fc4efcb0616476365c7ea169ea1de1", which is `origin/main`. `sha256sum --check SHA256SUMS` there printed OK for all nine lines. It is on the PC; David carries it to the Mac, where `shasum -a 256 -c SHA256SUMS` is still to be run.
   - **Not done:** the folder's arrival and check on the Mac, and with it the `.azure/` runbook's copy back. The release run's sandbox is left open with the app installed.
+  - **On the Mac, 2026-12-14, session aacb03: the folder arrived and was checked.** `git pull --ff-only origin main` brought `5987af1bd`, `d57bb27ed` and `3d25ef963`. The hand-off folder was in a shared folder on the PC, mounted on the Mac, and was copied from there with `cp -RX` to `tools/ide/release-avalonia/windows-hand-off/chord-ava-3.0.1-windows` (git-ignored, `tools/ide/.gitignore:23`), at David's word ("yes").
+    - `shasum -a 256 -c SHA256SUMS` in the arrived folder: OK for all nine lines.
+    - `shasum -a 256` on the arrived Setup.exe: `38122a5aae519dc4c5cd205390e895554c260793ae25b6388b5c56e867a0b620`, step 5's file, 118231232 bytes.
+    - `result/commit.txt` reads `d57bb27ed2fc4efcb0616476365c7ea169ea1de1`; `result/signature.txt` reads Valid and timestamped for Setup.exe and for the installed app; `result/toolchain.txt` reads "Sharpee 5.8.1 · Chord 4.3.0".
+    - `bash tools/ide/check-real-pages.sh --log` on the arrived `result/shell-log.txt` exited 0 with eight "check-real-pages: passed" lines, the played turn among them.
+    - `bash tools/ide/package-avalonia-windows-test.sh` on the Mac: "2 passing, 0 failures" (only the host refusal runs off Windows). `bash tools/ide/windows/run-clean-test.sh` on the Mac: "nothing to test on Darwin".
+    - The Windows-only failure of `traversal-readers.test.ts` recorded above is filed as #922, after its lines 82-83 were read on the Mac.
+    - Not done on the Mac: nothing was installed or run here, and the `.azure/` runbook the PC rewrote has not been copied back.
 - **Files**: `tools/ide/project.yml`, `website/src/lib/versions.json`, `tools/ide/package-avalonia-windows.sh`, `tools/ide/package-avalonia-windows-test.sh`, `tools/ide/windows/run-installed.ps1`, `tools/ide/windows/run-clean.sh`, `website/src/app/chord-writer/content.mdx`, `website/src/app/chord-writer/publishing/content.mdx`, `tools/ide/PaneHost/Resources/docs-tab/`, `tools/ide/README.md`
 - **Exit state**:
   - The release Setup.exe, at 3.0.1, signed or deliberately unsigned as D-5 ruled, has passed the judge on the clean machine.
@@ -538,14 +546,14 @@ Not answered (every decision below is answered above, except D-7, and is kept as
   - the hand-off folder's `SHA256SUMS`;
   - if D-5 chose signing, Status "Valid" for both files;
   - on the Mac, `shasum -a 256 -c SHA256SUMS` in the arrived folder printing OK for every line.
-- **Demonstrated**: On the PC, 2026-12-14, session 8ab966; each line's full record is in the Record block above. The Mac's line is not yet made, so the phase is not flipped here (and `plan-phase.sh` is absent on this PC: the flip is the Mac's).
-  - `bash tools/ide/check-real-pages.sh --log` on the release run's log (`release-3.0.1/result/shell-log.txt`): exit 0, and the log holds "app exit state: done".
+- **Demonstrated**: On the PC, 2026-12-14, session 8ab966; each line's full record is in the Record block above. The Mac's line is not yet made, so the phase is not flipped here (and `plan-phase.sh` is absent on this PC: the flip is the Mac's). [reported by the PC's session 8ab966, unverified by the Mac — the PC's runs, the PC's signature readings and the PC's commit have no row in the Mac's event log; the two lines below marked verified were re-run on the Mac against the arrived, checksum-matched files]
+  - `bash tools/ide/check-real-pages.sh --log` on the release run's log (`release-3.0.1/result/shell-log.txt`): exit 0, and the log holds "app exit state: done". [verified: re-run on the Mac by session aacb03's summary writer on the arrived `result/shell-log.txt`, exit 0, eight "check-real-pages: passed" lines with the play turn among them, 2026-12-15T01:21Z]
   - The hand-off folder's `SHA256SUMS`: ChordAva-3.0.1-x86_64-Setup.exe `38122a5aae519dc4c5cd205390e895554c260793ae25b6388b5c56e867a0b620`; result/commit.txt `5b23dce7…e1f3`; result/done.txt `9f2a59a6…de13`; result/machine.txt `43c2ab50…03ed`; result/run.txt `710ed248…8891`; result/setup.txt `b324d977…1a46`; result/shell-log.txt `43e65c82…1e32`; result/signature.txt `ee7bde3b…574c`; result/toolchain.txt `8b4bbdd7…ee55`.
   - Signing (D-5, Azure Trusted Signing), as the clean machine read it: "setup: Valid; signer: CN=David Cornelson, …; timestamped: True" and "installed app: Valid; signer: CN=David Cornelson, …; timestamped: True".
   - The release commit: `d57bb27ed2fc4efcb0616476365c7ea169ea1de1`, on `origin/main`, named by `result/commit.txt`.
-  - On the Mac, `shasum -a 256 -c SHA256SUMS` in the arrived folder: NOT YET RUN. The folder has not left the PC.
+  - On the Mac, 2026-12-14, session aacb03, `shasum -a 256 -c SHA256SUMS` in the arrived folder (`tools/ide/release-avalonia/windows-hand-off/chord-ava-3.0.1-windows`): OK for all nine lines, and the arrived Setup.exe's own sha256 is `38122a5a…0b620`, the file above. (When the PC wrote this list the folder had not left the PC.) [verified: `shasum -a 256 -c SHA256SUMS` re-run in the arrived folder by session aacb03's summary writer, OK for all nine lines, 2026-12-15T01:21:26Z]
   - Not shown by any of this: a download from sharpee.net and SmartScreen's behaviour (Phase 5); the app installed on a machine that is not the sandbox; the full repository suite green on Windows (one `packages/world-model` test fails there, recorded above).
-- **Status**: CURRENT (since 2026-12-14)
+- **Status**: DONE
 
 ### Phase 4: macOS and Linux rebuilt at 3.0.1, all four files collected and offered on sharpee.net (Mac)
 - **Tier**: Large
@@ -602,7 +610,7 @@ Not answered (every decision below is answered above, except D-7, and is kept as
   - The deploy's check prints 200 for each file.
   - `curl -sS https://sharpee.net/chord-writer/download` returns a page that links the Windows Setup.exe.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-14)
 
 ### Phase 5: A reader's download, proven on Windows (PC)
 - **Tier**: Small
