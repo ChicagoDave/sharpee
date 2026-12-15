@@ -1,10 +1,10 @@
 # ADR-412: Chord Ava for Windows is packed and signed by hand on the PC, and ships without an update channel
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: The Windows release of Chord Ava is packed and signed on David's Windows PC by running the repository's scripts, with no publishing workflow and no CI runner, and it ships as a Setup.exe with no update feed. This replaces three clauses of ADR-341 and nothing else: D7's signing "run by the publishing workflow on its Windows runner", D7's "installer with an update channel that mirrors Sparkle's role on macOS", and AC-7's "built by the publishing workflow on a Windows runner". ADR-341's other rulings on the release stand: built on a Windows host with no cross-compile, x64 only, signed through Azure under David's own account. A plan that changes how a Windows installer is built, signed, proven, handed to the Mac or updated bears on this record.
 
-**Status**: **DRAFT** (written 2026-12-14, session aacb03, on David's ruling of the Windows plan's decision D-2, option (a): "a". The ruling is his; the wording of this record is Claude's and David has not read it. It carries no open questions.)
+**Status**: **ACCEPTED** (2026-12-14, session aacb03, at David's "a" to "Accept ADR-412 as written", after he was shown D1 to D4 in four lines; he did not say he had read the whole record). Written the same day and session on his ruling of the Windows plan's decision D-2, option (a): "a". The ruling is his; the wording of this record is Claude's. It carries no open questions, and no `adr-review` was run on it. The three dated lines its Parent calls for were added to ADR-341 in the same change as this flip.
 
 **Date**: 2026-12-14
 

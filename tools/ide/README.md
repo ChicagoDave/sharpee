@@ -478,5 +478,6 @@ one version can happen on different days in either order.
 
 ADR-258 (the Chord authoring environment), ADR-279 (packaging, the bundled
 toolchain, Sparkle), ADR-341 (Windows), ADR-351 (host shape), ADR-352
-(generated protocol types). They record decisions as made; read the code for
+(generated protocol types), ADR-412 (the Windows release, made by hand on the
+PC with no update feed). They record decisions as made; read the code for
 what is true now.
