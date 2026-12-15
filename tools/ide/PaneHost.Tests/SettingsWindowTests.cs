@@ -2,12 +2,15 @@
 // SettingsWindowTests.swift and the reopen cases of LaunchFlowTests.swift: the checkbox shows
 // the stored preference when the window shows, a real key press on it flips the stored value,
 // one window serves the whole app, the App menu offers Settings… below About, and the launch
-// reopens the last story only when the preference says so.
+// reopens the last story only when the preference says so. Also the new-stories folder
+// (2026-12-15, this head only): Documents until chosen, what Choose… and Use Documents store,
+// and what a stored value that is no folder path reads as.
 //
 // STUB JUSTIFICATION (rule 13a): the headless platform has no app-name menu, so the menu case
 // hands the application one shaped as Avalonia.Native's, as AboutAndWindowMenuTests does; its
 // real path is the boot log's menu dump from the running app. The preference is the real
-// shell-state.json, in a scratch directory.
+// shell-state.json, in a scratch directory. Choose…'s folder dialog has no headless form, so
+// the folder cases answer it through the window's PickFolder seam.
 //
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's test suite.
@@ -152,6 +155,145 @@ public sealed class SettingsWindowTests : IDisposable
             Assert.NotSame(first, third);
             Assert.True(third.IsVisible);
             third.Close();
+            return Task.CompletedTask;
+        });
+
+    // ── The new-stories folder ──────────────────────────────────────────────
+
+    private static void Press(SettingsWindow settings, Button button)
+    {
+        button.Focus();
+        settings.KeyPressQwerty(PhysicalKey.Space, RawInputModifiers.None);
+        settings.KeyReleaseQwerty(PhysicalKey.Space, RawInputModifiers.None);
+    }
+
+    [Fact]
+    public void new_stories_start_in_documents_until_a_folder_is_chosen_and_choosing_keeps_the_other_settings()
+    {
+        var chosen = Path.Combine(_scratch, "my-stories");
+        Assert.Null(StoriesFolderPreference.Chosen);
+        Assert.Equal(StoryHome.DefaultRoot, StoriesFolderPreference.Folder);
+        ShellState.ReopenLastStory = true;
+
+        // A trailing separator, as the folder dialog hands a folder back, is dropped.
+        StoriesFolderPreference.Choose(chosen + Path.DirectorySeparatorChar);
+
+        Assert.Equal(chosen, StoriesFolderPreference.Chosen);
+        Assert.Equal(chosen, StoriesFolderPreference.Folder);
+        Assert.Equal(chosen, Stored()["storiesFolder"]!.GetValue<string>());
+        Assert.True(ShellState.ReopenLastStory);
+        // Choosing a folder creates nothing: the first story written there does.
+        Assert.False(Directory.Exists(chosen));
+
+        StoriesFolderPreference.UseDocuments();
+
+        Assert.Null(StoriesFolderPreference.Chosen);
+        Assert.Equal(StoryHome.DefaultRoot, StoriesFolderPreference.Folder);
+        Assert.False(Stored().ContainsKey("storiesFolder"));
+        Assert.True(ShellState.ReopenLastStory);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("stories")]
+    [InlineData("~/stories")]
+    public void a_blank_or_relative_folder_is_refused_and_what_was_chosen_stays(string folder)
+    {
+        var chosen = Path.Combine(_scratch, "my-stories");
+        StoriesFolderPreference.Choose(chosen);
+
+        Assert.Throws<ArgumentException>(() => StoriesFolderPreference.Choose(folder));
+
+        Assert.Equal(chosen, StoriesFolderPreference.Chosen);
+        Assert.Equal(chosen, Stored()["storiesFolder"]!.GetValue<string>());
+    }
+
+    [Theory]
+    [InlineData("{ \"storiesFolder\": \"stories\" }")]
+    [InlineData("{ \"storiesFolder\": \"\" }")]
+    [InlineData("{ \"storiesFolder\": 7 }")]
+    [InlineData("{ not json")]
+    public void a_stored_folder_that_is_not_an_absolute_path_reads_as_not_chosen(string state)
+    {
+        File.WriteAllText(Path.Combine(_state, "shell-state.json"), state);
+
+        Assert.Null(StoriesFolderPreference.Chosen);
+        Assert.Equal(StoryHome.DefaultRoot, StoriesFolderPreference.Folder);
+    }
+
+    [Fact]
+    public Task the_folder_row_shows_the_folder_in_effect_and_its_buttons_write_the_store() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var chosen = Path.Combine(_scratch, "my-stories");
+            var settings = SettingsWindow.ShowShared();
+            try
+            {
+                Assert.Equal(SettingsWindow.StoriesFolderId, AutomationProperties.GetAutomationId(settings.StoriesFolder));
+                Assert.Equal(SettingsWindow.ChooseStoriesFolderId, AutomationProperties.GetAutomationId(settings.ChooseStoriesFolder));
+                Assert.Equal(SettingsWindow.UseDocumentsId, AutomationProperties.GetAutomationId(settings.UseDocuments));
+                Assert.True(settings.StoriesFolder.IsReadOnly);
+                // Nothing chosen: Documents, and nothing to go back to.
+                Assert.Equal(HomePath.Abbreviate(StoryHome.DefaultRoot), settings.StoriesFolder.Text);
+                Assert.False(settings.UseDocuments.IsEnabled);
+
+                // Backing out of the folder dialog changes nothing.
+                settings.PickFolder = () => Task.FromResult<string?>(null);
+                Press(settings, settings.ChooseStoriesFolder);
+                for (var i = 0; i < 5; i++) await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                Assert.Null(StoriesFolderPreference.Chosen);
+                Assert.Equal(HomePath.Abbreviate(StoryHome.DefaultRoot), settings.StoriesFolder.Text);
+
+                // The real input path: the stored folder is the mutation.
+                settings.PickFolder = () => Task.FromResult<string?>(chosen);
+                Press(settings, settings.ChooseStoriesFolder);
+                await Until(() => settings.StoriesFolder.Text == HomePath.Abbreviate(chosen));
+                Assert.Equal(HomePath.Abbreviate(chosen), settings.StoriesFolder.Text);
+                Assert.Equal(chosen, Stored()["storiesFolder"]!.GetValue<string>());
+                Assert.True(settings.UseDocuments.IsEnabled);
+
+                // Backing out with a folder chosen keeps that folder: there is something to lose here.
+                settings.PickFolder = () => Task.FromResult<string?>(null);
+                Press(settings, settings.ChooseStoriesFolder);
+                for (var i = 0; i < 5; i++) await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                Assert.Equal(chosen, Stored()["storiesFolder"]!.GetValue<string>());
+                Assert.Equal(HomePath.Abbreviate(chosen), settings.StoriesFolder.Text);
+                Assert.True(settings.UseDocuments.IsEnabled);
+
+                Press(settings, settings.UseDocuments);
+                await Until(() => !settings.UseDocuments.IsEnabled);
+                Assert.Equal(HomePath.Abbreviate(StoryHome.DefaultRoot), settings.StoriesFolder.Text);
+                Assert.False(Stored().ContainsKey("storiesFolder"));
+                Assert.False(settings.UseDocuments.IsEnabled);
+            }
+            finally
+            {
+                settings.Close();
+            }
+        });
+
+    [Fact]
+    public Task a_folder_chosen_behind_the_open_window_shows_when_settings_is_chosen_again() =>
+        HeadlessShell.RunAsync(() =>
+        {
+            var chosen = Path.Combine(_scratch, "my-stories");
+            var first = SettingsWindow.ShowShared();
+            try
+            {
+                StoriesFolderPreference.Choose(chosen);
+
+                var second = SettingsWindow.ShowShared();
+
+                Assert.Same(first, second);
+                Assert.Equal(HomePath.Abbreviate(chosen), second.StoriesFolder.Text);
+                Assert.True(second.UseDocuments.IsEnabled);
+                Assert.Equal(chosen, StoriesFolderPreference.Chosen); // the refresh wrote nothing back
+            }
+            finally
+            {
+                first.Close();
+            }
             return Task.CompletedTask;
         });
 

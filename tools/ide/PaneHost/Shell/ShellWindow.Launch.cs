@@ -80,7 +80,7 @@ public partial class ShellWindow
     private void ReportCreateStory()
     {
         const string title = "The Probe: Part 1";
-        _log.Line($"create story: “{title}” defaults to {HomePath.Abbreviate(StoryHome.ProjectDirectory(title))}");
+        _log.Line($"create story: “{title}” defaults to {HomePath.Abbreviate(StoryHome.ProjectDirectory(title, StoriesFolderPreference.Folder))}");
 
         var scratchRoot = Path.Combine(RepoPaths.DevOut, "create-story-home");
         try

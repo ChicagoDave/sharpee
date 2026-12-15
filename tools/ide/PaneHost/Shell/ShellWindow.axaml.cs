@@ -896,8 +896,10 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Where the Create Story sheet roots its default location, or null for the Documents
-    /// folder. A test names a scratch directory so no run proposes the developer's Documents.
+    /// Where the Create Story sheet roots its default location, or null for the author's
+    /// new-stories folder (<see cref="StoriesFolderPreference.Folder"/>: the one chosen in
+    /// Settings, else Documents). A test names a scratch directory so no run proposes the
+    /// developer's Documents.
     /// </summary>
     internal string? NewStoryRoot { get; set; }
 
@@ -924,7 +926,7 @@ public partial class ShellWindow : Window
     /// </returns>
     internal async Task<StoryProject?> CreateStoryProjectAsync()
     {
-        var request = await AskCreateStory(new CreateStoryDialog(NewStoryRoot));
+        var request = await AskCreateStory(new CreateStoryDialog(NewStoryRoot ?? StoriesFolderPreference.Folder));
         if (request is null) return null;
 
         try

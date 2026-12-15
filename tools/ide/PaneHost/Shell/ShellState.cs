@@ -14,7 +14,7 @@
 // set rather than discarding it (#390). A `playAfterBuild` entry that 2.0.2 wrote is left in
 // the file unread: its setting is gone (ADR-411 D11, D13).
 //
-// Public interface: ShellState — LastStoryFile, Recent, ReopenLastStory,
+// Public interface: ShellState — LastStoryFile, Recent, ReopenLastStory, StoriesFolder,
 // Appearance, FontFamily, FontScale, PlayThemeChoice, Layout, OpenFilesOf, RememberOpenFiles, StoryOpenFiles.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
@@ -139,6 +139,16 @@ public static class ShellState
     {
         get => ReadString("fontScale");
         set => WriteString("fontScale", value);
+    }
+
+    /// <summary>
+    /// The Settings window's new-stories folder as stored, or null when none was chosen.
+    /// <see cref="StoriesFolderPreference"/> owns what the value means and its fallback.
+    /// </summary>
+    public static string? StoriesFolder
+    {
+        get => ReadString("storiesFolder");
+        set => WriteString("storiesFolder", value);
     }
 
     private static string? ReadString(string key) =>

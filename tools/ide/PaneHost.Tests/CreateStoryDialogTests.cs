@@ -414,6 +414,37 @@ public sealed class CreateStoryDialogTests : IDisposable
         });
 
     [Fact]
+    public Task create_story_starts_in_the_folder_chosen_in_settings() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            // No scratch root named on the window: the sheet must read the setting. The
+            // setting is a scratch folder, so nothing is proposed in the developer's Documents.
+            var stories = Path.Combine(_scratch, "my-stories");
+            StoriesFolderPreference.Choose(stories);
+            var notices = new List<(string, string)>();
+            var shown = string.Empty;
+            var window = Window(notices, async sheet =>
+            {
+                await Type(sheet, sheet.TitleField, "The Folly");
+                shown = sheet.LocationField.Text ?? string.Empty;
+                Press(sheet, sheet.CreateButton);
+            });
+            window.NewStoryRoot = null;
+
+            await window.NewStoryAsync();
+
+            Assert.Equal(Shown(Path.Combine(stories, "The Folly")), shown);
+            Assert.Empty(notices);
+            var story = Path.Combine(stories, "The Folly", "the-folly.story");
+            Assert.True(File.Exists(story));
+            Assert.Equal(story, ShellState.LastStoryFile);
+            Assert.Empty(Directory.EnumerateFileSystemEntries(_root));
+            // Creating a story does not change the setting.
+            Assert.Equal(stories, StoriesFolderPreference.Chosen);
+            window.Close();
+        });
+
+    [Fact]
     public Task a_cancelled_sheet_creates_and_opens_nothing() =>
         HeadlessShell.RunAsync(async () =>
         {
