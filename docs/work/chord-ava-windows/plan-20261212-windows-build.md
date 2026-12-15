@@ -82,7 +82,9 @@ Answered:
 
 - **D-2 (answered 2026-12-14, session aacb03, on the Mac): proceed, and a new ADR supersedes the three clauses**, option (a). Offered (a) a new ADR that supersedes ADR-341 D7's signing and update-channel clauses and AC-7, written in Phase 4, (b) a dated note on ADR-341, or (c) keep ADR-341 as written and make Phase 3 a Windows-runner publishing workflow, with (a) recommended, David: "a". Phase 3 runs as planned: packed and signed by hand on the PC, no CI, no update feed. Phase 4 step 8 writes the ADR.
 
-Not answered (every decision below is answered above, except D-7, and is kept as it was asked). Each names the phase it blocks:
+- **D-7 (answered 2026-12-14, session aacb03, on the Mac): delete it**, option (a). David, after Phase 3 was committed and told that Phase 4 waited on this ruling: "delete tools/winide". The directory held one tracked file, `tools/winide/README.md` (1253 bytes, read before the deletion), and `git rm -r tools/winide` removed it the same session. Two live documents that said the directory exists were corrected with it: `tools/ide/README.md` (the sentence under "Chord Ava for Windows") and `docs/core-concepts/prerequisites.md` (the Windows paragraph, which now names `tools/ide/PaneHost` and points at the README's list). The decision records that still name the directory are Phase 4 step 8's.
+
+Not answered (every decision below is answered above and is kept as it was asked). Each names the phase it blocks:
 
 - **D-8 (blocks Phase 2): the Velopack app check.** vpk on Windows refuses to pack an app whose `Main` does not call `VelopackApp.Build().Run()`. This was measured on Windows on 2026-09-14 (`docs/work/archive/avalonia-ide-evaluation/phase-7-windows-check.md:125`). `PaneHost` has never called it, and the macOS and Linux packagers never meet the check (see "Measured" above). Options:
   - (a) Add the Velopack package at a pinned version and call `VelopackApp.Build().Run()` first thing in `Main`. Setup's install and uninstall hooks are then handled, which is what the September spike did. This adds a package to the pinned set, the same kind of decision as Row 55's upgrade. Phase 2 checks whether the package and the call can be limited to Windows. If they reach macOS and Linux, they change those builds' startup, and D-6 returns.
@@ -562,7 +564,7 @@ Not answered (every decision below is answered above, except D-7, and is kept as
 - **Domain focus**: The macOS and Linux release builds at 3.0.1 (D-6), the Mac's collection driver, the download page, the deploy, and the records.
 - **Entry state**:
   - Phase 3 is DONE, and the hand-off folder is on the Mac.
-  - David has answered D-7 and has given his go to deploy.
+  - D-7 is ruled and carried out: `tools/winide` is deleted (2026-12-14). David has given his go to deploy.
   - The Developer ID certificate, the notary credential and `vpk` 1.2.0 are on the Mac, and the Docker engine is running.
 - **Deliverable**:
   1. **The macOS and Linux files, rebuilt at 3.0.1 (D-6).** They are built at the commit the hand-off result names. If main has moved past it, `git diff --stat <that commit> HEAD` must list only files under `docs/`. Anything else stops the phase and is named to David. `NOTARY_ISSUER=<issuer id> bash tools/ide/release-avalonia.sh` packages, notarizes and staples both macOS slices, and `bash tools/ide/release-avalonia-linux.sh` packs the AppImage and launches the packed app. Each hands its files to `tools/ide/release-collect.sh`, which starts `tools/ide/release-avalonia/3.0.1/`. The 3.0.0 folder is left as it is. #887 and #888 were filed against earlier files and now ask the same of the 3.0.1 files. Whether either is run before the deploy is David's to say at step 7.
@@ -592,11 +594,11 @@ Not answered (every decision below is answered above, except D-7, and is kept as
   7. **The deploy.** With David's go, run `website/deploy-remote.sh --downloads` on the 3.0.1 downloads folder. Its own check fetches every uploaded file through Apache at the public address and must print 200 for each. The upload is `rsync -a` with no `--delete` (`website/deploy-remote.sh:99`), so the three 3.0.0 files stay on the server with no page linking them. Removing them is a deletion and David's to order. The published Setup.exe's SHA-256 is written into this phase's Demonstrated line and pushed at David's word, for Phase 5.
   8. **The records.**
      - A new ADR, as D-2 ruled. It supersedes three clauses of ADR-341 and no more: D7's signing "run by the publishing workflow on its Windows runner", D7's "installer with an update channel that mirrors Sparkle's role on macOS", and AC-7's "built by the publishing workflow on a Windows runner". It records what was done instead: packed and signed by hand on the PC, and Setup.exe with no update feed, as the macOS and Linux files ship. ADR-341 gains a dated pointer to it at each of the three clauses.
-     - ADR-351's `tools/winide` consequence, and `tools/winide/README.md`, as D-7 rules. Nothing is deleted without David's confirmation.
+     - `tools/winide` is deleted, as D-7 ruled (done 2026-12-14, before this phase started). The records that still name it each get a dated note, not a rewrite: ADR-351's Scope (line 5) and its consequence "`tools/winide` stays reserved and empty" (line 118); ADR-341's Scope (line 7), its 2026-09-11 amendment (line 5) and AC-2's `grep -rn 'ide-protocol' tools/winide` (line 70), which the new ADR above also touches; and ADR-154's Summary (line 4).
      - `tools/ide/README.md`.
      - Line 13 of `docs/context/project-profile.md` is corrected.
      - The ADR index is rebuilt if any header changed.
-- **Files**: `tools/ide/release-avalonia-windows.sh` (new), `tools/ide/release-avalonia-windows-test.sh` (new), `website/src/components/download-card.tsx`, `website/src/app/chord-writer/download/content.mdx`, `docs/architecture/adrs/adr-341-chord-writer-windows.md`, `docs/architecture/adrs/adr-351-chord-writer-host-shape.md`, `docs/architecture/adrs/`, `tools/winide/`, `tools/ide/README.md`, `docs/context/project-profile.md`
+- **Files**: `tools/ide/release-avalonia-windows.sh` (new), `tools/ide/release-avalonia-windows-test.sh` (new), `website/src/components/download-card.tsx`, `website/src/app/chord-writer/download/content.mdx`, `docs/architecture/adrs/adr-341-chord-writer-windows.md`, `docs/architecture/adrs/adr-351-chord-writer-host-shape.md`, `docs/architecture/adrs/adr-154-sharpee-ide.md`, `docs/architecture/adrs/`, `tools/ide/README.md`, `docs/context/project-profile.md`
 - **Exit state**:
   - The 3.0.1 release folder holds the Windows Setup.exe beside the rebuilt macOS and Linux files, all four built at one commit, and CHECKSUMS.txt covers all four.
   - sharpee.net serves the page and every file.

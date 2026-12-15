@@ -120,8 +120,6 @@ bash tools/ide/package-avalonia-windows.sh             # a signed Setup.exe, its
 bash tools/ide/windows/run-clean.sh <Setup.exe> --release <folder>   # install and run in Windows Sandbox, judge, write the hand-off folder
 ```
 
-`tools/winide/` is a reserved, empty directory; its README says why.
-
 ### After any release build
 
 Each driver hands its files to `release-collect.sh`, which keeps one folder per

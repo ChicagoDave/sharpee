@@ -21,11 +21,14 @@ nothing and returns zero.
 | **git** | `git --version` | — |
 | **jq** ≥ 1.7 | `jq --version` | Required by the three hooks in `.claude/hooks/` and by DevArch's harness, including `git-assess.sh`, which the commit gate runs. Its absence is **silent** — see §5. |
 
-**Windows, for `tools/winide` (Chord Writer) work only:** .NET SDK 10.x; Visual Studio
-(Community suffices) with ManagedDesktop + Universal workloads; the WebView2 runtime
-(usually already present on Windows 11). `makeappx.exe` and `signtool.exe` arrive
-transitively via the **`Microsoft.Windows.SDK.BuildTools` NuGet package** — do not install
-the Windows Kits SDK for them.
+**Windows, for Chord Ava (`tools/ide/PaneHost`) work only:** .NET SDK 10.x, Node and pnpm,
+in Git Bash; `vpk` 1.2.0 (`dotnet tool install -g vpk --version 1.2.0`) to pack an
+installer; Windows Sandbox turned on for the clean-machine run; the WebView2 runtime
+(usually already present on Windows 11). "Chord Ava for Windows" in `tools/ide/README.md`
+is the working list. The reserved `tools/winide` directory this paragraph used to name was
+deleted on 2026-12-14: the Windows app is the one Avalonia codebase, not a second one. The
+Visual Studio workloads and the MSIX tools it listed belonged to that second codebase, and
+the working list does not name them.
 
 ---
 
