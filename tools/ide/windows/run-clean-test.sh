@@ -17,7 +17,7 @@
 # suite in the shape run-installed.ps1 writes. check-real-pages.sh is a stand-in
 # that passes or fails as the case says (its own suite is check-real-pages-test.sh).
 # The real path, a signed installer run in Windows Sandbox and judged by the real
-# scripts, is recorded in the Windows plan's Phase 3 (docs/work/chord-ava-windows/).
+# scripts, is recorded in the Windows plan's Phase 3 (docs/work/archive/chord-ava-windows/).
 # git is the real git, on a scratch repository.
 #
 # NEEDS: a Windows host under Git Bash (run-clean.sh refuses any other).

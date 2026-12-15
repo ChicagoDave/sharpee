@@ -29,7 +29,7 @@
 # so the packager's unpacking and its checks of the unpacked app are the real
 # code on real bytes. This suite proves the packager's logic and NOT that an
 # installer can be built: that proof is the real run, recorded in the Windows
-# plan's Phase 2 (docs/work/chord-ava-windows/), and repeated by every release.
+# plan's Phase 2 (docs/work/archive/chord-ava-windows/), and repeated by every release.
 # stage-font-licences.sh is the real script.
 #
 # THE FIVE REFUSALS the Windows plan names are cases built here like the rest, not

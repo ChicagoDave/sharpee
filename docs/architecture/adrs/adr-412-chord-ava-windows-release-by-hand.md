@@ -26,7 +26,7 @@
 
 ADR-341 was accepted on 2026-09-08, before any Windows build existed. Its D7 assumed a publishing workflow on a Windows runner would build and sign the installer, and that the installer would carry an update channel.
 
-The Windows plan (`docs/work/chord-ava-windows/plan-20261212-windows-build.md`) built the release a different way, and named the difference as its decision D-2 before doing so:
+The Windows plan (`docs/work/archive/chord-ava-windows/plan-20261212-windows-build.md`) built the release a different way, and named the difference as its decision D-2 before doing so:
 
 - On 2026-12-12 David ruled that a Claude Code session on his Windows PC does the Windows work (the plan's D-3: "yes, revise the plan for the PC"). That replaced an earlier ruling to drive the PC over SSH.
 - The macOS and Linux files of Chord Ava ship with no update feed. `tools/ide/release-avalonia.sh` says so in its header: "NO UPDATE FEED. Check for Updates is out of Chord Ava for now (parity row 5)".
@@ -80,4 +80,4 @@ The Mac never rebuilds or re-signs the Windows installer. It collects the exact 
 
 ## Session
 
-Written 2026-12-14, session aacb03, on the Mac, in the Windows plan's Phase 4 (`docs/work/chord-ava-windows/plan-20261212-windows-build.md`, step 8). The route it records was built and run on the PC in that plan's Phases 1 to 3, sessions d9d6bd, a32e07, 8544b4, e28456, 72f58b, bd86f1 and 8ab966.
+Written 2026-12-14, session aacb03, on the Mac, in the Windows plan's Phase 4 (`docs/work/archive/chord-ava-windows/plan-20261212-windows-build.md`, step 8). The route it records was built and run on the PC in that plan's Phases 1 to 3, sessions d9d6bd, a32e07, 8544b4, e28456, 72f58b, bd86f1 and 8ab966.

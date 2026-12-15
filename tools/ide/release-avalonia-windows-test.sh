@@ -24,7 +24,7 @@
 # windows/run-clean.sh --release writes, with a few bytes standing for the
 # installer. So this suite proves the driver's refusals and its collection, and
 # NOT that an installer runs: that is the clean-machine run on the PC, recorded
-# in the Windows plan (docs/work/chord-ava-windows/), and the real folder it
+# in the Windows plan (docs/work/archive/chord-ava-windows/), and the real folder it
 # wrote is what the release run of this driver collects.
 set -uo pipefail
 
