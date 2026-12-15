@@ -14,10 +14,15 @@
  *      file imports into SQLite in one command the day real queries are
  *      wanted. Monthly files keep any single one small.
  *   2. The IP is HASHED, never stored. Ledga keeps raw IPs for 90 days under a
- *      published privacy policy; sharpee.net has no such policy, so it keeps
- *      what a raw IP was actually for — deduplication and coarse geography —
- *      and discards the identifier. The salt rotates daily, so yesterday's
- *      hashes cannot be joined to today's.
+ *      published privacy policy; sharpee.net keeps what a raw IP was actually
+ *      for — deduplication and coarse geography — and discards the
+ *      identifier. The salt rotates daily, so yesterday's hashes cannot be
+ *      joined to today's.
+ *
+ * WHAT THIS ROUTE KEEPS IS PUBLISHED. `src/app/privacy/content.mdx` (the
+ * `/privacy` page, since 2026-12-14) lists every field of the event below in
+ * plain words. Add, remove or change a field here and that page must change in
+ * the same commit, or it is making a false statement to readers.
  *
  * Never throws and always answers 200: a visitor's console is not the place to
  * learn that our analytics disk is full.

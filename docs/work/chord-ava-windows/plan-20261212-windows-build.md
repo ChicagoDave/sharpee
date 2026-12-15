@@ -665,6 +665,13 @@ Not answered (every decision below is answered above and is kept as it was asked
   1. On the clean machine, download the Windows file from sharpee.net. Check its SHA-256 against Phase 4's recorded line.
   2. Install it and run `tools/ide/windows/run-installed.ps1` on it. The judge's pass, and SmartScreen's behaviour as a reader meets it, are recorded inline.
   3. Close #915 with the evidence, by `gh` here if Phase 1 found it, otherwise by the Mac session after it pulls.
+- **Record**:
+  - **SmartScreen, as David met it, ahead of this phase's run** (2026-12-14, about 21:50 CST; recorded on the Mac by session aacb03 from two screenshots he sent and his words). He downloaded `ChordAva-3.0.1-x86_64-Setup.exe` from the live page in Microsoft Edge.
+    - Edge's Downloads list: "ChordAva-3.0.1-x86_64-Setup.exe isn't commonly downloaded. Make sure you trust ChordAva-3.0.1-x86_64-Setup.exe before you open it."
+    - The box that followed: "Make sure you trust ChordAva-3.0.1-x86_64-Setup.exe before you open it", "Microsoft Defender SmartScreen couldn't verify if this file is safe because it isn't commonly downloaded. Make sure you trust the file you're downloading or its source before you open it.", "Name: ChordAva-3.0.1-x86_64-Setup.exe", "Publisher: US, il, Chicago, David Cornelson, David Cornelson", links "Report this app as safe" and "Learn more", and two buttons, Cancel and Delete, the second with an arrow.
+    - David: "keep anyway, then it installed fine". So the arrow beside Delete offers "Keep anyway", and Setup ran after it.
+    - **Not known from this:** which Windows machine and version it was and whether it was the sandbox; whether Windows showed its own "Windows protected your PC" box when the kept file was run (he mentioned none); the downloaded file's SHA-256; and whether the installed app was run. The download page's "Installing on Windows" section now carries the Edge message and these steps.
+    - This does not replace the phase's own run: the hash comparison and the judge on the installed app are still to do on the PC.
 - **Files**: none beyond this plan's record
 - **Exit state**: A reader's download from sharpee.net matches the published hash, installs, and passes the same judge on Windows. #915 is closed.
 - **Demonstration**: quoted from the PC, inline:

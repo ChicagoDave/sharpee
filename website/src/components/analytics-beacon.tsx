@@ -18,7 +18,12 @@
  *
  * Everything is best-effort: storage in a try, the POST with keepalive so it
  * survives the navigation it is reporting, and every failure swallowed. A
- * reader must never learn that analytics exist.
+ * reader must never learn from an error that analytics exist.
+ *
+ * WHAT IT SENDS IS PUBLISHED. The `/privacy` page
+ * (`src/app/privacy/content.mdx`, since 2026-12-14) tells readers each thing
+ * this script sends and stores. Change a field or a storage key here and that
+ * page must change in the same commit.
  *
  * Public interface: <AnalyticsBeacon /> — mount once, in the root layout.
  * Owner context: website — analytics collection.
