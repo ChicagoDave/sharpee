@@ -1,11 +1,15 @@
 // The Create Story sheet's title-to-location rule (parity row 12): a new story defaults to
 // `~/Documents/<title>/`, and the location field follows the title as it is typed until the
-// author edits the location, after which mirroring is off for good. Pure value logic, a
-// port of StoryLocationMirror.swift: the sheet owns the fields, this owns the rule.
+// author types in the location, after which title edits leave it alone. A folder picked
+// with Choose… is the PARENT: the story still gets its own `<title>` folder inside it, and
+// the location follows the title again under that folder. (Until 2026-12-15 the pick was
+// taken as the story folder itself, so an author's stories folder, which is never empty,
+// was refused as "already exists".) Pure value logic, begun as a port of
+// StoryLocationMirror.swift: the sheet owns the fields, this owns the rule.
 //
 // Public interface: StoryLocationMirror (Root, IsMirroring, MirroredLocation,
-// AuthorEditedLocation), StoryLocationMirror.FolderName (for the running platform, or a
-// named one), FallbackFolderName, MaxFolderNameBytes.
+// AuthorEditedLocation, ChooseRoot), StoryLocationMirror.FolderName (for the running
+// platform, or a named one), FallbackFolderName, MaxFolderNameBytes.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Globalization;
@@ -14,7 +18,7 @@ using System.Text;
 
 namespace PaneHost.Shell;
 
-/// <summary>Mirrors a story title into a default location until the author takes the location over.</summary>
+/// <summary>Mirrors a story title into a location under a root, until the author types a location of their own.</summary>
 public sealed class StoryLocationMirror
 {
     /// <summary>The folder name used when a title sanitises down to nothing at all.</summary>
@@ -29,13 +33,14 @@ public sealed class StoryLocationMirror
     /// <summary>
     /// Where mirrored locations are rooted: the Documents folder, with deliberately no
     /// app-owned folder in between, because an author keeps stories wherever source control
-    /// wants them.
+    /// wants them; or the folder the author last picked with <see cref="ChooseRoot"/>.
     /// </summary>
-    public string Root { get; }
+    public string Root { get; private set; }
 
     /// <summary>
-    /// False once the author has edited the location. It never returns to true: a location
-    /// the author chose must not be overwritten by later title edits.
+    /// False once the author has typed in the location: a location the author wrote must
+    /// not be overwritten by later title edits. Only <see cref="ChooseRoot"/>, the author
+    /// picking a folder, turns it back on; no title edit does.
     /// </summary>
     public bool IsMirroring { get; private set; } = true;
 
@@ -50,11 +55,26 @@ public sealed class StoryLocationMirror
         IsMirroring ? Path.Combine(Root, FolderName(title)) : null;
 
     /// <summary>
-    /// Records that the author edited the location field. Idempotent and one-way. The sheet
-    /// must not call this for its own mirroring writes, or the first keystroke in the title
-    /// field would cancel mirroring.
+    /// Records that the author typed in the location field. Idempotent. The sheet must not
+    /// call this for its own mirroring writes, or the first keystroke in the title field
+    /// would cancel mirroring.
     /// </summary>
     public void AuthorEditedLocation() => IsMirroring = false;
+
+    /// <summary>
+    /// Records that the author picked <paramref name="root"/> as the folder to keep the
+    /// story in. The story's own folder goes inside it, so mirrored locations are rooted
+    /// there from now on and the location follows the title again, whatever the author had
+    /// typed in the location before.
+    /// </summary>
+    /// <param name="root">The picked folder, the parent of the story folder.</param>
+    /// <exception cref="ArgumentException"><paramref name="root"/> is empty or blank. Nothing changes.</exception>
+    public void ChooseRoot(string root)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(root);
+        Root = root;
+        IsMirroring = true;
+    }
 
     /// <summary>
     /// A single path component derived from a story title. The title is the author's, so

@@ -1,7 +1,10 @@
 // The Create Story sheet (parity row 12): a title and a location, where the location
-// defaults to `<root>/<title>` and follows the title until the author edits it. A port of
-// CreateStoryViewController.swift. It collects the request only: StoryScaffold does the
-// writing, so a cancelled sheet has touched nothing on disk.
+// defaults to `<root>/<title>` and follows the title until the author types a location of
+// their own. Choose… picks the folder the story's own folder goes in: it replaces the root,
+// and the location follows the title under it. Begun as a port of
+// CreateStoryViewController.swift, whose Choose… took the pick as the story folder itself.
+// It collects the request only: StoryScaffold does the writing, so a cancelled sheet has
+// touched nothing on disk.
 //
 // Public interface: CreateStoryDialog(root), Request, AskAsync, Finished, IsMirroringLocation,
 // PickFolder, TitleField, LocationField, CreateButton, and the automation ids.
@@ -146,8 +149,9 @@ public sealed class CreateStoryDialog : Window
                 grid,
                 new TextBlock
                 {
-                    Text = "The story folder is created at this location. Keep stories wherever you like — "
-                           + "the app does not require a folder of its own.",
+                    Text = "A new folder for the story is created at this location; Choose… picks the "
+                           + "folder it goes in. Keep stories wherever you like — the app does not "
+                           + "require a folder of its own.",
                     FontSize = 11,
                     Foreground = ThemeTokens.ForegroundDim,
                     TextWrapping = TextWrapping.Wrap,
@@ -189,13 +193,21 @@ public sealed class CreateStoryDialog : Window
 
     private void TitleChanged()
     {
-        var title = TrimmedTitle;
-        CreateButton.IsEnabled = title.Length > 0;
+        CreateButton.IsEnabled = TrimmedTitle.Length > 0;
+        MirrorTitleIntoLocation();
+    }
+
+    /// <summary>
+    /// Writes the location the title asks for, under the mirror's root, unless the author
+    /// has typed a location of their own.
+    /// </summary>
+    private void MirrorTitleIntoLocation()
+    {
         if (!_mirror.IsMirroring) return;
         // An empty title shows the bare root: proposing `<root>/My Story` before the author
         // has named anything reads as a story they did not ask for. The fallback name is
         // for a title that sanitises away, not for no title.
-        var location = title.Length > 0 ? _mirror.MirroredLocation(TitleField.Text ?? string.Empty) : null;
+        var location = TrimmedTitle.Length > 0 ? _mirror.MirroredLocation(TitleField.Text ?? string.Empty) : null;
         WriteLocation(location ?? _mirror.Root);
     }
 
@@ -208,16 +220,18 @@ public sealed class CreateStoryDialog : Window
     private async Task ChooseAsync()
     {
         if (await PickFolder() is not { } folder) return;
-        // Picking a folder IS the author taking the field over, though the sheet writes it.
-        _mirror.AuthorEditedLocation();
-        WriteLocation(folder);
+        // The picked folder is where the story's own folder goes, not the story folder: an
+        // author's stories folder already holds stories, and writing into it would be
+        // refused as occupied. The location follows the title again, under the pick.
+        _mirror.ChooseRoot(folder);
+        MirrorTitleIntoLocation();
     }
 
     private async Task<string?> PickFolderWithPlatformDialogAsync()
     {
         var picked = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
-            Title = "Choose the folder to create the story in",
+            Title = "Choose the folder to keep the story in",
             AllowMultiple = false,
         });
         return picked.Count > 0 ? picked[0].TryGetLocalPath() : null;

@@ -1,6 +1,7 @@
 // The Create Story sheet's title-to-location rule (parity row 12), ported from
-// StoryLocationMirrorTests.swift: what a title becomes as a folder name, and that the
-// location follows the title only until the author edits it.
+// StoryLocationMirrorTests.swift: what a title becomes as a folder name, that the location
+// follows the title only until the author edits it, and that a chosen folder is the parent
+// of the story folder and sets the location following the title again.
 //
 // Public interface: xunit test class, no production surface.
 // Owner context: tools/ide — the Avalonia desktop head's test suite.
@@ -84,7 +85,7 @@ public sealed class StoryLocationMirrorTests
     }
 
     [Fact]
-    public void mirroring_never_comes_back()
+    public void editing_the_location_again_leaves_mirroring_off()
     {
         var mirror = new StoryLocationMirror(Root);
         mirror.AuthorEditedLocation();
@@ -92,6 +93,37 @@ public sealed class StoryLocationMirrorTests
 
         Assert.False(mirror.IsMirroring);
         Assert.Null(mirror.MirroredLocation("Anything"));
+    }
+
+    [Fact]
+    public void a_chosen_root_holds_the_story_folder_and_the_location_follows_the_title_again()
+    {
+        var chosen = Path.Combine(Path.GetTempPath(), "chosen-stories");
+        var mirror = new StoryLocationMirror(Root);
+        mirror.AuthorEditedLocation();
+        Assert.Null(mirror.MirroredLocation("Reflections"));
+
+        mirror.ChooseRoot(chosen);
+
+        Assert.Equal(chosen, mirror.Root);
+        Assert.True(mirror.IsMirroring);
+        // The pick is the parent of the story folder, never the story folder itself.
+        Assert.Equal(Path.Combine(chosen, "Reflections"), mirror.MirroredLocation("Reflections"));
+        Assert.Equal(Path.Combine(chosen, "Reflections Again"), mirror.MirroredLocation("Reflections Again"));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void a_blank_chosen_root_is_refused_and_changes_nothing(string root)
+    {
+        var mirror = new StoryLocationMirror(Root);
+        mirror.AuthorEditedLocation();
+
+        Assert.Throws<ArgumentException>(() => mirror.ChooseRoot(root));
+
+        Assert.Equal(Root, mirror.Root);
+        Assert.False(mirror.IsMirroring);
     }
 
     [Fact]

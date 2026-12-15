@@ -4,7 +4,7 @@
 //
 // STUB JUSTIFICATION (rule 13a): the sheet is the real CreateStoryDialog on the headless
 // platform, typed into through the platform's text input. Choose…'s folder dialog has no
-// headless form, so one case answers it through the sheet's PickFolder seam; its real path
+// headless form, so the Choose… cases answer it through the sheet's PickFolder seam; its real path
 // is the running app, driven through System Events (quoted in parity.md row 12). The shell
 // cases run the real ShellWindow.NewStoryAsync and CreateStoryProjectAsync with the real
 // sheet and the real scaffold, writing real files into a scratch root; the notice is
@@ -103,7 +103,7 @@ public sealed class CreateStoryDialogTests : IDisposable
         });
 
     [Fact]
-    public Task editing_the_location_stops_mirroring_for_good() =>
+    public Task editing_the_location_stops_the_title_from_moving_it() =>
         HeadlessShell.RunAsync(async () =>
         {
             var sheet = Sheet();
@@ -135,7 +135,7 @@ public sealed class CreateStoryDialogTests : IDisposable
         });
 
     [Fact]
-    public Task choosing_a_folder_takes_the_location_over() =>
+    public Task choosing_a_folder_puts_the_story_folder_inside_it_and_keeps_following_the_title() =>
         HeadlessShell.RunAsync(async () =>
         {
             var sheet = Sheet();
@@ -144,18 +144,66 @@ public sealed class CreateStoryDialogTests : IDisposable
             await Type(sheet, sheet.TitleField, "The Folly");
 
             Press(sheet, ButtonWith(sheet, CreateStoryDialog.ChooseId));
-            await Until(() => sheet.LocationField.Text == Shown(chosen));
+            await Until(() => sheet.LocationField.Text == Shown(Path.Combine(chosen, "The Folly")));
 
-            Assert.Equal(Shown(chosen), sheet.LocationField.Text);
-            Assert.False(sheet.IsMirroringLocation);
+            // The pick is the parent: the story's own folder is named inside it.
+            Assert.Equal(Shown(Path.Combine(chosen, "The Folly")), sheet.LocationField.Text);
+            Assert.True(sheet.IsMirroringLocation);
             await Type(sheet, sheet.TitleField, " Again");
-            Assert.Equal(Shown(chosen), sheet.LocationField.Text);
+            Assert.Equal(Shown(Path.Combine(chosen, "The Folly Again")), sheet.LocationField.Text);
 
             // Backing out of the folder dialog changes nothing.
             sheet.PickFolder = () => Task.FromResult<string?>(null);
             Press(sheet, ButtonWith(sheet, CreateStoryDialog.ChooseId));
             await Pump();
+            Assert.Equal(Shown(Path.Combine(chosen, "The Folly Again")), sheet.LocationField.Text);
+            Assert.True(sheet.IsMirroringLocation);
+            sheet.Close();
+        });
+
+    [Fact]
+    public Task choosing_a_folder_before_typing_a_title_shows_the_folder_and_then_follows_the_title() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var sheet = Sheet();
+            var chosen = Path.Combine(_scratch, "stories");
+            sheet.PickFolder = () => Task.FromResult<string?>(chosen);
+
+            Press(sheet, ButtonWith(sheet, CreateStoryDialog.ChooseId));
+            await Until(() => sheet.LocationField.Text == Shown(chosen));
+            // No title yet: the bare folder, and no story proposed that nobody named.
             Assert.Equal(Shown(chosen), sheet.LocationField.Text);
+
+            await Type(sheet, sheet.TitleField, "Reflections");
+
+            Assert.Equal(Shown(Path.Combine(chosen, "Reflections")), sheet.LocationField.Text);
+            Press(sheet, sheet.CreateButton);
+            await Until(() => sheet.Finished.IsCompleted);
+            Assert.Equal(new CreateStoryDialog.Request("Reflections", Path.Combine(chosen, "Reflections")), await sheet.Finished);
+        });
+
+    [Fact]
+    public Task choosing_a_folder_after_typing_a_location_follows_the_title_again_until_the_location_is_typed_in() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var sheet = Sheet();
+            var chosen = Path.Combine(_scratch, "stories");
+            sheet.PickFolder = () => Task.FromResult<string?>(chosen);
+            await Type(sheet, sheet.TitleField, "The Folly");
+            await Type(sheet, sheet.LocationField, "/Volumes/Work/Stories", replacingAll: true);
+            Assert.False(sheet.IsMirroringLocation);
+
+            Press(sheet, ButtonWith(sheet, CreateStoryDialog.ChooseId));
+            await Until(() => sheet.LocationField.Text == Shown(Path.Combine(chosen, "The Folly")));
+
+            Assert.Equal(Shown(Path.Combine(chosen, "The Folly")), sheet.LocationField.Text);
+            Assert.True(sheet.IsMirroringLocation);
+
+            // Typing in the location after a pick still makes it the author's.
+            await Type(sheet, sheet.LocationField, "/Volumes/Work/Elsewhere", replacingAll: true);
+            Assert.False(sheet.IsMirroringLocation);
+            await Type(sheet, sheet.TitleField, " at Fernhill");
+            Assert.Equal("/Volumes/Work/Elsewhere", sheet.LocationField.Text);
             sheet.Close();
         });
 
@@ -319,6 +367,49 @@ public sealed class CreateStoryDialogTests : IDisposable
             Assert.Equal(before, File.ReadAllBytes(existing));
             Assert.Equal(new[] { existing }, Directory.EnumerateFileSystemEntries(directory));
             Assert.Null(ShellState.LastStoryFile);
+            window.Close();
+        });
+
+    [Fact]
+    public Task a_story_is_created_in_its_own_folder_inside_a_chosen_folder_that_already_holds_stories() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            // An author's stories folder: other stories and a file, none of them the new one.
+            var stories = Directory.CreateDirectory(Path.Combine(_scratch, "ifstories")).FullName;
+            var older = Directory.CreateDirectory(Path.Combine(stories, "reflections-old")).FullName;
+            var olderStory = Path.Combine(older, "reflections.story");
+            File.WriteAllText(olderStory, "story\n  title: An Earlier Draft\n");
+            var readme = Path.Combine(stories, "README.md");
+            File.WriteAllText(readme, "My stories.\n");
+            var olderBefore = File.ReadAllBytes(olderStory);
+            var readmeBefore = File.ReadAllBytes(readme);
+            var notices = new List<(string, string)>();
+            var window = Window(notices, async sheet =>
+            {
+                sheet.PickFolder = () => Task.FromResult<string?>(stories);
+                Press(sheet, ButtonWith(sheet, CreateStoryDialog.ChooseId));
+                await Until(() => sheet.LocationField.Text == Shown(stories));
+                await Type(sheet, sheet.TitleField, "Reflections");
+                Press(sheet, sheet.CreateButton);
+            });
+
+            await window.NewStoryAsync();
+
+            Assert.Empty(notices);
+            var directory = Path.Combine(stories, "Reflections");
+            var story = Path.Combine(directory, "reflections.story");
+            Assert.True(File.Exists(story));
+            Assert.Contains("title: Reflections", File.ReadAllText(story));
+            Assert.True(File.Exists(Path.Combine(directory, "reflections.config.json")));
+            Assert.Equal(story, ShellState.LastStoryFile);
+            // What the folder already held is as it was, with the new story folder beside it.
+            Assert.Equal(olderBefore, File.ReadAllBytes(olderStory));
+            Assert.Equal(readmeBefore, File.ReadAllBytes(readme));
+            Assert.Equal(
+                new[] { readme, directory, older }.OrderBy(p => p, StringComparer.Ordinal),
+                Directory.EnumerateFileSystemEntries(stories).OrderBy(p => p, StringComparer.Ordinal));
+            Assert.Equal(new[] { olderStory }, Directory.EnumerateFileSystemEntries(older));
+            Assert.Empty(Directory.EnumerateFileSystemEntries(_root));
             window.Close();
         });
 
