@@ -31,9 +31,9 @@ must read the workspace's own line) and stop when it does not match.
 | Chord Writer (Swift head) | macOS | Xcode, from the generated project | `release-all.sh` | `release/<version>/`: a disk image and a Sparkle payload per architecture |
 | Chord Ava for macOS | macOS | `dotnet build`, `dotnet run` | `release-avalonia.sh` | `release-avalonia/<version>/downloads/ChordAva-<version>-<arch>.dmg`, arm64 and x86_64 |
 | Chord Ava for Linux | a container on the Mac | `linux/run-in-container.sh` | `release-avalonia-linux.sh` | `release-avalonia/<version>/downloads/ChordAva-<version>-x86_64.AppImage` |
-| Chord Ava for Windows | not built yet | — | — | — |
+| Chord Ava for Windows | the Windows PC (Git Bash) | `dotnet build`, `dotnet run` | `package-avalonia-windows.sh`, then `windows/run-clean.sh --release` | `release-avalonia/windows-x86_64/ChordAva-<version>-x86_64-Setup.exe`, and the hand-off folder carried to the Mac |
 
-All three release scripts read the version from `project.yml`
+Every release script reads the version from `project.yml`
 (`CFBundleShortVersionString`), so one edit there versions every artifact.
 
 ### Chord Writer, the Swift head
@@ -100,10 +100,27 @@ file is run by hand in an x86_64 guest under QEMU; see "Release" below.
 
 ### Chord Ava for Windows
 
-There is no Windows build yet. `vendor-toolchain.sh <dir> --target win32
---arch x86_64` assembles the Windows toolchain on the Mac, and the head is one
-codebase for all three systems, but no script packages or signs a Windows
-installer. `tools/winide/` is a reserved, empty directory; its README says why.
+Built, packed, signed and run on the Windows PC, never cross-compiled (ADR-341
+D7), in Git Bash. Needs the .NET SDK, Node and pnpm, `vpk` 1.2.0
+(`dotnet tool install -g vpk --version 1.2.0`), and Windows Sandbox turned on
+for the clean-machine run. The head is the same codebase as macOS and Linux.
+
+```bash
+./repokit build
+node tools/ide/editor-bridge/build.mjs                 # the editor's lexer service
+dotnet build tools/ide/PaneHost.sln
+dotnet run --project tools/ide/PaneHost/PaneHost.csproj
+```
+
+To release, with the `.azure/` folder in the checkout and its sign-in saved
+for the Windows user (see "Release" below):
+
+```bash
+bash tools/ide/package-avalonia-windows.sh             # a signed Setup.exe, its packed bytes proven
+bash tools/ide/windows/run-clean.sh <Setup.exe> --release <folder>   # install and run in Windows Sandbox, judge, write the hand-off folder
+```
+
+`tools/winide/` is a reserved, empty directory; its README says why.
 
 ### After any release build
 
@@ -160,6 +177,8 @@ when packaged (`PaneHost/Hosting/RepoPaths.cs`).
   (`brew install xcodegen`) for the macOS head.
 - The .NET 10 SDK for the Avalonia head, and `vpk` (Velopack) to package it.
   `package-avalonia.sh` looks for `vpk` at `~/.dotnet/tools/vpk`.
+- For the Windows file: a Windows 11 PC with Git Bash, `vpk` on PATH, and
+  Windows Sandbox turned on.
 - Node and pnpm, with the workspace built (`./repokit build`).
 
 ## Build and run
@@ -298,6 +317,12 @@ bash tools/ide/package-avalonia-linux-test.sh
 bash tools/ide/release-avalonia-linux-test.sh
 # Needs the Docker engine, both images and a Linux toolchain at the default path.
 bash tools/ide/linux/run-in-container-test.sh
+
+# The Windows release scripts, on Windows under Git Bash, against scratch
+# folders. Stand-ins take the place of the build steps, of vpk and of the
+# sandbox, so nothing is signed, no Azure call is made and no installer runs.
+bash tools/ide/package-avalonia-windows-test.sh
+bash tools/ide/windows/run-clean-test.sh
 ```
 
 `vendor-toolchain.sh` signs the vendored binaries with the Developer ID
@@ -380,6 +405,54 @@ give the commands that make it and the run). That is a separate, manual step,
 and it is still not real hardware. The per-distribution results that
 the download page's requirement line comes from are printed by
 `run-in-container.sh packaged-distributions <story-folder>`.
+
+**Avalonia head, Windows x64.** Built on the Windows PC under Git Bash, and
+signed through Azure Trusted Signing (the Windows plan's D-5). `win-arm64` is
+out of scope, and there is no update feed.
+
+```bash
+bash tools/ide/package-avalonia-windows.sh
+bash tools/ide/windows/run-clean.sh tools/ide/release-avalonia/windows-x86_64/ChordAva-<version>-x86_64-Setup.exe \
+  --release <an empty folder>
+```
+
+`package-avalonia-windows.sh` builds the editor bridge and the Documentation
+tab, assembles the win32 toolchain, publishes `win-x64`, stages the product
+assets and a `chord-ava.bundle` marker beside the app, and packs with
+`vpk pack --azureTrustedSignFile`, which signs the payload's executables and
+libraries and then Setup.exe with the signtool and Azure library `vpk` carries.
+It then unpacks what it packed and proves it: the marker, the font licences, no
+link, the toolchain's version line, a story built by the packed toolchain, and
+a signature Windows reads as Valid on Setup.exe and on the packed
+`PaneHost.exe`. There is no unsigned mode.
+
+The signing sign-in never enters the repository. The checkout's `.azure/`
+folder, which git ignores whole and David carries between machines, holds the
+runbook, the metadata file the pack reads, and a script that saves the three
+`AZURE_*` values for the Windows user. The packager reads those saved values
+at run time, gives them to the `vpk` command alone and prints none of them. It
+reads the user's saved values and not the terminal's, because a terminal opened
+before the last secret rotation still holds the old secret.
+
+`windows/run-clean.sh` stages the Setup.exe into Windows Sandbox, which has no
+Git Bash, .NET SDK, Node or checkout. `windows/run-installed.ps1` installs it
+there, records how that machine reads both signatures, and runs the installed
+app's exit-state run on a story; back on the PC the same judge macOS and Linux
+use (`check-real-pages.sh --log`) reads the log. Windows runs one sandbox at a
+time, and the script leaves its sandbox open: close it from its window before
+the next run, not by ending its processes.
+
+**The Windows hand-off.** The Mac publishes, so the proven file crosses to it.
+The order is fixed: commit and push, pack at that commit with no tracked file
+changed, then run with `--release <folder>`. Once the judge has passed, and
+only then, the script writes the folder: the Setup.exe, `result/` (the shell
+log, the toolchain line, the machine's facts, the signature status, and the
+commit), and `SHA256SUMS` over every file. It refuses a folder with anything
+in it, a tree with changed tracked files, and a commit that is not on
+`origin/main`. David carries the folder to the Mac, where
+`shasum -a 256 -c SHA256SUMS` must print OK for every line before the file is
+handed to `release-collect.sh`. The macOS and Linux files for the same version
+are built on the Mac at the commit `result/commit.txt` names.
 
 **One release folder.** Every driver hands its finished artifacts to
 `release-collect.sh <version> --kind <extension> <artifact>...`, which adds or replaces them under

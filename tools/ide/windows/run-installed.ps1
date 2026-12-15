@@ -18,6 +18,9 @@
 #     setup.txt        Setup.exe's SHA-256, the command it was run with, its exit
 #                      code, the installed folder, the shortcuts it made, and whether
 #                      the app was running once Setup had returned
+#     signature.txt    Windows' reading of the Authenticode signature on Setup.exe
+#                      and on the installed app's executable: status, signer,
+#                      and whether it carries a timestamp
 #     toolchain.txt    the installed toolchain's `sharpee.cmd --version` line
 #     shell-log.txt    the installed app's own log of its exit-state run
 #     run.txt          the run's exit code, how long it took, and any node.exe or
@@ -129,6 +132,15 @@ try {
 
     $exe = Join-Path $Installed $MainExe
     if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { Stop-Run "Setup.exe exited $($install.ExitCode) and left no $exe" }
+
+    # --- 2b. The signatures, as this machine reads them ------------------
+    # Read here and not only on the PC that packed: this machine has no part in
+    # the signing, so its reading is the one a reader's machine will make.
+    $signatureLines = foreach ($signed in @(@('setup', $Setup), @('installed app', $exe))) {
+        $sig = Get-AuthenticodeSignature -LiteralPath $signed[1]
+        "$($signed[0]): $($sig.Status); signer: $($sig.SignerCertificate.Subject); timestamped: $([bool]$sig.TimeStamperCertificate)"
+    }
+    Write-Lines 'signature.txt' $signatureLines
 
     # --- 3. The installed toolchain's own line --------------------------
     $launcher = Join-Path $Installed 'toolchain\bin\sharpee.cmd'

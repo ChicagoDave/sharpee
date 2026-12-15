@@ -14,6 +14,9 @@
 #     CHORD_AVA_WINDOWS_TOOLCHAIN  where the win32 toolchain is assembled; must be
 #                                  a directory called `toolchain`
 #     both default under %LOCALAPPDATA%\net.sharpee.panehost\.
+#     CHORD_AVA_WINDOWS_SIGN_FILE  the Azure Trusted Signing metadata file
+#                                  (default: .azure/trusted-signing-metadata.json
+#                                  in this checkout, which git ignores whole)
 # Owner context: tools/ide — Windows release tooling for the Avalonia desktop head.
 #
 # NOT package-avalonia-linux.sh's COPY. That script drives a container from a Mac;
@@ -33,13 +36,27 @@
 #   2. dotnet publish win-x64, self-contained, with the application icon
 #   3. stage the product assets, the toolchain, the bundle marker and the font
 #      licences beside the published app; refuse a symlink or junction there
-#   4. vpk pack  →  Setup.exe and the full package
+#   4. vpk pack, signing through Azure Trusted Signing  →  Setup.exe and the
+#      full package; Setup.exe's signature must read Valid
 #   5. prove the PACKED bytes: unpack vpk's full package, and require the marker,
-#      the licences, no link, the workspace's own version line, and a story
-#      scaffolded and built by the packed toolchain with nothing else on PATH
+#      the licences, no link, a Valid signature on the app's executable, the
+#      workspace's own version line, and a story scaffolded and built by the
+#      packed toolchain with nothing else on PATH
 #   6. name the artifact
 #
-# UNSIGNED HERE. Signing is the Windows plan's Phase 3 and David's decision D-5.
+# SIGNED, ALWAYS (the Windows plan's D-5, David, 2026-12-14: Azure Trusted
+# Signing). vpk signs the payload's executables and libraries, then Setup.exe,
+# with the signtool and Azure library it ships; nothing else is installed for it
+# (measured 2026-12-14, vpk 1.2.0). There is no unsigned mode: a file under the
+# release name is a signed file.
+#
+# THE SIGN-IN IS READ AT RUN TIME AND NEVER WRITTEN. The metadata file names the
+# account and certificate profile, and the three AZURE_* values are the ones
+# .azure/set-secret.ps1 saved for this Windows user. They are read from the
+# user's saved environment, not from this terminal's: a terminal opened before
+# the last secret rotation still holds the old secret, and Azure refuses it
+# ("AADSTS7000215", met 2026-12-14). They are given to the vpk command alone and
+# are never printed.
 #
 # THIS SCRIPT STOPS SHORT OF THE INSTALL PROOF, as the Linux packager stops short
 # of the launch proof. tools/ide/windows/run-clean.sh installs what this packed
@@ -84,7 +101,7 @@ case "$(uname -s)" in
   MINGW*|MSYS*) ;;
   *) die "this packager runs on a Windows host under Git Bash (found $(uname -s)); the Windows file is never cross-compiled (ADR-341 D7)." ;;
 esac
-for tool in node dotnet vpk unzip; do
+for tool in node dotnet vpk unzip powershell; do
   command -v "$tool" >/dev/null || die "$tool is not on PATH."
 done
 [ -f "$REPO_ROOT/packages/devkit/dist/cli.js" ] || die "packages/devkit/dist/cli.js is missing. Run ./repokit build first: the toolchain is assembled from the built workspace."
@@ -107,6 +124,42 @@ readonly ARTIFACT="$ARTIFACT_DIR/$PACK_ID-$VERSION-$ARCH-Setup.exe"
 # as it is while the fresh toolchain is assembled beside it, and then staged.
 [ "$(basename "$TOOLCHAIN")" = "toolchain" ] || die "CHORD_AVA_WINDOWS_TOOLCHAIN must name a directory called 'toolchain' (got '$TOOLCHAIN'): that is where vendor-toolchain.sh assembles it."
 [ -s "$ICON" ] || die "no application icon at $ICON. It is committed; tools/ide/make-windows-icon.py writes it."
+
+# The signing sign-in, checked whole before anything is built or removed.
+readonly SIGN_FILE="${CHORD_AVA_WINDOWS_SIGN_FILE:-$REPO_ROOT/.azure/trusted-signing-metadata.json}"
+[ -s "$SIGN_FILE" ] || die "no Azure Trusted Signing metadata file at $SIGN_FILE.
+  It lives in the checkout's .azure/ folder, which git does not carry: copy the folder from the Mac."
+# Windows PowerShell is always started WITHOUT the caller's PSModulePath. Under a
+# PowerShell 7 terminal that variable names PowerShell 7's modules, and Windows
+# PowerShell then cannot load its own: Get-AuthenticodeSignature "could not be
+# loaded" and a Valid signature read as nothing (met 2026-12-14).
+# saved_for_user <NAME> — the value saved for this Windows user, or nothing.
+saved_for_user() {
+  env -u PSModulePath powershell -NoProfile -Command "[Environment]::GetEnvironmentVariable('$1','User')" | tr -d '\r\n'
+}
+SIGN_IN=()
+for name in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_CLIENT_SECRET; do
+  value="$(saved_for_user "$name")"
+  [ -n "$value" ] || die "$name is not saved for this Windows user, so vpk cannot sign in to Azure.
+  Run .azure/set-secret.ps1 as the runbook beside it describes."
+  SIGN_IN+=("$name=$value")
+done
+unset value
+readonly SIGN_IN
+
+# require_valid_signature <file> <what it is> — stop unless Windows reads the
+# file's Authenticode signature as Valid; print the status and the signer.
+require_valid_signature() {
+  local read_back
+  read_back="$(env -u PSModulePath SIGNATURE_FILE="$(cygpath -w "$1")" powershell -NoProfile -Command \
+    '$s = Get-AuthenticodeSignature -LiteralPath $env:SIGNATURE_FILE; "{0}|{1}" -f $s.Status, $s.SignerCertificate.Subject' | tr -d '\r')"
+  case "$read_back" in
+    "Valid|"?*) echo "    $2: signature Valid, signer ${read_back#Valid|}" ;;
+    *) die "the signature on $2 does not read Valid (Get-AuthenticodeSignature: '${read_back:-nothing}').
+  File: $1
+  An unsigned or wrongly signed file must not ship under the release name." ;;
+  esac
+}
 
 echo "=== Packaging the Avalonia desktop head for Windows ==="
 echo "    Chord Ava $VERSION · $RID · packId $PACK_ID"
@@ -210,22 +263,25 @@ no_links "$PUBLISH" "the payload ($PUBLISH)"
 # --- 4. Pack -------------------------------------------------------
 # Into an empty Releases folder: vpk reads earlier releases there to build a
 # delta, and this app has no update feed (the Windows plan's "Out of scope").
-step "Packing with vpk (unsigned)"
+step "Packing with vpk, signing through Azure Trusted Signing"
 rm -rf "${OUT:?}/pack"
 mkdir -p "$RELEASES"
-vpk pack --packId "$PACK_ID" --packVersion "$VERSION" --packDir "$(cygpath -m "$PUBLISH")" \
+env "${SIGN_IN[@]}" vpk pack --packId "$PACK_ID" --packVersion "$VERSION" --packDir "$(cygpath -m "$PUBLISH")" \
   --packTitle "$PACK_TITLE" --mainExe "$MAIN_EXE" --icon "$(cygpath -m "$ICON")" \
   --runtime "$RID" --outputDir "$(cygpath -m "$RELEASES")" \
+  --azureTrustedSignFile "$(cygpath -m "$SIGN_FILE")" \
   || die "the Windows pack failed."
 readonly PACKED="$RELEASES/$PACK_ID-win-Setup.exe"
 readonly FULL_PACKAGE="$RELEASES/$PACK_ID-$VERSION-full.nupkg"
 [ -s "$PACKED" ] || die "the pack reported success and left no $PACKED."
 [ -s "$FULL_PACKAGE" ] || die "the pack reported success and left no $FULL_PACKAGE."
+require_valid_signature "$PACKED" "Setup.exe"
 
 # --- 5. Prove the packed bytes --------------------------------------
 # vpk's full package holds the bytes Setup.exe installs, so it is unpacked and
 # the proofs are made of what comes out, not of the publish folder:
-#   1. STRUCTURE. The marker, the font licences, and no link.
+#   1. STRUCTURE. The marker, the font licences, no link, and a Valid signature
+#      on the executable Setup installs.
 #   2. REAL PATH. The packed toolchain scaffolds and builds a story with
 #      System32 alone on PATH (toolchain-realpath-test.sh's win32 branch).
 #   3. EXACT PAIRING (ADR-279 D4). Its version line is the workspace's own.
@@ -240,6 +296,7 @@ readonly PACKED_APP="$UNPACKED/lib/app"
 bash "$IDE_DIR/stage-font-licences.sh" --check "$PACKED_APP" \
   || die "the packed app's font licences are incomplete (reason above)."
 no_links "$PACKED_APP" "the packed app ($PACKED_APP)"
+require_valid_signature "$PACKED_APP/$MAIN_EXE" "the packed $MAIN_EXE"
 
 PROOF_LOG="$OUT/packaged-toolchain.log"
 bash "$IDE_DIR/toolchain-realpath-test.sh" "$PACKED_APP/toolchain" > "$PROOF_LOG" 2>&1 \

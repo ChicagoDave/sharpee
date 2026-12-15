@@ -1,11 +1,11 @@
-<p>Chord Ava is a desktop app for macOS and Linux for writing parser-based interactive fiction in Chord. You write the story, and the app checks it as you type, builds it, plays it, runs its tests, and packages it for release.</p>
+<p>Chord Ava is a desktop app for macOS, Linux and Windows for writing parser-based interactive fiction in Chord. You write the story, and the app checks it as you type, builds it, plays it, runs its tests, and packages it for release.</p>
 <h2 id="what-you-need">What you need</h2>
-<p>A Mac running macOS 12 or later, Apple silicon or Intel. Or an x86_64 Linux desktop with WebKitGTK 4.1 installed; the download page names the package for your distribution.</p>
+<p>A Mac running macOS 12 or later, Apple silicon or Intel. Or an x86_64 Linux desktop with WebKitGTK 4.1 installed; the download page names the package for your distribution. Or a 64-bit (x64) PC running Windows 11.</p>
 <p>That is the whole list. Chord Ava carries the entire Sharpee toolchain inside the app itself — a Node runtime and the command-line tool, vendored at build time — so there is no <code>npm install</code>, no global CLI, and no Node on your machine to keep current. Building works on a machine that has never seen a terminal.</p>
-<p>On a Mac, drag it to Applications and press <strong>⌘B</strong>. On Linux, make the file executable, run it, and press <strong>Ctrl+B</strong>. Full steps are on the <a href="/chord-writer/download">download page</a>.</p>
+<p>On a Mac, drag it to Applications and press <strong>⌘B</strong>. On Linux, make the file executable, run it, and press <strong>Ctrl+B</strong>. On Windows, run the Setup file, and press <strong>Ctrl+B</strong> in the app it opens. Full steps are on the <a href="/chord-writer/download">download page</a>.</p>
 <p>If you already have <code>@sharpee/devkit</code> installed globally, that copy wins — a deliberate install of your own still takes precedence over the bundled one, so the in-repo development loop keeps tracking your local build.</p>
 <p>The status bar names what you are actually running, the app's own version first and the toolchain it resolved second:</p>
-<pre><code>Chord Ava 3.0.0 · Sharpee 5.8.1 / Chord 4.3.0</code></pre>
+<pre><code>Chord Ava 3.0.1 · Sharpee 5.8.1 / Chord 4.3.0</code></pre>
 <p>Those versions move independently. Chord Ava is versioned as an app; Sharpee and Chord are versioned as a platform and a language.</p>
 <h2 id="the-window">The window</h2>
 <p>The window is two halves. The editor is on the left, and one column on the right holds everything else. Your story stays in view the whole time: nothing opens over it. Drag the divide between the two halves to give either more room.</p>
@@ -31,7 +31,7 @@
 <h2 id="a-build-starts-the-column-over">A build starts the column over</h2>
 <p>Every build empties what the right column shows and fills it again from that build: Problems, Play, Tests, the map and the answers in World. The last test run is cleared, because it belonged to the build it ran against. A build that finds no problems folds the report group.</p>
 <p>A build does not move you. You stay on the tab you were on, with the same line picked in Tests and the same question open in World.</p>
-<blockquote><p><strong>On Linux, Cmd is Ctrl</strong></p>
-<p>These pages name shortcuts as a Mac shows them. On Linux every <code>Cmd</code> shortcut is the same key with <code>Ctrl</code>.</p></blockquote>
+<blockquote><p><strong>On Linux and Windows, Cmd is Ctrl</strong></p>
+<p>These pages name shortcuts as a Mac shows them. On Linux and Windows every <code>Cmd</code> shortcut is the same key with <code>Ctrl</code>.</p></blockquote>
 <h2 id="next">Next</h2>
 <p><a href="/chord-writer/your-first-story">Your first story</a> walks from an empty screen to a game you can play.</p>

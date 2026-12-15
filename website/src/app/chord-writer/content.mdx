@@ -1,4 +1,4 @@
-Chord Ava is a desktop app for macOS and Linux for writing parser-based
+Chord Ava is a desktop app for macOS, Linux and Windows for writing parser-based
 interactive fiction in Chord. You write the story, and the app checks it as
 you type, builds it, plays it, runs its tests, and packages it for release.
 
@@ -6,7 +6,7 @@ you type, builds it, plays it, runs its tests, and packages it for release.
 
 A Mac running macOS 12 or later, Apple silicon or Intel. Or an x86_64 Linux
 desktop with WebKitGTK 4.1 installed; the download page names the package for
-your distribution.
+your distribution. Or a 64-bit (x64) PC running Windows 11.
 
 That is the whole list. Chord Ava carries the entire Sharpee toolchain inside
 the app itself — a Node runtime and the command-line tool, vendored at build
@@ -14,7 +14,8 @@ time — so there is no `npm install`, no global CLI, and no Node on your machin
 to keep current. Building works on a machine that has never seen a terminal.
 
 On a Mac, drag it to Applications and press **⌘B**. On Linux, make the file
-executable, run it, and press **Ctrl+B**. Full steps are on the
+executable, run it, and press **Ctrl+B**. On Windows, run the Setup file, and
+press **Ctrl+B** in the app it opens. Full steps are on the
 [download page](/chord-writer/download).
 
 If you already have `@sharpee/devkit` installed globally, that copy wins — a
@@ -110,9 +111,9 @@ finds no problems folds the report group.
 A build does not move you. You stay on the tab you were on, with the same line
 picked in Tests and the same question open in World.
 
-<Callout title="On Linux, Cmd is Ctrl">
-  These pages name shortcuts as a Mac shows them. On Linux every `Cmd` shortcut
-  is the same key with `Ctrl`.
+<Callout title="On Linux and Windows, Cmd is Ctrl">
+  These pages name shortcuts as a Mac shows them. On Linux and Windows every
+  `Cmd` shortcut is the same key with `Ctrl`.
 </Callout>
 
 ## Next

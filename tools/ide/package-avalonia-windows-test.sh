@@ -19,8 +19,12 @@
 # runs the copy there under `env -i` with a scratch HOME.
 #
 # WHAT IS STUBBED, AND WHAT BACKS EACH STUB. The copy's collaborators are stand-ins
-# this suite writes: `node`, `dotnet`, `vpk`, build-docs-tab.sh, vendor-toolchain.sh
-# and toolchain-realpath-test.sh. Each does only what the packager reads back. The
+# this suite writes: `node`, `dotnet`, `vpk`, `powershell`, build-docs-tab.sh,
+# vendor-toolchain.sh and toolchain-realpath-test.sh. Each does only what the
+# packager reads back. The stand-in powershell answers the two questions the
+# packager asks Windows: a value saved for the user (a made-up sign-in), and a
+# file's signature status. No case signs anything or reaches Azure: the first
+# real signature is recorded in the Windows plan's Phase 3. The
 # stand-in vpk writes a REAL zip as the full package (with Windows' own tar.exe),
 # so the packager's unpacking and its checks of the unpacked app are the real
 # code on real bytes. This suite proves the packager's logic and NOT that an
@@ -33,8 +37,8 @@
 # line is not the workspace's; a packed toolchain that cannot build the scaffolded
 # story; a symlink or junction in the payload; a host that is not Windows.
 #
-# NEEDS: a Windows host under Git Bash, with no `node`, `dotnet` or `vpk` in
-# /usr/bin or /bin. On any other host it runs the one case that host can run, the
+# NEEDS: a Windows host under Git Bash, with no `node`, `dotnet`, `vpk` or
+# `powershell` in /usr/bin or /bin. On any other host it runs the one case that host can run, the
 # packager's refusal of that host, and says so.
 set -uo pipefail
 
@@ -52,6 +56,8 @@ readonly SHARPEE_VERSION="7.7.7"
 readonly CHORD_VERSION="6.6.6"
 readonly ARTIFACT_NAME="ChordAva-$APP_VERSION-x86_64-Setup.exe"
 readonly STALE_TEXT="an artifact from an earlier run"
+# The made-up secret the stand-in powershell returns. No output may carry it.
+readonly STUB_SECRET="s3cr3t-never-printed"
 
 passed=0
 failed=0
@@ -99,15 +105,16 @@ begin() {
   ARTIFACT_DIR="$IDE/release-avalonia/windows-x86_64"
   ARTIFACT="$ARTIFACT_DIR/$ARTIFACT_NAME"
   ENVIRONMENT=()
-  SEARCH_PATH="$CASE/bin-node:$CASE/bin-dotnet:$CASE/bin-vpk:/usr/bin:/bin"
+  SEARCH_PATH="$CASE/bin-node:$CASE/bin-dotnet:$CASE/bin-vpk:$CASE/bin-powershell:/usr/bin:/bin"
 
   mkdir -p "$CASE/home" "$OUT" "$ARTIFACT_DIR" \
     "$IDE/editor-bridge/dist" "$IDE/web/docs-tab" \
     "$IDE/PaneHost/Resources/testing-surface" "$IDE/PaneHost/Resources/docs-tab" \
     "$IDE/PaneHost/Resources/play-themes" "$IDE/PaneHost/Resources/app-icon" \
     "$IDE/PaneHost/Fonts/Sample" \
-    "$TREE/packages/devkit/dist" "$TREE/packages/chord/src"
+    "$TREE/packages/devkit/dist" "$TREE/packages/chord/src" "$TREE/.azure"
   : > "$CALLS"
+  printf '{"Endpoint":"https://example.invalid/"}\n' > "$TREE/.azure/trusted-signing-metadata.json"
 
   cp "$HERE/$SCRIPT_NAME" "$IDE/$SCRIPT_NAME"
   cp "$HERE/stage-font-licences.sh" "$IDE/stage-font-licences.sh"
@@ -198,10 +205,11 @@ STUB
 # full package is a REAL zip holding the packed folder under lib/app, as vpk's
 # is, which the packager unpacks. `no-marker` packs everything but the marker.
 set -u
-dir="" releases="" version="" id="" exe="" icon="" rid=""
+dir="" releases="" version="" id="" exe="" icon="" rid="" sign=""
 args=("$@")
 for ((i = 0; i < ${#args[@]}; i++)); do
   case "${args[i]}" in
+    --azureTrustedSignFile) sign="$(basename "${args[i+1]}")" ;;
     --packDir) dir="$(cygpath -u "${args[i+1]}")" ;;
     --outputDir) releases="$(cygpath -u "${args[i+1]}")" ;;
     --packVersion) version="${args[i+1]}" ;;
@@ -211,7 +219,9 @@ for ((i = 0; i < ${#args[@]}; i++)); do
     --runtime) rid="${args[i+1]}" ;;
   esac
 done
-echo "vpk $1 id=$id version=$version exe=$exe icon=$icon rid=$rid" >> "$STUB_CALLS"
+# Which of the sign-in's three values reached this command, by name only.
+signin="${AZURE_CLIENT_ID:+id}${AZURE_TENANT_ID:+,tenant}${AZURE_CLIENT_SECRET:+,secret}"
+echo "vpk $1 id=$id version=$version exe=$exe icon=$icon rid=$rid sign=$sign signin=$signin" >> "$STUB_CALLS"
 case "${STUB_PACK:-ok}" in fail) exit 1 ;; hollow) exit 0 ;; esac
 [ -z "$(ls -A "$releases")" ] || { echo "the Releases folder was not empty" >&2; exit 1; }
 { ( cd "$dir" && find . | LC_ALL=C sort ); cat "$dir/chord-ava.bundle"; } > "$releases/$id-win-Setup.exe"
@@ -222,6 +232,29 @@ cp -a "$dir" "$work/lib/app"
 [ "${STUB_PACK:-ok}" = no-marker ] && rm "$work/lib/app/chord-ava.bundle"
 ( cd "$work" && "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -a -cf full.zip lib ) || exit 1
 mv "$work/full.zip" "$releases/$id-$version-full.nupkg"
+STUB
+
+  stub "$CASE/bin-powershell/powershell" <<'STUB'
+#!/bin/bash
+# Stand-in for the two questions the packager asks Windows through powershell.
+#   a value saved for the user: STUB_SIGNIN=none saves nothing, no-secret saves
+#     all but the secret. Reading one is not a step of the recipe, so it is not
+#     written to the calls list.
+#   a file's signature: "Valid|<signer>", or NotSigned for the file STUB_UNSIGNED names.
+set -u
+case "$*" in
+  *GetEnvironmentVariable*)
+    [ "${STUB_SIGNIN:-ok}" = none ] && exit 0
+    case "$*" in
+      *AZURE_CLIENT_SECRET*) [ "${STUB_SIGNIN:-ok}" = no-secret ] || printf '%s\r\n' "$STUB_SECRET" ;;
+      *) printf 'a-made-up-id\r\n' ;;
+    esac ;;
+  *Get-AuthenticodeSignature*)
+    name="$(basename "$(cygpath -u "$SIGNATURE_FILE")")"
+    echo "powershell signature $name" >> "$STUB_CALLS"
+    if [ "${STUB_UNSIGNED:-}" = "$name" ]; then printf 'NotSigned|\r\n'; else printf 'Valid|CN=A Test Signer\r\n'; fi ;;
+  *) echo "powershell stand-in: unexpected call: $*" >&2; exit 1 ;;
+esac
 STUB
 
   stub "$IDE/toolchain-realpath-test.sh" <<'STUB'
@@ -249,6 +282,7 @@ run() {
   STATUS=0
   env -i HOME="$CASE/home" PATH="$SEARCH_PATH" SYSTEMROOT="$SYSTEMROOT" COMSPEC="$COMSPEC" \
     CHORD_AVA_WINDOWS_OUT="$OUT" CHORD_AVA_WINDOWS_TOOLCHAIN="$STAGE/toolchain" STUB_CALLS="$CALLS" \
+    STUB_SECRET="$STUB_SECRET" \
     ${ENVIRONMENT[@]+"${ENVIRONMENT[@]}"} \
     bash "$IDE/$SCRIPT_NAME" "$@" > "$CASE/stdout" 2> "$CASE/stderr" || STATUS=$?
 }
@@ -336,6 +370,22 @@ begin "no application icon"
 rm "$IDE/PaneHost/Resources/app-icon/chord-ava.ico"
 refuses "no application icon at"
 
+begin "powershell not on PATH"
+SEARCH_PATH="$CASE/bin-node:$CASE/bin-dotnet:$CASE/bin-vpk:/usr/bin:/bin"
+refuses "powershell is not on PATH"
+
+begin "REFUSAL: no signing metadata file"
+rm "$TREE/.azure/trusted-signing-metadata.json"
+refuses "no Azure Trusted Signing metadata file at"
+
+begin "REFUSAL: no sign-in saved for the user"
+ENVIRONMENT=(STUB_SIGNIN=none)
+refuses "AZURE_CLIENT_ID is not saved for this Windows user"
+
+begin "REFUSAL: a sign-in saved without its secret"
+ENVIRONMENT=(STUB_SIGNIN=no-secret)
+refuses "AZURE_CLIENT_SECRET is not saved for this Windows user"
+
 echo "=== package-avalonia-windows.sh stops at the first failure, with no file under the release name"
 
 begin "no version in packages/devkit/package.json"
@@ -411,6 +461,14 @@ begin "the pack leaves a Setup.exe and no full package"
 ENVIRONMENT=(STUB_PACK=no-full)
 stops "-full.nupkg" "realpath-test"
 
+begin "REFUSAL: a Setup.exe whose signature does not read Valid"
+ENVIRONMENT=(STUB_UNSIGNED=ChordAva-win-Setup.exe)
+stops "the signature on Setup.exe does not read Valid (Get-AuthenticodeSignature: 'NotSigned|')" "realpath-test"
+
+begin "REFUSAL: a packed PaneHost.exe whose signature does not read Valid"
+ENVIRONMENT=(STUB_UNSIGNED=PaneHost.exe)
+stops "the signature on the packed PaneHost.exe does not read Valid" "realpath-test"
+
 begin "REFUSAL: no marker in the packed app"
 ENVIRONMENT=(STUB_PACK=no-marker)
 stops "the packed app has no bundle marker (lib/app/chord-ava.bundle)" "realpath-test"
@@ -441,8 +499,14 @@ check "the collaborators ran in the recipe's order, with its arguments" test "$(
 build-docs-tab DOCS_TAB_OPTIONAL=unset
 vendor-toolchain cwd=$TREE args=$STAGE --target win32 --arch x86_64 --force
 dotnet publish rid=win-x64 version=$APP_VERSION icon=chord-ava.ico
-vpk pack id=ChordAva version=$APP_VERSION exe=PaneHost.exe icon=chord-ava.ico rid=win-x64
+vpk pack id=ChordAva version=$APP_VERSION exe=PaneHost.exe icon=chord-ava.ico rid=win-x64 sign=trusted-signing-metadata.json signin=id,tenant,secret
+powershell signature ChordAva-win-Setup.exe
+powershell signature PaneHost.exe
 realpath-test lib/app/toolchain"
+check "it prints Setup.exe's signature status and signer" prints "    Setup.exe: signature Valid, signer CN=A Test Signer"
+check "and the packed executable's" prints "    the packed PaneHost.exe: signature Valid, signer CN=A Test Signer"
+check "the secret is in nothing it printed" sh -c "! grep -qF -- '$STUB_SECRET' '$CASE/stdout' '$CASE/stderr'"
+check "and in no file it left in the work directory or the release folder" sh -c "! grep -rqF -- '$STUB_SECRET' '$OUT' '$ARTIFACT_DIR'"
 # The stand-in's Setup.exe lists what was beside the app when the pack ran.
 for staged in ./PaneHost.exe ./testing-surface/index.html ./docs-tab/docs-index.json ./play-themes/theme.css \
               ./editor-bridge/lexer-server.js ./toolchain/bin/sharpee.cmd ./toolchain/node/bin/node.exe ./chord-ava.bundle \
@@ -457,9 +521,11 @@ check "it says the packed toolchain is the workspace's own" prints "packed toolc
 check "its OK line names the artifact" prints "package-avalonia-windows: OK (x86_64) — $ARTIFACT"
 check "and the artifact's real size and SHA-256" prints "    $(wc -c < "$ARTIFACT" | tr -d ' ') bytes, sha256 $(sha256sum "$ARTIFACT" | cut -d' ' -f1)"
 
-begin "a run with --version and --out, and DOCS_TAB_OPTIONAL set by the caller"
-ENVIRONMENT=(DOCS_TAB_OPTIONAL=1)
+begin "a run with --version and --out, DOCS_TAB_OPTIONAL set by the caller, and another metadata file named"
+printf '{}\n' > "$CASE/other-metadata.json"
+ENVIRONMENT=(DOCS_TAB_OPTIONAL=1 "CHORD_AVA_WINDOWS_SIGN_FILE=$CASE/other-metadata.json")
 run --version 9.9.8 --out "$CASE/elsewhere"
+check "the pack was given the named metadata file" grep -q "^vpk pack .* sign=other-metadata.json " "$CALLS"
 check "it exits 0" test "$STATUS" = 0
 check "the artifact carries the given version, in the given folder" test -f "$CASE/elsewhere/ChordAva-9.9.8-x86_64-Setup.exe"
 check "the publish was given that version" ran "dotnet publish rid=win-x64 version=9.9.8 "

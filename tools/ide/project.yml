@@ -224,9 +224,15 @@ targets:
         # five bundled families beside it. Built for macOS and Linux; Windows
         # is its own plan (#915). A major: the window an author works in is
         # laid out differently.
+        # 3.0.1 — two repairs to how the app runs the toolchain, and Windows
+        # built for the first time (David, 2026-12-14, the Windows plan's D-6:
+        # all three platforms move together): a run cancelled while it was
+        # starting no longer returns the killed process's exit code, and the
+        # toolchain's text is read as UTF-8 whatever the machine's code page.
+        # Windows x64 joins macOS and Linux (#915). A patch: repairs.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "3.0.0"
-        CFBundleVersion: "11"
+        CFBundleShortVersionString: "3.0.1"
+        CFBundleVersion: "12"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified
