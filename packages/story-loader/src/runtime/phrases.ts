@@ -14,21 +14,20 @@
  */
 import type { IREmitField, IREmitValue, IRPhrase, IRPhraseVariant, IRStatement, IRValue } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Choice, Literal, Phrase, Verbatim } from '@sharpee/if-domain';
-import type { BracketReadOptions } from '@sharpee/text-blocks';
+import type { Literal, TemplateChoice, Verbatim } from '@sharpee/if-domain';
 import { CharacterModelTrait, type DispositionWord, TraitType, WorldModel } from '@sharpee/world-model';
 import { nounPhraseFor } from '@sharpee/stdlib';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
-import { proseVariant, storyBrackets, verbatimText } from '../text.js';
-import { ExecContext, STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
+import { verbatimText } from '../text.js';
+import { ExecContext, templateChoiceOf, type RuntimeCore } from './core.js';
 
 /**
  * The params a phrase's registered template needs bound, which depend on the
  * phrase alone and on nothing in play: a `verbatim` phrase's text for its
- * `{verbatim:text}` template (the marked atom `verbatimText` makes), or a
- * strategy phrase's variants as a persistent
- * Choice atom for its `{variants}` template. A phrase with one plain text
+ * `{verbatim:text}` template (the marked atom `verbatimText` makes), or the
+ * variants of a phrase with more than one text, as templates, for its
+ * `{variants}` template (`templateChoiceOf`). A phrase with one plain text
  * needs none.
  *
  * This is the one derivation. A `phrase` statement and a refusal reach it
@@ -40,8 +39,6 @@ import { ExecContext, STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
  *   phrasebook covers (the render path's book layer supplies those params)
  * @param key the key the Choice's counter is filed under when `counter` gives none
  * @param counter a counter identity that replaces the default `('chord', key)`
- * @param brackets the story's bracket options (`storyBrackets`), which a
- *   strategy's variants are read with; absent, only platform names are read
  * @returns the bindings to merge into the render params; empty when the
  *   template needs none
  */
@@ -49,8 +46,7 @@ export function phraseTemplateParams(
   phrase: IRPhrase | null,
   key: string,
   counter?: { entityId: string; messageKey: string },
-  brackets: BracketReadOptions = {},
-): { text?: Verbatim; variants?: Choice } {
+): { text?: Verbatim; variants?: TemplateChoice } {
   if (phrase?.verbatim) {
     // `{verbatim:text}` template (loader registration) — the atom is
     // exempt from whitespace collapse, so line structure and interior
@@ -58,22 +54,10 @@ export function phraseTemplateParams(
     // the class that keeps those spaces in a browser (ADR-413 D4).
     return { text: verbatimText(phrase.variants[0]?.text ?? '') };
   }
-  if (phrase?.strategy) {
+  // The same test the loader registers `{variants}` by (`templateFor`).
+  if (phrase && (phrase.strategy !== null || phrase.variants.length > 1)) {
     return {
-      variants: {
-        kind: 'choice',
-        // GH #572 (ADR-361 D5): a `nothing` variant is the explicit empty
-        // variant, as it already is on the description-snippet path — never
-        // the word "nothing" printed to the player.
-        // ADR-414 D1: a variant is author prose bound as a value, so its
-        // brackets are read here; no other marker in it is.
-        alternatives: phrase.variants.map(
-          (v): Phrase => (v.text === 'nothing' ? ({ kind: 'literal', text: '' } satisfies Literal) : proseVariant(v.text, brackets)),
-        ),
-        selector: STRATEGY_SELECTOR[phrase.strategy],
-        entityId: counter?.entityId ?? 'chord',
-        messageKey: counter?.messageKey ?? key,
-      },
+      variants: templateChoiceOf(phrase, { entityId: counter?.entityId ?? 'chord', messageKey: counter?.messageKey ?? key }),
     };
   }
   return {};
@@ -190,7 +174,7 @@ export class PhrasesSection {
         params[name] = slotEntity ? nounPhraseFor(slotEntity) : ({ kind: 'literal', text: worldId } satisfies Literal);
       }
     }
-    Object.assign(params, phraseTemplateParams(phrase, overrideKey, counter, storyBrackets(this.core.ir)));
+    Object.assign(params, phraseTemplateParams(phrase, overrideKey, counter));
   }
 
   /**

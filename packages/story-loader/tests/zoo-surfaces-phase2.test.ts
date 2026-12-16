@@ -13,7 +13,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { compile, StoryIR } from '@sharpee/chord';
-import type { Choice, SnippetEntry } from '@sharpee/if-domain';
+import type { SnippetEntry, TemplateChoice } from '@sharpee/if-domain';
 import { clearSnippetGates, lookupSnippetGate } from '@sharpee/stdlib';
 import { IdentityTrait, RoomTrait, TraitType, WorldModel, ActorTrait } from '@sharpee/world-model';
 import { ChordStory, createStory, LoadError } from '../src';
@@ -165,10 +165,10 @@ describe('Z2 loader: marker rewrite + snippet-map population', () => {
       data: { toRoom: lab },
     });
     const phraseEvent = events.find((e) => e.type === 'chord.phrase')!;
-    const variants = (phraseEvent.data as { params: { variants: Choice } }).params.variants;
+    const variants = (phraseEvent.data as { params: { variants: TemplateChoice } }).params.variants;
     // The statement path's Choice keys ('chord', 'note') — independent of the
     // marker site's (roomId, 'note') counter the platform keys at render.
-    expect(variants).toMatchObject({ kind: 'choice', entityId: 'chord', messageKey: 'note' });
+    expect(variants).toMatchObject({ entityId: 'chord', messageKey: 'note' });
     // And the marker entry coexists untouched on the room.
     expect(roomBits(booted).room.snippets?.note).toBeTruthy();
   });

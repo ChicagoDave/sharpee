@@ -157,6 +157,33 @@ export declare class EnglishLanguageProvider implements ParserLanguageProvider {
      */
     renderTemplate(template: string, params: Record<string, unknown>, ctx: RenderContext): ITextBlock[];
     /**
+     * Read one template into a phrase tree: the perspective pre-pass, then the
+     * template parser. The two steps every template gets, whether it is a
+     * message's own text or one variant of a phrase.
+     *
+     * @param template the template text
+     * @param params the bindings its placeholders are read against
+     * @param ctx the per-message render context
+     * @returns the parsed phrase
+     * @throws PhraseParseError on an unbound param or a form the parser refuses
+     */
+    private templateToPhrase;
+    /**
+     * Replace each bound `TemplateChoice` with the `Choice` phrase built from
+     * its templates. Every variant is read with the message's other bindings
+     * (never its own key, so a variant cannot name the choice it belongs to),
+     * so a marker nobody bound in any variant fails the whole line here,
+     * before the Assembler picks one and advances the counter.
+     *
+     * @param params the message's bindings
+     * @param ctx the per-message render context
+     * @returns `params` itself when it binds no template choice; otherwise a
+     *   copy with each one replaced
+     * @throws PhraseParseError when a template choice has no template, or a
+     *   variant does not parse
+     */
+    private withBuiltChoices;
+    /**
      * Whether the message's bound actor is an entity other than the player
      * (ADR-328 D4): a `NounPhrase` under the reserved actor key whose
      * `referableId` is set and differs from the narrative's player id.

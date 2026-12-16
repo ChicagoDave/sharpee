@@ -222,3 +222,19 @@ create the signwriter
 before the game starts
   change the player to the signwriter
 end before
+
+define phrase turned, cycling
+  You turn [strong:{the thing}] over.
+or
+  You turn {the thing} back.
+end phrase
+
+create the size pot
+  a thing, singular
+  in the Back Room
+
+  A pot of gold size, skinned over.
+
+  after the player examining
+    phrase turned with thing = the size pot
+  end after

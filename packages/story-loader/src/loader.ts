@@ -60,7 +60,7 @@ import { Evaluator } from './evaluator.js';
 import { ChordRuntime } from './runtime.js';
 import { phraseTemplateParams } from './runtime/phrases.js';
 import { reconcileRestoredWorld } from './restore.js';
-import { storyBrackets, withLineBreaks } from './text.js';
+import { withLineBreaks } from './text.js';
 
 // The `detail` marker trait lives with the step that compiles the blocks
 // (`build/detail-channels.ts`); re-exported here so the package surface
@@ -109,7 +109,7 @@ function descriptionText(prose: IRProseValue | undefined, ir: StoryIR): string |
  *   between paragraphs stays.
  * - A phrase name becomes that registered message with the params its
  *   template needs (`phraseTemplateParams`, the derivation a `phrase`
- *   statement uses): a `verbatim` phrase's text, a strategy phrase's Choice
+ *   statement uses): a `verbatim` phrase's text, a strategy phrase's variants
  *   filed under the counter a statement naming the phrase would use. A name
  *   only a phrasebook covers carries none; the render path's book layer
  *   supplies them.
@@ -124,7 +124,7 @@ function prologueSource(prose: IRProseValue | undefined, ir: StoryIR): StoryConf
   const table = ir.phrases.locales[ir.phrases.defaultLocale] ?? {};
   return {
     messageId: prose.value,
-    params: phraseTemplateParams(table[prose.value] ?? null, prose.value, undefined, storyBrackets(ir)),
+    params: phraseTemplateParams(table[prose.value] ?? null, prose.value),
   };
 }
 
@@ -595,8 +595,9 @@ const HEARD_TIERS = ['full', 'muffled', 'fragments', 'presence-only'] as const;
 /**
  * The Language Provider template for an IR phrase. Single-variant phrases
  * register their text (with `{br}` mapped to hard line breaks); verbatim
- * and strategy phrases register a placeholder the runtime fills at emit
- * time — a whitespace-exempt atom or a Choice atom (ADR-196).
+ * phrases and phrases with more than one text register a placeholder the
+ * runtime fills at emit time — a whitespace-exempt atom, or the variants as
+ * templates, from which the language provider builds the Choice (ADR-196).
  */
 function templateFor(phrase: IRPhrase): string {
   if (phrase.verbatim) return '{verbatim:text}';

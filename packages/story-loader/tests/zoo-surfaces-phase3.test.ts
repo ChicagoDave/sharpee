@@ -12,7 +12,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { compile, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Choice } from '@sharpee/if-domain';
+import type { Choice, TemplateChoice } from '@sharpee/if-domain';
 import {
   getStateClauses,
   LightSourceTrait,
@@ -243,9 +243,8 @@ end before
     const exited = eventFor(events, 'cat.exited');
     expect(exited.entities.location).toBe('lab');
     expect(exited.entities.actor).toBe('cat');
-    const variants = (exited.data as { params: { variants: Choice } }).params.variants;
+    const variants = (exited.data as { params: { variants: TemplateChoice } }).params.variants;
     expect(variants).toMatchObject({
-      kind: 'choice',
       selector: 'cycling',
       entityId: 'cat',
       messageKey: 'exited',

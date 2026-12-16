@@ -323,11 +323,10 @@ describe('AC-5 groundwork: seeded determinism', () => {
     });
     const variants = (event.data as any).params.variants;
     expect(variants).toMatchObject({
-      kind: 'choice',
       selector: 'random',
       messageKey: 'crossing-mutter',
     });
-    expect(variants.alternatives).toHaveLength(3);
+    expect(variants.templates).toHaveLength(3);
   });
 });
 

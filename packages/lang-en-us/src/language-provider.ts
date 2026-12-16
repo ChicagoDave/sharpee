@@ -18,7 +18,7 @@ import { type LanguageProvider, type ParserLanguageProvider, type ActionHelp, ty
 import type { ITextBlock } from '@sharpee/text-blocks';
 import { EnglishAssembler, registerPronounSet as registerAssemblerPronounSet } from './assembler/index.js';
 import type { PronounSetForms } from './assembler/index.js';
-import { parsePhraseTemplate } from './parser/index.js';
+import { parsePhraseTemplate, PhraseParseError } from './parser/index.js';
 import { englishVerbs } from './data/verbs.js';
 import { englishWords, englishFormRules, parseCardinal, ordinalNumbers } from './data/words.js';
 import type { FormRules } from './data/words.js';
@@ -33,7 +33,7 @@ import {
   resolvePerspectivePlaceholders,
   expandActorPlaceholders,
 } from './perspective/index.js';
-import { ACTOR_PARAM_KEY } from '@sharpee/if-domain';
+import { ACTOR_PARAM_KEY, isTemplateChoice, type Choice, type Phrase } from '@sharpee/if-domain';
 // Types are now imported from @sharpee/if-domain
 
 /**
@@ -350,6 +350,30 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
    * @returns The realized text blocks
    */
   renderTemplate(template: string, params: Record<string, unknown>, ctx: RenderContext): ITextBlock[] {
+    // A phrase's variants arrive as templates (a `TemplateChoice`); each is
+    // read as this template is, and the `Choice` built from them is what the
+    // template's placeholder finds bound (ADR-196 §5: a producer builds it).
+    const bound = this.withBuiltChoices(params, ctx);
+
+    const tree = this.templateToPhrase(template, bound, ctx);
+
+    // Realize with the Assembler — the sole authority for article,
+    // agreement, punctuation, whitespace, reference, and case.
+    return this.assembler.realize(tree, ctx);
+  }
+
+  /**
+   * Read one template into a phrase tree: the perspective pre-pass, then the
+   * template parser. The two steps every template gets, whether it is a
+   * message's own text or one variant of a phrase.
+   *
+   * @param template the template text
+   * @param params the bindings its placeholders are read against
+   * @param ctx the per-message render context
+   * @returns the parsed phrase
+   * @throws PhraseParseError on an unbound param or a form the parser refuses
+   */
+  private templateToPhrase(template: string, params: Record<string, unknown>, ctx: RenderContext): Phrase {
     // Step 1: the perspective pre-pass, in the ACTOR's person (ADR-328 D4).
     // When the engine bound a non-player actor under the reserved key, the
     // `{You}` family and bare verbs become phrase forms anchored on that actor
@@ -365,11 +389,43 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
     // parse time on legacy ':' chains, unknown kinds, or unbound params).
     // Brackets are read with the story's registered names, which the engine
     // put on the render context (ADR-414 D4).
-    const tree = parsePhraseTemplate(resolved, params, ctx.brackets);
+    return parsePhraseTemplate(resolved, params, ctx.brackets);
+  }
 
-    // Step 3: Realize with the Assembler — the sole authority for article,
-    // agreement, punctuation, whitespace, reference, and case.
-    return this.assembler.realize(tree, ctx);
+  /**
+   * Replace each bound `TemplateChoice` with the `Choice` phrase built from
+   * its templates. Every variant is read with the message's other bindings
+   * (never its own key, so a variant cannot name the choice it belongs to),
+   * so a marker nobody bound in any variant fails the whole line here,
+   * before the Assembler picks one and advances the counter.
+   *
+   * @param params the message's bindings
+   * @param ctx the per-message render context
+   * @returns `params` itself when it binds no template choice; otherwise a
+   *   copy with each one replaced
+   * @throws PhraseParseError when a template choice has no template, or a
+   *   variant does not parse
+   */
+  private withBuiltChoices(params: Record<string, unknown>, ctx: RenderContext): Record<string, unknown> {
+    let built: Record<string, unknown> | undefined;
+    for (const [key, value] of Object.entries(params)) {
+      if (!isTemplateChoice(value)) continue;
+      if (value.templates.length === 0) {
+        throw new PhraseParseError(key, `{${key}}`, `'${key}' holds a phrase's variants, and there are none`);
+      }
+      const others = { ...params };
+      delete others[key];
+      const choice: Choice = {
+        kind: 'choice',
+        alternatives: value.templates.map((variant) => this.templateToPhrase(variant, others, ctx)),
+        selector: value.selector,
+        entityId: value.entityId,
+        messageKey: value.messageKey,
+      };
+      built ??= { ...params };
+      built[key] = choice;
+    }
+    return built ?? params;
   }
 
   /**

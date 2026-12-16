@@ -338,6 +338,20 @@ describe.skipIf(!testStories)('brackets in Chord prose reach the prose channels 
     });
   });
 
+  describe('a marker in a variant of a phrase with a strategy (OB-94)', () => {
+    it('is filled in on each pick, inside a bracket and outside one', async () => {
+      // The size pot is in the Back Room; the player comes back afterwards.
+      await game.say('north');
+      const first = await game.say('examine size pot');
+      expect(joinProseEntries(first)).toContain('You turn the size pot over.');
+      expect(spans(first)).toContainEqual({ className: 'sharpee-strong', text: 'the size pot' });
+      const second = await game.say('examine size pot');
+      expect(joinProseEntries(second)).toContain('You turn the size pot back.');
+      expect(spans(second)).not.toContainEqual({ className: 'sharpee-strong', text: 'the size pot' });
+      await game.say('south');
+    });
+  });
+
   describe('between them (OB-78)', () => {
     it('the story has used every name in the platform\'s list at least once', () => {
       const seen = new Set(game.everySpan().map((span) => span.className));

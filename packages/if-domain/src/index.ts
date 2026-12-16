@@ -54,6 +54,8 @@ export * from './sound/index.js';
 export * from './phrase.js';
 // Prose with brackets → a phrase (ADR-414 D1)
 export * from './prose-phrase.js';
+// A phrase's variants as templates (issue 943)
+export * from './template-choice.js';
 
 // Room-description snippet contracts (ADR-209)
 export * from './snippets.js';

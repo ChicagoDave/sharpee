@@ -15,6 +15,7 @@
 import { describe, expect, it } from 'vitest';
 import { compile, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
+import { isTemplateChoice, type TemplateChoice } from '@sharpee/if-domain';
 import { takingAction } from '@sharpee/stdlib';
 import { IFEntity, WorldModel, ActorTrait } from '@sharpee/world-model';
 import { ChordStory, createStory } from '../src';
@@ -208,20 +209,22 @@ function takeContextFor(world: WorldModel, player: IFEntity, target: IFEntity): 
   };
 }
 
-/** The veto must carry the phrase's arms as a Choice — never nothing (which renders the literal `{variants}` placeholder). */
+/**
+ * The veto must carry the phrase's arms — never nothing (which renders the
+ * literal `{variants}` placeholder). They cross as templates; the language
+ * provider builds the Choice from them when the line is rendered.
+ */
 function expectHeldFastChoice(validation: { valid: boolean; error?: string; params?: Record<string, unknown> }): void {
   expect(validation.valid).toBe(false);
   expect(validation.error).toBe('held-fast');
-  const choice = validation.params?.variants as
-    | { kind: string; selector: string; messageKey: string; entityId: string; alternatives: Array<{ kind: string; text: string }> }
-    | undefined;
+  const choice = validation.params?.variants as TemplateChoice | undefined;
   expect(choice).toBeDefined();
-  expect(choice!.kind).toBe('choice');
+  expect(isTemplateChoice(choice)).toBe(true);
   expect(choice!.selector).toBe('random'); // STRATEGY_SELECTOR['randomly']
   // Same Choice keying as a `phrase held-fast` statement — shared selection state.
   expect(choice!.entityId).toBe('chord');
   expect(choice!.messageKey).toBe('held-fast');
-  expect(choice!.alternatives.map((a) => a.text)).toEqual(['The first arm.', 'The second arm.']);
+  expect(choice!.templates).toEqual(['The first arm.', 'The second arm.']);
 }
 
 describe('refusal on a strategy phrase carries the Choice (GH #304)', () => {

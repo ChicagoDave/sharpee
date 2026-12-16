@@ -338,7 +338,7 @@ describe.skipIf(!testStories)('the prologue is rendered as its phrase and sent a
     });
     expect(await config('seeded/quay-prologue-cycling.story')).toMatchObject({
       messageId: 'quay-opening',
-      params: { variants: { kind: 'choice', selector: 'cycling', entityId: 'chord', messageKey: 'quay-opening' } },
+      params: { variants: { selector: 'cycling', entityId: 'chord', messageKey: 'quay-opening' } },
     });
   });
 });

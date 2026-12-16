@@ -9,6 +9,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { compile, PHRASEBOOK_REGISTRY } from '@sharpee/chord';
 import { phrasebookTemplateKey, type PhrasebookResolution } from '@sharpee/engine';
+import { isTemplateChoice, type TemplateChoice } from '@sharpee/if-domain';
 import { WorldModel, ActorTrait } from '@sharpee/world-model';
 import { createStory, PHRASEBOOK_DATA } from '../src';
 
@@ -139,16 +140,16 @@ describe('arbitration + live predicates (ADR-245 D3 / ADR-240)', () => {
 });
 
 describe('variant state per (book, key) — Choice keying (ADR-250 D5)', () => {
-  it('a multi-variant strategy entry carries a Choice keyed phrasebook.<book> / key', () => {
+  it('a multi-variant strategy entry carries its variants keyed phrasebook.<book> / key', () => {
     const cw = load();
     const hit = resolve(cw.world, 'cold-returns');
     expect(hit?.template).toBe('{variants}');
-    const choice = hit?.params?.variants as { kind: string; selector: string; entityId: string; messageKey: string; alternatives: unknown[] };
-    expect(choice.kind).toBe('choice');
+    const choice = hit?.params?.variants as TemplateChoice;
+    expect(isTemplateChoice(choice)).toBe(true);
     expect(choice.selector).toBe('firstTime');
     expect(choice.entityId).toBe('phrasebook.evening-voice');
     expect(choice.messageKey).toBe('cold-returns');
-    expect(choice.alternatives).toHaveLength(2);
+    expect(choice.templates).toHaveLength(2);
   });
 });
 

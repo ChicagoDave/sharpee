@@ -1,8 +1,10 @@
 /**
- * bracket-variants.test.ts — brackets in the prose the LOADER binds as a
- * value (ADR-414 D1): each variant of a phrase with a strategy (named by a
+ * bracket-variants.test.ts — brackets in the variants the loader hands on
+ * (ADR-414 D1): each variant of a phrase with a strategy (named by a
  * `phrase` statement, by the header's prologue, and written as a changed
- * standard message), and each variant of a `present` phrase.
+ * standard message), which it binds as a template the language provider
+ * reads (issue 943), and each variant of a `present` phrase, which it binds
+ * as a value with its brackets read.
  *
  * The story is compiled by the real compiler, loaded by the real loader and
  * played on a real `GameEngine`; what is read is the decorations on the
@@ -11,15 +13,14 @@
  * description, and its `present` phrase has one text), so this story does.
  *
  * Behavior Statement (the loader's bind sites):
- *   DOES   bind each variant as the phrase its brackets read to, so the
- *          variant the strategy picks reaches the prose with its spans, and
- *          the next pick with its own.
+ *   DOES   hand each variant on so that the one the strategy picks reaches
+ *          the prose with its spans, and the next pick with its own.
  *   WHEN   a strategy phrase's params are staged (`phraseTemplateParams`),
  *          a changed message's template is derived (`derivePhraseTemplate`),
  *          or a `present` entry is registered (`registerPresentEntries`).
  *   REJECTS never — a bracket whose name is in neither list stays as typed,
- *          and the loader logs a `[brackets]` warning each time the phrase
- *          is staged.
+ *          and a `[brackets]` warning is logged each time the line is
+ *          rendered (every variant is read at each render).
  *
  * Public interface: none (a test file).
  * Owner context: story-loader tests.
@@ -190,7 +191,7 @@ describe('brackets in the variants the loader binds (ADR-414 D1)', () => {
     expect(joinProseEntries(second)).toContain('The bell swings right.');
   });
 
-  it('a compiled story holding an unregistered bracket (one the compiler would refuse) prints it as typed, and the loader warns each time the phrase is staged', async () => {
+  it('a compiled story holding an unregistered bracket (one the compiler would refuse) prints it as typed, and a warning is logged each time the line is rendered', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     // The compiler refuses this bracket, so a compiled story can only hold
     // it if it was written by hand or by an older compiler.
@@ -202,8 +203,8 @@ describe('brackets in the variants the loader binds (ADR-414 D1)', () => {
     const second = await say('push bell');
     expect(joinProseEntries(second)).toContain('The bell swings right, [nope:oddly].');
     expect(spans(second).map((span) => span.className)).not.toContain('nope');
-    // Every variant is bound when the phrase is staged, so the warning comes
-    // with each staging, whichever variant is then picked.
+    // Every variant is read when the line is rendered, so the warning comes
+    // with each render, whichever variant is then picked.
     expect(bracketWarnings(warn)).toHaveLength(2);
     expect(bracketWarnings(warn)[0]).toContain(`story 'variants'`);
     expect(bracketWarnings(warn)[0]).toContain('"[nope:oddly]" is printed as typed');

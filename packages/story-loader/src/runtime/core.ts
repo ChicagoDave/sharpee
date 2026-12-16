@@ -24,7 +24,7 @@
  *   save key exists for either.
  *
  * Public interface: RuntimeCore, RuntimeHost, ExecContext, RefusalVeto,
- * SchedulerTick, SchedulerDaemon, STRATEGY_SELECTOR, ChordBehaviorTrait,
+ * SchedulerTick, SchedulerDaemon, STRATEGY_SELECTOR, templateChoiceOf, ChordBehaviorTrait,
  * TOPIC_GERUNDS, topicGerundServes, toEffect, knownTopicsIn, MOVE_ARRIVAL_DEPTH_CAP, ACT_DEPTH_CAP.
  * Owner context: @sharpee/story-loader.
  *
@@ -34,14 +34,15 @@
  * - ADR-207/208 — per-world, keyed registration.
  */
 import { dialogueTurn, type KindMembership } from '@sharpee/character';
-import { actionRoles, type ActionRoles, type IRCondition, type IREntity, type IRTimerClause, type IRTimerDef, type StoryIR } from '@sharpee/chord';
+import { actionRoles, type ActionRoles, type IRCondition, type IREntity, type IRPhrase, type IRTimerClause, type IRTimerDef, type StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Choice, StoryEndingKind } from '@sharpee/if-domain';
+import type { Choice, StoryEndingKind, TemplateChoice } from '@sharpee/if-domain';
 import type { ActResult, ActSlots } from '@sharpee/stdlib';
 import { type CapabilityEffect, type CapabilityValidationResult, type InterceptorResult, type ITrait, type TemperamentDef, TraitType, WorldModel } from '@sharpee/world-model';
 import { DecisionLedger } from '../decisions.js';
 import { EvalContext, Evaluator } from '../evaluator.js';
 import { worldIdOf } from '../identity.js';
+import { withLineBreaks } from '../text.js';
 import type { ConversationThreadsSection } from './conversation-threads.js';
 import type { DispatchVerbsSection } from './dispatch-verbs.js';
 import type { SettableSection } from './settable.js';
@@ -72,6 +73,38 @@ export const STRATEGY_SELECTOR: Record<string, Choice['selector']> = {
   sticky: 'sticky',
   'first-time': 'firstTime',
 };
+
+/**
+ * The variants of a phrase with more than one text, as the value its
+ * `{variants}` template binds: each variant a template (`{br}` mapped to a
+ * line break, `nothing` the empty variant), with the strategy and the
+ * counter's two keys. The language provider reads each template when the
+ * line is rendered and builds the `Choice` from them, so a marker or a
+ * bracket in a variant is read exactly as in a one-text phrase (issue 943).
+ *
+ * This is the one derivation, and it lives in the core because two sections
+ * share it: a `phrase` statement, a refusal, a prologue and channel
+ * narration reach it through the phrases section's `phraseTemplateParams`;
+ * a phrasebook entry and a changed standard message through the binding
+ * section.
+ *
+ * A phrase written with `or` and no strategy cycles (David, 2026-12-16), as
+ * the same form does in a `present` phrase and set into a description.
+ *
+ * @param phrase the IR phrase; it has a strategy or more than one variant
+ * @param counter the entity and key the choice's counter is filed under
+ * @returns the template choice to bind as `variants`
+ */
+export function templateChoiceOf(phrase: IRPhrase, counter: { entityId: string; messageKey: string }): TemplateChoice {
+  return {
+    // GH #572 (ADR-361 D5): a `nothing` variant is the explicit empty
+    // variant on every path — never the word "nothing" printed to the player.
+    templates: phrase.variants.map((variant) => (variant.text === 'nothing' ? '' : withLineBreaks(variant.text))),
+    selector: STRATEGY_SELECTOR[phrase.strategy ?? 'cycling'],
+    entityId: counter.entityId,
+    messageKey: counter.messageKey,
+  };
+}
 
 
 /** Marker trait carried by entities with compiled `on` clauses. */

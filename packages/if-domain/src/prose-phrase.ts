@@ -82,10 +82,11 @@ export function bracketsToPhrase(content: ReadonlyArray<TextContent>, leaf: (tex
  * Turn a piece of author prose into a phrase with its brackets read and no
  * marker read. Prose with no bracket gives the one atom it always gave.
  *
- * Call this where prose is bound as a value (a description, a strategy's
- * variant, a `present` or `detail` phrase). It is not for a name, for a
- * `verbatim` phrase's text, or for any other bound value: those stay opaque
- * (ADR-200, ADR-414 D1).
+ * Call this where prose is bound as a value (a description, a `present` or
+ * `detail` phrase). It is not for a name, for a `verbatim` phrase's text, or
+ * for any other bound value: those stay opaque (ADR-200, ADR-414 D1). Nor is
+ * it for a variant of a phrase a statement names, which is a template
+ * (`TemplateChoice`).
  *
  * @param text the prose as the author wrote it
  * @param options the bracket reader's options, and how whitespace is kept

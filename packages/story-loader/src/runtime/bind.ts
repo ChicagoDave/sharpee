@@ -17,14 +17,13 @@
  */
 import { type IRCondition, type IROnClause, type IRPhrase, PHRASEBOOK_REGISTRY } from '@sharpee/chord';
 import { type PhrasebookResolution, phrasebookTemplateKey } from '@sharpee/engine';
-import type { Choice, Phrase } from '@sharpee/if-domain';
 import { interceptorConsultingActionIds } from '@sharpee/stdlib';
 import { WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { aliasToActionMessageId } from '../message-alias-map.js';
 import { PHRASEBOOK_DATA } from '../phrasebook-data.js';
-import { proseVariant, storyBrackets, verbatimText, withLineBreaks } from '../text.js';
-import { STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
+import { verbatimText, withLineBreaks } from '../text.js';
+import { templateChoiceOf, type RuntimeCore } from './core.js';
 
 export class BindSection {
   constructor(private readonly core: RuntimeCore) {}
@@ -116,8 +115,9 @@ export class BindSection {
    * Derive the render-time template + bound params for an IR phrase body,
    * shared by phrasebook resolution and ADR-255 message overrides: a verbatim
    * or single-variant phrase becomes its literal template; a strategy/multi
-   * phrase becomes `{variants}` plus a Choice atom keyed by (counterEntityId,
-   * messageKey) so cycling/first-time/sticky counters stay per source+key.
+   * phrase becomes `{variants}` plus its variants as templates
+   * (`templateChoiceOf`), keyed by (counterEntityId, messageKey) so
+   * cycling/first-time/sticky counters stay per source+key.
    */
   private derivePhraseTemplate(
     entry: IRPhrase,
@@ -132,19 +132,10 @@ export class BindSection {
     } else if (entry.strategy === null && entry.variants.length === 1) {
       template = withLineBreaks(entry.variants[0].text);
     } else {
+      // The variants as templates, by the one derivation a `phrase`
+      // statement uses; the language provider builds the Choice at render.
       template = '{variants}';
-      if (entry.strategy) {
-        const choice: Choice = {
-          kind: 'choice',
-          // ADR-414 D1: a variant is author prose bound as a value; its
-          // brackets are read here.
-          alternatives: entry.variants.map((v): Phrase => proseVariant(v.text, storyBrackets(this.core.ir))),
-          selector: STRATEGY_SELECTOR[entry.strategy],
-          entityId: counterEntityId,
-          messageKey,
-        };
-        params.variants = choice;
-      }
+      params.variants = templateChoiceOf(entry, { entityId: counterEntityId, messageKey });
     }
     return { template, params };
   }

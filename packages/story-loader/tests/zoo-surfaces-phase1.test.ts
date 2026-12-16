@@ -16,7 +16,7 @@
 import { describe, expect, it } from 'vitest';
 import { compile, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Choice } from '@sharpee/if-domain';
+import type { TemplateChoice } from '@sharpee/if-domain';
 import { IdentityTrait, RoomTrait, TraitType, WorldModel, ActorTrait } from '@sharpee/world-model';
 import { ChordStory, createStory } from '../src';
 
@@ -94,9 +94,9 @@ end phrase
       data: { toRoom: hall },
     });
     const phraseEvent = events.find((e) => e.type === 'chord.phrase')!;
-    const variants = (phraseEvent.data as { params: { variants: Choice } }).params.variants;
-    expect(variants).toMatchObject({ kind: 'choice', selector, messageKey: 'mood' });
-    expect(variants.alternatives).toHaveLength(2);
+    const variants = (phraseEvent.data as { params: { variants: TemplateChoice } }).params.variants;
+    expect(variants).toMatchObject({ selector, messageKey: 'mood' });
+    expect(variants.templates).toHaveLength(2);
   });
 });
 

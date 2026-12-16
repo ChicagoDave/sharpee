@@ -1,6 +1,6 @@
 # Test set: signwriter
 
-**Carries**: OB-73 to OB-93
+**Carries**: OB-73 to OB-94
 **Read by** (each obligation names its readers by these letters):
 - **L**: `packages/story-loader/tests/brackets-real-path.test.ts` (the story on the real compiler, loader and engine)
 - **H**: `scripts/__tests__/brackets-heads.test.ts` (the command line, on the bundle)
@@ -46,6 +46,10 @@ A bracket is written `[name:words]`, or `[name]` for the two that hold no words.
 
 - OB-90: a phrase declared `verbatim` prints its brackets as typed, with the spaces it was written with, and carries no class but the one every verbatim phrase carries; the stencil card. Read by L, B, H.
 
+### A marker in a variant
+
+- OB-94: a value marker in a variant of a phrase with a strategy is filled in on each pick, inside a bracket and outside one; the size pot, examined twice, prints "You turn the size pot over." with the name styled, then "You turn the size pot back." (issue 943). Read by L, H.
+
 ### What each surface shows
 
 - OB-91: on the command line every styled run prints as its words alone; `[br]`, `center`, `right` and `indent` each start a new line; `[p]` leaves a blank line; and a test's claim on that text reads the same words. The shop sign prints as five lines, a blank line, two lines, a blank line and one line. Read by H, L.
@@ -72,7 +76,8 @@ A bracket is written `[name:words]`, or `[name]` for the two that hold no words.
 
 ## What the story's parts are for
 
-- Two rooms, the Shop and the Back Room. Everything but the brush is in the Shop; the Back Room exists for its `room name:` heading and to hold the brush.
+- Two rooms, the Shop and the Back Room. Everything but the brush and the size pot is in the Shop; the Back Room exists for its `room name:` heading and to hold the brush.
+- The size pot, in the Back Room: examining it speaks the cycling phrase `turned` with the pot bound to its marker (OB-94). It is its own thing so the gilt jar's output, which a reader pins whole, does not move.
 - The header's `description:` and `prologue:`, and `use chapters` with one chapter that begins when the game starts: the three parts of an opening that take prose.
 - The `define browser classes` block: the story's own two names, `gilt` and `chalk-hand`.
 - The sample board, the colour card, the ledger and the shop sign: four readable things, one for each family of platform names, each printing one phrase when read.

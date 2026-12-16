@@ -2569,9 +2569,10 @@ export declare function phrasebookTemplateKey(messageId: string): string;
 /**
  * The shape the story-loader's phrasebook evaluator returns (ADR-250 D4.3,
  * platform-adapted): the winning book's DERIVED template plus any params
- * the template needs bound — `variants` (a ready `Choice` atom keyed
- * `phrasebook.<book>` / key, so counters stay per (book, key) — D5) or
- * `text` (verbatim entries). Keeping the derivation loader-side preserves
+ * the template needs bound — `variants` (the entry's variants as templates,
+ * a `TemplateChoice` keyed `phrasebook.<book>` / key, so counters stay per
+ * (book, key) — D5; the language provider builds the `Choice`) or `text`
+ * (verbatim entries). Keeping the derivation loader-side preserves
  * the ADR-210 direction rule: the engine never learns Chord's IR shapes.
  */
 export interface PhrasebookResolution {
@@ -2581,7 +2582,7 @@ export interface PhrasebookResolution {
     key: string;
     /** The derived template (same derivation as registered phrases). */
     template: string;
-    /** Extra param bindings the template needs (variants Choice, verbatim text). */
+    /** Extra param bindings the template needs (the variants as templates, verbatim text). */
     params?: Record<string, unknown>;
 }
 /**

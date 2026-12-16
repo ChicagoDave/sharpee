@@ -124,6 +124,18 @@ describe('the command line prints brackets as words (ADR-414 D7)', () => {
     expect(printed['north'].startsWith('The Back Room\nShelves of tins, every one labelled.')).toBe(true);
   });
 
+  it('a marker in a variant of a cycling phrase is filled in on each pick (OB-94)', () => {
+    // Its own run: the same command is typed twice, and `printed` keys by command.
+    const run = runCli(['--exec', 'north/examine size pot/examine size pot', '--story', STORY, '--seed', '42']);
+    expect(run.status).toBe(0);
+    const turns = run.stdout.split(/^> /m).slice(2);
+    expect(turns).toHaveLength(2);
+    expect(turns[0]).toContain('You turn the size pot over.');
+    expect(turns[1]).toContain('You turn the size pot back.');
+    expect(run.stdout).not.toContain('{');
+    expect(run.stderr).not.toContain('[phrase]');
+  });
+
   it('no platform bracket is printed anywhere outside the verbatim phrase', () => {
     const everything = [opening, ...Object.entries(printed).filter(([command]) => command !== 'read stencil card').map(([, text]) => text)].join('\n');
     expect(everything).not.toMatch(/\[(em|strong|u|center|right|indent|color-yellow|npc|gilt|chalk-hand|br|p)[:=\]]/);

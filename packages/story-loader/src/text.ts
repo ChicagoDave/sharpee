@@ -11,9 +11,10 @@
  * as one atom the whitespace authority leaves alone, and it carries the
  * platform class that tells a browser to keep its spaces (ADR-413 D4).
  *
- * Prose the loader binds as a value (a strategy's variant, a `present`
- * phrase) has its brackets read here, with the story's registered names
- * (ADR-414 D1).
+ * Prose the loader binds as a value (a `present` phrase's text) has its
+ * brackets read here, with the story's registered names (ADR-414 D1). A
+ * variant of a phrase a statement names is not bound as a value: it is a
+ * template the language provider reads (`templateChoiceOf`, issue 943).
  *
  * Public interface: withLineBreaks(), verbatimText(), VERBATIM_CLASS,
  * storyBrackets(), proseVariant().
@@ -51,11 +52,13 @@ export function storyBrackets(ir: StoryIR): BracketReadOptions {
 }
 
 /**
- * The phrase for one piece of prose the loader binds as a value: a variant
- * of a phrase with a strategy, or a `present` phrase's text. `{br}` becomes
- * a line break and brackets are read; no other marker is.
+ * The phrase for one piece of prose the loader binds as a value: a
+ * `present` phrase's text, one variant at a time. `{br}` becomes a line
+ * break and brackets are read; no other marker is, because nothing binds a
+ * marker on that path.
  *
- * Not for a `verbatim` phrase's text, which is bound whole by `verbatimText`.
+ * Not for a `verbatim` phrase's text, which is bound whole by `verbatimText`,
+ * and not for a variant of a phrase a statement names, which is a template.
  *
  * @param text the variant's text as the compiler kept it
  * @param brackets the story's bracket options (`storyBrackets`)

@@ -11,6 +11,7 @@
 import { describe, expect, it } from 'vitest';
 import { compile } from '@sharpee/chord';
 import { phrasebookTemplateKey, type PhrasebookResolution } from '@sharpee/engine';
+import { isTemplateChoice, type TemplateChoice } from '@sharpee/if-domain';
 import { WorldModel, ActorTrait } from '@sharpee/world-model';
 import { createStory } from '../src';
 
@@ -40,15 +41,15 @@ describe('override message resolves on the platform message id (ADR-255 D6)', ()
     expect(hit!.key).toBe('if.action.taking.fixed_in_place');
   });
 
-  it('a cycling override binds a `{variants}` Choice atom (full parity — D1)', () => {
+  it('a cycling override binds its variants, as templates, to `{variants}` (full parity — D1)', () => {
     const { world } = load(
       'override message taking-fixed-in-place, cycling\n  It will not budge.\nor\n  You heave; it stays bolted.\nend override\n',
     );
     const hit = resolve(world, 'if.action.taking.fixed_in_place')!;
     expect(hit.template).toBe('{variants}');
-    const choice = hit.params?.variants as { kind: string; alternatives: unknown[]; selector: string; messageKey: string };
-    expect(choice.kind).toBe('choice');
-    expect(choice.alternatives).toHaveLength(2);
+    const choice = hit.params?.variants as TemplateChoice;
+    expect(isTemplateChoice(choice)).toBe(true);
+    expect(choice.templates).toEqual(['It will not budge.', 'You heave; it stays bolted.']);
     expect(choice.selector).toBe('cycling');
     // Counter keyed by the message id so cycling stays per-message.
     expect(choice.messageKey).toBe('if.action.taking.fixed_in_place');

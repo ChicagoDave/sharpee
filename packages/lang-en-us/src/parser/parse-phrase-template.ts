@@ -48,7 +48,7 @@
  *    AT PARSE TIME (never a silent `Empty` at realize time). (AC-8, AC-11)
  */
 
-import { bracketsToPhrase, type Phrase, type NounPhrase, type Slot } from '@sharpee/if-domain';
+import { bracketsToPhrase, isTemplateChoice, type Phrase, type NounPhrase, type Slot } from '@sharpee/if-domain';
 import { readBrackets, type BracketReadOptions } from '@sharpee/text-blocks';
 import { englishWords } from '../data/words.js';
 
@@ -67,8 +67,9 @@ const ARTICLE_HINTS: Record<string, NounPhrase['articleType']> = {
 
 /**
  * Recognized `kind:` heads → the reserved (stub) `Phrase` kind they route to.
- * Empty for now: `slot` parses through `parseSlot`; the remaining stubs
- * (`optional` / `choice`, ADR-196) populate this when their parse rules land.
+ * Empty, and `optional` / `choice` will not be added: ADR-196 §5 decided
+ * there is no parser route for them. A producer builds the phrase and binds
+ * it to a param the template names (`slot` parses through `parseSlot`).
  */
 const KIND_PREFIXES: Record<string, Phrase['kind']> = {};
 
@@ -433,6 +434,12 @@ function parsePlaceholder(inner: string, template: string, params: Record<string
 
   if (!(name in params)) {
     throw new PhraseParseError(name, template, `param '${name}' is not bound`);
+  }
+  // A phrase's variants reach a placeholder as the `Choice` the language
+  // provider built from them. One that arrives still as templates came from a
+  // caller that skipped the provider, and has no reading as a noun.
+  if (isTemplateChoice(params[name])) {
+    throw new PhraseParseError(name, template, `param '${name}' holds a phrase's variants that were not built into a choice`);
   }
   return bindNounPhrase(params[name], articleType, capitalize);
 }
