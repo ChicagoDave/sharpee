@@ -157,13 +157,49 @@ describe('info / ifid renderers', () => {
     expect(meta.getAttribute('data-ifid')).toBe('ABCD-1234');
   });
 
-  it('prologue renders one sharpee-prologue paragraph per blank-line chunk', () => {
+  // The prologue's value is a list of prose entries (ADR-413 D2), drawn by
+  // the paragraph builder turn prose uses (D3).
+  it('prologue draws one paragraph per entry: a prose paragraph that also carries sharpee-prologue', () => {
     const r = createPrologueChannelRenderer(meta);
-    r.onValue('Long ago.\n\nFar away.', replaceText);
+    r.onValue([{ content: ['Long ago.'] }, { content: ['Far away.'] }], replaceJson);
     const paras = meta.querySelectorAll('p.sharpee-prologue');
     expect(paras.length).toBe(2);
     expect(paras[0].textContent).toBe('Long ago.');
     expect(paras[1].textContent).toBe('Far away.');
+    expect(Array.from(paras).map((p) => p.className)).toEqual([
+      'main-entry sharpee-prologue',
+      'main-entry sharpee-prologue',
+    ]);
+  });
+
+  it('prologue marks a flush line tight, draws a decoration as its span, and names the phrase an entry came from', () => {
+    const r = createPrologueChannelRenderer(meta);
+    r.onValue(
+      [
+        { content: ['The last ferry left an hour ago,'], source: { messageId: 'quay-opening' } },
+        {
+          content: ['and someone has to light the ', { className: 'sharpee-em', content: ['lamp'] }, '.'],
+          tight: true,
+          className: 'story-verse',
+          source: { messageId: 'quay-opening' },
+        },
+      ],
+      replaceJson,
+    );
+
+    const paras = meta.querySelectorAll('p.sharpee-prologue');
+    expect(paras[0].classList.contains('main-entry--tight')).toBe(false);
+    expect(paras[1].className).toBe('main-entry main-entry--tight story-verse sharpee-prologue');
+    expect(paras[1].querySelector('span.sharpee-em')?.textContent).toBe('lamp');
+    expect(paras[1].textContent).toBe('and someone has to light the lamp.');
+    expect(paras[1].getAttribute('data-message-id')).toBe('quay-opening');
+  });
+
+  it('prologue keeps a verse line\'s leading spaces in the paragraph\'s text', () => {
+    const r = createPrologueChannelRenderer(meta);
+    r.onValue([{ content: ['The last ferry left'] }, { content: ['    an hour ago,'], tight: true }], replaceJson);
+
+    expect(meta.querySelectorAll('p.sharpee-prologue')[1].textContent).toBe('    an hour ago,');
   });
 
   it('prologue is appended after what the log holds, and a value already printed is not printed again', () => {
@@ -172,10 +208,11 @@ describe('info / ifid renderers', () => {
     meta.appendChild(earlier);
     const r = createPrologueChannelRenderer(meta);
 
-    r.onValue('Long ago.', replaceText);
-    // The channel sends its value on every packet from here on.
-    r.onValue('Long ago.', replaceText);
-    r.onValue('Long ago.', replaceText);
+    r.onValue([{ content: ['Long ago.'] }], replaceJson);
+    // The channel sends its value on every packet from here on: an equal
+    // list, not the same array.
+    r.onValue([{ content: ['Long ago.'] }], replaceJson);
+    r.onValue([{ content: ['Long ago.'] }], replaceJson);
 
     expect(Array.from(meta.children).map((el) => el.textContent)).toEqual(['The Quay', 'Long ago.']);
   });
@@ -184,17 +221,29 @@ describe('info / ifid renderers', () => {
     const r = createPrologueChannelRenderer(meta);
     r.adoptPrinted();
 
-    r.onValue('Long ago.', replaceText);
-    r.onValue('Long ago.', replaceText);
+    r.onValue([{ content: ['Long ago.'] }], replaceJson);
+    r.onValue([{ content: ['Long ago.'] }], replaceJson);
 
     expect(meta.querySelectorAll('p.sharpee-prologue')).toHaveLength(0);
   });
 
-  it('prologue ignores empty and non-string values', () => {
+  it('prologue draws nothing for an empty list, a missing value, or a string', () => {
     const r = createPrologueChannelRenderer(meta);
-    r.onValue('', replaceText);
-    r.onValue(undefined, replaceText);
+    r.onValue([], replaceJson);
+    r.onValue(undefined, replaceJson);
+    // A save made before the entries holds a string; no reader takes it.
+    r.onValue('Long ago.\n\nFar away.', replaceJson);
     expect(meta.querySelectorAll('p').length).toBe(0);
+  });
+
+  it('prologue adoption is not spent by a value that is not a prologue', () => {
+    const r = createPrologueChannelRenderer(meta);
+    r.adoptPrinted();
+
+    r.onValue('Long ago.', replaceJson);
+    r.onValue([{ content: ['Long ago.'] }], replaceJson);
+
+    expect(meta.querySelectorAll('p.sharpee-prologue')).toHaveLength(0);
   });
 
   // The bug this pins: ADR-300 D6/D12 moved the banner onto its own channel and

@@ -84,8 +84,52 @@ describe('dotted-path addressing into records (ADR-300 D13)', () => {
 
   it('addresses the channel as a whole when no path is given', () => {
     expect(
-      checkChannelAssertion(contains('prologue', [], 'rain'), captured({ prologue: ['The rain fell.'] })).passed,
+      checkChannelAssertion(contains('mood', [], 'rain'), captured({ mood: ['The rain fell.'] })).passed,
     ).toBe(true);
+  });
+});
+
+describe('a channel that carries prose entries is read as the text a player sees (ADR-413 D2, D3)', () => {
+  // The prologue's value as each capture path holds it: one list of entries.
+  const PROLOGUE = [
+    [
+      { content: ['"Light the lamp," she said.'], source: { messageId: 'quay-opening' } },
+      { content: ['Nobody else on the ', { className: 'sharpee-em', content: ['quay'] }, ' knows how.'], tight: true },
+    ],
+  ];
+
+  it('a claim written before the entries still passes: any entry may hold the words', () => {
+    const result = checkChannelAssertion(contains('prologue', [], 'she said'), captured({ prologue: PROLOGUE }));
+    expect(result.passed).toBe(true);
+  });
+
+  it('matches through a quotation mark, which the entry\'s JSON would escape', () => {
+    const result = checkChannelAssertion(
+      contains('prologue', [], '"Light the lamp," she said.'),
+      captured({ prologue: PROLOGUE }),
+    );
+    expect(result.passed).toBe(true);
+  });
+
+  it('matches across a decoration, which the entry\'s JSON would split', () => {
+    const result = checkChannelAssertion(
+      contains('prologue', [], 'on the quay knows how'),
+      captured({ prologue: PROLOGUE }),
+    );
+    expect(result.passed).toBe(true);
+  });
+
+  it('fails when no entry holds the words, and does not match the entry\'s own field names', () => {
+    const missing = checkChannelAssertion(contains('prologue', [], 'the tide was out'), captured({ prologue: PROLOGUE }));
+    expect(missing.passed).toBe(false);
+    expect(missing.message).toMatch(/does not contain "the tide was out"/);
+    // `tight`, `source` and `messageId` are structure, not something the story said.
+    for (const fieldName of ['tight', 'messageId', 'quay-opening', 'sharpee-em']) {
+      expect(
+        checkChannelAssertion(contains('prologue', [], fieldName), captured({ prologue: PROLOGUE })).passed,
+        fieldName,
+      ).toBe(false);
+    }
   });
 });
 

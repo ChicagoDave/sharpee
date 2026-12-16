@@ -98,6 +98,47 @@ describe("the bundle prints the opening in the story's order", () => {
   });
 });
 
+// The prologue is rendered as its phrase and printed by the rule turn prose
+// is printed by (ADR-413 D1 and D3; `quay.test-set.md` OB-68 to OB-71). Each
+// copy differs from `quay.story` only in its header's prologue and its phrase.
+describe('the bundle prints the prologue as its phrase', () => {
+  /** The prologue: everything the opening printed above the banner. */
+  const prologueOf = (copy: string): string => {
+    const { opening } = exec(copy, 'wait');
+    const banner = opening.indexOf(BANNER);
+    // PRECONDITION: the default opening prints the banner after the prologue.
+    expect(banner).toBeGreaterThan(-1);
+    return opening.slice(0, banner);
+  };
+  const PARAGRAPHS =
+    'The last ferry left an hour ago,\nand someone has to light the lamp.\n\nNobody else on the quay knows how.\n\n';
+
+  it('prose written in the header: {br} is a new line and a blank line a new paragraph (OB-68)', () => {
+    expect(prologueOf('quay-prologue-literal.story')).toBe(PARAGRAPHS);
+  });
+
+  it('a phrase name: the same phrase, with a blank line between its paragraphs and none at its {br} (OB-69)', () => {
+    expect(prologueOf('quay-prologue-paragraphs.story')).toBe(PARAGRAPHS);
+  });
+
+  it('a verbatim phrase: its lines, with the spaces they were written with (OB-70)', () => {
+    expect(prologueOf('quay-prologue-verse.story')).toBe(
+      'The last ferry left\n    an hour ago,\n        and someone has to light\n    the lamp.\n\n',
+    );
+  });
+
+  it('a cycling phrase: its first variant, here and again after a RESTART (OB-71)', () => {
+    const first = 'The last ferry left an hour ago, and someone has to light the lamp.\n\n';
+    expect(prologueOf('quay-prologue-cycling.story')).toBe(first);
+
+    const { rest } = exec('quay-prologue-cycling.story', 'wait/restart');
+    const afterRestart = rest.slice(rest.indexOf('The story restarts.'));
+    expect(afterRestart).toContain(first);
+    expect(afterRestart).not.toContain('The lamp has been cold since the last ferry left.');
+    expect(rest).not.toContain('variants');
+  });
+});
+
 describe('a RESTART opens the new game', () => {
   it('prints the opening again after the acknowledgement, in the story\'s order', () => {
     const { rest } = exec('quay-reordered.story', 'wait/restart');

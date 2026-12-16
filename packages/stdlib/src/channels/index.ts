@@ -67,6 +67,8 @@ export {
   STANDARD_CHANNELS,
   STANDARD_CHANNEL_IDS,
   STANDARD_CHANNEL_EVENTS,
+  // The block → entry projection the prose channels and the prologue share
+  toProseEntry,
   // Types
   type StandardChannelId,
   type BannerData,

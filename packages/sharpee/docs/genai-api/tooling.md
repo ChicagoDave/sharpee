@@ -1331,7 +1331,8 @@ export declare function runTranscript(transcript: Transcript, engine: GameEngine
  * `evaluateEmittedClaim`, `findEntity`,
  * `getEntityProperty`, `resolveValue`, `collectStrings`,
  * `captureEntityTraits`, `normalizeOutput`, `synthesizePolicyAssertions`,
- * `proseTextLinesOf`; the `WorldModel` seam; every shared type, re-exported.
+ * `proseTextLinesOf`, `firstStableProseLine`; the `WorldModel` seam; every
+ * shared type, re-exported.
  * Owner context: transcript-tester (testing tooling) — the home of the
  * assertion core; branch-tester imports it and carries no copy (D3).
  *
@@ -1582,6 +1583,21 @@ export declare function synthesizePolicyAssertions(policy: AutoAssertionPolicy, 
  * @returns the non-empty trimmed lines, in order
  */
 export declare function proseTextLinesOf(values: unknown[] | undefined): string[];
+/**
+ * The first line of a list of prose entries that is safe to pin (ADR-364
+ * D4): the text of the first entry that has text and holds no chosen run.
+ * A chosen run (`{ chosen: true, content }`, the wire's mark for text the
+ * world selected from alternatives) changes between games, so an entry that
+ * holds one at any depth is passed over whole.
+ *
+ * Written for the `prologue` channel's value (ADR-413 D2), which is one list
+ * of entries, where a strategy phrase's variant is a chosen run.
+ *
+ * @param entries one list of prose entries; anything else has no line, and
+ *   an element that is not an entry (a string, say) is passed over
+ * @returns the line, trimmed, or undefined when no entry is safe to pin
+ */
+export declare function firstStableProseLine(entries: unknown): string | undefined;
 ```
 
 ### channel-assert
@@ -1596,7 +1612,7 @@ export declare function proseTextLinesOf(values: unknown[] | undefined): string[
  * lines and the credits. D7 made a channel's value real structure; this is the
  * assertion tier catching up to it.
  *
- * Three things are load-bearing here and none is obvious:
+ * Four things are load-bearing here and none is obvious:
  *
  *  - **A path onto a list matches any element.** `banner.credits` has no index
  *    a test could usefully name, and asserting on position would break every
@@ -1608,8 +1624,12 @@ export declare function proseTextLinesOf(values: unknown[] | undefined): string[
  *    that stayed quiet is a fact worth pinning; conflating it with a channel
  *    that emitted `""` hides a cue that stopped firing.
  *
+ *  - **A prose entry is read as its text.** A `contains` on a channel that
+ *    carries prose entries matches the words a player sees, not the entry's
+ *    JSON, where a quotation mark is escaped and a decoration splits a line.
+ *
  * Public interface: `resolveChannelPath`, `checkChannelAssertion`,
- * `channelsReferencedBy`.
+ * `channelsReferencedBy`, `proseTextOf`.
  * Owner context: transcript-tester (testing tooling) — part of the assertion
  * core both testing runtimes evaluate their claims with (ADR-340 D1).
  *
@@ -1656,6 +1676,15 @@ export declare function checkChannelAssertion(assertion: Assertion, captured: Re
  * bookkeeping.
  */
 export declare function channelsReferencedBy(assertions: Iterable<Assertion>): string[];
+/**
+ * The text a player reads in a prose value: a string is itself, a content
+ * list is its pieces joined, and anything carrying `content` (a prose entry,
+ * a decoration, a chosen run) is its content's text. Anything else has none.
+ *
+ * @param value a prose entry, a piece of its content, or a list of either
+ * @returns the text, untrimmed
+ */
+export declare function proseTextOf(value: unknown): string;
 ```
 
 ### command-core

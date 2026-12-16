@@ -29,6 +29,7 @@ import {
   writeReportToFile
 } from './reporter.js';
 import { loadStory, findTranscripts, TestableGame } from './story-loader.js';
+import { openingPrologueText } from '@sharpee/bootstrap';
 import { TranscriptResult, TestRunResult } from './types.js';
 import { aggregateTestRun } from './aggregate.js';
 import { CoverageTracker, formatCoverageSummary, formatCoverageBreakdown } from './coverage.js';
@@ -294,10 +295,12 @@ const OPENING_CHANNELS = ['prologue', 'banner'];
 function printOpening(game: TestableGame): void {
   const parts: string[] = [];
   for (const packet of game.openingPackets) {
-    for (const id of OPENING_CHANNELS) {
-      const lines = packet.channels[id];
-      if (lines && lines.length > 0) parts.push(lines.join('\n'));
-    }
+    // The prologue is prose entries, turned to text by the rule every text
+    // head shares (ADR-413 D3); the banner's lines are this surface's own.
+    const prologue = openingPrologueText(packet);
+    if (prologue) parts.push(prologue);
+    const banner = packet.channels['banner'];
+    if (banner && banner.length > 0) parts.push(banner.join('\n'));
     if (packet.output) parts.push(packet.output);
   }
   if (parts.length > 0) console.log(parts.join('\n\n'));

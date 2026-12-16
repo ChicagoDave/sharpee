@@ -154,6 +154,26 @@ describe('the opening claims (open question D: prologue, title, description)', (
     expect(openingDefaultClaims(undefined, BOOT_CAPTURES)).toEqual([]);
   });
 
+  // The prologue is a list of prose entries (ADR-413 D2). The play feed
+  // spreads a list value into its capture, so a prologue of two paragraphs
+  // arrives as two entries.
+  it('claim the first line of a prologue that arrives as several entries, and none of a chosen one', () => {
+    const twoParagraphs = {
+      prologue: [
+        { content: ['The last ferry left an hour ago,'] },
+        { content: ['and someone has to light the lamp.'], tight: true },
+        { content: ['Nobody else on the quay knows how.'] },
+      ],
+    };
+    expect(openingDefaultClaims('room-name-and-description', twoParagraphs)).toEqual([
+      { id: 'prologue', contains: ['The last ferry left an hour ago,'] },
+    ]);
+
+    // A strategy phrase's variant is a chosen run, and is not pinned (ADR-364 D4).
+    const cycling = { prologue: [{ content: [{ chosen: true, content: ['The tide is out.'] }] }] };
+    expect(openingDefaultClaims('room-name-and-description', cycling)).toEqual([]);
+  });
+
   it('persist onto a fresh opening card and render as ordinary channel claims', () => {
     const model = new TreeSessionModel('mini', 42);
     const claims = openingDefaultClaims('room-name-and-description', BOOT_CAPTURES);

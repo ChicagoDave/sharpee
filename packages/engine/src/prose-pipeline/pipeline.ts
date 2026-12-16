@@ -37,11 +37,8 @@ import {
 } from './render-context.js';
 
 import type { HandlerContext } from './handlers/types.js';
-import {
-  phraseAvailable,
-  renderViaPhrase,
-  flattenBlocks,
-} from './phrase-render.js';
+import { phraseAvailable, renderViaPhrase } from './phrase-render.js';
+import { createBlocks } from './assemble.js';
 import { handleRoomDescription } from './handlers/room.js';
 import { handleRevealed } from './handlers/revealed.js';
 import {
@@ -57,7 +54,7 @@ import { handleImplicitTake } from './handlers/implicit-take.js';
 import { handleCommandFailed } from './handlers/command-failed.js';
 import { handleClientQuery } from './handlers/client-query.js';
 
-import type { IProsePipeline, SlotContributor, SlotEntry } from './types.js';
+import type { IProsePipeline, ProseSource, SlotContributor, SlotEntry } from './types.js';
 
 /**
  * ADR-328 D3, the client-facing half: copy an event's `presence` tag (and
@@ -223,7 +220,7 @@ export class ProsePipeline implements IProsePipeline {
    * Build the handler context a render pass needs: the language provider,
    * the world, and (when a world exists) the phrase-pipeline render-context
    * factory backed by the world's persistent text state (ADR-192 W2,
-   * ADR-196). Shared by `processTurn` and `renderPhraseText`.
+   * ADR-196). Shared by `processTurn` and `renderStandalone`.
    */
   private buildHandlerContext(): HandlerContext {
     const makeRenderContext = this.world
@@ -248,19 +245,56 @@ export class ProsePipeline implements IProsePipeline {
   }
 
   /**
-   * Render a single registered phrase / message id to plain text, outside
-   * the per-turn event flow — the ADR-298 prologue read point.
+   * Render one piece of prose to blocks outside the per-turn event flow:
+   * the prologue's read point (ADR-298 D3, ADR-413 D1).
    *
-   * @param messageId the phrase key / message id to render
-   * @returns the flattened text, or null when the phrase machinery is
-   *   unavailable or no template/phrasebook covers the id
+   * A registered message goes through `renderViaPhrase`, the path a `phrase`
+   * statement's event takes, with the params its template needs; a template
+   * string goes through the language provider's template path. Where the
+   * phrase machinery is not wired (a pipeline built with no world, or a
+   * provider with no template path), a template string is cut into blocks as
+   * inline text is, and a registered message cannot be rendered.
+   *
+   * @param source the prose: a template, or a registered message with its params
+   * @param blockKey the key stamped on the blocks
+   * @returns the realized blocks, or null when nothing can be rendered: the
+   *   id is covered by no template or phrasebook, the template fails to
+   *   parse (warned), or the result is empty
    */
-  renderPhraseText(messageId: string): string | null {
+  renderStandalone(source: ProseSource, blockKey: string): ITextBlock[] | null {
     const context = this.buildHandlerContext();
-    if (!phraseAvailable(context)) return null;
-    const blocks = renderViaPhrase(context, messageId, {}, messageId);
-    if (!blocks || blocks.length === 0) return null;
-    return flattenBlocks(blocks);
+    const blocks =
+      typeof source === 'string'
+        ? this.renderTemplateBlocks(context, source, blockKey)
+        : phraseAvailable(context)
+          ? renderViaPhrase(context, source.messageId, source.params ?? {}, blockKey)
+          : null;
+    return blocks && blocks.length > 0 ? blocks : null;
+  }
+
+  /**
+   * Realize a template string to blocks keyed `blockKey`.
+   *
+   * @param context the render pass's handler context
+   * @param template the template text
+   * @param blockKey the key stamped on the blocks
+   * @returns the blocks, or null when the template fails to parse (warned)
+   */
+  private renderTemplateBlocks(context: HandlerContext, template: string, blockKey: string): ITextBlock[] | null {
+    const provider = context.languageProvider;
+    if (!phraseAvailable(context) || typeof provider?.renderTemplate !== 'function') {
+      return createBlocks(blockKey, template);
+    }
+    try {
+      const blocks = provider.renderTemplate(template, {}, context.makeRenderContext!({}));
+      return blocks.map((block) => ({ ...block, key: blockKey }));
+    } catch (e) {
+      // An authoring error (an unbound placeholder, bad syntax): warn and
+      // render nothing, as `renderViaPhrase` does for a registered message.
+      // eslint-disable-next-line no-console
+      console.warn(`[phrase] renderTemplate(${JSON.stringify(blockKey)}) failed: ${(e as Error).message}`);
+      return null;
+    }
   }
 
   /**

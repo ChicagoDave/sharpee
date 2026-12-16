@@ -7,7 +7,7 @@
  * lines and the credits. D7 made a channel's value real structure; this is the
  * assertion tier catching up to it.
  *
- * Three things are load-bearing here and none is obvious:
+ * Four things are load-bearing here and none is obvious:
  *
  *  - **A path onto a list matches any element.** `banner.credits` has no index
  *    a test could usefully name, and asserting on position would break every
@@ -19,8 +19,12 @@
  *    that stayed quiet is a fact worth pinning; conflating it with a channel
  *    that emitted `""` hides a cue that stopped firing.
  *
+ *  - **A prose entry is read as its text.** A `contains` on a channel that
+ *    carries prose entries matches the words a player sees, not the entry's
+ *    JSON, where a quotation mark is escaped and a decoration splits a line.
+ *
  * Public interface: `resolveChannelPath`, `checkChannelAssertion`,
- * `channelsReferencedBy`.
+ * `channelsReferencedBy`, `proseTextOf`.
  * Owner context: transcript-tester (testing tooling) — part of the assertion
  * core both testing runtimes evaluate their claims with (ADR-340 D1).
  *
@@ -185,10 +189,43 @@ export function channelsReferencedBy(assertions: Iterable<Assertion>): string[] 
   return [...ids].sort();
 }
 
-/** A value as text, for `contains`. Objects render as stable JSON. */
+/**
+ * The text a player reads in a prose value: a string is itself, a content
+ * list is its pieces joined, and anything carrying `content` (a prose entry,
+ * a decoration, a chosen run) is its content's text. Anything else has none.
+ *
+ * @param value a prose entry, a piece of its content, or a list of either
+ * @returns the text, untrimmed
+ */
+export function proseTextOf(value: unknown): string {
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map(proseTextOf).join('');
+  if (value !== null && typeof value === 'object' && 'content' in value) {
+    return proseTextOf((value as { content: unknown }).content);
+  }
+  return '';
+}
+
+/** Whether a channel value is a prose entry: an object whose `content` is a list. */
+function isProseEntry(value: unknown): boolean {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value) &&
+    Array.isArray((value as { content?: unknown }).content)
+  );
+}
+
+/**
+ * A value as text, for `contains`. A prose entry reads as the text a player
+ * sees, so a claim on a channel that carries entries (the prose channels,
+ * and the prologue since ADR-413 D2) quotes the words and matches across a
+ * decoration and through a quotation mark. Other objects render as stable JSON.
+ */
 function textOf(value: unknown): string {
   if (typeof value === 'string') return value;
   if (value === null || value === undefined) return '';
+  if (isProseEntry(value)) return proseTextOf(value);
   if (typeof value === 'object') return JSON.stringify(value);
   return String(value);
 }

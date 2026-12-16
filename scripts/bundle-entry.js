@@ -375,8 +375,8 @@ Examples:
   function printOpening(game) {
     const parts = [];
     for (const packet of game.openingPackets) {
-      const prologue = packet.channels.prologue;
-      if (prologue && prologue.length > 0) parts.push(prologue.join('\n'));
+      const prologue = bootstrap.openingPrologueText(packet);
+      if (prologue) parts.push(prologue);
       const banner = bannerLines(packet.channels.banner);
       if (banner.length > 0) parts.push(banner.join('\n'));
       if (packet.output) parts.push(packet.output);

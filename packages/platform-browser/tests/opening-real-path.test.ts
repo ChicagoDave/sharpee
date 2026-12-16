@@ -12,12 +12,16 @@
  *
  * Record mode: `RECORD_OPENING_BASELINE=1` writes the recording instead of
  * comparing against it. It was run once, on the platform as it stood before
- * the change, and is never run again without a ruling. One ruling has been
- * made: on 2026-11-18 David ruled that the browser prints the prologue into
+ * the change, and is never run again without a ruling. Two rulings have been
+ * made. On 2026-11-18 David ruled that the browser prints the prologue into
  * the log in arrival order, and the recording was made again for that one
  * difference (the prologue's paragraph is the log's first entry and no
  * longer sits in a wrapper of its own ahead of it; every other line of the
- * recording is as it was).
+ * recording is as it was). On 2026-12-15 he ruled "yes, re-record it for the
+ * added class" (the prologue plan's Q4, ADR-413 D3), and the recording was
+ * made again the same day for that one difference: the prologue's paragraph
+ * is drawn as a prose paragraph and carries `main-entry` beside
+ * `sharpee-prologue`. No other line of the recording moved.
  *
  * The second suite is the opening as the engine runs it (ADR-404), on the
  * same real client and engine: the play feed's first record, the turn count
@@ -428,6 +432,75 @@ describe.skipIf(!testStories)('the opening the engine runs, in the browser (ADR-
     await page.client.executeCommand('take key');
 
     expect(document.querySelectorAll('.sharpee-chapter')).toHaveLength(1);
+  });
+
+  // The prologue is rendered as its phrase and drawn as prose entries
+  // (ADR-413 D1 to D3; `quay.test-set.md` OB-68 to OB-71). Each seeded copy
+  // differs from `quay.story` only in its header's prologue and its phrase.
+  /** The prologue's paragraphs as the log holds them, in order. */
+  const prologueParagraphs = (elements: DOMElements): { text: string; tight: boolean; proseParagraph: boolean }[] =>
+    Array.from(elements.textContent.querySelectorAll('p.sharpee-prologue')).map((el) => ({
+      text: el.textContent ?? '',
+      tight: el.classList.contains('main-entry--tight'),
+      proseParagraph: el.classList.contains('main-entry'),
+    }));
+
+  it('a prologue written in the header draws {br} as a flush line and a blank line as a new paragraph (OB-68)', async () => {
+    const page = await loadPage(seeded('quay-prologue-literal.story'), prefix('prologue-literal'));
+
+    expect(prologueParagraphs(page.elements)).toEqual([
+      { text: 'The last ferry left an hour ago,', tight: false, proseParagraph: true },
+      { text: 'and someone has to light the lamp.', tight: true, proseParagraph: true },
+      { text: 'Nobody else on the quay knows how.', tight: false, proseParagraph: true },
+    ]);
+    expect(document.body.textContent).not.toContain('{br}');
+  });
+
+  it('a prologue that names a phrase draws that phrase\'s paragraphs and its flush line (OB-69)', async () => {
+    const page = await loadPage(seeded('quay-prologue-paragraphs.story'), prefix('prologue-paragraphs'));
+
+    expect(prologueParagraphs(page.elements)).toEqual([
+      { text: 'The last ferry left an hour ago,', tight: false, proseParagraph: true },
+      { text: 'and someone has to light the lamp.', tight: true, proseParagraph: true },
+      { text: 'Nobody else on the quay knows how.', tight: false, proseParagraph: true },
+    ]);
+    // Each paragraph names the phrase it came from (ADR-333 D3).
+    const ids = Array.from(page.elements.textContent.querySelectorAll('p.sharpee-prologue'))
+      .map((el) => el.getAttribute('data-message-id'));
+    expect(ids).toEqual(['quay-opening', 'quay-opening', 'quay-opening']);
+    // And the prologue is still the log's first entry.
+    expect(logKinds(page.elements)[0]).toBe('prologue');
+  });
+
+  it('a prologue that names a verbatim phrase draws each line, with the spaces it was written with (OB-70)', async () => {
+    const page = await loadPage(seeded('quay-prologue-verse.story'), prefix('prologue-verse'));
+
+    expect(prologueParagraphs(page.elements)).toEqual([
+      { text: 'The last ferry left', tight: false, proseParagraph: true },
+      { text: '    an hour ago,', tight: true, proseParagraph: true },
+      { text: '        and someone has to light', tight: true, proseParagraph: true },
+      { text: '    the lamp.', tight: true, proseParagraph: true },
+    ]);
+  });
+
+  it('a prologue that names a cycling phrase draws a variant, and the same one after a RESTART (OB-71)', async () => {
+    vi.stubGlobal('confirm', () => true);
+    const page = await loadPage(seeded('quay-prologue-cycling.story'), prefix('prologue-cycling'));
+    const first = 'The last ferry left an hour ago, and someone has to light the lamp.';
+
+    expect(prologueParagraphs(page.elements).map((p) => p.text)).toEqual([first]);
+    expect(document.body.textContent).not.toContain('variants');
+
+    // A RESTART is a new game over a new world: the phrase starts over.
+    await page.client.executeCommand('restart');
+
+    const reopened = page.posted.at(-1)!;
+    // PRECONDITION: the last record is the new game's opening.
+    expect(reopened.opening).toBe(true);
+    const reprinted = Array.from(page.elements.textContent.querySelectorAll('p.sharpee-prologue'))
+      .filter((el) => el.getAttribute('data-turn') === String(reopened.turn))
+      .map((el) => el.textContent);
+    expect(reprinted).toEqual([first]);
   });
 
   it('a block that puts the prologue last prints it last, after the banner and the room, and never again', async () => {

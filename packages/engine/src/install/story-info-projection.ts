@@ -18,6 +18,8 @@
  *   tool writes onto the world.
  * - `prologue` is neither source's: `resolvePrologue` writes it when the
  *   opening routine reaches `show-prologue` (ADR-404), and never otherwise.
+ *   It is a list of prose entries, the shape turn prose travels in
+ *   (ADR-413 D2), and not a string.
  *
  * Only fields that have a value appear in the projection, so applying it
  * as a capability update never blanks a field the schema defaults.
@@ -42,7 +44,7 @@ export const STORY_INFO_SCHEMA = {
   version: { type: 'string', default: '' },
   ifid: { type: 'string', default: '' },
   description: { type: 'string', default: '' },
-  prologue: { type: 'string', default: '' },
+  prologue: { type: 'array', default: [] },
   buildDate: { type: 'string', default: '' },
   clientVersion: { type: 'string', default: '' },
 } as const;

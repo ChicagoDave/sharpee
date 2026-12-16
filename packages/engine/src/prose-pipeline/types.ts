@@ -25,6 +25,21 @@ import type { Phrase, RenderContext } from '@sharpee/if-domain';
 import type { WorldModel } from '@sharpee/world-model';
 
 /**
+ * Prose to render outside the per-turn event flow (ADR-413 D1): today the
+ * story's prologue, and nothing else.
+ *
+ * - A string is a template in the language provider's placeholder syntax,
+ *   rendered as a phrase body is: a blank line starts a paragraph, a single
+ *   newline starts a line that sits flush under the one before, and a
+ *   placeholder is read.
+ * - The object names a registered message and carries the bindings its
+ *   template needs. They are the provider's own binding map
+ *   (`LanguageProvider.renderMessage`'s `params`), built by whoever
+ *   registered the message; the engine passes them through unread.
+ */
+export type ProseSource = string | { messageId: string; params?: Record<string, unknown> };
+
+/**
  * A realize-time slot contributor (ADR-195 §3).
  *
  * Holds a turn `RenderContext` and stages slot contributions into the turn's
@@ -129,16 +144,21 @@ export interface IProsePipeline {
   registerSlotEntry(entry: SlotEntry): void;
 
   /**
-   * Render a single registered phrase / message id to plain text, outside
-   * the per-turn event flow — the ADR-298 prologue read point. Uses the
-   * same render-context construction as a turn, so phrase variants
-   * (cycling, randomly, first-time) resolve per their normal semantics.
+   * Render one piece of prose to blocks outside the per-turn event flow:
+   * the prologue's read point (ADR-298 D3, ADR-413 D1). It uses the same
+   * render-context construction as a turn, so a strategy phrase (cycling,
+   * randomly, first-time) picks by its normal rule and moves its counter in
+   * the world's text state, exactly once per call. Nothing else is written.
    *
-   * @param messageId the phrase key / message id to render
-   * @returns the flattened text, or null when no template or phrasebook
-   *   covers the id (callers degrade gracefully)
+   * @param source the prose: a template, or a registered message with the
+   *   params its template needs
+   * @param blockKey the key stamped on the blocks
+   * @returns the blocks as the phrase path realized them (paragraphs,
+   *   `tight` lines, decorations, and for a registered message its
+   *   `source`), or null when nothing can be rendered: no template or
+   *   phrasebook covers the id, or the template fails to parse (warned)
    */
-  renderPhraseText?(messageId: string): string | null;
+  renderStandalone?(source: ProseSource, blockKey: string): ITextBlock[] | null;
 
   /**
    * Tell the pipeline the installed story's story-event vocabulary

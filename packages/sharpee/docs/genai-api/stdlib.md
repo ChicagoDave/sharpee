@@ -4220,6 +4220,7 @@ export declare const channelRegistry: IChannelRegistry;
  * @see ADR-163 — Channel-Service Platform — §4, §5, §6
  */
 import type { IOChannel, ProseEntry, IStoryEnding, LocationHeadingValue } from '@sharpee/if-domain';
+import type { IBlockSource, TextContent } from '@sharpee/text-blocks';
 /**
  * Event types the standard channels listen for. Stories or extensions
  * that want to populate `death`, `endgame`, or `score_notify` emit
@@ -4249,6 +4250,23 @@ export declare const STANDARD_CHANNEL_EVENTS: {
     readonly GAME_LOST: "game.lost";
     readonly SCORE_CHANGED: "game.score_changed";
 };
+/**
+ * Project one text block into a `ProseEntry`. Shared by every prose
+ * channel's closure so the seven agree on entry shape by construction, and
+ * by the engine when it writes the prologue (ADR-413 D2), so the prologue's
+ * entries are the same shape by the same construction.
+ *
+ * @param block the block: its content, and the optional fields an entry carries
+ * @returns the entry, with each optional field present only when the block set it
+ */
+export declare function toProseEntry(block: {
+    content: ReadonlyArray<TextContent>;
+    tight?: boolean;
+    className?: string;
+    presence?: ProseEntry['presence'];
+    location?: string;
+    source?: IBlockSource;
+}): ProseEntry;
 /** `room-name` — the room title line. */
 export declare const roomNameChannel: IOChannel<ProseEntry>;
 /** `room-description` — the room's body prose. */
@@ -4404,16 +4422,20 @@ export interface BannerData {
  */
 export declare const bannerChannel: IOChannel<BannerData>;
 /**
- * `prologue` — replace-mode pre-banner prologue text (ADR-298 D3).
- * Closure reads `storyInfo.prologue` — resolved text the engine wrote
- * at story start (phrase references already resolved through the
- * phrase machinery) — and skips emission when absent or empty
- * (sparse-suppress, same pattern as `ifidChannel`). Emitted once in
- * practice: the value is set before the first packet and replace-mode
- * carries it unchanged. The platform's default client rendering order
- * places it before the banner.
+ * `prologue` — the story's prologue as prose entries (ADR-298 D3, ADR-413
+ * D2): the shape the prose channels carry, so paragraphs, flush lines, a
+ * verse's spaces, a chosen variant and decorations reach a client as they
+ * do for turn prose. Replace mode, a session fact (ADR-364 D1).
+ *
+ * The closure only reads `storyInfo.prologue`, which the engine's opening
+ * routine wrote at `show-prologue`; it renders nothing, so running it twice
+ * moves no phrase counter (ADR-163 invariant 4). It skips emission when no
+ * entries are held (the same pattern as `ifidChannel`). A value that is not
+ * a list of entries is not emitted either: a save made before ADR-413 holds
+ * a string there, and no reader takes the prologue as a string. The story's
+ * opening decides where its packet comes (ADR-404 decision 6).
  */
-export declare const prologueChannel: IOChannel<string>;
+export declare const prologueChannel: IOChannel<ProseEntry[]>;
 /**
  * `death` — event-mode death notification. Closure looks for the
  * canonical `if.event.player.died` event (ADR-224) in this turn's events

@@ -94,8 +94,9 @@ export const STANDARD_CHANNEL_EVENTS = {
  *    arrays per ADR-298 — the wire stays data-only, consumers join)
  *  - ifid — `StoryConfig.ifid`
  *  - description — `StoryConfig.description` or `StoryInfoTrait.description`
- *  - prologue — `StoryConfig.prologue`, resolved to text by the engine
- *    at story start (phrase references included, ADR-298 D3)
+ *  - prologue — `StoryConfig.prologue`, rendered as a phrase by the
+ *    engine's opening routine and held as prose entries (ADR-298 D3,
+ *    ADR-413 D1 and D2)
  *  - buildDate — `StoryConfig.buildDate` or `StoryInfoTrait.buildDate`
  *  - clientVersion — `StoryInfoTrait` (set by the host; a browser client
  *    stamps it after install)
@@ -110,7 +111,7 @@ interface StoryInfoData {
   version?: string;
   ifid?: string;
   description?: string;
-  prologue?: string;
+  prologue?: ProseEntry[];
   buildDate?: string;
   clientVersion?: string;
 }
@@ -129,9 +130,14 @@ function eventMessage(event: { data?: unknown }): string | undefined {
 
 /**
  * Project one text block into a `ProseEntry`. Shared by every prose
- * channel's closure so the seven agree on entry shape by construction.
+ * channel's closure so the seven agree on entry shape by construction, and
+ * by the engine when it writes the prologue (ADR-413 D2), so the prologue's
+ * entries are the same shape by the same construction.
+ *
+ * @param block the block: its content, and the optional fields an entry carries
+ * @returns the entry, with each optional field present only when the block set it
  */
-function toProseEntry(block: {
+export function toProseEntry(block: {
   content: ReadonlyArray<TextContent>;
   tight?: boolean;
   className?: string;
@@ -482,26 +488,28 @@ export const bannerChannel: IOChannel<BannerData> = {
 };
 
 /**
- * `prologue` — replace-mode pre-banner prologue text (ADR-298 D3).
- * Closure reads `storyInfo.prologue` — resolved text the engine wrote
- * at story start (phrase references already resolved through the
- * phrase machinery) — and skips emission when absent or empty
- * (sparse-suppress, same pattern as `ifidChannel`). Emitted once in
- * practice: the value is set before the first packet and replace-mode
- * carries it unchanged. The platform's default client rendering order
- * places it before the banner.
+ * `prologue` — the story's prologue as prose entries (ADR-298 D3, ADR-413
+ * D2): the shape the prose channels carry, so paragraphs, flush lines, a
+ * verse's spaces, a chosen variant and decorations reach a client as they
+ * do for turn prose. Replace mode, a session fact (ADR-364 D1).
+ *
+ * The closure only reads `storyInfo.prologue`, which the engine's opening
+ * routine wrote at `show-prologue`; it renders nothing, so running it twice
+ * moves no phrase counter (ADR-163 invariant 4). It skips emission when no
+ * entries are held (the same pattern as `ifidChannel`). A value that is not
+ * a list of entries is not emitted either: a save made before ADR-413 holds
+ * a string there, and no reader takes the prologue as a string. The story's
+ * opening decides where its packet comes (ADR-404 decision 6).
  */
-export const prologueChannel: IOChannel<string> = {
+export const prologueChannel: IOChannel<ProseEntry[]> = {
   id: 'prologue',
-  contentType: 'text',
+  contentType: 'json',
   mode: 'replace',
   emit: 'always',
   produce: (ctx) => {
-    const cap = readCapability<StoryInfoData>(ctx, 'storyInfo');
-    if (!cap || typeof cap.prologue !== 'string' || cap.prologue.length === 0) {
-      return undefined;
-    }
-    return cap.prologue;
+    const entries = readCapability<StoryInfoData>(ctx, 'storyInfo')?.prologue;
+    if (!Array.isArray(entries) || entries.length === 0) return undefined;
+    return entries;
   },
 };
 

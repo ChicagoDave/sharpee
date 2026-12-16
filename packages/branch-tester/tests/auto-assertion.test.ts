@@ -203,6 +203,40 @@ describe('synthesizeOpeningAssertions — the opening defaults (ADR-307 open que
     expect(claims.some((c) => c.channelPath?.includes('description'))).toBe(true);
   });
 
+  // The prologue is a list of prose entries (ADR-413 D2), and its claim is
+  // the first line no strategy chose (ADR-364 D4).
+  it('claims the same first line whether the capture holds the entries or one list of them', () => {
+    const entries = [
+      { content: ['The last ferry left an hour ago,'] },
+      { content: ['and someone has to light the lamp.'], tight: true },
+    ];
+    const claimOf = (prologue: unknown[]) =>
+      synthesizeOpeningAssertions('room-name-and-description', { prologue }).map((c) => c.value);
+
+    // The browser's play feed spreads the list; bootstrap keeps it whole.
+    expect(claimOf(entries)).toEqual(['The last ferry left an hour ago,']);
+    expect(claimOf([entries])).toEqual(['The last ferry left an hour ago,']);
+  });
+
+  it('passes over an entry a strategy chose, and claims the first line that is the same in every game', () => {
+    const prologue = [[
+      { content: [{ chosen: true, content: ['The tide is out.'] }] },
+      { content: ['The lamp is cold all the same.'] },
+    ]];
+
+    expect(synthesizeOpeningAssertions('room-name-and-description', { prologue })).toEqual([
+      { type: 'channel-contains', channelId: 'prologue', value: 'The lamp is cold all the same.' },
+    ]);
+  });
+
+  it('claims nothing of a prologue that is all chosen text, or that is not a list of entries', () => {
+    const allChosen = [[{ content: ['Tonight ', { chosen: true, content: ['the tide is out.'] }] }]];
+
+    expect(synthesizeOpeningAssertions('room-name-and-description', { prologue: allChosen })).toEqual([]);
+    // A string is what the channel carried before ADR-413; no reader takes it.
+    expect(synthesizeOpeningAssertions('room-name-and-description', { prologue: ['The tide is out.'] })).toEqual([]);
+  });
+
   it('claims prologue, title, and description from the boot captures', () => {
     expect(synthesizeOpeningAssertions('room-name-and-description', BOOT_CAPTURES)).toEqual([
       {

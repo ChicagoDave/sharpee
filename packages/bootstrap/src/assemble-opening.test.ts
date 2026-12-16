@@ -22,11 +22,13 @@ import type { WorldModel } from '@sharpee/world-model';
 // Loaded through Node's resolver from the built dist, as the restart suite
 // beside this file does and for the same reason.
 const nodeRequire = createRequire(__filename);
-const { assembleGame } = nodeRequire('../dist/index.js') as typeof import('./index.js');
+const { assembleGame, openingPrologueText } = nodeRequire('../dist/index.js') as typeof import('./index.js');
 const { EntityType, ActorTrait, IdentityTrait, RoomTrait } =
   nodeRequire('@sharpee/world-model') as typeof import('@sharpee/world-model');
 
 const PROLOGUE = 'The tide was out, and the lamp was cold.';
+/** The prologue as the `prologue` channel carries it: prose entries (ADR-413 D2). */
+const PROLOGUE_ENTRIES = [{ content: [PROLOGUE] }];
 
 /**
  * A one-room story with a prologue and, when given, a stated opening.
@@ -34,8 +36,14 @@ const PROLOGUE = 'The tide was out, and the lamp was cold.';
  * @param failingOpening when true, the story registers a plugin whose
  *   opening hook throws, so the engine's opening fails after the prologue
  *   and the banner have been sent
+ * @param prologue the story's prologue template
  */
-function makeStory(title: string, opening?: readonly OpeningRoutine[], failingOpening = false): Story {
+function makeStory(
+  title: string,
+  opening?: readonly OpeningRoutine[],
+  failingOpening = false,
+  prologue = PROLOGUE,
+): Story {
   let startRoomId: string | undefined;
   return {
     ...(failingOpening
@@ -58,7 +66,7 @@ function makeStory(title: string, opening?: readonly OpeningRoutine[], failingOp
       authors: ['tester'],
       version: '1.0.0',
       description: 'The opening on the bootstrap handle',
-      prologue: PROLOGUE,
+      prologue,
     },
     ...(opening !== undefined ? { opening } : {}),
     createPlayer(world: WorldModel) {
@@ -98,7 +106,8 @@ describe('LoadedGame.runOpening', () => {
     const firstLook = await game.runOpening();
 
     expect(game.openingPackets.map(partOf)).toEqual(['prologue', 'banner', 'look']);
-    expect(game.openingPackets[0].channels['prologue']).toEqual([PROLOGUE]);
+    expect(game.openingPackets[0].channelValues['prologue']).toEqual([PROLOGUE_ENTRIES]);
+    expect(openingPrologueText(game.openingPackets[0])).toBe(PROLOGUE);
     expect(bannerTitle(game.openingPackets[1])).toBe('The Lamp');
     expect(game.openingPackets[2].output).toContain('A round room around a cold lamp.');
     // The prologue and the banner are not prose: the returned text is the look.
@@ -109,8 +118,27 @@ describe('LoadedGame.runOpening', () => {
     expect(game.lastOutput).toBe(firstLook);
     expect(game.lastTurnResult?.success).toBe(true);
     expect(game.lastEvents.length).toBeGreaterThan(0);
-    expect(game.lastChannels['prologue']).toEqual([PROLOGUE]);
-    expect(game.lastChannelValues['prologue']).toEqual([PROLOGUE]);
+    expect(game.lastChannelValues['prologue']).toEqual([PROLOGUE_ENTRIES]);
+  });
+
+  it('gives the prologue as text by the prose rule: a blank line between paragraphs, one newline before a flush line', async () => {
+    const game = assembleGame(
+      makeStory(
+        'The Lamp',
+        undefined,
+        false,
+        'The last ferry left an hour ago,\nand someone has to light the lamp.\n\nNobody else on the quay knows how.',
+      ),
+    );
+
+    await game.runOpening();
+
+    expect(openingPrologueText(game.openingPackets[0])).toBe(
+      'The last ferry left an hour ago,\nand someone has to light the lamp.\n\nNobody else on the quay knows how.',
+    );
+    // The banner's and the look's packets carry no prologue.
+    expect(openingPrologueText(game.openingPackets[1])).toBe('');
+    expect(openingPrologueText(game.openingPackets[2])).toBe('');
   });
 
   it("records a reordered opening in the story's order", async () => {
@@ -136,7 +164,7 @@ describe('LoadedGame.runOpening', () => {
 
     await game.runOpening();
     const boot = game.bootChannelValues;
-    expect(boot['prologue']).toEqual([PROLOGUE]);
+    expect(boot['prologue']).toEqual([PROLOGUE_ENTRIES]);
     expect((boot['banner'][0] as { title: string }).title).toBe('The Lamp');
 
     const bootBefore = JSON.stringify(boot);

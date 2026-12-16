@@ -31,11 +31,12 @@ import {
   type ActSlots,
   type ActResult,
   ENGINE_VERSION,
+  toProseEntry,
 } from '@sharpee/stdlib';
 import { type LanguageProvider, type IEventProcessorWiring, type ClientCapabilities, type ISound, type Parser } from '@sharpee/if-domain';
 import { IProsePipeline, ProsePipeline, type SlotContributor, type SlotEntry } from './prose-pipeline/index.js';
 import type { ITextBlock } from '@sharpee/text-blocks';
-import { ChannelService } from '@sharpee/channel-service';
+import { ChannelService, joinProseEntries } from '@sharpee/channel-service';
 import { type ISemanticEvent, type ISystemEvent, type IGenericEventSource, createSemanticEventSource, createGenericEventSource, type ISaveData, type ISaveRestoreHooks, type ISaveResult, type IRestoreResult, type ISerializedEvent, type ISerializedTurn, type IEngineState, type ISaveMetadata, type IRestoreReconciliation, type ISerializedParserState, type IPlatformEvent, type ISemanticEventSource, GameEventType, createGameInitializingEvent, createGameInitializedEvent, createGameStartingEvent, createGameStartedEvent, createGameEndingEvent, createGameEndedEvent, createGameWonEvent, createGameLostEvent, createGameQuitEvent, createGameAbortedEvent, createGameResumedEvent, createPcSwitchedEvent, getUntypedEventData, deriveStreamSeed, createSystemEvent, Subsystems } from '@sharpee/core';
 import { EngineRandomService } from './session/engine-random-service.js';
 
@@ -110,6 +111,12 @@ export const DEFAULT_TEXT_CAPABILITIES: ClientCapabilities = {
  * promoting it there is a one-line change if a second reporter appears.
  */
 const ENGINE_SUBSYSTEM = 'engine';
+
+/**
+ * The key stamped on the prologue's blocks. They never join a turn's blocks:
+ * `resolvePrologue` writes them to the `storyInfo` capability as entries.
+ */
+const PROLOGUE_BLOCK_KEY = 'prologue';
 
 /**
  * The serializable shape of a caught error, for a system event's data.
@@ -793,30 +800,29 @@ export class GameEngine implements StoryEngine {
   }
 
   /**
-   * Resolve `StoryConfig.prologue` (ADR-298 D3) into the `storyInfo`
-   * capability — stdlib's `prologueChannel` projects the resolved text.
-   * Called by the opening routine at `show-prologue` (ADR-404) and by
-   * nothing else: an engine whose opening never runs writes no prologue.
-   * A literal (or plain string) is itself; a `phrase-ref` renders through
-   * the prose pipeline's phrase machinery, so variants (cycling, randomly,
-   * first-time) resolve per their normal semantics. Absent or unresolvable
-   * values write nothing (sparse-suppress — the channel skips emission).
+   * Render `StoryConfig.prologue` and write it into the `storyInfo`
+   * capability as prose entries (ADR-298 D3, ADR-413 D1 and D2), where
+   * stdlib's `prologueChannel` reads it. Called by the opening routine at
+   * `show-prologue` (ADR-404) and by nothing else: an engine whose opening
+   * never runs writes no prologue.
    *
-   * @returns whether any text was written
+   * The prologue is rendered by the prose pipeline as a phrase is, so it
+   * keeps its paragraphs, its flush lines, a `verbatim` phrase's spaces, a
+   * strategy phrase's chosen variant and any decoration. Rendering a
+   * strategy phrase moves its counter in the world's text state, once.
+   *
+   * @returns whether a prologue was written. False, with nothing written,
+   *   when the story has none, when it cannot be rendered (the pipeline
+   *   warns), and when what was rendered has no text in it.
    */
   private resolvePrologue(): boolean {
     const prologue = this.story?.config.prologue;
     if (!prologue) return false;
-    const text =
-      typeof prologue === 'string'
-        ? prologue
-        : prologue.kind === 'literal'
-          ? prologue.value
-          : (this.textService.renderPhraseText?.(prologue.value) ?? '');
-    if (text) {
-      this.world.updateCapability('storyInfo', { prologue: text });
-    }
-    return Boolean(text);
+    const blocks = this.textService.renderStandalone?.(prologue, PROLOGUE_BLOCK_KEY) ?? [];
+    const entries = blocks.map(toProseEntry);
+    if (joinProseEntries(entries).length === 0) return false;
+    this.world.updateCapability('storyInfo', { prologue: entries });
+    return true;
   }
 
   /**

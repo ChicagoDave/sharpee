@@ -16,6 +16,7 @@ export { ProsePipeline, createProsePipeline } from './pipeline.js';
 // Service interface.
 export type {
   IProsePipeline,
+  ProseSource,
   SlotContributor,
   SlotEntry,
   SlotEntryGate,

@@ -8,6 +8,7 @@
  */
 
 import type { ChannelRenderer } from '@sharpee/channel-service';
+import { buildProseParagraph } from './prose.js';
 
 export interface InfoChannelRendererOptions {
   /**
@@ -185,38 +186,50 @@ export interface PrologueChannelRenderer extends ChannelRenderer {
 }
 
 /**
- * `prologue` channel — replace, text. The story's prologue (ADR-298 D3),
- * printed into the prose log where it arrives: one paragraph per
- * blank-line-separated chunk, appended after whatever the log already
- * holds. The story's opening decides when its packet comes (ADR-404
- * decision 6: `show-prologue` may stand anywhere in the block), so the
- * client prints the author's order and keeps no place of its own for it.
+ * `prologue` channel — replace, json: the story's prologue as a list of
+ * prose entries (ADR-298 D3, ADR-413 D2), printed into the prose log where
+ * it arrives, after whatever the log already holds. The story's opening
+ * decides when its packet comes (ADR-404 decision 6: `show-prologue` may
+ * stand anywhere in the block), so the client prints the author's order and
+ * keeps no place of its own for it.
+ *
+ * Each entry is drawn by `buildProseParagraph`, the paragraph turn prose is
+ * drawn as (ADR-413 D3): `main-entry`, `main-entry--tight` for a line that
+ * sits flush, the entry's own class, and its decorations as spans. Every
+ * paragraph also carries `sharpee-prologue`, the class a theme styles the
+ * prologue by.
  *
  * The channel sends its value on every packet once the prologue is
- * written, so a value already printed is not printed again. A renderer is
+ * written, so a value already printed is not printed again; two values are
+ * the same prologue when their entries are equal as data. A renderer is
  * built per engine, so a RESTART's new game prints its prologue afresh.
+ *
+ * A value that is not a non-empty list is not a prologue and draws nothing.
+ * No reader takes the prologue as a string (ADR-413 Consequences).
  *
  * @param slot the prose log the paragraphs are appended to
  * @returns the renderer
  */
 export function createPrologueChannelRenderer(slot: HTMLElement): PrologueChannelRenderer {
+  /** The printed value as JSON: entries are plain data, so equal text is equal entries. */
   let printed: string | undefined;
   let adopting = false;
   return {
     onValue(value: unknown): void {
-      if (typeof value !== 'string' || value.length === 0) return;
+      if (!Array.isArray(value) || value.length === 0) return;
+      const signature = JSON.stringify(value);
       if (adopting) {
         adopting = false;
-        printed = value;
+        printed = signature;
         return;
       }
-      if (value === printed) return;
-      printed = value;
+      if (signature === printed) return;
+      printed = signature;
       const doc = slot.ownerDocument;
-      for (const para of value.split(/\n{2,}/)) {
-        const p = doc.createElement('p');
-        p.className = 'sharpee-prologue';
-        p.textContent = para;
+      for (const entry of value) {
+        const p = buildProseParagraph(doc, entry);
+        if (!p) continue;
+        p.classList.add('sharpee-prologue');
         slot.appendChild(p);
       }
     },

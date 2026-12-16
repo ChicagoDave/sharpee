@@ -44,12 +44,14 @@ export {
   normalizeOutput,
   synthesizePolicyAssertions,
   proseTextLinesOf,
+  firstStableProseLine,
   type WorldModel,
 } from './assertion-core.js';
 export {
   resolveChannelPath,
   checkChannelAssertion,
   channelsReferencedBy,
+  proseTextOf,
   type PathResolution,
 } from './channel-assert.js';
 export {

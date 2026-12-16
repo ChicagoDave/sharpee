@@ -314,16 +314,20 @@ export declare class GameEngine implements StoryEngine {
      */
     private refreshStoryInfoCapability;
     /**
-     * Resolve `StoryConfig.prologue` (ADR-298 D3) into the `storyInfo`
-     * capability — stdlib's `prologueChannel` projects the resolved text.
-     * Called by the opening routine at `show-prologue` (ADR-404) and by
-     * nothing else: an engine whose opening never runs writes no prologue.
-     * A literal (or plain string) is itself; a `phrase-ref` renders through
-     * the prose pipeline's phrase machinery, so variants (cycling, randomly,
-     * first-time) resolve per their normal semantics. Absent or unresolvable
-     * values write nothing (sparse-suppress — the channel skips emission).
+     * Render `StoryConfig.prologue` and write it into the `storyInfo`
+     * capability as prose entries (ADR-298 D3, ADR-413 D1 and D2), where
+     * stdlib's `prologueChannel` reads it. Called by the opening routine at
+     * `show-prologue` (ADR-404) and by nothing else: an engine whose opening
+     * never runs writes no prologue.
      *
-     * @returns whether any text was written
+     * The prologue is rendered by the prose pipeline as a phrase is, so it
+     * keeps its paragraphs, its flush lines, a `verbatim` phrase's spaces, a
+     * strategy phrase's chosen variant and any decoration. Rendering a
+     * strategy phrase moves its counter in the world's text state, once.
+     *
+     * @returns whether a prologue was written. False, with nothing written,
+     *   when the story has none, when it cannot be rendered (the pipeline
+     *   warns), and when what was rendered has no text in it.
      */
     private resolvePrologue;
     /**
@@ -1125,7 +1129,7 @@ import { PluginRegistry } from '@sharpee/plugins';
 import { type IRestoreIdentity, type IRestoreReconciliation, type ISemanticEvent, type RandomService } from '@sharpee/core';
 import type { GameContext, InputModeHandler } from '../types.js';
 import type { ParsedCommandTransformer } from '../command/command-executor.js';
-import type { SlotContributor, SlotEntry } from '../prose-pipeline/types.js';
+import type { ProseSource, SlotContributor, SlotEntry } from '../prose-pipeline/types.js';
 import { NarrativeConfig } from './narrative/index.js';
 /**
  * The engine as a story sees it at ready time (ADR-343).
@@ -1200,15 +1204,15 @@ export interface StoryConfig {
      */
     credits?: string[];
     /**
-     * Pre-banner prologue text (ADR-298 D3), emitted once at story start
-     * on the dedicated prologue channel. A plain string is literal prose;
-     * the object form carries Chord's typed value, where a `phrase-ref`
-     * is resolved through the story's phrase machinery at emission time.
+     * The story's prologue (ADR-298 D3, ADR-413 D1), shown by the opening's
+     * `show-prologue` routine on the dedicated `prologue` channel. It is
+     * rendered as a phrase is: a string is a template (a blank line starts a
+     * paragraph, a single newline a flush line, a placeholder is read); the
+     * object names a registered message and carries the params its template
+     * needs, so a story that keeps its prologue as a phrase gets that phrase's
+     * variants and shape.
      */
-    prologue?: string | {
-        kind: 'literal' | 'phrase-ref';
-        value: string;
-    };
+    prologue?: ProseSource;
     /**
      * Story version (semantic version, e.g., "1.0.0" or "1.0.0-beta")
      */

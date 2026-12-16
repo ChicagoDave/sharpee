@@ -25,7 +25,7 @@ import * as path from 'node:path';
 import * as readline from 'node:readline';
 import { existsSync, statSync } from 'node:fs';
 import type { Readable, Writable } from 'node:stream';
-import type { LoadedGame } from '@sharpee/bootstrap';
+import { openingPrologueText, type LoadedGame } from '@sharpee/bootstrap';
 import type { BannerData } from '@sharpee/stdlib';
 import { loadAuthorGame } from '../standalone/author-game.js';
 import { lookupStory } from '../registry.js';
@@ -52,8 +52,8 @@ function isBannerData(value: LoadedGame['lastChannelValues'][string][number]): v
 function openingText(game: LoadedGame): string {
   const parts: string[] = [];
   for (const packet of game.openingPackets) {
-    const prologue = packet.channels['prologue'] ?? [];
-    if (prologue.length > 0) parts.push(prologue.join('\n'));
+    const prologue = openingPrologueText(packet);
+    if (prologue) parts.push(prologue);
 
     // `banner` is a replace-mode channel: the last value is the banner.
     const banner = (packet.channelValues['banner'] ?? []).filter(isBannerData).at(-1);

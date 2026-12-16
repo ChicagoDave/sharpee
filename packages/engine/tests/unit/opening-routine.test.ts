@@ -103,7 +103,8 @@ describe('runOpening() sends one packet per routine, in the story\'s order', () 
     await engine.runOpening();
 
     expect(packets.map(routineOf)).toEqual(['show-prologue', 'show-banner', 'do-first-look']);
-    expect(packets[0].payload).toEqual({ prologue: PROLOGUE });
+    // Prose entries, the shape turn prose travels in (ADR-413 D2).
+    expect(packets[0].payload).toEqual({ prologue: [{ content: [PROLOGUE] }] });
     expect(packets[1].payload.banner).toMatchObject({ title: 'Minimal Test Story' });
     expect(proseOf(packets[2])).toContain('A simple room for testing.');
     expect(packets[2].payload.location).toBeDefined();
@@ -179,7 +180,7 @@ describe('runOpening() sends one packet per routine, in the story\'s order', () 
   it('a prologue phrase that does not resolve writes nothing and sends no prologue packet', async () => {
     const { engine, world } = setupTestEngine();
     const story = new OpeningStory();
-    story.config = { ...story.config, prologue: { kind: 'phrase-ref', value: 'never-registered-phrase' } };
+    story.config = { ...story.config, prologue: { messageId: 'never-registered-phrase' } };
     engine.installStory(story);
     const packets: TurnPacket[] = [];
     engine.on('channel:packet', (packet) => packets.push(packet));
@@ -188,7 +189,7 @@ describe('runOpening() sends one packet per routine, in the story\'s order', () 
     await engine.runOpening();
 
     expect(packets.map(routineOf)).toEqual(['show-banner', 'do-first-look']);
-    expect((world.getCapability('storyInfo') as { prologue?: string }).prologue ?? '').toBe('');
+    expect(world.getCapability('storyInfo')?.prologue).toEqual([]);
   });
 
   it('a story with no prologue has nothing written to the capability by the opening', async () => {
@@ -198,7 +199,7 @@ describe('runOpening() sends one packet per routine, in the story\'s order', () 
 
     await engine.runOpening();
 
-    expect((world.getCapability('storyInfo') as { prologue?: string }).prologue ?? '').toBe('');
+    expect(world.getCapability('storyInfo')?.prologue).toEqual([]);
   });
 
   it('returns the first look\'s result: the looking action, as the player, with the room\'s events', async () => {
@@ -373,8 +374,8 @@ describe('an engine whose opening never ran', () => {
     expect(packets).toHaveLength(1);
     // The prologue is the routine's alone to write, and the routine never ran.
     expect('prologue' in packets[0].payload).toBe(false);
-    // The capability's prologue is the empty string it is created with.
-    expect(world.getCapability('storyInfo')?.prologue ?? '').toBe('');
+    // The capability's prologue is the empty list it is created with.
+    expect(world.getCapability('storyInfo')?.prologue).toEqual([]);
     expect(packets[0].payload.banner).toMatchObject({ title: 'Minimal Test Story' });
     expect(packets[0].payload.turn).toBe(1);
     // And the opening can no longer run.

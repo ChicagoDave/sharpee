@@ -11,7 +11,7 @@ import { EventEmitter } from '../events/event-emitter.js';
 import { type IRestoreIdentity, type IRestoreReconciliation, type ISemanticEvent, type RandomService } from '@sharpee/core';
 import type { GameContext, InputModeHandler } from '../types.js';
 import type { ParsedCommandTransformer } from '../command/command-executor.js';
-import type { SlotContributor, SlotEntry } from '../prose-pipeline/types.js';
+import type { ProseSource, SlotContributor, SlotEntry } from '../prose-pipeline/types.js';
 import { NarrativeConfig } from './narrative/index.js';
 
 /**
@@ -109,12 +109,15 @@ export interface StoryConfig {
   credits?: string[];
 
   /**
-   * Pre-banner prologue text (ADR-298 D3), emitted once at story start
-   * on the dedicated prologue channel. A plain string is literal prose;
-   * the object form carries Chord's typed value, where a `phrase-ref`
-   * is resolved through the story's phrase machinery at emission time.
+   * The story's prologue (ADR-298 D3, ADR-413 D1), shown by the opening's
+   * `show-prologue` routine on the dedicated `prologue` channel. It is
+   * rendered as a phrase is: a string is a template (a blank line starts a
+   * paragraph, a single newline a flush line, a placeholder is read); the
+   * object names a registered message and carries the params its template
+   * needs, so a story that keeps its prologue as a phrase gets that phrase's
+   * variants and shape.
    */
-  prologue?: string | { kind: 'literal' | 'phrase-ref'; value: string };
+  prologue?: ProseSource;
   
   /**
    * Story version (semantic version, e.g., "1.0.0" or "1.0.0-beta")

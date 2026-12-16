@@ -427,5 +427,15 @@
  * owner's ruling, as 4.2.0 was. The EBNF pin hash is unchanged by the bump:
  * the surface as re-pinned on 2026-11-28 is the 4.3.0 surface. Ships with
  * Sharpee 5.8.0.
+ *
+ * **Unnumbered — ADR-413 D1, 2026-12-15 (session 471ae2; David: "accept
+ * ADR-413 as written"): a header prologue is read as phrase prose.** No
+ * grammar change and no IR change: the EBNF pin hash stands and `IR_FORMAT`
+ * does not move. The prose under `prologue:` is rendered as a phrase's one
+ * text is, so `{br}` is a line break where it printed as its five
+ * characters, and a marker bound to nothing prints no prologue where it
+ * printed its braces. A prologue that names a phrase gets that phrase's
+ * `verbatim` lines and strategy variants. The number is set when the next
+ * version is cut, not here.
  */
 export const CHORD_LANGUAGE_VERSION = '4.3.0';

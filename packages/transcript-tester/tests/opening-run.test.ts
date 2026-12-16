@@ -33,14 +33,15 @@ function stubGame(options: { pending?: boolean; openingThrows?: boolean } = {}) 
       if (options.openingThrows) throw new Error('the lamp would not light');
       game.log.push('(opening)');
       game.openingPending = false;
-      game.bootChannelValues = { banner: [{ title: 'DUNGEON' }], prologue: ['The house is quiet.'] };
+      // The prologue as bootstrap captures it: one packet's list of prose entries.
+      game.bootChannelValues = { banner: [{ title: 'DUNGEON' }], prologue: [[{ content: ['The house is quiet.'] }]] };
       return 'West of House';
     },
     executeCommand(input: string): string {
       game.log.push(input);
       game.openingPending = false;
       // A command's own capture: no banner, and a decoy the opening row must not read.
-      game.lastChannelValues = { prologue: ['a decoy the opening never said'] };
+      game.lastChannelValues = { prologue: [[{ content: ['a decoy the opening never said'] }]] };
       return 'West of House';
     }
   };

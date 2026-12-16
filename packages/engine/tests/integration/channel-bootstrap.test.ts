@@ -26,7 +26,9 @@ import type {
   ClientCapabilities,
   IChannelRegistry,
   IOChannel,
+  ProseEntry,
 } from '@sharpee/if-domain';
+import { joinProseEntries } from '@sharpee/channel-service';
 import { ENGINE_VERSION } from '@sharpee/stdlib';
 import { setupTestEngine } from '../test-helpers/setup-test-engine';
 import { MinimalTestStory } from '../stories/minimal-test-story';
@@ -308,8 +310,23 @@ describe('GameEngine — bootstrap order (AC-11)', () => {
   });
 });
 
-describe('prologue resolution and emission (ADR-298 D3)', () => {
-  it('a literal prologue lands on the storyInfo capability and the prologue channel', async () => {
+describe('the prologue is rendered as a phrase and written as prose entries (ADR-298 D3, ADR-413 D1 and D2)', () => {
+  /** The prologue the capability holds: a list of entries, empty until the opening writes one. */
+  const held = (world: { getCapability(name: string): unknown }): ProseEntry[] =>
+    (world.getCapability('storyInfo') as { prologue: ProseEntry[] }).prologue;
+
+  /** A cycling phrase's params, as a story's loader stages them for its `{variants}` template. */
+  const cyclingParams = (messageKey: string, texts: string[]) => ({
+    variants: {
+      kind: 'choice',
+      alternatives: texts.map((text) => ({ kind: 'literal', text })),
+      selector: 'cycling',
+      entityId: 'chord',
+      messageKey,
+    },
+  });
+
+  it('a template prologue is written as one entry and sent on the prologue channel', async () => {
     const { engine, world } = setupTestEngine();
     const story = new MinimalTestStory();
     story.config = { ...story.config, prologue: 'Long ago, in the Great Underground Empire…' };
@@ -318,69 +335,191 @@ describe('prologue resolution and emission (ADR-298 D3)', () => {
     engine.start({ capabilities: FULL_CAPABILITIES });
 
     // `start()` writes nothing (ADR-404): the opening's `show-prologue` does.
-    const cap = () => world.getCapability('storyInfo') as { prologue?: string };
-    expect(cap().prologue ?? '').toBe('');
+    expect(held(world)).toEqual([]);
 
     await engine.runOpening();
-    expect(cap().prologue).toBe('Long ago, in the Great Underground Empire…');
-    expect(packets[0].packet.payload).toEqual({
-      prologue: 'Long ago, in the Great Underground Empire…',
-    });
+    const entries: ProseEntry[] = [{ content: ['Long ago, in the Great Underground Empire…'] }];
+    expect(held(world)).toEqual(entries);
+    expect(packets[0].packet.payload).toEqual({ prologue: entries });
 
     // The channel is `always`: once written, a command's packet carries it too.
     await engine.executeTurn('look');
-    expect(packets[packets.length - 1].packet.payload['prologue']).toBe(
-      'Long ago, in the Great Underground Empire…',
-    );
+    expect(packets[packets.length - 1].packet.payload['prologue']).toEqual(entries);
   });
 
-  it('a phrase-ref prologue resolves through the phrase machinery at the opening', async () => {
-    const { engine, world, languageProvider } = setupTestEngine();
-    languageProvider.addMessage('opening-crawl', 'A cold night falls over Fernhill.');
-    const story = new MinimalTestStory();
-    story.config = {
-      ...story.config,
-      prologue: { kind: 'phrase-ref', value: 'opening-crawl' },
-    };
-    engine.installStory(story);
-    engine.start({ capabilities: FULL_CAPABILITIES });
-    expect((world.getCapability('storyInfo') as { prologue?: string }).prologue ?? '').toBe('');
-
-    await engine.runOpening();
-
-    const cap = world.getCapability('storyInfo') as { prologue?: string };
-    expect(cap.prologue).toBe('A cold night falls over Fernhill.');
-  });
-
-  it('an unresolvable phrase-ref writes nothing — capability stays empty, channel silent', async () => {
+  it('two paragraphs are two entries, and a single newline is a tight entry under the one before', async () => {
     const { engine, world } = setupTestEngine();
     const story = new MinimalTestStory();
     story.config = {
       ...story.config,
-      prologue: { kind: 'phrase-ref', value: 'never-registered-phrase' },
+      prologue: 'The last ferry left an hour ago,\nand someone has to light the lamp.\n\nNobody else on the quay knows how.',
+    };
+    engine.installStory(story);
+    engine.start({ capabilities: FULL_CAPABILITIES });
+    await engine.runOpening();
+
+    expect(held(world)).toEqual([
+      { content: ['The last ferry left an hour ago,'] },
+      { content: ['and someone has to light the lamp.'], tight: true },
+      { content: ['Nobody else on the quay knows how.'] },
+    ]);
+  });
+
+  it('a prologue that names a registered message renders it, and each entry names the message', async () => {
+    const { engine, world, languageProvider } = setupTestEngine();
+    languageProvider.addMessage('opening-crawl', 'A cold night falls over Fernhill.\n\nNobody is about.');
+    const story = new MinimalTestStory();
+    story.config = { ...story.config, prologue: { messageId: 'opening-crawl' } };
+    engine.installStory(story);
+    engine.start({ capabilities: FULL_CAPABILITIES });
+    expect(held(world)).toEqual([]);
+
+    await engine.runOpening();
+
+    expect(held(world)).toEqual([
+      { content: ['A cold night falls over Fernhill.'], source: { messageId: 'opening-crawl' } },
+      { content: ['Nobody is about.'], source: { messageId: 'opening-crawl' } },
+    ]);
+  });
+
+  it('a verbatim phrase keeps its lines and their leading spaces', async () => {
+    const { engine, world, languageProvider } = setupTestEngine();
+    languageProvider.addMessage('opening-verse', '{verbatim:text}');
+    const story = new MinimalTestStory();
+    story.config = {
+      ...story.config,
+      prologue: {
+        messageId: 'opening-verse',
+        params: { text: 'The last ferry left\n    an hour ago,\n        and someone has to light\n    the lamp.' },
+      },
+    };
+    engine.installStory(story);
+    engine.start({ capabilities: FULL_CAPABILITIES });
+    await engine.runOpening();
+
+    // Flattened by the rule every text head uses: the spaces are in the content.
+    expect(joinProseEntries(held(world))).toBe(
+      'The last ferry left\n    an hour ago,\n        and someone has to light\n    the lamp.',
+    );
+    expect(held(world).map((entry) => entry.tight === true)).toEqual([false, true, true, true]);
+  });
+
+  it('a cycling phrase shows its first variant, moves its counter once, and starts over in a new game', async () => {
+    const boot = async () => {
+      const { engine, world, languageProvider } = setupTestEngine();
+      languageProvider.addMessage('opening-cycle', '{variants}');
+      const story = new MinimalTestStory();
+      story.config = {
+        ...story.config,
+        prologue: {
+          messageId: 'opening-cycle',
+          params: cyclingParams('opening-cycle', ['The tide is out.', 'The tide is in.']),
+        },
+      };
+      engine.installStory(story);
+      engine.start({ capabilities: FULL_CAPABILITIES });
+      return { engine, world };
+    };
+    const counter = (world: { getCapability(name: string): unknown }): number | undefined =>
+      (world.getCapability('textState') as Record<string, Record<string, number>> | undefined)?.['chord']?.['opening-cycle'];
+
+    const first = await boot();
+    expect(counter(first.world)).toBeUndefined();
+    await first.engine.runOpening();
+
+    expect(joinProseEntries(held(first.world))).toBe('The tide is out.');
+    expect(counter(first.world)).toBe(1);
+
+    // The channel only projects what was written: later packets move nothing.
+    await first.engine.executeTurn('look');
+    await first.engine.executeTurn('look');
+    expect(counter(first.world)).toBe(1);
+    expect(joinProseEntries(held(first.world))).toBe('The tide is out.');
+
+    // A RESTART boots a new engine over a new world, whose counter starts at 0.
+    const second = await boot();
+    await second.engine.runOpening();
+    expect(joinProseEntries(held(second.world))).toBe('The tide is out.');
+  });
+
+  it('a message nothing registered writes nothing, and no packet carries a prologue', async () => {
+    const { engine, world } = setupTestEngine();
+    const story = new MinimalTestStory();
+    story.config = { ...story.config, prologue: { messageId: 'never-registered-phrase' } };
+    engine.installStory(story);
+    const packets = capturePackets(engine);
+    engine.start({ capabilities: FULL_CAPABILITIES });
+
+    await engine.runOpening();
+    expect(held(world)).toEqual([]);
+
+    await engine.executeTurn('look');
+    for (const { packet } of packets) expect(packet.payload['prologue']).toBeUndefined();
+  });
+
+  it('a template whose placeholder is not bound writes nothing', async () => {
+    const { engine, world } = setupTestEngine();
+    const story = new MinimalTestStory();
+    story.config = { ...story.config, prologue: 'You hold {the lamp} in the dark.' };
+    engine.installStory(story);
+    const packets = capturePackets(engine);
+    engine.start({ capabilities: FULL_CAPABILITIES });
+
+    await engine.runOpening();
+
+    expect(held(world)).toEqual([]);
+    for (const { packet } of packets) expect(packet.payload['prologue']).toBeUndefined();
+  });
+
+  it('a template of nothing but space writes nothing', async () => {
+    const { engine, world } = setupTestEngine();
+    const story = new MinimalTestStory();
+    story.config = { ...story.config, prologue: '  \n\n  ' };
+    engine.installStory(story);
+    const packets = capturePackets(engine);
+    engine.start({ capabilities: FULL_CAPABILITIES });
+
+    await engine.runOpening();
+
+    expect(held(world)).toEqual([]);
+    for (const { packet } of packets) expect(packet.payload['prologue']).toBeUndefined();
+  });
+
+  it('a cycling phrase whose turn is its empty variant writes nothing, and its counter still moves once', async () => {
+    const { engine, world, languageProvider } = setupTestEngine();
+    languageProvider.addMessage('opening-cycle', '{variants}');
+    const story = new MinimalTestStory();
+    story.config = {
+      ...story.config,
+      // The empty text is what a `nothing` variant becomes.
+      prologue: { messageId: 'opening-cycle', params: cyclingParams('opening-cycle', ['', 'The tide is in.']) },
     };
     engine.installStory(story);
     const packets = capturePackets(engine);
     engine.start({ capabilities: FULL_CAPABILITIES });
 
-    const cap = world.getCapability('storyInfo') as { prologue?: string };
-    expect(cap.prologue ?? '').toBe('');
+    await engine.runOpening();
 
-    await engine.executeTurn('look');
-    expect(packets[0].packet.payload['prologue']).toBeUndefined();
+    // The phrase was realized, as a `phrase` statement would realize it, and
+    // said nothing: no prologue is written and no packet carries one.
+    expect(held(world)).toEqual([]);
+    for (const { packet } of packets) expect(packet.payload['prologue']).toBeUndefined();
+    expect(
+      (world.getCapability('textState') as Record<string, Record<string, number>>)['chord']['opening-cycle'],
+    ).toBe(1);
   });
 
-  it('no prologue → capability default stays empty and the channel stays silent', async () => {
+  it('no prologue → the capability holds no entries and the channel stays silent', async () => {
     const { engine, world } = setupTestEngine();
     engine.installStory(new MinimalTestStory());
     const packets = capturePackets(engine);
     engine.start({ capabilities: FULL_CAPABILITIES });
 
-    const cap = world.getCapability('storyInfo') as { prologue?: string };
-    expect(cap.prologue ?? '').toBe('');
+    await engine.runOpening();
+    expect(held(world)).toEqual([]);
 
     await engine.executeTurn('look');
-    expect(packets[0].packet.payload['prologue']).toBeUndefined();
+    for (const { packet } of packets) expect(packet.payload['prologue']).toBeUndefined();
   });
 });
 

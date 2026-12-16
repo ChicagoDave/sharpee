@@ -89,7 +89,7 @@ describe('mountDefaultLayout', () => {
       kind: 'cmgt',
       protocol_version: 1,
       channels: [
-        { id: 'prologue', contentType: 'text', mode: 'replace', emit: 'always' },
+        { id: 'prologue', contentType: 'json', mode: 'replace', emit: 'always' },
         { id: 'banner', contentType: 'json', mode: 'replace', emit: 'sparse' },
       ],
     });
@@ -98,11 +98,13 @@ describe('mountDefaultLayout', () => {
 
     // The banner's packet first, then the prologue's: the log keeps that order.
     renderer.applyTurnPacket(packet({ banner: { title: 'The Quay' } }));
-    renderer.applyTurnPacket(packet({ prologue: 'Long ago.' }));
+    renderer.applyTurnPacket(packet({ prologue: [{ content: ['Long ago.'] }] }));
 
+    // The prologue's paragraph is a prose paragraph that also carries the
+    // prologue's own class (ADR-413 D3).
     expect(Array.from(layout.main.children).map((el) => el.className)).toEqual([
       'sharpee-banner-title',
-      'sharpee-prologue',
+      'main-entry sharpee-prologue',
     ]);
     expect(layout.main.lastElementChild?.textContent).toBe('Long ago.');
   });

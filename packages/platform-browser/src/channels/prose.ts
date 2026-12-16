@@ -22,7 +22,9 @@
  * `@sharpee/stdlib`'s `STANDARD_CHANNELS` does that and pins it with a
  * test.
  *
- * Public interface: {@link createProseChannelRenderers}.
+ * Public interface: {@link createProseChannelRenderers}, and
+ * {@link buildProseParagraph}, the paragraph one entry is drawn as, which
+ * the `prologue` renderer shares.
  */
 
 import {
@@ -156,35 +158,11 @@ export function createProseChannelRenderers(
 
       let appended = false;
       for (let i = 0; i < composed.length; i += 1) {
-        const entry = normalizeEntry(composed[i]);
-        if (!entry) continue;
-        // ADR-328 D3: presentation is the client's — the default hides
-        // what the player was absent from; omniscient shows and labels it.
-        if (!showsEntry(entry.presence, presentation)) continue;
-        const p = doc.createElement('p');
-        p.classList.add('main-entry');
-        const source = layoutChannelAt(value, i);
-        if (source) p.classList.add(`prose-${source}`);
-        if (entry.tight) p.classList.add('main-entry--tight');
-        if (entry.className) p.classList.add(entry.className);
-        if (entry.presence) p.classList.add(`main-entry--${entry.presence}`);
-        // ADR-333 D3: the paragraph is addressable by the message it came
-        // from. A DOM attribute, not a wire decoration.
-        if (entry.source) {
-          p.dataset.messageId = entry.source.messageId;
-          // The facts beside the id, as JSON, for a client that wants to
-          // know who a reply was about and what it concerned (ADR-333 D1).
-          if (entry.source.facts) p.dataset.sourceFacts = JSON.stringify(entry.source.facts);
-        }
-        const label = presenceLabel(entry.presence, entry.location, presentation);
-        if (label) p.appendChild(doc.createTextNode(`${label} `));
-        // No `white-space: pre-line`. Engine handlers split `\n` into
-        // block boundaries via `createBlocks`; entries marked `tight`
-        // get the `main-entry--tight` class so the inter-paragraph
-        // margin collapses and continuation lines stack flush.
-        // `entry.className` carries semantic identity (game-title,
-        // story-version, etc.) for per-piece CSS styling.
-        p.appendChild(renderTextContent(doc, entry.content));
+        const p = buildProseParagraph(doc, composed[i], {
+          channelClass: layoutChannelAt(value, i),
+          presentation,
+        });
+        if (!p) continue;
         slot.appendChild(p);
         appended = true;
       }
@@ -209,6 +187,71 @@ export function createProseChannelRenderers(
         ?.onValue(payload[PREFERRED_LAYOUT_CHANNEL], layoutDefinition());
     },
   };
+}
+
+/** What `buildProseParagraph` is told beyond the entry itself. */
+export interface ProseParagraphOptions {
+  /**
+   * The channel the entry came from, added as the class `prose-<channel>`
+   * for CSS. Absent or null adds no such class.
+   */
+  channelClass?: string | null;
+  /** How presence-tagged entries are presented (ADR-328 D3). Absent = the platform default. */
+  presentation?: ProsePresentationOptions;
+}
+
+/**
+ * Build the paragraph one prose entry is drawn as: the one rule for turn
+ * prose and for the prologue (ADR-413 D3), so the two cannot diverge.
+ *
+ * The element is `<p class="main-entry">`, with `prose-<channel>` when the
+ * channel is given, `main-entry--tight` for an entry that sits flush under
+ * its predecessor, the entry's own `className`, and `main-entry--<presence>`
+ * for a tagged entry. An entry rendered from a message carries
+ * `data-message-id` (and `data-source-facts` when it has facts), which is a
+ * DOM attribute and not a wire decoration (ADR-333 D3). Its content is drawn
+ * by `renderTextContent`, so decorations become their spans.
+ *
+ * No `white-space: pre-line`: the engine lifts every newline to a block
+ * boundary, and a `tight` entry's class is what makes continuation lines
+ * stack flush.
+ *
+ * @param doc the document to create the element in
+ * @param raw the entry as it arrived: a `ProseEntry`, or the legacy bare
+ *   content array
+ * @param opts the channel class and the presence presentation
+ * @returns the paragraph, not yet attached; or null when `raw` is not an
+ *   entry, or its presence is hidden under the presentation
+ */
+export function buildProseParagraph(
+  doc: Document,
+  raw: unknown,
+  opts: ProseParagraphOptions = {},
+): HTMLParagraphElement | null {
+  const entry = normalizeEntry(raw);
+  if (!entry) return null;
+  const presentation = opts.presentation ?? {};
+  // ADR-328 D3: presentation is the client's — the default hides what the
+  // player was absent from; omniscient shows and labels it.
+  if (!showsEntry(entry.presence, presentation)) return null;
+  const p = doc.createElement('p');
+  p.classList.add('main-entry');
+  if (opts.channelClass) p.classList.add(`prose-${opts.channelClass}`);
+  if (entry.tight) p.classList.add('main-entry--tight');
+  // `entry.className` carries semantic identity (game-title, story-version,
+  // etc.) for per-piece CSS styling.
+  if (entry.className) p.classList.add(entry.className);
+  if (entry.presence) p.classList.add(`main-entry--${entry.presence}`);
+  if (entry.source) {
+    p.dataset.messageId = entry.source.messageId;
+    // The facts beside the id, as JSON, for a client that wants to know who
+    // a reply was about and what it concerned (ADR-333 D1).
+    if (entry.source.facts) p.dataset.sourceFacts = JSON.stringify(entry.source.facts);
+  }
+  const label = presenceLabel(entry.presence, entry.location, presentation);
+  if (label) p.appendChild(doc.createTextNode(`${label} `));
+  p.appendChild(renderTextContent(doc, entry.content));
+  return p;
 }
 
 /**

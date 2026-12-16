@@ -1983,6 +1983,14 @@
   });
 
   // packages/transcript-tester/src/channel-assert.ts
+  function proseTextOf(value) {
+    if (typeof value === "string") return value;
+    if (Array.isArray(value)) return value.map(proseTextOf).join("");
+    if (value !== null && typeof value === "object" && "content" in value) {
+      return proseTextOf(value.content);
+    }
+    return "";
+  }
   var init_channel_assert = __esm({
     "packages/transcript-tester/src/channel-assert.ts"() {
       "use strict";
@@ -2036,15 +2044,24 @@
     return assertions.length > 0 ? assertions : [{ type: "skip" }];
   }
   function proseTextLinesOf(values) {
-    const textOf = (v) => {
-      if (typeof v === "string") return v;
-      if (Array.isArray(v)) return v.map(textOf).join("");
-      if (v !== null && typeof v === "object" && "content" in v) {
-        return textOf(v.content);
-      }
-      return "";
+    return (values ?? []).map(proseTextOf).map((s) => s.trim()).filter((s) => s.length > 0);
+  }
+  function firstStableProseLine(entries) {
+    if (!Array.isArray(entries)) return void 0;
+    const holdsChosenRun = (node) => {
+      if (Array.isArray(node)) return node.some(holdsChosenRun);
+      if (node === null || typeof node !== "object") return false;
+      const record = node;
+      return record.chosen === true || holdsChosenRun(record.content);
     };
-    return (values ?? []).map(textOf).map((s) => s.trim()).filter((s) => s.length > 0);
+    for (const entry of entries) {
+      if (entry === null || typeof entry !== "object" || Array.isArray(entry)) continue;
+      if (!Array.isArray(entry.content)) continue;
+      if (holdsChosenRun(entry)) continue;
+      const [line] = proseTextLinesOf([entry]);
+      if (line !== void 0) return line;
+    }
+    return void 0;
   }
   var init_assertion_core = __esm({
     "packages/transcript-tester/src/assertion-core.ts"() {
@@ -2060,12 +2077,12 @@
   function synthesizeOpeningAssertions(policy2, bootChannelValues) {
     if (policy2 === void 0 || bootChannelValues === void 0) return [];
     const assertions = [];
-    const prologueLines = proseTextLinesOf(bootChannelValues["prologue"]);
-    if (prologueLines.length > 0) {
+    const prologueLine = firstStableProseLine(bootChannelValues["prologue"]?.flat());
+    if (prologueLine !== void 0) {
       assertions.push({
         type: "channel-contains",
         channelId: "prologue",
-        value: prologueLines[0]
+        value: prologueLine
       });
     }
     const info = bootChannelValues["info"]?.[0];

@@ -58,6 +58,7 @@ import { translateEventId } from './event-id-map.js';
 import { EXTENSION_REGISTRY } from './extension-registry.js';
 import { Evaluator } from './evaluator.js';
 import { ChordRuntime } from './runtime.js';
+import { phraseTemplateParams } from './runtime/phrases.js';
 import { reconcileRestoredWorld } from './restore.js';
 import { withLineBreaks } from './text.js';
 
@@ -97,6 +98,31 @@ function descriptionText(prose: IRProseValue | undefined, ir: StoryIR): string |
   if (prose.kind === 'literal') return prose.value;
   const table = ir.phrases.locales[ir.phrases.defaultLocale] ?? {};
   return table[prose.value]?.variants[0]?.text ?? prose.value;
+}
+
+/**
+ * Project a `prologue:` value to `StoryConfig.prologue` (ADR-413 D1), in the
+ * form the engine renders as a phrase without reading Chord's IR.
+ *
+ * - Prose written in the header becomes a template, derived as a phrase's
+ *   one text is: `{br}` is a line break, and the compiler's blank line
+ *   between paragraphs stays.
+ * - A phrase name becomes that registered message with the params its
+ *   template needs (`phraseTemplateParams`, the derivation a `phrase`
+ *   statement uses): a `verbatim` phrase's text, a strategy phrase's Choice
+ *   filed under the counter a statement naming the phrase would use. A name
+ *   only a phrasebook covers carries none; the render path's book layer
+ *   supplies them.
+ *
+ * @param prose the typed header value, or undefined when absent
+ * @param ir the story IR (phrase table lookup for a name)
+ * @returns the prologue for the story's config, or undefined when absent
+ */
+function prologueSource(prose: IRProseValue | undefined, ir: StoryIR): StoryConfig['prologue'] {
+  if (!prose) return undefined;
+  if (prose.kind === 'literal') return withLineBreaks(prose.value);
+  const table = ir.phrases.locales[ir.phrases.defaultLocale] ?? {};
+  return { messageId: prose.value, params: phraseTemplateParams(table[prose.value] ?? null, prose.value) };
 }
 
 /**
@@ -200,7 +226,7 @@ export class ChordStory implements Story {
       version: ir.meta.fields.storyVersion ?? '0.0.0',
       ifid: ir.meta.fields.ifid,
       description: descriptionText(ir.meta.fields.description, ir),
-      prologue: ir.meta.fields.prologue,
+      prologue: prologueSource(ir.meta.fields.prologue, ir),
       // Phase 6e (#253): the transcript auto-assertion policy rides the
       // config so the test harness reads it off the loaded story; absent
       // stays absent ("let me decide" is the runner's default).

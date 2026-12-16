@@ -575,3 +575,30 @@ describe('scene/exchange wire isolation (ADR-320 D12/AC11, Phase 8)', () => {
     expect(blocks.length).toBeGreaterThan(0);
   });
 });
+
+// ---------------------------------------------------------------------------
+// renderStandalone where the phrase machinery is not wired (ADR-413 D1)
+// ---------------------------------------------------------------------------
+
+describe('ProsePipeline.renderStandalone on a pipeline with no world', () => {
+  it('cuts a template into blocks as inline text is cut: a blank line a paragraph, a newline a tight line', () => {
+    const pipeline = makePipeline();
+
+    const blocks = pipeline.renderStandalone(
+      'The last ferry left an hour ago,\nand someone has to light the lamp.\n\nNobody else on the quay knows how.',
+      'prologue',
+    );
+
+    expect(blocks).toEqual([
+      { key: 'prologue', content: ['The last ferry left an hour ago,'] },
+      { key: 'prologue', content: ['and someone has to light the lamp.'], tight: true },
+      { key: 'prologue', content: ['Nobody else on the quay knows how.'] },
+    ]);
+  });
+
+  it('cannot render a registered message, and says so with null', () => {
+    const pipeline = makePipeline({ 'opening-crawl': 'A cold night falls over Fernhill.' });
+
+    expect(pipeline.renderStandalone({ messageId: 'opening-crawl' }, 'prologue')).toBeNull();
+  });
+});

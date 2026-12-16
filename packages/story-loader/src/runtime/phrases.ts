@@ -22,6 +22,56 @@ import { worldIdOf } from '../identity.js';
 import { withLineBreaks } from '../text.js';
 import { ExecContext, STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
 
+/**
+ * The params a phrase's registered template needs bound, which depend on the
+ * phrase alone and on nothing in play: a `verbatim` phrase's text for its
+ * `{verbatim:text}` template, or a strategy phrase's variants as a persistent
+ * Choice atom for its `{variants}` template. A phrase with one plain text
+ * needs none.
+ *
+ * This is the one derivation. A `phrase` statement and a refusal reach it
+ * through `stagePhraseParams`; the story's prologue reaches it when the
+ * loader builds the story's config, so a prologue that names a phrase is
+ * rendered with exactly what a statement naming it would carry.
+ *
+ * @param phrase the phrase from the IR's table, or null for a key only a
+ *   phrasebook covers (the render path's book layer supplies those params)
+ * @param key the key the Choice's counter is filed under when `counter` gives none
+ * @param counter a counter identity that replaces the default `('chord', key)`
+ * @returns the bindings to merge into the render params; empty when the
+ *   template needs none
+ */
+export function phraseTemplateParams(
+  phrase: IRPhrase | null,
+  key: string,
+  counter?: { entityId: string; messageKey: string },
+): { text?: string; variants?: Choice } {
+  if (phrase?.verbatim) {
+    // `{verbatim:text}` template (loader registration) — the atom is
+    // exempt from whitespace collapse, so line structure and interior
+    // spacing survive as authored (grammar log 2026-07-10).
+    return { text: phrase.variants[0]?.text ?? '' };
+  }
+  if (phrase?.strategy) {
+    return {
+      variants: {
+        kind: 'choice',
+        // GH #572 (ADR-361 D5): a `nothing` variant is the explicit empty
+        // variant, as it already is on the description-snippet path — never
+        // the word "nothing" printed to the player.
+        alternatives: phrase.variants.map((v): Literal => ({
+          kind: 'literal',
+          text: v.text === 'nothing' ? '' : withLineBreaks(v.text),
+        })),
+        selector: STRATEGY_SELECTOR[phrase.strategy],
+        entityId: counter?.entityId ?? 'chord',
+        messageKey: counter?.messageKey ?? key,
+      },
+    };
+  }
+  return {};
+}
+
 export class PhrasesSection {
   constructor(private readonly core: RuntimeCore) {}
 
@@ -133,27 +183,7 @@ export class PhrasesSection {
         params[name] = slotEntity ? nounPhraseFor(slotEntity) : ({ kind: 'literal', text: worldId } satisfies Literal);
       }
     }
-    if (phrase?.verbatim) {
-      // `{verbatim:text}` template (loader registration) — the atom is
-      // exempt from whitespace collapse, so line structure and interior
-      // spacing survive as authored (grammar log 2026-07-10).
-      params.text = phrase.variants[0]?.text ?? '';
-    } else if (phrase?.strategy) {
-      const choice: Choice = {
-        kind: 'choice',
-        // GH #572 (ADR-361 D5): a `nothing` variant is the explicit empty
-        // variant, as it already is on the description-snippet path — never
-        // the word "nothing" printed to the player.
-        alternatives: phrase.variants.map((v): Literal => ({
-          kind: 'literal',
-          text: v.text === 'nothing' ? '' : withLineBreaks(v.text),
-        })),
-        selector: STRATEGY_SELECTOR[phrase.strategy],
-        entityId: counter?.entityId ?? 'chord',
-        messageKey: counter?.messageKey ?? overrideKey,
-      };
-      params.variants = choice;
-    }
+    Object.assign(params, phraseTemplateParams(phrase, overrideKey, counter));
   }
 
   /**

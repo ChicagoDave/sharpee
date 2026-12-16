@@ -22,7 +22,8 @@
  * `evaluateEmittedClaim`, `findEntity`,
  * `getEntityProperty`, `resolveValue`, `collectStrings`,
  * `captureEntityTraits`, `normalizeOutput`, `synthesizePolicyAssertions`,
- * `proseTextLinesOf`; the `WorldModel` seam; every shared type, re-exported.
+ * `proseTextLinesOf`, `firstStableProseLine`; the `WorldModel` seam; every
+ * shared type, re-exported.
  * Owner context: transcript-tester (testing tooling) — the home of the
  * assertion core; branch-tester imports it and carries no copy (D3).
  *
@@ -40,7 +41,7 @@ import type {
   StoryStateKeys,
   TestEventInfo,
 } from './types.js';
-import { checkChannelAssertion } from './channel-assert.js';
+import { checkChannelAssertion, proseTextOf } from './channel-assert.js';
 // The pin grammar's one parser (ADR-356 D2): this module reads a pin, the
 // loader's `arrange()` writes one, and neither carries a regex of its own.
 // The subpath is pure and dependency-free, so the browser bundle stays
@@ -993,16 +994,41 @@ export function synthesizePolicyAssertions(
  * @returns the non-empty trimmed lines, in order
  */
 export function proseTextLinesOf(values: unknown[] | undefined): string[] {
-  const textOf = (v: unknown): string => {
-    if (typeof v === 'string') return v;
-    if (Array.isArray(v)) return v.map(textOf).join('');
-    if (v !== null && typeof v === 'object' && 'content' in (v as Record<string, unknown>)) {
-      return textOf((v as { content: unknown }).content);
-    }
-    return '';
-  };
   return (values ?? [])
-    .map(textOf)
+    .map(proseTextOf)
     .map(s => s.trim())
     .filter(s => s.length > 0);
+}
+
+/**
+ * The first line of a list of prose entries that is safe to pin (ADR-364
+ * D4): the text of the first entry that has text and holds no chosen run.
+ * A chosen run (`{ chosen: true, content }`, the wire's mark for text the
+ * world selected from alternatives) changes between games, so an entry that
+ * holds one at any depth is passed over whole.
+ *
+ * Written for the `prologue` channel's value (ADR-413 D2), which is one list
+ * of entries, where a strategy phrase's variant is a chosen run.
+ *
+ * @param entries one list of prose entries; anything else has no line, and
+ *   an element that is not an entry (a string, say) is passed over
+ * @returns the line, trimmed, or undefined when no entry is safe to pin
+ */
+export function firstStableProseLine(entries: unknown): string | undefined {
+  if (!Array.isArray(entries)) return undefined;
+  const holdsChosenRun = (node: unknown): boolean => {
+    if (Array.isArray(node)) return node.some(holdsChosenRun);
+    if (node === null || typeof node !== 'object') return false;
+    const record = node as { chosen?: unknown; content?: unknown };
+    return record.chosen === true || holdsChosenRun(record.content);
+  };
+  for (const entry of entries) {
+    // Only a prose entry has a line: an object whose `content` is a list.
+    if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    if (!Array.isArray((entry as { content?: unknown }).content)) continue;
+    if (holdsChosenRun(entry)) continue;
+    const [line] = proseTextLinesOf([entry]);
+    if (line !== undefined) return line;
+  }
+  return undefined;
 }

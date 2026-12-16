@@ -18,7 +18,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compile, type StoryIR } from '@sharpee/chord';
-import type { TurnPacket } from '@sharpee/channel-service';
+import { joinProseEntries, type TurnPacket } from '@sharpee/channel-service';
+import type { ProseEntry } from '@sharpee/if-domain';
 import { GameEngine } from '@sharpee/engine';
 import { CHAPTER_ANNOUNCED_KEY, CHAPTER_CHANNEL_ID } from '@sharpee/ext-chapters';
 import { getHungerSeverity } from '@sharpee/ext-hunger';
@@ -182,6 +183,105 @@ describe.skipIf(!testStories)('the loader and IR that no compile produced', () =
   });
 });
 
+describe.skipIf(!testStories)('the prologue is rendered as its phrase and sent as prose entries (ADR-413; OB-68 to OB-71)', () => {
+  /** The prologue's entries as the opening's first packet carries them. */
+  const openedPrologue = async (file: string): Promise<{ b: Opened; entries: ProseEntry[] }> => {
+    const b = await start(file);
+    await b.engine.runOpening();
+    // PRECONDITION: the default opening's first packet is the prologue's.
+    expect(partOf(b.packets[0])).toBe('prologue');
+    return { b, entries: b.packets[0].payload['prologue'] as ProseEntry[] };
+  };
+  /** What a test asserts of an entry: its text, and whether it sits flush under the one before. */
+  const shapeOf = (entries: ProseEntry[]): { text: string; tight: boolean }[] =>
+    entries.map((entry) => ({ text: joinProseEntries([{ content: entry.content }]), tight: entry.tight === true }));
+
+  it('prose written in the header: {br} is a tight entry and a blank line starts a new one (OB-68)', async () => {
+    const { entries } = await openedPrologue('seeded/quay-prologue-literal.story');
+
+    expect(shapeOf(entries)).toEqual([
+      { text: 'The last ferry left an hour ago,', tight: false },
+      { text: 'and someone has to light the lamp.', tight: true },
+      { text: 'Nobody else on the quay knows how.', tight: false },
+    ]);
+    expect(JSON.stringify(entries)).not.toContain('{br}');
+    // Header prose is not a registered phrase, so its entries name none.
+    expect(entries.every((entry) => entry.source === undefined)).toBe(true);
+  });
+
+  it('a phrase name: the phrase\'s paragraphs and its {br} line, each entry naming the phrase (OB-69)', async () => {
+    const { entries } = await openedPrologue('seeded/quay-prologue-paragraphs.story');
+
+    expect(shapeOf(entries)).toEqual([
+      { text: 'The last ferry left an hour ago,', tight: false },
+      { text: 'and someone has to light the lamp.', tight: true },
+      { text: 'Nobody else on the quay knows how.', tight: false },
+    ]);
+    expect(entries.map((entry) => entry.source?.messageId)).toEqual(['quay-opening', 'quay-opening', 'quay-opening']);
+    // The text heads' rule gives the gap a paragraph has and a line does not.
+    expect(joinProseEntries(entries)).toBe(
+      'The last ferry left an hour ago,\nand someone has to light the lamp.\n\nNobody else on the quay knows how.',
+    );
+  });
+
+  it('a verbatim phrase: every line is an entry, tight under the first, with its spaces (OB-70)', async () => {
+    const warnings: string[] = [];
+    const warn = console.warn;
+    console.warn = (...args: string[]) => warnings.push(args.join(' '));
+    try {
+      const { entries } = await openedPrologue('seeded/quay-prologue-verse.story');
+
+      expect(shapeOf(entries)).toEqual([
+        { text: 'The last ferry left', tight: false },
+        { text: '    an hour ago,', tight: true },
+        { text: '        and someone has to light', tight: true },
+        { text: '    the lamp.', tight: true },
+      ]);
+    } finally {
+      console.warn = warn;
+    }
+    // The defect this replaces logged an unbound `text` param and printed nothing.
+    expect(warnings.filter((line) => line.includes('not bound'))).toEqual([]);
+  });
+
+  it('a cycling phrase: the first variant, its counter moved once, and never the placeholder\'s name (OB-71)', async () => {
+    const { b, entries } = await openedPrologue('seeded/quay-prologue-cycling.story');
+    const counter = (): number | undefined =>
+      (b.world.getCapability('textState') as Record<string, Record<string, number>> | undefined)?.['chord']?.['quay-opening'];
+
+    expect(joinProseEntries(entries)).toBe('The last ferry left an hour ago, and someone has to light the lamp.');
+    expect(JSON.stringify(entries)).not.toContain('variants');
+    expect(counter()).toBe(1);
+
+    // Later packets carry the same value: the channel renders nothing.
+    const reply = await b.command('wait');
+    expect(reply.at(-1)!.payload['prologue']).toEqual(entries);
+    expect(counter()).toBe(1);
+
+    // A new game is a new world, and the phrase starts over.
+    const again = await openedPrologue('seeded/quay-prologue-cycling.story');
+    expect(joinProseEntries(again.entries)).toBe('The last ferry left an hour ago, and someone has to light the lamp.');
+  });
+
+  it('the loader hands the engine a phrase\'s params and never Chord\'s IR value', async () => {
+    const config = async (file: string) => (await start(file)).story.config.prologue;
+
+    expect(await config('quay.story')).toBe(PROLOGUE);
+    expect(await config('seeded/quay-prologue-literal.story')).toBe(
+      'The last ferry left an hour ago,\nand someone has to light the lamp.\n\nNobody else on the quay knows how.',
+    );
+    expect(await config('seeded/quay-prologue-paragraphs.story')).toEqual({ messageId: 'quay-opening', params: {} });
+    expect(await config('seeded/quay-prologue-verse.story')).toEqual({
+      messageId: 'quay-verse',
+      params: { text: 'The last ferry left\n    an hour ago,\n        and someone has to light\n    the lamp.' },
+    });
+    expect(await config('seeded/quay-prologue-cycling.story')).toMatchObject({
+      messageId: 'quay-opening',
+      params: { variants: { kind: 'choice', selector: 'cycling', entityId: 'chord', messageKey: 'quay-opening' } },
+    });
+  });
+});
+
 describe.skipIf(!testStories)('runOpening() on a compiled story prints in the block\'s order', () => {
   it('no block: prologue, banner, then the look with the chapter card and the room, every packet stamped 0', async () => {
     const b = await start('quay.story');
@@ -191,7 +291,8 @@ describe.skipIf(!testStories)('runOpening() on a compiled story prints in the bl
 
     expect(b.packets.map(partOf)).toEqual(['prologue', 'banner', 'look']);
     expect(b.stamps).toEqual([0, 0, 0]);
-    expect(b.packets[0].payload).toEqual({ prologue: PROLOGUE });
+    // Prose entries, the shape turn prose travels in (ADR-413 D2).
+    expect(b.packets[0].payload).toEqual({ prologue: [{ content: [PROLOGUE] }] });
     expect(b.packets[1].payload.banner).toMatchObject({ title: 'The Quay' });
     expect(b.packets[2].payload['room-name']).toBeDefined();
     expect(textOf(b.packets[2])).toContain(FIRST_VISIT);

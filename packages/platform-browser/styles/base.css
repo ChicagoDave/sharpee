@@ -334,9 +334,12 @@ span.sharpee-channel-entry {
 /* The prologue is printed into the prose pane where the story's opening
    puts it: first by default, or after the banner or the first room when
    the author's block says so. Its paragraphs stand a line apart from each
-   other and from whatever comes before and after them. */
+   other and from whatever comes before and after them. A prologue line
+   that sits flush under the one before it (a `{br}` line, a line of a
+   `verbatim` phrase) is a `main-entry--tight` paragraph as it is in turn
+   prose (ADR-413 D3), and takes no gap here. */
 
-.sharpee-prose-pane p.sharpee-prologue + p.sharpee-prologue,
+.sharpee-prose-pane p.sharpee-prologue + p.sharpee-prologue:not(.main-entry--tight),
 .sharpee-prose-pane p.sharpee-prologue + :not(.sharpee-prologue),
 .sharpee-prose-pane :not(.sharpee-prologue) + p.sharpee-prologue {
   margin-top: 1em;

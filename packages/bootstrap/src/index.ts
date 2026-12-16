@@ -8,7 +8,7 @@
  * output path (the canonical CLI/test output capture).
  *
  * Owner context: build/test devkit layer (ADR-180).
- * Public interface: `resolveStoryModulePath`, `purgeStoryModuleCache`, `loadStory`, `assembleGame`, `moduleFreshStory`, `LoadedGame`, `resolveDeclaredChannelId` with `ChannelIdSource`, `flattenChannelValue`, `CLI_CAPABILITIES`.
+ * Public interface: `resolveStoryModulePath`, `purgeStoryModuleCache`, `loadStory`, `assembleGame`, `moduleFreshStory`, `LoadedGame`, `OpeningPacket`, `openingPrologueText`, `resolveDeclaredChannelId` with `ChannelIdSource`, `flattenChannelValue`, `CLI_CAPABILITIES`.
  */
 
 import { resolveStoryModulePath } from './resolve.js';
@@ -16,7 +16,7 @@ import { purgeStoryModuleCache } from './purge.js';
 import { GameEngine, type Story, type TurnResult } from '@sharpee/engine';
 import { type ISemanticEvent } from '@sharpee/core';
 import { type ClientCapabilities, type IChannelRegistry, type TurnPacket } from '@sharpee/if-domain';
-import { packetProseText } from '@sharpee/channel-service';
+import { joinProseEntries, packetProseText } from '@sharpee/channel-service';
 import { WorldModel } from '@sharpee/world-model';
 import { Parser } from '@sharpee/parser-en-us';
 import { PerceptionService, channelRegistry } from '@sharpee/stdlib';
@@ -77,6 +77,22 @@ export interface OpeningPacket {
   channels: Record<string, string[]>;
   /** The same channels as their structured values. */
   channelValues: Record<string, unknown[]>;
+}
+
+/**
+ * The prologue an opening packet carried, as text: the one rule every text
+ * head prints it by (ADR-413 D3). The `prologue` channel's value is a list of
+ * prose entries, and they become text exactly as a turn's prose does
+ * (`joinProseEntries`): a blank line between paragraphs, one newline before
+ * a line that sits flush, spaces kept.
+ *
+ * @param packet one packet of the game's opening
+ * @returns the prologue's text, or `''` when the packet carried no prologue
+ *   or carried a value that is not a list of entries
+ */
+export function openingPrologueText(packet: OpeningPacket): string {
+  // Replace mode: the last value the packet carried is the prologue.
+  return joinProseEntries(packet.channelValues['prologue']?.at(-1));
 }
 
 /** A loaded, started, runnable game with text-output capture. */

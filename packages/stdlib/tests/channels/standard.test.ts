@@ -7,8 +7,8 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { ChannelProduceContext } from '@sharpee/if-domain';
-import { CORE_BLOCK_KEYS } from '@sharpee/text-blocks';
+import type { ChannelProduceContext, ProseEntry } from '@sharpee/if-domain';
+import { CORE_BLOCK_KEYS, type ITextBlock } from '@sharpee/text-blocks';
 import {
   WorldModel,
   EntityType,
@@ -43,6 +43,7 @@ import {
   scoreNotifyChannel,
   lifecycleChannel,
   STANDARD_CHANNEL_EVENTS,
+  toProseEntry,
 } from '../../src/channels';
 
 /** English, handed to hand-built worlds as the language's words (ADR-387 D2). */
@@ -92,7 +93,8 @@ function makeWorldStub(opts: {
     testers?: string[];
     version?: string;
     ifid?: string;
-    prologue?: string;
+    /** Prose entries; a string is what a save made before ADR-413 holds. */
+    prologue?: ProseEntry[] | string;
   };
   player?: { id: string };
   room?: { id: string; name: string };
@@ -522,23 +524,57 @@ describe('infoChannel.produce', () => {
   });
 });
 
-describe('prologueChannel.produce', () => {
-  it('returns the resolved prologue text from storyInfo', () => {
-    const world = makeWorldStub({
-      storyInfo: { prologue: 'A cold night falls over Fernhill.' },
-    });
-    expect(prologueChannel.produce(makeCtx({ world }))).toBe(
-      'A cold night falls over Fernhill.',
-    );
+describe('prologueChannel (ADR-413 D2)', () => {
+  it('is a replace-mode json channel sent on every packet', () => {
+    expect(prologueChannel).toMatchObject({ id: 'prologue', contentType: 'json', mode: 'replace', emit: 'always' });
   });
 
-  it('suppresses emission when the prologue is absent or empty', () => {
+  it('returns the entries storyInfo holds, with a tight line and a decoration as they were written', () => {
+    const entries: ProseEntry[] = [
+      { content: ['A cold night falls over ', { className: 'sharpee-em', content: ['Fernhill'] }, '.'] },
+      { content: ['Nobody is about.'], tight: true },
+    ];
+    const world = makeWorldStub({ storyInfo: { prologue: entries } });
+
+    expect(prologueChannel.produce(makeCtx({ world }))).toEqual(entries);
+  });
+
+  it('suppresses emission when the prologue is absent or holds no entries', () => {
     expect(
       prologueChannel.produce(makeCtx({ world: makeWorldStub({ storyInfo: { title: 'T' } }) })),
     ).toBeUndefined();
     expect(
-      prologueChannel.produce(makeCtx({ world: makeWorldStub({ storyInfo: { prologue: '' } }) })),
+      prologueChannel.produce(makeCtx({ world: makeWorldStub({ storyInfo: { prologue: [] } }) })),
     ).toBeUndefined();
+  });
+
+  it('does not emit a string: a save made before the entries holds one, and nothing reads it', () => {
+    const world = makeWorldStub({ storyInfo: { prologue: 'A cold night falls over Fernhill.' } });
+
+    expect(prologueChannel.produce(makeCtx({ world }))).toBeUndefined();
+  });
+});
+
+describe('toProseEntry', () => {
+  it('carries a block\'s content, tight flag, class and source, and drops its key', () => {
+    const block: ITextBlock = {
+      key: 'prologue',
+      content: ['The tide is out.'],
+      tight: true,
+      className: 'story-verse',
+      source: { messageId: 'opening-crawl' },
+    };
+
+    expect(toProseEntry(block)).toEqual({
+      content: ['The tide is out.'],
+      tight: true,
+      className: 'story-verse',
+      source: { messageId: 'opening-crawl' },
+    });
+  });
+
+  it('leaves out every optional field the block did not set', () => {
+    expect(toProseEntry({ content: ['Plain.'] })).toEqual({ content: ['Plain.'] });
   });
 });
 

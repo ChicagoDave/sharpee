@@ -17,7 +17,7 @@
  * `DEFAULT_AUTO_ASSERTION_POLICY`.
  * Owner context: @sharpee/branch-tester (test authoring infrastructure).
  */
-import { proseTextLinesOf } from '@sharpee/transcript-tester/assertion-core';
+import { firstStableProseLine } from '@sharpee/transcript-tester/assertion-core';
 import type { Assertion, AutoAssertionPolicy } from './types.js';
 
 export { synthesizePolicyAssertions, proseTextLinesOf } from '@sharpee/transcript-tester/assertion-core';
@@ -140,12 +140,20 @@ export function synthesizeOpeningAssertions(
   if (policy === undefined || bootChannelValues === undefined) return [];
   const assertions: Assertion[] = [];
 
-  const prologueLines = proseTextLinesOf(bootChannelValues['prologue']);
-  if (prologueLines.length > 0) {
+  // The prologue is a list of prose entries (ADR-413 D2). The two capture
+  // paths hold it differently: bootstrap keeps each packet's value whole (a
+  // list holding the list of entries), and the browser's play feed spreads a
+  // list value into its capture (the entries themselves). One level of
+  // flattening reads both as the entries. The claim is the first line no
+  // strategy chose (ADR-364 D4): a prologue that names a cycling phrase may
+  // show another variant in another game, and a claim on the variant would
+  // fail for a reason the author did not write.
+  const prologueLine = firstStableProseLine(bootChannelValues['prologue']?.flat());
+  if (prologueLine !== undefined) {
     assertions.push({
       type: 'channel-contains',
       channelId: 'prologue',
-      value: prologueLines[0],
+      value: prologueLine,
     });
   }
 
