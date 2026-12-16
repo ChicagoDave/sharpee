@@ -16,6 +16,11 @@ story
     [center:[strong:OPEN TODAY]]
   use chapters
 
+define browser classes
+  gilt
+  chalk-hand
+end classes
+
 define chapters
   morning - Chapter I: [em:Morning]
     The brushes are [u:stiff] and the door is unlocked.

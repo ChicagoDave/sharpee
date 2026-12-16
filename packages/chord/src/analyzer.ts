@@ -75,6 +75,7 @@ import {
   OnClause,
   DefineTimer,
   DefineChapters,
+  DefineBrowserClasses,
   ChapterTrigger,
   TimerClause,
   MoveClause,
@@ -122,6 +123,8 @@ import { buildIdentity, emptyIdentity } from './identity.js';
 import { collectStoryEvents } from './story-events.js';
 import { validateIR } from './validate-ir.js';
 import { CHORD_LANGUAGE_VERSION } from './version.js';
+import { checkBrowserClassNames, PLATFORM_VOCABULARY_NAMES } from '@sharpee/text-blocks';
+import { proseRunsOf, recordProseRuns, unregisteredBrackets } from './prose-brackets.js';
 import {
   exitRoomId,
   qualifiedTimerKey,
@@ -653,6 +656,11 @@ export function analyze(ast: StoryFile, diagnostics: DiagnosticBag): StoryIR {
   // ADR-360 D1: `rooms` groups become ordinary room blocks before any pass
   // runs, so every pass sees a created room exactly as a written one.
   const expansion = expandRoomGroups(ast, diagnostics);
+  // The expansion may hand back a new root. The prose record sits beside the
+  // root the parser built (ADR-414), so it is carried to whichever root the
+  // analyzer is given; without this a story with a `rooms` group would have
+  // no prose to check.
+  if (expansion.ast !== ast) recordProseRuns(expansion.ast, proseRunsOf(ast));
   return new Analyzer(expansion.ast, diagnostics, expansion.origins).run();
 }
 
@@ -938,6 +946,15 @@ export class Analyzer {
   /** `define chapters` blocks (ADR-330) — at most one; built after timers. */
   private chapterDecls: DefineChapters[] = [];
   private chapterDefs: IRChapterDef[] = [];
+  /** The story's one `define browser classes` block (ADR-414 D3), once met. */
+  private browserClassesDecl: DefineBrowserClasses | null = null;
+  /**
+   * The story's registered bracket names (ADR-414 D3): the block's names that
+   * keep every rule, in the order written. A name that breaks a rule is
+   * reported and left out, so the prose check does not also report every
+   * bracket that uses it.
+   */
+  private browserClasses: string[] = [];
   private factDefs: IRFactDef[] = [];
   private factById = new Map<string, IRFactDef>();
   /** `define temperament` defs plus per-entity synthesized inline/override defs (ADR-318 D3), in declaration order. */
@@ -1161,6 +1178,9 @@ export class Analyzer {
     // Bare `{…}` markers must name a declared phrase key.
     { name: 'checkMarkers', requires: ['collect', 'buildDeclarations'], run: (a) => a.checkMarkers() },
     { name: 'checkDescriptionMarkers', requires: ['collect'], run: (a) => a.checkDescriptionMarkers() },
+    // A bracket in prose names a platform class or one the story registered;
+    // the block may sit anywhere, so this waits for every declaration.
+    { name: 'checkProseBrackets', requires: ['collect'], run: (a) => a.checkProseBrackets() },
     // Header phrase references resolve against the collected phrase table.
     { name: 'checkHeaderFields', requires: ['collect'], run: (a) => a.checkHeaderFields() },
     // Return-field cross-check once every `emit` is collected.
@@ -1350,6 +1370,9 @@ export class Analyzer {
       ...(this.factDefs.length > 0 ? { facts: this.factDefs } : {}),
       // ADR-330 chapters — additive and optional, present only under `use chapters`.
       ...(this.chapterDefs.length > 0 ? { chapters: this.chapterDefs } : {}),
+      // ADR-414 D3/D4 — the story's registered bracket names; additive and
+      // optional, absent when the story registers none.
+      ...(this.browserClasses.length > 0 ? { browserClasses: this.browserClasses } : {}),
       // ADR-318 D12a witnessed-act aliases — additive and optional.
       ...(this.witnessedTopics.length > 0 ? { witnessedTopics: this.witnessedTopics } : {}),
       // ADR-310 D5 custom vocabulary — additive and optional.
@@ -1502,6 +1525,7 @@ export class Analyzer {
         case 'define-mood':
         case 'define-personality':
         case 'define-chapters':
+        case 'define-browser-classes':
           break; // collected in pass 1; built before entities (buildFacts/buildProfiles/custom vocabulary)
         case 'define-topics':
           break; // applied onto owners after all entities are built (applyTopics)
@@ -3797,6 +3821,9 @@ export class Analyzer {
         } else {
           this.chapterDecls.push(decl);
         }
+      }
+      else if (decl.kind === 'define-browser-classes') {
+        this.collectBrowserClasses(decl);
       }
       else if (decl.kind === 'define-personality') {
         // ADR-310 D5: a custom personality adjective. Platform personality
@@ -8962,6 +8989,87 @@ export class Analyzer {
       if (!book.entries) continue;
       for (const [key, phrase] of Object.entries(book.entries)) {
         this.checkPhraseMarkers(`${book.name}.${key}`, phrase);
+      }
+    }
+  }
+
+  /**
+   * Take the story's `define browser classes` block (ADR-414 D3, D5): one
+   * block per story, and every name in it keeps the rules a registered name
+   * must keep. The rules are `checkBrowserClassNames`'s, the one check the
+   * engine also holds a TypeScript story's list to.
+   *
+   * @param decl the block as parsed
+   */
+  private collectBrowserClasses(decl: DefineBrowserClasses): void {
+    if (this.browserClassesDecl) {
+      this.diagnostics.error(
+        'analysis.browser-classes-second',
+        `This story already has a \`define browser classes\` block, at line ${this.browserClassesDecl.span.line} — one block lists every name. Add these names to it.`,
+        decl.span,
+      );
+      return;
+    }
+    this.browserClassesDecl = decl;
+    const listed = decl.names.map((entry) => entry.name);
+    const problems = checkBrowserClassNames(listed);
+    const refused = new Set(problems.map((problem) => problem.index));
+    for (const problem of problems) {
+      const at = decl.names[problem.index].span;
+      switch (problem.rule) {
+        case 'spelling':
+          this.diagnostics.error(
+            'analysis.browser-class-spelling',
+            `\`${problem.name}\` is not a class name — use lowercase letters, digits and hyphens, starting with a letter, one name to a line (\`chalk-hand\`).`,
+            at,
+          );
+          break;
+        case 'prefix':
+          this.diagnostics.error(
+            'analysis.browser-class-prefix',
+            `\`${problem.name}\` begins \`sharpee-\`, which belongs to the platform — a story's own class takes another name.`,
+            at,
+          );
+          break;
+        case 'platform':
+          this.diagnostics.error(
+            'analysis.browser-class-platform',
+            `\`${problem.name}\` is already a platform name and needs no listing — to change how it looks, style \`.sharpee-${problem.name}\` in the story's stylesheet.`,
+            at,
+          );
+          break;
+        case 'repeat':
+          this.diagnostics.error(
+            'analysis.browser-class-repeat',
+            `\`${problem.name}\` is already listed, at line ${decl.names[problem.firstIndex ?? 0].span.line} — list each name once.`,
+            at,
+          );
+          break;
+      }
+    }
+    this.browserClasses = listed.filter((_name, index) => !refused.has(index));
+  }
+
+  /**
+   * Read every paragraph of the story's prose for brackets (ADR-414 D1, D2):
+   * a bracket with a colon carries a platform name or one the story
+   * registered, or the story does not compile. The reader is the engine's
+   * own, so what compiles is what a running game styles.
+   *
+   * Not read: a `verbatim` phrase's text and names, which the parser never
+   * records as prose.
+   */
+  private checkProseBrackets(): void {
+    // A name the block listed but a rule refused is treated as registered
+    // here: its one error is at the block, not at every bracket using it.
+    const registered = new Set(this.browserClassesDecl?.names.map((entry) => entry.name) ?? []);
+    const listed = this.browserClasses;
+    for (const run of proseRunsOf(this.ast)) {
+      for (const bracket of unregisteredBrackets(run, registered)) {
+        const fix = bracket.name.startsWith('sharpee-')
+          ? `\`${bracket.name}\` spells out a platform class, and a bracket takes a name, not a class — write the platform's name without \`sharpee-\`, or escape the bracket as \`\\[…\\]\` to print it`
+          : `\`${bracket.name}\` is neither a platform name nor one of the story's own${this.suggestText(bracket.name, [...PLATFORM_VOCABULARY_NAMES, ...listed])} — add it to the \`define browser classes\` block to style it, or write \`\\[…\\]\` to print the bracket as typed`;
+        this.diagnostics.error('analysis.bracket-unregistered', `\`${bracket.source}\`: ${fix}.`, bracket.span);
       }
     }
   }

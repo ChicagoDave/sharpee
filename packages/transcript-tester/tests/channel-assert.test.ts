@@ -174,6 +174,42 @@ describe('a claim reads a styled run as the command line prints it (ADR-414 D7)'
   });
 });
 
+describe('a claim on styled text in a record reads its words (ADR-414 D9)', () => {
+  // The chapter channel's value: the title and description are styled text.
+  const CHAPTER = {
+    name: 'morning',
+    title: ['Chapter I: ', { className: 'sharpee-em', content: ['Morning'] }],
+    description: ['The brushes are ', { className: 'sharpee-u', content: ['stiff'] }, ' and the door is unlocked.'],
+    ordinal: 0,
+  };
+  const PLAIN = { name: 'dusk', title: ['Chapter I: Dusk'], description: [], ordinal: 0 };
+
+  it('`contains` quotes the words across the styled run', () => {
+    const captures = captured({ 'story.chapter': [CHAPTER] });
+    expect(checkChannelAssertion(contains('story.chapter', ['title'], 'Chapter I: Morning'), captures).passed).toBe(true);
+    expect(checkChannelAssertion(contains('story.chapter', ['description'], 'are stiff and the door'), captures).passed).toBe(true);
+    expect(checkChannelAssertion(contains('story.chapter', ['title'], '[em:Morning]'), captures).passed).toBe(false);
+  });
+
+  it('`is` compares the whole text, styled or plain', () => {
+    expect(checkChannelAssertion(is('story.chapter', ['title'], 'Chapter I: Morning'), captured({ 'story.chapter': [CHAPTER] })).passed).toBe(true);
+    expect(checkChannelAssertion(is('story.chapter', ['title'], 'Chapter I: '), captured({ 'story.chapter': [CHAPTER] })).passed).toBe(false);
+    expect(checkChannelAssertion(is('story.chapter', ['title'], 'Chapter I: Dusk'), captured({ 'story.chapter': [PLAIN] })).passed).toBe(true);
+  });
+
+  it('a list of plain strings is still a list of values: any element may match, none is joined', () => {
+    const captures = captured({ banner: [BANNER] });
+    expect(checkChannelAssertion(is('banner', ['credits'], 'Marc Blank'), captures).passed).toBe(true);
+    expect(checkChannelAssertion(contains('banner', ['credits'], 'Tim AndersonMarc Blank'), captures).passed).toBe(false);
+  });
+
+  it('a list of prose entries is not styled text: each entry is read on its own', () => {
+    const entries = [[{ content: ['One.'] }, { content: ['Two ', { className: 'sharpee-em', content: ['three'] }, '.'] }]];
+    expect(checkChannelAssertion(contains('main', [], 'Two three.'), captured({ main: entries })).passed).toBe(true);
+    expect(checkChannelAssertion(contains('main', [], 'One.Two'), captured({ main: entries })).passed).toBe(false);
+  });
+});
+
 describe('list any-element matching (ADR-300 D13)', () => {
   it('matches when any element matches', () => {
     // `credits` has no index a test could usefully name, and asserting on

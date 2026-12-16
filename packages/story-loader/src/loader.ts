@@ -230,6 +230,10 @@ export class ChordStory implements Story {
       ifid: ir.meta.fields.ifid,
       description: descriptionText(ir.meta.fields.description, ir),
       prologue: prologueSource(ir.meta.fields.prologue, ir),
+      // ADR-414 D4: the story's registered bracket names, as its
+      // `define browser classes` block listed them. The engine checks the
+      // list at install and gives it to every bracket it reads.
+      ...(ir.browserClasses && ir.browserClasses.length > 0 ? { browserClasses: [...ir.browserClasses] } : {}),
       // Phase 6e (#253): the transcript auto-assertion policy rides the
       // config so the test harness reads it off the loaded story; absent
       // stays absent ("let me decide" is the runner's default).

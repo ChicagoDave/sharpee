@@ -25,7 +25,7 @@
  * Owner context: story-loader tests.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { compile } from '@sharpee/chord';
+import { compile, type StoryIR } from '@sharpee/chord';
 import { composeProse, joinProseEntries, type TurnPacket } from '@sharpee/channel-service';
 import { GameEngine } from '@sharpee/engine';
 import { EnglishLanguageProvider } from '@sharpee/lang-en-us';
@@ -52,7 +52,7 @@ end phrase
 define phrase bell-swing, cycling
   The bell swings [em:left].
 or
-  The bell swings [strong:right], [nope:oddly].
+  The bell swings [strong:right].
 end phrase
 
 override message waiting-time-passes, cycling
@@ -124,15 +124,21 @@ const spans = (entries: Entry[]): Span[] => entries.flatMap((entry) => spansOf(e
 /**
  * Compile the story and play its opening on a real engine.
  *
+ * @param alter changes made to the compiled story before it is loaded
  * @returns the opening's packets and a way to run one command
  * @throws Error when the story does not compile clean
  */
-async function play(): Promise<{ opening: TurnPacket[]; say: (input: string) => Promise<Entry[]> }> {
+async function play(
+  alter?: (ir: StoryIR) => void,
+): Promise<{ opening: TurnPacket[]; say: (input: string) => Promise<Entry[]> }> {
   const compiled = compile(SOURCE);
   const errors = compiled.diagnostics.filter((d) => d.severity === 'error');
   if (!compiled.ok || errors.length > 0) {
     throw new Error(`the story does not compile: ${errors.map((d) => `${d.span.line} ${d.code} ${d.message}`).join('; ')}`);
   }
+  // A test may alter the compiled story before it is loaded, to hand the
+  // loader what the compiler would have refused.
+  alter?.(compiled.ir);
   const story = createStory(compiled.ir, { seed: 42 });
   const world = new WorldModel();
   const language = new EnglishLanguageProvider();
@@ -181,16 +187,21 @@ describe('brackets in the variants the loader binds (ADR-414 D1)', () => {
     const second = await say('push bell');
     expect(spans(second)).toContainEqual({ className: 'sharpee-strong', text: 'right' });
     expect(spans(second)).not.toContainEqual({ className: 'sharpee-em', text: 'left' });
-    // The unregistered bracket in the same variant is printed as typed.
-    expect(joinProseEntries(second)).toContain('The bell swings right, [nope:oddly].');
+    expect(joinProseEntries(second)).toContain('The bell swings right.');
   });
 
-  it('the loader warns about an unregistered bracket each time the phrase is staged, naming the story and the bracket', async () => {
+  it('a compiled story holding an unregistered bracket (one the compiler would refuse) prints it as typed, and the loader warns each time the phrase is staged', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const { say } = await play();
+    // The compiler refuses this bracket, so a compiled story can only hold
+    // it if it was written by hand or by an older compiler.
+    const { say } = await play((ir) => {
+      ir.phrases.locales[ir.phrases.defaultLocale]['bell-swing'].variants[1].text = 'The bell swings [strong:right], [nope:oddly].';
+    });
     expect(bracketWarnings(warn)).toEqual([]);
     await say('push bell');
-    await say('push bell');
+    const second = await say('push bell');
+    expect(joinProseEntries(second)).toContain('The bell swings right, [nope:oddly].');
+    expect(spans(second).map((span) => span.className)).not.toContain('nope');
     // Every variant is bound when the phrase is staged, so the warning comes
     // with each staging, whichever variant is then picked.
     expect(bracketWarnings(warn)).toHaveLength(2);

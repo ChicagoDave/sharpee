@@ -449,5 +449,19 @@
  * platform's list prints as typed with a warning until a story can register
  * it: the `define browser classes` block is the next entry, and it carries
  * the minor ("yes, the next publish carries a minor").
+ *
+ * **Unnumbered — ADR-414 D2, D3 and D5, 2026-12-16 (session 22cf2e; David:
+ * "define browser classes/end define with class names indented in between",
+ * then "end classes to match the others"): a story registers its own
+ * bracket names.** A new top-level block, `define browser classes … end
+ * classes`, one name to a line; `chord.ebnf` gains `define-browser-classes`
+ * and its pin is recorded again. A bracket in prose whose name is neither a
+ * platform name nor a listed one is now a compile error on its line
+ * (`analysis.bracket-unregistered`), and the block has five refusals of its
+ * own (a misspelt name, a platform name, a repeat, a name beginning
+ * `sharpee-`, a second block). The compiled story gains the optional
+ * `browserClasses` list; `IR_FORMAT` does not move. Additive for every story
+ * in the repository. An additive construct is a minor (ADR-257 D2), and by
+ * the owner's ruling it is given at the next publish, not here.
  */
 export const CHORD_LANGUAGE_VERSION = '4.3.0';

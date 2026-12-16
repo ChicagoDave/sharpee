@@ -9,12 +9,8 @@
  * the perception service, the prose pipeline, the channel service and the
  * one bracket reader are the real ones.
  *
- * Carries `test-stories/signwriter/signwriter.test-set.md` OB-73 to OB-81,
- * OB-84, OB-86 to OB-91 on the engine. Not here yet: OB-82 (the story's own
- * names) and OB-85 (the chapter card), which wait for the `define browser
- * classes` block and the chapter channel's styled text; until then the gilt
- * jar's label prints its two brackets as typed, with a warning in the log,
- * and no case below reads it.
+ * Carries `test-stories/signwriter/signwriter.test-set.md` OB-73 to OB-82
+ * and OB-84 to OB-91 on the engine.
  *
  * Public interface: none (a test file).
  * Owner context: story-loader tests (rule 13a real-path gate for ADR-414 D1,
@@ -124,9 +120,8 @@ describe.skipIf(!testStories)('brackets in Chord prose reach the prose channels 
   let warn: ReturnType<typeof vi.spyOn>;
 
   beforeAll(async () => {
-    // The gilt jar's label holds the story's own two names, which nothing
-    // registers until the `define browser classes` block exists; the engine
-    // warns about each. Kept out of the test log, and read by no case here.
+    // Watched, not silenced for its own sake: the last-but-one case reads it
+    // to show no bracket in the story was reported as unregistered.
     warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     game = await play();
   });
@@ -149,6 +144,16 @@ describe.skipIf(!testStories)('brackets in Chord prose reach the prose channels 
     it('the header\'s description is styled as it was before: the banner reads its words', () => {
       const banner = game.opening.map((packet) => packet.payload['banner']).find((value) => value !== undefined) as { subtitle?: string };
       expect(banner.subtitle).toBe('A shop of painted words.');
+    });
+
+    it('the opening chapter\'s title and description cross as styled text (OB-85)', () => {
+      const card = game.opening.map((packet) => packet.payload['story.chapter']).find((value) => value !== undefined);
+      expect(card).toEqual({
+        name: 'morning',
+        title: ['Chapter I: ', { className: 'sharpee-em', content: ['Morning'] }],
+        description: ['The brushes are ', { className: 'sharpee-u', content: ['stiff'] }, ' and the door is unlocked.'],
+        ordinal: 0,
+      });
     });
 
     it('the first-visit text and a `present` phrase are styled', () => {
@@ -305,6 +310,20 @@ describe.skipIf(!testStories)('brackets in Chord prose reach the prose channels 
         [{ className: 'sharpee-verbatim', content: ['[A]  [B]  [C]'] }],
         [{ className: 'sharpee-verbatim', content: ['  [em:cut, not painted]'] }],
       ]);
+    });
+  });
+
+  describe('a story\'s own names (OB-82)', () => {
+    it('a name listed in `define browser classes` styles its words with that bare name', async () => {
+      const jar = await game.say('examine jar');
+      expect(spans(jar)).toContainEqual({ className: 'gilt', text: 'GOLD LEAF' });
+      expect(spans(jar)).toContainEqual({ className: 'chalk-hand', text: 'do not shake' });
+      expect(joinProseEntries(jar)).toContain('The label says GOLD LEAF in gold, and under it do not shake in chalk.');
+    });
+
+    it('nothing in the whole play was reported as an unregistered bracket', () => {
+      const reported = warn.mock.calls.map((call) => String(call[0])).filter((line) => line.startsWith('[brackets]'));
+      expect(reported).toEqual([]);
     });
   });
 

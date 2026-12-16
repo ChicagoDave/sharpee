@@ -318,6 +318,7 @@ declaration  = create | start-block | opening-block        (* opening-block: ADR
              | define-counter                              (* ADR-264 *)
              | define-timer                                (* ADR-325 D3a *)
              | define-chapters                             (* ADR-330, `use chapters` *)
+             | define-browser-classes                      (* ADR-414 D3 *)
              | define-machine                              (* ADR-215, use-gated *)
              | define-fact | define-profile                (* ADR-310 D14 / D4 *)
              | define-mood | define-personality            (* ADR-310 D5 *)
@@ -1276,6 +1277,28 @@ goal-line    = "active" "when" condition NL                (* at most one; absen
                                                               `when` suffix on a step —
                                                               `wait for` is the guard
                                                               (parse.goal-step) *)
+
+(* ---- browser classes (ADR-414) — a story's own bracket names ------------ *)
+
+(* Prose may hold bracket decorations: `[name:words]`, `[name=value:words]`
+   and the two with no words, `[br]` and `[p]`. They are not grammar — a
+   bracket is text inside a prose-line, read by the platform's one bracket
+   reader — but the NAME must be one the platform styles or one this block
+   lists; any other bracket with a colon is analysis.bracket-unregistered,
+   on its line. `\[`, `\]` and `\\` print the character. Brackets are not
+   read in a `verbatim` phrase's text or in a name.
+
+   One block per story (a second is analysis.browser-classes-second), one
+   name to a line. A name is lowercase letters, digits and hyphens, starting
+   with a letter (analysis.browser-class-spelling); it is not a platform
+   name (-platform), not listed twice (-repeat), and does not begin
+   `sharpee-`, which belongs to the platform (-prefix). The story styles its
+   names in its own stylesheet. *)
+
+define-browser-classes = "define" "browser" "classes" NL
+                  >>> { rest-of-line NL }                  (* one class name to a line,
+                                                              taken whole *)
+                  "end" "classes" NL ;
 
 (* ---- chapters (ADR-330) — a `use chapters` extension ------------------- *)
 

@@ -18,7 +18,8 @@
     "@sharpee/core": "workspace:*",
     "@sharpee/if-domain": "workspace:*",
     "@sharpee/world-model": "workspace:*",
-    "@sharpee/plugins": "workspace:*"
+    "@sharpee/plugins": "workspace:*",
+    "@sharpee/text-blocks": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.3.0",

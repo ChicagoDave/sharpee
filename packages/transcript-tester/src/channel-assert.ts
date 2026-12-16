@@ -81,8 +81,29 @@ export function resolveChannelPath(emissions: unknown[], path: readonly string[]
   }
 
   // A terminal list fans out, so `contains` reads "any element contains".
-  const values = current.flatMap((value) => (Array.isArray(value) ? value : [value]));
+  // The one list that does not is styled text (a chapter's title, ADR-414
+  // D9): a list holding a decoration is one piece of prose, read whole as the
+  // words a player sees, or a claim could never quote across the styled run.
+  const values = current.flatMap((value) =>
+    Array.isArray(value) ? (isStyledText(value) ? [proseTextOf(value)] : value) : [value],
+  );
   return { found: true, values };
+}
+
+/** A decoration or a chosen run: an object holding a `content` list, with a class or the chosen mark. */
+function isStyledRun(value: unknown): boolean {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const node = value as { content?: unknown; className?: unknown; chosen?: unknown };
+  return Array.isArray(node.content) && (typeof node.className === 'string' || node.chosen === true);
+}
+
+/**
+ * Whether a list is styled text: strings and styled runs, with at least one
+ * run. A list of plain strings (a banner's credits) is a list of values and
+ * fans out; a list of prose entries is neither and fans out too.
+ */
+function isStyledText(list: unknown[]): boolean {
+  return list.some(isStyledRun) && list.every((item) => typeof item === 'string' || isStyledRun(item));
 }
 
 /**

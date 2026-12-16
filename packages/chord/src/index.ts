@@ -17,8 +17,10 @@ import type { Declaration, StoryFile } from './ast.js';
 import { Diagnostic, DiagnosticBag } from './diagnostics.js';
 import type { StoryIR } from './ir.js';
 import { parseStory } from './parser.js';
+import { proseRunsOf, recordProseRuns, type ProseRun } from './prose-brackets.js';
 
 export * from './ast.js';
+export type { ProseLine, ProseRun } from './prose-brackets.js';
 export * from './ir.js';
 export { CHORD_LANGUAGE_VERSION } from './version.js';
 export { analyze, normalizeTopic } from './analyzer.js';
@@ -172,7 +174,10 @@ export type { ClaimConeKept, ClaimConeResult, ClaimConeSet } from './claims-cone
  */
 function resolveImports(ast: StoryFile, options: CompileOptions | undefined, bag: DiagnosticBag): void {
   if (!ast.declarations.some((d) => d.kind === 'import')) return;
-  ast.declarations = spliceImports(ast.declarations, options, bag, []);
+  // A fragment's prose joins the main file's, so the bracket check reads it too.
+  const mainRuns = proseRunsOf(ast);
+  recordProseRuns(ast, mainRuns);
+  ast.declarations = spliceImports(ast.declarations, options, bag, [], mainRuns);
 }
 
 /**
@@ -180,12 +185,16 @@ function resolveImports(ast: StoryFile, options: CompileOptions | undefined, bag
  * recursing into each fragment before splicing it. `chain` is the ordered
  * list of fragment names currently being resolved (the main file is the
  * implicit root and is never on it); a target already on it is a cycle.
+ * `proseRuns` is the main file's list of prose paragraphs: each spliced
+ * fragment's runs are added to it, already stamped with the fragment's
+ * file, so the bracket check (ADR-414) reads a fragment's prose too.
  */
 function spliceImports(
   declarations: readonly Declaration[],
   options: CompileOptions | undefined,
   bag: DiagnosticBag,
   chain: readonly string[],
+  proseRuns: ProseRun[],
 ): Declaration[] {
   const resolved: Declaration[] = [];
   for (const decl of declarations) {
@@ -239,7 +248,12 @@ function spliceImports(
     }
     // Depth-first: the fragment's own imports are pasted at their own lines
     // before the fragment is pasted at this one.
-    resolved.push(...spliceImports(fragAst.declarations, options, bag, [...chain, fragmentName]));
+    // The fragment's prose record sits beside its AST, so it is stamped and
+    // carried here by hand.
+    const fragRuns = proseRunsOf(fragAst);
+    stampSpanFile(fragRuns, fragmentName);
+    proseRuns.push(...fragRuns);
+    resolved.push(...spliceImports(fragAst.declarations, options, bag, [...chain, fragmentName], proseRuns));
   }
   return resolved;
 }

@@ -30,7 +30,9 @@ import {
   type ChapterRuntimeTrigger,
 } from '@sharpee/ext-chapters';
 import type { IChannelRegistry } from '@sharpee/if-domain';
+import { readBrackets } from '@sharpee/text-blocks';
 import type { ExtensionRegistration } from '../extension-registry.js';
+import { storyBrackets } from '../text.js';
 import { CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, CHORD_VISITED_PREFIX, timerKey } from '../state-keys.js';
 
 export const CHAPTERS_EXTENSION: ExtensionRegistration = {
@@ -60,10 +62,14 @@ export const CHAPTERS_EXTENSION: ExtensionRegistration = {
           return { kind: 'becomes', stateKey: t.owner === 'story' ? CHORD_STORY_STATE_KEY : CHORD_STATE_PREFIX + t.owner, state: t.state };
       }
     };
+    // ADR-414 D1, D9: a chapter's title and description are author prose, so
+    // their brackets are read here, with the story's registered names, and
+    // the plugin and its channel carry styled text. No marker is read.
+    const brackets = storyBrackets(ir);
     const rows: ChapterRow[] = ir.chapters!.map((c) => ({
       name: c.name,
-      title: c.title,
-      description: c.description,
+      title: readBrackets(c.title, brackets),
+      description: readBrackets(c.description, brackets),
       ordinal: c.ordinal,
       trigger: lower(c.trigger),
     }));

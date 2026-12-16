@@ -417,6 +417,8 @@ export type Declaration =
   | DefineSequence
   | DefineTimer
   | DefineChapters
+  // ADR-414 D3 — the story's own bracket names:
+  | DefineBrowserClasses
   // ADR-264 story-global numeric counter:
   | DefineCounter
   // ADR-119 machine depth (spelling A, David 2026-07-18; core under ADR-377):
@@ -2166,6 +2168,18 @@ export interface ChapterRowDecl {
 export interface DefineChapters {
   kind: 'define-chapters';
   rows: ChapterRowDecl[];
+  span: Span;
+}
+
+/**
+ * `define browser classes … end classes` (ADR-414 D3): the story's own
+ * bracket names, one to a line. Each line is kept whole, unlexed, so the
+ * analyzer can report any spelling as written; the rules a name must keep
+ * (and "one block per story") are the analyzer's.
+ */
+export interface DefineBrowserClasses {
+  kind: 'define-browser-classes';
+  names: Array<{ name: string; span: Span }>;
   span: Span;
 }
 

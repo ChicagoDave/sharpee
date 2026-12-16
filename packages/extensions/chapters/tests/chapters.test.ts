@@ -29,11 +29,14 @@ function fakeWorld() {
   };
 }
 
+// A row's title and description are styled text (ADR-414 D9): the first
+// row's title holds a decoration, as a bracket in a chapter row gives it.
+const MARKET_TITLE = ['Chapter I: ', { className: 'sharpee-em', content: ['Market'] }];
 const rows: ChapterRow[] = [
-  { name: 'market', title: 'Chapter I', description: 'An apple.', ordinal: 0, trigger: { kind: 'game-starts' } },
-  { name: 'street', title: 'Chapter II', description: '', ordinal: 1, trigger: { kind: 'first-visit', stateKey: 'chord.visited.r_street' } },
-  { name: 'chase', title: 'Chapter III', description: '', ordinal: 2, trigger: { kind: 'becomes', stateKey: 'chord.story.state', state: 'chase' } },
-  { name: 'ball', title: 'Chapter IV', description: '', ordinal: 3, trigger: { kind: 'timer-expires', stateKey: 'chord.timer.player.bell' } },
+  { name: 'market', title: MARKET_TITLE, description: ['An apple.'], ordinal: 0, trigger: { kind: 'game-starts' } },
+  { name: 'street', title: ['Chapter II'], description: [], ordinal: 1, trigger: { kind: 'first-visit', stateKey: 'chord.visited.r_street' } },
+  { name: 'chase', title: ['Chapter III'], description: [], ordinal: 2, trigger: { kind: 'becomes', stateKey: 'chord.story.state', state: 'chase' } },
+  { name: 'ball', title: ['Chapter IV'], description: [], ordinal: 3, trigger: { kind: 'timer-expires', stateKey: 'chord.timer.player.bell' } },
 ];
 
 const ctx = (world: ReturnType<typeof fakeWorld>, turn: number, playerLocation: string): TurnPluginContext =>
@@ -44,7 +47,7 @@ describe('createChaptersPlugin', () => {
     const world = fakeWorld();
     const events = createChaptersPlugin(rows).onAfterAction(ctx(world, 1, 'r_market'));
     expect(events.map((e) => e.type)).toEqual([CHAPTER_BEGAN_EVENT]);
-    expect(events[0].data).toEqual({ name: 'market', title: 'Chapter I', description: 'An apple.', ordinal: 0 });
+    expect(events[0].data).toEqual({ name: 'market', title: MARKET_TITLE, description: ['An apple.'], ordinal: 0 });
     expect(world.state.get(CHAPTER_CURRENT_KEY)).toBe('market');
     expect(world.state.get(CHAPTER_FIRED_PREFIX + 'market')).toBe(true);
   });
@@ -129,7 +132,7 @@ describe('the opening hook (onOpening)', () => {
     const events = createChaptersPlugin(rows).onOpening!(ctx(world, 1, 'r_market'));
 
     expect(events.map((e) => e.type)).toEqual([CHAPTER_BEGAN_EVENT]);
-    expect(events[0].data).toEqual({ name: 'market', title: 'Chapter I', description: 'An apple.', ordinal: 0 });
+    expect(events[0].data).toEqual({ name: 'market', title: MARKET_TITLE, description: ['An apple.'], ordinal: 0 });
     expect(world.state.get(CHAPTER_ANNOUNCED_KEY)).toBe('market');
   });
 
@@ -162,8 +165,26 @@ describe('chapterChannel', () => {
     const world = fakeWorld();
     const events = createChaptersPlugin(rows).onAfterAction(ctx(world, 1, 'r_market'));
     const packet = chapterChannel.produce({ world, events, blocks: [], turn: 1, prevValue: undefined });
-    expect(packet).toEqual({ name: 'market', title: 'Chapter I', description: 'An apple.', ordinal: 0 });
+    // ADR-414 D9: the title and description cross as styled text, decoration and all.
+    expect(packet).toEqual({ name: 'market', title: MARKET_TITLE, description: ['An apple.'], ordinal: 0 });
     expect(chapterChannel.produce({ world, events: [], blocks: [], turn: 2, prevValue: packet })).toBeUndefined();
+  });
+
+  it('a row with no description crosses with an empty list, and anything that is not styled text crosses as none', () => {
+    const world = fakeWorld();
+    world.setStateValue('chord.visited.r_street', true);
+    const events = createChaptersPlugin(rows).onAfterAction(ctx(world, 1, 'r_street'));
+    const street = events.filter((event) => (event.data as { name?: string }).name === 'street');
+    const packet = chapterChannel.produce({ world, events: street, blocks: [], turn: 1, prevValue: undefined });
+    expect(packet).toEqual({ name: 'street', title: ['Chapter II'], description: [], ordinal: 1 });
+
+    const stray = [{ ...street[0], data: { name: 'street', title: 'a bare string', description: 5, ordinal: 1 } }];
+    expect(chapterChannel.produce({ world, events: stray, blocks: [], turn: 1, prevValue: undefined })).toEqual({
+      name: 'street',
+      title: [],
+      description: [],
+      ordinal: 1,
+    });
   });
 });
 

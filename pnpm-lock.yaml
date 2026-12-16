@@ -234,6 +234,9 @@ importers:
       '@sharpee/if-domain':
         specifier: workspace:*
         version: link:../if-domain
+      '@sharpee/text-blocks':
+        specifier: workspace:*
+        version: link:../text-blocks
     devDependencies:
       '@types/node':
         specifier: ^20.11.19
@@ -459,6 +462,9 @@ importers:
       '@sharpee/plugins':
         specifier: workspace:*
         version: link:../../plugins
+      '@sharpee/text-blocks':
+        specifier: workspace:*
+        version: link:../../text-blocks
       '@sharpee/world-model':
         specifier: workspace:*
         version: link:../../world-model

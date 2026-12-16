@@ -298,7 +298,8 @@ describe('chapter renderer (ADR-330 D4)', () => {
 
   it('renders a title card — title then description — as a block with the name and ordinal as data', () => {
     const r = createChapterChannelRenderer(main);
-    r.onValue({ name: 'market', title: 'Chapter I: Grubber\'s Market', description: 'A stolen apple.', ordinal: 0 }, replaceJson);
+    // ADR-414 D9: the title and description arrive as styled text.
+    r.onValue({ name: 'market', title: ['Chapter I: Grubber\'s Market'], description: ['A stolen apple.'], ordinal: 0 }, replaceJson);
     const card = main.querySelector('.sharpee-chapter')!;
     expect(card).toBeTruthy();
     expect(card.getAttribute('data-chapter')).toBe('market');
@@ -310,12 +311,34 @@ describe('chapter renderer (ADR-330 D4)', () => {
     ]);
   });
 
+  it('a bracket in a title or a description is drawn as a span with its class, inside the card\'s own elements (ADR-414 D9)', () => {
+    const r = createChapterChannelRenderer(main);
+    r.onValue(
+      {
+        name: 'morning',
+        title: ['Chapter I: ', { className: 'sharpee-em', content: ['Morning'] }],
+        description: ['The brushes are ', { className: 'sharpee-u', content: ['stiff'] }, ' and the door is unlocked.'],
+        ordinal: 0,
+      },
+      replaceJson,
+    );
+    const title = main.querySelector('.sharpee-chapter-title')!;
+    expect(title.textContent).toBe('Chapter I: Morning');
+    expect([...title.querySelectorAll('span')].map((el) => [el.className, el.textContent])).toEqual([['sharpee-em', 'Morning']]);
+    const description = main.querySelector('.sharpee-chapter-description')!;
+    expect(description.textContent).toBe('The brushes are stiff and the door is unlocked.');
+    expect([...description.querySelectorAll('span')].map((el) => [el.className, el.textContent])).toEqual([['sharpee-u', 'stiff']]);
+  });
+
   it('an empty description is not rendered; a packet with no text renders no card', () => {
     const r = createChapterChannelRenderer(main);
-    r.onValue({ name: 'commerce', title: 'Chapter II', description: '', ordinal: 1 }, replaceJson);
+    r.onValue({ name: 'commerce', title: ['Chapter II'], description: [], ordinal: 1 }, replaceJson);
     expect(main.querySelectorAll('p').length).toBe(1);
     expect(main.querySelector('.sharpee-chapter-description')).toBeNull();
-    r.onValue({ name: 'x', title: '', description: '', ordinal: 2 }, replaceJson);
+    r.onValue({ name: 'x', title: [], description: [], ordinal: 2 }, replaceJson);
+    expect(main.querySelectorAll('.sharpee-chapter').length).toBe(1);
+    // A bare string is not styled text any more: nothing is drawn for it.
+    r.onValue({ name: 'y', title: 'a bare string', description: 'another', ordinal: 3 }, replaceJson);
     expect(main.querySelectorAll('.sharpee-chapter').length).toBe(1);
     r.onValue('not an object', replaceJson);
     expect(main.querySelectorAll('.sharpee-chapter').length).toBe(1);

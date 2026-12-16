@@ -224,6 +224,14 @@ export interface StoryIR {
   counters: IRCounterDef[];
   /** `define chapters` rows in order (ADR-330 D1), present only under `use chapters`. */
   chapters?: IRChapterDef[];
+  /**
+   * The story's own bracket names, from its `define browser classes` block
+   * (ADR-414 D3, D4), in the order written. The loader puts them on the
+   * story's config, and every bracket read for the story is given them.
+   * Additive and optional: absent when the story registers none, and an IR
+   * without the field registers none.
+   */
+  browserClasses?: string[];
   /** Named-turn timers (ADR-325 D3), every owner — keyed by `qualified`. */
   timers: IRTimerDef[];
   sequences: IRSequenceDef[];

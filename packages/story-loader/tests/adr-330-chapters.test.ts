@@ -178,10 +178,12 @@ describe('ADR-330 chapters on the real path', () => {
     expect(b.player.id).toBe('alex');
     const events = await b.turn('look');
     expect(began(events)).toEqual(['market']);
+    // ADR-414 D9: the title and the description cross as styled text, a list
+    // of text content. This row has no bracket, so each is its one string.
     const expected = {
       name: 'market',
-      title: 'Chapter I: The Market',
-      description: 'A stolen apple, and a girl the whole city is about to start looking for.',
+      title: ['Chapter I: The Market'],
+      description: ['A stolen apple, and a girl the whole city is about to start looking for.'],
       ordinal: 0,
     };
     expect(events.find((e) => e.type === CHAPTER_BEGAN_EVENT)!.data).toMatchObject(expected);

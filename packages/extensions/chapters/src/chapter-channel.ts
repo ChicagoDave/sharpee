@@ -3,8 +3,11 @@
  *
  * A JSON, replace-mode, sparse channel: on the turn a chapter begins it
  * carries the `story.chapter_began` event's data — name, title, description,
- * ordinal — and is silent otherwise. The wire is data (ADR-163/165): what a
- * title card looks like is the client's business.
+ * ordinal — and is silent otherwise. The title and the description are
+ * styled text (ADR-414 D9): each a list of text content, the plain strings
+ * and decorations a prose entry's `content` holds, so a bracket an author
+ * wrote in a chapter row reaches the page as a span. The wire is data
+ * (ADR-163/165): what a title card looks like is the client's business.
  *
  * Public interface: CHAPTER_CHANNEL_ID, chapterChannel, registerChaptersChannels.
  * Owner context: @sharpee/ext-chapters (trusted extension runtime).
@@ -28,8 +31,8 @@ export const chapterChannel: IOChannel<ChapterBeganData> = {
       const d = (event.data ?? {}) as Partial<ChapterBeganData>;
       return {
         name: String(d.name ?? ''),
-        title: String(d.title ?? ''),
-        description: String(d.description ?? ''),
+        title: Array.isArray(d.title) ? d.title : [],
+        description: Array.isArray(d.description) ? d.description : [],
         ordinal: Number(d.ordinal ?? 0),
       };
     }

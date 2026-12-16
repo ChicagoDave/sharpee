@@ -2949,6 +2949,2991 @@
       "comment": false
     }
   ],
+  "browser-classes-surface.story": [
+    {
+      "lineNo": 1,
+      "indent": 0,
+      "raw": "## Lexer corpus: a story's own bracket names, and brackets in prose.",
+      "tokens": [
+        {
+          "kind": "punct",
+          "text": "#",
+          "span": {
+            "line": 1,
+            "column": 1,
+            "endLine": 1,
+            "endColumn": 2
+          }
+        },
+        {
+          "kind": "punct",
+          "text": "#",
+          "span": {
+            "line": 1,
+            "column": 2,
+            "endLine": 1,
+            "endColumn": 3
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Lexer",
+          "span": {
+            "line": 1,
+            "column": 4,
+            "endLine": 1,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "corpus",
+          "span": {
+            "line": 1,
+            "column": 10,
+            "endLine": 1,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 1,
+            "column": 16,
+            "endLine": 1,
+            "endColumn": 17
+          }
+        },
+        {
+          "kind": "word",
+          "text": "a",
+          "span": {
+            "line": 1,
+            "column": 18,
+            "endLine": 1,
+            "endColumn": 19
+          }
+        },
+        {
+          "kind": "word",
+          "text": "story's",
+          "span": {
+            "line": 1,
+            "column": 20,
+            "endLine": 1,
+            "endColumn": 27
+          }
+        },
+        {
+          "kind": "word",
+          "text": "own",
+          "span": {
+            "line": 1,
+            "column": 28,
+            "endLine": 1,
+            "endColumn": 31
+          }
+        },
+        {
+          "kind": "word",
+          "text": "bracket",
+          "span": {
+            "line": 1,
+            "column": 32,
+            "endLine": 1,
+            "endColumn": 39
+          }
+        },
+        {
+          "kind": "word",
+          "text": "names",
+          "span": {
+            "line": 1,
+            "column": 40,
+            "endLine": 1,
+            "endColumn": 45
+          }
+        },
+        {
+          "kind": "comma",
+          "text": ",",
+          "span": {
+            "line": 1,
+            "column": 45,
+            "endLine": 1,
+            "endColumn": 46
+          }
+        },
+        {
+          "kind": "word",
+          "text": "and",
+          "span": {
+            "line": 1,
+            "column": 47,
+            "endLine": 1,
+            "endColumn": 50
+          }
+        },
+        {
+          "kind": "word",
+          "text": "brackets",
+          "span": {
+            "line": 1,
+            "column": 51,
+            "endLine": 1,
+            "endColumn": 59
+          }
+        },
+        {
+          "kind": "word",
+          "text": "in",
+          "span": {
+            "line": 1,
+            "column": 60,
+            "endLine": 1,
+            "endColumn": 62
+          }
+        },
+        {
+          "kind": "word",
+          "text": "prose",
+          "span": {
+            "line": 1,
+            "column": 63,
+            "endLine": 1,
+            "endColumn": 68
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 1,
+            "column": 68,
+            "endLine": 1,
+            "endColumn": 69
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": true
+    },
+    {
+      "lineNo": 3,
+      "indent": 0,
+      "raw": "story",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "story",
+          "span": {
+            "line": 3,
+            "column": 1,
+            "endLine": 3,
+            "endColumn": 6
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 4,
+      "indent": 2,
+      "raw": "  title: The Gilder's Bench",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "title",
+          "span": {
+            "line": 4,
+            "column": 3,
+            "endLine": 4,
+            "endColumn": 8
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 4,
+            "column": 8,
+            "endLine": 4,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "The",
+          "span": {
+            "line": 4,
+            "column": 10,
+            "endLine": 4,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Gilder's",
+          "span": {
+            "line": 4,
+            "column": 14,
+            "endLine": 4,
+            "endColumn": 22
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Bench",
+          "span": {
+            "line": 4,
+            "column": 23,
+            "endLine": 4,
+            "endColumn": 28
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 5,
+      "indent": 2,
+      "raw": "  authors:",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "authors",
+          "span": {
+            "line": 5,
+            "column": 3,
+            "endLine": 5,
+            "endColumn": 10
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 5,
+            "column": 10,
+            "endLine": 5,
+            "endColumn": 11
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 6,
+      "indent": 4,
+      "raw": "    Test Story",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "Test",
+          "span": {
+            "line": 6,
+            "column": 5,
+            "endLine": 6,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Story",
+          "span": {
+            "line": 6,
+            "column": 10,
+            "endLine": 6,
+            "endColumn": 15
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 7,
+      "indent": 2,
+      "raw": "  id: gilders-bench",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "id",
+          "span": {
+            "line": 7,
+            "column": 3,
+            "endLine": 7,
+            "endColumn": 5
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 7,
+            "column": 5,
+            "endLine": 7,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "word",
+          "text": "gilders-bench",
+          "span": {
+            "line": 7,
+            "column": 7,
+            "endLine": 7,
+            "endColumn": 20
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 8,
+      "indent": 2,
+      "raw": "  story-version: 0.0.1",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "story-version",
+          "span": {
+            "line": 8,
+            "column": 3,
+            "endLine": 8,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 8,
+            "column": 16,
+            "endLine": 8,
+            "endColumn": 17
+          }
+        },
+        {
+          "kind": "number",
+          "text": "0.0.1",
+          "span": {
+            "line": 8,
+            "column": 18,
+            "endLine": 8,
+            "endColumn": 23
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 9,
+      "indent": 2,
+      "raw": "  description: A bench of [em:gilded] letters.",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "description",
+          "span": {
+            "line": 9,
+            "column": 3,
+            "endLine": 9,
+            "endColumn": 14
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 9,
+            "column": 14,
+            "endLine": 9,
+            "endColumn": 15
+          }
+        },
+        {
+          "kind": "word",
+          "text": "A",
+          "span": {
+            "line": 9,
+            "column": 16,
+            "endLine": 9,
+            "endColumn": 17
+          }
+        },
+        {
+          "kind": "word",
+          "text": "bench",
+          "span": {
+            "line": 9,
+            "column": 18,
+            "endLine": 9,
+            "endColumn": 23
+          }
+        },
+        {
+          "kind": "word",
+          "text": "of",
+          "span": {
+            "line": 9,
+            "column": 24,
+            "endLine": 9,
+            "endColumn": 26
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 9,
+            "column": 27,
+            "endLine": 9,
+            "endColumn": 28
+          }
+        },
+        {
+          "kind": "word",
+          "text": "em",
+          "span": {
+            "line": 9,
+            "column": 28,
+            "endLine": 9,
+            "endColumn": 30
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 9,
+            "column": 30,
+            "endLine": 9,
+            "endColumn": 31
+          }
+        },
+        {
+          "kind": "word",
+          "text": "gilded",
+          "span": {
+            "line": 9,
+            "column": 31,
+            "endLine": 9,
+            "endColumn": 37
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 9,
+            "column": 37,
+            "endLine": 9,
+            "endColumn": 38
+          }
+        },
+        {
+          "kind": "word",
+          "text": "letters",
+          "span": {
+            "line": 9,
+            "column": 39,
+            "endLine": 9,
+            "endColumn": 46
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 9,
+            "column": 46,
+            "endLine": 9,
+            "endColumn": 47
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 10,
+      "indent": 2,
+      "raw": "  prologue:",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "prologue",
+          "span": {
+            "line": 10,
+            "column": 3,
+            "endLine": 10,
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 10,
+            "column": 11,
+            "endLine": 10,
+            "endColumn": 12
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 11,
+      "indent": 4,
+      "raw": "    The size is tacky.[br]The leaf is ready.",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "The",
+          "span": {
+            "line": 11,
+            "column": 5,
+            "endLine": 11,
+            "endColumn": 8
+          }
+        },
+        {
+          "kind": "word",
+          "text": "size",
+          "span": {
+            "line": 11,
+            "column": 9,
+            "endLine": 11,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "word",
+          "text": "is",
+          "span": {
+            "line": 11,
+            "column": 14,
+            "endLine": 11,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "word",
+          "text": "tacky",
+          "span": {
+            "line": 11,
+            "column": 17,
+            "endLine": 11,
+            "endColumn": 22
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 11,
+            "column": 22,
+            "endLine": 11,
+            "endColumn": 23
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 11,
+            "column": 23,
+            "endLine": 11,
+            "endColumn": 24
+          }
+        },
+        {
+          "kind": "word",
+          "text": "br",
+          "span": {
+            "line": 11,
+            "column": 24,
+            "endLine": 11,
+            "endColumn": 26
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 11,
+            "column": 26,
+            "endLine": 11,
+            "endColumn": 27
+          }
+        },
+        {
+          "kind": "word",
+          "text": "The",
+          "span": {
+            "line": 11,
+            "column": 27,
+            "endLine": 11,
+            "endColumn": 30
+          }
+        },
+        {
+          "kind": "word",
+          "text": "leaf",
+          "span": {
+            "line": 11,
+            "column": 31,
+            "endLine": 11,
+            "endColumn": 35
+          }
+        },
+        {
+          "kind": "word",
+          "text": "is",
+          "span": {
+            "line": 11,
+            "column": 36,
+            "endLine": 11,
+            "endColumn": 38
+          }
+        },
+        {
+          "kind": "word",
+          "text": "ready",
+          "span": {
+            "line": 11,
+            "column": 39,
+            "endLine": 11,
+            "endColumn": 44
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 11,
+            "column": 44,
+            "endLine": 11,
+            "endColumn": 45
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 13,
+      "indent": 4,
+      "raw": "    [center:[strong:DO NOT BREATHE]]",
+      "tokens": [
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 13,
+            "column": 5,
+            "endLine": 13,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "word",
+          "text": "center",
+          "span": {
+            "line": 13,
+            "column": 6,
+            "endLine": 13,
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 13,
+            "column": 12,
+            "endLine": 13,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 13,
+            "column": 13,
+            "endLine": 13,
+            "endColumn": 14
+          }
+        },
+        {
+          "kind": "word",
+          "text": "strong",
+          "span": {
+            "line": 13,
+            "column": 14,
+            "endLine": 13,
+            "endColumn": 20
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 13,
+            "column": 20,
+            "endLine": 13,
+            "endColumn": 21
+          }
+        },
+        {
+          "kind": "word",
+          "text": "DO",
+          "span": {
+            "line": 13,
+            "column": 21,
+            "endLine": 13,
+            "endColumn": 23
+          }
+        },
+        {
+          "kind": "word",
+          "text": "NOT",
+          "span": {
+            "line": 13,
+            "column": 24,
+            "endLine": 13,
+            "endColumn": 27
+          }
+        },
+        {
+          "kind": "word",
+          "text": "BREATHE",
+          "span": {
+            "line": 13,
+            "column": 28,
+            "endLine": 13,
+            "endColumn": 35
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 13,
+            "column": 35,
+            "endLine": 13,
+            "endColumn": 36
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 13,
+            "column": 36,
+            "endLine": 13,
+            "endColumn": 37
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 15,
+      "indent": 0,
+      "raw": "define browser classes",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "define",
+          "span": {
+            "line": 15,
+            "column": 1,
+            "endLine": 15,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "browser",
+          "span": {
+            "line": 15,
+            "column": 8,
+            "endLine": 15,
+            "endColumn": 15
+          }
+        },
+        {
+          "kind": "word",
+          "text": "classes",
+          "span": {
+            "line": 15,
+            "column": 16,
+            "endLine": 15,
+            "endColumn": 23
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 16,
+      "indent": 2,
+      "raw": "  gilt",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "gilt",
+          "span": {
+            "line": 16,
+            "column": 3,
+            "endLine": 16,
+            "endColumn": 7
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 17,
+      "indent": 2,
+      "raw": "  chalk-hand",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "chalk-hand",
+          "span": {
+            "line": 17,
+            "column": 3,
+            "endLine": 17,
+            "endColumn": 13
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 18,
+      "indent": 2,
+      "raw": "  note-2",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "note-2",
+          "span": {
+            "line": 18,
+            "column": 3,
+            "endLine": 18,
+            "endColumn": 9
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 19,
+      "indent": 0,
+      "raw": "end classes",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "end",
+          "span": {
+            "line": 19,
+            "column": 1,
+            "endLine": 19,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "classes",
+          "span": {
+            "line": 19,
+            "column": 5,
+            "endLine": 19,
+            "endColumn": 12
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 21,
+      "indent": 0,
+      "raw": "define phrase bench-label",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "define",
+          "span": {
+            "line": 21,
+            "column": 1,
+            "endLine": 21,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "phrase",
+          "span": {
+            "line": 21,
+            "column": 8,
+            "endLine": 21,
+            "endColumn": 14
+          }
+        },
+        {
+          "kind": "word",
+          "text": "bench-label",
+          "span": {
+            "line": 21,
+            "column": 15,
+            "endLine": 21,
+            "endColumn": 26
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 22,
+      "indent": 2,
+      "raw": "  The label says [gilt:GOLD LEAF], and under it [chalk-hand:do not shake].",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "The",
+          "span": {
+            "line": 22,
+            "column": 3,
+            "endLine": 22,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "word",
+          "text": "label",
+          "span": {
+            "line": 22,
+            "column": 7,
+            "endLine": 22,
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "word",
+          "text": "says",
+          "span": {
+            "line": 22,
+            "column": 13,
+            "endLine": 22,
+            "endColumn": 17
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 22,
+            "column": 18,
+            "endLine": 22,
+            "endColumn": 19
+          }
+        },
+        {
+          "kind": "word",
+          "text": "gilt",
+          "span": {
+            "line": 22,
+            "column": 19,
+            "endLine": 22,
+            "endColumn": 23
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 22,
+            "column": 23,
+            "endLine": 22,
+            "endColumn": 24
+          }
+        },
+        {
+          "kind": "word",
+          "text": "GOLD",
+          "span": {
+            "line": 22,
+            "column": 24,
+            "endLine": 22,
+            "endColumn": 28
+          }
+        },
+        {
+          "kind": "word",
+          "text": "LEAF",
+          "span": {
+            "line": 22,
+            "column": 29,
+            "endLine": 22,
+            "endColumn": 33
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 22,
+            "column": 33,
+            "endLine": 22,
+            "endColumn": 34
+          }
+        },
+        {
+          "kind": "comma",
+          "text": ",",
+          "span": {
+            "line": 22,
+            "column": 34,
+            "endLine": 22,
+            "endColumn": 35
+          }
+        },
+        {
+          "kind": "word",
+          "text": "and",
+          "span": {
+            "line": 22,
+            "column": 36,
+            "endLine": 22,
+            "endColumn": 39
+          }
+        },
+        {
+          "kind": "word",
+          "text": "under",
+          "span": {
+            "line": 22,
+            "column": 40,
+            "endLine": 22,
+            "endColumn": 45
+          }
+        },
+        {
+          "kind": "word",
+          "text": "it",
+          "span": {
+            "line": 22,
+            "column": 46,
+            "endLine": 22,
+            "endColumn": 48
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 22,
+            "column": 49,
+            "endLine": 22,
+            "endColumn": 50
+          }
+        },
+        {
+          "kind": "word",
+          "text": "chalk-hand",
+          "span": {
+            "line": 22,
+            "column": 50,
+            "endLine": 22,
+            "endColumn": 60
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 22,
+            "column": 60,
+            "endLine": 22,
+            "endColumn": 61
+          }
+        },
+        {
+          "kind": "word",
+          "text": "do",
+          "span": {
+            "line": 22,
+            "column": 61,
+            "endLine": 22,
+            "endColumn": 63
+          }
+        },
+        {
+          "kind": "word",
+          "text": "not",
+          "span": {
+            "line": 22,
+            "column": 64,
+            "endLine": 22,
+            "endColumn": 67
+          }
+        },
+        {
+          "kind": "word",
+          "text": "shake",
+          "span": {
+            "line": 22,
+            "column": 68,
+            "endLine": 22,
+            "endColumn": 73
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 22,
+            "column": 73,
+            "endLine": 22,
+            "endColumn": 74
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 22,
+            "column": 74,
+            "endLine": 22,
+            "endColumn": 75
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 24,
+      "indent": 2,
+      "raw": "  A line[br]and another.[p][center=50:A centred close] and \\[a printed bracket\\].",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "A",
+          "span": {
+            "line": 24,
+            "column": 3,
+            "endLine": 24,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "line",
+          "span": {
+            "line": 24,
+            "column": 5,
+            "endLine": 24,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 24,
+            "column": 9,
+            "endLine": 24,
+            "endColumn": 10
+          }
+        },
+        {
+          "kind": "word",
+          "text": "br",
+          "span": {
+            "line": 24,
+            "column": 10,
+            "endLine": 24,
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 24,
+            "column": 12,
+            "endLine": 24,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "word",
+          "text": "and",
+          "span": {
+            "line": 24,
+            "column": 13,
+            "endLine": 24,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "word",
+          "text": "another",
+          "span": {
+            "line": 24,
+            "column": 17,
+            "endLine": 24,
+            "endColumn": 24
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 24,
+            "column": 24,
+            "endLine": 24,
+            "endColumn": 25
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 24,
+            "column": 25,
+            "endLine": 24,
+            "endColumn": 26
+          }
+        },
+        {
+          "kind": "word",
+          "text": "p",
+          "span": {
+            "line": 24,
+            "column": 26,
+            "endLine": 24,
+            "endColumn": 27
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 24,
+            "column": 27,
+            "endLine": 24,
+            "endColumn": 28
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 24,
+            "column": 28,
+            "endLine": 24,
+            "endColumn": 29
+          }
+        },
+        {
+          "kind": "word",
+          "text": "center",
+          "span": {
+            "line": 24,
+            "column": 29,
+            "endLine": 24,
+            "endColumn": 35
+          }
+        },
+        {
+          "kind": "punct",
+          "text": "=",
+          "span": {
+            "line": 24,
+            "column": 35,
+            "endLine": 24,
+            "endColumn": 36
+          }
+        },
+        {
+          "kind": "number",
+          "text": "50",
+          "span": {
+            "line": 24,
+            "column": 36,
+            "endLine": 24,
+            "endColumn": 38
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 24,
+            "column": 38,
+            "endLine": 24,
+            "endColumn": 39
+          }
+        },
+        {
+          "kind": "word",
+          "text": "A",
+          "span": {
+            "line": 24,
+            "column": 39,
+            "endLine": 24,
+            "endColumn": 40
+          }
+        },
+        {
+          "kind": "word",
+          "text": "centred",
+          "span": {
+            "line": 24,
+            "column": 41,
+            "endLine": 24,
+            "endColumn": 48
+          }
+        },
+        {
+          "kind": "word",
+          "text": "close",
+          "span": {
+            "line": 24,
+            "column": 49,
+            "endLine": 24,
+            "endColumn": 54
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 24,
+            "column": 54,
+            "endLine": 24,
+            "endColumn": 55
+          }
+        },
+        {
+          "kind": "word",
+          "text": "and",
+          "span": {
+            "line": 24,
+            "column": 56,
+            "endLine": 24,
+            "endColumn": 59
+          }
+        },
+        {
+          "kind": "punct",
+          "text": "\\",
+          "span": {
+            "line": 24,
+            "column": 60,
+            "endLine": 24,
+            "endColumn": 61
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 24,
+            "column": 61,
+            "endLine": 24,
+            "endColumn": 62
+          }
+        },
+        {
+          "kind": "word",
+          "text": "a",
+          "span": {
+            "line": 24,
+            "column": 62,
+            "endLine": 24,
+            "endColumn": 63
+          }
+        },
+        {
+          "kind": "word",
+          "text": "printed",
+          "span": {
+            "line": 24,
+            "column": 64,
+            "endLine": 24,
+            "endColumn": 71
+          }
+        },
+        {
+          "kind": "word",
+          "text": "bracket",
+          "span": {
+            "line": 24,
+            "column": 72,
+            "endLine": 24,
+            "endColumn": 79
+          }
+        },
+        {
+          "kind": "punct",
+          "text": "\\",
+          "span": {
+            "line": 24,
+            "column": 79,
+            "endLine": 24,
+            "endColumn": 80
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 24,
+            "column": 80,
+            "endLine": 24,
+            "endColumn": 81
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 24,
+            "column": 81,
+            "endLine": 24,
+            "endColumn": 82
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 25,
+      "indent": 0,
+      "raw": "end phrase",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "end",
+          "span": {
+            "line": 25,
+            "column": 1,
+            "endLine": 25,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "phrase",
+          "span": {
+            "line": 25,
+            "column": 5,
+            "endLine": 25,
+            "endColumn": 11
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 27,
+      "indent": 0,
+      "raw": "define phrase tip, cycling",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "define",
+          "span": {
+            "line": 27,
+            "column": 1,
+            "endLine": 27,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "phrase",
+          "span": {
+            "line": 27,
+            "column": 8,
+            "endLine": 27,
+            "endColumn": 14
+          }
+        },
+        {
+          "kind": "word",
+          "text": "tip",
+          "span": {
+            "line": 27,
+            "column": 15,
+            "endLine": 27,
+            "endColumn": 18
+          }
+        },
+        {
+          "kind": "comma",
+          "text": ",",
+          "span": {
+            "line": 27,
+            "column": 18,
+            "endLine": 27,
+            "endColumn": 19
+          }
+        },
+        {
+          "kind": "word",
+          "text": "cycling",
+          "span": {
+            "line": 27,
+            "column": 20,
+            "endLine": 27,
+            "endColumn": 27
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 28,
+      "indent": 2,
+      "raw": "  The tip is [em:steady].",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "The",
+          "span": {
+            "line": 28,
+            "column": 3,
+            "endLine": 28,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "word",
+          "text": "tip",
+          "span": {
+            "line": 28,
+            "column": 7,
+            "endLine": 28,
+            "endColumn": 10
+          }
+        },
+        {
+          "kind": "word",
+          "text": "is",
+          "span": {
+            "line": 28,
+            "column": 11,
+            "endLine": 28,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 28,
+            "column": 14,
+            "endLine": 28,
+            "endColumn": 15
+          }
+        },
+        {
+          "kind": "word",
+          "text": "em",
+          "span": {
+            "line": 28,
+            "column": 15,
+            "endLine": 28,
+            "endColumn": 17
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 28,
+            "column": 17,
+            "endLine": 28,
+            "endColumn": 18
+          }
+        },
+        {
+          "kind": "word",
+          "text": "steady",
+          "span": {
+            "line": 28,
+            "column": 18,
+            "endLine": 28,
+            "endColumn": 24
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 28,
+            "column": 24,
+            "endLine": 28,
+            "endColumn": 25
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 28,
+            "column": 25,
+            "endLine": 28,
+            "endColumn": 26
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 29,
+      "indent": 0,
+      "raw": "or",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "or",
+          "span": {
+            "line": 29,
+            "column": 1,
+            "endLine": 29,
+            "endColumn": 3
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 30,
+      "indent": 2,
+      "raw": "  The tip is [strong:steadier], [note-2:mostly].",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "The",
+          "span": {
+            "line": 30,
+            "column": 3,
+            "endLine": 30,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "word",
+          "text": "tip",
+          "span": {
+            "line": 30,
+            "column": 7,
+            "endLine": 30,
+            "endColumn": 10
+          }
+        },
+        {
+          "kind": "word",
+          "text": "is",
+          "span": {
+            "line": 30,
+            "column": 11,
+            "endLine": 30,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 30,
+            "column": 14,
+            "endLine": 30,
+            "endColumn": 15
+          }
+        },
+        {
+          "kind": "word",
+          "text": "strong",
+          "span": {
+            "line": 30,
+            "column": 15,
+            "endLine": 30,
+            "endColumn": 21
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 30,
+            "column": 21,
+            "endLine": 30,
+            "endColumn": 22
+          }
+        },
+        {
+          "kind": "word",
+          "text": "steadier",
+          "span": {
+            "line": 30,
+            "column": 22,
+            "endLine": 30,
+            "endColumn": 30
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 30,
+            "column": 30,
+            "endLine": 30,
+            "endColumn": 31
+          }
+        },
+        {
+          "kind": "comma",
+          "text": ",",
+          "span": {
+            "line": 30,
+            "column": 31,
+            "endLine": 30,
+            "endColumn": 32
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 30,
+            "column": 33,
+            "endLine": 30,
+            "endColumn": 34
+          }
+        },
+        {
+          "kind": "word",
+          "text": "note-2",
+          "span": {
+            "line": 30,
+            "column": 34,
+            "endLine": 30,
+            "endColumn": 40
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 30,
+            "column": 40,
+            "endLine": 30,
+            "endColumn": 41
+          }
+        },
+        {
+          "kind": "word",
+          "text": "mostly",
+          "span": {
+            "line": 30,
+            "column": 41,
+            "endLine": 30,
+            "endColumn": 47
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 30,
+            "column": 47,
+            "endLine": 30,
+            "endColumn": 48
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 30,
+            "column": 48,
+            "endLine": 30,
+            "endColumn": 49
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 31,
+      "indent": 0,
+      "raw": "end phrase",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "end",
+          "span": {
+            "line": 31,
+            "column": 1,
+            "endLine": 31,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "phrase",
+          "span": {
+            "line": 31,
+            "column": 5,
+            "endLine": 31,
+            "endColumn": 11
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 33,
+      "indent": 0,
+      "raw": "define phrase stencil, verbatim",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "define",
+          "span": {
+            "line": 33,
+            "column": 1,
+            "endLine": 33,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "phrase",
+          "span": {
+            "line": 33,
+            "column": 8,
+            "endLine": 33,
+            "endColumn": 14
+          }
+        },
+        {
+          "kind": "word",
+          "text": "stencil",
+          "span": {
+            "line": 33,
+            "column": 15,
+            "endLine": 33,
+            "endColumn": 22
+          }
+        },
+        {
+          "kind": "comma",
+          "text": ",",
+          "span": {
+            "line": 33,
+            "column": 22,
+            "endLine": 33,
+            "endColumn": 23
+          }
+        },
+        {
+          "kind": "word",
+          "text": "verbatim",
+          "span": {
+            "line": 33,
+            "column": 24,
+            "endLine": 33,
+            "endColumn": 32
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 34,
+      "indent": 2,
+      "raw": "  [A]  [B]",
+      "tokens": [
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 34,
+            "column": 3,
+            "endLine": 34,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "A",
+          "span": {
+            "line": 34,
+            "column": 4,
+            "endLine": 34,
+            "endColumn": 5
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 34,
+            "column": 5,
+            "endLine": 34,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 34,
+            "column": 8,
+            "endLine": 34,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "B",
+          "span": {
+            "line": 34,
+            "column": 9,
+            "endLine": 34,
+            "endColumn": 10
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 34,
+            "column": 10,
+            "endLine": 34,
+            "endColumn": 11
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 35,
+      "indent": 4,
+      "raw": "    [em:not read here]",
+      "tokens": [
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 35,
+            "column": 5,
+            "endLine": 35,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "word",
+          "text": "em",
+          "span": {
+            "line": 35,
+            "column": 6,
+            "endLine": 35,
+            "endColumn": 8
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 35,
+            "column": 8,
+            "endLine": 35,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "not",
+          "span": {
+            "line": 35,
+            "column": 9,
+            "endLine": 35,
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "word",
+          "text": "read",
+          "span": {
+            "line": 35,
+            "column": 13,
+            "endLine": 35,
+            "endColumn": 17
+          }
+        },
+        {
+          "kind": "word",
+          "text": "here",
+          "span": {
+            "line": 35,
+            "column": 18,
+            "endLine": 35,
+            "endColumn": 22
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 35,
+            "column": 22,
+            "endLine": 35,
+            "endColumn": 23
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 36,
+      "indent": 0,
+      "raw": "end phrase",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "end",
+          "span": {
+            "line": 36,
+            "column": 1,
+            "endLine": 36,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "phrase",
+          "span": {
+            "line": 36,
+            "column": 5,
+            "endLine": 36,
+            "endColumn": 11
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 38,
+      "indent": 0,
+      "raw": "create the Bench",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "create",
+          "span": {
+            "line": 38,
+            "column": 1,
+            "endLine": 38,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 38,
+            "column": 8,
+            "endLine": 38,
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Bench",
+          "span": {
+            "line": 38,
+            "column": 12,
+            "endLine": 38,
+            "endColumn": 17
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 39,
+      "indent": 2,
+      "raw": "  a room",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "a",
+          "span": {
+            "line": 39,
+            "column": 3,
+            "endLine": 39,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "room",
+          "span": {
+            "line": 39,
+            "column": 5,
+            "endLine": 39,
+            "endColumn": 9
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 41,
+      "indent": 2,
+      "raw": "  A bench that smells of [em:size]. {tip}",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "A",
+          "span": {
+            "line": 41,
+            "column": 3,
+            "endLine": 41,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "bench",
+          "span": {
+            "line": 41,
+            "column": 5,
+            "endLine": 41,
+            "endColumn": 10
+          }
+        },
+        {
+          "kind": "word",
+          "text": "that",
+          "span": {
+            "line": 41,
+            "column": 11,
+            "endLine": 41,
+            "endColumn": 15
+          }
+        },
+        {
+          "kind": "word",
+          "text": "smells",
+          "span": {
+            "line": 41,
+            "column": 16,
+            "endLine": 41,
+            "endColumn": 22
+          }
+        },
+        {
+          "kind": "word",
+          "text": "of",
+          "span": {
+            "line": 41,
+            "column": 23,
+            "endLine": 41,
+            "endColumn": 25
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 41,
+            "column": 26,
+            "endLine": 41,
+            "endColumn": 27
+          }
+        },
+        {
+          "kind": "word",
+          "text": "em",
+          "span": {
+            "line": 41,
+            "column": 27,
+            "endLine": 41,
+            "endColumn": 29
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 41,
+            "column": 29,
+            "endLine": 41,
+            "endColumn": 30
+          }
+        },
+        {
+          "kind": "word",
+          "text": "size",
+          "span": {
+            "line": 41,
+            "column": 30,
+            "endLine": 41,
+            "endColumn": 34
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 41,
+            "column": 34,
+            "endLine": 41,
+            "endColumn": 35
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 41,
+            "column": 35,
+            "endLine": 41,
+            "endColumn": 36
+          }
+        },
+        {
+          "kind": "lbrace",
+          "text": "{",
+          "span": {
+            "line": 41,
+            "column": 37,
+            "endLine": 41,
+            "endColumn": 38
+          }
+        },
+        {
+          "kind": "word",
+          "text": "tip",
+          "span": {
+            "line": 41,
+            "column": 38,
+            "endLine": 41,
+            "endColumn": 41
+          }
+        },
+        {
+          "kind": "rbrace",
+          "text": "}",
+          "span": {
+            "line": 41,
+            "column": 41,
+            "endLine": 41,
+            "endColumn": 42
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 43,
+      "indent": 0,
+      "raw": "create the leaf book",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "create",
+          "span": {
+            "line": 43,
+            "column": 1,
+            "endLine": 43,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 43,
+            "column": 8,
+            "endLine": 43,
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "word",
+          "text": "leaf",
+          "span": {
+            "line": 43,
+            "column": 12,
+            "endLine": 43,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "word",
+          "text": "book",
+          "span": {
+            "line": 43,
+            "column": 17,
+            "endLine": 43,
+            "endColumn": 21
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 44,
+      "indent": 2,
+      "raw": "  a thing, singular",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "a",
+          "span": {
+            "line": 44,
+            "column": 3,
+            "endLine": 44,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "thing",
+          "span": {
+            "line": 44,
+            "column": 5,
+            "endLine": 44,
+            "endColumn": 10
+          }
+        },
+        {
+          "kind": "comma",
+          "text": ",",
+          "span": {
+            "line": 44,
+            "column": 10,
+            "endLine": 44,
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "word",
+          "text": "singular",
+          "span": {
+            "line": 44,
+            "column": 12,
+            "endLine": 44,
+            "endColumn": 20
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 45,
+      "indent": 2,
+      "raw": "  in the Bench",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "in",
+          "span": {
+            "line": 45,
+            "column": 3,
+            "endLine": 45,
+            "endColumn": 5
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 45,
+            "column": 6,
+            "endLine": 45,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Bench",
+          "span": {
+            "line": 45,
+            "column": 10,
+            "endLine": 45,
+            "endColumn": 15
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 47,
+      "indent": 2,
+      "raw": "  Twenty-five sheets, [gilt:untouched].",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "Twenty-five",
+          "span": {
+            "line": 47,
+            "column": 3,
+            "endLine": 47,
+            "endColumn": 14
+          }
+        },
+        {
+          "kind": "word",
+          "text": "sheets",
+          "span": {
+            "line": 47,
+            "column": 15,
+            "endLine": 47,
+            "endColumn": 21
+          }
+        },
+        {
+          "kind": "comma",
+          "text": ",",
+          "span": {
+            "line": 47,
+            "column": 21,
+            "endLine": 47,
+            "endColumn": 22
+          }
+        },
+        {
+          "kind": "lbracket",
+          "text": "[",
+          "span": {
+            "line": 47,
+            "column": 23,
+            "endLine": 47,
+            "endColumn": 24
+          }
+        },
+        {
+          "kind": "word",
+          "text": "gilt",
+          "span": {
+            "line": 47,
+            "column": 24,
+            "endLine": 47,
+            "endColumn": 28
+          }
+        },
+        {
+          "kind": "colon",
+          "text": ":",
+          "span": {
+            "line": 47,
+            "column": 28,
+            "endLine": 47,
+            "endColumn": 29
+          }
+        },
+        {
+          "kind": "word",
+          "text": "untouched",
+          "span": {
+            "line": 47,
+            "column": 29,
+            "endLine": 47,
+            "endColumn": 38
+          }
+        },
+        {
+          "kind": "rbracket",
+          "text": "]",
+          "span": {
+            "line": 47,
+            "column": 38,
+            "endLine": 47,
+            "endColumn": 39
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 47,
+            "column": 39,
+            "endLine": 47,
+            "endColumn": 40
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 49,
+      "indent": 2,
+      "raw": "  after the player examining",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "after",
+          "span": {
+            "line": 49,
+            "column": 3,
+            "endLine": 49,
+            "endColumn": 8
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 49,
+            "column": 9,
+            "endLine": 49,
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "word",
+          "text": "player",
+          "span": {
+            "line": 49,
+            "column": 13,
+            "endLine": 49,
+            "endColumn": 19
+          }
+        },
+        {
+          "kind": "word",
+          "text": "examining",
+          "span": {
+            "line": 49,
+            "column": 20,
+            "endLine": 49,
+            "endColumn": 29
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 50,
+      "indent": 4,
+      "raw": "    phrase bench-label",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "phrase",
+          "span": {
+            "line": 50,
+            "column": 5,
+            "endLine": 50,
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "word",
+          "text": "bench-label",
+          "span": {
+            "line": 50,
+            "column": 12,
+            "endLine": 50,
+            "endColumn": 23
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 51,
+      "indent": 2,
+      "raw": "  end after",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "end",
+          "span": {
+            "line": 51,
+            "column": 3,
+            "endLine": 51,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "word",
+          "text": "after",
+          "span": {
+            "line": 51,
+            "column": 7,
+            "endLine": 51,
+            "endColumn": 12
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 53,
+      "indent": 0,
+      "raw": "create the gilder",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "create",
+          "span": {
+            "line": 53,
+            "column": 1,
+            "endLine": 53,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 53,
+            "column": 8,
+            "endLine": 53,
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "word",
+          "text": "gilder",
+          "span": {
+            "line": 53,
+            "column": 12,
+            "endLine": 53,
+            "endColumn": 18
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 54,
+      "indent": 2,
+      "raw": "  a person",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "a",
+          "span": {
+            "line": 54,
+            "column": 3,
+            "endLine": 54,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "person",
+          "span": {
+            "line": 54,
+            "column": 5,
+            "endLine": 54,
+            "endColumn": 11
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 55,
+      "indent": 2,
+      "raw": "  playable",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "playable",
+          "span": {
+            "line": 55,
+            "column": 3,
+            "endLine": 55,
+            "endColumn": 11
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 56,
+      "indent": 2,
+      "raw": "  starts in the Bench",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "starts",
+          "span": {
+            "line": 56,
+            "column": 3,
+            "endLine": 56,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "in",
+          "span": {
+            "line": 56,
+            "column": 10,
+            "endLine": 56,
+            "endColumn": 12
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 56,
+            "column": 13,
+            "endLine": 56,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "word",
+          "text": "Bench",
+          "span": {
+            "line": 56,
+            "column": 17,
+            "endLine": 56,
+            "endColumn": 22
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 58,
+      "indent": 2,
+      "raw": "  You.",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "You",
+          "span": {
+            "line": 58,
+            "column": 3,
+            "endLine": 58,
+            "endColumn": 6
+          }
+        },
+        {
+          "kind": "punct",
+          "text": ".",
+          "span": {
+            "line": 58,
+            "column": 6,
+            "endLine": 58,
+            "endColumn": 7
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 60,
+      "indent": 0,
+      "raw": "before the game starts",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "before",
+          "span": {
+            "line": 60,
+            "column": 1,
+            "endLine": 60,
+            "endColumn": 7
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 60,
+            "column": 8,
+            "endLine": 60,
+            "endColumn": 11
+          }
+        },
+        {
+          "kind": "word",
+          "text": "game",
+          "span": {
+            "line": 60,
+            "column": 12,
+            "endLine": 60,
+            "endColumn": 16
+          }
+        },
+        {
+          "kind": "word",
+          "text": "starts",
+          "span": {
+            "line": 60,
+            "column": 17,
+            "endLine": 60,
+            "endColumn": 23
+          }
+        }
+      ],
+      "afterBlank": true,
+      "comment": false
+    },
+    {
+      "lineNo": 61,
+      "indent": 2,
+      "raw": "  change the player to the gilder",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "change",
+          "span": {
+            "line": 61,
+            "column": 3,
+            "endLine": 61,
+            "endColumn": 9
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 61,
+            "column": 10,
+            "endLine": 61,
+            "endColumn": 13
+          }
+        },
+        {
+          "kind": "word",
+          "text": "player",
+          "span": {
+            "line": 61,
+            "column": 14,
+            "endLine": 61,
+            "endColumn": 20
+          }
+        },
+        {
+          "kind": "word",
+          "text": "to",
+          "span": {
+            "line": 61,
+            "column": 21,
+            "endLine": 61,
+            "endColumn": 23
+          }
+        },
+        {
+          "kind": "word",
+          "text": "the",
+          "span": {
+            "line": 61,
+            "column": 24,
+            "endLine": 61,
+            "endColumn": 27
+          }
+        },
+        {
+          "kind": "word",
+          "text": "gilder",
+          "span": {
+            "line": 61,
+            "column": 28,
+            "endLine": 61,
+            "endColumn": 34
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    },
+    {
+      "lineNo": 62,
+      "indent": 0,
+      "raw": "end before",
+      "tokens": [
+        {
+          "kind": "word",
+          "text": "end",
+          "span": {
+            "line": 62,
+            "column": 1,
+            "endLine": 62,
+            "endColumn": 4
+          }
+        },
+        {
+          "kind": "word",
+          "text": "before",
+          "span": {
+            "line": 62,
+            "column": 5,
+            "endLine": 62,
+            "endColumn": 11
+          }
+        }
+      ],
+      "afterBlank": false,
+      "comment": false
+    }
+  ],
   "chord-4-0-3-surface.story": [
     {
       "lineNo": 1,

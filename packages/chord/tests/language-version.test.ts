@@ -309,7 +309,15 @@ const PINNED = {
   // 1 to 3 aka cell`); the `aka` body line and ADR-362 D1's folded kind are
   // removed forms. Breaking, and it rides the unpublished 4.2.0 (ADR-410 D6)
   // under the same recorded override.
-  ebnfSha256: '5b59b48ee2fa69bc7c059aade9fd150f98d871dcb43832c18341cb2adb8ba000',
+  // Re-pinned 2026-12-16 (session 22cf2e, ADR-414 D3 and D10): `declaration`
+  // gains `define-browser-classes`, `define browser classes … end classes`,
+  // one class name to a line, and the grammar file says what a bracket in
+  // prose is. Additive: no story in the repository stops compiling (the
+  // census of 2026-12-16 found no bracket with a colon outside this work's
+  // own test story). The number does not move at this landing, by the
+  // owner's ruling: "yes, the next publish carries a minor". So this is the
+  // 4.3.0 pin re-recorded, and the minor is given at the next cut.
+  ebnfSha256: '46e81acaf2f9b2a5f3683ac38ce93a5f5e49e1ccc79e8f864a2a79a0f5fb6d3b',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

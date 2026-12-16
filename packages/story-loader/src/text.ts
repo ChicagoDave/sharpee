@@ -28,11 +28,11 @@ import type { BracketReadOptions, UnregisteredBracket } from '@sharpee/text-bloc
  * D1, D4): the story's registered class names, and a warning in the log for
  * a bracket whose name is in neither list.
  *
- * A Chord story's list comes from its compiled form, so the loader is the
- * list's source and this is not a second copy of it. The compiled story does
- * not carry the list yet: until the `define browser classes` block is
- * compiled, a Chord story registers nothing and only the platform's names
- * are decorations.
+ * A Chord story's list comes from its compiled form (its `define browser
+ * classes` block), so the loader is the list's source and this is not a
+ * second copy of it: the same list goes onto the story's config for the
+ * engine. The compiler has already refused a bracket outside both lists, so
+ * the warning is for compiled IR written by hand or by an older compiler.
  *
  * @param ir the compiled story
  * @returns the options for `proseVariant`
@@ -40,6 +40,7 @@ import type { BracketReadOptions, UnregisteredBracket } from '@sharpee/text-bloc
 export function storyBrackets(ir: StoryIR): BracketReadOptions {
   const storyId = ir.meta.fields.id ?? ir.meta.title;
   return {
+    registered: new Set(ir.browserClasses ?? []),
     onUnregistered: (bracket: UnregisteredBracket): void => {
       // eslint-disable-next-line no-console
       console.warn(

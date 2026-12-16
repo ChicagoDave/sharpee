@@ -10,9 +10,8 @@
  * that reads correctly would be drawn as plain text.
  *
  * Carries `test-stories/signwriter/signwriter.test-set.md` OB-73, OB-76,
- * OB-77, OB-79, OB-80, OB-88 and OB-90 on a page. Not here yet: OB-82 (the
- * story's own names) and OB-85 (the chapter card); what Chromium computes
- * for these classes is a Playwright spec's to read.
+ * OB-77, OB-79, OB-80, OB-82, OB-85, OB-88 and OB-90 on a page. What
+ * Chromium computes for these classes is a Playwright spec's to read.
  *
  * Public interface: none (a test file).
  * Owner context: platform-browser tests (rule 13a real-path gate for ADR-414
@@ -125,8 +124,7 @@ describe.skipIf(!testStories)('brackets in Chord prose are drawn as spans with t
   let warn: ReturnType<typeof vi.spyOn>;
 
   beforeAll(async () => {
-    // The gilt jar's label holds the story's own two names, which nothing
-    // registers until the `define browser classes` block exists.
+    // Watched so the last case can show nothing was reported as unregistered.
     warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     engine = await bootPage();
   });
@@ -145,6 +143,22 @@ describe.skipIf(!testStories)('brackets in Chord prose are drawn as spans with t
     expect(lineBreak!.textContent).toBe('');
     expect(lineBreak!.previousSibling?.textContent).toBe('The shop has been shut a week.');
     expect(lineBreak!.nextSibling?.textContent).toBe('The paint has not dried.');
+  });
+
+  it('the chapter card draws its title and description with their spans (OB-85)', () => {
+    const title = document.querySelector('.sharpee-chapter .sharpee-chapter-title')!;
+    expect(title.textContent).toBe('Chapter I: Morning');
+    expect([...title.querySelectorAll('span')].map((el) => [el.className, el.textContent])).toEqual([['sharpee-em', 'Morning']]);
+    const description = document.querySelector('.sharpee-chapter .sharpee-chapter-description')!;
+    expect(description.textContent).toBe('The brushes are stiff and the door is unlocked.');
+    expect([...description.querySelectorAll('span')].map((el) => [el.className, el.textContent])).toEqual([['sharpee-u', 'stiff']]);
+  });
+
+  it('the story\'s own names are spans with the bare name as their class (OB-82)', async () => {
+    await engine.executeTurn('examine jar');
+    expect(wordsOf('gilt')).toEqual(['GOLD LEAF']);
+    expect(wordsOf('chalk-hand')).toEqual(['do not shake']);
+    expect(document.body.textContent).not.toContain('[gilt:');
   });
 
   it('the first look draws the first-visit text and a `present` phrase with their spans (OB-86, OB-88)', () => {
@@ -220,6 +234,10 @@ describe.skipIf(!testStories)('brackets in Chord prose are drawn as spans with t
     const lines = spansSince(before, 'sharpee-verbatim');
     expect(lines.map((el) => el.textContent)).toEqual(['[A]  [B]  [C]', '  [em:cut, not painted]']);
     expect(lines.every((el) => el.children.length === 0)).toBe(true);
+  });
+
+  it('nothing on the page was reported as an unregistered bracket', () => {
+    expect(warn.mock.calls.map((call) => String(call[0])).filter((line) => line.startsWith('[brackets]'))).toEqual([]);
   });
 });
 

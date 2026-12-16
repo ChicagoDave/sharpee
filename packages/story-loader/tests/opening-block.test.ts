@@ -430,7 +430,8 @@ describe.skipIf(!testStories)('the opening chapter\'s card comes once, with the 
       await b.engine.runOpening();
 
       const look = b.packets.find((p) => partOf(p) === 'look')!;
-      expect(look.payload[CHAPTER_CHANNEL_ID]).toMatchObject({ name: 'dusk', title: CARD_TITLE });
+      // ADR-414 D9: the title crosses as styled text, here its one string.
+      expect(look.payload[CHAPTER_CHANNEL_ID]).toMatchObject({ name: 'dusk', title: [CARD_TITLE] });
       expect(b.packets.filter((p) => p.payload[CHAPTER_CHANNEL_ID] !== undefined)).toHaveLength(1);
       expect(b.manifestIds.indexOf(CHAPTER_CHANNEL_ID)).toBeGreaterThanOrEqual(0);
       expect(b.manifestIds.indexOf(CHAPTER_CHANNEL_ID)).toBeLessThan(b.manifestIds.indexOf('room-name'));
@@ -451,7 +452,7 @@ describe.skipIf(!testStories)('the opening chapter\'s card comes once, with the 
     expect(b.world.getStateValue(CHAPTER_ANNOUNCED_KEY)).toBeUndefined();
 
     const first = await b.command('take key');
-    expect(first[0].payload[CHAPTER_CHANNEL_ID]).toMatchObject({ name: 'dusk', title: CARD_TITLE });
+    expect(first[0].payload[CHAPTER_CHANNEL_ID]).toMatchObject({ name: 'dusk', title: [CARD_TITLE] });
     expect(b.world.getStateValue(CHAPTER_ANNOUNCED_KEY)).toBe('dusk');
 
     const second = await b.command('drop key');

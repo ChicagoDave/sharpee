@@ -31,6 +31,7 @@
  */
 import { createEvent, type ISemanticEvent } from '@sharpee/core';
 import { TURN_BANDS, type TurnPlugin, type TurnPluginContext } from '@sharpee/plugins';
+import type { TextContent } from '@sharpee/text-blocks';
 
 /** The plugin's id — stable for save compatibility. */
 export const CHAPTERS_PLUGIN_ID = 'sharpee.ext.chapters';
@@ -73,11 +74,16 @@ export type ChapterRuntimeTrigger =
   | { kind: 'timer-expires'; stateKey: string }
   | { kind: 'becomes'; stateKey: string; state: string };
 
-/** One chapter as the plugin needs it. */
+/**
+ * One chapter as the plugin needs it. The title and the description are
+ * styled text (ADR-414 D9): the content a prose entry holds, plain strings
+ * and decorations, already read for brackets by whoever built the row. A
+ * row with no description has an empty list.
+ */
 export interface ChapterRow {
   name: string;
-  title: string;
-  description: string;
+  title: TextContent[];
+  description: TextContent[];
   ordinal: number;
   trigger: ChapterRuntimeTrigger;
 }
@@ -85,8 +91,10 @@ export interface ChapterRow {
 /** The `story.chapter_began` event's data — and the `story.chapter` packet, verbatim. */
 export interface ChapterBeganData extends Record<string, unknown> {
   name: string;
-  title: string;
-  description: string;
+  /** The title as styled text (ADR-414 D9). */
+  title: TextContent[];
+  /** The description as styled text; empty when the row has none. */
+  description: TextContent[];
   ordinal: number;
 }
 

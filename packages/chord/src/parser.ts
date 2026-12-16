@@ -66,6 +66,7 @@ import {
   DefineSequence,
   DefineTimer,
   DefineChapters,
+  DefineBrowserClasses,
   ChapterRowDecl,
   ChapterTrigger,
   TimerStateDecl,
@@ -202,6 +203,7 @@ import { DiagnosticBag } from './diagnostics.js';
 import { removedFormMessage } from './removed-forms.js';
 import { levenshtein } from './edit-distance.js';
 import { lex, Line, Token } from './lexer.js';
+import { proseLine, recordProseRuns, type ProseLine, type ProseRun } from './prose-brackets.js';
 import { mergeSpans, Span, spanOf } from './span.js';
 
 const ARTICLES = new Set(['the', 'a', 'an']);
@@ -584,6 +586,18 @@ class Parser {
    */
   private proseCandidate: Line | null = null;
 
+  /**
+   * Every paragraph of prose met so far, with the place of each line
+   * (ADR-414 D1, D2). The analyzer reads these for brackets once it knows
+   * the story's registered names; the parser only records where prose is.
+   */
+  private readonly proseRuns: ProseRun[] = [];
+
+  /** Record one paragraph of prose. An empty one is nothing to record. */
+  private noteProse(lines: ProseLine[]): void {
+    if (lines.length > 0) this.proseRuns.push({ lines });
+  }
+
   constructor(
     private readonly lines: Line[],
     private readonly diagnostics: DiagnosticBag,
@@ -776,13 +790,16 @@ class Parser {
     }
 
     const last = this.lines[this.lines.length - 1];
-    return {
+    const file: StoryFile = {
       kind: 'story-file',
       header,
       grammarHeader,
       declarations,
       span: last ? mergeSpans(start, lineSpan(last)) : start,
     };
+    // The prose record rides beside the AST, for the analyzer's bracket check.
+    recordProseRuns(file, this.proseRuns);
+    return file;
   }
 
   /** ADR-249: the one inside-block comment diagnostic, with its fix-it. */
@@ -1032,6 +1049,8 @@ class Parser {
       switch (key) {
         case 'title':
           title = rest;
+          // The title block reads brackets (ADR-174), so the title is prose.
+          if (rest.length > 0) this.noteProse([proseLine(fieldLine.raw, fieldLine.lineNo, rest)]);
           break;
         case 'id':
           fields.id = rest;
@@ -1151,6 +1170,8 @@ class Parser {
           // dropped, a header description could not have paragraphs at all.
           const paragraphs: string[][] = [];
           let current: string[] = rest.length > 0 ? [rest] : [];
+          // The same paragraphs with each line's place, for the bracket check.
+          let currentRun: ProseLine[] = rest.length > 0 ? [proseLine(fieldLine.raw, fieldLine.lineNo, rest)] : [];
           while (this.pos < this.lines.length && this.lines[this.pos].indent > fieldLine.indent) {
             const bodyLine = this.lines[this.pos++];
             span = mergeSpans(span, lineSpan(bodyLine));
@@ -1160,10 +1181,14 @@ class Parser {
             if (bodyLine.afterBlank && (current.length > 0 || paragraphs.length > 0)) {
               if (current.length > 0) paragraphs.push(current);
               current = [];
+              this.noteProse(currentRun);
+              currentRun = [];
             }
             current.push(text);
+            currentRun.push(proseLine(bodyLine.raw, bodyLine.lineNo, text));
           }
           if (current.length > 0) paragraphs.push(current);
+          this.noteProse(currentRun);
           const value = paragraphs.map((p) => p.join(' ')).join('\n\n');
           if (value.length === 0) {
             this.diagnostics.error(
@@ -1499,6 +1524,55 @@ class Parser {
     return decl;
   }
 
+  /**
+   * `define browser classes … end classes` (ADR-414 D3): the story's own
+   * bracket names, one to a line. Each line is taken whole and unlexed, so a
+   * name the rules refuse (a capital, a space, two names on a line) reaches
+   * the analyzer exactly as written. The rules for a name, and one block per
+   * story, are the analyzer's.
+   */
+  private parseDefineBrowserClasses(): DefineBrowserClasses | null {
+    const headLine = this.lines[this.pos++];
+    const c = new Cursor(headLine.tokens, headLine);
+    c.next();
+    c.next(); // define browser
+    if (!c.isWord('classes')) {
+      this.diagnostics.error(
+        'parse.browser-classes-head',
+        'Expected `define browser classes` — the block that lists the story\'s own bracket names.',
+        lineSpan(headLine),
+      );
+      this.recoverToTopLevel(true);
+      return null;
+    }
+    c.next(); // classes
+    if (!c.atEnd()) {
+      this.diagnostics.error('parse.browser-classes-head', '`define browser classes` takes nothing else on the line — the names follow, one to a line, indented.', c.restSpan());
+    }
+    const decl: DefineBrowserClasses = { kind: 'define-browser-classes', names: [], span: lineSpan(headLine) };
+
+    while (this.pos < this.lines.length) {
+      const line = this.lines[this.pos];
+      const lc = new Cursor(line.tokens, line);
+      if (firstWord(line) === 'end' && lc.isWord('classes', 1)) {
+        this.pos++;
+        decl.span = mergeSpans(decl.span, lineSpan(line));
+        return decl;
+      }
+      if (looksLikeComment(line)) {
+        this.skipCommentInsideBlock(line);
+        continue;
+      }
+      if (line.indent === 0) break;
+      decl.span = mergeSpans(decl.span, lineSpan(line));
+      this.pos++;
+      const name = line.raw.trim();
+      decl.names.push({ name, span: spanOf(line.lineNo, line.indent + 1, Math.max(1, name.length)) });
+    }
+    this.diagnostics.error('parse.browser-classes-end', 'Expected `end classes` to close the block.', decl.span);
+    return decl;
+  }
+
   /** One chapter row and its deeper lines (ADR-330 D1). */
   private parseChapterRow(line: Line): ChapterRowDecl | null {
     const c = new Cursor(line.tokens, line);
@@ -1516,6 +1590,9 @@ class Parser {
     const raw = line.raw.trim();
     const title = raw.slice(raw.indexOf(' - ') + 3).trim();
     const row: ChapterRowDecl = { name: nameTok.text.toLowerCase(), title, description: null, trigger: null, span: lineSpan(line) };
+    // A chapter's title and description are prose (ADR-414 D1).
+    this.noteProse([proseLine(line.raw, line.lineNo, title)]);
+    const descriptionRun: ProseLine[] = [];
 
     const prose: string[] = [];
     while (this.pos < this.lines.length) {
@@ -1539,8 +1616,10 @@ class Parser {
         continue;
       }
       prose.push(next.raw.trim());
+      descriptionRun.push(proseLine(next.raw, next.lineNo, next.raw.trim()));
     }
     if (prose.length > 0) row.description = prose.join(' ');
+    this.noteProse(descriptionRun);
     if (!row.trigger) {
       this.diagnostics.error('parse.chapter-no-trigger', `Chapter \`${row.name}\` has no \`begins when <event>\` line — every chapter says when it begins.` /* ADR-330 D2 */, row.span);
     }
@@ -5060,6 +5139,8 @@ class Parser {
   private parseProseParagraph(minIndent: number, strictlyAbove?: number): TextValue {
     const paragraphs: string[][] = [];
     let current: string[] = [];
+    // The same paragraph with each line's place, for the bracket check.
+    let currentRun: ProseLine[] = [];
     const markers: TextMarker[] = [];
     let span: Span | null = null;
     let first = true;
@@ -5072,15 +5153,19 @@ class Parser {
         if (strictlyAbove === undefined) break;
         paragraphs.push(current);
         current = [];
+        this.noteProse(currentRun);
+        currentRun = [];
       }
       this.pos++;
       const text = line.raw.trim();
       this.extractMarkers(line, markers);
       current.push(text);
+      currentRun.push(proseLine(line.raw, line.lineNo, text));
       span = span ? mergeSpans(span, lineSpan(line)) : lineSpan(line);
       first = false;
     }
     if (current.length) paragraphs.push(current);
+    this.noteProse(currentRun);
 
     return {
       kind: 'text',
@@ -5260,6 +5345,9 @@ class Parser {
       case 'chapters':
         // ADR-330 D1 — the chapter table; `use chapters` is the analyzer's gate.
         return this.parseDefineChapters();
+      case 'browser':
+        // ADR-414 D3 — the story's own bracket names.
+        return this.parseDefineBrowserClasses();
       case 'fact':
         // ADR-310 D14 — a closed value set for valued beliefs.
         return this.parseDefineFact();
@@ -6938,6 +7026,8 @@ class Parser {
           this.diagnostics.error('parse.manner-beat', 'Expected one quoted prose line after `beat` (e.g. `beat "She glances at the door."`).', lineSpan(line));
         } else {
           lines.push({ kind: 'beat', text: text.text, span: lineSpan(line) });
+          // A beat's line becomes a phrase, so it is prose (ADR-414 D1).
+          this.noteProse([proseLine(line.raw, line.lineNo, text.text)]);
         }
       } else if (word === 'voice') {
         lc.next();
@@ -8808,6 +8898,7 @@ class Parser {
           continue;
         }
         decl[slot] = { text, span: lineSpan(line) };
+        this.noteProse([proseLine(line.raw, line.lineNo, text)]);
         continue;
       }
       this.diagnostics.error(

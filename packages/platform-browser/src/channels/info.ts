@@ -8,7 +8,9 @@
  */
 
 import type { ChannelRenderer } from '@sharpee/channel-service';
+import type { TextContent } from '@sharpee/text-blocks';
 import { buildProseParagraph } from './prose.js';
+import { renderTextContent } from './text-content.js';
 
 export interface InfoChannelRendererOptions {
   /**
@@ -142,8 +144,9 @@ export function createBannerChannelRenderer(slot: HTMLElement): ChannelRenderer 
 
 /**
  * `story.chapter` channel — replace, json (ADR-330 D4). A chapter beginning
- * as properties: `title`, `description` (empty when the row has none),
- * `name`, `ordinal`. The platform default is a title card in the prose log —
+ * as properties: `title` and `description` (each a list of text content,
+ * ADR-414 D9; the description empty when the row has none), `name`,
+ * `ordinal`. The platform default is a title card in the prose log —
  * the title, then the description when there is one — each piece its own
  * element and class so a page can style, reorder, or hide it (ADR-165: the
  * wire is data; the card is the client's). The name and ordinal are carried
@@ -160,11 +163,13 @@ export function createChapterChannelRenderer(slot: HTMLElement): ChannelRenderer
       if (typeof chapter.name === 'string') card.setAttribute('data-chapter', chapter.name);
       if (typeof chapter.ordinal === 'number') card.setAttribute('data-chapter-ordinal', String(chapter.ordinal));
 
-      const emit = (text: unknown, className: string): void => {
-        if (typeof text !== 'string' || text.length === 0) return;
+      // ADR-414 D9: each piece is styled text, drawn by the function prose
+      // uses for its content, so a bracket in a chapter row is a span here.
+      const emit = (content: unknown, className: string): void => {
+        if (!Array.isArray(content) || content.length === 0) return;
         const p = doc.createElement('p');
         p.className = className;
-        p.textContent = text;
+        p.appendChild(renderTextContent(doc, content as TextContent[]));
         card.appendChild(p);
       };
       emit(chapter.title, 'sharpee-chapter-title');

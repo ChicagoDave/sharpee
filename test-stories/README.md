@@ -23,7 +23,7 @@ These stories exist only as test targets.
 | `scullery` | 2 | what a player reads but cannot name: a plural thing and its plural alias that answer only in the plural, a thing with no description, a carried thing's text in every room | `tools/explorer-probe/tests/lens-examinable.test.js` |
 | `quay` | 2 | how a story opens: a prologue, a banner, an opening chapter card and a first room, recorded word for word | `packages/platform-browser/tests/opening-real-path.test.ts`; `scripts/__tests__/opening-baseline.test.ts`; `packages/story-loader/tests/opening-block.test.ts` (with the copies under `seeded/`) |
 | `refectory` | 1 | naming a thing in the other number: a plural thing and its plural alias answering to their worked-out singulars, and a written irregular plural | `scripts/__tests__/forms-real-path.test.ts` |
-| `signwriter` | 2 | brackets in prose: every platform name, the story's own names, and every place an author writes prose; today it prints its brackets as typed | none yet (see its test set) |
+| `signwriter` | 2 | brackets in prose: every platform name, the story's own names in a `define browser classes` block, and every place an author writes prose, a chapter card included | `packages/story-loader/tests/brackets-real-path.test.ts`; `scripts/__tests__/brackets-heads.test.ts`; `packages/platform-browser/tests/brackets-real-path.test.ts`; `packages/platform-browser/tests/visual/brackets.spec.ts`; `packages/chord/tests/browser-classes.test.ts` (with the copies under `seeded/`) |
 
 A test finds this directory through its package's test configuration, never by walking up from its own file, so a published package with no test stories skips those tests.
 

@@ -10,10 +10,8 @@
  * line; a `verbatim` phrase prints its brackets as typed; and a claim reads
  * the same text, so one that runs two lines together fails.
  *
- * Not here yet: the story's own names (OB-82), which nothing registers until
- * the `define browser classes` block exists. Until then the gilt jar's label
- * prints its two brackets as typed and the bundle logs a warning for each;
- * the one case that examines the jar reads only the line below the label.
+ * The story's own names (OB-82) print as their words too, and the command
+ * line prints no chapter card (ADR-414 D9 as corrected).
  *
  * Public interface: none (a test file).
  * Owner context: repo tooling — `scripts/__tests__/` (the real-path suites
@@ -39,10 +37,11 @@ function runCli(args: string[]): { status: number | null; stdout: string; stderr
  *
  * @param commands the `--exec` command list
  * @returns the opening (everything before the first `> ` echo, the seed line
- *   removed) and what each command printed, keyed by the command
+ *   removed), what each command printed, keyed by the command, and what the
+ *   bundle wrote to its log (stderr)
  * @throws Error when the bundle fails
  */
-function exec(commands: string): { opening: string; printed: Record<string, string> } {
+function exec(commands: string): { opening: string; printed: Record<string, string>; logged: string } {
   const run = runCli(['--exec', commands, '--story', STORY, '--seed', '42']);
   if (run.status !== 0) throw new Error(`the bundle exited ${run.status}:\n${run.stdout}\n${run.stderr}`);
   const out = run.stdout.replace(/^Seed: \d+\n/, '');
@@ -52,11 +51,12 @@ function exec(commands: string): { opening: string; printed: Record<string, stri
     const newline = turn.indexOf('\n');
     printed[turn.slice(0, newline)] = turn.slice(newline + 1).replace(/\n+$/, '');
   }
-  return { opening, printed };
+  // A warning about an unregistered bracket goes to the log, not the page.
+  return { opening, printed, logged: run.stderr };
 }
 
 describe('the command line prints brackets as words (ADR-414 D7)', () => {
-  const { opening, printed } = exec(
+  const { opening, printed, logged } = exec(
     'look/read sign/read note/read stencil card/examine jar/switch on lamp/examine lamp/take gilding book/push bell/wait/north',
   );
 
@@ -66,6 +66,21 @@ describe('the command line prints brackets as words (ADR-414 D7)', () => {
 
   it('the banner prints the header\'s description as words, as before (OB-84)', () => {
     expect(opening).toContain('The Signwriter\nA shop of painted words.\nBy Test Story');
+  });
+
+  it('the command line prints no chapter card, styled or not', () => {
+    expect(opening).not.toContain('Chapter I');
+    expect(opening).not.toContain('Morning');
+    expect(opening).not.toContain('The brushes are');
+  });
+
+  it('the story\'s own names print as their words, and nothing is reported as unregistered (OB-82)', () => {
+    expect(printed['examine jar']).toBe(
+      'A jar with a paper label.\n\nThe label says GOLD LEAF in gold, and under it do not shake in chalk.\n\nYou turn the gilt jar in your hand.',
+    );
+    // The warning is written to the log (stderr), so that is where it is looked for.
+    expect(logged).not.toContain('[brackets]');
+    expect(Object.values(printed).join('\n') + opening).not.toContain('[brackets]');
   });
 
   it('first-visit text and a `present` phrase print as words (OB-86, OB-88)', () => {
@@ -110,8 +125,8 @@ describe('the command line prints brackets as words (ADR-414 D7)', () => {
   });
 
   it('no platform bracket is printed anywhere outside the verbatim phrase', () => {
-    const everything = [opening, ...Object.entries(printed).filter(([command]) => command !== 'read stencil card' && command !== 'examine jar').map(([, text]) => text)].join('\n');
-    expect(everything).not.toMatch(/\[(em|strong|u|center|right|indent|color-yellow|npc|br|p)[:=\]]/);
+    const everything = [opening, ...Object.entries(printed).filter(([command]) => command !== 'read stencil card').map(([, text]) => text)].join('\n');
+    expect(everything).not.toMatch(/\[(em|strong|u|center|right|indent|color-yellow|npc|gilt|chalk-hand|br|p)[:=\]]/);
   });
 });
 
