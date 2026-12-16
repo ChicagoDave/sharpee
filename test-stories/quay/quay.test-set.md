@@ -1,6 +1,6 @@
 # Test set: quay
 
-**Carries**: OB-46 to OB-53
+**Carries**: OB-46 to OB-53, OB-68 to OB-71
 **Read by**: `packages/platform-browser/tests/opening-real-path.test.ts`; `scripts/__tests__/opening-baseline.test.ts`; `packages/story-loader/tests/opening-block.test.ts` (the story and every copy under `seeded/`, on the engine alone); `./sharpee test test-stories/quay` (the tree `quay.tests`)
 **Seed**: 42
 
@@ -14,6 +14,10 @@
 - OB-51: the turn count is blank before the first command and 1 after it. No reader yet.
 - OB-52: the opening is printed on a first load, on a restart and when a restore fails, and not on a session restored from a save. No reader yet.
 - OB-53: the story's test tree is one opening card and nothing else, and it is checked: the card claims the prologue, the banner's title, the first room's name and its first-visit paragraph, and the run passes with no command typed; `quay.tests`.
+- OB-68: a prologue written in the header prints its two paragraphs as two paragraphs, and a `{br}` in it breaks the line and is not printed; `seeded/quay-prologue-literal.story`. No reader yet.
+- OB-69: a prologue that names a phrase prints what that phrase prints in a turn: its two paragraphs apart, and its `{br}` line flush under the line before; `seeded/quay-prologue-paragraphs.story`, whose phrase holds the same words as the literal copy's header. No reader yet.
+- OB-70: a prologue that names a `verbatim` phrase prints the phrase's four lines, one to a line, each with the spaces written before it; `seeded/quay-prologue-verse.story`. No reader yet.
+- OB-71: a prologue that names a phrase with a strategy prints one of the phrase's variants, and never the strategy's own machinery; `seeded/quay-prologue-cycling.story`. No reader yet.
 
 ## What the story's parts are for
 
@@ -22,7 +26,7 @@
 - The Quay's `first time` paragraph: an opening that reads as a first visit, so a second look can be told from the first.
 - The brass key and the locker: one thing to carry and one to open, so a first command can change the world without leaving the room.
 - No timer, no sequence, no meter and no every-turn clause: a story whose opening look moves a clock cannot open word for word the same once the opening stops being a turn. The clock copy is `seeded/quay-clock.story`.
-- `seeded/`: whole copies of the story. Five differ from it only by an opening block added at the end; `quay-clock.story` has no block and adds a timer started before the game starts, a sequence with a step at turn 3, and a hunger meter whose first rung is its first growth. Regenerate them from `quay.story` whenever it changes.
+- `seeded/`: whole copies of the story. Five differ from it only by an opening block added at the end; `quay-clock.story` has no block and adds a timer started before the game starts, a sequence with a step at turn 3, and a hunger meter whose first rung is its first growth. Four more, the `quay-prologue-*` copies, have no block and differ only in the header's `prologue:` and, for three of them, one phrase written under the header. Regenerate them from `quay.story` whenever it changes.
 
 ## Language migrations
 

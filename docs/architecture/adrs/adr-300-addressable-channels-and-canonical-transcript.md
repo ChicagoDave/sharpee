@@ -178,6 +178,9 @@ channels.** Moving the banner off `main` must not make it vanish from `--exec`,
 
 **D16 — The prologue stays a scalar; its authored form is text or phrase.**
 It is one piece of prose, and a record would be structure for its own sake.
+**Replaced in part 2026-12-15 by ADR-413 (D2)**: the `prologue` channel
+carries prose entries, the shape turn prose uses, and is no longer a scalar.
+That its authored form is text or a phrase stands.
 
 ### Chains
 

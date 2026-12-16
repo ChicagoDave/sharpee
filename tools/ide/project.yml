@@ -230,9 +230,16 @@ targets:
         # starting no longer returns the killed process's exit code, and the
         # toolchain's text is read as UTF-8 whatever the machine's code page.
         # Windows x64 joins macOS and Linux (#915). A patch: repairs.
+        # 3.0.2 — Create Story, one repair and one setting (David, 2026-12-15:
+        # "build the new Chord Ava"; the number is the session's, since 3.0.1
+        # is published): a folder picked with Choose… is the folder the story
+        # goes inside, so a stories folder that already holds something is no
+        # longer refused (#923), and Settings has a "New stories folder" row
+        # for where the sheet starts (#925). A patch: a repair and a small
+        # setting beside it.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "3.0.1"
-        CFBundleVersion: "12"
+        CFBundleShortVersionString: "3.0.2"
+        CFBundleVersion: "13"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified

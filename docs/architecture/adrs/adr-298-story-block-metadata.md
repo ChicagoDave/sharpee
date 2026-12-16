@@ -6,6 +6,8 @@ recorded there. All seven open questions resolved via `/devarch:adr-interview`
 and review findings folded, 2026-08-02. Closes GH #187 when implemented.
 
 > **D3 extended** by [ADR-300 D6/D12](adr-300-addressable-channels-and-canonical-transcript.md) (2026-08-04): the banner now has its own channel alongside the prologue, so the opening is two addressable channels rather than one channel plus prose on `main`.
+>
+> **D3 replaced in part** by [ADR-413](adr-413-the-prologue-is-a-phrase-carried-as-prose.md) (2026-12-15): the prologue is no longer one piece of text. It is rendered as a phrase, and its channel carries prose entries. The dedicated channel, its place in the opening, D4 and AC-4 stand.
 
 **Parent**: ADR-074 (IFID requirements — the regression this repairs), ADR-133
 (info channel), ADR-166 (ifid channel), ADR-257 (language versioning), ADR-284
@@ -119,7 +121,9 @@ when this ADR was written and is left as written. See GH #433; the deletion is
 (which `story-loader/src/loader.ts:264` already does for the old spelling),
 never emitted in play. `prologue:` names the text emitted **before the
 banner** (the Infocom pre-banner text; a channel in fyrevm/channel-io
-heritage). Any other start-of-story text is authored with normal story
+heritage). **Replaced in part 2026-12-15 by ADR-413 (D1, D2)**: what is
+emitted is the prologue rendered as a phrase and carried as prose entries,
+not one piece of text. Any other start-of-story text is authored with normal story
 mechanisms, not header fields. This split is also what keeps GH #200 clean:
 `description` has a single build-time value (published page, archive entry);
 `prologue` is what a launch selection would vary.
