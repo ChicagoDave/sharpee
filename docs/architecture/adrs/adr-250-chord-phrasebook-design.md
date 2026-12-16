@@ -243,7 +243,11 @@ on ADR-240's existing registry:
    declaration-order match with its template and param bindings
    ALREADY DERIVED loader-side (verbatim text / single text /
    `{variants}` + Choice), or `undefined` when no active book covers
-   the key. Handing the engine a derived shape instead of the raw
+   the key. (2026-12-16, issue 943: for an entry with variants the
+   bound value is now the variants' texts, a `TemplateChoice`, from
+   which the language provider builds the Choice at render, so a
+   marker in a variant is filled in; the template is still
+   `{variants}`. See ADR-414 D1.) Handing the engine a derived shape instead of the raw
    `IRPhrase` keeps every Chord IR type out of the platform (the
    ADR-210 direction rule) and keeps the template derivation in one
    place (the loader, which already owns it for registered phrases).

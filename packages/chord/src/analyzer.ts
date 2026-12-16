@@ -86,6 +86,7 @@ import {
   Statement,
   WearStmt,
   StoryFile,
+  TextMarker,
   TextValue,
   TraitField,
   UsePhrasebookDecl,
@@ -1178,6 +1179,8 @@ export class Analyzer {
     // Bare `{…}` markers must name a declared phrase key.
     { name: 'checkMarkers', requires: ['collect', 'buildDeclarations'], run: (a) => a.checkMarkers() },
     { name: 'checkDescriptionMarkers', requires: ['collect'], run: (a) => a.checkDescriptionMarkers() },
+    // A marker where nothing can fill it in: a `present` phrase, a phrase set into a description.
+    { name: 'checkUnbindableMarkers', requires: ['collect'], run: (a) => a.checkUnbindableMarkers() },
     // A bracket in prose names a platform class or one the story registered;
     // the block may sit anywhere, so this waits for every declaration.
     { name: 'checkProseBrackets', requires: ['collect'], run: (a) => a.checkProseBrackets() },
@@ -4717,8 +4720,17 @@ export class Analyzer {
     table.set(alias, phrase);
   }
 
+  /**
+   * The parsed markers of each variant this analyzer built, with their
+   * places. Kept beside the IR and not in it: a compiled variant carries each
+   * marker's text only, and a check that reports a marker needs its line.
+   */
+  private readonly variantMarkers = new WeakMap<object, TextMarker[]>();
+
   private variantOf(value: TextValue): { text: string; markers: string[] } {
-    return { text: value.text, markers: value.markers.map((m) => m.content) };
+    const variant = { text: value.text, markers: value.markers.map((m) => m.content) };
+    this.variantMarkers.set(variant, value.markers);
+    return variant;
   }
 
   /**
@@ -9080,10 +9092,7 @@ export class Analyzer {
       // {verb:…}) is a TEMPLATE — its bare lowercase markers are chain
       // verbs ({open}), not producer references (Phase B: §3.2 trait
       // phrases). Full chain validation lands with the AC-9 contract.
-      const isTemplate = variant.markers.some(
-        (m) => /[A-Z]/.test(m[0] ?? '') || m.includes(' ') || m.includes(':'),
-      );
-      if (isTemplate) continue;
+      if (hasChainMarker(variant.markers)) continue;
       for (const marker of variant.markers) {
         if (!/^[a-z][a-z0-9-]*$/.test(marker)) continue;
         if (marker === 'br') continue; // built-in line break (grammar log 2026-07-10)
@@ -9186,6 +9195,69 @@ export class Analyzer {
     }
   }
 
+  /**
+   * Refuse a marker where nothing can fill it in (issue 943; David,
+   * 2026-12-16): a `present` phrase, and a phrase set into a room's
+   * description by a `{key}` marker. Both are prose bound as a value, with no
+   * `with` binding, action slot or message param behind them, so a marker
+   * there would reach the player as its braces. `{br}` is the one marker
+   * those paths read.
+   *
+   * A phrase is refused wherever it is set into a description, even if a
+   * `phrase` statement elsewhere names it with a binding: one text cannot be
+   * a template on one path and plain prose on the other.
+   */
+  private checkUnbindableMarkers(): void {
+    const table = this.phrases.get(DEFAULT_LOCALE);
+    if (!table) return;
+    for (const e of this.entities) {
+      const present = table.get(`${e.id}.present`);
+      if (present) this.refuseUnbindableMarkers(present, 'a `present` phrase');
+    }
+    const checked = new Set<string>();
+    for (const e of this.entities) {
+      if (!isKindDecl(e.decl, 'room')) continue;
+      // A group's shared keys are checked once, by its first room.
+      if ((this.groupOrigins.get(e.decl)?.index ?? 0) > 0) continue;
+      const keys = this.descriptionKeysOf(e);
+      for (const key of [keys.description, keys.initialDescription]) {
+        for (const site of descriptionMarkerSites(table.get(key)?.variants[0]?.text ?? '')) {
+          if (site.marker === 'br' || checked.has(site.marker)) continue;
+          checked.add(site.marker);
+          const target = table.get(site.marker);
+          // An undeclared key and a `verbatim` phrase have their own errors.
+          if (target && !target.verbatim) {
+            this.refuseUnbindableMarkers(target, `a phrase set into a description, as \`${site.marker}\` is`);
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Report each text of `phrase` that is a template (it holds `{You}`, a
+   * hinted marker such as `{the thing}`, or a `kind:` head): one error per
+   * text, at its first marker, naming every marker in it but `{br}`.
+   *
+   * A text whose markers are all bare lowercase words is left to
+   * `checkPhraseMarkers`, which already refuses each of those.
+   *
+   * @param phrase the phrase whose texts nothing can bind
+   * @param where the place, worded to follow "nothing binds a marker in"
+   */
+  private refuseUnbindableMarkers(phrase: IRPhrase, where: string): void {
+    for (const variant of phrase.variants) {
+      if (!hasChainMarker(variant.markers)) continue;
+      const named = variant.markers.filter((marker) => marker !== 'br').map((marker) => `\`{${marker}}\``);
+      const first = this.variantMarkers.get(variant)?.find((marker) => marker.content !== 'br');
+      this.diagnostics.error(
+        'analysis.marker-unbindable',
+        `${named.join(', ')} cannot be filled in: nothing binds a marker in ${where}. Write the words out.`,
+        first?.span ?? phrase.span,
+      );
+    }
+  }
+
   // ---------------------------------------------------------- suggestions
 
   /** `— did you mean \`x\`?` when a near match exists, else empty. */
@@ -9203,6 +9275,17 @@ export class Analyzer {
 export const ANALYSIS_PASSES: ReadonlyArray<AnalysisPass> = Analyzer.PASSES;
 
 /** Separator-shaped leading characters a bare fragment must not carry (mirrors the engine's ADR-211 gate). */
+/**
+ * Whether any marker is a formatter-chain form (`{You}`, `{the item}`,
+ * `{verb:…}`): an uppercase start, a space or a colon. Such a text is a
+ * template, and its bare lowercase markers are verbs, not phrase names.
+ *
+ * @param markers the markers of one text, as written between the braces
+ */
+function hasChainMarker(markers: readonly string[]): boolean {
+  return markers.some((marker) => /[A-Z]/.test(marker[0] ?? '') || marker.includes(' ') || marker.includes(':'));
+}
+
 const SEPARATOR_LED = /^[\s,.;:?!]/;
 
 /** One `{key}` occurrence in description prose with its ADR-211 site mode. */

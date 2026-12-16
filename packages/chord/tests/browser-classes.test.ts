@@ -61,6 +61,14 @@ describe.skipIf(!testStories)('the signwriter story and its seeded copies (OB-93
     ['signwriter-block-spelling.story', 'analysis.browser-class-spelling', '  ChalkHand', /`ChalkHand` is not a class name/],
     ['signwriter-block-platform.story', 'analysis.browser-class-platform', '  em', /`em` is already a platform name/],
     ['signwriter-block-prefix.story', 'analysis.browser-class-prefix', '  sharpee-gilt', /begins `sharpee-`/],
+    // A marker where nothing can fill it in (issue 943).
+    ['signwriter-present-marker.story', 'analysis.marker-unbindable', 'reading {the price list}', /`\{the price list\}` cannot be filled in: nothing binds a marker in a `present` phrase/],
+    [
+      'signwriter-description-marker.story',
+      'analysis.marker-unbindable',
+      '{You} {see} the window',
+      /`\{You\}`, `\{see\}` cannot be filled in: nothing binds a marker in a phrase set into a description, as `window-light` is/,
+    ],
   ])('%s fails with %s on its one changed line', (file, code, changed, message) => {
     const source = read(`seeded/${file}`);
     const errors = errorsOf(source);
@@ -187,6 +195,51 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
   it('a name is not prose: a bracket in a `create` line is not this check\'s', () => {
     const errors = errorsOf(story('create the [nope:odd] vase\n  a thing, singular\n  in the Parlour\n\n  A vase.\n'));
     expect(errors.map((d) => d.code)).not.toContain('analysis.bracket-unregistered');
+  });
+
+  // A marker where nothing can fill it in (issue 943; David, 2026-12-16): a
+  // `present` phrase and a phrase set into a room's description are prose
+  // bound as a value, so a marker there would print its braces.
+  describe('a marker nothing can bind', () => {
+    const cat = (present: string): string =>
+      story(`create the cat\n  a thing, singular\n  in the Parlour\n\n  A cat.\n\n  phrase present, cycling:\n    ${present}\n  or\n    The cat sleeps.\n`);
+    const dusty = (dust: string, extra = ''): string => story(`define phrase dust\n  ${dust}\nend phrase\n${extra}`, 'A parlour. {dust}');
+
+    it('is refused in a `present` phrase, once per text, at its first marker, naming each', () => {
+      const source = cat('{You} {see} the cat watch {the table}.');
+      const errors = errorsOf(source);
+      expect(errors.map((d) => d.code)).toEqual(['analysis.marker-unbindable']);
+      expect(errors[0].message).toContain('`{You}`, `{see}`, `{the table}` cannot be filled in');
+      expect(errors[0].message).toContain('nothing binds a marker in a `present` phrase');
+      const line = lineOf(source, '{You} {see} the cat');
+      expect(errors[0].span.line).toBe(line);
+      expect(errors[0].span.column).toBe(source.split('\n')[line - 1].indexOf('{You}') + 1);
+      expect(compile(source).ok).toBe(false);
+    });
+
+    it('is refused in a phrase set into a room\'s description, even when a statement also names the phrase', () => {
+      const speaks = 'create the lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n  end after\n';
+      const source = dusty('Dust lies on {the thing}.', speaks);
+      const errors = errorsOf(source);
+      expect(errors.map((d) => d.code)).toEqual(['analysis.marker-unbindable']);
+      expect(errors[0].message).toContain('nothing binds a marker in a phrase set into a description, as `dust` is');
+      expect(errors[0].span.line).toBe(lineOf(source, 'Dust lies on {the thing}.'));
+    });
+
+    it('`{br}` is the one marker those places read, and it compiles', () => {
+      expect(errorsOf(cat('The cat washes,{br}then stares.'))).toEqual([]);
+      expect(errorsOf(dusty('Dust,{br}everywhere.'))).toEqual([]);
+    });
+
+    it('the same marker in a phrase only a statement names still compiles', () => {
+      const speaks = 'create the lamp\n  a thing, singular\n  in the Parlour\n\n  A lamp.\n\n  after the player examining\n    phrase dust with thing = the lamp\n  end after\n';
+      expect(errorsOf(story(`define phrase dust\n  {You} {see} dust on {the thing}.\nend phrase\n${speaks}`))).toEqual([]);
+    });
+
+    it('a bare lowercase marker there keeps the error it already had, and gets no second one', () => {
+      const errors = errorsOf(cat('The cat watches {table}.'));
+      expect(errors.map((d) => d.code)).toEqual(['analysis.unbound-marker']);
+    });
   });
 
   // A credit line is plain text (David, 2026-12-16): the game prints it as

@@ -463,5 +463,18 @@
  * `browserClasses` list; `IR_FORMAT` does not move. Additive for every story
  * in the repository. An additive construct is a minor (ADR-257 D2), and by
  * the owner's ruling it is given at the next publish, not here.
+ *
+ * **Unnumbered — issue 943, 2026-12-16 (session 182a3d; David: "a a a" on
+ * its three questions): a variant of a phrase is a template.** No grammar
+ * change and no IR change: the EBNF pin hash stands and `IR_FORMAT` does not
+ * move. A marker in a variant of a phrase with a strategy is filled in as a
+ * one-text phrase's is (`{the thing}`, the `{You}` family, a bare verb),
+ * where it printed its braces; a `nothing` variant is empty in a phrasebook
+ * entry and a changed message too; and a phrase written with `or` and no
+ * strategy cycles when a statement names it, where it printed the word
+ * "variants". One new compile error, `analysis.marker-unbindable`: a marker
+ * other than `{br}` in a `present` phrase, or in a phrase set into a room's
+ * description, where nothing can fill it in. No story in the repository
+ * gains an error or changes its text.
  */
 export const CHORD_LANGUAGE_VERSION = '4.3.0';

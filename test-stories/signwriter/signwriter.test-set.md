@@ -66,6 +66,8 @@ A bracket is written `[name:words]`, or `[name]` for the two that hold no words.
   - `seeded/signwriter-block-repeat.story`: `gilt` listed a second time in the block.
   - `seeded/signwriter-block-prefix.story`: a name added to the block beginning `sharpee-`.
   - `seeded/signwriter-second-block.story`: a second `define browser classes` block.
+  - `seeded/signwriter-present-marker.story`: a marker in the `present` phrase, `{the price list}`, where nothing can fill it in (issue 943).
+  - `seeded/signwriter-description-marker.story`: `{You} {see}` in a variant of `window-light`, the phrase set into the Shop's description.
 
 ## Not carried here
 

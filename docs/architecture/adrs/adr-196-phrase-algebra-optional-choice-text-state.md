@@ -179,6 +179,14 @@ No parser route is added. A producer builds the phrase and binds it to a templat
 - **Choice:** the producer builds `{ kind:'choice', alternatives, selector, entityId,
   messageKey }`, binds it to a param, template references it by name.
 
+> **2026-12-16 (issue 943, session 182a3d; David's rulings are in ADR-414 D1).** Still no
+> parser route. One more producer is named: the language provider. A caller that holds a
+> phrase's variants as text (the Chord loader) binds them as a `TemplateChoice` (`if-domain`:
+> the texts, the selector and the two counter keys), and `renderTemplate` builds the `Choice`
+> above from them, reading each text as a template, before the template parser runs. The
+> template still references it by name (`{variants}`), and a `TemplateChoice` that reaches the
+> parser unbuilt is refused.
+
 This is the design's "de-fanged" guarantee made literal: **branching lives in code, the
 string stays dumb** (design §3). `parsePhraseTemplate` still **rejects** any `{?…}`/`{#…}`
 in-string control-flow attempt the same way it rejects the legacy `:`-chain (ADR-192 AC-8).

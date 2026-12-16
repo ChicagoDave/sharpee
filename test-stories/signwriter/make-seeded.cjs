@@ -26,6 +26,10 @@ const copies = {
   'signwriter-block-repeat.story': swap(story, BLOCK_END, '  chalk-hand\n  gilt\nend classes\n'),
   'signwriter-block-prefix.story': swap(story, BLOCK_END, '  chalk-hand\n  sharpee-gilt\nend classes\n'),
   'signwriter-second-block.story': swap(story, BLOCK_END, BLOCK_END + '\ndefine browser classes\n  enamel\nend classes\n'),
+  // A marker where nothing can fill it in (issue 943): a `present` phrase,
+  // and a phrase set into a description.
+  'signwriter-present-marker.story': swap(story, 'reading the price list [em:twice].', 'reading {the price list} [em:twice].'),
+  'signwriter-description-marker.story': swap(story, '  The window is [strong:brighter].', '  {You} {see} the window is [strong:brighter].'),
 };
 
 fs.mkdirSync(path.join(dir, 'seeded'), { recursive: true });
