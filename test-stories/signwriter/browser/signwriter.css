@@ -1,0 +1,12 @@
+/* The Signwriter's own stylesheet: one rule for each name the story adds.
+   The build copies this file into the page and loads it last. */
+
+.gilt {
+  letter-spacing: 0.12em;
+  font-variant: small-caps;
+}
+
+.chalk-hand {
+  font-style: italic;
+  letter-spacing: 0.04em;
+}

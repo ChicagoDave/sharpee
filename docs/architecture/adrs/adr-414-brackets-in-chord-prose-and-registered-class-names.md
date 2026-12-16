@@ -109,7 +109,9 @@ David: "a", to the option that put the reader and the default list in `@sharpee/
 
 ### D9 — A chapter card carries styled text
 
-On the chapter channel, `title` and `description` each change from a string to a list of text content: plain strings and decorations, the `TextContent[]` a prose entry's `content` holds. The chapter's `name` and `ordinal` do not change. The browser's chapter renderer draws both with the function prose uses for its content, and the text surfaces print them by D7.
+On the chapter channel, `title` and `description` each change from a string to a list of text content: plain strings and decorations, the `TextContent[]` a prose entry's `content` holds. The chapter's `name` and `ordinal` do not change. The browser's chapter renderer draws both with the function prose uses for its content.
+
+**Corrected 2026-12-16, after acceptance.** This decision first ended "and the text surfaces print them by D7", and AC-6 said the card is "printed as words on the command line". Both were Claude's error: the command line prints no chapter card today (the signwriter story's run and quay's command-line recording show none; the card is drawn by the browser, and a test reaches it as a claim on the chapter channel). David, asked how to correct the record: "the command line keeps printing no chapter card". So nothing about the command line changes here. A claim on the channel's `title` or `description` reads the words, by D7's rule for a styled run.
 
 ### D10 — The next publish carries a minor
 
@@ -128,14 +130,14 @@ Each is shown on the signwriter test story (`test-stories/signwriter/`, written 
 - **AC-3.** Each of these fails the compile with its line: a bracket with an unregistered name; a name in the block that is not lowercase letters, digits and hyphens starting with a letter; a platform name in the block; a name listed twice; a name beginning `sharpee-`; a second block.
 - **AC-4.** A TypeScript story's config listing a name that breaks a rule of D3 or D5 stops the load with an error naming it. A bracket with an unregistered name in a running game prints as typed and logs one warning.
 - **AC-5.** On the command line, `[br]`, `center`, `right` and `indent` each start a new line, `[p]` leaves a blank line, and every other class prints as its words. A transcript claim and a test tree's claim read the same text.
-- **AC-6.** A chapter's title and description written with brackets are drawn styled in a browser and printed as words on the command line.
+- **AC-6.** A chapter's title and description written with brackets are drawn styled in a browser, and a test's claim on the chapter channel reads their words without the brackets. The command line prints no chapter card, as before (corrected 2026-12-16; see D9).
 - **AC-7.** The header's title and description and a room's heading, which were read before, give the same decorations as before for every platform name.
 - **AC-8.** Dungeo's walkthrough chain passes at the pinned seed, and the census shows no platform or Dungeo line whose text moved except those shown to David first.
 
 ## Test requirements
 
 - **Real path, engine.** The signwriter story compiled by the real compiler, loaded by the real loader and run on a real engine; assertions on the prose channels' entries (AC-1, AC-2, AC-6).
-- **Real path, heads.** The command-line bundle spawned on the story; assertions on what it prints (AC-5, AC-6).
+- **Real path, heads.** The command-line bundle spawned on the story; assertions on what it prints (AC-5), and that it prints no chapter card (AC-6).
 - **Real path, browser.** A page built by the author tool and loaded in Chromium; computed style read for an emphasis, a centred block, a value, a void and a story's own class, with one case that removes the stylesheet's rules and must fail.
 - **Rejection.** One compiler test for each refusal in AC-3, asserting the diagnostic's code and line, and a clean story beside them. One loader test for each refusal in AC-4, and one for the run-time warning.
 - **The reader.** Its existing tests move with it; added cases for an unregistered name, a registered one, and a `sharpee-` name.
