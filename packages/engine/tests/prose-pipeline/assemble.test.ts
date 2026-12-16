@@ -83,6 +83,20 @@ describe('createBlock', () => {
     expect(createBlock('k', '[outer:x]').content).toEqual(['[outer:x]']);
   });
 
+  // A line that is plain text by decision (a credit line) is one string:
+  // no platform name styled, no registered name styled, nothing reported.
+  it('`asTyped` reads no bracket, registered or not, and reports none', () => {
+    const reported: string[] = [];
+    const text = 'By the [em:mighty] [gilt:three], \\[and [nope:one]\\]';
+    const block = withBracketOptions(
+      { registered: new Set(['gilt']), onUnregistered: (bracket) => reported.push(bracket.name) },
+      () => createBlock('game.banner', text, { className: 'author-list', asTyped: true }),
+    );
+    expect(block.content).toEqual([text]);
+    expect(block.className).toBe('author-list');
+    expect(reported).toEqual([]);
+  });
+
   it('should NOT treat asterisks as markup (post-ADR-174)', () => {
     const block = createBlock('action.result', 'This is *important*.');
     expect(block.content).toEqual(['This is *important*.']);

@@ -35,6 +35,13 @@ export interface CreateBlockOptions {
    * `ITextBlock.className`.
    */
   className?: string;
+
+  /**
+   * The text is not prose: it is printed exactly as written and no bracket
+   * in it is read. For a line that is plain text by decision, such as the
+   * banner's credit lines (ADR-414 D1).
+   */
+  asTyped?: boolean;
 }
 
 /**
@@ -42,7 +49,8 @@ export interface CreateBlockOptions {
  *
  * The text is read by the one bracket reader (`@sharpee/text-blocks`,
  * ADR-414 D8), with the installed story's registered names; text with no
- * bracket gives a single-string `content` array.
+ * bracket gives a single-string `content` array. `{ asTyped: true }` skips
+ * the reader: the text is the block's one string, brackets and all.
  *
  * Pass `{ tight: true }` to mark this block as a continuation of the
  * preceding block (renderer collapses inter-block margin).
@@ -57,7 +65,7 @@ export function createBlock(
 ): ITextBlock {
   // The installed story's registered names come from the render pass's
   // scope (ADR-414 D4); outside a pass only platform names are decorations.
-  const content: TextContent[] = readBrackets(text, passBracketOptions());
+  const content: TextContent[] = opts?.asTyped ? [text] : readBrackets(text, passBracketOptions());
   const block: ITextBlock = {
     key,
     content: content.length === 0 ? [''] : content,

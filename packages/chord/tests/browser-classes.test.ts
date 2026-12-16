@@ -189,6 +189,19 @@ describe('where a bracket is checked (ADR-414 D1, D2)', () => {
     expect(errors.map((d) => d.code)).not.toContain('analysis.bracket-unregistered');
   });
 
+  // A credit line is plain text (David, 2026-12-16): the game prints it as
+  // typed, so the compiler has no bracket to check in it.
+  it('a credit line is not prose: a bracket in `authors:` or `testers:` is not this check\'s', () => {
+    const authors = story('').replace('    T\n', '    The [nope:odd] three\n');
+    expect(authors).toContain('[nope:odd]');
+    expect(errorsOf(authors)).toEqual([]);
+    expect(compile(authors).ir.meta.fields.authors).toEqual(['The [nope:odd] three']);
+
+    const testers = story('', 'A parlour.', '  testers: The [nope:odd] few');
+    expect(errorsOf(testers)).toEqual([]);
+    expect(compile(testers).ir.meta.fields.testers).toEqual(['The [nope:odd] few']);
+  });
+
   it.each([
     ['a phrase', 'define phrase a\n  It is [nope:odd].\nend phrase\n', ''],
     ['a variant of a phrase with a strategy', 'define phrase a, cycling\n  It is fine.\nor\n  It is [nope:odd].\nend phrase\n', ''],

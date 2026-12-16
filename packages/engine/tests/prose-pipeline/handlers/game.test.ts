@@ -80,6 +80,37 @@ describe('handleGameStarted', () => {
     expect(authors[1].content).toEqual(['Ported by David Cornelson']);
   });
 
+  // A credit line is plain text (David, 2026-12-16): the byline and each
+  // `credits[]` entry are printed as typed, while the title beside them is
+  // prose and still reads its brackets.
+  it('prints a bracket in a credit line as typed, and still reads the title\'s', () => {
+    const byline = handleGameStarted(
+      makeEvent('game.started', {
+        story: { title: 'The [em:Mighty] Three', author: 'the [em:mighty] three, a [nope:odd] fourth', version: '1.0', id: 'test' },
+      }),
+      makeContext(),
+    );
+    expect(byline.find((b) => b.className === 'game-title')?.content).toEqual([
+      'The ',
+      { className: 'sharpee-em', content: ['Mighty'] },
+      ' Three',
+    ]);
+    expect(byline.find((b) => b.className === 'author-list')?.content).toEqual([
+      'By the [em:mighty] three, a [nope:odd] fourth',
+    ]);
+
+    const credits = handleGameStarted(
+      makeEvent('game.started', {
+        story: { title: 'T', author: 'x', credits: ['By the [em:mighty] three', 'Ported by [strong:one]'], version: '1.0', id: 'test' },
+      }),
+      makeContext(),
+    );
+    expect(credits.filter((b) => b.className === 'author-list').map((b) => b.content)).toEqual([
+      ['By the [em:mighty] three'],
+      ['Ported by [strong:one]'],
+    ]);
+  });
+
   it('appends `game.banner.story-tail` after the spacer when registered', () => {
     const provider = makeProvider({
       'game.banner.story-tail': 'Type HELP for instructions, ABOUT for credits.',

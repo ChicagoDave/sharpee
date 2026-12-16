@@ -75,11 +75,22 @@ interface Played {
  * @throws Error when the story does not compile clean
  */
 async function play(): Promise<Played> {
-  const source = readFileSync(join(testStories!, 'signwriter', 'signwriter.story'), 'utf8');
+  return playSource(readFileSync(join(testStories!, 'signwriter', 'signwriter.story'), 'utf8'), 'signwriter.story');
+}
+
+/**
+ * Compile a story's source and play its opening on a real engine.
+ *
+ * @param source the Chord source
+ * @param name what to call it in the error
+ * @returns the opening's packets and a way to run commands
+ * @throws Error when the source does not compile clean
+ */
+async function playSource(source: string, name: string): Promise<Played> {
   const compiled = compile(source);
   const errors = compiled.diagnostics.filter((d) => d.severity === 'error');
   if (!compiled.ok || errors.length > 0) {
-    throw new Error(`signwriter.story does not compile: ${errors.map((d) => `${d.span.line} ${d.code} ${d.message}`).join('; ')}`);
+    throw new Error(`${name} does not compile: ${errors.map((d) => `${d.span.line} ${d.code} ${d.message}`).join('; ')}`);
   }
   const story = createStory(compiled.ir, { seed: 42 });
   const world = new WorldModel();
@@ -333,5 +344,67 @@ describe.skipIf(!testStories)('brackets in Chord prose reach the prose channels 
       const missing = PLATFORM_VOCABULARY_NAMES.filter((name) => !seen.has(`sharpee-${name}`));
       expect(missing).toEqual([]);
     });
+  });
+});
+
+/** A one-room story whose title and both credit lists hold brackets. */
+const CREDITS_STORY = `story
+  title: The [em:Mighty] Three
+  authors:
+    The [em:mighty] three
+    A [nope:odd] fourth
+  testers:
+    The [strong:patient] few
+  id: credits
+  story-version: 0.0.1
+
+create the Parlour
+  a room
+
+  A parlour.
+
+create Alex
+  a person
+  playable
+  starts in the Parlour
+
+  You.
+
+before the game starts
+  change the player to Alex
+end before
+`;
+
+// A credit line is plain text (David, 2026-12-16; ADR-414 D1): the compiler
+// checks no bracket in `authors:` or `testers:`, and the running game prints
+// both as typed. The title beside them is prose and is still read.
+describe('a credit line is plain text: its brackets are printed as typed (ADR-414 D1)', () => {
+  let game: Played;
+  let warn: ReturnType<typeof vi.spyOn>;
+
+  beforeAll(async () => {
+    warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    game = await playSource(CREDITS_STORY, 'the credits story');
+  });
+
+  afterAll(() => warn.mockRestore());
+
+  const channel = <T>(id: string): T => game.opening.map((packet) => packet.payload[id]).find((value) => value !== undefined) as T;
+
+  it('the banner\'s byline keeps its brackets, while the title\'s are read', () => {
+    const banner = channel<{ title?: string; credits?: string[] }>('banner');
+    expect(banner.title).toBe('The Mighty Three');
+    expect(banner.credits).toEqual(['By The [em:mighty] three, A [nope:odd] fourth']);
+  });
+
+  it('the info channel carries both lists as typed', () => {
+    const info = channel<{ authors?: string[]; testers?: string[] }>('info');
+    expect(info.authors).toEqual(['The [em:mighty] three', 'A [nope:odd] fourth']);
+    expect(info.testers).toEqual(['The [strong:patient] few']);
+  });
+
+  it('no bracket in a credit line is reported as unregistered', () => {
+    const reported = warn.mock.calls.map((call) => String(call[0])).filter((line) => line.startsWith('[brackets]'));
+    expect(reported).toEqual([]);
   });
 });

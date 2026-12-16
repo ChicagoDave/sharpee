@@ -12,7 +12,8 @@
  *  2. `story-version`      — `Story v{version}` + optional build date
  *  3. `sub-title`          — description (if provided)
  *  4. `author-list[]`      — `credits` if provided, else single
- *                            `By {author}` line if `author` is set
+ *                            `By {author}` line if `author` is set;
+ *                            plain text, no bracket read (ADR-414 D1)
  *  5. `banner-spacer`      — empty `<p>` for visual separation
  *  6. story-tail           — appended via `createBlocks` from
  *                            `game.banner.story-tail` if the language
@@ -82,8 +83,10 @@ export function buildBannerBlocks(
       : story.author
         ? [`By ${story.author}`]
         : [];
+  // A credit line is plain text, not prose (David, 2026-12-16: "plain text -
+  // no brackets in authors: and testers:"), so it is printed as typed.
   for (const line of creditLines) {
-    blocks.push(createBlock(key, line, { className: 'author-list' }));
+    blocks.push(createBlock(key, line, { className: 'author-list', asTyped: true }));
   }
 
   if (blocks.length > 0) {
