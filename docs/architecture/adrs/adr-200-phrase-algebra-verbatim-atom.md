@@ -14,6 +14,12 @@
 
 ## Terminology
 
+> **2026-12-16 (ADR-414 D1, accepted that day).** The atom stays opaque. One kind of value stops
+> being handed to it as plain text: a room's or a thing's description is prose an author wrote, so
+> it is read for bracket decorations before it is bound to `{verbatim:description}`, and reaches
+> the atom as a phrase, which the atom passes through untouched as it already does for a spliced
+> description. Every other bound value is still opaque. Not built as of this note.
+
 - **Verbatim atom** — a `Phrase` kind that renders a bound value as opaque
   pass-through text, exempt from the Assembler's whitespace collapse. The phrase
   home for non-entity scalars (names, directions, free text, ASCII banners) — the

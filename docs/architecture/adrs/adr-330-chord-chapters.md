@@ -195,6 +195,12 @@ attempts to prove triggers fire in order; a first visit can happen at any time.
 
 ### D4. A chapter beginning is a story→UI signal, on its own channel
 
+> **2026-12-16 (ADR-414 D9, accepted that day; David: "everywhere, with chapter cards in this
+> plan").** The channel stays. Its `title` and `description` each change from a string to a list of
+> text content (plain strings and decorations, as a prose entry's `content` holds), so a bracket
+> written in a chapter's title or description is drawn styled. `name` and `ordinal` do not change.
+> A reader of this channel may no longer take the two as strings. Not built as of this note.
+
 Per ADR-163 every story→UI signal is a channel; a chapter beginning is a packet on a
 `story.chapter` channel (the dotted key convention `info.title` / `info.description`
 follow) — name,

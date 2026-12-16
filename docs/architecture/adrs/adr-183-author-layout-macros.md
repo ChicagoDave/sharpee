@@ -125,6 +125,11 @@ The poem, end to end:
 the wire carries the class, the client decides rendering. "CSS" generalizes to "the client's
 class→presentation layer."
 
+> **2026-12-16 (ADR-414 D7, David's rulings).** What the command line does with these classes is
+> now decided: words only. `sharpee-br`, `sharpee-center`, `sharpee-right` and `sharpee-indent` each
+> start a new line and `sharpee-p` leaves a blank line; nothing is centred, padded or coloured. The
+> example above of a terminal centring a run is not built. Not built as of this note.
+
 ### 4. Author-defined names
 
 `resolveClassName` already passes any non-platform name through verbatim as a class. That
@@ -141,6 +146,9 @@ composes cleanly with §3:
 ### Forgiving rules (extending ADR-174 AC-10..12)
 
 - Unknown name → literal (unchanged).
+  > **2026-12-16 (ADR-414).** This line was never true of the code: §4 above and the resolver made
+  > any unknown name an author class. ADR-414 D2 to D4 make it true: a bracket whose name is not
+  > registered is printed as typed at run time, and is a compile error in a Chord story.
 - `[name]` (no colon): void decoration iff `name ∈ VOID_MACROS`, else literal.
 - `[name=value:…]` where the name has no CSS use for a value → `data-value` still emitted, CSS
   ignores it. No engine-side validation or coercion; value is an opaque string.

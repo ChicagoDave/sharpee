@@ -335,6 +335,17 @@ as a single TypeScript constant. Adding a new platform decoration
 type is a code change to that constant plus a CSS rule in the
 platform stylesheet — both shipped together.
 
+> **2026-12-16 — three clauses of this record are replaced by ADR-414 (accepted that day), and
+> nothing else in it.** (1) The enumeration and the bracket reader move to `@sharpee/text-blocks`
+> (ADR-414 D8), so the engine, the template parser, the story loader and the Chord compiler read
+> brackets with one function. (2) A name outside the platform's list is no longer an author class
+> by default ("Otherwise → returns '{name}' verbatim (author class)", below): a bracket's name must
+> be registered, by a Chord story in a `define browser classes` block or by a TypeScript story on
+> its config, and an unregistered bracket is a compile error in Chord and is printed as typed at
+> run time (ADR-414 D2 to D4). (3) The one exception to the reserved `sharpee-` namespace, a story
+> extending a platform family with its own `.sharpee-` rule, is closed: no story may register a
+> name beginning `sharpee-` (ADR-414 D5). Not built as of this note.
+
 ### Wire shape: structured, not pre-rendered
 
 The pipeline emits structured `ITextBlock`s. The resolver does *not*
