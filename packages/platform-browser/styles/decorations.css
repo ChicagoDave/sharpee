@@ -154,3 +154,13 @@
    markup degrades gracefully; honoring an arbitrary value (width %, indent
    level) is left to author CSS or a client pass — the value is present on the
    element either way. */
+
+/* ----- Verbatim text (ADR-413 D4) ----- */
+/* The one class here that is not a bracket name. The story loader puts it on
+   each line of a Chord phrase declared `verbatim`; no template can ask for
+   it. Spaces are kept as written and a long line still wraps. No font is
+   set, so hand-indented lines line up as the story's own font allows. */
+
+.sharpee-verbatim {
+  white-space: pre-wrap;
+}

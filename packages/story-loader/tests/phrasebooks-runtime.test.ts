@@ -152,6 +152,33 @@ describe('variant state per (book, key) — Choice keying (ADR-250 D5)', () => {
   });
 });
 
+describe('a verbatim entry carries the mark that keeps its spaces (ADR-413 D4)', () => {
+  // A book written in a story's source takes a strategy and no `verbatim`
+  // (the entry header is `<key>[, strategy]:`), so the verbatim entry here
+  // comes the way a shipped book's does: from the data registry.
+  it('binds the entry\'s text as one atom marked sharpee-verbatim, and marks no other entry', () => {
+    const source = SOURCE.replace('  states: evening, midnight\n', '  states: evening, midnight\n  use phrasebook sign-voice\n');
+    const sign = { strategy: null, verbatim: true, variants: [{ text: 'KEEP\n  OFF', markers: [] }], span: { line: 1, column: 1 } };
+    PHRASEBOOK_REGISTRY.set('sign-voice', { name: 'sign-voice', keys: ['painted-sign'] });
+    PHRASEBOOK_DATA.set('sign-voice', { entries: { 'painted-sign': sign } });
+    const cw = load(source);
+
+    const hit = resolve(cw.world, 'painted-sign');
+    expect(hit?.book).toBe('sign-voice');
+    expect(hit?.template).toBe('{verbatim:text}');
+    expect(hit?.params?.text).toEqual({
+      kind: 'verbatim',
+      text: 'KEEP\n  OFF',
+      decorations: [{ className: 'sharpee-verbatim', content: [] }],
+    });
+
+    // An entry that is not verbatim is its own template and binds no text.
+    const hearth = resolve(cw.world, 'hearth-call');
+    expect(hearth?.template).toBe('The hearth glows.');
+    expect(JSON.stringify(hearth)).not.toContain('sharpee-verbatim');
+  });
+});
+
 describe('used books: data registry + conformance (ADR-250 D3)', () => {
   const USE_SOURCE = SOURCE.replace(
     '  states: evening, midnight\n',

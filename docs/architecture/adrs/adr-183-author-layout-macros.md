@@ -239,6 +239,18 @@ and collapse becomes safe with *no* exception. Sequenced rollout: (1) add the ta
 construct; (2) route art to media; (3) migrate Dungeo to the canonical forms; (4) enable
 collapse globally. Tracked in **GitHub #132**. Until then, `\n`/spaces pass through unchanged.
 
+> **2026-12-16 — this decision stands (David's ruling on issue 935: "A").** ADR-413 D4 gives
+> a Chord phrase declared `verbatim` the class `sharpee-verbatim`, which the platform
+> stylesheet draws with `white-space: pre-wrap`. That class is put on by the story loader
+> (`packages/story-loader/src/text.ts`, `verbatimText`), on those phrases only. It is **not**
+> a name in the platform vocabulary, so `[verbatim:…]` is not a platform bracket: it resolves
+> as any unknown name does, to an author class the platform does not style
+> (`packages/engine/tests/prose-pipeline/decorations/resolver.test.ts` pins this). The option
+> not taken was to add the name to the vocabulary and let ADR-413 replace this decision.
+> One thing this note does not change: the bracket parser has never reserved the `sharpee-`
+> prefix, so a template that spells out a platform class's full name in a bracket gets that
+> class. That was true of every platform class before this, and is not a documented form.
+
 **Markdown considered and declined.** Markdown overlaps on generic prose (em/strong/code, tables,
 breaks) but (a) is whitespace-*significant* — the opposite of this ADR's collapse-by-default
 choice; (b) targets the semantic HTML the wire deliberately avoids (ADR-174); (c) has no

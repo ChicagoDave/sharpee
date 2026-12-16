@@ -78,7 +78,7 @@ David, 2026-12-15, on the plan's Q3: "fix verbatim shape in this plan, keep the 
 - The prologue can now differ between games, since a strategy phrase chooses a variant. A test that pins the prologue pins only text no strategy chose (ADR-364 D4).
 - Whatever a phrase gains later reaches the prologue with no prologue work. Issue 927's emphasis and centring are the first case.
 - `sharpee-prologue` is kept, so a theme that styles the prologue still does (ADR-170: adding a class is safe, removing one is not).
-- One new class joins the platform's closed decoration vocabulary, with its CSS rule (ADR-174).
+- One new platform class, `sharpee-verbatim`, with its CSS rule. **Corrected 2026-12-16 (David's ruling on issue 935: "A").** This line first said the class "joins the platform's closed decoration vocabulary". A name in that vocabulary is also a bracket name, and ADR-183 decided "no `[pre]` / whitespace-significant escape hatch". David ruled that ADR-183 stands: the story loader puts the class on a `verbatim` phrase's lines, and the name is not added to the vocabulary, so no template can ask for it with `[verbatim:…]`. ADR-183 carries a dated note saying the same.
 - The manual's chapter 2 and the guide's story-header page describe the prologue. David, 2026-12-15, on the plan's Q5: "wait, file an issue for the docs follow-up". Neither changes with this work.
 
 ## Session

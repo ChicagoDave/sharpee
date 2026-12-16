@@ -23,7 +23,7 @@ import { WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { aliasToActionMessageId } from '../message-alias-map.js';
 import { PHRASEBOOK_DATA } from '../phrasebook-data.js';
-import { withLineBreaks } from '../text.js';
+import { verbatimText, withLineBreaks } from '../text.js';
 import { STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
 
 export class BindSection {
@@ -128,7 +128,7 @@ export class BindSection {
     let template: string;
     if (entry.verbatim) {
       template = '{verbatim:text}';
-      params.text = entry.variants[0]?.text ?? '';
+      params.text = verbatimText(entry.variants[0]?.text ?? '');
     } else if (entry.strategy === null && entry.variants.length === 1) {
       template = withLineBreaks(entry.variants[0].text);
     } else {

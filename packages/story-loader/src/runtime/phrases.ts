@@ -14,18 +14,19 @@
  */
 import type { IREmitField, IREmitValue, IRPhrase, IRPhraseVariant, IRStatement, IRValue } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Choice, Literal } from '@sharpee/if-domain';
+import type { Choice, Literal, Verbatim } from '@sharpee/if-domain';
 import { CharacterModelTrait, type DispositionWord, TraitType, WorldModel } from '@sharpee/world-model';
 import { nounPhraseFor } from '@sharpee/stdlib';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
-import { withLineBreaks } from '../text.js';
+import { verbatimText, withLineBreaks } from '../text.js';
 import { ExecContext, STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
 
 /**
  * The params a phrase's registered template needs bound, which depend on the
  * phrase alone and on nothing in play: a `verbatim` phrase's text for its
- * `{verbatim:text}` template, or a strategy phrase's variants as a persistent
+ * `{verbatim:text}` template (the marked atom `verbatimText` makes), or a
+ * strategy phrase's variants as a persistent
  * Choice atom for its `{variants}` template. A phrase with one plain text
  * needs none.
  *
@@ -45,12 +46,13 @@ export function phraseTemplateParams(
   phrase: IRPhrase | null,
   key: string,
   counter?: { entityId: string; messageKey: string },
-): { text?: string; variants?: Choice } {
+): { text?: Verbatim; variants?: Choice } {
   if (phrase?.verbatim) {
     // `{verbatim:text}` template (loader registration) — the atom is
     // exempt from whitespace collapse, so line structure and interior
-    // spacing survive as authored (grammar log 2026-07-10).
-    return { text: phrase.variants[0]?.text ?? '' };
+    // spacing survive as authored (grammar log 2026-07-10), and it carries
+    // the class that keeps those spaces in a browser (ADR-413 D4).
+    return { text: verbatimText(phrase.variants[0]?.text ?? '') };
   }
   if (phrase?.strategy) {
     return {

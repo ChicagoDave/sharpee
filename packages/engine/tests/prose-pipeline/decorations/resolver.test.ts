@@ -6,6 +6,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { parseDecorations } from '../../../src/prose-pipeline/decorations/parser';
 import { resolveClassName } from '../../../src/prose-pipeline/decorations/resolver';
 import {
   PLATFORM_VOCABULARY_NAMES,
@@ -61,5 +62,15 @@ describe('resolveClassName', () => {
 
   it('returns empty string for empty input', () => {
     expect(resolveClassName('')).toBe('');
+  });
+
+  // David's ruling of 2026-12-16 on ADR-183's "no `[pre]`" (issue 935): the
+  // class a Chord `verbatim` phrase carries (`sharpee-verbatim`, ADR-413 D4)
+  // is put on by the story loader and is not a bracket name, so the platform
+  // offers no bracket that keeps whitespace.
+  it('`verbatim` is not a platform name: [verbatim:…] is an author class, never sharpee-verbatim', () => {
+    expect(PLATFORM_VOCABULARY_NAMES).not.toContain('verbatim');
+    expect(resolveClassName('verbatim')).toBe('verbatim');
+    expect(parseDecorations('[verbatim:  kept  ]')).toEqual([{ className: 'verbatim', content: ['  kept  '] }]);
   });
 });

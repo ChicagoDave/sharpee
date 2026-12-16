@@ -213,10 +213,11 @@ test('a shown image is visible with real height, and hiding it conceals the slot
 
 test('a played sound leaves no audibility panel', async ({ page }) => {
   const errors = await boot(page);
-  // "You hear chime." is the prose pipeline narrating this turn's
-  // `sound.audibility.heard` event — the same event the audibility channel
-  // collects — so seeing it proves the channel had a value to draw.
-  await play(page, 'take bell', 'You hear chime.');
+  // "The bell chimes once." is the sound's own `heard:` line, which the prose
+  // pipeline prints for this turn's `sound.audibility.heard` event — the same
+  // event the audibility channel collects — so seeing it proves the channel
+  // had a value to draw. A sound with no `heard:` line prints nothing (#713).
+  await play(page, 'take bell', 'The bell chimes once.');
   await expect
     .poll(() => page.evaluate(() => performance.getEntriesByType('resource').some((entry) => entry.name.includes('audio/chime.wav'))))
     .toBe(true);

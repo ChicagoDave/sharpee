@@ -21,6 +21,9 @@ story
   story-version: 1.0.0
 
 define sound chime from "audio/chime.wav"
+  heard: The bell chimes once.
+end sound
+
 define image chart-picture from "img/chart.png"
 
 define channel findings

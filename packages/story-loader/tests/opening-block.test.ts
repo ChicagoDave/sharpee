@@ -183,7 +183,7 @@ describe.skipIf(!testStories)('the loader and IR that no compile produced', () =
   });
 });
 
-describe.skipIf(!testStories)('the prologue is rendered as its phrase and sent as prose entries (ADR-413; OB-68 to OB-71)', () => {
+describe.skipIf(!testStories)('the prologue is rendered as its phrase and sent as prose entries (ADR-413; OB-68 to OB-72)', () => {
   /** The prologue's entries as the opening's first packet carries them. */
   const openedPrologue = async (file: string): Promise<{ b: Opened; entries: ProseEntry[] }> => {
     const b = await start(file);
@@ -195,6 +195,10 @@ describe.skipIf(!testStories)('the prologue is rendered as its phrase and sent a
   /** What a test asserts of an entry: its text, and whether it sits flush under the one before. */
   const shapeOf = (entries: ProseEntry[]): { text: string; tight: boolean }[] =>
     entries.map((entry) => ({ text: joinProseEntries([{ content: entry.content }]), tight: entry.tight === true }));
+  /** The verse of the two verse copies, as written under `define phrase quay-verse, verbatim`. */
+  const VERSE_LINES = ['The last ferry left', '    an hour ago,', '        and someone has to light', '    the lamp.'];
+  /** One line of a `verbatim` phrase as it crosses the wire: the whole line inside the mark. */
+  const marked = (line: string) => [{ className: 'sharpee-verbatim', content: [line] }];
 
   it('prose written in the header: {br} is a tight entry and a blank line starts a new one (OB-68)', async () => {
     const { entries } = await openedPrologue('seeded/quay-prologue-literal.story');
@@ -237,11 +241,62 @@ describe.skipIf(!testStories)('the prologue is rendered as its phrase and sent a
         { text: '        and someone has to light', tight: true },
         { text: '    the lamp.', tight: true },
       ]);
+      // Each line is wrapped whole in the class that keeps its spaces in a
+      // browser, with the spaces inside the mark (ADR-413 D4).
+      expect(entries.map((entry) => entry.content)).toEqual(VERSE_LINES.map(marked));
     } finally {
       console.warn = warn;
     }
     // The defect this replaces logged an unbound `text` param and printed nothing.
     expect(warnings.filter((line) => line.includes('not bound'))).toEqual([]);
+  });
+
+  it('the same verse printed by a turn carries the same mark, line for line (OB-72)', async () => {
+    const { b, entries } = await openedPrologue('seeded/quay-verse-turn.story');
+    const shape = (list: ProseEntry[]) => list.map((entry) => ({ content: entry.content, tight: entry.tight === true }));
+    // PRECONDITION: this copy's prologue is the marked verse.
+    expect(entries.map((entry) => entry.content)).toEqual(VERSE_LINES.map(marked));
+
+    const reply = await b.command('read notice');
+
+    // The prologue's channel repeats its value on every packet; the turn's own
+    // prose is whatever else names the phrase.
+    const printed = reply
+      .flatMap((packet) => Object.entries(packet.payload))
+      .filter(([id]) => id !== 'prologue')
+      .flatMap(([, value]) => (Array.isArray(value) ? (value as ProseEntry[]) : []))
+      .filter((entry) => typeof entry === 'object' && entry !== null && entry.source?.messageId === 'quay-verse');
+    expect(shape(printed)).toEqual(shape(entries));
+  });
+
+  it('only a verbatim phrase is marked: a plain phrase, header prose and a room description are not', async () => {
+    for (const file of [
+      'quay.story',
+      'seeded/quay-prologue-literal.story',
+      'seeded/quay-prologue-paragraphs.story',
+      'seeded/quay-prologue-cycling.story',
+    ]) {
+      const b = await start(file);
+      await b.engine.runOpening();
+      await b.command('look');
+      // PRECONDITION: the room's description, which the platform's own
+      // `{verbatim:description}` atom carries, is among what was sent.
+      expect(textOfAll(b.packets), file).toContain('A stone quay under a squat lighthouse.');
+      expect(textOfAll(b.packets), file).not.toContain('sharpee-verbatim');
+    }
+
+    // In the copy whose prologue is marked, nothing but the prologue is: the
+    // room's description is sent beside it and carries no mark.
+    const verse = await start('seeded/quay-prologue-verse.story');
+    await verse.engine.runOpening();
+    // The first look prints the first-visit paragraph; the second prints the description.
+    await verse.command('look');
+    const besidePrologue = JSON.stringify(
+      verse.packets.map((packet) => Object.entries(packet.payload).filter(([id]) => id !== 'prologue')),
+    );
+    expect(JSON.stringify(verse.packets[0].payload['prologue'])).toContain('sharpee-verbatim');
+    expect(besidePrologue).toContain('A stone quay under a squat lighthouse.');
+    expect(besidePrologue).not.toContain('sharpee-verbatim');
   });
 
   it('a cycling phrase: the first variant, its counter moved once, and never the placeholder\'s name (OB-71)', async () => {
@@ -273,7 +328,13 @@ describe.skipIf(!testStories)('the prologue is rendered as its phrase and sent a
     expect(await config('seeded/quay-prologue-paragraphs.story')).toEqual({ messageId: 'quay-opening', params: {} });
     expect(await config('seeded/quay-prologue-verse.story')).toEqual({
       messageId: 'quay-verse',
-      params: { text: 'The last ferry left\n    an hour ago,\n        and someone has to light\n    the lamp.' },
+      params: {
+        text: {
+          kind: 'verbatim',
+          text: 'The last ferry left\n    an hour ago,\n        and someone has to light\n    the lamp.',
+          decorations: [{ className: 'sharpee-verbatim', content: [] }],
+        },
+      },
     });
     expect(await config('seeded/quay-prologue-cycling.story')).toMatchObject({
       messageId: 'quay-opening',

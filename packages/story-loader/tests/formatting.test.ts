@@ -131,6 +131,12 @@ describe('verbatim phrases', () => {
     const result = readTarget(story, world, playerId, 'map');
     expect(result.override).toMatchObject({ messageId: 'chart' });
     // Common leading indent (4 here) is stripped; relative indent survives.
-    expect((result.override!.params as Record<string, unknown>).text).toBe('  N\nW + E\n  S');
+    // The text is bound as one whitespace-exempt atom carrying the class
+    // that keeps its spaces in a browser (ADR-413 D4).
+    expect((result.override!.params as Record<string, unknown>).text).toEqual({
+      kind: 'verbatim',
+      text: '  N\nW + E\n  S',
+      decorations: [{ className: 'sharpee-verbatim', content: [] }],
+    });
   });
 });

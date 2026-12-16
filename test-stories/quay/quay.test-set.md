@@ -1,7 +1,7 @@
 # Test set: quay
 
-**Carries**: OB-46 to OB-53, OB-68 to OB-71
-**Read by**: `packages/platform-browser/tests/opening-real-path.test.ts`; `scripts/__tests__/opening-baseline.test.ts`; `packages/story-loader/tests/opening-block.test.ts` (the story and every copy under `seeded/`, on the engine alone); `./sharpee test test-stories/quay` (the tree `quay.tests`)
+**Carries**: OB-46 to OB-53, OB-68 to OB-72
+**Read by**: `packages/platform-browser/tests/opening-real-path.test.ts`; `scripts/__tests__/opening-baseline.test.ts`; `scripts/__tests__/opening-heads.test.ts` (the command line, on the bundle); `packages/story-loader/tests/opening-block.test.ts` (the story and every copy under `seeded/`, on the engine alone); `packages/platform-browser/tests/visual/prologue-shape.spec.ts` (two copies built as pages and measured in Chromium); `./sharpee test test-stories/quay` (the tree `quay.tests`)
 **Seed**: 42
 
 ## Obligations
@@ -18,6 +18,9 @@
 - OB-69: a prologue that names a phrase prints what that phrase prints in a turn: its two paragraphs apart, and its `{br}` line flush under the line before; `seeded/quay-prologue-paragraphs.story`, whose phrase holds the same words as the literal copy's header. No reader yet.
 - OB-70: a prologue that names a `verbatim` phrase prints the phrase's four lines, one to a line, each with the spaces written before it; `seeded/quay-prologue-verse.story`. No reader yet.
 - OB-71: a prologue that names a phrase with a strategy prints one of the phrase's variants, and never the strategy's own machinery; `seeded/quay-prologue-cycling.story`. No reader yet.
+- OB-72: a `verbatim` phrase printed by a turn keeps the spaces written before each of its lines, in a browser as on the command line, and has the same shape there as the same phrase has in the prologue; `seeded/quay-verse-turn.story`, where reading the notice prints the prologue's verse. Read on the engine (`opening-block.test.ts`) and in Chromium (`prologue-shape.spec.ts`).
+
+OB-68 to OB-71 have had readers since 2026-12-15: the engine (`opening-block.test.ts`), a browser page in jsdom (`opening-real-path.test.ts`) and the command line (`opening-heads.test.ts`). Since 2026-12-16 OB-69 and OB-70 are also measured in Chromium (`prologue-shape.spec.ts`). The "No reader yet" on those four lines is what was true when they were written.
 
 ## What the story's parts are for
 
@@ -26,7 +29,7 @@
 - The Quay's `first time` paragraph: an opening that reads as a first visit, so a second look can be told from the first.
 - The brass key and the locker: one thing to carry and one to open, so a first command can change the world without leaving the room.
 - No timer, no sequence, no meter and no every-turn clause: a story whose opening look moves a clock cannot open word for word the same once the opening stops being a turn. The clock copy is `seeded/quay-clock.story`.
-- `seeded/`: whole copies of the story. Five differ from it only by an opening block added at the end; `quay-clock.story` has no block and adds a timer started before the game starts, a sequence with a step at turn 3, and a hunger meter whose first rung is its first growth. Four more, the `quay-prologue-*` copies, have no block and differ only in the header's `prologue:` and, for three of them, one phrase written under the header. Regenerate them from `quay.story` whenever it changes.
+- `seeded/`: whole copies of the story. Five differ from it only by an opening block added at the end; `quay-clock.story` has no block and adds a timer started before the game starts, a sequence with a step at turn 3, and a hunger meter whose first rung is its first growth. Four more, the `quay-prologue-*` copies, have no block and differ only in the header's `prologue:` and, for three of them, one phrase written under the header. One more, `quay-verse-turn.story`, is the verse copy with a notice on the quay wall whose reading prints the verse, so one page shows the phrase in the prologue and in a turn. Regenerate them from `quay.story` whenever it changes.
 
 ## Language migrations
 
