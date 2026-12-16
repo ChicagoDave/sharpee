@@ -363,7 +363,9 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
 
     // Step 2: Parse to a phrase tree (binds params; throws PhraseParseError at
     // parse time on legacy ':' chains, unknown kinds, or unbound params).
-    const tree = parsePhraseTemplate(resolved, params);
+    // Brackets are read with the story's registered names, which the engine
+    // put on the render context (ADR-414 D4).
+    const tree = parsePhraseTemplate(resolved, params, ctx.brackets);
 
     // Step 3: Realize with the Assembler — the sole authority for article,
     // agreement, punctuation, whitespace, reference, and case.

@@ -157,6 +157,12 @@ export declare class GameEngine implements StoryEngine {
     private textService;
     /** The installed story's story-event types (ADR-405); empty before a story is installed. */
     private storyEvents;
+    /**
+     * The installed story's bracket options (ADR-414 D4): its registered
+     * names and the warning for a bracket outside them. Undefined until a
+     * story is installed.
+     */
+    private brackets;
     private turnEvents;
     /**
      * Where this engine's opening stands (ADR-404). `pending` until either
@@ -1213,6 +1219,20 @@ export interface StoryConfig {
      * variants and shape.
      */
     prologue?: ProseSource;
+    /**
+     * The story's own bracket names (ADR-414 D4): each may be written in a
+     * bracket (`[gilt:GOLD LEAF]`) and reaches the page as a span with that
+     * class, which the story's stylesheet styles. The platform's own names
+     * need no listing. A Chord story's `define browser classes` block arrives
+     * here; a TypeScript story lists its names directly.
+     *
+     * Each name is lowercase letters, digits and hyphens, starting with a
+     * letter; not a platform name; not listed twice; and not beginning
+     * `sharpee-`. `installStory` refuses a story whose list breaks a rule. A
+     * bracket whose name is in neither list is printed as typed, with a
+     * warning in the log.
+     */
+    browserClasses?: string[];
     /**
      * Story version (semantic version, e.g., "1.0.0" or "1.0.0-beta")
      */
@@ -2572,8 +2592,9 @@ export interface PhrasebookResolution {
  * @param context the handler context (carries the render-context factory)
  * @param messageId the message id to render
  * @param params the message params (entity NounPhrases, scalars, …). The reserved
- *   key `__slots__` (a `{ [slotKey]: Phrase[] }` map) is not a placeholder binding:
- *   its phrases are staged into this message's turn slot store before realization,
+ *   key `__slots__` (a `{ [slotKey]: Array<string | Phrase> }` map) is not a
+ *   placeholder binding: its entries (a string is author prose, read for
+ *   brackets; a phrase is taken as it is) are staged into this message's turn slot store before realization,
  *   so an action that knows its target (e.g. examine staging detail clauses) can
  *   fill a `{slot:key}` in its own template without holding a render context at
  *   report time (ADR-195 S2). Plain phrase data — save/replay-safe.

@@ -1,22 +1,30 @@
 /**
  * @sharpee/text-blocks
  *
- * Pure interfaces for structured text output in Sharpee IF platform.
+ * Structured text output for the Sharpee IF platform: the shape the engine's
+ * prose pipeline produces and every client consumes (`ITextBlock`,
+ * `IDecoration`), and the small code that belongs with that shape.
  *
- * This package contains only TypeScript interfaces and type guards -
- * no runtime dependencies. It defines the contract between TextService
- * and clients (CLI, React, etc.).
+ * Public interface:
+ *  - the types and their guards;
+ *  - the bracket reader (`readBrackets`), the platform's default list of
+ *    bracket names, and the check of a story's own list
+ *    (`checkBrowserClassNames`) — ADR-414 D8;
+ *  - `extractPlainText`, the one rule for prose read as plain text (ADR-414 D7).
+ *
+ * Owner context: a contract package. INVARIANT: no dependencies and nothing
+ * tied to a runtime, so the engine, a browser bundle and the Chord compiler
+ * all import it.
  *
  * @packageDocumentation
- * @see ADR-096: Text Service Architecture
- * @see ADR-091: Text Decorations
+ * @see ADR-133: Structured Text Output
+ * @see ADR-174: Decoration and Prose Pipeline
+ * @see ADR-414: Brackets in Chord prose and registered class names
  */
 
 // Core types
 export type { TextContent, IDecoration, IChosen, ITextBlock, IBlockSource } from './types.js';
 
-// Constants — `CORE_DECORATION_TYPES` removed per ADR-174 (vocabulary
-// now lives in `@sharpee/engine/src/prose-pipeline/decorations/platform-vocabulary.ts`).
 export { CORE_BLOCK_KEYS } from './types.js';
 
 // Alias for text-service compatibility
@@ -31,8 +39,28 @@ export {
   isStatusBlock,
   isRoomBlock,
   isActionBlock,
-  extractPlainText,
 } from './guards.js';
+
+// The bracket reader and its registry (ADR-414 D2, D4, D5, D8)
+export { readBrackets, type BracketReadOptions, type UnregisteredBracket } from './brackets/reader.js';
+export { resolveClassName } from './brackets/resolver.js';
+export {
+  PLATFORM_VOCABULARY,
+  PLATFORM_VOCABULARY_NAMES,
+  VOID_MACROS,
+  LINE_START_NAMES,
+  BLANK_LINE_NAMES,
+  type PlatformVocabularyName,
+} from './brackets/platform-vocabulary.js';
+export {
+  checkBrowserClassNames,
+  PLATFORM_CLASS_PREFIX,
+  type BrowserClassProblem,
+  type BrowserClassRule,
+} from './brackets/browser-classes.js';
+
+// Prose read as plain text (ADR-414 D7)
+export { extractPlainText } from './brackets/plain-text.js';
 
 // Block key prefixes for routing
 export const BLOCK_KEY_PREFIXES = {

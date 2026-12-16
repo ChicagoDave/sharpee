@@ -16,7 +16,7 @@
  */
 
 import type { EntityId } from '@sharpee/core';
-import { ACTOR_PARAM_KEY } from '@sharpee/if-domain';
+import { ACTOR_PARAM_KEY, prosePhrase, type Phrase } from '@sharpee/if-domain';
 import type { ITextBlock, TextContent } from '@sharpee/text-blocks';
 import type { HandlerContext } from './handlers/types.js';
 
@@ -75,8 +75,9 @@ export interface PhrasebookResolution {
  * @param context the handler context (carries the render-context factory)
  * @param messageId the message id to render
  * @param params the message params (entity NounPhrases, scalars, …). The reserved
- *   key `__slots__` (a `{ [slotKey]: Phrase[] }` map) is not a placeholder binding:
- *   its phrases are staged into this message's turn slot store before realization,
+ *   key `__slots__` (a `{ [slotKey]: Array<string | Phrase> }` map) is not a
+ *   placeholder binding: its entries (a string is author prose, read for
+ *   brackets; a phrase is taken as it is) are staged into this message's turn slot store before realization,
  *   so an action that knows its target (e.g. examine staging detail clauses) can
  *   fill a `{slot:key}` in its own template without holding a render context at
  *   report time (ADR-195 S2). Plain phrase data — save/replay-safe.
@@ -151,11 +152,16 @@ export function renderViaPhrase(
   // `params.__slots__` into this turn's slot store, before the template realizes,
   // so a `{slot:key}` in this message picks them up. Bare content; the slot owns
   // the connective grammar.
-  const preStaged = params.__slots__ as Record<string, unknown[]> | undefined;
+  //
+  // ADR-414 D1: an entry that is a string is author prose (a `detail` clause,
+  // which a trait holds as plain text). Its brackets are read here, with the
+  // installed story's names, and the phrase is staged; an entry that is
+  // already a phrase is staged as it is.
+  const preStaged = params.__slots__ as Record<string, Array<string | Phrase>> | undefined;
   if (preStaged && ctx.contribute) {
-    for (const [slotKey, phrases] of Object.entries(preStaged)) {
-      for (const phrase of phrases) {
-        ctx.contribute(slotKey, phrase as Parameters<typeof ctx.contribute>[1]);
+    for (const [slotKey, entries] of Object.entries(preStaged)) {
+      for (const entry of entries) {
+        ctx.contribute(slotKey, typeof entry === 'string' ? prosePhrase(entry, { brackets: context.brackets }) : entry);
       }
     }
   }

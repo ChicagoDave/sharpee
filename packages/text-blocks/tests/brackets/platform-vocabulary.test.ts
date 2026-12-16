@@ -9,7 +9,7 @@ import { describe, it, expect } from 'vitest';
 import {
   PLATFORM_VOCABULARY,
   PLATFORM_VOCABULARY_NAMES,
-} from '../../../src/prose-pipeline/decorations/platform-vocabulary';
+} from '../../src/brackets/platform-vocabulary';
 
 describe('PLATFORM_VOCABULARY', () => {
   it('contains every Switch decoration name', () => {

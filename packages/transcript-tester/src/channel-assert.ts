@@ -31,6 +31,7 @@
  * @see ADR-300 — Addressable Channels — D13, D14
  */
 
+import { extractPlainText, type TextContent } from '@sharpee/text-blocks';
 import { Assertion, AssertionResult } from './types.js';
 
 /** Outcome of walking a dotted path into a channel's value. */
@@ -194,16 +195,38 @@ export function channelsReferencedBy(assertions: Iterable<Assertion>): string[] 
  * list is its pieces joined, and anything carrying `content` (a prose entry,
  * a decoration, a chosen run) is its content's text. Anything else has none.
  *
+ * The text of a styled run is the one rule every text surface shares
+ * (`extractPlainText` in `@sharpee/text-blocks`, ADR-414 D7): a class reads
+ * as its words; `[br]`, `center`, `right` and `indent` each start a new
+ * line; `[p]` leaves a blank line. So a claim reads what the command line
+ * prints.
+ *
  * @param value a prose entry, a piece of its content, or a list of either
  * @returns the text, untrimmed
  */
 export function proseTextOf(value: unknown): string {
-  if (typeof value === 'string') return value;
-  if (Array.isArray(value)) return value.map(proseTextOf).join('');
+  return extractPlainText(asContent(value));
+}
+
+/**
+ * A prose value as the content list the plain-text rule reads. A string is
+ * one piece; a list is its pieces; anything carrying a `content` list (a
+ * prose entry, a decoration with its class, a chosen run) keeps its own
+ * fields, so a decoration's class is still there for the rule to read.
+ * Anything else has no text.
+ */
+function asContent(value: unknown): TextContent[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(asContent);
   if (value !== null && typeof value === 'object' && 'content' in value) {
-    return proseTextOf((value as { content: unknown }).content);
+    const node = value as { content: unknown; className?: unknown; value?: unknown };
+    const content = asContent(node.content);
+    if (typeof node.className === 'string' && Array.isArray(node.content)) {
+      return [{ className: node.className, content }];
+    }
+    return content;
   }
-  return '';
+  return [];
 }
 
 /** Whether a channel value is a prose entry: an object whose `content` is a list. */

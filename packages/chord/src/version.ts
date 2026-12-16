@@ -437,5 +437,17 @@
  * printed its braces. A prologue that names a phrase gets that phrase's
  * `verbatim` lines and strategy variants. The number is set when the next
  * version is cut, not here.
+ *
+ * **Unnumbered — ADR-414 D1, D6 and D7, 2026-12-16 (session 22cf2e; David:
+ * "all the bracketed options should work"): Chord prose reads bracket
+ * decorations.** No grammar change and no IR change at this landing: the
+ * EBNF pin hash stands and `IR_FORMAT` does not move. `[name:words]` with a
+ * platform name prints its words styled where it printed the bracket as
+ * typed; `[br]` and `[p]` are a line break and a blank line; `\[`, `\]` and
+ * `\\` print the character. Read in every phrase, description and the
+ * prologue; not in a `verbatim` phrase's text or a name. A name outside the
+ * platform's list prints as typed with a warning until a story can register
+ * it: the `define browser classes` block is the next entry, and it carries
+ * the minor ("yes, the next publish carries a minor").
  */
 export const CHORD_LANGUAGE_VERSION = '4.3.0';

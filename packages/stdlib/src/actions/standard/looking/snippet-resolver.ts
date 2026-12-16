@@ -2,10 +2,11 @@
  * Room-description snippet resolver (ADR-209 machinery, ADR-211 join rule) —
  * the scan/gate/resolve pass.
  *
- * Splits a room description at `{snippet:name}` markers and builds the spliced
- * `Sequence` phrase: `Verbatim` prose segments interleaved with each marker's
- * resolved value (`Literal` for a fixed text, `Choice` for a variant list,
- * `Empty` for a gated-out / empty entry), each wrapped in a mode-annotated
+ * Reads a description's brackets (ADR-414 D1), splits each run of its prose
+ * at `{snippet:name}` markers and builds the spliced phrase: `Verbatim` prose
+ * segments interleaved with each marker's resolved value (the text's phrase
+ * for a fixed text, `Choice` for a variant list, `Empty` for a gated-out /
+ * empty entry), each wrapped in a mode-annotated
  * `Spliced` computed from the AUTHORED marker site (ADR-211 Decision 2).
  * Fragments are BARE — this resolver emits no separator characters, ever; the
  * join characters (`', '` / `' '`) are locale realization and belong to the
@@ -30,7 +31,8 @@ import type {
   SnippetMap,
   SnippetText,
 } from '@sharpee/if-domain';
-import { SNIPPET_MARKER_PATTERN } from '@sharpee/if-domain';
+import { SNIPPET_MARKER_PATTERN, bracketsToPhrase, prosePhrase } from '@sharpee/if-domain';
+import { readBrackets, type BracketReadOptions } from '@sharpee/text-blocks';
 import { lookupSnippetGate } from './snippet-gate-registry.js';
 
 /**
@@ -147,7 +149,13 @@ function classifySite(precedingProse: string): 'clause' | 'sentence' | 'boundary
  * @param world presence-gate queries (engine render world or a test stub)
  * @param resolveMessage language-provider seam for `{ messageId }` texts;
  *   returns undefined for an unknown id (AC-10 missing-message behavior)
- * @returns the spliced Sequence, ready to bind as the `description` param
+ * @param brackets the story's registered bracket names and what to do about
+ *   a bracket outside them (ADR-414 D4); the engine hands over the installed
+ *   story's. Absent, only platform names are decorations
+ * @returns the spliced Sequence, ready to bind as the `description` param.
+ *   For a description with no bracket its parts are the prose segments and
+ *   resolved markers, as before; with brackets, its parts are the Sequences
+ *   of each run of prose and the decorated Sequences the brackets became
  */
 export function resolveSnippetDescription(
   text: string,
@@ -155,11 +163,8 @@ export function resolveSnippetDescription(
   snippets: SnippetMap,
   world: SnippetWorldQueries,
   resolveMessage?: (messageId: string) => string | undefined,
+  brackets?: BracketReadOptions,
 ): Sequence {
-  // Split on the shared marker pattern; its one capture group interleaves the
-  // marker names between prose segments: [prose, name, prose, name, ...].
-  const pieces = text.split(new RegExp(SNIPPET_MARKER_PATTERN.source));
-  const parts: Phrase[] = [];
   // One resolution per marker name (duplicate markers reuse it — AC-8).
   const resolved = new Map<string, Phrase>();
 
@@ -200,10 +205,13 @@ export function resolveSnippetDescription(
 
     const texts = norm.texts.map((t) => resolveText(t, roomId, name, resolveMessage));
 
-    // Single fixed text (string / SnippetText form): Literal, every render.
+    // A snippet text is author prose: its brackets are read as it is bound
+    // (ADR-414 D1). The trait keeps the plain string (ADR-209).
+    const bound = (t: string): Phrase => (t === '' ? { kind: 'empty' } : prosePhrase(t, { brackets }));
+
+    // Single fixed text (string / SnippetText form): bound once, every render.
     if (norm.selector === undefined) {
-      const only = texts[0] ?? '';
-      return only === '' ? { kind: 'empty' } : { kind: 'literal', text: only };
+      return bound(texts[0] ?? '');
     }
 
     // Variant list: the Assembler picks at realize time, keyed (roomId, name).
@@ -212,42 +220,61 @@ export function resolveSnippetDescription(
     return {
       kind: 'choice',
       selector: norm.selector,
-      alternatives: texts.map<Phrase>((t) =>
-        t === '' ? { kind: 'empty' } : { kind: 'literal', text: t },
-      ),
+      alternatives: texts.map<Phrase>(bound),
       entityId: roomId,
       messageKey: name,
     };
   };
 
   // The authored prose seen so far — the site classifier's input. Markers are
-  // transparent (they contribute no characters), so only prose accrues.
+  // transparent (they contribute no characters), so only prose accrues. So
+  // are brackets: only the words inside and between them reach `splitRun`,
+  // which is how a join site is read through a bracket that closes just
+  // before a marker (`[em:the end.] {snippet:x}` is a sentence site).
   let precedingProse = '';
 
-  for (let i = 0; i < pieces.length; i++) {
-    if (i % 2 === 0) {
-      // Prose segment — opaque author text, exempt from whitespace collapse.
-      if (pieces[i] !== '') parts.push({ kind: 'verbatim', text: pieces[i] });
-      precedingProse += pieces[i];
-    } else {
-      const name = pieces[i];
-      let phrase = resolved.get(name);
-      if (phrase === undefined) {
-        phrase = resolveMarker(name);
-        resolved.set(name, phrase);
+  /**
+   * Split one run of bracket-free prose at its markers. Called once for each
+   * run, in reading order, so `precedingProse` accrues as the author wrote it.
+   */
+  const splitRun = (run: string): Sequence => {
+    // The shared marker pattern's one capture group interleaves the marker
+    // names between prose segments: [prose, name, prose, name, ...].
+    const pieces = run.split(new RegExp(SNIPPET_MARKER_PATTERN.source));
+    const parts: Phrase[] = [];
+    for (let i = 0; i < pieces.length; i++) {
+      if (i % 2 === 0) {
+        // Prose segment — opaque author text, exempt from whitespace collapse.
+        if (pieces[i] !== '') parts.push({ kind: 'verbatim', text: pieces[i] });
+        precedingProse += pieces[i];
+      } else {
+        const name = pieces[i];
+        let phrase = resolved.get(name);
+        if (phrase === undefined) {
+          phrase = resolveMarker(name);
+          resolved.set(name, phrase);
+        }
+        // ADR-211 Decision 2: the SITE decides the join mode — per occurrence,
+        // so a duplicate marker shares its resolved phrase (AC-8: one Choice
+        // node, one counter advance) but each site wraps it in its own mode.
+        // Boundary sites emit the content directly (their separator is always
+        // empty; `Spliced.mode` stays a true two-value enum), and a resolved
+        // `Empty` (gated-out / unbound / empty text) needs no wrapper — there
+        // is nothing to join.
+        const mode = classifySite(precedingProse);
+        const wrap = mode !== 'boundary' && phrase.kind !== 'empty';
+        parts.push(wrap ? { kind: 'spliced', mode, content: phrase } : phrase);
       }
-      // ADR-211 Decision 2: the SITE decides the join mode — per occurrence,
-      // so a duplicate marker shares its resolved phrase (AC-8: one Choice
-      // node, one counter advance) but each site wraps it in its own mode.
-      // Boundary sites emit the content directly (their separator is always
-      // empty; `Spliced.mode` stays a true two-value enum), and a resolved
-      // `Empty` (gated-out / unbound / empty text) needs no wrapper — there
-      // is nothing to join.
-      const mode = classifySite(precedingProse);
-      const wrap = mode !== 'boundary' && phrase.kind !== 'empty';
-      parts.push(wrap ? { kind: 'spliced', mode, content: phrase } : phrase);
     }
-  }
+    return { kind: 'seq', parts };
+  };
 
-  return { kind: 'seq', parts };
+  // ADR-414 D1: brackets are read across the whole description first, then
+  // each run of prose is split at its markers, so a bracket may hold a marker.
+  // A description with no bracket is one run and gives the one Sequence it
+  // always gave.
+  const phrase = bracketsToPhrase(readBrackets(text, brackets), splitRun);
+  // The one result that is not a Sequence is a description holding only a
+  // void bracket; it is wrapped so the return stays a Sequence.
+  return phrase.kind === 'seq' ? phrase : { kind: 'seq', parts: [phrase] };
 }

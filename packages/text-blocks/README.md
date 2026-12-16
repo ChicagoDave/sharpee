@@ -1,6 +1,6 @@
 # @sharpee/text-blocks
 
-Pure interfaces for structured text output (`ITextBlock`, `IDecoration`) on the Sharpee Interactive Fiction platform.
+Structured text output (`ITextBlock`, `IDecoration`) for the Sharpee Interactive Fiction platform, with the bracket reader and the plain-text rule that belong to that shape.
 
 ## Installation
 
@@ -10,9 +10,12 @@ npm install @sharpee/text-blocks
 
 ## Overview
 
-- **Types only** - TypeScript interfaces and type guards with no runtime dependencies.
+- **No dependencies** - TypeScript interfaces, type guards, and a little code that needs nothing else, so the engine, a browser bundle and the Chord compiler all import it.
+- **`readBrackets`** - the one reader of bracket decorations (ADR-414): `[name:words]` becomes a decoration when `name` is a platform name or one the story registered, and stays as typed otherwise.
+- **`checkBrowserClassNames`** - the rules a story's own list of class names must keep; the Chord compiler and the engine both use it.
+- **`extractPlainText`** - prose read as plain text, by the one rule every text surface shares: a class reads as its words; `[br]`, `center`, `right` and `indent` each start a new line; `[p]` leaves a blank line.
 - **`ITextBlock`** - a unit of structured output carrying a semantic `key` (its channel) and `content`.
-- **`IDecoration`** - decorated content with a fully-resolved CSS class name; per ADR-174 the bracket form `[name:content]` resolves to a `sharpee-`-prefixed class (platform vocabulary) or a bare author class, with no inline styles and no semantic HTML on the wire.
+- **`IDecoration`** - decorated content with a fully-resolved CSS class name; per ADR-174 and ADR-414 the bracket form `[name:content]` resolves to a `sharpee-`-prefixed class (a platform name) or the bare name (one the story registered), with no inline styles and no semantic HTML on the wire.
 - **`TextContent`** - either a plain string or an `IDecoration`, nestable for rich content.
 - These interfaces are the contract between the engine prose pipeline (which produces `ITextBlock[]`) and the renderers that route blocks by key to UI regions.
 
@@ -59,7 +62,10 @@ const plain = extractPlainText(block.content); // "You take the brass lantern."
 | `CORE_BLOCK_KEYS` | Platform-defined block keys (`room.name`, `action.result`, etc.) |
 | `BLOCK_KEY_PREFIXES` | Routing prefixes (`status.`, `room.`, `action.`) |
 | `isDecoration`, `isTextBlock`, `isStatusBlock`, `isRoomBlock`, `isActionBlock`, `hasKeyPrefix` | Type guards |
-| `extractPlainText` | Flatten content to a plain string |
+| `extractPlainText` | Content as plain text, with a line break where a void or a block layout puts one |
+| `readBrackets` | Prose with brackets → strings and decorations, given a story's registered names |
+| `checkBrowserClassNames` | The rules a story's own list of class names must keep |
+| `PLATFORM_VOCABULARY_NAMES` | The platform's default list of bracket names |
 
 ## Related Packages
 

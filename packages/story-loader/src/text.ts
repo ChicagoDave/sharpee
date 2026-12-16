@@ -11,10 +11,58 @@
  * as one atom the whitespace authority leaves alone, and it carries the
  * platform class that tells a browser to keep its spaces (ADR-413 D4).
  *
- * Public interface: withLineBreaks(), verbatimText(), VERBATIM_CLASS.
+ * Prose the loader binds as a value (a strategy's variant, a `present`
+ * phrase) has its brackets read here, with the story's registered names
+ * (ADR-414 D1).
+ *
+ * Public interface: withLineBreaks(), verbatimText(), VERBATIM_CLASS,
+ * storyBrackets(), proseVariant().
  * Owner context: @sharpee/story-loader (loader-internal text policy).
  */
-import type { Verbatim } from '@sharpee/if-domain';
+import type { StoryIR } from '@sharpee/chord';
+import { prosePhrase, type Phrase, type Verbatim } from '@sharpee/if-domain';
+import type { BracketReadOptions, UnregisteredBracket } from '@sharpee/text-blocks';
+
+/**
+ * The bracket options the loader reads a story's bound prose with (ADR-414
+ * D1, D4): the story's registered class names, and a warning in the log for
+ * a bracket whose name is in neither list.
+ *
+ * A Chord story's list comes from its compiled form, so the loader is the
+ * list's source and this is not a second copy of it. The compiled story does
+ * not carry the list yet: until the `define browser classes` block is
+ * compiled, a Chord story registers nothing and only the platform's names
+ * are decorations.
+ *
+ * @param ir the compiled story
+ * @returns the options for `proseVariant`
+ */
+export function storyBrackets(ir: StoryIR): BracketReadOptions {
+  const storyId = ir.meta.fields.id ?? ir.meta.title;
+  return {
+    onUnregistered: (bracket: UnregisteredBracket): void => {
+      // eslint-disable-next-line no-console
+      console.warn(
+        `[brackets] story '${storyId}': "${bracket.source}" is printed as typed, because "${bracket.name}" is neither a platform name nor one of the story's browser classes`,
+      );
+    },
+  };
+}
+
+/**
+ * The phrase for one piece of prose the loader binds as a value: a variant
+ * of a phrase with a strategy, or a `present` phrase's text. `{br}` becomes
+ * a line break and brackets are read; no other marker is.
+ *
+ * Not for a `verbatim` phrase's text, which is bound whole by `verbatimText`.
+ *
+ * @param text the variant's text as the compiler kept it
+ * @param brackets the story's bracket options (`storyBrackets`)
+ * @returns the phrase to bind; a plain `Literal` when the text has no bracket
+ */
+export function proseVariant(text: string, brackets: BracketReadOptions): Phrase {
+  return prosePhrase(withLineBreaks(text), { brackets });
+}
 
 /**
  * Replace the built-in `{br}` marker with a hard line break. Spaces around

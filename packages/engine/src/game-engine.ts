@@ -35,7 +35,7 @@ import {
 } from '@sharpee/stdlib';
 import { type LanguageProvider, type IEventProcessorWiring, type ClientCapabilities, type ISound, type Parser } from '@sharpee/if-domain';
 import { IProsePipeline, ProsePipeline, type SlotContributor, type SlotEntry } from './prose-pipeline/index.js';
-import type { ITextBlock } from '@sharpee/text-blocks';
+import type { BracketReadOptions, ITextBlock } from '@sharpee/text-blocks';
 import { ChannelService, joinProseEntries } from '@sharpee/channel-service';
 import { type ISemanticEvent, type ISystemEvent, type IGenericEventSource, createSemanticEventSource, createGenericEventSource, type ISaveData, type ISaveRestoreHooks, type ISaveResult, type IRestoreResult, type ISerializedEvent, type ISerializedTurn, type IEngineState, type ISaveMetadata, type IRestoreReconciliation, type ISerializedParserState, type IPlatformEvent, type ISemanticEventSource, GameEventType, createGameInitializingEvent, createGameInitializedEvent, createGameStartingEvent, createGameStartedEvent, createGameEndingEvent, createGameEndedEvent, createGameWonEvent, createGameLostEvent, createGameQuitEvent, createGameAbortedEvent, createGameResumedEvent, createPcSwitchedEvent, getUntypedEventData, deriveStreamSeed, createSystemEvent, Subsystems } from '@sharpee/core';
 import { EngineRandomService } from './session/engine-random-service.js';
@@ -326,6 +326,12 @@ export class GameEngine implements StoryEngine {
   private textService: IProsePipeline;
   /** The installed story's story-event types (ADR-405); empty before a story is installed. */
   private storyEvents: readonly string[] = [];
+  /**
+   * The installed story's bracket options (ADR-414 D4): its registered
+   * names and the warning for a bracket outside them. Undefined until a
+   * story is installed.
+   */
+  private brackets: BracketReadOptions | undefined;
   private turnEvents = new Map<number, ISemanticEvent[]>();
   /**
    * Where this engine's opening stands (ADR-404). `pending` until either
@@ -614,6 +620,10 @@ export class GameEngine implements StoryEngine {
     // swapped in later by `setTextService` is told the same vocabulary.
     this.storyEvents = installed.story.storyEvents ?? [];
     this.textService.setStoryEvents?.(this.storyEvents);
+    // ADR-414 D4: every bracket read for this story is given its list. Kept
+    // for the same reason the story events are.
+    this.brackets = installed.brackets;
+    this.textService.setBracketOptions?.(installed.brackets);
     // The context is constructed here, not patched: it cannot be complete
     // before the story supplies the player (ADR-344 D6 as amended). Story
     // and context enter the phase together — they were always one fact, and
@@ -1384,6 +1394,7 @@ export class GameEngine implements StoryEngine {
   setTextService(service: IProsePipeline): void {
     this.textService = service;
     service.setStoryEvents?.(this.storyEvents);
+    if (this.brackets) service.setBracketOptions?.(this.brackets);
   }
 
   /**

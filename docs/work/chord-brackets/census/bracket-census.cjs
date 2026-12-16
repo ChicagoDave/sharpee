@@ -19,10 +19,12 @@ const { execFileSync } = require('node:child_process');
 const ROOT = process.argv[2];
 if (!ROOT) throw new Error('usage: node bracket-census.cjs <repo-root>');
 
-const { parseDecorations } = require(path.join(ROOT, 'packages/engine/dist/prose-pipeline/decorations/parser.js'));
-const { PLATFORM_VOCABULARY, VOID_MACROS } = require(
-  path.join(ROOT, 'packages/engine/dist/prose-pipeline/decorations/platform-vocabulary.js'),
-);
+// The reader moved to @sharpee/text-blocks on 2026-12-16 (ADR-414 D8). It no
+// longer makes a class of a name outside the platform's list: it keeps such a
+// bracket as typed and reports it, so `unregistered` and `prefix` are counted
+// from its reports. Nothing inside an unregistered bracket is read, so a
+// bracket nested in one is not counted on its own.
+const { readBrackets, VOID_MACROS } = require(path.join(ROOT, 'packages/text-blocks/dist/index.js'));
 
 /** What the reader finds in one string. */
 function inspect(text) {
@@ -35,16 +37,17 @@ function inspect(text) {
         continue;
       }
       const cls = node.className;
-      const bare = cls.startsWith('sharpee-') ? cls.slice('sharpee-'.length) : null;
-      let kind;
-      if (bare !== null && PLATFORM_VOCABULARY.has(bare)) kind = VOID_MACROS.has(bare) ? 'void' : 'platform';
-      else if (bare !== null) kind = 'prefix';
-      else kind = 'unregistered';
-      found.push({ kind, name: cls });
+      const bare = cls.slice('sharpee-'.length);
+      found.push({ kind: VOID_MACROS.has(bare) ? 'void' : 'platform', name: cls });
       walk(node.content);
     }
   };
-  walk(parseDecorations(text));
+  walk(
+    readBrackets(text, {
+      onUnregistered: (bracket) =>
+        found.push({ kind: bracket.name.startsWith('sharpee-') ? 'prefix' : 'unregistered', name: bracket.name }),
+    }),
+  );
   const escapes = text.match(/\\[\[\]\\]/g) ?? [];
   for (const e of escapes) found.push({ kind: 'escape', name: e });
   return found;

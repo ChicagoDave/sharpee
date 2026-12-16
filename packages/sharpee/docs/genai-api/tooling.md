@@ -1681,6 +1681,12 @@ export declare function channelsReferencedBy(assertions: Iterable<Assertion>): s
  * list is its pieces joined, and anything carrying `content` (a prose entry,
  * a decoration, a chosen run) is its content's text. Anything else has none.
  *
+ * The text of a styled run is the one rule every text surface shares
+ * (`extractPlainText` in `@sharpee/text-blocks`, ADR-414 D7): a class reads
+ * as its words; `[br]`, `center`, `right` and `indent` each start a new
+ * line; `[p]` leaves a blank line. So a claim reads what the command line
+ * prints.
+ *
  * @param value a prose entry, a piece of its content, or a list of either
  * @returns the text, untrimmed
  */

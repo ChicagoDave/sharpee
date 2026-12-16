@@ -266,6 +266,113 @@ describe('resolveSnippetDescription (ADR-209 machinery, ADR-211 join rule)', () 
     expect(seq.parts).toEqual([{ kind: 'verbatim', text: 'A plain room.' }]);
   });
 
+  // ── ADR-414 D1: a description's brackets are read before it is split ──
+  //
+  // Behavior Statement (the bracket half):
+  //   DOES   read brackets across the whole description, then split each run
+  //          of prose at its markers: a bracket becomes a Sequence carrying
+  //          its decoration, holding the Verbatim segments and resolved
+  //          markers inside it; a variant's own brackets are read as it is
+  //          bound. Brackets contribute no characters to a marker's site.
+  //   REJECTS never — a bracket whose name is in neither list stays text and
+  //          is reported through the options the engine handed over.
+
+  test('a bracket in the prose becomes a decorated Sequence among the segments', () => {
+    const seq = resolveSnippetDescription('Smells of [em:linseed]. A counter{snippet:light}.', 'r01', { light: 'in the sun' }, emptyWorld);
+    expect(seq.parts).toEqual([
+      { kind: 'seq', parts: [{ kind: 'verbatim', text: 'Smells of ' }] },
+      { kind: 'seq', parts: [{ kind: 'seq', parts: [{ kind: 'verbatim', text: 'linseed' }] }], decorations: [{ className: 'sharpee-em', content: [] }] },
+      {
+        kind: 'seq',
+        parts: [
+          { kind: 'verbatim', text: '. A counter' },
+          { kind: 'spliced', mode: 'clause', content: { kind: 'literal', text: 'in the sun' } },
+          { kind: 'verbatim', text: '.' },
+        ],
+      },
+    ]);
+  });
+
+  test('a bracket may hold a marker, which is resolved inside the decorated Sequence', () => {
+    const seq = resolveSnippetDescription('[em:The window{snippet:light}].', 'r01', { light: 'is bright' }, emptyWorld);
+    expect(seq.parts[0]).toEqual({
+      kind: 'seq',
+      decorations: [{ className: 'sharpee-em', content: [] }],
+      parts: [
+        {
+          kind: 'seq',
+          parts: [
+            { kind: 'verbatim', text: 'The window' },
+            { kind: 'spliced', mode: 'clause', content: { kind: 'literal', text: 'is bright' } },
+          ],
+        },
+      ],
+    });
+  });
+
+  test('a marker after a bracket that closes on a full stop is a sentence site: the site is read through the bracket', () => {
+    const through = resolveSnippetDescription('[em:The end.] {snippet:after}', 'r01', { after: 'More follows.' }, emptyWorld);
+    const spliced = (through.parts[1] as { parts: Spliced[] }).parts.find((part) => part.kind === 'spliced');
+    expect(spliced?.mode).toBe('sentence');
+
+    const clause = resolveSnippetDescription('[em:The end] {snippet:after}', 'r01', { after: 'of the road' }, emptyWorld);
+    const joined = (clause.parts[1] as { parts: Spliced[] }).parts.find((part) => part.kind === 'spliced');
+    expect(joined?.mode).toBe('clause');
+  });
+
+  test('a bracket at the very start leaves the first marker a boundary site only if no prose came before it', () => {
+    const seq = resolveSnippetDescription('[em:{snippet:first}] rest', 'r01', { first: 'Opening words' }, emptyWorld);
+    // No prose precedes the marker, bracket or not: the content is emitted bare.
+    expect((seq.parts[0] as { parts: Array<{ parts: unknown[] }> }).parts[0].parts).toEqual([{ kind: 'literal', text: 'Opening words' }]);
+  });
+
+  test('each variant of a set-in phrase has its own brackets read as it is bound', () => {
+    const seq = resolveSnippetDescription(
+      'A counter. {snippet:light}',
+      'r01',
+      { light: { selector: 'cycling', texts: ['The window is [em:bright].', 'The window is [strong:brighter].'] } },
+      emptyWorld,
+    );
+    const choice = (seq.parts[1] as Spliced).content as Choice;
+    expect(choice.kind).toBe('choice');
+    expect(choice.alternatives).toEqual([
+      {
+        kind: 'seq',
+        parts: [
+          { kind: 'literal', text: 'The window is ' },
+          { kind: 'seq', parts: [{ kind: 'literal', text: 'bright' }], decorations: [{ className: 'sharpee-em', content: [] }] },
+          { kind: 'literal', text: '.' },
+        ],
+      },
+      {
+        kind: 'seq',
+        parts: [
+          { kind: 'literal', text: 'The window is ' },
+          { kind: 'seq', parts: [{ kind: 'literal', text: 'brighter' }], decorations: [{ className: 'sharpee-strong', content: [] }] },
+          { kind: 'literal', text: '.' },
+        ],
+      },
+    ]);
+  });
+
+  test('a registered name is read with the options handed over, and an unregistered one is reported and kept', () => {
+    const reported: string[] = [];
+    const brackets = { registered: new Set(['gilt']), onUnregistered: (bracket: { name: string }) => reported.push(bracket.name) };
+    const seq = resolveSnippetDescription('[gilt:GOLD] and [chalk:white]{snippet:m}', 'r01', { m: 'x' }, emptyWorld, undefined, brackets);
+    expect(seq.parts[0]).toEqual({
+      kind: 'seq',
+      parts: [{ kind: 'seq', parts: [{ kind: 'verbatim', text: 'GOLD' }] }],
+      decorations: [{ className: 'gilt', content: [] }],
+    });
+    expect((seq.parts[1] as { parts: unknown[] }).parts[0]).toEqual({ kind: 'verbatim', text: ' and [chalk:white]' });
+    expect(reported).toEqual(['chalk']);
+  });
+
+  test('a description holding only a void bracket is still a Sequence', () => {
+    const seq = resolveSnippetDescription('[br]', 'r01', { unused: 'x' }, emptyWorld);
+    expect(seq).toEqual({ kind: 'seq', parts: [{ kind: 'verbatim', text: '', decorations: [{ className: 'sharpee-br', content: [] }] }] });
+  });
+
   test('is pure with respect to inputs — same inputs, equal output, no world calls without mentions', () => {
     const world = worldWith({});
     const getEntity = vi.spyOn(world, 'getEntity');

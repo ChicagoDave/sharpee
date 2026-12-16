@@ -12,6 +12,7 @@ import {
   createBlock,
   extractValue,
 } from '../../src/prose-pipeline/assemble';
+import { withBracketOptions } from '../../src/prose-pipeline/bracket-scope';
 import type { IDecoration, TextContent } from '@sharpee/text-blocks';
 
 function isDecoration(item: TextContent): item is IDecoration {
@@ -40,13 +41,46 @@ describe('createBlock', () => {
     expect(block.content[2]).toBe('.');
   });
 
-  it('should emit author classes verbatim (no sharpee- prefix)', () => {
-    const block = createBlock('action.result', 'He whispers [thief-taunt:hello].');
+  // ADR-414 D2, D4: a name outside the platform's list is a class only when
+  // the installed story registered it. The pipeline opens a scope around a
+  // render pass, and the block builder reads the story's names from it.
+  it('emits a registered class verbatim (no sharpee- prefix) inside a render pass', () => {
+    const block = withBracketOptions({ registered: new Set(['thief-taunt']) }, () =>
+      createBlock('action.result', 'He whispers [thief-taunt:hello].'),
+    );
 
     const dec = block.content[1];
     expect(isDecoration(dec)).toBe(true);
     if (!isDecoration(dec)) return;
     expect(dec.className).toBe('thief-taunt');
+    expect(dec.content).toEqual(['hello']);
+  });
+
+  it('keeps an unregistered bracket as typed and reports it to the pass', () => {
+    const reported: string[] = [];
+    const block = withBracketOptions({ onUnregistered: (bracket) => reported.push(bracket.name) }, () =>
+      createBlock('action.result', 'He whispers [thief-taunt:hello].'),
+    );
+    expect(block.content).toEqual(['He whispers [thief-taunt:hello].']);
+    expect(reported).toEqual(['thief-taunt']);
+  });
+
+  it('outside any render pass only platform names are decorations', () => {
+    const block = createBlock('action.result', 'He [em:whispers] [thief-taunt:hello].');
+    expect(block.content).toEqual(['He ', { className: 'sharpee-em', content: ['whispers'] }, ' [thief-taunt:hello].']);
+  });
+
+  it('a scope ends with its pass, and the scope before it is back even when the pass throws', () => {
+    const outer = { registered: new Set(['outer']) };
+    withBracketOptions(outer, () => {
+      expect(() =>
+        withBracketOptions({ registered: new Set(['inner']) }, () => {
+          throw new Error('pass failed');
+        }),
+      ).toThrow('pass failed');
+      expect(createBlock('k', '[outer:x][inner:y]').content).toEqual([{ className: 'outer', content: ['x'] }, '[inner:y]']);
+    });
+    expect(createBlock('k', '[outer:x]').content).toEqual(['[outer:x]']);
   });
 
   it('should NOT treat asterisks as markup (post-ADR-174)', () => {

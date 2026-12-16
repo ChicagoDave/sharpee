@@ -17,13 +17,13 @@
  */
 import { type IRCondition, type IROnClause, type IRPhrase, PHRASEBOOK_REGISTRY } from '@sharpee/chord';
 import { type PhrasebookResolution, phrasebookTemplateKey } from '@sharpee/engine';
-import type { Choice, Literal } from '@sharpee/if-domain';
+import type { Choice, Phrase } from '@sharpee/if-domain';
 import { interceptorConsultingActionIds } from '@sharpee/stdlib';
 import { WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { aliasToActionMessageId } from '../message-alias-map.js';
 import { PHRASEBOOK_DATA } from '../phrasebook-data.js';
-import { verbatimText, withLineBreaks } from '../text.js';
+import { proseVariant, storyBrackets, verbatimText, withLineBreaks } from '../text.js';
 import { STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
 
 export class BindSection {
@@ -136,7 +136,9 @@ export class BindSection {
       if (entry.strategy) {
         const choice: Choice = {
           kind: 'choice',
-          alternatives: entry.variants.map((v): Literal => ({ kind: 'literal', text: withLineBreaks(v.text) })),
+          // ADR-414 D1: a variant is author prose bound as a value; its
+          // brackets are read here.
+          alternatives: entry.variants.map((v): Phrase => proseVariant(v.text, storyBrackets(this.core.ir))),
           selector: STRATEGY_SELECTOR[entry.strategy],
           entityId: counterEntityId,
           messageKey,

@@ -26,7 +26,7 @@
 import type { ITextBlock } from '@sharpee/text-blocks';
 import { BLOCK_KEYS } from '@sharpee/text-blocks';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { SnippetMap } from '@sharpee/if-domain';
+import { prosePhrase, type SnippetMap } from '@sharpee/if-domain';
 import { resolveSnippetDescription } from '@sharpee/stdlib';
 import {
   getStateClauses,
@@ -167,8 +167,16 @@ export function handleRoomDescription(
       // author's prose segments and resolved snippet values. The presence gate
       // reads the render world; `{ messageId }` texts resolve through the
       // language provider (an unknown id splices nothing — AC-10). Rooms with
-      // no map bind the plain string exactly as before (AC-7).
-      let descriptionParam: unknown = resolvedDesc;
+      // no map bind their prose whole.
+      //
+      // ADR-414 D1: a description is author prose, so its brackets are read
+      // here, before it is bound; the `{verbatim:description}` atom then
+      // passes the phrase through untouched and stays opaque for every other
+      // value (ADR-200). Prose with no bracket binds as the one whitespace-
+      // exempt atom the plain string always became.
+      // The text is read ONCE: by the snippet resolver when the room has a
+      // map, else here. Two reads would report an unregistered bracket twice.
+      let descriptionParam: unknown;
       const roomId = data.roomId ?? data.room?.id;
       // GH #316: the room's ADR-195 S2 state-derived detail clauses, read at the
       // render point (ADR-240 D5) so every emitter of this event — look, arrival,
@@ -190,7 +198,10 @@ export function handleRoomDescription(
                 return msg && msg !== id ? msg : undefined;
               }
             : undefined,
+          context.brackets,
         );
+      } else {
+        descriptionParam = prosePhrase(resolvedDesc, { brackets: context.brackets, whitespace: 'verbatim' });
       }
       // ADR-192/195: realize the description body through the phrase pipeline so
       // its `{slot:here}` occupant channel fills with the presence clauses staged
@@ -204,7 +215,9 @@ export function handleRoomDescription(
             {
               description: descriptionParam,
               ...(detailClauses.length > 0
-                ? { __slots__: { detail: detailClauses.map((text) => ({ kind: 'literal', text })) } }
+                ? // A string under `__slots__` is author prose: `renderViaPhrase`
+                  // reads its brackets and stages the phrase (ADR-414 D1).
+                  { __slots__: { detail: detailClauses } }
                 : {}),
             },
             BLOCK_KEYS.ROOM_DESCRIPTION,

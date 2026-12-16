@@ -60,7 +60,7 @@ import { Evaluator } from './evaluator.js';
 import { ChordRuntime } from './runtime.js';
 import { phraseTemplateParams } from './runtime/phrases.js';
 import { reconcileRestoredWorld } from './restore.js';
-import { withLineBreaks } from './text.js';
+import { storyBrackets, withLineBreaks } from './text.js';
 
 // The `detail` marker trait lives with the step that compiles the blocks
 // (`build/detail-channels.ts`); re-exported here so the package surface
@@ -122,7 +122,10 @@ function prologueSource(prose: IRProseValue | undefined, ir: StoryIR): StoryConf
   if (!prose) return undefined;
   if (prose.kind === 'literal') return withLineBreaks(prose.value);
   const table = ir.phrases.locales[ir.phrases.defaultLocale] ?? {};
-  return { messageId: prose.value, params: phraseTemplateParams(table[prose.value] ?? null, prose.value) };
+  return {
+    messageId: prose.value,
+    params: phraseTemplateParams(table[prose.value] ?? null, prose.value, undefined, storyBrackets(ir)),
+  };
 }
 
 /**

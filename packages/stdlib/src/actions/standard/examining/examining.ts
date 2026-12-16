@@ -134,12 +134,13 @@ export const examiningAction: Action & { metadata: ActionMetadata } = {
     // ADR-195 S2: collect state-derived detail clauses from the examined object's
     // traits (the `state-clauses` registry) and stage them into this message's
     // `{slot:detail}` channel. The slot (clause mode) owns the connective grammar;
-    // each clause is bare content. Plain phrase data, so it survives save/replay.
+    // each clause is bare content. Each is staged as the plain string the trait
+    // holds: a string under `__slots__` is author prose, and the engine reads
+    // its brackets with the story's registered names when it renders the
+    // message (ADR-414 D1). Plain data, so it survives save/replay.
     const detailClauses = getStateClauses(noun);
     if (detailClauses.length > 0) {
-      (params as Record<string, unknown>).__slots__ = {
-        detail: detailClauses.map((text) => ({ kind: 'literal', text })),
-      };
+      (params as Record<string, unknown>).__slots__ = { detail: detailClauses };
     }
 
     // Build events array - emit domain event with messageId for text rendering

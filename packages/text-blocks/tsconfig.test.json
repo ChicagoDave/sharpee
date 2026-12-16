@@ -1,0 +1,34 @@
+// tsconfig.test.json — typechecks this package's test files (GH #401).
+//
+// The package's own tsconfig scopes `include` to src/**/*, and vitest
+// transpiles through esbuild without typechecking, so without this file no
+// command in the repository would compile a test file here.
+//
+// Why the overrides: `rootDir` moves to the package root so tests/ is allowed
+// beside src/; `composite`/`declaration` go off because this project only ever
+// checks; `vitest/globals` supplies describe/it/expect, matching
+// `globals: true` in the vitest config.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "module": "esnext",
+    "rootDir": ".",
+    "types": [
+      "node",
+      "vitest/globals"
+    ]
+  },
+  "include": [
+    "src/**/*",
+    "tests/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist-esm"
+  ]
+}

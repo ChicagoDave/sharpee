@@ -36,12 +36,20 @@
  *    optional trailing hints set `mode` (`sentence` default | `clause`) and the
  *    `clause` conjunction (`and` default | `or`). The key need NOT be a bound param
  *    — an unfilled slot is valid (AC-7); a keyless `{slot:}` is a parse error (AC-9).
+ *  - `[name:words]`, `[name=value:words]`, `[br]`, `[p]` → a bracket decoration
+ *    (ADR-174, ADR-183, ADR-414): read by the one bracket reader before any
+ *    placeholder, so the words may hold placeholders (`[strong:{the item}]`).
+ *    A decorated span is a `Sequence` carrying `decorations`; a void is an
+ *    empty `Verbatim` atom carrying its class. A bracket whose name is neither
+ *    a platform name nor one the story registered stays as typed. `\[`, `\]`
+ *    and `\\` give the character.
  *  - No `:`-chain, `?`, `|`, `#`. A `:` head whose prefix is not a known kind,
  *    an unknown leading hint, or an unbound param all raise `PhraseParseError`
  *    AT PARSE TIME (never a silent `Empty` at realize time). (AC-8, AC-11)
  */
 
-import { type Phrase, type NounPhrase, type Slot } from '@sharpee/if-domain';
+import { bracketsToPhrase, type Phrase, type NounPhrase, type Slot } from '@sharpee/if-domain';
+import { readBrackets, type BracketReadOptions } from '@sharpee/text-blocks';
 import { englishWords } from '../data/words.js';
 
 /**
@@ -430,32 +438,56 @@ function parsePlaceholder(inner: string, template: string, params: Record<string
 }
 
 /**
- * Parse a template into a phrase tree.
+ * Parse one run of template text, already clear of brackets, into a phrase:
+ * its `{…}` placeholders bound and the text between them as literals.
  *
- * @param template author template, e.g. "You take {the item}."
+ * @param text the run of text to parse
+ * @param template the whole template, for an error's message
  * @param params param/producer bindings keyed by placeholder name
- * @returns the parsed phrase (a `Sequence` when the template mixes literal text
- *          and placeholders; the bare phrase when it is a single placeholder)
- * @throws PhraseParseError on a legacy `:`-chain, unknown kind-prefix, unknown
- *         hint, or unbound param — synchronously, at parse time (AC-8, AC-11)
+ * @returns a `Sequence` when the run mixes literal text and placeholders; the
+ *          bare phrase when it is one of them; an empty literal for no text
  */
-export function parsePhraseTemplate(template: string, params: Record<string, unknown> = {}): Phrase {
+function parseMarkers(text: string, template: string, params: Record<string, unknown>): Phrase {
   const parts: Phrase[] = [];
   const placeholder = /\{([^}]*)\}/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
-  while ((match = placeholder.exec(template)) !== null) {
+  while ((match = placeholder.exec(text)) !== null) {
     if (match.index > lastIndex) {
-      parts.push({ kind: 'literal', text: template.slice(lastIndex, match.index) });
+      parts.push({ kind: 'literal', text: text.slice(lastIndex, match.index) });
     }
     parts.push(parsePlaceholder(match[1], template, params));
     lastIndex = match.index + match[0].length;
   }
-  if (lastIndex < template.length) {
-    parts.push({ kind: 'literal', text: template.slice(lastIndex) });
+  if (lastIndex < text.length) {
+    parts.push({ kind: 'literal', text: text.slice(lastIndex) });
   }
 
   if (parts.length === 0) return { kind: 'literal', text: '' };
   if (parts.length === 1) return parts[0];
   return { kind: 'seq', parts };
+}
+
+/**
+ * Parse a template into a phrase tree.
+ *
+ * Brackets are read first, by the one bracket reader, and placeholders are
+ * read inside each piece (ADR-414 D1): a bracket may hold a placeholder, and
+ * the value a placeholder binds is never read for brackets.
+ *
+ * @param template author template, e.g. "You take [strong:{the item}]."
+ * @param params param/producer bindings keyed by placeholder name
+ * @param brackets the story's registered bracket names and what to do about
+ *          a bracket outside them; absent, only platform names are decorations
+ * @returns the parsed phrase (a `Sequence` when the template mixes literal text,
+ *          brackets and placeholders; the bare phrase when it is one of them)
+ * @throws PhraseParseError on a legacy `:`-chain, unknown kind-prefix, unknown
+ *         hint, or unbound param — synchronously, at parse time (AC-8, AC-11)
+ */
+export function parsePhraseTemplate(
+  template: string,
+  params: Record<string, unknown> = {},
+  brackets?: BracketReadOptions,
+): Phrase {
+  return bracketsToPhrase(readBrackets(template, brackets), (text) => parseMarkers(text, template, params));
 }

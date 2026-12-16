@@ -230,6 +230,48 @@ describe('composeProse', () => {
   });
 });
 
+describe('joinProseEntries reads a styled run by the one text rule (ADR-414 D7)', () => {
+  it('a styled run reads as its words', () => {
+    const text = joinProseEntries([
+      { content: ['You take ', { className: 'sharpee-item', content: ['the sword'] }, ', ', { className: 'gilt', content: ['gilded'] }, '.'] },
+    ]);
+    expect(text).toBe('You take the sword, gilded.');
+  });
+
+  it('[br] starts a new line and [p] leaves a blank line, inside one entry', () => {
+    const text = joinProseEntries([
+      {
+        content: [
+          'Signs made',
+          { className: 'sharpee-br', content: [] },
+          'and mended.',
+          { className: 'sharpee-p', content: [] },
+          'No job too small.',
+        ],
+      },
+    ]);
+    expect(text).toBe('Signs made\nand mended.\n\nNo job too small.');
+  });
+
+  it('center, right and indent each start a new line, and the next entry still starts its own paragraph', () => {
+    const text = joinProseEntries([
+      {
+        content: [
+          { className: 'sharpee-center', content: ['THE SIGNWRITER'] },
+          { className: 'sharpee-right', content: ['est. 1887'] },
+          { className: 'sharpee-indent', content: ['Gilding'], value: '2' },
+        ],
+      },
+      { content: ['Signs made.'] },
+    ]);
+    expect(text).toBe('THE SIGNWRITER\nest. 1887\nGilding\n\nSigns made.');
+  });
+
+  it('an entry holding only a void is nothing to print', () => {
+    expect(joinProseEntries([{ content: [{ className: 'sharpee-br', content: [] }] }, { content: ['After.'] }])).toBe('After.');
+  });
+});
+
 describe('packetProseText', () => {
   it('composes then joins — tight continues its predecessor across channels', () => {
     // `tight` refers to the entry before it in the COMPOSED sequence, which

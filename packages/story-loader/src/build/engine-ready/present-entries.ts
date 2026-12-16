@@ -25,7 +25,7 @@ import type { StoryEngine } from '@sharpee/engine';
 import type { Choice, Literal, Phrase } from '@sharpee/if-domain';
 import { TraitType, type WorldModel } from '@sharpee/world-model';
 import { STRATEGY_SELECTOR } from '../../runtime/core.js';
-import { withLineBreaks } from '../../text.js';
+import { proseVariant, storyBrackets } from '../../text.js';
 import type { BuildContext } from '../context.js';
 
 /**
@@ -36,18 +36,23 @@ import type { BuildContext } from '../context.js';
  */
 export function registerPresentEntries(story: BuildContext, _world: WorldModel, engine: StoryEngine): void {
   const table = story.ir.phrases.locales[story.ir.phrases.defaultLocale] ?? {};
+  const brackets = storyBrackets(story.ir);
   let order = 0;
   for (const irEntity of story.ir.entities) {
     const phrase = table[`${irEntity.id}.present`];
     if (!phrase) continue;
     const ownerWorldId = irEntity.id;
-    const texts = phrase.variants.map((v) => (v.text === 'nothing' ? '' : withLineBreaks(v.text)));
+    // ADR-414 D1: a `present` phrase's text is author prose bound as a value,
+    // so its brackets are read here. `nothing` is the empty variant.
+    const variants = phrase.variants.map(
+      (v): Phrase => (v.text === 'nothing' ? ({ kind: 'literal', text: '' } satisfies Literal) : proseVariant(v.text, brackets)),
+    );
     const content: Phrase =
-      texts.length === 1 && !phrase.strategy
-        ? ({ kind: 'literal', text: texts[0] } satisfies Literal)
+      variants.length === 1 && !phrase.strategy
+        ? variants[0]
         : ({
             kind: 'choice',
-            alternatives: texts.map((text): Literal => ({ kind: 'literal', text })),
+            alternatives: variants,
             selector: STRATEGY_SELECTOR[phrase.strategy ?? 'cycling'],
             // ADR-212 §4 caller contract: entityId = owner, messageKey =
             // counterKey — the platform warns on a mismatch.

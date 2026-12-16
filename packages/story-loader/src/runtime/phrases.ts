@@ -14,12 +14,13 @@
  */
 import type { IREmitField, IREmitValue, IRPhrase, IRPhraseVariant, IRStatement, IRValue } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Choice, Literal, Verbatim } from '@sharpee/if-domain';
+import type { Choice, Literal, Phrase, Verbatim } from '@sharpee/if-domain';
+import type { BracketReadOptions } from '@sharpee/text-blocks';
 import { CharacterModelTrait, type DispositionWord, TraitType, WorldModel } from '@sharpee/world-model';
 import { nounPhraseFor } from '@sharpee/stdlib';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
-import { verbatimText, withLineBreaks } from '../text.js';
+import { proseVariant, storyBrackets, verbatimText } from '../text.js';
 import { ExecContext, STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
 
 /**
@@ -39,6 +40,8 @@ import { ExecContext, STRATEGY_SELECTOR, type RuntimeCore } from './core.js';
  *   phrasebook covers (the render path's book layer supplies those params)
  * @param key the key the Choice's counter is filed under when `counter` gives none
  * @param counter a counter identity that replaces the default `('chord', key)`
+ * @param brackets the story's bracket options (`storyBrackets`), which a
+ *   strategy's variants are read with; absent, only platform names are read
  * @returns the bindings to merge into the render params; empty when the
  *   template needs none
  */
@@ -46,6 +49,7 @@ export function phraseTemplateParams(
   phrase: IRPhrase | null,
   key: string,
   counter?: { entityId: string; messageKey: string },
+  brackets: BracketReadOptions = {},
 ): { text?: Verbatim; variants?: Choice } {
   if (phrase?.verbatim) {
     // `{verbatim:text}` template (loader registration) — the atom is
@@ -61,10 +65,11 @@ export function phraseTemplateParams(
         // GH #572 (ADR-361 D5): a `nothing` variant is the explicit empty
         // variant, as it already is on the description-snippet path — never
         // the word "nothing" printed to the player.
-        alternatives: phrase.variants.map((v): Literal => ({
-          kind: 'literal',
-          text: v.text === 'nothing' ? '' : withLineBreaks(v.text),
-        })),
+        // ADR-414 D1: a variant is author prose bound as a value, so its
+        // brackets are read here; no other marker in it is.
+        alternatives: phrase.variants.map(
+          (v): Phrase => (v.text === 'nothing' ? ({ kind: 'literal', text: '' } satisfies Literal) : proseVariant(v.text, brackets)),
+        ),
         selector: STRATEGY_SELECTOR[phrase.strategy],
         entityId: counter?.entityId ?? 'chord',
         messageKey: counter?.messageKey ?? key,
@@ -185,7 +190,7 @@ export class PhrasesSection {
         params[name] = slotEntity ? nounPhraseFor(slotEntity) : ({ kind: 'literal', text: worldId } satisfies Literal);
       }
     }
-    Object.assign(params, phraseTemplateParams(phrase, overrideKey, counter));
+    Object.assign(params, phraseTemplateParams(phrase, overrideKey, counter, storyBrackets(this.core.ir)));
   }
 
   /**

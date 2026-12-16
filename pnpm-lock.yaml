@@ -653,6 +653,9 @@ importers:
       '@sharpee/if-domain':
         specifier: workspace:*
         version: link:../if-domain
+      '@sharpee/text-blocks':
+        specifier: workspace:*
+        version: link:../text-blocks
       compromise:
         specifier: 14.20.0
         version: 14.20.0
@@ -1026,6 +1029,9 @@ importers:
       '@sharpee/stdlib':
         specifier: workspace:*
         version: link:../stdlib
+      '@sharpee/text-blocks':
+        specifier: workspace:*
+        version: link:../text-blocks
       '@sharpee/world-model':
         specifier: workspace:*
         version: link:../world-model
@@ -1169,6 +1175,9 @@ importers:
       '@sharpee/story-loader':
         specifier: workspace:*
         version: link:../story-loader
+      '@sharpee/text-blocks':
+        specifier: workspace:*
+        version: link:../text-blocks
       '@sharpee/world-model':
         specifier: workspace:*
         version: link:../world-model

@@ -11,7 +11,7 @@
  * @see ADR-094 (chain metadata semantics, preserved)
  */
 
-import type { ITextBlock } from '@sharpee/text-blocks';
+import type { BracketReadOptions, ITextBlock } from '@sharpee/text-blocks';
 import type { LanguageProvider } from '@sharpee/if-domain';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { RenderContextFactory, WorldModelLike } from '../render-context.js';
@@ -40,6 +40,13 @@ export interface HandlerContext {
    * render context).
    */
   makeRenderContext?: RenderContextFactory;
+
+  /**
+   * The installed story's bracket options (ADR-414 D4). A handler that binds
+   * author prose as a value (a description, a `detail` clause) reads its
+   * brackets with these before binding. Absent when no story is installed.
+   */
+  brackets?: BracketReadOptions;
 }
 
 /**

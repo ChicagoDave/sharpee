@@ -118,7 +118,22 @@ export interface StoryConfig {
    * variants and shape.
    */
   prologue?: ProseSource;
-  
+
+  /**
+   * The story's own bracket names (ADR-414 D4): each may be written in a
+   * bracket (`[gilt:GOLD LEAF]`) and reaches the page as a span with that
+   * class, which the story's stylesheet styles. The platform's own names
+   * need no listing. A Chord story's `define browser classes` block arrives
+   * here; a TypeScript story lists its names directly.
+   *
+   * Each name is lowercase letters, digits and hyphens, starting with a
+   * letter; not a platform name; not listed twice; and not beginning
+   * `sharpee-`. `installStory` refuses a story whose list breaks a rule. A
+   * bracket whose name is in neither list is printed as typed, with a
+   * warning in the log.
+   */
+  browserClasses?: string[];
+
   /**
    * Story version (semantic version, e.g., "1.0.0" or "1.0.0-beta")
    */

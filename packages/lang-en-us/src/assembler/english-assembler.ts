@@ -67,6 +67,16 @@ import { PhraseNotImplementedError } from './errors.js';
 export const ASSEMBLER_DEFAULT_BLOCK_KEY = CORE_BLOCK_KEYS.ACTION_RESULT;
 
 /**
+ * One decoration wrapper on a run's stack. A layer's IDENTITY matters: every
+ * run realized inside one decorated phrase holds the same layer object, and
+ * `runsToContent` reads that to put them in one span.
+ */
+interface DecoLayer {
+  className: string;
+  value?: string;
+}
+
+/**
  * A flattened text run carrying its verbatim flag, decoration stack, and the
  * optional grammatical-edge metadata `Sentence`/`Quote`/`Pronoun` emit while
  * realizing (ADR-201 §3.1). The reconciliation pass (§3.2) is the only consumer;
@@ -78,7 +88,7 @@ interface Run {
   /** Verbatim text is exempt from whitespace collapse (Whitespace authority). */
   verbatim: boolean;
   /** Outer→inner decoration wrappers inherited through composition. */
-  deco: ReadonlyArray<{ className: string; value?: string }>;
+  deco: ReadonlyArray<DecoLayer>;
   /** This run begins a sentence (with `capEligible` → cap its first glyph). */
   sentenceInitial?: boolean;
   /**
@@ -383,11 +393,12 @@ function renderContents(contents: Contents, ctx: RenderContext): string {
 }
 
 /**
- * Realize a `Slot` (ADR-195 §4): peek the turn's contributions for `slotKey`,
- * realize each, absorb any that render empty (AC-4), and join the survivors. The
- * SLOT owns the connective grammar — the contribution is bare content:
+ * Realize a `Slot` (ADR-195 §4) to runs: peek the turn's contributions for
+ * `slotKey`, realize each, absorb any that render empty (AC-4), and join the
+ * survivors. The SLOT owns the connective grammar — the contribution is bare
+ * content:
  *
- *  - zero survivors → `''` (the slot is `Empty`; the stem + its terminator stay
+ *  - zero survivors → no run (the slot is `Empty`; the stem + its terminator stay
  *    clean, no dangling space/comma — AC-3);
  *  - `sentence` mode (default) → a leading space then the survivors space-joined,
  *    so they follow the stem's terminator as independent sentences (AC-1);
@@ -398,17 +409,59 @@ function renderContents(contents: Contents, ctx: RenderContext): string {
  * The accessor is optional (`?.`): a context that never wired the store yields no
  * contributions, so the slot simply realizes empty (ADR-195 §2).
  */
-function renderSlot(slot: Slot, ctx: RenderContext): string {
+function renderSlot(slot: Slot, ctx: RenderContext, own: ReadonlyArray<DecoLayer>): Run[] {
   const contributions = ctx.slotContributions?.(slot.slotKey) ?? [];
-  const surfaces = contributions
-    .map((phrase) => renderToString(phrase, ctx))
-    .filter((s) => s.length > 0); // absorb Empty / empty-rendering contributions (AC-4)
-  if (surfaces.length === 0) return ''; // zero contributions → Empty, clean stem (AC-3)
-  if ((slot.mode ?? 'sentence') === 'clause') {
-    const serialComma = ctx.settings.serialComma ?? true;
-    return `, ${joinParts(surfaces, slot.conj ?? 'and', serialComma)}`;
+  // Each contribution is realized as its own piece of prose (its sentence
+  // capitals and terminals settled, its whitespace collapsed) and KEPT AS RUNS,
+  // so a decoration inside it reaches the page (ADR-414 D1: a `detail` or
+  // `present` phrase is read for brackets). The settled metadata is dropped —
+  // the enclosing pass must not apply it twice — and so is the verbatim flag,
+  // except on an empty run, which is a void bracket holding its place.
+  const survivors: Run[][] = [];
+  for (const phrase of contributions) {
+    const runs = collapseWhitespace(reconciliationPass(realizeToRuns(phrase, ctx, own)));
+    // Absorb Empty / empty-rendering contributions (AC-4).
+    if (!runs.some((r) => r.text.length > 0)) continue;
+    survivors.push(runs.map((r) => ({ text: r.text, verbatim: r.text === '' ? r.verbatim : false, deco: r.deco })));
   }
-  return ` ${surfaces.join(' ')}`;
+  if (survivors.length === 0) return []; // zero contributions → Empty, clean stem (AC-3)
+
+  const separator = (text: string): Run => ({ text, verbatim: false, deco: own });
+  const out: Run[] = [];
+  if ((slot.mode ?? 'sentence') === 'clause') {
+    // The punctuation authority's list rule (`joinParts`), written out between
+    // the survivors' runs: serial comma + final `conj`.
+    const conj = slot.conj ?? 'and';
+    const serialComma = ctx.settings.serialComma ?? true;
+    out.push(separator(', '));
+    survivors.forEach((runs, i) => {
+      if (i > 0) {
+        const last = i === survivors.length - 1;
+        if (!last) out.push(separator(', '));
+        else if (survivors.length === 2) out.push(separator(` ${conj} `));
+        else out.push(separator(serialComma ? `, ${conj} ` : ` ${conj} `));
+      }
+      out.push(...runs);
+    });
+  } else {
+    for (const runs of survivors) {
+      out.push(separator(' '));
+      out.push(...runs);
+    }
+  }
+
+  // Runs that share a decoration stack are one run, so a slot with no
+  // decoration in it is the one run of text it always was.
+  const merged: Run[] = [];
+  for (const run of out) {
+    const last = merged[merged.length - 1];
+    if (last && last.deco === run.deco && last.text !== '' && run.text !== '') {
+      merged[merged.length - 1] = { ...last, text: last.text + run.text };
+    } else {
+      merged.push(run);
+    }
+  }
+  return merged;
 }
 
 // ===========================================================================
@@ -787,9 +840,8 @@ function realizeToRuns(
     // Slot (ADR-195): the turn's contributions for this key, joined under the
     // slot-owned connective grammar. Zero survivors → no run (absorbed as Empty).
     const own = extendDeco(deco, phrase.decorations);
-    const text = renderSlot(phrase, ctx);
     // ADR-364 D4: a slot's text is whatever was contributed this turn.
-    return text ? [{ text, verbatim: false, deco: own, chosen: true }] : [];
+    return markChosen(renderSlot(phrase, ctx, own));
   }
 
   if (isSequence(phrase)) {
@@ -907,40 +959,63 @@ function renderToString(phrase: Phrase, ctx: RenderContext): string {
  * statement about the whole span.
  */
 function runsToContent(runs: Run[]): TextContent[] {
-  const content: TextContent[] = [];
-  let buffer = '';
+  const root: TextContent[] = [];
+  // The decoration layers open at this point, outermost first, each with the
+  // content list it is filling. Consecutive runs that share a layer — the SAME
+  // layer object, which `extendDeco` hands to every run realized inside one
+  // decorated phrase — fill one span, so `[center:The [em:Back] Room]` is one
+  // centred span holding an emphasis and not three centred spans. Two
+  // brackets written side by side are two layer objects and stay two spans.
+  const open: Array<{ layer: DecoLayer; content: TextContent[] }> = [];
+  const target = (): TextContent[] => (open.length > 0 ? open[open.length - 1].content : root);
+
   for (const run of runs) {
-    if (run.deco.length === 0 && !run.chosen) {
-      buffer += run.text;
+    if (run.chosen) {
+      // A world-chosen run is its own span, outermost, with the decorations
+      // nested inside it (ADR-364 D4). It closes whatever was open.
+      open.length = 0;
+      const node: TextContent = run.deco.length > 0 ? wrapDecorations(run.text, run.deco) : run.text;
+      root.push({ chosen: true, content: [node] });
       continue;
     }
-    if (buffer) {
-      content.push(buffer);
-      buffer = '';
+    let shared = 0;
+    while (shared < open.length && shared < run.deco.length && open[shared].layer === run.deco[shared]) shared++;
+    open.length = shared;
+    for (let i = shared; i < run.deco.length; i++) {
+      const layer = run.deco[i];
+      const content: TextContent[] = [];
+      target().push(
+        layer.value !== undefined
+          ? { className: layer.className, content, value: layer.value }
+          : { className: layer.className, content },
+      );
+      open.push({ layer, content });
     }
-    const node: TextContent =
-      run.deco.length > 0 ? wrapDecorations(run.text, run.deco) : run.text;
-    content.push(run.chosen ? { chosen: true, content: [node] } : node);
+    if (run.text !== '') {
+      const list = target();
+      const last = list[list.length - 1];
+      // Plain text beside plain text is one string; a span or a chosen run
+      // before it keeps the string its own node.
+      if (typeof last === 'string') list[list.length - 1] = last + run.text;
+      else list.push(run.text);
+    }
   }
-  if (buffer) content.push(buffer);
-  if (content.length === 0) content.push('');
-  return content;
+  if (root.length === 0) root.push('');
+  return root;
 }
 
-/** Wrap text in nested decorations, outermost first. */
-function wrapDecorations(
-  text: string,
-  stack: ReadonlyArray<{ className: string; value?: string }>,
-): IDecoration {
-  let node: TextContent = text;
+/** Wrap text in nested decorations, outermost first. Empty text leaves the innermost span empty. */
+function wrapDecorations(text: string, stack: ReadonlyArray<DecoLayer>): IDecoration {
+  let content: TextContent[] = text === '' ? [] : [text];
   for (let i = stack.length - 1; i >= 0; i--) {
     const layer = stack[i];
-    node =
+    content = [
       layer.value !== undefined
-        ? { className: layer.className, content: [node], value: layer.value }
-        : { className: layer.className, content: [node] };
+        ? { className: layer.className, content, value: layer.value }
+        : { className: layer.className, content },
+    ];
   }
-  return node as IDecoration;
+  return content[0] as IDecoration;
 }
 
 /** One emitted block's runs plus whether it is a tight continuation. */
@@ -962,6 +1037,12 @@ function splitRunsOnNewlines(runs: Run[]): Segment[] {
   let current: Run[] = [];
   let tight = false; // the first segment is never a tight continuation
   for (const run of runs) {
+    if (run.text === '' && run.deco.length > 0) {
+      // A void bracket (`[br]`, `[p]`): no text to split, but a span to keep
+      // in its place (ADR-414 D6).
+      current.push(run);
+      continue;
+    }
     const pieces = run.text.split(/(\n+)/); // keep the newline groups as separators
     for (const piece of pieces) {
       if (piece === '') continue;

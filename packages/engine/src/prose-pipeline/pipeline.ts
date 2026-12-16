@@ -36,7 +36,9 @@ import {
   type WorldModelLike,
 } from './render-context.js';
 
+import type { BracketReadOptions } from '@sharpee/text-blocks';
 import type { HandlerContext } from './handlers/types.js';
+import { withBracketOptions } from './bracket-scope.js';
 import { phraseAvailable, renderViaPhrase } from './phrase-render.js';
 import { createBlocks } from './assemble.js';
 import { handleRoomDescription } from './handlers/room.js';
@@ -103,6 +105,12 @@ export class ProsePipeline implements IProsePipeline {
    * that declares some is installed.
    */
   private storyEvents: ReadonlySet<string> = new Set();
+  /**
+   * The installed story's bracket options (ADR-414 D4): its registered
+   * class names and its warning for a bracket outside them. Undefined until
+   * a story is installed; only platform names are decorations until then.
+   */
+  private brackets: BracketReadOptions | undefined;
 
   /**
    * @param languageProvider the active language provider (template → text)
@@ -234,6 +242,8 @@ export class ProsePipeline implements IProsePipeline {
           // ADR-196: persistent text-state store backed by the world's `textState`
           // capability — survives save/restore, unlike the turn-scoped seams.
           new WorldTextStateStore(this.world),
+          // ADR-414 D4: the template parser reads brackets with these.
+          this.brackets,
         )
       : undefined;
 
@@ -241,6 +251,7 @@ export class ProsePipeline implements IProsePipeline {
       languageProvider: this.languageProvider,
       world: this.world,
       makeRenderContext,
+      brackets: this.brackets,
     };
   }
 
@@ -262,14 +273,16 @@ export class ProsePipeline implements IProsePipeline {
    *   parse (warned), or the result is empty
    */
   renderStandalone(source: ProseSource, blockKey: string): ITextBlock[] | null {
-    const context = this.buildHandlerContext();
-    const blocks =
-      typeof source === 'string'
-        ? this.renderTemplateBlocks(context, source, blockKey)
-        : phraseAvailable(context)
-          ? renderViaPhrase(context, source.messageId, source.params ?? {}, blockKey)
-          : null;
-    return blocks && blocks.length > 0 ? blocks : null;
+    return withBracketOptions(this.brackets, () => {
+      const context = this.buildHandlerContext();
+      const blocks =
+        typeof source === 'string'
+          ? this.renderTemplateBlocks(context, source, blockKey)
+          : phraseAvailable(context)
+            ? renderViaPhrase(context, source.messageId, source.params ?? {}, blockKey)
+            : null;
+      return blocks && blocks.length > 0 ? blocks : null;
+    });
   }
 
   /**
@@ -307,7 +320,22 @@ export class ProsePipeline implements IProsePipeline {
     this.storyEvents = new Set(types.map((type) => type.toLowerCase()));
   }
 
+  /**
+   * Replace the bracket options every render pass reads with (ADR-414 D4).
+   *
+   * @param options the installed story's registered names and its warning
+   *   for a bracket outside them
+   */
+  setBracketOptions(options: BracketReadOptions): void {
+    this.brackets = options;
+  }
+
   processTurn(events: ISemanticEvent[]): ITextBlock[] {
+    return withBracketOptions(this.brackets, () => this.processTurnPass(events));
+  }
+
+  /** The turn's render pass, run inside the story's bracket scope. */
+  private processTurnPass(events: ISemanticEvent[]): ITextBlock[] {
     const filtered = filterEvents(events, this.storyEvents);
     const sorted = sortEventsForProse(filtered);
 

@@ -1,14 +1,18 @@
 /**
- * Platform decoration vocabulary — closed enumeration of names the
- * platform recognises and prefixes with `sharpee-` when emitting class
- * names on the wire.
+ * Platform decoration vocabulary — the closed list of bracket names the
+ * platform styles, each given the `sharpee-` prefix as a class. It is the
+ * default list of ADR-414 D2: a story adds names of its own, and a bracket
+ * whose name is in neither list is no decoration.
  *
- * Public interface: `PLATFORM_VOCABULARY` (frozen Set), consumed by
- * the resolver in this directory. No external package imports this.
+ * Public interface: `PLATFORM_VOCABULARY` and `PLATFORM_VOCABULARY_NAMES`
+ * (the list), `VOID_MACROS` (the names written with no words),
+ * `LINE_START_NAMES` and `BLANK_LINE_NAMES` (the names a surface with no
+ * stylesheet answers with a line break, ADR-414 D7).
  *
- * Owner context: `@sharpee/engine` — internal prose pipeline.
+ * Owner context: `@sharpee/text-blocks` — the bracket reader.
  *
  * @see ADR-174 §Closed platform vocabulary
+ * @see ADR-414 D2, D7, D8
  */
 
 const VOCABULARY_NAMES = [
@@ -77,6 +81,20 @@ const VOCABULARY_NAMES = [
  */
 export const VOID_MACROS: ReadonlySet<string> = Object.freeze(
   new Set<string>(['br', 'p']),
+);
+
+/**
+ * Names whose span starts a new line on a surface with no stylesheet: the
+ * line break itself, and the three block layouts, which a browser draws
+ * each on its own line (ADR-414 D7).
+ */
+export const LINE_START_NAMES: ReadonlySet<string> = Object.freeze(
+  new Set<string>(['br', 'indent', 'center', 'right']),
+);
+
+/** Names whose span leaves a blank line on a surface with no stylesheet (ADR-414 D7). */
+export const BLANK_LINE_NAMES: ReadonlySet<string> = Object.freeze(
+  new Set<string>(['p']),
 );
 
 /**

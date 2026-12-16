@@ -2738,11 +2738,19 @@ export declare function realizeLocationHeading(parts: ReadonlyArray<Pick<Heading
  *    optional trailing hints set `mode` (`sentence` default | `clause`) and the
  *    `clause` conjunction (`and` default | `or`). The key need NOT be a bound param
  *    — an unfilled slot is valid (AC-7); a keyless `{slot:}` is a parse error (AC-9).
+ *  - `[name:words]`, `[name=value:words]`, `[br]`, `[p]` → a bracket decoration
+ *    (ADR-174, ADR-183, ADR-414): read by the one bracket reader before any
+ *    placeholder, so the words may hold placeholders (`[strong:{the item}]`).
+ *    A decorated span is a `Sequence` carrying `decorations`; a void is an
+ *    empty `Verbatim` atom carrying its class. A bracket whose name is neither
+ *    a platform name nor one the story registered stays as typed. `\[`, `\]`
+ *    and `\\` give the character.
  *  - No `:`-chain, `?`, `|`, `#`. A `:` head whose prefix is not a known kind,
  *    an unknown leading hint, or an unbound param all raise `PhraseParseError`
  *    AT PARSE TIME (never a silent `Empty` at realize time). (AC-8, AC-11)
  */
 import { type Phrase } from '@sharpee/if-domain';
+import { type BracketReadOptions } from '@sharpee/text-blocks';
 /**
  * Raised when a template cannot be parsed: a legacy `:`-chain, an unknown
  * kind-prefix, an unknown leading hint, or a reference to an unbound param.
@@ -2757,14 +2765,20 @@ export declare class PhraseParseError extends Error {
 /**
  * Parse a template into a phrase tree.
  *
- * @param template author template, e.g. "You take {the item}."
+ * Brackets are read first, by the one bracket reader, and placeholders are
+ * read inside each piece (ADR-414 D1): a bracket may hold a placeholder, and
+ * the value a placeholder binds is never read for brackets.
+ *
+ * @param template author template, e.g. "You take [strong:{the item}]."
  * @param params param/producer bindings keyed by placeholder name
- * @returns the parsed phrase (a `Sequence` when the template mixes literal text
- *          and placeholders; the bare phrase when it is a single placeholder)
+ * @param brackets the story's registered bracket names and what to do about
+ *          a bracket outside them; absent, only platform names are decorations
+ * @returns the parsed phrase (a `Sequence` when the template mixes literal text,
+ *          brackets and placeholders; the bare phrase when it is one of them)
  * @throws PhraseParseError on a legacy `:`-chain, unknown kind-prefix, unknown
  *         hint, or unbound param — synchronously, at parse time (AC-8, AC-11)
  */
-export declare function parsePhraseTemplate(template: string, params?: Record<string, unknown>): Phrase;
+export declare function parsePhraseTemplate(template: string, params?: Record<string, unknown>, brackets?: BracketReadOptions): Phrase;
 ```
 
 ### pluralize

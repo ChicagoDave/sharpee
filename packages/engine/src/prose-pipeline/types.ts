@@ -20,7 +20,7 @@
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
-import type { ITextBlock } from '@sharpee/text-blocks';
+import type { BracketReadOptions, ITextBlock } from '@sharpee/text-blocks';
 import type { Phrase, RenderContext } from '@sharpee/if-domain';
 import type { WorldModel } from '@sharpee/world-model';
 
@@ -171,4 +171,16 @@ export interface IProsePipeline {
    * @param types the story's story-event types; matched without regard to case
    */
   setStoryEvents?(types: readonly string[]): void;
+
+  /**
+   * Tell the pipeline the installed story's bracket options (ADR-414 D4):
+   * its registered class names, and what to do about a bracket whose name is
+   * in neither list. Every bracket the pipeline reads from then on is read
+   * with them. Called by the engine once when a story is installed, and
+   * again on a pipeline swapped in by `setTextService`. Optional: a pipeline
+   * without it treats only the platform's names as decorations.
+   *
+   * @param options the installed story's bracket options
+   */
+  setBracketOptions?(options: BracketReadOptions): void;
 }

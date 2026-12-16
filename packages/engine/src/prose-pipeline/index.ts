@@ -30,18 +30,8 @@ export {
   type WorldModelLike,
 } from './render-context.js';
 
-// Decoration primitives (re-exported for convenience to engine code
-// outside the prose-pipeline subdirectory; the canonical types live
-// in `@sharpee/text-blocks`).
-export {
-  parseDecorations,
-  resolveClassName,
-  PLATFORM_VOCABULARY,
-  PLATFORM_VOCABULARY_NAMES,
-  type PlatformVocabularyName,
-  type IDecoration,
-  type TextContent,
-} from './decorations/index.js';
+// The bracket reader, its resolver and the platform's list of names live in
+// `@sharpee/text-blocks` (ADR-414 D8); import them from there.
 
 // Stage utilities (handy in tests).
 export { filterEvents } from './stages/filter.js';

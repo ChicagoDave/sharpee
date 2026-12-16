@@ -45,6 +45,7 @@
     "@sharpee/plugin-scheduler": "workspace:*",
     "@sharpee/plugin-state-machine": "workspace:*",
     "@sharpee/stdlib": "workspace:*",
+    "@sharpee/text-blocks": "workspace:*",
     "@sharpee/world-model": "workspace:*"
   },
   "devDependencies": {

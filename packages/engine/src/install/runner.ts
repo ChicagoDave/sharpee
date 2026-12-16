@@ -27,9 +27,10 @@ import type { InstallContext, InstallStep, StoryInstallResult } from './context.
  */
 export function runInstallSteps(context: InstallContext, steps: readonly InstallStep[]): StoryInstallResult {
   for (const step of steps) step.run(context);
-  const { narrativeSettings, player, metadata, implicitActions } = context.draft;
+  const { narrativeSettings, player, metadata, implicitActions, brackets } = context.draft;
   if (!narrativeSettings) throw new Error('The story installed without narrativeSettings');
   if (!player) throw new Error('The story installed without a player');
   if (!metadata) throw new Error('The story installed without metadata');
-  return { story: context.story, narrativeSettings, player, metadata, implicitActions };
+  if (!brackets) throw new Error('The story installed without its bracket options');
+  return { story: context.story, narrativeSettings, player, metadata, implicitActions, brackets };
 }

@@ -1,7 +1,7 @@
 {
   "name": "@sharpee/text-blocks",
   "version": "5.8.1",
-  "description": "Pure interfaces for structured text output (ITextBlock, IDecoration)",
+  "description": "Structured text output (ITextBlock, IDecoration), the bracket reader and the plain-text rule",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -14,6 +14,10 @@
   "scripts": {
     "build": "tsc && tsc -p tsconfig.esm.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:tests": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:ci": "vitest run",
+    "test:watch": "vitest",
     "clean": "rimraf dist dist-esm tsconfig.tsbuildinfo tsconfig.esm.tsbuildinfo",
     "lint": "eslint src --ext .ts",
     "build:npm": "tsc --outDir dist"

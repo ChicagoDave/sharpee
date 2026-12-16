@@ -27,7 +27,7 @@
  */
 
 import { type EntityId, type IEntity } from '@sharpee/core';
-import { type IDecoration, type ITextBlock } from '@sharpee/text-blocks';
+import { type BracketReadOptions, type IDecoration, type ITextBlock } from '@sharpee/text-blocks';
 
 // ---------------------------------------------------------------------------
 // Agreement surface
@@ -503,6 +503,14 @@ export interface RenderContext {
    * render paths that don't supply it are unaffected.
    */
   readonly position?: RenderPosition;
+  /**
+   * The story's registered bracket names and what to do about a bracket
+   * outside them (ADR-414 D4). The engine sets it for every message, and the
+   * template parser hands it to the bracket reader. OPTIONAL, as the seams
+   * above are: without it only the platform's own names are decorations and
+   * an unregistered bracket is kept as typed with nothing said.
+   */
+  readonly brackets?: BracketReadOptions;
 }
 
 /** Code that emits a phrase from world state. May return `Empty`. */

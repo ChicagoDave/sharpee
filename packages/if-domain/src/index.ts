@@ -52,6 +52,8 @@ export * from './sound/index.js';
 
 // Phrase algebra — language-neutral phrase contracts (ADR-192)
 export * from './phrase.js';
+// Prose with brackets → a phrase (ADR-414 D1)
+export * from './prose-phrase.js';
 
 // Room-description snippet contracts (ADR-209)
 export * from './snippets.js';

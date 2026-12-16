@@ -30,6 +30,7 @@ import type { ISemanticEvent } from '@sharpee/core';
 import type { WorldModel, IFEntity } from '@sharpee/world-model';
 import type { StandardActionRegistry } from '@sharpee/stdlib';
 import type { LanguageProvider, Parser } from '@sharpee/if-domain';
+import type { BracketReadOptions } from '@sharpee/text-blocks';
 import type { Story, StoryConfig } from './story.js';
 import type { NarrativeSettings } from '../types.js';
 
@@ -54,11 +55,15 @@ export interface StoryInstallDraft {
   metadata?: StoryMetadata;
   /** Set by `implicit-actions`; absent when the config sets none. */
   implicitActions?: StoryConfig['implicitActions'];
+  /** Set by `browser-classes`: the options every bracket read for the story is given. */
+  brackets?: BracketReadOptions;
 }
 
 /** What the engine adopts once every step has run. */
 export interface StoryInstallResult {
   readonly story: Story;
+  /** The story's registered bracket names and its warning for a bracket outside them (ADR-414 D4). */
+  readonly brackets: BracketReadOptions;
   readonly narrativeSettings: NarrativeSettings;
   readonly player: IFEntity;
   readonly metadata: StoryMetadata;

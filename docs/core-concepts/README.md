@@ -34,7 +34,7 @@ Twenty-nine packages under `packages/`. Grouped by what they are for, not by dep
 
 **`@sharpee/if-services`** — Runtime *service* interfaces that need access to the world model, deliberately separated from `if-domain`'s pure domain types. `IPerceptionService` lives here: the interface the engine accepts and stdlib implements.
 
-**`@sharpee/text-blocks`** — Interfaces only for structured text output — `ITextBlock`, `IDecoration`, and type guards — with no runtime dependencies. It is the shape the engine's prose pipeline produces and every client consumes.
+**`@sharpee/text-blocks`** — Structured text output: the interfaces (`ITextBlock`, `IDecoration`) and type guards for the shape the engine's prose pipeline produces and every client consumes, and the small code that belongs with that shape (ADR-414): the one bracket reader (`readBrackets`), the platform's default list of bracket names, the check of a story's own list (`checkBrowserClassNames`), and the one rule for prose read as plain text (`extractPlainText`). It depends on nothing, so the engine, a browser bundle and the Chord compiler all import it.
 
 **`@sharpee/media`** — Audio and media type definitions (ADR-138), types-only beyond `@sharpee/core`. Importing it activates TypeScript declaration merging so audio event keys join core's `EventDataRegistry`.
 

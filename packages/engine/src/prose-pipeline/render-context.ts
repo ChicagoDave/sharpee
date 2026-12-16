@@ -23,6 +23,7 @@
  */
 
 import type { EntityId, IEntity } from '@sharpee/core';
+import type { BracketReadOptions } from '@sharpee/text-blocks';
 import type {
   LocaleSettings,
   Mentioned,
@@ -237,6 +238,9 @@ export type RenderContextFactory = (
  * @param narrative the player id + narrative person for verb agreement (ADR-199 §4 B)
  * @param textState the persistent text-state store backing `Choice` (ADR-196 §4);
  *   defaults to the empty store for world-less / string-path callers
+ * @param brackets the installed story's bracket options (ADR-414 D4), put on
+ *   every context so the template parser reads brackets with them; absent
+ *   when no story is installed
  * @returns a factory that yields a `RenderContext` for a message's params
  */
 export function createRenderContextFactory(
@@ -244,6 +248,7 @@ export function createRenderContextFactory(
   settings: LocaleSettings,
   narrative: NarrativeAgreement,
   textState: TextStateStore = new EmptyTextStateStore(),
+  brackets?: BracketReadOptions,
 ): RenderContextFactory {
   // Per-turn seams: shared across every message rendered this turn. `textState`
   // is the ONE persistent seam (ADR-196) — it lives in the world capability, not
@@ -266,5 +271,6 @@ export function createRenderContextFactory(
     textState,
     contribute,
     slotContributions,
+    ...(brackets ? { brackets } : {}),
   });
 }

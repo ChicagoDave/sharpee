@@ -6,8 +6,8 @@
  * `ITextBlock`'s decorated content tree into a plain string.
  *
  * Public interface:
- *  - `flattenContent(content)` — recursive concat of string nodes,
- *    stripping decoration wrappers (preserving their inner content).
+ *  - `flattenContent(content)` — the content's plain text, by the one
+ *    rule `@sharpee/text-blocks` holds (`extractPlainText`).
  *
  * Originally lived inside `platform-rules.ts`; extracted here as part
  * of the ADR-163 R1 rewrite (rule machinery removed; this helper kept
@@ -16,23 +16,19 @@
  * @see ADR-163 — Channel-Service Platform — §6, §14
  */
 
-import type { TextContent } from '@sharpee/text-blocks';
+import { extractPlainText, type TextContent } from '@sharpee/text-blocks';
 
 /**
  * Flatten a `TextContent` array to a plain string.
  *
- * Recursively concatenates string nodes and strips decoration wrappers
- * (preserving their inner content). Side-effect-free; safe to call
- * inside producer closures.
+ * The rule is `extractPlainText`'s, in `@sharpee/text-blocks`, the one rule
+ * every text surface shares (ADR-414 D7): a styled run reads as its words;
+ * `[br]`, `center`, `right` and `indent` each start a new line; `[p]` leaves
+ * a blank line. Side-effect-free; safe to call inside producer closures.
+ *
+ * @param content the content of a block, a prose entry or a decoration
+ * @returns its plain text
  */
 export function flattenContent(content: ReadonlyArray<TextContent>): string {
-  let out = '';
-  for (const node of content) {
-    if (typeof node === 'string') {
-      out += node;
-    } else {
-      out += flattenContent(node.content);
-    }
-  }
-  return out;
+  return extractPlainText(content);
 }

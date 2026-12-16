@@ -10,11 +10,12 @@ Text blocks, decorations, rendering.
 /**
  * @sharpee/text-blocks
  *
- * Pure interfaces for structured text output.
- * No runtime dependencies - types only.
+ * The interfaces of structured text output, and the core block keys.
+ * This file holds types and one constant; the package's code (the bracket
+ * reader, the plain-text rule) lives under `brackets/`.
  *
- * @see ADR-096: Text Service Architecture
- * @see ADR-091: Text Decorations
+ * @see ADR-133: Structured Text Output
+ * @see ADR-174: Decoration and Prose Pipeline
  */
 /**
  * Content within a text block - either plain string or decorated content.
@@ -317,16 +318,259 @@ export declare function isRoomBlock(block: ITextBlock): boolean;
  * Check if a block is an action-related block.
  */
 export declare function isActionBlock(block: ITextBlock): boolean;
+```
+
+### brackets/reader
+
+```typescript
 /**
- * Extract plain text from TextContent, stripping all decorations.
+ * The bracket reader — prose holding `[name:words]` brackets becomes a
+ * `TextContent[]` tree of plain strings and decorations.
+ *
+ * Purpose: the one reader of bracket decorations (ADR-414 D8). The engine's
+ * inline path, the phrase template parser, every place prose is bound as a
+ * value and the Chord compiler all call it, so none can disagree about what
+ * a bracket is.
+ *
+ * Public interface: `readBrackets(text, options?)`, `BracketReadOptions`,
+ * `UnregisteredBracket`. Pure: the same text and options give the same tree.
+ *
+ * Owner context: `@sharpee/text-blocks`. It depends on nothing, so a
+ * browser bundle and the Chord compiler can both import it.
+ *
+ * INVARIANT: every decoration this reader returns carries either
+ * `sharpee-<a platform name>` or a name in `options.registered`. A bracket
+ * with any other name is returned as the text it was written as (ADR-414
+ * D2, D4), so no unregistered name ever reaches the page as a class.
+ *
+ * @see ADR-174 — one decoration mechanism, a span with one class
+ * @see ADR-183 — a value (`[center=50:…]`) and the two voids (`[br]`, `[p]`)
+ * @see ADR-414 — registered names; the reader's home
+ */
+import type { TextContent } from '../types.js';
+/**
+ * A bracket whose name is in neither the platform's list nor the story's.
+ */
+export interface UnregisteredBracket {
+    /** The name as written between `[` and `:` (before any `=value`). */
+    readonly name: string;
+    /** The whole bracket as written, from `[` to its `]`. */
+    readonly source: string;
+    /** Where the bracket's `[` sits in the text handed to `readBrackets`. */
+    readonly index: number;
+}
+/**
+ * What a caller tells the reader about the story it is reading for.
+ */
+export interface BracketReadOptions {
+    /**
+     * The story's own registered class names (ADR-414 D3, D4). The platform's
+     * default list is always in force and is not repeated here. Absent means
+     * the story registered none.
+     */
+    readonly registered?: ReadonlySet<string>;
+    /**
+     * Called once for each bracket whose name is in neither list. The reader
+     * keeps such a bracket as typed whether or not this is given; a running
+     * game logs a warning here, and the Chord compiler reports an error.
+     */
+    readonly onUnregistered?: (bracket: UnregisteredBracket) => void;
+}
+/**
+ * Read the brackets in a piece of prose.
+ *
+ * `[name:words]` becomes a decoration when `name` is a platform name (class
+ * `sharpee-<name>`) or a registered one (class `name`); its words are read
+ * in turn, so brackets nest. `[name=value:words]` carries `value` beside the
+ * class. `[br]` and `[p]` are decorations with no words. `\[`, `\]` and `\\`
+ * give the character.
+ *
+ * Left as typed:
+ *  - a bracket whose name is in neither list, which is also reported through
+ *    `options.onUnregistered`. Nothing inside it is read;
+ *  - a `[` with no matching `]`;
+ *  - a bracket with no colon that is not `[br]` or `[p]`.
+ *
+ * A bracket with an empty name (`[:words]`) gives its words with no
+ * decoration around them.
+ *
+ * @param text the prose as the author wrote it
+ * @param options the story's registered names and what to do about a
+ *   bracket outside them
+ * @returns plain strings and decorations, in reading order
+ */
+export declare function readBrackets(text: string, options?: BracketReadOptions): TextContent[];
+```
+
+### brackets/resolver
+
+```typescript
+/**
+ * Class-name resolver — the name written in a bracket becomes the class a
+ * page is given, or nothing.
+ *
+ * Public interface: `resolveClassName`. The reader calls it for every
+ * bracket with a name, so the class on the wire is ready for a renderer.
+ *
+ * Owner context: `@sharpee/text-blocks` — the bracket reader.
+ *
+ * @see ADR-174 §Platform vs author classes
+ * @see ADR-414 D2, D5 — a name is a class only if it is registered
+ */
+/**
+ * Resolve the name written in a bracket to its class.
+ *
+ * A platform name gets the `sharpee-` prefix. A name the story registered
+ * is the class as written. Any other name is no class at all: nobody
+ * registers a name beginning `sharpee-`, so a platform class spelled out in
+ * full (`sharpee-verbatim`) lands here too (ADR-414 D5).
+ *
+ * @param rawName the name as written between `[` and `:`, e.g. `em`, `gilt`
+ * @param registered the story's own registered names, if it has any
+ * @returns the class for `IDecoration.className`; the empty string for an
+ *   empty name (the reader gives such a bracket's words with no decoration);
+ *   null when the name is in neither list
+ */
+export declare function resolveClassName(rawName: string, registered?: ReadonlySet<string>): string | null;
+```
+
+### brackets/platform-vocabulary
+
+```typescript
+/**
+ * Platform decoration vocabulary — the closed list of bracket names the
+ * platform styles, each given the `sharpee-` prefix as a class. It is the
+ * default list of ADR-414 D2: a story adds names of its own, and a bracket
+ * whose name is in neither list is no decoration.
+ *
+ * Public interface: `PLATFORM_VOCABULARY` and `PLATFORM_VOCABULARY_NAMES`
+ * (the list), `VOID_MACROS` (the names written with no words),
+ * `LINE_START_NAMES` and `BLANK_LINE_NAMES` (the names a surface with no
+ * stylesheet answers with a line break, ADR-414 D7).
+ *
+ * Owner context: `@sharpee/text-blocks` — the bracket reader.
+ *
+ * @see ADR-174 §Closed platform vocabulary
+ * @see ADR-414 D2, D7, D8
+ */
+declare const VOCABULARY_NAMES: readonly ["em", "strong", "u", "st", "code", "super", "sub", "item", "npc", "room", "direction", "command", "quote", "color-red", "color-blue", "color-green", "color-yellow", "color-magenta", "color-cyan", "color-white", "color-grey", "color-black", "bgcolor-red", "bgcolor-blue", "bgcolor-green", "bgcolor-yellow", "bgcolor-magenta", "bgcolor-cyan", "bgcolor-white", "bgcolor-grey", "bgcolor-black", "size-small", "size-large", "font-mono", "br", "p", "indent", "center", "right"];
+/**
+ * Names that take **no content** — written `[br]` / `[p]` (no colon). The
+ * parser treats a colon-less `[name]` as a void decoration iff `name` is
+ * listed here; any other colon-less bracket stays literal (ADR-174 AC-11).
+ *
+ * @see ADR-183 §1 — Vocabulary, §2 — Syntax
+ */
+export declare const VOID_MACROS: ReadonlySet<string>;
+/**
+ * Names whose span starts a new line on a surface with no stylesheet: the
+ * line break itself, and the three block layouts, which a browser draws
+ * each on its own line (ADR-414 D7).
+ */
+export declare const LINE_START_NAMES: ReadonlySet<string>;
+/** Names whose span leaves a blank line on a surface with no stylesheet (ADR-414 D7). */
+export declare const BLANK_LINE_NAMES: ReadonlySet<string>;
+/**
+ * Frozen set of every name the platform reserves under the `sharpee-`
+ * namespace. Adding a new entry requires both updating this list and
+ * shipping a corresponding `.sharpee-{name}` rule in the platform CSS.
+ */
+export declare const PLATFORM_VOCABULARY: ReadonlySet<string>;
+/**
+ * Type-level export of every recognised name; useful for tests that
+ * iterate the closed enumeration.
+ */
+export type PlatformVocabularyName = (typeof VOCABULARY_NAMES)[number];
+export declare const PLATFORM_VOCABULARY_NAMES: ReadonlyArray<PlatformVocabularyName>;
+export {};
+```
+
+### brackets/browser-classes
+
+```typescript
+/**
+ * The rules a story's own list of class names must keep (ADR-414 D3, D4, D5).
+ *
+ * Purpose: one check for a story's registered names, used by the Chord
+ * compiler on a `define browser classes` block and by the engine on a
+ * story's config, so a Chord story and a TypeScript story are held to the
+ * same rules.
+ *
+ * Public interface: `checkBrowserClassNames`, `BrowserClassProblem`,
+ * `BrowserClassRule`, `PLATFORM_CLASS_PREFIX`.
+ *
+ * Owner context: `@sharpee/text-blocks` — the bracket reader's registry.
+ */
+/** The prefix every platform class carries. No story name may begin with it (ADR-414 D5). */
+export declare const PLATFORM_CLASS_PREFIX = "sharpee-";
+/**
+ * Which rule a name broke:
+ *  - `spelling` — not lowercase letters, digits and hyphens, starting with a letter;
+ *  - `prefix` — begins `sharpee-`, which belongs to the platform;
+ *  - `platform` — already a platform name (a story restyles one in its
+ *    stylesheet, with no listing);
+ *  - `repeat` — listed earlier in the same list.
+ */
+export type BrowserClassRule = 'spelling' | 'prefix' | 'platform' | 'repeat';
+/** One name in a story's list that breaks a rule. */
+export interface BrowserClassProblem {
+    /** The name as listed. */
+    readonly name: string;
+    /** Its place in the list handed to `checkBrowserClassNames`. */
+    readonly index: number;
+    /** The first rule it broke, in the order `BrowserClassRule` gives them. */
+    readonly rule: BrowserClassRule;
+    /** For `repeat`: the place of the earlier listing. */
+    readonly firstIndex?: number;
+}
+/**
+ * Check a story's own list of class names.
+ *
+ * @param names the list, in the order the story gave it
+ * @returns one problem for each name that breaks a rule, in list order;
+ *   empty when the list may be registered as it stands
+ */
+export declare function checkBrowserClassNames(names: ReadonlyArray<string>): BrowserClassProblem[];
+```
+
+### brackets/plain-text
+
+```typescript
+/**
+ * Prose read as plain text — what a surface with no stylesheet prints for a
+ * run of text content (ADR-414 D7).
+ *
+ * Purpose: the one rule every text surface shares. The command line, the
+ * banner's title and description, a transcript's claim and a test tree's
+ * claim all read prose through `extractPlainText`, so they cannot disagree
+ * about what a styled run says.
+ *
+ * Public interface: `extractPlainText`.
+ *
+ * Owner context: `@sharpee/text-blocks`, beside the list of names the rule
+ * is keyed on.
+ *
+ * The rule:
+ *  - `[br]`, and a `center`, `right` or `indent` span, each start a new line
+ *    (a span's own words sit on a line of their own);
+ *  - `[p]` leaves a blank line;
+ *  - spaces beside a break are dropped, as a browser drops them;
+ *  - every other class, and a chosen run, reads as its words.
+ * A break at the very start or the very end of the content prints nothing:
+ * there is no line to break from, or none to break to.
+ */
+import type { TextContent } from '../types.js';
+/**
+ * Read text content as the plain text a surface with no stylesheet prints.
  *
  * @example
- * const text = extractPlainText([
- *   'You take ',
- *   { className: 'sharpee-item', content: ['the sword'] },
- *   '.'
- * ]);
- * // Returns: "You take the sword."
+ * extractPlainText(['You take ', { className: 'sharpee-item', content: ['the sword'] }, '.']);
+ * // "You take the sword."
+ * extractPlainText(['Signs made', { className: 'sharpee-br', content: [] }, 'and mended.']);
+ * // "Signs made\nand mended."
+ *
+ * @param content the content of a block, a prose entry or a decoration
+ * @returns its words, with a line break where the rule above puts one
  */
 export declare function extractPlainText(content: ReadonlyArray<TextContent>): string;
 ```
@@ -337,20 +581,35 @@ export declare function extractPlainText(content: ReadonlyArray<TextContent>): s
 /**
  * @sharpee/text-blocks
  *
- * Pure interfaces for structured text output in Sharpee IF platform.
+ * Structured text output for the Sharpee IF platform: the shape the engine's
+ * prose pipeline produces and every client consumes (`ITextBlock`,
+ * `IDecoration`), and the small code that belongs with that shape.
  *
- * This package contains only TypeScript interfaces and type guards -
- * no runtime dependencies. It defines the contract between TextService
- * and clients (CLI, React, etc.).
+ * Public interface:
+ *  - the types and their guards;
+ *  - the bracket reader (`readBrackets`), the platform's default list of
+ *    bracket names, and the check of a story's own list
+ *    (`checkBrowserClassNames`) — ADR-414 D8;
+ *  - `extractPlainText`, the one rule for prose read as plain text (ADR-414 D7).
+ *
+ * Owner context: a contract package. INVARIANT: no dependencies and nothing
+ * tied to a runtime, so the engine, a browser bundle and the Chord compiler
+ * all import it.
  *
  * @packageDocumentation
- * @see ADR-096: Text Service Architecture
- * @see ADR-091: Text Decorations
+ * @see ADR-133: Structured Text Output
+ * @see ADR-174: Decoration and Prose Pipeline
+ * @see ADR-414: Brackets in Chord prose and registered class names
  */
 export type { TextContent, IDecoration, IChosen, ITextBlock, IBlockSource } from './types.js';
 export { CORE_BLOCK_KEYS } from './types.js';
 export { CORE_BLOCK_KEYS as BLOCK_KEYS } from './types.js';
-export { isDecoration, isChosen, isTextBlock, hasKeyPrefix, isStatusBlock, isRoomBlock, isActionBlock, extractPlainText, } from './guards.js';
+export { isDecoration, isChosen, isTextBlock, hasKeyPrefix, isStatusBlock, isRoomBlock, isActionBlock, } from './guards.js';
+export { readBrackets, type BracketReadOptions, type UnregisteredBracket } from './brackets/reader.js';
+export { resolveClassName } from './brackets/resolver.js';
+export { PLATFORM_VOCABULARY, PLATFORM_VOCABULARY_NAMES, VOID_MACROS, LINE_START_NAMES, BLANK_LINE_NAMES, type PlatformVocabularyName, } from './brackets/platform-vocabulary.js';
+export { checkBrowserClassNames, PLATFORM_CLASS_PREFIX, type BrowserClassProblem, type BrowserClassRule, } from './brackets/browser-classes.js';
+export { extractPlainText } from './brackets/plain-text.js';
 export declare const BLOCK_KEY_PREFIXES: {
     readonly STATUS: "status.";
     readonly ROOM: "room.";

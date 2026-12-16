@@ -38,6 +38,7 @@
   "dependencies": {
     "@sharpee/core": "workspace:*",
     "@sharpee/if-domain": "workspace:*",
+    "@sharpee/text-blocks": "workspace:*",
     "compromise": "14.20.0"
   },
   "devDependencies": {

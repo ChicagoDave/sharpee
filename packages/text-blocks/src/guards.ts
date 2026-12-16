@@ -87,25 +87,3 @@ export function isRoomBlock(block: ITextBlock): boolean {
 export function isActionBlock(block: ITextBlock): boolean {
   return hasKeyPrefix(block, 'action.');
 }
-
-/**
- * Extract plain text from TextContent, stripping all decorations.
- *
- * @example
- * const text = extractPlainText([
- *   'You take ',
- *   { className: 'sharpee-item', content: ['the sword'] },
- *   '.'
- * ]);
- * // Returns: "You take the sword."
- */
-export function extractPlainText(content: ReadonlyArray<TextContent>): string {
-  return content
-    .map((item) => {
-      if (typeof item === 'string') {
-        return item;
-      }
-      return extractPlainText(item.content);
-    })
-    .join('');
-}

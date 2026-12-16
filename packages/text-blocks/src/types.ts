@@ -1,11 +1,12 @@
 /**
  * @sharpee/text-blocks
  *
- * Pure interfaces for structured text output.
- * No runtime dependencies - types only.
+ * The interfaces of structured text output, and the core block keys.
+ * This file holds types and one constant; the package's code (the bracket
+ * reader, the plain-text rule) lives under `brackets/`.
  *
- * @see ADR-096: Text Service Architecture
- * @see ADR-091: Text Decorations
+ * @see ADR-133: Structured Text Output
+ * @see ADR-174: Decoration and Prose Pipeline
  */
 
 /**

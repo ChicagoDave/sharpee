@@ -13,8 +13,8 @@
  * @see ADR-133 (preserved): blocks have keys and structured content.
  */
 
-import type { ITextBlock, TextContent } from '@sharpee/text-blocks';
-import { parseDecorations } from './decorations/parser.js';
+import { readBrackets, type ITextBlock, type TextContent } from '@sharpee/text-blocks';
+import { passBracketOptions } from './bracket-scope.js';
 
 /**
  * Options for `createBlock`.
@@ -40,9 +40,9 @@ export interface CreateBlockOptions {
 /**
  * Create an `ITextBlock` from a key and a resolved template string.
  *
- * The template is fed through the bracket-decoration parser; templates
- * with no markers produce a single-string `content` array, matching
- * the existing no-op-decoration shape.
+ * The text is read by the one bracket reader (`@sharpee/text-blocks`,
+ * ADR-414 D8), with the installed story's registered names; text with no
+ * bracket gives a single-string `content` array.
  *
  * Pass `{ tight: true }` to mark this block as a continuation of the
  * preceding block (renderer collapses inter-block margin).
@@ -55,7 +55,9 @@ export function createBlock(
   text: string,
   opts?: CreateBlockOptions,
 ): ITextBlock {
-  const content: TextContent[] = parseDecorations(text);
+  // The installed story's registered names come from the render pass's
+  // scope (ADR-414 D4); outside a pass only platform names are decorations.
+  const content: TextContent[] = readBrackets(text, passBracketOptions());
   const block: ITextBlock = {
     key,
     content: content.length === 0 ? [''] : content,

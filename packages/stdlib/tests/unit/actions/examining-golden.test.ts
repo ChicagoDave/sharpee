@@ -372,6 +372,44 @@ describe('examiningAction (Golden Pattern)', () => {
       });
     });
 
+    // ADR-414 D1: a `detail` clause is author prose. The action stages it as
+    // the plain string the trait holds, brackets and all; the engine reads
+    // the brackets, with the story's registered names, when it renders.
+    test('stages a detail clause as the plain string the trait holds, brackets unread', () => {
+      const { world, object } = TestData.withObject('desk lamp', {
+        [TraitType.IDENTITY]: {
+          type: TraitType.IDENTITY,
+          description: 'An adjustable desk lamp.'
+        },
+        [TraitType.SWITCHABLE]: {
+          type: TraitType.SWITCHABLE,
+          isOn: true,
+          detailWhenOn: 'It burns with a [color-yellow:yellow] flame.'
+        }
+      });
+
+      const command = createCommand(IFActions.EXAMINING, { entity: object });
+      const events = executeWithValidation(examiningAction, createRealTestContext(examiningAction, world, command));
+
+      const examined = events.find((event) => event.type === 'if.event.examined');
+      expect((examined!.data as { params: { __slots__?: unknown } }).params.__slots__).toEqual({
+        detail: ['It burns with a [color-yellow:yellow] flame.'],
+      });
+    });
+
+    test('stages no detail slot when the thing has no clause to add', () => {
+      const { world, object } = TestData.withObject('desk lamp', {
+        [TraitType.IDENTITY]: { type: TraitType.IDENTITY, description: 'An adjustable desk lamp.' },
+        [TraitType.SWITCHABLE]: { type: TraitType.SWITCHABLE, isOn: false, detailWhenOn: 'It hums.' }
+      });
+
+      const command = createCommand(IFActions.EXAMINING, { entity: object });
+      const events = executeWithValidation(examiningAction, createRealTestContext(examiningAction, world, command));
+
+      const examined = events.find((event) => event.type === 'if.event.examined');
+      expect((examined!.data as { params: { __slots__?: unknown } }).params.__slots__).toBeUndefined();
+    });
+
     test('should examine readable object', () => {
       const { world, player, object } = TestData.withObject('crumpled note', {
         [TraitType.IDENTITY]: {

@@ -27,7 +27,7 @@
 import type { IOChannel, ProseEntry, ProseChannelId, IStoryEnding, LocationHeadingValue } from '@sharpee/if-domain';
 import { PREFERRED_LAYOUT_CHANNEL } from '@sharpee/if-domain';
 import type { IBlockSource, TextContent } from '@sharpee/text-blocks';
-import { CORE_BLOCK_KEYS } from '@sharpee/text-blocks';
+import { CORE_BLOCK_KEYS, extractPlainText } from '@sharpee/text-blocks';
 import { PLAYER_DIED_EVENT } from '../death/index.js';
 import { PROSE_CHANNEL_BY_BLOCK_KEY, BANNER_KEYS } from './keys.js';
 import { playerLocationHeading, readCapability } from './world-helpers.js';
@@ -37,19 +37,14 @@ import { diagnosticsChannel } from './diagnostics.js';
 import { ENGINE_VERSION } from '../actions/standard/version/engine-version.js';
 
 /**
- * Local copy of the `flattenContent` helper. stdlib intentionally does
- * not depend on `@sharpee/channel-service` (the engine composes that
- * with stdlib's registry; making stdlib reach back into the runtime
- * package would invert the dependency direction). The function is
- * small enough to inline.
+ * A block's content as plain text, by the one rule every text surface
+ * shares (`extractPlainText` in `@sharpee/text-blocks`, ADR-414 D7), so the
+ * banner's title and description read as the command line's prose does.
+ * stdlib does not depend on `@sharpee/channel-service`, whose
+ * `flattenContent` is the same call.
  */
 function flattenContent(content: ReadonlyArray<TextContent>): string {
-  let out = '';
-  for (const node of content) {
-    if (typeof node === 'string') out += node;
-    else out += flattenContent(node.content);
-  }
-  return out;
+  return extractPlainText(content);
 }
 
 /**

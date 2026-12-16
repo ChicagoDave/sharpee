@@ -15,9 +15,11 @@
  * module when the assertion core took one owner (ADR-340 D1).
  */
 import { describe, expect, it } from 'vitest';
+import { joinProseEntries } from '@sharpee/channel-service';
 import {
   checkChannelAssertion,
   channelsReferencedBy,
+  proseTextOf,
   resolveChannelPath,
 } from '../src/channel-assert.js';
 import type { Assertion } from '../src/types.js';
@@ -130,6 +132,45 @@ describe('a channel that carries prose entries is read as the text a player sees
         fieldName,
       ).toBe(false);
     }
+  });
+});
+
+describe('a claim reads a styled run as the command line prints it (ADR-414 D7)', () => {
+  const SIGN = {
+    content: [
+      { className: 'sharpee-center', content: ['THE SIGNWRITER'] },
+      { className: 'sharpee-right', content: ['est. 1887'] },
+      'Signs made',
+      { className: 'sharpee-br', content: [] },
+      'and mended.',
+      { className: 'sharpee-p', content: [] },
+      { chosen: true, content: ['No job ', { className: 'sharpee-em', content: ['too'] }, ' small.'] },
+    ],
+  };
+
+  it('reads the same text the command line prints for the entry', () => {
+    expect(proseTextOf(SIGN)).toBe('THE SIGNWRITER\nest. 1887\nSigns made\nand mended.\n\nNo job too small.');
+    expect(proseTextOf(SIGN)).toBe(joinProseEntries([SIGN]));
+  });
+
+  it('a claim quoting the words on one line passes, across a class and a chosen run', () => {
+    expect(checkChannelAssertion(contains('main', [], 'No job too small.'), captured({ main: [[SIGN]] })).passed).toBe(true);
+    expect(checkChannelAssertion(contains('main', [], 'est. 1887'), captured({ main: [[SIGN]] })).passed).toBe(true);
+  });
+
+  it('a claim that runs two lines together no longer matches: a break is a break', () => {
+    expect(checkChannelAssertion(contains('main', [], 'Signs madeand mended'), captured({ main: [[SIGN]] })).passed).toBe(false);
+    expect(checkChannelAssertion(contains('main', [], 'THE SIGNWRITERest. 1887'), captured({ main: [[SIGN]] })).passed).toBe(false);
+  });
+
+  it('a class name is still structure, not something the story said', () => {
+    expect(checkChannelAssertion(contains('main', [], 'sharpee-center'), captured({ main: [[SIGN]] })).passed).toBe(false);
+  });
+
+  it('a value with no text has none', () => {
+    expect(proseTextOf(null)).toBe('');
+    expect(proseTextOf(5)).toBe('');
+    expect(proseTextOf({ content: 'not a list' })).toBe('not a list');
   });
 });
 

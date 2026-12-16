@@ -27,6 +27,7 @@ import { setupTestEngine, setupTestEngineWithStory } from '../test-helpers/setup
 
 const INSTALL_ORDER = [
   'validate-config',
+  'browser-classes',
   'validate-opening',
   'emit-story-loading',
   'narrative-settings',
