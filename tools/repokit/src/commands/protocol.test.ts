@@ -199,6 +199,13 @@ describe('the phrase table the shells decode (ADR-415 D3)', () => {
     expect(fieldsOf('PhraseUse')).toEqual(['name', 'phrase', 'span', 'place']);
   });
 
+  it('carries the story’s phrasebooks, each entry the same shape as a phrase', () => {
+    expect(fieldsOf('Phrasebook')).toEqual(['name', 'entries']);
+    const [, csharp] = generateProtocolSources(root);
+    expect(csharp.source).toContain('IReadOnlyDictionary<string, ComposeStoryIRPhraseEntry>? Entries');
+    expect(csharp.source).toContain('IReadOnlyList<ComposeStoryIRPhrasebook>? Phrasebooks');
+  });
+
   it('emits the written forms, the strategy words and the places as closed sets', () => {
     const [swift, csharp] = generateProtocolSources(root);
     for (const word of ['thing-block', 'first-time', 'marker']) {

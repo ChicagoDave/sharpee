@@ -82,8 +82,13 @@
                     <!-- Word wrap on by default: a story's prose lines run long, and the
                      alternative is horizontal scrolling to read a sentence. View ▸ Word Wrap
                      turns it off. -->
-                <edit:TextEditor x:Name="Editor" Grid.Row="1" WordWrap="True"
-                                 ShowLineNumbers="True" />
+                <Panel Grid.Row="1">
+                    <edit:TextEditor x:Name="Editor" WordWrap="True"
+                                     ShowLineNumbers="True" />
+                    <!-- Over the editor, for the card under a line (ShellWindow.Phrases.cs); it
+                         has no background, so every click outside the card reaches the editor. -->
+                    <Canvas x:Name="EditorOverlay" ClipToBounds="True" />
+                </Panel>
             </Grid>
 
             <GridSplitter x:Name="RightSplitter" Grid.Column="1" Classes="vertical" />

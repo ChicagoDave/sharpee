@@ -277,6 +277,7 @@ public partial class ShellWindow : Window
         Editor.TextArea.TextView.BackgroundRenderers.Add(_brackets);
         Editor.TextArea.Caret.PositionChanged += (_, _) => RefreshBracketMatch();
         WireReveal();
+        WirePhrases();
         WireEditCheck();
 
         // The compose diagnostics surface (ADR-258 D5, ADR-409 D7.2): underlines in the
@@ -1020,12 +1021,13 @@ public partial class ShellWindow : Window
     internal IRTreeState IndexState => _irTree;
 
     /// <summary>
-    /// Redraws everything that follows the story's IR: the Index and the window title. Called
-    /// wherever the retention state changes, so neither can lag the other.
+    /// Redraws everything that follows the story's IR: the Index, the phrase pills and the
+    /// window title. Called wherever the retention state changes, so none can lag the others.
     /// </summary>
     private void RefreshFromIr()
     {
         RenderIndex();
+        ShowPhrases();
         // A failed compile keeps the last good IR, so the title stays with it (GH #188).
         ApplyWindowTitle(WindowTitle.For(_irTree.Display.Ir));
     }
@@ -1109,8 +1111,10 @@ public partial class ShellWindow : Window
         document.TextChanged += (_, _) =>
         {
             _edits++;
-            // A reload from disk replaces the text but leaves the document clean.
+            // A reload from disk replaces the text but leaves the document clean; its pills
+            // are laid again, the replacement having taken the old ones' anchors.
             if (!_reloading) MarkDirty(opened);
+            else LayPills(opened);
             // The macOS head re-highlights the whole document on every edit
             // (EditorViewController.textDidChange); so does this one.
             if (ReferenceEquals(Editor.Document, document)) RequestHighlight();
@@ -1125,6 +1129,7 @@ public partial class ShellWindow : Window
         };
 
         _documents.Add(opened);
+        LayPills(opened);
         StartWatching(opened);
         SwitchToDocument(_documents.Count - 1);
 
@@ -1172,6 +1177,7 @@ public partial class ShellWindow : Window
         }
 
         StopWatching(document);
+        _pills.Forget(document.Document);
         _documents.RemoveAt(index);
 
         if (_documents.Count == 0)
@@ -1196,6 +1202,8 @@ public partial class ShellWindow : Window
     {
         _editCheck.Drop();
         foreach (var document in _documents) StopWatching(document);
+        _pills.Clear();
+        ClosePhraseCard();
         _documents.Clear();
     }
 
@@ -1878,7 +1886,7 @@ public partial class ShellWindow : Window
 
         _composeRun = run;
         // A clean compile replaces the Index's IR; a failed one keeps the last good one, stale.
-        _irTree.Apply(story, result.Ir);
+        _irTree.Apply(story, result.Ir, run.ComposedContent);
         RefreshFromIr();
         StatusText.Text = exit == 0 ? "check ok" : $"check failed ({exit})";
         BuildPill.Text = exit == 0 ? "gate-clean" : "gate errors";

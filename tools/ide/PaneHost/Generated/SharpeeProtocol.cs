@@ -329,6 +329,10 @@ public sealed record ComposeStoryIR
     /// <summary>The phrase table, and every place a phrase name is used (ADR-415 D3).</summary>
     [JsonPropertyName("phrases")]
     public ComposeStoryIRPhraseBook? Phrases { get; init; }
+
+    /// <summary>The story's phrasebooks: a phrasebook entry's name is one more place a name is written.</summary>
+    [JsonPropertyName("phrasebooks")]
+    public IReadOnlyList<ComposeStoryIRPhrasebook>? Phrasebooks { get; init; }
 }
 
 /// <summary>Story-block metadata: the title, plus the header fields the shells read.</summary>
@@ -628,6 +632,17 @@ public enum ComposeStoryIRPhrasePlace
 
     [JsonStringEnumMemberName("marker")]
     Marker,
+}
+
+/// <summary>One phrasebook: its name and the entries the story itself defines.</summary>
+public sealed record ComposeStoryIRPhrasebook
+{
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+
+    /// <summary>Present only for a phrasebook the story defines; keyed by the phrase's name.</summary>
+    [JsonPropertyName("entries")]
+    public IReadOnlyDictionary<string, ComposeStoryIRPhraseEntry>? Entries { get; init; }
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]

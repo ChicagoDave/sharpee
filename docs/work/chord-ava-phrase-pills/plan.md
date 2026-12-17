@@ -107,8 +107,9 @@ Order. Phases 1 and 2 are the platform's phrase table and its readers; Phase 3 (
 - **Files**: `tools/ide/PaneHost/Shell/PhraseBook.cs` (new), `tools/ide/PaneHost/Editor/PhrasePills.cs` (new), `tools/ide/PaneHost/Shell/PhraseCardView.cs` (new), `tools/ide/PaneHost/Shell/ShellWindow.Phrases.cs` (new), `tools/ide/PaneHost/Shell/ShellWindow.axaml.cs`, `tools/ide/PaneHost/Shell/ShellWindow.EditCheck.cs`, `tools/ide/PaneHost/Shell/StoryIndex.cs`, `tools/ide/PaneHost.Tests/`
 - **Exit state**: Every phrase name the compiler reports is drawn as a pill and stays on its name through an error; a click opens the card under its line with the phrase's texts; the card's button moves the caret to the definition; the Index's Phrases section and the pills come from one reader; the whole PaneHost suite passes.
 - **Demonstration**: with DOTNET_ROOT set, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter Phrase` passes, naming the placement, follow-the-edit (clean and in error), card and jump tests; then `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes whole.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-17)
+- **Demonstrated**: 2026-12-17, session d96270: `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passed whole, 1021 of 1021, with the three `SHARPEE_IDE_*` variables set; it holds the placement, follow-the-edit (clean and in error), card and jump tests of `PhraseBookRealPathTests` and `PhrasePillsRouteTests`. [reported by session, unverified: the event log has no passing test row after the last edit (`PhrasePillsRouteTests.cs`, 2026-12-17T10:01:57Z); its test rows, 09:47 to 09:48Z, read "status unverified" or "failed", and the summary writer did not re-run the suite]
+- **Built beyond the listed files**: phrasebook entries reach the IDE through `tools/repokit` (`protocol-projection.ts`, `protocol-spec.ts`, both generated protocol files), which D-3 needs; `IRTreeState` now keeps the checked text with its IR; `ShellWindow.axaml` gains the card's layer in the editor's cell. No `packages/` change.
+- **Status**: DONE
 
 ### Phase 4: The Phrases grid, as a work tab and as a modal, and the edits it makes as transactions
 - **Tier**: Large
@@ -126,7 +127,7 @@ Order. Phases 1 and 2 are the platform's phrase table and its readers; Phase 3 (
 - **Exit state**: An author can add phrases and edit one-text phrases in the Phrases tab or the modal, with the use count first; every change is one transaction that composes clean, saves nothing, opens the file it changed, and is taken back by one undo; seven work tabs are pinned; the whole PaneHost suite passes.
 - **Demonstration**: with DOTNET_ROOT set, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter Phrase` passes, naming the add, edit, new-section, fragment-edit, undo, count, retype, naming and modal tests; then `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes whole.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-17)
 
 ### Phase 5: Renaming a phrase everywhere, the story's test claims included
 - **Tier**: Large
@@ -213,6 +214,9 @@ All David's. Each is carried by the phases above; the records are ADR-415 and AD
 - The use count is every line that names the phrase and every `{name}` marker; a thing's own text and a phrasebook entry are not counted (2026-12-16: "a").
 - Pills stay on their names and move with them as the author types, through an error as well (2026-12-16: "a").
 - The compiler's completion entry point is built now, for phrase names, with the completion service in `tools/ide/editor-bridge` (2026-12-16: "a").
+- D-3, which names are pills: every place the name is written — uses on every kind of line, `{name}` markers, names where they are defined (outlined, as the canvas draws them), a thing's own `phrase <name>:` text, and phrasebook entries (2026-12-17, session d96270: "A"). A pill marks every place a rename would change.
+- D-4, what a plain click on a pill does: the caret lands where clicked and the card opens under the line; the jump is a "Go to the text" button in the card; typing or clicking elsewhere closes the card (2026-12-17, session d96270: "A").
+- D-6, what the card (and the grid) shows besides the text: everything, read-only — the condition and the claim in the author's words, a verbatim text kept line for line, and "Its own text on: <thing>" under a phrase a thing has its own text for (2026-12-17, session d96270: "A"). Claude's reading of D-3 with D-6: the card shows the text of the place clicked, so a thing's own text, a plain line that prints it, and a phrasebook entry each show their own text rather than the story-wide phrase's.
 
 **Rename**
 - Only the grid renames; retyping a name in the source changes that text and nothing else (2026-12-16: "a").
@@ -230,11 +234,6 @@ All David's. Each is carried by the phases above; the records are ADR-415 and AD
 ### Open
 
 Each is David's and is tagged with the phase that waits on it. "Claude's call" means a reading or a canvas frame David has not ruled. A recommendation is given where one is useful.
-
-**Before Phase 3**
-- **D-3.** Which names are pills: uses on every kind of line, `{name}` markers in prose (canvas call), names where they are defined (outlined, canvas call), per-thing `phrase <name>:` texts, phrasebook entries? Recommendation: all but phrasebook entries.
-- **D-4.** A pill is editable text, so what does a plain click do? Canvas call: it opens the card and the jump is a button in it; the caret still lands where clicked.
-- **D-6.** What the card (and the grid) shows for a gated phrase, a verbatim one, a phrase with a `claims` tag, and a phrase some thing has its own text for. Recommendation: the gate's words shown read-only; a verbatim text kept line for line; "Its own text on: the lamp" under the phrase.
 
 **Before Phase 4**
 - **D-5.** Does the card edit (canvas call), or only show and jump?

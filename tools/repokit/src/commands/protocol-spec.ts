@@ -115,6 +115,7 @@ export const PROTOCOL_SPEC: ProtocolSpec = {
     { ts: 'IdeIRPhraseWritten', as: 'PhraseWritten', nestUnder: 'ComposeStoryIR' },
     { ts: 'IdeIRPhraseStrategy', as: 'PhraseStrategy', nestUnder: 'ComposeStoryIR' },
     { ts: 'IdeIRPhrasePlace', as: 'PhrasePlace', nestUnder: 'ComposeStoryIR' },
+    { ts: 'IdeIRPhrasebook', as: 'Phrasebook', nestUnder: 'ComposeStoryIR' },
     // ADR-321 — the world-index document. `WorldIndexResponse`, the union of
     // these two, is not a root: a union of records has no native form, and a
     // reader looks at `ok` to choose which one to decode.

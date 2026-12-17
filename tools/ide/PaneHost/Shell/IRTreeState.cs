@@ -20,7 +20,8 @@ namespace PaneHost.Shell;
 /// <param name="Ir">The IR to index, or null when there is none.</param>
 /// <param name="Stale">True when <paramref name="Ir"/> is retained over source that has since failed to compile.</param>
 /// <param name="EmptyReason">Why there is nothing to show; null when <paramref name="Ir"/> is set.</param>
-public sealed record IRTreeDisplay(ComposeStoryIR? Ir, bool Stale, string? EmptyReason);
+/// <param name="SourceText">The story text <paramref name="Ir"/> was compiled from, when it came from a check of a buffer; null when it came from a build.</param>
+public sealed record IRTreeDisplay(ComposeStoryIR? Ir, bool Stale, string? EmptyReason, string? SourceText = null);
 
 /// <summary>The retention state machine; pure, so its rules are tested without a window.</summary>
 public sealed class IRTreeState
@@ -35,13 +36,14 @@ public sealed class IRTreeState
     private ComposeStoryIR? _ir;
     private bool _stale;
     private bool _failed;
+    private string? _sourceText;
 
     /// <summary>The story the retained IR (or empty state) belongs to.</summary>
     public string? StoryFile { get; private set; }
 
     /// <summary>What the Index should show now.</summary>
     public IRTreeDisplay Display => _ir is { } ir
-        ? new IRTreeDisplay(ir, _stale, null)
+        ? new IRTreeDisplay(ir, _stale, null, _sourceText)
         : new IRTreeDisplay(null, false, _failed ? NeverCompiledReason : NotYetCheckedReason);
 
     /// <summary>
@@ -51,12 +53,14 @@ public sealed class IRTreeState
     /// </summary>
     /// <param name="storyFile">The story the compile was of.</param>
     /// <param name="ir">The IR it produced, or null when it failed (or the pipeline did).</param>
-    public void Apply(string storyFile, ComposeStoryIR? ir)
+    /// <param name="sourceText">The buffer the check read, kept with the IR it produced; null for a build's IR.</param>
+    public void Apply(string storyFile, ComposeStoryIR? ir, string? sourceText = null)
     {
         if (ir is not null)
         {
             StoryFile = storyFile;
             _ir = ir;
+            _sourceText = sourceText;
             _stale = false;
             _failed = false;
             return;

@@ -54,6 +54,15 @@ export interface IdeStoryIR {
   actions?: IdeIRActionDef[];
   /** The phrase table, and every place a phrase name is used (ADR-415 D3). */
   phrases?: IdeIRPhrases;
+  /** The story's phrasebooks: a phrasebook entry's name is one more place a name is written. */
+  phrasebooks?: IdeIRPhrasebook[];
+}
+
+/** One phrasebook: its name and the entries the story itself defines. */
+export interface IdeIRPhrasebook {
+  name: string;
+  /** Present only for a phrasebook the story defines; keyed by the phrase's name. */
+  entries?: Record<string, IdeIRPhraseName>;
 }
 
 /** Story-block metadata: the title, plus the header fields the shells read. */

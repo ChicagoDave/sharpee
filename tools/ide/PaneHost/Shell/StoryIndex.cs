@@ -240,23 +240,12 @@ internal static class StoryIndex
     }
 
     /// <summary>
-    /// The phrases an author actually wrote, in the default locale. A dotted key is a
-    /// platform id from lowering prose (`hall.description`), not an authored name.
+    /// The phrases the Index lists, read through <see cref="PhraseBook"/> so the Index and the
+    /// editor's pills cannot disagree. A phrase without a span is still a phrase the author
+    /// wrote, just one this reader cannot locate.
     /// </summary>
-    private static IEnumerable<IndexRow> AuthoredPhrases(ComposeStoryIR ir)
-    {
-        if (ir.Phrases is not { } phrases
-            || !phrases.Locales.TryGetValue(phrases.DefaultLocale, out var book))
-            yield break;
-
-        foreach (var entry in book)
-        {
-            if (entry.Key.Contains('.')) continue;
-            // A phrase without a span is still a phrase the author wrote, just one this
-            // reader cannot locate.
-            yield return new IndexRow(entry.Key, null, true, SpanOf(entry.Value.Span));
-        }
-    }
+    private static IEnumerable<IndexRow> AuthoredPhrases(ComposeStoryIR ir) =>
+        PhraseBook.From(ir).Declared.Select(p => new IndexRow(p.Key, null, true, SpanOf(p.Entry.Span)));
 
     /// <summary>
     /// What a thing answers to besides its name: its aka words, and the forms the compiler

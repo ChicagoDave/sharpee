@@ -192,6 +192,9 @@ struct ComposeStoryIR: Codable, Equatable, Sendable {
     let actions: [ComposeStoryIR.ActionDef]?
     /// The phrase table, and every place a phrase name is used (ADR-415 D3).
     let phrases: ComposeStoryIR.PhraseBook?
+    /// The story's phrasebooks: a phrasebook entry's name is one more place a name is
+    /// written.
+    let phrasebooks: [ComposeStoryIR.Phrasebook]?
 
     /// Story-block metadata: the title, plus the header fields the shells read.
     struct Meta: Codable, Equatable, Sendable {
@@ -367,6 +370,13 @@ struct ComposeStoryIR: Codable, Equatable, Sendable {
     enum PhrasePlace: String, Codable, Equatable, Sendable {
         case line
         case marker
+    }
+
+    /// One phrasebook: its name and the entries the story itself defines.
+    struct Phrasebook: Codable, Equatable, Sendable {
+        let name: String
+        /// Present only for a phrasebook the story defines; keyed by the phrase's name.
+        let entries: [String: ComposeStoryIR.PhraseEntry]?
     }
 }
 
