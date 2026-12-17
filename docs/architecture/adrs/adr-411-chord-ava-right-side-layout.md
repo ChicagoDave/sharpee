@@ -63,6 +63,8 @@ The editor and the right column start at half the window's width each, and the a
 
 Today the window is a 40 px rail with two buttons (the project pane, the bottom panel), a 220 px project pane, the editor and a 440 px right column, and Index is already a right-hand tab (`ShellWindow.axaml`). So the project list is what moves, and both rail buttons go: the top group's fold replaces one, and the other toggled a panel that no longer exists.
 
+*(Amended 2026-12-17 by ADR-415 D5, at its acceptance: the work tabs are seven. Phrases is added, a grid of every phrase with its count of uses, its name and its text; the same grid also opens as a modal over the right column. David, 2026-12-16, on issue 932: "the modal would be a shortcut key combo and the tab is just there". Where Phrases sits among the tabs is a decision of ADR-415's plan and is not made here. Not yet built.)*
+
 ### D3 — Tests is two tabs: Lines and Cards
 
 Inside Tests, the lines outline and the cards are two tabs. The Cards tab's title always names the line it shows: `Cards (main line)`. David, after comparing a band above the cards, an open drop-down, a side panel and tabs: "I prefer the tab, but it should be a permanent tab title Cards (line-name)".
