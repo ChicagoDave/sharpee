@@ -48,7 +48,7 @@ import { ChordDataTrait } from './chord-data-trait.js';
 import { BuildContext } from './build/context.js';
 import { WORLD_BUILD_STEPS } from './build/steps.js';
 import { ENGINE_READY_STEPS } from './build/engine-ready/steps.js';
-import { phraseText, rewriteSnippetMarkers, snippetMarkerTest } from './build/snippets.js';
+import { phraseText, rewriteSnippetMarkers, snippetMarkersOf } from './build/snippets.js';
 import { storyOracle } from './build/characters.js';
 import { ChordDetailTrait } from './build/detail-channels.js';
 import { extendGrammar } from './build/grammar.js';
@@ -336,10 +336,9 @@ export class ChordStory implements Story {
       if (e.descriptionKey) descriptionKeys.add(e.descriptionKey);
       if (e.initialDescriptionKey) descriptionKeys.add(e.initialDescriptionKey);
     }
-    const isMarker = snippetMarkerTest(this.ir);
     for (const [key, phrase] of Object.entries(table)) {
       const template = templateFor(phrase);
-      registry.addMessage(key, descriptionKeys.has(key) ? rewriteSnippetMarkers(template, isMarker) : template);
+      registry.addMessage(key, descriptionKeys.has(key) ? rewriteSnippetMarkers(template, snippetMarkersOf(this.ir, key)) : template);
     }
     // A sound says what its declaration wrote and nothing else. Each tier the
     // engine can deliver gets the sound's own line, registered empty where

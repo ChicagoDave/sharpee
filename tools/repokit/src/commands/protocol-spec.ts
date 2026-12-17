@@ -109,6 +109,12 @@ export const PROTOCOL_SPEC: ProtocolSpec = {
     { ts: 'IdeIRActionDef', as: 'ActionDef', nestUnder: 'ComposeStoryIR' },
     { ts: 'IdeIRPhrases', as: 'PhraseBook', nestUnder: 'ComposeStoryIR' },
     { ts: 'IdeIRPhraseName', as: 'PhraseEntry', nestUnder: 'ComposeStoryIR' },
+    // ADR-415 D3 — each phrase's texts, and every use of a phrase name.
+    { ts: 'IdeIRPhraseText', as: 'PhraseText', nestUnder: 'ComposeStoryIR' },
+    { ts: 'IdeIRPhraseUse', as: 'PhraseUse', nestUnder: 'ComposeStoryIR' },
+    { ts: 'IdeIRPhraseWritten', as: 'PhraseWritten', nestUnder: 'ComposeStoryIR' },
+    { ts: 'IdeIRPhraseStrategy', as: 'PhraseStrategy', nestUnder: 'ComposeStoryIR' },
+    { ts: 'IdeIRPhrasePlace', as: 'PhrasePlace', nestUnder: 'ComposeStoryIR' },
     // ADR-321 — the world-index document. `WorldIndexResponse`, the union of
     // these two, is not a root: a union of records has no native form, and a
     // reader looks at `ok` to choose which one to decode.

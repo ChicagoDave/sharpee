@@ -24,7 +24,7 @@ describe('cloak.story IR', () => {
   });
 
   it('stamps the IR format version', () => {
-    expect(ir.format).toBe('story language 7');
+    expect(ir.format).toBe('story language 8');
     expect(ir.format).toBe(IR_FORMAT);
   });
 

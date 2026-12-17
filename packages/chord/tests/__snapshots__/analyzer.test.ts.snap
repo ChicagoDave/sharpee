@@ -834,7 +834,7 @@ exports[`cloak.story IR > matches the golden IR snapshot 1`] = `
       "wears": [],
     },
   ],
-  "format": "story language 7",
+  "format": "story language 8",
   "grammarExtensions": [
     {
       "action": "putting",

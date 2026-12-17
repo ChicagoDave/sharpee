@@ -1,7 +1,7 @@
 # Test set: lodge
 
 **Carries**: OB-1 to OB-19, without OB-5 and OB-7 (retired with the `never` claims they pinned; the numbers are not reused)
-**Read by**: `packages/branch-tester/tests/claims-real-path.test.ts`, `packages/branch-tester/tests/claims-fragment.test.ts`
+**Read by**: `packages/branch-tester/tests/claims-real-path.test.ts`, `packages/branch-tester/tests/claims-fragment.test.ts`, `tools/ide/PaneHost.Tests/WorldIncompleteRealPathTests.cs`
 **Seed**: 1209 for the walks; 42 for the tree
 
 ## Obligations
@@ -23,6 +23,7 @@
 - OB-17: the tree's manifest names the claims fragment.
 - OB-18: the fragment compiles to exactly the claim set the walked test reads; `lodge.claims.chord` against `lodge.claims.json`.
 - OB-19: the story compiles to the same IR with or without the fragment, and the IR carries no claim.
+- OB-106: one passage belongs to no thing and names something that is not in the game, so the World tab's Incomplete view has a noun under "In other text"; the passage is a phrase no line prints, so no walk or recorded card sees it.
 
 ## Language migrations
 

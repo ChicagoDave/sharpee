@@ -326,7 +326,7 @@ public sealed record ComposeStoryIR
     [JsonPropertyName("actions")]
     public IReadOnlyList<ComposeStoryIRActionDef>? Actions { get; init; }
 
-    /// <summary>The phrasebook — the Index lists KEYS only; bodies stay opaque.</summary>
+    /// <summary>The phrase table, and every place a phrase name is used (ADR-415 D3).</summary>
     [JsonPropertyName("phrases")]
     public ComposeStoryIRPhraseBook? Phrases { get; init; }
 }
@@ -495,8 +495,8 @@ public sealed record ComposeStoryIRActionDef
 }
 
 /// <summary>
-/// The phrasebook: locale → phrase key → the phrase's span. Phrase bodies (strategies,
-/// variants) are deliberately not projected — the Index lists names; prose stays in the editor.
+/// The phrase table: locale → phrase key → the phrase, and every place a phrase's name is used
+/// (ADR-415 D3). The shell finds a phrase name in the source only from these spans.
 /// </summary>
 public sealed record ComposeStoryIRPhraseBook
 {
@@ -505,13 +505,129 @@ public sealed record ComposeStoryIRPhraseBook
 
     [JsonPropertyName("locales")]
     public required IReadOnlyDictionary<string, IReadOnlyDictionary<string, ComposeStoryIRPhraseEntry>> Locales { get; init; }
+
+    /// <summary>Every use of a phrase name, in source order.</summary>
+    [JsonPropertyName("uses")]
+    public IReadOnlyList<ComposeStoryIRPhraseUse>? Uses { get; init; }
 }
 
-/// <summary>One phrase key's source location.</summary>
+/// <summary>One phrase: where it is, who it belongs to, how it was written and what it says.</summary>
 public sealed record ComposeStoryIRPhraseEntry
 {
     [JsonPropertyName("span")]
     public DiagnosticSpan? Span { get; init; }
+
+    /// <summary>The span of the name where the phrase is written. Only on a phrase the author named.</summary>
+    [JsonPropertyName("nameSpan")]
+    public DiagnosticSpan? NameSpan { get; init; }
+
+    /// <summary>The name as the author wrote it, without its thing. Only on a phrase the author named.</summary>
+    [JsonPropertyName("name")]
+    public string? Name { get; init; }
+
+    /// <summary>The thing whose own text this is, by its IR id. Only on a thing's own text.</summary>
+    [JsonPropertyName("thing")]
+    public string? Thing { get; init; }
+
+    /// <summary>Which of the four written forms. Only on a phrase the author named.</summary>
+    [JsonPropertyName("written")]
+    public ComposeStoryIRPhraseWritten? Written { get; init; }
+
+    /// <summary>The strategy word, or null for a single text.</summary>
+    [JsonPropertyName("strategy")]
+    public ComposeStoryIRPhraseStrategy? Strategy { get; init; }
+
+    /// <summary>Whitespace-preserving text. Present only when true.</summary>
+    [JsonPropertyName("verbatim")]
+    public bool? Verbatim { get; init; }
+
+    /// <summary>The texts, in the order written.</summary>
+    [JsonPropertyName("variants")]
+    public IReadOnlyList<ComposeStoryIRPhraseText>? Variants { get; init; }
+}
+
+/// <summary>One text of a phrase, and where it is written.</summary>
+public sealed record ComposeStoryIRPhraseText
+{
+    [JsonPropertyName("text")]
+    public required string Text { get; init; }
+
+    /// <summary>Present whenever the phrase has `written`.</summary>
+    [JsonPropertyName("span")]
+    public DiagnosticSpan? Span { get; init; }
+}
+
+/// <summary>One place a phrase's name is used.</summary>
+public sealed record ComposeStoryIRPhraseUse
+{
+    /// <summary>The name as the author wrote it.</summary>
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+
+    /// <summary>
+    /// The table key whose text this use prints. Absent when only a phrasebook supplies the
+    /// name.
+    /// </summary>
+    [JsonPropertyName("phrase")]
+    public string? Phrase { get; init; }
+
+    /// <summary>The span of the name itself.</summary>
+    [JsonPropertyName("span")]
+    public required DiagnosticSpan Span { get; init; }
+
+    [JsonPropertyName("place")]
+    public required ComposeStoryIRPhrasePlace Place { get; init; }
+}
+
+/// <summary>
+/// How a phrase was written: a `define phrases` entry, its own block, a thing's block, or under
+/// its line.
+/// </summary>
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum ComposeStoryIRPhraseWritten
+{
+    [JsonStringEnumMemberName("entry")]
+    Entry,
+
+    [JsonStringEnumMemberName("block")]
+    Block,
+
+    [JsonStringEnumMemberName("thing-block")]
+    ThingBlock,
+
+    [JsonStringEnumMemberName("inline")]
+    Inline,
+}
+
+/// <summary>The strategy words of a phrase with more than one text.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum ComposeStoryIRPhraseStrategy
+{
+    [JsonStringEnumMemberName("randomly")]
+    Randomly,
+
+    [JsonStringEnumMemberName("cycling")]
+    Cycling,
+
+    [JsonStringEnumMemberName("stopping")]
+    Stopping,
+
+    [JsonStringEnumMemberName("sticky")]
+    Sticky,
+
+    [JsonStringEnumMemberName("first-time")]
+    FirstTime,
+}
+
+/// <summary>A use stands on a line, or as a `{name}` marker in a description.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum ComposeStoryIRPhrasePlace
+{
+    [JsonStringEnumMemberName("line")]
+    Line,
+
+    [JsonStringEnumMemberName("marker")]
+    Marker,
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]

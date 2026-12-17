@@ -21,9 +21,13 @@ import { EnglishParser } from '@sharpee/parser-en-us';
 import { WorldModel, type IFEntity } from '@sharpee/world-model';
 import { ChordStory, createStory } from '../../src';
 
-/** Compile Chord source, failing loudly on diagnostics. */
-export function compileSource(source: string): StoryIR {
-  const result = compile(source);
+/**
+ * Compile Chord source, failing loudly on diagnostics.
+ * @param source - Chord source
+ * @param importResolver - resolves the source's imports, when it has any
+ */
+export function compileSource(source: string, importResolver?: (path: string) => string | null): StoryIR {
+  const result = compile(source, importResolver ? { importResolver } : undefined);
   if (!result.ok) {
     throw new Error(result.diagnostics.map((d) => `${d.span.line} ${d.code} ${d.message}`).join('; '));
   }

@@ -102,17 +102,17 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         var document = await LodgeAsync();
         var counts = document.Incomplete.Counts;
 
-        // The phase's exit state names lodge's numbers: 4, 0, 31, 0.
-        Assert.Equal((4, 0, 31, 0), (counts.MissingWord, counts.Ambiguous, counts.NoObject, counts.Undescribed));
+        // Lodge's numbers, 2026-12-17: 4, 0, 32, 0.
+        Assert.Equal((4, 0, 32, 0), (counts.MissingWord, counts.Ambiguous, counts.NoObject, counts.Undescribed));
         Assert.Equal(counts.MissingWord, WorldCandidates.Rows(document, WorldFindingClass.MissingWord).Count);
         Assert.Equal(counts.Ambiguous, WorldCandidates.Rows(document, WorldFindingClass.Ambiguous).Count);
         Assert.Equal(counts.NoObject, WorldCandidates.Rows(document, WorldFindingClass.NoObject).Count);
         Assert.Equal(counts.Undescribed, WorldCandidates.Rows(document, WorldFindingClass.Undescribed).Count);
 
         // Question 4's kinds, in D7's words. Undescribed is not one of them: it is question 3.
-        Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 31" },
+        Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 32" },
             WorldCandidates.KindTitles(counts));
-        Assert.Equal(35, WorldCandidates.CandidateCount(counts));
+        Assert.Equal(36, WorldCandidates.CandidateCount(counts));
     }
 
     [Fact]
@@ -297,9 +297,9 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         var counts = Counts(document);
 
         Assert.Equal(ListLengths(path), counts);
-        // Lodge's numbers, 2026-12-06: no reach finding, 35 nouns, two gates the player gets
+        // Lodge's numbers, 2026-12-17: no reach finding, 36 nouns, two gates the player gets
         // past, the two things that open them, and thirteen things with words.
-        Assert.Equal(new[] { 0, 0, 0, 35, 0, 2, 2, 13 }, counts);
+        Assert.Equal(new[] { 0, 0, 0, 36, 0, 2, 2, 13 }, counts);
         Assert.Equal(new[]
         {
             "Nothing found", "Nothing found", "Nothing found", "Click to see the list.",
@@ -378,7 +378,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             Assert.Equal("Questions about your story, checked on the last build. Click one for the details.",
                 research.ExplainerBody);
             Assert.Equal(WorldResearch.Questions.Select(WorldResearch.Text), research.Answers.Select(a => a.Text));
-            Assert.Equal(new[] { 0, 0, 0, 35, 0, 2, 2, 13 }, research.Answers.Select(a => a.Count));
+            Assert.Equal(new[] { 0, 0, 0, 36, 0, 2, 2, 13 }, research.Answers.Select(a => a.Count));
             Assert.Equal(8, research.QuestionButtons.Count);
 
             // A click on a question with a list opens the list, under the question's own explainer.
@@ -700,14 +700,14 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
         Assert.True(repeated.Count() > 1, "lodge no longer says any noun twice; pick another story for this case");
 
         var ignores = new WorldIgnoreStore(story);
-        Assert.Equal(35, WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
+        Assert.Equal(36, WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
         ignores.Toggle(repeated.Key);
 
-        Assert.Equal(35 - repeated.Count(), WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
+        Assert.Equal(36 - repeated.Count(), WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
         // Question 3 counts other things and does not move.
         Assert.Equal(0, WorldResearch.Count(WorldQuestion.Descriptions, document, ignores));
         ignores.Toggle(repeated.Key);
-        Assert.Equal(35, WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
+        Assert.Equal(36, WorldResearch.Count(WorldQuestion.Nouns, document, ignores));
     }
 
     [Fact]
@@ -835,10 +835,11 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
 
         Assert.Equal(new[] { "In item descriptions", "In room and scenery descriptions", "In other text" },
             WorldCandidates.Groups.Select(WorldCandidates.GroupTitle));
-        // Lodge, 2026-12-06: of 31 nouns not in the game, 9 are in item descriptions, 19 in
-        // room and scenery descriptions, and 3 in replies that belong to no thing.
+        // Lodge, 2026-12-17: of 32 nouns not in the game, 9 are in item descriptions, 22 in
+        // room and scenery descriptions, a room's blocked-exit messages among them, and 1 in
+        // a phrase that belongs to no thing.
         Assert.Equal(GroupLengths(path, "noObject"), Grouped(WorldFindingClass.NoObject));
-        Assert.Equal(new[] { 9, 19, 3 }, Grouped(WorldFindingClass.NoObject));
+        Assert.Equal(new[] { 9, 22, 1 }, Grouped(WorldFindingClass.NoObject));
         Assert.Equal(GroupLengths(path, "missingWord"), Grouped(WorldFindingClass.MissingWord));
         Assert.Equal(new[] { 1, 3, 0 }, Grouped(WorldFindingClass.MissingWord));
 
@@ -895,7 +896,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             // One row of tabs, the kinds; no Story, Tools or Atmosphere tab anywhere in the list.
             var strips = Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(list).OfType<TabStripView>().ToList();
             var strip = Assert.Single(strips);
-            Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 31" }, strip.Tabs);
+            Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 32" }, strip.Tabs);
             Assert.Equal(strip.Tabs, list.ClassTitles);
 
             // Synonyms is up first: its nouns under the headings that hold some.
@@ -904,9 +905,9 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
 
             // Not in the game: all three headings, items first, and every row under its own.
             list.SelectClass(WorldFindingClass.NoObject);
-            Assert.Equal(new[] { "In item descriptions · 9", "In room and scenery descriptions · 19", "In other text · 3" },
+            Assert.Equal(new[] { "In item descriptions · 9", "In room and scenery descriptions · 22", "In other text · 1" },
                 list.ListedHeadings);
-            Assert.Equal(31, list.ListedRows.Count);
+            Assert.Equal(32, list.ListedRows.Count);
             Assert.Equal(list.ListedRows.OrderBy(r => r.Group).Select(r => r.Group), list.ListedRows.Select(r => r.Group));
             // Inside a heading the rows still rank by role, most urgent first. Not vacuous: at
             // least one heading holds rows of more than one role.
@@ -1104,7 +1105,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             var window = await LodgeWindowAsync();
             var view = NounsList(window);
             // Question 4's list holds the three classes read from prose; Undescribed is question 3.
-            Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 31" }, view.ClassTitles);
+            Assert.Equal(new[] { "Synonyms · 4", "Ambiguous · 0", "Not in the game · 32" }, view.ClassTitles);
             var study = WorldCandidates.Rows(view.Document!, WorldFindingClass.MissingWord).Single(r => r.Phrase == "small study");
             Assert.Contains(view.ListedRows, r => r.Phrase == "small study");
 

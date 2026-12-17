@@ -1,5 +1,5 @@
 /**
- * ir.ts — the Story IR wire types (`story language 6`).
+ * ir.ts — the Story IR wire types (`story language 8`).
  *
  * Purpose: the versioned, JSON-serializable product of Chord compilation
  * (ADR-210: the IR is the product). Everything is resolved — entity
@@ -32,8 +32,11 @@ import type { Span } from './span.js';
  * `story language 7` (ADR-405, 2026-11-19): the story carries its
  * story-event vocabulary in `storyEvents`; a loader refuses IR without it
  * rather than letting a story event print as prose.
+ * `story language 8` (ADR-415, 2026-12-17): the phrase table records every
+ * use of a phrase name in `phrases.uses`; a loader splices a description's
+ * markers from it and refuses IR without it.
  */
-export const IR_FORMAT = 'story language 7';
+export const IR_FORMAT = 'story language 8';
 
 /**
  * The key prefix a passage exit carries in `IRExit.direction` (ADR-378 D1):

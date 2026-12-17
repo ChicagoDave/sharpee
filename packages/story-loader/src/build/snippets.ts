@@ -4,19 +4,20 @@
  * A `{key}` marker in an entity's description prose splices a snippet at
  * render. This module compiles the markers onto the platform's snippet
  * storage per entity — the host map entries and the gates — and owns the
- * marker predicate and the template rewrite the language registration
- * applies to the same texts, so the two always agree. The default-locale
- * text of a phrase key is read here too; it is the one read every caller
- * of a phrase's text shares.
+ * template rewrite the language registration applies to the same texts.
+ * Which `{name}` in a text is a phrase is the compiler's answer, read from
+ * the IR's phrase uses; the loader reads no prose for markers (ADR-415 D11).
+ * The default-locale text of a phrase key is read here too; it is the one
+ * read every caller of a phrase's text shares.
  *
  * Invariants:
  * - Per-entity compile is atomic: a LoadError leaves the host untouched,
  *   never partially populated.
- * - `snippetMarkerTest` is the one marker predicate; the template rewrite
- *   and the map compile both use it.
+ * - `snippetMarkersOf` is the one source of a text's markers; the template
+ *   rewrite and the map compile both use it.
  *
- * Public interface: compileDescriptionSnippets, snippetMarkerTest,
- * snippetMarkersIn, rewriteSnippetMarkers, phraseText.
+ * Public interface: compileDescriptionSnippets, snippetMarkersOf,
+ * rewriteSnippetMarkers, phraseText.
  * Owner context: @sharpee/story-loader (language-neutral IR consumer).
  *
  * References:
@@ -24,6 +25,7 @@
  *   snippet storage and `mentions`.
  * - ADR-333 D1a — the trait carries the key; the text lives in the IR.
  * - GH #364 — every described entity, room or not.
+ * - ADR-415 D11 — one rule for which markers are phrases: the compiler's.
  */
 import type { IRCondition, IREntity, StoryIR } from '@sharpee/chord';
 import type { SnippetEntry, SnippetMap } from '@sharpee/if-domain';
@@ -68,21 +70,21 @@ export function compileDescriptionSnippets(story: BuildContext, world: WorldMode
   const host: { snippets?: SnippetMap } | undefined = roomTrait ?? identityTrait;
   if (!host) return;
 
-  // ADR-333 D1a: the texts are read from the IR — the trait carries only
-  // the keys, and the marker rewrite lives on the registered template
-  // (extendLanguage). This pass owns the map entries and the gates.
-  const texts: string[] = [irEntity.descriptionKey, irEntity.initialDescriptionKey]
-    .filter((k): k is string => typeof k === 'string')
-    .map((k) => phraseText(story.ir, k));
-  const isMarker = snippetMarkerTest(story.ir);
+  // ADR-333 D1a: the trait carries only the keys, and the marker rewrite
+  // lives on the registered template (extendLanguage). This pass owns the
+  // map entries and the gates.
+  const textKeys = [irEntity.descriptionKey, irEntity.initialDescriptionKey].filter((k): k is string => typeof k === 'string');
 
   // Compute phase — nothing is applied until every marker compiled.
   const entries = new Map<string, SnippetEntry>();
   const gates: Array<() => void> = [];
-  for (const text of texts) {
-    for (const marker of snippetMarkersIn(text, isMarker)) {
+  for (const textKey of textKeys) {
+    for (const marker of snippetMarkersOf(story.ir, textKey)) {
       if (entries.has(marker)) continue;
       const phrase = table[marker];
+      if (!phrase) {
+        throw new LoadError(`Phrase \`${marker}\` is missing from the IR — the compiler gate should have caught this.`);
+      }
       if (phrase.verbatim) {
         // The analyzer already errors here (analysis.verbatim-marker);
         // this is the loader's defensive half of the same contract.
@@ -131,17 +133,16 @@ export function compileDescriptionSnippets(story: BuildContext, world: WorldMode
 }
 
 /**
- * The Z2 marker predicate: `{name}` in a description splices a snippet
- * when `name` is a declared phrase other than the `{br}` line break.
- * One definition, shared by the template rewrite
- * (extendLanguage) and the map compile (compileDescriptionSnippets); a
- * verbatim phrase passes here and is refused by the compile with its
- * LoadError.
+ * The phrase names standing as `{name}` markers in one description or
+ * first-visit text, each once, in the order the text writes them. Read from
+ * the IR's phrase uses: the compiler decides which markers are phrases
+ * (ADR-415 D11).
  * @param ir the compiled story
+ * @param textKey the phrase-table key of the text
  */
-export function snippetMarkerTest(ir: StoryIR): (marker: string) => boolean {
-  const table = ir.phrases.locales[ir.phrases.defaultLocale] ?? {};
-  return (marker) => marker !== 'br' && table[marker] !== undefined;
+export function snippetMarkersOf(ir: StoryIR, textKey: string): string[] {
+  const names = ir.phrases.uses.filter((use) => use.place === 'marker' && use.within === textKey).map((use) => use.name);
+  return [...new Set(names)];
 }
 
 /**
@@ -177,30 +178,16 @@ function presenceSubject(cond: IRCondition, roomIrId: string): string | null {
   return null;
 }
 
-/** Candidate `{name}` markers in a description text. */
-const DESCRIPTION_MARKER = /\{([a-z][a-z0-9-]*)\}/g;
-
 /**
- * The snippet markers a description text carries (Z2, ADR-211): every
- * `{name}` the predicate accepts, deduplicated, in first-appearance order.
- */
-export function snippetMarkersIn(text: string, isMarker: (marker: string) => boolean): string[] {
-  const seen: string[] = [];
-  for (const match of text.matchAll(DESCRIPTION_MARKER)) {
-    const marker = match[1];
-    if (isMarker(marker) && !seen.includes(marker)) seen.push(marker);
-  }
-  return seen;
-}
-
-/**
- * Rewrite each accepted `{name}` marker in a description template to the
+ * Rewrite each of the given markers in a description template to the
  * platform's `{snippet:name}` form (ADR-209) — the registered text the room
  * and examined handlers splice at render.
+ * @param template the registered text
+ * @param markers the names the compiler found in it, from `snippetMarkersOf`
  */
-export function rewriteSnippetMarkers(template: string, isMarker: (marker: string) => boolean): string {
+export function rewriteSnippetMarkers(template: string, markers: readonly string[]): string {
   let rewritten = template;
-  for (const marker of snippetMarkersIn(template, isMarker)) {
+  for (const marker of markers) {
     rewritten = rewritten.split(`{${marker}}`).join(`{snippet:${marker}}`);
   }
   return rewritten;

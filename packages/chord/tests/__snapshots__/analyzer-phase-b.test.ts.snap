@@ -553,7 +553,7 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
       "wears": [],
     },
   ],
-  "format": "story language 7",
+  "format": "story language 8",
   "identity": {
     "chapters": [],
     "clauses": [

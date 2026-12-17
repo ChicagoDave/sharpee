@@ -40,10 +40,15 @@ export interface BootedTurns {
  *
  * @param source - Chord source
  * @param seed - The story's and the engine's session seed
+ * @param importResolver - resolves the source's imports, when it has any
  * @returns The engine, the story, its world and player, and a per-turn driver
  */
-export async function bootTurns(source: string, seed = 7): Promise<BootedTurns> {
-  const story = createStory(compileSource(source), { seed });
+export async function bootTurns(
+  source: string,
+  seed = 7,
+  importResolver?: (path: string) => string | null,
+): Promise<BootedTurns> {
+  const story = createStory(compileSource(source, importResolver), { seed });
   const world = new WorldModel();
   const language = new EnglishLanguageProvider();
   const parser = new EnglishParser(language, { world });

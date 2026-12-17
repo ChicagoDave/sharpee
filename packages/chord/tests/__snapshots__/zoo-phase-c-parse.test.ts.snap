@@ -5761,7 +5761,7 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
       "wears": [],
     },
   ],
-  "format": "story language 7",
+  "format": "story language 8",
   "grammarRemovals": [
     {
       "action": "touching",

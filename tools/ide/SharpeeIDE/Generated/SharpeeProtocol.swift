@@ -190,7 +190,7 @@ struct ComposeStoryIR: Codable, Equatable, Sendable {
     let entities: [ComposeStoryIR.Entity]?
     /// `define action` blocks — the tree content for grammar files.
     let actions: [ComposeStoryIR.ActionDef]?
-    /// The phrasebook — the Index lists KEYS only; bodies stay opaque.
+    /// The phrase table, and every place a phrase name is used (ADR-415 D3).
     let phrases: ComposeStoryIR.PhraseBook?
 
     /// Story-block metadata: the title, plus the header fields the shells read.
@@ -295,17 +295,78 @@ struct ComposeStoryIR: Codable, Equatable, Sendable {
         let span: DiagnosticSpan
     }
 
-    /// The phrasebook: locale → phrase key → the phrase's span. Phrase bodies (strategies,
-    /// variants) are deliberately not projected — the Index lists names; prose stays in the
-    /// editor.
+    /// The phrase table: locale → phrase key → the phrase, and every place a phrase's name
+    /// is used (ADR-415 D3). The shell finds a phrase name in the source only from these
+    /// spans.
     struct PhraseBook: Codable, Equatable, Sendable {
         let defaultLocale: String
         let locales: [String: [String: ComposeStoryIR.PhraseEntry]]
+        /// Every use of a phrase name, in source order.
+        let uses: [ComposeStoryIR.PhraseUse]?
     }
 
-    /// One phrase key's source location.
+    /// One phrase: where it is, who it belongs to, how it was written and what it says.
     struct PhraseEntry: Codable, Equatable, Sendable {
         let span: DiagnosticSpan?
+        /// The span of the name where the phrase is written. Only on a phrase the author
+        /// named.
+        let nameSpan: DiagnosticSpan?
+        /// The name as the author wrote it, without its thing. Only on a phrase the author
+        /// named.
+        let name: String?
+        /// The thing whose own text this is, by its IR id. Only on a thing's own text.
+        let thing: String?
+        /// Which of the four written forms. Only on a phrase the author named.
+        let written: ComposeStoryIR.PhraseWritten?
+        /// The strategy word, or null for a single text.
+        let strategy: ComposeStoryIR.PhraseStrategy?
+        /// Whitespace-preserving text. Present only when true.
+        let verbatim: Bool?
+        /// The texts, in the order written.
+        let variants: [ComposeStoryIR.PhraseText]?
+    }
+
+    /// One text of a phrase, and where it is written.
+    struct PhraseText: Codable, Equatable, Sendable {
+        let text: String
+        /// Present whenever the phrase has `written`.
+        let span: DiagnosticSpan?
+    }
+
+    /// One place a phrase's name is used.
+    struct PhraseUse: Codable, Equatable, Sendable {
+        /// The name as the author wrote it.
+        let name: String
+        /// The table key whose text this use prints. Absent when only a phrasebook supplies
+        /// the name.
+        let phrase: String?
+        /// The span of the name itself.
+        let span: DiagnosticSpan
+        let place: ComposeStoryIR.PhrasePlace
+    }
+
+    /// How a phrase was written: a `define phrases` entry, its own block, a thing's block,
+    /// or under its line.
+    enum PhraseWritten: String, Codable, Equatable, Sendable {
+        case entry
+        case block
+        case thingBlock = "thing-block"
+        case inline
+    }
+
+    /// The strategy words of a phrase with more than one text.
+    enum PhraseStrategy: String, Codable, Equatable, Sendable {
+        case randomly
+        case cycling
+        case stopping
+        case sticky
+        case firstTime = "first-time"
+    }
+
+    /// A use stands on a line, or as a `{name}` marker in a description.
+    enum PhrasePlace: String, Codable, Equatable, Sendable {
+        case line
+        case marker
     }
 }
 

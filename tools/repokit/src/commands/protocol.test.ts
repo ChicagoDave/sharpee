@@ -180,6 +180,37 @@ describe('the reader refuses what it cannot translate', () => {
   });
 });
 
+describe('the phrase table the shells decode (ADR-415 D3)', () => {
+  const model = buildProtocolModel(root, PROTOCOL_SPEC);
+  const nested = (name: string) => model.decls.find((d) => d.name === name && d.nestUnder === 'ComposeStoryIR');
+  const fieldsOf = (name: string): string[] => {
+    const decl = nested(name);
+    if (!decl || decl.kind !== 'struct') throw new Error(`no struct ${name} in the model`);
+    return decl.fields.map((f) => f.name);
+  };
+
+  it('carries each phrase’s name, thing, written form, strategy, verbatim mark and texts', () => {
+    expect(fieldsOf('PhraseEntry')).toEqual(['span', 'nameSpan', 'name', 'thing', 'written', 'strategy', 'verbatim', 'variants']);
+    expect(fieldsOf('PhraseText')).toEqual(['text', 'span']);
+  });
+
+  it('carries the uses, without the fields that are for the world index and the loader', () => {
+    expect(fieldsOf('PhraseBook')).toEqual(['defaultLocale', 'locales', 'uses']);
+    expect(fieldsOf('PhraseUse')).toEqual(['name', 'phrase', 'span', 'place']);
+  });
+
+  it('emits the written forms, the strategy words and the places as closed sets', () => {
+    const [swift, csharp] = generateProtocolSources(root);
+    for (const word of ['thing-block', 'first-time', 'marker']) {
+      expect(csharp.source).toContain(`[JsonStringEnumMemberName("${word}")]`);
+    }
+    // Swift writes a raw value only where the word is not the case's own name.
+    expect(swift.source).toContain('case thingBlock = "thing-block"');
+    expect(swift.source).toContain('case firstTime = "first-time"');
+    expect(swift.source).toContain('case marker\n');
+  });
+});
+
 describe('the world-index document (ADR-321)', () => {
   const model = buildProtocolModel(root, PROTOCOL_SPEC);
   const fieldsOf = (name: string): string[] => {

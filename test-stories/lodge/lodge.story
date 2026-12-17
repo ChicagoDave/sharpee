@@ -147,6 +147,8 @@ define phrases en-US
     "Vault: one strongbox, one deed."
   warden-vault:
     "North, down the steps," says the warden. "When it is dry."
+  loon-call:
+    Somewhere, a loon.
 
 before the game starts
   change the player to Wren

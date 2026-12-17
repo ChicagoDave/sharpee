@@ -230,7 +230,7 @@ describe('a .story input publishes each phrase at its own span', () => {
 const TEST_STORY_CENSUS: ReadonlyArray<[story: string, records: number]> = [
   ['bazaar', 20],
   ['ferry', 31],
-  ['lodge', 55],
+  ['lodge', 56],
   ['orchard', 83], // 82 before ADR-409 (David's ruling "a", 2026-11-28, session a1ecea): `old apple trees` now names the apple tree, a missing-word record
   ['quay', 12],
   ['scullery', 24], // 19 before 6454d1937 (2026-11-28) added the mouse and the onions to scullery

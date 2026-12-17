@@ -476,5 +476,15 @@
  * other than `{br}` in a `present` phrase, or in a phrase set into a room's
  * description, where nothing can fill it in. No story in the repository
  * gains an error or changes its text.
+ *
+ * **Unnumbered — ADR-415 D1, D10 and D11, 2026-12-17 (session 761482; David:
+ * "A" to checking every name an author writes, "B" to one marker rule): the
+ * compiler reports every use of a phrase name.** No grammar change: the EBNF
+ * pin hash stands. `IR_FORMAT` → `story language 8`: `phrases.uses` is
+ * required, and the loader splices description markers from it. A name that
+ * matches no phrase is now `analysis.missing-phrase` at a rank's `says`, a
+ * hunger band's `says` and a channel's `return phrase`, where it compiled;
+ * that error and the three marker errors sit on the name itself. One book
+ * snippet, in two editions, and one test's inline story newly errored.
  */
 export const CHORD_LANGUAGE_VERSION = '4.3.0';

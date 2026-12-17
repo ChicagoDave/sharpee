@@ -52,7 +52,7 @@ export interface IdeStoryIR {
   entities?: IdeIREntity[];
   /** `define action` blocks — the tree content for grammar files. */
   actions?: IdeIRActionDef[];
-  /** The phrasebook — the Index lists KEYS only; bodies stay opaque. */
+  /** The phrase table, and every place a phrase name is used (ADR-415 D3). */
   phrases?: IdeIRPhrases;
 }
 
@@ -160,19 +160,62 @@ export interface IdeIRActionDef {
 }
 
 /**
- * The phrasebook: locale → phrase key → the phrase's span. Phrase bodies
- * (strategies, variants) are deliberately not projected — the Index lists
- * names; prose stays in the editor.
+ * The phrase table: locale → phrase key → the phrase, and every place a
+ * phrase's name is used (ADR-415 D3). The shell finds a phrase name in the
+ * source only from these spans.
  */
 export interface IdeIRPhrases {
   defaultLocale: string;
   locales: Record<string, Record<string, IdeIRPhraseName>>;
+  /** Every use of a phrase name, in source order. */
+  uses?: IdeIRPhraseUse[];
 }
 
-/** One phrase key's source location. */
+/** One phrase: where it is, who it belongs to, how it was written and what it says. */
 export interface IdeIRPhraseName {
   span?: Span;
+  /** The span of the name where the phrase is written. Only on a phrase the author named. */
+  nameSpan?: Span;
+  /** The name as the author wrote it, without its thing. Only on a phrase the author named. */
+  name?: string;
+  /** The thing whose own text this is, by its IR id. Only on a thing's own text. */
+  thing?: string;
+  /** Which of the four written forms. Only on a phrase the author named. */
+  written?: IdeIRPhraseWritten;
+  /** The strategy word, or null for a single text. */
+  strategy?: IdeIRPhraseStrategy | null;
+  /** Whitespace-preserving text. Present only when true. */
+  verbatim?: boolean;
+  /** The texts, in the order written. */
+  variants?: IdeIRPhraseText[];
 }
+
+/** One text of a phrase, and where it is written. */
+export interface IdeIRPhraseText {
+  text: string;
+  /** Present whenever the phrase has `written`. */
+  span?: Span;
+}
+
+/** One place a phrase's name is used. */
+export interface IdeIRPhraseUse {
+  /** The name as the author wrote it. */
+  name: string;
+  /** The table key whose text this use prints. Absent when only a phrasebook supplies the name. */
+  phrase?: string;
+  /** The span of the name itself. */
+  span: Span;
+  place: IdeIRPhrasePlace;
+}
+
+/** How a phrase was written: a `define phrases` entry, its own block, a thing's block, or under its line. */
+export type IdeIRPhraseWritten = 'entry' | 'block' | 'thing-block' | 'inline';
+
+/** The strategy words of a phrase with more than one text. */
+export type IdeIRPhraseStrategy = 'randomly' | 'cycling' | 'stopping' | 'sticky' | 'first-time';
+
+/** A use stands on a line, or as a `{name}` marker in a description. */
+export type IdeIRPhrasePlace = 'line' | 'marker';
 
 /**
  * Compile-time proof that the projection above is a true narrowing of the wire
