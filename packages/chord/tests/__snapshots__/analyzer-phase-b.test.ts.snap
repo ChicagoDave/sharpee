@@ -656,6 +656,13 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           ],
         },
         "already-fed": {
+          "name": "already-fed",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 16,
+            "endLine": 87,
+            "line": 87,
+          },
           "span": {
             "column": 5,
             "endColumn": 74,
@@ -669,11 +676,25 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
                 "capitalize the animal",
                 "verb:has animal",
               ],
+              "span": {
+                "column": 7,
+                "endColumn": 74,
+                "endLine": 88,
+                "line": 88,
+              },
               "text": "{capitalize the animal} {verb:has animal} had quite enough already.",
             },
           ],
+          "written": "entry",
         },
         "cant-pet": {
+          "name": "cant-pet",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 13,
+            "endLine": 33,
+            "line": 33,
+          },
           "span": {
             "column": 5,
             "endColumn": 81,
@@ -687,11 +708,25 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
                 "capitalize the animal",
                 "verb:isn't animal",
               ],
+              "span": {
+                "column": 7,
+                "endColumn": 81,
+                "endLine": 34,
+                "line": 34,
+              },
               "text": "{capitalize the animal} {verb:isn't animal} the sort of thing you can pet.",
             },
           ],
+          "written": "entry",
         },
         "fed": {
+          "name": "fed",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 8,
+            "endLine": 89,
+            "line": 89,
+          },
           "span": {
             "column": 5,
             "endColumn": 59,
@@ -704,11 +739,25 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
               "markers": [
                 "capitalize the animal",
               ],
+              "span": {
+                "column": 7,
+                "endColumn": 59,
+                "endLine": 90,
+                "line": 90,
+              },
               "text": "{capitalize the animal} eagerly gobbles up the feed.",
             },
           ],
+          "written": "entry",
         },
         "feed-what": {
+          "name": "feed-what",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 14,
+            "endLine": 44,
+            "line": 44,
+          },
           "span": {
             "column": 5,
             "endColumn": 17,
@@ -719,9 +768,16 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 17,
+                "endLine": 45,
+                "line": 45,
+              },
               "text": "Feed what?",
             },
           ],
+          "written": "entry",
         },
         "garden-snake.description": {
           "span": {
@@ -739,6 +795,13 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           ],
         },
         "glass-way": {
+          "name": "glass-way",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 14,
+            "endLine": 61,
+            "line": 61,
+          },
           "span": {
             "column": 5,
             "endColumn": 90,
@@ -749,9 +812,16 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 90,
+                "endLine": 62,
+                "line": 62,
+              },
               "text": "You press your hand to the glass. The snake regards you coolly from the other side.",
             },
           ],
+          "written": "entry",
         },
         "handful-of-feed.description": {
           "span": {
@@ -769,6 +839,13 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           ],
         },
         "no-food": {
+          "name": "no-food",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 12,
+            "endLine": 85,
+            "line": 85,
+          },
           "span": {
             "column": 5,
             "endColumn": 55,
@@ -781,11 +858,25 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
               "markers": [
                 "the animal",
               ],
+              "span": {
+                "column": 7,
+                "endColumn": 55,
+                "endLine": 86,
+                "line": 86,
+              },
               "text": "You have nothing {the animal} would want to eat.",
             },
           ],
+          "written": "entry",
         },
         "not-hungry": {
+          "name": "not-hungry",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 15,
+            "endLine": 46,
+            "line": 46,
+          },
           "span": {
             "column": 5,
             "endColumn": 66,
@@ -799,11 +890,25 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
                 "capitalize the animal",
                 "verb:doesn't animal",
               ],
+              "span": {
+                "column": 7,
+                "endColumn": 66,
+                "endLine": 47,
+                "line": 47,
+              },
               "text": "{capitalize the animal} {verb:doesn't animal} want feeding.",
             },
           ],
+          "written": "entry",
         },
         "pet-goats": {
+          "name": "pet-goats",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 14,
+            "endLine": 55,
+            "line": 55,
+          },
           "span": {
             "column": 5,
             "endColumn": 87,
@@ -814,11 +919,25 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 87,
+                "endLine": 56,
+                "line": 56,
+              },
               "text": "The pygmy goats crowd around, bleating happily as you scratch behind their ears.",
             },
           ],
+          "written": "entry",
         },
         "pet-parrot": {
+          "name": "pet-parrot",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 15,
+            "endLine": 59,
+            "line": 59,
+          },
           "span": {
             "column": 5,
             "endColumn": 89,
@@ -829,11 +948,25 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 89,
+                "endLine": 60,
+                "line": 60,
+              },
               "text": "The parrot tilts its head and lets you smooth its feathers, watching you sideways.",
             },
           ],
+          "written": "entry",
         },
         "pet-rabbits": {
+          "name": "pet-rabbits",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 16,
+            "endLine": 57,
+            "line": 57,
+          },
           "span": {
             "column": 5,
             "endColumn": 78,
@@ -844,11 +977,25 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 78,
+                "endLine": 58,
+                "line": 58,
+              },
               "text": "Biscuit and Marmalade twitch their noses and lean into your hand. Soft!",
             },
           ],
+          "written": "entry",
         },
         "pet-what": {
+          "name": "pet-what",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 13,
+            "endLine": 31,
+            "line": 31,
+          },
           "span": {
             "column": 5,
             "endColumn": 16,
@@ -859,9 +1006,16 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 16,
+                "endLine": 32,
+                "line": 32,
+              },
               "text": "Pet what?",
             },
           ],
+          "written": "entry",
         },
         "petting-zoo.description": {
           "span": {
@@ -879,6 +1033,13 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
           ],
         },
         "pygmy-goats.fed": {
+          "name": "fed",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 13,
+            "endLine": 107,
+            "line": 107,
+          },
           "span": {
             "column": 3,
             "endColumn": 78,
@@ -886,15 +1047,190 @@ exports[`zoo-actions IR (§3.4 + ownership package) > matches the golden IR snap
             "line": 107,
           },
           "strategy": null,
+          "thing": "pygmy-goats",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 78,
+                "endLine": 108,
+                "line": 108,
+              },
               "text": "The goats butt each other out of the way to get at the feed. Happy chaos.",
             },
           ],
+          "written": "thing-block",
         },
       },
     },
+    "uses": [
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "petting",
+        },
+        "name": "pet-what",
+        "phrase": "pet-what",
+        "place": "line",
+        "span": {
+          "column": 26,
+          "endColumn": 34,
+          "endLine": 27,
+          "line": 27,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "petting",
+        },
+        "name": "cant-pet",
+        "phrase": "cant-pet",
+        "place": "line",
+        "span": {
+          "column": 20,
+          "endColumn": 28,
+          "endLine": 28,
+          "line": 28,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "feeding",
+        },
+        "name": "feed-what",
+        "phrase": "feed-what",
+        "place": "line",
+        "span": {
+          "column": 26,
+          "endColumn": 35,
+          "endLine": 40,
+          "line": 40,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "feeding",
+        },
+        "name": "not-hungry",
+        "phrase": "not-hungry",
+        "place": "line",
+        "span": {
+          "column": 20,
+          "endColumn": 30,
+          "endLine": 41,
+          "line": 41,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "petting",
+          "kind": "on",
+        },
+        "name": "glass-way",
+        "phrase": "glass-way",
+        "place": "line",
+        "span": {
+          "column": 32,
+          "endColumn": 41,
+          "endLine": 65,
+          "line": 65,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "petting",
+          "kind": "on",
+        },
+        "name": "pet-goats",
+        "phrase": "pet-goats",
+        "place": "line",
+        "span": {
+          "column": 16,
+          "endColumn": 25,
+          "endLine": 70,
+          "line": 70,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "petting",
+          "kind": "on",
+        },
+        "name": "pet-rabbits",
+        "phrase": "pet-rabbits",
+        "place": "line",
+        "span": {
+          "column": 16,
+          "endColumn": 27,
+          "endLine": 72,
+          "line": 72,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "petting",
+          "kind": "on",
+        },
+        "name": "pet-parrot",
+        "phrase": "pet-parrot",
+        "place": "line",
+        "span": {
+          "column": 16,
+          "endColumn": 26,
+          "endLine": 74,
+          "line": 74,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "feeding",
+          "kind": "on",
+        },
+        "name": "no-food",
+        "phrase": "no-food",
+        "place": "line",
+        "span": {
+          "column": 35,
+          "endColumn": 42,
+          "endLine": 93,
+          "line": 93,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "feeding",
+          "kind": "on",
+        },
+        "name": "already-fed",
+        "phrase": "already-fed",
+        "place": "line",
+        "span": {
+          "column": 24,
+          "endColumn": 35,
+          "endLine": 94,
+          "line": 94,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "feeding",
+          "kind": "on",
+        },
+        "name": "fed",
+        "phrase": "fed",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 15,
+          "endLine": 97,
+          "line": 97,
+        },
+      },
+    ],
   },
   "pronounSets": [],
   "ranks": [],

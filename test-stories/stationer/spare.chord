@@ -1,0 +1,5 @@
+## A file beside the stationer story that nothing imports.
+
+define phrase spare-line
+  This is in no story.
+end phrase

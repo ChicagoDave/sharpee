@@ -1,0 +1,15 @@
+## Imported by the stationer story from a folder under it.
+
+define phrase day-book-entry
+  Monday: two quires, paid.
+end phrase
+
+create the day book
+  a thing, singular, readable
+  in the Stockroom
+
+  A long narrow account book.
+
+  on the player reading
+    phrase day-book-entry
+  end on

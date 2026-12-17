@@ -87,6 +87,7 @@ describe('AC-3 sweep: gates fire on cloak.story-shaped sources', () => {
     expect(errors[0].code).toBe('analysis.unbound-marker');
     // 94: the define-verb → extend-action migration (ADR-270 D7) added two
     // lines above this site in the cloak-shaped source.
-    expect(errors[0].span.line).toBe(94); // +1 since the hook's `holds 1` line (ADR-369 D2); -6 for the aka lines ADR-410 moved onto their heads
+    // 95, not 94: a marker's error sits on the marker's own line (ADR-415 D2).
+    expect(errors[0].span.line).toBe(95); // +1 since the hook's `holds 1` line (ADR-369 D2); -6 for the aka lines ADR-410 moved onto their heads
   });
 });

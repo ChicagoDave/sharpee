@@ -93,7 +93,8 @@ describe('the ladder lowers onto setRanks (ADR-261 D5)', () => {
     const { world } = load(source(
       '  score lamp worth 200\n' +
       '  use scoring\n' +
-      '    rank "Attentive Guest" at 40 says settled-in\n'
+      '    rank "Attentive Guest" at 40 says settled-in\n',
+      '\ndefine phrases en-US\n  settled-in:\n    You belong here.\n'
     ));
 
     for (const rank of world.getRanks()) {

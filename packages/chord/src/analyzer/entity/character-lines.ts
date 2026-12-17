@@ -200,11 +200,11 @@ export const characterLinesBuilder: EntityLineBuilder = {
             break;
           }
           case 'act':
-            context.requirePhrase(step.phraseKey, step.span, null);
+            context.requirePhrase(step.phraseKey, step.nameSpan, entity.sym);
             steps.push({ kind: 'act', phraseKey: step.phraseKey, span: step.span });
             break;
           case 'say': {
-            context.requirePhrase(step.phraseKey, step.span, null);
+            context.requirePhrase(step.phraseKey, step.nameSpan, entity.sym);
             const target = step.target ? context.resolveEntityId(step.target) : null;
             if (step.target && target === null) break;
             steps.push({ kind: 'say', phraseKey: step.phraseKey, ...(target !== null ? { target } : {}), span: step.span });
@@ -311,7 +311,7 @@ export const characterLinesBuilder: EntityLineBuilder = {
           }
           effect[e.axis] = e.value;
         } else {
-          context.requirePhrase(e.key, e.span, null);
+          context.requirePhrase(e.key, e.nameSpan, entity.sym);
           if (e.on === 'witnessed') {
             if (witnessed !== undefined) {
               context.diagnostics.error('analysis.influence-effect-duplicate', 'This influence already has a witnessed phrase.', e.span);

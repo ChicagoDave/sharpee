@@ -49,6 +49,8 @@ export interface HeaderProseValue {
   kind: 'literal' | 'phrase-ref';
   value: string;
   span: Span;
+  /** Where the phrase name itself is written. Present on a `phrase-ref`. */
+  nameSpan?: Span;
 }
 
 /**
@@ -191,6 +193,8 @@ export interface MeterRung {
   band: string;
   threshold: number;
   phraseKey?: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan?: Span;
   span: Span;
 }
 
@@ -224,6 +228,8 @@ export interface RankDecl {
   name: string;
   threshold: number;
   phraseKey?: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan?: Span;
   span: Span;
 }
 
@@ -869,7 +875,7 @@ export type InitiativeHead =
 export type ChannelReturn =
   | { kind: 'field'; field: string }
   | { kind: 'text'; text: string }
-  | { kind: 'phrase'; phrase: string }
+  | { kind: 'phrase'; phrase: string; nameSpan: Span }
   | { kind: 'record'; members: ChannelRecordMember[] };
 
 /**
@@ -1213,8 +1219,8 @@ export type GoalStepDecl =
   | { kind: 'acquire'; target: NameRef; span: Span }
   | { kind: 'wait-for'; condition: ConditionNode; span: Span }
   | { kind: 'move-to'; target: NameRef; span: Span }
-  | { kind: 'act'; phraseKey: string; span: Span }
-  | { kind: 'say'; phraseKey: string; target: NameRef | null; span: Span }
+  | { kind: 'act'; phraseKey: string; nameSpan: Span; span: Span }
+  | { kind: 'say'; phraseKey: string; nameSpan: Span; target: NameRef | null; span: Span }
   | { kind: 'give'; item: NameRef; target: NameRef; span: Span }
   | { kind: 'drop'; item: NameRef; in: NameRef | null; span: Span }
   | { kind: 'perform'; words: Array<{ text: string; span: Span }>; span: Span };
@@ -1236,7 +1242,7 @@ export interface InfluenceDecl {
 export type InfluenceEffectDecl =
   | { kind: 'clouds-focus'; span: Span }
   | { kind: 'makes'; axis: string; value: string; span: Span }
-  | { kind: 'phrase'; key: string; on: 'witnessed' | 'resisted' | 'expired'; span: Span };
+  | { kind: 'phrase'; key: string; nameSpan: Span; on: 'witnessed' | 'resisted' | 'expired'; span: Span };
 
 /** One `resists <influence>[, except from <ref>]` line (ADR-310 D9). */
 export interface ResistsDecl {
@@ -1577,6 +1583,8 @@ export interface BlockedExitDecl {
   direction: string;
   /** Phrase key emitted when the exit is tried. */
   phraseKey: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   /**
    * `is blocked while <cond>: <key>` — refusal applies only while the
    * condition holds (grammar log 2026-07-10, Phase B). Null = always.
@@ -1597,6 +1605,8 @@ export interface DeadlyExitDecl {
   direction: string;
   /** Phrase key carrying the death text (also the derived cause). */
   phraseKey: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   /** `is deadly while <cond>: <key>` — parsed but not yet wired (post-scope). */
   condition: ConditionNode | null;
   span: Span;
@@ -1611,6 +1621,8 @@ export interface DeadlyRoomDecl {
   kind: 'deadly-room';
   /** Phrase key carrying the death text (also the derived cause). */
   phraseKey: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   span: Span;
 }
 
@@ -1623,6 +1635,8 @@ export interface StateName {
 export interface PhraseOverride {
   kind: 'phrase-override';
   key: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   /** Optional strategy adverb (CP3 — channel phrases carry the Z5 set), null when plain. */
   strategy: string | null;
   /**
@@ -1728,6 +1742,8 @@ export interface ClaimsTagDecl {
 export interface DefinePhrase {
   kind: 'define-phrase';
   key: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   /** randomly | cycling | stopping | sticky | first-time (Z5) — null for a plain phrase. */
   strategy: string | null;
   /** Whitespace-preserving text (grammar log 2026-07-10); excludes strategies. */
@@ -1784,6 +1800,8 @@ export interface OverrideMessages {
 
 export interface PhraseEntry {
   key: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   value: TextValue;
   span: Span;
 }
@@ -1932,7 +1950,7 @@ export interface DefineAction {
   /** `refuse without <slot>: <key>` / `refuse when <cond>: <key>` lines. */
   refusals: ActionRefusal[];
   /** `otherwise refuse <key>` — the dispatch-miss phrase. */
-  otherwise: { phraseKey: string; span: Span } | null;
+  otherwise: { phraseKey: string; nameSpan: Span; span: Span } | null;
   /**
    * `about …:` rows answering the action's topic slot (ADR-383 D9) — the
    * row form `define topics` uses; empty when none are written.
@@ -1959,6 +1977,8 @@ export interface MustRequirement {
   subject: ValueExpr;
   predicate: Predicate;
   phraseKey: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   span: Span;
 }
 
@@ -2030,7 +2050,7 @@ export interface ExtendAction {
   /** Behavior sections — parsed but analyzer-rejected (ADR-270 D2). */
   musts: MustRequirement[];
   refusals: ActionRefusal[];
-  otherwise: { phraseKey: string; span: Span } | null;
+  otherwise: { phraseKey: string; nameSpan: Span; span: Span } | null;
   topics: TopicRow[];
   scores: ScoreDecl[];
   phrases: DefinePhrases | null;
@@ -2061,6 +2081,8 @@ export interface ActionRefusal {
   /** Condition for `when`. */
   condition: ConditionNode | null;
   phraseKey: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   span: Span;
 }
 
@@ -2392,6 +2414,8 @@ export interface RefuseWhenStmt {
   kind: 'refuse-when';
   condition: ConditionNode;
   phraseKey: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   span: Span;
 }
 // `if` was removed (given 4 amended, ratchet 2026-07-11): guards are `must`
@@ -2402,6 +2426,8 @@ export interface RefuseWhenStmt {
 export interface RefuseStmt {
   kind: 'refuse';
   phraseKey: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   params: ParamBinding[];
   span: Span;
 }
@@ -2410,6 +2436,8 @@ export interface RefuseStmt {
 export interface PhraseStmt {
   kind: 'phrase';
   phraseKey: string;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span;
   params: ParamBinding[];
   /**
    * Declare-and-emit sugar (design.md §2.6/§3.3): an indented prose block
@@ -2671,6 +2699,8 @@ export interface CounterMutateStmt {
 export interface WinStmt {
   kind: 'win';
   phraseKey: string | null;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span | null;
   stmtWhen: ConditionNode | null;
   span: Span;
 }
@@ -2679,6 +2709,8 @@ export interface WinStmt {
 export interface LoseStmt {
   kind: 'lose';
   phraseKey: string | null;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span | null;
   stmtWhen: ConditionNode | null;
   span: Span;
 }
@@ -2691,6 +2723,8 @@ export interface LoseStmt {
 export interface KillStmt {
   kind: 'kill';
   phraseKey: string | null;
+  /** Where the phrase name itself is written (ADR-415 D2: errors and uses sit on it). */
+  nameSpan: Span | null;
   /**
    * ADR-325 D3i: an indented prose block in place of the key — the death
    * text, registered under a synthesized key by the analyzer. Null when a

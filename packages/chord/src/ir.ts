@@ -1406,6 +1406,8 @@ export interface IRPhrases {
   defaultLocale: string;
   /** locale → phrase key → phrase. */
   locales: Record<string, Record<string, IRPhrase>>;
+  /** Every place a phrase's name is used, in source order (ADR-415 D1). */
+  uses: IRPhraseUse[];
 }
 
 /**
@@ -1419,6 +1421,37 @@ export interface IRMessageOverrides {
   /** locale → override alias → phrase body. */
   locales: Record<string, Record<string, IRPhrase>>;
 }
+
+/**
+ * One place a phrase's name is used (ADR-415 D1, D9): a word on a Chord line,
+ * or a `{name}` marker inside a description or a first-visit text.
+ */
+export interface IRPhraseUse {
+  /** The name as the author wrote it. */
+  name: string;
+  /**
+   * The key in the default locale's table whose text this use prints: the
+   * thing's own text (`<thing>.<name>`) on a line of a clause of a thing that
+   * has one, the bare name otherwise. Absent when only a phrasebook supplies
+   * the name.
+   */
+  phrase?: string;
+  /** The span of the name itself, never the line's. */
+  span: Span;
+  place: 'line' | 'marker';
+  /** For a marker, the table key of the description or first-visit text it stands in (D11). */
+  within?: string;
+  /** The thing whose block the use is in, by its IR id. Absent for a use in no thing's block. */
+  owner?: string;
+  /** What fires the line the use is on. Absent where it is none of these. */
+  firedBy?: IRPhraseFiredBy;
+}
+
+/** What fires a line that uses a phrase (ADR-415 D9). */
+export type IRPhraseFiredBy =
+  | { kind: 'on' | 'after'; action: string }
+  | { kind: 'topic' }
+  | { kind: 'action'; name: string };
 
 export interface IRPhrase {
   /** Choice strategy for multi-variant phrases, or null for a single text (Z5 adverbs, ADR-211 Decision 4). */
@@ -1446,6 +1479,19 @@ export interface IRPhrase {
   claims?: { factId: string; value: string };
   variants: IRPhraseVariant[];
   span: Span;
+  /** The span of the name where the phrase is written. Present only on a phrase the author named. */
+  nameSpan?: Span;
+  /** The name as the author wrote it, without its thing. Present only on a phrase the author named. */
+  name?: string;
+  /** The thing whose own text this is, by its IR id. Present only on a thing's own text. */
+  thing?: string;
+  /**
+   * How the author wrote it: an entry in a `define phrases` or phrasebook
+   * block, its own `define phrase` block, a `phrase <name>:` block in a
+   * thing's body, or a `phrase <name>` line with its text under it in a
+   * clause. Present only on a phrase the author named.
+   */
+  written?: 'entry' | 'block' | 'thing-block' | 'inline';
 }
 
 export interface IRPhraseVariant {
@@ -1455,6 +1501,8 @@ export interface IRPhraseVariant {
    * built-in hard line break; prose paragraphs arrive as `\n\n` in `text`.
    */
   markers: string[];
+  /** The span of this text where it is written. Present whenever the phrase has `written`. */
+  span?: Span;
 }
 
 /**

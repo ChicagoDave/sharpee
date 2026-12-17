@@ -107,14 +107,16 @@ const INLINE_KILL_KEY = /^death-at-(.*?)(\d+)-(\d+)$/;
 /** A `death-at-<file>-<line>-<column>` key with its line blanked; anything else unchanged. */
 const stableKey = (s: string): string => s.replace(INLINE_KILL_KEY, 'death-at-$1*-$3');
 
-/** The IR with every span removed, inline-kill keys line-blanked, and each entity's exits as a sorted set. */
+/** The IR with every span removed (name spans and the phrase-use list among them), inline-kill keys line-blanked, and each entity's exits as a sorted set. */
 function comparable(value: unknown): unknown {
   if (typeof value === 'string') return stableKey(value);
   if (Array.isArray(value)) return value.map(comparable);
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
     for (const [key, v] of Object.entries(value as Record<string, unknown>)) {
-      if (key === 'span' || key === 'actionSpan') continue;
+      if (key === 'span' || key === 'actionSpan' || key === 'nameSpan') continue;
+      // `phrases.uses` is one record per place written, so a folded spelling has its own.
+      if (key === 'uses' && 'defaultLocale' in (value as object)) continue;
       const k = stableKey(key);
       if (k === 'exits' && Array.isArray(v)) {
         out[k] = (v as Array<Record<string, unknown>>)

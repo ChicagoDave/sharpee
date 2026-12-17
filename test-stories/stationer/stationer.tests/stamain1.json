@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You have not been in since spring."
+        ]
+      },
+      "id": "staopen1",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "states": [
+          "emitted till-bell",
+          "the lamp is on"
+        ]
+      },
+      "command": "switch on lamp",
+      "id": "staturn1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "emitted price-list.price-note"
+        ]
+      },
+      "command": "read price list",
+      "id": "staturn2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "emitted price-note"
+        ]
+      },
+      "command": "open till",
+      "id": "staturn3",
+      "type": "turn"
+    }
+  ],
+  "id": "stamain1"
+}

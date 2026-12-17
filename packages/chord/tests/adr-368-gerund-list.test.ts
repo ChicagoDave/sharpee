@@ -89,13 +89,15 @@ const ok = (s: Slots): StoryIR => {
 const clausesOf = (ir: StoryIR, id: string): IROnClause[] => ir.entities.find((e) => e.id === id)!.onClauses;
 const traitClausesOf = (ir: StoryIR, name: string): IROnClause[] => ir.traits.find((t) => t.name === name)!.onClauses;
 
-/** An IR value with every span removed. */
+/** An IR value with every span removed, name spans and the phrase-use list among them. */
 function withoutSpans(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(withoutSpans);
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-      if (k === 'span' || k === 'actionSpan') continue;
+      if (k === 'span' || k === 'actionSpan' || k === 'nameSpan') continue;
+      // `phrases.uses` is one record per place written, so a listed head has its own.
+      if (k === 'uses' && 'defaultLocale' in (value as object)) continue;
       out[k] = withoutSpans(v);
     }
     return out;

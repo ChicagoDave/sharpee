@@ -133,6 +133,12 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 27,
+                "endLine": 16,
+                "line": 16,
+              },
               "params": [],
               "phraseKey": "crossing-mutter",
               "span": {
@@ -316,6 +322,12 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 27,
+                "endLine": 26,
+                "line": 26,
+              },
               "params": [],
               "phraseKey": "crossing-mutter",
               "span": {
@@ -375,6 +387,12 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 25,
+                "endLine": 30,
+                "line": 30,
+              },
               "params": [],
               "phraseKey": "lucky-draught",
               "span": {
@@ -601,6 +619,12 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "condition": null,
       "key": "crossing-mutter",
       "kind": "define-phrase",
+      "nameSpan": {
+        "column": 15,
+        "endColumn": 30,
+        "endLine": 40,
+        "line": 40,
+      },
       "span": {
         "column": 1,
         "endColumn": 11,
@@ -652,6 +676,12 @@ exports[`ac5-random.story (determinism fixture) > matches the golden AST snapsho
       "entries": [
         {
           "key": "lucky-draught",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 16,
+            "endLine": 49,
+            "line": 49,
+          },
           "span": {
             "column": 3,
             "endColumn": 44,
@@ -863,6 +893,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
           "condition": null,
           "direction": "north",
           "kind": "blocked-exit",
+          "nameSpan": {
+            "column": 21,
+            "endColumn": 31,
+            "endLine": 15,
+            "line": 15,
+          },
           "phraseKey": "cant-leave",
           "span": {
             "column": 3,
@@ -1291,6 +1327,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 19,
+                "endLine": 35,
+                "line": 35,
+              },
               "params": [],
               "phraseKey": "stumble",
               "span": {
@@ -2071,6 +2113,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                     {
                       "inlineText": null,
                       "kind": "phrase",
+                      "nameSpan": {
+                        "column": 16,
+                        "endColumn": 30,
+                        "endLine": 72,
+                        "line": 72,
+                      },
                       "params": [],
                       "phraseKey": "message-intact",
                       "span": {
@@ -2083,6 +2131,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                     },
                     {
                       "kind": "win",
+                      "nameSpan": null,
                       "phraseKey": null,
                       "span": {
                         "column": 9,
@@ -2106,6 +2155,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                     {
                       "inlineText": null,
                       "kind": "phrase",
+                      "nameSpan": {
+                        "column": 16,
+                        "endColumn": 32,
+                        "endLine": 75,
+                        "line": 75,
+                      },
                       "params": [],
                       "phraseKey": "message-trampled",
                       "span": {
@@ -2130,6 +2185,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                     {
                       "inlineText": null,
                       "kind": "phrase",
+                      "nameSpan": {
+                        "column": 16,
+                        "endColumn": 35,
+                        "endLine": 77,
+                        "line": 77,
+                      },
                       "params": [],
                       "phraseKey": "message-obliterated",
                       "span": {
@@ -2142,6 +2203,7 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
                     },
                     {
                       "kind": "lose",
+                      "nameSpan": null,
                       "phraseKey": null,
                       "span": {
                         "column": 9,
@@ -2401,6 +2463,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
       "entries": [
         {
           "key": "cant-leave",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 13,
+            "endLine": 87,
+            "line": 87,
+          },
           "span": {
             "column": 3,
             "endColumn": 25,
@@ -2422,6 +2490,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         },
         {
           "key": "stumble",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 10,
+            "endLine": 90,
+            "line": 90,
+          },
           "span": {
             "column": 3,
             "endColumn": 53,
@@ -2443,6 +2517,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         },
         {
           "key": "message-intact",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 17,
+            "endLine": 92,
+            "line": 92,
+          },
           "span": {
             "column": 3,
             "endColumn": 70,
@@ -2464,6 +2544,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         },
         {
           "key": "message-trampled",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 19,
+            "endLine": 94,
+            "line": 94,
+          },
           "span": {
             "column": 3,
             "endColumn": 40,
@@ -2485,6 +2571,12 @@ exports[`cloak.story (design.md §3.1, ownership grammar) > matches the golden A
         },
         {
           "key": "message-obliterated",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 22,
+            "endLine": 96,
+            "line": 96,
+          },
           "span": {
             "column": 3,
             "endColumn": 69,

@@ -147,6 +147,8 @@ import {
   IROnClause,
   IRPatternPart,
   IRPhrase,
+  IRPhraseFiredBy,
+  IRPhraseUse,
   IRRankDef,
   IRHungerDef,
   IRMeterRung,
@@ -471,6 +473,8 @@ export interface Scope {
    * elsewhere they are `analysis.dialogue-only`.
    */
   dialogue?: boolean;
+  /** What fires the body being read, recorded on each phrase use in it (ADR-415 D9). */
+  firedBy?: IRPhraseFiredBy;
 }
 
 const TOP_SCOPE: Scope = { owner: null, fields: null, slots: null, ownStates: null, scoreOwner: null, inEach: false };
@@ -883,6 +887,8 @@ export class Analyzer {
   private conditionNames = new Set<string>();
   /** locale → key → IRPhrase */
   private phrases = new Map<string, Map<string, IRPhrase>>();
+  /** Every use of a phrase name, keyed by where it is written (ADR-415 D1). */
+  private readonly phraseUses = new Map<string, IRPhraseUse>();
   /** ADR-255: locale → override alias → IRPhrase (validated against MESSAGE_OVERRIDE_ALIASES). */
   private messageOverrides = new Map<string, Map<string, IRPhrase>>();
   // Phase B namespaces:
@@ -1112,7 +1118,7 @@ export class Analyzer {
     { name: 'validateUses', requires: [], run: (a) => a.validateUses() },
     // Built before the IR because it emits diagnostics; createIR spreads the
     // result in only when present.
-    { name: 'buildHunger', requires: [], run: (a) => { a.hungerDef = a.buildHunger(); } },
+    { name: 'buildHunger', requires: ['collect'], run: (a) => { a.hungerDef = a.buildHunger(); } },
     // Fact-value sets and named profiles build before entities: `thinks` and
     // `cognitive-profile` lines resolve against them.
     { name: 'buildFacts', requires: ['collect'], run: (a) => a.buildFacts() },
@@ -1188,6 +1194,16 @@ export class Analyzer {
     { name: 'checkHeaderFields', requires: ['collect'], run: (a) => a.checkHeaderFields() },
     // Return-field cross-check once every `emit` is collected.
     { name: 'checkChannelReturns', requires: ['buildDeclarations'], run: (a) => a.checkChannelReturns(a.builtIR().channels) },
+    // ADR-415 D1: every phrase use, in source order — after every pass that
+    // checks a name, and after the marker checks' inputs are complete.
+    {
+      name: 'emitPhraseUses',
+      requires: [
+        'collect', 'buildHunger', 'createIR', 'buildDeclarations', 'buildStartBlock', 'applyTopics', 'applyManner',
+        'applyGreetings', 'applyExchanges', 'applyInitiative', 'applyConversations', 'applyExitTables',
+      ],
+      run: (a) => a.emitPhraseUses(),
+    },
     // ADR-405: the story-event vocabulary, read off the built IR so every
     // `emit` is found wherever it sits. It waits for the same passes the
     // identity manifest does: they are the ones that write statement bodies.
@@ -1355,7 +1371,7 @@ export class Analyzer {
       // ADR-405: filled by `emitStoryEvents` once every statement is built.
       storyEvents: [],
       conditions: [],
-      phrases: { defaultLocale: DEFAULT_LOCALE, locales: {} },
+      phrases: { defaultLocale: DEFAULT_LOCALE, locales: {}, uses: [] },
       messageOverrides: { defaultLocale: DEFAULT_LOCALE, locales: {} },
       phrasebooks: [],
       traits: [],
@@ -1588,6 +1604,12 @@ export class Analyzer {
     }
   }
 
+  /** Put the uses recorded on every line, and those of every marker, onto the IR in source order. */
+  private emitPhraseUses(): void {
+    this.recordMarkerUses();
+    this.builtIR().phrases.uses = [...this.phraseUses.values()].sort(compareBySource);
+  }
+
   /**
    * Temperament definitions onto the IR — after entities, because inline
    * and override bindings synthesize defs during entity build. Additive
@@ -1647,7 +1669,7 @@ export class Analyzer {
     const header = this.ast.header;
     if (!header) return;
     for (const prose of [header.fields.prologue, header.fields.description]) {
-      if (prose?.kind === 'phrase-ref') this.requirePhrase(prose.value, prose.span, null);
+      if (prose?.kind === 'phrase-ref') this.requirePhrase(prose.value, prose.nameSpan ?? prose.span);
     }
   }
 
@@ -2185,7 +2207,7 @@ export class Analyzer {
         }
       }
 
-      const scope: Scope = { ...entityScope(sym), dialogue: true };
+      const scope: Scope = { ...entityScope(sym), dialogue: true, firedBy: { kind: 'topic' } };
       const rows = this.resolveTopicRows(decl.rows, scope, `topic.${ownerId}`);
 
       const axes = this.phraseAxesFor(owner);
@@ -3470,12 +3492,12 @@ export class Analyzer {
         semanticValues.set(m.key, list);
       }
     }
-    const scope: Scope = { owner: null, fields: null, slots: scopeSlots, ownStates: null, scoreOwner: `action.${decl.name}`, inEach: false, semanticValues };
+    const scope: Scope = { owner: null, fields: null, slots: scopeSlots, ownStates: null, scoreOwner: `action.${decl.name}`, inEach: false, semanticValues, firedBy: { kind: 'action', name: decl.name } };
 
     this.checkGrammarSurfaceLines(decl.name, decl, slots);
 
     const refusals = decl.refusals.map((r) => {
-      this.requirePhrase(r.phraseKey, r.span, null);
+      this.requirePhrase(r.phraseKey, r.nameSpan, { firedBy: scope.firedBy });
       if (r.kind === 'without') {
         if (!slots.has(r.slot!)) {
           this.diagnostics.error(
@@ -3495,10 +3517,10 @@ export class Analyzer {
       };
     });
 
-    if (decl.otherwise) this.requirePhrase(decl.otherwise.phraseKey, decl.otherwise.span, null);
+    if (decl.otherwise) this.requirePhrase(decl.otherwise.phraseKey, decl.otherwise.nameSpan, { firedBy: scope.firedBy });
 
     const musts = decl.musts.map((m) => {
-      this.requirePhrase(m.phraseKey, m.span, null);
+      this.requirePhrase(m.phraseKey, m.nameSpan, { firedBy: scope.firedBy });
       return {
         condition: this.resolveCondition({ kind: 'predicate', subject: m.subject, predicate: m.predicate, span: m.span }, scope),
         phraseKey: m.phraseKey,
@@ -4091,9 +4113,15 @@ export class Analyzer {
           );
         }
 
+        // A block named in Chord's own words (`detail`, `present`, `room
+        // name`, …) is not a phrase the author named (ADR-415 D1).
+        const authored = !isDetail && !isRoomName && !RESERVED_CHANNEL_KEYS.has(override.key);
         this.registerPhrase(DEFAULT_LOCALE, key, {
           strategy: (override.strategy as IRPhrase['strategy']) ?? null,
-          variants: override.variants.map((v) => this.variantOf(v)),
+          variants: override.variants.map((v) => this.variantOf(v, authored)),
+          ...(authored
+            ? { name: override.key, nameSpan: override.nameSpan, thing: e.id, written: 'thing-block' as const }
+            : {}),
           span: override.span,
         });
         // GH #359: the `while` gate resolves in pass 2 (`resolveOverrideGates`),
@@ -4198,7 +4226,11 @@ export class Analyzer {
           if (stmt.inlineText) {
             this.registerPhrase(DEFAULT_LOCALE, ownerId ? `${ownerId}.${stmt.phraseKey}` : stmt.phraseKey, {
               strategy: null,
-              variants: [this.variantOf(stmt.inlineText)],
+              variants: [this.variantOf(stmt.inlineText, true)],
+              name: stmt.phraseKey,
+              nameSpan: stmt.nameSpan,
+              ...(ownerId ? { thing: ownerId } : {}),
+              written: 'inline',
               span: stmt.inlineText.span,
             });
           }
@@ -4525,6 +4557,7 @@ export class Analyzer {
         );
         continue;
       }
+      if (rung.phraseKey !== undefined) this.requirePhrase(rung.phraseKey, rung.nameSpan!);
       byThreshold.set(rung.threshold, rung.name);
       byId.set(id, rung.name);
       ranks.push({
@@ -4588,6 +4621,7 @@ export class Analyzer {
         );
         continue;
       }
+      if (rung.phraseKey !== undefined) this.requirePhrase(rung.phraseKey, rung.nameSpan!);
       seen.add(rung.threshold);
       seenBands.add(rung.band);
       rungs.push({
@@ -4652,7 +4686,10 @@ export class Analyzer {
     for (const entry of decl.entries) {
       this.registerPhrase(decl.locale, entry.key, {
         strategy: null,
-        variants: [this.variantOf(entry.value)],
+        variants: [this.variantOf(entry.value, true)],
+        name: entry.key,
+        nameSpan: entry.nameSpan,
+        written: 'entry',
         span: entry.span,
       });
     }
@@ -4662,7 +4699,10 @@ export class Analyzer {
     const phrase: IRPhrase = {
       strategy: (decl.strategy as IRPhrase['strategy']) ?? null,
       ...(decl.verbatim ? { verbatim: true } : {}),
-      variants: decl.variants.map((v) => this.variantOf(v)),
+      variants: decl.variants.map((v) => this.variantOf(v, true)),
+      name: decl.key,
+      nameSpan: decl.nameSpan,
+      written: 'block',
       span: decl.span,
     };
     this.registerPhrase(DEFAULT_LOCALE, decl.key, phrase);
@@ -4727,8 +4767,13 @@ export class Analyzer {
    */
   private readonly variantMarkers = new WeakMap<object, TextMarker[]>();
 
-  private variantOf(value: TextValue): { text: string; markers: string[] } {
-    const variant = { text: value.text, markers: value.markers.map((m) => m.content) };
+  /** @param named true for a text of a phrase the author named, which carries its span (ADR-415 D1) */
+  private variantOf(value: TextValue, named = false): { text: string; markers: string[]; span?: Span } {
+    const variant = {
+      text: value.text,
+      markers: value.markers.map((m) => m.content),
+      ...(named ? { span: value.span } : {}),
+    };
     this.variantMarkers.set(variant, value.markers);
     return variant;
   }
@@ -4823,7 +4868,10 @@ export class Analyzer {
       }
       entries[entry.key] = {
         strategy: (entry.strategy as IRPhrase['strategy']) ?? null,
-        variants: entry.variants.map((v) => this.variantOf(v)),
+        variants: entry.variants.map((v) => this.variantOf(v, true)),
+        name: entry.key,
+        nameSpan: entry.nameSpan,
+        written: 'entry',
         span: entry.span,
       };
       this.recordBookKey(entry.key, decl.condition === null);
@@ -5618,7 +5666,7 @@ export class Analyzer {
         expanses: this.expanses,
         resolveCondition: (cond, scope) => this.resolveCondition(cond, scope),
         suggestText: (input, candidates) => this.suggestText(input, candidates),
-        requirePhrase: (key, span, owner) => this.requirePhrase(key, span, owner),
+        requirePhrase: (key, nameSpan, thing) => this.requirePhrase(key, nameSpan, { thing }),
         routeProfileComposition: (comp, isPerson, entityName, isDuplicate) =>
           this.routeProfileComposition(comp, isPerson, entityName, isDuplicate),
         routeCharacterComposition: (comp, isPerson, entityName, out) => this.routeCharacterComposition(comp, isPerson, entityName, out),
@@ -5873,7 +5921,11 @@ export class Analyzer {
       }
       extraSlots.add(clause.role);
     }
-    const clauseScope: Scope = { ...scope, slots: extraSlots.size ? extraSlots : scope.slots };
+    const clauseScope: Scope = {
+      ...scope,
+      slots: extraSlots.size ? extraSlots : scope.slots,
+      firedBy: { kind: clause.clauseKind, action: clause.action },
+    };
 
     // ADR-372 D1: the counterpart tail. One word after `to` on a two-noun
     // gerund names the other noun (`giving to Tobias`), not a value.
@@ -6288,7 +6340,7 @@ export class Analyzer {
             stmt.span,
           );
         }
-        this.requirePhrase(stmt.phraseKey, stmt.span, scope.owner);
+        this.requirePhrase(stmt.phraseKey, stmt.nameSpan, clauseSite(scope));
         const params = stmt.params.map((p) => ({
           param: p.param.join(' '),
           value: this.resolveValue(p.value, scope),
@@ -6764,14 +6816,14 @@ export class Analyzer {
       case 'win':
       case 'lose':
       case 'kill': {
-        if (stmt.phraseKey) this.requirePhrase(stmt.phraseKey, stmt.span, scope.owner);
+        if (stmt.phraseKey) this.requirePhrase(stmt.phraseKey, stmt.nameSpan!, clauseSite(scope));
         const phraseKey = stmt.kind === 'kill' && stmt.inlineText ? inlineKillKey(stmt) : stmt.phraseKey;
         return { kind: stmt.kind, phraseKey, stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
       }
       case 'must': {
         // `<subject> must <predicate>: <key>` (ratchet D6) — a positive
         // requirement; compiled as its predicate condition plus the key.
-        this.requirePhrase(stmt.phraseKey, stmt.span, scope.owner);
+        this.requirePhrase(stmt.phraseKey, stmt.nameSpan, clauseSite(scope));
         return {
           kind: 'must',
           condition: this.resolveCondition({ kind: 'predicate', subject: stmt.subject, predicate: stmt.predicate, span: stmt.span }, scope),
@@ -6782,7 +6834,7 @@ export class Analyzer {
       case 'refuse-when': {
         // Prohibition (D6): refuse with the key while the hazard holds.
         this.checkRefusalPolarity(stmt.condition, stmt.span);
-        this.requirePhrase(stmt.phraseKey, stmt.span, scope.owner);
+        this.requirePhrase(stmt.phraseKey, stmt.nameSpan, clauseSite(scope));
         return {
           kind: 'refuse-when',
           condition: this.resolveCondition(stmt.condition, scope),
@@ -7588,7 +7640,7 @@ export class Analyzer {
     decl: DefineChannel,
   ): IRChannelReturn {
     if (returns === null) return { kind: 'field', field: '' };
-    if (returns.kind !== 'record') return returns;
+    if (returns.kind !== 'record') return this.lowerReturnedPhrase(returns);
 
     const members: IRChannelRecordMember[] = [];
     const seen = new Set<string>();
@@ -7605,7 +7657,7 @@ export class Analyzer {
       // A null construct was already reported by the parser; dropping it here
       // keeps one error per bad line instead of two.
       if (member.value === null || member.value.kind === 'record') continue;
-      members.push({ name: member.name, list: member.list, value: member.value });
+      members.push({ name: member.name, list: member.list, value: this.lowerReturnedPhrase(member.value) });
     }
     if (members.length === 0) {
       this.diagnostics.error(
@@ -7615,6 +7667,13 @@ export class Analyzer {
       );
     }
     return { kind: 'record', members };
+  }
+
+  /** A returned construct as the IR carries it; a phrase name is checked and recorded as a use (ADR-415 D10). */
+  private lowerReturnedPhrase<T extends Exclude<ChannelReturn, { kind: 'record' }>>(value: T) {
+    if (value.kind !== 'phrase') return value;
+    this.requirePhrase(value.phrase, value.nameSpan);
+    return { kind: 'phrase' as const, phrase: value.phrase };
   }
 
   /**
@@ -8959,11 +9018,28 @@ export class Analyzer {
 
   // ------------------------------------------------------------- phrases
 
-  /** Gate: every referenced phrase key must resolve in the default locale. */
-  private requirePhrase(key: string, span: Span, owner: EntitySymbol | null = null): void {
+  /**
+   * Gate: a phrase name on a line must resolve in the default locale. Every
+   * name checked is recorded as a use (ADR-415 D1), and the error sits on the
+   * name (D2).
+   *
+   * @param key the name as written
+   * @param nameSpan the span of the name itself
+   * @param at where the line stands
+   */
+  private requirePhrase(key: string, nameSpan: Span, at: PhraseSite = {}): void {
     const table = this.phrases.get(DEFAULT_LOCALE);
-    if (table?.has(key)) return;
-    if (owner && table?.has(`${owner.id}.${key}`)) return;
+    const own = at.ownTextWins && at.thing ? `${at.thing.id}.${key}` : null;
+    const phrase = own !== null && table?.has(own) ? own : table?.has(key) ? key : undefined;
+    this.recordUse({
+      name: key,
+      ...(phrase !== undefined ? { phrase } : {}),
+      span: nameSpan,
+      place: 'line',
+      ...(at.thing ? { owner: at.thing.id } : {}),
+      ...(at.firedBy ? { firedBy: at.firedBy } : {}),
+    });
+    if (phrase !== undefined) return;
     // ADR-250 D4.6: book coverage counts as declaration. Covered only by
     // predicated books → warn once (off-book it renders nothing).
     if (this.bookKeys.has(key)) {
@@ -8972,7 +9048,7 @@ export class Analyzer {
         this.diagnostics.warning(
           'analysis.phrasebook-partial-coverage',
           `\`${key}\` is only defined in conditional phrasebooks — when no book is active it renders nothing.`,
-          span,
+          nameSpan,
         );
       }
       return;
@@ -8981,8 +9057,49 @@ export class Analyzer {
     this.diagnostics.error(
       'analysis.missing-phrase',
       `Phrase \`${key}\` is not declared in ${DEFAULT_LOCALE}${this.suggestText(key, known)}.`,
-      span,
+      nameSpan,
     );
+  }
+
+  /** One record per place in the source: a block shared by a group of rooms is read once per room. */
+  private recordUse(use: IRPhraseUse): void {
+    const at = `${use.span.file ?? ''}:${use.span.line}:${use.span.column}`;
+    if (!this.phraseUses.has(at)) this.phraseUses.set(at, use);
+  }
+
+  /**
+   * The one rule for which `{name}` markers in a description or a first-visit
+   * text are phrases (ADR-415 D11): a lowercase name, not `br`, that the
+   * default locale's table holds.
+   */
+  private isPhraseMarker(marker: string): boolean {
+    return PHRASE_NAME.test(marker) && marker !== 'br' && (this.phrases.get(DEFAULT_LOCALE)?.has(marker) ?? false);
+  }
+
+  /** Record a use for every phrase marker in every description and first-visit text. */
+  private recordMarkerUses(): void {
+    const table = this.phrases.get(DEFAULT_LOCALE);
+    if (!table) return;
+    for (const e of this.entities) {
+      // A group's shared keys are read once, by its first room.
+      if ((this.groupOrigins.get(e.decl)?.index ?? 0) > 0) continue;
+      const keys = this.descriptionKeysOf(e);
+      for (const key of [keys.description, keys.initialDescription]) {
+        const variant = table.get(key)?.variants[0];
+        if (!variant) continue;
+        for (const marker of this.variantMarkers.get(variant) ?? []) {
+          if (!this.isPhraseMarker(marker.content)) continue;
+          this.recordUse({
+            name: marker.content,
+            phrase: marker.content,
+            span: markerNameSpan(marker),
+            place: 'marker',
+            within: key,
+            owner: e.id,
+          });
+        }
+      }
+    }
   }
 
   /**
@@ -9093,8 +9210,10 @@ export class Analyzer {
       // verbs ({open}), not producer references (Phase B: §3.2 trait
       // phrases). Full chain validation lands with the AC-9 contract.
       if (hasChainMarker(variant.markers)) continue;
-      for (const marker of variant.markers) {
-        if (!/^[a-z][a-z0-9-]*$/.test(marker)) continue;
+      const written = this.variantMarkers.get(variant);
+      for (const [index, marker] of variant.markers.entries()) {
+        const at = written?.[index] ? markerNameSpan(written[index]) : phrase.span;
+        if (!PHRASE_NAME.test(marker)) continue;
         if (marker === 'br') continue; // built-in line break (grammar log 2026-07-10)
         if (this.phrases.get(DEFAULT_LOCALE)?.has(marker)) {
           // Description-derived entries are not phrase BODIES: room
@@ -9110,7 +9229,7 @@ export class Analyzer {
           this.diagnostics.error(
             'analysis.phrase-in-phrase',
             `\`{${marker}}\` in phrase \`${label}\` names another phrase, but a phrase body cannot invoke a phrase — the marker would print literally. Carry the text inline, or emit \`phrase ${marker}\` beside this one at the call site.`,
-            phrase.span,
+            at,
           );
           continue;
         }
@@ -9118,7 +9237,7 @@ export class Analyzer {
         this.diagnostics.error(
           'analysis.unbound-marker',
           `\`{${marker}}\` in phrase \`${label}\` is not a declared phrase${this.suggestText(marker, [...(this.phrases.get(DEFAULT_LOCALE)?.keys() ?? [])])}.`,
-          phrase.span,
+          at,
         );
       }
     }
@@ -9159,15 +9278,19 @@ export class Analyzer {
       for (const key of [keys.description, keys.initialDescription]) {
         const desc = table.get(key);
         if (!desc) continue;
-        for (const site of descriptionMarkerSites(desc.variants[0]?.text ?? '')) {
-          if (site.marker === 'br') continue;
+        const written = desc.variants[0] ? this.variantMarkers.get(desc.variants[0]) ?? [] : [];
+        const seen = new Map<string, number>();
+        for (const site of descriptionMarkerSites(desc.variants[0]?.text ?? '', (name) => this.isPhraseMarker(name))) {
           const target = table.get(site.marker);
           if (!target) continue; // unbound → checkMarkers' analysis.unbound-marker
+          const nth = seen.get(site.marker) ?? 0;
+          seen.set(site.marker, nth + 1);
           if (target.verbatim) {
+            const marker = written.filter((m) => m.content === site.marker)[nth];
             this.diagnostics.error(
               'analysis.verbatim-marker',
               `\`{${site.marker}}\` in \`${key}\` names a \`verbatim\` phrase — verbatim text cannot splice at a description marker.`,
-              desc.span,
+              marker ? markerNameSpan(marker) : desc.span,
             );
             continue;
           }
@@ -9221,8 +9344,9 @@ export class Analyzer {
       if ((this.groupOrigins.get(e.decl)?.index ?? 0) > 0) continue;
       const keys = this.descriptionKeysOf(e);
       for (const key of [keys.description, keys.initialDescription]) {
-        for (const site of descriptionMarkerSites(table.get(key)?.variants[0]?.text ?? '')) {
-          if (site.marker === 'br' || checked.has(site.marker)) continue;
+        const text = table.get(key)?.variants[0]?.text ?? '';
+        for (const site of descriptionMarkerSites(text, (name) => this.isPhraseMarker(name))) {
+          if (checked.has(site.marker)) continue;
           checked.add(site.marker);
           const target = table.get(site.marker);
           // An undeclared key and a `verbatim` phrase have their own errors.
@@ -9274,6 +9398,36 @@ export class Analyzer {
  */
 export const ANALYSIS_PASSES: ReadonlyArray<AnalysisPass> = Analyzer.PASSES;
 
+/** Where a phrase name's line stands: what `requirePhrase` needs beyond the name. */
+interface PhraseSite {
+  /** The thing whose block the line is in. */
+  thing?: EntitySymbol | null;
+  /** True on a line of a clause's body, where the thing's own text under the name wins. */
+  ownTextWins?: boolean;
+  firedBy?: IRPhraseFiredBy;
+}
+
+/** The site of a statement in a clause body. */
+function clauseSite(scope: Scope): PhraseSite {
+  return { thing: scope.owner, ownTextWins: true, firedBy: scope.firedBy };
+}
+
+/** A phrase name as written: lowercase letters, digits and hyphens, starting with a letter. */
+const PHRASE_NAME = /^[a-z][a-z0-9-]*$/;
+
+/** The name inside a marker's braces, without the braces. */
+function markerNameSpan(marker: TextMarker): Span {
+  return { ...marker.span, column: marker.span.column + 1, endColumn: marker.span.endColumn - 1 };
+}
+
+/** Source order: the story file first, then each imported file by path; line and column within one. */
+function compareBySource(a: IRPhraseUse, b: IRPhraseUse): number {
+  const fileA = a.span.file ?? '';
+  const fileB = b.span.file ?? '';
+  if (fileA !== fileB) return fileA < fileB ? -1 : 1;
+  return a.span.line - b.span.line || a.span.column - b.span.column;
+}
+
 /** Separator-shaped leading characters a bare fragment must not carry (mirrors the engine's ADR-211 gate). */
 /**
  * Whether any marker is a formatter-chain form (`{You}`, `{the item}`,
@@ -9301,7 +9455,7 @@ interface DescriptionMarkerSite {
  * non-whitespace character (adjacent markers are transparent); `.?!;:` ⇒
  * sentence, start-of-text / paragraph edge ⇒ boundary, else clause.
  */
-function descriptionMarkerSites(text: string): DescriptionMarkerSite[] {
+function descriptionMarkerSites(text: string, isPhrase: (name: string) => boolean): DescriptionMarkerSite[] {
   const sites: DescriptionMarkerSite[] = [];
   for (const match of text.matchAll(/\{([a-z][a-z0-9-]*)\}/g)) {
     let i = (match.index ?? 0) - 1;
@@ -9328,7 +9482,7 @@ function descriptionMarkerSites(text: string): DescriptionMarkerSite[] {
       mode = '.?!;:'.includes(ch) ? 'sentence' : 'clause';
       break;
     }
-    sites.push({ marker: match[1], mode: mode ?? 'boundary' });
+    if (isPhrase(match[1])) sites.push({ marker: match[1], mode: mode ?? 'boundary' });
   }
   return sites;
 }

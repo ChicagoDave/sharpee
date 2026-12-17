@@ -1170,6 +1170,8 @@ class Parser {
           // dropped, a header description could not have paragraphs at all.
           const paragraphs: string[][] = [];
           let current: string[] = rest.length > 0 ? [rest] : [];
+          // The line a one-word value stands on, for the name's own span.
+          let valueLine = fieldLine;
           // The same paragraphs with each line's place, for the bracket check.
           let currentRun: ProseLine[] = rest.length > 0 ? [proseLine(fieldLine.raw, fieldLine.lineNo, rest)] : [];
           while (this.pos < this.lines.length && this.lines[this.pos].indent > fieldLine.indent) {
@@ -1185,6 +1187,7 @@ class Parser {
               currentRun = [];
             }
             current.push(text);
+            valueLine = bodyLine;
             currentRun.push(proseLine(bodyLine.raw, bodyLine.lineNo, text));
           }
           if (current.length > 0) paragraphs.push(current);
@@ -1201,7 +1204,16 @@ class Parser {
           // Structural classification (ADR-298 D4): a lone kebab atom is
           // ALWAYS a phrase reference (the analyzer errors if it doesn't
           // resolve); anything else is literal prose. Never resolve-if-exists.
-          const prose = { kind: KEBAB_ATOM.test(value) ? ('phrase-ref' as const) : ('literal' as const), value, span: valueSpan };
+          // A reference also carries the span of the name itself (ADR-415 D2):
+          // `span` covers the whole field.
+          const isReference = KEBAB_ATOM.test(value);
+          const nameToken = isReference ? [...valueLine.tokens].reverse().find((t) => t.text === value) : undefined;
+          const prose = {
+            kind: isReference ? ('phrase-ref' as const) : ('literal' as const),
+            value,
+            span: valueSpan,
+            ...(nameToken ? { nameSpan: nameToken.span } : {}),
+          };
           if (key === 'prologue') fields.prologue = prose;
           else fields.description = prose;
           break;
@@ -1305,6 +1317,7 @@ class Parser {
       return null;
     }
     let phraseKey: string | undefined;
+    let nameSpan: Span | undefined;
     if (c.isWord('says')) {
       c.next();
       const keyTok = c.next();
@@ -1313,12 +1326,13 @@ class Parser {
         return null;
       }
       phraseKey = keyTok.text;
+      nameSpan = keyTok.span;
     }
     if (!c.atEnd()) {
       this.diagnostics.error('parse.meter-extra', 'Unexpected text after the rung — the line is `<band> at <n> [says <key>]`.', c.restSpan());
       return null;
     }
-    return { kind: 'meter-rung', band: bandTok.text, threshold: Number(thresholdTok.text), phraseKey, span: lineSpan(line) };
+    return { kind: 'meter-rung', band: bandTok.text, threshold: Number(thresholdTok.text), phraseKey, nameSpan, span: lineSpan(line) };
   }
 
   /**
@@ -1359,6 +1373,7 @@ class Parser {
       return null;
     }
     let phraseKey: string | undefined;
+    let nameSpan: Span | undefined;
     if (c.isWord('says')) {
       c.next();
       const keyTok = c.next();
@@ -1371,6 +1386,7 @@ class Parser {
         return null;
       }
       phraseKey = keyTok.text;
+      nameSpan = keyTok.span;
     }
     if (!c.atEnd()) {
       this.diagnostics.error(
@@ -1380,7 +1396,7 @@ class Parser {
       );
       return null;
     }
-    return { kind: 'rank', name: nameTok.text, threshold: Number(thresholdTok.text), phraseKey, span: lineSpan(line) };
+    return { kind: 'rank', name: nameTok.text, threshold: Number(thresholdTok.text), phraseKey, nameSpan, span: lineSpan(line) };
   }
 
   /**
@@ -3065,7 +3081,7 @@ class Parser {
         } else if (decl.deadly) {
           this.diagnostics.error('parse.deadly-room', 'Duplicate `deadly:` marker in this `create` block.', lineSpan(line));
         } else {
-          decl.deadly = { kind: 'deadly-room', phraseKey: key.text, span: lineSpan(line) };
+          decl.deadly = { kind: 'deadly-room', phraseKey: key.text, nameSpan: key.span, span: lineSpan(line) };
         }
       } else if (!sawBlank || !line.afterBlank) {
         if (sawBlank) {
@@ -3920,7 +3936,7 @@ class Parser {
       lc.next();
       const key = lc.next();
       if (!key || key.kind !== 'word' || !lc.atEnd()) return stepError('Expected one phrase key after `act` (e.g. `act mustard-attacks-player`).');
-      decl.steps.push({ kind: 'act', phraseKey: key.text, span: lineSpan(line) });
+      decl.steps.push({ kind: 'act', phraseKey: key.text, nameSpan: key.span, span: lineSpan(line) });
       return;
     }
     if (word === 'say') {
@@ -3933,7 +3949,7 @@ class Parser {
         if (target.words.length === 0) return stepError('Expected an entity after `to`.');
       }
       if (!lc.atEnd()) return stepError(`Unexpected trailing text in the \`say\` step: \`${lc.peek()!.text}\`.`);
-      decl.steps.push({ kind: 'say', phraseKey: key.text, target, span: lineSpan(line) });
+      decl.steps.push({ kind: 'say', phraseKey: key.text, nameSpan: key.span, target, span: lineSpan(line) });
       return;
     }
     if (word === 'give') {
@@ -4078,7 +4094,7 @@ class Parser {
           this.diagnostics.error('parse.influence-phrase', 'Expected `on witnessed`, `on resisted`, or `on expired` after the phrase key.', lineSpan(line));
           continue;
         }
-        decl.effects.push({ kind: 'phrase', key: key.text, on: on.text as 'witnessed' | 'resisted' | 'expired', span: lineSpan(line) });
+        decl.effects.push({ kind: 'phrase', key: key.text, nameSpan: key.span, on: on.text as 'witnessed' | 'resisted' | 'expired', span: lineSpan(line) });
         continue;
       }
       this.diagnostics.error(
@@ -4426,12 +4442,12 @@ class Parser {
       this.diagnostics.error('parse.blocked-exit', 'Expected `: <phrase-key>` after `is blocked`.', lineSpan(line));
       return null;
     }
-    const key = this.readLabelKey(c); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-    if (!key) {
+    const name = this.readLabelName(c); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+    if (!name) {
       this.diagnostics.error('parse.blocked-exit', 'Expected a phrase key after `is blocked:`.', lineSpan(line));
       return null;
     }
-    return { kind: 'blocked-exit', direction, phraseKey: key, condition, span: lineSpan(line) };
+    return { kind: 'blocked-exit', direction, phraseKey: name.key, nameSpan: name.span, condition, span: lineSpan(line) };
   }
 
   /**
@@ -4460,12 +4476,12 @@ class Parser {
       this.diagnostics.error('parse.deadly-exit', 'Expected `: <phrase-key>` after `is deadly`.', lineSpan(line));
       return null;
     }
-    const key = this.readLabelKey(c); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-    if (!key) {
+    const name = this.readLabelName(c); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+    if (!name) {
       this.diagnostics.error('parse.deadly-exit', 'Expected a phrase key after `is deadly:`.', lineSpan(line));
       return null;
     }
-    return { kind: 'deadly-exit', direction, phraseKey: key, condition, span: lineSpan(line) };
+    return { kind: 'deadly-exit', direction, phraseKey: name.key, nameSpan: name.span, condition, span: lineSpan(line) };
   }
 
   /**
@@ -4985,13 +5001,18 @@ class Parser {
   private parsePhraseOverride(line: Line, head?: { words: string[]; key: string }): PhraseOverride {
     const c = new Cursor(line.tokens, line);
     let key: string;
+    let nameSpan: Span;
     if (head) {
-      for (const w of head.words) c.matchWord(w);
+      const words = head.words.map((w) => c.matchWord(w)).filter((t): t is Token => t !== null);
       key = head.key;
+      // A head spelled in Chord's own words (`room name`); the span covers them.
+      nameSpan = words.length ? mergeSpans(words[0].span, words[words.length - 1].span) : lineSpan(line);
     } else {
       c.matchWord('phrase');
       // Key word validated by the caller; phrase-key = WORD { "." WORD } (ADR-231 D1b).
-      key = this.readLabelKey(c)!;
+      const name = this.readLabelName(c)!;
+      key = name.key;
+      nameSpan = name.span;
     }
 
     // CP3: optional `, <strategy>` (the Z5 adverb set, retired fix-its
@@ -5053,6 +5074,7 @@ class Parser {
     return {
       kind: 'phrase-override',
       key,
+      nameSpan,
       strategy,
       condition,
       variants,
@@ -5428,13 +5450,15 @@ class Parser {
     // parser silently registered only the first segment (`if.action.taking`
     // became `if`), which made story-wide overrides of platform message ids
     // impossible.
-    const key = this.readLabelKey(c) ?? '';
+    const name = this.readLabelName(c);
+    const key = name?.key ?? '';
+    const nameSpan = name?.span ?? lineSpan(headLine);
     if (!key) {
       this.diagnostics.error('parse.phrase-key', 'Expected a phrase key after `define phrase`.', lineSpan(headLine));
       c.next(); // skip the offending token so header options still parse
     }
     const body = this.readPhraseBody(c, headLine, 'phrase');
-    return { kind: 'define-phrase', key, ...body };
+    return { kind: 'define-phrase', key, nameSpan, ...body };
   }
 
   /**
@@ -5924,9 +5948,10 @@ class Parser {
     while (this.pos < this.lines.length && this.lines[this.pos].indent > headLine.indent) {
       const line = this.lines[this.pos];
       const ec = new Cursor(line.tokens, line);
-      const key = this.readLabelKey(ec); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+      const name = this.readLabelName(ec); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+      const key = name?.key;
       const colon = ec.peek();
-      if (!key || !colon || colon.kind !== 'colon') {
+      if (!name || !key || !colon || colon.kind !== 'colon') {
         this.diagnostics.error('parse.phrase-entry', 'Expected `key: <text>` in the phrases block.', lineSpan(line));
         this.pos++;
         continue;
@@ -5952,7 +5977,7 @@ class Parser {
           this.diagnostics.error('parse.phrase-entry-empty', `Phrase \`${key}\` has no text.`, lineSpan(line));
         }
       }
-      entries.push({ key, value, span: mergeSpans(lineSpan(line), value.span) });
+      entries.push({ key, nameSpan: name.span, value, span: mergeSpans(lineSpan(line), value.span) });
       span = mergeSpans(span, entries[entries.length - 1].span);
     }
 
@@ -6223,8 +6248,8 @@ class Parser {
         if (!oc.matchWord('refuse')) {
           this.diagnostics.error('parse.action-otherwise', 'Expected `otherwise refuse <phrase-key>`.', lineSpan(line));
         } else {
-          const key = this.readLabelKey(oc); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-          if (key) otherwise = { phraseKey: key, span: lineSpan(line) };
+          const name = this.readLabelName(oc); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+          if (name) otherwise = { phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
           else this.diagnostics.error('parse.action-otherwise', 'Expected a phrase key after `otherwise refuse`.', oc.restSpan());
         }
       } else if (word === 'phrases') {
@@ -6323,8 +6348,8 @@ class Parser {
       return null;
     }
     const keyCursor = new Cursor(line.tokens.slice(colonIndex + 1), line);
-    const phraseKey = this.readLabelKey(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-    if (!phraseKey || !keyCursor.atEnd()) {
+    const name = this.readLabelName(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+    if (!name || !keyCursor.atEnd()) {
       this.diagnostics.error('parse.must', 'Expected a phrase key after the colon in the `must` requirement.', line.tokens[colonIndex + 1].span);
       return null;
     }
@@ -6342,7 +6367,7 @@ class Parser {
     }
     const predicate = this.parseInfinitivePredicate(c, line);
     if (!predicate) return null;
-    return { kind: 'must', subject, predicate, phraseKey, span: lineSpan(line) };
+    return { kind: 'must', subject, predicate, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
   }
 
   /** Infinitive predicate after `must`: be / have / hold / wear / see / reach. */
@@ -6674,12 +6699,12 @@ class Parser {
         this.diagnostics.error('parse.action-refusal', 'Expected `refuse without <slot>: <phrase-key>`.', lineSpan(line));
         return null;
       }
-      const key = this.readLabelKey(c); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-      if (!key) {
+      const name = this.readLabelName(c); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+      if (!name) {
         this.diagnostics.error('parse.action-refusal', 'Expected `refuse without <slot>: <phrase-key>`.', lineSpan(line));
         return null;
       }
-      return { kind: 'without', slot: slot.text, condition: null, phraseKey: key, span: lineSpan(line) };
+      return { kind: 'without', slot: slot.text, condition: null, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
     }
     // when: condition runs to the LAST colon; the key follows it.
     const colonIndex = line.tokens.map((t) => t.kind === 'colon').lastIndexOf(true);
@@ -6690,12 +6715,12 @@ class Parser {
     const condCursor = new Cursor(line.tokens.slice(2, colonIndex), line);
     const condition = this.parseCondition(condCursor, line);
     const keyCursor = new Cursor(line.tokens.slice(colonIndex + 1), line);
-    const key = this.readLabelKey(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-    if (!key || !keyCursor.atEnd()) {
+    const name = this.readLabelName(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+    if (!name || !keyCursor.atEnd()) {
       this.diagnostics.error('parse.action-refusal', 'Expected a phrase key after the colon.', lineSpan(line));
       return null;
     }
-    return { kind: 'when', slot: null, condition, phraseKey: key, span: lineSpan(line) };
+    return { kind: 'when', slot: null, condition, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
   }
 
   /** `define sequence <name>` … steps … `end sequence` — timeline (§2.5/§3.3). */
@@ -8271,12 +8296,12 @@ class Parser {
     }
     if (tok.kind === 'word' && tok.text === 'phrase') {
       lc.next(); // phrase
-      const key = this.readLabelKey(lc);
-      if (!key) {
+      const name = this.readLabelName(lc);
+      if (!name) {
         this.diagnostics.error('parse.channel-return', 'Expected a phrase key after `return phrase`.', lineSpan(line));
         return null;
       }
-      return { kind: 'phrase', phrase: key };
+      return { kind: 'phrase', phrase: name.key, nameSpan: name.span };
     }
     if (tok.kind === 'word') {
       const field = this.readLabelKey(lc);
@@ -9295,11 +9320,12 @@ class Parser {
           }
           return this.parseRefuseWhenStatement(line);
         }
-        const key = this.readLabelKey(c);
-        if (!key) {
+        const name = this.readLabelName(c);
+        if (!name) {
           this.diagnostics.error('parse.phrase-ref', `Expected a phrase key after \`${word}\`.`, c.restSpan());
           return null;
         }
+        const key = name.key;
         const params = this.parseParams(c, line);
         if (word === 'refuse') {
           if (isReactionBlock(blockKeyword)) {
@@ -9318,7 +9344,7 @@ class Parser {
             );
             return null;
           }
-          return { kind: 'refuse', phraseKey: key, params, span: lineSpan(line) } as RefuseStmt;
+          return { kind: 'refuse', phraseKey: key, nameSpan: name.span, params, span: lineSpan(line) } as RefuseStmt;
         }
         const stmtWhen = this.parseStatementWhen(c, line);
         // GH #335: the other order — `phrase <key> when <cond> with <p> = <v>`.
@@ -9340,7 +9366,7 @@ class Parser {
           this.proseCandidate = next;
         }
         const span = inlineText ? mergeSpans(lineSpan(line), inlineText.span) : lineSpan(line);
-        return { kind: 'phrase', phraseKey: key, params, inlineText, stmtWhen, span } as PhraseStmt;
+        return { kind: 'phrase', phraseKey: key, nameSpan: name.span, params, inlineText, stmtWhen, span } as PhraseStmt;
       }
       case 'emit': {
         this.pos++;
@@ -9691,12 +9717,14 @@ class Parser {
         c.next();
         const key = c.peek();
         let phraseKey: string | null = null;
+        let nameSpan: Span | null = null;
         if (key && key.kind === 'word' && key.text !== 'when') {
           phraseKey = key.text;
+          nameSpan = key.span;
           c.next();
         }
         const stmtWhen = this.parseStatementWhen(c, line);
-        return { kind: word, phraseKey, stmtWhen, span: lineSpan(line) } as Statement;
+        return { kind: word, phraseKey, nameSpan, stmtWhen, span: lineSpan(line) } as Statement;
       }
       case 'kill': {
         // `kill the player [<phrase-key>] [when <cond>]` (ADR-227) — peer to
@@ -9713,8 +9741,10 @@ class Parser {
         }
         const key = c.peek();
         let phraseKey: string | null = null;
+        let nameSpan: Span | null = null;
         if (key && key.kind === 'word' && key.text !== 'when') {
           phraseKey = key.text;
+          nameSpan = key.span;
           c.next();
         }
         const stmtWhen = this.parseStatementWhen(c, line);
@@ -9733,7 +9763,7 @@ class Parser {
           inlineText = this.parseProseParagraph(line.indent + 1, line.indent);
         }
         const span = inlineText ? mergeSpans(lineSpan(line), inlineText.span) : lineSpan(line);
-        return { kind: 'kill', phraseKey, inlineText, stmtWhen, span } as KillStmt;
+        return { kind: 'kill', phraseKey, nameSpan, inlineText, stmtWhen, span } as KillStmt;
       }
       case 'then': {
         // ADR-320 D4/D8: `then asks|invites <exchange-key>` — open the
@@ -9943,14 +9973,14 @@ class Parser {
       return null;
     }
     const keyCursor = new Cursor(line.tokens.slice(colonIndex + 1), line);
-    const key = this.readLabelKey(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
-    if (!key || !keyCursor.atEnd()) {
+    const name = this.readLabelName(keyCursor); // label-key = single WORD (ADR-254; readLabelKey rejects dots)
+    if (!name || !keyCursor.atEnd()) {
       this.diagnostics.error('parse.refuse-when', 'Expected a phrase key after the colon.', line.tokens[colonIndex + 1].span);
       return null;
     }
     const condCursor = new Cursor(line.tokens.slice(2, colonIndex), line);
     const condition = this.parseCondition(condCursor, line);
-    return { kind: 'refuse-when', condition, phraseKey: key, span: lineSpan(line) };
+    return { kind: 'refuse-when', condition, phraseKey: name.key, nameSpan: name.span, span: lineSpan(line) };
   }
 
   /**
@@ -9988,28 +10018,40 @@ class Parser {
    * `.story`). Returns `null` when no word is present.
    */
   private readLabelKey(c: Cursor): string | null {
+    return this.readLabelName(c)?.key ?? null;
+  }
+
+  /**
+   * Read a label key together with the span of the name itself, for the
+   * places that name a phrase (ADR-415 D2: errors and uses sit on the name).
+   * @param c the cursor, positioned at the name
+   * @returns the key and its span, or null when no word is there
+   */
+  private readLabelName(c: Cursor): { key: string; span: Span } | null {
     const first = c.peek();
     if (!first || first.kind !== 'word') return null;
     c.next();
     const key = first.text;
     const dotFollows = () =>
       c.peek()?.kind === 'punct' && c.peek()!.text === '.' && c.peek(1)?.kind === 'word';
-    if (!dotFollows()) return key;
+    if (!dotFollows()) return { key, span: first.span };
     // ADR-254/256: a `.` in a label is a parse error. Consume the dotted
     // segments (one clean error, no cascade), flag the first dot, and hand back
     // the kebab-cased form so downstream parsing does not spuriously break.
     const dot = c.peek()!;
     const segments = [key];
+    let last = first;
     while (dotFollows()) {
       c.next();
-      segments.push(c.next()!.text);
+      last = c.next()!;
+      segments.push(last.text);
     }
     this.diagnostics.error(
       'parse.dotted-key',
       `Labels are single words; "." is not allowed in "${segments.join('.')}" — use kebab-case, e.g. "${segments.join('-')}".`,
       dot.span,
     );
-    return segments.join('-');
+    return { key: segments.join('-'), span: mergeSpans(first.span, last.span) };
   }
 
   private parseParams(c: Cursor, line: Line): ParamBinding[] {

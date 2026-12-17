@@ -1,0 +1,15 @@
+## Imported by the stationer story from outside its folder.
+
+define phrase post-slip
+  Parcels go on Fridays.
+end phrase
+
+create the post slip
+  a thing, singular, readable
+  in the Shop
+
+  A slip from the post office.
+
+  on the player reading
+    phrase post-slip
+  end on

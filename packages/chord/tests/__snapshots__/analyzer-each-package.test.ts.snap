@@ -713,6 +713,13 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
     "locales": {
       "en-US": {
         "all-clear": {
+          "name": "all-clear",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 14,
+            "endLine": 18,
+            "line": 18,
+          },
           "span": {
             "column": 5,
             "endColumn": 21,
@@ -723,11 +730,25 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 21,
+                "endLine": 19,
+                "line": 19,
+              },
               "text": "Nothing stirs.",
             },
           ],
+          "written": "entry",
         },
         "fed-note": {
+          "name": "fed-note",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 11,
+            "endLine": 90,
+            "line": 90,
+          },
           "span": {
             "column": 3,
             "endColumn": 27,
@@ -738,11 +759,25 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 27,
+                "endLine": 91,
+                "line": 91,
+              },
               "text": "Chewing sounds nearby.",
             },
           ],
+          "written": "entry",
         },
         "hungry-note": {
+          "name": "hungry-note",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 14,
+            "endLine": 92,
+            "line": 92,
+          },
           "span": {
             "column": 3,
             "endColumn": 19,
@@ -753,11 +788,25 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 19,
+                "endLine": 93,
+                "line": 93,
+              },
               "text": "Still peckish.",
             },
           ],
+          "written": "entry",
         },
         "not-here": {
+          "name": "not-here",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 13,
+            "endLine": 39,
+            "line": 39,
+          },
           "span": {
             "column": 5,
             "endColumn": 31,
@@ -768,11 +817,25 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 31,
+                "endLine": 40,
+                "line": 40,
+              },
               "text": "You are not in the barn.",
             },
           ],
+          "written": "entry",
         },
         "scatter": {
+          "name": "scatter",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 12,
+            "endLine": 20,
+            "line": 20,
+          },
           "span": {
             "column": 5,
             "endColumn": 27,
@@ -783,11 +846,25 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 27,
+                "endLine": 21,
+                "line": 21,
+              },
               "text": "Everything scatters.",
             },
           ],
+          "written": "entry",
         },
         "sealed-up": {
+          "name": "sealed-up",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 12,
+            "endLine": 88,
+            "line": 88,
+          },
           "span": {
             "column": 3,
             "endColumn": 47,
@@ -798,11 +875,25 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 47,
+                "endLine": 89,
+                "line": 89,
+              },
               "text": "The doors are sealed while treasure walks.",
             },
           ],
+          "written": "entry",
         },
         "sweep-note": {
+          "name": "sweep-note",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 13,
+            "endLine": 94,
+            "line": 94,
+          },
           "span": {
             "column": 3,
             "endColumn": 32,
@@ -813,11 +904,25 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 32,
+                "endLine": 95,
+                "line": 95,
+              },
               "text": "The keeper sweeps the yard.",
             },
           ],
+          "written": "entry",
         },
         "tally-note": {
+          "name": "tally-note",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 15,
+            "endLine": 41,
+            "line": 41,
+          },
           "span": {
             "column": 5,
             "endColumn": 31,
@@ -828,9 +933,16 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 31,
+                "endLine": 42,
+                "line": 42,
+              },
               "text": "One more for the ledger.",
             },
           ],
+          "written": "entry",
         },
         "trophy-barn.description": {
           "span": {
@@ -849,6 +961,138 @@ exports[`each-compile.story — E1/E2/E3 + must-be-any IR (each package P3) > ma
         },
       },
     },
+    "uses": [
+      {
+        "firedBy": {
+          "action": "prodding",
+          "kind": "on",
+        },
+        "name": "all-clear",
+        "phrase": "all-clear",
+        "place": "line",
+        "span": {
+          "column": 35,
+          "endColumn": 44,
+          "endLine": 24,
+          "line": 24,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "prodding",
+          "kind": "on",
+        },
+        "name": "all-clear",
+        "phrase": "all-clear",
+        "place": "line",
+        "span": {
+          "column": 36,
+          "endColumn": 45,
+          "endLine": 25,
+          "line": 25,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "prodding",
+          "kind": "on",
+        },
+        "name": "scatter",
+        "phrase": "scatter",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 19,
+          "endLine": 29,
+          "line": 29,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "tallying",
+        },
+        "name": "not-here",
+        "phrase": "not-here",
+        "place": "line",
+        "span": {
+          "column": 41,
+          "endColumn": 49,
+          "endLine": 36,
+          "line": 36,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "tallying",
+        },
+        "name": "tally-note",
+        "phrase": "tally-note",
+        "place": "line",
+        "span": {
+          "column": 10,
+          "endColumn": 20,
+          "endLine": 47,
+          "line": 47,
+        },
+      },
+      {
+        "name": "sealed-up",
+        "owner": "trophy-barn",
+        "phrase": "sealed-up",
+        "place": "line",
+        "span": {
+          "column": 45,
+          "endColumn": 54,
+          "endLine": 51,
+          "line": 51,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "feeding",
+          "kind": "after",
+        },
+        "name": "fed-note",
+        "owner": "pygmy-goat",
+        "phrase": "fed-note",
+        "place": "line",
+        "span": {
+          "column": 14,
+          "endColumn": 22,
+          "endLine": 71,
+          "line": 71,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "feeding",
+          "kind": "after",
+        },
+        "name": "hungry-note",
+        "owner": "pygmy-goat",
+        "phrase": "hungry-note",
+        "place": "line",
+        "span": {
+          "column": 14,
+          "endColumn": 25,
+          "endLine": 72,
+          "line": 72,
+        },
+      },
+      {
+        "name": "sweep-note",
+        "phrase": "sweep-note",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 22,
+          "endLine": 81,
+          "line": 81,
+        },
+      },
+    ],
   },
   "pronounSets": [],
   "ranks": [],

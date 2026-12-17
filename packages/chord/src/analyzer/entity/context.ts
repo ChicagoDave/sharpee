@@ -200,7 +200,12 @@ export interface EntityBuildContext {
   readonly expanses: ReadonlyMap<string, ExpanseDecl>;
   resolveCondition(cond: ConditionNode, scope: Scope): IRCondition;
   suggestText(input: string, candidates: string[]): string;
-  requirePhrase(key: string, span: Span, owner?: EntitySymbol | null): void;
+  /**
+   * Check that a phrase name on a line resolves, and record the use.
+   * @param nameSpan the span of the name itself
+   * @param thing the thing whose block the line is in
+   */
+  requirePhrase(key: string, nameSpan: Span, thing?: EntitySymbol | null): void;
   routeProfileComposition(comp: CompositionItem, isPerson: boolean, entityName: string, isDuplicate: boolean): Record<string, string> | null;
   routeCharacterComposition(comp: CompositionItem, isPerson: boolean, entityName: string, out: IRPersonalityEntry[]): boolean;
   isMoodWord(word: string): boolean;

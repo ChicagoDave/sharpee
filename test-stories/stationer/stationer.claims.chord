@@ -1,0 +1,10 @@
+## The stationer's claims, compiled beside the story and never imported.
+
+claims
+  needs rooms: the Shop
+  needs things: the lamp
+  needs verbs: switch on
+
+  claim the lamp can be lit
+    the lamp is on
+end claims

@@ -42,6 +42,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           "body": [
             {
               "kind": "must",
+              "nameSpan": {
+                "column": 24,
+                "endColumn": 36,
+                "endLine": 23,
+                "line": 23,
+              },
               "phraseKey": "already-ajar",
               "predicate": {
                 "kind": "is",
@@ -145,6 +151,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 26,
+                "endLine": 26,
+                "line": 26,
+              },
               "params": [],
               "phraseKey": "unsealed-empty",
               "span": {
@@ -281,6 +293,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "entries": [
           {
             "key": "already-ajar",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 17,
+              "endLine": 15,
+              "line": 15,
+            },
             "span": {
               "column": 5,
               "endColumn": 57,
@@ -321,6 +339,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           },
           {
             "key": "unsealed",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 13,
+              "endLine": 17,
+              "line": 17,
+            },
             "span": {
               "column": 5,
               "endColumn": 31,
@@ -370,6 +394,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           },
           {
             "key": "unsealed-empty",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 19,
+              "endLine": 19,
+              "line": 19,
+            },
             "span": {
               "column": 5,
               "endColumn": 52,
@@ -587,6 +617,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
                 },
               },
               "kind": "refuse-when",
+              "nameSpan": {
+                "column": 47,
+                "endColumn": 53,
+                "endLine": 39,
+                "line": 39,
+              },
               "phraseKey": "barred",
               "span": {
                 "column": 5,
@@ -617,6 +653,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "entries": [
           {
             "key": "barred",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 11,
+              "endLine": 35,
+              "line": 35,
+            },
             "span": {
               "column": 5,
               "endColumn": 56,
@@ -801,6 +843,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
                 },
               },
               "kind": "refuse-when",
+              "nameSpan": {
+                "column": 52,
+                "endColumn": 62,
+                "endLine": 53,
+                "line": 53,
+              },
               "phraseKey": "hands-full",
               "span": {
                 "column": 5,
@@ -828,6 +876,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "entries": [
           {
             "key": "hands-full",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 15,
+              "endLine": 49,
+              "line": 49,
+            },
             "span": {
               "column": 5,
               "endColumn": 42,
@@ -920,6 +974,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
       "musts": [],
       "name": "snoozing",
       "otherwise": {
+        "nameSpan": {
+          "column": 20,
+          "endColumn": 30,
+          "endLine": 65,
+          "line": 65,
+        },
         "phraseKey": "no-napping",
         "span": {
           "column": 3,
@@ -978,6 +1038,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
         "entries": [
           {
             "key": "no-napping",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 15,
+              "endLine": 68,
+              "line": 68,
+            },
             "span": {
               "column": 5,
               "endColumn": 35,
@@ -1046,6 +1112,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
           },
           "direction": "north",
           "kind": "blocked-exit",
+          "nameSpan": {
+            "column": 39,
+            "endColumn": 48,
+            "endLine": 73,
+            "line": 73,
+          },
           "phraseKey": "closed-up",
           "span": {
             "column": 3,
@@ -1315,6 +1387,12 @@ exports[`traits-basic.story (design.md §2.2/§3.2 + ownership package) > matche
       "entries": [
         {
           "key": "closed-up",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 12,
+            "endLine": 84,
+            "line": 84,
+          },
           "span": {
             "column": 3,
             "endColumn": 42,
@@ -1835,6 +1913,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "musts": [],
       "name": "petting",
       "otherwise": {
+        "nameSpan": {
+          "column": 20,
+          "endColumn": 28,
+          "endLine": 28,
+          "line": 28,
+        },
         "phraseKey": "cant-pet",
         "span": {
           "column": 3,
@@ -1913,6 +1997,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "entries": [
           {
             "key": "pet-what",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 13,
+              "endLine": 31,
+              "line": 31,
+            },
             "span": {
               "column": 5,
               "endColumn": 16,
@@ -1934,6 +2024,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           },
           {
             "key": "cant-pet",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 13,
+              "endLine": 33,
+              "line": 33,
+            },
             "span": {
               "column": 5,
               "endColumn": 81,
@@ -1986,6 +2082,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         {
           "condition": null,
           "kind": "without",
+          "nameSpan": {
+            "column": 26,
+            "endColumn": 34,
+            "endLine": 27,
+            "line": 27,
+          },
           "phraseKey": "pet-what",
           "slot": "animal",
           "span": {
@@ -2026,6 +2128,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
       "musts": [],
       "name": "feeding",
       "otherwise": {
+        "nameSpan": {
+          "column": 20,
+          "endColumn": 30,
+          "endLine": 41,
+          "line": 41,
+        },
         "phraseKey": "not-hungry",
         "span": {
           "column": 3,
@@ -2072,6 +2180,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "entries": [
           {
             "key": "feed-what",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 14,
+              "endLine": 44,
+              "line": 44,
+            },
             "span": {
               "column": 5,
               "endColumn": 17,
@@ -2093,6 +2207,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           },
           {
             "key": "not-hungry",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 15,
+              "endLine": 46,
+              "line": 46,
+            },
             "span": {
               "column": 5,
               "endColumn": 66,
@@ -2145,6 +2265,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         {
           "condition": null,
           "kind": "without",
+          "nameSpan": {
+            "column": 26,
+            "endColumn": 35,
+            "endLine": 40,
+            "line": 40,
+          },
           "phraseKey": "feed-what",
           "slot": "animal",
           "span": {
@@ -2288,6 +2414,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                 },
               },
               "kind": "refuse-when",
+              "nameSpan": {
+                "column": 32,
+                "endColumn": 41,
+                "endLine": 65,
+                "line": 65,
+              },
               "phraseKey": "glass-way",
               "span": {
                 "column": 5,
@@ -2331,6 +2463,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                     {
                       "inlineText": null,
                       "kind": "phrase",
+                      "nameSpan": {
+                        "column": 16,
+                        "endColumn": 25,
+                        "endLine": 70,
+                        "line": 70,
+                      },
                       "params": [],
                       "phraseKey": "pet-goats",
                       "span": {
@@ -2355,6 +2493,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                     {
                       "inlineText": null,
                       "kind": "phrase",
+                      "nameSpan": {
+                        "column": 16,
+                        "endColumn": 27,
+                        "endLine": 72,
+                        "line": 72,
+                      },
                       "params": [],
                       "phraseKey": "pet-rabbits",
                       "span": {
@@ -2379,6 +2523,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
                     {
                       "inlineText": null,
                       "kind": "phrase",
+                      "nameSpan": {
+                        "column": 16,
+                        "endColumn": 26,
+                        "endLine": 74,
+                        "line": 74,
+                      },
                       "params": [],
                       "phraseKey": "pet-parrot",
                       "span": {
@@ -2448,6 +2598,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "entries": [
           {
             "key": "pet-goats",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 14,
+              "endLine": 55,
+              "line": 55,
+            },
             "span": {
               "column": 5,
               "endColumn": 87,
@@ -2469,6 +2625,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           },
           {
             "key": "pet-rabbits",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 16,
+              "endLine": 57,
+              "line": 57,
+            },
             "span": {
               "column": 5,
               "endColumn": 78,
@@ -2490,6 +2652,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           },
           {
             "key": "pet-parrot",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 15,
+              "endLine": 59,
+              "line": 59,
+            },
             "span": {
               "column": 5,
               "endColumn": 89,
@@ -2511,6 +2679,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           },
           {
             "key": "glass-way",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 14,
+              "endLine": 61,
+              "line": 61,
+            },
             "span": {
               "column": 5,
               "endColumn": 90,
@@ -2617,6 +2791,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "body": [
             {
               "kind": "must",
+              "nameSpan": {
+                "column": 35,
+                "endColumn": 42,
+                "endLine": 93,
+                "line": 93,
+              },
               "phraseKey": "no-food",
               "predicate": {
                 "kind": "has",
@@ -2672,6 +2852,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             },
             {
               "kind": "must",
+              "nameSpan": {
+                "column": 24,
+                "endColumn": 35,
+                "endLine": 94,
+                "line": 94,
+              },
               "phraseKey": "already-fed",
               "predicate": {
                 "kind": "is",
@@ -2775,6 +2961,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 15,
+                "endLine": 97,
+                "line": 97,
+              },
               "params": [],
               "phraseKey": "fed",
               "span": {
@@ -2804,6 +2996,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
         "entries": [
           {
             "key": "no-food",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 12,
+              "endLine": 85,
+              "line": 85,
+            },
             "span": {
               "column": 5,
               "endColumn": 55,
@@ -2835,6 +3033,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           },
           {
             "key": "already-fed",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 16,
+              "endLine": 87,
+              "line": 87,
+            },
             "span": {
               "column": 5,
               "endColumn": 74,
@@ -2875,6 +3079,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           },
           {
             "key": "fed",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 8,
+              "endLine": 89,
+              "line": 89,
+            },
             "span": {
               "column": 5,
               "endColumn": 59,
@@ -3143,6 +3353,12 @@ exports[`zoo-actions.story (design.md §3.4 + ownership package) > matches the g
           "condition": null,
           "key": "fed",
           "kind": "phrase-override",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 13,
+            "endLine": 107,
+            "line": 107,
+          },
           "span": {
             "column": 3,
             "endColumn": 78,
@@ -3988,6 +4204,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 26,
+                "endLine": 24,
+                "line": 24,
+              },
               "params": [],
               "phraseKey": "parrot-chatter",
               "span": {
@@ -4117,6 +4339,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 25,
+                "endLine": 30,
+                "line": 30,
+              },
               "params": [],
               "phraseKey": "parrot-candor",
               "span": {
@@ -4232,6 +4460,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
       "condition": null,
       "key": "parrot-chatter",
       "kind": "define-phrase",
+      "nameSpan": {
+        "column": 15,
+        "endColumn": 29,
+        "endLine": 34,
+        "line": 34,
+      },
       "span": {
         "column": 1,
         "endColumn": 11,
@@ -4284,6 +4518,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
       "condition": null,
       "key": "parrot-candor",
       "kind": "define-phrase",
+      "nameSpan": {
+        "column": 15,
+        "endColumn": 28,
+        "endLine": 42,
+        "line": 42,
+      },
       "span": {
         "column": 1,
         "endColumn": 11,
@@ -4348,6 +4588,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
                 "text": "*DING DONG* "Attention visitors! The Willowbrook Family Zoo will be closing in three hours. Please make sure to visit all exhibits before closing time!"",
               },
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 28,
+                "endLine": 50,
+                "line": 50,
+              },
               "params": [],
               "phraseKey": "zoo-pa-closing-3",
               "span": {
@@ -4387,6 +4633,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
                 "text": "*DING DONG* "Attention visitors! Two hours until closing. Don't forget to stop by the gift shop for souvenirs!"",
               },
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 28,
+                "endLine": 55,
+                "line": 55,
+              },
               "params": [],
               "phraseKey": "zoo-pa-closing-2",
               "span": {
@@ -4426,6 +4678,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
                 "text": "*DING DONG* "Attention visitors! One hour until closing. Please begin making your way toward the exit."",
               },
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 28,
+                "endLine": 59,
+                "line": 59,
+              },
               "params": [],
               "phraseKey": "zoo-pa-closing-1",
               "span": {
@@ -4465,6 +4723,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
                 "text": "*DING DONG* "The Willowbrook Family Zoo is now closed. Thank you for visiting! We hope to see you again soon!"",
               },
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 25,
+                "endLine": 63,
+                "line": 63,
+              },
               "params": [],
               "phraseKey": "zoo-pa-closed",
               "span": {
@@ -4542,6 +4806,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
                 "text": "Somewhere in the dark, a gate clangs shut.",
               },
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 22,
+                "endLine": 71,
+                "line": 71,
+              },
               "params": [],
               "phraseKey": "zoo-lockup",
               "span": {
@@ -4608,6 +4878,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
                 "text": "A pygmy goat bleats somewhere nearby.",
               },
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 22,
+                "endLine": 77,
+                "line": 77,
+              },
               "params": [],
               "phraseKey": "goat-bleat",
               "span": {
@@ -4636,6 +4912,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 22,
+                "endLine": 80,
+                "line": 80,
+              },
               "params": [],
               "phraseKey": "goat-bleat",
               "span": {
@@ -4664,6 +4946,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 22,
+                "endLine": 82,
+                "line": 82,
+              },
               "params": [],
               "phraseKey": "goat-bleat",
               "span": {
@@ -4692,6 +4980,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 22,
+                "endLine": 84,
+                "line": 84,
+              },
               "params": [],
               "phraseKey": "goat-bleat",
               "span": {
@@ -4960,6 +5254,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
                 "text": "Sam the zookeeper checks her watch, waves goodnight to the animals, and lets herself out through the staff gate.",
               },
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 41,
+                "endLine": 100,
+                "line": 100,
+              },
               "params": [],
               "phraseKey": "zoo-after-hours-keeper-leaves",
               "span": {
@@ -4973,6 +5273,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 23,
+                "endLine": 103,
+                "line": 103,
+              },
               "params": [],
               "phraseKey": "keeper-wave",
               "span": {
@@ -5346,6 +5652,12 @@ exports[`zoo-timeline.story (design.md §3.3 + ownership package) > matches the 
       "entries": [
         {
           "key": "keeper-wave",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 14,
+            "endLine": 115,
+            "line": 115,
+          },
           "span": {
             "column": 3,
             "endColumn": 48,

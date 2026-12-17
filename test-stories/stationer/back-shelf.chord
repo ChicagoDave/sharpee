@@ -1,0 +1,16 @@
+## Imported by the stationer story: writes a phrase the main file uses, and
+## uses one the main file writes.
+
+define phrase shelf-smell
+  the smell of glue
+end phrase
+
+create the dusty box
+  a thing, singular
+  in the Stockroom
+
+  A box furred with dust.
+
+  after the player examining
+    phrase dusty-label
+  end after

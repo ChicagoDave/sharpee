@@ -372,6 +372,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                 },
               },
               "kind": "refuse-when",
+              "nameSpan": {
+                "column": 36,
+                "endColumn": 45,
+                "endLine": 23,
+                "line": 23,
+              },
               "phraseKey": "all-clear",
               "span": {
                 "column": 5,
@@ -419,6 +425,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 19,
+                "endLine": 27,
+                "line": 27,
+              },
               "params": [],
               "phraseKey": "scatter",
               "span": {
@@ -457,6 +469,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "entries": [
           {
             "key": "all-clear",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 14,
+              "endLine": 17,
+              "line": 17,
+            },
             "span": {
               "column": 5,
               "endColumn": 21,
@@ -478,6 +496,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           },
           {
             "key": "scatter",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 12,
+              "endLine": 19,
+              "line": 19,
+            },
             "span": {
               "column": 5,
               "endColumn": 27,
@@ -599,6 +623,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         {
           "inlineText": null,
           "kind": "phrase",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 20,
+            "endLine": 45,
+            "line": 45,
+          },
           "params": [],
           "phraseKey": "tally-note",
           "span": {
@@ -654,6 +684,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         "entries": [
           {
             "key": "nothing-stray",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 18,
+              "endLine": 37,
+              "line": 37,
+            },
             "span": {
               "column": 5,
               "endColumn": 30,
@@ -675,6 +711,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           },
           {
             "key": "tally-note",
+            "nameSpan": {
+              "column": 5,
+              "endColumn": 15,
+              "endLine": 39,
+              "line": 39,
+            },
             "span": {
               "column": 5,
               "endColumn": 31,
@@ -717,6 +759,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             },
           },
           "kind": "when",
+          "nameSpan": {
+            "column": 34,
+            "endColumn": 47,
+            "endLine": 34,
+            "line": 34,
+          },
           "phraseKey": "nothing-stray",
           "slot": null,
           "span": {
@@ -753,6 +801,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
           },
           "direction": "north",
           "kind": "blocked-exit",
+          "nameSpan": {
+            "column": 45,
+            "endColumn": 54,
+            "endLine": 49,
+            "line": 49,
+          },
           "phraseKey": "sealed-up",
           "span": {
             "column": 3,
@@ -1153,6 +1207,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                 {
                   "inlineText": null,
                   "kind": "phrase",
+                  "nameSpan": {
+                    "column": 14,
+                    "endColumn": 22,
+                    "endLine": 66,
+                    "line": 66,
+                  },
                   "params": [
                     {
                       "param": [
@@ -1187,6 +1247,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
                 {
                   "inlineText": null,
                   "kind": "phrase",
+                  "nameSpan": {
+                    "column": 14,
+                    "endColumn": 25,
+                    "endLine": 67,
+                    "line": 67,
+                  },
                   "params": [],
                   "phraseKey": "hungry-note",
                   "span": {
@@ -1451,6 +1517,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 22,
+                "endLine": 76,
+                "line": 76,
+              },
               "params": [],
               "phraseKey": "sweep-note",
               "span": {
@@ -1473,6 +1545,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
             {
               "inlineText": null,
               "kind": "phrase",
+              "nameSpan": {
+                "column": 12,
+                "endColumn": 22,
+                "endLine": 77,
+                "line": 77,
+              },
               "params": [],
               "phraseKey": "guard-note",
               "span": {
@@ -1602,6 +1680,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
       "entries": [
         {
           "key": "sealed-up",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 12,
+            "endLine": 84,
+            "line": 84,
+          },
           "span": {
             "column": 3,
             "endColumn": 47,
@@ -1623,6 +1707,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         },
         {
           "key": "fed-note",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 11,
+            "endLine": 86,
+            "line": 86,
+          },
           "span": {
             "column": 3,
             "endColumn": 34,
@@ -1654,6 +1744,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         },
         {
           "key": "hungry-note",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 14,
+            "endLine": 88,
+            "line": 88,
+          },
           "span": {
             "column": 3,
             "endColumn": 19,
@@ -1675,6 +1771,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         },
         {
           "key": "sweep-note",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 13,
+            "endLine": 90,
+            "line": 90,
+          },
           "span": {
             "column": 3,
             "endColumn": 32,
@@ -1696,6 +1798,12 @@ exports[`each-package.story (E1 any / E2 no / E3 each, ratchet 2026-07-12) > mat
         },
         {
           "key": "guard-note",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 13,
+            "endLine": 92,
+            "line": 92,
+          },
           "span": {
             "column": 3,
             "endColumn": 27,

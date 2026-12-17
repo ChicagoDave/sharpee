@@ -6286,6 +6286,13 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           ],
         },
         "already-fed": {
+          "name": "already-fed",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 16,
+            "endLine": 423,
+            "line": 423,
+          },
           "span": {
             "column": 5,
             "endColumn": 59,
@@ -6296,11 +6303,25 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 59,
+                "endLine": 424,
+                "line": 424,
+              },
               "text": "You've already fed them. They look contentedly full.",
             },
           ],
+          "written": "entry",
         },
         "aside": {
+          "name": "aside",
+          "nameSpan": {
+            "column": 15,
+            "endColumn": 20,
+            "endLine": 730,
+            "line": 730,
+          },
           "span": {
             "column": 1,
             "endColumn": 11,
@@ -6311,13 +6332,26 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 76,
+                "endLine": 731,
+                "line": 731,
+              },
               "text": "(A small plaque notes the macaws are rescues from the illegal pet trade.)",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 10,
+                "endLine": 733,
+                "line": 733,
+              },
               "text": "nothing",
             },
           ],
+          "written": "block",
         },
         "aviary-plaque.description": {
           "span": {
@@ -6335,6 +6369,13 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
           ],
         },
         "aviary-plaque.plaque-text": {
+          "name": "plaque-text",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 23,
+            "endLine": 288,
+            "line": 288,
+          },
           "span": {
             "column": 7,
             "endColumn": 74,
@@ -6342,9 +6383,16 @@ exports[`zoo-phase-c.story (migrated Zoo, ownership package) > matches the golde
             "line": 289,
           },
           "strategy": null,
+          "thing": "aviary-plaque",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 74,
+                "endLine": 293,
+                "line": 289,
+              },
               "text": "WELCOME TO THE AVIARY — Home to over 30 species!
 
 TOCO TOUCAN — Its bill weighs less than a smartphone.
@@ -6352,6 +6400,7 @@ TOCO TOUCAN — Its bill weighs less than a smartphone.
 SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
             },
           ],
+          "written": "inline",
         },
         "aviary.description": {
           "span": {
@@ -6369,6 +6418,13 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           ],
         },
         "aviary.parrot-nods": {
+          "name": "parrot-nods",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 23,
+            "endLine": 65,
+            "line": 65,
+          },
           "span": {
             "column": 7,
             "endColumn": 27,
@@ -6376,14 +6432,29 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
             "line": 66,
           },
           "strategy": null,
+          "thing": "aviary",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 27,
+                "endLine": 67,
+                "line": 66,
+              },
               "text": "The parrot glances at you and nods, as if recognizing a fellow after-hours regular.",
             },
           ],
+          "written": "inline",
         },
         "aviary.parrot-notices": {
+          "name": "parrot-notices",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 26,
+            "endLine": 60,
+            "line": 60,
+          },
           "span": {
             "column": 7,
             "endColumn": 66,
@@ -6391,12 +6462,20 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
             "line": 61,
           },
           "strategy": null,
+          "thing": "aviary",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 66,
+                "endLine": 61,
+                "line": 61,
+              },
               "text": "The parrot ruffles its feathers and eyes you with interest.",
             },
           ],
+          "written": "inline",
         },
         "backpack.description": {
           "span": {
@@ -6444,6 +6523,13 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           ],
         },
         "bleating": {
+          "name": "bleating",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 13,
+            "endLine": 451,
+            "line": 451,
+          },
           "span": {
             "column": 5,
             "endColumn": 19,
@@ -6454,11 +6540,25 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 19,
+                "endLine": 453,
+                "line": 452,
+              },
               "text": "The pygmy goats are bleating loudly and headbutting the fence. They seem very hungry!",
             },
           ],
+          "written": "entry",
         },
         "brochure-text": {
+          "name": "brochure-text",
+          "nameSpan": {
+            "column": 15,
+            "endColumn": 28,
+            "endLine": 699,
+            "line": 699,
+          },
           "span": {
             "column": 1,
             "endColumn": 11,
@@ -6469,6 +6569,12 @@ SCARLET MACAW — Can live over 75 years. Our oldest, Captain, is 42.",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 43,
+                "endLine": 708,
+                "line": 700,
+              },
               "text": "WILLOWBROOK FAMILY ZOO — Your Guide
 
 EXHIBITS:
@@ -6481,6 +6587,7 @@ EXHIBITS:
             },
           ],
           "verbatim": true,
+          "written": "block",
         },
         "bush-babies.description": {
           "span": {
@@ -6498,6 +6605,13 @@ EXHIBITS:
           ],
         },
         "cant-pet": {
+          "name": "cant-pet",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 13,
+            "endLine": 472,
+            "line": 472,
+          },
           "span": {
             "column": 5,
             "endColumn": 26,
@@ -6508,9 +6622,16 @@ EXHIBITS:
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 26,
+                "endLine": 473,
+                "line": 473,
+              },
               "text": "You can't pet that.",
             },
           ],
+          "written": "entry",
         },
         "cork-board.description": {
           "span": {
@@ -6573,6 +6694,13 @@ EXHIBITS:
           ],
         },
         "fed": {
+          "name": "fed",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 8,
+            "endLine": 425,
+            "line": 425,
+          },
           "span": {
             "column": 5,
             "endColumn": 58,
@@ -6583,9 +6711,16 @@ EXHIBITS:
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 58,
+                "endLine": 426,
+                "line": 426,
+              },
               "text": "You offer some feed. The animal eats it gratefully.",
             },
           ],
+          "written": "entry",
         },
         "feed-dispenser.description": {
           "span": {
@@ -6618,6 +6753,13 @@ EXHIBITS:
           ],
         },
         "flavor": {
+          "name": "flavor",
+          "nameSpan": {
+            "column": 15,
+            "endColumn": 21,
+            "endLine": 722,
+            "line": 722,
+          },
           "span": {
             "column": 1,
             "endColumn": 11,
@@ -6628,17 +6770,36 @@ EXHIBITS:
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 70,
+                "endLine": 723,
+                "line": 723,
+              },
               "text": "The parrot ruffles its scarlet feathers and whistles a jaunty tune.",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 67,
+                "endLine": 725,
+                "line": 725,
+              },
               "text": "The parrot cocks its head and rasps, "Pretty bird! Pretty bird!"",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 68,
+                "endLine": 727,
+                "line": 727,
+              },
               "text": "The parrot preens one wing, ignoring you with theatrical disdain.",
             },
           ],
+          "written": "block",
         },
         "flower-beds.description": {
           "span": {
@@ -6701,6 +6862,13 @@ EXHIBITS:
           ],
         },
         "info-plaque.plaque-text": {
+          "name": "plaque-text",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 23,
+            "endLine": 273,
+            "line": 273,
+          },
           "span": {
             "column": 7,
             "endColumn": 41,
@@ -6708,14 +6876,22 @@ EXHIBITS:
             "line": 274,
           },
           "strategy": null,
+          "thing": "info-plaque",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 41,
+                "endLine": 278,
+                "line": 274,
+              },
               "text": "PYGMY GOATS — These Nigerian Dwarf goats are gentle, curious, and always hungry.
 
 HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marmalade, were born here in 2023.",
             },
           ],
+          "written": "inline",
         },
         "iron-fence.description": {
           "span": {
@@ -6793,6 +6969,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "no-camera": {
+          "name": "no-camera",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 14,
+            "endLine": 497,
+            "line": 497,
+          },
           "span": {
             "column": 5,
             "endColumn": 61,
@@ -6803,11 +6986,25 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 61,
+                "endLine": 498,
+                "line": 498,
+              },
               "text": "You don't have a camera. There's one in the gift shop.",
             },
           ],
+          "written": "entry",
         },
         "no-feed": {
+          "name": "no-feed",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 12,
+            "endLine": 421,
+            "line": 421,
+          },
           "span": {
             "column": 5,
             "endColumn": 38,
@@ -6818,9 +7015,16 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 38,
+                "endLine": 422,
+                "line": 422,
+              },
               "text": "You don't have any animal feed.",
             },
           ],
+          "written": "entry",
         },
         "nocturnal-animals-exhibit.description": {
           "span": {
@@ -6838,6 +7042,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "not-an-animal": {
+          "name": "not-an-animal",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 18,
+            "endLine": 483,
+            "line": 483,
+          },
           "span": {
             "column": 5,
             "endColumn": 41,
@@ -6848,9 +7059,16 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 41,
+                "endLine": 484,
+                "line": 484,
+              },
               "text": "That's not something you can feed.",
             },
           ],
+          "written": "entry",
         },
         "park-bench.description": {
           "span": {
@@ -6868,6 +7086,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "parrot-candor": {
+          "name": "parrot-candor",
+          "nameSpan": {
+            "column": 15,
+            "endColumn": 28,
+            "endLine": 682,
+            "line": 682,
+          },
           "span": {
             "column": 1,
             "endColumn": 11,
@@ -6878,27 +7103,65 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 38,
+                "endLine": 684,
+                "line": 683,
+              },
               "text": "Finally, they're gone. Do you know how exhausting it is to say "Polly wants a cracker" eight hours a day?",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 8,
+                "endLine": 687,
+                "line": 686,
+              },
               "text": "Between you and me, the toucan is a complete diva. Won't shut up about its bill.",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 10,
+                "endLine": 690,
+                "line": 689,
+              },
               "text": "I have a degree in ornithology, you know. Well, I would, if birds could enroll.",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 11,
+                "endLine": 693,
+                "line": 692,
+              },
               "text": "The gift shop markup is criminal. Three dollars for a postcard? In this economy?",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 8,
+                "endLine": 696,
+                "line": 695,
+              },
               "text": "You seem alright. Most visitors just want selfies. At least you're still here.",
             },
           ],
+          "written": "block",
         },
         "parrot-chatter": {
+          "name": "parrot-chatter",
+          "nameSpan": {
+            "column": 15,
+            "endColumn": 29,
+            "endLine": 670,
+            "line": 670,
+          },
           "span": {
             "column": 1,
             "endColumn": 11,
@@ -6909,27 +7172,65 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 25,
+                "endLine": 671,
+                "line": 671,
+              },
               "text": "Polly wants a cracker!",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 36,
+                "endLine": 673,
+                "line": 673,
+              },
               "text": "SQUAWK! Pretty bird! Pretty bird!",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 36,
+                "endLine": 675,
+                "line": 675,
+              },
               "text": "Pieces of eight! Pieces of eight!",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 40,
+                "endLine": 677,
+                "line": 677,
+              },
               "text": "Who's a good bird? WHO'S A GOOD BIRD?",
             },
             {
               "markers": [],
+              "span": {
+                "column": 3,
+                "endColumn": 28,
+                "endLine": 679,
+                "line": 679,
+              },
               "text": "BAWK! Welcome to the zoo!",
             },
           ],
+          "written": "block",
         },
         "parrot.confession": {
+          "name": "confession",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 22,
+            "endLine": 551,
+            "line": 551,
+          },
           "span": {
             "column": 7,
             "endColumn": 25,
@@ -6937,12 +7238,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 552,
           },
           "strategy": null,
+          "thing": "parrot",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 25,
+                "endLine": 556,
+                "line": 552,
+              },
               "text": "The parrot clears its throat — actually clears its throat — and fixes you with a knowing look. "Right then. Now that the performative squawking is over, let me tell you something: that toucan? Complete fraud. Can't even crack a nut properly. And don't get me started on the gift shop markup."",
             },
           ],
+          "written": "inline",
         },
         "parrot.description": {
           "span": {
@@ -6960,6 +7269,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "parrot.parrot-look": {
+          "name": "parrot-look",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 23,
+            "endLine": 542,
+            "line": 542,
+          },
           "span": {
             "column": 7,
             "endColumn": 39,
@@ -6967,14 +7283,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 543,
           },
           "strategy": null,
+          "thing": "parrot",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 39,
+                "endLine": 544,
+                "line": 543,
+              },
               "text": "A magnificent scarlet macaw perched on a rope. It tilts its head and watches you with one bright eye.",
             },
           ],
+          "written": "inline",
         },
         "parrot.petted": {
+          "name": "petted",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 16,
+            "endLine": 535,
+            "line": 535,
+          },
           "span": {
             "column": 3,
             "endColumn": 43,
@@ -6982,14 +7313,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 535,
           },
           "strategy": null,
+          "thing": "parrot",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 43,
+                "endLine": 537,
+                "line": 536,
+              },
               "text": "You reach toward the parrot. CHOMP! It nips your finger with its beak. "NO TOUCHING!" it squawks indignantly.",
             },
           ],
+          "written": "thing-block",
         },
         "parrot.presence": {
+          "name": "presence",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 18,
+            "endLine": 538,
+            "line": 538,
+          },
           "span": {
             "column": 3,
             "endColumn": 62,
@@ -6997,12 +7343,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 538,
           },
           "strategy": null,
+          "thing": "parrot",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 62,
+                "endLine": 539,
+                "line": 539,
+              },
               "text": "A scarlet macaw watches you with one bright, knowing eye.",
             },
           ],
+          "written": "thing-block",
         },
         "parrots.description": {
           "span": {
@@ -7020,6 +7374,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "petted": {
+          "name": "petted",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 11,
+            "endLine": 406,
+            "line": 406,
+          },
           "span": {
             "column": 5,
             "endColumn": 44,
@@ -7030,9 +7391,16 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 44,
+                "endLine": 407,
+                "line": 407,
+              },
               "text": "You pet the animal. It seems pleased.",
             },
           ],
+          "written": "entry",
         },
         "petting-zoo.description": {
           "span": {
@@ -7065,6 +7433,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "pygmy-goats.confession": {
+          "name": "confession",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 22,
+            "endLine": 586,
+            "line": 586,
+          },
           "span": {
             "column": 7,
             "endColumn": 56,
@@ -7072,12 +7447,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 587,
           },
           "strategy": null,
+          "thing": "pygmy-goats",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 56,
+                "endLine": 590,
+                "line": 587,
+              },
               "text": "Now that the keeper is gone, the goats exchange glances. The largest one turns to you and bleats in a very deliberate pattern. You could swear it sounds like: "Finally. Do you have any idea what it's like being called 'cute' six hundred times a day? We are MAJESTIC."",
             },
           ],
+          "written": "inline",
         },
         "pygmy-goats.description": {
           "span": {
@@ -7095,6 +7478,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "pygmy-goats.fed": {
+          "name": "fed",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 13,
+            "endLine": 573,
+            "line": 573,
+          },
           "span": {
             "column": 3,
             "endColumn": 44,
@@ -7102,14 +7492,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 573,
           },
           "strategy": null,
+          "thing": "pygmy-goats",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 44,
+                "endLine": 576,
+                "line": 574,
+              },
               "text": "You scatter some feed on the ground. The pygmy goats rush over, bleating excitedly, and devour the corn and pellets in seconds. The smallest goat looks up at you with big grateful eyes.",
             },
           ],
+          "written": "thing-block",
         },
         "pygmy-goats.petted": {
+          "name": "petted",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 16,
+            "endLine": 570,
+            "line": 570,
+          },
           "span": {
             "column": 3,
             "endColumn": 72,
@@ -7117,14 +7522,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 570,
           },
           "strategy": null,
+          "thing": "pygmy-goats",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 72,
+                "endLine": 572,
+                "line": 571,
+              },
               "text": "You reach down and pet the nearest goat. It leans into your hand and bleats happily. The others crowd around, demanding equal attention.",
             },
           ],
+          "written": "thing-block",
         },
         "pygmy-goats.presence": {
+          "name": "presence",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 18,
+            "endLine": 577,
+            "line": 577,
+          },
           "span": {
             "column": 3,
             "endColumn": 76,
@@ -7132,14 +7552,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 577,
           },
           "strategy": null,
+          "thing": "pygmy-goats",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 76,
+                "endLine": 578,
+                "line": 578,
+              },
               "text": "Three pygmy goats mill about hopefully, eyeing your pockets for snacks.",
             },
           ],
+          "written": "thing-block",
         },
         "rabbits.confession": {
+          "name": "confession",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 22,
+            "endLine": 618,
+            "line": 618,
+          },
           "span": {
             "column": 7,
             "endColumn": 21,
@@ -7147,12 +7582,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 619,
           },
           "strategy": null,
+          "thing": "rabbits",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 21,
+                "endLine": 623,
+                "line": 619,
+              },
               "text": "The rabbits stop mid-hop and look at each other. Biscuit twitches her nose disapprovingly. Marmalade thumps his foot twice. You get the distinct impression they're critiquing the quality of today's pellets. "Barely adequate," the thumping seems to say. "Last Tuesday's batch was far superior."",
             },
           ],
+          "written": "inline",
         },
         "rabbits.description": {
           "span": {
@@ -7170,6 +7613,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "rabbits.fed": {
+          "name": "fed",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 13,
+            "endLine": 606,
+            "line": 606,
+          },
           "span": {
             "column": 3,
             "endColumn": 46,
@@ -7177,14 +7627,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 606,
           },
           "strategy": null,
+          "thing": "rabbits",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 46,
+                "endLine": 608,
+                "line": 607,
+              },
               "text": "You sprinkle some pellets near the rabbits. Biscuit and Marmalade hop over cautiously, then munch away happily.",
             },
           ],
+          "written": "thing-block",
         },
         "rabbits.petted": {
+          "name": "petted",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 16,
+            "endLine": 603,
+            "line": 603,
+          },
           "span": {
             "column": 3,
             "endColumn": 42,
@@ -7192,14 +7657,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 603,
           },
           "strategy": null,
+          "thing": "rabbits",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 42,
+                "endLine": 605,
+                "line": 604,
+              },
               "text": "You gently stroke one of the rabbits. Its fur is incredibly soft. It twitches its nose at you contentedly.",
             },
           ],
+          "written": "thing-block",
         },
         "rabbits.presence": {
+          "name": "presence",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 18,
+            "endLine": 609,
+            "line": 609,
+          },
           "span": {
             "column": 3,
             "endColumn": 75,
@@ -7207,12 +7687,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 609,
           },
           "strategy": null,
+          "thing": "rabbits",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 75,
+                "endLine": 610,
+                "line": 610,
+              },
               "text": "A pair of Holland Lop rabbits lounges near the hay bale, ears flopped.",
             },
           ],
+          "written": "thing-block",
         },
         "radio.description": {
           "span": {
@@ -7245,6 +7733,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "snake.confession": {
+          "name": "confession",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 22,
+            "endLine": 232,
+            "line": 232,
+          },
           "span": {
             "column": 7,
             "endColumn": 14,
@@ -7252,12 +7747,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 233,
           },
           "strategy": null,
+          "thing": "snake",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 14,
+                "endLine": 237,
+                "line": 233,
+              },
               "text": "A soft, sibilant voice drifts from behind the glass of the snake enclosure. "Ssso... you're the one who stayed. Good. Do you know what it's like in here? They keep the lights on 'dim' and call it 'nocturnal.' I haven't seen actual moonlight in three years. Three. Years."",
             },
           ],
+          "written": "inline",
         },
         "snake.description": {
           "span": {
@@ -7305,6 +7808,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "staff-gate-blocked": {
+          "name": "staff-gate-blocked",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 21,
+            "endLine": 712,
+            "line": 712,
+          },
           "span": {
             "column": 3,
             "endColumn": 30,
@@ -7315,9 +7825,16 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 30,
+                "endLine": 713,
+                "line": 713,
+              },
               "text": "The staff gate is closed.",
             },
           ],
+          "written": "entry",
         },
         "staff-gate.description": {
           "span": {
@@ -7335,6 +7852,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "staff-gate.gate-look": {
+          "name": "gate-look",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 21,
+            "endLine": 136,
+            "line": 136,
+          },
           "span": {
             "column": 7,
             "endColumn": 52,
@@ -7342,14 +7866,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 137,
           },
           "strategy": null,
+          "thing": "staff-gate",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 52,
+                "endLine": 137,
+                "line": 137,
+              },
               "text": "A sturdy metal gate with a "STAFF ONLY" sign.",
             },
           ],
+          "written": "inline",
         },
         "staff-gate.gate-status-closed": {
+          "name": "gate-status-closed",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 30,
+            "endLine": 138,
+            "line": 138,
+          },
           "span": {
             "column": 7,
             "endColumn": 44,
@@ -7357,14 +7896,29 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 139,
           },
           "strategy": null,
+          "thing": "staff-gate",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 44,
+                "endLine": 139,
+                "line": 139,
+              },
               "text": "The staff gate is set into the fence.",
             },
           ],
+          "written": "inline",
         },
         "staff-gate.gate-status-open": {
+          "name": "gate-status-open",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 28,
+            "endLine": 140,
+            "line": 140,
+          },
           "span": {
             "column": 7,
             "endColumn": 64,
@@ -7372,12 +7926,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 141,
           },
           "strategy": null,
+          "thing": "staff-gate",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 64,
+                "endLine": 141,
+                "line": 141,
+              },
               "text": "The staff gate is set into the fence, standing wide open.",
             },
           ],
+          "written": "inline",
         },
         "staff-keycard.description": {
           "span": {
@@ -7470,6 +8032,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "took-photo": {
+          "name": "took-photo",
+          "nameSpan": {
+            "column": 5,
+            "endColumn": 15,
+            "endLine": 499,
+            "line": 499,
+          },
           "span": {
             "column": 5,
             "endColumn": 14,
@@ -7482,9 +8051,16 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
               "markers": [
                 "the target",
               ],
+              "span": {
+                "column": 7,
+                "endColumn": 14,
+                "endLine": 501,
+                "line": 500,
+              },
               "text": "Click! You snap a photo of {the target}. That one's going on the fridge.",
             },
           ],
+          "written": "entry",
         },
         "toucan.description": {
           "span": {
@@ -7502,6 +8078,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "victory": {
+          "name": "victory",
+          "nameSpan": {
+            "column": 3,
+            "endColumn": 10,
+            "endLine": 714,
+            "line": 714,
+          },
           "span": {
             "column": 3,
             "endColumn": 25,
@@ -7512,11 +8095,18 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 25,
+                "endLine": 720,
+                "line": 715,
+              },
               "text": "Congratulations! You've earned your MASTER ZOOKEEPER badge! You've visited every exhibit, befriended the animals, collected souvenirs, and even stayed after hours to hear what the animals really think. The Willowbrook Family Zoo will never forget you!
 
 *** You have won ***",
             },
           ],
+          "written": "entry",
         },
         "warning-sign.description": {
           "span": {
@@ -7534,6 +8124,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "warning-sign.sign-text": {
+          "name": "sign-text",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 21,
+            "endLine": 303,
+            "line": 303,
+          },
           "span": {
             "column": 7,
             "endColumn": 25,
@@ -7541,12 +8138,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 304,
           },
           "strategy": null,
+          "thing": "warning-sign",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 25,
+                "endLine": 306,
+                "line": 304,
+              },
               "text": "CAUTION: The Nocturnal Animals Exhibit is kept dark. Please use a flashlight. Do NOT use camera flash. (We don't talk about the Great Owl Incident of 2022.)",
             },
           ],
+          "written": "inline",
         },
         "waterfall.description": {
           "span": {
@@ -7609,6 +8214,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "zoo-feeding-time-announced": {
+          "name": "zoo-feeding-time-announced",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 38,
+            "endLine": 656,
+            "line": 656,
+          },
           "span": {
             "column": 7,
             "endColumn": 54,
@@ -7619,9 +8231,16 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 54,
+                "endLine": 658,
+                "line": 657,
+              },
               "text": "*DING DONG* "It's FEEDING TIME at the Petting Zoo! Come watch our pygmy goats and rabbits enjoy their favorite snacks!"",
             },
           ],
+          "written": "inline",
         },
         "zoo-map.description": {
           "span": {
@@ -7639,6 +8258,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "zoo-pa-closed": {
+          "name": "zoo-pa-closed",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 25,
+            "endLine": 647,
+            "line": 647,
+          },
           "span": {
             "column": 7,
             "endColumn": 48,
@@ -7649,11 +8275,25 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 48,
+                "endLine": 649,
+                "line": 648,
+              },
               "text": "*DING DONG* "The Willowbrook Family Zoo is now closed. Thank you for visiting! We hope to see you again soon!"",
             },
           ],
+          "written": "inline",
         },
         "zoo-pa-closing-1": {
+          "name": "zoo-pa-closing-1",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 28,
+            "endLine": 643,
+            "line": 643,
+          },
           "span": {
             "column": 7,
             "endColumn": 40,
@@ -7664,11 +8304,25 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 40,
+                "endLine": 645,
+                "line": 644,
+              },
               "text": "*DING DONG* "Attention visitors! One hour until closing. Please begin making your way toward the exit."",
             },
           ],
+          "written": "inline",
         },
         "zoo-pa-closing-2": {
+          "name": "zoo-pa-closing-2",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 28,
+            "endLine": 639,
+            "line": 639,
+          },
           "span": {
             "column": 7,
             "endColumn": 47,
@@ -7679,11 +8333,25 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 47,
+                "endLine": 641,
+                "line": 640,
+              },
               "text": "*DING DONG* "Attention visitors! Two hours until closing. Don't forget to stop by the gift shop for souvenirs!"",
             },
           ],
+          "written": "inline",
         },
         "zoo-pa-closing-3": {
+          "name": "zoo-pa-closing-3",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 28,
+            "endLine": 634,
+            "line": 634,
+          },
           "span": {
             "column": 7,
             "endColumn": 21,
@@ -7694,11 +8362,25 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 21,
+                "endLine": 637,
+                "line": 635,
+              },
               "text": "*DING DONG* "Attention visitors! The Willowbrook Family Zoo will be closing in three hours. Please make sure to visit all exhibits before closing time!"",
             },
           ],
+          "written": "inline",
         },
         "zookeeper.departs": {
+          "name": "departs",
+          "nameSpan": {
+            "column": 12,
+            "endColumn": 19,
+            "endLine": 515,
+            "line": 515,
+          },
           "span": {
             "column": 7,
             "endColumn": 16,
@@ -7706,12 +8388,20 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 516,
           },
           "strategy": null,
+          "thing": "zookeeper",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 7,
+                "endColumn": 16,
+                "endLine": 520,
+                "line": 516,
+              },
               "text": "The zookeeper glances at the clock, unclips the walkie-talkie from his belt, and stretches. "Well, that's me done for the day. Zoo's all yours, I guess!" He gives you a friendly wave and ambles off toward the staff parking lot. A moment later, you hear an engine start and fade into the distance.",
             },
           ],
+          "written": "inline",
         },
         "zookeeper.description": {
           "span": {
@@ -7729,6 +8419,13 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
           ],
         },
         "zookeeper.presence": {
+          "name": "presence",
+          "nameSpan": {
+            "column": 10,
+            "endColumn": 18,
+            "endLine": 510,
+            "line": 510,
+          },
           "span": {
             "column": 3,
             "endColumn": 56,
@@ -7736,15 +8433,604 @@ HOLLAND LOP RABBITS — Known for their floppy ears. Our pair, Biscuit and Marma
             "line": 510,
           },
           "strategy": null,
+          "thing": "zookeeper",
           "variants": [
             {
               "markers": [],
+              "span": {
+                "column": 5,
+                "endColumn": 56,
+                "endLine": 511,
+                "line": 511,
+              },
               "text": "Sam the zookeeper is here, jingling a ring of keys.",
             },
           ],
+          "written": "thing-block",
         },
       },
     },
+    "uses": [
+      {
+        "name": "staff-gate-blocked",
+        "owner": "main-path",
+        "phrase": "staff-gate-blocked",
+        "place": "line",
+        "span": {
+          "column": 52,
+          "endColumn": 70,
+          "endLine": 25,
+          "line": 25,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "entering",
+          "kind": "after",
+        },
+        "name": "parrot-notices",
+        "owner": "aviary",
+        "phrase": "aviary.parrot-notices",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 26,
+          "endLine": 60,
+          "line": 60,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "entering",
+          "kind": "after",
+        },
+        "name": "parrot-nods",
+        "owner": "aviary",
+        "phrase": "aviary.parrot-nods",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 23,
+          "endLine": 65,
+          "line": 65,
+        },
+      },
+      {
+        "name": "staff-gate-blocked",
+        "owner": "supply-room",
+        "phrase": "staff-gate-blocked",
+        "place": "line",
+        "span": {
+          "column": 52,
+          "endColumn": 70,
+          "endLine": 73,
+          "line": 73,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "examining",
+          "kind": "on",
+        },
+        "name": "gate-look",
+        "owner": "staff-gate",
+        "phrase": "staff-gate.gate-look",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 21,
+          "endLine": 136,
+          "line": 136,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "examining",
+          "kind": "on",
+        },
+        "name": "gate-status-closed",
+        "owner": "staff-gate",
+        "phrase": "staff-gate.gate-status-closed",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 30,
+          "endLine": 138,
+          "line": 138,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "examining",
+          "kind": "on",
+        },
+        "name": "gate-status-open",
+        "owner": "staff-gate",
+        "phrase": "staff-gate.gate-status-open",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 28,
+          "endLine": 140,
+          "line": 140,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "every-turn",
+          "kind": "on",
+        },
+        "name": "confession",
+        "owner": "snake",
+        "phrase": "snake.confession",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 22,
+          "endLine": 232,
+          "line": 232,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "reading",
+          "kind": "on",
+        },
+        "name": "plaque-text",
+        "owner": "info-plaque",
+        "phrase": "info-plaque.plaque-text",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 23,
+          "endLine": 273,
+          "line": 273,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "reading",
+          "kind": "on",
+        },
+        "name": "plaque-text",
+        "owner": "aviary-plaque",
+        "phrase": "aviary-plaque.plaque-text",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 23,
+          "endLine": 288,
+          "line": 288,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "reading",
+          "kind": "on",
+        },
+        "name": "sign-text",
+        "owner": "warning-sign",
+        "phrase": "warning-sign.sign-text",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 21,
+          "endLine": 303,
+          "line": 303,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "reading",
+          "kind": "on",
+        },
+        "name": "brochure-text",
+        "owner": "zoo-brochure",
+        "phrase": "brochure-text",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 25,
+          "endLine": 318,
+          "line": 318,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "petting",
+          "kind": "on",
+        },
+        "name": "petted",
+        "phrase": "petted",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 18,
+          "endLine": 411,
+          "line": 411,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "feeding",
+          "kind": "on",
+        },
+        "name": "no-feed",
+        "phrase": "no-feed",
+        "place": "line",
+        "span": {
+          "column": 35,
+          "endColumn": 42,
+          "endLine": 429,
+          "line": 429,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "feeding",
+          "kind": "on",
+        },
+        "name": "already-fed",
+        "phrase": "already-fed",
+        "place": "line",
+        "span": {
+          "column": 24,
+          "endColumn": 35,
+          "endLine": 430,
+          "line": 430,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "feeding",
+          "kind": "on",
+        },
+        "name": "fed",
+        "phrase": "fed",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 15,
+          "endLine": 433,
+          "line": 433,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "every-turn",
+          "kind": "on",
+        },
+        "name": "parrot-chatter",
+        "phrase": "parrot-chatter",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 26,
+          "endLine": 439,
+          "line": 439,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "every-turn",
+          "kind": "on",
+        },
+        "name": "parrot-candor",
+        "phrase": "parrot-candor",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 25,
+          "endLine": 445,
+          "line": 445,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "every-turn",
+          "kind": "on",
+        },
+        "name": "bleating",
+        "phrase": "bleating",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 20,
+          "endLine": 456,
+          "line": 456,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "petting",
+        },
+        "name": "cant-pet",
+        "phrase": "cant-pet",
+        "place": "line",
+        "span": {
+          "column": 26,
+          "endColumn": 34,
+          "endLine": 468,
+          "line": 468,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "petting",
+        },
+        "name": "cant-pet",
+        "phrase": "cant-pet",
+        "place": "line",
+        "span": {
+          "column": 20,
+          "endColumn": 28,
+          "endLine": 469,
+          "line": 469,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "feeding",
+        },
+        "name": "not-an-animal",
+        "phrase": "not-an-animal",
+        "place": "line",
+        "span": {
+          "column": 26,
+          "endColumn": 39,
+          "endLine": 479,
+          "line": 479,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "feeding",
+        },
+        "name": "not-an-animal",
+        "phrase": "not-an-animal",
+        "place": "line",
+        "span": {
+          "column": 20,
+          "endColumn": 33,
+          "endLine": 480,
+          "line": 480,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "photographing",
+        },
+        "name": "no-camera",
+        "phrase": "no-camera",
+        "place": "line",
+        "span": {
+          "column": 47,
+          "endColumn": 56,
+          "endLine": 492,
+          "line": 492,
+        },
+      },
+      {
+        "firedBy": {
+          "kind": "action",
+          "name": "photographing",
+        },
+        "name": "took-photo",
+        "phrase": "took-photo",
+        "place": "line",
+        "span": {
+          "column": 10,
+          "endColumn": 20,
+          "endLine": 494,
+          "line": 494,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "every-turn",
+          "kind": "on",
+        },
+        "name": "departs",
+        "owner": "zookeeper",
+        "phrase": "zookeeper.departs",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 19,
+          "endLine": 515,
+          "line": 515,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "examining",
+          "kind": "on",
+        },
+        "name": "parrot-look",
+        "owner": "parrot",
+        "phrase": "parrot.parrot-look",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 23,
+          "endLine": 542,
+          "line": 542,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "examining",
+          "kind": "on",
+        },
+        "name": "flavor",
+        "owner": "parrot",
+        "phrase": "flavor",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 18,
+          "endLine": 545,
+          "line": 545,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "examining",
+          "kind": "on",
+        },
+        "name": "aside",
+        "owner": "parrot",
+        "phrase": "aside",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 17,
+          "endLine": 546,
+          "line": 546,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "every-turn",
+          "kind": "on",
+        },
+        "name": "confession",
+        "owner": "parrot",
+        "phrase": "parrot.confession",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 22,
+          "endLine": 551,
+          "line": 551,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "every-turn",
+          "kind": "on",
+        },
+        "name": "confession",
+        "owner": "pygmy-goats",
+        "phrase": "pygmy-goats.confession",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 22,
+          "endLine": 586,
+          "line": 586,
+        },
+      },
+      {
+        "firedBy": {
+          "action": "every-turn",
+          "kind": "on",
+        },
+        "name": "confession",
+        "owner": "rabbits",
+        "phrase": "rabbits.confession",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 22,
+          "endLine": 618,
+          "line": 618,
+        },
+      },
+      {
+        "name": "zoo-pa-closing-3",
+        "phrase": "zoo-pa-closing-3",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 28,
+          "endLine": 634,
+          "line": 634,
+        },
+      },
+      {
+        "name": "zoo-pa-closing-2",
+        "phrase": "zoo-pa-closing-2",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 28,
+          "endLine": 639,
+          "line": 639,
+        },
+      },
+      {
+        "name": "zoo-pa-closing-1",
+        "phrase": "zoo-pa-closing-1",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 28,
+          "endLine": 643,
+          "line": 643,
+        },
+      },
+      {
+        "name": "zoo-pa-closed",
+        "phrase": "zoo-pa-closed",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 25,
+          "endLine": 647,
+          "line": 647,
+        },
+      },
+      {
+        "name": "zoo-feeding-time-announced",
+        "phrase": "zoo-feeding-time-announced",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 38,
+          "endLine": 656,
+          "line": 656,
+        },
+      },
+      {
+        "name": "zoo-feeding-time-announced",
+        "phrase": "zoo-feeding-time-announced",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 38,
+          "endLine": 661,
+          "line": 661,
+        },
+      },
+      {
+        "name": "zoo-feeding-time-announced",
+        "phrase": "zoo-feeding-time-announced",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 38,
+          "endLine": 664,
+          "line": 664,
+        },
+      },
+      {
+        "name": "zoo-feeding-time-announced",
+        "phrase": "zoo-feeding-time-announced",
+        "place": "line",
+        "span": {
+          "column": 12,
+          "endColumn": 38,
+          "endLine": 667,
+          "line": 667,
+        },
+      },
+    ],
   },
   "pronounSets": [],
   "ranks": [],

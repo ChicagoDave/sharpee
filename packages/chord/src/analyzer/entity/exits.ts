@@ -106,7 +106,7 @@ export const exitsBuilder: EntityLineBuilder = {
       }
     }
     entity.blockedExits = decl.blockedExits.map((b, i) => {
-      context.requirePhrase(b.phraseKey, b.span);
+      context.requirePhrase(b.phraseKey, b.nameSpan, scope.owner);
       // The first line whose condition holds supplies the refusal, and a
       // condition-less line always holds — so anything after one on the same
       // direction is dead, and says so at compile time.
@@ -128,7 +128,7 @@ export const exitsBuilder: EntityLineBuilder = {
       };
     });
     entity.deadlyExits = decl.deadlyExits.map((d) => {
-      context.requirePhrase(d.phraseKey, d.span);
+      context.requirePhrase(d.phraseKey, d.nameSpan, scope.owner);
       // The conditional form is post-scope; validateIR refuses it over the
       // lowered IR (analysis.deadly-while-unsupported), for compile and load alike.
       return {
@@ -139,7 +139,7 @@ export const exitsBuilder: EntityLineBuilder = {
       };
     });
     if (decl.deadly) {
-      context.requirePhrase(decl.deadly.phraseKey, decl.deadly.span);
+      context.requirePhrase(decl.deadly.phraseKey, decl.deadly.nameSpan, scope.owner);
       entity.deadly = { phraseKey: decl.deadly.phraseKey, span: decl.deadly.span };
     } else {
       entity.deadly = null;
