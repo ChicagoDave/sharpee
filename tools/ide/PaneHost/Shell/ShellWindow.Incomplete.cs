@@ -36,7 +36,31 @@ public partial class ShellWindow
     }
 
     /// <summary>
-    /// Applies what a card offered to the open story's buffer, as one undoable edit, and puts
+    /// What a card offers, worked out against the story as the author sees it: the transaction,
+    /// and the edit it makes; null when there is nothing to change.
+    /// </summary>
+    internal (SourceTransaction Transaction, WorldSourceEdit Edit)? WorldOfferTransaction(
+        WorldCandidateAction action, WorldCandidateRow row)
+    {
+        if (_project is not { } project || StorySource() is not { } source) return null;
+        var edit = action.Offer switch
+        {
+            WorldCandidateOffer.AddWord when action.Word is { } word && row.TargetName is { } name =>
+                WorldSourceEdit.AddingWord(word, name, source),
+            WorldCandidateOffer.DefineScenery when row.Phrase is { } phrase =>
+                WorldSourceEdit.DefiningScenery(phrase, row.Room, source),
+            WorldCandidateOffer.WriteDescription when row.TargetName is { } described =>
+                WorldSourceEdit.OpeningDescription(described, source),
+            _ => null,
+        };
+        if (edit is null) return null;
+        var story = project.StoryFile;
+        return (new SourceTransaction(edit.Summary, new[] { new SourceChange(story, edit.Offset, edit.Length, edit.Text) },
+            new Dictionary<string, string> { [story] = source }), edit);
+    }
+
+    /// <summary>
+    /// Lands what a card offered on the open story, as one transaction, and puts
     /// the caret where it landed. A declaration is followed by the compose check and the fix
     /// it supplies for the new block (#845).
     /// </summary>
@@ -48,28 +72,15 @@ public partial class ShellWindow
         if (_project is not { } project) return null;
         var story = project.StoryFile;
         await OpenAsync(story);
-        if (_documents.FirstOrDefault(d => string.Equals(d.Path, story, StringComparison.Ordinal)) is not { } open)
-            return null;
 
-        var source = open.Document.Text;
-        var edit = action.Offer switch
-        {
-            WorldCandidateOffer.AddWord when action.Word is { } word && row.TargetName is { } name =>
-                WorldSourceEdit.AddingWord(word, name, source),
-            WorldCandidateOffer.DefineScenery when row.Phrase is { } phrase =>
-                WorldSourceEdit.DefiningScenery(phrase, row.Room, source),
-            WorldCandidateOffer.WriteDescription when row.TargetName is { } described =>
-                WorldSourceEdit.OpeningDescription(described, source),
-            _ => null,
-        };
-        if (edit is null)
+        if (WorldOfferTransaction(action, row) is not { } offer)
         {
             Report($"world: nothing to change for “{row.Phrase}” — the story already answers it, "
                    + "or its declaration is not in the open story.");
             return null;
         }
-
-        open.Document.Replace(edit.Offset, edit.Length, edit.Text);
+        var (transaction, edit) = offer;
+        if (Land(transaction) is not TransactionResult.Landed) return null;
         Report($"world: {edit.Summary} — {Path.GetFileName(story)}:{edit.Line}");
         if (action.Offer == WorldCandidateOffer.DefineScenery) await TakeDeclarationFixAsync(story, edit);
         await RevealAsync(new IndexSpan(null, edit.Line, 1));

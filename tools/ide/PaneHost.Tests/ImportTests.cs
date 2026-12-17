@@ -182,7 +182,7 @@ public sealed class ImportCommandTests : IDisposable
     }
 
     [Fact]
-    public Task new_import_writes_the_fragment_imports_it_at_the_carets_line_and_opens_it() =>
+    public Task new_import_imports_an_empty_unsaved_file_at_the_carets_line_and_opens_it() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, story) = await OpenHarborAsync();
@@ -192,7 +192,10 @@ public sealed class ImportCommandTests : IDisposable
             var fragment = await window.NewImportNamedAsync("regions/harbor");
 
             Assert.Equal(Path.Combine(Path.GetDirectoryName(story)!, "regions", "harbor.chord"), fragment);
-            Assert.Equal(string.Empty, File.ReadAllText(fragment!));
+            // The new file is in view, empty and unsaved; nothing is on disk for it, folder included.
+            Assert.Equal(string.Empty, window.Editor.Document.Text);
+            Assert.True(window.IsDirty(fragment!));
+            Assert.False(Directory.Exists(Path.GetDirectoryName(fragment!)));
             // The story's buffer took the line at the start of the caret's line.
             await window.OpenAsync(story);
             Assert.Contains("  a room\n\nimport \"regions/harbor\"\n  Salt air.\n", window.Editor.Document.Text);
@@ -218,7 +221,7 @@ public sealed class ImportCommandTests : IDisposable
         });
 
     [Fact]
-    public Task extract_moves_whole_declarations_to_disk_and_leaves_the_import_line_in_place() =>
+    public Task extract_moves_whole_declarations_to_a_new_file_and_leaves_the_import_line_in_place() =>
         HeadlessShell.RunAsync(async () =>
         {
             var (window, story) = await OpenHarborAsync();
@@ -226,9 +229,49 @@ public sealed class ImportCommandTests : IDisposable
 
             var fragment = await window.ExtractSelectionNamedAsync("quay");
 
-            Assert.Equal("create the Quay\n  a room\n\n  Salt air.\n", File.ReadAllText(fragment!));
+            Assert.Equal("create the Quay\n  a room\n\n  Salt air.\n", window.CurrentText(fragment!));
+            Assert.False(File.Exists(fragment));
             await window.OpenAsync(story);
             Assert.Equal(Harbor.Replace("create the Quay\n  a room\n\n  Salt air.\n", "import \"quay\"\n"), window.Editor.Document.Text);
+            window.Close();
+        });
+
+    [Fact]
+    public Task one_undo_takes_back_a_new_import_from_the_new_files_tab() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, story) = await OpenHarborAsync();
+            var fragment = (await window.NewImportNamedAsync("quay"))!;
+
+            window.UndoInEditor();
+
+            Assert.Null(window.CurrentText(fragment));
+            Assert.False(File.Exists(fragment));
+            Assert.Equal(Harbor, window.CurrentText(story));
+            window.Close();
+        });
+
+    [Fact]
+    public Task one_undo_and_one_redo_move_an_extract_from_the_story() =>
+        HeadlessShell.RunAsync(async () =>
+        {
+            var (window, story) = await OpenHarborAsync();
+            window.Editor.Select(Harbor.IndexOf("Salt", StringComparison.Ordinal), 4);
+            var fragment = (await window.ExtractSelectionNamedAsync("quay"))!;
+            var moved = window.CurrentText(fragment);
+            var importing = window.CurrentText(story);
+            await window.OpenAsync(story);
+
+            window.UndoInEditor();
+
+            Assert.Equal(Harbor, window.CurrentText(story));
+            Assert.Null(window.CurrentText(fragment));
+
+            window.RedoInEditor();
+
+            Assert.Equal(importing, window.CurrentText(story));
+            Assert.Equal(moved, window.CurrentText(fragment));
+            Assert.False(File.Exists(fragment));
             window.Close();
         });
 
@@ -300,6 +343,8 @@ public sealed class ImportCommandTests : IDisposable
             window.Editor.Select(at, 6);
             var fragment = await window.ExtractSelectionNamedAsync("places/first");
             Assert.NotNull(fragment);
+            // The new file is in view: it is saved, then the story.
+            await window.SaveAsync();
             Assert.StartsWith("create ", File.ReadAllText(fragment!));
             await window.OpenAsync(story);
             await window.SaveAsync();

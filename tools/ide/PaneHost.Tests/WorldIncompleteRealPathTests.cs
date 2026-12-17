@@ -1144,6 +1144,16 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             Assert.Equal("gate-clean", window.BuildPill.Text);
             Assert.Contains("world: the declaration needs the language's form — Write `singular of tin ", window.BuildLog.Text);
 
+            // Two undo steps (ADR-416 D7): the first takes back the fix, the second the declaration.
+            window.UndoInEditor();
+            Assert.Contains("create the tin roof\n  a thing, singular", window.Editor.Document.Text);
+            Assert.DoesNotContain("singular of tin ", window.Editor.Document.Text);
+            window.UndoInEditor();
+            Assert.DoesNotContain("create the tin roof", window.Editor.Document.Text);
+            window.RedoInEditor();
+            window.RedoInEditor();
+            Assert.Equal(text, window.Editor.Document.Text);
+
             var card = view.ListedRows.Single(r => r.Phrase == "tin roof");
             Assert.True(card.NeedsDescription);
             Assert.Equal(new WorldCandidateAction[] { WorldCandidateOffer.WriteDescription, WorldCandidateOffer.Ignore },

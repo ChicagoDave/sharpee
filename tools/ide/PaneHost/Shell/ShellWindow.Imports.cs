@@ -1,6 +1,6 @@
 // The window's half of File ▸ New Import… and Edit ▸ Extract Selection to Import… (parity
-// row 30, GH #288): write the fragment file, edit the importing buffer through the editor,
-// open the fragment, refresh the project pane.
+// row 30, GH #288): each is one transaction (ADR-416 D3) that changes the importing file and
+// creates the new one, which opens unsaved; undo takes both back.
 //
 // THE MACOS HEAD'S FLOW (SharpeeIDE/MainWindow.swift newImport, extractSelectionToImport;
 // SharpeeIDE/Editor/ImportCommands.swift): both apply only while a `.story` or `.chord` file
@@ -78,44 +78,63 @@ public partial class ShellWindow
     }
 
     /// <summary>
-    /// Creates an empty <c>&lt;name&gt;.chord</c>, inserts its import line at the start of the caret's
-    /// line in the active file, and opens the fragment. Nothing is edited when it is refused.
+    /// As one transaction, creates an empty <c>&lt;name&gt;.chord</c> and inserts its import line at the
+    /// start of the caret's line in the active file; then shows the new file. Both are left
+    /// unsaved. Nothing is changed when it is refused.
     /// </summary>
     /// <param name="name">A validated import name.</param>
-    /// <returns>The fragment's path, or null when refused.</returns>
+    /// <returns>The new file's path, or null when refused.</returns>
     internal async Task<string?> NewImportNamedAsync(string name)
     {
         if (ActiveChordSource() is not { } active) return null;
-        var fragment = ImportRefactor.FragmentPath(name, active.StoryDirectory);
-        if (CreateFragment(fragment, string.Empty) is { } refusal) { ReportImportRefusal(refusal); return null; }
-
-        var document = active.Document.Document;
-        var caret = Math.Min(Editor.CaretOffset, document.TextLength);
-        document.Insert(document.GetLineByOffset(caret).Offset, ImportRefactor.ImportLine(name) + "\n");
-        await AfterImportAsync(fragment);
-        return fragment;
+        var text = active.Document.Document.Text;
+        var caret = Math.Min(Editor.CaretOffset, text.Length);
+        var line = active.Document.Document.GetLineByOffset(caret).Offset;
+        return await ImportAsync($"new import {name}", active.Document.Path, text,
+            new FixChange(line, 0, ImportRefactor.ImportLine(name) + "\n"),
+            ImportRefactor.FragmentPath(name, active.StoryDirectory), string.Empty);
     }
 
     /// <summary>
-    /// Moves the whole declarations the selection touches into a new <c>&lt;name&gt;.chord</c>, puts the
-    /// import line in their place, and opens the fragment. The buffer is untouched when refused.
+    /// As one transaction, moves the whole declarations the selection touches into a new
+    /// <c>&lt;name&gt;.chord</c> and puts the import line in their place; then shows the new file.
+    /// Both are left unsaved. Nothing is changed when it is refused.
     /// </summary>
     /// <param name="name">A validated import name.</param>
-    /// <returns>The fragment's path, or null when refused.</returns>
+    /// <returns>The new file's path, or null when refused.</returns>
     internal async Task<string?> ExtractSelectionNamedAsync(string name)
     {
         if (ActiveChordSource() is not { } active) return null;
-        var document = active.Document.Document;
-        if (ImportRefactor.Extraction(document.Text, Editor.SelectionStart, Editor.SelectionLength, name, out var refusal) is not { } extraction)
+        var text = active.Document.Document.Text;
+        if (ImportRefactor.Extraction(text, Editor.SelectionStart, Editor.SelectionLength, name, out var refusal) is not { } extraction)
         {
             ReportImportRefusal(refusal!);
             return null;
         }
-        var fragment = ImportRefactor.FragmentPath(name, active.StoryDirectory);
-        if (CreateFragment(fragment, extraction.FragmentText) is { } failed) { ReportImportRefusal(failed); return null; }
+        return await ImportAsync($"extract to import {name}", active.Document.Path, text,
+            new FixChange(extraction.Offset, extraction.Length, extraction.Replacement),
+            ImportRefactor.FragmentPath(name, active.StoryDirectory), extraction.FragmentText);
+    }
 
-        document.Replace(extraction.Offset, extraction.Length, extraction.Replacement);
-        await AfterImportAsync(fragment);
+    /// <summary>Lands one import: the change to the importing file and the new file it imports.</summary>
+    private async Task<string?> ImportAsync(string name, string importer, string text, FixChange change,
+        string fragment, string contents)
+    {
+        if (_project is not { } project) return null;
+        var transaction = OneFile(name, importer, text, new[] { change }) with
+        {
+            Creations = new[] { new SourceCreation(fragment, contents) },
+        };
+        if (FilesOf(project).Land(transaction) is TransactionResult.Refused refused)
+        {
+            ReportImportRefusal(new ImportRefusal(refused.Reason == "already exists"
+                ? $"{Path.GetFileName(refused.File)} already exists in {Path.GetDirectoryName(refused.File)}."
+                : $"{Path.GetFileName(refused.File)} {refused.Reason}, so nothing was changed."));
+            return null;
+        }
+        LastImportRefusal = null;
+        await OpenAsync(fragment);
+        _log.Line($"import: {Path.GetFileName(fragment)} created, unsaved");
         return fragment;
     }
 
@@ -128,31 +147,6 @@ public partial class ShellWindow
             if (ImportRefactor.ValidatedName(raw, out var refusal) is { } name) return name;
             ReportImportRefusal(refusal!);
         }
-    }
-
-    /// <summary>Writes a new fragment, refusing to overwrite one that exists.</summary>
-    private static ImportRefusal? CreateFragment(string path, string contents)
-    {
-        if (File.Exists(path))
-            return new ImportRefusal($"{Path.GetFileName(path)} already exists in {Path.GetDirectoryName(path)}.");
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, contents);
-            return null;
-        }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
-        {
-            return new ImportRefusal($"Could not create {Path.GetFileName(path)}: {error.Message}");
-        }
-    }
-
-    private async Task AfterImportAsync(string fragment)
-    {
-        LastImportRefusal = null;
-        if (_project is { } project) ProjectPane.Load(project.Folder);
-        await OpenAsync(fragment);
-        _log.Line($"import: {Path.GetFileName(fragment)} created and opened");
     }
 
     private void ReportImportRefusal(ImportRefusal refusal)

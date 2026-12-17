@@ -242,7 +242,8 @@ public sealed class EditCheckRouteTests : IDisposable
             await window.OpenProjectAsync(project);
             var builds = Count(window.BuildLog.Text, "$ sharpee build");
 
-            window.Editor.Document.Insert(window.Editor.Document.TextLength, BrokenEdit);
+            // An edit that compiles: the build saves it before it checks (ADR-416 D3).
+            window.Editor.Document.Insert(window.Editor.Document.TextLength, "\n\n## a note\n\n");
             // The snapshot is in the folder exactly while the check's compose is running.
             var waited = System.Diagnostics.Stopwatch.StartNew();
             while (!CopyExists(project))
@@ -260,7 +261,7 @@ public sealed class EditCheckRouteTests : IDisposable
             Assert.False(building.IsCompleted);
             var outcome = await building;
 
-            // The build ran alone, on the saved file, which is clean.
+            // The build ran alone, on the file as it saved it, which is clean.
             Assert.Equal(ShellWindow.BuildOutcome.Built, outcome);
             Assert.DoesNotContain("another command is already running", window.BuildLog.Text);
             Assert.Equal(builds + 1, Count(window.BuildLog.Text, "$ sharpee build"));

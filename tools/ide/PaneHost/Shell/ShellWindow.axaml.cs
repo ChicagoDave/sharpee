@@ -80,6 +80,9 @@ public partial class ShellWindow : Window
         /// editor's own save from a write by something else.
         /// </summary>
         public required string KnownDiskText { get; set; }
+
+        /// <summary>True for a file a transaction created that has not been written yet.</summary>
+        public bool NeverSaved { get; set; }
     }
 
     /// <summary>Every open document, in tab order.</summary>
@@ -884,14 +887,76 @@ public partial class ShellWindow : Window
     /// <summary>
     /// Writes one document's buffer to its file and leaves it clean, as Save does. It does not
     /// wait: an undo taken while a tab was still being written would change text that the close
-    /// then threw away.
+    /// then threw away. A file never saved before gets its folder made, its watcher and its
+    /// place in the project pane.
     /// </summary>
+    /// <exception cref="IOException">The file could not be written; the document stays unsaved.</exception>
+    /// <exception cref="UnauthorizedAccessException">The same, refused by the file system.</exception>
     private void WriteDocument(OpenDocument document)
     {
         ReconcileIdentity(document);
-        document.KnownDiskText = document.Document.Text;
-        File.WriteAllText(document.Path, document.KnownDiskText);
+        var text = document.Document.Text;
+        if (document.NeverSaved) Directory.CreateDirectory(Path.GetDirectoryName(document.Path)!);
+        File.WriteAllText(document.Path, text);
+        document.KnownDiskText = text;
         document.Dirty = false;
+        if (!document.NeverSaved) return;
+        document.NeverSaved = false;
+        StartWatching(document);
+        if (_project is { } project) ProjectPane.Load(project.Folder);
+    }
+
+    /// <summary>
+    /// Saves every open file with unsaved changes, as every command that reads the story from
+    /// disk does before it starts (ADR-416 D3). Each is tried: one that cannot be written does
+    /// not stop the others, and those saved stay saved.
+    /// </summary>
+    /// <param name="command">What the author started, for the lines said.</param>
+    /// <returns>Null when everything is saved; otherwise the line naming what was not, and the command must not start.</returns>
+    private async Task<string?> SaveAllBeforeCommandAsync(string command)
+    {
+        var saved = new List<string>();
+        var failed = new List<string>();
+        foreach (var document in _documents.Where(d => d.Dirty).ToList())
+        {
+            var name = Path.GetFileName(document.Path);
+            try
+            {
+                WriteDocument(document);
+                saved.Add(document.Path);
+                Report($"saved {name} before {command}");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                failed.Add($"{name} could not be saved ({ex.Message})");
+            }
+        }
+        if (saved.Count > 0)
+        {
+            RefreshEditorTabs();
+            await AfterSaveAsync(saved);
+        }
+        if (failed.Count == 0) return null;
+        var line = $"{command}: {string.Join("; ", failed)}, so {command} did not start.";
+        Report(line);
+        return line;
+    }
+
+    /// <summary>What follows from files having been written: the build is behind, and a test result is stale.</summary>
+    private async Task AfterSaveAsync(IReadOnlyList<string> paths)
+    {
+        if (_project is not { } project) return;
+        // A saved story is a story whose built output is now behind its source.
+        if (paths.Contains(project.StoryFile, StringComparer.Ordinal)) BuildPill.Text = "unbuilt changes";
+        // A saved source file moves the build id (ADR-357 D11): the testing pane re-judges
+        // its last run against it, so a result for the older story reads as stale.
+        if (paths.Any(path => path.EndsWith(".story", StringComparison.Ordinal) || path.EndsWith(".chord", StringComparison.Ordinal))
+            && TestingSession.BuildIdentity(project.Folder, HostServices.Current.ToolchainShim) is { } build)
+        {
+            await _door.EvaluateAsync(TestingWeb,
+                "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.buildChanged"
+                + " && window.__sharpeeTestingSurface.buildChanged(" + System.Text.Json.JsonSerializer.Serialize(build) + ")");
+        }
     }
 
     /// <summary>
@@ -1195,6 +1260,21 @@ public partial class ShellWindow : Window
             Report($"closed {Path.GetFileName(document.Path)} — saved first");
         }
 
+        RemoveDocument(index);
+        // Async so that a failed write faults the task, as callers expect; nothing here waits.
+        await Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Takes one tab away without saving it. The file in view stays in view; when it is the one
+    /// taken, its neighbour is shown.
+    /// </summary>
+    private void RemoveDocument(int index)
+    {
+        var document = _documents[index];
+        var inView = _activeDocument >= 0 && _activeDocument < _documents.Count && _activeDocument != index
+            ? _documents[_activeDocument]
+            : null;
         StopWatching(document);
         _pills.Forget(document.Document);
         _documents.RemoveAt(index);
@@ -1206,14 +1286,18 @@ public partial class ShellWindow : Window
             RefreshEditorTabs();
             RememberOpenFiles();
             _log.Line("editor: no documents open");
-            await Task.CompletedTask;
-            return;
         }
-
-        _activeDocument = -1;
-        SwitchToDocument(Math.Min(index, _documents.Count - 1));
-        // Async so that a failed write faults the task, as callers expect; nothing here waits.
-        await Task.CompletedTask;
+        else if (inView is not null)
+        {
+            _activeDocument = _documents.IndexOf(inView);
+            RefreshEditorTabs();
+            RememberOpenFiles();
+        }
+        else
+        {
+            _activeDocument = -1;
+            SwitchToDocument(Math.Min(index, _documents.Count - 1));
+        }
     }
 
     /// <summary>
@@ -1238,7 +1322,7 @@ public partial class ShellWindow : Window
     {
         if (_storyFiles is { } files && files.StoryFile == Path.GetFullPath(project.StoryFile)) return files;
         return _storyFiles = new StoryFiles(project.StoryFile,
-            path => DocumentAt(path) is { } open ? (open.KnownDiskText, open.Document.Text) : null, this);
+            path => DocumentAt(path) is { } open ? (open.NeverSaved ? null : open.KnownDiskText, open.Document.Text) : null, this);
     }
 
     /// <summary>Marks a document dirty and shows it on its tab.</summary>
@@ -1327,26 +1411,10 @@ public partial class ShellWindow : Window
         }
 
         var document = _documents[_activeDocument];
-        var path = document.Path;
-        ReconcileIdentity(document);
-        document.KnownDiskText = document.Document.Text;
-        // Not awaited, as in WriteDocument: the file is clean only if nothing changed it meanwhile.
-        File.WriteAllText(path, document.KnownDiskText);
-        document.Dirty = false;
+        WriteDocument(document);
         RefreshEditorTabs();
-        Report($"saved {Path.GetFileName(path)} — {document.Document.LineCount} lines");
-        // A saved story is a story whose built output is now behind its source.
-        if (_project is not null && string.Equals(path, _project.StoryFile, StringComparison.Ordinal))
-            BuildPill.Text = "unbuilt changes";
-        // A saved source file moves the build id (ADR-357 D11): the testing pane re-judges
-        // its last run against it, so a result for the older story reads as stale.
-        if (_project is { } saved && (path.EndsWith(".story", StringComparison.Ordinal) || path.EndsWith(".chord", StringComparison.Ordinal))
-            && TestingSession.BuildIdentity(saved.Folder, HostServices.Current.ToolchainShim) is { } build)
-        {
-            await _door.EvaluateAsync(TestingWeb,
-                "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.buildChanged"
-                + " && window.__sharpeeTestingSurface.buildChanged(" + System.Text.Json.JsonSerializer.Serialize(build) + ")");
-        }
+        Report($"saved {Path.GetFileName(document.Path)} — {document.Document.LineCount} lines");
+        await AfterSaveAsync(new[] { document.Path });
     }
 
     /// <summary>
@@ -1660,6 +1728,11 @@ public partial class ShellWindow : Window
         _running = true;
         try
         {
+            // The build reads the story from disk (ADR-416 D3).
+            if (await SaveAllBeforeCommandAsync("build") is not null) return BuildOutcome.NotRun;
+            // The save can have moved the buffer (the story's identity), which starts a new wait.
+            await StopEditCheckAsync();
+
             // Read before anything is reset: a story file that cannot be read is said so,
             // and the column is left as it was.
             try
@@ -2079,63 +2152,103 @@ public partial class ShellWindow : Window
         }
     }
 
+    /// <summary>The text a fix for a file was worked out against: what the last check read, else what it holds now.</summary>
+    private string? CheckedText(string path)
+    {
+        if (_composeRun?.Composed.TryGetValue(path, out var composed) == true) return composed;
+        return CurrentOrDiskText(path);
+    }
+
+    /// <summary>A file's editor text, or its text on disk when it is not open; null when it cannot be read.</summary>
+    private string? CurrentOrDiskText(string path)
+    {
+        if (BufferOf(path) is { } buffer) return buffer;
+        try { return File.ReadAllText(path); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException) { return null; }
+    }
+
+    /// <summary>Replacements in one file, worked out against <paramref name="text"/>, as a transaction.</summary>
+    private static SourceTransaction OneFile(string name, string path, string text, IEnumerable<FixChange> changes) =>
+        new(name, changes.Select(c => new SourceChange(path, c.Offset, c.Length, c.Text)).ToList(),
+            new Dictionary<string, string> { [path] = text });
+
+    /// <summary>One record's fix as a transaction, or null when its edits do not fit the text it was worked out against.</summary>
+    internal SourceTransaction? FixTransaction(ComposeDiagnosticRecord record) =>
+        record.Fix is { } fix && CheckedText(record.File) is { } text && ComposeProblems.Changes(fix, text) is { } changes
+            ? OneFile("fix", record.File, text, changes)
+            : null;
+
     /// <summary>
-    /// Applies one record's fix to its file as one undoable edit, then checks again so the
+    /// Lands one record's fix as a transaction and shows its file, then checks again so the
     /// Problems list and underlines describe the fixed text.
     /// </summary>
-    private async Task ApplyFixAsync(ComposeDiagnosticRecord record)
+    internal async Task ApplyFixAsync(ComposeDiagnosticRecord record)
     {
         if (record.Fix is not { } fix || !CurrentFixes().Contains(record))
         {
             Report("fix: the file changed since the last check — check again to get a current fix.");
             return;
         }
-        await OpenAsync(record.File);
-        if (_documents.FirstOrDefault(d => string.Equals(d.Path, record.File, StringComparison.Ordinal)) is not { } open
-            || !ComposeProblems.ApplyFix(open.Document, fix))
+        if (FixTransaction(record) is not { } transaction)
         {
             Report($"fix: `{fix.Label}` no longer fits {Path.GetFileName(record.File)} — check again.");
             return;
         }
+        if (Land(transaction) is not TransactionResult.Landed) return;
+        await OpenAsync(record.File);
         Report($"fix: {fix.Label} — {Path.GetFileName(record.File)}:{record.Line}");
         await ComposeAsync();
     }
 
     /// <summary>
-    /// Applies a lens card's edit (ADR-409 D7.4) to the file its spans name, as one undoable
-    /// edit, then checks again. The file is relative to the story folder, null for the story.
+    /// Lands a lens card's edit (ADR-409 D7.4) on the file its spans name, as a transaction,
+    /// then checks again. The file is relative to the story folder, null for the story.
     /// </summary>
-    private async Task ApplyLensFixAsync(ApplyFixRequest request)
+    internal async Task ApplyLensFixAsync(ApplyFixRequest request)
     {
         if (_project is not { } project) return;
         var path = TestingSurfacePosts.ResolvePostedFile(request.File, project.StoryFile, project.Folder);
-        await OpenAsync(path);
-        if (_documents.FirstOrDefault(d => string.Equals(d.Path, path, StringComparison.Ordinal)) is not { } open
-            || !ComposeProblems.ApplyFix(open.Document, request.Fix))
+        if (CurrentOrDiskText(path) is not { } text || ComposeProblems.Changes(request.Fix, text) is not { } changes)
         {
             Report($"fix: `{request.Fix.Label}` no longer fits {Path.GetFileName(path)} — run again.");
             return;
         }
+        if (Land(OneFile("fix", path, text, changes)) is not TransactionResult.Landed) return;
+        await OpenAsync(path);
         Report($"fix: {request.Fix.Label} — {Path.GetFileName(path)}");
         await ComposeAsync();
     }
 
     /// <summary>
-    /// Fix All: applies every current fix in the story at once, each file's fixes as one
-    /// undoable edit, then checks again.
+    /// Fix All: lands every current fix in the story as one transaction, so one undo takes them
+    /// all back, then checks again. A file that is not one of the story's source files is left.
     /// </summary>
-    private async Task ApplyAllFixesAsync()
+    internal async Task ApplyAllFixesAsync()
     {
+        if (_project is not { } project) return;
         var current = CurrentFixes();
-        var applied = 0;
-        foreach (var path in current.Select(r => r.File).Distinct(StringComparer.Ordinal).ToList())
+        var changes = new List<SourceChange>();
+        var computed = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var path in current.Select(r => r.File).Distinct(StringComparer.Ordinal))
         {
-            await OpenAsync(path);
-            if (_documents.FirstOrDefault(d => string.Equals(d.Path, path, StringComparison.Ordinal)) is { } open)
-                applied += ComposeProblems.ApplyAll(open.Document, current, path);
+            if (!FilesOf(project).Holds(path))
+            {
+                Report($"fix all: {Path.GetFileName(path)} is not one of the story's source files, so its fixes were left.");
+                continue;
+            }
+            if (CheckedText(path) is not { } text) continue;
+            var fits = ComposeProblems.ChangesForAll(current, path, text);
+            if (fits.Count == 0) continue;
+            computed[path] = text;
+            changes.AddRange(fits.Select(c => new SourceChange(path, c.Offset, c.Length, c.Text)));
         }
-        Report($"fix all: {applied} fix(es) applied");
-        if (applied > 0) await ComposeAsync();
+        if (changes.Count > 0)
+        {
+            if (Land(new SourceTransaction("fix all", changes, computed)) is not TransactionResult.Landed) return;
+            await OpenAsync(changes[^1].Path);
+        }
+        Report($"fix all: {changes.Count} fix(es) applied");
+        if (changes.Count > 0) await ComposeAsync();
     }
 
     /// <summary>Cancels the toolchain command now running, if any — Build ▸ Cancel Build, Test ▸ Cancel Test Run.</summary>
@@ -2212,7 +2325,7 @@ public partial class ShellWindow : Window
     /// <param name="arguments">Arguments for the `sharpee` shim.</param>
     /// <param name="workingDirectory">Where to run it — the story's folder.</param>
     /// <returns>The process exit code, or -1 when no toolchain is available or it could not start.</returns>
-    private async Task<int> RunToolchainAsync(string label, IReadOnlyList<string> arguments, string workingDirectory)
+    internal async Task<int> RunToolchainAsync(string label, IReadOnlyList<string> arguments, string workingDirectory)
     {
         await StopEditCheckAsync();
         if (_running)
@@ -2231,6 +2344,8 @@ public partial class ShellWindow : Window
         _running = true;
         try
         {
+            if (await SaveAllBeforeCommandAsync(label) is not null) return -1;
+            await StopEditCheckAsync();
             return await RunCommandAsync(label, arguments, workingDirectory, shim);
         }
         finally
@@ -2546,14 +2661,19 @@ public partial class ShellWindow : Window
             return;
         }
 
-        // The CLI reads the tree and the story from disk.
-        await SaveAsync();
-        // The save can have moved the buffer (the story's identity), which starts a new wait.
-        await StopEditCheckAsync();
+        // The guard is held over the save, so no other command starts inside it.
         _running = true;
         _commandCts = new CancellationTokenSource();
         try
         {
+            // The CLI reads the tree and the story from disk.
+            if (await SaveAllBeforeCommandAsync("lock") is { } unsaved)
+            {
+                await HandBack(ErrorObject(unsaved));
+                return;
+            }
+            // The save can have moved the buffer (the story's identity), which starts a new wait.
+            await StopEditCheckAsync();
             // Bounded (T-3, GH #782): a claim that never returns is stopped and named in
             // the tab, rather than leaving it waiting and the shell refusing other commands.
             var args = new List<string>(arguments) { project.StoryFile };
@@ -2607,26 +2727,31 @@ public partial class ShellWindow : Window
             return;
         }
 
-        // The run reads disk, so unsaved edits would test stale source.
-        await SaveAsync();
-        // The save can have moved the buffer (the story's identity), which starts a new wait.
-        await StopEditCheckAsync();
-
-        // The build id BEFORE the spawn (ADR-357 D11): it becomes the run's baseline, so a
-        // save between here and the spawn marks the result stale rather than current.
-        if (TestingSession.BuildIdentity(project.Folder, shim) is { } build)
-        {
-            await _door.EvaluateAsync(TestingWeb,
-                "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.runStart"
-                + " && window.__sharpeeTestingSurface.runStart(" + System.Text.Json.JsonSerializer.Serialize(build) + ")");
-        }
-
+        // The run reads disk, so unsaved edits would test stale source. The guard is held over
+        // the save, so no other command starts inside it.
         _running = true;
-        _commandCts = new CancellationTokenSource();
-        StatusText.Text = "running tests…";
-        BuildPill.Text = "test…";
         try
         {
+            if (await SaveAllBeforeCommandAsync("test run") is { } unsaved)
+            {
+                await FinishSurfaceRunAsync(false, unsaved);
+                return;
+            }
+            // The save can have moved the buffer (the story's identity), which starts a new wait.
+            await StopEditCheckAsync();
+
+            // The build id BEFORE the spawn (ADR-357 D11): it becomes the run's baseline, so a
+            // save between here and the spawn marks the result stale rather than current.
+            if (TestingSession.BuildIdentity(project.Folder, shim) is { } build)
+            {
+                await _door.EvaluateAsync(TestingWeb,
+                    "window.__sharpeeTestingSurface && window.__sharpeeTestingSurface.runStart"
+                    + " && window.__sharpeeTestingSurface.runStart(" + System.Text.Json.JsonSerializer.Serialize(build) + ")");
+            }
+
+            _commandCts = new CancellationTokenSource();
+            StatusText.Text = "running tests…";
+            BuildPill.Text = "test…";
             var exit = await HostServices.Current.RunAsync(
                 shim,
                 new[] { "test", project.StoryFile, "--tree", "--capture-output", "--capture-world", "--json" },

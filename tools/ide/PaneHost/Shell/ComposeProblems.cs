@@ -4,7 +4,7 @@
 // this head ran `compose --check` as text into its log and showed neither. This file is
 // everything that surface decides, kept out of the window so it can be pinned against a
 // real compose: reading the `compose --json` payload, the rows the Problems list shows,
-// which records' fixes still apply, and turning a fix into edits on a document.
+// which records' fixes still apply, and turning a fix into the changes a transaction lands.
 //
 // A fix arrives final: compose fills every form from the story's language before it
 // writes the payload, so nothing here works a word out. A fix is offered only while its
@@ -13,12 +13,10 @@
 // folder, which compose reads from disk) counts as unchanged while it has no unsaved edits.
 //
 // Public interface: ComposeRun, ProblemRow, FixChange, ComposeProblems.Read, Rows,
-// SpanRange, UnderlineRange, IsUnchangedSince, CurrentFixes, Changes, ChangesForAll,
-// ApplyFix, ApplyAll.
+// SpanRange, UnderlineRange, IsUnchangedSince, CurrentFixes, Changes, ChangesForAll.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.Json;
-using AvaloniaEdit.Document;
 using PaneHost.Protocol;
 
 namespace PaneHost.Shell;
@@ -151,35 +149,6 @@ public static class ComposeProblems
         }
         taken.Sort((a, b) => b.Offset.CompareTo(a.Offset));
         return taken;
-    }
-
-    /// <summary>Applies one fix to the document it is sited in, as one undo step.</summary>
-    /// <returns>False, changing nothing, when the fix's edits no longer fit the document.</returns>
-    public static bool ApplyFix(TextDocument document, ComposeFix fix) =>
-        Changes(fix, document.Text) is { } changes && Apply(document, changes);
-
-    /// <summary>Applies every fix sited in <paramref name="path"/> to its document, as one undo step.</summary>
-    /// <returns>How many changes were applied; 0 when none fit.</returns>
-    public static int ApplyAll(TextDocument document, IEnumerable<ComposeDiagnosticRecord> records, string path)
-    {
-        var changes = ChangesForAll(records, path, document.Text);
-        return changes.Count > 0 && Apply(document, changes) ? changes.Count : 0;
-    }
-
-    /// <summary>Replaces each range, last first, inside one update so one undo takes them all back.</summary>
-    private static bool Apply(TextDocument document, IReadOnlyList<FixChange> changes)
-    {
-        if (changes.Any(c => c.Offset + c.Length > document.TextLength)) return false;
-        document.BeginUpdate();
-        try
-        {
-            foreach (var change in changes) document.Replace(change.Offset, change.Length, change.Text);
-        }
-        finally
-        {
-            document.EndUpdate();
-        }
-        return true;
     }
 
     /// <summary>The offset of a 1-based line and column; a column one past the line's content is valid.</summary>

@@ -414,6 +414,262 @@ public sealed class TransactionRouteTests : IDisposable
         return Task.CompletedTask;
     });
 
+    // ── A change that creates a file (the import commands) ───────────────────
+
+    private const string Moved = "create the Yard Gate\n  a thing\n";
+
+    private static string Fresh(Scene scene) =>
+        Path.GetFullPath(Path.Combine(Path.GetDirectoryName(scene.Story)!, "regions", "loft.chord"));
+
+    /// <summary>A change to the story that imports a new file holding <see cref="Moved"/>.</summary>
+    private static SourceTransaction Import(Scene scene)
+    {
+        var story = scene.Texts()[0];
+        var at = story.IndexOf("import \"back-shelf\"", StringComparison.Ordinal);
+        return new SourceTransaction("Import", new[] { new SourceChange(scene.Story, at, 0, "import \"regions/loft\"\n") },
+            new Dictionary<string, string> { [scene.Story] = story })
+        {
+            Creations = new[] { new SourceCreation(Fresh(scene), Moved) },
+        };
+    }
+
+    [Fact]
+    public Task a_created_file_is_an_unsaved_tab_in_the_maps_with_nothing_on_disk() => With(scene =>
+    {
+        var story = File.ReadAllBytes(scene.Story);
+
+        var result = scene.Window.Land(Import(scene));
+
+        var fresh = Fresh(scene);
+        Assert.Equal(new[] { fresh }, Assert.IsType<TransactionResult.Landed>(result).Opened);
+        Assert.Equal(Moved, scene.Window.CurrentText(fresh));
+        Assert.True(scene.Window.HasUnsavedChanges(fresh));
+        Assert.False(Directory.Exists(Path.GetDirectoryName(fresh)));
+        Assert.Equal(story, File.ReadAllBytes(scene.Story));
+        var held = StoryFilesOf(scene).Read().Single(file => file.Path == fresh);
+        Assert.Null(held.DiskText);
+        Assert.True(held.Unsaved);
+        return Task.CompletedTask;
+    });
+
+    /// <summary>The window's own maps of the open story.</summary>
+    private static StoryFiles StoryFilesOf(Scene scene) => scene.Window.FilesOf(StoryProject.Resolve(scene.Story)!);
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task one_undo_removes_the_created_file_and_one_redo_brings_it_back(bool fromTheNewFile) => With(async scene =>
+    {
+        var before = scene.Texts();
+        scene.Window.Land(Import(scene));
+        var changed = scene.Texts()[0];
+        var fresh = Fresh(scene);
+        await scene.Show(fromTheNewFile ? fresh : scene.Story);
+
+        scene.Window.UndoInEditor();
+
+        Assert.Equal(before, scene.Texts());
+        Assert.Null(scene.Window.CurrentText(fresh));
+        Assert.False(File.Exists(fresh));
+
+        await scene.Show(scene.Story);
+        scene.Window.RedoInEditor();
+
+        Assert.Equal(changed, scene.Texts()[0]);
+        Assert.Equal(Moved, scene.Window.CurrentText(fresh));
+        Assert.True(scene.Window.HasUnsavedChanges(fresh));
+        Assert.False(File.Exists(fresh));
+    });
+
+    [Fact]
+    public Task an_empty_created_file_is_taken_back_from_its_own_tab() => With(async scene =>
+    {
+        var before = scene.Texts();
+        var import = Import(scene) with { Creations = new[] { new SourceCreation(Fresh(scene), string.Empty) } };
+        scene.Window.Land(import);
+        await scene.Show(Fresh(scene));
+
+        scene.Window.UndoInEditor();
+
+        Assert.Equal(before, scene.Texts());
+        Assert.Null(scene.Window.CurrentText(Fresh(scene)));
+    });
+
+    [Fact]
+    public Task undo_removes_a_created_file_from_disk_once_saved_and_redo_restores_it_unsaved() => With(async scene =>
+    {
+        var before = scene.Texts();
+        scene.Window.Land(Import(scene));
+        var fresh = Fresh(scene);
+        await scene.Show(fresh);
+        await scene.Window.SaveAsync();
+        Assert.Equal(Moved, File.ReadAllText(fresh));
+        await scene.Show(scene.Story);
+
+        scene.Window.UndoInEditor();
+
+        Assert.Equal(before, scene.Texts());
+        Assert.False(File.Exists(fresh));
+        Assert.Null(scene.Window.CurrentText(fresh));
+
+        scene.Window.RedoInEditor();
+        Assert.Equal(Moved, scene.Window.CurrentText(fresh));
+        Assert.False(File.Exists(fresh));
+    });
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task undo_is_refused_once_the_created_file_has_other_text(bool saved) => With(async scene =>
+    {
+        scene.Window.Land(Import(scene));
+        var story = scene.Texts()[0];
+        var fresh = Fresh(scene);
+        await scene.Show(fresh);
+        scene.Type("## more\n");
+        if (saved) await scene.Window.SaveAsync();
+        await scene.Show(scene.Story);
+
+        scene.Window.UndoInEditor();
+
+        Assert.Equal(story, scene.Texts()[0]);
+        Assert.Equal(Moved + "## more\n", scene.Window.CurrentText(fresh));
+        Assert.Equal(saved, File.Exists(fresh));
+        Assert.Contains("undo: loft.chord has changed since, so nothing was changed.", scene.Window.BuildLog.Text);
+    });
+
+    [Theory]
+    [InlineData("back-shelf.chord", "already exists")]
+    [InlineData(".hidden/loft.chord", "is not where the story's source files are read from")]
+    [InlineData("../loft.chord", "is not where the story's source files are read from")]
+    public Task a_file_that_cannot_be_created_refuses_the_whole_change(string relative, string reason) => With(scene =>
+    {
+        var path = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(scene.Story)!, relative));
+        var existed = File.Exists(path);
+        var before = scene.Texts();
+
+        var result = scene.Window.Land(Import(scene) with { Creations = new[] { new SourceCreation(path, Moved) } });
+
+        var refused = Assert.IsType<TransactionResult.Refused>(result);
+        Assert.Equal((path, reason), (refused.File, refused.Reason));
+        Assert.Equal(before, scene.Texts());
+        Assert.Equal(existed, File.Exists(path));
+        return Task.CompletedTask;
+    });
+
+    [Fact]
+    public Task redo_is_refused_when_the_file_has_appeared_since() => With(async scene =>
+    {
+        scene.Window.Land(Import(scene));
+        await scene.Show(scene.Story);
+        scene.Window.UndoInEditor();
+        var before = scene.Texts();
+        var fresh = Fresh(scene);
+        Directory.CreateDirectory(Path.GetDirectoryName(fresh)!);
+        File.WriteAllText(fresh, "someone else's\n");
+
+        scene.Window.RedoInEditor();
+
+        Assert.Equal(before, scene.Texts());
+        Assert.Equal("someone else's\n", File.ReadAllText(fresh));
+        Assert.Null(scene.Window.CurrentText(fresh));
+        Assert.Contains("redo: loft.chord already exists, so nothing was changed.", scene.Window.BuildLog.Text);
+    });
+
+    [Fact]
+    public Task undo_takes_away_the_folder_it_made_and_leaves_one_it_did_not() => With(async scene =>
+    {
+        var fresh = Fresh(scene);
+        var kept = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(scene.Story)!, "stockroom", "bins.chord"));
+        scene.Window.Land(Import(scene) with
+        {
+            Creations = new[] { new SourceCreation(fresh, Moved), new SourceCreation(kept, Moved) },
+        });
+        foreach (var file in new[] { fresh, kept })
+        {
+            await scene.Show(file);
+            await scene.Window.SaveAsync();
+        }
+        await scene.Show(scene.Story);
+
+        scene.Window.UndoInEditor();
+
+        Assert.False(Directory.Exists(Path.GetDirectoryName(fresh)));
+        Assert.False(File.Exists(kept));
+        Assert.True(Directory.Exists(Path.GetDirectoryName(kept)));
+    });
+
+    [Fact]
+    public Task a_created_file_that_cannot_be_removed_leaves_all_of_them_and_refuses_the_undo() => With(async scene =>
+    {
+        // A process with every permission removes from a locked folder too, so there is
+        // nothing to show there (the Linux container runs as one).
+        if (OperatingSystem.IsWindows() || Environment.IsPrivilegedProcess) return;
+        var first = Fresh(scene);
+        var locked = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(scene.Story)!, "stockroom", "bins.chord"));
+        scene.Window.Land(Import(scene) with
+        {
+            Creations = new[] { new SourceCreation(first, Moved), new SourceCreation(locked, Moved) },
+        });
+        foreach (var file in new[] { first, locked })
+        {
+            await scene.Show(file);
+            await scene.Window.SaveAsync();
+        }
+        await scene.Show(scene.Story);
+        var story = scene.Texts()[0];
+        var folder = Path.GetDirectoryName(locked)!;
+        var mode = File.GetUnixFileMode(folder);
+        File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+        try
+        {
+            scene.Window.UndoInEditor();
+        }
+        finally { File.SetUnixFileMode(folder, mode); }
+
+        Assert.Equal(story, scene.Texts()[0]);
+        Assert.Equal(Moved, File.ReadAllText(first));
+        Assert.Equal(Moved, File.ReadAllText(locked));
+        Assert.Equal(Moved, scene.Window.CurrentText(first));
+        Assert.Contains("undo: bins.chord could not be removed, so nothing was changed.", scene.Window.BuildLog.Text);
+    });
+
+    // ── The header edits and the World offers (criterion 9) ──────────────────
+
+    [Fact]
+    public Task a_header_edit_is_refused_on_changed_text_and_taken_back_by_one_undo() => With(async scene =>
+    {
+        var stale = scene.Window.ShippedThemeTransaction("paper")!;
+        scene.Type("\n## typed since\n");
+        var typed = scene.Texts()[0];
+
+        Assert.IsType<TransactionResult.Refused>(scene.Window.Land(stale));
+        Assert.Equal(typed, scene.Texts()[0]);
+
+        Assert.True(await scene.Window.SelectAutoAssertionAsync(AutoAssertionPolicy.RoomDescription));
+        Assert.NotEqual(typed, scene.Texts()[0]);
+        scene.Window.UndoInEditor();
+        Assert.Equal(typed, scene.Texts()[0]);
+    });
+
+    [Fact]
+    public Task a_world_offer_is_refused_on_changed_text_and_taken_back_by_one_undo() => With(async scene =>
+    {
+        var row = new WorldCandidateRow { Title = "brass till", Class = default, Phrase = "brass till", TargetName = "till" };
+        var add = WorldCandidateAction.AddWord("brass");
+        var stale = scene.Window.WorldOfferTransaction(add, row)!.Value.Transaction;
+        scene.Type("\n## typed since\n");
+        var typed = scene.Texts()[0];
+
+        Assert.IsType<TransactionResult.Refused>(scene.Window.Land(stale));
+        Assert.Equal(typed, scene.Texts()[0]);
+
+        Assert.NotNull(await scene.Window.ApplyWorldOfferAsync(add, row));
+        Assert.Contains("create the till aka brass\n", scene.Texts()[0]);
+        scene.Window.UndoInEditor();
+        Assert.Equal(typed, scene.Texts()[0]);
+    });
+
     private static void Press(ShellWindow window, KeyGesture gesture, PhysicalKey key) =>
         window.KeyPress(gesture.Key, (RawInputModifiers)gesture.KeyModifiers, key, key == PhysicalKey.Z ? "z" : "y");
 }

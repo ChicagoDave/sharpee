@@ -423,10 +423,10 @@ public sealed class BuildResetRouteTests : IDisposable
             window.Close();
         }));
 
-    // A build builds the saved file, so its check reads the saved file: an unsaved edit is
-    // neither checked nor built by it.
+    // A build saves every open file first (ADR-416 D3), so what the author typed is what is
+    // checked and built.
     [Fact]
-    public Task a_builds_check_reads_the_file_on_disk_and_not_the_unsaved_buffer() =>
+    public Task a_build_saves_the_unsaved_buffer_and_checks_what_it_saved() =>
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var (window, door) = Window();
@@ -439,13 +439,12 @@ public sealed class BuildResetRouteTests : IDisposable
 
             var outcome = await window.BuildAsync();
 
-            Assert.Equal(ShellWindow.BuildOutcome.Built, outcome);
-            Assert.Empty(window.ProblemRows);
-            Assert.False(window.ReportGroupOpen);
-            Assert.Equal(onDisk, File.ReadAllText(project.StoryFile));
-            Assert.True(window.IsDirty(project.StoryFile), "the build did not save the buffer");
-            // The Test run log's page is loaded again with the build, so it shows no run.
-            Assert.Equal(logLoads + 1, Navigations(door, window.TestRunWeb));
+            Assert.Equal(ShellWindow.BuildOutcome.StoppedAtCheck, outcome);
+            Assert.NotEmpty(window.ProblemRows);
+            Assert.Equal(onDisk + BrokenEdit, File.ReadAllText(project.StoryFile));
+            Assert.False(window.IsDirty(project.StoryFile), "the build left the buffer unsaved");
+            // The build stopped at its check, so no pane is loaded again.
+            Assert.Equal(logLoads, Navigations(door, window.TestRunWeb));
             window.Close();
         }));
 

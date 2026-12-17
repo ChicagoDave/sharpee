@@ -30,9 +30,32 @@ public partial class ShellWindow : ISourceTabs
         return opened.Document;
     }
 
+    IReadOnlyList<string> ISourceTabs.NeverSaved() =>
+        _documents.Where(d => d.NeverSaved).Select(d => Path.GetFullPath(d.Path)).ToList();
+
+    TextDocument ISourceTabs.OpenNew(string path)
+    {
+        var opened = AddDocument(path, string.Empty);
+        opened.NeverSaved = true;
+        opened.Dirty = true;
+        if (_activeDocument < 0) SwitchToDocument(_documents.Count - 1);
+        else
+        {
+            RefreshEditorTabs();
+            RememberOpenFiles();
+        }
+        return opened.Document;
+    }
+
+    void ISourceTabs.Discard(string path)
+    {
+        if (DocumentAt(path) is { } open) RemoveDocument(_documents.IndexOf(open));
+        if (_project is { } project) ProjectPane.Load(project.Folder);
+    }
+
     void ISourceTabs.Settle(string path)
     {
-        if (DocumentAt(path) is not { Dirty: true } open
+        if (DocumentAt(path) is not { Dirty: true, NeverSaved: false } open
             || !string.Equals(open.Document.Text, open.KnownDiskText, StringComparison.Ordinal)) return;
         open.Dirty = false;
         RefreshEditorTabs();

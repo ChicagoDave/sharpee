@@ -107,6 +107,14 @@ internal static class TestingSession
         return Convert.ToHexString(hasher.GetHashAndReset()).ToLowerInvariant();
     }
 
+    /// <summary>Whether a folder of this name is one the walk of the story's source files enters.</summary>
+    private static bool Enters(string name) =>
+        !name.StartsWith('.') && !SkippedDirectories.Contains(name) && !name.EndsWith(".tests", StringComparison.Ordinal);
+
+    /// <summary>Whether the walk would reach a file at this path, relative to the story's folder.</summary>
+    /// <param name="relativePath">The file's path from the folder.</param>
+    internal static bool IsWalked(string relativePath) => relativePath.Split(Path.DirectorySeparatorChar)[..^1].All(Enters);
+
     /// <summary>
     /// The story source files under a root, sorted by relative path: the walk the build
     /// identity and the maps of the open story's files (StoryFiles) share.
@@ -119,9 +127,7 @@ internal static class TestingSession
         {
             foreach (var child in Directory.EnumerateDirectories(directory))
             {
-                var name = Path.GetFileName(child);
-                if (name.StartsWith('.') || SkippedDirectories.Contains(name) || name.EndsWith(".tests", StringComparison.Ordinal)) continue;
-                Walk(child);
+                if (Enters(Path.GetFileName(child))) Walk(child);
             }
             foreach (var file in Directory.EnumerateFiles(directory))
             {

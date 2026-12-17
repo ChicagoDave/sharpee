@@ -4,13 +4,14 @@
 //
 // THE MACOS HEAD'S BEHAVIOUR (SharpeeIDE/MainWindow.swift toggleShippedTheme,
 // selectAutoAssertion): the source read is the editor's unsaved buffer, falling back to disk;
-// the edit goes through the editor — undoable, the tab left dirty for the author to save,
+// the edit lands as a transaction (ADR-416 D3) — undoable, the tab left dirty for the author to save,
 // the disk untouched until then; a menu shows a checkmark for what the buffer declares, and
 // is unavailable while no story is open or the file has no `story` block. A refused edit says
 // so rather than doing nothing.
 //
 // Public interface (internal, the route tests' seam): ToggleShippedThemeAsync,
-// SelectAutoAssertionAsync, ShippedThemeIds, CurrentAutoAssertion, HeaderEditsApply.
+// SelectAutoAssertionAsync, ShippedThemeTransaction, AutoAssertionTransaction, ShippedThemeIds,
+// CurrentAutoAssertion, HeaderEditsApply.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using Avalonia.Controls;
@@ -43,41 +44,47 @@ public partial class ShellWindow
     /// <param name="themeId">A built-in's id (never Classic, which always ships).</param>
     /// <returns>True when an edit was applied; false when nothing changed or it was refused.</returns>
     internal Task<bool> ToggleShippedThemeAsync(string themeId) =>
-        ApplyHeaderEditAsync(source => StoryHeaderThemes.Toggle(themeId, source),
-            "Couldn’t update shipped themes", $"shipped themes: toggled {themeId}");
+        LandHeaderEditAsync(ShippedThemeTransaction(themeId), "Couldn’t update shipped themes", $"shipped themes: toggled {themeId}");
 
     /// <summary>Test ▸ Auto-Assertion ▸ &lt;choice&gt;: declares a policy, or removes the line for the default.</summary>
     /// <param name="policy">The policy, or null for the default.</param>
     /// <returns>True when an edit was applied; false when nothing changed or it was refused.</returns>
     internal Task<bool> SelectAutoAssertionAsync(AutoAssertionPolicy? policy) =>
-        ApplyHeaderEditAsync(source => StoryHeaderAutoAssertion.Edit(policy, source),
-            "Couldn’t update the auto-assertion policy",
+        LandHeaderEditAsync(AutoAssertionTransaction(policy), "Couldn’t update the auto-assertion policy",
             $"auto-assertion: {(policy is { } p ? StoryHeaderAutoAssertion.Spelling(p) : "default")}");
 
+    /// <summary>The theme toggle as a transaction; null when there is no <c>story</c> block or nothing to change.</summary>
+    internal SourceTransaction? ShippedThemeTransaction(string themeId) =>
+        HeaderTransaction("shipped themes", source => StoryHeaderThemes.Toggle(themeId, source));
+
+    /// <summary>The policy choice as a transaction; null when there is no <c>story</c> block or nothing to change.</summary>
+    internal SourceTransaction? AutoAssertionTransaction(AutoAssertionPolicy? policy) =>
+        HeaderTransaction("auto-assertion", source => StoryHeaderAutoAssertion.Edit(policy, source));
+
+    /// <summary>A header edit worked out against the story as the author sees it.</summary>
+    private SourceTransaction? HeaderTransaction(string name, Func<string, StoryHeaderEdit?> compute)
+    {
+        if (_project is not { } project || StorySource() is not { } source || !StoryHeaderIFID.HasStoryBlock(source)) return null;
+        return compute(source) is { } edit
+            ? new SourceTransaction(name, new[] { new SourceChange(project.StoryFile, edit.Offset, edit.Length, edit.Text) },
+                new Dictionary<string, string> { [project.StoryFile] = source })
+            : null;
+    }
+
     /// <summary>
-    /// Applies a header edit to the story's buffer as one undoable replace, opening the story
-    /// in the editor when it is not open; the tab is left dirty and the disk untouched. An
-    /// edit of null on a source with a story block means it already reads so — nothing to do.
+    /// Lands a header edit and shows the story, which is left unsaved with the disk untouched.
+    /// No transaction on a source with a story block means it already reads so — nothing to do.
     /// </summary>
-    private async Task<bool> ApplyHeaderEditAsync(Func<string, StoryHeaderEdit?> compute, string failureTitle, string logLine)
+    private async Task<bool> LandHeaderEditAsync(SourceTransaction? transaction, string failureTitle, string logLine)
     {
         if (_project is not { } project) return false;
-        var source = StorySource();
-        if (source is null || !StoryHeaderIFID.HasStoryBlock(source))
+        if (!HeaderEditsApply)
         {
             Report($"{failureTitle}: no `story` block was found in {Path.GetFileName(project.StoryFile)}, or the file could not be edited.");
             return false;
         }
-        if (compute(source) is not { } edit) return false;
-
+        if (transaction is null || Land(transaction) is not TransactionResult.Landed) return false;
         await OpenAsync(project.StoryFile);
-        var document = _documents.FirstOrDefault(d => string.Equals(d.Path, project.StoryFile, StringComparison.Ordinal));
-        if (document is null || !string.Equals(document.Document.Text, source, StringComparison.Ordinal))
-        {
-            Report($"{failureTitle}: {Path.GetFileName(project.StoryFile)} could not be edited.");
-            return false;
-        }
-        document.Document.Replace(edit.Offset, edit.Length, edit.Text);
         _log.Line(logLine);
         return true;
     }

@@ -154,6 +154,7 @@ public partial class ShellWindow
             document.Document.Text = text;
             document.Document.UndoStack.ClearAll();
             document.KnownDiskText = text;
+            document.NeverSaved = false;
         }
         finally
         {

@@ -59,7 +59,7 @@ public partial class ShellWindow
     /// toolchain, streaming into the tab, and offers the artifact when it is really there.
     /// </summary>
     /// <param name="destination">Where the zip goes.</param>
-    /// <returns>The result, or null when nothing was started (no story, no toolchain, a run already going).</returns>
+    /// <returns>The result, or null when nothing was started (no story, no toolchain, a run already going, a file that could not be saved).</returns>
     internal async Task<PublishResult?> PublishToAsync(string destination)
     {
         if (_project is not { } project) { Report("publish: nothing is open."); return null; }
@@ -73,6 +73,17 @@ public partial class ShellWindow
         }
 
         _publisher ??= new PublishController(HostServices.Current);
+        if (_publisher.IsPublishing) return null;
+
+        // Publishing reads the story from disk (ADR-416 D3).
+        if (await SaveAllBeforeCommandAsync("publish") is { } unsaved)
+        {
+            PublishPane.Begin();
+            PublishPane.Append(unsaved);
+            PublishPane.Finish(false, null);
+            return null;
+        }
+        // Another publish may have started while the saves were told to the panes.
         if (_publisher.IsPublishing) return null;
 
         PublishPane.Begin();

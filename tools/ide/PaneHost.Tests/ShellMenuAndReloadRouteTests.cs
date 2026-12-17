@@ -215,7 +215,7 @@ public sealed class ShellMenuAndReloadRouteTests : IDisposable
         });
 
     [Fact]
-    public Task an_extract_opens_the_fragment_lists_it_and_leaves_the_story_dirty_but_unsaved() =>
+    public Task an_extract_opens_the_fragment_unsaved_and_saving_it_lists_it() =>
         HeadlessShell.RunAsync(async () =>
         {
             var project = Story("harbor", Harbor, built: false);
@@ -230,9 +230,18 @@ public sealed class ShellMenuAndReloadRouteTests : IDisposable
             Assert.Equal(Path.Combine(project.Folder, "pier.chord"), fragment);
             Assert.Equal("create the Pier\n  a room\n\n  Planks.\n", window.Editor.Document.Text);
             Assert.Contains("pier.chord", window.EditorTabs.Documents);
-            Assert.Equal(filesBefore + 1, window.ProjectPane.FileCount);
+            // Nothing is on disk yet, so the project pane does not list the new file.
+            Assert.False(File.Exists(fragment));
+            Assert.Equal(filesBefore, window.ProjectPane.FileCount);
+            Assert.True(window.IsDirty(fragment!));
             Assert.True(window.IsDirty(project.StoryFile));
             Assert.Equal(Harbor, File.ReadAllText(project.StoryFile));
+
+            await window.SaveAsync();
+
+            Assert.Equal("create the Pier\n  a room\n\n  Planks.\n", File.ReadAllText(fragment!));
+            Assert.False(window.IsDirty(fragment!));
+            Assert.Equal(filesBefore + 1, window.ProjectPane.FileCount);
             window.Close();
         });
 }

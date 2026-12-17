@@ -7,6 +7,10 @@
 // If it was, it is taken back at once, every file is checked to hold the text the transaction
 // left, and only then are they all undone together. Typing is undone by the history as ever.
 //
+// A file a transaction creates gets the same step in its own history, so undo in it reaches
+// the transaction too. Taking the creation back closes the file's tab, and removes the file
+// from disk if it has been saved and still reads as the transaction left it.
+//
 // Everything here runs to its end without waiting, on the thread the editor runs on, so no
 // key or click of the author's is taken in between the start of an undo and its finish.
 // Nothing is saved.
@@ -21,7 +25,11 @@ namespace PaneHost.Shell;
 public sealed partial class StoryFiles
 {
     /// <summary>What one file held before a transaction and after it, and the replacements between.</summary>
-    private sealed record FileChange(string Before, string After, IReadOnlyList<SourceChange> Changes);
+    private sealed record FileChange(string Before, string After, IReadOnlyList<SourceChange> Changes, bool Created = false)
+    {
+        /// <summary>For a created file, the folders that were not there for it, deepest first.</summary>
+        public IReadOnlyList<string> NewFolders { get; init; } = Array.Empty<string>();
+    }
 
     /// <summary>One landed transaction.</summary>
     private sealed record Applied(string Name, IReadOnlyDictionary<string, FileChange> Files);
@@ -44,7 +52,8 @@ public sealed partial class StoryFiles
     /// </summary>
     /// <returns>
     /// Refused, naming the file, when a file is not one of the story's source files, cannot be
-    /// read, or no longer holds the text the changes were worked out against.
+    /// read, or no longer holds the text the changes were worked out against, or when a file to
+    /// be created already exists or is where the story's files are not read from.
     /// </returns>
     /// <exception cref="ArgumentException">A change has no text it was computed against, does not fit it, or overlaps another.</exception>
     /// <exception cref="InvalidOperationException">These maps were built without tabs.</exception>
@@ -77,11 +86,29 @@ public sealed partial class StoryFiles
             }
             files[path] = new FileChange(against, after.ToString(), changes);
         }
+        foreach (var creation in transaction.Creations)
+        {
+            var path = System.IO.Path.GetFullPath(creation.Path);
+            if (files.ContainsKey(path))
+                throw new ArgumentException($"{path} is both created and changed.", nameof(transaction));
+            if (!CanHold(path))
+                return new TransactionResult.Refused(path, "is not where the story's source files are read from");
+            if (Exists(path)) return new TransactionResult.Refused(path, "already exists");
+            files[path] = new FileChange(string.Empty, creation.Text,
+                new[] { new SourceChange(path, 0, 0, creation.Text) }, Created: true)
+            {
+                NewFolders = MissingFolders(path),
+            };
+        }
         if (files.Count == 0) return Nothing;
 
-        if (Open(tabs, files.Keys, out var opened) is { } unread) return unread;
+        if (Open(tabs, Existing(files), out var opened) is { } unread) return unread;
         var applied = new Applied(transaction.Name, files);
-        foreach (var (path, change) in files) Apply(tabs.Document(path)!, applied, change);
+        foreach (var (path, change) in files)
+        {
+            if (change.Created) opened.Add(path);
+            Apply(change.Created ? tabs.OpenNew(path) : tabs.Document(path)!, applied, change);
+        }
         return new TransactionResult.Landed(opened);
     }
 
@@ -107,15 +134,107 @@ public sealed partial class StoryFiles
         Step(document, !undo);
         tabs.Settle(full);
         foreach (var (file, change) in transaction.Files)
-            if (Unchanged(file, undo ? change.After : change.Before) is { } refused) return refused;
+        {
+            var refused = !change.Created ? Unchanged(file, undo ? change.After : change.Before)
+                : undo ? Removable(file, change.After)
+                : Exists(file) ? new TransactionResult.Refused(file, "already exists")
+                : null;
+            if (refused is not null) return refused;
+        }
 
-        if (Open(tabs, transaction.Files.Keys, out var opened) is { } unread) return unread;
+        if (Open(tabs, Existing(transaction.Files), out var opened) is { } unread) return unread;
+        // The disk first: a file that cannot be removed stops the undo with nothing changed.
+        if (undo && Remove(transaction.Files) is { } kept) return kept;
         foreach (var (file, change) in transaction.Files)
         {
+            if (change.Created && undo)
+            {
+                tabs.Discard(file);
+                continue;
+            }
+            if (change.Created)
+            {
+                opened.Add(file);
+                Apply(tabs.OpenNew(file), transaction, change);
+                continue;
+            }
             Move(tabs.Document(file)!, transaction, change, undo);
             tabs.Settle(file);
         }
         return new TransactionResult.Landed(opened);
+    }
+
+    private static IEnumerable<string> Existing(IReadOnlyDictionary<string, FileChange> files) =>
+        files.Where(pair => !pair.Value.Created).Select(pair => pair.Key);
+
+    /// <summary>Whether there is a file at <paramref name="path"/>, on disk or waiting in a tab to be saved.</summary>
+    private bool Exists(string path) =>
+        File.Exists(path) || Directory.Exists(path) || Tabs().Document(path) is not null;
+
+    /// <summary>
+    /// Refused unless a created file can be taken away again: every text it has, in its tab and
+    /// on disk, is what the transaction gave it, and it has at least one.
+    /// </summary>
+    private TransactionResult.Refused? Removable(string path, string expected)
+    {
+        var open = Tabs().Document(path)?.Text;
+        string? disk = null;
+        try
+        {
+            if (File.Exists(path)) disk = File.ReadAllText(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return new TransactionResult.Refused(path, "could not be read");
+        }
+        var held = new[] { open, disk }.OfType<string>().ToList();
+        return held.Count > 0 && held.All(text => string.Equals(text, expected, StringComparison.Ordinal))
+            ? null
+            : new TransactionResult.Refused(path, "has changed since");
+    }
+
+    /// <summary>
+    /// Takes the created files off the disk, all of them or none: when one cannot be removed,
+    /// those already removed are written back. Then the folders made for them go, if empty.
+    /// </summary>
+    private static TransactionResult.Refused? Remove(IReadOnlyDictionary<string, FileChange> files)
+    {
+        var removed = new List<(string Path, byte[] Bytes)>();
+        foreach (var (path, change) in files)
+        {
+            if (!change.Created || !File.Exists(path)) continue;
+            try
+            {
+                var bytes = File.ReadAllBytes(path);
+                File.Delete(path);
+                removed.Add((path, bytes));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                foreach (var (taken, bytes) in removed) File.WriteAllBytes(taken, bytes);
+                return new TransactionResult.Refused(path, "could not be removed");
+            }
+        }
+        foreach (var folder in files.Values.SelectMany(change => change.NewFolders))
+        {
+            // A folder that holds something else by now, or cannot be removed, is left.
+            try { if (Directory.Exists(folder) && !Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
+        return null;
+    }
+
+    /// <summary>The folders above <paramref name="path"/> that are not there yet, deepest first.</summary>
+    private static IReadOnlyList<string> MissingFolders(string path)
+    {
+        var missing = new List<string>();
+        for (var folder = System.IO.Path.GetDirectoryName(path);
+             folder is not null && !Directory.Exists(folder);
+             folder = System.IO.Path.GetDirectoryName(folder))
+        {
+            missing.Add(folder);
+        }
+        return missing;
     }
 
     /// <summary>

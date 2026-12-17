@@ -97,6 +97,28 @@ public sealed class ComposeProblemsTests : IDisposable
         Assert.Null(ComposeProblems.Read("compose: no such file"));
     }
 
+    // The changes a fix works out, written into a document as one step, so a test can read
+    // the text they give. The app lands them as transactions (TransactionRouteTests).
+    private static bool ApplyFix(TextDocument document, ComposeFix fix)
+    {
+        if (ComposeProblems.Changes(fix, document.Text) is not { } changes) return false;
+        Write(document, changes);
+        return true;
+    }
+
+    private static int ApplyAll(TextDocument document, IEnumerable<ComposeDiagnosticRecord> records, string path)
+    {
+        var changes = ComposeProblems.ChangesForAll(records, path, document.Text);
+        Write(document, changes);
+        return changes.Count;
+    }
+
+    private static void Write(TextDocument document, IReadOnlyList<FixChange> changes)
+    {
+        using (document.RunUpdate())
+            foreach (var change in changes) document.Replace(change.Offset, change.Length, change.Text);
+    }
+
     [Fact]
     public void rows_print_a_compile_site_with_its_column_and_carry_a_fix_label()
     {
@@ -121,7 +143,7 @@ public sealed class ComposeProblemsTests : IDisposable
         ComposeDiagnosticRecord WithFix(string file, string replacement) =>
             Record(file, Span(1, 1, 1, 7), new ComposeFix { Label = "l", Edits = new[] { new ComposeFixEdit { Span = Span(1, 1, 1, 7), Text = replacement } } });
         var document = new TextDocument("plural\n");
-        var applied = ComposeProblems.ApplyAll(document,
+        var applied = ApplyAll(document,
             new[] { WithFix("/s.story", "plural of house"), WithFix("/s.story", "plural of home"), WithFix("/f.chord", "x") }, "/s.story");
         Assert.Equal(1, applied);
         Assert.Equal("plural of house\n", document.Text);
@@ -147,11 +169,11 @@ public sealed class ComposeProblemsTests : IDisposable
     {
         var fix = new ComposeFix { Label = "l", Edits = new[] { new ComposeFixEdit { Span = Span(2, 1, 2, 7), Text = "plural of house" } } };
         var shortened = new TextDocument("one line\n");
-        Assert.False(ComposeProblems.ApplyFix(shortened, fix));
+        Assert.False(ApplyFix(shortened, fix));
         Assert.Equal("one line\n", shortened.Text);
 
         var document = new TextDocument("x\nplural\n");
-        Assert.True(ComposeProblems.ApplyFix(document, fix));
+        Assert.True(ApplyFix(document, fix));
         Assert.Equal("x\nplural of house\n", document.Text);
         document.UndoStack.Undo();
         Assert.Equal("x\nplural\n", document.Text);
@@ -164,7 +186,7 @@ public sealed class ComposeProblemsTests : IDisposable
         // end of the onions' create line, as the lens tier wrote it on 2026-11-29.
         var fix = new ComposeFix { Label = "Add `bunch` to aka", Edits = new[] { new ComposeFixEdit { Span = Span(2, 30, 2, 30), Text = ", bunch" } } };
         var document = new TextDocument("\ncreate the onions aka bunches\n  a thing, scenery, plural\n");
-        Assert.True(ComposeProblems.ApplyFix(document, fix));
+        Assert.True(ApplyFix(document, fix));
         Assert.Equal("\ncreate the onions aka bunches, bunch\n  a thing, scenery, plural\n", document.Text);
         document.UndoStack.Undo();
         Assert.Equal("\ncreate the onions aka bunches\n  a thing, scenery, plural\n", document.Text);
@@ -207,7 +229,7 @@ public sealed class ComposeProblemsTests : IDisposable
             current.Select(r => r.Fix!.Edits[0].Text));
         Assert.Equal("Write `plural of house`", current[0].Fix!.Label);
 
-        Assert.True(ComposeProblems.ApplyFix(document, current[0].Fix!));
+        Assert.True(ApplyFix(document, current[0].Fix!));
         Assert.Contains("create the houses\n  a thing, plural of house\n", document.Text);
         Assert.Empty(ComposeProblems.CurrentFixes(run, _ => document.Text, _ => false));
 
@@ -223,7 +245,7 @@ public sealed class ComposeProblemsTests : IDisposable
         var run = new ComposeRun(story, new Dictionary<string, string> { [story] = RefusalStory }, first.Diagnostics);
         var document = new TextDocument(RefusalStory);
 
-        var applied = ComposeProblems.ApplyAll(document, ComposeProblems.CurrentFixes(run, _ => document.Text, _ => false), story);
+        var applied = ApplyAll(document, ComposeProblems.CurrentFixes(run, _ => document.Text, _ => false), story);
         Assert.Equal(4, applied);
         var fixedText = document.Text;
         foreach (var line in new[] { "a thing, plural of house", "a thing, singular of shelves", "a thing, plural of mouse",
@@ -238,4 +260,155 @@ public sealed class ComposeProblemsTests : IDisposable
         var (_, after) = await ComposeAsync(fixedText);
         Assert.DoesNotContain(after.Diagnostics, d => d.Severity == ComposeSeverity.Error);
     }
+}
+
+// Problems fixes on the real window (issue 949; ADR-416 D3, criterion 9): one fix and Fix All
+// land as transactions, each taken back by one undo, and a fix worked out against text that has
+// since changed is refused.
+//
+// STUB JUSTIFICATION (rule 13a): the pane door is RecordingPaneDoor, scaffolding for
+// LoopbackPaneDoor and the web engine, which nothing here reaches. The check that supplies the
+// fixes is the vendored toolchain's own (SHARPEE_IDE_TOOLCHAIN).
+[Collection(AppStateCollection.Name)]
+public sealed class ProblemsFixRouteTests : IDisposable
+{
+    private readonly string _scratch = Path.Combine(HeadlessShell.ScratchRoot, "fixes-" + Guid.NewGuid().ToString("N"));
+
+    public ProblemsFixRouteTests()
+    {
+        Directory.CreateDirectory(_scratch);
+        ShellState.DirectoryOverride = Path.Combine(_scratch, "state");
+    }
+
+    public void Dispose()
+    {
+        ShellState.DirectoryOverride = null;
+        try { Directory.Delete(_scratch, recursive: true); } catch { /* a leftover temp dir is not a failure */ }
+    }
+
+    private const string Story =
+        "story\n  title: Probe\n  authors:\n    Tests\n  id: probe\n  story-version: 1.0.0\n"
+        + "  ifid: 5A2E4B77-1C3D-4E5F-8A9B-0C1D2E3F4A5B\n\nimport \"shelves\"\n\n"
+        + "create the Lab\n  a room\n\n  A small lab.\n\n"
+        + "create the houses\n  a thing, plural\n  in the Lab\n\n  It is there.\n\n"
+        + "create Alex\n  a person\n  playable\n  starts in the Lab\n\n  You.\n\n"
+        + "before the game starts\n  change the player to Alex\nend before\n";
+
+    private const string Shelves = "create the mice\n  a thing, plural\n  in the Lab\n\n  They are there.\n";
+
+    private Task With(Func<ShellWindow, string, string, Task> body) => HeadlessShell.RunAsync(async () =>
+    {
+        var previous = HostServices.Current;
+        HostServices.Current = new NativeHostServices(CapabilityPaths.ToolchainRoot);
+        try
+        {
+            var folder = Path.Combine(_scratch, "probe");
+            Directory.CreateDirectory(folder);
+            var story = Path.Combine(folder, "probe.story");
+            var shelves = Path.Combine(folder, "shelves.chord");
+            File.WriteAllText(story, Story);
+            File.WriteAllText(shelves, Shelves);
+            var window = new ShellWindow(new RecordingPaneDoor(), Path.Combine(_scratch, "app-data"), runStartup: false);
+            window.Show();
+            window.EditCheckDelay = TimeSpan.FromMinutes(10);
+            await window.OpenProjectAsync(StoryProject.Resolve(story)!);
+            await window.ComposeAsync();
+            try { await body(window, story, shelves); }
+            finally { window.Close(); }
+        }
+        finally { HostServices.Current = previous; }
+    });
+
+    [Fact]
+    public Task fix_all_lands_in_both_files_and_one_undo_takes_both_back() => With(async (window, story, shelves) =>
+    {
+        Assert.Equal(2, window.ProblemRows.Count(record => record.Fix is not null));
+
+        await window.ApplyAllFixesAsync();
+
+        Assert.Contains("a thing, plural of house\n", window.CurrentText(story));
+        Assert.Contains("a thing, plural of mouse\n", window.CurrentText(shelves));
+        Assert.Equal(Story, File.ReadAllText(story));
+        Assert.Equal(Shelves, File.ReadAllText(shelves));
+
+        var fixedStory = window.CurrentText(story);
+        var fixedShelves = window.CurrentText(shelves);
+        window.UndoInEditor();
+
+        Assert.Equal(Story, window.CurrentText(story));
+        Assert.Equal(Shelves, window.CurrentText(shelves));
+
+        window.RedoInEditor();
+
+        Assert.Equal(fixedStory, window.CurrentText(story));
+        Assert.Equal(fixedShelves, window.CurrentText(shelves));
+    });
+
+    [Fact]
+    public Task fix_all_leaves_a_file_outside_the_folder_and_says_so() => With(async (window, story, shelves) =>
+    {
+        // The story also imports a file above its folder, with a fix of its own.
+        var outside = Path.Combine(_scratch, "outside.chord");
+        var outsideText = "create the geese\n  a thing, plural\n  in the Lab\n\n  They are there.\n";
+        File.WriteAllText(outside, outsideText);
+        window.Editor.Document.Insert(Story.IndexOf("import \"shelves\"", StringComparison.Ordinal), "import \"../outside\"\n");
+        await window.ComposeAsync();
+        Assert.Contains(window.ProblemRows, record => record.Fix is not null && record.File == outside);
+
+        await window.ApplyAllFixesAsync();
+
+        Assert.Contains("a thing, plural of house\n", window.CurrentText(story));
+        Assert.Contains("a thing, plural of mouse\n", window.CurrentText(shelves));
+        Assert.Equal(outsideText, File.ReadAllText(outside));
+        Assert.Null(window.CurrentText(outside));
+        Assert.Contains("fix all: outside.chord is not one of the story's source files", window.BuildLog.Text);
+    });
+
+    [Fact]
+    public Task a_lens_cards_edit_lands_as_one_undo_and_one_that_does_not_fit_changes_nothing() => With(async (window, story, _) =>
+    {
+        ApplyFixRequest Edit(int line) => TestingSurfacePosts.ReadApplyFix(
+            "{\"applyFix\":{\"label\":\"Add\",\"edits\":[{\"span\":{\"line\":" + line
+            + ",\"column\":1,\"endLine\":" + line + ",\"endColumn\":1},\"text\":\"## lens\\n\\n\"}]}}")!;
+
+        await window.ApplyLensFixAsync(Edit(900));
+        Assert.Equal(Story, window.CurrentText(story));
+        Assert.Contains("fix: `Add` no longer fits probe.story", window.BuildLog.Text);
+
+        await window.ApplyLensFixAsync(Edit(1));
+        Assert.Equal("## lens\n\n" + Story, window.CurrentText(story));
+        Assert.Equal(Story, File.ReadAllText(story));
+
+        window.UndoInEditor();
+        Assert.Equal(Story, window.CurrentText(story));
+    });
+
+    [Fact]
+    public Task one_fix_in_a_closed_file_opens_it_and_one_undo_takes_it_back() => With(async (window, story, shelves) =>
+    {
+        var record = window.ProblemRows.Single(r => r.File == shelves && r.Fix is not null);
+        Assert.Null(window.CurrentText(shelves));
+
+        await window.ApplyFixAsync(record);
+
+        Assert.Contains("a thing, plural of mouse\n", window.Editor.Document.Text);
+        Assert.Equal(Shelves, File.ReadAllText(shelves));
+        window.UndoInEditor();
+        Assert.Equal(Shelves, window.CurrentText(shelves));
+    });
+
+    [Fact]
+    public Task a_fix_worked_out_before_its_file_changed_is_refused() => With(async (window, story, _) =>
+    {
+        var record = window.ProblemRows.Single(r => r.File == story && r.Fix is not null);
+        var stale = window.FixTransaction(record)!;
+        window.Editor.Document.Insert(window.Editor.Document.TextLength, "\n## typed since\n");
+        var typed = window.Editor.Document.Text;
+
+        Assert.IsType<TransactionResult.Refused>(window.Land(stale));
+        await window.ApplyFixAsync(record);
+
+        Assert.Equal(typed, window.Editor.Document.Text);
+        Assert.Contains("fix: the file changed since the last check", window.BuildLog.Text);
+    });
 }

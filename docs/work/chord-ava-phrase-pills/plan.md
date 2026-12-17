@@ -2,9 +2,9 @@
 
 **Created**: 2026-12-16
 **Plan Status**: ACTIVE
-**Superseded by**: docs/work/chord-ava-file-map-and-transactions/plan.md
+**Superseded by**: docs/work/archive/chord-ava-file-map-and-transactions/plan.md
 **Overall scope**: In Chord Ava, every phrase name is drawn as a pill that opens a card with its text and a jump to where it is written; a three-column Phrases grid (use count, Name, Text), offered as a work tab and as a modal, adds, edits and renames phrases and shows a phrase's several texts under a control naming its strategy; and a new phrase can be written where it is used (Way 3: type-ahead, then a card under the line, ENTER commits). The compiler's phrase table comes first (where each phrase is written and used, with the missing-phrase and marker errors on the name), then the story loader, `world-index` and the IDE's protocol read it. Every change the grid or the card makes is a transaction under ADR-416, whose own plan (issue 949) comes before the grid; a rename also rewrites the story's test claims through the Testing page; and the type-ahead asks a new compiler entry point through a completion service.
-**Depends on**: `docs/work/chord-ava-file-map-and-transactions/plan.md` (issue 949, ADR-416's own work). Every phase of it is DONE before Phase 4 here starts. It does not depend on Phases 1 to 3 here, and they do not depend on it.
+**Depends on**: `docs/work/archive/chord-ava-file-map-and-transactions/plan.md` (issue 949, ADR-416's own work). Every phase of it is DONE before Phase 4 here starts. It does not depend on Phases 1 to 3 here, and they do not depend on it.
 **Bounded contexts touched**: N/A — IDE tooling (Chord Ava, `tools/ide/PaneHost`), with platform changes in `packages/chord` (twice), `packages/story-loader`, `packages/world-index` and `packages/branch-tester` (and `packages/devkit`'s tests, by one string), and changes to the Testing page (`tools/ide/web/testing-surface`), the editor bridge (`tools/ide/editor-bridge`) and the protocol generator in `tools/repokit`.
 **Key domain language**: phrase name, text, strategy word (`cycling`, `stopping`, `first-time`, `randomly`, `sticky`), use, pill, card, Phrases grid, transaction
 **Issue**: ChicagoDave/sharpee#932 — the issue body and every comment, David's rulings of 2026-12-15, 2026-12-16 and 2026-12-17 among them (the last set in comment 7796896350).
@@ -116,7 +116,7 @@ Order. Phases 1 and 2 are the platform's phrase table and its readers; Phase 3 (
 - **Tier**: Large
 - **Budget**: 400
 - **Domain focus**: The phrase editor grid, one control hosted in two places (ADR-415 D5), and the edits it and the card make other than a rename, each a transaction landed through the story's file map (ADR-415 D6, ADR-416 D3 and D7). IDE only; no `packages/` change. Where this phase leans on ADR-416's shapes it takes them as the plan for issue 949 settled them; they began as Claude's draft, which David did not read before accepting ADR-416.
-- **Entry state**: Phase 3 is DONE; every phase of `docs/work/chord-ava-file-map-and-transactions/plan.md` is DONE, so Chord Ava holds the story's file map, lands transactions with undo and redo, and checks the unsaved text of every file; David has ruled D-5 (the card edits), D-11 (where a new `define phrases` section goes), D-12 (the name made from the text), D-13 (where Phrases sits among the work tabs, and the modal's route), D-22 (the Phrases tab beside the Index), D-23 (whether a phrase whose name has a dot is shown) and D-24 (what the grid shows of another locale's text).
+- **Entry state**: Phase 3 is DONE; every phase of `docs/work/archive/chord-ava-file-map-and-transactions/plan.md` is DONE, so Chord Ava holds the story's file map, lands transactions with undo and redo, and checks the unsaved text of every file; David has ruled D-5 (the card edits), D-11 (where a new `define phrases` section goes), D-12 (the name made from the text), D-13 (where Phrases sits among the work tabs, and the modal's route), D-22 (the Phrases tab beside the Index), D-23 (whether a phrase whose name has a dot is shown) and D-24 (what the grid shows of another locale's text).
 - **Deliverable**:
   1. `tools/ide/PaneHost/Shell/PhraseSourceEdit.cs` (new) computes, from the spans of the last clean check, each change the grid and the card make as a transaction, and lands none itself: the story's file map lands it, all or nothing, opening any file it changes as unsaved text and saving nothing. The changes are: add a phrase from a Name and a Text; change a one-text phrase's text where it is written, in whichever file; and create the story's `define phrases` section where D-11 says when it has none. A change computed against text a file no longer holds is refused whole (ADR-416 D7).
   2. `tools/ide/PaneHost/Shell/PhraseNaming.cs` (new): the name made from a text (D-12) and its extension by another word while it is taken (David, 2026-12-15), used by the grid's empty Name here and by Phase 8. `tools/ide/PaneHost.Tests/PhraseNamingTests.cs` (new) pins it.
@@ -230,7 +230,7 @@ All David's. Each is carried by the phases above; the records are ADR-415 and AD
 **Files and saving (ADR-416)**
 - "The ide needs a map of all files at all times. Anything that changes is a transaction. Any undo is a transaction." (2026-12-16)
 - "Nothing is auto-saved. Rename opens relevant files and they stay open until the user closes them." (2026-12-16)
-- A build saves all open files first (2026-12-16). ADR-416's work is planned in `docs/work/chord-ava-file-map-and-transactions/plan.md` (issue 949), and every phase of it comes before Phase 4 here.
+- A build saves all open files first (2026-12-16). ADR-416's work is planned in `docs/work/archive/chord-ava-file-map-and-transactions/plan.md` (issue 949), and every phase of it comes before Phase 4 here.
 
 ### Open
 
