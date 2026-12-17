@@ -310,7 +310,7 @@ public sealed class ImportCommandTests : IDisposable
             var host = new NativeHostServices(CapabilityPaths.ToolchainRoot);
             var errors = new List<string>();
             var check = await ComposeCheck.RunAsync(host, host.ToolchainShim!, Array.Empty<string>(), story,
-                File.ReadAllText(story), errors.Add, CancellationToken.None);
+                new[] { new SourceFile(story, null, null) }, errors.Add, CancellationToken.None);
             Assert.True(check.Run is not null, "compose printed no payload:\n" + string.Join('\n', errors));
             Assert.DoesNotContain(check.Run!.Records, r => r.Severity == ComposeSeverity.Error);
             Assert.Equal(0, check.Exit);

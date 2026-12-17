@@ -3,9 +3,9 @@
 // it when the author types or clicks elsewhere (David, 2026-12-17: D-4).
 //
 // WHEN PILLS MOVE. Only a new clean compile replaces them; a failed one leaves them on their
-// names (ADR-415 D4). A check reads the story's buffer and every other file from disk, so a
-// new table is not laid over a story buffer that has moved since, nor over another file with
-// unsaved edits: those keep the pills they have.
+// names (ADR-415 D4). A new table is not laid over a buffer that has moved since the check
+// read it, nor over a file the check did not compose that has unsaved edits: those keep the
+// pills they have.
 //
 // Public interface (internal, the route tests' seam): Phrases, PhraseCard, PillsInEditor.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
@@ -79,9 +79,8 @@ public partial class ShellWindow
         {
             foreach (var document in _documents)
             {
-                var isStory = string.Equals(document.Path, _project?.StoryFile, StringComparison.Ordinal);
-                var moved = isStory
-                    ? display.SourceText is { } read && !string.Equals(read, document.Document.Text, StringComparison.Ordinal)
+                var moved = display.SourceTexts is { } texts && texts.TryGetValue(Path.GetFullPath(document.Path), out var read)
+                    ? !string.Equals(read, document.Document.Text, StringComparison.Ordinal)
                     : document.Dirty;
                 if (!moved) LayPills(document);
             }

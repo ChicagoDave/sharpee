@@ -1205,6 +1205,20 @@ public partial class ShellWindow : Window
         _pills.Clear();
         ClosePhraseCard();
         _documents.Clear();
+        _storyFiles = null;
+    }
+
+    /// <summary>The maps of the open story's source files; null until something asks, and again once it is left.</summary>
+    private StoryFiles? _storyFiles;
+
+    /// <summary>The maps of <paramref name="project"/>'s source files, read from the open documents.</summary>
+    internal StoryFiles FilesOf(StoryProject project)
+    {
+        if (_storyFiles is { } files && files.StoryFile == Path.GetFullPath(project.StoryFile)) return files;
+        return _storyFiles = new StoryFiles(project.StoryFile, path =>
+            _documents.FirstOrDefault(d => string.Equals(Path.GetFullPath(d.Path), path, StringComparison.Ordinal)) is { } open
+                ? (open.KnownDiskText, open.Document.Text)
+                : null);
     }
 
     /// <summary>Marks a document dirty and shows it on its tab.</summary>
@@ -1627,10 +1641,9 @@ public partial class ShellWindow : Window
         {
             // Read before anything is reset: a story file that cannot be read is said so,
             // and the column is left as it was.
-            string onDisk;
             try
             {
-                onDisk = await File.ReadAllTextAsync(project.StoryFile);
+                await File.ReadAllTextAsync(project.StoryFile);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -1644,7 +1657,9 @@ public partial class ShellWindow : Window
             ClearPlayErrors();
             await ResetTestRunAsync(project);
 
-            var check = await CheckAsync(project, shim, onDisk);
+            // Every file as it is on disk, which is what the build is about to read.
+            var check = await CheckAsync(project, shim,
+                () => FilesOf(project).Read().Select(file => file with { DiskText = null, OpenText = null }).ToList());
             if (check == CheckOutcome.StoryLeft) return BuildOutcome.Abandoned;
             if (check != CheckOutcome.Passed)
             {
@@ -1790,8 +1805,7 @@ public partial class ShellWindow : Window
         _running = true;
         try
         {
-            var content = BufferOf(project.StoryFile) ?? await File.ReadAllTextAsync(project.StoryFile);
-            await CheckAsync(project, shim, content);
+            await CheckAsync(project, shim, () => FilesOf(project).Read());
         }
         finally
         {
@@ -1800,15 +1814,15 @@ public partial class ShellWindow : Window
     }
 
     /// <summary>
-    /// Runs the check over <paramref name="content"/> and shows what it found: Problems, the
+    /// Runs the check over <paramref name="files"/> and shows what it found: Problems, the
     /// editor's underlines, the Index, the pill, and the report group opened on Problems when
     /// there is anything to list. The caller holds the one-command-at-a-time guard.
     /// </summary>
     /// <param name="project">The window's open story.</param>
     /// <param name="shim">The toolchain to run.</param>
-    /// <param name="content">The story text to check: the editor's buffer for a check by itself, the file on disk for a build's.</param>
+    /// <param name="files">The source files to check: as the editor holds them for a check by itself, as they are on disk for a build's.</param>
     /// <returns>How the check ended. <see cref="CheckOutcome.CouldNotRun"/> leaves Problems as it was.</returns>
-    private async Task<CheckOutcome> CheckAsync(StoryProject project, string shim, string content)
+    private async Task<CheckOutcome> CheckAsync(StoryProject project, string shim, Func<IReadOnlyList<SourceFile>> files)
     {
         var story = project.StoryFile;
         _commandCts = new CancellationTokenSource();
@@ -1818,11 +1832,11 @@ public partial class ShellWindow : Window
         ComposeCheck.Result result;
         try
         {
-            result = await ComposeCheck.RunAsync(HostServices.Current, shim, Array.Empty<string>(), story, content,
+            result = await ComposeCheck.RunAsync(HostServices.Current, shim, Array.Empty<string>(), story, files(),
                 line => Dispatcher.UIThread.Post(() => Report(line)), _commandCts.Token);
         }
         catch (Exception ex) when (ex is OperationCanceledException or InvalidOperationException or IOException
-                                       or System.ComponentModel.Win32Exception)
+                                       or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
         {
             Report($"check could not run: {ex.GetType().Name}: {ex.Message}");
             if (_project != project) return CheckOutcome.StoryLeft;
@@ -1886,7 +1900,7 @@ public partial class ShellWindow : Window
 
         _composeRun = run;
         // A clean compile replaces the Index's IR; a failed one keeps the last good one, stale.
-        _irTree.Apply(story, result.Ir, run.ComposedContent);
+        _irTree.Apply(story, result.Ir, run.Composed);
         RefreshFromIr();
         StatusText.Text = exit == 0 ? "check ok" : $"check failed ({exit})";
         BuildPill.Text = exit == 0 ? "gate-clean" : "gate errors";

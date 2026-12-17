@@ -43,21 +43,6 @@ public sealed class PhrasePillsRouteTests : IDisposable
     /// <summary>A thing placed in a room the story does not have, so the check fails.</summary>
     private const string BrokenEdit = "\ncreate the jug\n  a thing\n  in the Nowhere\n";
 
-    /// <summary>A scratch copy of the stationer story, the import that lies outside its folder included.</summary>
-    private StoryProject Stationer()
-    {
-        var source = Path.Combine(RepoPaths.RepoRoot, "test-stories");
-        var folder = Path.Combine(_scratch, "stationer");
-        foreach (var file in Directory.GetFiles(Path.Combine(source, "stationer"), "*", SearchOption.AllDirectories))
-        {
-            var copy = Path.Combine(folder, Path.GetRelativePath(Path.Combine(source, "stationer"), file));
-            Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
-            File.Copy(file, copy);
-        }
-        File.Copy(Path.Combine(source, "stationer-outside.chord"), Path.Combine(_scratch, "stationer-outside.chord"));
-        return StoryProject.Resolve(Path.Combine(folder, "stationer.story"))!;
-    }
-
     /// <summary>Opens the story in a window, with the vendored toolchain as the host, and runs the body.</summary>
     private Task WithStory(Func<ShellWindow, StoryProject, Task> body) => HeadlessShell.RunAsync(async () =>
     {
@@ -69,7 +54,7 @@ public sealed class PhrasePillsRouteTests : IDisposable
             window.Show();
             window.UpdateLayout();
             window.EditCheckDelay = TimeSpan.FromMilliseconds(40);
-            var project = Stationer();
+            var project = StationerCopy.Into(_scratch);
             await window.OpenProjectAsync(project);
             await window.OpenAsync(project.StoryFile);
             window.UpdateLayout();
@@ -202,9 +187,10 @@ public sealed class PhrasePillsRouteTests : IDisposable
     });
 
     [Fact]
-    public Task an_imported_file_with_unsaved_edits_keeps_its_pills_when_the_story_is_checked_again() => WithStory(async (window, project) =>
+    public Task a_file_outside_the_folder_with_unsaved_edits_keeps_its_pills_when_the_story_is_checked_again() => WithStory(async (window, project) =>
     {
-        var fragment = Path.Combine(project.Folder, "back-shelf.chord");
+        // Not one of the story's source files: a check reads it from disk, whatever the tab holds.
+        var fragment = Path.Combine(_scratch, "stationer-outside.chord");
         await window.OpenAsync(fragment);
         var names = window.PillsInEditor.Select(p => NameUnder(window, p)).ToArray();
         Assert.NotEmpty(names);

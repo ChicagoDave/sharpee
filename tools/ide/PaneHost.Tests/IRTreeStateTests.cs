@@ -62,7 +62,7 @@ public sealed class IRTreeStateTests : IDisposable
         await File.WriteAllTextAsync(StoryA, text);
         var cli = Path.Combine(RepoPaths.RepoRoot, "packages", "devkit", "dist", "cli.js");
         return await ComposeCheck.RunAsync(new NativeHostServices(null), RepoPaths.Node, new[] { cli },
-            StoryA, text, _ => { }, CancellationToken.None);
+            StoryA, new[] { new SourceFile(StoryA, null, text) }, _ => { }, CancellationToken.None);
     }
 
     private async Task<ComposeStoryIR> CleanIrAsync(string title)

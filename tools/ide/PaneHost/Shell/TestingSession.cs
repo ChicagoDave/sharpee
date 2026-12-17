@@ -107,8 +107,12 @@ internal static class TestingSession
         return Convert.ToHexString(hasher.GetHashAndReset()).ToLowerInvariant();
     }
 
-    /// <summary>The story source files under a root, sorted by relative path.</summary>
-    private static List<string> SourceFiles(string root)
+    /// <summary>
+    /// The story source files under a root, sorted by relative path: the walk the build
+    /// identity and the maps of the open story's files (StoryFiles) share.
+    /// </summary>
+    /// <param name="root">The folder, ending in a directory separator.</param>
+    internal static List<string> SourceFiles(string root)
     {
         var files = new List<string>();
         void Walk(string directory)

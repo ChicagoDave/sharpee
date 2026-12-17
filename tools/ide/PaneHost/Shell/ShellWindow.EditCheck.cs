@@ -1,14 +1,13 @@
 // The check that runs while the author types (ADR-258 D5 and D6; ADR-411's AC-12 round 1,
-// correction C-3). A short pause after an edit to the story file checks its buffer, saved or
-// not, and shows what the check found the way any check does: the Problems list and its
+// correction C-3). A short pause after an edit to any of the story's source files checks the
+// story as the editor holds it, saved or not (ADR-416 D2), and shows what the check found the way any check does: the Problems list and its
 // count on the strip, the editor's underlines, the Index and the pill.
 //
 // WHAT IT DOES NOT DO. It never opens the report group (David, 2026-12-10: "yes, keep it
 // closed and update the count"): a group that is folded stays folded with the new count on
 // its Problems tab, and one that is open stays on the tab the author has. It writes nothing
 // to the Build tab and shows no "check…" while it runs, since it runs at every pause; its
-// one line goes to the shell log. Only the story file's own buffer starts it: a fragment is
-// read from disk by the compiler, so an unsaved edit to one changes nothing a check can see.
+// one line goes to the shell log.
 //
 // IT GIVES WAY TO EVERY COMMAND. It does not hold the one-command-at-a-time guard, so a
 // build, check or test run asked for while it waits or runs is never refused because of it:
@@ -48,15 +47,24 @@ public partial class ShellWindow
         _editCheck.Faulted += ex => _log.Line($"check while typing: failed — {ex.GetType().Name}: {ex.Message}");
 
     /// <summary>
-    /// Notes an edit to an open document. An edit to the open story's own file starts the
-    /// pause its check waits for, in place of any wait or check an earlier edit left; an edit
-    /// to any other file starts nothing.
+    /// Notes an edit to an open document. An edit to one of the story's source files starts
+    /// the pause its check waits for, in place of any wait or check an earlier edit left; an
+    /// edit to any other file starts nothing.
     /// </summary>
     /// <param name="document">The document whose text just changed.</param>
     private void NoteEditForCheck(OpenDocument document)
     {
         if (_project is not { } project) return;
-        if (!string.Equals(document.Path, project.StoryFile, StringComparison.Ordinal)) return;
+        if (Path.GetExtension(document.Path) is not (".story" or ".chord")) return;
+        try
+        {
+            if (!FilesOf(project).Holds(document.Path)) return;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // The folder cannot be walked. This is a keystroke, so nothing is thrown here:
+            // the check this starts walks it again and says in the log why it could not run.
+        }
         _editCheck.NoteEdit(stop => CheckWhileTypingAsync(project, stop));
     }
 
@@ -68,7 +76,7 @@ public partial class ShellWindow
     private Task StopEditCheckAsync() => _editCheck.StopAsync();
 
     /// <summary>
-    /// Checks the story's buffer after a pause in typing and shows what it found, without
+    /// Checks the story as the editor holds it after a pause in typing and shows what it found, without
     /// opening the report group or writing to the Build tab. Shows nothing when
     /// <paramref name="stop"/> fired while it ran, or when the story was left.
     /// </summary>
@@ -83,12 +91,12 @@ public partial class ShellWindow
 
         if (_project != project) return;
         if (HostServices.Current.ToolchainShim is not { } shim) return;
-        if (BufferOf(project.StoryFile) is not { } content) return;
 
         ComposeCheck.Result result;
         try
         {
-            result = await ComposeCheck.RunAsync(HostServices.Current, shim, Array.Empty<string>(), project.StoryFile, content,
+            result = await ComposeCheck.RunAsync(HostServices.Current, shim, Array.Empty<string>(), project.StoryFile,
+                FilesOf(project).Read(),
                 line => Dispatcher.UIThread.Post(() => _log.Line($"check while typing: {line}")), stop);
         }
         catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException

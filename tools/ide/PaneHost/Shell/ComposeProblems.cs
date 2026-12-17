@@ -8,9 +8,9 @@
 //
 // A fix arrives final: compose fills every form from the story's language before it
 // writes the payload, so nothing here works a word out. A fix is offered only while its
-// file still reads what the compose read — the story's buffer equals the composed
-// content, and any other file (an imported fragment, which compose reads from disk) has
-// no unsaved edits — because its spans describe that text and no other.
+// file still holds the text the check composed for it, because its spans describe that text
+// and no other. A file the check did not compose itself (an import from outside the story's
+// folder, which compose reads from disk) counts as unchanged while it has no unsaved edits.
 //
 // Public interface: ComposeRun, ProblemRow, FixChange, ComposeProblems.Read, Rows,
 // SpanRange, UnderlineRange, IsUnchangedSince, CurrentFixes, Changes, ChangesForAll,
@@ -23,11 +23,16 @@ using PaneHost.Protocol;
 
 namespace PaneHost.Shell;
 
-/// <summary>One finished compose: the story it composed, the buffer it read, and its records.</summary>
+/// <summary>One finished compose: the story it composed, the text it read for each file, and its records.</summary>
 /// <param name="StoryFile">The story file the records' compile sites name.</param>
-/// <param name="ComposedContent">The story text the compose read.</param>
+/// <param name="Composed">The text composed for each source file, by full path.</param>
 /// <param name="Records">The payload's diagnostics, in its order.</param>
-public sealed record ComposeRun(string StoryFile, string ComposedContent, IReadOnlyList<ComposeDiagnosticRecord> Records);
+public sealed record ComposeRun(
+    string StoryFile, IReadOnlyDictionary<string, string> Composed, IReadOnlyList<ComposeDiagnosticRecord> Records)
+{
+    /// <summary>The story file's composed text.</summary>
+    public string ComposedContent => Composed[StoryFile];
+}
 
 /// <summary>One Problems row: the record, its site as the list prints it, and its fix's label if it has one.</summary>
 public sealed record ProblemRow(ComposeDiagnosticRecord Record, string Site, string? FixLabel);
@@ -91,12 +96,13 @@ public static class ComposeProblems
     }
 
     /// <summary>
-    /// Whether a file still reads what the run's compose read: the story's buffer equals the
-    /// composed content; any other file has no unsaved edits.
+    /// Whether a file still holds the text the run composed for it, in its buffer or, when it
+    /// is not open, on disk. A file the run did not compose is unchanged while it has no
+    /// unsaved edits.
     /// </summary>
     public static bool IsUnchangedSince(ComposeRun run, string path, Func<string, string?> bufferOf, Func<string, bool> isDirty) =>
-        string.Equals(path, run.StoryFile, StringComparison.Ordinal)
-            ? string.Equals(bufferOf(path) ?? ReadOrNull(path), run.ComposedContent, StringComparison.Ordinal)
+        run.Composed.TryGetValue(path, out var composed)
+            ? string.Equals(bufferOf(path) ?? ReadOrNull(path), composed, StringComparison.Ordinal)
             : !isDirty(path);
 
     /// <summary>The run's records whose fix still applies.</summary>

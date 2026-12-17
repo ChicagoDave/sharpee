@@ -133,7 +133,8 @@ public sealed class ComposeProblemsTests : IDisposable
         var fix = new ComposeFix { Label = "l", Edits = new[] { new ComposeFixEdit { Span = Span(1, 1, 1, 2), Text = "x" } } };
         var onStory = Record("/s/probe.story", Span(1, 1, 1, 2), fix);
         var onFragment = Record("/s/pier.chord", Span(1, 1, 1, 2), fix);
-        var run = new ComposeRun("/s/probe.story", "composed", new[] { onStory, onFragment, Record("/s/probe.story", Span(1, 1, 1, 2)) });
+        var run = new ComposeRun("/s/probe.story", new Dictionary<string, string> { ["/s/probe.story"] = "composed" },
+            new[] { onStory, onFragment, Record("/s/probe.story", Span(1, 1, 1, 2)) });
 
         Assert.Equal(new[] { onStory, onFragment }, ComposeProblems.CurrentFixes(run, _ => "composed", _ => false));
         Assert.Equal(new[] { onFragment }, ComposeProblems.CurrentFixes(run, _ => "edited since", _ => false));
@@ -178,7 +179,7 @@ public sealed class ComposeProblemsTests : IDisposable
         var cli = Path.Combine(RepoPaths.RepoRoot, "packages", "devkit", "dist", "cli.js");
 
         var result = await ComposeCheck.RunAsync(new NativeHostServices(null), RepoPaths.Node, new[] { cli },
-            story, RefusalStory, _ => { }, CancellationToken.None);
+            story, new[] { new SourceFile(story, null, RefusalStory) }, _ => { }, CancellationToken.None);
 
         Assert.Equal(1, result.Exit);
         var run = Assert.IsType<ComposeRun>(result.Run);
@@ -186,7 +187,8 @@ public sealed class ComposeProblemsTests : IDisposable
         Assert.Equal(RefusalStory, run.ComposedContent);
         Assert.Equal(4, run.Records.Count(r => r.Fix is not null));
         Assert.All(run.Records, r => Assert.Equal(story, r.File));
-        Assert.False(File.Exists(Path.Combine(_folder, ComposeCheck.SnapshotName)), "the snapshot is removed");
+        Assert.Empty(Directory.GetDirectories(Path.GetDirectoryName(_folder)!,
+            ComposeCheck.CopyPrefix + Path.GetFileName(_folder) + "-*"));
         Assert.Equal(saved, await File.ReadAllTextAsync(story));
         // The mapped sites are what makes the run's fixes current against the buffer.
         Assert.Equal(4, ComposeProblems.CurrentFixes(run, _ => RefusalStory, _ => false).Count);
@@ -198,7 +200,7 @@ public sealed class ComposeProblemsTests : IDisposable
     public async Task the_filled_fix_applies_and_the_story_recompiles_without_that_refusal()
     {
         var (story, first) = await ComposeAsync(RefusalStory);
-        var run = new ComposeRun(story, RefusalStory, first.Diagnostics);
+        var run = new ComposeRun(story, new Dictionary<string, string> { [story] = RefusalStory }, first.Diagnostics);
         var document = new TextDocument(RefusalStory);
         var current = ComposeProblems.CurrentFixes(run, _ => document.Text, _ => false);
         Assert.Equal(new[] { "plural of house", "singular of shelves", "plural of mouse", "singular of pots of gold" },
@@ -218,7 +220,7 @@ public sealed class ComposeProblemsTests : IDisposable
     public async Task fix_all_applies_every_fix_as_one_undo_and_the_story_composes_clean()
     {
         var (story, first) = await ComposeAsync(RefusalStory);
-        var run = new ComposeRun(story, RefusalStory, first.Diagnostics);
+        var run = new ComposeRun(story, new Dictionary<string, string> { [story] = RefusalStory }, first.Diagnostics);
         var document = new TextDocument(RefusalStory);
 
         var applied = ComposeProblems.ApplyAll(document, ComposeProblems.CurrentFixes(run, _ => document.Text, _ => false), story);

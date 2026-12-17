@@ -73,10 +73,11 @@ public sealed class EditCheckRouteTests : IDisposable
     }
 
     /// <summary>An unbuilt scratch copy of test-stories/scullery: its story file and its test tree.</summary>
-    private StoryProject Scullery()
+    /// <param name="folderName">The scratch folder's name, "scullery" unless a test needs another.</param>
+    private StoryProject Scullery(string folderName = "scullery")
     {
         var source = Path.Combine(RepoPaths.RepoRoot, "test-stories", "scullery");
-        var folder = Path.Combine(_scratch, "scullery");
+        var folder = Path.Combine(_scratch, folderName);
         Directory.CreateDirectory(Path.Combine(folder, "scullery.tests"));
         File.Copy(Path.Combine(source, "scullery.story"), Path.Combine(folder, "scullery.story"));
         foreach (var file in Directory.GetFiles(Path.Combine(source, "scullery.tests")))
@@ -84,7 +85,13 @@ public sealed class EditCheckRouteTests : IDisposable
         return StoryProject.Resolve(Path.Combine(folder, "scullery.story"))!;
     }
 
-    private static string SnapshotOf(StoryProject project) => Path.Combine(project.Folder, ComposeCheck.SnapshotName);
+    /// <summary>The story file alone, holding <paramref name="text"/> unsaved.</summary>
+    private static SourceFile[] Unsaved(StoryProject project, string text) =>
+        new[] { new SourceFile(project.StoryFile, null, text) };
+
+    /// <summary>Whether a check's hidden copy of the story's files stands beside the story's folder now.</summary>
+    private static bool CopyExists(StoryProject project) => Directory.GetDirectories(
+        Path.GetDirectoryName(project.Folder)!, ComposeCheck.CopyPrefix + Path.GetFileName(project.Folder) + "-*").Length > 0;
 
     private static int Count(string? log, string lineStart) =>
         (log ?? string.Empty).Split('\n').Count(line => line.StartsWith(lineStart, StringComparison.Ordinal));
@@ -138,7 +145,7 @@ public sealed class EditCheckRouteTests : IDisposable
 
             // The story file is as it was and the snapshot the check read is gone.
             Assert.Equal(onDisk, File.ReadAllText(project.StoryFile));
-            Assert.False(File.Exists(SnapshotOf(project)));
+            Assert.False(CopyExists(project));
 
             // Typing the fix takes the count back to nothing, the group still folded.
             window.Editor.Document.Text = clean;
@@ -238,7 +245,7 @@ public sealed class EditCheckRouteTests : IDisposable
             window.Editor.Document.Insert(window.Editor.Document.TextLength, BrokenEdit);
             // The snapshot is in the folder exactly while the check's compose is running.
             var waited = System.Diagnostics.Stopwatch.StartNew();
-            while (!File.Exists(SnapshotOf(project)))
+            while (!CopyExists(project))
             {
                 Assert.True(window.EditCheckInHand, "the check while typing ended before it could be caught running");
                 Assert.True(waited.Elapsed < TimeSpan.FromSeconds(20), "the check while typing never started");
@@ -257,7 +264,7 @@ public sealed class EditCheckRouteTests : IDisposable
             Assert.Equal(ShellWindow.BuildOutcome.Built, outcome);
             Assert.DoesNotContain("another command is already running", window.BuildLog.Text);
             Assert.Equal(builds + 1, Count(window.BuildLog.Text, "$ sharpee build"));
-            Assert.False(File.Exists(SnapshotOf(project)));
+            Assert.False(CopyExists(project));
             // The check it stopped showed nothing, then or later: Problems holds the build's own check.
             Assert.Equal(0, ShellLogCount("check while typing: — check exited"));
             Assert.False(window.EditCheckInHand);
@@ -285,7 +292,7 @@ public sealed class EditCheckRouteTests : IDisposable
             // writes none), so it must not be seen before the build command has ended.
             while (!build.IsCompleted)
             {
-                if (File.Exists(SnapshotOf(project)))
+                if (CopyExists(project))
                     Assert.Equal(buildsEnded + 1, Count(window.BuildLog.Text, "— build exited"));
                 await Task.Delay(2);
             }
@@ -383,18 +390,21 @@ public sealed class EditCheckRouteTests : IDisposable
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var window = Window();
-            var project = Scullery();
+            // A folder name so long that the copy's, which adds to it, is one the file system
+            // refuses: the unsaved text then cannot be written for the compose.
+            var project = Scullery(new string('s', 240));
             await window.OpenProjectAsync(project);
-            // Problems holds a real list first, so "as they were" is not "empty".
+            // Problems holds a real list first, so "as they were" is not "empty". The edit is
+            // saved inside the pause, so this check reads the file itself and needs no copy.
             window.Editor.Document.Insert(window.Editor.Document.TextLength, BrokenEdit);
+            await window.SaveAsync();
             await window.EditCheckSettledAsync();
             var listed = window.ProblemRows.ToList();
             Assert.NotEmpty(listed);
             var pill = window.BuildPill.Text;
             var buildTab = window.BuildLog.Text;
 
-            // A folder where the snapshot goes: the unsaved text cannot be written for the compose.
-            Directory.CreateDirectory(SnapshotOf(project));
+            // Unsaved again, so the next check has to write the copy, and cannot.
             window.Editor.Document.Insert(window.Editor.Document.TextLength, "\n");
             await window.EditCheckSettledAsync();
 
@@ -427,7 +437,7 @@ public sealed class EditCheckRouteTests : IDisposable
             // Well past the pause: the dropped wait never became a check.
             await Task.Delay(ShortPause * 5);
             await window.EditCheckSettledAsync();
-            Assert.False(File.Exists(SnapshotOf(project)));
+            Assert.False(CopyExists(project));
             Assert.Equal(0, window.ReportBadge(ShellWindow.ReportTab.Problems));
             window.Close();
         }));
@@ -442,9 +452,9 @@ public sealed class EditCheckRouteTests : IDisposable
         var unsaved = File.ReadAllText(project.StoryFile) + BrokenEdit;
         using var stop = new CancellationTokenSource();
 
-        var check = ComposeCheck.RunAsync(host, host.ToolchainShim!, Array.Empty<string>(), project.StoryFile, unsaved, _ => { }, stop.Token);
+        var check = ComposeCheck.RunAsync(host, host.ToolchainShim!, Array.Empty<string>(), project.StoryFile, Unsaved(project, unsaved), _ => { }, stop.Token);
         var waited = System.Diagnostics.Stopwatch.StartNew();
-        while (!File.Exists(SnapshotOf(project)))
+        while (!CopyExists(project))
         {
             Assert.False(check.IsCompleted, "the compose ended before it could be stopped");
             Assert.True(waited.Elapsed < TimeSpan.FromSeconds(20), "the compose never wrote its snapshot");
@@ -453,7 +463,7 @@ public sealed class EditCheckRouteTests : IDisposable
         stop.Cancel();
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => check);
-        Assert.False(File.Exists(SnapshotOf(project)));
+        Assert.False(CopyExists(project));
     }
 
     // The same, stopped earlier: the unsaved text is large enough that writing the snapshot
@@ -470,9 +480,9 @@ public sealed class EditCheckRouteTests : IDisposable
             + string.Concat(Enumerable.Repeat("\n  A line of prose that is only here to make the buffer long.", 300_000));
         using var stop = new CancellationTokenSource();
 
-        var check = Task.Run(() => ComposeCheck.RunAsync(host, host.ToolchainShim!, Array.Empty<string>(), project.StoryFile, unsaved, _ => { }, stop.Token));
+        var check = Task.Run(() => ComposeCheck.RunAsync(host, host.ToolchainShim!, Array.Empty<string>(), project.StoryFile, Unsaved(project, unsaved), _ => { }, stop.Token));
         var waited = System.Diagnostics.Stopwatch.StartNew();
-        while (!File.Exists(SnapshotOf(project)))
+        while (!CopyExists(project))
         {
             Assert.False(check.IsCompleted, "the compose ended before it could be stopped");
             Assert.True(waited.Elapsed < TimeSpan.FromSeconds(20), "the compose never wrote its snapshot");
@@ -480,6 +490,6 @@ public sealed class EditCheckRouteTests : IDisposable
         stop.Cancel();
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => check);
-        Assert.False(File.Exists(SnapshotOf(project)));
+        Assert.False(CopyExists(project));
     }
 }
