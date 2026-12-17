@@ -8,6 +8,8 @@
 // files is the folder as it stands each time it is read, by the walk the build identity uses;
 // a file imported from outside the folder is not in it.
 //
+// Landing, undoing and redoing transactions on these files is in StoryFiles.Transactions.cs.
+//
 // Public interface: SourceFile, StoryFiles (StoryFile, Folder, Read, Holds).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
@@ -24,15 +26,23 @@ public sealed record SourceFile(string Path, string? DiskText, string? OpenText)
 }
 
 /// <summary>The maps of one open story's source files.</summary>
-public sealed class StoryFiles
+public sealed partial class StoryFiles
 {
     private readonly Func<string, (string DiskText, string OpenText)?> _open;
+    private readonly ISourceTabs? _tabs;
     private HashSet<string> _paths = new(StringComparer.Ordinal);
 
     /// <param name="storyFile">The story's `.story` file.</param>
     /// <param name="open">What an open document holds for a full path: the text last read or saved, and the editor's; null when the file is not open.</param>
     public StoryFiles(string storyFile, Func<string, (string DiskText, string OpenText)?> open)
+        : this(storyFile, open, null)
     {
+    }
+
+    /// <param name="tabs">The editor tabs transactions land in; null for maps that are only read.</param>
+    internal StoryFiles(string storyFile, Func<string, (string DiskText, string OpenText)?> open, ISourceTabs? tabs)
+    {
+        _tabs = tabs;
         ArgumentException.ThrowIfNullOrEmpty(storyFile);
         ArgumentNullException.ThrowIfNull(open);
         StoryFile = System.IO.Path.GetFullPath(storyFile);

@@ -285,6 +285,7 @@ public partial class ShellWindow : Window
         Editor.TextArea.TextView.BackgroundRenderers.Add(_underlines);
         Editor.AddHandler(PointerPressedEvent, (_, e) => _contextPoint = e.GetPosition(Editor),
             RoutingStrategies.Tunnel, handledEventsToo: true);
+        WireHistory();
         Editor.ContextMenu = new ContextMenu();
         Editor.ContextMenu.Opening += (_, _) => FillEditorContextMenu();
 
@@ -385,8 +386,8 @@ public partial class ShellWindow : Window
         // The Edit keys are the focused text control's own on Windows, so the window binds
         // none of them: a window binding would send a dialog field's Ctrl+C to the editor.
         var edit = Menu("Edit",
-            Item("Undo", "Cmd+Z", () => Editor.Undo(), bindKey: false),
-            Item("Redo", windows ? "Ctrl+Y" : "Cmd+Shift+Z", () => Editor.Redo(), bindKey: false),
+            Item("Undo", "Cmd+Z", UndoInEditor, bindKey: false),
+            Item("Redo", windows ? "Ctrl+Y" : "Cmd+Shift+Z", RedoInEditor, bindKey: false),
             Separator(),
             Item("Cut", "Cmd+X", () => Editor.Cut(), bindKey: false),
             Item("Copy", "Cmd+C", () => Editor.Copy(), bindKey: false),
@@ -844,12 +845,14 @@ public partial class ShellWindow : Window
         {
             foreach (var document in _documents.Where(d => d.Dirty).ToList())
             {
-                await WriteDocumentAsync(document);
+                WriteDocument(document);
                 Report($"{Path.GetFileName(document.Path)} saved before opening another story");
             }
             RememberOpenFiles(leaving);
         }
         ForgetDocuments();
+        // Async so that a failed write faults the task, as callers expect; nothing here waits.
+        await Task.CompletedTask;
     }
 
     /// <summary>
@@ -878,12 +881,16 @@ public partial class ShellWindow : Window
         ShellState.RememberOpenFiles(story.StoryFile, _documents.Select(d => d.Path).ToList(), Math.Max(0, _activeDocument));
     }
 
-    /// <summary>Writes one document's buffer to its file and leaves it clean, as Save does.</summary>
-    private async Task WriteDocumentAsync(OpenDocument document)
+    /// <summary>
+    /// Writes one document's buffer to its file and leaves it clean, as Save does. It does not
+    /// wait: an undo taken while a tab was still being written would change text that the close
+    /// then threw away.
+    /// </summary>
+    private void WriteDocument(OpenDocument document)
     {
         ReconcileIdentity(document);
         document.KnownDiskText = document.Document.Text;
-        await File.WriteAllTextAsync(document.Path, document.KnownDiskText);
+        File.WriteAllText(document.Path, document.KnownDiskText);
         document.Dirty = false;
     }
 
@@ -1098,14 +1105,30 @@ public partial class ShellWindow : Window
 
     internal async Task OpenAsync(string path)
     {
-        var already = _documents.FindIndex(d => string.Equals(d.Path, path, StringComparison.Ordinal));
-        if (already >= 0)
+        if (DocumentAt(path) is { } already)
         {
-            SwitchToDocument(already);
+            SwitchToDocument(_documents.IndexOf(already));
             return;
         }
 
         var text = await File.ReadAllTextAsync(path);
+        // Opened by something else while it was read: that tab is the one.
+        if (DocumentAt(path) is { } meanwhile)
+        {
+            SwitchToDocument(_documents.IndexOf(meanwhile));
+            return;
+        }
+        var opened = AddDocument(path, text);
+        SwitchToDocument(_documents.Count - 1);
+
+        var tokens = await HighlightAsync();
+        _log.Line($"editor: {Path.GetFileName(path)} — {opened.Document.LineCount} lines, {tokens}; "
+                  + $"{_documents.Count} document(s) open");
+    }
+
+    /// <summary>Adds a tab for a file whose text has been read, without showing it.</summary>
+    private OpenDocument AddDocument(string path, string text)
+    {
         var document = new TextDocument(text);
         var opened = new OpenDocument { Path = path, Document = document, KnownDiskText = text };
         document.TextChanged += (_, _) =>
@@ -1131,11 +1154,7 @@ public partial class ShellWindow : Window
         _documents.Add(opened);
         LayPills(opened);
         StartWatching(opened);
-        SwitchToDocument(_documents.Count - 1);
-
-        var tokens = await HighlightAsync();
-        _log.Line($"editor: {Path.GetFileName(path)} — {document.LineCount} lines, {tokens}; "
-                  + $"{_documents.Count} document(s) open");
+        return opened;
     }
 
     /// <summary>Shows one open document, keeping the caret of the one being left.</summary>
@@ -1172,7 +1191,7 @@ public partial class ShellWindow : Window
         var document = _documents[index];
         if (document.Dirty)
         {
-            await WriteDocumentAsync(document);
+            WriteDocument(document);
             Report($"closed {Path.GetFileName(document.Path)} — saved first");
         }
 
@@ -1187,11 +1206,14 @@ public partial class ShellWindow : Window
             RefreshEditorTabs();
             RememberOpenFiles();
             _log.Line("editor: no documents open");
+            await Task.CompletedTask;
             return;
         }
 
         _activeDocument = -1;
         SwitchToDocument(Math.Min(index, _documents.Count - 1));
+        // Async so that a failed write faults the task, as callers expect; nothing here waits.
+        await Task.CompletedTask;
     }
 
     /// <summary>
@@ -1215,10 +1237,8 @@ public partial class ShellWindow : Window
     internal StoryFiles FilesOf(StoryProject project)
     {
         if (_storyFiles is { } files && files.StoryFile == Path.GetFullPath(project.StoryFile)) return files;
-        return _storyFiles = new StoryFiles(project.StoryFile, path =>
-            _documents.FirstOrDefault(d => string.Equals(Path.GetFullPath(d.Path), path, StringComparison.Ordinal)) is { } open
-                ? (open.KnownDiskText, open.Document.Text)
-                : null);
+        return _storyFiles = new StoryFiles(project.StoryFile,
+            path => DocumentAt(path) is { } open ? (open.KnownDiskText, open.Document.Text) : null, this);
     }
 
     /// <summary>Marks a document dirty and shows it on its tab.</summary>
@@ -1310,7 +1330,8 @@ public partial class ShellWindow : Window
         var path = document.Path;
         ReconcileIdentity(document);
         document.KnownDiskText = document.Document.Text;
-        await File.WriteAllTextAsync(path, document.KnownDiskText);
+        // Not awaited, as in WriteDocument: the file is clean only if nothing changed it meanwhile.
+        File.WriteAllText(path, document.KnownDiskText);
         document.Dirty = false;
         RefreshEditorTabs();
         Report($"saved {Path.GetFileName(path)} — {document.Document.LineCount} lines");

@@ -77,8 +77,8 @@ Order: Phase 1, then 2, then 3, each needing the one before. Phase 1's first fou
 - **Files**: `tools/ide/PaneHost/Shell/StoryFiles.cs`, `tools/ide/PaneHost/Shell/SourceTransaction.cs` (new), `tools/ide/PaneHost/Shell/ShellWindow.axaml.cs`, `tools/ide/PaneHost/Shell/MenuShape.cs`, `tools/ide/PaneHost.Tests/`, `tools/ide/PaneHost.Tests/TransactionRouteTests.cs` (new), `docs/architecture/adrs/adr-416-chord-ava-holds-a-map-of-the-storys-files-and-every-change-is-a-transaction.md`
 - **Exit state**: a transaction lands in all its files or in none, opens the files it changes and saves nothing; one undo from any of its files takes it back in all of them and one redo puts it back; typing's undo is unchanged; an undo over a file typed in since is refused and names it; the whole PaneHost suite passes.
 - **Demonstration**: with DOTNET_ROOT set, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter Transaction` passes, naming criteria 4, 5, 6, 7 and 12; then `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes whole.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-17)
+- **Demonstrated**: 2026-12-17 (session 10171f) — `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter Transaction`: 20 passed, 0 failed; in `TransactionRouteTests.cs`, criterion 4 is `a_change_to_three_files_is_unsaved_text_and_opens_the_closed_one`, 5 `a_change_worked_out_against_text_a_file_no_longer_has_is_refused`, 6 the `one_undo_and_one_redo…`, `undo_opens_again_a_file_closed_since…` and `redo_opens_again…` tests, 7 `undo_takes_back_typing_alone…` and the two `…is_refused_while_another_of_the_files_has_been_typed_in` tests, 12 `a_change_to_a_file_outside_the_folder_is_refused_whole`. The whole suite with the toolchain and fixture variables set: 1056 passed, 0 failed. [reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 3: Every command that reads the story from disk saves first, and today's source changes land as transactions
 - **Tier**: Medium
@@ -95,7 +95,7 @@ Order: Phase 1, then 2, then 3, each needing the one before. Phase 1's first fou
 - **Exit state**: every command that reads the story from disk saves all open files first and does not start when a save fails; a check saves nothing; the World tab's offers, the Problems fixes and the header edits land as transactions, each refused on changed text and taken back by one undo; the import commands do what F-1 ruled; ADR-416 reads IMPLEMENTED; the whole PaneHost suite passes, on the Mac and in the Linux container.
 - **Demonstration**: with DOTNET_ROOT set, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter SaveBeforeCommand` passes, naming criteria 8 and 11 and each command on the list; the World, Problems and header tests pass, naming criterion 9 for each; then `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes whole; `bash tools/ide/linux/run-in-container.sh test` passes.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-17)
 
 ## Decisions for David
 
