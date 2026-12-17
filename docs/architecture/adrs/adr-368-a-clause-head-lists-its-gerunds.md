@@ -1,5 +1,7 @@
 # ADR-368: A clause head lists its gerunds
 
+**Planning**: IMPLEMENTED
+**Summary**: A Chord clause head may list gerunds separated by commas (`on the player taking, touching, pushing`) and means one clause per gerund. The parser expands it, so the IR is the same as writing the clauses out, and each expanded clause is checked as itself. A gerund repeated on one head is a parse error.
 **Status**: **ACCEPTED** (David, 2026-10-13, session 92017b: "accept", after `adr-review` returned 21/21 with one fold applied, D3's evidence line). Drafted the same day on `chord-4-0`, at Phase 3 of `docs/work/archive/chord-4-0/plan-20261013-chord-4-0.md`. The recommendation is David's Claude Desktop syntax review of 2026-10-05 (`docs/work/chord-syntax-review.txt`, "Diffuseness, measured"); David confirmed on 2026-10-13 that it is wanted at 4.0 ("yes"). The rules below are Claude's drafting, with reasons, for his review. No open questions.
 
 **Scope**: `packages/chord` (the parser's clause-head reader, `chord.ebnf`, the EBNF pin in `tests/language-version.test.ts` re-recorded without a version bump), `docs/architecture/chord-grammar-changes.md` (one row), the Chord guide on sharpee.net (`website/src/app/chord/guide/behavior/on-and-after/content.mdx` teaches the list) and the IDE's Docs tab regenerated from it by `tools/ide/build-docs-tab.sh`. No story is rewritten by this record: the Secret Letter is on hold and fernhill is David's; the corpus effect is measured below and reported, not applied.

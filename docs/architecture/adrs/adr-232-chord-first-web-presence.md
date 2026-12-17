@@ -1,5 +1,8 @@
 # ADR-232: Chord-First Web Presence — one site, author-facing front door
 
+**Planning**: IMPLEMENTED
+**Summary**: One site, sharpee.net, with separate Chord and Sharpee sections and one shared nav. It is a Next.js App Router site on David's server, the content is imported `.mdx`, the palette is generated, and versions show as plain X.Y.Z.
+
 ## Status: DRAFT (2 open questions — Q-2 resolved 2026-07-19; Q-1 partially ruled)
 
 ## Date: 2026-07-17

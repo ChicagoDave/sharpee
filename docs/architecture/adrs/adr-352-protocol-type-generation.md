@@ -1,5 +1,7 @@
 # ADR-352: How the protocol types are generated
 
+**Planning**: IMPLEMENTED
+**Summary**: The IDE shells' protocol types are generated from `@sharpee/ide-protocol` by `repokit protocol`, and `repokit protocol --check` (run by `repokit verify`) fails on drift. One language-neutral model feeds a C# emitter and a Swift emitter. The part of the Story IR the IDE reads is declared in `tools/repokit/src/commands/protocol-projection.ts`. Generated files hold wire shapes only, and the reader refuses a construct it does not cover.
 **Status**: **ACCEPTED** — implemented and verified in session 33ba00, 2026-09-16, on `main`. This document records how ADR-341 D5's ruling was carried out, not whether to carry it out; D5 already decided that the native shells' protocol types are generated rather than hand-mirrored, and every decision below is a shape question that ruling left open. No Open Questions section: nothing here is waiting on an answer.
 
 **Scope**: `tools/repokit/src/commands/protocol*` (the generator), `tools/ide/SharpeeIDE/Generated/` and `tools/ide/PaneHost/Generated/` (its targets), and the hand-written code beside each target. **No `packages/` change** — the generator reads `packages/ide-protocol` and `packages/chord` and writes nothing to either.

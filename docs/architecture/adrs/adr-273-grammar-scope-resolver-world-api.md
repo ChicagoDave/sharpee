@@ -1,5 +1,8 @@
 # ADR-273: GrammarScopeResolver calls a WorldModel API that does not exist
 
+**Planning**: IMPLEMENTED
+**Summary**: Reachability is one world-model rule, `ReachabilityBehavior`, behind `world.canReach` and `world.getReachable`. stdlib and the parser's scope gate both use it. The grammar scope resolver calls only real `WorldModel` methods and reports when it cannot work a scope out. Reaching needs sight, so it fails in the dark.
+
 ## Status: ACCEPTED (2026-07-25) — defect ADR, split out of ADR-271's implementation by owner ruling. ADR-271's acceptance items 1 and 6 (parse-time gating demonstrated by transcript; fernhill/friendly-zoo suites green) are **blocked on this ADR**. Q-1 ruled (build real reachability — D4); Q-2 ruled (define action page via ADR-272 — D5). Reviewed at acceptance: 14/14 READY; the review's one SMALL finding (one-definition discipline for `ScopeEvaluator`'s touchable stub) folded into D4 before the flip.
 
 **IMPLEMENTED (closing marker 2026-07-27, session 834109).** The fix landed as `f929ea60`

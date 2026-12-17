@@ -1,5 +1,7 @@
 # ADR-326: The adjacent-room place expression — `move … to a random adjacent room`
 
+**Planning**: IMPLEMENTED
+**Summary**: `a random adjacent room` is a Chord place, usable where a place is. The draw is seeded and saved per mover, takes no filter, and an empty set of candidates is a loud refusal. Adjacent means where going would take the mover right now, computed exits included. A thing moved in this way fires the arrival room's entering clause.
 **Status**: **ACCEPTED** (David, 2026-08-25, session 8ae644 — "flip ADR-326 to
 ACCEPTED"). All open questions resolved: no filter (D4) 2026-08-24; spelling `a random
 adjacent room` (D1) and computed directions answer "where would going take the mover

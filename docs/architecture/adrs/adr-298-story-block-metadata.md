@@ -1,5 +1,7 @@
 # ADR-298: Story Block Metadata — Fielded Title/Authors, IFID Restored, Prologue
 
+**Planning**: IMPLEMENTED
+**Summary**: The Chord story block is fields only, from a closed set: `title:`, `authors:` (required, an indented list), `testers:`, `ifid:`, `id:`, `story-version:`, `description:`, `prologue:` and ADR-252's client settings. An unknown key is a parse error. Build and version stamps stay out of the block. A value that is one kebab word is always a phrase reference. The prologue has its own channel. ADR-309 moved who owns the IFID and ADR-413 changed what the prologue carries.
 **Status**: ACCEPTED (2026-08-02, session 201a5d) — consolidates GH #187's
 issue thread: David's rulings 1–5 (2026-07-29) plus the verified analysis
 recorded there. All seven open questions resolved via `/devarch:adr-interview`

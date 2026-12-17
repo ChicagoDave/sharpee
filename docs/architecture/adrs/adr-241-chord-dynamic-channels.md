@@ -1,5 +1,8 @@
 # ADR-241: Chord dynamic channels — story-registered channels of any content, from pure IR
 
+**Planning**: IMPLEMENTED
+**Summary**: A Chord story can register a channel with any id and any content. `define ambient` and `define layer` declare family channels, `main` is the default bed, and other family channels must be declared before use. `IRChannelDef` carries `family`. A channel with no renderer shows in the platform's generic panel.
+
 ## Status: ACCEPTED (2026-07-18 — all five open questions ruled by David via interview, session 1e7652: `main` default bed; bare `stop ambient` = default bed only; channel words declared beyond the implied defaults; `define ambient`/`define layer` one-liners; platform generic panel for unrendered channels. adr-review 14/14 post-interview; custom-UI scope note recorded.)
 
 ## Date: 2026-07-18

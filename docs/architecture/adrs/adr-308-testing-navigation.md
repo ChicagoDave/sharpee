@@ -1,5 +1,7 @@
 # ADR-308: Testing Navigation — Finding Your Way in a Fully-Tested Story
 
+**Planning**: ABANDONED
+**Summary**: Navigation aids for a large test tree, all derived from the tree and never stored in it. Its open questions were never resolved; ADR-357 replaced it on 2026-10-03.
 **Status**: SUPERSEDED by ADR-357 (2026-10-03, session 4d81b6, David: "if
 the ADR is out of date, we should close it and rewrite a new ADR with what
 isn't out of date"). Written before ADR-353's outline column and ADR-355's

@@ -1,5 +1,7 @@
 # ADR-309: The Tool Owns the IFID — Identity Lives in the Story Config
 
+**Planning**: IMPLEMENTED
+**Summary**: The toolchain owns a story's IFID. It is minted when the story is created (in the IDE or by `sharpee init`) and kept in `<story-name>.config.json` beside the `.story` file. The `ifid:` header line is rewritten from the config on save, build, compose and publish, so an author's edit does not stick and there is no missing-IFID diagnostic. A config that exists but cannot be read is a named error and is never re-minted over. The compiler neither mints nor writes.
 **Status**: ACCEPTED (2026-08-10, session ed3730 — all four open questions
 resolved by interview the same day; `adr-review` 13/19 NEEDS WORK → five
 findings folded (D5, D6, E2E scenario, ACs, flip owner) → 19/19 READY FOR

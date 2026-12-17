@@ -1,5 +1,7 @@
 # ADR-300: Addressable Channels and the Canonical Transcript
 
+**Planning**: IMPLEMENTED
+**Summary**: There is no `main` channel. Turn prose is seven channels (room name, room description, room contents, action result, action blocked, error, game message), the banner is its own channel carrying a record, and a `preferred-layout` channel carries the order the engine suggests; the client owns layout. Chord declares a record channel with a `record` block. A `.transcript` is written by one canonical serializer, and assertions address channels with `[CHANNEL: <id>, …]`, including the opening before the first command. Running the transcript is the only verification, and `.skein` is retired.
 **Status**: ACCEPTED — partly implemented (see Decision Status)
 **Date**: 2026-08-04, consolidated 2026-08-04 (session 5113ca)
 **Supersedes**: ADR-299 (artifact and verification model)

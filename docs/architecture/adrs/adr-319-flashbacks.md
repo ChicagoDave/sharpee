@@ -1,5 +1,7 @@
 # ADR-319: Flashbacks — An Atomic Story State, Inflated and Destroyed
 
+**Planning**: OPEN
+**Summary**: A draft on playable flashbacks: a story segment that sets the running world aside, plays in a world of its own, then is destroyed, with parallel storylines that persist and affect each other as the far end of the same idea. Open questions are unresolved and nothing is built; the engine runs one world for its whole life.
 **Status**: DRAFT — open questions below are unresolved; this ADR must not be flipped to
 ACCEPTED while they remain.
 **Date**: 2026-08-16 (session 1a2bf1)

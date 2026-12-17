@@ -1,5 +1,8 @@
 # ADR-245: Chord phrasebooks — named, predicated phrase collections
 
+**Planning**: IMPLEMENTED
+**Summary**: A phrasebook is a named group of ordinary story phrases with an optional `while` condition. Per key, the first book in file order whose condition holds supplies the text. Per-entity text and story `define phrase` always beat a book. Nothing about which book is active is stored. Books hold story keys only. ADR-250 is the design.
+
 ## Status: ACCEPTED (2026-07-19 — all six open questions ruled by David via interview, session 7692ef: fallback below story overrides; any-key partial coverage; predicate-driven activation, first-match in declaration order, derived not stored; in-story block + `use` distribution; person-orthogonal via `{You}` realization; named "phrasebook" with the docs cookbook renaming. adr-review 9/15 same-session: coherent as a decision record; all FAILs are the deliberate stop-at-intent — implementation gated on a design-level companion, see Decision closing. Amended 2026-07-20, session 171837: proposed language example added at David's ask — entries are ordinary story phrase definitions in a `define phrasebook … end phrasebook` block; `import phrasebook <file>` for author file organization; `use phrasebook <name> [while …]` distribution spelling; single kebab book names; variant state per (book, key); generalized `import` parked for its own ADR. Illustrative for grammar detail — the design companion owns final grammar/IR.)
 
 ## Date: 2026-07-19

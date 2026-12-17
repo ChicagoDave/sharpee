@@ -1,5 +1,7 @@
 # ADR-392: Sensory traits, wearable placement, openables that act on their own, and the Chord words for each
 
+**Planning**: IMPLEMENTED
+**Summary**: A wearable is simple or placed: `WearableTrait.placement` holds the body part and layer together, written in Chord as `wearable on the <part>`. An openable can open itself when unlocked and close itself when switched off (`opens when unlocked`, `closes when switched off`), and the platform does it. Scent and sound strength live on `ScentTrait` and `SoundingTrait`, with the bare adjectives `smelly` and `loud`. Saves and the World Index are unchanged.
 **Status**: **ACCEPTED** (David, 2026-11-08, session f7e980 — "accept 392"). Drafted the same day under his eleven #664 rulings in `docs/work/stdlib-trait-field-gaps/options-20261108-chord-syntax.md` (R1a–R10, all as recommended, "proceed"); `adr-review` 13/13 checked, READY FOR IMPLEMENTATION, after two amendments the review made (D3 names whose act the auto-open is; AC-11 and AC-12 added; the IR carriers and `witnessSoundIntensityOf` specified). D1 is already in the tree (commit `c35339e3e`, ruled as built); D3–D8 are Phases 3–5 of that plan.
 
 ## Date: 2026-11-08

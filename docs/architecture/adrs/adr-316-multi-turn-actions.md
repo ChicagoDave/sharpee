@@ -2,6 +2,8 @@
 
 **Umbrella**: Sharpee and Chord Temporal Controls — `docs/work/temporal-controls/README.md`
 
+**Planning**: OPEN
+**Summary**: Research into one command taking several turns (`dig` costing three): what it collides with in the engine, where every step after an action is keyed to a single turn. A proposal only, deferred as "future maybe" with open questions; nothing is built.
 **Status**: DRAFT — **DEFERRED ("future maybe", 2026-08-14, session 3da25e)**. Nothing here
 is authorized for implementation. Depends on ADR-315, which is itself deferred. Open
 questions below are unresolved; this ADR must not be flipped to ACCEPTED while they remain.

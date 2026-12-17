@@ -1,5 +1,8 @@
 # ADR-282: Play-to-test — blessing good turns while playing becomes transcript tests
 
+**Planning**: ABANDONED
+**Summary**: Blessing single turns while playing to produce `.transcript` tests. Replaced by ADR-299 and then ADR-300 and ADR-301; the IDE's tests are now ADR-307's tree. Two platform fixes it made remain: the browser client sends channel-flattened text for a turn, and a click does not clear a text selection.
+
 > **D2's re-bless has NO SURFACE as of 2026-08-06** (session 322542). The drift
 > lifecycle — locate the blessed literal block a failed command owns, rewrite only
 > its content, refuse to widen a `contains` — shipped in the outline Test panel and

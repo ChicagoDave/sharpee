@@ -1,5 +1,7 @@
 # ADR-334: The turn is an explicit stage list — decomposing `GameEngine`
 
+**Planning**: IMPLEMENTED
+**Summary**: The engine's turn is an ordered list of named stages, one module each under `packages/engine/src/turn/`, listed in `TURN_STAGES`; a meta command runs the shorter `META_STAGES`. A test pins both orders and that each stage runs exactly once. There is one platform-operation dispatcher and one event enrichment function. `GameEngine` stays the public class with its surface unchanged.
 **Status**: **ACCEPTED** (David, 2026-09-07, session 354dfe — "accepted" after the rule-11a interview resolved Q-1/Q-2/Q-3 (b, a, a) and `adr-review` returned 19/19 with one fold: the stage contract in D1; four citation corrections folded before the report). Written the same night (session 354dfe, from David's code review: "the game-engine.ts file has reached 3000 lines... this is generally a no-no"; direction the same night: "write the ADR to address refactoring opportunities and file it under a gh issue"). Acceptance authorizes no implementation by itself (D7): its own plan on `main` after the Secret Letter port's plan closes. Filed as GitHub issue #376.
 
 **Scope**: `packages/engine` (`src/game-engine.ts` and the modules it delegates to). No Chord change, no wire change, no public `GameEngine` surface change (D5) — narrowed by Amendment A1 (2026-09-09): three accessor return types tighten and `setStory` may be renamed; nothing else on the public surface moves.

@@ -1,5 +1,8 @@
 # ADR-225: The Standard IF Parser / Meta-Verb Layer
 
+**Planning**: OPEN
+**Summary**: Standard IF parser conveniences belong to the platform (parser-en-us, stdlib, engine, lang-en-us): `take everything`, postposed particles, FIND, OOPS, asking for a missing object, VERBOSE/BRIEF/SUPERBRIEF with no randomness, and comma-address handed to ADR-223's NPC routing.
+
 ## Status: ACCEPTED (2026-07-15 — all three open questions resolved via interview, accepted by David; adr-review clean)
 
 > Child of ADR-214 (parity). A **SHARPEE-GAP** (platform-side) surfaced by the

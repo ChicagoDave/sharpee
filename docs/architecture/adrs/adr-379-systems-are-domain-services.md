@@ -1,5 +1,7 @@
 # ADR-379: Systems are domain services — one question, one home, every mover
 
+**Planning**: IMPLEMENTED
+**Summary**: A system is one rule that answers one question across many entities and belongs to none of them (visibility, reach, presence, traversal). A rule is a system when more than one mover or action consults it, or an action and a Chord condition both do; it then has one home, as static functions over the world in `packages/world-model/src/world/`, and nothing else keeps a copy of its checks. A story extends a system through the per-world binding. Each system has a small Chord vocabulary.
 **Status**: **ACCEPTED** (David, 2026-10-19, session b86789: "Accept", after the two-record `adr-review` with ADR-378 came back READY, five seam findings folded). Drafted the same day on `chord-4-0`, at David's "Go" after the Phase 14 design conversation surfaced it: "the transportation work is a 'system' and if we have one system, we're likely to have others and what does that mean?"). This record names a layer the architecture has been building without a word for it, states the rule that tells a system from a behavior, inventories the systems that exist, and records (David, same day) the external validation that the layer is the medium's own: *Savoir-Faire*'s linking and *Hadean Lands*' alchemy are author-written systems, and the platform's `use` extensions are the same shape shipped. It constrains ADR-378, which lands the first worked example (traversal). No implementation here; the one defect it names is filed, not fixed.
 
 ## Date: 2026-10-19

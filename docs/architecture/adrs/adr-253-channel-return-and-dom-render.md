@@ -1,5 +1,8 @@
 # ADR-253: Channel `return` and render-by-DOM-name convention
 
+**Planning**: IMPLEMENTED
+**Summary**: A channel is declared `return <field, "text" or phrase> from <event>`, and `take` is removed. The browser client writes the value as text into the element whose id is the channel's name, and falls back to the generic panel when there is none. Placement by theme package (D3) gave way to ADR-354.
+
 > **Supersession note (2026-07-28, session fda0f0)**: this ADR's written
 > D3 (custom placement via a theme/layout plugin package) is **superseded
 > for layout by ADR-286** (the template DSL) — retired unimplemented.

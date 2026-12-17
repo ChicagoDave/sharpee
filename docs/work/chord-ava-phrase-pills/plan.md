@@ -2,7 +2,6 @@
 
 **Created**: 2026-12-16
 **Plan Status**: ACTIVE
-**Superseded by**: docs/work/archive/chord-ava-file-map-and-transactions/plan.md
 **Overall scope**: In Chord Ava, every phrase name is drawn as a pill that opens a card with its text and a jump to where it is written; a three-column Phrases grid (use count, Name, Text), offered as a work tab and as a modal, adds, edits and renames phrases and shows a phrase's several texts under a control naming its strategy; and a new phrase can be written where it is used (Way 3: type-ahead, then a card under the line, ENTER commits). The compiler's phrase table comes first (where each phrase is written and used, with the missing-phrase and marker errors on the name), then the story loader, `world-index` and the IDE's protocol read it. Every change the grid or the card makes is a transaction under ADR-416, whose own plan (issue 949) comes before the grid; a rename also rewrites the story's test claims through the Testing page; and the type-ahead asks a new compiler entry point through a completion service.
 **Depends on**: `docs/work/archive/chord-ava-file-map-and-transactions/plan.md` (issue 949, ADR-416's own work). Every phase of it is DONE before Phase 4 here starts. It does not depend on Phases 1 to 3 here, and they do not depend on it.
 **Bounded contexts touched**: N/A — IDE tooling (Chord Ava, `tools/ide/PaneHost`), with platform changes in `packages/chord` (twice), `packages/story-loader`, `packages/world-index` and `packages/branch-tester` (and `packages/devkit`'s tests, by one string), and changes to the Testing page (`tools/ide/web/testing-surface`), the editor bridge (`tools/ide/editor-bridge`) and the protocol generator in `tools/repokit`.
@@ -116,7 +115,7 @@ Order. Phases 1 and 2 are the platform's phrase table and its readers; Phase 3 (
 - **Tier**: Large
 - **Budget**: 400
 - **Domain focus**: The phrase editor grid, one control hosted in two places (ADR-415 D5), and the edits it and the card make other than a rename, each a transaction landed through the story's file map (ADR-415 D6, ADR-416 D3 and D7). IDE only; no `packages/` change. Where this phase leans on ADR-416's shapes it takes them as the plan for issue 949 settled them; they began as Claude's draft, which David did not read before accepting ADR-416.
-- **Entry state**: Phase 3 is DONE; every phase of `docs/work/archive/chord-ava-file-map-and-transactions/plan.md` is DONE, so Chord Ava holds the story's file map, lands transactions with undo and redo, and checks the unsaved text of every file; David has ruled D-5 (the card edits), D-11 (where a new `define phrases` section goes), D-12 (the name made from the text), D-13 (where Phrases sits among the work tabs, and the modal's route), D-22 (the Phrases tab beside the Index), D-23 (whether a phrase whose name has a dot is shown) and D-24 (what the grid shows of another locale's text).
+- **Entry state**: Phase 3 is DONE; every phase of `docs/work/archive/chord-ava-file-map-and-transactions/plan.md` is DONE, so Chord Ava holds the story's file map, lands transactions with undo and redo, and checks the unsaved text of every file; David has ruled D-5 (the card edits), D-20 (what a line break typed in the card or grid writes), D-11 (where a new `define phrases` section goes), D-12 (the name made from the text), D-13 (where Phrases sits among the work tabs, and the modal's route), D-22 (the Phrases tab beside the Index), D-23 (whether a phrase whose name has a dot is shown) and D-24 (what the grid shows of another locale's text).
 - **Deliverable**:
   1. `tools/ide/PaneHost/Shell/PhraseSourceEdit.cs` (new) computes, from the spans of the last clean check, each change the grid and the card make as a transaction, and lands none itself: the story's file map lands it, all or nothing, opening any file it changes as unsaved text and saving nothing. The changes are: add a phrase from a Name and a Text; change a one-text phrase's text where it is written, in whichever file; and create the story's `define phrases` section where D-11 says when it has none. A change computed against text a file no longer holds is refused whole (ADR-416 D7).
   2. `tools/ide/PaneHost/Shell/PhraseNaming.cs` (new): the name made from a text (D-12) and its extension by another word while it is taken (David, 2026-12-15), used by the grid's empty Name here and by Phase 8. `tools/ide/PaneHost.Tests/PhraseNamingTests.cs` (new) pins it.
@@ -127,8 +126,8 @@ Order. Phases 1 and 2 are the platform's phrase table and its readers; Phase 3 (
 - **Files**: `tools/ide/PaneHost/Shell/PhraseSourceEdit.cs` (new), `tools/ide/PaneHost/Shell/PhraseNaming.cs` (new), `tools/ide/PaneHost/Shell/PhraseGridView.cs` (new), `tools/ide/PaneHost/Shell/PhrasesWindow.cs` (new), `tools/ide/PaneHost/Shell/PhraseCardView.cs`, `tools/ide/PaneHost/Shell/PhraseBook.cs`, `tools/ide/PaneHost/Shell/ShellWindow.Phrases.cs`, `tools/ide/PaneHost/Shell/ShellWindow.axaml`, `tools/ide/PaneHost/Shell/ShellWindow.axaml.cs`, `tools/ide/PaneHost/Shell/MenuShape.cs`, `tools/ide/PaneHost/Shell/StoryIndex.cs`, `tools/ide/PaneHost/Shell/IndexPaneView.cs`, `tools/ide/PaneHost.Tests/`
 - **Exit state**: An author can add phrases and edit one-text phrases in the Phrases tab or the modal, with the use count first; every change is one transaction that composes clean, saves nothing, opens the file it changed, and is taken back by one undo; seven work tabs are pinned; the whole PaneHost suite passes.
 - **Demonstration**: with DOTNET_ROOT set, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter Phrase` passes, naming the add, edit, new-section, fragment-edit, undo, count, retype, naming and modal tests; then `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes whole.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-17)
+- **Demonstrated**: 2026-12-17, session 1dda2e. With the toolchain and capability variables set, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj`: 1159 of 1159; with `--filter Phrase`: 105 of 105. Criterion 26 is covered for a text changed and a phrase added; its "a text added" (a second text) is Phase 6's work and is asserted there. Nothing was looked at in a running window. [verified: `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter Phrase` run by the summary writer with the toolchain and capability variables set, 105 passed, 0 failed, 2026-12-17T13:52:47Z, after the last Phase 4 edit (`PhraseGridRouteTests.cs`, 13:45:18Z); the whole suite was run by the main session after that edit, 1159 passed, 0 failed, and has no row in the event log]
+- **Status**: DONE
 
 ### Phase 5: Renaming a phrase everywhere, the story's test claims included
 - **Tier**: Large
@@ -144,7 +143,7 @@ Order. Phases 1 and 2 are the platform's phrase table and its readers; Phase 3 (
 - **Exit state**: A rename in the grid changes the definition, every use, a thing's own text, a phrasebook entry, another locale's entry and the story's `emitted` claims as one change that saves no source file; it is refused, changing nothing, without a clean check, with a tree and no page loaded, on a taken name, and on moved text; a check that is not clean takes it all back; one undo takes it all back; the branch-tester, Testing page and PaneHost suites pass.
 - **Demonstration**: `pnpm --filter ./packages/branch-tester test:ci rename-emitted-claims` passes, then `pnpm --filter ./packages/branch-tester test:ci` whole; `npx vitest run --root tools/ide/web/testing-surface` passes, naming the rename test; with DOTNET_ROOT set, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter PhraseRename` passes, naming a test per criterion listed above; then `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes whole.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-17)
 
 ### Phase 6: Several texts in a grid row, under a control that names the strategy
 - **Tier**: Medium
@@ -155,7 +154,7 @@ Order. Phases 1 and 2 are the platform's phrase table and its readers; Phase 3 (
   1. A row with several texts lists each, under a control at the place D-18 settles that names one of Chord's five words with plain words beside it; texts given out in order and texts picked at random are marked as D-18 settles.
   2. Adding a second text to a `define phrases` entry moves the phrase to its own `define phrase <name>, cycling` block with `or` between its texts, written where D-14 says, as one transaction (ADR-416).
   3. Choosing another word rewrites the block's head; adding, changing and removing a text edit the block's texts where they are written, in whichever file; going back to one text does what D-17 says; `first-time` does what D-16 says; a phrase written with several texts and no word shows as D-15 says. Each is one transaction.
-  4. `tools/ide/PaneHost.Tests/PhraseSourceEditTests.cs` and `tools/ide/PaneHost.Tests/PhraseGridRouteTests.cs` are extended: every change composes clean through the in-repo CLI and the IR's strategy word and texts match it; each is taken back by one undo; a change to a phrase written in the imported fragment opens that file with the change unsaved; the move-out lands where D-14 says; the stationer story's no-word phrase shows as D-15 says.
+  4. `tools/ide/PaneHost.Tests/PhraseSourceEditTests.cs` and `tools/ide/PaneHost.Tests/PhraseGridRouteTests.cs` are extended: every change composes clean through the in-repo CLI and the IR's strategy word and texts match it; each is taken back by one undo (a second text added among them, which completes ADR-415 criterion 26); a change to a phrase written in the imported fragment opens that file with the change unsaved; the move-out lands where D-14 says; the stationer story's no-word phrase shows as D-15 says.
 - **Files**: `tools/ide/PaneHost/Shell/PhraseGridView.cs`, `tools/ide/PaneHost/Shell/PhraseSourceEdit.cs`, `tools/ide/PaneHost/Shell/PhraseBook.cs`, `tools/ide/PaneHost.Tests/`
 - **Exit state**: The grid shows every text of a phrase with several, under its strategy word; adding a second text to a one-text phrase moves it to a block that composes clean; changing the word, adding, changing and removing texts each compose clean and are each taken back by one undo; the whole PaneHost suite passes.
 - **Demonstration**: with DOTNET_ROOT set, `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj --filter Phrase` passes, naming the second-text move, word change, text removal, undo and first-time tests; then `dotnet test tools/ide/PaneHost.Tests/PaneHost.Tests.csproj` passes whole.
@@ -219,6 +218,17 @@ All David's. Each is carried by the phases above; the records are ADR-415 and AD
 - D-4, what a plain click on a pill does: the caret lands where clicked and the card opens under the line; the jump is a "Go to the text" button in the card; typing or clicking elsewhere closes the card (2026-12-17, session d96270: "A").
 - D-6, what the card (and the grid) shows besides the text: everything, read-only — the condition and the claim in the author's words, a verbatim text kept line for line, and "Its own text on: <thing>" under a phrase a thing has its own text for (2026-12-17, session d96270: "A"). Claude's reading of D-3 with D-6: the card shows the text of the place clicked, so a thing's own text, a plain line that prints it, and a phrasebook entry each show their own text rather than the story-wide phrase's.
 
+**The card and the grid**
+- D-5: the card under the line edits the text, not only shows it; the change is written where the phrase is defined, in whichever file, as one transaction (2026-12-17, session 1dda2e: "A"). Claude's reading: line breaks typed while editing need D-20's rule, so D-20 is now asked before Phase 4.
+- D-11: in a story with no `define phrases` section, the new one goes at the end of the main file (2026-12-17, session 1dda2e: "A").
+- D-12: a name made from a text is its first three words that are not "a", "an" or "the", lower-cased, letters and digits only, joined by hyphens; while taken, the next word is added; if the text runs out, it refuses and asks for a name. A name starts with a letter, so leading words that start with a digit are skipped (2026-12-17, session 1dda2e: "A").
+- D-13: the Phrases work tab sits after World (Play, Tests, World, Phrases, Build, Docs, Publish); the modal opens from a menu item with no key until issue 897 gives it one (2026-12-17, session 1dda2e: "A").
+- D-22: phrases stay listed in the Index, and choosing one there jumps to its source as now (2026-12-17, session 1dda2e: "A").
+- D-23: a phrase whose name has a dot is not shown in the grid, as the Index already skips it, and no phrase can be renamed to a name with a dot (2026-12-17, session 1dda2e: "A").
+- D-24: a row whose phrase has another locale's text carries a small mark naming the locale (`fr-FR`); that text is edited in the source, and a rename still carries it (2026-12-17, session 1dda2e: "A").
+- D-20: in a text typed in the card, the grid or the write-in-place card, ENTER keeps it, and one SHIFT-ENTER writes `[br]` while two write a blank line (a new paragraph); in a verbatim phrase SHIFT-ENTER writes a real line break (2026-12-17, session 1dda2e: "A"; ENTER keeping an edit as it keeps a new phrase was said with the question).
+- The Phrases tab opens with one yellow explainer, as Research does; no other tab gains one (2026-12-17, session 1dda2e: "b").
+
 **Rename**
 - Only the grid renames; retyping a name in the source changes that text and nothing else (2026-12-16: "a").
 - A rename carries a thing's own text and a phrasebook entry under the name, and a clash on either refuses it; it reaches imported `.chord` files (2026-12-16: "a"). Another locale's entry goes with it (Claude's extension).
@@ -237,13 +247,6 @@ All David's. Each is carried by the phases above; the records are ADR-415 and AD
 Each is David's and is tagged with the phase that waits on it. "Claude's call" means a reading or a canvas frame David has not ruled. A recommendation is given where one is useful.
 
 **Before Phase 4**
-- **D-5.** Does the card edit (canvas call), or only show and jump?
-- **D-11.** Where a new `define phrases` section goes in a story that has none. Recommendation: at the end of the main file, so no line the author is reading moves.
-- **D-12.** The rule for a name made from the text (in the grid when Name is empty, and when writing a phrase where it is used). Claude's proposal: the first three words that are not "a", "an" or "the", lower-cased, letters and digits only, joined by hyphens; while taken, add the next word; if the text runs out, refuse and ask for a name.
-- **D-13.** Where Phrases sits among the work tabs (recommendation: after World), and that the modal opens from a menu item with no key until issue 897 gives it one.
-- **D-22.** The Index tab already lists every phrase the story declares (`tools/ide/PaneHost/Shell/IndexPaneView.cs:26`). With a Phrases tab, do phrases stay in the Index as well, and does choosing one there open the Phrases tab or jump to the source as now? No recommendation yet.
-- **D-23.** A name with a dot in it is a platform message's in Chord (`analysis.phrasebook-dotted-key`'s wording, `packages/chord/src/analyzer.ts:4803`), and the compiler may accept one. Is a phrase whose name has a dot shown in the grid (Phase 4), and can it be renamed, or a phrase be renamed to such a name (Phase 5)? No recommendation yet.
-- **D-24.** A `define phrases` block can be for a locale that is not the default one (`packages/chord/src/analyzer.ts:4653`). What does the grid show of another locale's text: nothing, a mark on the row, or the text itself? No recommendation yet.
 
 **Before Phase 5**
 - **D-10.** How a refused rename is shown (the canvas's "rename refused" frame).
@@ -259,7 +262,6 @@ Each is David's and is tagged with the phase that waits on it. "Claude's call" m
 - The platform discussion ADR-415 D8 names: what the compiler's answer carries beyond the names, whether the list opens inside an open `{` in prose, and whether ADR-358 D4's service protocol and lifecycle stand.
 
 **Before Phase 8**
-- **D-20.** What SHIFT-ENTER writes. In Chord prose a single line break is read as a space, so the canvas's call is that one SHIFT-ENTER writes `[br]` and two write a blank line (a new paragraph). In a verbatim phrase a bracket prints as typed (ADR-414), so there SHIFT-ENTER would write a real line break.
 - **D-21.** The made-up name shows in the line before ENTER (canvas call).
 
 ## Notes

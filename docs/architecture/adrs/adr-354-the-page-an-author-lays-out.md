@@ -1,5 +1,7 @@
 # ADR-354: The page an author lays out
 
+**Planning**: OPEN
+**Summary**: An author lays out the story's page in a layout language whose words come from publishing (left, center, right, wrap, keep-top, keep-bottom), in a `.templates` file holding named blocks, selected by the story header's `template:` field. A placed name resolves to page chrome, a channel or the template itself, and a channel carries its own label. Chapters and the ending may name a template. Author-supplied components are out of scope. Replaces ADR-286.
 **Status**: **ACCEPTED** (David, 2026-09-22, session 32d678 — "accepted").
 The interview that session resolved six questions and `adr-review` returned
 clean at 19/19; **D6 was then struck**, because its ruling had been given

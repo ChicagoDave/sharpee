@@ -8,6 +8,8 @@
 > Ending being queryable state rather than prose is precisely what makes a
 > derived ending template possible.
 
+**Planning**: IMPLEMENTED
+**Summary**: A story's ending is one explicit record on `WorldModel` (what kind of ending, absent while play continues), so it is saved with the world. It is declared, never polled: `Story.isComplete()` is gone, and stdlib's `endStory(world, kind, opts)` is the one verb that sets it. After a restore the engine's phase is derived from whether the world carries an ending. The `endgame` channel carries the ending record to clients.
 **Status**: **ACCEPTED** (David, 2026-09-11, session aceb2e — "accept". Written the same session on `main` at his "yes, write it". Raised during GH #414's Phase 1 when `mutation-verification` found that a RESTORE at an end-game prompt loaded a live save into an engine that still refused every command — and the fix for that was a patch reconciling two records of one fact. The framing is Evans, *Domain-Driven Design* ch. 9: do not leave implicit what should be explicit.
 
 **Amended 2026-09-11 (session c3f995) — D2d's `turn` contract reconciled.** Implementing Phase 2 found D2d internally inconsistent: it required `IStoryEnding.turn` while giving `endStory` no way to supply it. The session shipped `turn?` under a stated deviation and reported it; David ruled `turn` stays required and `opts` becomes required to carry it. D2d now states the reconciled contract. Nothing else in the decision changed.

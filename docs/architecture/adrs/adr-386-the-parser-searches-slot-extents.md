@@ -1,5 +1,7 @@
 # ADR-386: The parser searches slot extents and ranks readings by their nouns
 
+**Planning**: IMPLEMENTED
+**Summary**: The parser searches. A slot consumer returns every span of words it would accept, and the grammar engine tries the readings of a rule within a bound, with articles optional in both directions. Every reading is ranked by how well its nouns name things, through the one noun matcher, and then by specificity, tier and definition order. `and` and a comma separate list items as readings, never as hard splits. A number slot reads a compound number. This is the first decision that takes the parser past what Dungeo needed.
 **Status**: **ACCEPTED** (David, 2026-10-25, session 286b20: "Yes", after the open-questions interview resolved Q-1 "a" (the whole world), Q-2 "a" (a failure wins by its nouns alone) and Q-3 "a" (the words are read plainly), and `adr-review` 19/21 with two findings folded the same pass: the passage-command citation corrected to ADR-382 D8's `expandCommands`, and the entity count and matcher-call estimate replaced by the census's measurement and a marked assumption). Written 2026-10-25, session 286b20, on `chord-4-0`, from step 5 of the parser review's recommendation (`docs/work/parser-review/review-20261022.md`, root cause 1). The review orders the steps 2 → 3 → 4 → 6 → 5 → 7, and step 6 (ADR-385, DONE 2026-10-25) put the one noun matcher in place that this step's ranking reads. It fixes A1, A2, A3, A4, A5, A6, A7, A9, A10 and A11 (A8 was fixed by ADR-384 D3). No implementation is authorized.
 
 ## Date: 2026-10-25

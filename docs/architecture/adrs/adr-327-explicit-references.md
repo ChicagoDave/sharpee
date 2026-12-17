@@ -1,5 +1,7 @@
 # ADR-327: Explicit references — clause heads name their actor, and syntactic `it` leaves the language
 
+**Planning**: IMPLEMENTED
+**Summary**: Chord names things outright. A clause head names its actor before the verb (`on the player taking`, `after the mercenaries entering`), and `it` and `its` are gone from the language except inside `define trait`, where they mean the carrier. A thing arriving by `move` fires the room's entering clause for that actor. The player is a role: `create the player` is removed, a character is marked `playable`, and `change the player to <entity>` assigns the role, first from a start-of-game block. ADR-344, ADR-390 and ADR-404 amended the role and the start block.
 **Status**: **ACCEPTED** (David, 2026-08-25, session 8ae644 — "flip ADR-327 to
 ACCEPTED"). All three open questions resolved via the rule-11a interview the same day
 (D7 full implementation on ADR-328's path; D8 `it` is the carrier inside `define trait`

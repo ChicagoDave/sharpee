@@ -1,5 +1,8 @@
 # ADR-244: Website docs IA — minimal-scroll pages, sticky rail, accordion navigation
 
+**Planning**: IMPLEMENTED
+**Summary**: A docs page on the website is one or two screens: one §N.M subsection per page under a chapter landing. The top bar and left rail are sticky, and only the nav group holding the current page is open. The hierarchy lives only in `website/src/lib/nav.ts`.
+
 ## Status: ACCEPTED (2026-07-19 — all decisions ruled by David directly in session 7692ef during the stdlib Phase 13 review; no open questions.)
 
 ## Date: 2026-07-19

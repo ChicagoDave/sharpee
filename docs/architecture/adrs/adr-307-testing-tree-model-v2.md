@@ -1,5 +1,7 @@
 # ADR-307: The Testing Tree, Model v2 — The Tree Is the Model, Files Are a Projection
 
+**Planning**: IMPLEMENTED
+**Summary**: A Chord story has one test tree, and the tree is the model: cards (an opening, then turns) with their assertions and forks, written out whole on every change, with the files only a projection of it. The stored tree is the source of truth: claims are synthesized when a turn is recorded and saved on the card, and a run evaluates exactly what is stored. The Testing tab always records. The tree is a script replayed against the current story at the document's seed. `@sharpee/branch-tester` runs it; `.transcript` files remain only in `@sharpee/transcript-tester`. ADR-355 split the one JSON file into a `<story-id>.tests/` directory.
 **Status**: ACCEPTED (2026-08-09, session fb4281 — all eight open questions
 resolved by interview the same evening; `adr-review` 13/17 NEEDS WORK → four
 findings folded → 17/17 READY FOR IMPLEMENTATION; accepted by David on the

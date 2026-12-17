@@ -1,5 +1,8 @@
 # ADR-235: Extension Surface — Go-Live Disposition (adopts ADR-215/216) & Behavior-Hatch Resolution
 
+**Planning**: IMPLEMENTED
+**Summary**: ADR-215 and ADR-216 stand as the design for `use <extension>`, and go-live took all of it. `define behavior … from` is removed. Regions, ask/tell topics, scheduler gaps and third-party extensions are not part of this surface.
+
 ## Status: ACCEPTED (2026-07-17 — all three open questions ruled by David, session 615882; adr-review 14/14 pre-flip)
 
 ## Date: 2026-07-17

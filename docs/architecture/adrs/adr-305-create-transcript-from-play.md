@@ -1,5 +1,7 @@
 # ADR-305: Create Transcript from Play — Promotion in the Play Surface
 
+**Planning**: ABANDONED
+**Summary**: Promoting played turns to a `.transcript` file from the Play surface. Superseded by ADR-307, where playing in the Testing tab is recording; `createTranscriptFromPlay` and `sharpee transcript-from-play` are deleted. The shared claim-synthesis module and the pinned-seed session carried over.
 **Status**: SUPERSEDED by [ADR-307](adr-307-testing-tree-model-v2.md)
 (cutover landed 2026-08-10, session ed3730) — "create a transcript from play"
 has no referent: under ADR-307 play IS recording (every played turn appends a

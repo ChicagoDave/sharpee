@@ -1,5 +1,7 @@
 # ADR-346: Traits do not police completeness
 
+**Planning**: IMPLEMENTED
+**Summary**: A trait is data, and its constructor never refuses to exist because a field is unset; whether a world is playable is for behaviors, the loader and the install checks. So a door may be one-sided: `DoorTrait.room1` and `room2` are optional, `connectRooms` fills in a missing side and still throws when a set side names a different room, and an unset side never matches. `ExitTrait` follows the same rule. `createDoor` still requires both rooms.
 **Status**: **ACCEPTED** (David, 2026-09-11, session 379680 — "yes, accept it". Written the same session on `main` at his "yes, write the ADR", after the door half was already **ruled and implemented** — David, 2026-09-10: *"the rule is wrong - a door can be one-sided until the story adds the destination"*. **Q-1 resolved by interview**: D1 applies to `ExitTrait` as well, so the Open Questions section is gone and D1-D7 are the whole decision. `adr-review` ran at 16/18 NEEDS WORK, two findings — **one of them wrong**: the mismatch rejection it reported as untested was already covered at `connect-rooms-door.test.ts:89`, and the retraction produced the narrower test that was actually missing (a partially-set door whose named side disagrees, the path D3 itself created). Both findings folded, ending at 18/18 READY FOR IMPLEMENTATION.
 
 The code shipped with the ruling rather than after acceptance; this ADR records a decision already in the tree, and AC-1 is the standing check that keeps it true.)

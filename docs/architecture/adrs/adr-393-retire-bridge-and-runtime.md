@@ -1,5 +1,7 @@
 # ADR-393: Retire `@sharpee/bridge` and `@sharpee/runtime`
 
+**Planning**: IMPLEMENTED
+**Summary**: `@sharpee/bridge` and `@sharpee/runtime` are retired to `packages/_archive/`, and the umbrella's `runtime-surface` export went with them. ADR-135 stands as written. A future engine host outside the process is a thin transport over `@sharpee/bootstrap`, never a hand-copied engine assembly.
 **Status**: **ACCEPTED** (David, 2026-11-08, session 72d34d — "Lantern is dead, retire both"). Landed the same session; this record is written as the retirement lands.
 
 ## Date: 2026-11-08

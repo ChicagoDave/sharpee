@@ -2,6 +2,8 @@
 
 *Renumbered 2026-10-09 (session d8546c) from ADR-352. It was written on branch `adr-353-pin-provenance`, and by the time that branch merged, `main` had used 352 for protocol type generation. Every reference was renumbered with it.*
 
+**Planning**: OPEN
+**Summary**: A draft naming a layer above channels: an IF Element is anything emitted for the player to read (location name, description, contents, score, action results, the banner and so on), where a channel is only how it travels. The vocabulary is open with a standard core the platform's clients support, and an author who declares a new Element supplies the client change that shows it.
 **Status**: **DRAFT** (2026-09-15, session c35f3d, on `main`). Raised by David mid-way through ADR-349's Phase 5, when the auto-assertion refusal (ADR-349 D14) turned out to need a fact — "this heading can vary" — that no writer on the wire could see. The narrow fix was a boolean on one payload. David's reply was that location name is not a special case: *"I'm thinking about IF Elements and location name is one of them. Location Description is an IF Element. Score is an IF Element."*
 
 **Not accepted, and deliberately so.** Four decisions are settled below. The question that would let the rest be written — whether an Element's cardinality is part of its definition — is **seminal and gets its own ADR and its own discussion** (David, same session). Most of this ADR's Open Questions are downstream of that one; writing them first would be guessing.

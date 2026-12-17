@@ -1,5 +1,7 @@
 # ADR-388: Persisted identity for Chord saves — every key is a name, and restore reconciles against the story
 
+**Planning**: IMPLEMENTED
+**Summary**: A key that a Chord save persists is derived from a name the author wrote or from content, never from a position in a list. A clause's identity is its head, with an index only among identical heads; chapters, timers, landings and daemons persist by name. The compiler puts an identity manifest and a content stamp in the IR and the save records the stamp. On restore a different stamp runs the reconciler (`story-loader/src/reconcile.ts`), which adds, drops, re-seeds and reports, and never guesses. No old-key reader exists.
 **Status**: **ACCEPTED** (David, 2026-10-29, session a927f6: "yes", after the open-questions interview resolved Q-1 "a" (content-hash stamp), Q-2 "a" (player line plus diagnostics channel), Q-3 "a" (identical heads legal and numbered, with the ruling that the cutover is a Chord patch bump), and `adr-review` 21/23 with both SMALL findings folded the same pass: `IRIdentity` typed, the trait-clause id and its per-carrier key spelled out, lang-en-us named as the message home, the corpus measurement given its method and date). Written 2026-10-29, session a927f6, on `main`, from David's assessment of the same day, "Sharpee Save Compatibility: Chord State Keys"; the three recommendations there are D1–D5 here. **Acceptance authorizes no implementation by itself**: each phase of `docs/work/chord-save-compat/plan.md` that touches `packages/` needs David's go.
 
 ## Date: 2026-10-29

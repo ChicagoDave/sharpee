@@ -1,5 +1,8 @@
 # ADR-279: The IDE ships as "Chord Writer" — a signed, notarized, downloadable DMG
 
+**Planning**: IMPLEMENTED
+**Summary**: How the macOS IDE ships: its own version line shown beside the Sharpee and Chord versions, a signed and notarized disk image per architecture, the toolchain bundled inside (workspace shim, then PATH, then bundled), the app kept in this repo under `tools/ide/`, installers served from sharpee.net, and Sparkle updates with one feed per architecture. The window title shows the story's title. Written for the Swift app, which was retired as reference on 2026-12-04.
+
 ## Status: ACCEPTED (2026-07-27, session fda0f0) — drafted session 8a8c83; all open questions resolved and review findings addressed in session fda0f0
 
 ## Date: 2026-07-27

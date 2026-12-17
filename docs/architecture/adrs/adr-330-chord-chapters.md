@@ -9,6 +9,8 @@
 > so save/restore and undo carry it, which is why a derived template needs no
 > save-format field of its own.
 
+**Planning**: IMPLEMENTED
+**Summary**: Chapters are an extension, `use chapters`, with one `define chapters` block: each row has a name for code, a title, an optional description and the event that begins it. A chapter ends when the next begins, and a trigger for a chapter already passed is ignored. A chapter beginning is sent on its own channel. Chapters are readable in conditions (`during`, `before`, `after`) but scope nothing.
 **Status**: **ACCEPTED** (David, 2026-08-29 — "accept and start"). David's syntax and semantics,
 2026-08-29, session after eec23b — "chapters are events"; ruled an **extension**, not core
 language, the same day ("extension"); reshaped to a `define chapters` block the same day. All

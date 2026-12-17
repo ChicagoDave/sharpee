@@ -1,5 +1,8 @@
 # ADR-230: Grammar Reachability Completion — closing the parser gap ADR-229 assumed closed
 
+**Planning**: IMPLEMENTED
+**Summary**: A stdlib test checks that every registered action can be reached from grammar and every grammar id has an action, and that every `verbs.ts` synonym parses. Opening gets a tool slot, `cutting` is a real action with `CuttableTrait`, and dotted phrase keys register whole.
+
 ## Status: ACCEPTED (2026-07-16 — all five open questions ruled by David via interview, session 907f28)
 
 ## Date: 2026-07-16

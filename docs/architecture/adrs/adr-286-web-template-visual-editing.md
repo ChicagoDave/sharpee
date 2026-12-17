@@ -1,5 +1,8 @@
 # ADR-286: The Web Template — a simple layout syntax, transformed into the page
 
+**Planning**: ABANDONED
+**Summary**: A layout file (`<storyId>.templates`) describing the page as boxes. Retired unbuilt on 2026-09-22 and replaced by ADR-354.
+
 > **RETIRED UNIMPLEMENTED (2026-09-22, session 32d678), at David's direction.**
 > Closed and rewritten as
 > [ADR-354: The page an author lays out](adr-354-the-page-an-author-lays-out.md),

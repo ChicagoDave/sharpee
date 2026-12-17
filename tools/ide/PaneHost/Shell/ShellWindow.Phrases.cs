@@ -1,13 +1,16 @@
 // The window's half of the phrase pills (issue 932): it hands each new phrase table to the
 // pills of the open documents, opens the card under a line when a pill is clicked, and closes
-// it when the author types or clicks elsewhere (David, 2026-12-17: D-4).
+// it when the author types or clicks elsewhere (David, 2026-12-17: D-4). It also fills the
+// Phrases grid, in its tab and its window, and lands the changes the grid and the card ask
+// for, each a transaction worked out by PhraseSourceEdit.
 //
 // WHEN PILLS MOVE. Only a new clean compile replaces them; a failed one leaves them on their
 // names (ADR-415 D4). A new table is not laid over a buffer that has moved since the check
 // read it, nor over a file the check did not compose that has unsaved edits: those keep the
 // pills they have.
 //
-// Public interface (internal, the route tests' seam): Phrases, PhraseCard, PillsInEditor.
+// Public interface (internal, the route tests' seam): Phrases, PhraseCard, PillsInEditor,
+// PhrasesDialog, OpenPhrasesWindow, KeepPhraseTextAsync, AddPhraseAsync.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using Avalonia;
@@ -43,6 +46,156 @@ public partial class ShellWindow
     /// <summary>The pills of the document the editor is showing.</summary>
     internal IReadOnlyList<PillSegment> PillsInEditor => _pills.In(Editor.Document);
 
+    /// <summary>The grid in the Phrases work tab.</summary>
+    internal PhraseGridView PhrasesPane { get; } = new();
+
+    /// <summary>The open Phrases window, or null.</summary>
+    private PhrasesWindow? _phrasesWindow;
+
+    /// <summary>The Phrases window while it is open.</summary>
+    internal PhrasesWindow? PhrasesDialog => _phrasesWindow;
+
+    /// <summary>Wires a grid's two requests, and refills it when the author's font changes.</summary>
+    private void WirePhraseGrid(PhraseGridView grid)
+    {
+        grid.KeepRequested += (row, typed) => _ = KeepPhraseTextAsync(row, typed, grid.Say, () => grid.Kept(row.Key));
+        grid.AddRequested += (name, typed) => _ = AddPhraseAsync(grid, name, typed);
+    }
+
+    /// <summary>Opens the Phrases grid in a window over the right column.</summary>
+    internal void OpenPhrasesWindow()
+    {
+        if (_phrasesWindow is { } open)
+        {
+            open.Activate();
+            return;
+        }
+        var dialog = new PhrasesWindow
+        {
+            Width = Math.Max(420, RightColumn.Bounds.Width),
+            Height = Math.Max(360, RightColumn.Bounds.Height),
+        };
+        if (IsVisible) dialog.Position = RightColumn.PointToScreen(new Point(0, 0));
+        WirePhraseGrid(dialog.Phrases);
+        dialog.Closed += (_, _) => _phrasesWindow = null;
+        _phrasesWindow = dialog;
+        dialog.Phrases.Load(Phrases, HeadingFor);
+        _ = dialog.ShowDialog(this);
+    }
+
+    /// <summary>Refills the grid in the tab and in the window.</summary>
+    private void FillPhraseGrids()
+    {
+        PhrasesPane.Load(Phrases, HeadingFor);
+        _phrasesWindow?.Phrases.Load(Phrases, HeadingFor);
+    }
+
+    private const string FixErrorsFirst = "Fix the errors in your story first.";
+
+    /// <summary>
+    /// Waits for any check in progress, and checks now if the phrase table came from a build.
+    /// A build's table does not keep the text its line numbers belong to, so a change made
+    /// from it could land on the wrong lines.
+    /// </summary>
+    /// <returns>True when there is a table from a check, so a change can be made from it.</returns>
+    private async Task<bool> CheckedPhrasesAsync()
+    {
+        await EditCheckSettledAsync();
+        if (_irTree.Display.SourceTexts is null && _project is { } project)
+        {
+            _editCheck.NoteEdit(stop => CheckWhileTypingAsync(project, stop));
+            await EditCheckSettledAsync();
+        }
+        return Phrases is not null && _irTree.Display.SourceTexts is not null;
+    }
+
+    /// <summary>A file a span names, with the text the spans were reported on; null when it is not one of the story's.</summary>
+    private PhraseSource? PhraseSourceOf(string? file)
+    {
+        if (_project is not { } project) return null;
+        var path = PhrasePath(project, file);
+        if (!FilesOf(project).Holds(path)) return null;
+        return _irTree.Display.SourceTexts is { } texts && texts.TryGetValue(path, out var checkedText)
+            ? new PhraseSource(path, checkedText)
+            : null;
+    }
+
+    /// <summary>Changes a one-text phrase's text where it is written, as one transaction.</summary>
+    /// <param name="row">The phrase.</param>
+    /// <param name="typed">The text as typed.</param>
+    /// <param name="say">Shows why nothing was changed, where the author typed.</param>
+    /// <param name="kept">Called when the story holds the typed text.</param>
+    internal async Task<bool> KeepPhraseTextAsync(PhraseRow row, string typed, Action<string> say, Action kept)
+    {
+        if (!await CheckedPhrasesAsync())
+        {
+            say(FixErrorsFirst);
+            return false;
+        }
+        var current = Phrases!.Rows.FirstOrDefault(r =>
+            r.Key == row.Key && r.Locale == row.Locale && r.Phrasebook == row.Phrasebook);
+        if (current is null)
+        {
+            say($"{row.Key} is no longer in the story.");
+            return false;
+        }
+        var edit = PhraseSourceEdit.ChangeText(current, typed, PhraseSourceOf);
+        if (!LandPhraseEdit(edit, say)) return false;
+        kept();
+        return true;
+    }
+
+    /// <summary>Adds the phrase a grid's last line holds, making a name from the text when none is typed.</summary>
+    internal async Task<bool> AddPhraseAsync(PhraseGridView grid, string name, string typed)
+    {
+        if (!await CheckedPhrasesAsync())
+        {
+            grid.Say(FixErrorsFirst);
+            return false;
+        }
+        var book = Phrases!;
+        if (string.IsNullOrWhiteSpace(typed))
+        {
+            grid.Say("A phrase needs some text.");
+            return false;
+        }
+        if (name.Length == 0)
+        {
+            var taken = PhraseSourceEdit.TakenNames(book);
+            if (PhraseNaming.FromText(typed, taken.Contains) is not { } made)
+            {
+                grid.Say("I couldn’t make a new name from that text. Type one.");
+                return false;
+            }
+            name = made;
+        }
+        var edit = PhraseSourceEdit.Add(book, name, typed, PhraseSourceOf);
+        if (!LandPhraseEdit(edit, grid.Say)) return false;
+        grid.Added(name);
+        return true;
+    }
+
+    /// <summary>Lands a change. True when the story now holds it, a change of nothing included.</summary>
+    private bool LandPhraseEdit(PhraseEdit edit, Action<string> say)
+    {
+        if (edit.Refusal is { } refusal)
+        {
+            say(refusal);
+            return false;
+        }
+        if (edit.Transaction is not { } transaction) return true;
+        if (Land(transaction) is TransactionResult.Refused refused)
+        {
+            // With errors, the line numbers are from before them, so a changed file is refused.
+            say(_irTree.Display.Stale
+                ? "Your story has errors. Fix them, or undo, before changing this here."
+                : $"{Path.GetFileName(refused.File)} {refused.Reason}, so nothing was changed.");
+            return false;
+        }
+        ClosePhraseCard();
+        return true;
+    }
+
     /// <summary>Adds the pills and the card to the editor and wires what opens and closes the card.</summary>
     private void WirePhrases()
     {
@@ -50,6 +203,13 @@ public partial class ShellWindow
         view.BackgroundRenderers.Add(_pills);
         EditorOverlay.Children.Add(_phraseCard);
         _phraseCard.GoRequested += row => _ = GoToPhraseTextAsync(row);
+        _phraseCard.KeepRequested += (row, typed) =>
+            _ = KeepPhraseTextAsync(row, typed, _phraseCard.Say, ClosePhraseCard);
+        PhrasesHost.Children.Add(PhrasesPane);
+        WirePhraseGrid(PhrasesPane);
+        PhrasesPane.Load(null, HeadingFor);
+        FontPreference.Changed += FillPhraseGrids;
+        Closed += (_, _) => FontPreference.Changed -= FillPhraseGrids;
 
         Editor.TextArea.AddHandler(PointerReleasedEvent, OnEditorClickReleased, RoutingStrategies.Bubble, handledEventsToo: true);
         Editor.TextArea.Caret.PositionChanged += (_, _) => ClosePhraseCard();
@@ -86,6 +246,7 @@ public partial class ShellWindow
             }
         }
         Editor.TextArea.TextView.InvalidateLayer(_pills.Layer);
+        FillPhraseGrids();
     }
 
     /// <summary>Lays the current table's pills over one open document.</summary>

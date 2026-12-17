@@ -1,5 +1,7 @@
 # ADR-310: The Character Model in Chord — Words the Author Writes, Numbers the Runtime Owns
 
+**Planning**: IMPLEMENTED
+**Summary**: Chord can author the character model: personality adjectives, `mood` and `feels`, `knows` and `thinks` beliefs about declared facts, cognitive profiles, named `goal` blocks, `influence` blocks with `resists`, and `spreads` for how information travels. The player never sees the mechanics, only author-written phrases gated on psychological state; introspection goes to the author channel. Topic tables stay the conversation interface. Everything the model remembers lives on `CharacterModelTrait` and is saved. Stories that do not use it are unchanged.
 **Status**: ACCEPTED (2026-08-15, session 00aaa0 — marked accepted by David
 after all eight open questions resolved across three sessions: 6 by D12 and
 8 by D5 in the original session; 2 by D14, 4 by D15 and 7 by D16 in the

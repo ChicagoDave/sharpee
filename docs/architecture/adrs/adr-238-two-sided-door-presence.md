@@ -1,5 +1,8 @@
 # ADR-238: Two-sided door presence — a door is located in BOTH of its rooms
 
+**Planning**: IMPLEMENTED
+**Summary**: A door can be referred to and seen from both of its rooms, taken from `DoorTrait.room1` and `room2`. Only the door is two-sided: the far room and its contents must never leak through.
+
 ## Status: ACCEPTED (2026-07-18 — David's ruling, session d02586; implemented with ADR-234 Phase 3)
 
 ## Date: 2026-07-18

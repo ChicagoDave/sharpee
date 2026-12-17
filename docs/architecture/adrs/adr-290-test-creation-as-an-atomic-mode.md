@@ -1,5 +1,8 @@
 # ADR-290: Test creation is an atomic mode, not a toggle over free play
 
+**Planning**: IMPLEMENTED
+**Summary**: What stands is D6: the browser build can leave out the in-page menu (`--no-menu`). The IDE always builds without it, and publish includes it by default and says that Save and Restore go with it. D1 to D4 (an atomic record mode) were withdrawn, and D5, D7 and D8 described a transcript save flow that ADR-307's test tree replaced.
+
 ## Status: SUPERSEDED-IN-PART (2026-08-04, session c42886) by the promote-from-session-log mechanism, now held by **[ADR-301](adr-301-sharpee-transcript-editor.md)** and TBD — **D1–D4 are superseded**; **D5–D8 stand and still apply**
 
 > **Re-pointed 2026-08-04 (session 5113ca).** This previously cited "ADR-300 D12". That ADR-300 was deleted and its editor program, including promote-from-session-log, moved to ADR-301, which decides nothing yet. D1–D4 remain retired on the reasoning below, but the mechanism replacing them is now undecided rather than specified — if ADR-301 is never taken up, this ADR's D1–D4 should be revisited rather than left silently superseded by nothing.

@@ -1,5 +1,7 @@
 # ADR-304: The Testing Workspace — a Modal Play-Left Layout
 
+**Planning**: ABANDONED
+**Summary**: A modal testing workspace in the IDE, with Play taking the left pane while the Testing tab was open. Removed on 2026-08-09 when ADR-306 replaced it. Its rejection of any-tab-in-any-pane still stands.
 **Status**: SUPERSEDED by ADR-306 (retirement landed 2026-08-09, session d54d7e —
 David's shred ruling pulled ADR-306 D1's flip forward). The modal workspace (D1/D2)
 and its invariants (D3 reparenting, D4 editor-state restore) are removed from the

@@ -1,5 +1,7 @@
 # ADR-301: The IDE Testing Surface
 
+**Planning**: IMPLEMENTED
+**Summary**: The IDE's Testing tab is a web bundle in the app's web view that imports `@sharpee/ide-protocol` directly and reads the run-event lines; no native code decodes them. The branch view is Miller columns, and a parent row shows a count of failures beneath it. There are three view modes and the mode never switches by itself. How tests are edited is not decided here.
 **Status**: ACCEPTED (2026-08-06, session 7f4a36) — the Testing tab is a web bundle in
 the IDE's `WKWebView` (D1); the branch view is Miller columns (D2) with three view modes,
 each earning a shape (D3); the mode never switches itself (D4); explorer findings are

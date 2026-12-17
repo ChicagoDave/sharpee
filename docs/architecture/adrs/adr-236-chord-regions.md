@@ -1,5 +1,8 @@
 # ADR-236: Chord Regions — named room groups with attached daemons
 
+**Planning**: IMPLEMENTED
+**Summary**: `region` is a Chord kind for a named group of rooms. A region owns `on every turn` clauses that fire while the player is in it, and `after entering it` and `after leaving it` reactions. The story header can own an every-turn clause with no presence gate. ADR-360 removed `containing` and nesting.
+
 ## Status: ACCEPTED (2026-07-17 — all 4 open questions ruled by David, session d2863f; adr-review 14/14, 3 small fixes applied pre-flip)
 
 **Amended 2026-10-08 — a region declares its rooms, and regions do not nest** (David, session 1a5de8, during the ADR-349 revisit; the decisions are ADR-360 D1, D4 and D5). The `containing` line (D1/D2) is removed: a region declares identical rooms as groups, and any other room joins with an `in the <region>` line on its own block. D3 is reversed: a region can never be a member of another region. One story nested regions: the Secret Letter's `the Secret Way` and its `the Open-Air Market` (corrected 2026-10-09: this line first said nothing in the corpus did, and the second nesting was found during the migration). ADR-360 D5 flattens both to `or` guards. `RegionTrait.parentRegionId` and the ancestry walk behind `isInRegion` and `getRegionCrossings` are removed. The nesting clauses in D2's load errors, D10's AC-1, AC-2, AC-3 and AC-5, and the transitive-membership notes elsewhere in this ADR are superseded by this amendment and kept as history; ADR-360 AC-4 and AC-5 are the replacement tests. Region daemons, entering and leaving reactions, and landing lines are untouched.

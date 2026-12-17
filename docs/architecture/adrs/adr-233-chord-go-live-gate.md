@@ -1,5 +1,8 @@
 # ADR-233: Chord Go-Live Gate — what "ready for outside authors" means
 
+**Planning**: IMPLEMENTED
+**Summary**: An umbrella that is never built directly. Chord was public once G1 (parity floor), G2 (outside-author pipeline), G3 (tutorial) and G4 (release) held. The Chord-Zork matrix was not in the gate.
+
 ## Status: ACCEPTED (2026-07-17 — all four open questions ruled by David, session f5c22c; adr-review passed post-fix)
 
 ## Date: 2026-07-17

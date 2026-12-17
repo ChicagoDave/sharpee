@@ -1,5 +1,8 @@
 # ADR-281: Chord Writer embeds searchable help — the book and the Chord reference, in-bundle
 
+**Planning**: OPEN
+**Summary**: The IDE carries its author documentation inside the app and shows it in its own viewer, offline. As decided: the book plus the Chord reference from sharpee.net's content, with a search index built at package time and a build failure when the reference's Chord version does not match the bundled one.
+
 ## Status: ACCEPTED (2026-07-28, session fda0f0 — David's accept-all after the full-family review; remaining questions deferred as non-blocking)
 
 ## Date: 2026-07-27

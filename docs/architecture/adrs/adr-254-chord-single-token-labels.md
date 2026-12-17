@@ -1,5 +1,8 @@
 # ADR-254: Chord labels are single kebab-case tokens — no dotted keys
 
+**Planning**: IMPLEMENTED
+**Summary**: Every bare Chord label or key is one kebab-case word, and a `.` in one is `parse.dotted-key`. Quoted strings are exempt. Platform message overrides go through ADR-255's kebab names and event ids through ADR-256. This reverses ADR-231's dotted-key rider.
+
 ## Status: ACCEPTED (2026-07-22 — all decisions ruled by David directly, session 74219a: `.` is illegal in every Chord label/key (all label kinds, one uniform rule); dotted keys "do not fit in Chord"; its own cross-cutting ADR, sequenced before ADR-253 because it feeds the renderer naming. Open-questions interview complete (same session): no platform-event carve-out — Chord never references platform events with dotted keys (verified zero `.story` usage; `if.event.*` is internal binding, not an author label); grammar change and fernhill + friendly-zoo migration land atomically. No Open Questions remain. Multi-ADR review (252/253/254) same session: 14/14 per-ADR, 0 hard contradictions; the only cross-ADR drift lived in the 253 stub (dotted example + missing pointer), fixed before this flip. Not implemented.)
 
 ## Amendment (2026-07-22, session 818d28): explicitly supersedes ADR-231 D1b

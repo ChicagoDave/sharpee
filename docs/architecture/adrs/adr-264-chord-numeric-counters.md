@@ -1,5 +1,8 @@
 # ADR-264: Chord numeric counters — a raisable named number
 
+**Planning**: IMPLEMENTED
+**Summary**: A counter is a declared named number: `define counter <name>` for the story, or a `counter <name>` line on an entity, with optional `starts` and `between`. `raise`, `lower` and `set … to` change it and clamp to the bounds without complaint. Conditions compare it in words or symbols. It is saved with the world. An entity's counter is named `<entity>'s <name>`.
+
 ## Status: ACCEPTED (2026-07-24) — a generic numeric-counter primitive for Chord: a named number an author can `raise`/`lower` and test in conditions, at **story or entity scope**, persisted as story state. Explicit `define counter` (`starts`/`between` optional), bounded mutations clamp silently, add/subtract-only, `counter` keyword; `use sanity` auto-declares its own counter (ADR-263). Spun off from ADR-263 Q-4. All Open Questions resolved via `/devarch:adr-interview` (2026-07-24). Not implemented.
 
 ## Parent: ADR-263 (`use sanity` raises a madness counter from `on` clauses — the forcing consumer; hunger does NOT need this, its severity is system-internal). Relates to: ADR-129/260/261 (the score ledger / `award` — identity-based and dedup, NOT additive), ADR-119 (`define machine` / `change to <state>` — discrete named states, not a number), ADR-262 (the banded-scalar crossing engine — a counter is exactly the kind of continuous scalar a meter bands over; A+B compose), ADR-254 (kebab story keys), ADR-257 (language versioning), ADR-236 (`on every turn` daemons, one source of raises).

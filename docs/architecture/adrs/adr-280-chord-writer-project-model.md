@@ -1,5 +1,8 @@
 # ADR-280: Chord Writer project model — typed artifacts, a default home, devkit-owned scaffolding
 
+**Planning**: IMPLEMENTED
+**Summary**: The project pane shows a story's files grouped by kind and never hides a file that fits no group. A new story defaults to `~/Documents/<Story Title>/` in a field the author can edit. `sharpee init` owns what a new project contains and the IDE calls it. After creating a story the IDE opens it. A folder name that already exists is refused.
+
 ## Status: ACCEPTED — **Amended A1** (2026-08-06, session daeb64): D2's app-owned `~/Documents/Chord/` home is **superseded**. New stories default to `~/Documents/<Story Title>/` and the location is an editable field, not a convention. D2's *reasoning* (the app owns a default so a writer never confronts a path picker) survives; the folder it named does not. Acceptance 6 stands unchanged. See **Amendment A1** at the foot of this document. (Original accept: 2026-07-28, session fda0f0 — David's accept-all after the full-family review; remaining questions deferred as non-blocking.)
 
 ## Date: 2026-07-27

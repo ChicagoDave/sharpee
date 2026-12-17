@@ -1,5 +1,7 @@
 # ADR-331: A rotation in Chord — one holder passed along an ordered group
 
+**Planning**: OPEN
+**Summary**: A draft Chord construct for a rotation: an ordered group where exactly one member holds a state and one statement passes it on, so the story cannot leave two holders or none. The shape is agreed; the spelling, and whether it is core or an extension, are not. Nothing is built.
 **Status**: **DRAFT** (2026-09-02, session 6a3da1). Not settled — David: *"I'm still not
 satisfied with the syntax. This may end up being a story specific extension."* The construct's
 shape (a two-sided pair over an ordered group, one holder, one statement to pass it) is the

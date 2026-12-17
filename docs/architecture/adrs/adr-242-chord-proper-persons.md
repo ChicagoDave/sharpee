@@ -1,5 +1,8 @@
 # ADR-242: Chord person identity — proper names, articles, and pronouns
 
+**Planning**: IMPLEMENTED
+**Summary**: `proper` is a person-only adjective that gives a bare name with no article. A `pronouns <word>` line sets `IdentityTrait.pronounSet`, and nothing is defaulted. `define pronouns` declares a new set of five forms, registered in lang-en-us. The article written on a `create` line means nothing.
+
 ## Status: ACCEPTED (2026-07-19, David, session b381db — both open questions ruled via interview: Q-1 block-with-named-rows definition spelling; Q-2 no injected default — by-number fallback stands, pronouns are declared. adr-review 13/13 post-interview; extendLanguage seam + second-table fixes folded.)
 
 ## Date: 2026-07-18

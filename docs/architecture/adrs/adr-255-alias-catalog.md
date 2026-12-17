@@ -1,5 +1,8 @@
 # ADR-255 Appendix — Standard-action message override alias catalog
 
+**Planning**: IGNORE
+**Summary**: Appendix to ADR-255: a table of the 748 message override aliases as generated on 2026-07-22. The live table is `packages/story-loader/src/message-alias-map.ts`. It holds no decision.
+
 > Companion to [ADR-255](adr-255-message-override-acl.md) **D7**. The complete
 > anti-corruption-layer alias set: one `<action>-<message-key>` alias for every
 > standard-action message id in `@sharpee/lang-en-us`. The chord `catalog.ts`

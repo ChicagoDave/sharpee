@@ -1,5 +1,8 @@
 # ADR-250: Chord phrasebook design — grammar, IR, resolution seam, variant state
 
+**Planning**: IMPLEMENTED
+**Summary**: Phrasebook grammar, IR (`StoryIR.phrasebooks`, in file order) and lookup. The loader registers one `phrasebook.template.<key>` evaluator for each key a book covers and the story does not define, and the engine's phrase render asks it before the platform template. Variant counters are kept per book and key in `TEXT_STATE`. Dotted keys are rejected. ADR-251 replaced `import phrasebook`.
+
 ## Status: ACCEPTED (2026-07-21 — David, "proceed", closing the Phase 3 gate of docs/work/adr-245-phrasebooks/plan.md: ACCEPTED flip + platform-change go-ahead in one. Zero Open Questions: the ADR-245 Q-2 dotted-key question was re-confirmed NOT legal ("we're not surfacing Sharpee constructs in Chord"); intent clarified (easier phrase blocks + predicated authorial voice; `use phrasebook` retained; default-phrasebook case named); adr-review clean after the used-book manifest-keys gap fix.)
 
 ## Date: 2026-07-21

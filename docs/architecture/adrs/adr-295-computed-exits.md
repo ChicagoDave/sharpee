@@ -1,5 +1,8 @@
 # ADR-295: Computed exits — world-model-owned traversal resolution
 
+**Planning**: IMPLEMENTED
+**Summary**: A movement command moves the actor once, and nothing redirects a finished move afterwards. An exit whose destination is worked out at the time is declared as trait data (its candidate rooms) with a resolver registered through `world.registerExitResolver`. `getExit` stays a plain lookup; `RoomBehavior.resolveExit` is called once per traversal, in the going action's execute phase. For such a direction the destination room's `entering_room` interceptors are not consulted.
+
 ## Status: ACCEPTED (2026-08-01, session f081ec) — written from the #207 design exchange; seam, Option A keying, and topology posture approved in conversation by David. `adr-review`ed the same day at 11/15 with two BLOCKER findings (interceptor destination-slot consultation undefined for computed directions; source-room reverse-derivation in `going-data.ts` breaks under redirects) and five SMALL, all folded (D7, D3/D4/D5 amendments, Acceptance 5–8, Implementation 2–3). Accepted by David on the folded result; implementation discussion held the same session.
 
 **Platform change, requires this ADR's acceptance before implementation** (project rule: platform changes are discussed first). Packages: `packages/world-model`, `packages/stdlib`. **Story change**: `stories/dungeo`.

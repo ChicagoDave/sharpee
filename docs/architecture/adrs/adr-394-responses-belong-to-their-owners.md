@@ -1,5 +1,7 @@
 # ADR-394: Responses belong to their owners: story traits classify, and noun dispatch in an action is refused
 
+**Planning**: IMPLEMENTED
+**Summary**: A response belongs to the thing that owns it. `is a <trait>` holds for entities that compose that story trait, and a classifier that names nothing is a compile error. A `define action` may not branch on which named thing was the object; that response goes on the thing. Refusals lead the action block. A story action that repeats a standard action's pattern is an error unless it removes the standard one. A thing that only holds a flag draws a warning. A story action runs no thing's own `on` clause. The gates that depend on the IR alone live in `validateIR`.
 **Status**: **ACCEPTED** (David, 2026-11-10, session 354c36). Rulings 1 and 2 were given in conversation; D3 to D8 are the recommendations David approved with "proceed" the same day. Not yet implemented: the work is `docs/work/chord-ownership-guards/plan-20261110-ownership-guards.md`.
 
 ## Date: 2026-11-10

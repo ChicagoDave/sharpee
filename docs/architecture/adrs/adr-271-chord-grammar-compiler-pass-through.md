@@ -1,5 +1,8 @@
 # ADR-271: Chord grammar compiler pass-through and defects
 
+**Planning**: IMPLEMENTED
+**Summary**: A `define action` scope line (`the <slot> must be reachable`, `visible` or `held`) gates the parse, and any other requirement word is the compile error `analysis.unknown-requirement`. The published `define action` examples are loaded by a test. Its builder method `fullPattern` was later retired by ADR-382.
+
 ## Status: ACCEPTED (2026-07-25) — first child of ADR-266 (D14). Ships **first and independently**: none of its work depends on direction (iv), and its three defects harm Chord authors today. Carries the umbrella's D10 (compiler pass-through), D11 (dropped scope constraint + analyzer validation), and D13 (`define verb`). Inherited Q-10 was resolved by owner ruling (2026-07-25, interview): narrow the docs (D4). No open questions remain.
 
 **COMPLETE (closing marker 2026-07-27, session 834109).** Phases 1–3 landed session b52717 (see the

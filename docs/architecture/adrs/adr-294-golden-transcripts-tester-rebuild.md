@@ -1,5 +1,8 @@
 # ADR-294: Golden transcripts — the transcript tester rebuilt on determinism
 
+**Planning**: IMPLEMENTED
+**Summary**: `@sharpee/transcript-tester` has two tiers over one `.transcript` grammar: a golden tier (a pinned `seed:` header plus a committed `.golden` recording, compared exactly, re-recorded only with `--bless`) and a small assertion tier. `[WHILE:]`, `[ENSURES:]`, `[NAVIGATE TO:]`, retries and `[OK: any]` are removed, and any failed directive fails the transcript. Commands use no pronouns. It applies to Sharpee's own transcript suites (Dungeo's walkthroughs); the author world has no golden tier (ADR-306). The explorer in D20 was superseded.
+
 ## Status: ACCEPTED (2026-08-01, session 06425d) and IMPLEMENTED (2026-08-01, commit `118cd95a` — the D12 arc completed as sequenced: handler-access discussion → ADR-293 Phase B → this rebuild). Drafted, feature-swept, interviewed (six questions resolved), and `adr-review`ed the same day (10/15 → 15/15 after three folds: Acceptance section, `.golden` format block, status wording); accepted by David on the folded result. Status-line updated 2026-08-02 (session 1d3b6f, ADR-293 Phase D plan-review fixup) — the previous wording still described implementation as not yet started.
 
 > **Amended 2026-08-20** (session c5bc96): **D21** — transcript commands never use

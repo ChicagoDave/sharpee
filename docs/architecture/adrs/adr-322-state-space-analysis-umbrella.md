@@ -1,5 +1,7 @@
 # ADR-322: State-Space Analysis (umbrella) — the layer split, the annotation rules, and the soundness contract
 
+**Planning**: IMPLEMENTED
+**Summary**: Umbrella for analysing what a story can reach. It fixes four layers that are never mixed, the rule that a declaration reinterprets and a claim asserts and nothing does both, that no annotation may only suppress, that a finding is real while a clean result within budget proves nothing, and that analysis reuses ADR-321's derivations. A claim's standing is authored and advisory by default. It decides no checks and no IDE surface; those came in later records.
 **Status**: **ACCEPTED** (2026-08-20, session 502b0b). Accepted as an umbrella: it
 settles the layering, the annotation rules, the budget, the soundness contract, the
 claim disposition, and the validation corpus. It authorizes no checks (D10), and

@@ -1,5 +1,7 @@
 # ADR-399: `change` to a platform state word writes the trait
 
+**Planning**: IMPLEMENTED
+**Summary**: `change <thing> to <word>` with a platform state word (`open`, `closed`, `locked`, `unlocked`, `on`, `off`, `lit`, `unlit`, `broken`, `whole`) writes the paired trait's field, from the same table `starts` reads (`story-loader/src/platform-state-writes.ts`), unless the thing declares that word as its own state. No key, fuel or power check runs and no event is emitted. A thing without the trait is a compile error, and a thing may not declare a state word of a trait it carries. On a switchable light the switch and the flame move together.
 **Status**: **ACCEPTED** (David, 2026-11-14, session a788a1. D1 to D5 are his ruling "a" on the design put to him that session; D6 and D7 are his "a" to the two questions that followed the mutation-verification pass, taken as "a" on both; the record was written at his "yes" to "Do you want the ADR written?". The code this record describes was built in the same session under those rulings.)
 
 ## Date: 2026-11-14

@@ -1,5 +1,7 @@
 # ADR-397: `never` is removed from the claims language
 
+**Planning**: IMPLEMENTED
+**Summary**: A claims block holds positive claims only: `never` is a parse error there, a claim's verdict is held or unproven, and `violated` is gone from the run-event wire. The written `never` claims were deleted. No Sharpee tool states that something can never happen in a story.
 **Status**: **ACCEPTED** (David, 2026-11-14, session 4c0c20: "a", accepting this record with its build plan, `docs/work/adr-397-remove-never-claims/plan.md`, and that plan's two file deletions. Written the same session at his direction: "b", abandon the ADR-396 build and take `never` out of the claims language.)
 
 ## Date: 2026-11-14

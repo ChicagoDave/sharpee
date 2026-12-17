@@ -1,5 +1,7 @@
 # ADR-355: The test tree is segmented, not one document
 
+**Planning**: IMPLEMENTED
+**Summary**: A story's test tree is stored as a directory beside the `.story` file, `<story-id>.tests/`: a `manifest.json` (version, story, seed) plus one segment file per run of cards between fork points. Each segment has a short opaque id that is its filename and names its parent, and every card has an id minted once. Labels shown to the author stay derived. Replaces ADR-307's single JSON file.
 **Status**: **ACCEPTED** (David, 2026-09-22, session a5d716) — all four open questions resolved by interview the same day, `adr-review` clean at 20/20, and the acceptance taken on that review. There is no Open Questions section, which is the condition ADR-0009 Decision 2 requires of an ACCEPTED record. D1 records David's ruling of 2026-09-22 (session a5d716): *"the branch json file can't be one tree....it has to be segmented."* Everything else here is measurement. **No implementation is authorized by this ADR in any state.** D1 through D5 settle that the single document is wrong, where the cuts fall, where segments live, what holds story-level state, and what identifies a segment.
 
 > **Landed (2026-09-30, session fd3ed7).** D1 through D5 and D7 landed on `feat/segmented-test-tree`, in Phases 1 through 3 of `docs/work/archive/segmented-test-tree/plan-20260929-adr-355.md` (commits `6ee74ad7e`, `f90faa177`, `f10e7b6f6`); per-phase evidence is recorded there. The Status line above is left as written. Where what landed differs from this record:

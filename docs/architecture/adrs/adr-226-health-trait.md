@@ -1,5 +1,8 @@
 # ADR-226: `HealthTrait` — The Unified Creature Life-State Model (ADR-223 Child A)
 
+**Planning**: IMPLEMENTED
+**Summary**: Creature life-state lives only in the data-only `HealthTrait`, with `HealthBehavior` deriving alive, conscious and can-act. `NpcTrait` and `CombatantTrait` hold no life-state, combatants require health, and `DestructibleTrait` is left out.
+
 ## Status: ACCEPTED (2026-07-15 — all three open questions resolved via interview; adr-review 15/15 clean after F1–F4 fixes). Graduates ADR-223 child **A**. Authorizes **no code** — implementation waits on a separate platform go-ahead under CLAUDE.md's discussion gate.
 
 > Child of **ADR-223** (Four-Layer NPC Separation), the **HEALTH** layer. Critical

@@ -2,6 +2,8 @@
 
 **Umbrella**: Sharpee and Chord Temporal Controls — `docs/work/temporal-controls/README.md`
 
+**Planning**: ABANDONED
+**Summary**: Proposed that a command's cost in turns be a number decided after the action runs. Never adopted; its Decision was superseded the same day by ADR-317, which keeps its Context as motivation.
 **Status**: DRAFT — **Decision section SUPERSEDED by ADR-317** (2026-08-14, same session);
 Context retained as ADR-317's motivation. Nothing here is authorized for implementation.
 Open questions below are unresolved and this ADR must not be flipped to ACCEPTED while

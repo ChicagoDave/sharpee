@@ -1,5 +1,7 @@
 # ADR-324: IDE error surfaces — one surface per error kind
 
+**Planning**: OPEN
+**Summary**: The IDE knows two kinds of error and no surface shows both: a compose diagnostic (from the Chord compiler, with a code and a span) and a runtime fault (an uncaught error from a running story). An underlined span must show its message on hover and its code on click, the bottom dock is removed, and every error must be readable where it is found. ADR-411 replaced where the Problems list and the game errors live (D2, D4) and how a fault is tested (D6).
 **Status**: **PROPOSED** (2026-08-22, session 0ebe30). Carries Open Questions, so it is
 DRAFT until they resolve. Acceptance does not authorize implementation; the implementing
 work is tracked as GitHub issues named in Acceptance.

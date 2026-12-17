@@ -1,5 +1,7 @@
 # ADR-395: Exploring tests run on test stories; real stories other than Dungeo do not gate
 
+**Planning**: IMPLEMENTED
+**Summary**: A test that searches a story's state space, or runs the derived tier over a story's clauses, runs on a test story under `test-stories/<story-id>/`, never on a real one. A test story has at most five rooms, is never published or used as a design input, and Claude writes it. Its `<story-id>.test-set.md` lists what it must cover and is the durable thing. Real stories other than Dungeo do not gate, and a plan does not cite `./sharpee test` on one as its floor.
 **Status**: **ACCEPTED** (David, 2026-11-11, session ece425: "yes", to the division and this record together. Written the same day at Phase 2 of `docs/work/small-test-stories/plan-20261111-small-test-stories.md`, on his ruling that the decision is worth a record. The decisions below are his rulings of 2026-11-11, given in conversation and on the plan's seven questions. Not yet built: Phases 3 to 7 of that plan.)
 
 ## Date: 2026-11-11

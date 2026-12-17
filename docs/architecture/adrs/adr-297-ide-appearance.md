@@ -1,5 +1,7 @@
 # ADR-297: IDE Appearance — Dual-Palette Dynamic Tokens + User Override
 
+**Planning**: IMPLEMENTED
+**Summary**: The IDE's own colours are one set of named tokens, each with a light and a dark value; a single-appearance colour literal in view code is a defect. The IDE follows the system appearance unless the author pins System, Light or Dark under View > Appearance, and the choice is app-wide and saved. Story and browser themes are separate (ADR-171, ADR-188).
 **Status**: ACCEPTED (2026-08-02, session 7dd736) — records a decision already
 partially shipped (dynamic tokens, 2026-07) and completes it (override menu,
 this session). Closes GH #129.

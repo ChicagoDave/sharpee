@@ -1,5 +1,8 @@
 # ADR-229: Interceptor Surface Completion — post-228 rulings
 
+**Planning**: IMPLEMENTED
+**Summary**: Refusals made during execute move into validate (taking off, wearing). The key is a slot hooks can see on lock and unlock. Core grammar gets talk/speak/chat/converse. A dispatch clause whose `while` gate is false falls through to the miss.
+
 ## Status: ACCEPTED (2026-07-16 — all five rulings by David, session 2c43df)
 
 ## Date: 2026-07-16

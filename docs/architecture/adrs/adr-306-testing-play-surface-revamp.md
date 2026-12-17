@@ -1,5 +1,7 @@
 # ADR-306: The Testing Play Surface Revamp — No Golden Path, Just a Tree of Transcripts
 
+**Planning**: IMPLEMENTED
+**Summary**: In the author's world there is no golden tier: a story's regression baseline is its test tree passing at the pinned seed, and golden recordings stay only in `@sharpee/transcript-tester` for Dungeo. The Testing tab is the one testing surface and playing in it writes the suite. Tests are the IDE's own files and the project pane does not list them. Any change to the tree on disk voids the last run's results. Window and pane sizes are session state. ADR-307 replaced the range-and-tick model.
 **Status**: ACCEPTED, SUPERSEDED IN PART by
 [ADR-307](adr-307-testing-tree-model-v2.md) (cutover landed 2026-08-10,
 session ed3730) — superseded: the range/tick model (design §3) and

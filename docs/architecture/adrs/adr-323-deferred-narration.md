@@ -1,5 +1,7 @@
 # ADR-323: Deferred narration — "say it later" as a prose-pipeline primitive
 
+**Planning**: OPEN
+**Summary**: Deferred narration: Chord declares which sources may be held back and the engine decides, in a new prose-pipeline stage between `filter` and `sort`. There are three levels (drop, defer, always), tension is an authored per-turn ratchet, a deferred line always lands within a bound, and at most one deferrable source narrates per turn. Accepted as scope only; the stage, the queue shape and the IR field are left to a child record.
 **Status**: **ACCEPTED** (2026-08-21, session 502b0b). Accepted as a **scoping** ADR:
 it settles what the primitive is, where it lives, the ladder, the tension model, the
 queue's unit, the horizon and the throughput cap. It does **not** specify the stage's

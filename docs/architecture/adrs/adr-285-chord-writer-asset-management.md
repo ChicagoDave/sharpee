@@ -1,5 +1,8 @@
 # ADR-285: Chord Writer asset management — images and audio as first-class citizens
 
+**Planning**: OPEN
+**Summary**: The IDE's Assets group would be an asset manager: thumbnails and audio preview, import that copies into `assets/` and offers to write the `define` line, and both kinds of mismatch shown (a file with no `define`, a `define` with no file). The missing-file check belongs in devkit's compose path so the Chord analyzer stays off the filesystem.
+
 ## Status: ACCEPTED (2026-07-28, session fda0f0 — David's accept-all after the full-family review; remaining questions deferred as non-blocking)
 
 ## Date: 2026-07-27

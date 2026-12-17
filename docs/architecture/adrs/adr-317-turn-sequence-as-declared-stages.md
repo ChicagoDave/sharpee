@@ -2,6 +2,8 @@
 
 **Umbrella**: Sharpee and Chord Temporal Controls — `docs/work/temporal-controls/README.md`
 
+**Planning**: OPEN
+**Summary**: Proposes that the turn be a declared list of named stages, each saying what must run before and after it, so a story can reorder them and the engine checks the order at load. Plugin priorities would become stages, Chord's `on every turn` would get its own stage, and a meta command would be a turn that ends early. A draft with open questions, not adopted; the engine's own named turn stages came later under other records.
 **Status**: DRAFT (2026-08-14, session 3da25e) — design in progress, **no implementation
 authorized**. Open questions below are unresolved; this ADR must not be flipped to ACCEPTED
 while they remain.

@@ -1,5 +1,8 @@
 # ADR-227: Death Triggers Use the Prescribed Logic Surfaces — no new mechanism
 
+**Planning**: IMPLEMENTED
+**Summary**: Every death goes through `killPlayer`, triggered from a surface the platform already has (transformer, interceptor, story action, scheduler, NPC combat, state machine); no new mechanism. Chord's forms are `kill the player`, `<dir> is deadly` and `deadly`.
+
 ## Status: ACCEPTED (2026-07-16 — all three open questions resolved via interview, accepted by David) — child of ADR-224
 
 ## Date: 2026-07-16

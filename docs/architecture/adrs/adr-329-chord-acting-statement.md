@@ -1,5 +1,7 @@
 # ADR-329: The Chord acting statement — `<actor> <verb> <object>`
 
+**Planning**: IMPLEMENTED
+**Summary**: A Chord statement that starts with a character's name and a verb (`the guards take the sword`) performs that standard action as that character, through ADR-328's execution entry, with the same validation, interceptors and events as a player's command. The verb is matched against the action's grammar, never guessed. A refused act does nothing and says what the action's own refusal says. `the player` cannot be the actor. A goal step is the same statement with the actor implied. `move` still only places a thing.
 **Status**: **ACCEPTED** (David, 2026-08-29, session aeade8 — "accepted"). Written
 2026-08-28 as ADR-328 D7's child ADR — the Chord surface for a character *performing* a
 standard action from story text. All four open questions were resolved through the

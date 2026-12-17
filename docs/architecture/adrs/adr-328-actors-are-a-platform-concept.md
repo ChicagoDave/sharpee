@@ -1,5 +1,7 @@
 # ADR-328: Actors are a platform concept
 
+**Planning**: IMPLEMENTED
+**Summary**: Anyone who acts, player or NPC, runs the same four-phase action under their own actor id, through one execution entry the engine owns that takes an action, entities and an actor with no parser. NPC-only action executors are retired. An unwitnessed NPC act changes the world, perception tags what the player witnessed, and the client decides what to show. Grammatical person is resolved per actor when text is rendered and never written into a template. The character layer decides and this path executes. Dungeo's five NPCs were rewritten onto it.
 **Status**: **ACCEPTED** (David, 2026-08-25, session 8ae644 — "flip ADR-328 to
 ACCEPTED"). Accepted as an umbrella: all three open questions were resolved via the
 rule-11a interview 2026-08-25 (dissolve NpcService, no compatibility layers; the Chord

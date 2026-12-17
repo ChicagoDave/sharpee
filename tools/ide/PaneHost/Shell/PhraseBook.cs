@@ -11,7 +11,7 @@
 // phrase's own key, so a thing's own text and a phrasebook entry add nothing to the
 // story-wide phrase's count.
 //
-// Public interface: PhraseBook.From, Rows, Sites, Declared; PhraseRow; PhraseSite.
+// Public interface: PhraseBook.From, Rows, Sites, Declared, DefaultLocale; PhraseRow; PhraseSite.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using PaneHost.Protocol;
@@ -62,8 +62,13 @@ internal sealed class PhraseBook
     /// </summary>
     public IReadOnlyList<PhraseRow> Declared { get; }
 
-    private PhraseBook(IReadOnlyList<PhraseRow> rows, IReadOnlyList<PhraseSite> sites, IReadOnlyList<PhraseRow> declared)
+    /// <summary>The story's default locale; "en-US" when the IR names none.</summary>
+    public string DefaultLocale { get; }
+
+    private PhraseBook(string defaultLocale, IReadOnlyList<PhraseRow> rows, IReadOnlyList<PhraseSite> sites,
+        IReadOnlyList<PhraseRow> declared)
     {
+        DefaultLocale = defaultLocale;
         Rows = rows;
         Sites = sites;
         Declared = declared;
@@ -128,7 +133,7 @@ internal sealed class PhraseBook
         }
 
         var declared = rows.Where(r => r.Locale == defaultLocale && r.Phrasebook is null && !r.Key.Contains('.')).ToArray();
-        return new PhraseBook(rows, sites, declared);
+        return new PhraseBook(defaultLocale ?? "en-US", rows, sites, declared);
     }
 
     /// <summary>Where a name starts, for telling whether two reports are of the same word.</summary>

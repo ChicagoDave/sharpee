@@ -1,5 +1,8 @@
 # ADR-284: Chord Writer publishing — a first-class Publish action for finished stories
 
+**Planning**: IMPLEMENTED
+**Summary**: `sharpee publish` makes a zip of the story's browser build with `index.html` at the root, and the IDE's Publish tab only calls it, so the terminal and the IDE produce the same file. Publish clears the story's output folder first. A story with no IFID is refused, and publish never mints one (ADR-309).
+
 ## Status: ACCEPTED — **IMPLEMENTED**, and **Amended A1** (2026-08-06, session daeb64): D1 and D2 shipped as `sharpee publish` plus a Publish tab. Acceptance 1's "customized Web Template" is read against the `browser/<storyId>.css` override that exists, NOT ADR-286's `.templates` DSL, which is unimplemented; Q-2 is answered (a right-panel tab). See **Amendment A1** at the foot of this document. (Original accept: 2026-07-28, session fda0f0 — David's accept-all after the full-family review; remaining questions deferred as non-blocking.)
 
 ## Date: 2026-07-27

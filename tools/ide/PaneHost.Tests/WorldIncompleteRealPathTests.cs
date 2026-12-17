@@ -643,7 +643,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             Assert.False(research.Candidates.IsVisible);
             Assert.Equal(5, window.WorldMap.RoomCount);
             // Still exactly one explainer, the tab's own, and the lists say why they are empty.
-            Assert.Equal(WorldResearch.TabExplainer, Assert.Single(Explainers(window)).Body);
+            Assert.Equal(WorldResearch.TabExplainer, Assert.Single(ExplainersOutsidePhrases(window)).Body);
             Assert.Equal("Build the story to answer these questions.", research.Candidates.PlaceholderText);
             Assert.Empty(research.Candidates.ListedRows);
 
@@ -961,16 +961,21 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
     private static List<ExplainerView> Explainers(Avalonia.LogicalTree.ILogical root) =>
         Avalonia.LogicalTree.LogicalExtensions.GetLogicalDescendants(root).OfType<ExplainerView>().ToList();
 
+    /// <summary>The window's explainers apart from the Phrases tab's: the two tabs that have one.</summary>
+    private static List<ExplainerView> ExplainersOutsidePhrases(ShellWindow window) =>
+        Explainers(window).Except(Explainers(window.PhrasesPane)).ToList();
+
     [Fact]
-    public Task research_has_exactly_one_explainer_above_its_content_and_no_other_tab_or_item_has_one() =>
+    public Task research_has_exactly_one_explainer_above_its_content_and_only_the_phrases_tab_has_another() =>
         HeadlessShell.RunAsync(() => WithToolchain(async () =>
         {
             var window = await LodgeWindowAsync();
             var research = window.WorldResearch;
 
-            // The whole window holds one explainer, and it is Research's: no other tab has one
-            // (the layout plan's R-5: only Research and its opened questions are drawn with one).
-            var only = Assert.Single(Explainers(window));
+            // Two tabs open with an explainer: Research (the layout plan's R-5) and Phrases
+            // (David, 2026-12-17). Each has one, and nothing else in the window has any.
+            Assert.Equal(PhraseGridView.Explainer, Assert.Single(Explainers(window.PhrasesPane)).Body);
+            var only = Assert.Single(ExplainersOutsidePhrases(window));
             Assert.Same(only, Assert.Single(Explainers(research)));
             // Above its content: Research's first child, in a row above the way back and
             // above each of the bodies it can show.
@@ -988,7 +993,7 @@ public sealed class WorldIncompleteRealPathTests : IDisposable
             foreach (var question in WorldResearch.Questions)
             {
                 Assert.True(research.Open(question));
-                Assert.Same(only, Assert.Single(Explainers(window)));
+                Assert.Same(only, Assert.Single(ExplainersOutsidePhrases(window)));
                 Assert.Equal(WorldResearch.Text(question), only.Heading);
                 Assert.Equal(WorldResearch.Explainer(question), only.Body);
                 Assert.Empty(Explainers(research.Candidates));

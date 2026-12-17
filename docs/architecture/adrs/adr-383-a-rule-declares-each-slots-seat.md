@@ -1,5 +1,7 @@
 # ADR-383: A grammar rule declares each slot's seat; the parser never guesses it
 
+**Planning**: IMPLEMENTED
+**Summary**: Each entity slot in a grammar rule declares its seat (direct, indirect and so on), held in the compiled slot record; the parser, dispatch, the acting statement and failure messages all read that record instead of guessing from position. Chord seats by slot name per action, and the standard grammar's seat tables travel in the stdlib manifest so `extend action` inherits them. The verb and preposition come from the rule's literal words. A story action answers a topic slot with `about` rows, and a text slot binds the words typed.
 **Status**: **ACCEPTED** (David, 2026-10-23, session 84f183: "yes", after the open-questions interview and `adr-review` 20/20 with nine findings folded). Q-1 resolved by David, 2026-10-23 ("a"); Q-2 resolved by David the same day ("looks good", `about` rows, after declining the first recommendation of a compile error: "We need a better solution"). Written 2026-10-23, session 84f183, on `chord-4-0`, from step 3 of the parser review's recommendation (`docs/work/parser-review/review-20261022.md`, root cause 3), standing on ADR-382 D9. It fixes C2, C4, C5, C6 and C7, removes the five seat tests, `primarySlotOf` and the slot-name guess, and settles the question ADR-382 D9 handed on (an optional slot takes a positional seat: yes). No implementation is authorized.
 
 ## Date: 2026-10-23

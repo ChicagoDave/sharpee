@@ -1,5 +1,8 @@
 # ADR-231: Player-Surface Contract Rulings — the phrasebook verification gaps
 
+**Planning**: IMPLEMENTED
+**Summary**: An error from an interceptor is a full message id and is never prefixed. Rule-level `.hasTrait()` is deleted and `.where()` scope gating stays. Every word of a name can be matched. Commands carry a typed topic field. Chord gets `starts <state>` and openables start closed. Actions get a persisted seeded random stream.
+
 ## Status: ACCEPTED (2026-07-17 — all six open questions ruled by David via interview, session 1befbd)
 
 ## Amendment 1 (2026-07-31, session ec1c25) — D2a: what "`.where()` function constraints" names

@@ -1,5 +1,8 @@
 # ADR-255: Standard-action message override via a curated kebab ACL
 
+**Planning**: IMPLEMENTED
+**Summary**: A story overrides a standard action's message with `override message <alias>` or `override messages <locale>`, never a dotted id. Aliases are `<action>-<message-key>`, every standard message has one, and a test pins the table against lang-en-us. The loader's `message-alias-map.ts` is hand-maintained and Chord's name list is generated from it (`./repokit aliases`). An override is the story-wide default: `on` refusals and per-entity phrases still win.
+
 ## Status: ACCEPTED (2026-07-22, session 818d28) — seven decisions ruled by David directly via the open-questions interview: dedicated `override message` / `override messages <locale>` constructs (D1, D2) with full `define phrase` body parity (D1); hand-maintained catalog on the `<action>-<message-key>` convention (D2 + Q-4a); all standard messages overridable (D3); Interface-Contract-3 split (D4) with loader-side completeness pinning (D5); story-wide-default precedence (D6); full 734-alias catalog authored in the companion appendix (D7). All Open Questions resolved (section removed); `adr-review` clean after three fixes (stale status line, missing Acceptance section, decision ordering). Not implemented.
 
 ## Date: 2026-07-22

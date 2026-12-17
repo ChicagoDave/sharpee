@@ -14,7 +14,7 @@
 //
 // ITS PARTS: chrome band, the editor over its tab bar, one right-hand column, and a status
 // bar (ADR-411 D1, D2). The column is three groups (ShellWindow.RightColumn.cs): Project
-// and Index (ShellWindow.TopGroup.cs); the work tabs Play, Tests, World, Build, Docs and
+// and Index (ShellWindow.TopGroup.cs); the work tabs Play, Tests, World, Phrases, Build, Docs and
 // Publish, the real web panes and the World map among them; and the report group
 // (ShellWindow.ReportGroup.cs). It began as a mirror of MainWindow.swift; the rail, the
 // left pane and the bottom panel that mirror had are gone.
@@ -407,6 +407,8 @@ public partial class ShellWindow : Window
             // Folds and unfolds the top group; it was "Project Pane" while the list had a
             // pane of its own on the left (ADR-411 D2).
             Item("Project and Index", "Cmd+D1", () => SetTopGroupOpen(!TopGroupOpen)),
+            // The Phrases grid in a window; no key of its own yet (issue 897).
+            Item("Phrases…", null, OpenPhrasesWindow),
             Separator(),
             Item("Word Wrap", null, () => Editor.WordWrap = !Editor.WordWrap),
             Separator(),
@@ -2834,7 +2836,7 @@ public partial class ShellWindow : Window
     /// (<see cref="TopTab"/>). A game error is explained in the report group's Game errors
     /// tab (ADR-411 D6).
     /// </summary>
-    internal enum RightTab { Play, Tests, World, Build, Docs, Publish }
+    internal enum RightTab { Play, Tests, World, Phrases, Build, Docs, Publish }
 
     /// <summary>Total page→host messages received this run, across all handlers.</summary>
     private int PaneMessageCount => _paneMessages.Values.Sum();
@@ -2856,6 +2858,7 @@ public partial class ShellWindow : Window
         PublishPane.IsVisible = tab == RightTab.Publish;
         DocsWeb.IsVisible = tab == RightTab.Docs;
         WorldPane.IsVisible = tab == RightTab.World;
+        PhrasesHost.IsVisible = tab == RightTab.Phrases;
         _rightTab = tab;
         PersistLayout();
         return Task.CompletedTask;

@@ -1,5 +1,7 @@
 # ADR-391: `core` names its contract — a barrel of 71, not 241, and no dead subsystems
 
+**Planning**: IMPLEMENTED
+**Summary**: `@sharpee/core`'s root barrel is a named export list: every symbol another package imports, and nothing else. Its dead subsystems and the unused halves of live files are deleted. `EventDataRegistry` entries count as live because other packages add to them by declaration merging, and the file says so. `event-helpers.ts` and the event model are recorded as debt and not decided here.
 **Status**: **ACCEPTED** (David, 2026-11-03, session 99293e — "accept", after the rule-11a interview resolved Q-1 (a, the named list), Q-2 (a, test-only guards go with their cases) and Q-3 (neither — "getUntypedEventData is worse than `any`" and "none of those types match any kind of DDD pattern", so `event-helpers.ts` stays untouched and the event model is recorded as debt, D8), and `adr-review` returned 17/17 after three citation folds. Written 2026-11-02 the night the refactoring survey resumed on the packages its September pass left queued; David: "Go" to the ADR, the interview, the review, and the issue. Acceptance authorizes no implementation by itself (D7): its own plan on `main` at David's call; D2's deletion list and D3's trim table are confirmed by David before their phases run. Filed as GitHub issue #642; the D8 debt as #643.)
 
 ## Date: 2026-11-02

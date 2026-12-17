@@ -1,5 +1,7 @@
 # ADR-398: Pulling and the press are generic verbs
 
+**Planning**: IMPLEMENTED
+**Summary**: `PullableTrait` is a marker with no fields, and a pull succeeds every time. A thing can be pulled or pressed when it carries the word or has a clause that says what that does. A push with a direction still needs `pushable`. A press on a clause alone does not toggle a switch. The words `pullable` and `pushable` stay, and a thing with the word and no clause answers with the stock line. The `already_pulled` and `nothing_happens` lines are retired.
 **Status**: **ACCEPTED** (David, 2026-11-14, session aa8202: "yes", to "Do you accept ADR-398 as written, D4 included?". Written the same session at his "yes, write the ADR". D1 to D3 and D5 are his rulings of that session, quoted where they were given; D4 was Claude's call, accepted with the record. The code this record describes was built in the same session under those rulings.)
 
 ## Date: 2026-11-14

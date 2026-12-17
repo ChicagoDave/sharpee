@@ -1,5 +1,8 @@
 # ADR-246: Chord perception predicates — `can see` / `can reach` on the real services
 
+**Planning**: OPEN
+**Summary**: Chord's `can see` and `can reach` ask the world's real visibility and reach services, so hiding, darkness and closed containers count, and a per-observer override (night-vision) must work. Also decided: a `cannot see` spelling, a `hidden` state adjective, and per-sense rules for what breaks concealment.
+
 ## Status: ACCEPTED (2026-07-19 — all three open questions ruled by David via interview, session 7692ef: both surfaces ship (`cannot see` + `hidden` state adjective); full perception (darkness counts, no carve-outs) with the per-observer override hook required both directions — night-vision goggles named as an acceptance scenario; `can reach` upgrades in the same pass. adr-review 11/13 same-session: ready as a decision record; both FAILs are companion-scope — implementation gated on the design-level companion (grammar productions, delegation shapes, goggles surface, parse-negative fates incl. two-word `can not`) plus David's explicit go-ahead.)
 
 ## Date: 2026-07-19

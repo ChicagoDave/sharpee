@@ -1,5 +1,8 @@
 # ADR-248: RESTART delegates through platform events — client reboot, not in-place rebuild
 
+**Planning**: IMPLEMENTED
+**Summary**: On RESTART the engine prints the acknowledgment and stops with reason `'restart'`; the client boots a fresh engine, world and story. A story module exports only `createStory()`, `initializeWorld` runs once per instance, and a story keeps no changeable state at module level. The autosave is deleted when the restart is confirmed.
+
 ## Status: ACCEPTED (2026-07-20 — all four Open Questions resolved via interview, session 171837; adr-review gaps folded in with David's OK)
 
 ## Date: 2026-07-20

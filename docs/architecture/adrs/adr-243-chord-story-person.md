@@ -1,5 +1,8 @@
 # ADR-243: Chord Story Person — first/second/third narration
 
+**Planning**: OPEN
+**Summary**: A story header line `narration: first person`, `second person` or `third person`, defaulting to second. The `{You}` marker would follow it, 124 literal "You" lines in lang-en-us would move to marker form, and third person needs `pronouns` or `proper` on the player. Tense is out of scope.
+
 ## Status: DRAFT (all questions resolved 2026-07-19 — pending ACCEPTED flip)
 
 ## Date: 2026-07-19

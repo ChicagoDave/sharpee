@@ -1,5 +1,8 @@
 # ADR-278: Relations (exploratory umbrella — Sharpee 5.0.0 / Chord 3.0.0 candidate)
 
+**Planning**: IGNORE
+**Summary**: An exploration of author-declared relations between entities, in the Inform 7 sense. Its Decision section says "None", and no child ADR followed. `WorldModel` has a relationship store that nothing uses.
+
 ## Status: EXPLORATORY (2026-07-27, session 7ca178) — no commitment. Maps the design space for an author-facing relations feature (declared, constrained, queryable entity-to-entity relationships in the Inform 7 sense). Candidate anchor feature for the next major pair (Sharpee 5.0.0 / Chord 3.0.0, lockstep via `tsf version`). If pursued, this becomes an UMBRELLA ADR: child ADRs carry the decisions and implementation; this document is never implemented directly.
 
 ## Date: 2026-07-27

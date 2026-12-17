@@ -1,5 +1,7 @@
 # ADR-311: The Visual Novel Client — a Renderer of Character State, Not a Second Platform
 
+**Planning**: OPEN
+**Summary**: A visual novel would be a client that renders character state from ADR-310, not a second story format. Portraits are declared per psychological state, the wire carries state and never filenames, choices are an input mode beside the parser, and the platform ships no art. Draft with six open questions; nothing is built.
 **Status**: DRAFT (2026-08-11, session c86356 — six open questions below.
 Consumes ADR-310, which is itself DRAFT; this ADR is not implementable ahead of
 it. No implementation authorized.)

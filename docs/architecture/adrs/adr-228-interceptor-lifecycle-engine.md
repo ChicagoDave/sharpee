@@ -1,5 +1,8 @@
 # ADR-228: Interceptor Lifecycle Engine — the ADR-118 contract becomes a mechanism
 
+**Planning**: IMPLEMENTED
+**Summary**: Interceptor hooks run through one stdlib lifecycle engine driven by a descriptor per action. Validate hooks can only veto, `onBlocked` returns `{override, emit}`, every command entity is consulted in a fixed order, and the per-item loop covers several objects. The registry drives Chord's load-time check of gerunds.
+
 ## Status: ACCEPTED (2026-07-16 — all forks ruled by David, session 3ed9fb) — refines ADR-118
 
 ## Date: 2026-07-16

@@ -1,5 +1,7 @@
 # ADR-321: The World Index — Map, Reach, Incomplete
 
+**Planning**: IMPLEMENTED
+**Summary**: The IDE's World tab has three views (Map, Reach and Incomplete), all derived from the compiled Story IR by a static pass in `packages/world-index` with no engine run, modelling what the loader would build. Reach honours locks and other obstacles. Incomplete lists things the prose names that the story never makes, as candidates and not defects, so it does not badge the tab; an author can dismiss one, and the dismissal is kept with the story. The derivation runs off the main thread.
 **Status**: ACCEPTED (2026-08-19, session 317706) — all six open questions resolved by
 interview, `adr-review` findings addressed, flipped with David's approval. Acceptance does
 not authorize implementation; the implementation plan is a separate step.

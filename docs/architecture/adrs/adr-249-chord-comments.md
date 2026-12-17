@@ -1,5 +1,8 @@
 # ADR-249: Chord comments — top-level `##` lines only
 
+**Planning**: IMPLEMENTED
+**Summary**: Chord's only comment is a `##` line at the top level between constructs, with a blank line before and after (the top of the file excepted). There are no end-of-line comments, and a `##` line inside any block is an error or plain prose.
+
 ## Status: ACCEPTED (2026-07-20 — all six syntax rulings made by David in-session 99aee6; adr-review 13/13 same session; ACCEPTED flip + platform go-ahead given by David same session, Phase 0a gate of docs/work/adr-245-phrasebooks/plan.md)
 
 ## Date: 2026-07-20

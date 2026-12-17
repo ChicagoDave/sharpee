@@ -1,5 +1,7 @@
 # ADR-377: State machines are core: `define machine` needs no `use` line
 
+**Planning**: IMPLEMENTED
+**Summary**: State machines are core Chord, as NPCs are: `define machine` needs no `use state-machines` line, and that line is removed from every story. The loader's core path registers one `StateMachinePlugin` per story, outside the extension registry, and a vehicle's built-in machine runs as a phase of that plugin after the story's machines each turn.
 **Status**: **ACCEPTED** (David, 2026-10-17, session 32f84f: "fix and accept", after the four-record `adr-review` of ADR-366, 375, 376 and this record returned READY WITH CLARIFICATIONS with two findings here, both folded: D4's corpus list gained the two files it missed and Scope gained `packages/world-index`; AC-1's third clause now measures the core registration with a Chord fixture, since Dungeo never enters the loader. ADR-215 stamped in the same change). History: written DRAFT the same day, session 95606b (David: "we should merge state machine usage into the base system", then "at some point, we don't need to hold to older ADRs and can supersede them"). No open questions. Lands as Slice 0 of Chord 4.0 plan Phase 11.
 
 **Scope**: `packages/chord` (the `state-machines` manifest, the analyzer's gate, `chord.ebnf`), `packages/story-loader` (the extension registry and the core plugin registration), `packages/plugin-state-machine` (the vehicle phase, ADR-366 D5e), `packages/world-index` (one test source writes the line), the stories and fixtures that write `use state-machines`, `website/src/app/chord`

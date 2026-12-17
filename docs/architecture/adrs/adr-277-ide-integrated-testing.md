@@ -1,5 +1,8 @@
 # ADR-277: IDE integrated testing (transcript runner, walkthrough chains, transcript authoring)
 
+**Planning**: IMPLEMENTED
+**Summary**: `sharpee test --json` streams one JSON event per line as the run happens, typed in `@sharpee/ide-protocol` (`run-events.ts`, schema version 2), and accepts a `.story` file. A test that cannot load is reported as an error and never skipped. The IDE's Testing tab is a web bundle that imports those types. The `.transcript` editing, recording and `walkthroughs/` parts were retired by ADR-307's test tree.
+
 ## Status: ACCEPTED (2026-07-27, session 8a8c83) — test results become an NDJSON wire contract in `ide-protocol` emitted by `sharpee test --json` (D1); the IDE gains a right-panel Test tab, ⌘U (D2); walkthrough chains live in top-level `walkthroughs/`, filename order, bare runs stay `tests/`-only (D3); `.transcript` is an editable document type with line-classifier highlighting (D4); recording is a follow-on phase over a new turn-events bridge, `[OK]`+comment capture (D5). Open Questions resolved by `adr-interview`; `adr-review` 14/15 → **15/15** after two folds (bare-run semantics; type-only ide-protocol import).
 
 ## Status: IMPLEMENTED (2026-07-27, session 8a8c83 — same-day, all four phases of `docs/work/adr-277-ide-testing/plan.md`)

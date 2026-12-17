@@ -378,9 +378,9 @@ public sealed class PublishRouteTests : IDisposable
                 await window.BuildAsync();
                 Assert.True(window.PublishPane.CanPublish);
                 Assert.Contains("Publish", window.RightTabs.Tabs);
-                // Six work tabs: the Diagnosis tab went with ADR-411 D6, and the Index is in
-                // the top group (D2).
-                Assert.Equal(6, window.RightTabs.Tabs.Count);
+                // Seven work tabs: Phrases is the seventh (ADR-415 D5). The Diagnosis tab went
+                // with ADR-411 D6, and the Index is in the top group (D2).
+                Assert.Equal(7, window.RightTabs.Tabs.Count);
 
                 var zip = Path.Combine(_scratch, "lodge.zip");
                 await window.ShowRightTabAsync(ShellWindow.RightTab.Publish);

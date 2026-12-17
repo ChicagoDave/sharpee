@@ -1,5 +1,8 @@
 # ADR-292: The testability contract and bounded outcome search
 
+**Planning**: ABANDONED
+**Summary**: A draw ledger, bounded outcome search as the main author tool, and a `@sharpee/skein` package. Never built; ADR-293 made forcing the main tool and search a fallback, and left the Chord surface undecided.
+
 ## Status: SUPERSEDED IN PLACE by [ADR-293](adr-293-choice-points-per-point-streams.md) (2026-08-01, session 9f136f) — **do not implement.** Never accepted; nothing here was built. ADR-293 carries forward, in substance: complete testability as a checkable contract rather than an unfalsifiable goal, draws exposing a finite enumerable outcome space, outcome randomness separated from presentation randomness, and forking that executes the real engine rather than modelling it. What it replaces: the draw ledger as an interface on the seed authority, bounded outcome search as the *primary* author instrument (ADR-293 makes forcing primary and search a first-firing fallback, on this ADR's own measurement of ≈623 nodes/second), and the `@sharpee/skein` package that existed to hold the searcher. The Chord surface here (D11–D13) is deliberately **not** carried forward — see ADR-293's "Deferred, not decided": specifying an authoring surface ahead of the substrate is what these decisions did wrong.
 
 ## Historical status: DRAFT (2026-07-31, session 8a8dd0) — all five Open Questions resolved by interview (Q-1 by measurement, Q-2/Q-4/Q-5 by ruling, Q-3 by ruling); awaiting review and the acceptance decision. **Platform change** (`packages/core`, `packages/engine`, `packages/chord`, `packages/parser-en-us`, `packages/stdlib`, `packages/transcript-tester`, and a new `packages/skein`) and **story change** (`stories/dungeo`), neither approved yet.

@@ -1,5 +1,8 @@
 # ADR-239: Chord topic conversation — exposing ask/tell topics to on-clauses
 
+**Planning**: IMPLEMENTED
+**Summary**: An entity's ask/tell topics are one `define topics for <entity>` table. Rows are `about the <entity>` or `about "<text>"`, with comma aliases. Matching is exact lookup after normalizing, overlaps are compile errors, a hit owns the whole response, and the plain `on asking it` clause only catches misses.
+
 ## Status: ACCEPTED (2026-07-18 — all three open questions ruled by David, session d02586; adr-review 13/14 post-flip, AC enumeration + stale-ref fixes applied; D3 AMENDED same day by David — `define topics for <entity>` table block supersedes the clause-header spelling)
 
 ## Date: 2026-07-18

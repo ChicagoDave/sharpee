@@ -1,5 +1,7 @@
 # ADR-320: Conversation and Complex Dialogue — The Other Side of NPC Agency
 
+**Planning**: IMPLEMENTED
+**Summary**: Conversation that reads the character model. A conversation is a scene with participants and a floor; an exchange is a named moment whose responses overlay the topic table while it is open. `define topics` stays the authoring surface and a simple story's table works unchanged. Everything is authored and deterministic, with no generated text. NPCs can open scenes and interrupt by strength, repetition and recency are words and not numbers, and a thread's `on parting` renders whenever it is parked. Scenes survive save and restore.
 **Status**: ACCEPTED (2026-08-16 — ten open questions resolved by interview, review
 findings addressed, flipped with David's approval, session 02073f). No implementation
 authorized by acceptance; the implementation plan is a separate step.

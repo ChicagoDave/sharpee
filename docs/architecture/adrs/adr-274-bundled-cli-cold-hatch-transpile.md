@@ -1,5 +1,8 @@
 # ADR-274: The bundled CLI cannot cold-transpile a hatched story
 
+**Planning**: ABANDONED
+**Summary**: Fixed a hang when the bundled CLI transpiled a story's hatch module, by keeping esbuild out of the bundle and raising `HatchTranspileError`. ADR-361 removed hatches, so there is nothing left to transpile.
+
 ## Status: ACCEPTED (2026-07-25) — defect ADR, found during ADR-273's Phase 4 verification. Q-1 (fix route) resolved same day via interview: esbuild external (route (a)); adr-review 13/13 after SMALL fix (D2 error named).
 
 ## Parent: none (standalone platform defect). Relates to ADR-259 D6 as amended 2026-07-23 (hatch modules resolve to authored TS, transpiled at load — the amendment that introduced the defect), ADR-187 (repokit owns the CLI bundle), ADR-180 (devkit as author tool), ADR-252 D2 (a story needs no package.json/tsconfig — the promise the transpile path serves).

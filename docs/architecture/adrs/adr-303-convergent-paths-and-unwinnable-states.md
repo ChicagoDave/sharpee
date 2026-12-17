@@ -1,5 +1,7 @@
 # ADR-303: Convergent Paths and Unwinnable States
 
+**Planning**: ABANDONED
+**Summary**: Assertions about paths that converge and about states a story cannot be won from. Never accepted or built; superseded on 2026-08-20 by `docs/proposals/state-space-analysis.md`.
 **Status**: **SUPERSEDED** (2026-08-20, session c5bc96) by
 `docs/proposals/state-space-analysis.md`, which covers this ADR's subject at a
 higher altitude and with the prior art this document was drafted without. **Never

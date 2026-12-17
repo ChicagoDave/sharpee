@@ -1,5 +1,8 @@
 # ADR-240: Live derived state — point-of-use evaluation replaces recompute-and-stamp
 
+**Planning**: IMPLEMENTED
+**Summary**: A derived world property is worked out when it is read and never cached. One per-world registry, `world.registerEvaluator` and `world.evaluate`, serves blocked exits, their messages and `dark while`. No new list of events that invalidate a cache may be added anywhere.
+
 ## Status: ACCEPTED (2026-07-18 — all three open questions ruled by David, session 80ff54: one generic per-world evaluator registry in world-model; ALL blocks through the seam; D4 deletion list audit-confirmed complete. adr-review 15/15 post-interview.)
 
 ## Date: 2026-07-18

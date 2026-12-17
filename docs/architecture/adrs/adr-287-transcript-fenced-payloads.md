@@ -1,5 +1,8 @@
 # ADR-287: Transcript grammar — literal text blocks
 
+**Planning**: IMPLEMENTED
+**Summary**: In a `.transcript`, a block from a column-0 `text` line to a column-0 `end text` line after `[OK]` or `[OK: contains]` holds literal expected text. Storage keeps every byte; matching uses the runner's normalized comparison. `end text` alone at column 0 is reserved and cannot be escaped, and a collision always fails validation. Backtick fences are not supported.
+
 ## Status: ACCEPTED (2026-07-28, session 2f31b0) — reopened and re-decided under the 2026-07-27 acceptance note's delimiter revisit, then interviewed (1 question resolved) and reviewed clean. Previously ACCEPTED 2026-07-27 with backtick fences; that form is superseded below and does not ship.
 
 ## Date: 2026-07-27 (delimiter reopened and re-decided 2026-07-28)

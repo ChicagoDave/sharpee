@@ -1,5 +1,8 @@
 # ADR-234: Chord Door Loading — `through` exit sugar
 
+**Planning**: IMPLEMENTED
+**Summary**: A door is wired only by the exit line `<dir> to <room> through <door>`, and the reverse is the opposite direction. A door has exactly two rooms, starts closed, and starts locked when lockable. `, one-way` is reserved. Single-entity configs drop their keyword (`lockable with the iron key`).
+
 ## Status: ACCEPTED (2026-07-17 — all four open questions ruled by David, session 615882; adr-review 15/16, fixes applied pre-flip)
 
 ## Date: 2026-07-17

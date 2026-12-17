@@ -137,7 +137,7 @@ public sealed class ReportGroupRouteTests : IDisposable
             foreach (var gone in new[] { "BottomPanel", "BottomTabs", "BottomText", "BottomSplitter", "BottomToggle", "DiagnosisPane" })
                 Assert.Null(window.FindControl<Control>(gone));
             Assert.Equal(
-                new[] { "Play", "Tests", "World", "Build", "Docs", "Publish" },
+                new[] { "Play", "Tests", "World", "Phrases", "Build", "Docs", "Publish" },
                 window.RightTabs.Tabs);
             // The editor's column holds the tab bar and the editor, and nothing under them.
             var editorColumn = window.FindControl<Grid>("EditorColumn")!;

@@ -1,5 +1,8 @@
 # ADR-247: `getContents()` includes worn items by default (opt-out, not opt-in)
 
+**Planning**: IMPLEMENTED
+**Summary**: `world.getContents()` returns everything a holder directly contains, worn items included, with no filter option. `getCarriedAndWorn(holderId)` gives the carried and worn lists. `includeWorn` and `ClothingTrait` are deleted. A query returns everything by default.
+
 ## Status: ACCEPTED + IMPLEMENTED (2026-07-20 accepted, session 17e36e — all three Open Questions resolved via interview. Amended 2026-07-21, session 99aee6: Q2's full-census audit clause SUPERSEDED by David's ruling — targeted actor-scoped audit instead; see Decision. IMPLEMENTED 2026-07-21, session 99aee6, on David's go-ahead: filter deleted, getCarriedAndWorn added, includeWorn + ClothingTrait removed, 60-site audit at docs/work/adr-247-getcontents-worn-default/audit.md; all package suites + dungeo chain + fernhill green, --browser build clean.)
 
 ## Date: 2026-07-20

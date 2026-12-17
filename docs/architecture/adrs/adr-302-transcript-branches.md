@@ -1,5 +1,7 @@
 # ADR-302: Transcript Branches — Testing Authored Variation
 
+**Planning**: IMPLEMENTED
+**Summary**: A story's tests form a tree: each test has one parent, a shared prefix runs once, a child's starting state is re-executed and never restored, and a test that could not be reached is reported apart from one that failed. The tree runs in `@sharpee/branch-tester`; `@sharpee/transcript-tester` is frozen and serves Dungeo and Sharpee's own transcripts for good. In the tree world every test is a branch and there are no unit tests. ADR-307 replaced the `continues:` files with one tree document per story.
 **Status**: **ACCEPTED**, SUPERSEDED IN PART by [ADR-307](adr-307-testing-tree-model-v2.md) (cutover landed 2026-08-10, session ed3730) — superseded: D1's `continues:`-file at-rest representation *for the Chord/IDE testing world*, whose tree now serializes as one JSON document (`<story-id>.tests.json`); the transcript grammar, parser/serializer, and stem-rename cascade are deleted from `@sharpee/branch-tester`. The tree SEMANTICS this ADR decided (one parent, shared prefixes run once, unreached vs failed) live on in the document walker. `@sharpee/transcript-tester`'s hand-authored text world is untouched.
 *Original acceptance*: 2026-08-05, session 5113ca — all ten questions resolved by interview and review, `adr-review` clean on re-check.
 **Date**: 2026-08-05 (session 5113ca)

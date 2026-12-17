@@ -1,5 +1,7 @@
 # ADR-318: The Normative Layer — What a Character Will Not Do
 
+**Planning**: IMPLEMENTED
+**Summary**: The character model's normative layer, over ADR-310: five forces arbitrated each turn, with the strongest winning unless the character's declared `temperament` reorders them. Principles use a closed vocabulary of act categories, obligations compile to standing goals, and colliding principles resolve by `except` or by paralysis. `honor` is tied to who is in the room, guilt records what the arbiter overrode, and a lie ledger pins what a character has claimed. All of it is saved with the character trait, and none of it is shown to the player.
 **Status**: ACCEPTED (2026-08-15, session 00aaa0 — marked accepted by David
 after the open-questions interview resolved all six questions the same day
 (1 by D3 `temperament`, 2 by D4/D7, 3 and 4 by D8, 5 by D12a, 6 by D9's

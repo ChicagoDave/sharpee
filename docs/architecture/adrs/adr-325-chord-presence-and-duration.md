@@ -1,5 +1,7 @@
 # ADR-325: Chord places and timers — possessive location, `offstage`, region landings, and named-turn timers
 
+**Planning**: IMPLEMENTED
+**Summary**: Chord presence and duration. `<entity>'s location` is a place and always means the containing room. `move <entity> offstage` gives a thing no location while it stays in the world. A `define timer` block names its turns as states, steps one per turn once started and ends in `expired`, and a story never writes a number about one. `set <tally> to <n>` is the one absolute write to a counter. A region can declare where something put in it lands. `kill the player` takes an inline body.
 **Status**: **ACCEPTED** (David, 2026-08-23, session 48e73d — "accept the ADR and file
 the issues"). Proposed earlier the same day; revised twice after `adr-review` (final pass
 19/19) and a long syntax conversation. No Open Questions. Implementation is authorized

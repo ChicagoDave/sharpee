@@ -1,5 +1,8 @@
 # ADR-252: `.story` as a first-class browser build input
 
+**Planning**: IMPLEMENTED
+**Summary**: A bare `.story` builds to a browser app with no `package.json` and no flag. Title, id, version, author and client settings (`client:`, `theme:`, `template:`, `themes:`, `default-theme:`, `storage-prefix:`) come from the story header through the IR. A folder holds a Chord story or a TypeScript story, never both. devkit owns the one browser build and repokit calls it.
+
 > **Supersession note (2026-07-28, session fda0f0)**: the `template:`
 > header field from the 2026-07-22 amendment (the template half only) is
 > **superseded by ADR-286** (the template DSL) — retired unimplemented.

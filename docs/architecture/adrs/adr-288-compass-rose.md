@@ -1,5 +1,8 @@
 # ADR-288: The compass rose — an exits channel, a default renderer, and the first input-originating surface
 
+**Planning**: ABANDONED
+**Summary**: A platform `exits` channel and a default clickable compass rose. Withdrawn the day it was written: the author makes the channel and supplies what shows it (Web Extensions, issue 197). Its one ruling likely to carry over is that a click submits an ordinary command string.
+
 ## Status: SUPERSEDED IN PLACE (2026-07-28, session aaa5bb) — do not implement.
 
 > **This ADR was overtaken while being written.** Its two core decisions — a

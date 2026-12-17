@@ -1,5 +1,8 @@
 # ADR-276: Chord compile is authoritative for every source-derivable error (the stdlib manifest)
 
+**Planning**: IMPLEMENTED
+**Summary**: Any author error that can be worked out from the `.story` source plus facts about stdlib is a compile diagnostic with a span, reported all at once and not at load. The facts ship in a generated, staleness-checked `packages/chord/src/stdlib-manifest.ts`, keyed by locale. Chord still imports no platform package. ADR-389 put the IR's rules in one `validateIR`, which the loader calls once.
+
 ## Status: ACCEPTED (2026-07-27, session 332f30) — all three open questions resolved via the open-questions interview same day: Q-1 **full census, one arc** (one end-of-arc audit; ADR-258 implementation waits on the whole census), Q-2 **locale-keyed manifest from day one** (`en-US` sole entry), Q-3 **declarative setting-schema table owned by story-loader** (loader and generator consume one source). adr-review **15/15** after two SMALL fixes (corpus-green no-false-positives gate; D4 defines the record shape, ADR-258's `--json` is its transport). **IMPLEMENTED** (2026-07-27, sessions 332f30 + 834109, branch `adr-276-p1`, Phases 1–8) — census re-audited: all 50 `loader.ts` `LoadError` sites are backstops (41) or D5 residue (9), no third category; see the Implementation addendum. Next: ADR-258's D5 amendment (Acceptance item 9).
 
 ## Date: 2026-07-27

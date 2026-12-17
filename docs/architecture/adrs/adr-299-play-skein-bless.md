@@ -1,5 +1,7 @@
 # ADR-299: Play–Skein–Bless — the IDE's Testing Paradigm Adopts the Inform 7 Skein
 
+**Planning**: ABANDONED
+**Summary**: A skein in the IDE: a `.skein` file of play branches with blessing and its own verifier. Superseded by ADR-300 two days later, and its code was removed on 2026-08-06.
 **Status**: **SUPERSEDED** (2026-08-04, session c42886) by **ADR-300**, which
 retires the `.skein` artifact and the second verification engine.
 **Code removed 2026-08-06** (session 322542, branch `feat/adr-301-testing-tab`):

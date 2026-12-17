@@ -1,5 +1,8 @@
 # ADR-237: Loader–helpers boundary — `@sharpee/helpers` is author-facing only
 
+**Planning**: IMPLEMENTED
+**Summary**: No platform package may depend on `@sharpee/helpers`. The story-loader builds entities by composing traits directly. `connectRooms(room1, room2, direction, doorId?)` is the only code that wires an exit, with or without a door.
+
 ## Status: ACCEPTED (2026-07-18 — all four open questions ruled by David, session d02586; adr-review 12/15, D4 door-side contract fix applied pre-flip)
 
 ## Date: 2026-07-18
