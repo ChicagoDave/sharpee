@@ -245,7 +245,10 @@ public partial class ShellWindow
         Closed += (_, _) => FontPreference.Changed -= FillPhraseGrids;
 
         Editor.TextArea.AddHandler(PointerReleasedEvent, OnEditorClickReleased, RoutingStrategies.Bubble, handledEventsToo: true);
-        Editor.TextArea.Caret.PositionChanged += (_, _) => ClosePhraseCard();
+        Editor.TextArea.Caret.PositionChanged += (_, _) =>
+        {
+            if (!WritingPhraseAtCaret) ClosePhraseCard();
+        };
         Editor.TextChanged += (_, _) => ClosePhraseCard();
         Editor.DocumentChanged += (_, _) => ClosePhraseCard();
         view.ScrollOffsetChanged += (_, _) => PlacePhraseCard();
@@ -305,14 +308,19 @@ public partial class ShellWindow
     /// <summary>Opens the card for one pill, under the pill's line.</summary>
     private void OpenPhraseCard(PillSegment pill)
     {
+        EndWritingPhrase();
         _phraseCard.Load(pill.Site.Shows.Select(SectionFor).ToArray());
         _phraseCardLine = Editor.Document.GetLineByOffset(pill.StartOffset).LineNumber;
         _phraseCard.IsVisible = true;
         PlacePhraseCard();
     }
 
-    /// <summary>Hides the card, if one is open.</summary>
-    private void ClosePhraseCard() => _phraseCard.IsVisible = false;
+    /// <summary>Hides the card, if one is open, and with it the name drawn in the line for a phrase being written.</summary>
+    private void ClosePhraseCard()
+    {
+        _phraseCard.IsVisible = false;
+        EndWritingPhrase();
+    }
 
     /// <summary>
     /// Puts the card under its line, or over it when there is more room there; it never covers

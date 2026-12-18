@@ -39,11 +39,21 @@ public partial class ShellWindow
     /// </summary>
     /// <param name="host">The process host whose toolchain shim answers.</param>
     /// <returns>A task that completes once the read is done; a warning is raised, not waited on.</returns>
-    internal async Task FetchToolchainVersionsOnceAsync(IHostServices host)
+    internal Task FetchToolchainVersionsOnceAsync(IHostServices host)
     {
-        if (_fetchedToolchainVersions) return;
+        if (_fetchedToolchainVersions) return Task.CompletedTask;
         _fetchedToolchainVersions = true;
+        return _toolchainVersionsRead = ReadToolchainVersionsAsync(host);
+    }
 
+    /// <summary>
+    /// The one read of the toolchain's versions while it runs and after; null when none was
+    /// started. The completion service waits on it for the Chord version it is compared with.
+    /// </summary>
+    private Task? _toolchainVersionsRead;
+
+    private async Task ReadToolchainVersionsAsync(IHostServices host)
+    {
         var versions = await ChordVersionCheck.FetchAsync(host, CancellationToken.None);
         ToolchainVersions = versions;
         VersionText.Text = AppIdentity.StatusBarLabel(AppIdentity.Version, versions.Sharpee, versions.Chord);

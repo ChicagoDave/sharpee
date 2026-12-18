@@ -281,6 +281,7 @@ public partial class ShellWindow : Window
         Editor.TextArea.Caret.PositionChanged += (_, _) => RefreshBracketMatch();
         WireReveal();
         WirePhrases();
+        WirePhraseTypeAhead();
         WireEditCheck();
 
         // The compose diagnostics surface (ADR-258 D5, ADR-409 D7.2): underlines in the
@@ -640,6 +641,7 @@ public partial class ShellWindow : Window
         ForgetDocuments();
         _lexer?.Dispose();
         _lexer = null;
+        StopCompletion();
         base.OnClosed(e);
     }
 
@@ -801,6 +803,10 @@ public partial class ShellWindow : Window
             await LeaveStoryAsync();
             _project = project;
             _activeDocument = -1;
+            // The completion service starts with the window's first story
+            // (ShellWindow.PhraseTypeAhead.cs). A window built without the startup sequence
+            // starts it itself, as it does the lexer service.
+            if (_runStartup) _ = StartCompletionAsync();
             // The pages still in the panes are the story just left, and they stay there
             // while this story builds. Its Tests page keeps its load until the new one is
             // served, so a tree or view it saves late still lands in its own story

@@ -14,7 +14,7 @@
 
 ## Parent
 
-- **Issue 932** holds David's rulings of 2026-12-15 and 2026-12-16, each a dated comment. The plan is `docs/work/chord-ava-phrase-pills/plan.md`; its decisions D-1 and D-2 are answered by this record, D-7 is answered by D5, D-8 and D-9 by D6, and D-19 by D8 (all 2026-12-16).
+- **Issue 932** holds David's rulings of 2026-12-15 and 2026-12-16, each a dated comment. The plan is `docs/work/archive/chord-ava-phrase-pills/plan.md`; its decisions D-1 and D-2 are answered by this record, D-7 is answered by D5, D-8 and D-9 by D6, and D-19 by D8 (all 2026-12-16).
 - **ADR-411 D2** (the work tabs are six). It stands with one change: Phrases is a seventh (D5 here). The dated line under ADR-411 D2 was added on 2026-12-17, in the same change as this record's acceptance. ADR-411 is not replaced, so its `**Planning**` line does not change.
 - **ADR-411 D1** (the source is always in view). It stands and binds D5 and D6 here.
 - **ADR-416** (Chord Ava holds a map of the story's files, and every change it makes is a transaction; ACCEPTED 2026-12-16). D6 here rests on it: what a change, a save and an undo are is decided there, and D6 says only what the grid's changes are. ADR-416's own work, the maps and the transactions, comes before the grid is built.

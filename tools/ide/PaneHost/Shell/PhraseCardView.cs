@@ -5,11 +5,16 @@
 // with one text can be changed here: ENTER or "Keep" asks the shell for the change
 // (D-5, D-20). Several texts are read-only.
 //
+// The same card is where a new phrase is written from the line that uses it (David,
+// 2026-12-16: way 3): LoadNew shows a heading with the name the phrase will get, an empty box,
+// "Keep" and "Cancel".
+//
 // The window decides what the card shows, where it goes, when it closes, and makes the change
-// to the source (ShellWindow.Phrases.cs).
+// to the source (ShellWindow.Phrases.cs, ShellWindow.PhraseTypeAhead.cs).
 //
 // Public interface: PhraseCardView.Load, Say, Lines, Boxes, KeepButtons, GoButtons,
-// KeepRequested, GoRequested; PhraseCardSection.
+// KeepRequested, GoRequested; LoadNew, ShowNewName, NewBox, NewKeepButton, CancelButton,
+// NewName, NewKeepRequested, NewTextChanged, CancelRequested; PhraseCardSection.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using Avalonia;
@@ -62,9 +67,29 @@ internal sealed class PhraseCardView : Border
     /// <summary>The "Go to the text" buttons, one per section.</summary>
     public IReadOnlyList<Button> GoButtons => _buttons;
 
-    /// <summary>Shows the sections, replacing whatever the card showed.</summary>
-    /// <param name="sections">One per phrase the clicked name stands for.</param>
-    public void Load(IReadOnlyList<PhraseCardSection> sections)
+    /// <summary>The box a new phrase's text is typed in; null unless the card is for writing one.</summary>
+    public PhraseTextBox? NewBox { get; private set; }
+
+    /// <summary>The "Keep" button beside a new phrase's box; null unless the card is for writing one.</summary>
+    public Button? NewKeepButton { get; private set; }
+
+    /// <summary>The "Cancel" button of a new phrase; null unless the card is for writing one.</summary>
+    public Button? CancelButton { get; private set; }
+
+    /// <summary>The name the card says a new phrase will get; null when it has none yet.</summary>
+    public string? NewName { get; private set; }
+
+    /// <summary>Raised with the text typed for a new phrase, by ENTER or "Keep".</summary>
+    public event Action<string>? NewKeepRequested;
+
+    /// <summary>Raised with a new phrase's text each time it changes.</summary>
+    public event Action<string>? NewTextChanged;
+
+    /// <summary>Raised when "Cancel" is pressed.</summary>
+    public event Action? CancelRequested;
+
+    /// <summary>Empties the card.</summary>
+    private void Reset()
     {
         _body.Children.Clear();
         _lines.Clear();
@@ -72,8 +97,81 @@ internal sealed class PhraseCardView : Border
         _keeps.Clear();
         _buttons.Clear();
         _message = null;
+        _newName = null;
+        (NewBox, NewKeepButton, CancelButton, NewName) = (null, null, null, null);
         Background = ThemeTokens.PlayBackground;
         BorderBrush = ThemeTokens.Border;
+    }
+
+    /// <summary>
+    /// Shows the card for writing a new phrase (David, 2026-12-16: way 3): a heading with the
+    /// name the phrase will get, an empty box for its text, "Keep" and "Cancel", and a line
+    /// saying what ENTER and SHIFT-ENTER do. It replaces whatever the card showed.
+    /// </summary>
+    public void LoadNew()
+    {
+        Reset();
+        var size = FontPreference.PanelSize;
+
+        _lines.Add(NewHeading);
+        _newName = new TextBlock
+        {
+            FontSize = size - 1, FontFamily = FontPreference.PanelMonoFamily, Foreground = ThemeTokens.ForegroundDim,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+        _body.Children.Add(new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Spacing = 10,
+            Children =
+            {
+                new TextBlock
+                {
+                    Text = NewHeading, FontSize = size - 1, FontWeight = FontWeight.SemiBold,
+                    FontFamily = FontPreference.PanelFamily, Foreground = ThemeTokens.Foreground,
+                },
+                _newName,
+            },
+        });
+
+        var box = new PhraseTextBox { FontSize = size, FontFamily = FontPreference.PanelFamily, TextWrapping = TextWrapping.Wrap };
+        box.KeepRequested += () => NewKeepRequested?.Invoke(box.Text ?? "");
+        box.TextChanged += (_, _) => NewTextChanged?.Invoke(box.Text ?? "");
+        NewBox = box;
+        _body.Children.Add(box);
+
+        NewKeepButton = new Button { Content = "Keep", FontSize = size - 1, Padding = new Thickness(8, 1) };
+        NewKeepButton.Click += (_, _) => NewKeepRequested?.Invoke(box.Text ?? "");
+        CancelButton = new Button { Content = "Cancel", FontSize = size - 1, Padding = new Thickness(8, 1) };
+        CancelButton.Click += (_, _) => CancelRequested?.Invoke();
+        _body.Children.Add(new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Spacing = 6, HorizontalAlignment = HorizontalAlignment.Left,
+            Children = { NewKeepButton, CancelButton },
+        });
+
+        Add(NewHint, size - 1, ThemeTokens.ForegroundDim, FontPreference.PanelFamily);
+    }
+
+    /// <summary>Says which name the new phrase will get, beside the heading; null when its text gives none yet.</summary>
+    public void ShowNewName(string? name)
+    {
+        NewName = name;
+        if (_newName is not null) _newName.Text = name ?? string.Empty;
+    }
+
+    /// <summary>The heading of the card when it is for writing a new phrase.</summary>
+    public const string NewHeading = "New phrase";
+
+    /// <summary>What the card says about the two keys while a new phrase is written.</summary>
+    public const string NewHint = "Enter keeps it. Shift+Enter starts a new line.";
+
+    private TextBlock? _newName;
+
+    /// <summary>Shows the sections, replacing whatever the card showed.</summary>
+    /// <param name="sections">One per phrase the clicked name stands for.</param>
+    public void Load(IReadOnlyList<PhraseCardSection> sections)
+    {
+        Reset();
         var size = FontPreference.PanelSize;
 
         foreach (var section in sections)

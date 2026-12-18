@@ -18,8 +18,14 @@
 // block's first line. Two things of Chord's are read here to do that: which line opens a
 // list, and where that word stands in a block's first line.
 //
+// WRITTEN WHERE IT IS USED (David, 2026-12-15 and 2026-12-18: D-21). A phrase written from the
+// line that uses it is one transaction of two changes: its text, placed as a new phrase's is,
+// and its name on the line. The line is unfinished until then, so the story has no clean
+// check as it stands; AddWhereUsed says how the text's place is found all the same.
+//
 // Public interface: PhraseSourceEdit (ChangeText, AddText, RemoveText, ChangeStrategy, Add,
-// Rename, RenameSites, ThingsWithOwnText, TakenNames), PhraseEdit, PhraseSource.
+// AddWhereUsed, Moved, Rename, RenameSites, ThingsWithOwnText, TakenNames), PhraseEdit,
+// PhraseSource.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 namespace PaneHost.Shell;
@@ -121,18 +127,180 @@ internal static class PhraseSourceEdit
         {
             var (row, file) = last;
             var map = new LineMap(file.Text);
-            var nameIndent = new string(' ', row.Entry.NameSpan!.Column - 1);
-            var textIndent = new string(' ', row.Entry.Variants![0].Span!.Column - 1);
-            var at = map.End(row.Entry.Span!.EndLine);
-            return Transaction($"add {name}", file, at, 0,
-                $"{map.NewLine}{nameIndent}{name}:{map.NewLine}{Indented(lines, textIndent, map.NewLine)}");
+            return Transaction($"add {name}", file, map.End(row.Entry.Span!.EndLine), 0, EntryAfter(map, row, name, lines));
         }
 
         if (source(null) is not { } main) return PhraseEdit.Refused("The story file could not be read.");
-        var newLine = new LineMap(main.Text).NewLine;
-        var gap = main.Text.EndsWith('\n') ? newLine : newLine + newLine;
-        return Transaction($"add {name}", main, main.Text.Length, 0,
-            $"{gap}define phrases {locale}{newLine}{Indent}{name}:{newLine}{Indented(lines, Indent + Indent, newLine)}{newLine}");
+        return Transaction($"add {name}", main, main.Text.Length, 0, SectionAtEnd(main.Text, locale, name, lines));
+    }
+
+    /// <summary>
+    /// Adds a phrase with one text and writes its name where the author is using it, as one
+    /// transaction (ADR-416 D3). The story has an unfinished line while a phrase is written
+    /// where it is used, so there is no clean check of it as it stands: the place for the
+    /// text is worked out on the text the phrase table was read from and moved to where that
+    /// place is in the file now (<see cref="Moved"/>).
+    /// </summary>
+    /// <param name="book">The book of the last clean compile.</param>
+    /// <param name="name">A name not yet taken.</param>
+    /// <param name="typed">Its text, as the author typed it.</param>
+    /// <param name="written">The file a span names (null is the main file) with the text the book's spans were reported on, or null when it cannot be changed here.</param>
+    /// <param name="now">The text a file holds now, by full path; null when it cannot be read.</param>
+    /// <param name="use">The change that writes the name where it is used, worked out on that file's text as it is now.</param>
+    /// <returns>
+    /// One transaction, worked out against the files as they are now, with the text's change
+    /// first and <paramref name="use"/> second; refused when the name or the text cannot be
+    /// written, a file cannot be read, or the list the text goes in has changed since the
+    /// book was read.
+    /// </returns>
+    public static PhraseEdit AddWhereUsed(PhraseBook book, string name, string typed,
+        Func<string?, PhraseSource?> written, Func<string, string?> now, SourceChange use)
+    {
+        if (!PhraseNaming.IsName(name))
+            return PhraseEdit.Refused($"“{name}” cannot be a name: use lower-case letters, digits and hyphens, starting with a letter.");
+        if (TakenNames(book).Contains(name)) return PhraseEdit.Refused($"{name} is already taken.");
+        var (lines, refusal) = PhraseText.ToSourceLines(typed, verbatim: false);
+        if (refusal is not null) return PhraseEdit.Refused(refusal);
+
+        if (now(use.Path) is not { } useText || use.Offset < 0 || use.Length < 0 || use.Offset + use.Length > useText.Length)
+            return PhraseEdit.Refused($"{Path.GetFileName(use.Path)} just changed. Try again in a moment.");
+
+        var locale = book.DefaultLocale;
+        SourceChange text;
+        string textFile;
+        if (LastEntry(book, locale, written) is { } last)
+        {
+            var (row, file) = last;
+            var map = new LineMap(file.Text);
+            var changed = PhraseEdit.Refused(
+                $"The “define phrases” list in {Path.GetFileName(file.Path)} has changed since your story last had no errors. Fix the errors first.");
+            if (!ReadsAsReported(map, file, row)) return changed;
+            if (now(file.Path) is not { } current)
+                return PhraseEdit.Refused($"{Path.GetFileName(file.Path)} could not be read.");
+            if (Moved(file.Text, current, map.End(row.Entry.Span!.EndLine)) is not { } lineEnd
+                || EndOfEntryNow(current, lineEnd, row.Entry.NameSpan!.Column) is not { } at)
+                return changed;
+            text = new SourceChange(file.Path, at, 0, EntryAfter(map, row, name, lines));
+            textFile = current;
+        }
+        else
+        {
+            if (written(null) is not { } main || now(main.Path) is not { } current)
+                return PhraseEdit.Refused("The story file could not be read.");
+            text = new SourceChange(main.Path, current.Length, 0, SectionAtEnd(current, locale, name, lines));
+            textFile = current;
+        }
+
+        var sameFile = string.Equals(text.Path, use.Path, StringComparison.Ordinal);
+        if (sameFile && text.Offset >= use.Offset && text.Offset < use.Offset + use.Length)
+            return PhraseEdit.Refused($"{Path.GetFileName(use.Path)} just changed. Try again in a moment.");
+
+        // The text's change is first. Where both are at one place (a name written at the very
+        // end of the file, with the new list after it), changes at one place are made in this
+        // order, each going in before the one made before it, so the name stands before the text.
+        var against = new Dictionary<string, string>(StringComparer.Ordinal) { [text.Path] = textFile };
+        against[use.Path] = useText;
+        return new PhraseEdit(new SourceTransaction($"write {name}", new[] { text, use }, against), null);
+    }
+
+    /// <summary>
+    /// Where a place at the end of a line is now, in a text that has been edited since the
+    /// place was worked out. The two texts are compared from both ends, and what lies between
+    /// the parts they share is what the author changed.
+    /// </summary>
+    /// <param name="before">The text the place was worked out on.</param>
+    /// <param name="after">The text as it is now.</param>
+    /// <param name="offset">The end of a line in <paramref name="before"/>, or its end.</param>
+    /// <returns>
+    /// The end of the same line in <paramref name="after"/>; null when the line's end is
+    /// inside what changed, so it cannot be told where it went.
+    /// </returns>
+    internal static int? Moved(string before, string after, int offset)
+    {
+        if (offset < 0 || offset > before.Length) return null;
+        var shortest = Math.Min(before.Length, after.Length);
+        var same = 0;
+        while (same < shortest && before[same] == after[same]) same++;
+        var sameAtEnd = 0;
+        while (sameAtEnd < shortest - same && before[^(sameAtEnd + 1)] == after[^(sameAtEnd + 1)]) sameAtEnd++;
+
+        // What changed is before[same..changedEnd], which now reads after[same..(after.Length - sameAtEnd)].
+        var changedEnd = before.Length - sameAtEnd;
+        if (offset < same) return offset;
+        var grown = after.Length - before.Length;
+        if (offset > changedEnd || (offset == changedEnd && offset > same)) return offset + grown;
+        if (offset == same && offset == changedEnd)
+        {
+            // Typed at the line's end, nothing taken away. What was typed up to its first line
+            // break is on this line, and the line now ends after it.
+            var typed = after.AsSpan(same, grown);
+            var lineBreak = typed.IndexOfAny('\n', '\r');
+            return offset + (lineBreak < 0 ? typed.Length : lineBreak);
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Where a list's last entry ends now, given where the line that was its last ends: past
+    /// any lines the author has added to its text since, which are the lines under it that
+    /// are indented further than its name. A new entry written before them would take them
+    /// as its own text.
+    /// </summary>
+    /// <param name="text">The file as it is now.</param>
+    /// <param name="lineEnd">The end, in that text, of the line that was the entry's last.</param>
+    /// <param name="nameColumn">The column the entry's name starts at, from 1.</param>
+    /// <returns>The end of the entry's last line now; null when <paramref name="lineEnd"/> is not the end of a line.</returns>
+    private static int? EndOfEntryNow(string text, int lineEnd, int nameColumn)
+    {
+        var map = new LineMap(text);
+        var line = map.LineAt(lineEnd);
+        if (map.End(line) != lineEnd) return null;
+        var end = lineEnd;
+        for (var n = line + 1; n <= map.Count; n++)
+        {
+            var next = map.Line(n);
+            // A blank line belongs to the text only if more of the text follows it.
+            if (next.Trim().Length == 0) continue;
+            if (next.Length - next.TrimStart(' ').Length < nameColumn) break;
+            end = map.End(n);
+        }
+        return end;
+    }
+
+    /// <summary>A new entry, written after the last entry of a `define phrases` list and indented as that one is.</summary>
+    private static string EntryAfter(LineMap map, PhraseRow last, string name, IReadOnlyList<string> lines)
+    {
+        var nameIndent = new string(' ', last.Entry.NameSpan!.Column - 1);
+        var textIndent = new string(' ', last.Entry.Variants![0].Span!.Column - 1);
+        return $"{map.NewLine}{nameIndent}{name}:{map.NewLine}{Indented(lines, textIndent, map.NewLine)}";
+    }
+
+    /// <summary>A new `define phrases` section holding one entry, written at the end of a file (D-11).</summary>
+    private static string SectionAtEnd(string fileText, string locale, string name, IReadOnlyList<string> lines)
+    {
+        var newLine = new LineMap(fileText).NewLine;
+        var gap = fileText.EndsWith('\n') ? newLine : newLine + newLine;
+        return $"{gap}define phrases {locale}{newLine}{Indent}{name}:{newLine}{Indented(lines, Indent + Indent, newLine)}{newLine}";
+    }
+
+    /// <summary>
+    /// Whether a text reads as the compiler reported an entry: its name is where the report
+    /// says, and its text ends on the line the report says, with nothing of it on the next.
+    /// A text that came from disk rather than from the check is held to this before a place
+    /// in it is trusted.
+    /// </summary>
+    private static bool ReadsAsReported(LineMap map, PhraseSource file, PhraseRow row)
+    {
+        var (nameSpan, span) = (row.Entry.NameSpan!, row.Entry.Span!);
+        var name = row.Entry.Name ?? row.Key;
+        if (nameSpan.Line < 1 || span.EndLine > map.Count || span.EndLine < nameSpan.Line) return false;
+        var at = map.Start(nameSpan.Line) + nameSpan.Column - 1;
+        if (at + name.Length > map.End(nameSpan.Line) || string.CompareOrdinal(file.Text, at, name, 0, name.Length) != 0)
+            return false;
+        if (map.Line(span.EndLine).Trim().Length == 0) return false;
+        if (span.EndLine == map.Count) return true;
+        var next = map.Line(span.EndLine + 1);
+        return next.Trim().Length == 0 || next.Length - next.TrimStart(' ').Length < nameSpan.Column;
     }
 
     /// <summary>
@@ -521,6 +689,13 @@ internal static class PhraseSourceEdit
         public string NewLine => _text.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
 
         public int Start(int line) => _starts[line - 1];
+
+        /// <summary>The line an offset is in, or at the end of.</summary>
+        public int LineAt(int offset)
+        {
+            var found = _starts.BinarySearch(offset);
+            return found >= 0 ? found + 1 : ~found;
+        }
 
         public int End(int line)
         {

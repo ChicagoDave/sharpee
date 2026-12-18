@@ -35,7 +35,8 @@ public sealed class PhraseSourceEditTests : IDisposable
 
     // ── The story as the compiler reads it ──────────────────────────────────
 
-    private static async Task<PhraseBook> ComposeAsync(string story)
+    /// <summary>The phrase table of a story on disk, composed by the in-repo CLI; fails when it does not compose clean.</summary>
+    internal static async Task<PhraseBook> ComposeAsync(string story)
     {
         var cli = Path.Combine(RepoPaths.RepoRoot, "packages", "devkit", "dist", "cli.js");
         Assert.True(File.Exists(cli), $"the devkit CLI is not built at {cli}");
