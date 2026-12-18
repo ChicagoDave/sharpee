@@ -7,7 +7,12 @@
 // its default locale, the main file's first; with no such section, a new one at the end of
 // the main file (David, 2026-12-17: D-11).
 //
-// Public interface: PhraseSourceEdit (ChangeText, Add, TakenNames), PhraseEdit, PhraseSource.
+// A RENAME changes every place the name is written, which is every place the compiler
+// reported under that name: the phrase's own name, each use, a thing's own text, a
+// phrasebook's entry and another language's entry. It reads no Chord to find them.
+//
+// Public interface: PhraseSourceEdit (ChangeText, Add, Rename, RenameSites, ThingsWithOwnText,
+// TakenNames), PhraseEdit, PhraseSource.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 namespace PaneHost.Shell;
@@ -103,6 +108,70 @@ internal static class PhraseSourceEdit
         return Transaction($"add {name}", main, main.Text.Length, 0,
             $"{gap}define phrases {locale}{newLine}{Indent}{name}:{newLine}{Indented(lines, Indent + Indent, newLine)}{newLine}");
     }
+
+    /// <summary>
+    /// Renames a phrase everywhere its name is written: where it is defined, every use, a
+    /// thing's own text under the name, a phrasebook's entry and another language's entry,
+    /// in whichever files (ADR-415 D6).
+    /// </summary>
+    /// <param name="book">The book of the last clean check.</param>
+    /// <param name="row">The story-wide phrase to rename.</param>
+    /// <param name="newName">The name typed for it.</param>
+    /// <param name="source">The file a span names (null is the main file), or null when it cannot be changed here.</param>
+    /// <returns>
+    /// One transaction over every file the name is in; nothing when the name is the one it
+    /// has; refused when the new name cannot be a name or is taken, or a place is in a file
+    /// that cannot be changed here.
+    /// </returns>
+    public static PhraseEdit Rename(PhraseBook book, PhraseRow row, string newName, Func<string?, PhraseSource?> source)
+    {
+        var name = row.Entry.Name ?? row.Key;
+        if (newName == name) return PhraseEdit.Nothing;
+        if (!PhraseNaming.IsName(newName))
+            return PhraseEdit.Refused($"“{newName}” cannot be a name: use lower-case letters, digits and hyphens, starting with a letter.");
+        if (TakenNames(book).Contains(newName)) return PhraseEdit.Refused($"{newName} is already a phrase.");
+
+        var files = new Dictionary<string, PhraseSource>(StringComparer.Ordinal);
+        var places = new HashSet<(string Path, int Offset)>();
+        foreach (var site in RenameSites(book, name))
+        {
+            if (source(site.Span.File) is not { } file)
+                return PhraseEdit.Refused($"{name} is used in a file outside the story’s folder; rename it there.");
+            files.TryAdd(file.Path, file);
+            var map = new LineMap(file.Text);
+            var offset = site.Span.Line >= 1 && site.Span.Line <= map.Count
+                ? map.Start(site.Span.Line) + site.Span.Column - 1
+                : -1;
+            // The check read this text, so its places hold the name; anything else is not renamed over.
+            if (offset < 0 || offset + name.Length > file.Text.Length
+                || string.CompareOrdinal(file.Text, offset, name, 0, name.Length) != 0)
+                return PhraseEdit.Refused($"{Path.GetFileName(file.Path)} just changed. Try again in a moment.");
+            places.Add((file.Path, offset));
+        }
+        if (places.Count == 0) return PhraseEdit.Refused($"{name} has no name in the story to change.");
+
+        var changes = places
+            .OrderBy(place => place.Path, StringComparer.Ordinal).ThenBy(place => place.Offset)
+            .Select(place => new SourceChange(place.Path, place.Offset, name.Length, newName))
+            .ToList();
+        return new PhraseEdit(new SourceTransaction($"rename {name} to {newName}", changes,
+            files.ToDictionary(pair => pair.Key, pair => pair.Value.Text, StringComparer.Ordinal)), null);
+    }
+
+    /// <summary>Every place a rename of <paramref name="name"/> changes: each place the name is written or used.</summary>
+    public static IReadOnlyList<PhraseSite> RenameSites(PhraseBook book, string name) =>
+        book.Sites.Where(site => site.Name == name).ToList();
+
+    /// <summary>
+    /// The things that have their own text under <paramref name="name"/>, as a test claim
+    /// writes them in front of it (`thing.name`).
+    /// </summary>
+    public static IReadOnlyList<string> ThingsWithOwnText(PhraseBook book, string name) =>
+        book.Rows
+            .Where(row => row.Entry.Thing is not null && row.Entry.Name == name && row.Key.EndsWith("." + name, StringComparison.Ordinal))
+            .Select(row => row.Key[..^(name.Length + 1)])
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
 
     /// <summary>Every name a new phrase may not take: every phrase's, in any table, and every used one.</summary>
     public static IReadOnlySet<string> TakenNames(PhraseBook book) =>

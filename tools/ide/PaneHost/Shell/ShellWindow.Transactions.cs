@@ -131,6 +131,8 @@ public partial class ShellWindow : ISourceTabs
             Editor.CaretOffset = caret;
         }
         SayRefusal(undo ? "undo" : "redo", result);
+        // A rename's test claims follow its source (ShellWindow.PhraseRename.cs).
+        FollowPhraseRename(result);
         Editor.TextArea.Caret.BringCaretToView();
     }
 

@@ -236,6 +236,7 @@ All David's. Each is carried by the phases above; the records are ADR-415 and AD
 - A rename rewrites the story's `emitted <name>` test claims in the same change (2026-12-16: "a"), through the Testing page (2026-12-16: "A"), and is refused when the story has a test tree and the Testing page is not loaded (2026-12-16: "A").
 - The compiler has the last word: a rename that does not check clean is taken back in every file (2026-12-16: "a").
 - One undo takes the whole rename back, in every file and in the tests (2026-12-16: "b").
+- D-10, how a refused rename is shown: as the canvas draws it, for every reason. The Name box stays open with the name the author typed, outlined in red, and a red line under the grid gives the reason and says what the phrase is still called; Escape puts the old name back. The reasons that are not about the name (the story has errors, it has tests and has not been built, a file changed underneath, the tests could not be renamed) are shown the same way, so the typed name is kept for another ENTER (2026-12-17, session 279bed: "a"; the canvas for name reasons only, and the grid's plain line with the box closed, were not chosen).
 
 **Files and saving (ADR-416)**
 - "The ide needs a map of all files at all times. Anything that changes is a transaction. Any undo is a transaction." (2026-12-16)
@@ -249,7 +250,6 @@ Each is David's and is tagged with the phase that waits on it. "Claude's call" m
 **Before Phase 4**
 
 **Before Phase 5**
-- **D-10.** How a refused rename is shown (the canvas's "rename refused" frame).
 
 **Before Phase 6**
 - **D-14.** Where the `define phrase` block goes when a second text moves a phrase out of `define phrases`: straight after that `define phrases` block, after the story's last `define phrase` block, or at the end of the file. Recommendation: straight after the block it left.

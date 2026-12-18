@@ -60,6 +60,7 @@ public partial class ShellWindow
     {
         grid.KeepRequested += (row, typed) => _ = KeepPhraseTextAsync(row, typed, grid.Say, () => grid.Kept(row.Key));
         grid.AddRequested += (name, typed) => _ = AddPhraseAsync(grid, name, typed);
+        grid.RenameRequested += (row, typed) => _ = RenamePhraseAsync(grid, row, typed);
     }
 
     /// <summary>Opens the Phrases grid in a window over the right column.</summary>

@@ -51,6 +51,11 @@ const clauseIds = resolve(repoRoot, 'packages/chord/src/clause-ids.ts');
 // the play client resolves the SAME file — a second copy would let the two
 // disagree about where the host lives.
 const hostBridge = resolve(repoRoot, 'packages/platform-browser/src/host-bridge.ts');
+// The one rule for prose read as plain text, which the assertion core's
+// channel claims read with (`extractPlainText`). The package depends on
+// nothing, so its whole source is safe here, and from source for the same
+// reason as the rest (GH #957).
+const textBlocks = resolve(repoRoot, 'packages/text-blocks/src/index.ts');
 
 /**
  * Writes the bundle only when every file it read is a source file
@@ -104,6 +109,7 @@ const options = {
     '@sharpee/chord/clause-ids': clauseIds,
     '@sharpee/ide-protocol/run-events': runEvents,
     '@sharpee/platform-browser/host-bridge': hostBridge,
+    '@sharpee/text-blocks': textBlocks,
   },
   bundle: true,
   format: 'iife',

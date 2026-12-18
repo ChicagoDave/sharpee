@@ -31,7 +31,9 @@
  * SOURCE file directly (tsconfig `paths` + vitest alias + build.mjs alias),
  * so it must stay free of runtime-specific types and imports — no `fs`, no
  * Node types, no DOM. Pure data and pure functions only; the file system is
- * the caller's, which hands this module a {@link TreeFiles} map.
+ * the caller's, which hands this module a {@link TreeFiles} map. Its one
+ * import is the story loader's pin grammar, which is as pure as this file
+ * and which the surface already resolves to its source.
  *
  * Invariants:
  * - Serialization is deterministic per file: object keys sorted, array
@@ -71,11 +73,14 @@
  * assembleTree, diffTreeFiles, checkCanonicalTree, TreeCanonicalCheck,
  * channelIdsReferencedBy, splitChannelClaimId,
  * endingIdsDeclaredBy, MAIN_LINE_NAME, LineNameKind, LineName, lineNamesOf,
- * lineNameOf, turnOfCard.
+ * lineNameOf, turnOfCard, lockOnCard, renameEmittedClaims,
+ * RenamedEmittedClaims.
  * Owner context: @sharpee/branch-tester — the Chord/IDE testing world's
  * harness (transcript-tester's text world is a different format and is
  * untouched by this module).
  */
+
+import { parsePin } from '@sharpee/story-loader/pin-grammar';
 
 /**
  * The tree version this build reads and writes (the manifest's). Dormant:
@@ -1201,4 +1206,86 @@ export function lockOnCard(document: TreeDocument, cardId: string, name: string)
   const found = visit(document.cards);
   if (found === undefined) throw new Error(`no card ${cardId} in the tree`);
   return found === 'locked';
+}
+
+/** What {@link renameEmittedClaims} returns. */
+export interface RenamedEmittedClaims {
+  /** The tree with the claims rewritten. The tree handed in is not changed. */
+  document: TreeDocument;
+  /** The ids of the cards whose claims changed, in tree order. */
+  cards: string[];
+}
+
+/**
+ * Rename a phrase in the tree's `emitted` claims (ADR-415 D6). A claim that
+ * names the phrase bare (`emitted <from>`) is rewritten, and so is one that
+ * names it with a thing in front (`emitted <thing>.<from>`) when the thing
+ * is in `things`: the things that have their own text under the name. A
+ * claim on any other dotted id that happens to end in the name is left
+ * alone, as is every claim that is not an `emitted` claim. Each claim is
+ * read through the pin grammar, never by matching its text.
+ *
+ * Renaming back after a failed check or an undo passes the cards the rename
+ * changed, so a card recorded since is not touched.
+ *
+ * @param document the tree; it is not changed
+ * @param from the phrase's name before the rename
+ * @param to the phrase's name after it
+ * @param things the ids of the things that have their own text under the name
+ * @param cards when given, only cards with these ids are rewritten
+ * @returns the rewritten tree and the ids of the cards that changed
+ * @throws when `from` or `to` is empty or holds white space, or when a card
+ *   that would change has no id
+ */
+export function renameEmittedClaims(
+  document: TreeDocument,
+  from: string,
+  to: string,
+  things: readonly string[],
+  cards?: readonly string[],
+): RenamedEmittedClaims {
+  for (const [label, name] of [['from', from], ['to', to]] as const) {
+    if (name === '' || /\s/.test(name)) {
+      throw new Error(`renameEmittedClaims: '${label}' must be one word, got ${JSON.stringify(name)}`);
+    }
+  }
+  const renamedIds = new Map<string, string>([[from, to]]);
+  for (const thing of things) renamedIds.set(`${thing}.${from}`, `${thing}.${to}`);
+  const only = cards === undefined ? undefined : new Set(cards);
+  const changed: string[] = [];
+
+  const renameClaim = (claim: string): string => {
+    const pin = parsePin(claim);
+    if (pin.kind !== 'emitted') return claim;
+    const renamed = renamedIds.get(pin.messageId);
+    // The id is the claim's last word, so what stands before it is kept as written.
+    return renamed === undefined ? claim : claim.slice(0, claim.length - pin.messageId.length) + renamed;
+  };
+
+  // The card's own claims, renamed, or undefined when none of them changes.
+  const renamedStates = (card: TreeCard): string[] | undefined => {
+    const states = card.assertions?.states;
+    if (states === undefined) return undefined;
+    if (only !== undefined && (card.id === undefined || !only.has(card.id))) return undefined;
+    const renamed = states.map(renameClaim);
+    return renamed.some((claim, index) => claim !== states[index]) ? renamed : undefined;
+  };
+
+  // A card before its branches, so the ids come out in tree order.
+  const renameCards = (line: readonly TreeCard[]): TreeCard[] =>
+    line.map((card) => {
+      const next: TreeCard = { ...card };
+      const states = renamedStates(card);
+      if (states !== undefined) {
+        if (card.id === undefined) throw new Error('renameEmittedClaims: a card with no id cannot be renamed in');
+        changed.push(card.id);
+        next.assertions = { ...card.assertions, states };
+      }
+      if (card.branches !== undefined) {
+        next.branches = card.branches.map((branch) => ({ ...branch, cards: renameCards(branch.cards) }));
+      }
+      return next;
+    });
+
+  return { document: { ...document, cards: renameCards(document.cards) }, cards: changed };
 }

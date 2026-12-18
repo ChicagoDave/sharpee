@@ -38,6 +38,7 @@
       "@sharpee/chord/clause-ids": ["../../../../packages/chord/src/clause-ids.ts"],
       "@sharpee/ide-protocol/run-events": ["../../../../packages/ide-protocol/src/run-events.ts"],
       "@sharpee/ide-protocol": ["../../../../packages/ide-protocol/src/index.ts"],
+      "@sharpee/text-blocks": ["../../../../packages/text-blocks/src/index.ts"],
       "@sharpee/branch-tester/coverage": ["../../../../packages/branch-tester/dist/coverage.d.ts"],
       "@sharpee/branch-tester/derived-runner": ["../../../../packages/branch-tester/dist/derived-runner.d.ts"]
     }

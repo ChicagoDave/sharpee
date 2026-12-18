@@ -39,6 +39,8 @@ export {
   checkCanonicalTree,
   channelIdsReferencedBy,
   splitChannelClaimId,
+  renameEmittedClaims,
+  type RenamedEmittedClaims,
   type TreeDocument,
   type TreeCard,
   type TreeCardType,

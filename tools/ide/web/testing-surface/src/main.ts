@@ -56,6 +56,7 @@ import { diffTreeFiles, turnOfCard, type TreeFiles } from '@sharpee/branch-teste
 import { showListPicker, showNotice, showStatePicker, type StateFact } from './picker';
 import { applyLockWritten, decodeLockResult, lockArgumentsOf, type LockStep } from './lock';
 import { showLockSheet } from './lock-sheet';
+import { renameEmittedStep } from './rename-emitted';
 import { beginRun, createRunState, finishRun, foldRunLine, resetRun, type RunVisitTarget } from './run';
 import { RUN_LOG_POST, RunSnapshotOutbox, readRunLogGesture, runLogSnapshotOf, type RunLogSnapshot } from './run-snapshot';
 import { captureBaseline, evaluateStaleness as judgeStaleness, restoreRun, storedRunOf, type StoredRun } from './staleness';
@@ -162,6 +163,14 @@ interface DeliverShim {
   resetRun?(): 'reset' | 'busy';
   /** What the author did in the Test run log, as the log posted it (`RunLogGesture`, as JSON). */
   logGesture?(text: string): void;
+  /**
+   * Rename a phrase in the tree's `emitted` claims (ADR-415 D6): the shell
+   * calls this when a rename's source change has landed, and again with the
+   * names swapped and the changed cards to rename back. The page posts the
+   * changed files and then `{renamed:{cards}}`, or `{renamed:{refused}}`
+   * with nothing changed.
+   */
+  renameEmitted?(request: unknown): void;
 }
 
 const surfaceWindow = window as unknown as {
@@ -612,6 +621,32 @@ function startRun(): 'started' | 'busy' {
   renderRun();
   postToBridge({ run: true });
   return 'started';
+}
+
+/**
+ * Renames a phrase in the tree's `emitted` claims for the shell (ADR-415
+ * D6). The changed files are posted as any change is, and `{renamed:…}`
+ * after them tells the shell the page has finished. Refused, with nothing
+ * changed, while a line is replaying (nothing posts then) or a run is in
+ * flight (the run reads the tree on disk), and when the tree on disk is one
+ * this build must not write.
+ *
+ * The page's own undo is emptied by a rename, as by a lock: the rename's
+ * undo is the source's, and an older capture of the claims would put the
+ * old name back.
+ *
+ * @param request `{from, to, things, cards?}`, as the shell wrote it
+ */
+function renameEmitted(request: unknown): void {
+  const answer = renameEmittedStep(model, request, {
+    busy: driverBusy || replayActive || runState.inFlight,
+    writeLocked: documentWriteLocked,
+  });
+  if ('cards' in answer && answer.cards.length > 0) {
+    clearUndo();
+    update();
+  }
+  postToBridge({ renamed: answer });
 }
 
 /**
@@ -1351,6 +1386,7 @@ surfaceWindow.__sharpeeTestingSurface = {
   run: startRun,
   resetRun: clearRun,
   logGesture: deliverLogGesture,
+  renameEmitted,
 };
 
 cards.ensureLayout();

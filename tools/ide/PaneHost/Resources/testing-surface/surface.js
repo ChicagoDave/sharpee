@@ -1982,18 +1982,200 @@
     }
   });
 
+  // packages/text-blocks/src/types.ts
+  var init_types = __esm({
+    "packages/text-blocks/src/types.ts"() {
+      "use strict";
+    }
+  });
+
+  // packages/text-blocks/src/guards.ts
+  var init_guards = __esm({
+    "packages/text-blocks/src/guards.ts"() {
+      "use strict";
+    }
+  });
+
+  // packages/text-blocks/src/brackets/platform-vocabulary.ts
+  var VOCABULARY_NAMES, VOID_MACROS, LINE_START_NAMES, BLANK_LINE_NAMES, PLATFORM_VOCABULARY, PLATFORM_VOCABULARY_NAMES;
+  var init_platform_vocabulary = __esm({
+    "packages/text-blocks/src/brackets/platform-vocabulary.ts"() {
+      "use strict";
+      VOCABULARY_NAMES = [
+        // Switches — apply on/off, no parameter.
+        "em",
+        "strong",
+        "u",
+        "st",
+        "code",
+        "super",
+        "sub",
+        // IF-semantic — entity classifiers retained from ADR-091.
+        "item",
+        "npc",
+        "room",
+        "direction",
+        "command",
+        "quote",
+        // Class vocabulary — color-* starter palette.
+        "color-red",
+        "color-blue",
+        "color-green",
+        "color-yellow",
+        "color-magenta",
+        "color-cyan",
+        "color-white",
+        "color-grey",
+        "color-black",
+        // Class vocabulary — bgcolor-* matching set.
+        "bgcolor-red",
+        "bgcolor-blue",
+        "bgcolor-green",
+        "bgcolor-yellow",
+        "bgcolor-magenta",
+        "bgcolor-cyan",
+        "bgcolor-white",
+        "bgcolor-grey",
+        "bgcolor-black",
+        // Class vocabulary — size-*.
+        "size-small",
+        "size-large",
+        // Class vocabulary — font-*.
+        "font-mono",
+        // Layout macros (ADR-183). `br`/`p` are void (no content); `indent`/`center`
+        // accept an optional `=value` (level / width %); `right` is plain. All
+        // presentation lives in the platform stylesheet, author-overridable en masse.
+        "br",
+        "p",
+        "indent",
+        "center",
+        "right"
+      ];
+      VOID_MACROS = Object.freeze(
+        /* @__PURE__ */ new Set(["br", "p"])
+      );
+      LINE_START_NAMES = Object.freeze(
+        /* @__PURE__ */ new Set(["br", "indent", "center", "right"])
+      );
+      BLANK_LINE_NAMES = Object.freeze(
+        /* @__PURE__ */ new Set(["p"])
+      );
+      PLATFORM_VOCABULARY = Object.freeze(
+        new Set(VOCABULARY_NAMES)
+      );
+      PLATFORM_VOCABULARY_NAMES = Object.freeze([...VOCABULARY_NAMES]);
+    }
+  });
+
+  // packages/text-blocks/src/brackets/resolver.ts
+  var init_resolver = __esm({
+    "packages/text-blocks/src/brackets/resolver.ts"() {
+      "use strict";
+      init_platform_vocabulary();
+    }
+  });
+
+  // packages/text-blocks/src/brackets/reader.ts
+  var init_reader = __esm({
+    "packages/text-blocks/src/brackets/reader.ts"() {
+      "use strict";
+      init_resolver();
+      init_platform_vocabulary();
+    }
+  });
+
+  // packages/text-blocks/src/brackets/browser-classes.ts
+  var PLATFORM_CLASS_PREFIX;
+  var init_browser_classes = __esm({
+    "packages/text-blocks/src/brackets/browser-classes.ts"() {
+      "use strict";
+      init_platform_vocabulary();
+      PLATFORM_CLASS_PREFIX = "sharpee-";
+    }
+  });
+
+  // packages/text-blocks/src/brackets/plain-text.ts
+  function breaksFor(className) {
+    if (!className.startsWith(PLATFORM_CLASS_PREFIX)) return 0;
+    const name = className.slice(PLATFORM_CLASS_PREFIX.length);
+    if (BLANK_LINE_NAMES.has(name)) return 2;
+    if (LINE_START_NAMES.has(name)) return 1;
+    return 0;
+  }
+  function append(text3, state) {
+    if (state.pending === 0) {
+      state.out += text3;
+      return;
+    }
+    const words = text3.replace(/^ +/, "");
+    if (words === "") return;
+    if (state.out !== "") {
+      state.out = state.out.replace(/ +$/, "") + "\n".repeat(state.pending);
+    }
+    state.pending = 0;
+    state.out += words;
+  }
+  function walk(content, state) {
+    for (const node of content) {
+      if (typeof node === "string") {
+        append(node, state);
+        continue;
+      }
+      const breaks = "className" in node ? breaksFor(node.className) : 0;
+      state.pending = Math.max(state.pending, breaks);
+      walk(node.content, state);
+      state.pending = Math.max(state.pending, breaks);
+    }
+  }
+  function extractPlainText(content) {
+    const state = { out: "", pending: 0 };
+    walk(content, state);
+    return state.out;
+  }
+  var init_plain_text = __esm({
+    "packages/text-blocks/src/brackets/plain-text.ts"() {
+      "use strict";
+      init_browser_classes();
+      init_platform_vocabulary();
+    }
+  });
+
+  // packages/text-blocks/src/index.ts
+  var init_src = __esm({
+    "packages/text-blocks/src/index.ts"() {
+      "use strict";
+      init_types();
+      init_types();
+      init_guards();
+      init_reader();
+      init_resolver();
+      init_platform_vocabulary();
+      init_browser_classes();
+      init_plain_text();
+    }
+  });
+
   // packages/transcript-tester/src/channel-assert.ts
   function proseTextOf(value) {
-    if (typeof value === "string") return value;
-    if (Array.isArray(value)) return value.map(proseTextOf).join("");
+    return extractPlainText(asContent(value));
+  }
+  function asContent(value) {
+    if (typeof value === "string") return [value];
+    if (Array.isArray(value)) return value.flatMap(asContent);
     if (value !== null && typeof value === "object" && "content" in value) {
-      return proseTextOf(value.content);
+      const node = value;
+      const content = asContent(node.content);
+      if (typeof node.className === "string" && Array.isArray(node.content)) {
+        return [{ className: node.className, content }];
+      }
+      return content;
     }
-    return "";
+    return [];
   }
   var init_channel_assert = __esm({
     "packages/transcript-tester/src/channel-assert.ts"() {
       "use strict";
+      init_src();
     }
   });
 
@@ -2005,10 +2187,95 @@
   });
 
   // packages/story-loader/src/pin-grammar.ts
+  function parsePin(expression) {
+    const storyState = expression.match(STORY_STATE);
+    if (storyState) {
+      return { kind: "story-state", operator: storyState[1], state: storyState[2] };
+    }
+    const occurrence = expression.match(OCCURRENCE);
+    if (occurrence) {
+      const [, owner, trait, clauseKind, action, sound, actor, role, valueTail, counterpart, ordinal, count] = occurrence;
+      const head = {
+        clauseKind,
+        action,
+        ...actor === void 0 ? {} : { actor },
+        ...role === void 0 ? {} : { role },
+        ...sound === void 0 ? {} : { sound },
+        ...valueTail === void 0 ? {} : { valueTail },
+        ...counterpart === void 0 ? {} : { counterpart }
+      };
+      return {
+        kind: "occurrence",
+        owner: owner.trim(),
+        ...trait === void 0 ? {} : { trait },
+        head,
+        ...ordinal === void 0 ? {} : { ordinal: Number(ordinal) },
+        count: Number(count)
+      };
+    }
+    const asked = expression.match(ASKED);
+    if (asked) {
+      const word = asked[2] === "many times" ? "many-times" : asked[2];
+      return { kind: "topic-history", topic: asked[1].trim(), history: word };
+    }
+    const discussed = expression.match(DISCUSSED);
+    if (discussed) {
+      return { kind: "topic-history", topic: discussed[1].trim(), history: "discussed" };
+    }
+    const timerPhase = expression.match(TIMER_PHASE);
+    if (timerPhase) {
+      return { kind: "timer-phase", timer: timerPhase[1].trim(), what: timerPhase[2] };
+    }
+    const emitted = expression.match(EMITTED);
+    if (emitted) {
+      return { kind: "emitted", messageId: emitted[1] };
+    }
+    const equality = expression.match(DOTTED_EQUALITY);
+    if (equality) {
+      const [, rawEntity, property, operator, value] = equality;
+      const entity = rawEntity.trim();
+      if (property === "location") {
+        return { kind: "location", entity, operator, place: value.trim() };
+      }
+      return { kind: "property", entity, property, operator, value: value.trim() };
+    }
+    const contains = expression.match(DOTTED_CONTAINS);
+    if (contains) {
+      const [, rawEntity, collection, operator, item] = contains;
+      const entity = rawEntity.trim();
+      return { kind: "contains", entity, collection, operator, item: item.trim() };
+    }
+    const gone = expression.match(GONE);
+    if (gone) {
+      return { kind: "gone", name: gone[1].trim(), negated: gone[2] !== void 0 };
+    }
+    const declared = expression.match(DECLARED_STATE);
+    if (declared) {
+      const [, name, negation, state] = declared;
+      return { kind: "declared-state", name: name.trim(), negated: negation !== void 0, state };
+    }
+    const timerPosition = expression.match(TIMER_POSITION);
+    if (timerPosition) {
+      return { kind: "timer-position", timer: timerPosition[1].trim(), turn: timerPosition[2] };
+    }
+    return { kind: "unrecognized" };
+  }
+  var STORY_STATE, OCCURRENCE, ASKED, DISCUSSED, TIMER_PHASE, TIMER_POSITION, EMITTED, GONE, DOTTED_EQUALITY, DOTTED_CONTAINS, DECLARED_STATE;
   var init_pin_grammar = __esm({
     "packages/story-loader/src/pin-grammar.ts"() {
       "use strict";
       init_event_id_map();
+      STORY_STATE = /^story\.state\s*(=|!=)\s*(\S+)$/;
+      OCCURRENCE = /^(?:the\s+)?(.+?)(?:\s+trait\s+([\w-]+))?\s+(on|after)\s+([\w-]+)(?:\s+(?!by\s|as\s|to\s|with\s|#|occurrence\s)([\w-]+))?(?:\s+by\s+([\w-]+))?(?:\s+as\s+([\w-]+))?(?:\s+to\s+([\w-]+))?(?:\s+with\s+([\w-]+))?(?:\s+#(\d+))?\s+occurrence\s*=\s*(\d+)$/;
+      ASKED = /^(.+?)\s+asked\s+(once|again|many times)$/;
+      DISCUSSED = /^(.+?)\s+was\s+discussed$/;
+      TIMER_PHASE = /^([\w.-]+)\s+has\s+(started|expired)$/;
+      TIMER_POSITION = /^([\w.-]+)\s+at\s+([\w-]+)$/;
+      EMITTED = /^emitted\s+(\S+)$/;
+      GONE = /^(?:the\s+)?(.+?)\s+is\s+(not\s+)?gone$/;
+      DOTTED_EQUALITY = /^(.+)\.([\w-]+)\s*(=|!=)\s*(.+)$/;
+      DOTTED_CONTAINS = /^(.+)\.([\w-]+)\s+(contains|not-contains)\s+(.+)$/;
+      DECLARED_STATE = /^(?:the\s+)?(.+?)\s+is\s+(not\s+)?(\S+)$/;
     }
   });
 
@@ -2222,7 +2489,7 @@
         }
       }
     };
-    const walk = (cards2) => {
+    const walk2 = (cards2) => {
       cards2.forEach((card, index) => {
         if (card.id === void 0) {
           card.id = fresh();
@@ -2233,10 +2500,10 @@
           card.continuation = fresh();
           allocated++;
         }
-        for (const branch of branches) walk(branch.cards);
+        for (const branch of branches) walk2(branch.cards);
       });
     };
-    walk(document2.cards);
+    walk2(document2.cards);
     return allocated;
   }
   function segmentTree(document2) {
@@ -2385,7 +2652,7 @@
   }
   function lineNamesOf(doc) {
     const names = /* @__PURE__ */ new Map([[doc.id, { name: MAIN_LINE_NAME, kind: "main" }]]);
-    const walk = (cards2) => {
+    const walk2 = (cards2) => {
       for (const card of cards2) {
         const branches = card.branches ?? [];
         if (branches.length === 0) continue;
@@ -2397,10 +2664,10 @@
           const { name, kind } = named[index];
           names.set(branch.id, (uses.get(name) ?? 0) > 1 ? { name: `${name} (${index + 1})`, kind } : { name, kind });
         });
-        for (const branch of branches) walk(branch.cards);
+        for (const branch of branches) walk2(branch.cards);
       }
     };
-    walk(doc.cards);
+    walk2(doc.cards);
     return names;
   }
   function lineNameOf(doc, lineId) {
@@ -2549,17 +2816,17 @@
   }
   function collectSegmentIds(document2) {
     const ids = [document2.id];
-    const walk = (cards2) => {
+    const walk2 = (cards2) => {
       for (const card of cards2) {
         if (card.id !== void 0) ids.push(card.id);
         if (card.continuation !== void 0) ids.push(card.continuation);
         for (const branch of card.branches ?? []) {
           ids.push(branch.id);
-          walk(branch.cards);
+          walk2(branch.cards);
         }
       }
     };
-    walk(document2.cards);
+    walk2(document2.cards);
     return ids;
   }
   function byCodeUnit(a, b) {
@@ -2719,10 +2986,49 @@
     if (found === void 0) throw new Error(`no card ${cardId} in the tree`);
     return found === "locked";
   }
+  function renameEmittedClaims(document2, from, to, things, cards2) {
+    for (const [label, name] of [["from", from], ["to", to]]) {
+      if (name === "" || /\s/.test(name)) {
+        throw new Error(`renameEmittedClaims: '${label}' must be one word, got ${JSON.stringify(name)}`);
+      }
+    }
+    const renamedIds = /* @__PURE__ */ new Map([[from, to]]);
+    for (const thing of things) renamedIds.set(`${thing}.${from}`, `${thing}.${to}`);
+    const only = cards2 === void 0 ? void 0 : new Set(cards2);
+    const changed = [];
+    const renameClaim = (claim) => {
+      const pin = parsePin(claim);
+      if (pin.kind !== "emitted") return claim;
+      const renamed = renamedIds.get(pin.messageId);
+      return renamed === void 0 ? claim : claim.slice(0, claim.length - pin.messageId.length) + renamed;
+    };
+    const renamedStates = (card) => {
+      const states = card.assertions?.states;
+      if (states === void 0) return void 0;
+      if (only !== void 0 && (card.id === void 0 || !only.has(card.id))) return void 0;
+      const renamed = states.map(renameClaim);
+      return renamed.some((claim, index) => claim !== states[index]) ? renamed : void 0;
+    };
+    const renameCards = (line) => line.map((card) => {
+      const next = { ...card };
+      const states = renamedStates(card);
+      if (states !== void 0) {
+        if (card.id === void 0) throw new Error("renameEmittedClaims: a card with no id cannot be renamed in");
+        changed.push(card.id);
+        next.assertions = { ...card.assertions, states };
+      }
+      if (card.branches !== void 0) {
+        next.branches = card.branches.map((branch) => ({ ...branch, cards: renameCards(branch.cards) }));
+      }
+      return next;
+    });
+    return { document: { ...document2, cards: renameCards(document2.cards) }, cards: changed };
+  }
   var TREE_DOCUMENT_VERSION, TREE_MANIFEST_FILE_NAME, SEGMENT_ID_PATTERN, SEGMENT_ID_ALPHABET, SEGMENT_ID_LENGTH, MAIN_LINE_NAME, DISTINCTIVE_SHARE, SHAPE_RUNS, EMPTY_LINE_NAME;
   var init_tree_document = __esm({
     "packages/branch-tester/src/tree-document.ts"() {
       "use strict";
+      init_pin_grammar();
       TREE_DOCUMENT_VERSION = 3;
       TREE_MANIFEST_FILE_NAME = "manifest.json";
       SEGMENT_ID_PATTERN = /^[a-z0-9]{8}$/;
@@ -2771,7 +3077,7 @@
   }
   function outlineOf(doc) {
     const forks = [];
-    const walk = (cards2, lineId, depth, turnsBefore, entering) => {
+    const walk2 = (cards2, lineId, depth, turnsBefore, entering) => {
       let here = entering;
       let turn = turnsBefore;
       for (const card of cards2) {
@@ -2790,12 +3096,12 @@
         if (card.command !== void 0) fork.command = card.command;
         if (here !== void 0) fork.location = here;
         forks.push(fork);
-        for (const branch of branches) walk(branch.cards, branch.id, depth + 1, turn, here);
+        for (const branch of branches) walk2(branch.cards, branch.id, depth + 1, turn, here);
       }
     };
     const names = lineNamesOf(doc);
     const root = lineOf(doc.cards, doc.id, names);
-    walk(doc.cards, doc.id, 0, 0, void 0);
+    walk2(doc.cards, doc.id, 0, 0, void 0);
     const lineCount = 1 + forks.reduce((total, fork) => total + fork.lines.length, 0);
     return { root, forks, lineCount };
   }
@@ -2875,14 +3181,14 @@
     const text3 = `${stops.length} failing`;
     return stale > 0 ? `${text3}, ${stale} edited since run` : text3;
   }
-  function failureHeaderOf(run, walk) {
-    const stops = filterStops(failureStopsOf(run), walk.query);
-    const at = walk.index !== void 0 ? stops[walk.index] : void 0;
+  function failureHeaderOf(run, walk2) {
+    const stops = filterStops(failureStopsOf(run), walk2.query);
+    const at = walk2.index !== void 0 ? stops[walk2.index] : void 0;
     return {
       count: failureCountText(stops),
       canStep: stops.length > 0,
-      only: walk.only,
-      query: walk.query,
+      only: walk2.only,
+      query: walk2.query,
       ...at?.kind === "derived" ? { derivedStop: at.index } : {}
     };
   }
@@ -4441,17 +4747,17 @@
         /** A segment id no segment or card in the tree uses (one namespace, D5/D7). */
         freshId() {
           const taken = /* @__PURE__ */ new Set([this.doc.id]);
-          const walk = (cards2) => {
+          const walk2 = (cards2) => {
             for (const card of cards2) {
               if (card.id !== void 0) taken.add(card.id);
               if (card.continuation !== void 0) taken.add(card.continuation);
               for (const branch of card.branches ?? []) {
                 taken.add(branch.id);
-                walk(branch.cards);
+                walk2(branch.cards);
               }
             }
           };
-          walk(this.doc.cards);
+          walk2(this.doc.cards);
           for (; ; ) {
             const id = this.generateId();
             if (!taken.has(id)) return id;
@@ -4579,6 +4885,42 @@
          */
         lockOnCard(cardId, name) {
           return lockOnCard(this.doc, cardId, name);
+        }
+        /**
+         * Rename a phrase in the tree's `emitted` claims (ADR-415 D6), through the
+         * function that sits beside the tree's writer. Every card stays the object
+         * it was, so the cards on screen stay bound; only the `states` of the cards
+         * that changed are replaced.
+         *
+         * @param from the phrase's name before the rename
+         * @param to the phrase's name after it
+         * @param things the things that have their own text under the name
+         * @param cards when given, only cards with these ids are rewritten
+         * @returns the ids of the cards whose claims changed, in tree order
+         * @throws when `from` or `to` is not one word
+         */
+        renameEmitted(from, to, things, cards2) {
+          ensureSegmentIds(this.doc, this.generateId);
+          const renamed = renameEmittedClaims(this.doc, from, to, things, cards2);
+          if (renamed.cards.length === 0) return [];
+          const changed = new Set(renamed.cards);
+          const states = /* @__PURE__ */ new Map();
+          const collect = (line) => {
+            for (const card of line) {
+              if (card.id !== void 0 && changed.has(card.id)) states.set(card.id, card.assertions?.states ?? []);
+              for (const branch of card.branches ?? []) collect(branch.cards);
+            }
+          };
+          collect(renamed.document.cards);
+          const write = (line) => {
+            for (const card of line) {
+              const next = card.id === void 0 ? void 0 : states.get(card.id);
+              if (next !== void 0) card.assertions = { ...card.assertions, states: next };
+              for (const branch of card.branches ?? []) write(branch.cards);
+            }
+          };
+          write(this.doc.cards);
+          return renamed.cards;
         }
         /** Name the claims fragment in the manifest (ADR-365 D7's field), when a lock created it. */
         setClaimsFile(file) {
@@ -5085,13 +5427,13 @@
         /** Capture every card's authored assertions (deep copy, card-keyed). */
         captureAuthoring() {
           const claims = /* @__PURE__ */ new Map();
-          const walk = (cards2) => {
+          const walk2 = (cards2) => {
             for (const card of cards2) {
               claims.set(card, cloneAssertions(card.assertions));
-              for (const branch of card.branches ?? []) walk(branch.cards);
+              for (const branch of card.branches ?? []) walk2(branch.cards);
             }
           };
-          walk(this.doc.cards);
+          walk2(this.doc.cards);
           return { claims };
         }
         /** Put a captured authoring state back — the ⌘Z gesture's whole act. */
@@ -5395,6 +5737,33 @@
     "tools/ide/web/testing-surface/src/lock-sheet.ts"() {
       "use strict";
       init_picker();
+    }
+  });
+
+  // tools/ide/web/testing-surface/src/rename-emitted.ts
+  function isStringList(value) {
+    return Array.isArray(value) && value.every((entry) => typeof entry === "string");
+  }
+  function isOneWord(value) {
+    return typeof value === "string" && value !== "" && !/\s/.test(value);
+  }
+  function readRenameRequest(value) {
+    if (typeof value !== "object" || value === null) return void 0;
+    const { from, to, things, cards: cards2 } = value;
+    if (!isOneWord(from) || !isOneWord(to) || !isStringList(things)) return void 0;
+    if (cards2 !== void 0 && !isStringList(cards2)) return void 0;
+    return { from, to, things, ...cards2 !== void 0 ? { cards: cards2 } : {} };
+  }
+  function renameEmittedStep(model2, value, state) {
+    const request = readRenameRequest(value);
+    if (request === void 0) return { refused: "malformed" };
+    if (state.writeLocked) return { refused: "locked" };
+    if (state.busy) return { refused: "busy" };
+    return { cards: model2.renameEmitted(request.from, request.to, request.things, request.cards) };
+  }
+  var init_rename_emitted = __esm({
+    "tools/ide/web/testing-surface/src/rename-emitted.ts"() {
+      "use strict";
     }
   });
 
@@ -5744,6 +6113,17 @@
     renderRun();
     postToBridge2({ run: true });
     return "started";
+  }
+  function renameEmitted(request) {
+    const answer = renameEmittedStep(model, request, {
+      busy: driverBusy || replayActive || runState.inFlight,
+      writeLocked: documentWriteLocked
+    });
+    if ("cards" in answer && answer.cards.length > 0) {
+      clearUndo();
+      update();
+    }
+    postToBridge2({ renamed: answer });
   }
   function clearRun() {
     if (runState.inFlight) return "busy";
@@ -6244,6 +6624,7 @@
       init_picker();
       init_lock();
       init_lock_sheet();
+      init_rename_emitted();
       init_run();
       init_run_snapshot();
       init_staleness();
@@ -6424,7 +6805,8 @@
         lockResult: deliverLockResult,
         run: startRun,
         resetRun: clearRun,
-        logGesture: deliverLogGesture
+        logGesture: deliverLogGesture,
+        renameEmitted
       };
       cards.ensureLayout();
       attachOutline();

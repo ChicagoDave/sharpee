@@ -15,7 +15,11 @@
 // key or click of the author's is taken in between the start of an undo and its finish.
 // Nothing is saved.
 //
-// Public interface (internal): Land, Undo, Redo.
+// A caller that keeps something else in step with a transaction (a rename and its test
+// claims) can undo, redo or take back that transaction by itself, and an undo or redo from
+// the editor says which transaction it moved.
+//
+// Public interface (internal): Land, Undo, Redo (by file, or by transaction), TakeBack.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using AvaloniaEdit.Document;
@@ -31,8 +35,14 @@ public sealed partial class StoryFiles
         public IReadOnlyList<string> NewFolders { get; init; } = Array.Empty<string>();
     }
 
-    /// <summary>One landed transaction.</summary>
-    private sealed record Applied(string Name, IReadOnlyDictionary<string, FileChange> Files);
+    /// <summary>One landed transaction, and the transaction as it was handed in.</summary>
+    private sealed record Applied(string Name, IReadOnlyDictionary<string, FileChange> Files, SourceTransaction Source);
+
+    /// <summary>
+    /// Each landed transaction, by the transaction handed in, for a caller that undoes or
+    /// redoes one by itself. Held weakly: an entry goes when its transaction does.
+    /// </summary>
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<SourceTransaction, Applied> _landed = new();
 
     /// <summary>The step of ours in a file's history: the history tells it when it is undone or redone.</summary>
     private sealed class HistoryStep(StoryFiles owner, Applied transaction) : IUndoableOperation
@@ -103,14 +113,49 @@ public sealed partial class StoryFiles
         if (files.Count == 0) return Nothing;
 
         if (Open(tabs, Existing(files), out var opened) is { } unread) return unread;
-        var applied = new Applied(transaction.Name, files);
+        var applied = new Applied(transaction.Name, files, transaction);
         foreach (var (path, change) in files)
         {
             if (change.Created) opened.Add(path);
             Apply(change.Created ? tabs.OpenNew(path) : tabs.Document(path)!, applied, change);
         }
+        _landed.AddOrUpdate(transaction, applied);
         return new TransactionResult.Landed(opened);
     }
+
+    /// <summary>
+    /// Undoes one landed transaction in every file it changed, wherever its step sits in each
+    /// file's history, opening again any file closed since.
+    /// </summary>
+    /// <returns>Refused, changing nothing, when one of its files no longer holds the text it left.</returns>
+    /// <exception cref="ArgumentException">The transaction was not landed through these files.</exception>
+    internal TransactionResult Undo(SourceTransaction transaction) => MoveAll(Tabs(), LandedAs(transaction), undo: true);
+
+    /// <summary>Makes an undone transaction's changes again, by the same rule as <see cref="Undo(SourceTransaction)"/>.</summary>
+    /// <returns>Refused, changing nothing, when one of its files no longer holds the text it had before.</returns>
+    /// <exception cref="ArgumentException">The transaction was not landed through these files.</exception>
+    internal TransactionResult Redo(SourceTransaction transaction) => MoveAll(Tabs(), LandedAs(transaction), undo: false);
+
+    /// <summary>
+    /// Undoes a landed transaction that turned out wrong and leaves nothing to redo in the
+    /// files it changed, so the author cannot bring it back.
+    /// </summary>
+    /// <returns>Refused, changing nothing, when one of its files no longer holds the text it left.</returns>
+    /// <exception cref="ArgumentException">The transaction was not landed through these files.</exception>
+    internal TransactionResult TakeBack(SourceTransaction transaction)
+    {
+        var tabs = Tabs();
+        var applied = LandedAs(transaction);
+        var result = MoveAll(tabs, applied, undo: true);
+        if (result is not TransactionResult.Landed) return result;
+        foreach (var file in applied.Files.Keys) tabs.Document(file)?.UndoStack.ClearRedoStack();
+        return result;
+    }
+
+    private Applied LandedAs(SourceTransaction transaction) =>
+        _landed.TryGetValue(transaction, out var applied)
+            ? applied
+            : throw new ArgumentException($"\"{transaction.Name}\" was not landed through these files.", nameof(transaction));
 
     /// <summary>
     /// Undoes the latest step of the file at <paramref name="path"/>: typing alone, or a
@@ -133,6 +178,16 @@ public sealed partial class StoryFiles
         // A transaction's: take it back, so nothing has moved while the files are checked.
         Step(document, !undo);
         tabs.Settle(full);
+        return MoveAll(tabs, transaction, undo);
+    }
+
+    /// <summary>
+    /// Undoes or redoes one transaction in every file it changed, or changes nothing. The
+    /// answer names the transaction, so a caller that keeps something else in step with it
+    /// (a rename's test claims) knows which one moved.
+    /// </summary>
+    private TransactionResult MoveAll(ISourceTabs tabs, Applied transaction, bool undo)
+    {
         foreach (var (file, change) in transaction.Files)
         {
             var refused = !change.Created ? Unchanged(file, undo ? change.After : change.Before)
@@ -161,7 +216,7 @@ public sealed partial class StoryFiles
             Move(tabs.Document(file)!, transaction, change, undo);
             tabs.Settle(file);
         }
-        return new TransactionResult.Landed(opened);
+        return new TransactionResult.Landed(opened) { Moved = transaction.Source, Undone = undo };
     }
 
     private static IEnumerable<string> Existing(IReadOnlyDictionary<string, FileChange> files) =>

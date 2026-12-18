@@ -34,7 +34,7 @@
  *   isTurnVisible, visibleOrdinals, pathCardsOf, prefixCommandsOf,
  *   ownCommandsOf, lineIds, activeLine, activateLine, lineParentOf,
  *   labelOf, branchPointsOnPath, continuationCommandOf, canBranch, branch, deleteBranch, tailCut,
- *   spliceIn, spliceOut, captureAuthoring, restoreAuthoring; authoring —
+ *   spliceIn, spliceOut, captureAuthoring, restoreAuthoring, renameEmitted; authoring —
  *   addContains, addNotContains, setExact, addState, addEvent, addChannel,
  *   (recording persists policy synthesis via TurnDelivery — JSON is the
  *   source of truth, David 2026-08-10),
@@ -50,6 +50,7 @@ import {
   ensureSegmentIds,
   lineNameOf,
   lockOnCard,
+  renameEmittedClaims,
   segmentTree,
   type TreeAssertions,
   type TreeBranch,
@@ -356,6 +357,44 @@ export class TreeSessionModel {
    */
   lockOnCard(cardId: string, name: string): boolean {
     return lockOnCard(this.doc, cardId, name);
+  }
+
+  /**
+   * Rename a phrase in the tree's `emitted` claims (ADR-415 D6), through the
+   * function that sits beside the tree's writer. Every card stays the object
+   * it was, so the cards on screen stay bound; only the `states` of the cards
+   * that changed are replaced.
+   *
+   * @param from the phrase's name before the rename
+   * @param to the phrase's name after it
+   * @param things the things that have their own text under the name
+   * @param cards when given, only cards with these ids are rewritten
+   * @returns the ids of the cards whose claims changed, in tree order
+   * @throws when `from` or `to` is not one word
+   */
+  renameEmitted(from: string, to: string, things: readonly string[], cards?: readonly string[]): string[] {
+    // A card just recorded has no id until the tree is next written; give it one first.
+    ensureSegmentIds(this.doc, this.generateId);
+    const renamed = renameEmittedClaims(this.doc, from, to, things, cards);
+    if (renamed.cards.length === 0) return [];
+    const changed = new Set(renamed.cards);
+    const states = new Map<string, string[]>();
+    const collect = (line: readonly TreeCard[]): void => {
+      for (const card of line) {
+        if (card.id !== undefined && changed.has(card.id)) states.set(card.id, card.assertions?.states ?? []);
+        for (const branch of card.branches ?? []) collect(branch.cards);
+      }
+    };
+    collect(renamed.document.cards);
+    const write = (line: TreeCard[]): void => {
+      for (const card of line) {
+        const next = card.id === undefined ? undefined : states.get(card.id);
+        if (next !== undefined) card.assertions = { ...card.assertions, states: next };
+        for (const branch of card.branches ?? []) write(branch.cards);
+      }
+    };
+    write(this.doc.cards);
+    return renamed.cards;
   }
 
   /** Name the claims fragment in the manifest (ADR-365 D7's field), when a lock created it. */

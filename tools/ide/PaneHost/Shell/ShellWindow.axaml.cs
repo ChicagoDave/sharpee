@@ -2564,6 +2564,14 @@ public partial class ShellWindow : Window
                     Report($"The test tree could not be saved: {error.Message}");
                 }
             }
+            // The page's answer to a rename of a phrase in the tree's claims (ADR-415 D6). The
+            // files it changed came before this, as a tree write, and are on disk.
+            else if (message.Handler == "testingSurface"
+                && fromTesting
+                && TestingSurfacePosts.ReadRenamed(message.Body) is { } renamed)
+            {
+                _claimsRenamed?.TrySetResult(renamed);
+            }
         }
 
         // A replayed tree posts hundreds of records; the log wants the shape, not each one.

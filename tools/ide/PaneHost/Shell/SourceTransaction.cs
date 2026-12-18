@@ -40,7 +40,14 @@ internal abstract record TransactionResult
 {
     /// <summary>It was done.</summary>
     /// <param name="Opened">The files that had to be opened for it.</param>
-    internal sealed record Landed(IReadOnlyList<string> Opened) : TransactionResult;
+    internal sealed record Landed(IReadOnlyList<string> Opened) : TransactionResult
+    {
+        /// <summary>The transaction an undo or a redo moved; null for a landing, and when only typing moved.</summary>
+        public SourceTransaction? Moved { get; init; }
+
+        /// <summary>True when <see cref="Moved"/> was undone, false when it was redone.</summary>
+        public bool Undone { get; init; }
+    }
 
     /// <summary>Nothing was changed.</summary>
     /// <param name="File">The file that stopped it.</param>

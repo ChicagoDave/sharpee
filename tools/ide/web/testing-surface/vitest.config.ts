@@ -59,6 +59,11 @@ export default defineConfig({
         __dirname,
         '../../../../packages/ide-protocol/src/run-events.ts',
       ),
+      // What the assertion core reads prose as plain text with (GH #957).
+      '@sharpee/text-blocks': resolve(
+        __dirname,
+        '../../../../packages/text-blocks/src/index.ts',
+      ),
       // Tests only: the CLI's own report formatters, so the run column's
       // rendering of the three ratios is pinned to them by a golden test
       // (GH #524 Phase 2) rather than eyeballed.
