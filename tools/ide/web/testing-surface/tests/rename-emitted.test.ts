@@ -14,9 +14,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { assembleTree, diffTreeFiles, type TreeFiles } from '@sharpee/branch-tester/tree-document';
+import {
+  assembleTree,
+  diffTreeFiles,
+  type TreeCard,
+  type TreeDocument,
+  type TreeFiles,
+} from '@sharpee/branch-tester/tree-document';
 import { TreeSessionModel } from '../src/model';
-import { readRenameRequest, renameEmittedStep, type RenamePageState } from '../src/rename-emitted';
+import { readRenameRequest, renameEmittedOnPage, renameEmittedStep, type RenamePageState } from '../src/rename-emitted';
 
 const TREE = resolve(fileURLToPath(new URL('.', import.meta.url)), '../../../../../test-stories/stationer/stationer.tests');
 const IDLE: RenamePageState = { busy: false, writeLocked: false };
@@ -123,6 +129,7 @@ describe('renameEmittedStep on the stationer tree', () => {
       { from: '', to: 'price-card', things: [] },
       { from: 'price-note', to: 'price-card', things: [3] },
       { from: 'price-note', to: 'price-card', things: [], cards: 'staturn2' },
+      { from: 'price-note', to: 'price-card', things: [], id: 7 },
     ]) {
       const { model, posted } = loadedPage();
       expect(renameEmittedStep(model, value, IDLE)).toEqual({ refused: 'malformed' });
@@ -131,13 +138,150 @@ describe('renameEmittedStep on the stationer tree', () => {
   });
 });
 
+describe('TreeSessionModel.renameEmitted', () => {
+  it('gives a card that was just recorded an id, and renames its claim with the rest', () => {
+    const posted = stationerFiles();
+    const read = assembleTree(posted);
+    if (read.status !== 'ok') throw new Error(`the stationer tree did not read: ${read.message}`);
+    let minted = 0;
+    const model = new TreeSessionModel(read.document.story, read.document.seed, () => `minted${++minted}`);
+    model.load(read.document);
+    // A card recorded since the tree was last written: it has no id yet.
+    const recorded: TreeCard = { type: 'turn', command: 'read price list', assertions: { states: ['emitted price-note'] } };
+    model.document.cards.push(recorded);
+
+    const cards = model.renameEmitted('price-note', 'price-card', ['price-list']);
+
+    expect(recorded.id).toMatch(/^minted\d+$/);
+    expect(cards).toEqual(['staturn2', 'staturn3', recorded.id]);
+    expect(model.document.cards[4]).toBe(recorded);
+    expect(recorded.assertions?.states).toEqual(['emitted price-card']);
+  });
+
+  it('renames in a fork card and inside its branch, and writes both segments', () => {
+    const forked: TreeDocument = {
+      version: 3,
+      story: 'mini',
+      seed: 7,
+      id: 'root0000',
+      cards: [
+        { id: 'card0001', type: 'opening' },
+        {
+          id: 'card0002',
+          type: 'turn',
+          command: 'ring bell',
+          assertions: { states: ['emitted bell-rings'] },
+          branches: [
+            {
+              id: 'bran0001',
+              cards: [{ id: 'card0003', type: 'turn', command: 'wait', assertions: { states: ['emitted bell-rings', 'the lamp is on'] } }],
+            },
+          ],
+        },
+        { id: 'card0004', type: 'turn', command: 'look', assertions: { states: ['emitted door-creaks'] } },
+      ],
+    };
+    const model = new TreeSessionModel(forked.story, forked.seed);
+    model.load(forked);
+    const before = model.files();
+    const fork = model.document.cards[1];
+    const inBranch = fork.branches![0].cards[0];
+
+    const cards = model.renameEmitted('bell-rings', 'bell-tolls', []);
+
+    expect(cards).toEqual(['card0002', 'card0003']);
+    // The same objects, so the cards on screen stay bound.
+    expect(model.document.cards[1]).toBe(fork);
+    expect(model.document.cards[1].branches![0].cards[0]).toBe(inBranch);
+    expect(fork.assertions?.states).toEqual(['emitted bell-tolls']);
+    expect(inBranch.assertions?.states).toEqual(['emitted bell-tolls', 'the lamp is on']);
+    expect(model.document.cards[2].assertions?.states).toEqual(['emitted door-creaks']);
+    const { written, removed } = diffTreeFiles(before, model.files());
+    expect(Object.keys(written).sort()).toEqual(['bran0001.json', 'root0000.json']);
+    expect(removed).toEqual([]);
+
+    // Renaming back in the branch's card alone leaves the fork card renamed.
+    expect(model.renameEmitted('bell-tolls', 'bell-rings', [], ['card0003'])).toEqual(['card0003']);
+    expect(fork.assertions?.states).toEqual(['emitted bell-tolls']);
+    expect(inBranch.assertions?.states).toEqual(['emitted bell-rings', 'the lamp is on']);
+  });
+});
+
+describe('renameEmittedOnPage: the order the shell relies on', () => {
+  /** A page that writes down what it is asked to do, and the tree files each redraw would post. */
+  function recordingPage(model: TreeSessionModel, posted: TreeFiles) {
+    const did: string[] = [];
+    const answers: unknown[] = [];
+    let last = posted;
+    return {
+      did,
+      answers,
+      page: {
+        clearUndo: () => did.push('clearUndo'),
+        update: () => {
+          const { written } = diffTreeFiles(last, model.files());
+          last = model.files();
+          did.push(`update: ${Object.keys(written).join(',')}`);
+        },
+        post: (answer: unknown) => {
+          answers.push(answer);
+          did.push('post');
+        },
+      },
+    };
+  }
+
+  it('empties the page\'s own undo, posts the changed file, and answers last', () => {
+    const { model, posted } = loadedPage();
+    const { did, answers, page } = recordingPage(model, posted);
+
+    renameEmittedOnPage(model, { from: 'price-note', to: 'price-card', things: ['price-list'], id: 'r1' }, IDLE, page);
+
+    expect(did).toEqual(['clearUndo', 'update: stamain1.json', 'post']);
+    expect(answers).toEqual([{ cards: ['staturn2', 'staturn3'], id: 'r1' }]);
+  });
+
+  it('a refusal, and a rename that changes no card, keep the undo and post only the answer', () => {
+    for (const [request, state, answer] of [
+      [{ from: 'price-note', to: 'price-card', things: [], id: 'r2' }, { busy: true, writeLocked: false }, { refused: 'busy', id: 'r2' }],
+      [{ from: 'lamp', to: 'lantern', things: [], id: 'r3' }, IDLE, { cards: [], id: 'r3' }],
+      ['not a request', IDLE, { refused: 'malformed' }],
+    ] as const) {
+      const { model, posted } = loadedPage();
+      const { did, answers, page } = recordingPage(model, posted);
+
+      renameEmittedOnPage(model, request, state, page);
+
+      expect(did).toEqual(['post']);
+      expect(answers).toEqual([answer]);
+      expect(diffTreeFiles(posted, model.files())).toEqual({ written: {}, removed: [] });
+    }
+  });
+});
+
+describe('the id of a rename request', () => {
+  it('comes back in the answer, whether the page renamed or refused', () => {
+    const request = { from: 'price-note', to: 'price-card', things: ['price-list'], id: 'r4' };
+    expect(renameEmittedStep(loadedPage().model, request, IDLE)).toEqual({ cards: ['staturn2', 'staturn3'], id: 'r4' });
+    expect(renameEmittedStep(loadedPage().model, request, { busy: true, writeLocked: false })).toEqual({ refused: 'busy', id: 'r4' });
+    expect(renameEmittedStep(loadedPage().model, request, { busy: false, writeLocked: true })).toEqual({ refused: 'locked', id: 'r4' });
+  });
+
+  it('comes back when the rest of the request is not a rename request', () => {
+    const { model, posted } = loadedPage();
+    expect(renameEmittedStep(model, { from: 'price-note', id: 'r5' }, IDLE)).toEqual({ refused: 'malformed', id: 'r5' });
+    expect(diffTreeFiles(posted, model.files())).toEqual({ written: {}, removed: [] });
+  });
+});
+
 describe('readRenameRequest', () => {
-  it('reads the four fields and drops anything else', () => {
-    expect(readRenameRequest({ from: 'a', to: 'b', things: ['t'], cards: ['c'], extra: 1 })).toEqual({
+  it('reads the five fields and drops anything else', () => {
+    expect(readRenameRequest({ from: 'a', to: 'b', things: ['t'], cards: ['c'], id: 'r1', extra: 1 })).toEqual({
       from: 'a',
       to: 'b',
       things: ['t'],
       cards: ['c'],
+      id: 'r1',
     });
     expect(readRenameRequest({ from: 'a', to: 'b', things: [] })).toEqual({ from: 'a', to: 'b', things: [] });
   });

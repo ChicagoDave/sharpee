@@ -45,6 +45,10 @@ public sealed class TransactionRouteTests : IDisposable
         public required string Story { get; init; }
         public required string Shelf { get; init; }
         public required string Ledger { get; init; }
+        public required StoryProject Project { get; init; }
+
+        /// <summary>The story's file map, where a caller moves one transaction by itself.</summary>
+        public StoryFiles Map => Window.FilesOf(Project);
 
         public string[] Files => new[] { Story, Shelf, Ledger };
 
@@ -94,6 +98,7 @@ public sealed class TransactionRouteTests : IDisposable
             Story = Path.GetFullPath(project.StoryFile),
             Shelf = Path.GetFullPath(Path.Combine(project.Folder, "back-shelf.chord")),
             Ledger = Path.GetFullPath(Path.Combine(project.Folder, "stockroom", "ledger.chord")),
+            Project = project,
         };
         await window.OpenAsync(scene.Shelf);
         await window.OpenAsync(scene.Story);
@@ -411,6 +416,100 @@ public sealed class TransactionRouteTests : IDisposable
         Assert.Equal(before, scene.Texts());
         Dispatcher.UIThread.RunJobs();
         Assert.True(waitingRan);
+        return Task.CompletedTask;
+    });
+
+    // ── One transaction moved by itself (a rename and its test claims; issue 960) ─
+
+    [Fact]
+    public Task a_change_is_undone_and_redone_by_the_transaction_itself_and_the_answer_names_it() => With(scene =>
+    {
+        var before = scene.Texts();
+        var bytes = scene.Bytes();
+        var transaction = scene.Rename();
+        scene.Window.Land(transaction);
+        var after = scene.Texts();
+
+        var undone = Assert.IsType<TransactionResult.Landed>(scene.Map.Undo(transaction));
+        Assert.Same(transaction, undone.Moved);
+        Assert.True(undone.Undone);
+        Assert.Equal(before, scene.Texts());
+
+        var redone = Assert.IsType<TransactionResult.Landed>(scene.Map.Redo(transaction));
+        Assert.Same(transaction, redone.Moved);
+        Assert.False(redone.Undone);
+        Assert.Equal(after, scene.Texts());
+        Assert.Equal(bytes, scene.Bytes());
+        return Task.CompletedTask;
+    });
+
+    [Fact]
+    public Task an_undo_from_a_file_names_the_transaction_it_moved_and_typing_names_none() => With(async scene =>
+    {
+        var transaction = scene.Rename();
+        scene.Window.Land(transaction);
+        await scene.Show(scene.Shelf);
+        scene.Type("x");
+
+        var typing = Assert.IsType<TransactionResult.Landed>(scene.Map.Undo(scene.Shelf));
+        Assert.Null(typing.Moved);
+
+        var undone = Assert.IsType<TransactionResult.Landed>(scene.Map.Undo(scene.Shelf));
+        Assert.Same(transaction, undone.Moved);
+        Assert.True(undone.Undone);
+        var redone = Assert.IsType<TransactionResult.Landed>(scene.Map.Redo(scene.Story));
+        Assert.Same(transaction, redone.Moved);
+        Assert.False(redone.Undone);
+    });
+
+    [Fact]
+    public Task taking_a_change_back_undoes_it_in_all_three_files_and_leaves_nothing_to_redo() => With(async scene =>
+    {
+        var before = scene.Texts();
+        var transaction = scene.Rename();
+        scene.Window.Land(transaction);
+
+        Assert.IsType<TransactionResult.Landed>(scene.Map.TakeBack(transaction));
+
+        Assert.Equal(before, scene.Texts());
+        Assert.All(scene.Files, file => Assert.False(scene.Window.HasUnsavedChanges(file)));
+        foreach (var file in scene.Files)
+        {
+            await scene.Show(file);
+            scene.Window.RedoInEditor();
+            Assert.Equal(before, scene.Texts());
+        }
+    });
+
+    [Fact]
+    public Task taking_a_change_back_is_refused_whole_when_one_of_its_files_has_been_typed_in() => With(async scene =>
+    {
+        var transaction = scene.Rename();
+        scene.Window.Land(transaction);
+        await scene.Show(scene.Shelf);
+        scene.Type("x");
+        var typedIn = scene.Texts();
+
+        var refused = Assert.IsType<TransactionResult.Refused>(scene.Map.TakeBack(transaction));
+
+        Assert.Equal(scene.Shelf, refused.File);
+        Assert.Equal("has changed since", refused.Reason);
+        Assert.Equal(typedIn, scene.Texts());
+        // Refused, it is still there to undo once the typing is.
+        scene.Window.UndoInEditor();
+        Assert.IsType<TransactionResult.Landed>(scene.Map.TakeBack(transaction));
+    });
+
+    [Fact]
+    public Task a_transaction_that_never_landed_cannot_be_undone_redone_or_taken_back() => With(scene =>
+    {
+        var before = scene.Texts();
+        var never = scene.Rename();
+
+        Assert.Throws<ArgumentException>(() => scene.Map.Undo(never));
+        Assert.Throws<ArgumentException>(() => scene.Map.Redo(never));
+        Assert.Throws<ArgumentException>(() => scene.Map.TakeBack(never));
+        Assert.Equal(before, scene.Texts());
         return Task.CompletedTask;
     });
 

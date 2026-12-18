@@ -184,6 +184,14 @@ describe('renameEmittedClaims on a tree with a fork', () => {
     expect(renamed.document.cards[2].assertions).toEqual({ contains: ['emitted bell-rings'], states: ['bell.location = hall'] });
   });
 
+  it('does not change the forked tree it was given, in the fork card or inside the branch', () => {
+    const given = structuredClone(forked);
+    const renamed = renameEmittedClaims(given, 'bell-rings', 'bell-tolls', []);
+    expect(renamed.cards).toEqual(['card0002', 'card0003']);
+    expect(given).toEqual(forked);
+    expect(given.cards[1].branches![0].cards[0].assertions!.states).toEqual(['emitted bell-rings']);
+  });
+
   it('refuses a name that is empty or holds white space', () => {
     expect(() => renameEmittedClaims(forked, 'bell-rings', '', [])).toThrow(/'to' must be one word/);
     expect(() => renameEmittedClaims(forked, 'bell-rings', 'bell tolls', [])).toThrow(/'to' must be one word/);

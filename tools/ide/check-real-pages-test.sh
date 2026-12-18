@@ -33,6 +33,9 @@ cat > "$GOOD" <<'LOG'
 [   0.412s] ── app exit state: the authoring loop, on a real story ──
 [   0.431s]   fonts: bundled 5 of 5 drawn in their own face at one width (Courier Prime, iA Writer Mono S, IBM Plex Mono, Atkinson Hyperlegible Mono, Fira Code); Fira Code "->" shaped to glyphs 16 33, the characters' own are 16 33; controls: a misnamed chain drew in Menlo (iiii 31.3 px, MMMM 31.3 px), caught=True; Inter drew in Inter (iiii 12.6 px, MMMM 43.2 px), caught=True; all in their own face=True, Fira Code ligatures off=True
 [   2.118s]   opened: id=scullery, 3 file(s) in the pane, editor 62 lines, built=False
+[   2.790s]   phrase rename: valve-turns → valve-turns-renamed: went through=True on try 1; 2 place(s) renamed in the editor=True, source files on disk unchanged=True; 1 claim(s) on disk, renamed=True, renamed when the page answered=True, nothing else in the tree changed=True
+[   4.342s]   phrase rename: a card recorded through the page after it=True; one undo: the editor as before the rename=True, claims on disk back=True, the recorded card and the rest of the tree as they were=True, source files on disk unchanged=True, the Testing page not loaded again=True
+[   5.637s]   phrase rename: to "present", a name the compiler refuses: refused=True, the editor as before=True, the tree as before=True, source files on disk unchanged=True, story checks clean=True, the Testing page not loaded again=True; the grid says "`present` is a reserved channel key — author it as an entity `phrase present:` block, never as a standalone phrase. This one is still valve-turns."
 [   6.796s]   tab switch Testing→Play→Docs→Testing: cards 6 → 6, turn records 4 → 4 (no replay — the pane was shown, not reloaded)
 [   7.902s]   work tabs: 7 tab(s) — Build, Play, Testing, Index, Documentation, Publish, World
 [   7.902s]   report group before the error: folded on Problems, tabs Problems
@@ -586,6 +589,127 @@ with_line_changed "Lines tinted before=5 after=0" "Lines tinted before=0 after=0
 judged "fails when there was no run for the reset to empty" \
   1 "had nothing to empty" "$SCRATCH/reset-vacuous.log"
 
+# ── A phrase renamed, with its test claims (ADR-415 criteria 21, 22, 24) ────
+
+readonly COMPILER_SAYS='`present` is a reserved channel key — author it as an entity `phrase present:` block, never as a standalone phrase. This one is still valve-turns.'
+
+judged "quotes the rename on a pass" \
+  0 "passed — phrase rename: valve-turns → valve-turns-renamed: went through=True on try 1" "$GOOD"
+
+without "phrase rename: " "$SCRATCH/no-rename.log"
+judged "fails when no phrase was renamed with the real Testing page" \
+  1 "renames no phrase with the real Testing page loaded" "$SCRATCH/no-rename.log"
+
+with_line_changed "phrase rename: valve-turns → valve-turns-renamed: went through=True on try 1; 2 place(s) renamed in the editor=True, source files on disk unchanged=True; 1 claim(s) on disk, renamed=True, renamed when the page answered=True, nothing else in the tree changed=True" \
+  "phrase rename: FAILED — no test card claims an emitted phrase of this story" "$SCRATCH/rename-failed.log"
+judged "fails when the rename probe says it could not do its work" \
+  1 "the rename probe could not do its work" "$SCRATCH/rename-failed.log"
+
+# The Testing page stayed busy through every try.
+with_line_changed "went through=True on try 1" "went through=False on try 60" "$SCRATCH/rename-not-through.log"
+judged "fails when the rename did not go through" \
+  1 "the rename did not go through" "$SCRATCH/rename-not-through.log"
+
+with_line_changed "renamed in the editor=True" "renamed in the editor=False" "$SCRATCH/rename-editor.log"
+judged "fails when the rename did not change every place in the editor" \
+  1 "did not change every place in the editor and leave the source files on disk alone" "$SCRATCH/rename-editor.log"
+
+# A rename that saved a file: ADR-415 D6 says nothing is saved.
+with_line_changed "source files on disk unchanged=True; 1 claim(s)" "source files on disk unchanged=False; 1 claim(s)" "$SCRATCH/rename-saved.log"
+judged "fails when the rename changed a source file on disk" \
+  1 "did not change every place in the editor and leave the source files on disk alone" "$SCRATCH/rename-saved.log"
+
+# The verdict says renamed, and there was no claim: the count is not taken on the verdict's word.
+with_line_changed "1 claim(s) on disk, renamed=True" "0 claim(s) on disk, renamed=True" "$SCRATCH/rename-no-claim.log"
+judged "fails when no card claimed the renamed phrase" \
+  1 "no test card claimed the renamed phrase (0 claim(s))" "$SCRATCH/rename-no-claim.log"
+
+with_line_changed "claim(s) on disk, renamed=True" "claim(s) on disk, renamed=False" "$SCRATCH/rename-claim-left.log"
+judged "fails when the claim on disk still names the old phrase" \
+  1 "the Testing page did not rename the claim on disk" "$SCRATCH/rename-claim-left.log"
+
+# The page answering before its tree write: the shell would check a story whose tests are not yet renamed.
+with_line_changed "renamed when the page answered=True" "renamed when the page answered=False" "$SCRATCH/rename-answer-first.log"
+judged "fails when the page answered before its renamed tree was on disk" \
+  1 "answered before its renamed tree was on disk" "$SCRATCH/rename-answer-first.log"
+
+with_line_changed "nothing else in the tree changed=True" "nothing else in the tree changed=False" "$SCRATCH/rename-tree-more.log"
+judged "fails when the rename changed more of the tree than the claim" \
+  1 "changed more of the test tree than the claim" "$SCRATCH/rename-tree-more.log"
+
+without "phrase rename: a card recorded through the page after it" "$SCRATCH/rename-no-undo.log"
+judged "fails when the rename was never undone" \
+  1 "never undoes the rename" "$SCRATCH/rename-no-undo.log"
+
+with_line_changed "a card recorded through the page after it=True" "a card recorded through the page after it=False" "$SCRATCH/rename-no-card.log"
+judged "fails when no card was recorded between the rename and the undo" \
+  1 "no card was recorded through the Testing page between the rename and its undo" "$SCRATCH/rename-no-card.log"
+
+with_line_changed "the editor as before the rename=True" "the editor as before the rename=False" "$SCRATCH/rename-undo-editor.log"
+judged "fails when one undo did not put the editor back" \
+  1 "one undo did not put the editor back as it was before the rename" "$SCRATCH/rename-undo-editor.log"
+
+# The defect issue 959 was filed for: the source undone and the tests still naming the new phrase.
+with_line_changed "claims on disk back=True" "claims on disk back=False" "$SCRATCH/rename-undo-claims.log"
+judged "fails when the undo left the claim naming the new phrase" \
+  1 "the undo did not rename the claim back on disk" "$SCRATCH/rename-undo-claims.log"
+
+with_line_changed "the recorded card and the rest of the tree as they were=True" "the recorded card and the rest of the tree as they were=False" "$SCRATCH/rename-undo-card.log"
+judged "fails when the undo changed the card recorded after the rename" \
+  1 "the undo changed the card recorded after the rename" "$SCRATCH/rename-undo-card.log"
+
+with_line_changed "as they were=True, source files on disk unchanged=True" "as they were=True, source files on disk unchanged=False" "$SCRATCH/rename-undo-saved.log"
+judged "fails when the undo changed a source file on disk" \
+  1 "the rename or its undo changed a source file on disk" "$SCRATCH/rename-undo-saved.log"
+
+# A build between the rename and the undo loads a new page from disk: the tree
+# then reads as before whatever the first page held.
+with_line_changed "source files on disk unchanged=True, the Testing page not loaded again=True" \
+  "source files on disk unchanged=True, the Testing page not loaded again=False" "$SCRATCH/rename-undo-reloaded.log"
+judged "fails when the Testing page was loaded again before the undo" \
+  1 "the Testing page was loaded again between the rename and its undo" "$SCRATCH/rename-undo-reloaded.log"
+
+with_line_changed "story checks clean=True, the Testing page not loaded again=True" \
+  "story checks clean=True, the Testing page not loaded again=False" "$SCRATCH/rename-refusal-reloaded.log"
+judged "fails when the Testing page was loaded again during the refused rename" \
+  1 "the Testing page was loaded again during the refused rename" "$SCRATCH/rename-refusal-reloaded.log"
+
+without 'phrase rename: to "' "$SCRATCH/rename-no-refusal.log"
+judged "fails when no name the compiler refuses was tried" \
+  1 "never tries a name the compiler refuses" "$SCRATCH/rename-no-refusal.log"
+
+with_line_changed "a name the compiler refuses: refused=True" "a name the compiler refuses: refused=False" "$SCRATCH/rename-refusal-through.log"
+judged "fails when a name the compiler refuses went through" \
+  1 "a rename to a name the compiler refuses went through" "$SCRATCH/rename-refusal-through.log"
+
+with_line_changed "refused=True, the editor as before=True, the tree as before=True" "refused=True, the editor as before=False, the tree as before=True" "$SCRATCH/rename-refusal-editor.log"
+judged "fails when a refused rename left its text in the editor" \
+  1 "did not leave the editor, the test tree and the disk as they were" "$SCRATCH/rename-refusal-editor.log"
+
+with_line_changed "refused=True, the editor as before=True, the tree as before=True" "refused=True, the editor as before=True, the tree as before=False" "$SCRATCH/rename-refusal-tree.log"
+judged "fails when a refused rename left the claim renamed" \
+  1 "did not leave the editor, the test tree and the disk as they were" "$SCRATCH/rename-refusal-tree.log"
+
+with_line_changed "story checks clean=True" "story checks clean=False" "$SCRATCH/rename-refusal-unclean.log"
+judged "fails when the story does not check clean after a refused rename" \
+  1 "did not leave the editor, the test tree and the disk as they were" "$SCRATCH/rename-refusal-unclean.log"
+
+with_line_changed "the grid says \"$COMPILER_SAYS\"" 'the grid says ""' "$SCRATCH/rename-grid-silent.log"
+judged "fails when the grid says nothing about the refused name" \
+  1 "the grid shows no message for the refused name" "$SCRATCH/rename-grid-silent.log"
+
+with_line_changed "the grid says \"$COMPILER_SAYS\"" 'the grid says "This one is still valve-turns."' "$SCRATCH/rename-grid-no-reason.log"
+judged "fails when the grid gives no reason for the refusal" \
+  1 "the grid shows no message for the refused name" "$SCRATCH/rename-grid-no-reason.log"
+
+with_line_changed "This one is still valve-turns." "This one is still present." "$SCRATCH/rename-grid-wrong-name.log"
+judged "fails when the grid does not say which name the phrase still has" \
+  1 "the grid does not say the phrase is still valve-turns" "$SCRATCH/rename-grid-wrong-name.log"
+
+with_line_changed "the grid says \"$COMPILER_SAYS\"" 'the grid says "The story did not check clean with present as the name. This one is still valve-turns."' "$SCRATCH/rename-grid-shell-words.log"
+judged "fails when the grid shows the shell's words and not the compiler's" \
+  1 "the grid shows the shell's words for the refused name, not the compiler's" "$SCRATCH/rename-grid-shell-words.log"
+
 judged "refuses a log that is not there, as misuse" \
   2 "no log at" "$SCRATCH/absent.log"
 
@@ -609,6 +733,7 @@ if [ "$status" = 2 ]; then pass "refuses a timeout that is not whole seconds"; e
 
 readonly ORCHARD="$HERE/../../test-stories/orchard"
 readonly PLANTED_TREE="orchard.tests/orccomb1.json"
+readonly CLAIM_TREE="orchard.tests/orcmain1.json"
 
 mkdir -p "$SCRATCH/plant"
 cp -R "$ORCHARD" "$SCRATCH/plant/orchard"
@@ -623,11 +748,23 @@ if grep -qF -- '"Taken."' "$SCRATCH/plant/orchard/$PLANTED_TREE" && ! grep -qF -
   else
     fail "--plant changes what the copy's take honeycomb line expects to a sentence the story never prints" "exit $status: $out"
   fi
+  # The other plant: the "turn valve" card also claims its phrase was emitted, on
+  # a line of its own before the claim it already had, and nothing else in that
+  # file moved.
+  if grep -qF -- '"emitted valve-turns",' "$SCRATCH/plant/orchard/$CLAIM_TREE" \
+     && grep -vF -- '"emitted valve-turns",' "$SCRATCH/plant/orchard/$CLAIM_TREE" | cmp -s - "$ORCHARD/$CLAIM_TREE" \
+     && [ "$(grep -nF -- '"emitted valve-turns",' "$SCRATCH/plant/orchard/$CLAIM_TREE" | cut -d: -f1)" \
+          = "$(grep -nF -- '"the apple tree is laden"' "$ORCHARD/$CLAIM_TREE" | cut -d: -f1)" ]; then
+    pass "--plant gives the copy's turn valve card the claim that its phrase was emitted, and changes nothing else in that file"
+  else
+    fail "--plant gives the copy's turn valve card the claim that its phrase was emitted, and changes nothing else in that file" \
+      "$(diff "$ORCHARD/$CLAIM_TREE" "$SCRATCH/plant/orchard/$CLAIM_TREE" | head -5)"
+  fi
   # Every other file of the copy is as the tracked story has it.
-  if diff -r -x orccomb1.json "$ORCHARD" "$SCRATCH/plant/orchard" >/dev/null; then
+  if diff -r -x orccomb1.json -x orcmain1.json "$ORCHARD" "$SCRATCH/plant/orchard" >/dev/null; then
     pass "--plant leaves every other file of the copy alone"
   else
-    fail "--plant leaves every other file of the copy alone" "$(diff -r -q -x orccomb1.json "$ORCHARD" "$SCRATCH/plant/orchard" | head -3)"
+    fail "--plant leaves every other file of the copy alone" "$(diff -r -q -x orccomb1.json -x orcmain1.json "$ORCHARD" "$SCRATCH/plant/orchard" | head -3)"
   fi
 else
   fail "--plant changes what the copy's take honeycomb line expects to a sentence the story never prints" "the orchard test story no longer expects \"Taken.\" in $PLANTED_TREE"
@@ -639,6 +776,37 @@ out="$(bash "$SCRIPT" --plant "$SCRATCH/plant/orchard" 2>&1)" || status=$?
 case "$status:$out" in
   2:*'nothing to plant the failing line on'*) pass "--plant refuses a copy whose line no longer expects Taken., as misuse" ;;
   *) fail "--plant refuses a copy whose line no longer expects Taken., as misuse" "exit $status: $out" ;;
+esac
+
+# A copy that already holds the emitted claim, with its failing line still to
+# plant: the claim is not written twice.
+cp "$ORCHARD/$PLANTED_TREE" "$SCRATCH/plant/orchard/$PLANTED_TREE"
+status=0
+out="$(bash "$SCRIPT" --plant "$SCRATCH/plant/orchard" 2>&1)" || status=$?
+case "$status:$out" in
+  2:*'already claims "emitted valve-turns"'*)
+    if [ "$(grep -cF -- '"emitted valve-turns"' "$SCRATCH/plant/orchard/$CLAIM_TREE")" = 1 ]; then
+      pass "--plant refuses a copy that already holds the emitted claim, and does not write it twice"
+    else
+      fail "--plant refuses a copy that already holds the emitted claim, and does not write it twice" "the claim is written more than once"
+    fi ;;
+  *) fail "--plant refuses a copy that already holds the emitted claim, and does not write it twice" "exit $status: $out" ;;
+esac
+
+# A copy whose turn valve card no longer claims the tree is laden has nowhere to put the claim.
+mkdir -p "$SCRATCH/plant-no-anchor"
+cp -R "$ORCHARD" "$SCRATCH/plant-no-anchor/orchard"
+grep -vF -- '"the apple tree is laden"' "$ORCHARD/$CLAIM_TREE" > "$SCRATCH/plant-no-anchor/orchard/$CLAIM_TREE"
+status=0
+out="$(bash "$SCRIPT" --plant "$SCRATCH/plant-no-anchor/orchard" 2>&1)" || status=$?
+case "$status:$out" in
+  2:*'nothing to plant the emitted claim beside'*)
+    if grep -qF -- 'emitted' "$SCRATCH/plant-no-anchor/orchard/$CLAIM_TREE"; then
+      fail "--plant refuses a copy with no claim to plant the emitted claim beside, as misuse" "it wrote a claim anyway"
+    else
+      pass "--plant refuses a copy with no claim to plant the emitted claim beside, as misuse"
+    fi ;;
+  *) fail "--plant refuses a copy with no claim to plant the emitted claim beside, as misuse" "exit $status: $out" ;;
 esac
 
 # The tracked story is never the thing planted in, and is unchanged by the refusal.

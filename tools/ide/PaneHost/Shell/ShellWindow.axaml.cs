@@ -1528,6 +1528,7 @@ public partial class ShellWindow : Window
             PlayThemesRoot = RepoPaths.PlayThemes,
         };
         _testingLoad = new TestingLoad(server.LoadId, project, store);
+        ForgetUnansweredClaims();
         SetPlayLoad(server.LoadId, built);
         _door.Open(server);
         _log.Line($"panes: door open for {project.Id}, load {server.LoadId} — {_door.Mechanism}"
@@ -1556,6 +1557,7 @@ public partial class ShellWindow : Window
     {
         _door.Close();
         _testingLoad = null;
+        ForgetUnansweredClaims();
         _playLoad = null;
         PlayHeader.SetLoaded(false);
         ForgetTestRun();
@@ -2570,7 +2572,7 @@ public partial class ShellWindow : Window
                 && fromTesting
                 && TestingSurfacePosts.ReadRenamed(message.Body) is { } renamed)
             {
-                _claimsRenamed?.TrySetResult(renamed);
+                ClaimsAnswered(renamed);
             }
         }
 
@@ -2959,6 +2961,12 @@ public partial class ShellWindow : Window
         if (_door.IsOpen)
         {
             await RunPaneExitStateAsync();
+
+            // A PHRASE RENAMED WITH THE REAL TESTING PAGE (ADR-415 criteria 21, 22, 24): the
+            // claims on disk follow the rename, its undo and a name the compiler refuses.
+            // Here, while the tree on disk is still what the page holds: the restore below
+            // puts the disk back without telling the page.
+            await ProbePhraseRenameAsync(project);
         }
         else
         {

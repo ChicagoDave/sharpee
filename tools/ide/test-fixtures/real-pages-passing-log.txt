@@ -1,6 +1,9 @@
 [   0.412s] ── app exit state: the authoring loop, on a real story ──
 [   0.431s]   fonts: bundled 5 of 5 drawn in their own face at one width (Courier Prime, iA Writer Mono S, IBM Plex Mono, Atkinson Hyperlegible Mono, Fira Code); Fira Code "->" shaped to glyphs 16 33, the characters' own are 16 33; controls: a misnamed chain drew in Menlo (iiii 31.3 px, MMMM 31.3 px), caught=True; Inter drew in Inter (iiii 12.6 px, MMMM 43.2 px), caught=True; all in their own face=True, Fira Code ligatures off=True
 [   2.118s]   opened: id=scullery, 3 file(s) in the pane, editor 62 lines, built=False
+[   2.790s]   phrase rename: valve-turns → valve-turns-renamed: went through=True on try 1; 2 place(s) renamed in the editor=True, source files on disk unchanged=True; 1 claim(s) on disk, renamed=True, renamed when the page answered=True, nothing else in the tree changed=True
+[   4.342s]   phrase rename: a card recorded through the page after it=True; one undo: the editor as before the rename=True, claims on disk back=True, the recorded card and the rest of the tree as they were=True, source files on disk unchanged=True, the Testing page not loaded again=True
+[   5.637s]   phrase rename: to "present", a name the compiler refuses: refused=True, the editor as before=True, the tree as before=True, source files on disk unchanged=True, story checks clean=True, the Testing page not loaded again=True; the grid says "`present` is a reserved channel key — author it as an entity `phrase present:` block, never as a standalone phrase. This one is still valve-turns."
 [   6.796s]   tab switch Testing→Play→Docs→Testing: cards 6 → 6, turn records 4 → 4 (no replay — the pane was shown, not reloaded)
 [   7.902s]   work tabs: 7 tab(s) — Build, Play, Testing, Index, Documentation, Publish, World
 [   7.902s]   report group before the error: folded on Problems, tabs Problems

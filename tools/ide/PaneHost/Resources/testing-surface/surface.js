@@ -5749,17 +5749,32 @@
   }
   function readRenameRequest(value) {
     if (typeof value !== "object" || value === null) return void 0;
-    const { from, to, things, cards: cards2 } = value;
+    const { from, to, things, cards: cards2, id } = value;
     if (!isOneWord(from) || !isOneWord(to) || !isStringList(things)) return void 0;
     if (cards2 !== void 0 && !isStringList(cards2)) return void 0;
-    return { from, to, things, ...cards2 !== void 0 ? { cards: cards2 } : {} };
+    if (id !== void 0 && typeof id !== "string") return void 0;
+    return { from, to, things, ...cards2 !== void 0 ? { cards: cards2 } : {}, ...id !== void 0 ? { id } : {} };
+  }
+  function requestId(value) {
+    if (typeof value !== "object" || value === null) return {};
+    const { id } = value;
+    return typeof id === "string" ? { id } : {};
   }
   function renameEmittedStep(model2, value, state) {
+    const id = requestId(value);
     const request = readRenameRequest(value);
-    if (request === void 0) return { refused: "malformed" };
-    if (state.writeLocked) return { refused: "locked" };
-    if (state.busy) return { refused: "busy" };
-    return { cards: model2.renameEmitted(request.from, request.to, request.things, request.cards) };
+    if (request === void 0) return { refused: "malformed", ...id };
+    if (state.writeLocked) return { refused: "locked", ...id };
+    if (state.busy) return { refused: "busy", ...id };
+    return { cards: model2.renameEmitted(request.from, request.to, request.things, request.cards), ...id };
+  }
+  function renameEmittedOnPage(model2, value, state, page) {
+    const answer = renameEmittedStep(model2, value, state);
+    if ("cards" in answer && answer.cards.length > 0) {
+      page.clearUndo();
+      page.update();
+    }
+    page.post(answer);
   }
   var init_rename_emitted = __esm({
     "tools/ide/web/testing-surface/src/rename-emitted.ts"() {
@@ -6115,15 +6130,12 @@
     return "started";
   }
   function renameEmitted(request) {
-    const answer = renameEmittedStep(model, request, {
-      busy: driverBusy || replayActive || runState.inFlight,
-      writeLocked: documentWriteLocked
-    });
-    if ("cards" in answer && answer.cards.length > 0) {
-      clearUndo();
-      update();
-    }
-    postToBridge2({ renamed: answer });
+    renameEmittedOnPage(
+      model,
+      request,
+      { busy: driverBusy || replayActive || runState.inFlight, writeLocked: documentWriteLocked },
+      { clearUndo, update, post: (answer) => postToBridge2({ renamed: answer }) }
+    );
   }
   function clearRun() {
     if (runState.inFlight) return "busy";

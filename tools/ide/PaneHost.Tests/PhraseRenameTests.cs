@@ -9,9 +9,14 @@
 // STUB JUSTIFICATION (rule 13a): the pane door is RecordingPaneDoor, because headless Avalonia
 // has no web engine, so the Testing page here is ScriptedTestingPage: scaffolding that answers
 // the shell's `renameEmitted` script the way the page does (the changed tree files as a tree
-// write, then `{renamed:…}`). The page's own rename is tested for real in
+// write, then `{renamed:…}` carrying the request's id). It can also hold a request and answer
+// it later, refuse, or stay silent, which is how the cases where the page is slow or cannot
+// rename are reached. The page's own rename is tested for real in
 // tools/ide/web/testing-surface/tests/rename-emitted.test.ts and
 // packages/branch-tester/tests/rename-emitted-claims.test.ts, on the same stationer tree.
+// REAL-PATH TEST for the seam itself, the shell's request reaching the real page and the
+// page's tree write and answer coming back: the app's exit-state run (ProbePhraseRenameAsync
+// in ShellWindow.PhraseRenameProbe.cs), judged by tools/ide/check-real-pages.sh (issue 961).
 // Everything else here is real: the AvaloniaEdit documents and their histories, the story's
 // file map, the check while typing, and the vendored toolchain (SHARPEE_IDE_TOOLCHAIN)
 // composing a scratch copy of test-stories/stationer.
@@ -63,6 +68,30 @@ public sealed class PhraseRenameTests : IDisposable
         /// <summary>When true, the page does not answer at all.</summary>
         public bool Silent { get; set; }
 
+        /// <summary>
+        /// When set, says what the page does with each request, by its number from 1, in place
+        /// of the two above: <see cref="Renames"/>, <see cref="StaysSilent"/>, <see cref="Holds"/>,
+        /// or a word to refuse with.
+        /// </summary>
+        public Func<int, string>? Decide { get; set; }
+
+        /// <summary>Called with each request's number as it arrives, before the page acts on it.</summary>
+        public Action<int>? Arrived { get; set; }
+
+        public const string Renames = "renames", StaysSilent = "silent", Holds = "holds";
+
+        private readonly List<JsonObject> _held = new();
+
+        /// <summary>Closes the door, as when the panes are put aside: no Testing page is loaded after this.</summary>
+        public void Gone() => door.Close();
+
+        /// <summary>Has the page act on every request it held, in order, as a slow page does in the end.</summary>
+        public void AnswerHeld()
+        {
+            foreach (var request in _held.ToList()) Rename(request);
+            _held.Clear();
+        }
+
         public void Attach() => door.Answer = (view, script) =>
         {
             const string call = ".renameEmitted(";
@@ -70,13 +99,23 @@ public sealed class PhraseRenameTests : IDisposable
             if (!ReferenceEquals(view, window.TestingWeb) || at < 0) return null;
             var request = JsonNode.Parse(script[(at + call.Length)..^1])!.AsObject();
             Requests.Add(request);
-            if (Silent) return null;
-            if (Refuses is { } word)
+            Arrived?.Invoke(Requests.Count);
+            var does = Decide?.Invoke(Requests.Count) ?? (Silent ? StaysSilent : Refuses ?? Renames);
+            switch (does)
             {
-                Post(new JsonObject { ["renamed"] = new JsonObject { ["refused"] = word } });
-                return null;
+                case StaysSilent: break;
+                case Holds: _held.Add(request); break;
+                case Renames: Rename(request); break;
+                default:
+                    Post(new JsonObject { ["renamed"] = new JsonObject { ["refused"] = does, ["id"] = request["id"]!.GetValue<string>() } });
+                    break;
             }
+            return null;
+        };
 
+        /// <summary>Renames the claims in the tree's files, posts those files, and then the answer.</summary>
+        private void Rename(JsonObject request)
+        {
             var from = request["from"]!.GetValue<string>();
             var to = request["to"]!.GetValue<string>();
             var only = request["cards"]?.AsArray().Select(card => card!.GetValue<string>()).ToHashSet();
@@ -103,9 +142,8 @@ public sealed class PhraseRenameTests : IDisposable
             }
             if (written.Count > 0)
                 Post(new JsonObject { ["tree"] = new JsonObject { ["written"] = written, ["removed"] = new JsonArray() } });
-            Post(new JsonObject { ["renamed"] = new JsonObject { ["cards"] = changed } });
-            return null;
-        };
+            Post(new JsonObject { ["renamed"] = new JsonObject { ["cards"] = changed, ["id"] = request["id"]!.GetValue<string>() } });
+        }
 
         private void Post(JsonObject body) =>
             door.Post(window.TestingWeb, "testingSurface", body.ToJsonString(), door.Opened[^1].LoadId);
@@ -119,7 +157,9 @@ public sealed class PhraseRenameTests : IDisposable
     /// is how a story comes to be open and not built, with no Testing page loaded; the test
     /// mends the error in the editor with <see cref="Mend"/>.
     /// </param>
-    private Task WithStory(Func<ShellWindow, StoryProject, ScriptedTestingPage, Task> body, bool tree = true, bool broken = false) =>
+    /// <param name="prepare">Changes the copy on disk before it is opened.</param>
+    private Task WithStory(Func<ShellWindow, StoryProject, ScriptedTestingPage, Task> body, bool tree = true, bool broken = false,
+        Action<StoryProject>? prepare = null) =>
         HeadlessShell.RunAsync(async () =>
         {
             var previous = HostServices.Current;
@@ -134,6 +174,7 @@ public sealed class PhraseRenameTests : IDisposable
                 window.ClaimsRenameWait = TimeSpan.FromMilliseconds(300);
                 var project = StationerCopy.Into(_scratch);
                 if (!tree) Directory.Delete(project.TestsTree!, recursive: true);
+                prepare?.Invoke(project);
                 if (broken)
                 {
                     var text = File.ReadAllText(project.StoryFile);
@@ -664,4 +705,614 @@ public sealed class PhraseRenameTests : IDisposable
         Assert.Contains(Reported(window), line => line.StartsWith("undo: The Tests tab is busy", StringComparison.Ordinal)
             && line.EndsWith("Nothing was changed.", StringComparison.Ordinal));
     });
+
+    // ── Criteria 12 and 21, in full (issue 960) ─────────────────────────────
+
+    /// <summary>Gives the price list a text of its own under a name no story-wide phrase has.</summary>
+    private static void GiveThePriceListABoardNote(StoryProject project)
+    {
+        const string own = "  phrase price-note:\n    The list gives its own prices.\n\n  on the player reading\n    phrase price-note\n";
+        var text = File.ReadAllText(project.StoryFile);
+        var at = text.IndexOf(own, StringComparison.Ordinal);
+        Assert.True(at >= 0, "the price list no longer reads as this test expects");
+        File.WriteAllText(project.StoryFile, text.Remove(at, own.Length).Insert(at,
+            "  phrase price-note:\n    The list gives its own prices.\n\n  phrase board-note:\n    The board has a note of its own.\n\n"
+            + "  on the player reading\n    phrase price-note\n    phrase board-note\n"));
+    }
+
+    [Fact]
+    public Task a_rename_is_refused_when_a_thing_already_has_its_own_text_under_the_new_name() => WithStory(async (window, project, _) =>
+    {
+        // board-note is the price list's own text and nothing else: no story-wide phrase has the name.
+        Assert.Empty(Errors(window));
+        Assert.DoesNotContain(window.Phrases!.Declared, row => row.Key == "board-note");
+        Assert.Contains(window.Phrases.Rows, row => row.Entry.Thing is not null && row.Entry.Name == "board-note");
+        var before = Text(window, project.StoryFile);
+
+        // The price list has its own text under price-note, which this rename would move onto board-note.
+        Assert.False(await Rename(window, "price-note", "board-note"));
+
+        AssertRefused(window, project, "price-note", "board-note", before, "board-note is already a phrase.");
+        Assert.False(window.IsDirty(project.StoryFile));
+    }, tree: false, prepare: GiveThePriceListABoardNote);
+
+    /// <summary>Walks the story's test tree with the toolchain's own walker, and answers its exit code.</summary>
+    private static Task<int> Walk(ShellWindow window, StoryProject project) =>
+        window.RunToolchainAsync("test", new[] { "test", project.StoryFile, "--tree" }, project.Folder);
+
+    [Fact]
+    public Task the_storys_tests_pass_before_a_rename_and_after_it_and_would_not_with_the_claims_left_as_they_were() =>
+        WithStory(async (window, project, _) =>
+        {
+            var claimsBefore = File.ReadAllText(Card(project));
+            Assert.Equal(0, await Walk(window, project));
+
+            Assert.True(await Rename(window, "price-note", "price-slip"));
+            await window.OpenAsync(project.StoryFile);
+            await window.SaveAsync();
+
+            Assert.Contains("\"emitted price-list.price-slip\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+            Assert.Contains("\"emitted price-slip\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+            Assert.Equal(0, await Walk(window, project));
+
+            // The same walk fails when the claims still name the old phrase, so the pass above is the rename's doing.
+            File.WriteAllText(Card(project), claimsBefore);
+            Assert.NotEqual(0, await Walk(window, project));
+        });
+
+    // ── Between the source and the tests (issues 959, 960) ──────────────────
+
+    private static (string From, string To) Names(JsonObject request) =>
+        (request["from"]!.GetValue<string>(), request["to"]!.GetValue<string>());
+
+    private static string[] Cards(JsonObject request) =>
+        request["cards"]!.AsArray().Select(card => card!.GetValue<string>()).ToArray();
+
+    /// <summary>
+    /// Waits until the page has been sent this many requests. A rename that is not awaited has
+    /// not landed its source change yet when the call returns; once the page is asked, it has.
+    /// </summary>
+    private static async Task Asked(ScriptedTestingPage page, int count)
+    {
+        for (var i = 0; i < 1000 && page.Requests.Count < count; i++) await Task.Delay(10);
+        Assert.Equal(count, page.Requests.Count);
+    }
+
+    /// <summary>Long enough that a request the page holds is never given up on before the test has it answered.</summary>
+    private static readonly TimeSpan PatientWait = TimeSpan.FromSeconds(60);
+
+    /// <summary>Types at the end of the file in view, as the author would while something else is going on.</summary>
+    private static void TypeNow(ShellWindow window, string typed) =>
+        window.Editor.Document.Insert(window.Editor.Document.TextLength, typed);
+
+    [Fact]
+    public Task when_the_page_refuses_and_a_file_has_moved_the_rename_stays_in_the_source_and_the_tests_are_untouched() =>
+        WithStory(async (window, project, page) =>
+        {
+            var before = Text(window, project.StoryFile);
+            var card = File.ReadAllBytes(Card(project));
+            const string typed = "\n## typed during the rename\n";
+            page.Refuses = "busy";
+            page.Arrived = number => { if (number == 1) TypeNow(window, typed); };
+
+            Assert.False(await Rename(window, "price-note", "price-slip"));
+
+            // The take-back was refused: the source holds the new name, the tests the old, and the grid says to undo.
+            Assert.Equal(before.Replace("price-note", "price-slip", StringComparison.Ordinal) + typed, Text(window, project.StoryFile));
+            Assert.Equal(card, File.ReadAllBytes(Card(project)));
+            // The line stays through the check that now lists the phrase under its new name, and the Build tab keeps it.
+            const string says = "The Tests tab is busy, so your tests could not be renamed. Try again in a moment."
+                + " The rename could not be taken back, because stationer.story has changed since. Undo it in the editor.";
+            Assert.Contains(window.PhrasesPane.Lines, line => line.Row.Key == "price-slip");
+            Assert.Equal(says, window.PhrasesPane.Notice);
+            Assert.Null(window.PhrasesPane.RefusedName);
+            Assert.Contains("rename price-note to price-slip: " + says, Reported(window));
+
+            // Undone by the author, the two agree again, and the page has nothing to rename back.
+            page.Refuses = null;
+            await window.OpenAsync(project.StoryFile);
+            window.UndoInEditor();
+            window.UndoInEditor();
+            await window.PhraseRenameSettledAsync();
+            await window.EditCheckSettledAsync();
+
+            Assert.Equal(before, Text(window, project.StoryFile));
+            Assert.Equal(card, File.ReadAllBytes(Card(project)));
+            Assert.Single(page.Requests);
+            Assert.Empty(Errors(window));
+        });
+
+    [Fact]
+    public Task an_undo_made_while_a_silent_page_is_waited_for_leaves_nothing_to_take_back_and_its_redo_renames_the_tests() =>
+        WithStory(async (window, project, page) =>
+        {
+            var before = Text(window, project.StoryFile);
+            var card = File.ReadAllText(Card(project));
+            page.Silent = true;
+
+            var renaming = window.RenamePhraseAsync(window.PhrasesPane, Line(window, "price-note").Row, "price-slip");
+            await Asked(page, 1);
+            window.UndoInEditor();
+            Assert.False(await renaming);
+
+            Assert.Equal(before, Text(window, project.StoryFile));
+            Assert.Equal(card, File.ReadAllText(Card(project)));
+            Assert.Equal("Your tests could not be renamed. This one is still price-note.", window.PhrasesPane.Notice);
+
+            // The undo was the author's, so the redo is still theirs to make, and the tests follow it.
+            page.Silent = false;
+            await window.OpenAsync(project.StoryFile);
+            window.RedoInEditor();
+            await window.PhraseRenameSettledAsync();
+            await window.EditCheckSettledAsync();
+
+            Assert.Equal(0, Count(Text(window, project.StoryFile), "price-note"));
+            Assert.Equal(
+                card.Replace("\"emitted price-list.price-note\"", "\"emitted price-list.price-slip\"", StringComparison.Ordinal)
+                    .Replace("\"emitted price-note\"", "\"emitted price-slip\"", StringComparison.Ordinal),
+                File.ReadAllText(Card(project)));
+            Assert.Empty(Errors(window));
+        });
+
+    [Fact]
+    public Task an_undo_and_then_a_redo_made_while_the_rename_is_still_asking_the_page_end_with_both_holding_the_new_name() =>
+        WithStory(async (window, project, page) =>
+        {
+            var card = File.ReadAllText(Card(project));
+            // The page holds the rename's request, and then the request to rename back.
+            page.Decide = number => number <= 2 ? ScriptedTestingPage.Holds : ScriptedTestingPage.Renames;
+            window.ClaimsRenameWait = PatientWait;
+
+            var renaming = window.RenamePhraseAsync(window.PhrasesPane, Line(window, "price-note").Row, "price-slip");
+            await Asked(page, 1);
+            window.UndoInEditor();
+            // The page renames at last, and is asked to rename back, because the source was undone.
+            page.AnswerHeld();
+            await Asked(page, 2);
+            Assert.Equal(("price-slip", "price-note"), Names(page.Requests[1]));
+            // The author redoes while that request is out; the page then renames back.
+            window.RedoInEditor();
+            page.AnswerHeld();
+
+            await renaming;
+            await window.PhraseRenameSettledAsync();
+            await window.EditCheckSettledAsync();
+
+            // The redo was followed after the rename-back had been answered, not decided on the answer before it.
+            Assert.Equal(("price-note", "price-slip"), Names(page.Requests[^1]));
+            Assert.Equal(0, Count(Text(window, project.StoryFile), "price-note"));
+            Assert.Equal(
+                card.Replace("\"emitted price-list.price-note\"", "\"emitted price-list.price-slip\"", StringComparison.Ordinal)
+                    .Replace("\"emitted price-note\"", "\"emitted price-slip\"", StringComparison.Ordinal),
+                File.ReadAllText(Card(project)));
+            Assert.Null(window.PhrasesPane.RefusedName);
+            Assert.Empty(Errors(window));
+        });
+
+    [Fact]
+    public Task a_story_left_while_its_tests_were_following_an_undo_is_named_in_the_build_tab_with_what_each_side_holds() =>
+        WithStory(async (window, project, page) =>
+        {
+            var before = File.ReadAllText(project.StoryFile);
+            Assert.True(await Rename(window, "price-note", "price-slip"));
+            var renamedCard = File.ReadAllBytes(Card(project));
+            var other = StationerCopy.Into(Path.Combine(_scratch, "other"));
+
+            // The page says nothing to the request to rename back, and the author opens another story meanwhile.
+            page.Silent = true;
+            await window.OpenAsync(project.StoryFile);
+            window.UndoInEditor();
+            await window.OpenProjectAsync(other);
+            await window.PhraseRenameSettledAsync();
+
+            // The first story is on disk as the undo left it, and its tests still name the new phrase.
+            Assert.Equal(before, File.ReadAllText(project.StoryFile));
+            Assert.Equal(renamedCard, File.ReadAllBytes(Card(project)));
+            Assert.Contains("stationer.story was left while its tests were following the undo of a rename: "
+                + "its source says price-note and its tests say price-slip.", Reported(window));
+            Assert.Equal(-1, window.OpenDocumentIndex(project.StoryFile));
+        });
+
+    [Fact]
+    public Task another_story_opened_after_the_page_has_renamed_ends_the_rename_with_both_sides_agreeing_and_nothing_said() =>
+        WithStory(async (window, project, page) =>
+        {
+            var other = StationerCopy.Into(Path.Combine(_scratch, "other"));
+            File.WriteAllText(other.StoryFile, StoryIdentity.Reconcile(File.ReadAllText(other.StoryFile), other.StoryFile).Source);
+            var otherOnDisk = File.ReadAllBytes(other.StoryFile);
+
+            var renaming = window.RenamePhraseAsync(window.PhrasesPane, Line(window, "price-note").Row, "price-slip");
+            await Asked(page, 1);
+            await window.OpenProjectAsync(other);
+
+            Assert.False(await renaming);
+            await window.EditCheckSettledAsync();
+
+            // Leaving saved the rename, and the page had already renamed the claims: nothing to tell the author.
+            Assert.Equal(0, Count(File.ReadAllText(project.StoryFile), "price-note"));
+            Assert.Contains("\"emitted price-slip\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+            Assert.DoesNotContain(Reported(window), line => line.Contains("was left while", StringComparison.Ordinal));
+            Assert.Equal(otherOnDisk, File.ReadAllBytes(other.StoryFile));
+            Assert.Equal(0, Count(Text(window, other.StoryFile), "price-slip"));
+            Assert.Null(window.PhrasesPane.RefusedName);
+        });
+
+    [Fact]
+    public Task a_rename_back_that_is_answered_late_is_said_in_the_build_tab() => WithStory(async (window, project, page) =>
+    {
+        var card = File.ReadAllBytes(Card(project));
+        // The check fails on this name; the page renames, then holds the request to rename back past the wait.
+        page.Decide = number => number == 2 ? ScriptedTestingPage.Holds : ScriptedTestingPage.Renames;
+
+        Assert.False(await Rename(window, "till-bell", "present"));
+        Assert.EndsWith(" Your tests could not be renamed back and still say present. This one is still till-bell.",
+            window.PhrasesPane.Notice);
+        Assert.Contains("\"emitted present\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+
+        page.AnswerHeld();
+        await window.PhraseRenameSettledAsync();
+
+        Assert.Equal(card, File.ReadAllBytes(Card(project)));
+        Assert.Contains("The Tests tab answered late: your tests now say till-bell, as your story does.", Reported(window));
+        Assert.Equal(2, page.Requests.Count);
+    });
+
+    [Fact]
+    public Task when_the_check_fails_and_a_file_has_moved_the_rename_stays_and_the_authors_undo_renames_the_tests_back() =>
+        WithStory(async (window, project, page) =>
+        {
+            var before = Text(window, project.StoryFile);
+            var card = File.ReadAllBytes(Card(project));
+            // The author types in the story while the page is renaming the claims.
+            const string typed = "\n## typed during the rename\n";
+            page.Arrived = number => { if (number == 1) TypeNow(window, typed); };
+
+            // `phrase present` is not a phrase line to Chord, so the check that follows fails.
+            Assert.False(await Rename(window, "till-bell", "present"));
+
+            // The take-back was refused, so the source and the tests both hold the new name.
+            Assert.Equal(before.Replace("till-bell", "present", StringComparison.Ordinal) + typed, Text(window, project.StoryFile));
+            Assert.Contains("\"emitted present\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+            Assert.EndsWith(" The rename could not be taken back, because stationer.story has changed since. Undo it in the editor.",
+                window.PhrasesPane.Notice);
+            Assert.Null(window.PhrasesPane.RefusedName);
+            Assert.Contains(Reported(window), line => line.StartsWith("rename till-bell to present: ", StringComparison.Ordinal)
+                && line.EndsWith("Undo it in the editor.", StringComparison.Ordinal));
+            Assert.Single(page.Requests);
+
+            // The author undoes what they typed, and then the rename.
+            await window.OpenAsync(project.StoryFile);
+            window.UndoInEditor();
+            window.UndoInEditor();
+            await window.PhraseRenameSettledAsync();
+            await window.EditCheckSettledAsync();
+
+            Assert.Equal(before, Text(window, project.StoryFile));
+            Assert.Equal(card, File.ReadAllBytes(Card(project)));
+            Assert.Equal(2, page.Requests.Count);
+            Assert.Equal(("present", "till-bell"), Names(page.Requests[1]));
+            Assert.Equal(new[] { "staturn1" }, Cards(page.Requests[1]));
+            Assert.Empty(Errors(window));
+        });
+
+    [Fact]
+    public Task an_answer_that_comes_after_the_wait_for_it_ended_has_the_tests_renamed_back() => WithStory(async (window, project, page) =>
+    {
+        var before = Text(window, project.StoryFile);
+        var card = File.ReadAllBytes(Card(project));
+        string? onDiskWhenAskedBack = null;
+        page.Decide = number => number == 1 ? ScriptedTestingPage.Holds : ScriptedTestingPage.Renames;
+        page.Arrived = number => { if (number == 2) onDiskWhenAskedBack = File.ReadAllText(Card(project)); };
+
+        Assert.False(await Rename(window, "price-note", "price-slip"));
+
+        AssertRefused(window, project, "price-note", "price-slip", before, "Your tests could not be renamed.");
+        Assert.Equal(card, File.ReadAllBytes(Card(project)));
+        Assert.False(window.IsDirty(project.StoryFile));
+
+        // The page gets to it in the end: it renames the claims on disk and answers, with nobody waiting.
+        page.AnswerHeld();
+        await window.PhraseRenameSettledAsync();
+
+        Assert.Contains("\"emitted price-slip\"", onDiskWhenAskedBack!, StringComparison.Ordinal);
+        Assert.Equal(2, page.Requests.Count);
+        Assert.Equal(("price-slip", "price-note"), Names(page.Requests[1]));
+        Assert.Equal(new[] { "staturn2", "staturn3" }, Cards(page.Requests[1]));
+        Assert.Equal(card, File.ReadAllBytes(Card(project)));
+        Assert.Equal(before, Text(window, project.StoryFile));
+        Assert.DoesNotContain(Reported(window), line => line.StartsWith("The Tests tab answered late", StringComparison.Ordinal));
+    });
+
+    [Fact]
+    public Task when_a_late_answer_cannot_be_renamed_back_the_build_tab_says_what_each_side_holds() => WithStory(async (window, project, page) =>
+    {
+        page.Decide = number => number == 1 ? ScriptedTestingPage.Holds : "busy";
+        Assert.False(await Rename(window, "price-note", "price-slip"));
+
+        page.AnswerHeld();
+        await window.PhraseRenameSettledAsync();
+
+        Assert.Contains("\"emitted price-slip\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+        Assert.Equal(0, Count(Text(window, project.StoryFile), "price-slip"));
+        Assert.Contains("The Tests tab answered late: your tests say price-slip and your story says price-note."
+            + " The Tests tab is busy, so your tests could not be renamed. Try again in a moment.", Reported(window));
+    });
+
+    [Fact]
+    public Task an_undo_and_a_redo_made_while_the_page_is_still_answering_leave_the_tests_and_the_story_agreeing() =>
+        WithStory(async (window, project, page) =>
+        {
+            var fragment = Fragment(project);
+            File.WriteAllText(Card(project), File.ReadAllText(Card(project))
+                .Replace("\"emitted till-bell\",", "\"emitted dusty-label\",\n          \"emitted till-bell\",", StringComparison.Ordinal));
+            Assert.True(await Rename(window, "dusty-label", "dusty-tag"));
+            var renamedCard = File.ReadAllBytes(Card(project));
+
+            // The undo's request is held by the page; the redo comes while it is.
+            page.Decide = number => number == 2 ? ScriptedTestingPage.Holds : ScriptedTestingPage.Renames;
+            await window.OpenAsync(project.StoryFile);
+            window.UndoInEditor();
+            window.RedoInEditor();
+            // The redo's request waits its turn behind the undo's.
+            Assert.Equal(2, page.Requests.Count);
+            page.AnswerHeld();
+            await window.PhraseRenameSettledAsync();
+            await window.EditCheckSettledAsync();
+
+            Assert.Equal(0, Count(Text(window, project.StoryFile), "dusty-label"));
+            Assert.Equal(0, Count(Text(window, fragment), "dusty-label"));
+            Assert.Equal(renamedCard, File.ReadAllBytes(Card(project)));
+            Assert.Equal(3, page.Requests.Count);
+            Assert.Equal(("dusty-tag", "dusty-label"), Names(page.Requests[1]));
+            Assert.Equal(("dusty-label", "dusty-tag"), Names(page.Requests[2]));
+            Assert.Equal(new[] { "staturn1" }, Cards(page.Requests[2]));
+            // Each request had an id of its own, which is how each answer reached the request it was for.
+            Assert.Equal(3, page.Requests.Select(request => request["id"]!.GetValue<string>()).Distinct().Count());
+            Assert.Empty(Errors(window));
+        });
+
+    [Fact]
+    public Task an_undo_made_while_the_page_is_still_renaming_ends_the_rename_and_the_tests_go_back() => WithStory(async (window, project, page) =>
+    {
+        var before = Text(window, project.StoryFile);
+        var card = File.ReadAllBytes(Card(project));
+        page.Decide = number => number == 1 ? ScriptedTestingPage.Holds : ScriptedTestingPage.Renames;
+        window.ClaimsRenameWait = PatientWait;
+
+        var renaming = window.RenamePhraseAsync(window.PhrasesPane, Line(window, "price-note").Row, "price-slip");
+        await Asked(page, 1);
+        Assert.False(renaming.IsCompleted);
+        Assert.True(Count(Text(window, project.StoryFile), "price-slip") > 0, "the source change had not landed");
+        window.UndoInEditor();
+        Assert.Equal(before, Text(window, project.StoryFile));
+        page.AnswerHeld();
+
+        Assert.False(await renaming);
+        await window.PhraseRenameSettledAsync();
+        await window.EditCheckSettledAsync();
+
+        Assert.Equal(before, Text(window, project.StoryFile));
+        Assert.Equal(card, File.ReadAllBytes(Card(project)));
+        Assert.Equal(("price-slip", "price-note"), Names(page.Requests[^1]));
+        Assert.Equal("The rename was undone before it finished. This one is still price-note.", window.PhrasesPane.Notice);
+        Assert.Empty(Errors(window));
+    });
+
+    [Fact]
+    public Task when_the_page_cannot_rename_back_after_a_failed_check_the_grid_says_the_tests_still_have_the_new_name() =>
+        WithStory(async (window, project, page) =>
+        {
+            var before = Text(window, project.StoryFile);
+            page.Decide = number => number == 2 ? "busy" : ScriptedTestingPage.Renames;
+
+            Assert.False(await Rename(window, "till-bell", "present"));
+
+            Assert.Equal(before, Text(window, project.StoryFile));
+            Assert.Contains("\"emitted present\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+            Assert.EndsWith(" Your tests could not be renamed back and still say present. This one is still till-bell.",
+                window.PhrasesPane.Notice);
+        });
+
+    [Fact]
+    public Task a_check_that_is_clean_and_does_not_have_the_new_name_everywhere_is_not_a_rename() => WithStory(async (window, project, page) =>
+    {
+        // While the page renames, the author points one of the phrase's uses at another phrase.
+        const string use = "    phrase shop-chime when the drawer is open";
+        page.Arrived = number =>
+        {
+            if (number != 1) return;
+            var at = window.Editor.Document.Text.IndexOf(use, StringComparison.Ordinal);
+            Assert.True(at >= 0, "the story has no such use to change");
+            window.Editor.Document.Replace(at, use.Length, "    phrase price-note when the drawer is open");
+        };
+
+        var before = Text(window, project.StoryFile);
+        Assert.False(await Rename(window, "till-bell", "shop-chime"));
+
+        // The take-back was refused, so the source keeps the rename beside the author's change, and the tests keep it too.
+        Assert.Equal(
+            before.Replace("till-bell", "shop-chime", StringComparison.Ordinal).Replace(use, "    phrase price-note when the drawer is open", StringComparison.Ordinal),
+            Text(window, project.StoryFile));
+        Assert.Contains("\"emitted shop-chime\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+        Assert.DoesNotContain("\"emitted till-bell\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+        Assert.Empty(Errors(window));
+        Assert.Equal("After the rename the story does not have shop-chime everywhere it had till-bell."
+            + " The rename could not be taken back, because stationer.story has changed since. Undo it in the editor.",
+            window.PhrasesPane.Notice);
+        Assert.Null(window.PhrasesPane.RefusedName);
+    });
+
+    [Fact]
+    public Task a_rename_whose_file_moved_on_disk_since_the_check_is_refused_in_the_grid_with_the_tests_untouched() =>
+        WithStory(async (window, project, page) =>
+        {
+            var fragment = Fragment(project);
+            // A check of the story as the editor holds it, so the rename has that check's text to work from.
+            await TypeAtEnd(window, project.StoryFile, "\n## typed before the rename\n");
+            Assert.Empty(Errors(window));
+            var before = Text(window, project.StoryFile);
+            var card = File.ReadAllBytes(Card(project));
+            // The fragment is not open, so nothing watches it: the check's text of it is now old.
+            File.WriteAllText(fragment, "## moved\n\n" + File.ReadAllText(fragment));
+
+            Assert.False(await Rename(window, "dusty-label", "dusty-tag"));
+
+            AssertRefused(window, project, "dusty-label", "dusty-tag", before, "back-shelf.chord has changed since, so nothing was changed.");
+            Assert.Equal(-1, window.OpenDocumentIndex(fragment));
+            Assert.Equal(card, File.ReadAllBytes(Card(project)));
+            Assert.Empty(page.Requests);
+        });
+
+    [Fact]
+    public Task a_second_rename_asked_while_one_is_going_is_refused_and_the_first_goes_through() => WithStory(async (window, project, page) =>
+    {
+        page.Decide = number => number == 1 ? ScriptedTestingPage.Holds : ScriptedTestingPage.Renames;
+        window.ClaimsRenameWait = PatientWait;
+        var first = window.RenamePhraseAsync(window.PhrasesPane, Line(window, "price-note").Row, "price-slip");
+        await Asked(page, 1);
+        Assert.False(first.IsCompleted);
+        var story = Text(window, project.StoryFile);
+
+        Assert.False(await window.RenamePhraseAsync(window.PhrasesPane, Line(window, "till-bell").Row, "shop-chime"));
+
+        Assert.Equal("Another rename is still going. Try again in a moment. This one is still till-bell.", window.PhrasesPane.Notice);
+        Assert.Equal(story, Text(window, project.StoryFile));
+        Assert.Single(page.Requests);
+
+        page.AnswerHeld();
+        Assert.True(await first);
+        await window.EditCheckSettledAsync();
+        Assert.Equal(0, Count(Text(window, project.StoryFile), "price-note"));
+        Assert.Equal(0, Count(Text(window, project.StoryFile), "shop-chime"));
+        Assert.Contains("\"emitted price-slip\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+    });
+
+    [Fact]
+    public Task opening_another_story_while_the_page_is_renaming_ends_the_rename_and_touches_nothing_of_the_other_story() =>
+        WithStory(async (window, project, page) =>
+        {
+            page.Decide = _ => ScriptedTestingPage.Holds;
+            var other = StationerCopy.Into(Path.Combine(_scratch, "other"));
+            // Opening a story gives it its identity line; given here, so the open changes no byte of it.
+            File.WriteAllText(other.StoryFile, StoryIdentity.Reconcile(File.ReadAllText(other.StoryFile), other.StoryFile).Source);
+            var otherOnDisk = File.ReadAllBytes(other.StoryFile);
+
+            var renaming = window.RenamePhraseAsync(window.PhrasesPane, Line(window, "price-note").Row, "price-slip");
+            await Asked(page, 1);
+            Assert.False(renaming.IsCompleted);
+            await window.OpenProjectAsync(other);
+
+            Assert.False(await renaming);
+            await window.EditCheckSettledAsync();
+
+            // Leaving the first story saved it with the rename; its tests were never renamed, and the Build tab says so.
+            Assert.True(Count(File.ReadAllText(project.StoryFile), "price-slip") > 0, "leaving the story did not save the rename");
+            Assert.Contains("\"emitted price-note\"", File.ReadAllText(Card(project)), StringComparison.Ordinal);
+            Assert.Contains("stationer.story was left while price-note was being renamed to price-slip: "
+                + "its source says price-slip and its tests say price-note.", Reported(window));
+            // The story now open is as it was: no tab of the first story, no text changed, no refusal in its grid.
+            Assert.Equal(-1, window.OpenDocumentIndex(project.StoryFile));
+            Assert.Equal(otherOnDisk, File.ReadAllBytes(other.StoryFile));
+            Assert.False(window.IsDirty(other.StoryFile));
+            Assert.Equal(0, Count(Text(window, other.StoryFile), "price-slip"));
+            Assert.Null(window.PhrasesPane.RefusedName);
+        });
+
+    // ── The claims following an undo or a redo that the page cannot make (issue 960) ─
+
+    [Fact]
+    public Task when_the_page_cannot_rename_on_a_redo_the_source_goes_back_to_agree_with_the_tests() => WithStory(async (window, project, page) =>
+    {
+        var before = Text(window, project.StoryFile);
+        var card = File.ReadAllBytes(Card(project));
+        Assert.True(await Rename(window, "price-note", "price-slip"));
+        window.UndoInEditor();
+        await window.PhraseRenameSettledAsync();
+        Assert.Equal(card, File.ReadAllBytes(Card(project)));
+
+        page.Refuses = "locked";
+        window.RedoInEditor();
+        await window.PhraseRenameSettledAsync();
+
+        Assert.Equal(before, Text(window, project.StoryFile));
+        Assert.Equal(card, File.ReadAllBytes(Card(project)));
+        Assert.Contains("redo: Your tests cannot be changed here; the Tests tab says why. Nothing was changed.", Reported(window));
+    });
+
+    [Theory]
+    [InlineData(true, "undo: Build your story first, so its tests are renamed too. Nothing was changed.")]
+    [InlineData(false, "undo: Your tests could not be renamed. Nothing was changed.")]
+    public Task when_the_page_is_gone_or_silent_on_an_undo_the_source_goes_back_to_agree_with_the_tests(bool gone, string says) =>
+        WithStory(async (window, project, page) =>
+        {
+            Assert.True(await Rename(window, "price-note", "price-slip"));
+            var renamed = Text(window, project.StoryFile);
+            var card = File.ReadAllBytes(Card(project));
+            var asked = page.Requests.Count;
+
+            if (gone) page.Gone();
+            else page.Silent = true;
+            window.UndoInEditor();
+            await window.PhraseRenameSettledAsync();
+
+            Assert.Equal(renamed, Text(window, project.StoryFile));
+            Assert.Equal(card, File.ReadAllBytes(Card(project)));
+            Assert.Contains(says, Reported(window));
+            // A page that is gone is not asked at all.
+            Assert.Equal(gone ? asked : asked + 1, page.Requests.Count);
+        });
+
+    [Fact]
+    public Task when_the_source_cannot_go_back_after_an_undo_the_build_tab_says_what_the_tests_still_say() => WithStory(async (window, project, page) =>
+    {
+        var before = Text(window, project.StoryFile);
+        Assert.True(await Rename(window, "price-note", "price-slip"));
+        var card = File.ReadAllBytes(Card(project));
+
+        // The page refuses, and the author types in the story before the source can be put back.
+        const string typed = "\n## typed during the undo\n";
+        page.Refuses = "busy";
+        page.Arrived = _ => TypeNow(window, typed);
+        await window.OpenAsync(project.StoryFile);
+        window.UndoInEditor();
+        await window.PhraseRenameSettledAsync();
+
+        Assert.Equal(before + typed, Text(window, project.StoryFile));
+        Assert.Equal(card, File.ReadAllBytes(Card(project)));
+        Assert.Contains("undo: The Tests tab is busy, so your tests could not be renamed. Try again in a moment."
+            + " stationer.story has changed since, so the undo stands and your tests still say price-slip.", Reported(window));
+    });
+
+    // ── The grid after a rename and after a refusal's row has gone (issue 960) ─
+
+    [Fact]
+    public Task the_renamed_phrase_is_the_one_selected_row() => WithStory(async (window, project, _) =>
+    {
+        Assert.True(await Rename(window, "till-bell", "shop-chime"));
+        await Listed(window, "shop-chime");
+
+        var selected = window.PhrasesPane.Lines.Where(line => ReferenceEquals(line.Band!.Background, PaneHost.Theme.ThemeTokens.ExplainerBackground)).ToList();
+        Assert.Equal("shop-chime", Assert.Single(selected).Row.Key);
+    }, tree: false);
+
+    [Fact]
+    public Task a_refusal_goes_when_its_row_does() => WithStory(async (window, project, _) =>
+    {
+        Assert.False(await Rename(window, "till-bell", "price-note"));
+        Assert.Equal("price-note", window.PhrasesPane.RefusedName);
+
+        // The author renames the phrase by hand in the editor, so the grid has no till-bell row any more.
+        await window.OpenAsync(project.StoryFile);
+        var document = window.Editor.Document;
+        document.Text = document.Text.Replace("till-bell", "shop-chime", StringComparison.Ordinal);
+        await Listed(window, "shop-chime");
+
+        Assert.Empty(Errors(window));
+        Assert.DoesNotContain(window.PhrasesPane.Lines, line => line.Row.Key == "till-bell");
+        Assert.Null(window.PhrasesPane.RefusedName);
+        Assert.Null(window.PhrasesPane.Notice);
+        var line = Line(window, "shop-chime");
+        Assert.False(line.NameRefused);
+        Assert.Equal("shop-chime", line.NameBox!.Text);
+    }, tree: false);
 }

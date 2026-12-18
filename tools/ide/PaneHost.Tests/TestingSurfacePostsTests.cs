@@ -257,6 +257,76 @@ public sealed class TestingSurfacePostsTests
         Assert.Null(TestingSurfacePosts.ReadTreeWrite(body));
     }
 
+    // ── the answer to a rename of a phrase in the claims (ADR-415 D6; issue 960) ──
+
+    [Fact]
+    public void ReadsTheCardsARenameChangedAndTheRequestsId()
+    {
+        var renamed = TestingSurfacePosts.ReadRenamed("{\"renamed\":{\"cards\":[\"staturn2\",\"staturn3\"],\"id\":\"rename-4\"}}");
+
+        Assert.NotNull(renamed);
+        Assert.Equal(new[] { "staturn2", "staturn3" }, renamed!.Cards);
+        Assert.Null(renamed.Refused);
+        Assert.Equal("rename-4", renamed.Id);
+    }
+
+    [Fact]
+    public void ARenameThatChangedNoCardReadsAsAnEmptyListNotAsARefusal()
+    {
+        var renamed = TestingSurfacePosts.ReadRenamed("{\"renamed\":{\"cards\":[]}}");
+
+        Assert.NotNull(renamed);
+        Assert.Empty(renamed!.Cards!);
+        Assert.Null(renamed.Refused);
+        Assert.Null(renamed.Id);
+    }
+
+    [Theory]
+    [InlineData("busy")]
+    [InlineData("locked")]
+    [InlineData("malformed")]
+    public void ReadsWhyThePageRefusedWithNoCards(string word)
+    {
+        var renamed = TestingSurfacePosts.ReadRenamed("{\"renamed\":{\"refused\":\"" + word + "\",\"id\":\"rename-9\"}}");
+
+        Assert.NotNull(renamed);
+        Assert.Null(renamed!.Cards);
+        Assert.Equal(word, renamed.Refused);
+        Assert.Equal("rename-9", renamed.Id);
+    }
+
+    [Fact]
+    public void AnIdThatIsNotTextIsReadAsNoId()
+    {
+        var renamed = TestingSurfacePosts.ReadRenamed("{\"renamed\":{\"cards\":[\"staturn2\"],\"id\":7}}");
+
+        Assert.NotNull(renamed);
+        Assert.Equal(new[] { "staturn2" }, renamed!.Cards);
+        Assert.Null(renamed.Id);
+    }
+
+    [Theory]
+    [InlineData("{\"renamed\":{}}")]
+    [InlineData("{\"renamed\":{\"id\":\"rename-1\"}}")]
+    [InlineData("{\"renamed\":{\"cards\":\"staturn2\"}}")]
+    [InlineData("{\"renamed\":{\"cards\":[\"staturn2\",3]}}")]
+    [InlineData("{\"renamed\":{\"refused\":true}}")]
+    [InlineData("{\"renamed\":[\"staturn2\"]}")]
+    public void ARenamedPostWithNeitherAListOfCardIdsNorAReasonIsNotAnAnswer(string body)
+    {
+        Assert.Null(TestingSurfacePosts.ReadRenamed(body));
+    }
+
+    [Theory]
+    [InlineData("{\"run\":true}")]
+    [InlineData("{\"tree\":{\"written\":{},\"removed\":[]}}")]
+    [InlineData("{\"cards\":[\"staturn2\"]}")]
+    [InlineData("not json {{{")]
+    public void APostThatIsNotARenamedAnswerIsNotThis(string body)
+    {
+        Assert.Null(TestingSurfacePosts.ReadRenamed(body));
+    }
+
     [Fact]
     public void ApplyingAWriteChangesOnlyTheNamedFiles()
     {

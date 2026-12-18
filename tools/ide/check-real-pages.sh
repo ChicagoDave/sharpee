@@ -22,6 +22,14 @@
 #     showed that line's cards; the log's "failures only" switch narrowed
 #     Lines and widened it again; and the page's reset emptied the strip, the
 #     log, the colours on Lines and the saved last run together.
+#   - A PHRASE RENAMED, WITH ITS TEST CLAIMS (ADR-415 criteria 21, 22, 24): a
+#     phrase a test card claims was emitted was renamed in the editor with no
+#     source file saved; the Testing page renamed the claim on disk before it
+#     answered, and changed nothing else in the tree; with a card recorded
+#     through the page after the rename, one undo put the editor and the claim
+#     back and left the recorded card as it was; and a rename to a name the
+#     compiler refuses left the editor, the tree and the disk as they were,
+#     with the compiler's own message in the grid.
 #
 # Public interface:
 #   check-real-pages.sh [<story-folder>] [--timeout SECONDS]
@@ -35,9 +43,10 @@
 #       calls this form on its own run's log, so the Mac and the container are
 #       judged by the same lines.
 #   check-real-pages.sh --plant <story-copy>
-#       Plant the failing line in a COPY of the orchard test story, and do
-#       nothing else. For a run made by hand or by another script, whose log
-#       the --log form will judge: the copy is planted before the app opens it.
+#       Plant the failing line and the `emitted` claim in a COPY of the orchard
+#       test story, and do nothing else. For a run made by hand or by another
+#       script, whose log the --log form will judge: the copy is planted before
+#       the app opens it.
 #
 #   Exit 0: the run passed; the Cards title, the Test run log's verdict and
 #           the Game errors line are printed.
@@ -52,16 +61,22 @@
 # click. The orchard copy gets a failing line planted (plant_failing_line); any
 # other story must bring its own.
 #
+# AND A CARD MUST CLAIM A PHRASE WAS EMITTED, a phrase that a `phrase` line
+# names. The rename is judged by what happens to that claim, and the name the
+# compiler refuses is one it refuses on a `phrase` line. The orchard copy gets
+# the claim planted (plant_emitted_claim); any other story must bring its own.
+#
 # THE LINES IT READS are written by ProbePlayErrorsAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.PlayErrors.cs, by ProbePlayHeaderAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.PlayHeader.cs, by ProbePlayTurnAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.PlayTurn.cs, by ProbeIndentationAsync in
 # tools/ide/PaneHost/Shell/ShellWindow.Indent.cs, by ReportBundledFonts in
 # tools/ide/PaneHost/Shell/ShellWindow.Preferences.cs, by RunAppExitStateAsync in
-# tools/ide/PaneHost/Shell/ShellWindow.axaml.cs (the span click) and by ProbeTestsAsync
-# and ProbeLogTabsAsync in tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs. Change
-# the wording there and here together; check-real-pages-test.sh holds a log of
-# each kind.
+# tools/ide/PaneHost/Shell/ShellWindow.axaml.cs (the span click), by ProbeTestsAsync
+# and ProbeLogTabsAsync in tools/ide/PaneHost/Shell/ShellWindow.TestRun.cs and by
+# ProbePhraseRenameAsync in tools/ide/PaneHost/Shell/ShellWindow.PhraseRenameProbe.cs.
+# Change the wording there and here together; check-real-pages-test.sh holds a
+# log of each kind.
 #
 # Owner context: tools/ide — the Avalonia desktop head's local gates.
 set -uo pipefail
@@ -102,6 +117,11 @@ readonly TESTS_LOG_TABS='tests: test run log tabs: '
 readonly SPAN_CLICK='span click: '
 
 readonly FONTS='fonts: bundled '
+
+readonly RENAME_FAILED='phrase rename: FAILED'
+readonly RENAME_WENT=': went through='
+readonly RENAME_UNDONE='phrase rename: a card recorded through the page after it='
+readonly RENAME_REFUSED='phrase rename: to "'
 
 misuse() { printf 'check-real-pages: %s\n' "$*" >&2; exit 2; }
 fails()  { printf 'check-real-pages: FAILED — %s\n' "$*" >&2; exit 1; }
@@ -353,6 +373,116 @@ judge_tests() {
   TESTS_LOG_LINE="$(said "$drawn")"
 }
 
+# judge_rename <log> — a phrase renamed with the real Testing page loaded
+# (ADR-415 criteria 21, 22, 24). Exit 1 saying what the log lacks; on a pass,
+# sets RENAME_LINE to the line worth quoting.
+judge_rename() {
+  local log="$1"
+
+  if grep -qF -- "$RENAME_FAILED" "$log"; then
+    fails "the rename probe could not do its work: $(said "$(grep -F -m1 -- "$RENAME_FAILED" "$log")"). Log: $log"
+  fi
+
+  # The rename itself (criterion 21).
+  local went
+  went="$(grep -F -- 'phrase rename: ' "$log" | grep -F -m1 -- "$RENAME_WENT" || true)"
+  [ -n "$went" ] \
+    || fails "the log renames no phrase with the real Testing page loaded. Log: $log"
+  case "$went" in
+    *': went through=True on try '*) ;;
+    *) fails "the rename did not go through: $(said "$went"). Log: $log" ;;
+  esac
+  case "$went" in
+    *' place(s) renamed in the editor=True, source files on disk unchanged=True; '*) ;;
+    *) fails "the rename did not change every place in the editor and leave the source files on disk alone: $(said "$went"). Log: $log" ;;
+  esac
+  # The line's own count is read as well as its verdicts: a rename with no claim
+  # to follow it says nothing about the Testing page.
+  local claimed
+  claimed="$(printf '%s' "$went" | sed -n 's/.*; \([0-9][0-9]*\) claim(s) on disk, renamed=.*/\1/p')"
+  [ -n "$claimed" ] && [ "$claimed" -gt 0 ] \
+    || fails "no test card claimed the renamed phrase (${claimed:-?} claim(s)), so the rename proves nothing about the Testing page: $(said "$went"). Log: $log"
+  case "$went" in
+    *' claim(s) on disk, renamed=True, '*) ;;
+    *) fails "the Testing page did not rename the claim on disk: $(said "$went"). Log: $log" ;;
+  esac
+  case "$went" in
+    *', renamed when the page answered=True, '*) ;;
+    *) fails "the Testing page answered before its renamed tree was on disk: $(said "$went"). Log: $log" ;;
+  esac
+  case "$went" in
+    *', nothing else in the tree changed=True') ;;
+    *) fails "the rename changed more of the test tree than the claim: $(said "$went"). Log: $log" ;;
+  esac
+
+  # One undo, with a card recorded through the page since the rename (criterion 24).
+  local undone
+  undone="$(grep -F -m1 -- "$RENAME_UNDONE" "$log" || true)"
+  [ -n "$undone" ] \
+    || fails "the log never undoes the rename. Log: $log"
+  case "$undone" in
+    *'a card recorded through the page after it=True; '*) ;;
+    *) fails "no card was recorded through the Testing page between the rename and its undo: $(said "$undone"). Log: $log" ;;
+  esac
+  case "$undone" in
+    *'one undo: the editor as before the rename=True, '*) ;;
+    *) fails "one undo did not put the editor back as it was before the rename: $(said "$undone"). Log: $log" ;;
+  esac
+  case "$undone" in
+    *', claims on disk back=True, '*) ;;
+    *) fails "the undo did not rename the claim back on disk: $(said "$undone"). Log: $log" ;;
+  esac
+  case "$undone" in
+    *', the recorded card and the rest of the tree as they were=True, '*) ;;
+    *) fails "the undo changed the card recorded after the rename, or another part of the tree: $(said "$undone"). Log: $log" ;;
+  esac
+  case "$undone" in
+    *', source files on disk unchanged=True, '*) ;;
+    *) fails "the rename or its undo changed a source file on disk: $(said "$undone"). Log: $log" ;;
+  esac
+  # The page writes the tree from the claims it holds, so the tree back on disk
+  # says the page holds them as they were only if it is the page that was there.
+  case "$undone" in
+    *', the Testing page not loaded again=True') ;;
+    *) fails "the Testing page was loaded again between the rename and its undo, so the tree on disk says nothing about the claims the page held: $(said "$undone"). Log: $log" ;;
+  esac
+
+  # A name the compiler refuses (criterion 22).
+  local refused
+  refused="$(grep -F -m1 -- "$RENAME_REFUSED" "$log" || true)"
+  [ -n "$refused" ] \
+    || fails "the log never tries a name the compiler refuses. Log: $log"
+  case "$refused" in
+    *', a name the compiler refuses: refused=True, '*) ;;
+    *) fails "a rename to a name the compiler refuses went through: $(said "$refused"). Log: $log" ;;
+  esac
+  case "$refused" in
+    *'refused=True, the editor as before=True, the tree as before=True, source files on disk unchanged=True, story checks clean=True, '*) ;;
+    *) fails "a refused rename did not leave the editor, the test tree and the disk as they were: $(said "$refused"). Log: $log" ;;
+  esac
+  case "$refused" in
+    *', the Testing page not loaded again=True; the grid says "'*) ;;
+    *) fails "the Testing page was loaded again during the refused rename, so the tree on disk says nothing about the claims the page held: $(said "$refused"). Log: $log" ;;
+  esac
+  # The grid shows the compiler's own message, and the name the phrase still has.
+  local from says
+  from="$(printf '%s' "$went" | sed -n 's/.*phrase rename: \(.*\) → .*: went through=.*/\1/p')"
+  says="$(printf '%s' "$refused" | sed -n 's/.*; the grid says "\(.*\)"$/\1/p')"
+  case "$says" in
+    ''|"This one is still $from.") fails "the grid shows no message for the refused name: $(said "$refused"). Log: $log" ;;
+  esac
+  case "$says" in
+    *" This one is still $from.") ;;
+    *) fails "the grid does not say the phrase is still $from: $(said "$refused"). Log: $log" ;;
+  esac
+  case "$says" in
+    *'did not check clean'*|*'After the rename the story does not have'*|*'Your tests could not be'*|*'The rename could not be taken back'*)
+      fails "the grid shows the shell's words for the refused name, not the compiler's: $(said "$refused"). Log: $log" ;;
+  esac
+
+  RENAME_LINE="$(said "$went")"
+}
+
 # judge_log <log> — exit 0 with the Cards title, the Test run log's verdict and
 # the Game errors line printed, or exit 1 saying what the log lacks. Reads the
 # log and nothing else.
@@ -470,6 +600,10 @@ judge_log() {
   TESTS_TABS_LINE=""
   judge_tests "$log"
 
+  RENAME_LINE=""
+  judge_rename "$log"
+
+  printf 'check-real-pages: passed — %s\n' "$RENAME_LINE"
   printf 'check-real-pages: passed — %s\n' "$TESTS_PICKED_LINE"
   printf 'check-real-pages: passed — %s\n' "$TESTS_LOG_LINE"
   printf 'check-real-pages: passed — %s\n' "$TESTS_TABS_LINE"
@@ -506,6 +640,38 @@ plant_failing_line() {
   grep -qF -- "$PLANTED" "$tree" || misuse "could not plant the failing line in '$tree'."
 }
 
+# What the planted claim says, and the claim it is written beside.
+readonly PLANTED_CLAIM='"emitted valve-turns"'
+readonly PLANTED_BESIDE='"the apple tree is laden"'
+
+# plant_emitted_claim <story-copy> — gives one card of a COPY of the orchard
+# test story a claim that a phrase was emitted: its "turn valve" card, which
+# already claims the apple tree is laden, also claims `emitted valve-turns`,
+# the phrase that turn prints. The rename is judged by what happens to that
+# claim, and the tracked story's tree holds no `emitted` claim. The line is
+# written as the Testing page writes a tree file, so the page's own write of
+# that file changes nothing but the claim. Any other story is left as it is
+# and must bring its own claim. Never run on a tracked story: the caller hands
+# it a copy.
+plant_emitted_claim() {
+  local copy="${1%/}"
+  [ -d "$copy" ] || misuse "no folder at '$copy'."
+  local tree="$copy/orchard.tests/orcmain1.json"
+  [ -f "$tree" ] || return 0
+  if git -C "$copy" ls-files --error-unmatch -- orchard.tests/orcmain1.json >/dev/null 2>&1; then
+    misuse "'$copy' is a tracked story; plant the emitted claim in a copy of it."
+  fi
+  grep -qF -- "$PLANTED_BESIDE" "$tree" \
+    || misuse "'$tree' no longer claims the apple tree is laden, so there is nothing to plant the emitted claim beside."
+  if grep -qF -- "$PLANTED_CLAIM" "$tree"; then
+    misuse "'$tree' already claims $PLANTED_CLAIM, so there is nothing to plant."
+  fi
+  awk -v claim="$PLANTED_CLAIM" -v beside="$PLANTED_BESIDE" '
+    !done && index($0, beside) { match($0, /^ */); printf "%s%s,\n", substr($0, 1, RLENGTH), claim; done = 1 }
+    { print }' "$tree" > "$tree.planted" && mv "$tree.planted" "$tree"
+  grep -qF -- "$PLANTED_CLAIM" "$tree" || misuse "could not plant the emitted claim in '$tree'."
+}
+
 # run_and_judge <story-folder> <limit> — the checkout build's exit-state run on
 # a scratch copy of the story with a failing line planted in it, then judge_log
 # on what it wrote. The scratch is removed when the run passes and left, with
@@ -532,6 +698,7 @@ run_and_judge() {
   # (a tracked test story) is never the thing it writes to.
   cp -R "$story_folder" "$scratch/$name"
   plant_failing_line "$scratch/$name"
+  plant_emitted_claim "$scratch/$name"
   local log="$scratch/dev/shell-log.txt"
 
   printf 'check-real-pages: --app-exit-state on a copy of %s (limit %ss); the app window opens\n' "$name" "$limit"
@@ -574,6 +741,7 @@ case "$limit" in ''|*[!0-9]*) misuse "--timeout takes whole seconds." ;; esac
 if [ -n "$plant" ]; then
   [ -z "$story_folder" ] && [ -z "$log" ] || misuse "--plant takes a story copy and nothing else. $USAGE"
   plant_failing_line "$plant"
+  plant_emitted_claim "$plant"
 elif [ -n "$log" ]; then
   [ -z "$story_folder" ] || misuse "--log judges a log; it takes no story folder. $USAGE"
   judge_log "$log"

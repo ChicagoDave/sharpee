@@ -6,6 +6,13 @@
 // HeadlessUnitTestSession, started here by hand: Avalonia.Headless.XUnit would do the same
 // but requires xUnit v3, and this suite stays on xUnit 2.9.3 (David's ruling 2026-11-29).
 //
+// EVERY WINDOW A BODY OPENS IS CLOSED WHEN THE BODY ENDS. The session's windows outlive the
+// body that opened them, and an open ShellWindow goes on following the app: each font change
+// refills its panes and its Phrases grid. Left open, the windows of several hundred tests all
+// redrew for every font a later test picked, and the session's reset after such a test ran
+// past the five seconds Avalonia allows it ("You've caused dispatcher loop", issue 958).
+// A test may still close its own windows; closing one twice does nothing.
+//
 // NOTHING OF THE AUTHOR'S IS TOUCHED. The window's probe log (SHARPEE_IDE_DEV_OUT), its
 // sidecars (the window's applicationData) and its remembered story (ShellState) all point
 // into a scratch directory, because ProbeLog truncates its file on construction and the
@@ -17,7 +24,8 @@
 // `--app-exit-state <story> --then <story>` run, which drives LoopbackPaneDoor and WKWebView
 // and has the first story's own page send a late post after the second story opens.
 //
-// Public interface: HeadlessShell (RunAsync, ScratchRoot), RecordingPaneDoor, AppStateCollection.
+// Public interface: HeadlessShell (RunAsync, OpenWindowCount, ScratchRoot), RecordingPaneDoor,
+// AppStateCollection.
 // Owner context: tools/ide — the Avalonia desktop head's test suite.
 
 using Avalonia;
@@ -40,8 +48,24 @@ internal static class HeadlessShell
         Directory.CreateDirectory(ScratchRoot);
         Environment.SetEnvironmentVariable("SHARPEE_IDE_DEV_OUT", Path.Combine(ScratchRoot, "dev"));
         if (OperatingSystem.IsWindows()) UseHeadlessWebViews();
+        // Both are raised on the session's thread, where RunAsync reads the list.
+        Window.WindowOpenedEvent.AddClassHandler<Window>((window, _) => OpenWindows.Add(window));
+        Window.WindowClosedEvent.AddClassHandler<Window>((window, _) => OpenWindows.Remove(window));
         return HeadlessUnitTestSession.StartNew(typeof(HeadlessApp));
     });
+
+    /// <summary>The windows open on the session, in the order they were opened. Read and written on its thread only.</summary>
+    private static readonly List<Window> OpenWindows = new();
+
+    /// <summary>How many windows are open on the session. Call it inside <see cref="RunAsync"/>.</summary>
+    public static int OpenWindowCount => OpenWindows.Count;
+
+    /// <summary>Closes every window still open, the latest first, so a dialog goes before the window that owns it.</summary>
+    private static void CloseOpenWindows()
+    {
+        foreach (var window in Enumerable.Reverse(OpenWindows).ToList()) window.Close();
+        OpenWindows.Clear();
+    }
 
     /// <summary>
     /// Windows only: makes every <see cref="NativeWebView"/> take the WebView package's own
@@ -68,11 +92,19 @@ internal static class HeadlessShell
             throw new InvalidOperationException($"{type}.{name} did not take the value true.");
     }
 
-    /// <summary>Runs <paramref name="body"/> on the headless UI thread and waits for it.</summary>
+    /// <summary>
+    /// Runs <paramref name="body"/> on the headless UI thread and waits for it, then closes
+    /// every window it left open, whether it passed or failed.
+    /// </summary>
     /// <param name="body">The test body; it may await.</param>
     /// <returns>A task that completes when the body has, rethrowing its failure.</returns>
     public static Task RunAsync(Func<Task> body) =>
-        Session.Value.Dispatch(async () => { await body(); return true; }, CancellationToken.None);
+        Session.Value.Dispatch(async () =>
+        {
+            try { await body(); }
+            finally { CloseOpenWindows(); }
+            return true;
+        }, CancellationToken.None);
 
     /// <summary>The shell's probe log, where the window writes each route's outcome.</summary>
     public static string ShellLog => Path.Combine(ScratchRoot, "dev", "shell-log.txt");

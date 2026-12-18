@@ -21,7 +21,8 @@
 //
 // `{renamed:{cards}}` or `{renamed:{refused}}` is the page's answer when the host asked it to
 // rename a phrase in the tree's claims (ADR-415 D6); the changed files arrive before it as an
-// ordinary tree write.
+// ordinary tree write. Either carries the `id` the host gave its request, which is how the
+// host knows which request an answer belongs to.
 //
 // Public interface: TestingSurfacePosts.ReadOpenSource, TestingSurfacePosts.PhraseSelection,
 // TestingSurfacePosts.ReadTreeWrite, TestingSurfacePosts.ReadRenamed, RenamedPost,
@@ -88,7 +89,8 @@ internal sealed record LogGesturePost(string Json, bool ShowsCard);
 /// <summary>The Testing page's answer to a rename of a phrase in its claims (ADR-415 D6).</summary>
 /// <param name="Cards">The ids of the cards it changed; null when it refused.</param>
 /// <param name="Refused">Why it changed nothing, in the page's word (`busy`, `locked`, `malformed`); null when it renamed.</param>
-internal sealed record RenamedPost(IReadOnlyList<string>? Cards, string? Refused);
+/// <param name="Id">The id of the request it answers; null when the answer carries none.</param>
+internal sealed record RenamedPost(IReadOnlyList<string>? Cards, string? Refused, string? Id = null);
 
 /// <summary>Readers for the surface's keyed posts.</summary>
 internal static class TestingSurfacePosts
@@ -402,17 +404,19 @@ internal static class TestingSurfacePosts
     /// <summary>
     /// The `renamed` answer in a post (ADR-415 D6): what the Testing page did when it was asked
     /// to rename a phrase in the test tree's claims. Null when the post is anything else, or
-    /// carries neither a list of card ids nor a reason.
+    /// carries neither a list of card ids nor a reason. An `id` that is not text is read as
+    /// no id.
     /// </summary>
     /// <param name="body">The raw JSON the page posted.</param>
-    /// <returns>The cards the page changed, or why it changed nothing; or null.</returns>
+    /// <returns>The cards the page changed, or why it changed nothing, with the request's id; or null.</returns>
     public static RenamedPost? ReadRenamed(string body)
     {
         try
         {
             if (JsonNode.Parse(body)?["renamed"] is not JsonObject renamed) return null;
+            var request = renamed["id"] is JsonValue idValue && idValue.TryGetValue<string>(out var given) ? given : null;
             if (renamed["refused"] is JsonValue refusedValue && refusedValue.TryGetValue<string>(out var refused))
-                return new RenamedPost(null, refused);
+                return new RenamedPost(null, refused, request);
             if (renamed["cards"] is not JsonArray array) return null;
             var cards = new List<string>(array.Count);
             foreach (var entry in array)
@@ -420,7 +424,7 @@ internal static class TestingSurfacePosts
                 if (entry is not JsonValue value || !value.TryGetValue<string>(out var id)) return null;
                 cards.Add(id);
             }
-            return new RenamedPost(cards, null);
+            return new RenamedPost(cards, null, request);
         }
         catch
         {

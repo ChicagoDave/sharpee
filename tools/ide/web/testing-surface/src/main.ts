@@ -56,7 +56,7 @@ import { diffTreeFiles, turnOfCard, type TreeFiles } from '@sharpee/branch-teste
 import { showListPicker, showNotice, showStatePicker, type StateFact } from './picker';
 import { applyLockWritten, decodeLockResult, lockArgumentsOf, type LockStep } from './lock';
 import { showLockSheet } from './lock-sheet';
-import { renameEmittedStep } from './rename-emitted';
+import { renameEmittedOnPage } from './rename-emitted';
 import { beginRun, createRunState, finishRun, foldRunLine, resetRun, type RunVisitTarget } from './run';
 import { RUN_LOG_POST, RunSnapshotOutbox, readRunLogGesture, runLogSnapshotOf, type RunLogSnapshot } from './run-snapshot';
 import { captureBaseline, evaluateStaleness as judgeStaleness, restoreRun, storedRunOf, type StoredRun } from './staleness';
@@ -168,7 +168,7 @@ interface DeliverShim {
    * calls this when a rename's source change has landed, and again with the
    * names swapped and the changed cards to rename back. The page posts the
    * changed files and then `{renamed:{cards}}`, or `{renamed:{refused}}`
-   * with nothing changed.
+   * with nothing changed; either carries the request's `id` back.
    */
   renameEmitted?(request: unknown): void;
 }
@@ -635,18 +635,15 @@ function startRun(): 'started' | 'busy' {
  * undo is the source's, and an older capture of the claims would put the
  * old name back.
  *
- * @param request `{from, to, things, cards?}`, as the shell wrote it
+ * @param request `{from, to, things, cards?, id?}`, as the shell wrote it
  */
 function renameEmitted(request: unknown): void {
-  const answer = renameEmittedStep(model, request, {
-    busy: driverBusy || replayActive || runState.inFlight,
-    writeLocked: documentWriteLocked,
-  });
-  if ('cards' in answer && answer.cards.length > 0) {
-    clearUndo();
-    update();
-  }
-  postToBridge({ renamed: answer });
+  renameEmittedOnPage(
+    model,
+    request,
+    { busy: driverBusy || replayActive || runState.inFlight, writeLocked: documentWriteLocked },
+    { clearUndo, update, post: (answer) => postToBridge({ renamed: answer }) },
+  );
 }
 
 /**

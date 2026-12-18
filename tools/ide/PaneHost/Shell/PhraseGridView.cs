@@ -18,7 +18,7 @@
 // has typed but not kept stays in its box (ADR-411 D13). The grid does not edit the source;
 // it asks the window to (ShellWindow.Phrases.cs).
 //
-// Public interface: PhraseGridView (Load, Say, Added, Kept, RenameRefused, Renamed, Lines,
+// Public interface: PhraseGridView (Load, Say, Added, Kept, RenameRefused, RenameStands, Renamed, Lines,
 // NewName, NewText, AddButton, Message, Notice, RefusedName, Selected, KeepRequested,
 // AddRequested, RenameRequested); PhraseGridLine.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
@@ -219,6 +219,18 @@ internal sealed class PhraseGridView : DockPanel
             outline.BorderBrush = ThemeTokens.BadgeBackground;
         }
         ShowNotice($"{why} This one is still {key}.", ThemeTokens.BadgeBackground);
+    }
+
+    /// <summary>
+    /// Shows why a rename that could not be finished is still in the source. A red line under
+    /// the rows and no outlined name box: the phrase has the new name now, so there is no old
+    /// row for a refusal to belong to, and the line stays through the grid's next refill.
+    /// </summary>
+    /// <param name="why">What went wrong and what the author can do, as sentences.</param>
+    public void RenameStands(string why)
+    {
+        ClearRefusal();
+        ShowNotice(why, ThemeTokens.BadgeBackground);
     }
 
     /// <summary>Shows what a rename changed, and selects the phrase under its new name.</summary>

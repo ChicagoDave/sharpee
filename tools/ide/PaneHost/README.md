@@ -133,7 +133,8 @@ stdout, `schemaVersion` 2, no diagnostics, and a non-blank `ir.meta.title`:
 
 The headless tests have no web engine, so nothing in `dotnet test` runs a real page. One
 script does: it runs the checkout build's `--app-exit-state` on a scratch copy of a test
-story and passes only when the log shows both of these (ADR-411 D12; AC-3, AC-4, AC-6):
+story and passes only when the log shows all of these (ADR-411 D12; AC-3, AC-4, AC-6;
+ADR-415 criteria 21, 22, 24):
 
 - **The game error.** The Play page itself throws, and one error is listed in the Game
   errors tab with the report group open on it.
@@ -142,6 +143,12 @@ story and passes only when the log shows both of these (ADR-411 D12; AC-3, AC-4,
   under a Cards title naming it; a run started from the report group's strip with Play
   selected finishes with Play still selected; and the Test run log's own page draws that
   run's verdict, in the strip's words, over a row per line.
+- **A phrase renamed, with its test claims.** A phrase that a test card claims was emitted
+  is renamed with nothing saved, and the Testing page renames the claim on disk before it
+  answers; with a card recorded through the page after the rename, one undo puts the
+  editor and the claim back and leaves that card alone; and a name the compiler refuses
+  leaves everything as it was, with the compiler's message in the grid. The script plants
+  the `emitted` claim in its copy of the orchard story, whose own tree has none.
 
 ```bash
 bash tools/ide/check-real-pages.sh                    # test-stories/orchard; the app window opens
