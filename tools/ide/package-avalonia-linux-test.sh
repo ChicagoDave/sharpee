@@ -114,6 +114,7 @@ begin() {
   # What an earlier build left on disk. Each LOOKS current, which is the trap:
   # the packager must rebuild both and never take either on trust.
   printf 'a bridge from an earlier build\n' > "$IDE/editor-bridge/dist/lexer-server.js"
+  printf 'a completion service from an earlier build\n' > "$IDE/editor-bridge/dist/completion-server.js"
   printf '{"chordLanguageVersion":"%s","pages":[]}\n' "$CHORD_VERSION" > "$IDE/PaneHost/Resources/docs-tab/docs-index.json"
   printf '%s\n' "$STALE_TEXT" > "$ARTIFACT"
 
@@ -131,6 +132,8 @@ echo "node $(basename "$(dirname "$1")")/$(basename "$1")" >> "$STUB_CALLS"
 case "${STUB_NODE:-ok}" in fail) exit 1 ;; hollow) exit 0 ;; esac
 mkdir -p "$(dirname "$1")/dist"
 printf 'the bridge this run built\n' > "$(dirname "$1")/dist/lexer-server.js"
+case "${STUB_NODE:-ok}" in lexer-only) exit 0 ;; esac
+printf 'the completion service this run built\n' > "$(dirname "$1")/dist/completion-server.js"
 STUB
 
   stub "$IDE/build-docs-tab.sh" <<'STUB'
@@ -299,6 +302,10 @@ begin "the bridge build exits 0 and writes nothing, with an earlier bridge on di
 ENVIRONMENT=(STUB_NODE=hollow)
 stops "the bridge build reported success but wrote no" "build-docs-tab"
 
+begin "the bridge build writes the lexer and no completion service, with an earlier one on disk"
+ENVIRONMENT=(STUB_NODE=lexer-only)
+stops "dist/completion-server.js" "build-docs-tab"
+
 begin "no Documentation tab build script"
 rm "$IDE/web/docs-tab/build.mjs"
 stops "the Documentation tab cannot be rebuilt" "build-docs-tab"
@@ -385,7 +392,8 @@ container pack --version $APP_VERSION
 container packaged-toolchain"
 # The stand-in's AppImage lists what was beside the app when the pack ran.
 for staged in ./testing-surface/index.html ./docs-tab/docs-index.json ./play-themes/theme.css \
-              ./editor-bridge/lexer-server.js ./toolchain/bin/sharpee ./toolchain/node/bin/node ./chord-ava.bundle \
+              ./editor-bridge/lexer-server.js ./editor-bridge/completion-server.js \
+              ./toolchain/bin/sharpee ./toolchain/node/bin/node ./chord-ava.bundle \
               ./font-licences/Sample/OFL.txt ./font-licences/README.txt; do
   check "staged before the pack: $staged" grep -qxF -- "$staged" "$ARTIFACT"
 done
@@ -393,6 +401,7 @@ check "the marker names the version and platform" grep -qxF "Chord Ava $APP_VERS
 check "an earlier staged toolchain was replaced, not added to" sh -c "! grep -qxF ./toolchain/stale '$ARTIFACT'"
 check "an earlier staged asset folder was replaced, not added to" sh -c "! grep -qxF ./docs-tab/stale '$ARTIFACT'"
 check "the staged bridge is the one this run built" test "$(cat "$OUT/publish/editor-bridge/lexer-server.js")" = "the bridge this run built"
+check "the staged completion service is the one this run built" test "$(cat "$OUT/publish/editor-bridge/completion-server.js")" = "the completion service this run built"
 check "the staged font licence is the bundled family's own text" test "$(cat "$OUT/publish/font-licences/Sample/OFL.txt")" = "the licence of Sample"
 check "it says the packed toolchain is the workspace's own" prints "packed toolchain is the workspace's own: Sharpee $SHARPEE_VERSION · Chord $CHORD_VERSION"
 check "its OK line names the artifact" prints "package-avalonia-linux: OK (x86_64) — $ARTIFACT"

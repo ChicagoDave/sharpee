@@ -110,10 +110,13 @@ readonly EXPECTED_VERSION_LINE="Sharpee $DEVKIT_VERSION · Chord $CHORD_VERSION"
 # stale toolchain was collected into that release once too (GH #869).
 step "Building the editor's lexer bridge"
 readonly LEXER_SRC="$IDE_DIR/editor-bridge/dist/lexer-server.js"
-rm -f "$LEXER_SRC"
+# The completion service (ADR-415 D8), built by the same build.mjs.
+readonly COMPLETION_SRC="$IDE_DIR/editor-bridge/dist/completion-server.js"
+rm -f "$LEXER_SRC" "$COMPLETION_SRC"
 node "$IDE_DIR/editor-bridge/build.mjs" >/dev/null \
   || die "the editor's lexer bridge failed to build ($IDE_DIR/editor-bridge/build.mjs)."
 [ -s "$LEXER_SRC" ] || die "the bridge build reported success but wrote no $LEXER_SRC."
+[ -s "$COMPLETION_SRC" ] || die "the bridge build reported success but wrote no $COMPLETION_SRC."
 
 step "Building the Documentation tab bundle"
 [ -f "$IDE_DIR/web/docs-tab/build.mjs" ] || die "no $IDE_DIR/web/docs-tab/build.mjs — the Documentation tab cannot be rebuilt."
@@ -160,15 +163,16 @@ for asset in testing-surface docs-tab play-themes; do
 done
 mkdir -p "$PUBLISH/editor-bridge"
 cp "$LEXER_SRC" "$PUBLISH/editor-bridge/lexer-server.js"
+cp "$COMPLETION_SRC" "$PUBLISH/editor-bridge/completion-server.js"
 rm -rf "${PUBLISH:?}/toolchain"
 cp -a "$TOOLCHAIN" "$PUBLISH/toolchain"
 # The marker's content is for a person reading it; the app only asks whether
 # the file exists.
 printf 'Chord Ava %s (linux-%s)\n' "$VERSION" "$ARCH" > "$PUBLISH/$BUNDLE_MARKER"
-for staged in testing-surface docs-tab play-themes editor-bridge/lexer-server.js toolchain/bin/sharpee toolchain/node/bin/node "$BUNDLE_MARKER"; do
+for staged in testing-surface docs-tab play-themes editor-bridge/lexer-server.js editor-bridge/completion-server.js toolchain/bin/sharpee toolchain/node/bin/node "$BUNDLE_MARKER"; do
   [ -e "$PUBLISH/$staged" ] || die "staging left no $PUBLISH/$staged."
 done
-echo "    testing-surface, docs-tab, play-themes, editor-bridge/lexer-server.js, toolchain, $BUNDLE_MARKER"
+echo "    testing-surface, docs-tab, play-themes, editor-bridge/lexer-server.js, editor-bridge/completion-server.js, toolchain, $BUNDLE_MARKER"
 # The bundled fonts' licences, as files a person can open (issue 909): staged
 # beside the app, then checked there, which is the folder the pack takes whole.
 bash "$IDE_DIR/stage-font-licences.sh" "$PUBLISH" \

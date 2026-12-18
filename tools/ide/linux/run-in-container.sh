@@ -300,11 +300,14 @@ cmd_test() {
   # the tests are told so. This is the script's one write inside the checkout:
   # tools/ide/editor-bridge/dist/, which is gitignored build output.
   command -v node >/dev/null || die "node is not on PATH (it builds the editor's lexer bridge on the host)."
-  rm -f "$IDE_DIR/editor-bridge/dist/lexer-server.js"
+  rm -f "$IDE_DIR/editor-bridge/dist/lexer-server.js" "$IDE_DIR/editor-bridge/dist/completion-server.js"
   node "$IDE_DIR/editor-bridge/build.mjs" >/dev/null \
     || die "the editor's lexer bridge failed to build ($IDE_DIR/editor-bridge/build.mjs)."
   [ -s "$IDE_DIR/editor-bridge/dist/lexer-server.js" ] \
     || die "the bridge build reported success but wrote no lexer-server.js."
+  # The completion service's tests need its bundle too; the same build writes it.
+  [ -s "$IDE_DIR/editor-bridge/dist/completion-server.js" ] \
+    || die "the bridge build reported success but wrote no completion-server.js."
 
   # A fresh copy each run: the tests write into the fixture, and a copy left by
   # an earlier run would be testing that run's leftovers.

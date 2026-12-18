@@ -131,6 +131,7 @@ begin() {
   printf 'theme\n' > "$IDE/PaneHost/Resources/play-themes/theme.css"
   # What an earlier build left on disk. Each LOOKS current, which is the trap.
   printf 'a bridge from an earlier build\n' > "$IDE/editor-bridge/dist/lexer-server.js"
+  printf 'a completion service from an earlier build\n' > "$IDE/editor-bridge/dist/completion-server.js"
   printf '{"chordLanguageVersion":"%s","pages":[]}\n' "$CHORD_VERSION" > "$IDE/PaneHost/Resources/docs-tab/docs-index.json"
   printf '%s\n' "$STALE_TEXT" > "$ARTIFACT"
   # What an earlier run published and staged, which this run must not pack.
@@ -145,6 +146,8 @@ echo "node $(basename "$(dirname "$1")")/$(basename "$1")" >> "$STUB_CALLS"
 case "${STUB_NODE:-ok}" in fail) exit 1 ;; hollow) exit 0 ;; esac
 mkdir -p "$(dirname "$1")/dist"
 printf 'the bridge this run built\n' > "$(dirname "$1")/dist/lexer-server.js"
+case "${STUB_NODE:-ok}" in lexer-only) exit 0 ;; esac
+printf 'the completion service this run built\n' > "$(dirname "$1")/dist/completion-server.js"
 STUB
 
   stub "$IDE/build-docs-tab.sh" <<'STUB'
@@ -404,6 +407,10 @@ begin "the bridge build exits 0 and writes nothing, with an earlier bridge on di
 ENVIRONMENT=(STUB_NODE=hollow)
 stops "the bridge build reported success but wrote no" "build-docs-tab"
 
+begin "the bridge build writes the lexer and no completion service, with an earlier one on disk"
+ENVIRONMENT=(STUB_NODE=lexer-only)
+stops "dist/completion-server.js" "build-docs-tab"
+
 begin "the Documentation tab fails to build"
 ENVIRONMENT=(STUB_DOCS=fail)
 stops "the Documentation tab bundle failed to build" "vendor-toolchain"
@@ -509,13 +516,15 @@ check "the secret is in nothing it printed" sh -c "! grep -qF -- '$STUB_SECRET' 
 check "and in no file it left in the work directory or the release folder" sh -c "! grep -rqF -- '$STUB_SECRET' '$OUT' '$ARTIFACT_DIR'"
 # The stand-in's Setup.exe lists what was beside the app when the pack ran.
 for staged in ./PaneHost.exe ./testing-surface/index.html ./docs-tab/docs-index.json ./play-themes/theme.css \
-              ./editor-bridge/lexer-server.js ./toolchain/bin/sharpee.cmd ./toolchain/node/bin/node.exe ./chord-ava.bundle \
+              ./editor-bridge/lexer-server.js ./editor-bridge/completion-server.js \
+              ./toolchain/bin/sharpee.cmd ./toolchain/node/bin/node.exe ./chord-ava.bundle \
               ./font-licences/Sample/OFL.txt ./font-licences/README.txt; do
   check "staged before the pack: $staged" grep -qxF -- "$staged" "$ARTIFACT"
 done
 check "the marker names the version and platform" grep -qxF "Chord Ava $APP_VERSION (win-x86_64)" "$ARTIFACT"
 check "what an earlier run staged was not packed" sh -c "! grep -qxF ./toolchain/stale '$ARTIFACT'"
 check "the staged bridge is the one this run built" test "$(cat "$OUT/publish/editor-bridge/lexer-server.js")" = "the bridge this run built"
+check "the staged completion service is the one this run built" test "$(cat "$OUT/publish/editor-bridge/completion-server.js")" = "the completion service this run built"
 check "the proofs were made of the unpacked package" test -f "$OUT/unpacked/lib/app/chord-ava.bundle"
 check "it says the packed toolchain is the workspace's own" prints "packed toolchain is the workspace's own: Sharpee $SHARPEE_VERSION · Chord $CHORD_VERSION"
 check "its OK line names the artifact" prints "package-avalonia-windows: OK (x86_64) — $ARTIFACT"

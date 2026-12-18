@@ -11,7 +11,8 @@
 // phrase's own key, so a thing's own text and a phrasebook entry add nothing to the
 // story-wide phrase's count.
 //
-// Public interface: PhraseBook.From, Rows, Sites, Declared, DefaultLocale; PhraseRow; PhraseSite.
+// Public interface: PhraseBook.From, Rows, Sites, Declared, DefaultLocale; PhraseRow; PhraseSite;
+// PhraseStrategies (All, Word, Says, InOrder).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using PaneHost.Protocol;
@@ -38,6 +39,54 @@ internal sealed record PhraseRow(
     /// <summary>Its texts, in the order written.</summary>
     public IReadOnlyList<string> Texts =>
         (Entry.Variants ?? Array.Empty<ComposeStoryIRPhraseText>()).Select(v => v.Text).ToArray();
+
+    /// <summary>
+    /// How its texts are given out: the word written, or `cycling` for several texts with no
+    /// word, which is what the runtime does with them (David, 2026-12-18: D-15). Null for a
+    /// phrase with one text.
+    /// </summary>
+    public ComposeStoryIRPhraseStrategy? GivenOut =>
+        Texts.Count > 1 ? Entry.Strategy ?? ComposeStoryIRPhraseStrategy.Cycling : null;
+}
+
+/// <summary>Chord's five strategy words, and what the grid says beside each (David, 2026-12-18: D-18).</summary>
+internal static class PhraseStrategies
+{
+    /// <summary>The five, in the order the grid's menu lists them.</summary>
+    public static readonly IReadOnlyList<ComposeStoryIRPhraseStrategy> All = new[]
+    {
+        ComposeStoryIRPhraseStrategy.Cycling, ComposeStoryIRPhraseStrategy.Stopping,
+        ComposeStoryIRPhraseStrategy.FirstTime, ComposeStoryIRPhraseStrategy.Randomly,
+        ComposeStoryIRPhraseStrategy.Sticky,
+    };
+
+    /// <summary>The word as Chord writes it.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not one of the five.</exception>
+    public static string Word(ComposeStoryIRPhraseStrategy strategy) => strategy switch
+    {
+        ComposeStoryIRPhraseStrategy.Cycling => "cycling",
+        ComposeStoryIRPhraseStrategy.Stopping => "stopping",
+        ComposeStoryIRPhraseStrategy.FirstTime => "first-time",
+        ComposeStoryIRPhraseStrategy.Randomly => "randomly",
+        ComposeStoryIRPhraseStrategy.Sticky => "sticky",
+        _ => throw new ArgumentOutOfRangeException(nameof(strategy), strategy, "not a strategy word"),
+    };
+
+    /// <summary>What the word does, in plain words.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The value is not one of the five.</exception>
+    public static string Says(ComposeStoryIRPhraseStrategy strategy) => strategy switch
+    {
+        ComposeStoryIRPhraseStrategy.Cycling => "in turn, then round again",
+        ComposeStoryIRPhraseStrategy.Stopping => "in turn, then the last one stays",
+        ComposeStoryIRPhraseStrategy.FirstTime => "the first once, the second ever after",
+        ComposeStoryIRPhraseStrategy.Randomly => "any one, picked fresh each time",
+        ComposeStoryIRPhraseStrategy.Sticky => "one picked at random, and kept",
+        _ => throw new ArgumentOutOfRangeException(nameof(strategy), strategy, "not a strategy word"),
+    };
+
+    /// <summary>True when the texts are given out in the order written, so the grid numbers them; false when one is picked at random, so it dots them.</summary>
+    public static bool InOrder(ComposeStoryIRPhraseStrategy strategy) =>
+        strategy is not (ComposeStoryIRPhraseStrategy.Randomly or ComposeStoryIRPhraseStrategy.Sticky);
 }
 
 /// <summary>One place a phrase name is written.</summary>

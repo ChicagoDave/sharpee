@@ -1,7 +1,10 @@
 // The Phrases grid and the card's editing on the real window under headless Avalonia
 // (issue 932; ADR-415 D5 and D6): the tab and the window with the source in view, the counts,
 // a text kept by ENTER or "Keep", SHIFT-ENTER's line break, a phrase added, a change to a
-// phrase written in an imported file, and one undo taking each back.
+// phrase written in an imported file, and one undo taking each back. Several texts (David,
+// 2026-12-18: D-14 to D-18): the control that names how they are given out, a second text
+// moving a phrase out of its list, a word picked, a text changed and removed, and the
+// question before first-time is given to three texts.
 //
 // STUB JUSTIFICATION (rule 13a): the pane door is RecordingPaneDoor, scaffolding for
 // LoopbackPaneDoor and the web engine, which nothing here reaches. Everything it does reach is
@@ -20,6 +23,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using AvaloniaEdit.Rendering;
 using PaneHost.Hosting;
+using PaneHost.Protocol;
 using PaneHost.Shell;
 
 namespace PaneHost.Tests;
@@ -163,10 +167,6 @@ public sealed class PhraseGridRouteTests : IDisposable
         Assert.Contains("Its own text on: price list, till", Line(window, "price-note").Notes);
         Assert.Contains("define phrase late-hours while the lamp is on", Line(window, "late-hours").Notes);
         Assert.Empty(Line(window, "till-bell").Notes);
-        // Several texts are listed, read-only.
-        var card = Line(window, "window-card");
-        Assert.Null(card.Box);
-        Assert.Contains("A card in the window says Paper.", card.Notes);
         // Dotted names are not listed.
         Assert.DoesNotContain(window.PhrasesPane.Lines, l => l.Row.Key.Contains('.'));
         return Task.CompletedTask;
@@ -312,6 +312,424 @@ public sealed class PhraseGridRouteTests : IDisposable
         Assert.Equal(shelfBefore, Text(window, shelf));
         Assert.Equal("The till bell rings.", Line(window, "till-bell").Box!.Text);
         Assert.Equal(1, Line(window, "unused-note").Row.UseCount);
+    });
+
+    // ── Several texts ───────────────────────────────────────────────────────
+
+    private static string[] Shown(PhraseGridLine line) => line.Texts.Select(t => t.Box.Text ?? "").ToArray();
+
+    private static string?[] Marks(PhraseGridLine line) => line.Texts.Select(t => t.Mark).ToArray();
+
+    /// <summary>Clicks a word in a row's menu, as the open menu would.</summary>
+    private static void Pick(PhraseGridLine line, ComposeStoryIRPhraseStrategy word) =>
+        line.Strategy!.Choices.Single(c => c.Tag is ComposeStoryIRPhraseStrategy its && its == word)
+            .RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+
+    private static Task UntilRow(ShellWindow window, string key, Func<PhraseRow, bool> holds, string what) =>
+        Until(window, () => window.PhrasesPane.Lines.Any(l => l.Row.Key == key && holds(l.Row)), what);
+
+    /// <summary>Selects a row, opens its "another text" box, types in it and presses "Keep", then waits for the story.</summary>
+    private static async Task AddText(ShellWindow window, string key, string typed, int count)
+    {
+        var line = Line(window, key);
+        line.Texts[0].Box.Focus();
+        Assert.True(line.AddText!.IsVisible, $"the selected row {key} offers no other text");
+        Push(line.AddText);
+        line.NewText!.Text = typed;
+        Push(line.KeepNew!);
+        await UntilRow(window, key, row => row.Texts.Count == count, $"{key} never had {count} texts");
+    }
+
+    [Fact]
+    public Task a_row_with_several_texts_lists_each_under_the_word_that_gives_them_out() => WithStory((window, _) =>
+    {
+        var card = Line(window, "window-card");
+        Assert.Null(card.Box);
+        Assert.Equal(new[] { "A card in the window says Ink.", "A card in the window says Paper." }, Shown(card));
+        Assert.True(card.Strategy!.IsVisible);
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Cycling, card.Strategy.Shown);
+        Assert.Equal("cycling ▾", card.Strategy.Word.Content);
+        Assert.Equal("in turn, then round again", card.Strategy.Says);
+        // The control shows the word, so the head line is not repeated under the texts.
+        Assert.Empty(card.Notes);
+        // The menu is Chord's five words, each with its plain words, and the one in use is ticked.
+        Assert.Equal(new[]
+        {
+            "cycling: in turn, then round again", "stopping: in turn, then the last one stays",
+            "first-time: the first once, the second ever after", "randomly: any one, picked fresh each time",
+            "sticky: one picked at random, and kept",
+        }, card.Strategy.Choices.Select(c => (string)c.Header!));
+        Assert.Equal(new[] { true, false, false, false, false }, card.Strategy.Choices.Select(c => c.IsChecked));
+
+        // Given out in order: numbered. Picked at random: dotted.
+        foreach (var key in new[] { "window-card", "clock-strike", "pell-greeting" })
+            Assert.Equal((key, "1 2"), (key, string.Join(' ', Marks(Line(window, key)))));
+        foreach (var key in new[] { "street-noise", "cat-glance" })
+            Assert.Equal((key, "• •"), (key, string.Join(' ', Marks(Line(window, key)))));
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Sticky, Line(window, "cat-glance").Strategy!.Shown);
+
+        // Several texts written with no word show as cycling, which is what the story does with them.
+        var drawer = Line(window, "drawer-contents");
+        Assert.Null(drawer.Row.Entry.Strategy);
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Cycling, drawer.Strategy!.Shown);
+        Assert.Equal(new string?[] { "1", "2" }, Marks(drawer));
+
+        // One text: no control, no number, nothing to remove.
+        var bell = Line(window, "till-bell");
+        Assert.False(bell.Strategy!.IsVisible);
+        Assert.Null(bell.Texts[0].Mark);
+        Assert.Null(bell.Texts[0].Remove);
+        return Task.CompletedTask;
+    });
+
+    [Fact]
+    public Task only_the_selected_row_offers_another_text_and_removing_one() => WithStory((window, _) =>
+    {
+        var card = Line(window, "window-card");
+        var bell = Line(window, "till-bell");
+        Assert.False(card.AddText!.IsVisible);
+        Assert.All(card.Texts, text => Assert.False(text.Remove!.IsVisible));
+
+        card.Texts[1].Box.Focus();
+        Assert.True(card.AddText.IsVisible);
+        Assert.All(card.Texts, text => Assert.True(text.Remove!.IsVisible));
+        Assert.False(bell.AddText!.IsVisible);
+
+        bell.Box!.Focus();
+        Assert.False(card.AddText.IsVisible);
+        Assert.All(card.Texts, text => Assert.False(text.Remove!.IsVisible));
+        Assert.True(bell.AddText.IsVisible);
+
+        // first-time only ever shows two texts, and a verbatim phrase has one.
+        Assert.Null(Line(window, "pell-greeting").AddText);
+        Assert.Null(Line(window, "price-card").AddText);
+        return Task.CompletedTask;
+    });
+
+    [Fact]
+    public Task a_second_text_moves_the_phrase_to_a_block_after_its_list_and_one_undo_takes_it_back() => WithStory(async (window, project) =>
+    {
+        var before = window.Editor.Document.Text;
+        var disk = File.ReadAllBytes(project.StoryFile);
+        var expected = before
+            .Replace("  till-bell:\n    The till bell rings.\n", "")
+            .Replace("    Nobody ever reads this.\n\ndefine phrases fr-FR",
+                "    Nobody ever reads this.\n\ndefine phrase till-bell, cycling\n  The till bell rings.\nor\n  The till bell rings twice.\nend phrase\n\ndefine phrases fr-FR");
+        var line = Line(window, "till-bell");
+
+        line.Box!.Focus();
+        Push(line.AddText!);
+        // The second text brings the control, set to cycling, and the numbers, before it is kept.
+        Assert.True(line.Strategy!.IsVisible);
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Cycling, line.Strategy.Shown);
+        Assert.False(line.Strategy.IsEnabled);
+        Assert.Equal("1", line.Texts[0].Mark);
+        Assert.False(line.AddText!.IsVisible);
+        Assert.Equal(before, window.Editor.Document.Text);
+
+        line.NewText!.Focus();
+        line.NewText.Text = "The till bell rings twice.";
+        Press(window);
+        await UntilRow(window, "till-bell", row => row.Texts.Count == 2, "ENTER added no text");
+
+        Assert.Equal(expected, window.Editor.Document.Text);
+        Assert.Equal(disk, File.ReadAllBytes(project.StoryFile));
+        var now = Line(window, "till-bell");
+        Assert.Equal(new[] { "The till bell rings.", "The till bell rings twice." }, Shown(now));
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Cycling, now.Row.Entry.Strategy);
+        Assert.True(now.Strategy!.IsEnabled);
+        Assert.False(now.NewTextLine!.IsVisible);
+        Assert.Equal("", now.NewText!.Text);
+        Assert.Equal(6, now.Row.UseCount);
+        Assert.Null(window.PhrasesPane.Message);
+
+        window.UndoInEditor();
+        Assert.Equal(before, window.Editor.Document.Text);
+        await UntilRow(window, "till-bell", row => row.Texts.Count == 1, "the undo left two texts listed");
+    });
+
+    [Fact]
+    public Task a_picked_word_rewrites_the_head_and_each_pick_is_one_undo() => WithStory(async (window, _) =>
+    {
+        var before = window.Editor.Document.Text;
+        const string head = "define phrase window-card, cycling";
+
+        Pick(Line(window, "window-card"), ComposeStoryIRPhraseStrategy.Stopping);
+        await UntilRow(window, "window-card", row => row.Entry.Strategy == ComposeStoryIRPhraseStrategy.Stopping, "the word was not changed");
+
+        var stopping = before.Replace(head, "define phrase window-card, stopping");
+        Assert.Equal(stopping, window.Editor.Document.Text);
+        var now = Line(window, "window-card");
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Stopping, now.Strategy!.Shown);
+        Assert.Equal("in turn, then the last one stays", now.Strategy.Says);
+        Assert.Equal(new string?[] { "1", "2" }, Marks(now));
+
+        Pick(now, ComposeStoryIRPhraseStrategy.Randomly);
+        await UntilRow(window, "window-card", row => row.Entry.Strategy == ComposeStoryIRPhraseStrategy.Randomly, "the word was not changed again");
+        Assert.Equal(before.Replace(head, "define phrase window-card, randomly"), window.Editor.Document.Text);
+        Assert.Equal(new string?[] { "•", "•" }, Marks(Line(window, "window-card")));
+
+        window.UndoInEditor();
+        Assert.Equal(stopping, window.Editor.Document.Text);
+        window.UndoInEditor();
+        Assert.Equal(before, window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task a_phrase_with_no_word_keeps_its_head_until_a_word_is_picked() => WithStory(async (window, _) =>
+    {
+        var before = window.Editor.Document.Text;
+        var text = Line(window, "drawer-contents").Texts[1];
+
+        text.Box.Text = "The drawer holds string.";
+        for (var i = 0; i < 200 && !text.Keep.IsVisible; i++) await Task.Delay(10);
+        Push(text.Keep);
+        await UntilRow(window, "drawer-contents", row => row.Texts[1] == "The drawer holds string.", "the second text was not kept");
+
+        // Changing a text does not write the word.
+        var changed = before.Replace("  The drawer holds rubber bands.", "  The drawer holds string.");
+        Assert.Equal(changed, window.Editor.Document.Text);
+        Assert.Equal("The drawer holds paper clips.", Line(window, "drawer-contents").Texts[0].Box.Text);
+
+        // Picking a word does, cycling included.
+        Pick(Line(window, "drawer-contents"), ComposeStoryIRPhraseStrategy.Cycling);
+        await UntilRow(window, "drawer-contents", row => row.Entry.Strategy == ComposeStoryIRPhraseStrategy.Cycling, "cycling was not written");
+        Assert.Equal(changed.Replace("define phrase drawer-contents\n", "define phrase drawer-contents, cycling\n"), window.Editor.Document.Text);
+
+        window.UndoInEditor();
+        Assert.Equal(changed, window.Editor.Document.Text);
+        window.UndoInEditor();
+        Assert.Equal(before, window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task removing_a_text_takes_it_and_its_or_and_back_at_one_text_the_word_goes() => WithStory(async (window, _) =>
+    {
+        var before = window.Editor.Document.Text;
+        var card = Line(window, "window-card");
+
+        card.Texts[0].Box.Focus();
+        Push(card.Texts[0].Remove!);
+        await UntilRow(window, "window-card", row => row.Texts.Count == 1, "the text was not removed");
+
+        Assert.Equal(
+            before.Replace("define phrase window-card, cycling\n  A card in the window says Ink.\nor\n", "define phrase window-card\n"),
+            window.Editor.Document.Text);
+        var now = Line(window, "window-card");
+        Assert.Equal("A card in the window says Paper.", now.Box!.Text);
+        Assert.False(now.Strategy!.IsVisible);
+        Assert.Null(now.Texts[0].Mark);
+        Assert.Null(now.Texts[0].Remove);
+
+        window.UndoInEditor();
+        Assert.Equal(before, window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task another_text_for_an_imported_files_phrase_opens_that_file_unsaved() => WithStory(async (window, project) =>
+    {
+        var shelf = Path.Combine(project.Folder, "back-shelf.chord");
+        var disk = File.ReadAllBytes(shelf);
+        var story = window.Editor.Document.Text;
+        var held = Text(window, shelf);
+        Assert.Equal(-1, window.OpenDocumentIndex(shelf));
+
+        await AddText(window, "shelf-smell", "the smell of paste", 2);
+
+        Assert.Equal(
+            held.Replace("define phrase shelf-smell\n  the smell of glue\nend phrase",
+                "define phrase shelf-smell, cycling\n  the smell of glue\nor\n  the smell of paste\nend phrase"),
+            window.CurrentText(shelf));
+        Assert.True(window.OpenDocumentIndex(shelf) >= 0, "the imported file was not opened");
+        Assert.Equal(disk, File.ReadAllBytes(shelf));
+        Assert.Equal(story, window.Editor.Document.Text);
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Cycling, Line(window, "shelf-smell").Strategy!.Shown);
+
+        await window.OpenAsync(shelf);
+        window.UndoInEditor();
+        Assert.Equal(held, window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task first_time_for_three_texts_asks_first_and_then_offers_no_fourth() => WithStory(async (window, _) =>
+    {
+        await AddText(window, "window-card", "A card in the window says Nibs.", 3);
+        var before = window.Editor.Document.Text;
+        var card = Line(window, "window-card");
+
+        Pick(card, ComposeStoryIRPhraseStrategy.FirstTime);
+
+        Assert.Equal(
+            "first-time shows the first text once and the second ever after. The third text of window-card would never be shown.",
+            card.FirstTimeQuestion);
+        Assert.Equal(before, window.Editor.Document.Text);
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Cycling, card.Strategy!.Shown);
+
+        Push(card.LeaveStrategy!);
+        await window.EditCheckSettledAsync();
+        Assert.Null(Line(window, "window-card").FirstTimeQuestion);
+        Assert.Equal(before, window.Editor.Document.Text);
+
+        card = Line(window, "window-card");
+        Pick(card, ComposeStoryIRPhraseStrategy.FirstTime);
+        Push(card.UseFirstTime!);
+        await UntilRow(window, "window-card", row => row.Entry.Strategy == ComposeStoryIRPhraseStrategy.FirstTime, "first-time was not written");
+
+        Assert.Equal(before.Replace("define phrase window-card, cycling", "define phrase window-card, first-time"), window.Editor.Document.Text);
+        var now = Line(window, "window-card");
+        // The third text stays in the source, and no fourth is offered.
+        Assert.Equal(3, now.Texts.Count);
+        Assert.Null(now.AddText);
+        Assert.Null(now.FirstTimeQuestion);
+    });
+
+    [Fact]
+    public Task picking_the_word_in_use_changes_nothing_and_adds_no_undo_step() => WithStory(async (window, _) =>
+    {
+        var before = window.Editor.Document.Text;
+
+        Pick(Line(window, "window-card"), ComposeStoryIRPhraseStrategy.Cycling);
+        // The next pick is waited for, so the first has been through by then.
+        Pick(Line(window, "window-card"), ComposeStoryIRPhraseStrategy.Stopping);
+        await UntilRow(window, "window-card", row => row.Entry.Strategy == ComposeStoryIRPhraseStrategy.Stopping, "the word was not changed");
+
+        Assert.Null(window.PhrasesPane.Message);
+        window.UndoInEditor();
+        Assert.Equal(before, window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task a_one_text_block_that_has_its_word_shows_that_word_while_a_second_text_is_typed() => WithStory(async (window, _) =>
+    {
+        var document = window.Editor.Document;
+        const string head = "define phrase late-hours while the lamp is on";
+        document.Replace(document.Text.IndexOf(head, StringComparison.Ordinal), head.Length, "define phrase late-hours, randomly while the lamp is on");
+        await UntilRow(window, "late-hours", row => row.Entry.Strategy == ComposeStoryIRPhraseStrategy.Randomly, "the word typed in the source was never read");
+        var line = Line(window, "late-hours");
+        Assert.False(line.Strategy!.IsVisible);
+
+        line.Box!.Focus();
+        Push(line.AddText!);
+
+        Assert.True(line.Strategy.IsVisible);
+        Assert.Equal(ComposeStoryIRPhraseStrategy.Randomly, line.Strategy.Shown);
+        Assert.Equal("•", line.Texts[0].Mark);
+
+        line.NewText!.Text = "Still open.";
+        Push(line.KeepNew!);
+        await UntilRow(window, "late-hours", row => row.Texts.Count == 2, "the second text was not added");
+        Assert.Contains(
+            "define phrase late-hours, randomly while the lamp is on\n  The lamp says the shop is still open.\nor\n  Still open.\nend phrase",
+            document.Text);
+        Assert.Equal(new string?[] { "•", "•" }, Marks(Line(window, "late-hours")));
+    });
+
+    [Fact]
+    public Task typing_not_yet_kept_stays_with_its_text_when_the_text_before_it_is_removed() => WithStory(async (window, _) =>
+    {
+        var card = Line(window, "window-card");
+        card.Texts[1].Box.Focus();
+        card.Texts[1].Box.Text = "Half typed";
+
+        Push(card.Texts[0].Remove!);
+        await UntilRow(window, "window-card", row => row.Texts.Count == 1, "the text was not removed");
+
+        var now = Line(window, "window-card");
+        Assert.Equal("A card in the window says Paper.", now.Row.Texts[0]);
+        Assert.Equal("Half typed", now.Box!.Text);
+        Assert.True(now.Keep!.IsVisible);
+        Assert.Contains("  A card in the window says Paper.\n", window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task only_one_row_asks_about_first_time_at_once() => WithStory(async (window, _) =>
+    {
+        await AddText(window, "window-card", "A card in the window says Nibs.", 3);
+        await AddText(window, "clock-strike", "The clock is being wound.", 3);
+        var before = window.Editor.Document.Text;
+
+        Pick(Line(window, "window-card"), ComposeStoryIRPhraseStrategy.FirstTime);
+        Assert.NotNull(Line(window, "window-card").FirstTimeQuestion);
+        Pick(Line(window, "clock-strike"), ComposeStoryIRPhraseStrategy.FirstTime);
+
+        Assert.Null(Line(window, "window-card").FirstTimeQuestion);
+        Assert.Contains("The third text of clock-strike would never be shown.", Line(window, "clock-strike").FirstTimeQuestion);
+        Assert.Equal(before, window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task a_row_whose_phrase_has_gone_from_the_story_says_so() => WithStory(async (window, _) =>
+    {
+        var document = window.Editor.Document;
+        var old = Line(window, "unused-note");
+        const string entry = "  unused-note:\n    Nobody ever reads this.\n";
+        document.Remove(document.Text.IndexOf(entry, StringComparison.Ordinal), entry.Length);
+        await Until(window, () => window.PhrasesPane.Lines.All(l => l.Row.Key != "unused-note"), "the removed phrase stayed listed");
+        var before = document.Text;
+
+        // A click that was already on its way to the old row.
+        old.Box!.Text = "Somebody reads this.";
+        Push(old.Keep!);
+        for (var i = 0; i < 500 && window.PhrasesPane.Message is null; i++) await Task.Delay(10);
+
+        Assert.Equal("unused-note is no longer in the story.", window.PhrasesPane.Message);
+        Assert.Equal(before, document.Text);
+    });
+
+    [Fact]
+    public Task a_row_from_before_a_change_does_not_remove_the_text_now_in_its_place() => WithStory(async (window, _) =>
+    {
+        var document = window.Editor.Document;
+        var old = Line(window, "window-card");
+        // The author retypes the first text in the source, and the grid is filled again.
+        document.Replace(document.Text.IndexOf("says Ink.", StringComparison.Ordinal), "says Ink.".Length, "says Wax.");
+        await UntilRow(window, "window-card", row => row.Texts[0] == "A card in the window says Wax.", "the grid never showed the retyped text");
+        var before = document.Text;
+
+        // A click that was already on its way to the old row's button.
+        Push(old.Texts[0].Remove!);
+        for (var i = 0; i < 500 && window.PhrasesPane.Message is null; i++) await Task.Delay(10);
+
+        Assert.Equal("window-card just changed. Try again in a moment.", window.PhrasesPane.Message);
+        Assert.Equal(before, document.Text);
+        Assert.Equal(2, Line(window, "window-card").Texts.Count);
+    });
+
+    [Fact]
+    public Task a_text_being_added_is_kept_through_a_refill_and_a_refused_one_says_why() => WithStory(async (window, _) =>
+    {
+        var line = Line(window, "till-bell");
+        line.Box!.Focus();
+        Push(line.AddText!);
+        line.NewText!.Text = "or";
+
+        window.Editor.Document.Insert(0, "## A line above.\n");
+        await window.EditCheckSettledAsync();
+        window.UpdateLayout();
+        var before = window.Editor.Document.Text;
+
+        var refilled = Line(window, "till-bell");
+        Assert.NotSame(line, refilled);
+        Assert.Equal("or", refilled.NewText!.Text);
+        Assert.True(refilled.NewTextLine!.IsVisible);
+        Assert.True(refilled.Strategy!.IsVisible);
+        Assert.Equal("1", refilled.Texts[0].Mark);
+
+        Push(refilled.KeepNew!);
+        for (var i = 0; i < 500 && window.PhrasesPane.Message is null; i++) await Task.Delay(10);
+
+        Assert.Contains("only “or”", window.PhrasesPane.Message);
+        Assert.Equal(before, window.Editor.Document.Text);
+        var still = Line(window, "till-bell");
+        Assert.Equal("or", still.NewText!.Text);
+        Assert.True(still.NewTextLine!.IsVisible);
+
+        Push(still.CancelNew!);
+        Assert.False(still.NewTextLine.IsVisible);
+        Assert.Equal("", still.NewText.Text);
+        Assert.False(still.Strategy!.IsVisible);
+        Assert.Null(still.Texts[0].Mark);
+        Assert.Equal(before, window.Editor.Document.Text);
     });
 
     // ── A phrase written in an imported file ────────────────────────────────

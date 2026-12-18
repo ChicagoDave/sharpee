@@ -229,6 +229,12 @@ David, 2026-12-16: "a", to "Build the compiler's completion entry point now, for
 - Not built here: ADR-358's help balloons, help catalog and guides, and completion of anything but a phrase name.
 - This is a second `packages/chord` change, and it is discussed with David before it is built. That discussion settles two things this record leaves to it: what the answer carries beyond the names (in ADR-358 D4 each entry has a help key and what follows it, and the answer has a balloon key), and whether the list opens inside an open `{` in prose, where ADR-358 D4 says the answer is quiet.
 
+**Amended 2026-12-18 (session 48437c): the discussion was held, and David took the first option of each of four questions ("a").**
+- What the answer carries: ADR-358 D4's shape with two additions and two things left out. Each entry has `insert`, `label`, `then` (always `none` for a phrase name) and `detail`, the phrase's first text. The answer has `quiet`, `entries` and `replace`, the characters a pick replaces. An entry's `help` and the answer's `balloon` wait for ADR-358's help catalog.
+- An open `{` in a description: the list opens there, with the phrase names. Everywhere else in description prose, in a comment and in a string the answer is quiet, as ADR-358 D4 says.
+- A story with imported files, which neither record had considered: the compiler is given imported files by its host (`CompileOptions.importResolver`, `packages/chord/src/index.ts`), so the request carries the story file's text, the text of every imported file as the editor holds it, and which file the caret is in. This changes the "whole text and a caret position in" of the first point above to "the story's texts and a caret position in"; nothing is kept between calls, as before.
+- The service's protocol and lifecycle: as ADR-358 D4 proposes (one JSON object per line, positions from 1, one service per window, a first line naming its Chord version, rising request ids with only the latest answer acted on, one restart), except that a version differing from the toolchain's turns completion off for the window with a line saying why. A restart would load the same script, because the compiler is built into it.
+
 ### D9 — One reader of phrase uses: `world-index` reads the compiler's
 
 David, 2026-12-16: "b", to "Move it onto the compiler's uses in this plan." Leaving `world-index`'s own walk in place with a note and an issue was not chosen.

@@ -1,0 +1,22 @@
+{
+  // Typecheck only: esbuild does the emitting (build.mjs). `@chord/*` points at
+  // the compiler's SOURCE, as build.mjs's alias and vitest.config.ts do, so what
+  // is checked is what the bundles carry. The compiler's source is read by this
+  // program too, so the options here are no stricter than its own tsconfig's.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@chord/*": ["../../../packages/chord/src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

@@ -242,6 +242,14 @@ public static class RepoPaths
         checkout: new[] { "tools", "ide", "editor-bridge", "dist", "lexer-server.js" });
 
     /// <summary>
+    /// The completion service's script (ADR-415 D8), beside the lexer's and built by the
+    /// same <c>editor-bridge/build.mjs</c>. Absent until that build has run.
+    /// </summary>
+    public static string CompletionBridge => ProductAsset(
+        bundled: new[] { "editor-bridge", "completion-server.js" },
+        checkout: new[] { "tools", "ide", "editor-bridge", "dist", "completion-server.js" });
+
+    /// <summary>
     /// Resolves an asset that ships in the bundle and also exists in a checkout.
     /// </summary>
     /// <param name="bundled">Path segments below <c>Contents/Resources</c>.</param>

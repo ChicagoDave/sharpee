@@ -205,14 +205,19 @@ done
 # workspace's own. The old copy is removed first so a build that fails cannot
 # leave it behind looking like the result.
 readonly LEXER_SRC="$IDE_DIR/editor-bridge/dist/lexer-server.js"
-rm -f "$LEXER_SRC"
+# The completion service (ADR-415 D8) is built by the same build.mjs and ships
+# beside the lexer, for the same reason: its compiler is the workspace's own.
+readonly COMPLETION_SRC="$IDE_DIR/editor-bridge/dist/completion-server.js"
+rm -f "$LEXER_SRC" "$COMPLETION_SRC"
 node "$IDE_DIR/editor-bridge/build.mjs" \
   || die "the editor's lexer bridge failed to build ($IDE_DIR/editor-bridge/build.mjs).
-  Shipping without it would give the editor no syntax highlighting."
+  Shipping without it would give the editor no syntax highlighting, and no phrase names as the author types."
 [ -s "$LEXER_SRC" ] || die "the bridge build reported success but wrote no $LEXER_SRC."
+[ -s "$COMPLETION_SRC" ] || die "the bridge build reported success but wrote no $COMPLETION_SRC."
 mkdir -p "$PUBLISH/editor-bridge"
 cp "$LEXER_SRC" "$PUBLISH/editor-bridge/lexer-server.js"
-echo "    testing-surface, docs-tab, play-themes, editor-bridge/lexer-server.js"
+cp "$COMPLETION_SRC" "$PUBLISH/editor-bridge/completion-server.js"
+echo "    testing-surface, docs-tab, play-themes, editor-bridge/lexer-server.js, editor-bridge/completion-server.js"
 
 # THE BUNDLED FONTS' LICENCES, AS FILES A PERSON CAN OPEN (issue 909). The
 # assembly carries them where nobody can read them; the SIL Open Font License

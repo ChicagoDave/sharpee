@@ -49,8 +49,13 @@ as a Node service over NDJSON — there is no C# port of the grammar, which is w
 was reaching for. Build it before running the editor:
 
 ```bash
-node tools/ide/editor-bridge/build.mjs     # → editor-bridge/dist/lexer-server.js
+node tools/ide/editor-bridge/build.mjs     # → editor-bridge/dist/lexer-server.js, completion-server.js
 ```
+
+The same build writes the completion service (ADR-415 D8): the whole compiler behind one
+request, "may a phrase name stand at this caret, and which names". `ChordCompletionService`
+starts it, as `ChordLexerService` starts the lexer. Nothing in the window asks it yet; the
+type-ahead list that will is the next phase of `docs/work/chord-ava-phrase-pills/plan.md`.
 
 It bundles from `packages/chord/src` **from source**, the way the testing surface does, so a
 grammar change reaches the editor on the next bridge build with nothing to keep in sync.

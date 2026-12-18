@@ -145,6 +145,8 @@ export { compileClaims, renderClaimBlock, spliceClaimIntoFragment, claimsFragmen
 export type { ClaimBlockSource, ClaimsCompileResult, CompileClaimsOptions, IRClaim, IRClaimNeeds, IRClaimSet } from './claims.js';
 export { claimCone } from './claims-cone.js';
 export type { ClaimConeKept, ClaimConeResult, ClaimConeSet } from './claims-cone.js';
+export { complete } from './completion.js';
+export type { CompletionAnswer, CompletionEntry, CompletionReplace, CompletionRequest } from './completion.js';
 
 /**
  * Splice each `import "<file>"` declaration with the imported fragment's

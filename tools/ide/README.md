@@ -224,7 +224,7 @@ dotnet run --project tools/ide/PaneHost/PaneHost.csproj
 | `SharpeeIDETests/` | macOS head test suite |
 | `PaneHost/` | Avalonia head: `Shell/`, `Hosting/`, `Editor/`, `Theme/`, and `Generated/SharpeeProtocol.cs` |
 | `PaneHost.Tests/` | Avalonia head test suite (xunit) |
-| `editor-bridge/` | The Avalonia editor's lexer service: `build.mjs` bundles `packages/chord/src` into `dist/lexer-server.js` (gitignored) |
+| `editor-bridge/` | The Avalonia editor's two Node services over the Chord compiler: `build.mjs` bundles `packages/chord/src` into `dist/lexer-server.js` (the lexer, for colouring) and `dist/completion-server.js` (where a phrase name may stand, ADR-415 D8); both gitignored. Its tests start the real service process |
 | `web/docs-tab/`, `web/testing-surface/` | Sources and tests for the two web panes both heads host |
 | `vendor/node/` | The vendored Node tarballs and their checksums |
 | `vendor-toolchain.sh`, `toolchain-realpath-test.sh` | Assemble the bundled toolchain; prove it builds a story with nothing else installed |
@@ -293,6 +293,10 @@ SHARPEE_IDE_CAPABILITY_STORY=<that folder's .story file> \
 # Web panes
 npx vitest run --root tools/ide/web/docs-tab
 npx vitest run --root tools/ide/web/testing-surface
+
+# The editor bridge: builds the bundle and starts the real completion service
+npx vitest run --root tools/ide/editor-bridge
+npx tsc --noEmit -p tools/ide/editor-bridge/tsconfig.json
 
 # The lexer golden, TypeScript side
 pnpm --filter '@sharpee/chord' test:ci lexer-golden

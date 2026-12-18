@@ -10,7 +10,7 @@
 // pills they have.
 //
 // Public interface (internal, the route tests' seam): Phrases, PhraseCard, PillsInEditor,
-// PhrasesDialog, OpenPhrasesWindow, KeepPhraseTextAsync, AddPhraseAsync.
+// PhrasesDialog, OpenPhrasesWindow, KeepPhraseTextAsync, ChangePhraseAsync, AddPhraseAsync.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using Avalonia;
@@ -58,7 +58,14 @@ public partial class ShellWindow
     /// <summary>Wires a grid's two requests, and refills it when the author's font changes.</summary>
     private void WirePhraseGrid(PhraseGridView grid)
     {
-        grid.KeepRequested += (row, typed) => _ = KeepPhraseTextAsync(row, typed, grid.Say, () => grid.Kept(row.Key));
+        grid.KeepRequested += (row, index, typed) =>
+            _ = KeepPhraseTextAsync(row, typed, grid.Say, () => grid.Kept(row.Key, index), index);
+        grid.AddTextRequested += (row, typed) => _ = ChangePhraseAsync(row, grid.Say, () => grid.TextAdded(row.Key),
+            (book, current) => PhraseSourceEdit.AddText(book, current, typed, PhraseSourceOf));
+        grid.RemoveTextRequested += (row, index) => _ = ChangePhraseAsync(row, grid.Say, () => { },
+            (_, current) => TextMoved(row, current, index) ?? PhraseSourceEdit.RemoveText(current, index, PhraseSourceOf));
+        grid.StrategyRequested += (row, strategy) => _ = ChangePhraseAsync(row, grid.Say, () => { },
+            (_, current) => PhraseSourceEdit.ChangeStrategy(current, strategy, PhraseSourceOf));
         grid.AddRequested += (name, typed) => _ = AddPhraseAsync(grid, name, typed);
         grid.RenameRequested += (row, typed) => _ = RenamePhraseAsync(grid, row, typed);
     }
@@ -121,30 +128,55 @@ public partial class ShellWindow
             : null;
     }
 
-    /// <summary>Changes a one-text phrase's text where it is written, as one transaction.</summary>
+    /// <summary>Changes a text of a phrase where it is written, as one transaction.</summary>
     /// <param name="row">The phrase.</param>
     /// <param name="typed">The text as typed.</param>
     /// <param name="say">Shows why nothing was changed, where the author typed.</param>
     /// <param name="kept">Called when the story holds the typed text.</param>
-    internal async Task<bool> KeepPhraseTextAsync(PhraseRow row, string typed, Action<string> say, Action kept)
+    /// <param name="index">Which of its texts, from 0; null for the only text of a phrase that has one.</param>
+    internal Task<bool> KeepPhraseTextAsync(PhraseRow row, string typed, Action<string> say, Action kept, int? index = null) =>
+        ChangePhraseAsync(row, say, kept, (_, current) => index is { } at
+            ? TextMoved(row, current, at) ?? PhraseSourceEdit.ChangeText(current, at, typed, PhraseSourceOf)
+            : PhraseSourceEdit.ChangeText(current, typed, PhraseSourceOf));
+
+    /// <summary>
+    /// Makes one change to a phrase as one transaction: waits for the check, finds the phrase
+    /// as the check now has it, works the change out against that, and lands it.
+    /// </summary>
+    /// <param name="row">The phrase, as the author saw it.</param>
+    /// <param name="say">Shows why nothing was changed, where the author asked.</param>
+    /// <param name="done">Called when the story holds the change.</param>
+    /// <param name="change">Works the change out from the current table and the phrase as it is in it.</param>
+    /// <returns>True when the story holds the change; false when it was refused, and <paramref name="say"/> was told why.</returns>
+    internal async Task<bool> ChangePhraseAsync(PhraseRow row, Action<string> say, Action done,
+        Func<PhraseBook, PhraseRow, PhraseEdit> change)
     {
         if (!await CheckedPhrasesAsync())
         {
             say(FixErrorsFirst);
             return false;
         }
-        var current = Phrases!.Rows.FirstOrDefault(r =>
+        var book = Phrases!;
+        var current = book.Rows.FirstOrDefault(r =>
             r.Key == row.Key && r.Locale == row.Locale && r.Phrasebook == row.Phrasebook);
         if (current is null)
         {
             say($"{row.Key} is no longer in the story.");
             return false;
         }
-        var edit = PhraseSourceEdit.ChangeText(current, typed, PhraseSourceOf);
-        if (!LandPhraseEdit(edit, say)) return false;
-        kept();
+        if (!LandPhraseEdit(change(book, current), say)) return false;
+        done();
         return true;
     }
+
+    /// <summary>
+    /// A refusal when the text at a place is no longer the one the author was looking at, so
+    /// a change by place would land on another text; otherwise null.
+    /// </summary>
+    private static PhraseEdit? TextMoved(PhraseRow seen, PhraseRow current, int index) =>
+        seen.Texts.ElementAtOrDefault(index) is { } text && current.Texts.ElementAtOrDefault(index) == text
+            ? null
+            : PhraseEdit.Refused($"{seen.Key} just changed. Try again in a moment.");
 
     /// <summary>Adds the phrase a grid's last line holds, making a name from the text when none is typed.</summary>
     internal async Task<bool> AddPhraseAsync(PhraseGridView grid, string name, string typed)
