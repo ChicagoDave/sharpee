@@ -8,12 +8,20 @@
 // it at the caret as typing would. With the service stopped, off, or not built, no list opens
 // and editing goes on.
 //
-// WRITING A NEW PHRASE. "Write new text" opens the card under the line with an empty box.
-// The name the phrase will get is made from its text (D-12) and shown in the card's head and,
-// drawn and not written, in the line (D-21). ENTER or "Keep" lands one transaction: the text
-// in the story's `define phrases` list, a new list when there is none (D-11), and the name
-// in the line in place of any letters typed there. One undo takes both back. "Cancel",
-// typing in the editor or a click elsewhere closes the card and leaves the line as typed.
+// WRITING A NEW PHRASE (David, 2026-12-18, after trying it: "I should be able to type the
+// key, hit ENTER or TAB and then write the text and not have the key invented. If I just hit
+// TAB after a colon, the key is invented from new text"). With the list open:
+//   - a new key typed, then ENTER or TAB: the card opens under the line for that key's text,
+//     and the key stays as typed;
+//   - nothing typed, then TAB: the card opens, and the key is made from the text (D-12) and
+//     shown in the card's head and, drawn and not written, in the line (D-21).
+// "Write new text" at the list's foot is the same two by mouse. ENTER on an empty spot, and
+// either key on a name the story has, stay the editor's. In the card, ENTER or "Keep" lands
+// one transaction: the text in the story's `define phrases` list, a new list when there is
+// none (D-11), and whatever of the name is not in the line yet (all of a made-up one, the
+// `}` of an open marker). One undo takes it back. "Cancel", typing in the editor or a click
+// elsewhere closes the card and leaves the line as typed; ENTER and TAB on that key are then
+// the editor's again, so the author can leave a key with no text and move on.
 //
 // THE SERVICE (D-28). One per window, started when the first story opens and stopped when
 // the window closes. Why it is off, when it is, is said once in the Build tab's log.
@@ -52,7 +60,8 @@ public partial class ShellWindow
     /// <param name="To">The end of the letters already there, which a name replaces; <paramref name="From"/> on an empty spot.</param>
     /// <param name="Closes">True after an open `{`, where the name is followed by the `}` that closes it.</param>
     /// <param name="Edits">The count of edits when the place was found; it is good only while that has not moved.</param>
-    private sealed record PhraseSpot(TextDocument Document, int From, int To, bool Closes, int Edits);
+    /// <param name="Names">The phrase names the story has, as the compiler gave them for this place.</param>
+    private sealed record PhraseSpot(TextDocument Document, int From, int To, bool Closes, int Edits, IReadOnlySet<string> Names);
 
     private readonly PhraseTypeAhead _typeAhead = new() { IsVisible = false };
     private readonly PhraseNameToBe _nameToBe = new();
@@ -74,6 +83,15 @@ public partial class ShellWindow
 
     /// <summary>Where the caret was when that card opened.</summary>
     private int _writingCaret;
+
+    /// <summary>The key the author typed for the phrase being written; null when the key is to be made from its text.</summary>
+    private string? _writingKey;
+
+    /// <summary>True while the phrase being written is landed, so the card closing then is not taken for the author giving up.</summary>
+    private bool _keepingPhrase;
+
+    /// <summary>The key, and its place, whose card the author last closed without keeping the phrase.</summary>
+    private (TextDocument Document, int From, string Key)? _declinedKey;
 
     private bool _typeAheadTyped;
     private bool _typeAheadEdited;
@@ -106,6 +124,8 @@ public partial class ShellWindow
             Editor.TextArea.Focus();
         };
 
+        // Before the editor takes the key: ENTER would break the line and TAB would indent it.
+        Editor.TextArea.AddHandler(KeyDownEvent, OnKeyWhereAPhraseGoes, RoutingStrategies.Tunnel);
         Editor.TextArea.TextEntered += (_, _) => NoteForTypeAhead(typed: true);
         Editor.TextArea.Caret.PositionChanged += (_, _) => NoteForTypeAhead(typed: false);
         Editor.TextChanged += (_, _) =>
@@ -264,7 +284,8 @@ public partial class ShellWindow
         var closes = from > line.Offset && document.GetCharAt(from - 1) == '{'
                      && (to >= line.EndOffset || document.GetCharAt(to) != '}');
 
-        _typeAheadSpot = new PhraseSpot(document, from, to, closes, edits);
+        _typeAheadSpot = new PhraseSpot(document, from, to, closes, edits,
+            answer.Entries.Select(entry => entry.Label).ToHashSet(StringComparer.Ordinal));
         _typeAheadCaret = caretOffset;
         _typeAhead.Load(PhraseTypeAhead.Narrow(answer.Entries, document.GetText(from, caretOffset - from)));
         _typeAhead.IsVisible = true;
@@ -389,31 +410,69 @@ public partial class ShellWindow
         Editor.TextArea.Focus();
     }
 
-    /// <summary>Opens the card under the line for writing a new phrase at the list's place.</summary>
+    /// <summary>
+    /// ENTER and TAB in the editor, where the open list says a phrase name goes (David,
+    /// 2026-12-18). With a new key typed there, either opens the card for its text. With
+    /// nothing typed, TAB opens the card and the key is made from the text. Every other case
+    /// is left to the editor: ENTER on an empty spot is a new line, and so is either key on a
+    /// name the story already has, on a word that cannot be a name, and on a key whose card
+    /// the author has just closed without keeping it.
+    /// </summary>
+    private void OnKeyWhereAPhraseGoes(object? sender, KeyEventArgs e)
+    {
+        if (e.Key is not (Key.Enter or Key.Tab) || e.KeyModifiers != KeyModifiers.None) return;
+        if (!_typeAhead.IsVisible || _typeAheadSpot is not { } spot || spot.Edits != _edits
+            || !ReferenceEquals(Editor.Document, spot.Document) || Editor.CaretOffset != _typeAheadCaret) return;
+
+        var key = spot.Document.GetText(spot.From, spot.To - spot.From);
+        if (key.Length == 0)
+        {
+            if (e.Key != Key.Tab) return;
+        }
+        else if (!PhraseNaming.IsName(key) || spot.Names.Contains(key)
+                 || (_declinedKey is { } declined && ReferenceEquals(declined.Document, spot.Document)
+                     && declined.From == spot.From && declined.Key == key))
+        {
+            return;
+        }
+        e.Handled = true;
+        StartWritingPhrase();
+    }
+
+    /// <summary>
+    /// Opens the card under the line for writing a new phrase at the list's place. Letters
+    /// typed there are the phrase's key, kept as typed; with none, the key is made from the text.
+    /// </summary>
     private void StartWritingPhrase()
     {
         if (_typeAheadSpot is not { } spot || spot.Edits != _edits || !ReferenceEquals(Editor.Document, spot.Document)) return;
         CloseTypeAhead();
         _phraseCard.LoadNew();
+        var typed = spot.Document.GetText(spot.From, spot.To - spot.From);
         _writing = spot;
+        _writingKey = typed.Length > 0 ? typed : null;
         _writingCaret = Editor.CaretOffset;
         _phraseCardLine = spot.Document.GetLineByOffset(spot.From).LineNumber;
         _phraseCard.IsVisible = true;
         PlacePhraseCard();
         // The line can be out of view, and then the card has closed again.
         if (!_phraseCard.IsVisible) return;
-        // With no phrase table there is nowhere to work the text's place out from; say so before the author writes.
-        if (Phrases is null) _phraseCard.Say(FixErrorsFirst);
+        if (_writingKey is { } key) _phraseCard.ShowNewName(key);
+        // With no phrase table there is nowhere to work the text's place out from; say so
+        // before the author writes. So too when the key typed cannot name a new phrase.
+        if (Phrases is not { } book) _phraseCard.Say(FixErrorsFirst);
+        else if (_writingKey is { } named && PhraseSourceEdit.NameRefusal(book, named) is { } why) _phraseCard.Say(why);
         _phraseCard.NewBox?.Focus();
     }
 
     /// <summary>
     /// Shows the name the text being typed will get, in the card's head and in the line
     /// (D-21). A text that gives no name yet shows none, and the line reads as it was typed.
+    /// A key the author typed is in the line already and is not made from the text.
     /// </summary>
     private void ShowNameToBe(string typed)
     {
-        if (_writing is not { } spot) return;
+        if (_writing is not { } spot || _writingKey is not null) return;
         var taken = Phrases is { } book ? PhraseSourceEdit.TakenNames(book) : null;
         var name = PhraseNaming.FromText(typed, candidate => taken?.Contains(candidate) == true);
         _phraseCard.ShowNewName(name);
@@ -426,7 +485,10 @@ public partial class ShellWindow
     private void EndWritingPhrase()
     {
         if (_writing is null && _nameToBe.Name is null) return;
+        // A key whose card closed without its phrase being kept: ENTER and TAB there are the editor's again.
+        _declinedKey = _writing is { } spot && _writingKey is { } key && !_keepingPhrase ? (spot.Document, spot.From, key) : null;
         _writing = null;
+        _writingKey = null;
         _nameToBe.Clear();
         Editor.TextArea.TextView.Redraw();
     }
@@ -466,13 +528,26 @@ public partial class ShellWindow
             _phraseCard.Say("A phrase needs some text.");
             return false;
         }
-        if (PhraseNaming.FromText(typed, PhraseSourceEdit.TakenNames(book).Contains) is not { } name)
+        // A key the author typed is in the line already: only the `}` of an open marker is left
+        // to write there. With no key, the name is made from the text and written at the place.
+        string name;
+        SourceChange? use;
+        if (_writingKey is { } key)
         {
-            _phraseCard.Say("I couldn’t make a new name from that text. Add a word to it, or write the phrase in the Phrases grid.");
+            name = key;
+            use = spot.Closes ? new SourceChange(path, spot.To, 0, "}") : null;
+        }
+        else if (PhraseNaming.FromText(typed, PhraseSourceEdit.TakenNames(book).Contains) is { } made)
+        {
+            name = made;
+            use = new SourceChange(path, spot.From, spot.To - spot.From, made + (spot.Closes ? "}" : string.Empty));
+        }
+        else
+        {
+            _phraseCard.Say("I couldn’t make a new name from that text. Add a word to it, or type a key in the line first.");
             return false;
         }
 
-        var use = new SourceChange(path, spot.From, spot.To - spot.From, name + (spot.Closes ? "}" : string.Empty));
         var edit = PhraseSourceEdit.AddWhereUsed(book, name, typed, WrittenSourceOf, SourceTextNow, use);
         if (edit.Refusal is { } refusal)
         {
@@ -480,21 +555,30 @@ public partial class ShellWindow
             return false;
         }
         var transaction = edit.Transaction!;
-        if (FilesOf(project).Land(transaction) is TransactionResult.Refused refused)
+        _keepingPhrase = true;
+        try
         {
-            _phraseCard.Say($"{Path.GetFileName(refused.File)} {refused.Reason}, so nothing was changed.");
-            return false;
+            if (FilesOf(project).Land(transaction) is TransactionResult.Refused refused)
+            {
+                _phraseCard.Say($"{Path.GetFileName(refused.File)} {refused.Reason}, so nothing was changed.");
+                return false;
+            }
+            ClosePhraseCard();
+        }
+        finally
+        {
+            _keepingPhrase = false;
         }
 
-        ClosePhraseCard();
         if (ReferenceEquals(Editor.Document, spot.Document))
         {
             // The caret goes after the name, which has moved along by whatever was written before it.
+            var nameEnd = use is null ? spot.To : use.Offset;
             var before = transaction.Changes
-                .Where(change => !ReferenceEquals(change, use) && change.Offset < use.Offset
-                                 && string.Equals(change.Path, use.Path, StringComparison.Ordinal))
+                .Where(change => !ReferenceEquals(change, use) && change.Offset < nameEnd
+                                 && string.Equals(change.Path, path, StringComparison.Ordinal))
                 .Sum(change => change.Text.Length - change.Length);
-            Editor.CaretOffset = use.Offset + before + use.Text.Length;
+            Editor.CaretOffset = nameEnd + before + (use?.Text.Length ?? 0);
             Editor.TextArea.Focus();
         }
         return true;

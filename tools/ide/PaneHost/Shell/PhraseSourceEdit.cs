@@ -146,7 +146,10 @@ internal static class PhraseSourceEdit
     /// <param name="typed">Its text, as the author typed it.</param>
     /// <param name="written">The file a span names (null is the main file) with the text the book's spans were reported on, or null when it cannot be changed here.</param>
     /// <param name="now">The text a file holds now, by full path; null when it cannot be read.</param>
-    /// <param name="use">The change that writes the name where it is used, worked out on that file's text as it is now.</param>
+    /// <param name="use">
+    /// The change that writes the name where it is used, worked out on that file's text as it
+    /// is now; null when the author typed the name there and nothing is left to write.
+    /// </param>
     /// <returns>
     /// One transaction, worked out against the files as they are now, with the text's change
     /// first and <paramref name="use"/> second; refused when the name or the text cannot be
@@ -154,15 +157,15 @@ internal static class PhraseSourceEdit
     /// book was read.
     /// </returns>
     public static PhraseEdit AddWhereUsed(PhraseBook book, string name, string typed,
-        Func<string?, PhraseSource?> written, Func<string, string?> now, SourceChange use)
+        Func<string?, PhraseSource?> written, Func<string, string?> now, SourceChange? use)
     {
-        if (!PhraseNaming.IsName(name))
-            return PhraseEdit.Refused($"“{name}” cannot be a name: use lower-case letters, digits and hyphens, starting with a letter.");
-        if (TakenNames(book).Contains(name)) return PhraseEdit.Refused($"{name} is already taken.");
+        if (NameRefusal(book, name) is { } badName) return PhraseEdit.Refused(badName);
         var (lines, refusal) = PhraseText.ToSourceLines(typed, verbatim: false);
         if (refusal is not null) return PhraseEdit.Refused(refusal);
 
-        if (now(use.Path) is not { } useText || use.Offset < 0 || use.Length < 0 || use.Offset + use.Length > useText.Length)
+        string? useText = null;
+        if (use is not null
+            && ((useText = now(use.Path)) is null || use.Offset < 0 || use.Length < 0 || use.Offset + use.Length > useText.Length))
             return PhraseEdit.Refused($"{Path.GetFileName(use.Path)} just changed. Try again in a moment.");
 
         var locale = book.DefaultLocale;
@@ -191,6 +194,9 @@ internal static class PhraseSourceEdit
             textFile = current;
         }
 
+        var against = new Dictionary<string, string>(StringComparer.Ordinal) { [text.Path] = textFile };
+        if (use is null) return new PhraseEdit(new SourceTransaction($"write {name}", new[] { text }, against), null);
+
         var sameFile = string.Equals(text.Path, use.Path, StringComparison.Ordinal);
         if (sameFile && text.Offset >= use.Offset && text.Offset < use.Offset + use.Length)
             return PhraseEdit.Refused($"{Path.GetFileName(use.Path)} just changed. Try again in a moment.");
@@ -198,10 +204,17 @@ internal static class PhraseSourceEdit
         // The text's change is first. Where both are at one place (a name written at the very
         // end of the file, with the new list after it), changes at one place are made in this
         // order, each going in before the one made before it, so the name stands before the text.
-        var against = new Dictionary<string, string>(StringComparer.Ordinal) { [text.Path] = textFile };
-        against[use.Path] = useText;
+        against[use.Path] = useText!;
         return new PhraseEdit(new SourceTransaction($"write {name}", new[] { text, use }, against), null);
     }
+
+    /// <summary>Why a name cannot be given to a new phrase, as a sentence for the author; null when it can.</summary>
+    /// <param name="book">The book of the last clean compile.</param>
+    /// <param name="name">The name.</param>
+    public static string? NameRefusal(PhraseBook book, string name) =>
+        !PhraseNaming.IsName(name)
+            ? $"“{name}” cannot be a name: use lower-case letters, digits and hyphens, starting with a letter."
+            : TakenNames(book).Contains(name) ? $"{name} is already taken." : null;
 
     /// <summary>
     /// Where a place at the end of a line is now, in a text that has been edited since the

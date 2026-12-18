@@ -104,6 +104,24 @@ public sealed class PhraseWrittenWhereUsedTests : IDisposable
     }
 
     [Fact]
+    public async Task a_key_the_author_typed_is_left_as_it_is_and_only_its_text_is_written()
+    {
+        var book = await PhraseSourceEditTests.ComposeAsync(_story);
+        var now = With(_onDisk, "    phrase drawer-contents", "\n    phrase drawer-sticks");
+
+        var edit = PhraseSourceEdit.AddWhereUsed(book, "drawer-sticks", "The drawer sticks.", Written, Now(now), use: null);
+
+        Assert.Single(edit.Transaction!.Changes);
+        var text = Applied(edit)[_story];
+        Assert.Equal(With(now, LastEntry, "\n  drawer-sticks:\n    The drawer sticks."), text);
+
+        File.WriteAllText(_story, text);
+        var after = await PhraseSourceEditTests.ComposeAsync(_story);
+        Assert.Equal(new[] { "The drawer sticks." }, Row(after, "drawer-sticks").Texts);
+        Assert.Equal(1, Row(after, "drawer-sticks").UseCount);
+    }
+
+    [Fact]
     public async Task lines_added_to_the_last_entrys_text_since_the_table_was_read_stay_its_own()
     {
         var book = await PhraseSourceEditTests.ComposeAsync(_story);

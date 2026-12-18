@@ -235,6 +235,12 @@ David, 2026-12-16: "a", to "Build the compiler's completion entry point now, for
 - A story with imported files, which neither record had considered: the compiler is given imported files by its host (`CompileOptions.importResolver`, `packages/chord/src/index.ts`), so the request carries the story file's text, the text of every imported file as the editor holds it, and which file the caret is in. This changes the "whole text and a caret position in" of the first point above to "the story's texts and a caret position in"; nothing is kept between calls, as before.
 - The service's protocol and lifecycle: as ADR-358 D4 proposes (one JSON object per line, positions from 1, one service per window, a first line naming its Chord version, rising request ids with only the latest answer acted on, one restart), except that a version differing from the toolchain's turns completion off for the window with a line saying why. A restart would load the same script, because the compiler is built into it.
 
+**Amended 2026-12-18 (session c4ed39): who names a phrase written where it is used, and the two keys that start it.** David, after trying the first build: "I should be able to type the key, hit ENTER or TAB and then write the text and not have the key invented. If I just hit TAB after a colon, the key is invented from new text."
+- With the list open and a new key typed at the place, ENTER or TAB opens the card under the line for that key's text. The key stays as typed. This replaces his ruling of 2026-12-15 ("the IDE infers it") for a key the author has typed; the IDE makes the key only when none is typed.
+- With nothing typed at the place, TAB opens the card, and the key is made from the text and shown in the line before it is written (the plan's D-12 and D-21).
+- ENTER and TAB at these places are David's own ruling, as ENTER and SHIFT-ENTER in the card are. They are listed on issue 897 with every other binding.
+- Claude's readings, not ruled: ENTER on an empty place is a new line; either key on a name the story has is the editor's; any new word that can be a name counts as a key, the start of an existing name included; a key whose card is closed without keeping stays in the line with no text; undo after keeping takes back the text and leaves the typed key.
+
 ### D9 — One reader of phrase uses: `world-index` reads the compiler's
 
 David, 2026-12-16: "b", to "Move it onto the compiler's uses in this plan." Leaving `world-index`'s own walk in place with a note and an issue was not chosen.

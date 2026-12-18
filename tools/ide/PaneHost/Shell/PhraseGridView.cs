@@ -126,7 +126,12 @@ internal sealed class PhraseGridView : DockPanel
         + "You still need to save your files.";
 
     private const double UsedWidth = 44;
+
+    /// <summary>The least the Name column is; it grows to the longest name.</summary>
     private const double NameWidth = 140;
+
+    /// <summary>The group the Name column of every row shares its width through.</summary>
+    private const string NameColumn = "PhraseName";
 
     private readonly ExplainerView _explainer = new() { Body = Explainer };
     private readonly Grid _header = Columns();
@@ -173,6 +178,8 @@ internal sealed class PhraseGridView : DockPanel
         AddButton.Click += (_, _) => RequestAdd();
 
         _scroll = new ScrollViewer { Content = _rows };
+        // The header, the rows and the new-phrase line are separate grids; this lets their Name columns agree.
+        Grid.SetIsSharedSizeScope(this, true);
 
         var add = Columns();
         add.Margin = new Thickness(8, 4);
@@ -721,9 +728,21 @@ internal sealed class PhraseGridView : DockPanel
         }
     }
 
+    /// <summary>
+    /// The three columns of the header, of every row and of the new-phrase line. Name is as
+    /// wide as the longest name in any of them, so every name is read in full, and Text has
+    /// what is left (David, 2026-12-18: "the Name has to be displayed in full ... you can
+    /// shorten the Text to make it work").
+    /// </summary>
     private static Grid Columns() => new()
     {
-        ColumnDefinitions = new ColumnDefinitions($"{UsedWidth},{NameWidth},*"), ColumnSpacing = 6,
+        ColumnSpacing = 6,
+        ColumnDefinitions =
+        {
+            new ColumnDefinition(UsedWidth, GridUnitType.Pixel),
+            new ColumnDefinition(GridLength.Auto) { SharedSizeGroup = NameColumn, MinWidth = NameWidth },
+            new ColumnDefinition(1, GridUnitType.Star),
+        },
     };
 
     private static void Place(Grid grid, Control control, int column)

@@ -145,6 +145,28 @@ public sealed class PhraseGridRouteTests : IDisposable
         return Task.CompletedTask;
     });
 
+    [Fact]
+    public Task every_name_is_shown_in_full_and_the_text_has_what_is_left() => WithStory(async (window, _) =>
+    {
+        const string longName = "a-name-too-long-for-a-narrow-column";
+        await Add(window, longName, "Some text.", longName);
+        window.UpdateLayout();
+
+        var line = Line(window, longName);
+        var box = line.NameBox!;
+        // What the whole name needs, in the font it is shown in.
+        var needed = new TextBlock { Text = longName, FontSize = box.FontSize, FontFamily = box.FontFamily };
+        needed.Measure(Size.Infinity);
+        Assert.True(box.Bounds.Width >= needed.DesiredSize.Width,
+            $"the name's box is {box.Bounds.Width} wide and the name needs {needed.DesiredSize.Width}");
+
+        // Every row's Name column is that wide, and the text is still there beside it.
+        var widths = window.PhrasesPane.Lines.Where(l => l.NameBox is not null)
+            .Select(l => Math.Round(l.NameBox!.Bounds.Width)).Distinct().ToArray();
+        Assert.Single(widths);
+        Assert.True(line.Box!.Bounds.Width > 0, "the long name left the text no room");
+    });
+
     // ── What it lists ───────────────────────────────────────────────────────
 
     [Fact]

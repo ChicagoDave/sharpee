@@ -237,9 +237,17 @@ targets:
         # longer refused (#923), and Settings has a "New stories folder" row
         # for where the sheet starts (#925). A patch: a repair and a small
         # setting beside it.
+        # 3.1.0 — phrases in the editor (David, 2026-12-18: "pin it at 3.1.0
+        # and cut new releases"; issue 932): every phrase name is a pill that
+        # opens its text in a card under the line, a Phrases tab and window
+        # list every phrase and change its texts, its name everywhere and how
+        # several texts are given out, and a new phrase can be written from
+        # the line that uses it: a list of names opens under the caret, and a
+        # key typed there, then ENTER or TAB, opens the card for its text. A
+        # minor: new ways to work, nothing an author has to change.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "3.0.2"
-        CFBundleVersion: "13"
+        CFBundleShortVersionString: "3.1.0"
+        CFBundleVersion: "14"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified

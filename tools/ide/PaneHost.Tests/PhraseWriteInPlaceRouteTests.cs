@@ -3,7 +3,9 @@
 // that opens where the compiler says a phrase name goes, a name chosen from it, "Write new
 // text", the name drawn in the line while the text is typed, ENTER landing the text and the
 // name as one change, and one undo taking both back. Also a story with no `define phrases`
-// section, and the service stopped.
+// section, and the service stopped. And David's rule of 2026-12-18, after trying the first
+// build: a key typed and then ENTER or TAB opens the card for that key, kept as typed; TAB
+// with nothing typed makes the key from the text.
 //
 // STUB JUSTIFICATION (rule 13a): the pane door is RecordingPaneDoor, scaffolding for
 // LoopbackPaneDoor and the web engine, which nothing here reaches. Everything it does reach is
@@ -125,7 +127,25 @@ public sealed class PhraseWriteInPlaceRouteTests : IDisposable
         window.KeyRelease(Key.Enter, modifiers, PhysicalKey.Enter, "\r");
     }
 
+    private static void PressTab(Window window)
+    {
+        window.KeyPress(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, "\t");
+        window.KeyRelease(Key.Tab, RawInputModifiers.None, PhysicalKey.Tab, "\t");
+    }
+
     private static void Push(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+
+    /// <summary>Types a text in the box of the card that has just opened for a new phrase.</summary>
+    private static async Task<PhraseTextBox> TypeInCard(ShellWindow window, string text)
+    {
+        Assert.False(window.TypeAhead.IsVisible, "the list stayed open over the card");
+        Assert.True(window.PhraseCard.IsVisible, "no card opened for the new phrase");
+        var box = Assert.IsType<PhraseTextBox>(window.PhraseCard.NewBox);
+        Assert.True(box.IsFocused, "the card's box does not have the keyboard");
+        window.KeyTextInput(text);
+        await Settle(window);
+        return box;
+    }
 
     /// <summary>Waits for the story to hold something, and for the check that follows it.</summary>
     private static async Task Until(ShellWindow window, Func<bool> holds, string what)
@@ -152,16 +172,10 @@ public sealed class PhraseWriteInPlaceRouteTests : IDisposable
     }
 
     /// <summary>Chooses "Write new text" and types a text in the card's box.</summary>
-    private static async Task<PhraseTextBox> WriteNew(ShellWindow window, string text)
+    private static Task<PhraseTextBox> WriteNew(ShellWindow window, string text)
     {
         Push(window.TypeAhead.WriteNewButton);
-        Assert.False(window.TypeAhead.IsVisible, "the list stayed open over the card");
-        Assert.True(window.PhraseCard.IsVisible, "“Write new text” opened no card");
-        var box = Assert.IsType<PhraseTextBox>(window.PhraseCard.NewBox);
-        Assert.True(box.IsFocused, "the card's box does not have the keyboard");
-        window.KeyTextInput(text);
-        await Settle(window);
-        return box;
+        return TypeInCard(window, text);
     }
 
     private static string Text(ShellWindow window) => window.Editor.Document.Text.Replace("\r\n", "\n");
@@ -269,52 +283,145 @@ public sealed class PhraseWriteInPlaceRouteTests : IDisposable
     public Task a_new_phrase_is_written_from_the_line_that_uses_it_and_one_undo_takes_it_back() => WithStationer(async (window, _) =>
     {
         await CheckClean(window);
-        await TypeOnANewPhraseLine(window, "drawer-st");
+        await TypeOnANewPhraseLine(window, "drawer-sticks");
         Assert.True(window.TypeAhead.IsVisible, "no list opened on a new name typed after `phrase`");
         Assert.Empty(window.TypeAhead.Shown);
         var typed = window.Editor.Document.Text;
 
+        // ENTER on the new key opens the card for its text, and breaks no line.
+        Press(window);
+        await Settle(window);
+        Assert.Equal(typed, window.Editor.Document.Text);
+        Assert.Equal("drawer-sticks", window.PhraseCard.NewName);
+
         // Two lines, with SHIFT-ENTER between them.
-        var box = await WriteNew(window, "The drawer sticks.");
+        var box = await TypeInCard(window, "The drawer jams.");
         Press(window, RawInputModifiers.Shift);
         window.KeyTextInput("It gives at last.");
         await Settle(window);
-        Assert.Equal("The drawer sticks.\nIt gives at last.", box.Text!.Replace("\r\n", "\n"));
+        Assert.Equal("The drawer jams.\nIt gives at last.", box.Text!.Replace("\r\n", "\n"));
 
-        // Before ENTER the name is in the card's head and drawn in the line; the source is as typed.
-        Assert.Equal("drawer-sticks-it", window.PhraseCard.NewName);
-        Assert.Equal("drawer-sticks-it", window.NameToBeInLine);
-        Assert.Equal(new[] { ("drawer-sticks-it", "drawer-st".Length) }, NamesDrawn(window));
+        // The key is the one typed: it is not remade from the text, and nothing is drawn over it.
+        Assert.Equal("drawer-sticks", window.PhraseCard.NewName);
+        Assert.Null(window.NameToBeInLine);
+        Assert.Empty(NamesDrawn(window));
         Assert.Equal(typed, window.Editor.Document.Text);
-        Assert.True(window.PhraseCard.IsVisible, "drawing the name closed the card");
 
         Press(window);
 
-        await Until(window, () => window.Phrases?.Rows.Any(row => row.Key == "drawer-sticks-it") == true,
-            "the story never composed clean with drawer-sticks-it in it");
+        await Until(window, () => window.Phrases?.Rows.Any(row => row.Key == "drawer-sticks") == true,
+            "the story never composed clean with drawer-sticks in it");
         var text = Text(window);
-        Assert.Contains("    phrase drawer-contents\n    phrase drawer-sticks-it\n", text);
-        Assert.Contains("  unused-note:\n    Nobody ever reads this.\n  drawer-sticks-it:\n    The drawer sticks.[br]\n    It gives at last.\n\ndefine phrases fr-FR\n", text);
+        Assert.Contains("    phrase drawer-contents\n    phrase drawer-sticks\n", text);
+        Assert.Contains("  unused-note:\n    Nobody ever reads this.\n  drawer-sticks:\n    The drawer jams.[br]\n    It gives at last.\n\ndefine phrases fr-FR\n", text);
         Assert.False(window.PhraseCard.IsVisible, "the card stayed open after ENTER");
-        Assert.Null(window.NameToBeInLine);
-        Assert.Empty(NamesDrawn(window));
-        var nameEnd = text.IndexOf("    phrase drawer-sticks-it\n", StringComparison.Ordinal) + "    phrase drawer-sticks-it".Length;
+        var nameEnd = text.IndexOf("    phrase drawer-sticks\n", StringComparison.Ordinal) + "    phrase drawer-sticks".Length;
         Assert.Equal(nameEnd, window.Editor.CaretOffset);
 
         // The compiler's own table: the phrase with that text, and a use on that line.
-        var phrase = window.Phrases!.Rows.Single(row => row.Key == "drawer-sticks-it");
-        Assert.Equal(new[] { "The drawer sticks.[br] It gives at last." }, phrase.Texts);
+        var phrase = window.Phrases!.Rows.Single(row => row.Key == "drawer-sticks");
+        Assert.Equal(new[] { "The drawer jams.[br] It gives at last." }, phrase.Texts);
         Assert.Equal(1, phrase.UseCount);
         var line = text[..nameEnd].Count(c => c == '\n') + 1;
-        var use = window.Phrases.Sites.Single(site => site.Name == "drawer-sticks-it" && !site.IsDefinition);
+        var use = window.Phrases.Sites.Single(site => site.Name == "drawer-sticks" && !site.IsDefinition);
         Assert.Equal(line, use.Span.Line);
         // And the line shows a pill.
-        Assert.Contains(window.PillsInEditor, pill => !pill.Site.IsDefinition && pill.Site.Name == "drawer-sticks-it"
+        Assert.Contains(window.PillsInEditor, pill => !pill.Site.IsDefinition && pill.Site.Name == "drawer-sticks"
             && window.Editor.Document.GetLineByOffset(pill.StartOffset).LineNumber == line);
 
+        // One undo takes the text back; the key the author typed is theirs and stays.
         window.UndoInEditor();
 
         Assert.Equal(typed, window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task tab_on_a_new_key_opens_the_card_for_it_as_enter_does() => WithStationer(async (window, _) =>
+    {
+        await TypeOnANewPhraseLine(window, "moth-flutters");
+        var typed = window.Editor.Document.Text;
+
+        PressTab(window);
+        await Settle(window);
+
+        Assert.Equal(typed, window.Editor.Document.Text);
+        await TypeInCard(window, "Something small flies out.");
+        Assert.Equal("moth-flutters", window.PhraseCard.NewName);
+        Assert.Null(window.NameToBeInLine);
+    });
+
+    [Fact]
+    public Task enter_on_an_empty_spot_and_on_a_name_the_story_has_is_a_new_line() => WithStationer(async (window, _) =>
+    {
+        await TypeOnANewPhraseLine(window, string.Empty);
+        Assert.True(window.TypeAhead.IsVisible);
+        var lines = window.Editor.Document.LineCount;
+
+        Press(window);
+        await Settle(window);
+
+        Assert.False(window.PhraseCard.IsVisible, "ENTER on an empty spot opened the card");
+        Assert.Equal(lines + 1, window.Editor.Document.LineCount);
+
+        // And on a name the story already has.
+        await Type(window, "phrase till-bell");
+        Assert.True(window.TypeAhead.IsVisible);
+        Press(window);
+        await Settle(window);
+
+        Assert.False(window.PhraseCard.IsVisible, "ENTER on an existing name opened the card");
+        Assert.Equal(lines + 2, window.Editor.Document.LineCount);
+    });
+
+    [Fact]
+    public Task write_new_text_with_a_key_typed_keeps_the_key_and_says_at_once_when_it_cannot_be_one() => WithStationer(async (window, _) =>
+    {
+        await TypeOnANewPhraseLine(window, "drawer-jams");
+        await WriteNew(window, "The drawer jams.");
+        Assert.Equal("drawer-jams", window.PhraseCard.NewName);
+        Assert.Empty(NamesDrawn(window));
+        Press(window);
+        await Until(window, () => window.Phrases?.Rows.Any(row => row.Key == "drawer-jams") == true,
+            "the story never composed clean with drawer-jams in it");
+        Assert.Equal(new[] { "The drawer jams." }, window.Phrases!.Rows.Single(row => row.Key == "drawer-jams").Texts);
+
+        // A word that cannot be a key: the card says so before anything is written, and keeps nothing.
+        AddAfter(window, "    phrase drawer-jams", "\n    phrase");
+        await Type(window, " Drawer");
+        var typed = window.Editor.Document.Text;
+        await WriteNew(window, "The drawer jams again.");
+        Assert.Contains("“Drawer” cannot be a name: use lower-case letters, digits and hyphens, starting with a letter.", window.PhraseCard.Lines);
+        Press(window);
+        Assert.True(window.PhraseCard.IsVisible, "a refused key closed the card");
+        Assert.Equal(typed, window.Editor.Document.Text);
+    });
+
+    [Fact]
+    public Task a_key_whose_card_was_cancelled_stays_in_the_line_and_typing_in_the_editor_closes_its_card() => WithStationer(async (window, _) =>
+    {
+        await TypeOnANewPhraseLine(window, "draw");
+        var typed = window.Editor.Document.Text;
+        Press(window);
+        await Settle(window);
+        await TypeInCard(window, "The drawer opens.");
+
+        await Type(window, "er-opens");
+
+        Assert.False(window.PhraseCard.IsVisible, "the card stayed open after typing in the editor");
+        Assert.Contains("    phrase drawer-contents\n    phrase drawer-opens\n", Text(window));
+        Assert.DoesNotContain("drawer-opens:", Text(window));
+
+        // Open it again for the longer key, cancel, and the key is still there with no text written.
+        Press(window);
+        await Settle(window);
+        await TypeInCard(window, "The drawer opens.");
+        var withKey = window.Editor.Document.Text;
+        Push(window.PhraseCard.CancelButton!);
+        await Settle(window);
+
+        Assert.False(window.PhraseCard.IsVisible, "Cancel left the card open");
+        Assert.Equal(withKey, window.Editor.Document.Text);
+        Assert.NotEqual(typed, withKey);
     });
 
     [Fact]
@@ -378,10 +485,10 @@ public sealed class PhraseWriteInPlaceRouteTests : IDisposable
     [Fact]
     public Task cancel_closes_the_card_and_leaves_the_line_as_it_was_typed() => WithStationer(async (window, _) =>
     {
-        await TypeOnANewPhraseLine(window, "dr");
+        await TypeOnANewPhraseLine(window, string.Empty);
         var typed = window.Editor.Document.Text;
         await WriteNew(window, "The drawer sticks fast.");
-        Assert.Equal(new[] { ("drawer-sticks-fast", 2) }, NamesDrawn(window));
+        Assert.Equal(new[] { ("drawer-sticks-fast", 0) }, NamesDrawn(window));
 
         Push(window.PhraseCard.CancelButton!);
         await Settle(window);
@@ -442,12 +549,20 @@ public sealed class PhraseWriteInPlaceRouteTests : IDisposable
     });
 
     [Fact]
-    public Task moving_the_caret_or_typing_in_the_editor_closes_the_card_and_takes_the_name_out_of_the_line() =>
+    public Task tab_on_an_empty_spot_makes_the_key_from_the_text_and_moving_the_caret_takes_it_out_of_the_line() =>
         WithStationer(async (window, _) =>
         {
-            await TypeOnANewPhraseLine(window, "dr");
-            await WriteNew(window, "The drawer sticks fast.");
+            await TypeOnANewPhraseLine(window, string.Empty);
+            var typed = window.Editor.Document.Text;
+
+            PressTab(window);
+            await Settle(window);
+
+            Assert.Equal(typed, window.Editor.Document.Text);
+            await TypeInCard(window, "The drawer sticks fast.");
+            Assert.Equal("drawer-sticks-fast", window.PhraseCard.NewName);
             Assert.Equal("drawer-sticks-fast", window.NameToBeInLine);
+            Assert.Equal(new[] { ("drawer-sticks-fast", 0) }, NamesDrawn(window));
 
             window.Editor.CaretOffset -= 1;
             await Settle(window);
@@ -455,22 +570,33 @@ public sealed class PhraseWriteInPlaceRouteTests : IDisposable
             Assert.False(window.PhraseCard.IsVisible, "the card stayed open after the caret moved");
             Assert.Null(window.NameToBeInLine);
             Assert.Empty(NamesDrawn(window));
-
-            // Open it again, and this time type in the editor.
-            window.Editor.CaretOffset += 1;
-            await Type(window, "a");
-            Assert.Equal(new[] { "drawer-contents" }, window.TypeAhead.Shown.Select(entry => entry.Label));
-            await WriteNew(window, "The drawer sticks fast.");
-            Assert.Equal(new[] { ("drawer-sticks-fast", 3) }, NamesDrawn(window));
-
-            await Type(window, "w");
-
-            Assert.False(window.PhraseCard.IsVisible, "the card stayed open after typing in the editor");
-            Assert.Null(window.NameToBeInLine);
-            Assert.Empty(NamesDrawn(window));
-            Assert.Contains("    phrase drawer-contents\n    phrase draw\n", Text(window));
-            Assert.DoesNotContain("drawer-sticks-fast", Text(window));
+            Assert.Equal(typed, window.Editor.Document.Text);
         });
+
+    [Fact]
+    public Task a_key_typed_after_an_open_brace_is_kept_and_closed() => WithStory(RefectoryCopy, async (window, _) =>
+    {
+        AddAfter(window, "  A small grey mouse with one torn ear.", " ");
+        await Type(window, "{mouse-squeak");
+        Assert.True(window.TypeAhead.IsVisible, "no list opened on a key typed after an open {");
+        var typed = window.Editor.Document.Text;
+
+        Press(window);
+        await Settle(window);
+        await TypeInCard(window, "It squeaks.");
+        Assert.Equal("mouse-squeak", window.PhraseCard.NewName);
+        Press(window);
+
+        await Until(window, () => window.Phrases?.Rows.Any(row => row.Key == "mouse-squeak") == true,
+            "the story never composed clean with mouse-squeak in it");
+        var text = Text(window);
+        Assert.Contains("  A small grey mouse with one torn ear. {mouse-squeak}\n", text);
+        Assert.EndsWith("end before\n\ndefine phrases en-US\n  mouse-squeak:\n    It squeaks.\n", text);
+        Assert.Equal(text.IndexOf("{mouse-squeak}", StringComparison.Ordinal) + "{mouse-squeak}".Length, window.Editor.CaretOffset);
+
+        window.UndoInEditor();
+        Assert.Equal(typed, window.Editor.Document.Text);
+    });
 
     [Fact]
     public Task choosing_a_name_after_an_open_brace_writes_the_brace_that_closes_it() => WithStationer(async (window, _) =>
