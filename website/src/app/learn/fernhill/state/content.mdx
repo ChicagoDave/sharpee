@@ -4,9 +4,8 @@ The vine marches forward (seedling, flowering, fruiting) and answers
 differently at each stage via `select on its state`:
 
 ```chord
-create the vine
-  aka determined vine
-  a thing, scenery, prunable
+create the vine aka determined vine
+  a thing, singular, scenery, prunable
   in the Greenhouse
   states: seedling, flowering, fruiting
 ```
@@ -43,8 +42,8 @@ the entity, and that is what routes the verb:
 ```chord
 define action pruning
   grammar
-    prune :target
-    trim :target
+    prune the target
+    trim the target
   the target must be reachable
   otherwise refuse cannot-prune
 
@@ -86,16 +85,16 @@ end trait
 Composed with its field filled in:
 
 ```chord
-create Smoke
-  aka cat, grey cat
-  a person, follower
+create Smoke aka cat, grey cat
+  a person, proper
   feedable with food the kipper
   in the Pantry
 ```
 
-One cat: library `follower` role (she trails you once met), authored
-`feedable` trait (the kipper from *Things*' tool chain), and a fed-only,
-once-only hint that noses at where the locket will fall.
+One cat: the authored `feedable` trait (the kipper from *Things*' tool
+chain), a story rule that brings her along once she is fed
+(`on every turn while Smoke is fed and Smoke is not here`), and a
+fed-only, once-only hint that noses at where the locket will fall.
 
 ## Interception: refusing a standard action
 
@@ -103,8 +102,8 @@ Sometimes an entity should veto a verb that normally works. The furnace
 poker is takeable, until the boiler runs:
 
 ```chord
-create the furnace poker
-  a thing
+create the furnace poker aka poker
+  a thing, singular
   in the Boiler Shed
 
   on the player taking while the boiler is running

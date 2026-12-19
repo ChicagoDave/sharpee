@@ -5,9 +5,9 @@ together: an NPC with the `guard` role, her own states, and the blocked
 exit from *The world* reading those states live:
 
 ```chord
-create Mrs Kettle
-  aka housekeeper, kettle
-  a person, guard
+create Mrs Kettle aka housekeeper, kettle, housekeepers
+  a person, proper, guard
+  pronouns she
   in the Entrance Hall
   states: guarded, softened
 
@@ -19,8 +19,8 @@ create Mrs Kettle
 ```
 
 ```chord
-create the Entrance Hall
-  a thing
+create the Entrance Hall aka hall
+  a room
   west is blocked while Mrs Kettle is guarded: kettle-blocks
 ```
 
@@ -32,9 +32,9 @@ statement keep wrong gifts from softening anyone.
 ## A patrol
 
 ```chord
-create Tobias
-  aka groundskeeper
-  a person, patrol with route [the Gravel Drive, the Fountain Court, the Boiler Shed] and wait-turns 5 and announces-movement true
+create Tobias aka groundskeeper, groundskeepers
+  a person, proper, patrol with route [the Gravel Drive, the Fountain Court, the Boiler Shed] and wait-turns 5 and announces-movement true
+  pronouns he
   in the Gravel Drive
   states: steady, shaken
 ```

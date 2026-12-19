@@ -1,31 +1,30 @@
 <h2 id="the-story-header">The story header</h2>
-<p>Every <code>.story</code> file opens with a header: title, id, and any story-wide facts. Fernhill declares two story states (the timeline flips them later) and turns on the state-machine extension for the boiler:</p>
+<p>Every <code>.story</code> file opens with a header: title, id, and any story-wide facts. Fernhill declares two story states, which the timeline flips later:</p>
 <pre><code class="language-chord">story
   title: The Folly at Fernhill
-  authors: The Sharpee Project
+  authors:
+    The Sharpee Project
   id: fernhill
-  story-version: 0.1.0
-  description: One winter night to find the deed that keeps Fernhill in the family.
+  story-version: 0.3.0
+  description: One cold winter night to find the deed that keeps Fernhill in the family.
   states: evening, midnight</code></pre>
 <h2 id="rooms-and-the-compass">Rooms and the compass</h2>
 <p>A room is a <code>create</code> block with exits as plain facts. Prose after the facts is the room's description:</p>
-<pre><code class="language-chord">create the Gravel Drive
+<pre><code class="language-chord">create the Gravel Drive aka drive
   a room
-  aka drive
   south to the Iron Gates
   north to the Fountain Court
 
   The drive curves between bare lime trees, gravel crunching underfoot.</code></pre>
-<p><code>aka</code> adds player-facing synonyms. Exits are one-directional facts; declare each side where it belongs.</p>
+<p><code>aka</code> adds words a player can use for the room, on the <code>create</code> line after its name. A plain exit connects both ways, so the way back is inferred. Fernhill writes both sides anyway, so each room reads whole.</p>
 <h2 id="doors-the-through-form">Doors: the <code>through</code> form</h2>
 <p>A door is its own entity, referenced from an exit line with <code>through</code>. The exit declares the geometry once; the reverse direction is inferred:</p>
 <pre><code class="language-chord">create the Cellar Stairs
   a room
   down to the Cellar through the cellar door
 
-create the cellar door
-  a door, lockable with the tarnished key
-  aka grey door
+create the cellar door aka grey door
+  a door, singular, lockable with the tarnished key
 
   A heavy grey door, locked as long as anyone can remember.</code></pre>
 <p><code>lockable with the tarnished key</code> is the declarative capability family you'll see throughout the next chapter: the key is named right on the adjective, and LOCK/UNLOCK just work. The pantry door shows the two-sided variant (<code>lockable, starts unlocked</code>): the player can bolt themselves in and the door refuses from the other side.</p>
@@ -34,9 +33,8 @@ create the cellar door
   a room
   dark
 
-create the oil lamp
-  aka lamp
-  a thing, light-source, switchable
+create the oil lamp aka lamp
+  a thing, singular, light-source, switchable
   in the Cellar Stairs</code></pre>
 <p>A <code>dark</code> room refuses sight-dependent actions until a lit light source is present. There is nothing else to wire: darkness is a fact about the room, and light is a fact about the lamp.</p>
 <h2 id="blocked-exits-are-live-conditions">Blocked exits are live conditions</h2>

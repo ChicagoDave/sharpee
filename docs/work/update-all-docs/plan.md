@@ -261,8 +261,16 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - **Files**: `website/src/app/chord/stdlib/`, `website/src/app/chord/cookbook/`, `website/src/app/learn/`, `tools/ide/PaneHost/Resources/docs-tab/`, `tools/repokit/src/commands/grammar.ts`
 - **Exit state**: The census reports nothing anywhere under `website/src/app/`. All three doc-reading suites pass. The pre-commit gate reads 74 of 74, so issue 881's accepted red is over, and from here a failure in these suites is a real failure.
 - **Demonstration**: `node docs/work/update-all-docs/fence-census.cjs website/src/app` exits 0. `pnpm --dir packages/story-loader exec vitest run docs-adr-327-spelling docs-adr-362-folds-load docs-examples-load` passes every test. `pnpm exec turbo run test:ci --continue --output-logs=none` reads "74 successful, 74 total". `./repokit grammar --check` passes.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-19)
+- **Progress, 2026-12-19 (session a89bd2)**:
+  - The census at the start of the phase read 104 removed forms (102 `aka` lines, 2 `:target` slot spellings) and 129 missing numbers in 51 pages. Every edit was an exact string at a site it named.
+  - Cookbook, 16 pages, and stdlib, 28 pages: each `aka` line moved to its `create` line, and each thing, door, container and supporter given `singular` (the cookbook's shears are `plural`). Four names needed their other form written out, because the rule refuses a `knife` and a `loaf`: `singular of butter knives`, `singular of carving knives`, `singular of loaves` and `singular of warm loaves`.
+  - Fernhill tutorial, 7 pages: each excerpt's `create` line and kind line are the story's own lines from `branch-stories/fernhill/fernhill.story`. Three rooms whose excerpts said `a thing` say `a room` (the Iron Gates, the Entrance Hall, the Cellar; the wrong kind came from commit `1d842b3f5`, 2026-10-05). The `pruning` grammar reads `prune the target` and `trim the target`. The header excerpt matches the story's header (version 0.3.0, its description, `authors:` on its own line).
+  - Four sentences on the tutorial pages were false against the story and are corrected: Smoke is not a library `follower` (the story moves her with its own every-turn rule); the header does not turn on a state-machine extension; a plain exit is not one-directional; the softened award is Mrs Kettle's, not the boiler's.
+  - `website/src/app/chord/stdlib/content.mdx:104` says the API reference is in the repository and not part of the npm package (issue 654). `website/src/app/chord/cookbook/content.mdx:50` gives the archived path (issue 790).
+  - `tools/repokit/src/commands/grammar.ts` is in the Files line and was not changed: Q8a left the ADR references alone, so no generator needed editing.
+  - Left as found and filed: the tutorial shows the boiler's sound cue gated on the client where the story's line is not (issue 972), and the cookbook's sentence about its verification harness, which is archived with 16 of 18 fixtures in removed forms (issue 971).
+- **Demonstrated**: 2026-12-19 (session a89bd2), all run after the last page edit. `node docs/work/update-all-docs/fence-census.cjs website/src/app` exited 0 and printed "Read 178 documents holding 264 Chord fences (1 untagged)" and "Findings: none". `pnpm --dir packages/story-loader exec vitest run docs-adr-327-spelling docs-adr-362-folds-load docs-examples-load`: 356 passing, 0 failures (started 13:36:55 CST). `pnpm exec turbo run test:ci --continue --output-logs=none` printed "Tasks:    74 successful, 74 total". `./repokit grammar --check` exited 0 and printed "committed module matches the Chord source" and "committed docs blocks match the Chord source". The Docs tab bundle was rebuilt ("167 pages in nav order ... (Chord 4.4.0)") and `npx vitest run --root tools/ide/web/docs-tab` read 45 passing, 0 failures (started 13:37:04 CST). Beyond the Demonstration, `npm --prefix website run build` exited 0 with no line containing "error".
+- **Status**: DONE
 
 ### Phase 5: Chord 4.4.0's additions on the site
 - **Tier**: Medium
@@ -285,7 +293,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - **Exit state**: Each of the five 4.4.0 entries in `packages/chord/src/version.ts` has a page that teaches it. The doc suites, the census and the Docs tab build pass with the new pages in them.
 - **Demonstration**: `pnpm --dir packages/story-loader exec vitest run docs-adr-327-spelling docs-adr-362-folds-load docs-examples-load` passes every test, and the examples-load report lists the define-browser-classes page. `node docs/work/update-all-docs/fence-census.cjs website/src/app` exits 0. `node tools/ide/web/docs-tab/build.mjs` exits 0 with no nav error. `npm --prefix website run build` exits 0 and lists the two new routes.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-19)
 
 ### Phase 6: The Chord Ava pages at 3.1.1
 - **Tier**: Medium

@@ -1,8 +1,7 @@
 <h2 id="an-entity-state-chain">An entity state chain</h2>
 <p>The vine marches forward (seedling, flowering, fruiting) and answers differently at each stage via <code>select on its state</code>:</p>
-<pre><code class="language-chord">create the vine
-  aka determined vine
-  a thing, scenery, prunable
+<pre><code class="language-chord">create the vine aka determined vine
+  a thing, singular, scenery, prunable
   in the Greenhouse
   states: seedling, flowering, fruiting</code></pre>
 <pre><code class="language-chord">define trait prunable
@@ -25,8 +24,8 @@ end trait</code></pre>
 <p><code>prune</code> isn't a standard IF verb. Two declarations add it: the action (grammar + fallback refusal) and the trait carrying the behavior. <strong>The clause that answers a custom verb must live in a trait</strong> composed onto the entity, and that is what routes the verb:</p>
 <pre><code class="language-chord">define action pruning
   grammar
-    prune :target
-    trim :target
+    prune the target
+    trim the target
   the target must be reachable
   otherwise refuse cannot-prune
 
@@ -55,16 +54,15 @@ end trait</code></pre>
   end on
 end trait</code></pre>
 <p>Composed with its field filled in:</p>
-<pre><code class="language-chord">create Smoke
-  aka cat, grey cat
-  a person, follower
+<pre><code class="language-chord">create Smoke aka cat, grey cat
+  a person, proper
   feedable with food the kipper
   in the Pantry</code></pre>
-<p>One cat: library <code>follower</code> role (she trails you once met), authored <code>feedable</code> trait (the kipper from *Things*' tool chain), and a fed-only, once-only hint that noses at where the locket will fall.</p>
+<p>One cat: the authored <code>feedable</code> trait (the kipper from *Things*' tool chain), a story rule that brings her along once she is fed (<code>on every turn while Smoke is fed and Smoke is not here</code>), and a fed-only, once-only hint that noses at where the locket will fall.</p>
 <h2 id="interception-refusing-a-standard-action">Interception: refusing a standard action</h2>
 <p>Sometimes an entity should veto a verb that normally works. The furnace poker is takeable, until the boiler runs:</p>
-<pre><code class="language-chord">create the furnace poker
-  a thing
+<pre><code class="language-chord">create the furnace poker aka poker
+  a thing, singular
   in the Boiler Shed
 
   on the player taking while the boiler is running

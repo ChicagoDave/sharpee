@@ -1,16 +1,17 @@
 ## The story header
 
 Every `.story` file opens with a header: title, id, and any story-wide
-facts. Fernhill declares two story states (the timeline flips them later)
-and turns on the state-machine extension for the boiler:
+facts. Fernhill declares two story states, which the timeline flips
+later:
 
 ```chord
 story
   title: The Folly at Fernhill
-  authors: The Sharpee Project
+  authors:
+    The Sharpee Project
   id: fernhill
-  story-version: 0.1.0
-  description: One winter night to find the deed that keeps Fernhill in the family.
+  story-version: 0.3.0
+  description: One cold winter night to find the deed that keeps Fernhill in the family.
   states: evening, midnight
 ```
 
@@ -20,17 +21,17 @@ A room is a `create` block with exits as plain facts. Prose after the
 facts is the room's description:
 
 ```chord
-create the Gravel Drive
+create the Gravel Drive aka drive
   a room
-  aka drive
   south to the Iron Gates
   north to the Fountain Court
 
   The drive curves between bare lime trees, gravel crunching underfoot.
 ```
 
-`aka` adds player-facing synonyms. Exits are one-directional facts;
-declare each side where it belongs.
+`aka` adds words a player can use for the room, on the `create` line
+after its name. A plain exit connects both ways, so the way back is
+inferred. Fernhill writes both sides anyway, so each room reads whole.
 
 ## Doors: the `through` form
 
@@ -42,9 +43,8 @@ create the Cellar Stairs
   a room
   down to the Cellar through the cellar door
 
-create the cellar door
-  a door, lockable with the tarnished key
-  aka grey door
+create the cellar door aka grey door
+  a door, singular, lockable with the tarnished key
 
   A heavy grey door, locked as long as anyone can remember.
 ```
@@ -62,9 +62,8 @@ create the Cellar
   a room
   dark
 
-create the oil lamp
-  aka lamp
-  a thing, light-source, switchable
+create the oil lamp aka lamp
+  a thing, singular, light-source, switchable
   in the Cellar Stairs
 ```
 
