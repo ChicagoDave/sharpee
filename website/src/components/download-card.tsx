@@ -54,8 +54,9 @@ type Download = {
 // From 3.0.1 there is a Windows file too, which tools/ide/package-avalonia-
 // windows.sh names ChordAva-<version>-x86_64-Setup.exe on the Windows PC and
 // tools/ide/release-avalonia-windows.sh collects on the Mac.
-// Measured from the 3.1.0 release folder of 2026-12-18: 112,885,908 bytes
-// (arm64), 120,608,852 (Intel), 118,750,088 (Windows) and 113,662,456 (Linux).
+// Measured from the 3.1.1 release folder of 2026-12-18: 111,552,451 bytes
+// (arm64), 119,210,982 (Intel) and 113,674,744 (Linux). The Windows size is
+// still 3.1.0's (118,750,088) until the 3.1.1 installer is collected.
 // macOS 12 is the minimum the packaged .NET runtime declares (minos 12.0).
 
 /**
@@ -63,7 +64,7 @@ type Download = {
  * a `sha256sum` check. The requirement line names only the distribution
  * releases the packed app was launched on: Ubuntu 22.04, 24.04 and 26.04, and
  * Debian 12 and 13. Ubuntu 22.04 joined at 2.0.2, which is the first release
- * that starts there (#885; named on David's ruling, 2026-12-04). For 3.1.0 the
+ * that starts there (#885; named on David's ruling, 2026-12-04). For 3.1.1 the
  * basis is the release run's survey of 2026-12-18, which launched the file's
  * unpacked contents in a container of each of the five. The survey never
  * starts the AppImage file itself (tools/ide/linux/run-in-container.sh says
@@ -77,7 +78,7 @@ const LINUX: Download & { sha256: string; packageName: string } = {
   requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+",
   format: ".AppImage",
   size: "114 MB",
-  sha256: "3af6d688888bab77e36734ba8a697d787f12fccfbe2eec2821bac467e9ca95c6",
+  sha256: "2f70a7b75a9afe029d5ad0ef7ebbb7ebab2bb19c4e5d3d8f33c6adaa7bfe67b8",
   packageName: "libwebkit2gtk-4.1-0",
 };
 
@@ -107,14 +108,14 @@ const DOWNLOADS: Download[] = [
     label: "Apple silicon",
     requirement: "M1 or later · macOS 12+",
     format: ".dmg",
-    size: "113 MB",
+    size: "112 MB",
   },
   {
     file: `ChordAva-${versions.chordWriter}-x86_64.dmg`,
     label: "Intel",
     requirement: "Intel Mac · macOS 12+",
     format: ".dmg",
-    size: "121 MB",
+    size: "119 MB",
   },
   WINDOWS,
   LINUX,
