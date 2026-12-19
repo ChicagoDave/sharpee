@@ -119,6 +119,8 @@ On the chapter channel, `title` and `description` each change from a string to a
 
 David: "yes, the next publish carries a minor". Nothing moves when this lands. `define browser classes` changes the grammar (`packages/chord/chord.ebnf`), whose pin is recorded again, and takes its own row in `docs/architecture/chord-grammar-changes.md` beside the row for prose reading brackets.
 
+*Given 2026-12-18 (David, session 249ce0: "chord 4.4.0 with 5.8.2").* The next publish was Sharpee 5.8.2, and Chord moved to 4.4.0 with it. The EBNF pin hash did not move; `packages/chord/src/version.ts` and `docs/architecture/chord-grammar-changes.md` carry the entry. Chord Ava 3.1.0 was built before the cut, so it carries the block under the number 4.3.0.
+
 ### D11 — Docs wait
 
 David: "the hold stands, file the docs issue". No manual, guide or website file changes with this work.

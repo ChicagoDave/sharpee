@@ -112,7 +112,12 @@ const PINNED = {
   // ADR-410's create line its own number; it had been riding the unpublished
   // 4.2.0. The hash is unchanged by the bump: the surface as re-pinned for
   // ADR-410 (below) is the 4.3.0 surface. Cut alongside Sharpee 5.8.0.
-  languageVersion: '4.3.0',
+  // 4.4.0 — 2026-12-18 (session 249ce0): MINOR by owner ruling ("chord 4.4.0
+  // with 5.8.2"), the minor ADR-414 D10 gave to the next publish for `define
+  // browser classes`. The hash is unchanged by the bump: the surface as
+  // re-pinned on 2026-12-16 (below) is the 4.4.0 surface. Cut alongside
+  // Sharpee 5.8.2.
+  languageVersion: '4.4.0',
   // Re-pinned 2026-08-29 (ADR-330 Phase 1): `define chapters` under `use
   // chapters` — the first additive grammar of the chapters extension,
   // folded into the unpublished 3.5.0 set per ADR-257 D2 as amended.
@@ -316,7 +321,8 @@ const PINNED = {
   // census of 2026-12-16 found no bracket with a colon outside this work's
   // own test story). The number does not move at this landing, by the
   // owner's ruling: "yes, the next publish carries a minor". So this is the
-  // 4.3.0 pin re-recorded, and the minor is given at the next cut.
+  // 4.3.0 pin re-recorded, and the minor is given at the next cut. That cut
+  // was 4.4.0 on 2026-12-18, with this hash unchanged.
   ebnfSha256: '46e81acaf2f9b2a5f3683ac38ce93a5f5e49e1ccc79e8f864a2a79a0f5fb6d3b',
 };
 

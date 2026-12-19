@@ -486,5 +486,17 @@
  * hunger band's `says` and a channel's `return phrase`, where it compiled;
  * that error and the three marker errors sit on the name itself. One book
  * snippet, in two editions, and one test's inline story newly errored.
+ *
+ * **4.4.0 — cut 2026-12-18 (session 249ce0; David: "chord 4.4.0 with
+ * 5.8.2"): the minor that `define browser classes` was owed.** His ruling
+ * of 2026-12-16 was "yes, the next publish carries a minor" (ADR-414 D10),
+ * and this is that publish. 4.4.0 carries the five unnumbered entries above:
+ * the prologue read as phrase prose (ADR-413), brackets in prose and the
+ * `define browser classes` block (ADR-414), a variant read as a template
+ * (issue 943), and the compiler's report of every phrase use (ADR-415). The
+ * EBNF pin hash is unchanged by the bump: the surface as re-pinned on
+ * 2026-12-16 is the 4.4.0 surface. Ships with Sharpee 5.8.2. Chord Ava
+ * 3.1.0, released the same day, carries this language under the number
+ * 4.3.0, because it was built before the cut.
  */
-export const CHORD_LANGUAGE_VERSION = '4.3.0';
+export const CHORD_LANGUAGE_VERSION = '4.4.0';

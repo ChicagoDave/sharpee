@@ -110,7 +110,12 @@ enum ChordVersionCheck {
     /// lexer-golden corpus has carried the surface since 2026-11-28 ("aka
     /// words on the create line" and "on a rooms group line"), so the corpus,
     /// the golden and `ChordLexer.swift` are unchanged.
-    static let supportedLanguageVersion = "4.3.0"
+    ///
+    /// 4.4.0 (2026-12-18, cut alongside Sharpee 5.8.2, ADR-414 D10): the minor
+    /// given to `define browser classes`. Only the number moves here, to keep
+    /// it level with Chord Ava's pin; this head is retired and its suite was
+    /// not run.
+    static let supportedLanguageVersion = "4.4.0"
 
     /// Extracts the Chord version from `sharpee --version` output
     /// ("Sharpee 4.1.1 · Chord 2.1.0" → "2.1.0"). Nil when the shape is foreign.
