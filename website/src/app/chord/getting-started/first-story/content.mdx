@@ -12,25 +12,40 @@ and it belongs to the [Sharpee platform track](/sharpee/platform).
 ```text
 📖 Create a new Sharpee story
 
+
 Creating project...
 
+  ✓ Created orchard.config.json (the story's identity — committed, never edited by hand)
   ✓ Created orchard.story
   ✓ Created package.json
+  ✓ Created assets/, feelies/, walkthroughs/
+  ✓ Created README.md
   ✓ Created .gitignore
 
 🌐 Adding browser client to your Sharpee project
 
+  Story: An interactive fiction adventure (orchard)
   ✓ Created src/browser-entry.ts (Chord — runs the compiled story IR)
   ✓ Created src/version.ts
   ✓ Created browser/orchard.css
   ✓ Updated package.json (deps + build:browser)
+
+✅ Browser client added!
+
+Next steps:
+  sharpee build          # Build the story + web bundle → dist/web/
+
+Customize:
+  src/browser-entry.ts   # Engine + client wiring
+  browser/orchard.css   # Your style overrides
+
 
 ✅ Project created!
 
 Next steps:
   cd orchard
   npm install
-  sharpee build             # story + playable web client → dist/web/<id>/
+  sharpee build             # story + playable web client → dist/web/<id>/ (browser is the default)
   sharpee play              # play in the terminal
 
 Your story lives in orchard.story — edit it and rebuild.
@@ -51,15 +66,17 @@ story
     you
   id: orchard
   story-version: 0.1.0
+  ifid: 33CEB300-A44A-40F4-B486-91548707488A
   description: An interactive fiction adventure
+  themes: modern-dark, retro-terminal, paper, system-6
 
 create the Landing
   a room
 
-  A quiet place to begin. Doorways lead everywhere a story might go —
+  A quiet place to begin. You might go anywhere from here —
   for now, this landing is the whole world.
 
-create the brass lantern aka lamp
+create the brass lantern aka lamp, old lantern
   a thing, singular
 
   An old brass lantern, dented but serviceable.
@@ -70,6 +87,8 @@ create Alex
   starts in the Landing
   carries the brass lantern
 
+  As ready as you'll ever be.
+
 before the game starts
   change the player to Alex
 end before
@@ -79,10 +98,13 @@ Three things to notice, because they are the grammar of every Chord
 story:
 
 - **The story header** opens the file: title, author, and `key: value`
-  facts about the story as a whole.
-- **`create` blocks declare entities.** Indented lines state facts about
-  them: `a room` composes a kind, `aka lamp` adds a player-facing
-  synonym, `starts in` and `carries` place things.
+  facts about the story as a whole. `init` writes the `ifid:`, a number
+  that identifies your story, and it is different for every new project.
+- **`create` blocks declare entities.** The `create` line names the
+  entity, and `aka lamp, old lantern` adds words a player can use for
+  it. Indented lines state facts about it: `a room` and
+  `a thing, singular` say what kind it is, and `starts in` and `carries`
+  place things.
 - **Bare prose is description.** A paragraph after a blank line inside a
   `create` block is what the player sees. No quotes, no keywords; prose
   is a first-class part of the language.

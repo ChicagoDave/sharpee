@@ -1,65 +1,128 @@
-<p><code>sharpee test</code> replays your story's <strong>tree document</strong> — the one file that holds every test you have recorded — fresh from boot, at the story's pinned seed, and reports a verdict for every card and every claim.</p>
+<p><code>sharpee test</code> replays your story's <strong>test tree</strong>, the folder that holds every test you have recorded, fresh from boot, at the story's pinned seed, and reports a verdict for every card and every claim.</p>
 <pre><code class="language-text">sharpee test [name|dir|file.story] [--stop-on-failure|-s] [--verbose|-v] [--json] [--capture-output] [--capture-world]</code></pre>
-<p>Run it from the project directory (or name a registered story, a directory, or the <code>.story</code> file). It exits <code>0</code> when every line passed, <code>1</code> on any failure, <code>2</code> for a usage error or a document it cannot read, and <code>3</code> when the story itself fails to load — so it drops straight into CI.</p>
-<h2 id="the-tree-document">The tree document</h2>
-<p>Tests live beside your story as <strong><code>&lt;story-id&gt;.tests.json</code></strong>. Chord Writer's Testing tab writes it as you play; you can also read and edit it by hand, because the JSON is the single source of truth — a run evaluates exactly what the document says and assumes nothing.</p>
+<p>Run it from the project directory (or name a registered story, a directory, or the <code>.story</code> file). It exits <code>0</code> when every line passed, <code>1</code> on any failure, <code>2</code> for a usage error or a test tree it cannot read, and <code>3</code> when the story itself fails to load — so it drops straight into CI.</p>
+<h2 id="the-test-tree">The test tree</h2>
+<p>Tests live beside your story in a folder, <strong><code>&lt;story-id&gt;.tests/</code></strong>. Chord Ava's Tests tab writes it as you play. Every file in it is JSON you can read, and a run evaluates exactly what the files say and assumes nothing.</p>
+<pre><code class="language-text">orchard.tests/
+  manifest.json
+  nfstwe2o.json
+  pnwjgkyi.json
+  rec8kx9c.json</code></pre>
+<p><code>manifest.json</code> holds what is true of the whole tree:</p>
 <pre><code class="language-json">{
-  &quot;version&quot;: 1,
-  &quot;story&quot;: &quot;orchard&quot;,
   &quot;seed&quot;: 42,
+  &quot;story&quot;: &quot;orchard&quot;,
+  &quot;version&quot;: 3
+}</code></pre>
+<p>Every other file is one <strong>segment</strong>: a run of cards with no fork inside it, in a file named by the segment's id. The first segment is the start of the main line:</p>
+<pre><code class="language-json">{
   &quot;cards&quot;: [
     {
-      &quot;type&quot;: &quot;opening&quot;,
       &quot;assertions&quot;: {
-        &quot;channels&quot;: [{ &quot;id&quot;: &quot;info.title&quot;, &quot;is&quot;: &quot;Orchard&quot; }],
-        &quot;contains&quot;: [&quot;Landing&quot;, &quot;A quiet place to begin.&quot;]
-      }
-    },
-    {
-      &quot;type&quot;: &quot;turn&quot;,
-      &quot;command&quot;: &quot;inventory&quot;,
-      &quot;assertions&quot;: {
-        &quot;contains&quot;: [&quot;brass lantern&quot;],
-        &quot;states&quot;: [&quot;player.inventory contains lantern&quot;, &quot;the brass lantern is dull&quot;, &quot;story.state = dawn&quot;]
+        &quot;channels&quot;: [
+          {
+            &quot;id&quot;: &quot;info.title&quot;,
+            &quot;is&quot;: &quot;orchard&quot;
+          }
+        ],
+        &quot;contains&quot;: [
+          &quot;Landing&quot;,
+          &quot;A quiet place to begin.&quot;
+        ]
       },
-      &quot;branches&quot;: [
-        {
-          &quot;branch&quot;: 1,
-          &quot;cards&quot;: [
-            {
-              &quot;type&quot;: &quot;turn&quot;,
-              &quot;command&quot;: &quot;rub lantern&quot;,
-              &quot;assertions&quot;: {
-                &quot;contains&quot;: [&quot;The lantern glows.&quot;],
-                &quot;states&quot;: [&quot;the brass lantern is glowing&quot;, &quot;the story is day&quot;]
-              }
-            }
-          ]
-        }
-      ]
+      &quot;id&quot;: &quot;vvbid3ss&quot;,
+      &quot;type&quot;: &quot;opening&quot;
     },
     {
-      &quot;type&quot;: &quot;turn&quot;,
-      &quot;command&quot;: &quot;north&quot;,
       &quot;assertions&quot;: {
-        &quot;exact&quot;: [&quot;Orchard&quot;, &quot;Rows of apple trees.&quot;],
-        &quot;states&quot;: [&quot;player.location = Orchard&quot;],
-        &quot;notContains&quot;: [&quot;Landing&quot;]
-      }
-    },
-    { &quot;type&quot;: &quot;turn&quot;, &quot;command&quot;: &quot;look&quot;, &quot;skip&quot;: true },
-    {
-      &quot;type&quot;: &quot;turn&quot;,
-      &quot;command&quot;: &quot;drop lantern&quot;,
-      &quot;assertions&quot;: {
-        &quot;contains&quot;: [&quot;Dropped.&quot;],
-        &quot;events&quot;: [&quot;if.event.dropped&quot;],
-        &quot;states&quot;: [&quot;lantern.location = Orchard&quot;, &quot;player.inventory not-contains lantern&quot;]
-      }
+        &quot;contains&quot;: [
+          &quot;brass lantern&quot;
+        ],
+        &quot;states&quot;: [
+          &quot;player.inventory contains lamp&quot;,
+          &quot;the brass lantern is dull&quot;,
+          &quot;story.state = dawn&quot;
+        ]
+      },
+      &quot;command&quot;: &quot;inventory&quot;,
+      &quot;id&quot;: &quot;fin4bfnx&quot;,
+      &quot;type&quot;: &quot;turn&quot;
     }
-  ]
+  ],
+  &quot;id&quot;: &quot;nfstwe2o&quot;
 }</code></pre>
-<ul><li><strong><code>seed</code></strong> pins the story's random choices, so a run is deterministic and an exact claim is a claim rather than a coin flip. Chord Writer picks it when the document is created; keep it.</li><li><strong>Cards</strong> are the steps of the play-through. The one <code>opening</code> card has no command: it carries everything the story prints before anything is typed (the prologue, the title banner, and the first look), and it is not a turn. Every <code>turn</code> card has its typed <code>command</code>, and the first of them is turn 1.</li><li><strong>Branches</strong> live <em>on the card they fork from</em>. Each branch replays the story to that card and then runs its own cards, so the main line's later cards never see the branch's changes. <code>branch</code> is a stable id, not a position.</li><li><strong><code>skip: true</code></strong> runs the turn and asserts nothing — the way to move the story along without recording a claim.</li></ul>
+<p>The tree forks at <code>inventory</code>, so the segment ends there. The branch is a file of its own, <code>pnwjgkyi.json</code>. It names the segment it grows from as its <code>parent</code>, and its <code>ordinal</code> is its place among that card's branches, counted from 1:</p>
+<pre><code class="language-json">{
+  &quot;cards&quot;: [
+    {
+      &quot;assertions&quot;: {
+        &quot;contains&quot;: [
+          &quot;The lantern glows.&quot;
+        ],
+        &quot;states&quot;: [
+          &quot;the brass lantern is glowing&quot;,
+          &quot;the story is day&quot;
+        ]
+      },
+      &quot;command&quot;: &quot;rub lantern&quot;,
+      &quot;id&quot;: &quot;cuvy4699&quot;,
+      &quot;type&quot;: &quot;turn&quot;
+    }
+  ],
+  &quot;id&quot;: &quot;pnwjgkyi&quot;,
+  &quot;ordinal&quot;: 1,
+  &quot;parent&quot;: &quot;nfstwe2o&quot;
+}</code></pre>
+<p>The main line's cards after the fork are the third file, <code>rec8kx9c.json</code>, with the same <code>parent</code> and <code>ordinal</code> 0:</p>
+<pre><code class="language-json">{
+  &quot;cards&quot;: [
+    {
+      &quot;assertions&quot;: {
+        &quot;exact&quot;: [
+          &quot;Orchard&quot;,
+          &quot;Rows of apple trees.&quot;
+        ],
+        &quot;notContains&quot;: [
+          &quot;Landing&quot;
+        ],
+        &quot;states&quot;: [
+          &quot;player.location = Orchard&quot;
+        ]
+      },
+      &quot;command&quot;: &quot;north&quot;,
+      &quot;id&quot;: &quot;pg0ch6d2&quot;,
+      &quot;type&quot;: &quot;turn&quot;
+    },
+    {
+      &quot;command&quot;: &quot;look&quot;,
+      &quot;id&quot;: &quot;alrfrdho&quot;,
+      &quot;skip&quot;: true,
+      &quot;type&quot;: &quot;turn&quot;
+    },
+    {
+      &quot;assertions&quot;: {
+        &quot;contains&quot;: [
+          &quot;Dropped.&quot;
+        ],
+        &quot;events&quot;: [
+          &quot;if.event.dropped&quot;
+        ],
+        &quot;states&quot;: [
+          &quot;lamp.location = Orchard&quot;,
+          &quot;player.inventory not-contains lamp&quot;
+        ]
+      },
+      &quot;command&quot;: &quot;drop lantern&quot;,
+      &quot;id&quot;: &quot;hucr8mg8&quot;,
+      &quot;type&quot;: &quot;turn&quot;
+    }
+  ],
+  &quot;id&quot;: &quot;rec8kx9c&quot;,
+  &quot;ordinal&quot;: 0,
+  &quot;parent&quot;: &quot;nfstwe2o&quot;
+}</code></pre>
+<ul><li><strong><code>seed</code></strong> pins the story's random choices, so a run is deterministic and an exact claim is a claim rather than a coin flip. Chord Ava sets it when the folder is first written; keep it.</li><li><strong>Cards</strong> are the steps of the play-through. The one <code>opening</code> card has no command: it carries everything the story prints before anything is typed (the prologue, the title banner, and the first look), and it is not a turn. Every <code>turn</code> card has its typed <code>command</code>, and the first of them is turn 1.</li><li><strong>Ids</strong> are given once and never change. A card keeps its <code>id</code> when a card is added above it, and a segment keeps its file name when the tree grows around it, so a change to one run of cards changes one file.</li><li><strong>Branches</strong> fork from the last card of their parent segment. Each one starts from the story as it stood after that card and then runs its own cards, so the main line's later cards never see the branch's changes.</li><li><strong><code>skip: true</code></strong> runs the turn and asserts nothing — the way to move the story along without recording a claim.</li></ul>
+<p>The files are written in one fixed form: keys in alphabetical order, a two-space indent, and one newline at the end. <code>sharpee test</code> checks the form before it runs anything. A file in any other form is named and the run exits <code>2</code>, so an edit made by hand has to keep the form exactly.</p>
 <h2 id="the-assertion-families">The assertion families</h2>
 <p>Each family is optional; a card may carry several. Every entry is one claim with its own verdict.</p>
 <table><thead><tr><th>Family</th><th>Claim</th><th>Example</th></tr></thead><tbody><tr><td><code>contains</code></td><td>the turn's prose contains this text</td><td><code>&quot;The lantern glows.&quot;</code></td></tr><tr><td><code>notContains</code></td><td>the prose does <strong>not</strong> contain it</td><td><code>&quot;Landing&quot;</code></td></tr><tr><td><code>exact</code></td><td>the turn's whole output, line by line (supersedes <code>contains</code>)</td><td><code>[&quot;Orchard&quot;, &quot;Rows of apple trees.&quot;]</code></td></tr><tr><td><code>states</code></td><td>a world fact holds after the turn</td><td><code>&quot;the brass lantern is glowing&quot;</code></td></tr><tr><td><code>events</code></td><td>the turn emitted this event type</td><td><code>&quot;if.event.dropped&quot;</code></td></tr><tr><td><code>channels</code></td><td>a channel's value (<code>is</code>) or fragments of it (<code>contains</code>)</td><td><code>{ &quot;id&quot;: &quot;info.title&quot;, &quot;is&quot;: &quot;Orchard&quot; }</code></td></tr></tbody></table>
@@ -69,9 +132,9 @@
 <p><strong><code>events</code></strong> names an event type the turn must have emitted — the standard actions' <code>if.event.*</code> types (<code>if.event.taken</code>, <code>if.event.dropped</code>, <code>if.event.went</code>, …). A Chord dispatch action's turn carries <code>chord.phrase</code> events, so pin its outcome with <code>states</code> and <code>contains</code> instead.</p>
 <p><strong><code>channels</code></strong> reads a channel by id. A dotted id is a path into a structured channel: <code>info.title</code> is the banner's title, <code>info.description</code> its description; your own <code>define channel</code> names read the same way.</p>
 <h2 id="recording-claims-automatically">Recording claims automatically</h2>
-<p>Playing in Chord Writer's Testing tab records what the story actually said as each turn's claims. Which claims it writes is the story header's <strong><code>auto-assertion:</code></strong> policy: <code>room-name-and-description</code> (the default), <code>room-description</code>, or <code>all-emitted-text</code>. Omit the field to decide claim by claim. A card with no claims and no <code>skip</code> is a failure at run time — the document never fills a gap silently.</p>
+<p>Playing in Chord Ava's Tests tab records what the story actually said as each turn's claims. Which claims it writes is the story header's <strong><code>auto-assertion:</code></strong> policy: <code>room-name-and-description</code> (the default), <code>room-description</code>, or <code>all-emitted-text</code>. Leave the field out and the default applies. A card with no claims and no <code>skip</code> is a failure at run time: a run never fills a gap silently.</p>
 <h2 id="flags">Flags</h2>
 <ul><li><strong><code>--stop-on-failure</code></strong> (<code>-s</code>) halts at the first failing card.</li><li><strong><code>--verbose</code></strong> (<code>-v</code>) prints every command's output under its verdict.</li><li><strong><code>--json</code></strong> streams one NDJSON record per event on stdout (<code>run-start</code>, <code>transcript-start</code>, <code>command-result</code>, …) for tooling; <strong><code>--capture-output</code></strong> puts each command's exact output on its record, and <strong><code>--capture-world</code></strong> adds a world snapshot.</li></ul>
-<blockquote><p><strong>One suite, one file</strong></p>
+<blockquote><p><strong>One suite, one folder</strong></p>
 <p>There are no transcript files to name, chain, or order. A shared prefix runs once; every fork is a branch on the card it forks from. <code>--chain</code> and <code>.transcript</code> arguments are refused by name so an old habit fails loudly rather than running the wrong thing.</p></blockquote>
 <p>To try a sequence of commands without recording anything, pipe them into <a href="/chord/getting-started/compose-and-run#play-in-the-terminal"><code>sharpee play</code></a>: <code>printf 'north\nlook\n' | sharpee play</code> runs both and prints what the story said.</p>

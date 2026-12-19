@@ -10,17 +10,29 @@ sharpee build
 ```text
 🔨 Building browser bundle
 
+  Story: orchard (orchard)
   ✓ Validated orchard.story (gate-clean) — source not shipped (`publish-source:` absent)
   ✓ Story IR → dist/orchard.ir.json
+  Using hand-written src/browser-entry.ts (escape hatch)
+  ✓ Embedded the compiled story IR into the bundle
   Bundling game.js...
+
+  dist/web/orchard/game.js      2.2mb ⚠️
+  dist/web/orchard/game.js.map  2.5mb
+
+⚡ Done in 71ms
   ✓ Built game.js
   ✓ Copied index.html
+  ✓ Copied index-testing.html (IDE testing surface — excluded from publish)
   ✓ Copied platform engine CSS (base, engine, decorations)
+  ✓ Wired 4 theme(s): modern-dark, retro-terminal, paper, system-6
   ✓ Copied orchard.css
 
-✅ Build complete! (game.js 1213.1 KB)
+✅ Build complete! (game.js 2300.7 KB)
+Output: dist/web/orchard/
 
-Output: dist/web/<id>/
+To test locally:
+  npx serve dist/web/orchard
 ```
 
 `dist/web/<id>/` is a self-contained, static web page: your story, the
@@ -40,12 +52,12 @@ sharpee play
 --- Play Mode ---  (/quit or /q to exit)
 
 orchard
-
+An interactive fiction adventure
+By you
 Story v0.1.0
 
 Landing
-A quiet place to begin. Doorways lead everywhere a story might go —
-for now, this landing is the whole world.
+A quiet place to begin. You might go anywhere from here — for now, this landing is the whole world.
 
 > inventory
 You are carrying:
@@ -57,30 +69,41 @@ a brass lantern
 
 Type commands at the prompt exactly as a player would; `/quit` exits.
 
-## Test with the tree document
+## Test with the test tree
 
-Your tests are one file beside the story, **`<story-id>.tests.json`**: the
-turns you played in Chord Writer's Testing tab, each with the claims it
-recorded about what the story said. `sharpee test` replays that document
-fresh from boot at the story's pinned seed:
+Your tests are a folder beside the story, **`<story-id>.tests/`**: the
+turns you played in Chord Ava's Tests tab, each with the claims it
+recorded about what the story said. A new project has no tests folder
+until you record one. `sharpee test` replays the tree fresh from boot at
+the story's pinned seed. Here the tree holds an `inventory`, an
+`examine lantern`, and a branch that drops the lantern:
 
 ```shell
 sharpee test
 ```
 
 ```text
-Tree document: orchard.tests.json (seed 42, 2 line(s))
+Test tree: orchard.tests/ (seed 42, 2 line(s))
 
-✓ opening-landing
-✓ landing · rub lantern
-6 cards passing, 16 assertions passing
-8 commands (6 authored + 2 replayed)
+✓ main line
+✓ drop lantern
+4 cards passing, 8 assertions passing
+3 commands (3 authored + 0 replayed), 1 restored at a fork
+
+Derived rule tests (ADR-356): 1 rule path
+✓ story · before the game starts
+
+Rule paths exercised: 1 / 1
+
+Endings reached: 0 / 0
+Rooms entered: 1 / 1
 ```
 
-Every card and every claim gets a verdict, and `sharpee test` exits
+The report goes on to list the words in your prose that a player cannot
+use yet. Every card and every claim gets a verdict, and `sharpee test` exits
 non-zero on any failure, so it drops straight into CI. `--stop-on-failure`
 halts at the first miss; `--json` streams the results for tooling. The
-document's shape — cards, branches, and the six claim families, including
+tree's shape — cards, branches, and the six claim families, including
 state claims spelled the way the story spells them — is on the
 [`sharpee test`](/chord/guide/tooling/sharpee-test) page. To try commands
 without recording anything, pipe them into `sharpee play`:
@@ -96,7 +119,7 @@ sharpee compose orchard.story --check
 ```
 
 ```text
-compose: orchard.story is gate-clean (--check: IR not emitted)
+compose: Chord 4.4.0 — orchard.story is gate-clean (--check: IR not emitted)
 ```
 
 `--check` runs every load-time gate and emits nothing, which makes it
@@ -104,7 +127,7 @@ the fast CI answer to "does my story still compile?". With `-o` it
 writes the compiled story IR as JSON:
 
 ```text
-compose: orchard.story loaded — 3 entities, 0 trait(s), 0 action(s)
+compose: Chord 4.4.0 — orchard.story loaded — 3 entities, 0 trait(s), 0 action(s)
 compose: IR written to orchard.ir.json
 ```
 

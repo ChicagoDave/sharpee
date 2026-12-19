@@ -1,6 +1,6 @@
-`sharpee test` replays your story's **tree document** — the one file that
-holds every test you have recorded — fresh from boot, at the story's
-pinned seed, and reports a verdict for every card and every claim.
+`sharpee test` replays your story's **test tree**, the folder that holds
+every test you have recorded, fresh from boot, at the story's pinned seed,
+and reports a verdict for every card and every claim.
 
 ```text
 sharpee test [name|dir|file.story] [--stop-on-failure|-s] [--verbose|-v] [--json] [--capture-output] [--capture-world]
@@ -8,90 +8,180 @@ sharpee test [name|dir|file.story] [--stop-on-failure|-s] [--verbose|-v] [--json
 
 Run it from the project directory (or name a registered story, a
 directory, or the `.story` file). It exits `0` when every line passed,
-`1` on any failure, `2` for a usage error or a document it cannot read,
+`1` on any failure, `2` for a usage error or a test tree it cannot read,
 and `3` when the story itself fails to load — so it drops straight into
 CI.
 
-## The tree document
+## The test tree
 
-Tests live beside your story as **`<story-id>.tests.json`**. Chord Writer's
-Testing tab writes it as you play; you can also read and edit it by hand,
-because the JSON is the single source of truth — a run evaluates exactly
-what the document says and assumes nothing.
+Tests live beside your story in a folder, **`<story-id>.tests/`**. Chord
+Ava's Tests tab writes it as you play. Every file in it is JSON you can
+read, and a run evaluates exactly what the files say and assumes nothing.
+
+```text
+orchard.tests/
+  manifest.json
+  nfstwe2o.json
+  pnwjgkyi.json
+  rec8kx9c.json
+```
+
+`manifest.json` holds what is true of the whole tree:
 
 ```json
 {
-  "version": 1,
-  "story": "orchard",
   "seed": 42,
+  "story": "orchard",
+  "version": 3
+}
+```
+
+Every other file is one **segment**: a run of cards with no fork inside
+it, in a file named by the segment's id. The first segment is the start of
+the main line:
+
+```json
+{
   "cards": [
     {
-      "type": "opening",
       "assertions": {
-        "channels": [{ "id": "info.title", "is": "Orchard" }],
-        "contains": ["Landing", "A quiet place to begin."]
-      }
-    },
-    {
-      "type": "turn",
-      "command": "inventory",
-      "assertions": {
-        "contains": ["brass lantern"],
-        "states": ["player.inventory contains lantern", "the brass lantern is dull", "story.state = dawn"]
+        "channels": [
+          {
+            "id": "info.title",
+            "is": "orchard"
+          }
+        ],
+        "contains": [
+          "Landing",
+          "A quiet place to begin."
+        ]
       },
-      "branches": [
-        {
-          "branch": 1,
-          "cards": [
-            {
-              "type": "turn",
-              "command": "rub lantern",
-              "assertions": {
-                "contains": ["The lantern glows."],
-                "states": ["the brass lantern is glowing", "the story is day"]
-              }
-            }
-          ]
-        }
-      ]
+      "id": "vvbid3ss",
+      "type": "opening"
     },
     {
-      "type": "turn",
-      "command": "north",
       "assertions": {
-        "exact": ["Orchard", "Rows of apple trees."],
-        "states": ["player.location = Orchard"],
-        "notContains": ["Landing"]
-      }
-    },
-    { "type": "turn", "command": "look", "skip": true },
-    {
-      "type": "turn",
-      "command": "drop lantern",
-      "assertions": {
-        "contains": ["Dropped."],
-        "events": ["if.event.dropped"],
-        "states": ["lantern.location = Orchard", "player.inventory not-contains lantern"]
-      }
+        "contains": [
+          "brass lantern"
+        ],
+        "states": [
+          "player.inventory contains lamp",
+          "the brass lantern is dull",
+          "story.state = dawn"
+        ]
+      },
+      "command": "inventory",
+      "id": "fin4bfnx",
+      "type": "turn"
     }
-  ]
+  ],
+  "id": "nfstwe2o"
+}
+```
+
+The tree forks at `inventory`, so the segment ends there. The branch is a
+file of its own, `pnwjgkyi.json`. It names the segment it grows from as its
+`parent`, and its `ordinal` is its place among that card's branches,
+counted from 1:
+
+```json
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The lantern glows."
+        ],
+        "states": [
+          "the brass lantern is glowing",
+          "the story is day"
+        ]
+      },
+      "command": "rub lantern",
+      "id": "cuvy4699",
+      "type": "turn"
+    }
+  ],
+  "id": "pnwjgkyi",
+  "ordinal": 1,
+  "parent": "nfstwe2o"
+}
+```
+
+The main line's cards after the fork are the third file, `rec8kx9c.json`,
+with the same `parent` and `ordinal` 0:
+
+```json
+{
+  "cards": [
+    {
+      "assertions": {
+        "exact": [
+          "Orchard",
+          "Rows of apple trees."
+        ],
+        "notContains": [
+          "Landing"
+        ],
+        "states": [
+          "player.location = Orchard"
+        ]
+      },
+      "command": "north",
+      "id": "pg0ch6d2",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "alrfrdho",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dropped."
+        ],
+        "events": [
+          "if.event.dropped"
+        ],
+        "states": [
+          "lamp.location = Orchard",
+          "player.inventory not-contains lamp"
+        ]
+      },
+      "command": "drop lantern",
+      "id": "hucr8mg8",
+      "type": "turn"
+    }
+  ],
+  "id": "rec8kx9c",
+  "ordinal": 0,
+  "parent": "nfstwe2o"
 }
 ```
 
 - **`seed`** pins the story's random choices, so a run is deterministic and
-  an exact claim is a claim rather than a coin flip. Chord Writer picks it
-  when the document is created; keep it.
+  an exact claim is a claim rather than a coin flip. Chord Ava sets it when
+  the folder is first written; keep it.
 - **Cards** are the steps of the play-through. The one `opening` card has
   no command: it carries everything the story prints before anything is
   typed (the prologue, the title banner, and the first look), and it is
   not a turn. Every `turn` card has its typed `command`, and the first of
   them is turn 1.
-- **Branches** live *on the card they fork from*. Each branch replays the
-  story to that card and then runs its own cards, so the main line's later
-  cards never see the branch's changes. `branch` is a stable id, not a
-  position.
+- **Ids** are given once and never change. A card keeps its `id` when a
+  card is added above it, and a segment keeps its file name when the tree
+  grows around it, so a change to one run of cards changes one file.
+- **Branches** fork from the last card of their parent segment. Each one
+  starts from the story as it stood after that card and then runs its own
+  cards, so the main line's later cards never see the branch's changes.
 - **`skip: true`** runs the turn and asserts nothing — the way to move the
   story along without recording a claim.
+
+The files are written in one fixed form: keys in alphabetical order, a
+two-space indent, and one newline at the end. `sharpee test` checks the
+form before it runs anything. A file in any other form is named and the
+run exits `2`, so an edit made by hand has to keep the form exactly.
 
 ## The assertion families
 
@@ -136,12 +226,12 @@ its description; your own `define channel` names read the same way.
 
 ## Recording claims automatically
 
-Playing in Chord Writer's Testing tab records what the story actually said
+Playing in Chord Ava's Tests tab records what the story actually said
 as each turn's claims. Which claims it writes is the story header's
 **`auto-assertion:`** policy: `room-name-and-description` (the default),
-`room-description`, or `all-emitted-text`. Omit the field to decide claim
-by claim. A card with no claims and no `skip` is a failure at run time —
-the document never fills a gap silently.
+`room-description`, or `all-emitted-text`. Leave the field out and the
+default applies. A card with no claims and no `skip` is a failure at run
+time: a run never fills a gap silently.
 
 ## Flags
 
@@ -152,7 +242,7 @@ the document never fills a gap silently.
   **`--capture-output`** puts each command's exact output on its record, and
   **`--capture-world`** adds a world snapshot.
 
-<Callout title="One suite, one file">
+<Callout title="One suite, one folder">
   There are no transcript files to name, chain, or order. A shared prefix
   runs once; every fork is a branch on the card it forks from. `--chain`
   and `.transcript` arguments are refused by name so an old habit fails

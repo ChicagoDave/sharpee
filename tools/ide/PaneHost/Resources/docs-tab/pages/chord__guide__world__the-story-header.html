@@ -23,10 +23,10 @@ theme, template, themes, default-theme, storage-prefix, publish-source</code></p
   title: The Folly at Fernhill
   id: fernhill
   publish-source: yes</code></pre>
-<p>The field lives in the story, not in a build setting, so publishing from Chord Writer and publishing from the command line produce the same artifact. Your source ships under its own name — <code>fernhill.story</code>, not a generic one — alongside any <code>import</code>ed <code>.chord</code> fragments, so whoever receives it can compile what you sent.</p>
+<p>The field lives in the story, not in a build setting, so publishing from Chord Ava and publishing from the command line produce the same artifact. Your source ships under its own name — <code>fernhill.story</code>, not a generic one — alongside any <code>import</code>ed <code>.chord</code> fragments, so whoever receives it can compile what you sent.</p>
 <h3 id="feelies-travel-too">Feelies travel too</h3>
 <p>Anything in a <code>feelies/</code> folder beside your story is copied into the published artifact, folder and all. Feelies are the things a player opens rather than the things your story consumes: a map, a letter, a newspaper clipping. That is what separates <code>feelies/</code> from <code>assets/</code> — assets are media the story itself plays or renders, and they land flat beside the page; feelies stay in <code>feelies/</code>.</p>
-<p>Create the folder when you have something to put in it. Chord Writer shows it as its own <strong>Feelies</strong> group in the project tree.</p>
+<p>A new project starts with an empty <code>feelies/</code> folder beside the story.</p>
 <h3 id="prose-fields-take-a-phrase-name-or-literal-text">Prose fields take a phrase name or literal text</h3>
 <p><code>prologue:</code> and <code>description:</code> classify their value structurally: a lone kebab-case word is <strong>always</strong> read as the name of a phrase, and anything else is literal prose. There is no resolve-if-it-exists rule to be caught out by.</p>
 <pre><code class="language-chord">story

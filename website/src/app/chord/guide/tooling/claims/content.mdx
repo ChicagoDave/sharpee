@@ -126,8 +126,8 @@ larger budget, and the count says how much tighter it can be.
 A claim can also be written after the fact. When a played line of your test
 tree reaches a state worth keeping, lock it: the claim is written into the
 fragment for you, and its `needs` set is proposed from the line that
-reached it rather than typed. In Chord Writer, every typed turn's card has
-a **Lock…** button: it lists the facts that are true after that turn and
+reached it rather than typed. In Chord Ava's Tests tab, every typed turn's
+card has a **Lock…** button: it lists the facts that are true after that turn and
 were not true at boot, you pick one, and a sheet shows the proposed name
 and the three lists as chips, with the things the claim cannot depend on
 struck through and off. **Keep** writes the claim and pins it on the card.
@@ -173,6 +173,6 @@ broken claim is loud. The claims report then says where the claim stands
 without the lock. If another line still reaches it, `HELD … by line …`
 with the broken lock named beside it; if no line does, `not reached by any
 line` followed by the walk's verdict. Those verdicts still never change
-the exit code. In Chord Writer the same run fills the claims section under
-the derived rules, one row per claim with its verdict and the report's
+the exit code. In Chord Ava the same run fills the **Claims** tab of the
+Test run log, one row per claim with its verdict and the report's
 sentence, and a lock's line visits the card it was taken on.
