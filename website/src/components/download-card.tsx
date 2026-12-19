@@ -54,8 +54,8 @@ type Download = {
 // From 3.0.1 there is a Windows file too, which tools/ide/package-avalonia-
 // windows.sh names ChordAva-<version>-x86_64-Setup.exe on the Windows PC and
 // tools/ide/release-avalonia-windows.sh collects on the Mac.
-// Measured from the 3.0.1 release folder of 2026-12-14: 110,997,762 bytes
-// (arm64), 118,783,598 (Intel), 118,231,232 (Windows) and 113,236,472 (Linux).
+// Measured from the 3.1.0 release folder of 2026-12-18: 112,885,908 bytes
+// (arm64), 120,608,852 (Intel), 118,750,088 (Windows) and 113,662,456 (Linux).
 // macOS 12 is the minimum the packaged .NET runtime declares (minos 12.0).
 
 /**
@@ -63,8 +63,8 @@ type Download = {
  * a `sha256sum` check. The requirement line names only the distribution
  * releases the packed app was launched on: Ubuntu 22.04, 24.04 and 26.04, and
  * Debian 12 and 13. Ubuntu 22.04 joined at 2.0.2, which is the first release
- * that starts there (#885; named on David's ruling, 2026-12-04). For 3.0.1 the
- * basis is the release run's survey of 2026-12-14, which launched the file's
+ * that starts there (#885; named on David's ruling, 2026-12-04). For 3.1.0 the
+ * basis is the release run's survey of 2026-12-18, which launched the file's
  * unpacked contents in a container of each of the five. The survey never
  * starts the AppImage file itself (tools/ide/linux/run-in-container.sh says
  * why), and #887 still asks for that on a real 22.04 system.
@@ -76,8 +76,8 @@ const LINUX: Download & { sha256: string; packageName: string } = {
   label: "Linux",
   requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+",
   format: ".AppImage",
-  size: "113 MB",
-  sha256: "57465c99aa20dbaa3f30fbba6a762d9e9342484d5de015f821a4bbeff1b4799e",
+  size: "114 MB",
+  sha256: "3af6d688888bab77e36734ba8a697d787f12fccfbe2eec2821bac467e9ca95c6",
   packageName: "libwebkit2gtk-4.1-0",
 };
 
@@ -85,7 +85,7 @@ const LINUX: Download & { sha256: string; packageName: string } = {
  * The Windows download. Signed (Azure Trusted Signing; ADR-412), so the page
  * publishes no checksum for it, as it publishes none for the notarized disk
  * images. The requirement line names only the Windows the installed file ran
- * on: 64-bit Windows 11 (build 26100, in Windows Sandbox, on 2026-12-14). It
+ * on: 64-bit Windows 11 (build 26100, in Windows Sandbox, on 2026-12-18). It
  * has not been run on Windows 10 or on Windows on ARM, so neither is named.
  */
 const WINDOWS: Download = {
@@ -93,7 +93,7 @@ const WINDOWS: Download = {
   label: "Windows",
   requirement: "64-bit · Windows 11",
   format: ".exe",
-  size: "118 MB",
+  size: "119 MB",
 };
 
 /**
@@ -107,14 +107,14 @@ const DOWNLOADS: Download[] = [
     label: "Apple silicon",
     requirement: "M1 or later · macOS 12+",
     format: ".dmg",
-    size: "111 MB",
+    size: "113 MB",
   },
   {
     file: `ChordAva-${versions.chordWriter}-x86_64.dmg`,
     label: "Intel",
     requirement: "Intel Mac · macOS 12+",
     format: ".dmg",
-    size: "119 MB",
+    size: "121 MB",
   },
   WINDOWS,
   LINUX,
