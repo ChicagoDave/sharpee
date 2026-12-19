@@ -1,19 +1,34 @@
 <p><code>create</code> puts one entity into the world. The name after <code>create</code> is the entity's display name; its internal ID is derived mechanically (words lowercased and joined with hyphens, the leading article stripped, so <code>the Potting Shed</code> becomes <code>potting-shed</code>). You never write IDs; you always refer to things by name.</p>
-<pre><code class="language-chord">create the watering can
+<pre><code class="language-chord">create the watering can aka can, tin can, sprinkler
   a thing, singular
-  aka can, tin can, sprinkler
   in the Potting Shed
 
   A dented tin watering can with a long spout.</code></pre>
-<p><code>aka</code> adds aliases. When a name is referenced anywhere else in the story, resolution tries the exact name first, then an exact alias, then a unique in-order word subset (<code>the can</code> finds <code>the watering can</code> if nothing else matches). Ambiguity or a miss is a load error with a suggestion; Chord never guesses.</p>
-<p>The kind line can ride the <code>create</code> line after a comma. <code>create the watering can, a thing, singular</code> is the same block as the two lines above, and it works for every kind: a room, a region, a person. The kind still leads the block, a trait can follow it on the same line (<code>a thing, switchable</code>), and everything else stays on its own line:</p>
-<pre><code class="language-chord">create the Potting Shed, a room
+<p><code>aka</code> adds aliases. They follow the name on the <code>create</code> line, separated by commas. When a name is referenced anywhere else in the story, resolution tries the exact name first, then an exact alias, then a unique in-order word subset (<code>the can</code> finds <code>the watering can</code> if nothing else matches). Ambiguity or a miss is a load error with a suggestion; Chord never guesses.</p>
+<p>The <code>create</code> line holds the name and its <code>aka</code> words and nothing else. The kind is the next line, and it leads the block: a room, a region, a person, a thing. A trait can follow the kind on the same line (<code>a thing, singular, switchable</code>), and everything else has a line of its own:</p>
+<pre><code class="language-chord">create the Potting Shed
+  a room
 
   Clay pots in stacks, and a smell of damp earth.
 
-create the watering can, a thing, singular
-  aka can, tin can, sprinkler
+create the watering can aka can, tin can, sprinkler
+  a thing, singular
   in the Potting Shed
 
   A dented tin watering can with a long spout.</code></pre>
-<p>A name cannot contain a comma, so the first comma ends it. Words after the kind that are not a trait are an error that quotes them, so a stray <code>create the Den, a room by the sea</code> never loses its tail in silence.</p>
+<p>Two older forms were removed in Chord 4.3.0: a kind written on the <code>create</code> line, as in <code>create the Potting Shed, a room</code>, and an <code>aka</code> line inside the block. The compiler refuses each one with a message that shows the form to write.</p>
+<h2 id="singular-or-plural">Singular or plural</h2>
+<p>Every thing and every door says whether its name is written <code>singular</code> or <code>plural</code>. The word follows the kind. A room, a region and an expanse say neither, and a person may say it or leave it out.</p>
+<pre><code class="language-chord">create the clay pots aka pots
+  a thing, plural
+  in the Potting Shed
+
+  A stack of clay pots, none of them whole.</code></pre>
+<p>Chord works out the other form of the name by the ordinary English rule, so the player can type TAKE POT or TAKE POTS and mean the same thing. Each <code>aka</code> word with an ordinary ending gets its other form the same way. A thing declared with neither word is a compile error that names it, and the error carries a fix that adds the word.</p>
+<p>Where the rule cannot tell the other form, the compiler says so and asks you to write it. Give the whole name in its other form after <code>of</code>:</p>
+<pre><code class="language-chord">create the field mice
+  a thing, plural of field mouse
+  in the Potting Shed
+
+  Three field mice, watching you from behind the pots.</code></pre>
+<p>A thing declared singular writes <code>singular of</code> and its plural in the same way: <code>a thing, singular of geese</code> for a goose.</p>

@@ -23,9 +23,8 @@
   end on
 end trait</code></pre>
 <p>A <code>create</code> block owns a score specific to that one entity, and here is the payoff of owner-scoping. The damask rose and the moss rose both declare <code>score deadheaded worth 5</code>, and those are <em>two different scores</em>, one per rose, because each is owned by its own entity:</p>
-<pre><code class="language-chord">create the damask rose
-  aka damask
-  a thing, prunable
+<pre><code class="language-chord">create the damask rose aka damask
+  a thing, singular, prunable
   in the Rose Border
   score deadheaded worth 5
 
@@ -52,6 +51,10 @@ end trait</code></pre>
 <pre><code class="language-chord">  use scoring, announce all
     rank &quot;Curious Visitor&quot; at 0
     rank &quot;Attentive Guest&quot; at 40 says settled-in
-    rank &quot;Master of the Folly&quot; at 120</code></pre>
+    rank &quot;Master of the Folly&quot; at 120
+
+define phrases en-US
+  settled-in:
+    You are beginning to know your way around Fernhill.</code></pre>
 <p>The threshold is absolute points, never a percentage of the maximum. A story that raises its ceiling mid-game would otherwise demote players who had earned nothing and lost nothing. <code>says &lt;key&gt;</code> names a phrase from your own <code>phrases</code> block, spoken on the turn the rung is crossed. A rung with no <code>says</code> speaks an overridable platform line, and <code>announce silent</code> turns announcements off.</p>
 <p>The <code>announce</code> mode sets how a single award that crosses several rungs at once reads. <code>all</code> reports each crossing in order, <code>collapsed</code> reports only the top rung, <code>combined</code> speaks one line for the whole span, and <code>silent</code> says nothing while the crossing still happens.</p>

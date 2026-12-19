@@ -5,38 +5,74 @@ lowercased and joined with hyphens, the leading article stripped, so
 always refer to things by name.
 
 ```chord
-create the watering can
+create the watering can aka can, tin can, sprinkler
   a thing, singular
-  aka can, tin can, sprinkler
   in the Potting Shed
 
   A dented tin watering can with a long spout.
 ```
 
-`aka` adds aliases. When a name is referenced anywhere else in the
+`aka` adds aliases. They follow the name on the `create` line, separated
+by commas. When a name is referenced anywhere else in the
 story, resolution tries the exact name first, then an exact alias, then
 a unique in-order word subset (`the can` finds `the watering can` if
 nothing else matches). Ambiguity or a miss is a load error with a
 suggestion; Chord never guesses.
 
-The kind line can ride the `create` line after a comma. `create the
-watering can, a thing, singular` is the same block as the two lines above, and it
-works for every kind: a room, a region, a person. The kind still leads
-the block, a trait can follow it on the same line (`a thing,
-switchable`), and everything else stays on its own line:
+The `create` line holds the name and its `aka` words and nothing else.
+The kind is the next line, and it leads the block: a room, a region, a
+person, a thing. A trait can follow the kind on the same line (`a thing,
+singular, switchable`), and everything else has a line of its own:
 
 ```chord
-create the Potting Shed, a room
+create the Potting Shed
+  a room
 
   Clay pots in stacks, and a smell of damp earth.
 
-create the watering can, a thing, singular
-  aka can, tin can, sprinkler
+create the watering can aka can, tin can, sprinkler
+  a thing, singular
   in the Potting Shed
 
   A dented tin watering can with a long spout.
 ```
 
-A name cannot contain a comma, so the first comma ends it. Words after
-the kind that are not a trait are an error that quotes them, so a stray
-`create the Den, a room by the sea` never loses its tail in silence.
+Two older forms were removed in Chord 4.3.0: a kind written on the
+`create` line, as in `create the Potting Shed, a room`, and an `aka` line
+inside the block. The compiler refuses each one with a message that shows
+the form to write.
+
+## Singular or plural
+
+Every thing and every door says whether its name is written `singular` or
+`plural`. The word follows the kind. A room, a region and an expanse say
+neither, and a person may say it or leave it out.
+
+```chord
+create the clay pots aka pots
+  a thing, plural
+  in the Potting Shed
+
+  A stack of clay pots, none of them whole.
+```
+
+Chord works out the other form of the name by the ordinary English
+rule, so the player can type TAKE POT or TAKE POTS and mean the same
+thing. Each `aka` word with an ordinary ending gets its other form the
+same way. A thing declared
+with neither word is a compile error that names it, and the error carries
+a fix that adds the word.
+
+Where the rule cannot tell the other form, the compiler says so and asks
+you to write it. Give the whole name in its other form after `of`:
+
+```chord
+create the field mice
+  a thing, plural of field mouse
+  in the Potting Shed
+
+  Three field mice, watching you from behind the pots.
+```
+
+A thing declared singular writes `singular of` and its plural in the same
+way: `a thing, singular of geese` for a goose.

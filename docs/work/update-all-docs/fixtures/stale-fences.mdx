@@ -1,0 +1,110 @@
+# A fixture for fence-census.cjs
+
+This file is not a page. It holds one fence for each kind of finding the
+census script exists to report, and one fence that is correct. The script
+must exit 1 on this file and name every finding listed below.
+
+## 1. An `aka` body line
+
+Must report `parse.removed-aka-line`.
+
+```chord
+create the Potting Shed
+  a room
+
+  Clay pots in stacks, and a smell of damp earth.
+
+create the watering can
+  a thing, singular
+  aka can, tin can
+  in the Potting Shed
+
+  A dented tin watering can with a long spout.
+```
+
+## 2. A folded kind
+
+Must report `parse.removed-folded-kind`.
+
+```chord
+create the Potting Shed, a room
+
+  Clay pots in stacks, and a smell of damp earth.
+```
+
+## 3. A thing with no number
+
+Must report `analysis.singular-plural-missing`.
+
+```chord
+create the Potting Shed
+  a room
+
+  Clay pots in stacks, and a smell of damp earth.
+
+create the trowel
+  a thing
+  in the Potting Shed
+
+  A trowel with a split handle.
+```
+
+## 4. A rank that names a phrase nobody declared
+
+Must report `analysis.missing-phrase` as a phrase name finding.
+
+```chord
+story
+  title: Ranks
+  authors:
+    T
+  id: ranks
+  story-version: 0.0.1
+  use scoring
+    rank "Gardener" at 1 says rank-gardener
+```
+
+## 5. A hunger band that names a phrase nobody declared
+
+Must report `analysis.missing-phrase` as a phrase name finding.
+
+```chord
+story
+  title: Bands
+  authors:
+    T
+  id: bands
+  story-version: 0.0.1
+  use hunger
+    grows 1 each turn
+    peckish at 50 says getting-hungry
+    fatal at 500
+```
+
+## 6. A channel that returns a phrase nobody declared
+
+Must report `analysis.missing-phrase` as a phrase name finding.
+
+```chord
+define channel hours
+  mode replace
+  return phrase opening-hours from shop-bell-rung
+end channel
+```
+
+## 7. A correct fence
+
+Must report nothing.
+
+```chord
+create the Potting Shed
+  a room
+
+  Clay pots in stacks, and a smell of damp earth.
+
+create the watering can aka can, tin can
+  a thing, singular
+  in the Potting Shed
+
+  A dented tin watering can with a long spout.
+```

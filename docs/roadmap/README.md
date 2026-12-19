@@ -17,11 +17,11 @@ it means.
 | # | Item | Status | Built? | Target |
 |---|------|--------|--------|--------|
 | [001](./roadmap-001.md) | Sharpee and Chord Temporal Controls | DRAFT | none | TBD |
-| [002](./roadmap-002.md) | The character model in Chord | DRAFT | none | TBD |
+| [002](./roadmap-002.md) | The character model in Chord | SHIPPED | yes | shipped 2026-08-18 |
 | [003](./roadmap-003.md) | Visual novel client | DRAFT | none | TBD |
 | [004](./roadmap-004.md) | Screen reader client | ACCEPTED | none | TBD |
 | [005](./roadmap-005.md) | Multi-user website *(name TBD)* | ACCEPTED | archived | TBD |
-| [006](./roadmap-006.md) | Native Windows IDE | PROPOSED | none | TBD |
+| [006](./roadmap-006.md) | Native Windows IDE | SHIPPED | yes | shipped 2026-12-14 |
 | [007](./roadmap-007.md) | Choice-based (CYOA) mode | PROPOSED | none | TBD |
 
 ---

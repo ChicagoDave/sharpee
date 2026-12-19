@@ -6,7 +6,7 @@ distinguished by the article: `a room` and `a supporter` are kind nouns
 
 ```chord
 create the workbench
-  a supporter, scenery
+  a supporter, singular, scenery
   holds 3
   in the Root Cellar
 
@@ -20,7 +20,7 @@ when closed is `transparent`:
 
 ```chord
 create the specimen jar
-  a container, openable, transparent
+  a container, singular, openable, transparent
   holds 2
   in the Hold
 
@@ -38,7 +38,7 @@ one:
 
 ```chord
 create the loaf
-  a thing, edible
+  a thing, singular of loaves, edible
   servings 3
   in the Root Cellar
 
@@ -78,10 +78,9 @@ list ("The guidance selector goes to ceres, titan, or kepler"). `settable`
 without a `states, reversible:` line is an error that names the line.
 
 ```chord
-create the guidance selector
-  a thing, scenery, settable
+create the guidance selector aka selector, dial
+  a thing, singular, scenery, settable
   in the Cockpit
-  aka selector, dial
   states, reversible: ceres, titan, kepler
 
   A three-position selector under the viewport.
@@ -104,9 +103,8 @@ The examples on this page leave the definitions out; they are written with
 variants.
 
 ```chord
-create the straw bale
-  aka bale, twine
-  a thing, cuttable with the rusty knife
+create the straw bale aka bale, twine
+  a thing, singular, cuttable with the rusty knife
   in the Potting Shed
   states: bound, loose
 
@@ -133,7 +131,7 @@ create the courier
   counter credits starts 5
 
 create the ration bar
-  a thing, costs 3 credits
+  a thing, singular, costs 3 credits
   in the canteen kiosk
 
   after the player buying
@@ -152,7 +150,7 @@ frees it.
 
 ```chord
 create the route placard
-  a thing, attached to the sorting machine, detachable
+  a thing, singular, attached to the sorting machine, detachable
   in the Sorting Room
 ```
 
@@ -169,10 +167,10 @@ lamp is lit` reads whether it is giving light right now.
 
 ```chord
 create the blackout lantern
-  a thing, light-source with the flint striker, starts unlit
+  a thing, singular, light-source with the flint striker, starts unlit
 
 create the work lamp
-  a container, light-source, switchable, powered by the power cell
+  a container, singular, light-source, switchable, powered by the power cell
 ```
 
 A person can see in the dark: `night-vision` lets them examine and take
@@ -191,7 +189,7 @@ it, write `after the player breaking` in the thing's block (see
 
 ```chord
 create the sample jar
-  a container, transparent, breakable, fragile
+  a container, singular, transparent, breakable, fragile
   in the Sorting Room
 
   after the player breaking
@@ -203,9 +201,8 @@ A trait can be conditional: `while` puts it under the control of a
 condition, live at play time.
 
 ```chord
-create the Root Cellar
+create the Root Cellar aka cellar
   a room, dark while the oil lantern is not lit
-  aka cellar
 
   Earthen walls swallow what little light there is.
 ```

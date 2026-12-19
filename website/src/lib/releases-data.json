@@ -1,6 +1,62 @@
 {
   "releases": [
     {
+      "version": "5.8.2",
+      "title": "brackets in prose, and a story's own style names",
+      "status": "PUBLISHED",
+      "published": "2026-12-18",
+      "chord": "4.4.0",
+      "tracesTo": "#927 · #928 · #932 · #943 · #945",
+      "summary": "Chord 4.4.0. Prose can now carry brackets that style the words inside them, [name:words], and a story can register style names of its own in a new block, define browser classes. The prologue in the story header is read the way a phrase is, so line breaks and markers work in it. A variant of a phrase is filled in the way a one-text phrase is. And the compiler now checks three more places where a phrase is named.",
+      "notes": [
+        "Brackets in prose. [name:words] prints its words in the style name. [name=value:words] gives the style a value. [br] is a line break and [p] is a blank line. Brackets nest, and a marker can stand inside one. To print a bracket or a backslash as itself, write \\[, \\] or \\\\.",
+        "Where brackets are read. In every phrase, every description and the prologue. They are not read in the text of a verbatim phrase or in a name. On the command line the words print without the style.",
+        "A story registers its own style names. A new top-level block lists them, one to a line: define browser classes, the names, then end classes. The story's stylesheet says what each one looks like. A name is lowercase letters, digits and hyphens, and starts with a letter. The block refuses a name spelt any other way, a name the platform already has, a name listed twice, a name beginning sharpee-, and a second block.",
+        "A bracket with an unknown name is an error. A bracket whose name is neither one of the platform's nor one the story lists reports analysis.bracket-unregistered on its line. A bracket with no colon, other than [br] and [p], is not a style bracket and prints as typed.",
+        "The prologue is read as a phrase. In prose under prologue:, {br} is a line break, where it used to print as its five characters. A prologue that names a phrase gets that phrase's verbatim lines and its variants.",
+        "A variant is filled in. In a phrase with several texts, a marker such as {the thing} or {You} is filled in, where it used to print its braces. A nothing variant is empty in a phrasebook entry and in a changed message too. A phrase written with or and no strategy word cycles through its texts. A marker other than {br} where nothing can fill it in, in a present phrase or in a phrase set into a room's description, is the new compile error analysis.marker-unbindable.",
+        "Three more places check a phrase name. A rank's says, a hunger band's says and a channel's return phrase must each name a phrase the story declares. A name that matches none reports analysis.missing-phrase. These compiled before.",
+        "Authors and credits print as typed. The banner prints the header's authors and credit lines as plain text.",
+        "The compiled story format moved. It is now story language 8. A story compiled before this release is refused when it is loaded, and compiling it again clears that.",
+        "For TypeScript code. @sharpee/text-blocks now holds the one reader of brackets, readBrackets, with the platform's list of names, the check of a story's own list (checkBrowserClassNames), and the rule for reading prose as plain text (extractPlainText)."
+      ]
+    },
+    {
+      "version": "5.8.1",
+      "title": "repairs to the testing tools",
+      "status": "PUBLISHED",
+      "published": "2026-12-12",
+      "chord": "4.3.0",
+      "tracesTo": "ADR-411 · #882",
+      "summary": "A small release for the tools around a story. The Chord language stays at 4.3.0, no grammar changed, and no story stops compiling. The report on a story's writing reads more plainly, and the world index says which things are scenery. Chord Ava 3.0.0 was released with this version.",
+      "notes": [
+        "The writing report closes in plain words. The note under the report from sharpee test and sharpee lens examinable now says that each finding was really typed into your story, in the room as it is when a player first walks in, and that a clean list is not proof, because rooms the check could not walk to and text that only shows in other states were not checked.",
+        "The world index marks scenery. Every declaration in the output of sharpee world-index carries scenery, true or false, so a tool can tell prose that describes scenery from prose that describes an item. The document's schema is now world-index/5.",
+        "The rooms a walk reached are listed in a stated order. The order is the same as before. It no longer depends on the machine's language settings.",
+        "The compiled story format did not move. It is still story language 7."
+      ]
+    },
+    {
+      "version": "5.8.0",
+      "title": "every thing says whether its name is singular or plural",
+      "status": "PUBLISHED",
+      "published": "2026-12-02",
+      "chord": "4.3.0",
+      "tracesTo": "#835 · #870",
+      "summary": "Two changes to the Chord language, and both stop an existing story compiling until its source is updated. Every thing and door now declares singular or plural, so the story knows both forms of each name and a player can use either. And a thing's other names moved onto its create line: create the jars aka crocks, pots. The aka line inside the block, and a kind written on the create line, are removed forms.",
+      "notes": [
+        "A thing or a door declares singular or plural. The word goes with the kind, as in a thing, singular. A person may declare it and does not have to. A thing with neither is the compile error analysis.singular-plural-missing.",
+        "Chord works out the other form by rule, or you write it. A bare singular or plural takes the ordinary English ending. Where the rule cannot tell, as with mercenaries, the compiler reports analysis.singular-plural-unsafe-ending and you write plural of mercenary, or singular of <the plural> for a thing declared singular.",
+        "The player can use either form. A thing answers to its singular and to its plural. A form you wrote outranks one worked out by rule when two things could match.",
+        "Other names go on the create line. create the watering can aka can, tin can, and rooms Cell 1 to 3 aka cell for a group of rooms. The create line holds the name and its aka words and nothing else, so the kind is the next line.",
+        "Two forms are removed. An aka line in the body of a block reports parse.removed-aka-line. A kind on the create line, as in create the Potting Shed, a room, reports parse.removed-folded-kind. Each message shows the form to write.",
+        "Problems that carry a fix. A missing singular or plural comes with an edit that adds it. Chord Ava offers that edit as a button on the problem.",
+        "sharpee test reports on the writing. After the test lines, a run walks to every room a player can reach, types examine for each noun in the prose shown there, in both numbers, and lists the phrases the story could not answer and the things that answer with no text. These are things to look at. They never fail the run.",
+        "sharpee lens examinable runs that report by itself. sharpee world-index reads a .story file and places each noun at its own line. Both refuse a story whose language has no noun extractor; English has one.",
+        "The compiled story format did not move. It is story language 7, as in 5.7.1."
+      ]
+    },
+    {
       "version": "5.7.1",
       "title": "an emit prints nothing",
       "status": "PUBLISHED",

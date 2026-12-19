@@ -24,22 +24,26 @@
   Apple trees stand in crooked rows.</code></pre>
 <h2 id="exits-on-one-line">Exits on one line</h2>
 <p>A room with several exits can list them on one <code>exits:</code> line, separated by commas. Each is the same <code>&lt;direction&gt; to &lt;room&gt;</code> as a single line, with <code>through &lt;door&gt;</code> allowed, and a plain <code>exits:</code> line infers the return exits just as single lines do. <code>exits, one-way:</code> makes every exit on the line one-way, which is how a port of an older game transcribes its exit table exactly, with no phantom ways back. A blocked exit keeps its own line beside the <code>exits:</code> line and guards that one direction:</p>
-<pre><code class="language-chord">create the Mine Entrance, a room
+<pre><code class="language-chord">create the Mine Entrance
+  a room
   exits, one-way: northeast to the Upper Tunnel, southeast to the Lower Tunnel, up to the Mine
   down is blocked: too-dark
 
   You are at the entrance to an abandoned mine. A dark corridor is below.
 
-create the Upper Tunnel, a room
+create the Upper Tunnel
+  a room
   exits: south to the Lower Tunnel
 
   A tunnel, sloping down.
 
-create the Lower Tunnel, a room
+create the Lower Tunnel
+  a room
 
   A tunnel, going nowhere.
 
-create the Mine, a room
+create the Mine
+  a room
 
   The mine proper: timber, damp, and silence.
 
@@ -96,11 +100,11 @@ create the Cable Trench
   east is blocked while the dock door is sealed: dock-sealed
 
 create the mail trolley
-  a thing, pushable
+  a thing, singular, pushable
   in the Sorting Room</code></pre>
 <p>The thing can say its own ways instead, as room pairs, in a <code>pushing</code> block. <code>between</code> is both ways, <code>from … to</code> one way, and every row must name an exit the first room already has to the second, so the block can never disagree with the map. The room's <code>admits pushing</code> admits every pushable thing; the block admits this one, and the two coexist (a trolley with a block beside a boulder without one, on the same door):</p>
 <pre><code class="language-chord">create the mail trolley
-  a thing, pushable
+  a thing, singular, pushable
   in the Sorting Room
 
   pushing

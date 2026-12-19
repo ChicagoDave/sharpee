@@ -9,7 +9,7 @@
       "targetDate": "TBD",
       "targetSharpee": "TBD",
       "targetChord": "TBD",
-      "tracesTo": "docs/work/temporal-controls/README.md (umbrella) · issue #263 · ADR-315 · ADR-316 · ADR-317",
+      "tracesTo": "docs/work/archive/temporal-controls/README.md (umbrella) · issue #263 · ADR-315 · ADR-316 · ADR-317",
       "summary": "Who controls time in a Sharpee story: whether a command advances the clock, by how much, in what order the turn's work happens, and how much of that a Chord author can say."
     },
     {
@@ -63,14 +63,14 @@
     {
       "id": "006",
       "title": "Native Windows IDE",
-      "status": "ACCEPTED — ADR-341, 2026-09-08; the spike is the first phase",
-      "built": "none — Chord Writer is macOS-only (tools/ide/project.yml declares platform: macOS)",
+      "status": "SHIPPED, in Chord Ava 3.0.1 for Windows, 2026-12-14",
+      "built": "yes. Chord Ava ships a signed x64 Setup program for Windows 11, beside its macOS and Linux builds; all three are built from one commit of tools/ide/PaneHost",
       "created": "2026-08-14 (first recorded as a roadmap item; no prior design doc)",
-      "targetDate": "TBD",
-      "targetSharpee": "TBD",
-      "targetChord": "TBD",
-      "tracesTo": "ADR-341 · issue #386 · builds on ADR-279 (packaging) and ADR-280 (project model)",
-      "summary": "A Chord authoring IDE for Windows. Chord Writer 1.0.0 shipped for macOS; Windows authors currently have the CLI and a text editor."
+      "targetDate": "shipped 2026-12-14",
+      "targetSharpee": "5.8.1 (shipped)",
+      "targetChord": "4.3.0 (shipped)",
+      "tracesTo": "ADR-341 · ADR-412 · issue #386 · issue #915 · builds on ADR-279 (packaging) and ADR-280 (project model)",
+      "summary": "A Chord authoring app for Windows. Before it shipped, Windows authors had the command line and a text editor."
     },
     {
       "id": "007",

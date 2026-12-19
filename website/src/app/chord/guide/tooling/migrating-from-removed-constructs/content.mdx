@@ -28,6 +28,9 @@ harness, which asserts the exact code still fires.
 | `a container with max items N` / `with max weight N` (Chord 4.0) | `parse.removed-capacity-setting` | the `holds <n>` line |
 | a one-line `passage <words> to <room>` (Chord 4.0) | `parse.passage-line-form` | the `passage to <room> … end passage` block with its `grammar` |
 | `passage:` on a vehicle (Chord 4.0) | `parse.passage-is-pace` | `pace:` — a flight's trip time |
+| a thing or a door with no `singular` or `plural` (Chord 4.2) | `analysis.singular-plural-missing` | `singular` or `plural` after the kind, as in `a thing, singular`; `plural of <singular>` or `singular of <plural>` where the compiler asks for it |
+| an `aka` line in the body of a block (Chord 4.3) | `parse.removed-aka-line` | the `aka` words on the `create` line, after the name: `create the jars aka crocks, pots` |
+| a kind on the `create` line, as in `create the Den, a room` (Chord 4.3) | `parse.removed-folded-kind` | the kind on the line below the name |
 
 The through-line is *stickiness* (design.md, given 9): every one of these
 removals took a floating, top-level behavior and re-homed it on the thing

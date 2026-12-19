@@ -2,7 +2,8 @@
  * Home — the landing page. Describes BOTH products (David's ruling,
  * 2026-07-19, ADR-232 Q-1 partial): Chord, an IF Modeling Language, and
  * Sharpee, the TypeScript platform — with Chord as the front door per
- * ADR-232's Chord-first decision.
+ * ADR-232's Chord-first decision. The opening paragraph also names Chord
+ * Ava, the desktop app, in one sentence beside the other two names.
  */
 
 import Link from "next/link";
@@ -29,7 +30,12 @@ export default function Home() {
         compile-checked facts, and the compiler verifies every name, state, and topic
         before the game runs. Underneath runs{" "}
         <strong className="text-ink">Sharpee</strong>, a TypeScript platform you can also
-        author against directly — one engine, two surfaces.
+        author against directly — one engine, two surfaces.{" "}
+        <Link href="/chord-writer" className="text-link underline underline-offset-2">
+          <strong className="text-ink">Chord Ava</strong>
+        </Link>{" "}
+        is the desktop app for writing, building, playing and testing a Chord story, on
+        macOS, Linux and Windows.
       </p>
       <div className="mb-10 flex items-center gap-4">
         <Link
@@ -63,9 +69,10 @@ export default function Home() {
           a browser build with sound and images.
         </Card>
         <Card href="/play" title="Play — in the browser">
-          Fernhill, playable now. A self-contained static page that compiles
-          the story source in your browser — the same build every author
-          gets from one command.
+          Two stories, playable now: The Folly at Fernhill, the tutorial
+          story, and The Relighting, the story The Chord Manual builds. Each
+          is a self-contained static page, the same kind of build every
+          author gets from one command.
         </Card>
       </div>
     </div>

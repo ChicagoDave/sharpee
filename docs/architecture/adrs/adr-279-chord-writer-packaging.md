@@ -390,6 +390,11 @@ so updates must reach writers without a manual download ritual.
 - "Chord Writer" becomes the authors-facing product name; docs/site work
   inherits it. The Sharpee/Chord/Chord Writer naming triangle needs one
   clear sentence wherever the app is introduced.
+  - Dated note, 2026-12-18 (David, session d2e0d0): the name authors see is
+    now **Chord Ava**. The app has shipped under that name since 2.0.0, the
+    first release of the Avalonia head (`tools/ide/project.yml`). "Chord
+    Writer" in this record is the name at the time of the decision, and the
+    one clear sentence now names Sharpee, Chord and Chord Ava.
 - Release packaging requires David's Apple Developer credentials (cert +
   notary profile) configured once on the build Mac; CI packaging is out of
   scope until a macOS CI exists (carried open item).

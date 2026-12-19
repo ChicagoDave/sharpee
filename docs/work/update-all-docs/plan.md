@@ -99,7 +99,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 ## Decisions for David (open; none is answered here)
 
 **Q1. The Chord Manual for Chord 4.4.0.** Needed before Phase 8.
-- (a) A third edition: `docs/book/chord-v4.4.0/` (new) and `tutorials/relighting/chord-v4.4.0/` (new), copied from 4.3.0 and published beside it, with 4.3.0 then pinned and unedited, as 4.1.0 is. It needs a cover edition line in David's words (`book/chord-v4.3.0/` holds the 4.3.0 cover and its HTML source), a new site route, and a new play build.
+- (a) A third edition: `docs/book/chord-v4.4.0/` (new) and `tutorials/relighting/chord-v4.4.0/` (new), copied from 4.3.0 and published beside it, with 4.3.0 then pinned and unedited, as 4.1.0 is. It needs a cover edition line in David's words (`book/chord-v4.3.0/` holds the 4.3.0 cover and its HTML source), a new site route, and a new play build. `docs/book/CLAUDE.md` allows building an edition from an earlier one only for 4.3.0 from 4.1.0 (David's exception of 2026-12-01), so choosing (a) asks David to extend that exception to 4.4.0 built from 4.3.0, with every carried-over example proved again at the 4.4.0 pin. Phase 8 records the extension in `docs/book/CLAUDE.md`.
 - (b) The 4.3.0 edition revised in place. The directory keeps the name 4.3.0 while its pin, title page and site page say Chord 4.4.0 and Sharpee 5.8.2, and the PDF at the 4.3.0 address changes. The 5.7.1 re-pin of the 4.1.0 edition revised a published edition in place, but that time the language number did not move.
 - Either way: does this edition go through naive-reader runs? If it does, they close only on a perfect run, and Q7 decides where they sit.
 - Recommendation: (a). It is the version-pinned-directory rule as stated.
@@ -118,6 +118,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 **Q4. The order of the doc sets.** Needed before Phase 2. The phases below are in the order Claude recommends: the site first, because it is the canonical home and the gate goes green there (Phase 4); then the Chord Ava pages and the repository docs; then the manual, the longest; and the unpublished Sharpee book and familyzoo last.
 - Real dependencies: Phase 1 comes first; Phase 5 follows Phase 3 (the migration page and nav); Phase 9 follows Phase 8; the language phase is last.
 - Phases 2, 3, 4, 6, 7, 8, 10 and 11 are otherwise independent and can be reordered.
+- **Ruled, 2026-12-19 (David, session d2e0d0): "Q4 yes".** The phases run in the order written.
 
 **Q5. The Sharpee book v2.0.0 and `tutorials/familyzoo` (issue 224).** Needed before Phase 10.
 - (a) Both stay in this plan, as Phases 10 and 11.
@@ -132,6 +133,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
   - (c) Leave it accepted red. The gate then stays at 73 of 74 and issue 881 stays open.
 - (2) `packages/extensions/basic-combat/README.md:51` shows the removed `getPlayer()`: approve the one-line README fix, or leave it.
 - Recommendation: (1)(a) and (2) approve.
+- **Ruled, 2026-12-19 (David, session d2e0d0): "Q6 whatever is optimal".** He left the choice to Claude, whose recommendation stands: (1)(a), the suite is edited to the 4.3.0 form in Phase 3, and (2) the one-line README fix is approved for Phase 7.
 
 **Q7. The language phase is last, and publication should read its wording.** ADR-0065 makes the language phase the plan's last phase, with nothing after it. The site deploy, a Chord Ava build (Q3) and the manual's naive-reader runs (Q1) should all read the final wording.
 - (a) This plan ends at the language phase, with every doc set written and proven locally. Publication (naive-reader runs, the manual's site copy going live, the deploy, and any Chord Ava build) is a second plan, written when this one closes.
@@ -144,6 +146,10 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - (a) Remove ADR references from every page this plan touches (generated ones by changing their generator), and leave em dashes on site pages.
 - (b) As (a), and also remove em dashes from every site page this plan touches.
 - (c) Both rules on pages this plan rewrites, and nowhere else.
+- Census, 2026-12-19 (`docs/work/update-all-docs/census.md`): all 233 ADR references are hand-written in `content.mdx` files and none is generated, so no generator and nothing under `packages/` changes for this question. The em dash lines are 480 in 85 pages.
+- The question was put again on 2026-12-19 as two. Q8a, ADR references: A remove all 233, B remove the 62 on pages the plan edits anyway, C leave them all. Q8b, em dashes: A remove everywhere, B remove on the 48 pages the plan edits anyway, C hold only new text to the rule, D no rule for the site.
+- **Q8a ruled, 2026-12-19 (David, session d2e0d0): "C - I never asked to have ADR references removed in code comments - I will ask for that in artifacts or READMEs at times".** ADR references stay where they are, on the site and everywhere else this plan reaches. This plan removes none. The Approach's writing rule that said otherwise was the plan's own and is withdrawn.
+- **Q8b ruled, 2026-12-19 (David, session d2e0d0): "yes, new text only, leave existing sentences - my no em-dashes rules stands".** Option C: text this plan writes new carries no em dash, on the site as in the book, and existing sentences on the site stay as they are.
 
 **Q9. Chord Ava 3.1.0's type-ahead.** Needed before Phase 6. Issue 965 lists nine calls Claude made that David has not ruled (the list's size and filtering, the "+  Write new text" row, the card's buttons).
 - (a) Document the type-ahead and in-place phrase writing as 3.1.1 ships them now, and update the pages if the rulings change them.
@@ -152,7 +158,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 ## Approach
 - **Sources.** Site pages are written from the code as it stands at 5.8.2 and 4.4.0: `packages/chord`, `packages/text-blocks`, `packages/devkit`, and Chord Ava's shell under `tools/ide/PaneHost/Shell/`. ADRs are background, not the authority. The manual's chapters derive from `packages/chord` source and tests, never from `website/` or `branch-stories/`. Claude has authority over The Relighting's plot, story, puzzles and prose (the player character is Ansel). The Fernhill tutorial quotes `branch-stories/fernhill/fernhill.story`, which is gate-clean at 4.4.0. Examples that need running use the test stories (`test-stories/signwriter/` uses every bracket name in every place) or the docs' own harnesses. Dungeo is never an example source.
 - **Edits.** Every edit to a fence, `.story` or `.chord` file is an exact string, made with the Edit tool, with sites found from compiler diagnostics (the census). No regex and no pattern replacement.
-- **Writing rules, every page.** Plain, ordinary English; no slogan phrasing; no em dashes in book prose; no inline tags in prose; no ADR references in text an author reads. Shortcuts are documented as they ship; new ones belong to the accessibility ADR (issue 897).
+- **Writing rules, every page.** Plain, ordinary English; no slogan phrasing; no em dashes in book prose, and none in site text this plan writes new, while existing site sentences stay as they are (Q8b); no inline tags in prose. ADR references are left as they are (Q8a): David asks for their removal in a particular artifact or README when he wants it. Shortcuts are documented as they ship; new ones belong to the accessibility ADR (issue 897).
 - **Versions.** Nothing is bumped. The docs name 5.8.2, 4.4.0 and 3.1.1 as released.
 - **Platform.** No `packages/` source changes. A doc that can only be made true by a platform change is filed as an issue and raised with David. For the manual, a platform defect is worked around in the chapter and recorded in Appendix H, and no platform fix is made to clear a run.
 - **Failures.** A failed build or test is reported and the work waits. Nothing is retried in a loop. Findings go to GitHub issues.
@@ -183,8 +189,8 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - **Files**: `docs/work/update-all-docs/fence-census.cjs` (new), `docs/work/update-all-docs/fixtures/stale-fences.mdx` (new), `docs/work/update-all-docs/census.md` (new), `docs/work/update-all-docs/plan.md`
 - **Exit state**: The census reproduces the Survey's counts, or lists each difference. The census script fails on its fixture and on today's pages. Q4, Q6 and Q8 are ruled.
 - **Demonstration**: `node docs/work/update-all-docs/fence-census.cjs docs/work/update-all-docs/fixtures/stale-fences.mdx` exits 1 and names every finding in the fixture. `node docs/work/update-all-docs/fence-census.cjs` exits 1 and prints 130 aka body lines in 67 pages, 6 folded kinds in 2 pages and the singular-plural total. `docs/work/update-all-docs/census.md` has a section for every doc set in the Survey.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-18)
+- **Demonstrated**: 2026-12-19 (session d2e0d0). `node docs/work/update-all-docs/fence-census.cjs docs/work/update-all-docs/fixtures/stale-fences.mdx` exited 1 and named all six findings in the fixture (lines 19, 30, 45, 64, 80 and 91) and nothing in its correct seventh fence. `node docs/work/update-all-docs/fence-census.cjs --summary website/src/app` exited 1 and printed 130 `parse.removed-aka-line` in 67 documents, 6 `parse.removed-folded-kind` in 2 and 186 number findings in 75. The default run, which adds `README.md` and the primer, exited 1 with 136 in 69, 8 in 3 and 195 in 77. `docs/work/update-all-docs/census.md` has a section for every doc set in the Survey and lists ten differences from it. David's rulings on Q4, Q6, Q8a and Q8b are recorded under their questions. Not re-measured, and named as such in the census: the manual's tree runs at 4.4.0, familyzoo's type check, and the Chord Ava claims about the Tests, World and Test run panes. [reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 2: Release notes for 5.8.0, 5.8.1 and 5.8.2, and the site's front pages
 - **Tier**: Medium
@@ -204,8 +210,8 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - **Files**: `docs/releases/release-5.8.0.md` (new), `docs/releases/release-5.8.1.md` (new), `docs/releases/release-5.8.2.md` (new), `website/src/lib/releases-data.json`, `docs/roadmap/`, `website/src/lib/roadmap-data.json`, `website/src/app/page.tsx`, `website/src/app/sharpee/`, `website/public/chord.ebnf`, `website/public/search-index.json`
 - **Exit state**: The Releases page data holds 5.8.0, 5.8.1 and 5.8.2. Roadmap 006 reads as shipped. The home page's Play card matches what the play page serves. The site builds.
 - **Demonstration**: `node website/scripts/sync-releases.mjs` exits 0, and `website/src/lib/releases-data.json` holds entries for 5.8.2, 5.8.1 and 5.8.0. `npm --prefix website run build` exits 0. A local serve (`npm --prefix website run start`) answers the releases page with 200 and a body naming 5.8.2, and the home page with a body naming Chord Ava.
-- **Demonstrated**: 
-- **Status**: PENDING
+- **Demonstrated**: 2026-12-19 (session d2e0d0). `node website/scripts/sync-releases.mjs` printed "refreshed src/lib/releases-data.json from docs/releases/ (19 releases)", and the data's first three entries are 5.8.2 (2026-12-18), 5.8.1 (2026-12-12) and 5.8.0 (2026-12-02). `node website/scripts/sync-roadmap.mjs` printed "refreshed src/lib/roadmap-data.json from docs/roadmap/ (7 items)". `npm --prefix website run build` ran to its route table, which lists `/releases`, `/roadmap`, `/play` and the three `/sharpee` routes, and its log has no line containing "error"; the command's exit code was not captured separately. A local serve (`npx next start -p 4317` in `website/`) answered 200 for `/releases`, `/`, `/roadmap` and `/sharpee/actions-and-traits`: the releases body names 5.8.2, 5.8.1 and 5.8.0, the home body names Chord Ava and "Two stories, playable now", the roadmap body reads "SHIPPED, in Chord Ava 3.0.1 for Windows", and the actions page says the API reference is "not part of the npm package". On the three platform pages these claims were checked against the source and corrected: the action count (77 standard actions, from 78 folders under `packages/stdlib/src/actions/standard/` less the one system action, where the pages said 45 and 43), the extensions list (chapters was missing), and where the API reference lives (`packages/sharpee/package.json` ships only `dist` and `dist-esm`). The one TypeScript fence (`LockableTrait({ keyId })`) matches `packages/world-model/src/traits/lockable/lockableTrait.ts:15`. The pages' general descriptions of the layers were read and not each traced to a source line. [reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 3: The Chord guide, getting started and the Chord landing page at Chord 4.3.0's forms
 - **Tier**: Large
@@ -224,8 +230,15 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - **Files**: `website/src/app/chord/guide/`, `website/src/app/chord/getting-started/`, `website/src/app/chord/reference/`, `website/src/app/chord/content.mdx`, `packages/story-loader/tests/docs-adr-362-folds-load.test.ts`, `tools/ide/PaneHost/Resources/docs-tab/`
 - **Exit state**: The census reports no removed form and no missing number in these trees. The folds-load and examples-load suites pass. Every spelling-suite failure left is a page under `website/src/app/chord/stdlib/`, `website/src/app/chord/cookbook/` or `website/src/app/learn/`. No page in these trees says Chord Writer.
 - **Demonstration**: `node docs/work/update-all-docs/fence-census.cjs website/src/app/chord/guide website/src/app/chord/getting-started website/src/app/chord/reference website/src/app/chord/content.mdx` exits 0. `pnpm --dir packages/story-loader exec vitest run docs-adr-362-folds-load docs-examples-load` passes every test. `pnpm --dir packages/story-loader exec vitest run docs-adr-327-spelling` fails only on stdlib, cookbook and learn pages. `npx vitest run --root tools/ide/web/docs-tab` passes.
+- **Progress, 2026-12-19 (session d2e0d0), not yet the phase's demonstration**:
+  - Done: every fence in these trees is at the 4.3.0 forms. `node docs/work/update-all-docs/fence-census.cjs website/src/app/chord/guide website/src/app/chord/getting-started website/src/app/chord/reference website/src/app/chord/content.mdx` printed "Findings: none" for 172 fences in 83 documents. A text search of the same trees found no `aka` body line, no folded kind, and no thing, door, container, supporter or vehicle kind line without `singular` or `plural`, which covers the 27 fences the compiler cannot reach.
+  - Done: `creating-things` teaches the `create` line, the kind on line 2 and a new section "Singular or plural"; the migration page has rows for the missing number, the `aka` body line and the folded kind; the scoring page's rank fence declares `settled-in` (one line of example text written for it).
+  - Done: `packages/story-loader/tests/docs-adr-362-folds-load.test.ts` edited as Q6 (1)(a) rules. The three doc suites read 357 tests, 307 passing, 50 failures before the edit, and the folds and examples-load suites read 18 passing, 0 failures after it. The 48 spelling failures left are 16 cookbook, 28 stdlib and 4 Fernhill pages, which are Phase 4's.
+  - Done: the Docs tab bundle rebuilt ("167 pages in nav order ... (Chord 4.4.0)"), and its tests read 45 passing, 0 failures.
+  - Left: issue 919's names on four pages (Chord Ava, the Tests tab, the `<story-id>.tests` folder; 11 lines in `sharpee-test`, `claims`, `the-story-header` and `compose-and-run`). Issue 838's landing sentence and quoted scaffold and `sharpee test` output, recaptured from the published 5.8.2 installed into a scratch prefix. The prose around the lantern example in `first-story`, read against its new `create` line. The Docs tab rebuilt again after those. Then the phase's Demonstration, run whole.
+  - For Phase 5: the hunger page's three band `says` names (`website/src/app/chord/guide/flow/hunger/content.mdx:8` to `:10`) are behind a parse error and still name phrases the fence does not declare.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-19)
 
 ### Phase 4: The stdlib pages, the cookbook and the Fernhill tutorial at Chord 4.3.0's forms, and the doc suites green
 - **Tier**: Large
@@ -235,7 +248,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - **Deliverable**:
   - Every fence under `website/src/app/chord/stdlib/`, `website/src/app/chord/cookbook/` and `website/src/app/learn/fernhill/` moves to the 4.3.0 forms, as in Phase 3. A Fernhill fence that quotes the story matches `branch-stories/fernhill/fernhill.story`.
   - `website/src/app/chord/stdlib/content.mdx:104` stops saying the API reference is in the npm package (issue 654). The cookbook's archived path is corrected (issue 790).
-  - ADR references are handled as Q8 rules, in hand-written text, and in generated blocks through their generator.
+  - ADR references are left as they are (Q8a, ruled 2026-12-19). Em dashes are handled as Q8b rules.
   - The Docs tab bundle is rebuilt.
 - **Files**: `website/src/app/chord/stdlib/`, `website/src/app/chord/cookbook/`, `website/src/app/learn/`, `tools/ide/PaneHost/Resources/docs-tab/`, `tools/repokit/src/commands/grammar.ts`
 - **Exit state**: The census reports nothing anywhere under `website/src/app/`. All three doc-reading suites pass. The pre-commit gate reads 74 of 74, so issue 881's accepted red is over, and from here a failure in these suites is a real failure.
@@ -314,6 +327,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - **Entry state**: Q1 is ruled (and, under (a), the cover line). The edition's sources are `packages/chord` and `packages/text-blocks` at `bb3c37be1` or later, never `website/` or `branch-stories/`.
 - **Deliverable** (written for Q1 (a); under (b) the copy step is dropped and every path below is the 4.3.0 one):
   - The edition: `docs/book/chord-v4.3.0/` is copied to `docs/book/chord-v4.4.0/` (new), and `tutorials/relighting/chord-v4.3.0/` to `tutorials/relighting/chord-v4.4.0/` (new). The output name and the cover in `book/chord-v4.4.0/` (new) are set with David's edition line. Nothing under 4.1.0 is touched.
+  - `docs/book/CLAUDE.md`, before the copy: its section on the Chord edition names `chord-v4.4.0` as the edition being written and `chord-v4.3.0` as pinned beside `chord-v4.1.0`, and it records David's extension of the 2026-12-01 exception (Q1 (a)) in his words, with its date. Its check commands name the 4.4.0 paths.
   - Chapters:
     - Chapter 2 gets the prologue sentence (issue 940).
     - A section on brackets in prose, from `docs/book/chord-v4.3.0/parts/part-4/20-phrases.md:201` on: the forms, nesting, markers inside, the escapes, where brackets are read and where not, and the names by family. This is issue 944's outline.
@@ -324,7 +338,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
   - The pins: the title page, preface, copyright page and front matter name Chord 4.4.0 and Sharpee 5.8.2.
   - The appendices are regenerated with `node scripts/generate-chord-appendices.cjs`. Appendix H is reviewed at 5.8.2: a defect met while writing is worked around in its chapter and recorded there.
   - The book's rules hold: no em dash outside verbatim platform output, and complete sentences. Fences are re-extracted with `node scripts/extract-book-snippets.cjs`.
-- **Files**: `docs/book/chord-v4.4.0/` (new), `tutorials/relighting/chord-v4.4.0/` (new), `book/chord-v4.4.0/` (new), `docs/book/chord-v4.3.0/`, `tutorials/relighting/chord-v4.3.0/`
+- **Files**: `docs/book/chord-v4.4.0/` (new), `tutorials/relighting/chord-v4.4.0/` (new), `book/chord-v4.4.0/` (new), `docs/book/chord-v4.3.0/`, `tutorials/relighting/chord-v4.3.0/`, `docs/book/CLAUDE.md`
 - **Exit state**: Every 4.4.0 entry in `packages/chord/src/version.ts` is taught. Every fence is proven and every tree passes on the in-repo 5.8.2. The edition renders.
 - **Demonstration**: `node scripts/check-chord-snippets.cjs docs/book/chord-v4.4.0/` exits 0, printing "snapshots: 37 of 37 load" and "every fence is proven". The in-repo `sharpee test .`, run in a scratch copy of each companion folder, totals "37 directories, 37 exit 0". `./scripts/build-book.sh chord-v4.4.0 html` exits 0. The em-dash check from `docs/book/CLAUDE.md`, run on the edition's front matter and parts, shows only verbatim platform output. Under Q1 (b), every chord-v4.4.0 path here reads chord-v4.3.0.
 - **Demonstrated**: 

@@ -1,7 +1,7 @@
-The standard library ships 43 actions and the world model a full trait
-catalog. This page is the orientation map; the authoritative,
-always-current reference is generated from the type declarations and
-ships inside the npm package itself.
+The standard library ships 77 actions and the world model a full trait
+catalog. This page is the orientation map. The full reference is
+generated from the type declarations and kept in the Sharpee repository
+on GitHub.
 
 ## The trait catalog
 
@@ -47,16 +47,17 @@ standard verb without overriding the action.
 ## The generated API reference
 
 The full API (every trait's fields, every action's contract, the
-`Story` interface, the world-model methods) is auto-generated from the
-`.d.ts` declarations and shipped in the `@sharpee/sharpee` npm package
-at `docs/genai-api/`:
+`Story` interface, the world-model methods) is generated from the
+`.d.ts` declarations. It is kept in the
+[Sharpee repository](https://github.com/ChicagoDave/sharpee/tree/main/packages/sharpee/docs/genai-api)
+and is not part of the npm package:
 
 ```text
-node_modules/@sharpee/sharpee/docs/genai-api/
+packages/sharpee/docs/genai-api/
   index.md          ← start here (reading order for story authors)
   engine.md         Story interface, GameEngine, turn cycle
   world-model.md    WorldModel, IFEntity, all traits
-  stdlib.md         all 43 standard actions, validation, scope
+  stdlib.md         the standard actions, validation, scope
   parser.md         grammar extension for story-specific commands
   …and 12 more
 ```
@@ -67,7 +68,8 @@ explores the source tree. The declarations are complete and far
 cheaper to read.
 
 <Callout title="Why the reference is not reproduced here">
-  The generated files regenerate with every platform release; a copy on
-  this site would drift the moment they do. The package ships them so
-  the reference you read always matches the version you installed.
+  The files are generated again at every platform build, so a copy on
+  this site would go stale. Read them in the repository. `index.md` says
+  which Sharpee version they were generated for, so you can check it
+  against the version you installed.
 </Callout>

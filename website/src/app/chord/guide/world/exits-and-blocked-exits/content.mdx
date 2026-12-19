@@ -63,22 +63,26 @@ exit table exactly, with no phantom ways back. A blocked exit keeps its
 own line beside the `exits:` line and guards that one direction:
 
 ```chord
-create the Mine Entrance, a room
+create the Mine Entrance
+  a room
   exits, one-way: northeast to the Upper Tunnel, southeast to the Lower Tunnel, up to the Mine
   down is blocked: too-dark
 
   You are at the entrance to an abandoned mine. A dark corridor is below.
 
-create the Upper Tunnel, a room
+create the Upper Tunnel
+  a room
   exits: south to the Lower Tunnel
 
   A tunnel, sloping down.
 
-create the Lower Tunnel, a room
+create the Lower Tunnel
+  a room
 
   A tunnel, going nowhere.
 
-create the Mine, a room
+create the Mine
+  a room
 
   The mine proper: timber, damp, and silence.
 
@@ -193,7 +197,7 @@ create the Sorting Room
   east is blocked while the dock door is sealed: dock-sealed
 
 create the mail trolley
-  a thing, pushable
+  a thing, singular, pushable
   in the Sorting Room
 ```
 
@@ -206,7 +210,7 @@ with a block beside a boulder without one, on the same door):
 
 ```chord
 create the mail trolley
-  a thing, pushable
+  a thing, singular, pushable
   in the Sorting Room
 
   pushing

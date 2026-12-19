@@ -15,11 +15,10 @@
 <p>The <code>sailing</code> block gives the pace by the angle between the heading and where the wind comes from: 0 is dead into it, 180 dead before it. Each row is a band, <code>&lt;a&gt; to &lt;b&gt; degrees: &lt;n&gt; turns</code> or <code>stopped</code>, plus one <code>calm:</code> row. After every step the band the ship is in sets the pace of the next, so a tailwind is faster and a headwind slower at exactly the paces written. In a <code>stopped</code> band the ship keeps her heading and stays under way but does not move: she is <em>in irons</em>, said once, and <code>&lt;vehicle&gt; is in irons</code> holds until she is turned out of it.</p>
 <h2 id="sails">Sails</h2>
 <p>Sails are optional, author-named settings on the vehicle, declared from least to most canvas with a start: <code>sails: furled, reefed, full</code> and <code>sails start: furled</code>. With sails, each band row gives a pace per setting, naming every setting once; the <code>calm:</code> row keeps one value. The <code>naval</code> set gains <code>make sail</code>, <code>shorten sail</code> and <code>furl sails</code>, understood only aboard a vehicle with <code>sails:</code>; the story writes <code>set the &lt;vehicle&gt;'s sails to &lt;setting&gt;</code> and reads <code>&lt;vehicle&gt;'s sails are &lt;setting&gt;</code>. Irons is the wind's, not the canvas's: it applies when the band is <code>stopped</code> under the fullest setting.</p>
-<pre><code class="language-chord">create the Sargasso
+<pre><code class="language-chord">create the Sargasso aka sea, weed
   an expanse
   size: 40 by 40
   wind: from northeast
-  aka sea, weed
 
   Weed-choked water under a sky the colour of pewter.
 
@@ -40,8 +39,8 @@ create the Reef
 
   Coral under a foot of water, and the wreck it made.
 
-create the Marigold
-  a vehicle
+create the Marigold aka ship, barque
+  a vehicle, singular
   in the Sargasso at 20, 20
   movement: open
   carries: in
@@ -52,7 +51,6 @@ create the Marigold
   seen from afar: three masts leaning to the wind
   sails: furled, reefed, full
   sails start: furled
-  aka ship, barque
 
   A barque, three masts, a wheel aft.
 
@@ -65,7 +63,7 @@ create the Marigold
   end sailing
 
 create the capstan
-  a thing, pushable
+  a thing, singular, pushable
   in the Marigold
 
   The capstan. Turning it sets every stitch of canvas at once.

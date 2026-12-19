@@ -1,7 +1,6 @@
 <p>Behavior attaches to its owner as an <code>on</code> or <code>after</code> clause inside the owner's <code>create</code> block (or inside a trait). The two words divide one moment: <code>on</code> runs before the action commits and may stop it; <code>after</code> runs once it has happened and reacts.</p>
-<pre><code class="language-chord">create the hive box
-  aka hive, box
-  a thing, scenery, openable
+<pre><code class="language-chord">create the hive box aka hive, box
+  a thing, singular, scenery, openable
   in the Apiary
   states: humming, quiet
 
@@ -25,7 +24,7 @@
   The senior clerk, and she knows it.
 
 create the ledger
-  a thing
+  a thing, singular
   in the Counting House
 
   A ledger, spine cracked.
@@ -54,9 +53,8 @@ create the ledger
 <p>That bare head is her own going. Outside a person's block it is an error (<code>analysis.head-bare-outside-actor</code>) — a hive box does not open things, so <code>on opening</code> there has no one to mean.</p>
 <h2 id="one-head-several-actions">One head, several actions</h2>
 <p>When several actions get the same response, list them on one head with commas. The head means one clause per action, each with the same actor, condition, modifiers and body.</p>
-<pre><code class="language-chord">create the farmland view
-  aka view, meadows, farms
-  a thing, scenery
+<pre><code class="language-chord">create the farmland view aka view, meadows, farms
+  a thing, singular, scenery
   in the Top of the Post
 
   The view is spectacular, but you don't have time to waste gawking.
@@ -67,9 +65,8 @@ create the ledger
 <p>The list works on <code>after</code> heads and bare heads too, and anything after it applies to every action listed: <code>on taking, dropping while the shop is closed, once</code>. Commas are the only separator; <code>taking, touching or pushing</code> is an error that shows the comma form, and an action listed twice on one head is an error at the repeated word. A diagnostic about one of the listed actions points at that word in the list.</p>
 <h2 id="verbs-with-nothing-to-act-on">Verbs with nothing to act on</h2>
 <p>Some verbs have no object side, or need none: <code>jump</code>, <code>yes</code>, <code>no</code>, <code>sorry</code>, <code>wave</code>. Each exists in the standard library with a stock line (&quot;You jump on the spot. Nothing comes of it.&quot;), and a clause speaks in its place. A verb with no object is written on the <strong>room</strong> the player is in; a verb with one goes in the thing's block as usual.</p>
-<pre><code class="language-chord">create the Landing Pad
+<pre><code class="language-chord">create the Landing Pad aka pad, pad 14
   a room
-  aka pad, pad 14
 
   Pad 14 is a circle of old cement under a black sky.
 
@@ -95,7 +92,7 @@ create the pad master
 <h2 id="the-other-noun-on-the-head">The other noun on the head</h2>
 <p>Throwing, giving, showing, putting, inserting, tying and asking for a thing each involve two nouns, and a clause on either one fires. <code>on the player throwing</code> in a bin's block fires for anything thrown at the bin; to say <em>which</em> thing, name it at the end of the head. The clause then fires only when that noun is the one in the command.</p>
 <pre><code class="language-chord">create the returns bin
-  a container, scenery
+  a container, singular, scenery
   in the Sorting Room
 
   on the player throwing the dead letter
@@ -104,7 +101,7 @@ create the pad master
   end on
 
 create the dead letter
-  a thing
+  a thing, singular
   in the returns bin
 
   on the player throwing at the sorting machine
@@ -126,7 +123,7 @@ create the dead letter
 <h2 id="reacting-to-a-break">Reacting to a break</h2>
 <p>A <code>breakable</code> thing can break more than one way: attacking it, and dropping or throwing it when it is also <code>fragile</code>. Each of those fires <code>breaking</code> on the thing after its own line, so one clause in the thing's block reacts to all of them. Its phrase speaks after the action's line, and its body changes the world: sweep up the pieces, spill what was inside.</p>
 <pre><code class="language-chord">create the sample jar
-  a container, transparent, breakable, fragile
+  a container, singular, transparent, breakable, fragile
   in the Sorting Room
   states, reversible: sealed, spilled
 

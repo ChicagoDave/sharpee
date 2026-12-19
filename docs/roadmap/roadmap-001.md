@@ -6,7 +6,7 @@
 **Target date**: TBD
 **Target Sharpee version**: TBD
 **Target Chord version**: TBD
-**Traces to**: [`docs/work/temporal-controls/README.md`](../work/temporal-controls/README.md) (umbrella) · issue [#263](https://github.com/ChicagoDave/sharpee/issues/263) · ADR-315 · ADR-316 · ADR-317
+**Traces to**: [`docs/work/archive/temporal-controls/README.md`](../work/archive/temporal-controls/README.md) (umbrella) · issue [#263](https://github.com/ChicagoDave/sharpee/issues/263) · ADR-315 · ADR-316 · ADR-317
 
 ---
 
