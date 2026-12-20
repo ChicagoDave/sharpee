@@ -20,6 +20,39 @@ takes; the old same-line quoted and bare forms were removed.
 Blank lines inside a variant are paragraph breaks, and `{br}` still
 forces a hard line break.
 
+Every variant is read as a one-text phrase is. A marker in a variant is
+filled in from the statement that speaks the phrase, and
+[brackets](/chord/guide/world/brackets-in-prose) style their words. Here
+`phrase turned with thing = the trowel` prints "You turn the trowel
+over." the first time and "You turn the trowel back." the second:
+
+```chord
+define phrase turned, cycling
+  You turn {the thing} over.
+or
+  You turn {the thing} back.
+end phrase
+```
+
+A phrase written with `or` and no strategy is `cycling`. A variant that
+is the one word `nothing` is empty, so the phrase prints no line on that
+pick. This phrase speaks once and is silent ever after:
+
+```chord
+define phrase cat-notice, stopping
+  The cat opens one eye.
+or
+  nothing
+end phrase
+```
+
+Two places speak a phrase with nothing to fill a marker in: a thing's
+`present` phrase, and a phrase set into a room's description by a marker
+such as `{weather}`. A marker that needs filling in, such as
+`{the thing}` or `{You}`, is the compile error
+`analysis.marker-unbindable` in either place. `{br}` is the one marker
+both accept.
+
 A phrase header may carry a trailing `while <condition>` gate. This is
 mainly for description-marker phrases: the
 gate decides whether

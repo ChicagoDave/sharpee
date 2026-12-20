@@ -1,8 +1,8 @@
 The header names the story and carries its identity fields. `story` opens
 it on a line of its own, and the indented lines below are a **closed set**
 of `key: value` fields — the compiler knows every key, and an unknown one
-is an error rather than a fact that quietly rides along. `title:` is the
-only required field. The header may also own story-wide states and scores,
+is an error rather than a fact that quietly rides along. `title:` and
+`authors:` are the two required fields. The header may also own story-wide states and scores,
 using the same two line forms every other owner uses:
 
 ```chord
@@ -25,13 +25,13 @@ behavior body can move it forward with `change the story to dusk`.
 
 | Field | What it carries |
 | --- | --- |
-| `title:` | The story's name. The one required field. |
-| `authors:` | Who wrote it. One name per indented line under the key; an inline name is `parse.header-inline-list`. |
+| `title:` | The story's name. Required. |
+| `authors:` | Who wrote it. Required. One name per indented line under the key; an inline name is `parse.header-inline-list`. |
 | `testers:` | Who tested it. Same shape as `authors:`. |
 | `id:` | The kebab-case identifier the build uses for its output folder. |
 | `ifid:` | The story's Treaty of Babel identifier. Written and maintained by the tool — see [The IFID](#the-ifid). |
 | `story-version:` | The story's own version — nothing to do with Sharpee's or Chord's. |
-| `prologue:` | Text shown before play begins. Literal prose, or a bare phrase name. |
+| `prologue:` | Text shown before play begins. Prose read as a phrase's text is, or a bare phrase name. |
 | `description:` | A short account of the story. Literal prose, or a bare phrase name. |
 | `client:` `theme:` `template:` `themes:` `default-theme:` `storage-prefix:` | Client configuration for the built app. |
 | `publish-source:` | `yes` to include your `.story` source in the published artifact. Absent means no. |
@@ -92,6 +92,8 @@ out by.
 ```chord
 story
   title: The Walled Garden
+  authors:
+    Sharpee Docs
   description: A pocket world for the Chord language reference.
   prologue: garden-opening
 
@@ -99,6 +101,44 @@ define phrase garden-opening, verbatim
   The gate stands open. Beyond it, the walled garden waits.
 end phrase
 ```
+
+A prologue that names a phrase prints everything that phrase would print
+in a turn: its paragraphs, its `{br}` lines, the next variant of a phrase
+with a strategy, and the exact lines of a `verbatim` phrase, as here.
+
+### The prologue is read as a phrase's text is
+
+Prose written under `prologue:` is read the way one text of a phrase is
+read. A blank line starts a new paragraph, `{br}` breaks a line, and
+[brackets](/chord/guide/world/brackets-in-prose) style their words:
+
+```chord
+story
+  title: The Potting Shed
+  authors:
+    Sharpee Docs
+  prologue:
+    The frost came early this year,{br}and the sweet peas are not yet in.
+
+    [center:[strong:MARCH]]
+```
+
+The command line prints that prologue as:
+
+```text
+The frost came early this year,
+and the sweet peas are not yet in.
+
+MARCH
+```
+
+Any other marker in a prologue is read as a marker too, and nothing
+fills one in before the first turn. A prologue holding `{the visitor}`
+compiles, prints no prologue at all, and leaves a warning in the log.
+Write the words out.
+
+`description:` is not read this way. It reads brackets, and a `{br}` in
+it is printed as typed.
 
 ### The opening is a routine, not a turn
 
@@ -110,9 +150,9 @@ the first command the player types is turn 1. The order can be changed
 with a `when the game starts` block, which is set out in
 [the grammar reference](/chord/reference/grammar).
 
-### Two names per author
+### More than one author
 
-Both list fields accept one name inline or a name per indented line:
+Both list fields take one name per indented line:
 
 ```chord
 story

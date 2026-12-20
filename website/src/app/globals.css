@@ -1,5 +1,18 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "./palette.css";
+
+/*
+ * Where Tailwind looks for class names: the .tsx files under src/, and
+ * nothing else. Its automatic detection is off (source(none) above) because
+ * it reads every text file under website/ and takes any word that could be a
+ * class for one. The doc pages (content.mdx), the search index and the
+ * release notes are prose about Chord, and Chord's bracket form `[name:words]`
+ * is spelled like a Tailwind arbitrary property: `[center:[strong:MARCH]]`
+ * in a page became the rule `center: [strong:MARCH];` and stopped the build
+ * (2026-12-19). A file of another kind that comes to hold class names needs
+ * its own @source line here. Paths are relative to this file.
+ */
+@source "../**/*.tsx";
 
 /*
  * Theme wiring: palette.css is GENERATED (docs/design/generate-sharpee-design.mjs

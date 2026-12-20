@@ -208,6 +208,8 @@ html, body {
 /* Prose measure — documentation, not a terminal. */
 .content > * { max-width: 42rem; }
 .content > pre, .content > table { max-width: 56rem; }
+/* A screenshot never runs wider than the text it sits in. */
+.content img { max-width: 100%; height: auto; }
 
 /* ── Prose ───────────────────────────────────────────────────────────────── */
 

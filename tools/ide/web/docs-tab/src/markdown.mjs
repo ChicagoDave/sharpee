@@ -29,7 +29,8 @@ export function escapeHtml(text) {
 }
 
 /**
- * Inline formatting: code spans, bold, italic, links.
+ * Inline formatting: code spans, bold, italic, links, and images
+ * (`![alt](src)`, the form mdx.mjs gives a screenshot).
  *
  * Code spans are lifted out FIRST — their contents must never be re-scanned, and
  * the corpus is full of backticked `*not italic*` and `[not a link]`. They are
@@ -52,6 +53,11 @@ export function renderInline(text) {
 /** Everything inline except code spans, which the caller has lifted out. */
 function renderInlineNoCode(text) {
   let out = escapeHtml(text);
+  // Images before links: `![alt](src)` is a link with a `!` in front. The alt
+  // may be empty, which is how mdx.mjs writes a screenshot, and the link rule
+  // below needs a label, so without this an image reached the page as typed.
+  // Both parts are already escaped by the line above.
+  out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_all, alt, src) => `<img src="${src}" alt="${alt}">`);
   // Links before emphasis: a URL can hold underscores that would otherwise
   // read as italics.
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_all, label, href) => {

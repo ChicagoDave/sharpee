@@ -13,6 +13,12 @@ The location follows the title as you type it, so a story called *The Orchard*
 is proposed at `Documents/The Orchard`. It stops following once you edit the
 location yourself.
 
+New stories start in your Documents folder until you choose another.
+**Settings…** (`Cmd-,`) has a **New stories folder** row: **Choose…** picks
+the folder, and **Use Documents** goes back to Documents. Each new story gets
+a folder of its own inside it. **Choose…** in the Create Story sheet places
+that one story and leaves the setting as it is.
+
 What lands on disk:
 
 ```text
@@ -60,8 +66,8 @@ defines: its rooms, things, people, and the rest.
 ## Build and play
 
 **Build → Build** (`Cmd-B`), or the **Build** button at the top of the window,
-builds the story. A build reads the file as it was last saved, so save first
-(`Cmd-S`).
+builds the story. A build first saves every file that has unsaved changes, so
+it builds what is in the editor. `Cmd-S` saves by hand at any time.
 
 A build checks the story before anything else. If the check finds errors, the
 build stops and the report group opens on Problems. If it finds none, the story

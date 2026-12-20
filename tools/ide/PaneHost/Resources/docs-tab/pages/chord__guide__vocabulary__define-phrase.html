@@ -7,6 +7,19 @@ or
   Pieces of eight! Pieces of eight!
 end phrase</code></pre>
 <p>Each variant is a prose block, the <em>only</em> form phrase text takes; the old same-line quoted and bare forms were removed. Blank lines inside a variant are paragraph breaks, and <code>{br}</code> still forces a hard line break.</p>
+<p>Every variant is read as a one-text phrase is. A marker in a variant is filled in from the statement that speaks the phrase, and <a href="/chord/guide/world/brackets-in-prose">brackets</a> style their words. Here <code>phrase turned with thing = the trowel</code> prints &quot;You turn the trowel over.&quot; the first time and &quot;You turn the trowel back.&quot; the second:</p>
+<pre><code class="language-chord">define phrase turned, cycling
+  You turn {the thing} over.
+or
+  You turn {the thing} back.
+end phrase</code></pre>
+<p>A phrase written with <code>or</code> and no strategy is <code>cycling</code>. A variant that is the one word <code>nothing</code> is empty, so the phrase prints no line on that pick. This phrase speaks once and is silent ever after:</p>
+<pre><code class="language-chord">define phrase cat-notice, stopping
+  The cat opens one eye.
+or
+  nothing
+end phrase</code></pre>
+<p>Two places speak a phrase with nothing to fill a marker in: a thing's <code>present</code> phrase, and a phrase set into a room's description by a marker such as <code>{weather}</code>. A marker that needs filling in, such as <code>{the thing}</code> or <code>{You}</code>, is the compile error <code>analysis.marker-unbindable</code> in either place. <code>{br}</code> is the one marker both accept.</p>
 <p>A phrase header may carry a trailing <code>while &lt;condition&gt;</code> gate. This is mainly for description-marker phrases: the gate decides whether the fragment appears at all, live at render time. Here a keeper line only splices into the aviary description while the zookeeper is actually present:</p>
 <pre><code class="language-chord">define phrase keeper-note, cycling while the zookeeper is here
   where a keeper is refilling the feeders

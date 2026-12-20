@@ -19,8 +19,9 @@ runs the same check when you ask, and opens the group if it finds anything.
 ## Build
 
 **Build → Build** (`Cmd-B`) builds the story, and **Build → Cancel Build**
-(`Cmd-.`) stops one in progress. A build reads the file as it was last saved,
-so save first (`Cmd-S`).
+(`Cmd-.`) stops one in progress. A build first saves every file that has
+unsaved changes, so it builds what is in the editor. If a file cannot be
+saved, the build does not start.
 
 Every build checks first. If the check finds errors, the build stops there and
 the report group opens on Problems. If it finds none, the story is built and
@@ -54,6 +55,8 @@ its line.
 
 The **Tests** tab is where your tests are made and where they are kept. It has
 two tabs of its own, **Lines** and **Cards**.
+
+<Screenshot name="chord-writer/tests" caption="The Cards tab showing one line's turns, after a run in which every line passed." />
 
 **Cards is where you record.** Type commands there as a player would. Every
 turn becomes a card, and Chord Ava writes down what the story said as that
@@ -121,6 +124,8 @@ The **World** tab has two tabs of its own, and both come from the last build.
 **Map** draws your rooms and the ways between them. Click a room and the
 editor goes to the line where it is declared.
 
+<Screenshot name="chord-writer/world-map" caption="The map of The Folly at Fernhill." />
+
 **Research** is a list of questions an author asks of a story:
 
 - Can the player reach every room and every thing?
@@ -142,4 +147,6 @@ what you ignored.
 
 ## Next
 
-[Publishing](/chord-writer/publishing) covers packaging a story for release.
+[Phrases](/chord-writer/phrases) covers the pills, the cards and the Phrases
+tab. [Publishing](/chord-writer/publishing) covers packaging a story for
+release.

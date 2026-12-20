@@ -413,6 +413,65 @@ write from:
 | Type-ahead where a phrase name may be written, with "Write new text" at its foot (Q9, issue 965) | `PhraseTypeAhead.cs`, `ShellWindow.PhraseTypeAhead.cs` |
 | The Settings row "New stories folder" (3.0.2) | `SettingsWindow.cs:132`, `StoriesFolderPreference.cs` |
 
+### Phase 6, 2026-12-19 (session 69338c): the rows above read, and the new claims
+
+The four rows marked "Not traced" above, read in Phase 6. Paths are under
+`tools/ide/PaneHost/Shell/` unless they start with `web/`, which is under
+`tools/ide/`.
+
+| Page | Claim | Source | Stands at 3.1.1 |
+|---|---|---|---|
+| `content.mdx` | The report group's tabs are Problems, Test run and Game errors, and the strip has a Run button | `ShellWindow.ReportGroup.cs:76` to `:78`; `ShellWindow.TestRun.cs:39` | Yes |
+| `content.mdx` | The status bar names the app's version, then the toolchain | `AppIdentity.cs:45`; the site's `<StatusBarExample />` reads `website/src/lib/versions.json`, which says 3.1.1, 5.8.2 and 4.4.0 | Yes |
+| `your-first-story` | Create Story writes the `.story` file, a config file and `.gitignore` | `StoryScaffold.cs:67`, `:68`, `:103` | Yes |
+| `building-playing-and-testing` | Tests has Lines and Cards; the Test run cells are Lines, Claims, Story rules, Coverage and Writing; World has Map and Research with eight questions and the answers "Nothing found" and "Click to see the list." | `web/testing-surface/src/tabs.ts:2`, `:33`; `web/testing-surface/src/log-tabs.ts:69` to `:73`; `ShellWindow.axaml:155`; `WorldResearch.cs:72` to `:80`, `:56`, `:59` | Yes |
+| `publishing` | The reveal button is Reveal in Finder, Show in File Manager or Show in Explorer | `FileReveal.cs:91` to `:93` | Yes |
+| `publishing` | The header example for `publish-source:` | the page showed `story:` and `author: A. Writer`, which is not a story header | No. Corrected to `story` and an `authors:` list. |
+
+The rest of the five pages' claims, read after the screenshots were placed.
+Phase 1 listed a sample; these are the claims it did not list.
+
+| Page | Claim | Source | Stands at 3.1.1 |
+|---|---|---|---|
+| `content.mdx` | The Project tab's groups are Story, Walkthroughs, Assets, Web Template and Other | `ProjectPaneView.cs:65` to `:71` | Yes |
+| `content.mdx` | macOS 12 or later | `tools/ide/project.yml:21`, `MACOSX_DEPLOYMENT_TARGET: "12.0"` | Yes |
+| `content.mdx`, `download` | A global `@sharpee/devkit` wins over the bundled copy | `tools/ide/PaneHost/Hosting/ToolchainResolution.cs:7` | Yes |
+| `content.mdx` | The report group folds to its strip and opens by itself on a check the author asked for that finds problems, a failing test run and a game error; the check while typing opens nothing | `ShellWindow.ReportGroup.cs:1` to `:21`; `ShellWindow.EditCheck.cs:6` | Yes |
+| `content.mdx` | A build empties the game errors and the test run, fills the panes from the new build, moves no work tab, and sets the report group by its result | `ShellWindow.axaml.cs:1705` to `:1716` | Yes, and incomplete: a failed build leaves Play, Tests and World on the last good build (step 3). The page now says so. |
+| `your-first-story` | The location follows the title until the author edits it | `CreateStoryDialog.cs:2`, `:65` | Yes |
+| `your-first-story`, `building-playing-and-testing` | "A build reads the file as it was last saved, so save first" | `ShellWindow.axaml.cs:917` to `:924`, `:1742`; commit `3d526f5d6` (2026-12-17), before 3.1.0 | No. Every command saves the unsaved files first. Both pages corrected. |
+| `your-first-story` | The check runs a moment after typing stops, on the editor's text, saved or not, and updates Problems, the underlines and the Index | `ShellWindow.EditCheck.cs:1` to `:4` | Yes |
+| `building-playing-and-testing` | Some problems carry a fix applied with a button | `ShellWindow.axaml.cs:2076`, `:2195` | Yes |
+| `building-playing-and-testing` | A card's buttons add a claim: contains, not contains, the whole output, a state, an event; Branch… and ✕ | `web/testing-surface/src/cards.ts:304`, `:512`, `:525`, `:534`, `:543`, `:596`, `:444` | Yes |
+| `building-playing-and-testing` | Cards are grouped by region; a claim is the room's name and description unless **Test → Auto-Assertion** picks another rule | `web/testing-surface/src/cards.ts:66`; `StoryHeaderAutoAssertion.cs:2` | Yes |
+| `building-playing-and-testing` | **Test → Run Tests** `Cmd-U`, **Cancel Test Run**; a run saves the story first | `ShellWindow.axaml.cs:429`, `:434`, `:2753` | Yes |
+| `building-playing-and-testing` | The Game errors tab lists an error with what happened and how to fix it | `GameErrorsView.cs:1` to `:5`; `SharpeeErrorTranslator.cs:19` | Yes |
+| `publishing` | `feelies/` is copied as a folder and `assets/` flat, and files beginning with a dot are skipped in both | `packages/devkit/src/standalone/browser-core.ts:660` to `:681` | Yes |
+
+Not read against source in this phase: the `download` page's install steps for
+each system (the Windows installer's Edge prompt, the Linux packages and
+checksum, the macOS notarization paragraph) and the `publishing` page's
+paragraphs on the IFID refusal and on why the zip opens from a file. They
+describe installers and the published toolchain, not the app's window.
+
+What Phase 6 wrote, each claim against its source:
+
+| Page | Claim | Source |
+|---|---|---|
+| `content.mdx` | Seven work tabs, Phrases between World and Build | `ShellWindow.axaml.cs:2855` |
+| `content.mdx`, `phrases` | **View → Phrases…** opens the list in a window over the right column | `ShellWindow.axaml.cs:412`; `PhrasesWindow.cs:1`, `:19` |
+| `your-first-story` | Settings has a "New stories folder" row with Choose… and Use Documents; Documents until one is chosen; Choose… in the Create Story sheet places one story only | `SettingsWindow.cs:132`, `:54`, `:57`; `StoriesFolderPreference.cs:40`, `:12`; the menu item at `ShellWindow.axaml.cs:385` |
+| `phrases` | A pill is filled where a name is used and outlined where its text is written; it stays on its name while the author types; a new name has none until the next clean check | `tools/ide/PaneHost/Editor/PhrasePills.cs:1` to `:8`; `ShellWindow.Phrases.cs:7` |
+| `phrases` | The card: the line the name is written on, the texts, "Its own text on:", "Go to the text"; one text can be changed with Enter or Keep; several are read-only; it closes on typing or a click elsewhere | `PhraseCardView.cs:1` to `:6`, `:199`, `:216`, `:219`; `ShellWindow.Phrases.cs:2` to `:4` |
+| `phrases` | The list under the caret: names narrowed to what is typed, each with its first text, "Write new text" last; it opens from typing and closes when the caret moves; worked by mouse and typing | `PhraseTypeAhead.cs:1` to `:11`, `:33`; `ShellWindow.PhraseTypeAhead.cs:4` to `:9` |
+| `phrases` | A new name then Enter or Tab opens the card for its text; Tab with no name makes the name from the text; Keep adds the text to `define phrases`, a new list when there is none; one undo; Cancel leaves the line | `ShellWindow.PhraseTypeAhead.cs:11` to `:24`; `PhraseCardView.cs:163`, `:166` |
+| `phrases` | The Phrases tab's columns Used, Name and Text; Keep, Rename, Add; Escape puts a name back; changes are not saved | `PhraseGridView.cs:723`, `:572`, `:465`, `:176`, `:19`, `:125` |
+| `phrases` | Several texts: the word button and its five words with their plain words; numbered or dotted; "Add another text", "Remove"; a second text sets `cycling`; `first-time` and three or more texts asks "Use first-time" or "Cancel" | `PhraseStrategyPicker.cs:1` to `:4`; `PhraseBook.cs:78` to `:82`; `PhraseGridView.cs:11` to `:17`, `:606`, `:578`, `:517`, `:518` |
+| `phrases` | In the last line of the list, a name left empty is made from the text | `PhraseGridView.cs:174`, `:212` |
+| `publishing` | The Publish tab has its own Publish… button and the option "Include the in-page menu (Save, Restore, Restart, Quit)", ticked to start with; off, the page has no Save, Restore, Restart or Quit unless the author's own page supplies them | `PublishView.cs:49`, `:42`, `:46` |
+| all five pages | The seven screenshots, taken by David from Chord Ava 3.1.1 on 2026-12-19 with The Folly at Fernhill open. Each alt text in `website/src/components/screenshot.tsx` was written from the image itself. The two whole-window shots show "Chord Ava 3.1.1 · Sharpee 5.8.2 / Chord 4.4.0" in the status bar. | `website/src/images/chord-writer/` |
+| `phrases` | A rename is all or nothing: refused unless the story checks clean; "Build your story first, so its tests are renamed too."; a taken or impossible name refused; checked again and taken back if not clean; nothing saved; undo follows through the files and the tests; a refusal shows a red outline and a red line | `ShellWindow.PhraseRename.cs:1` to `:15`, `:184`; `PhraseGridView.cs:19` to `:22` |
+
 ## The front pages, releases and roadmap
 
 - **Home page.** `website/src/app/page.tsx:60` to `:66` has a card for the

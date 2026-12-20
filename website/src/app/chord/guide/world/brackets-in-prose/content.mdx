@@ -1,0 +1,171 @@
+A bracket styles the words inside it. Write `[name:words]` anywhere in
+prose, and the player reads the words in the style the name asks for:
+italic, bold, a colour, centred on the line.
+
+```chord
+create the Potting Shed
+  a room
+
+  The shed smells of [em:creosote] and old twine. A notice is pinned
+  to the door: [strong:KEEP SHUT].
+```
+
+In a browser "creosote" is italic and "KEEP SHUT" is bold. The brackets
+themselves are never printed.
+
+## The forms
+
+| Form | What it does |
+| --- | --- |
+| `[name:words]` | Styles the words. The name comes from the platform's list below, or from the story's own list. |
+| `[name=value:words]` | The same, with a value beside the name, as in `[indent=2:words]`. |
+| `[br]` | A line break. It holds no words and takes no colon. |
+| `[p]` | A blank line. It holds no words and takes no colon. |
+
+A bracket may hold another bracket, so `[center:[strong:SWEET PEAS]]` is
+bold and centred. `[br]` and `[p]` work beside `{br}` and the blank line
+between paragraphs, which keep their meaning.
+
+```chord
+define phrase planting-chart
+  [center:[strong:SWEET PEAS]][right:sow by April][indent:Soak overnight.][indent=2:Then sow an inch deep.]
+
+  Water well[br]and often.[p]Keep from frost.
+end phrase
+
+create the planting chart aka chart
+  a thing, singular, scenery, readable
+  in the Potting Shed
+
+  A chart pinned above the bench, [u:much thumbed].
+
+  on the player reading
+    phrase planting-chart
+  end on
+```
+
+A marker inside a bracket is filled in first, and the result is styled.
+Here the trowel's name is printed in bold:
+
+```chord
+define phrases en-US
+  weighed:
+    You weigh [strong:{the thing}] in your hand.
+
+create the trowel
+  a thing, singular
+  in the Potting Shed
+
+  A trowel with a worn handle.
+
+  after the player examining
+    phrase weighed with thing = the trowel
+  end after
+```
+
+## Printing a bracket as typed
+
+A backslash before a bracket prints the bracket. `\[` prints `[`, `\]`
+prints `]`, and `\\` prints one backslash.
+
+```chord
+define phrases en-US
+  label-text:
+    The label reads [sic], then \[Note: not for eating\].
+```
+
+The player reads "The label reads [sic], then [Note: not for eating]."
+The first bracket needs no backslash. A bracket with no colon is printed
+as typed, unless it is `[br]` or `[p]`. A bracket with a colon is always
+read as a name and its words, so `[Note: not for eating]` without the
+backslashes is a compile error.
+
+## The platform's names
+
+Every story may use these names. Each one reaches the page as a span
+with the class `sharpee-` and the name, so `[em:creosote]` has the class
+`sharpee-em`.
+
+| Family | Names | How the platform draws them |
+| --- | --- | --- |
+| Emphasis | `em`, `strong`, `u`, `st`, `code`, `super`, `sub` | Italic, bold, underlined, struck through, fixed-width, superscript and subscript. |
+| What a word is | `item`, `npc`, `room`, `direction`, `command`, `quote` | `item`, `npc` and `quote` are italic, `room` is bold, `direction` is in small capitals and `command` is fixed-width. A theme may draw them another way. |
+| Text colour | `color-red`, `color-blue`, `color-green`, `color-yellow`, `color-magenta`, `color-cyan`, `color-white`, `color-grey`, `color-black` | The words in that colour. |
+| Background colour | `bgcolor-red`, `bgcolor-blue`, `bgcolor-green`, `bgcolor-yellow`, `bgcolor-magenta`, `bgcolor-cyan`, `bgcolor-white`, `bgcolor-grey`, `bgcolor-black` | The words on that colour, with the text set light or dark so it can still be read. |
+| Size and font | `size-small`, `size-large`, `font-mono` | Smaller, larger and fixed-width. |
+| Layout | `center`, `right`, `indent`, `br`, `p` | `center`, `right` and `indent` each put their words on a line of their own. `br` and `p` hold no words. |
+
+`center` and `indent` are the two names a value was made for:
+`[center=50:words]` and `[indent=2:words]`. The value reaches the page
+beside the class, as the span's `data-value`. The platform's own
+stylesheet centres the words, or indents them one step, whatever the
+value is. A value changes what the player sees only when the story's
+stylesheet reads it.
+
+A story adds names of its own in a
+[`define browser classes`](/chord/guide/vocabulary/define-browser-classes)
+block. That page also shows how a story's stylesheet changes the look of
+a platform name.
+
+## Where brackets are read
+
+Brackets are read wherever a story writes prose:
+
+- a room's or a thing's description, a room's `first time` text and its
+  `room name:` heading;
+- a phrase, in a `define phrase` block or a `define phrases` entry, and
+  each variant of a phrase with a strategy;
+- a phrasebook entry and the text of an `override message` block;
+- a refusal;
+- a thing's own phrases, such as `present` and `detail`;
+- a sound's `heard:` lines;
+- the header's `description:` and its prologue;
+- a chapter's title and its description.
+
+Brackets are not read in three places:
+
+- A `verbatim` phrase prints its text exactly as written, brackets
+  included.
+- The header's `authors:` and `testers:` lines are plain text, so a
+  bracket in a credit is printed as typed.
+- A name is not prose. A `create` line with a bracket in it does not
+  compile.
+
+## A name the compiler does not know
+
+A bracket with a colon must carry a platform name or one of the story's
+own. Any other name is `analysis.bracket-unregistered`, reported on the
+line the bracket is written on:
+
+```text
+`[emph:new]`: `emph` is neither a platform name nor one of the story's
+own — did you mean `em`? — add it to the `define browser classes` block
+to style it, or write `\[…\]` to print the bracket as typed.
+```
+
+The same error catches prose that only looks like a bracket, such as
+`[Aside: closed Mondays]`, and a bracket that spells out a class in
+full, such as `[sharpee-em:word]`. Write the platform's name without
+`sharpee-`, or put a backslash before each bracket to print it.
+
+## What the command line prints
+
+A terminal has no stylesheet, so the command line prints every styled
+run as its words alone. Layout is kept as line breaks:
+`[br]`, `center`, `right` and `indent` each start a new line, and `[p]`
+leaves a blank line. Reading the planting chart above prints:
+
+```text
+SWEET PEAS
+sow by April
+Soak overnight.
+Then sow an inch deep.
+
+Water well
+and often.
+
+Keep from frost.
+```
+
+A test's claim reads this same text, so a claim is written against the
+words and the line breaks, never against the brackets.

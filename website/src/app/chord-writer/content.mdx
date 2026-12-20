@@ -36,6 +36,8 @@ The window is two halves. The editor is on the left, and one column on the
 right holds everything else. Your story stays in view the whole time: nothing
 opens over it. Drag the divide between the two halves to give either more room.
 
+<Screenshot name="chord-writer/play" caption="Chord Ava 3.1.1 with The Folly at Fernhill open and playing." />
+
 **The editor** is a tabbed text editor. Opening a file from the project list
 opens a tab.
 
@@ -66,12 +68,17 @@ The middle group is where you spend your time.
 | Play | The running game |
 | Tests | Your tests: the lines you have recorded, and each line's turns as cards |
 | World | A map of your rooms, and questions about your story with their answers |
+| Phrases | Every phrase your story declares: how many places use it, its name and its text |
 | Build | Output from the build, as it runs |
 | Docs | This documentation, bundled into the app |
 | Publish | Packaging a release |
 
 The Docs tab is these pages, built into the app, so they match the app you
 have and need no connection.
+
+**View → Phrases…** opens the Phrases list in a window of its own, over the
+right column. [Phrases](/chord-writer/phrases) covers the list, and the pills
+and cards that show a phrase's text beside the line that uses it.
 
 ## The report group
 
@@ -106,7 +113,8 @@ you are running.
 Every build empties what the right column shows and fills it again from that
 build: Problems, Play, Tests, the map and the answers in World. The last test
 run is cleared, because it belonged to the build it ran against. A build that
-finds no problems folds the report group.
+finds no problems folds the report group. A build that fails leaves Play,
+Tests and World showing the last build that worked.
 
 A build does not move you. You stay on the tab you were on, with the same line
 picked in Tests and the same question open in World.

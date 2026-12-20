@@ -1,0 +1,73 @@
+<p>A bracket styles the words inside it. Write <code>[name:words]</code> anywhere in prose, and the player reads the words in the style the name asks for: italic, bold, a colour, centred on the line.</p>
+<pre><code class="language-chord">create the Potting Shed
+  a room
+
+  The shed smells of [em:creosote] and old twine. A notice is pinned
+  to the door: [strong:KEEP SHUT].</code></pre>
+<p>In a browser &quot;creosote&quot; is italic and &quot;KEEP SHUT&quot; is bold. The brackets themselves are never printed.</p>
+<h2 id="the-forms">The forms</h2>
+<table><thead><tr><th>Form</th><th>What it does</th></tr></thead><tbody><tr><td><code>[name:words]</code></td><td>Styles the words. The name comes from the platform's list below, or from the story's own list.</td></tr><tr><td><code>[name=value:words]</code></td><td>The same, with a value beside the name, as in <code>[indent=2:words]</code>.</td></tr><tr><td><code>[br]</code></td><td>A line break. It holds no words and takes no colon.</td></tr><tr><td><code>[p]</code></td><td>A blank line. It holds no words and takes no colon.</td></tr></tbody></table>
+<p>A bracket may hold another bracket, so <code>[center:[strong:SWEET PEAS]]</code> is bold and centred. <code>[br]</code> and <code>[p]</code> work beside <code>{br}</code> and the blank line between paragraphs, which keep their meaning.</p>
+<pre><code class="language-chord">define phrase planting-chart
+  [center:[strong:SWEET PEAS]][right:sow by April][indent:Soak overnight.][indent=2:Then sow an inch deep.]
+
+  Water well[br]and often.[p]Keep from frost.
+end phrase
+
+create the planting chart aka chart
+  a thing, singular, scenery, readable
+  in the Potting Shed
+
+  A chart pinned above the bench, [u:much thumbed].
+
+  on the player reading
+    phrase planting-chart
+  end on</code></pre>
+<p>A marker inside a bracket is filled in first, and the result is styled. Here the trowel's name is printed in bold:</p>
+<pre><code class="language-chord">define phrases en-US
+  weighed:
+    You weigh [strong:{the thing}] in your hand.
+
+create the trowel
+  a thing, singular
+  in the Potting Shed
+
+  A trowel with a worn handle.
+
+  after the player examining
+    phrase weighed with thing = the trowel
+  end after</code></pre>
+<h2 id="printing-a-bracket-as-typed">Printing a bracket as typed</h2>
+<p>A backslash before a bracket prints the bracket. <code>\[</code> prints <code>[</code>, <code>\]</code> prints <code>]</code>, and <code>\\</code> prints one backslash.</p>
+<pre><code class="language-chord">define phrases en-US
+  label-text:
+    The label reads [sic], then \[Note: not for eating\].</code></pre>
+<p>The player reads &quot;The label reads [sic], then [Note: not for eating].&quot; The first bracket needs no backslash. A bracket with no colon is printed as typed, unless it is <code>[br]</code> or <code>[p]</code>. A bracket with a colon is always read as a name and its words, so <code>[Note: not for eating]</code> without the backslashes is a compile error.</p>
+<h2 id="the-platform-s-names">The platform's names</h2>
+<p>Every story may use these names. Each one reaches the page as a span with the class <code>sharpee-</code> and the name, so <code>[em:creosote]</code> has the class <code>sharpee-em</code>.</p>
+<table><thead><tr><th>Family</th><th>Names</th><th>How the platform draws them</th></tr></thead><tbody><tr><td>Emphasis</td><td><code>em</code>, <code>strong</code>, <code>u</code>, <code>st</code>, <code>code</code>, <code>super</code>, <code>sub</code></td><td>Italic, bold, underlined, struck through, fixed-width, superscript and subscript.</td></tr><tr><td>What a word is</td><td><code>item</code>, <code>npc</code>, <code>room</code>, <code>direction</code>, <code>command</code>, <code>quote</code></td><td><code>item</code>, <code>npc</code> and <code>quote</code> are italic, <code>room</code> is bold, <code>direction</code> is in small capitals and <code>command</code> is fixed-width. A theme may draw them another way.</td></tr><tr><td>Text colour</td><td><code>color-red</code>, <code>color-blue</code>, <code>color-green</code>, <code>color-yellow</code>, <code>color-magenta</code>, <code>color-cyan</code>, <code>color-white</code>, <code>color-grey</code>, <code>color-black</code></td><td>The words in that colour.</td></tr><tr><td>Background colour</td><td><code>bgcolor-red</code>, <code>bgcolor-blue</code>, <code>bgcolor-green</code>, <code>bgcolor-yellow</code>, <code>bgcolor-magenta</code>, <code>bgcolor-cyan</code>, <code>bgcolor-white</code>, <code>bgcolor-grey</code>, <code>bgcolor-black</code></td><td>The words on that colour, with the text set light or dark so it can still be read.</td></tr><tr><td>Size and font</td><td><code>size-small</code>, <code>size-large</code>, <code>font-mono</code></td><td>Smaller, larger and fixed-width.</td></tr><tr><td>Layout</td><td><code>center</code>, <code>right</code>, <code>indent</code>, <code>br</code>, <code>p</code></td><td><code>center</code>, <code>right</code> and <code>indent</code> each put their words on a line of their own. <code>br</code> and <code>p</code> hold no words.</td></tr></tbody></table>
+<p><code>center</code> and <code>indent</code> are the two names a value was made for: <code>[center=50:words]</code> and <code>[indent=2:words]</code>. The value reaches the page beside the class, as the span's <code>data-value</code>. The platform's own stylesheet centres the words, or indents them one step, whatever the value is. A value changes what the player sees only when the story's stylesheet reads it.</p>
+<p>A story adds names of its own in a <a href="/chord/guide/vocabulary/define-browser-classes"><code>define browser classes</code></a> block. That page also shows how a story's stylesheet changes the look of a platform name.</p>
+<h2 id="where-brackets-are-read">Where brackets are read</h2>
+<p>Brackets are read wherever a story writes prose:</p>
+<ul><li>a room's or a thing's description, a room's <code>first time</code> text and its <code>room name:</code> heading;</li><li>a phrase, in a <code>define phrase</code> block or a <code>define phrases</code> entry, and each variant of a phrase with a strategy;</li><li>a phrasebook entry and the text of an <code>override message</code> block;</li><li>a refusal;</li><li>a thing's own phrases, such as <code>present</code> and <code>detail</code>;</li><li>a sound's <code>heard:</code> lines;</li><li>the header's <code>description:</code> and its prologue;</li><li>a chapter's title and its description.</li></ul>
+<p>Brackets are not read in three places:</p>
+<ul><li>A <code>verbatim</code> phrase prints its text exactly as written, brackets included.</li><li>The header's <code>authors:</code> and <code>testers:</code> lines are plain text, so a bracket in a credit is printed as typed.</li><li>A name is not prose. A <code>create</code> line with a bracket in it does not compile.</li></ul>
+<h2 id="a-name-the-compiler-does-not-know">A name the compiler does not know</h2>
+<p>A bracket with a colon must carry a platform name or one of the story's own. Any other name is <code>analysis.bracket-unregistered</code>, reported on the line the bracket is written on:</p>
+<pre><code class="language-text">`[emph:new]`: `emph` is neither a platform name nor one of the story's
+own — did you mean `em`? — add it to the `define browser classes` block
+to style it, or write `\[…\]` to print the bracket as typed.</code></pre>
+<p>The same error catches prose that only looks like a bracket, such as <code>[Aside: closed Mondays]</code>, and a bracket that spells out a class in full, such as <code>[sharpee-em:word]</code>. Write the platform's name without <code>sharpee-</code>, or put a backslash before each bracket to print it.</p>
+<h2 id="what-the-command-line-prints">What the command line prints</h2>
+<p>A terminal has no stylesheet, so the command line prints every styled run as its words alone. Layout is kept as line breaks: <code>[br]</code>, <code>center</code>, <code>right</code> and <code>indent</code> each start a new line, and <code>[p]</code> leaves a blank line. Reading the planting chart above prints:</p>
+<pre><code class="language-text">SWEET PEAS
+sow by April
+Soak overnight.
+Then sow an inch deep.
+
+Water well
+and often.
+
+Keep from frost.</code></pre>
+<p>A test's claim reads this same text, so a claim is written against the words and the line breaks, never against the brackets.</p>

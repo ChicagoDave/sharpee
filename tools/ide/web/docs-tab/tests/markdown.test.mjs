@@ -40,6 +40,21 @@ describe('inline', () => {
     expect(renderInline('see [nodejs](https://nodejs.org)')).toContain('target="_blank"');
   });
 
+  it('renders an image, with or without alt text', () => {
+    // mdx.mjs writes a screenshot with an empty alt. Before this rule the tab
+    // showed the markdown as typed, because the link rule needs a label.
+    expect(renderInline('![](images/chord-writer/play.png)')).toBe(
+      '<img src="images/chord-writer/play.png" alt="">',
+    );
+    expect(renderInline('![The window](images/chord-writer/play.png)')).toBe(
+      '<img src="images/chord-writer/play.png" alt="The window">',
+    );
+  });
+
+  it('does not read an image inside a code span', () => {
+    expect(renderInline('`![](x.png)`')).toBe('<code>![](x.png)</code>');
+  });
+
   it('leaves a lone asterisk alone', () => {
     expect(renderInline('2 * 3')).toBe('2 * 3');
   });

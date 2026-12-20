@@ -4,7 +4,7 @@
 <p>Problems is a tab in the report group, at the bottom of the right column. Each problem points at a place in your story, and clicking it takes you there. Some carry a fix you can apply with a button.</p>
 <p>The check that runs while you type never opens the report group. It updates the count on the Problems tab. The <strong>Check</strong> button at the top of the window runs the same check when you ask, and opens the group if it finds anything.</p>
 <h2 id="build">Build</h2>
-<p><strong>Build → Build</strong> (<code>Cmd-B</code>) builds the story, and <strong>Build → Cancel Build</strong> (<code>Cmd-.</code>) stops one in progress. A build reads the file as it was last saved, so save first (<code>Cmd-S</code>).</p>
+<p><strong>Build → Build</strong> (<code>Cmd-B</code>) builds the story, and <strong>Build → Cancel Build</strong> (<code>Cmd-.</code>) stops one in progress. A build first saves every file that has unsaved changes, so it builds what is in the editor. If a file cannot be saved, the build does not start.</p>
 <p>Every build checks first. If the check finds errors, the build stops there and the report group opens on Problems. If it finds none, the story is built and every tab in the right column is filled again from the new build.</p>
 <p>The build's output is in the <strong>Build</strong> tab. A build does not move you to it, or to Play: you stay on the tab you were on.</p>
 <h2 id="play">Play</h2>
@@ -15,6 +15,8 @@
 <p>The <strong>Index</strong> tab, at the top of the right column, lists what your story defines. It is read from the checked story and not from the text, so it shows what the story holds and not what the file looks like. Click an entry to go to its line.</p>
 <h2 id="tests">Tests</h2>
 <p>The <strong>Tests</strong> tab is where your tests are made and where they are kept. It has two tabs of its own, <strong>Lines</strong> and <strong>Cards</strong>.</p>
+<p><img src="images/chord-writer/tests.png" alt=""></p>
+<p><em>The Cards tab showing one line's turns, after a run in which every line passed.</em></p>
 <p><strong>Cards is where you record.</strong> Type commands there as a player would. Every turn becomes a card, and Chord Ava writes down what the story said as that card's claims. To start with, a claim is the room's name and description. <strong>Test → Auto-Assertion</strong> picks a different rule for the story. The buttons under a card add a claim by hand: text the turn must contain or must not, its whole output, something true of the world after it, or an event it raised.</p>
 <p><strong>Branch…</strong> on a card tries a different command from that point. What follows becomes a new line beside the first. The <strong>✕</strong> on a card deletes that turn and everything after it.</p>
 <p>Cards are grouped by the region their room belongs to, and a group folds.</p>
@@ -33,9 +35,11 @@
 <h2 id="world">World</h2>
 <p>The <strong>World</strong> tab has two tabs of its own, and both come from the last build.</p>
 <p><strong>Map</strong> draws your rooms and the ways between them. Click a room and the editor goes to the line where it is declared.</p>
+<p><img src="images/chord-writer/world-map.png" alt=""></p>
+<p><em>The map of The Folly at Fernhill.</em></p>
 <p><strong>Research</strong> is a list of questions an author asks of a story:</p>
 <ul><li>Can the player reach every room and every thing?</li><li>Does the story mention everything the player needs?</li><li>Does everything have a description?</li><li>Can the player use the nouns in your descriptions?</li><li>Do the directions make sense?</li><li>What unlocks what?</li><li>Which things matter to finishing the story?</li><li>What can the player call each thing?</li></ul>
 <p>Each question has an answer. <strong>Nothing found</strong> means there is nothing to look at. <strong>Click to see the list.</strong> means there is, and a click opens it. A row in a list takes you to the place in your story it is about.</p>
 <p>These are things to look at, not errors. Where a list offers <strong>Ignore</strong>, an ignored item stops counting toward the answer, and the list can still show you what you ignored.</p>
 <h2 id="next">Next</h2>
-<p><a href="/chord-writer/publishing">Publishing</a> covers packaging a story for release.</p>
+<p><a href="/chord-writer/phrases">Phrases</a> covers the pills, the cards and the Phrases tab. <a href="/chord-writer/publishing">Publishing</a> covers packaging a story for release.</p>

@@ -1,0 +1,141 @@
+A phrase is a piece of your story's text with a name. Chord Ava marks every
+place a phrase name is written, shows a phrase's text beside the line that
+uses it, and lists every phrase in one tab.
+
+All of it follows the check. The marks and the list come from the last check
+that found no errors, so fix what Problems lists and they catch up.
+
+## Pills
+
+Each phrase name in the editor is drawn on a pill. The pill is filled where
+the name is used and outlined where the name's text is written. The name is
+still ordinary text, and you edit it as you edit anything else.
+
+A pill stays on its name while you type. A name you have typed since the last
+check with no errors has no pill until the next one.
+
+## The card under a line
+
+Click a pill and a card opens under that line.
+
+<Screenshot name="chord-writer/phrase-card" caption="The card for distant-bell, opened from the line that speaks it." />
+
+For the phrase the name stands for, the card shows:
+
+- the line the phrase's name is written on, as you wrote it, so a condition
+  or a word such as `cycling` is there to read;
+- its text, or each of its texts;
+- the things that have a text of their own under that name, after **Its own
+  text on:**;
+- a **Go to the text** button, which takes the editor to where the text is
+  written.
+
+A phrase with one text can be changed in the card. Type in the box, then press
+Enter or **Keep**. A phrase with several texts is shown and not changed here.
+Change it in the Phrases tab.
+
+The card closes when you type in the editor or click somewhere else.
+
+## Writing a phrase where you use it
+
+Type where a phrase name may be written, and a list opens under the caret. It
+holds your story's phrase names, narrowed to the ones that start with what you
+have typed, each with its first text beside it. Click a name and it is written
+at the caret. The last row of the list is **Write new text**.
+
+<Screenshot name="chord-writer/phrase-list" caption="The list after typing the letter f where a phrase name goes." />
+
+The list opens when you type and closes when you move the caret. You work it
+with the mouse and by typing more of a name.
+
+To write a phrase that does not exist yet, with the list open:
+
+- Type the new name, then press Enter or Tab. A card headed **New phrase**
+  opens under the line for that name's text.
+- Or type no name and press Tab. The card opens, and the name is made from the
+  text you write. The card's heading and the line both show it.
+
+**Write new text** does the same with the mouse. In the card, type the text
+and press Enter or **Keep**. Shift+Enter starts a new line in the text.
+
+Keeping the text adds the phrase to your story's `define phrases` list, makes
+that list if the story has none, and finishes the name in the line. One undo
+takes all of it back. **Cancel**, typing in the editor, or a click somewhere
+else closes the card and leaves the line as you typed it.
+
+## The Phrases tab
+
+The **Phrases** tab, in the work tabs, lists every phrase your story declares.
+It has three columns.
+
+| Column | What it shows |
+| --- | --- |
+| Used | How many places use the phrase |
+| Name | The phrase's name |
+| Text | The phrase's text, in a box |
+
+<Screenshot name="chord-writer/phrases" caption="The Phrases tab. The phrase night-wind has three texts, given out randomly." />
+
+- **To change a text**, type in its box and press Enter or **Keep**.
+- **To rename a phrase**, type in its Name box and press Enter or **Rename**.
+  Escape puts the name back.
+- **To add a phrase**, use the last line of the list: a name, a text, and
+  **Add**. Leave the name empty and one is made from the text.
+
+A row also shows the line that opens the phrase when that line says more than
+the name, such as a condition, and the things with a text of their own under
+the name.
+
+Every change here is a change to your source, made in the editor. It is not
+saved until you save your files.
+
+**View → Phrases…** opens the same list in a window of its own. The window
+sits over the right column, so your story stays in view while it is open.
+
+## A phrase with several texts
+
+A phrase with several texts shows each one in its own box. Above them is a
+button with the Chord word for how the texts are given out, and what the word
+does beside it. Click the button to pick another.
+
+| Word | What it does |
+| --- | --- |
+| `cycling` | in turn, then round again |
+| `stopping` | in turn, then the last one stays |
+| `first-time` | the first once, the second ever after |
+| `randomly` | any one, picked fresh each time |
+| `sticky` | one picked at random, and kept |
+
+Texts given out in order are numbered. Texts picked at random are marked with
+dots.
+
+Select a row and it shows **Add another text**, and **Remove** beside each of
+several texts. A second text brings the button, set to `cycling`.
+
+`first-time` only ever shows two texts. With two texts under it, no further
+text is offered. If you pick it for a phrase with three or more, Chord Ava
+says which texts would never be shown and asks first: **Use first-time** or
+**Cancel**.
+
+## Renaming a phrase everywhere
+
+A rename changes the name in every place it is written, in every file of your
+story, and in your tests. It happens whole or not at all.
+
+- The story must have no errors as the editor holds it. Otherwise the rename
+  is refused.
+- If the story has tests, build it first. Chord Ava says "Build your story
+  first, so its tests are renamed too."
+- A name another phrase has, or one that cannot be a phrase name, is refused.
+- After the change the story is checked again. If that check finds an error,
+  the rename is taken back.
+
+A refused rename leaves the name you typed in its box with a red outline, and
+a red line under the rows says why and what the phrase is still called.
+
+Nothing is saved by a rename. Undo in the editor takes it back in every file,
+and your tests follow.
+
+## Next
+
+[Publishing](/chord-writer/publishing) covers packaging a story for release.

@@ -1,0 +1,30 @@
+<p><code>define browser classes</code> lists the bracket names a story adds to the platform's own. A name in the list may be written in a bracket anywhere <a href="/chord/guide/world/brackets-in-prose">brackets are read</a>, and the story's stylesheet says how its words look.</p>
+<pre><code class="language-chord">define browser classes
+  gilt
+  chalk-hand
+end classes
+
+define phrases en-US
+  jar-label:
+    The label says [gilt:GOLD LEAF] in gold, and under it [chalk-hand:do not shake] in chalk.</code></pre>
+<p>The block sits at the top level of the story, beside the <code>create</code> and <code>define</code> blocks. The names follow the first line, one to a line and indented, and <code>end classes</code> closes the block. A story has one block, and it lists every name.</p>
+<h2 id="the-rules-for-a-name">The rules for a name</h2>
+<ul><li>A name is lowercase letters, digits and hyphens, and it starts with a letter: <code>gilt</code>, <code>chalk-hand</code>, <code>ink2</code>.</li><li>A name is listed once.</li><li>A platform name such as <code>em</code> is not listed. Every story has those already.</li><li>A name does not begin <code>sharpee-</code>. That prefix belongs to the platform.</li></ul>
+<h2 id="the-story-s-stylesheet">The story's stylesheet</h2>
+<p>A platform name reaches the page as a class with the <code>sharpee-</code> prefix. A story's own name reaches the page as it is written, so <code>[gilt:GOLD LEAF]</code> becomes a span with the class <code>gilt</code>. The platform gives that class no style. The story does, in its own stylesheet: the file named after the story's id in the project's <code>browser</code> folder, which is <code>browser/signwriter.css</code> for a story whose id is <code>signwriter</code>. The build copies that file into the page and loads it last.</p>
+<pre><code class="language-css">.gilt {
+  letter-spacing: 0.12em;
+  font-variant: small-caps;
+}
+
+.chalk-hand {
+  font-style: italic;
+  letter-spacing: 0.04em;
+}</code></pre>
+<p>The same file can change how a platform name looks. A rule for <code>.sharpee-em</code> restyles every <code>[em:words]</code> in the story, and it needs no line in the block.</p>
+<p>The command line has no stylesheet, so a story's own names print as their words, like every other bracket: &quot;The label says GOLD LEAF in gold, and under it do not shake in chalk.&quot;</p>
+<h2 id="what-the-compiler-refuses">What the compiler refuses</h2>
+<table><thead><tr><th>Code</th><th>Raised when</th></tr></thead><tbody><tr><td><code>parse.browser-classes-head</code></td><td>The first line holds anything after <code>define browser classes</code>.</td></tr><tr><td><code>parse.browser-classes-end</code></td><td>The block is not closed by <code>end classes</code>.</td></tr><tr><td><code>analysis.browser-class-spelling</code></td><td>A name is not lowercase letters, digits and hyphens starting with a letter. <code>ChalkHand</code> is refused, and so is a line that holds two names.</td></tr><tr><td><code>analysis.browser-class-platform</code></td><td>A platform name is listed.</td></tr><tr><td><code>analysis.browser-class-repeat</code></td><td>A name is listed a second time.</td></tr><tr><td><code>analysis.browser-class-prefix</code></td><td>A name begins <code>sharpee-</code>.</td></tr><tr><td><code>analysis.browser-classes-second</code></td><td>The story has a second <code>define browser classes</code> block.</td></tr><tr><td><code>analysis.bracket-unregistered</code></td><td>A bracket in prose carries a name that is neither a platform name nor a listed one.</td></tr></tbody></table>
+<p>An error about a name is reported on that name's line, and its message says what to write. Listing <code>em</code>, for example, gives:</p>
+<pre><code class="language-text">`em` is already a platform name and needs no listing — to change how it
+looks, style `.sharpee-em` in the story's stylesheet.</code></pre>

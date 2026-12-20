@@ -81,6 +81,22 @@ a `select`. The removed `if` had all three
 jobs; Chord gives each
 its own, clearer form.
 
+## Chord 4.4.0: the same text, read differently
+
+Chord 4.4.0 removed no form. It changed what some text means, so a story
+written for 4.3.0 may print differently, and a few lines that used to
+compile are now errors.
+
+| In a story written for 4.3.0 | In Chord 4.4.0 |
+|---|---|
+| `[name:words]` in prose was printed as typed | It is a [bracket](/chord/guide/world/brackets-in-prose). A platform name styles the words. Any other name is `analysis.bracket-unregistered` until the story lists it in [`define browser classes`](/chord/guide/vocabulary/define-browser-classes). |
+| `\[`, `\]` and `\\` in prose printed the backslash too | Each prints the one character after the backslash. |
+| `{br}` in a header prologue printed its five characters | It is a line break. Any other marker in a prologue is read as a marker, and a prologue holding one that nothing fills in prints nothing. |
+| A marker in a variant of a phrase with a strategy printed its braces | It is filled in, as in a phrase with one text. |
+| A phrase written with `or` and no strategy printed the word "variants" when a statement spoke it | It is `cycling`. |
+| A marker such as `{the thing}` or `{You}` in a `present` phrase, or in a phrase set into a room's description, compiled and printed its braces | It is `analysis.marker-unbindable`. `{br}` is still accepted. |
+| A rank's `says`, a hunger band's `says` or a channel's `return phrase` could name a phrase the story never declared | The name is checked, and one that matches no phrase is `analysis.missing-phrase`. |
+
 ## The formal grammar
 
 The complete grammar (productions, layout rules, and the ratchet history) lives in the [Chord grammar reference](/chord/reference/grammar), with the machine-readable EBNF downloadable there.

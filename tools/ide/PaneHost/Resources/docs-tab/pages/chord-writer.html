@@ -9,6 +9,8 @@
 <p>Those versions move independently. Chord Ava is versioned as an app; Sharpee and Chord are versioned as a platform and a language.</p>
 <h2 id="the-window">The window</h2>
 <p>The window is two halves. The editor is on the left, and one column on the right holds everything else. Your story stays in view the whole time: nothing opens over it. Drag the divide between the two halves to give either more room.</p>
+<p><img src="images/chord-writer/play.png" alt=""></p>
+<p><em>Chord Ava 3.1.1 with The Folly at Fernhill open and playing.</em></p>
 <p><strong>The editor</strong> is a tabbed text editor. Opening a file from the project list opens a tab.</p>
 <p><strong>The right column</strong> is three groups, one above the other.</p>
 <h2 id="project-and-index">Project and Index</h2>
@@ -18,8 +20,9 @@
 <p><strong>View → Project and Index</strong> (<code>Cmd-1</code>) folds this group down to its tabs when you want the room, and opens it again.</p>
 <h2 id="the-work-tabs">The work tabs</h2>
 <p>The middle group is where you spend your time.</p>
-<table><thead><tr><th>Tab</th><th>What it shows</th></tr></thead><tbody><tr><td>Play</td><td>The running game</td></tr><tr><td>Tests</td><td>Your tests: the lines you have recorded, and each line's turns as cards</td></tr><tr><td>World</td><td>A map of your rooms, and questions about your story with their answers</td></tr><tr><td>Build</td><td>Output from the build, as it runs</td></tr><tr><td>Docs</td><td>This documentation, bundled into the app</td></tr><tr><td>Publish</td><td>Packaging a release</td></tr></tbody></table>
+<table><thead><tr><th>Tab</th><th>What it shows</th></tr></thead><tbody><tr><td>Play</td><td>The running game</td></tr><tr><td>Tests</td><td>Your tests: the lines you have recorded, and each line's turns as cards</td></tr><tr><td>World</td><td>A map of your rooms, and questions about your story with their answers</td></tr><tr><td>Phrases</td><td>Every phrase your story declares: how many places use it, its name and its text</td></tr><tr><td>Build</td><td>Output from the build, as it runs</td></tr><tr><td>Docs</td><td>This documentation, bundled into the app</td></tr><tr><td>Publish</td><td>Packaging a release</td></tr></tbody></table>
 <p>The Docs tab is these pages, built into the app, so they match the app you have and need no connection.</p>
+<p><strong>View → Phrases…</strong> opens the Phrases list in a window of its own, over the right column. <a href="/chord-writer/phrases">Phrases</a> covers the list, and the pills and cards that show a phrase's text beside the line that uses it.</p>
 <h2 id="the-report-group">The report group</h2>
 <p>The bottom group is where the app tells you something went wrong. It is folded to one strip until there is something to read, and the arrow on the strip opens and folds it.</p>
 <table><thead><tr><th>Tab</th><th>What it shows</th></tr></thead><tbody><tr><td>Problems</td><td>What the check found in your story. The tab carries the count.</td></tr><tr><td>Test run</td><td>The results of the last test run</td></tr><tr><td>Game errors</td><td>An error from the running game. This tab is there only while there is one.</td></tr></tbody></table>
@@ -29,7 +32,7 @@
 <p>At the top of the window are <strong>Build</strong> and <strong>Check</strong> on the left, and <strong>Light</strong> and <strong>Dark</strong> on the right. Check looks for problems without building.</p>
 <p>The status bar at the bottom says what the app is doing and names the versions you are running.</p>
 <h2 id="a-build-starts-the-column-over">A build starts the column over</h2>
-<p>Every build empties what the right column shows and fills it again from that build: Problems, Play, Tests, the map and the answers in World. The last test run is cleared, because it belonged to the build it ran against. A build that finds no problems folds the report group.</p>
+<p>Every build empties what the right column shows and fills it again from that build: Problems, Play, Tests, the map and the answers in World. The last test run is cleared, because it belonged to the build it ran against. A build that finds no problems folds the report group. A build that fails leaves Play, Tests and World showing the last build that worked.</p>
 <p>A build does not move you. You stay on the tab you were on, with the same line picked in Tests and the same question open in World.</p>
 <blockquote><p><strong>On Linux and Windows, Cmd is Ctrl</strong></p>
 <p>These pages name shortcuts as a Mac shows them. On Linux and Windows every <code>Cmd</code> shortcut is the same key with <code>Ctrl</code>.</p></blockquote>

@@ -10,6 +10,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { reduceMdx, parseGrammarBlocks } from '../src/mdx.mjs';
+import { renderMarkdown } from '../src/markdown.mjs';
 
 const grammarBlocks = {
   'if.action.looking': 'define action looking\n  grammar\n    look\n    l',
@@ -50,6 +51,24 @@ describe('reduceMdx', () => {
   it('REJECTS a status-bar line when the versions file lacks one of its three numbers', () => {
     const versions = { chordWriter: '3.0.0', sharpee: '5.8.1' };
     expect(() => reduceMdx('<StatusBarExample />', { grammarBlocks, versions })).toThrow(/no `chord`/);
+  });
+
+  it('turns a Screenshot into an image the tab draws, with its caption under it', () => {
+    // The reducer and the renderer together: the first page to use a
+    // screenshot (2026-12-19) showed `![](images/…)` as text in the tab.
+    const { markdown, unsupported } = reduce(
+      '<Screenshot name="chord-writer/play" caption="The window." />',
+    );
+    expect(markdown).toBe('![](images/chord-writer/play.png)\n\n*The window.*');
+    expect(unsupported).toEqual([]);
+    const html = renderMarkdown(markdown);
+    expect(html).toContain('<p><img src="images/chord-writer/play.png" alt=""></p>');
+    expect(html).toContain('<p><em>The window.</em></p>');
+    expect(html).not.toContain('![');
+  });
+
+  it('REJECTS a Screenshot with no name', () => {
+    expect(() => reduce('<Screenshot caption="The window." />')).toThrow(/without a name/);
   });
 
   it('expands GrammarBlock into a verbatim chord fence', () => {

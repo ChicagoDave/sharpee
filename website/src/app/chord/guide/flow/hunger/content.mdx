@@ -3,18 +3,30 @@ built from the same bands and `announce` modes as a rank ladder, over a
 severity value that climbs on its own.
 
 ```chord
-use hunger, announce all
-  grows 1 each turn
-  peckish  at 30 says feeling-peckish
-  hungry   at 60 says stomach-growls
-  starving at 90 says the-gnawing
-  fatal at 100
+  use hunger, announce all
+    grows 1 each turn
+    peckish  at 30 says feeling-peckish
+    hungry   at 60 says stomach-growls
+    starving at 90 says the-gnawing
+    fatal at 100
+
+define phrases en-US
+  feeling-peckish:
+    You could eat.
+  stomach-growls:
+    Your stomach growls.
+  the-gnawing:
+    Hunger gnaws at you.
 ```
+
+The `use hunger` line is a line of the story header, so it is indented
+under `story` like the header's other lines.
 
 `grows 1 each turn` raises hunger severity by one on every turn. Each band
 is a bareword name at an absolute threshold, and it announces on the turn
 severity reaches it, exactly as a rank does. `says <key>` names a phrase
-from your own `phrases` block. A band with no `says` speaks the overridable
+from your own `phrases` block, and a name that matches no phrase is the
+compile error `analysis.missing-phrase`. A band with no `says` speaks the overridable
 platform line, and `announce silent` turns announcements off. The four
 modes read the same here as they do for scoring.
 

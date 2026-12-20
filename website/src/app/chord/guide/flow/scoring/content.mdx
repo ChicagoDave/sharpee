@@ -109,7 +109,9 @@ define phrases en-US
 The threshold is absolute points, never a percentage of the maximum. A
 story that raises its ceiling mid-game would otherwise demote players who
 had earned nothing and lost nothing. `says <key>` names a phrase from your
-own `phrases` block, spoken on the turn the rung is crossed. A rung with no
+own `phrases` block, spoken on the turn the rung is crossed. The name must
+be a phrase the story declares: one that matches no phrase is the compile
+error `analysis.missing-phrase`, reported on the name. A rung with no
 `says` speaks an overridable platform line, and `announce silent` turns
 announcements off.
 

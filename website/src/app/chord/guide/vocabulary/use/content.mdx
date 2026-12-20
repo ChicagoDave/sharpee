@@ -25,6 +25,12 @@ image`, `define channel` data projections, and the `client has
 story TypeScript; text-only clients degrade cleanly. The full catalog of
 forms lives in [the grammar reference](/chord/reference/grammar).
 
+A channel's `return` line may name a phrase, as in `return phrase
+clock-line from estate-clock`, and the channel then carries that phrase's
+text. The name must be a phrase the story declares. One that matches no
+phrase is the compile error `analysis.missing-phrase`, reported on the
+name.
+
 ```chord
 story
   title: Extensions
