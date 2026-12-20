@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "channels": [
+          {
+            "id": "info.title",
+            "is": "The Relighting"
+          }
+        ],
+        "contains": [
+          "Lodge",
+          "On the sill a lamp is burning with a steady blue flame."
+        ]
+      },
+      "id": "p6nzb353",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take lamp",
+      "id": "r704yhqg",
+      "type": "turn"
+    }
+  ],
+  "id": "oxyimcfi"
+}
