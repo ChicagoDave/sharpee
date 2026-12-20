@@ -93,8 +93,8 @@ what it prints then.
   ✓ Embedded the compiled story IR into the bundle
   Bundling game.js...
 
-  dist/web/relighting/game.js      2.4mb ⚠️
-  dist/web/relighting/game.js.map  2.7mb
+  dist/web/relighting/game.js      2.5mb ⚠️
+  dist/web/relighting/game.js.map  2.8mb
 
 ⚡ Done in 79ms
   ✓ Built game.js
@@ -105,7 +105,7 @@ what it prints then.
   ✓ Copied relighting.css
   ✓ Copied assets/ (2 entries)
 
-✅ Build complete! (game.js 2454.6 KB)
+✅ Build complete! (game.js 2519.4 KB)
 Output: dist/web/relighting/
 
 To test locally:

@@ -161,7 +161,7 @@ sharpee publish relighting.story
   ✓ Embedded the compiled story IR into the bundle
   Bundling game.js...
 
-  dist/web/relighting/game.js  2.4mb ⚠️
+  dist/web/relighting/game.js  2.5mb ⚠️
 
 ⚡ Done in 64ms
   ✓ Built game.js
@@ -172,7 +172,7 @@ sharpee publish relighting.story
   ✓ Copied relighting.css
   ✓ Copied assets/ (2 entries)
 
-✅ Build complete! (game.js 2454.6 KB)
+✅ Build complete! (game.js 2519.4 KB)
 Output: dist/web/relighting/
 
   IFID:   C24E29F8-C36B-4F55-9FE9-B6D75AE7133D

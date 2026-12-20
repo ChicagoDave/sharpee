@@ -605,9 +605,9 @@ The use of the list is the handful of lines that make you wince.
 The report ends by saying what it is worth.
 
 ```text
-Findings are real: each phrase was executed through the engine in the state
-a route first reached its room in. Absence is not proof: rooms no route
-reached, and prose only shown in other states, were not examined.
+Each finding was really typed into your story, in the room as it is when a
+player first walks in. A clean list is not proof: rooms the check could not
+walk to, and text that only shows in other states, were not checked.
 ```
 
 Both halves matter. A finding is not a guess, because the phrase was

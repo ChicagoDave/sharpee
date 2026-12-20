@@ -9,7 +9,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { RunEvent, TranscriptEndEvent, TranscriptStartEvent } from '@sharpee/ide-protocol';
-import { STORY_DIR, STORY_TREE, commandResults, runOrchardTest, runTestJson, type TestRun } from './support/story-run';
+import { STORY_DIR, STORY_TREE, commandResults, runOrchardTest, runTestJson, withoutElapsedTime, type TestRun } from './support/story-run';
 import { readTree } from './support/scratch-story';
 
 let run: TestRun;
@@ -94,7 +94,23 @@ describe('a replay at the pinned seed is the line that would run', () => {
       });
     expect(first.events.length).toBeGreaterThan(40);
     expect(strip(second.events)).toEqual(strip(first.events));
-    expect(second.stderr).toEqual(first.stderr);
+    // The human report on stderr carries one wall-clock figure, in the lens's reach line (issue 851).
+    expect(withoutElapsedTime(second.stderr)).toEqual(withoutElapsedTime(first.stderr));
     expect(second.status).toBe(first.status);
   }, 120_000);
+
+  it('the report comparison ignores the elapsed time and nothing else in the lens reach line', () => {
+    const at = (elapsed: string, rooms: string, moves: string) => [
+      'story             orchard.story  (seed 42)',
+      `rooms reached     ${rooms} of 5 declared  (${elapsed}s of 30s, ${moves} moves typed)`,
+    ];
+    expect(withoutElapsedTime(at('0.3', '5', '8'))).toEqual(withoutElapsedTime(at('0.2', '5', '8')));
+    expect(withoutElapsedTime(at('0.3', '5', '8'))[1]).toBe('rooms reached     5 of 5 declared  (<time> of 30s, 8 moves typed)');
+    expect(withoutElapsedTime(at('0.3', '4', '8'))).not.toEqual(withoutElapsedTime(at('0.3', '5', '8')));
+    expect(withoutElapsedTime(at('0.3', '5', '9'))).not.toEqual(withoutElapsedTime(at('0.3', '5', '8')));
+    expect(withoutElapsedTime(['claims: 3 of 3 held (seed 42)', '(0.3s of 30s, text elsewhere)'])).toEqual([
+      'claims: 3 of 3 held (seed 42)',
+      '(0.3s of 30s, text elsewhere)',
+    ]);
+  });
 });

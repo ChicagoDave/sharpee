@@ -235,10 +235,10 @@ describe('the command, on a tree where one edition is refused', () => {
 });
 
 describe('the command, as the site build runs it', () => {
-  it('publishes the 4.1.0 edition and the 4.3.0 edition side by side, each under its own version', () => {
+  it('publishes the 4.1.0, 4.3.0 and 4.4.0 editions side by side, each under its own version', () => {
     // The editions whose books print an address on the site. Named here and
     // not read from the script, so an edition dropped from its list fails.
-    const served = ['4.1.0', '4.3.0'];
+    const served = ['4.1.0', '4.3.0', '4.4.0'];
     const publicRoot = join(root, 'website', 'public', 'chord-manual');
     // Emptied first, so what is asserted below was written by this run.
     for (const version of served) {

@@ -18,7 +18,7 @@
  * Public interface: REPO_ROOT, CLI, STORY_DIR, STORY_FILE, STORY_TREE, FERNHILL_STORY,
  *   spawnCli, runTestJson, decodeTestRun, runOrchardTest, resetOrchardMemo, composeIR,
  *   runWorldIndex, derivedBranches, derivedSummary, lineLabel, commandResults, runEnd,
- *   and the Spawner / SpawnOutcome / TestRun types.
+ *   withoutElapsedTime, and the Spawner / SpawnOutcome / TestRun types.
  * Owner context: repo tooling — `scripts/__tests__/` (the real-path suites
  *   that drive the built CLIs; not published).
  */
@@ -227,4 +227,24 @@ export function runEnd(run: TestRun): RunEndEvent {
   const end = run.events.find((event): event is RunEndEvent => event.type === 'run-end');
   if (!end) throw new Error('the run has no run-end event');
   return end;
+}
+
+/**
+ * The lens report's reach line up to its elapsed time, and what follows it:
+ * `rooms reached     5 of 5 declared  (0.3s of 30s, 8 moves typed)`.
+ */
+const LENS_REACH_TIME = /^(rooms reached .*\()\d+(?:\.\d+)?s( of \d+s, )/;
+
+/**
+ * A run's stderr lines with wall-clock time taken out, so two runs of one
+ * story can be compared. The one line of the human report that carries a time
+ * is the lens report's reach line, and only its elapsed figure is replaced:
+ * the rooms reached, the time allowed and the moves typed stay as printed, so
+ * a difference in any of them still fails a comparison.
+ *
+ * @param lines stderr as `TestRun.stderr` holds it
+ * @returns the same lines, with the reach line's elapsed time written `<time>`
+ */
+export function withoutElapsedTime(lines: string[]): string[] {
+  return lines.map((line) => line.replace(LENS_REACH_TIME, '$1<time>$2'));
 }

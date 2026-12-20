@@ -49,7 +49,7 @@ const REPO = join(here, '..', '..');
  * added here; an earlier one stays for as long as its book's address must
  * answer.
  */
-export const EDITIONS = ['4.1.0', '4.3.0'];
+export const EDITIONS = ['4.1.0', '4.3.0', '4.4.0'];
 const TUTORIALS = join(REPO, 'tutorials', 'relighting');
 const PUBLIC = join(here, '..', 'public', 'chord-manual');
 

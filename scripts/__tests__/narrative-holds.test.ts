@@ -37,6 +37,7 @@ import {
   derivedSummary,
   runEnd,
   runWorldIndex,
+  withoutElapsedTime,
   type TestRun,
 } from './support/story-run';
 import { readTree, readTreeFiles } from './support/scratch-story';
@@ -167,7 +168,8 @@ describe.each(storiesUnderTest().map((story) => [story.id, story] as const))('%s
           return copy;
         });
       expect(strip(again.events)).toEqual(strip(run.events));
-      expect(again.stderr).toEqual(run.stderr);
+      // The human report on stderr carries one wall-clock figure, in the lens's reach line (issue 851).
+      expect(withoutElapsedTime(again.stderr)).toEqual(withoutElapsedTime(run.stderr));
       expect(again.status).toBe(run.status);
     }, 300_000);
   });
