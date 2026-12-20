@@ -3,12 +3,12 @@
 One file per published Sharpee release, `release-<version>.md`. These are the
 **source of truth** for the release notes on sharpee.net:
 `website/scripts/sync-releases.mjs` derives `website/src/lib/releases-data.json`
-from this directory at `prebuild`/`predev`, and `/notes/releases` renders it.
+from this directory at `prebuild`/`predev`, and `/releases` renders it.
 
 Do not hand-edit the JSON, and do not restate a release's content in the page
-component. Same rule as `docs/roadmap/`: a published page that restates
-repository content drifts from it silently, and notes that disagree with what
-shipped are worse than none.
+component. The rule is the same as for `docs/roadmap/`. A page that keeps its
+own copy of something in the repository goes out of date without anyone
+noticing, and then the published notes disagree with what was released.
 
 ## Only published versions get a file
 
@@ -34,7 +34,10 @@ Prose below those two sections stays in the repository and is not published.
 
 ## Writing them
 
-Derive the content from the commit range between version bumps
-(`git log <previous-bump>..<this-bump>`), not from memory. Name the ADR or issue
-that a line traces to wherever one exists — a note a reader cannot follow to a
-decision is close to useless.
+Write the content from the commits between the two version bumps
+(`git log <previous-bump>..<this-bump>`), not from memory. Where a line comes
+from an ADR or an issue, name it, so a reader can find the decision behind the
+line.
+
+Write in plain sentences, as the notes from 5.8.0 on do. Say what changed and
+what an author has to do about it.

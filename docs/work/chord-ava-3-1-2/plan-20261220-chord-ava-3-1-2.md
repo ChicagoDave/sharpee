@@ -156,9 +156,9 @@ None of these is answered here. Each says when it is needed. The rulings on the 
   - `tools/ide/project.yml` reads 3.1.2 and build 16, with a 3.1.2 entry in the version history. `node website/scripts/sync-versions.mjs` wrote `chordWriter` 3.1.2. `node tools/ide/web/docs-tab/build.mjs` exited 0 and printed "docs tab: 170 pages in nav order, 6 excluded by EXCLUDED_GROUPS/EXCLUDED_PAGES, 11 images (Chord 4.4.0)".
   - The bundle's diff against `HEAD`, read whole: four pages, 9 lines added and 9 removed. They are the status-bar line, the seven images' alt text and the caption, and nothing else.
   - `grep -c "Chord Ava 3.1.2 · Sharpee 5.8.2 / Chord 4.4.0"` on the bundle's `pages/chord-writer.html` printed 1. `grep -rlF 'alt=""'` over the bundle's pages printed nothing. `npm --prefix website run build` exited 0, and afterwards `git status --porcelain` listed under `website/` only `src/app/chord-writer/content.mdx` and `src/lib/versions.json`.
-  - Waiting: David's word to commit and push. The commit's hash is recorded here once it exists.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-20)
+  - Committed and pushed at David's `/devarch:finalize`: `b8672e90dd3761c8b900b97b2730b0f44be83939`. **This is the commit every 3.1.2 file is built at.**
+- **Demonstrated**: 2026-12-20 (session 95f650), on `main` at `b8672e90d`, pushed (`e999cebcb..b8672e90d  main -> main`). `grep -n "CFBundleShortVersionString" tools/ide/project.yml` printed `CFBundleShortVersionString: "3.1.2"`, with `CFBundleVersion: "16"` on the next line. `node tools/ide/web/docs-tab/build.mjs` exited 0 and printed "docs tab: 170 pages in nav order, 6 excluded by EXCLUDED_GROUPS/EXCLUDED_PAGES, 11 images (Chord 4.4.0)". `grep -c "Chord Ava 3.1.2 · Sharpee 5.8.2 / Chord 4.4.0"` on the bundle's `pages/chord-writer.html` printed 1. `npx vitest run --root tools/ide/web/docs-tab` printed "Tests  58 passed (58)" at 05:16:38 CST, after the last edit to the Docs tab sources (49 before this phase; the five new reducer tests failed on the old output at 05:15:37). `grep -rlF 'alt=""'` over the bundle's pages printed nothing. `npm --prefix website run build` exited 0. The commit agent's gate before the commit printed "Tasks: 74 successful, 74 total". After the push, `git rev-parse HEAD` printed `b8672e90dd3761c8b900b97b2730b0f44be83939` and `git status -sb` printed `## main...origin/main`, with no "ahead". [reported by session, unverified: the event log has rows for the vitest runs and the commit agent's gate, and none for the build, the greps or the site build]
+- **Status**: DONE
 
 ### Phase 2: Chord Ava 3.1.2 built for macOS, Linux and Windows, collected, and the download card set from the four files
 - **Tier**: Medium
@@ -177,7 +177,7 @@ None of these is answered here. Each says when it is needed. The rulings on the 
 - **Exit state**: `tools/ide/release-avalonia/3.1.2/downloads` (new) holds the four 3.1.2 files and nothing else, each built at the recorded commit and each passing its script's checks. The download card's sizes and Linux checksum are those files'. The card's commit is pushed.
 - **Demonstration**: `bash tools/ide/release-avalonia.sh` exits 0, and its log ends "=== Done — Chord Ava 3.1.2", holds four "status: Accepted" lines, and reads "bundled toolchain is the workspace's own: Sharpee 5.8.2 · Chord 4.4.0" for both slices. `bash tools/ide/release-avalonia-linux.sh` exits 0, its log reaches "app exit state: done" and ends "=== Done — Chord Ava 3.1.2 for Linux". `bash tools/ide/release-avalonia-windows.sh`, given the hand-off folder, exits 0 and prints "installed toolchain: Sharpee 5.8.2 · Chord 4.4.0", "packed at commit:" followed by the recorded commit, and "=== Done — Chord Ava 3.1.2 for Windows". Run in the downloads folder against `tools/ide/release-avalonia/3.1.2/CHECKSUMS.txt` (new), shasum's check prints OK for four files. The SHA-256 of `tools/ide/release-avalonia/3.1.2/downloads/ChordAva-3.1.2-x86_64.AppImage` (new) equals the one the card's Linux entry holds. Each size on the card is its file's byte count in decimal megabytes, rounded. Each stapled macOS app's tab page holds "Chord Ava 3.1.2 · Sharpee 5.8.2 / Chord 4.4.0".
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-20)
 
 ### Phase 3: sharpee.net deployed with the four 3.1.2 files, and checked live
 - **Tier**: Small

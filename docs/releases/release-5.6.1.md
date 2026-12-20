@@ -1,4 +1,4 @@
-# 5.6.1 — a story's test run in seconds, and Chord guards that say who owns what
+# 5.6.1 - a much faster `sharpee test`, and compile errors for a rule written in the wrong place
 
 **Status**: PUBLISHED
 **Published**: 2026-11-13
@@ -10,8 +10,8 @@
 `sharpee test` is much faster on a large story. A test tree's branch now starts from a save taken
 at its fork instead of a fresh game replayed from the top, and a derived suite boots one game and
 restores it before every row. A 480-entity story with 106 lines and 1,737 derived rows went from
-257 seconds to 14, with the same verdicts. Beside that, Chord gains a handful of trait words and a
-set of compile-time guards that refuse a story which puts a rule on the wrong owner. Chord moves to
+257 seconds to 14, with the same verdicts. Chord also gains a handful of trait words, and a set of
+compile-time checks that refuse a story with a rule written in the wrong place. Chord moves to
 4.0.2.
 
 ## Details
@@ -25,22 +25,24 @@ set of compile-time guards that refuse a story which puts a rule on the wrong ow
 - A claims walk stops when the engine refuses a save or a restore (#698), and a save fork hands
   the engine's save and restore hooks back to every caller (#697).
 - `wearable on the <part>` places a wearable on a body part; two placed things on one part refuse
-  the second. `opens when unlocked` and `closes when switched off` let an openable act by itself.
-  `smelly` and `loud` give a thing a scent and a sound that smelling and listening read (ADR-392).
-- A story trait classifies after `is a`, and a classifier must name something: a word that is
-  neither a kind nor a trait is `analysis.unknown-classifier` (ADR-394).
+  the second. `opens when unlocked` and `closes when switched off` make an openable thing open or
+  close by itself. `smelly` and `loud` give a thing a scent and a sound, which smelling and
+  listening report (ADR-392).
+- A story's own trait can be used after `is a`. The word after `is a` must be a kind or a trait,
+  and any other word reports `analysis.unknown-classifier` (ADR-394).
 - `the sword is scenery` holds when the thing's block composes that trait word. Until now every
   trait adjective but `dark` compiled and read false.
-- A `define action` that tests which thing was named (`the item is the sword`) no longer compiles;
-  the rule belongs on the thing, as an `on the player <gerund>` clause. Its refusals lead the
-  block.
-- A story action that repeats a standard action's grammar no longer compiles; the fix-it names the
-  owner clause, `extend action` and `remove from action`. A bare `smell` or `listen` asks the room.
+- A `define action` that tests which thing was named (`the item is the sword`) no longer compiles.
+  Write the rule on the thing, as an `on the player <gerund>` clause. An action's refusals come
+  first in its block.
+- A story action that repeats a standard action's grammar no longer compiles. The suggested fix
+  names the three ways to write it: a clause on the thing, `extend action`, and
+  `remove from action`. `smell` or `listen` with no noun is answered by the room.
 - A story action runs no thing's own `on` clause and no bare head; it runs a thing's `after`
   clauses and the `on` clauses of its traits.
 - Switching a light reads the room's darkness, not a count of lamps (#667).
-- `ClimbableTrait.destination` is removed. A climbed thing is a place to be; a way between rooms
-  is the room's `passage` block.
+- `ClimbableTrait.destination` is removed. A thing that is climbed is somewhere the player can
+  be. A way between two rooms is written as the room's `passage` block.
 - `@sharpee/bridge` and `@sharpee/runtime` are retired (ADR-393), and the umbrella's
   `runtime-surface` subpath went with them. Neither was ever published.
 

@@ -1,4 +1,4 @@
-# 5.0.1 — Chord Writer ships its own toolchain
+# 5.0.1 - Chord Writer installs without Node
 
 **Status**: PUBLISHED
 **Published**: 2026-08-14
@@ -7,17 +7,17 @@
 
 ## What shipped
 
-A patch release whose real content is on the desktop side: Chord Writer became installable
-without a Node toolchain. The DMG now carries a per-architecture vendor toolchain, so the
-download page could drop the `npm install` step an author previously had to perform before the
-app would do anything.
+A patch release. Its main change is in the desktop app. Chord Writer can now be installed on a
+Mac that has no Node toolchain. The disk image carries its own copy of the toolchain, one for
+each processor architecture, so the download page no longer tells an author to run `npm install`
+before the app will do anything.
 
 ## Details
 
-- Per-architecture build and packaging, with two download tiles on the site rather than one
-  universal binary.
+- The app is built and packaged once for each processor architecture, and the site has two
+  download tiles, one for each. There is no universal build.
 - The app runs on any Apple silicon Mac, not only the machine it was built on.
-- Self-hosted analytics on sharpee.net, provisioned by the deploy with a salt that persists
-  itself rather than rotating on every deploy.
-- The app icon arrived: parchment at large sizes, a single note at small ones, masked into the
-  macOS tile shape.
+- sharpee.net has its own analytics, hosted on the site's server. The deploy sets it up, and its
+  salt is kept from one deploy to the next.
+- The app has an icon: parchment at large sizes and a single note at small ones, cut to the shape
+  of a macOS tile.

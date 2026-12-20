@@ -1,4 +1,4 @@
-# 5.3.1 — the refactoring survey
+# 5.3.1 - internal restructuring of the platform packages
 
 **Status**: PUBLISHED
 **Published**: 2026-09-10
@@ -7,22 +7,24 @@
 
 ## What shipped
 
-A patch release carrying a structural survey of the platform: seven ADRs, each naming one package's
-shape and fixing it. No author-visible syntax moved, which is why Chord stayed at 3.6.0 and this went
-out as a patch rather than a minor.
+A patch release of internal restructuring. The platform's packages were surveyed, and seven ADRs
+each took one package, described how its code was organized, and reorganized it. No syntax an
+author writes changed, so Chord stays at 3.6.0 and this is a patch release, not a minor one.
 
 ## Details
 
-- ADR-334: the turn is a stage list. `game-engine.ts` gave up its turn helpers, one platform
-  dispatcher and one enrichment funnel replaced duplicated pairs, and the package reorganized into
-  `command/`, `install/`, `session/`, `ports/` and `introspection/`.
-- ADR-342: the engine's root barrel narrows to a contract — 31 named exports, no `export *`. A type
-  reachable only through a kept export's signature stays internal.
-- ADR-337: the interceptor lifecycle has exactly one call site, the executor's phase runner, and one
-  validation pipeline replaced two.
-- ADR-338: `AuthorModel` became a proxy view of the live world rather than a parallel one.
-- ADR-339: the character tick's seven sub-steps live beside the subsystems they belong to, as a list
-  with per-step requirements, pinned by a test.
-- ADR-340: `transcript-tester` and `branch-tester` share one assertion core instead of 1,129
-  identical forked lines.
-- Chord Writer 1.4.0 ships alongside.
+- ADR-334: the engine runs a turn as a list of stages. The turn helpers moved out of
+  `game-engine.ts`. One platform dispatcher and one place where events are enriched replace two of
+  each. The package's source is now in `command/`, `install/`, `session/`, `ports/` and
+  `introspection/`.
+- ADR-342: the engine's main entry point exports 31 names, each listed, with no `export *`. A type
+  that appears only in the signature of one of those exports is not exported itself.
+- ADR-337: interceptors are called from one place, the executor's phase runner, and one validation
+  pipeline replaces two.
+- ADR-338: `AuthorModel` now works on the live world directly. It no longer keeps its own copy of
+  the world's methods.
+- ADR-339: the seven steps of a character's turn each sit with the subsystem they belong to. They
+  are held as a list that states what each step requires, and a test checks the list.
+- ADR-340: `transcript-tester` and `branch-tester` share one copy of the assertion code. Before,
+  each had its own copy of the same 1,129 lines.
+- Chord Writer 1.4.0 was released with this version.

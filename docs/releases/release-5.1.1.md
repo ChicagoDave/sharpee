@@ -1,4 +1,4 @@
-# 5.1.1 — the ESM build, repaired
+# 5.1.1 - a fix to the ESM build
 
 **Status**: PUBLISHED
 **Published**: 2026-08-19
@@ -7,15 +7,16 @@
 
 ## What shipped
 
-A patch release almost entirely about the build. The ESM target was not being produced whole-tree,
-which broke vitest's ability to resolve `dist-esm/` packages and, with it, the Chord Writer release
-pipeline. The fix makes the ESM build default-on and derives vitest's workspace aliases instead of
-requiring a prior `dist-esm` build.
+A patch release, almost all of it about the build. The ESM build was not being made for the whole
+set of packages. Vitest could not resolve the `dist-esm/` packages, and that stopped the Chord
+Writer release from being built. The ESM build now runs by default, and vitest's workspace aliases
+are worked out for it, so the tests no longer need `dist-esm` built first.
 
 ## Details
 
-- Chord Writer 1.3.1 ships alongside, with its release pipeline working again.
-- [#280](https://github.com/ChicagoDave/sharpee/issues/280): an opening card that could never be claimed.
-- Full card sets and walkthroughs for the conversation stories, and The Ides of March moves.
-- Author documentation for characters and conversation on sharpee.net, written against the syntax
-  5.1.0 had just shipped.
+- Chord Writer 1.3.1 was released with this version, and its release build works again.
+- [#280](https://github.com/ChicagoDave/sharpee/issues/280): fixed an opening card that could never be claimed.
+- The conversation stories have full sets of cards and walkthroughs, and The Ides of March is now
+  tested with the tree runner, `@sharpee/branch-tester`.
+- sharpee.net has author documentation for characters and conversation, written for the syntax
+  released in 5.1.0.

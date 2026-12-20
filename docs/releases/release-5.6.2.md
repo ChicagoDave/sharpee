@@ -1,4 +1,4 @@
-# 5.6.2 — the fixes the Chord manual found, and a `play` that shows the whole opening
+# 5.6.2 - fixes found while writing the Chord manual, and `sharpee play` prints the whole opening
 
 **Status**: PUBLISHED
 **Published**: 2026-11-17
@@ -8,10 +8,10 @@
 ## What shipped
 
 Writing a manual for Chord meant running every construct the language has, and the ones that did
-not behave as written were fixed in the platform. This release carries those fixes. `sharpee play`
-now prints a story's prologue and banner, several Chord forms do what their words say, and a claim
-is either held or unproven. Chord moves to 4.0.3. It is an interim release: the manual's edition is
-pinned to the release after it.
+not behave as written were fixed in the platform. This release has those fixes. `sharpee play`
+now prints a story's prologue and banner, several Chord forms now behave as they are written, and
+a claim is either held or unproven. Chord moves to 4.0.3. It is an interim release: the manual's
+edition is pinned to the release after it.
 
 ## Details
 
@@ -20,8 +20,8 @@ pinned to the release after it.
 - A condition may say `the story is <state>` or `the story is not <state>` (#705).
 - A thing answers every pull, and a pulling or pushing clause alone makes it pullable or
   pressable. `PullableTrait` is a marker (ADR-398, #706).
-- `change` to a platform state word writes the trait, not a shadow story state, and a thing may
-  not declare a word of a state trait it carries (ADR-399, #707).
+- `change` to a platform state word sets the trait itself, and no longer a separate story state
+  of the same name. A thing may not declare a word of a state trait it carries (ADR-399, #707).
 - Every interceptor binding on an entity is consulted, a thing's own clauses first. `, before
   <trait>` and `, after <trait>` place a clause (#708).
 - A forward-only refusal spells the whole `states, reversible:` line, `reversible` is not a state
@@ -39,8 +39,8 @@ pinned to the release after it.
 - A claim is held or unproven. `violated` and the `never` flag are gone from the claims language,
   the runner and the wire (ADR-397).
 - `sharpee build` and `sharpee publish` work on a Chord project that is one folder with no
-  `package.json`, from `npm install -g @sharpee/devkit` alone. The command now carries the
-  browser runtime itself and uses it when the project installs none (#759).
+  `package.json`, from `npm install -g @sharpee/devkit` alone. The command now includes the
+  browser runtime and uses it when the project installs none (#759).
 - A story's channel panel and shown image are visible on the stock browser page.
 - Messages from `sharpee` and from the story loader no longer cite internal decision records.
 

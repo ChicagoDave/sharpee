@@ -1,4 +1,4 @@
-# 5.3.2 — the Chord `playable` release
+# 5.3.2 - the Chord word `playable` now takes effect
 
 **Status**: PUBLISHED
 **Published**: 2026-09-11
@@ -7,26 +7,27 @@
 
 ## What shipped
 
-The Chord `playable` keyword finally reaches the runtime. It had been in the language since
-2026-08-26 and the analyzer had enforced it from that day, but the loader step that writes the flag
-onto the actor was never built and the trait defaulted to *true* — so every actor in every story read
-as playable, and the guard that checks it could never fire. Connecting it opened three more seams,
-and all four are in this release.
+The Chord word `playable` now has an effect when a story runs. It had been in the language since
+2026-08-26, and the analyzer had checked it from that day. But the loader step that writes the flag
+onto the actor was never built, and the trait's default was *true*. So every actor in every story
+counted as playable, and the check that reads the flag could never refuse anything. Fixing that led
+to three more changes, and all four are in this release.
 
 ## Details
 
-- The player role holder is validated where the story is installed (ADR-344): it must exist, be
-  placed, carry an actor trait, and be `playable`. The loader's old fallback of dropping an unplaced
-  protagonist into the first declared room is gone — every story places its own.
-- The engine is never handed a player. `GameEngine` no longer takes one at construction; it comes
-  from the story source, for Chord and TypeScript stories alike.
-- `ActorTrait.isPlayable` now defaults to **false**, matching what Chord means by the word's absence.
-  A protagonist built through the author-facing builder says so with `.playable()`.
-- The engine's lifecycle is an explicit phase — `empty → ready → playing ⇄ stopped` (ADR-345) — rather
-  than something each method re-derived from whichever field was nearest. `resume()` emits
-  `game.resumed`, which it previously did silently.
-- Traits no longer police completeness (ADR-346): a door may be one-sided and an exit half-built while
-  a story is still composing the passage. Detection belongs where the world is checked as a whole.
-- Gate work rode along: `pnpm typecheck` became a real gate (it had been compiling zero files), test
-  files entered it, seven packages' suites entered the `test:ci` sweep, and engine tests stopped
-  running on the wall clock.
+- When a story is installed, the character that holds the player role is checked (ADR-344). It
+  must exist, be placed, have an actor trait, and be `playable`. The loader used to put an unplaced
+  protagonist in the first declared room. It no longer does, so every story places its own.
+- `GameEngine` no longer takes a player when it is constructed. The player comes from the story's
+  source, for Chord and TypeScript stories alike.
+- `ActorTrait.isPlayable` now defaults to **false**, which is what leaving the word out means in
+  Chord. A protagonist made with the author's builder is marked with `.playable()`.
+- The engine now records which phase it is in: `empty → ready → playing ⇄ stopped` (ADR-345).
+  Before, each method worked the phase out from other fields. `resume()` now emits `game.resumed`.
+  It used to resume without an event.
+- A trait no longer refuses an unfinished connection (ADR-346). A door may have one side, and an
+  exit may be half-built, while a story is still setting up the passage. Finding an unfinished
+  connection is left to the checks that look at the whole world.
+- Changes to the project's own checks: `pnpm typecheck` now compiles the source (it had been
+  compiling no files) and covers test files, seven more packages' test suites run in `test:ci`,
+  and the engine's tests no longer depend on the real clock.
