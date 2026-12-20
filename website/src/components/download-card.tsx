@@ -54,8 +54,8 @@ type Download = {
 // From 3.0.1 there is a Windows file too, which tools/ide/package-avalonia-
 // windows.sh names ChordAva-<version>-x86_64-Setup.exe on the Windows PC and
 // tools/ide/release-avalonia-windows.sh collects on the Mac.
-// Measured from the 3.1.1 release folder of 2026-12-18: 111,552,451 bytes
-// (arm64), 119,210,982 (Intel), 118,751,592 (Windows) and 113,674,744 (Linux).
+// Measured from the 3.1.2 release folder of 2026-12-20: 111,747,664 bytes
+// (arm64), 119,051,294 (Intel), 118,987,456 (Windows) and 113,912,312 (Linux).
 // macOS 12 is the minimum the packaged .NET runtime declares (minos 12.0).
 
 /**
@@ -63,8 +63,8 @@ type Download = {
  * a `sha256sum` check. The requirement line names only the distribution
  * releases the packed app was launched on: Ubuntu 22.04, 24.04 and 26.04, and
  * Debian 12 and 13. Ubuntu 22.04 joined at 2.0.2, which is the first release
- * that starts there (#885; named on David's ruling, 2026-12-04). For 3.1.1 the
- * basis is the release run's survey of 2026-12-18, which launched the file's
+ * that starts there (#885; named on David's ruling, 2026-12-04). For 3.1.2 the
+ * basis is the release run's survey of 2026-12-20, which launched the file's
  * unpacked contents in a container of each of the five. The survey never
  * starts the AppImage file itself (tools/ide/linux/run-in-container.sh says
  * why), and #887 still asks for that on a real 22.04 system.
@@ -77,7 +77,7 @@ const LINUX: Download & { sha256: string; packageName: string } = {
   requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+",
   format: ".AppImage",
   size: "114 MB",
-  sha256: "2f70a7b75a9afe029d5ad0ef7ebbb7ebab2bb19c4e5d3d8f33c6adaa7bfe67b8",
+  sha256: "e14cd383aa254d096d28226b997ed0f68f789afe0fbad7899355af3e841c80f4",
   packageName: "libwebkit2gtk-4.1-0",
 };
 
@@ -85,7 +85,7 @@ const LINUX: Download & { sha256: string; packageName: string } = {
  * The Windows download. Signed (Azure Trusted Signing; ADR-412), so the page
  * publishes no checksum for it, as it publishes none for the notarized disk
  * images. The requirement line names only the Windows the installed file ran
- * on: 64-bit Windows 11 (build 26100, in Windows Sandbox, on 2026-12-18). It
+ * on: 64-bit Windows 11 (build 26100, in Windows Sandbox, on 2026-12-20). It
  * has not been run on Windows 10 or on Windows on ARM, so neither is named.
  */
 const WINDOWS: Download = {
