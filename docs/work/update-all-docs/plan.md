@@ -129,6 +129,7 @@ The working tree also holds one uncommitted edit, `website/src/components/downlo
 - (b) Both get their own plan, and Phases 10 and 11 are marked ABANDONED here with a pointer to it.
 - (c) The book stays here and familyzoo's whole-edition re-sync gets its own plan.
 - Facts that bear on the choice: the book is not published anywhere today; familyzoo is re-synced whole, never patched piecemeal.
+- **Ruled, 2026-12-19 (David, session 380d24): "both stay in this plan".** Option (a): the Sharpee book v2.0.0 is Phase 10 and the familyzoo re-sync is Phase 11, in this plan.
 
 **Q6. Two edits under `packages/` that the docs need.** Needed before Phase 3 closes and before Phase 7.
 - (1) `docs-adr-362-folds-load` still looks for the removed folded kind (see the Survey).
