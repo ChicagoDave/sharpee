@@ -10,7 +10,10 @@
      entries were not played again; their issues, 716 and 782, are open.
      The quoted replies of the first, second and third entries are the ones
      played on the published 5.8.0, and the hand-over reply is the same
-     text at 5.8.2. -->
+     text at 5.8.2. Played again on the published 5.8.2 on 2026-12-19,
+     outside the repository: the hand-over reply, the look after leaving
+     the skiff, the inventory and the `about` reply are each the text
+     quoted here. -->
 
 This book is pinned to Sharpee 5.8.2 and Chord 4.4.0, and that release
 has faults. The chapters work around each one where they meet it. This

@@ -244,7 +244,7 @@ spectacles.
 
 ```text
 > ask hobb about spectacles
-He turns the kettle a quarter round on its hook, to no purpose.
+He looks at the blue flame on the sill before he answers.
 
 "Lost them in the spring," says Hobb. "Since then a face is a face. There are things I was told that I don't tell to a face."
 ```

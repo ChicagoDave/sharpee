@@ -27,7 +27,12 @@ and it lists what is true at the end of that line that was not true when
 the story began.
 
 A line is named by the identifier of the segment it starts in. If you
-name one that does not exist, the command lists the ones that do.
+name one that does not exist, the command lists the ones that do. No line
+starts in the segment `winning1`, so this command gets the list.
+
+```shell
+sharpee claim winning1
+```
 
 ```text
 claim: no line "winning1" — the tree's lines, by segment id and first command:

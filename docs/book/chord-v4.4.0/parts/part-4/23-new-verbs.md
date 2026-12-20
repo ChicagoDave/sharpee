@@ -364,6 +364,8 @@ Once it is tolling, the word works.
 ```text
 > shout
 You shout. The bell tolls through the middle of it.
+
+The bell tolls again, and the rooks go up off the roof.
 ```
 
 This is stronger than a refusal. A refused verb tells the player that the
