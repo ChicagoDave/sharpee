@@ -1,7 +1,7 @@
 # Test set: refectory
 
 **Carries**: OB-62 to OB-64
-**Read by**: `scripts/__tests__/forms-real-path.test.ts` (OB-62, OB-63, through the CLI bundle); the World Index tests in both Chord Writer heads (OB-64, once they land)
+**Read by**: `scripts/__tests__/forms-real-path.test.ts` (OB-62, OB-63, through the CLI bundle); the World Index tests in Chord Ava (OB-64, once they land)
 **Seed**: 42
 
 ## Obligations

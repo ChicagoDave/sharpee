@@ -6,6 +6,29 @@
 
 A gap here is a place where the language or its tools fall short of what a story needs. Chord's deliberate rules (no `if`, the ownership rule, positive `must` lines) are not gaps; they are listed at the end only so they are not reported as gaps.
 
+## Re-run on Sharpee 5.8.2 · Chord 4.4.0 (2026-12-19)
+
+The primer is now pinned to the published `@sharpee/devkit@5.8.2`, and each gap below that it
+named was run again there. The tables further down are left as written on 2026-11-16.
+
+| Gaps | On 5.8.2 · 4.4.0 |
+|---|---|
+| G-1, G-2 | Closed. `change` to `lit`, `unlit`, `open`, `unlocked`, `on` and `off` took effect in play, from a thing's own clause and from a trait's clause on a story action. A thing without the paired trait is `analysis.change-state-pairing` |
+| G-3, G-4 | Closed. A rope answered three pulls, and a lever with neither trait word answered pulling and pushing |
+| G-5 | Still holds: gate-clean, then "declares conversation blocks but no character model" at load |
+| G-6 | Closed. `states: still, tolling, reversible` is `analysis.reversible-state` |
+| G-7 | Changed. With an `on` clause for one standard verb on both a trait and its carrier, the carrier's clause answers and its `after` clause runs; the trait's clause prints nothing, and `sharpee test` reports it as a failed derived test |
+| G-8 | Closed. Several words are `parse.emit-name`; a dotted name is `parse.dotted-key` |
+| G-9 | Still holds. `when <person> moves` fired as the person changed rooms; `when <thing> moves` did not fire for a thing taken and dropped |
+| G-10, G-12, G-13, G-14, G-15 | Still hold, each played |
+| G-16 | Closed. `the story is [not] <state>` is a condition; any other predicate on the story is `analysis.story-predicate` |
+| G-18 to G-24 | Still hold. Each is a compile error, with the codes the primer now names. Prose has gained `\[` and `\]` (G-24 is about quoted strings) |
+| G-26 | Closed. `sharpee play` prints the prologue, the banner and the first look |
+| G-27 | Closed. `the lamp is lit` and `the chest is closed` passed as `states` claims |
+| G-28 | Still holds (exit 2) |
+| G-29 | Skipped derived tests still do not fail a run; a failed derived test now does (exit 1) |
+| G-11, G-17, G-25 | Not run again |
+
 ## How to read the "Since 4.0.2" column
 
 It names a commit in `../sharpee` that landed after the 5.6.1 / 4.0.2 release (`95bde75e9`, 2026-11-13) and whose subject line appears to address the gap. None of these is published: npm is still at 5.6.1. The match is by commit subject only. Nobody has read the changes or re-run the primer's cases against them.

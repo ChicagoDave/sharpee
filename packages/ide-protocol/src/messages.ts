@@ -3,7 +3,7 @@
  *
  * Purpose: the platform's overridable standard-action messages, each with
  *   the ADR-255 alias a story writes in an `override message` block and the
- *   language pack's current template. Chord Writer's Play panel reads it once
+ *   language pack's current template. Chord Ava's Play panel reads it once
  *   per project so a click on a platform-rendered paragraph can open a new
  *   override pre-filled with the pack's own text (ADR-333 D4a); the IDE has
  *   no other lossless source for either the alias or the template.

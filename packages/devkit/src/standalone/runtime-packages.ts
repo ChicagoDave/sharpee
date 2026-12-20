@@ -47,7 +47,7 @@ export function runtimeResolveBases(projectDir: string): string[] {
  * The environment to spawn esbuild with: the caller's environment, with
  * devkit's module roots appended to NODE_PATH. esbuild consults NODE_PATH only
  * after the node_modules walk from the importing file fails, so a package the
- * project installs still wins, and a NODE_PATH the caller set (Chord Writer's
+ * project installs still wins, and a NODE_PATH the caller set (Chord Ava's
  * sealed toolchain sets one) stays ahead of devkit's roots.
  *
  * @param base the environment to extend (default: this process's)

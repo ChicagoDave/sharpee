@@ -1,17 +1,18 @@
-# Chord Writer
+# Chord Ava
 
 The desktop authoring environment for **Chord** stories. An author opens a
 `.story` file, edits it with Chord highlighting, watches Problems and the
 project tree update from the source, builds, plays, and runs the story's tests,
 with no `package.json`, no `node_modules` and no npm step.
 
-Chord Writer has **two heads** in this directory. They are different programs
+This directory holds **two heads**: Chord Ava, the app that ships, and the
+Swift head it replaced, which was named Chord Writer. They are different programs
 that host the same web panes and bundle the same toolchain:
 
 | Head | Source | Stack | State |
 |---|---|---|---|
-| macOS (Swift) | `SharpeeIDE/`, built from `project.yml` | Swift 6 / AppKit, Sparkle | "Chord Writer". Still built and tested here. The download page has offered Chord Ava in its place since 2.0.0 |
-| Avalonia | `PaneHost/`, `PaneHost.sln` | C# / .NET 10, Avalonia, Velopack | "Chord Ava", the cross-platform shell (ADR-351), published on sharpee.net: macOS arm64 and x86_64 disk images from 2.0.0, and a Linux x86_64 AppImage from 2.0.1. Windows is in progress |
+| macOS (Swift) | `SharpeeIDE/`, built from `project.yml` | Swift 6 / AppKit, Sparkle | "Chord Writer". Retired on 2026-12-04 and kept as reference; it no longer builds from this checkout (issue 896). The download page has offered Chord Ava in its place since 2.0.0 |
+| Avalonia | `PaneHost/`, `PaneHost.sln` | C# / .NET 10, Avalonia, Velopack | "Chord Ava", the cross-platform shell (ADR-351), published on sharpee.net: macOS arm64 and x86_64 disk images from 2.0.0, a Linux x86_64 AppImage from 2.0.1, and a Windows 11 x86_64 installer |
 
 `PaneHost/README.md` covers the Avalonia head in detail. This file covers what
 the two heads share and how each is built, tested and released.
@@ -131,17 +132,18 @@ deploys the site.
 ### Not a head
 
 `tools/vscode-ext/` is a VS Code extension (syntax, snippets and tooling), a
-separate program from Chord Writer. `npm run build` in that folder bundles it
+separate program from Chord Ava. `npm run build` in that folder bundles it
 into `out/extension.js`, and `npm run package` runs `vsce package`.
 
 ## Identity and versions
 
 Read from `project.yml`, which is the source of truth:
 
-- Product name: Chord Writer. Bundle id: `net.sharpee.chord-writer`.
+- The Swift head's product name is Chord Writer, and its bundle id is
+  `net.sharpee.chord-writer`.
 - Deployment target and `LSMinimumSystemVersion`: macOS 12.0. `package.sh`
   refuses a bundle whose declared floor differs from its binary's.
-- Chord Writer has its own version line (ADR-279 D1):
+- The app has its own version line (ADR-279 D1):
   `CFBundleShortVersionString` and `CFBundleVersion` in `project.yml`. The
   platform and Chord versions are shown beside it, not folded into it.
 - The Avalonia package takes its version from the same `project.yml` line and

@@ -399,12 +399,12 @@ struct WorldIndexDocument: Codable, Equatable, Sendable {
     /// What was named that isn't there yet?
     let incomplete: IncompleteResult
     /// The role every entity's mentions carry (D12), published whole. Every declared entity
-    /// is listed, not only the ones the analyzer's own edges reached, because Chord Writer
+    /// is listed, not only the ones the analyzer's own edges reached, because Chord Ava
     /// chunks phrases this extractor cannot see and must role them by the same rule.
     /// Publishing the table rather than the rule is what keeps a Swift re-implementation
     /// from drifting — the same posture the vocabulary surface takes for resolution.
     let roles: [String: MentionRole]
-    /// The story's naming surface (D11). Chord Writer chunks phrases this package's
+    /// The story's naming surface (D11). Chord Ava chunks phrases this package's
     /// article-gated extractor never reads, and a chunk is worth nothing until it resolves
     /// against something. The analyzer alone BUILDS this — `deriveNameVocabulary` is the
     /// parser's own function and modelling it twice is the mistake this whole package
@@ -810,8 +810,8 @@ struct VocabularySurface: Codable, Equatable, Sendable {
     let exactForms: [String: [String]]
 }
 
-/// The extractor's shared filters, published for the IDE (D11). Chord Writer chunks by part
-/// of speech rather than by article, so it does NOT share the extractor's boundary words —
+/// The extractor's shared filters, published for the IDE (D11). Chord Ava chunks by part of
+/// speech rather than by article, so it does NOT share the extractor's boundary words —
 /// those end a run inside the extractor, and the tagger ends runs for the other. What the
 /// two MUST agree on is what counts as a head worth reporting, because a candidate list
 /// filtered by two different stopword sets is two different readings of the same story

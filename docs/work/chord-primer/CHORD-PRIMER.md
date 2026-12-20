@@ -1,11 +1,12 @@
 # Chord primer for Claude Code
 
-**Pinned to:** Sharpee 5.6.1 · Chord 4.0.2 (the published `@sharpee/devkit@5.6.1`).
+**Pinned to:** Sharpee 5.8.2 · Chord 4.4.0 (the published `@sharpee/devkit@5.8.2`).
 **Audience:** a Claude Code session writing or editing a `.story` file. Not a tutorial for people.
-**Status of every claim:** every code block below compiled gate-clean on the published CLI on
-2026-11-16, every diagnostic code was produced by that compiler, and every described behavior was
-played there, unless the line says "observed". Word lists and forms shown only as one-line
-spellings come from the 4.0.2 grammar file and were not each run.
+**Status of every claim:** the complete story in section 3 and the four stories beside it in
+`example/` compiled gate-clean on the published CLI on 2026-12-19, every diagnostic code below
+was produced by that compiler, and every described behavior was played there. The shorter code
+blocks are cut from those stories, some with the names changed. Word lists and forms shown only
+as one-line spellings come from the 4.4.0 grammar and were not each run.
 
 Read this whole file before writing Chord. Chord is not a general-purpose language and it does not
 resemble Inform 7 closely enough to guess at. Its syntax is closed: a form that is not in this file
@@ -13,15 +14,15 @@ or in a compiler fix-it does not exist.
 
 ## 0. How to work
 
-1. Run `npx sharpee --version` first. It must print `Sharpee 5.6.1 · Chord 4.0.2`. If it prints
+1. Run `npx sharpee --version` first. It must print `Sharpee 5.8.2 · Chord 4.4.0`. If it prints
    anything else, tell the user that this primer is pinned to another version, and trust the
    compiler over this file.
 2. After every edit run `npx sharpee compose <file>.story --check`. Success is the line
-   `compose: Chord 4.0.2 — <file> is gate-clean`. Errors print as
+   `compose: Chord 4.4.0 — <file> is gate-clean`. Errors print as
    `file:line:col error [code] message`, and the message usually states the fix. Apply that fix
    as written. Do not invent a different spelling.
-3. A clean compile does not mean the story works. Three known forms compile and do nothing
-   (section 9), and one error appears only when the story loads. So play every path you wrote:
+3. A clean compile does not mean the story works. Two known forms compile and then go wrong
+   (section 9), and one of them appears only when the story loads. So play every path you wrote:
    put one command per line in a text file and run `npx sharpee play <dir> < commands.txt`.
    `<dir>` is the directory holding the `.story` file.
 4. Pin what you played in the test tree (section 12) and run `npx sharpee test <dir>`.
@@ -70,8 +71,8 @@ What this forbids, with the compiler's own codes:
 - Comments are `##` lines at column 1, between top-level constructs only, with a blank line on
   both sides. There is no end-of-line comment and no comment inside a block.
 - Names are plain words: `the brass bell`, `the Cellar`, `Morgan`. A name must not share a word
-  the player will type for a different thing, or the parser asks "Which do you mean". Use `aka`
-  for synonyms.
+  the player will type for a different thing, or the parser asks "Which do you mean". Synonyms
+  are `aka` words on the `create` line (section 4).
 - Keys (phrases, states, scores, conditions, traits, actions) are one kebab-case word. A dot in
   a key is an error.
 - Strings are `"double quoted"` with no escapes.
@@ -81,7 +82,8 @@ Top-level order is free. The usual order: `story` header, `define` blocks, `crea
 
 ## 3. A complete story
 
-This compiles gate-clean and plays to its ending in 13 commands. Copy its shapes.
+This compiles gate-clean and plays to its ending in the 12 commands of its test tree
+(section 12). Copy its shapes.
 
 ```chord
 story
@@ -143,7 +145,8 @@ define trait ringable
   end on
 end trait
 
-create the Kitchen, a room
+create the Kitchen
+  a room
   down to the Cellar through the cellar door
 
   A stone-flagged kitchen with a cold range. A door in the corner leads
@@ -152,53 +155,51 @@ create the Kitchen, a room
   first time
     Nobody has cooked here in a long while.
 
-create the Cellar, a room, dark
+create the Cellar
+  a room, dark
 
   Whitewashed brick, a rack of empty bottles, and an iron hook in the
   ceiling beam.
 
 create the cellar door
-  a door, openable, lockable with the iron key, starts locked
+  a door, singular, openable, lockable with the iron key, starts locked
 
   Planks and a black iron lock.
 
 create the dresser
-  a container, scenery, openable, starts closed
+  a container, singular, scenery, openable, starts closed
   in the Kitchen
   holds 4
 
   A tall dresser with one deep drawer.
 
 create the iron key
-  a thing
+  a thing, singular
   in the dresser
 
   A heavy key, cold to hold.
 
-create the rag
-  aka cloth
-  a thing
+create the rag aka cloth
+  a thing, singular
   in the dresser
 
   A soft grey rag.
 
 create the candle
-  a thing, light-source, starts unlit
+  a thing, singular, light-source, starts unlit
   in the Kitchen
 
   A stub of candle in a tin holder.
 
-create the hook
-  aka iron hook
-  a supporter, scenery
+create the hook aka iron hook
+  a supporter, singular, scenery
   in the Cellar
   holds 1
 
   A hook the size of your hand.
 
-create the brass bell
-  aka bell
-  a thing, tarnished, ringable
+create the brass bell aka bell
+  a thing, singular, tarnished, ringable
   in the Cellar
   counter knocks
 
@@ -268,9 +269,16 @@ Things this example shows that are easy to get wrong:
 
 - `authors:` and `title:` are required (`parse.story-authors`). `ifid:` is needed to publish;
   `npx sharpee ifid` generates one.
-- Every `create` block names exactly one kind, first: `a room`, `a thing`, `a door`,
-  `a person`, `a container`, `a supporter`, `a region`, `a vehicle`. The kind may fold onto the
-  head (`create the Cellar, a room, dark`). Trait words follow, comma-separated.
+- The `create` line holds the name and its `aka` words and nothing else:
+  `create the brass bell aka bell`. The kind is the first thing on the next line: `a room`,
+  `a thing`, `a door`, `a person`, `a container`, `a supporter`, `a region`, `a vehicle`. Trait
+  words follow the kind, comma-separated. A kind on the `create` line
+  (`create the Cellar, a room`) is `parse.removed-folded-kind`, an `aka` line inside the block
+  is `parse.removed-aka-line`, and a trait word before the kind is `analysis.kind-not-first`.
+- Every thing, container, supporter and door says `singular` or `plural` after its kind
+  (`a thing, singular`), or the compiler reports `analysis.singular-plural-missing`. A room or a
+  region says neither (`analysis.singular-plural-on-place`), and a person may leave it out.
+  Section 4 has the rest of the rule.
 - A description is a bare paragraph **after a blank line**. With no blank line the paragraph is
   read as a composition line and fails.
 - A room's `first time` text **replaces** its description on the first visit. Put the exits and
@@ -285,11 +293,48 @@ Things this example shows that are easy to get wrong:
 - `after the player putting the hook` narrows a two-noun action to its other noun. The
   counterpart is the last `the ...` on the head, optionally with `at`, `for`, `from`, `about` or
   `in` before it. `on` is not one of those words: `putting on the hook` is an error.
-- The published `sharpee play` prints no title and no prologue. That is the CLI, not your story.
+- A story opens with its prologue, then the banner (title, description, authors, version), then
+  the first look. To change that order, add a top-level block naming the three parts in the order
+  you want. `show-prologue` without a `prologue:` in the header is `analysis.opening-no-prologue`.
+
+```chord
+when the game starts
+  show-banner
+  do-first-look
+  show-prologue
+end when
+```
 
 ## 4. The world
 
-**Trait words** (bare, after the kind): `scenery`, `plural`, `proper`, `unlisted`, `concealed`,
+**The `create` line** is `create <name>` or `create <name> aka <word>, <word>`. Everything after
+`aka` is a list of other names the player may type, so nothing else goes on that line. A room or a
+person takes `aka` words the same way.
+
+**Singular or plural.** A thing, a container, a supporter and a door each say which their name
+is, after the kind: `a thing, singular` for `the clay pot`, `a thing, plural` for
+`the clay pots`. The compiler works out the other form by the ordinary English rule, and the
+player may type either (`take pots` takes the clay pot). The same is done for each `aka` word.
+Where the rule cannot tell, the compiler asks for the other form in full, and you write it after
+`of`:
+
+```chord
+create the knife
+  a thing, singular of knives
+
+create the glasses
+  a thing, plural of glass
+
+create the map of the cellar
+  a thing, singular of maps of the cellar
+```
+
+The two errors that ask for it are `analysis.singular-plural-unsafe-ending` (endings such as
+`-fe`, `-o`, `-us`, `-ses`, `-ies`, `-ves`) and `analysis.singular-plural-stopword-name` (a name
+with `of`, `the`, `a` or `an` inside it). Both words on one thing is
+`analysis.singular-plural-twice`.
+
+**Trait words** (bare, after the kind): `scenery`, `proper`, `unlisted`, `concealed`,
 `hiding-spot`, `openable`, `lockable with the <key>`, `transparent`, `enterable`, `climbable`,
 `open-inventory`, `wearable` (or `wearable on the <part>`), `readable`, `edible`, `drinkable`,
 `switchable`, `pushable`, `pullable`, `breakable`, `fragile`, `attached to the <thing>`,
@@ -301,7 +346,7 @@ name.
 **Initial state** rides the kind line: `starts open|closed|locked|unlocked|on|off|lit|unlit|broken`,
 each beside the trait it belongs to.
 
-**Lines in a `create` block:** `aka a, b`; placement `in the <place>` or `on the <supporter>`;
+**Lines in a `create` block:** placement `in the <place>` or `on the <supporter>`;
 `starts in <room>` (people); `carries the <thing>`; `wears the <thing>`; `holds <n>` (capacity of
 a container or supporter); `servings <n>`; `states:`; `score <key> worth <n>`;
 `counter <name> [starts <n>] [between <a> and <b>]`; `pronouns he|she|it|they`; `playable`.
@@ -352,10 +397,8 @@ Scenery placed `in the <region>` or `in the A and the B` is a backdrop present i
   phrase **replaces** the action's own message; if it prints nothing, the standard message still
   appears. `after` runs once the action has succeeded, adds to its output, and may not refuse
   (`refuse`, `refuse when` and `must` are errors in `after`).
-- A clause is reached only if the standard action gets as far as the thing. `on the player
-  pushing` on a thing that is not `pushable` never runs: the game prints "is fixed in place" and
-  the clause is skipped. The same holds for `pulling` without `pullable`. Give the thing the
-  trait word the verb needs.
+- A thing with an `on the player pulling` or `on the player pushing` clause answers that verb
+  every time, with or without the `pullable` or `pushable` trait word.
 - The gerund is the action's name: `taking`, `dropping`, `opening`, `closing`, `locking`,
   `unlocking`, `examining`, `reading`, `searching`, `entering`, `exiting`, `wearing`,
   `eating`, `drinking`, `pushing`, `pulling`, `turning`, `touching`, `lighting`,
@@ -392,7 +435,9 @@ Two rules the compiler enforces about refusals:
 - `refuse when not ...` is `analysis.negated-requirement`, and `must not ...` is
   `parse.must-negative`. A requirement is a positive `must` line. A prohibition is `refuse when`
   over something that is present.
-- In a `define action`, every refusal and `must` line stands above the first effect statement.
+- Refusals lead. A `refuse`, `refuse when` or `must` line below an effect statement is
+  `analysis.refusal-after-mutation` or `analysis.refusal-misplaced`, in a clause and in a
+  `define action` alike, and so is one inside a `select` arm.
 
 A `when` suffix does not stop the clause. Statements after `lose ... when` still run, so a clause
 with two outcomes puts a `when` on every line, and a named condition keeps that readable:
@@ -424,13 +469,14 @@ the phrase in place); `change <thing> to <state>`; `change the story to <state>`
 
 - The first state listed is the starting one. Without `, reversible` a thing moves forward
   through its list only; a `change` back is `analysis.irreversible-state`.
-- `, reversible` goes **before the colon**. `states: still, tolling, reversible` compiles as
-  three states.
+- `, reversible` goes **before the colon**. `states: still, tolling, reversible` is
+  `analysis.reversible-state`.
 - A state names what the thing is. A state that only negates another (`sealed`, `unsealed`) is
   `analysis.negated-state`.
 - Do not declare the pairs the platform owns: open/closed, locked/unlocked, on/off, lit/unlit,
   worn/unworn, whole/broken (`analysis.shadow-state`). Compose the trait (`openable`,
-  `light-source`...) and read the word live: `the lamp is lit`.
+  `light-source`...), read the word live (`the lamp is lit`), and write it with `change`
+  (section 9).
 - A trait may declare `states:`. Each carrier then has its own copy, written `it is polished`
   inside the trait and `the brass bell is polished` outside.
 
@@ -441,9 +487,9 @@ than <n>` (or `>= > <= <`), `one chance in <n>`, `any <condition-name>`, `no <co
 `<timer> has started|expired`, and a bare story state or named condition (`alarmed`,
 `bell-ready`).
 
-- At 4.0.2 the story's state is read as the **bare word** (`while calm`, `when not alarmed`).
-  `the story is alarmed` is an error here (`analysis.unknown-entity`), though `change the story
-  to alarmed` is the correct write.
+- The story's state is read as the bare word (`while calm`, `when not alarmed`) or as
+  `the story is [not] alarmed`, and written with `change the story to alarmed`. Any other
+  predicate on the story (`the story is here`) is `analysis.story-predicate`.
 - An open condition for `each`, `any` and `no` uses `it`:
   `define condition unlit-lamp: it is a lamp and it is not glowing`.
 - There is no condition that asks who the player is. Gate on a state of the person instead.
@@ -485,6 +531,20 @@ override message taking-taken
 end override
 ```
 
+**Square brackets in prose are read.** In a description, a phrase or the prologue,
+`[name:words]` is a bracket: it prints `words`, styled by `name` in a browser and plain in the
+terminal. `[strong:loud]` prints "loud". A name the platform does not know is
+`analysis.bracket-unregistered` unless the story lists it:
+
+```chord
+define browser classes
+  shiny
+end classes
+```
+
+A bracket with no colon (`[fragile]`) prints as typed. To print a bracket that has a colon,
+escape it: `\[sic: as written\]`. `{br}` in prose is a line break.
+
 ## 9. Verbs
 
 ```chord
@@ -502,7 +562,9 @@ extend action taking
 
 - The action's name is its gerund. In `grammar`, `the <word>` is a slot, `a or b` is
   alternation, `[word]` is optional, `[the]` is an optional article beside a fixed noun.
-- A slot nothing uses is a warning (`analysis.slot-unused`).
+- A second slot that nothing uses is a warning (`analysis.slot-unused`): in
+  `hum the target at the fork`, `the fork` accepts any noun. For the word itself write
+  `[the] fork`.
 - Slot lines: `the target must be reachable|visible|held`, `the text takes the rest of the line`,
   `the subject is a topic`, `the tool is an instrument`.
 - `otherwise refuse <key>` is what prints when no trait on the named thing answered.
@@ -514,40 +576,35 @@ extend action taking
 - `remove from action taking` followed by an indented `get the item` takes that wording away;
   the player's `get lamp` is then "I don't understand that."
 
-**A story action cannot change a platform state at 4.0.2.** See the first trap below. To make a
-new word light, open, lock or switch something, extend the standard action
-(`extend action lighting` with `kindle the target`) and restyle its messages with
-`override message`.
+**`change` writes platform states too.** `change <thing> to lit`, `unlit`, `open`, `closed`,
+`locked`, `unlocked`, `on`, `off`, `broken` or `whole` lights the lamp or opens the chest, from
+any clause and from a trait's clause on a story action. The thing must compose the trait the word
+belongs to (`light-source` for `lit`, `openable` for `open`), or the line is
+`analysis.change-state-pairing`. In a trait, `change it to lit` needs every carrier of the trait
+to be a `light-source`. To give a standard verb a new word instead, use
+`extend action lighting` with `kindle the target`.
 
-### Forms that compile and do nothing (4.0.2)
+### Forms that compile and then go wrong (4.4.0)
 
-Checked on the published CLI. The compiler is silent about all three.
+Checked on the published CLI. The compiler is silent about both.
 
-1. `change <thing> to lit` (or `open`, `closed`, `locked`, `on`, `off`, `broken`...). It compiles,
-   the clause runs and prints, and the lamp stays unlit and the chest stays closed. `change`
-   writes declared `states:` only.
-2. `pullable` answers **one** pull. A thing's `on the player pulling` runs the first time; after
-   that the game prints "The <thing> has already been pulled." Do not hang a repeatable
-   response on pulling. (And without `pullable` or `pushable` the clause never runs at all;
-   see section 5.)
-3. A person with `define greetings` (or another conversation block beyond a plain topic table)
+1. A person with `define greetings` (or another conversation block beyond a plain topic table)
    and no character-model line compiles gate-clean and then fails at load: "declares
    conversation blocks but no character model". Add a model line to the person, for example
    `mood calm`.
+2. A trait and a thing that composes it both have `on the player <gerund>` for the same standard
+   verb. The thing's own clause answers and the trait's prints nothing. `sharpee test` reports
+   the trait's clause as a failed derived test. Write the clause in one place.
 
-Observed at 4.0.2 while building a larger story (not re-run for this primer):
+Also played on the published CLI:
 
-- A trait's `on the player <standard-gerund>` clause silently disables the own `on` and `after`
-  clauses for that gerund on every thing composing the trait. Do not put a standard-action
-  clause on both a trait and its carrier; repeat the line on each thing instead.
-- `when <thing> moves` fires for a person arriving in a room, not for a thing being taken,
-  dropped or carried.
+- `when <person> moves` fires when that person goes from one room to another. `when <thing>
+  moves` on a thing the player takes and drops did not fire.
 - A timer declared `for <thing>` speaks its named turns only where that thing is. A timer with
   no `for` belongs to the story and is heard everywhere; its `when <timer> expires` clause goes in
   the story header.
-- `play sound <name>` on every turn also prints "You hear <name>." to a player in earshot.
 - `emit` takes one hyphenated event name (`emit media-sound-play with src "audio/toll.mp3"`). A
-  dotted name is an error, and several words send an event nobody listens for.
+  dotted name is `parse.dotted-key` and several words are `parse.emit-name`.
 
 ## 10. Counting, scoring, time, endings
 
@@ -627,7 +684,8 @@ end greetings
 
 ## 12. Tests
 
-One tree per story, in a directory named `<story-id>.tests/` beside the `.story` file.
+One tree per story, in a directory beside the `.story` file and named for it:
+`cellar-bell.story` has `cellar-bell.tests/`. Name the `.story` file for the story's `id:`.
 
 `manifest.json`:
 
@@ -651,7 +709,7 @@ One segment file per run of cards, named for its 8-character id, for example `k3
         ]
       },
       "id": "c0000001",
-      "type": "boot"
+      "type": "opening"
     },
     {
       "command": "take all from dresser",
@@ -678,22 +736,26 @@ One segment file per run of cards, named for its 8-character id, for example `k3
 }
 ```
 
-- The file must be in **canonical form** or the run refuses it: two-space indent, object keys
-  sorted alphabetically at every level, a trailing newline. Write it with a script that sorts
-  keys; do not hand-format.
+- Every file, the manifest included, must be in **canonical form** or the run refuses the tree
+  (exit 2): two-space indent, object keys sorted alphabetically at every level, a trailing
+  newline. Write it with a script that sorts keys; do not hand-format.
 - The segment's own `id` must equal its file name.
-- Card types: `boot` (the opening look), `turn` (a `command`). A card has `assertions` or
-  `"skip": true`; a card with neither fails.
+- Card types: `opening` (one card, no command: the prologue, the banner and the first look) and
+  `turn` (a `command`). `boot` is refused. A card has `assertions` or `"skip": true`; a card with
+  neither fails.
 - Assertions: `contains` and `notContains` (lists of text), `states` (Chord conditions: `the
-  brass bell is polished`, `the cellar door is open`, `the story is rung`). A `states` line on
-  `lit` fails with "declares no states"; assert on the printed text for light.
+  brass bell is polished`, `the cellar door is open`, `the lamp is lit`, `the story is rung`).
 - To learn what a turn prints, write it as a skip card and run
   `npx sharpee test <dir> --json --capture-output`; each `command-result` record carries
   `actualOutput`.
 - A branch is another segment file with `"parent": "<segment id>"` and `"ordinal": <n>`. It
   continues from the end of its parent.
 - `sharpee test` also derives a test from each clause and lists the ones it could not arrange as
-  SKIPPED. Skipped derived tests do not fail the run. A failing card does (exit 1).
+  SKIPPED. Skipped derived tests do not fail the run. A failing card or a failing derived test
+  does (exit 1).
+- The run ends with a list headed "Examinable lens": nouns in your descriptions that the player
+  cannot examine. Those findings do not fail the run. Report them to the user; adding scenery
+  for them is story content.
 
 ## 13. Removed forms
 
@@ -704,6 +766,10 @@ Older Chord, and guesses from other IF languages, produce these. Each is an erro
 | `story "Title" by "Author"` | bare `story`, then `title:` and an `authors:` list |
 | `version:`, `blurb:`, `by:` in the header | `story-version:`, `description:`, `authors:` |
 | `create the player` | a `playable` person and `change the player to <name>` in the start block |
+| `create the Cellar, a room` | the name alone on the `create` line, and the kind on the next line |
+| an `aka` line inside a block | `create the rag aka cloth` |
+| `a thing` with no number word | `a thing, singular` or `a thing, plural` |
+| `states: still, tolling, reversible` | `states, reversible: still, tolling` |
 | `if` / `else` / `end if` | `must`, `refuse when`, a `when` suffix, or `select` |
 | `define flag`, `define score` | `states:` on the owner; `score <key> worth <n>` on the owner |
 | `define verb` | `extend action <name>` with a `grammar` line |
@@ -716,6 +782,6 @@ Older Chord, and guesses from other IF languages, produce these. Each is an erro
 
 - `compose --check` prints gate-clean.
 - Every clause you wrote was reached in `sharpee play`, and you read its output.
-- Nothing you wrote appears in the "compile and do nothing" list.
+- Nothing you wrote appears in the "compile and then go wrong" list.
 - The test tree pins the path, and `sharpee test` exits 0.
 - You changed no story content beyond what was asked.

@@ -58,7 +58,7 @@ and hands back one packet.
 
 A **renderer** lives on the client side. It subscribes to channel ids and turns
 values into whatever the client does: DOM in a browser, ANSI in a terminal, rows
-in a test report, native views in the macOS IDE.
+in a test report, panes in Chord Ava.
 
 The engine never imports a renderer and the renderer never imports the engine.
 They share one thing: a package of wire types
@@ -395,7 +395,7 @@ rather than two substring searches over one blob. An assertion can also address
 alongside the flattened text.
 
 **Several clients, one engine.** A terminal, a browser client, a headless test
-harness, and the macOS IDE's play pane all consume the same packets. Adding a
+harness, and Chord Ava's Play tab all consume the same packets. Adding a
 client is writing renderers, not forking output code.
 
 **Accessibility as data, not as a mode.** A screen reader client is one that

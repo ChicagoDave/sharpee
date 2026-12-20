@@ -704,7 +704,7 @@ public sealed record WorldIndexDocument
 
     /// <summary>
     /// The role every entity's mentions carry (D12), published whole. Every declared entity is
-    /// listed, not only the ones the analyzer's own edges reached, because Chord Writer chunks
+    /// listed, not only the ones the analyzer's own edges reached, because Chord Ava chunks
     /// phrases this extractor cannot see and must role them by the same rule. Publishing the
     /// table rather than the rule is what keeps a Swift re-implementation from drifting — the
     /// same posture the vocabulary surface takes for resolution.
@@ -713,11 +713,11 @@ public sealed record WorldIndexDocument
     public required IReadOnlyDictionary<string, MentionRole> Roles { get; init; }
 
     /// <summary>
-    /// The story's naming surface (D11). Chord Writer chunks phrases this package's
-    /// article-gated extractor never reads, and a chunk is worth nothing until it resolves
-    /// against something. The analyzer alone BUILDS this — `deriveNameVocabulary` is the
-    /// parser's own function and modelling it twice is the mistake this whole package exists to
-    /// avoid — and hands it over. The IDE applies it and never derives it.
+    /// The story's naming surface (D11). Chord Ava chunks phrases this package's article-gated
+    /// extractor never reads, and a chunk is worth nothing until it resolves against something.
+    /// The analyzer alone BUILDS this — `deriveNameVocabulary` is the parser's own function and
+    /// modelling it twice is the mistake this whole package exists to avoid — and hands it
+    /// over. The IDE applies it and never derives it.
     /// </summary>
     [JsonPropertyName("vocabulary")]
     public required VocabularySurface Vocabulary { get; init; }
@@ -1424,7 +1424,7 @@ public sealed record VocabularySurface
 }
 
 /// <summary>
-/// The extractor's shared filters, published for the IDE (D11). Chord Writer chunks by part of
+/// The extractor's shared filters, published for the IDE (D11). Chord Ava chunks by part of
 /// speech rather than by article, so it does NOT share the extractor's boundary words — those
 /// end a run inside the extractor, and the tagger ends runs for the other. What the two MUST
 /// agree on is what counts as a head worth reporting, because a candidate list filtered by two

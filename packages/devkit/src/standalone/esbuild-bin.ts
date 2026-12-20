@@ -6,11 +6,11 @@
  *
  * Why this exists: esbuild is a declared DEPENDENCY of `@sharpee/devkit`, so a
  * copy is always installed beside the CLI — whether the CLI arrived via
- * `npm i -g @sharpee/devkit` or was deployed into Chord Writer's bundled
+ * `npm i -g @sharpee/devkit` or was deployed into Chord Ava's bundled
  * toolchain (ADR-279 D4). Shelling out to `npx esbuild` ignored that copy: npm 7+
  * does not run a PATH binary, so npx DOWNLOADED a different esbuild from the
  * registry — an unpinned version, a network round trip, and an outright failure
- * on a machine with no npm at all (the Chord Writer case, where "no npm" is the
+ * on a machine with no npm at all (the Chord Ava case, where "no npm" is the
  * whole point). Resolving devkit's own dependency serves both consumers with one
  * code path and no mode switch.
  *

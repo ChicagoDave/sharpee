@@ -1,6 +1,6 @@
 # Vendored Node runtime (ADR-279 D4)
 
-Chord Writer ships a Node runtime inside its own app bundle so Cmd-B works on a
+Chord Ava ships a Node runtime inside its own app bundle so Cmd-B works on a
 machine with no Node, no npm, and no Sharpee checkout. These are the bytes that
 end up at `toolchain/node/bin/node` (`node.exe` on Windows) inside the shipped
 app, signed and notarized along with the rest of it on macOS.
@@ -37,7 +37,7 @@ at build time and nothing is fetched from the network.
 
 ## Why these four and not more
 
-**Two macOS arches** because Chord Writer ships as separate per-arch installers
+**Two macOS arches** because Chord Ava ships as separate per-arch installers
 rather than a universal binary (David, 2026-08-13): a universal app would carry
 one toolchain that is wrong for half the machines it runs on. Both darwin
 runtimes are minos 11.0, below the app's 12.0 deployment target, so the

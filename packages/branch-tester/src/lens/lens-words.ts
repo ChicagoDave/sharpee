@@ -1,7 +1,7 @@
 /**
  * lens-words.ts — the examinable lens's words, declared once: each class's
  * title, a source's owner-and-kind words, and the soundness footer. The
- * console form (`examinable-report.ts`) and Chord Writer's Testing tab both
+ * console form (`examinable-report.ts`) and Chord Ava's Tests tab both
  * read them, so the CLI and the tab cannot drift (ADR-408 Consequences;
  * D-3(a) of the lens-findings-select-phrase plan: one vocabulary).
  *

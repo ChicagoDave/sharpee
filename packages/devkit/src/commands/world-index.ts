@@ -12,7 +12,7 @@
  * and columns. A `.story` the load-time gates refuse is an `uncompilable-story`
  * failure carrying their diagnostics.
  *
- * WHY THE CLI OWNS THIS. Chord Writer's World tab is the caller, and every other
+ * WHY THE CLI OWNS THIS. Chord Ava's World tab is the caller, and every other
  * subprocess it spawns — build, compose, test, play — is resolved through the
  * same three tiers (the workspace shim, a global install, the toolchain sealed
  * inside the app). Reaching the analyzer any other way would mean a second

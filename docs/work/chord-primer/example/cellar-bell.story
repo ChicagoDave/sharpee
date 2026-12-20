@@ -60,7 +60,8 @@ define trait ringable
   end on
 end trait
 
-create the Kitchen, a room
+create the Kitchen
+  a room
   down to the Cellar through the cellar door
 
   A stone-flagged kitchen with a cold range. A door in the corner leads
@@ -69,53 +70,51 @@ create the Kitchen, a room
   first time
     Nobody has cooked here in a long while.
 
-create the Cellar, a room, dark
+create the Cellar
+  a room, dark
 
   Whitewashed brick, a rack of empty bottles, and an iron hook in the
   ceiling beam.
 
 create the cellar door
-  a door, openable, lockable with the iron key, starts locked
+  a door, singular, openable, lockable with the iron key, starts locked
 
   Planks and a black iron lock.
 
 create the dresser
-  a container, scenery, openable, starts closed
+  a container, singular, scenery, openable, starts closed
   in the Kitchen
   holds 4
 
   A tall dresser with one deep drawer.
 
 create the iron key
-  a thing
+  a thing, singular
   in the dresser
 
   A heavy key, cold to hold.
 
-create the rag
-  aka cloth
-  a thing
+create the rag aka cloth
+  a thing, singular
   in the dresser
 
   A soft grey rag.
 
 create the candle
-  a thing, light-source, starts unlit
+  a thing, singular, light-source, starts unlit
   in the Kitchen
 
   A stub of candle in a tin holder.
 
-create the hook
-  aka iron hook
-  a supporter, scenery
+create the hook aka iron hook
+  a supporter, singular, scenery
   in the Cellar
   holds 1
 
   A hook the size of your hand.
 
-create the brass bell
-  aka bell
-  a thing, tarnished, ringable
+create the brass bell aka bell
+  a thing, singular, tarnished, ringable
   in the Cellar
   counter knocks
 

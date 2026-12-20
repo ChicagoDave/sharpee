@@ -14,7 +14,7 @@
  * still in flight. A published version string that disagrees with what shipped
  * is worse than no version string, because a reader has no way to tell.
  *
- * Chord Writer's version is deliberately NOT here. It was dropped from the rail
+ * Chord Ava's version is deliberately NOT here. It was dropped from the rail
  * (2026-08-19): an app version on a documentation sidebar is the least useful of
  * the three and the most drift-prone, and the download page already states it
  * authoritatively from `tools/ide/project.yml`.
@@ -65,9 +65,9 @@ function chordLanguageVersion() {
 }
 
 /**
- * Chord Writer's shipped version, from the same line `package.sh` reads to name
+ * Chord Ava's shipped version, from the same line `package.sh` reads to name
  * the DMGs. It has no nav badge (dropped 2026-08-19) but the docs DO quote it —
- * the status-bar example on the Chord Writer pages names all three versions, and
+ * the status-bar example on the Chord Ava pages names all three versions, and
  * two of the three were stale within a day of being written by hand.
  */
 function chordWriterVersion() {

@@ -156,7 +156,7 @@ async function main(argv: string[]): Promise<number> {
       return 0;
     }
     case 'publish': {
-      // ADR-284 D1: the mechanics live here, and Chord Writer's Publish tab
+      // ADR-284 D1: the mechanics live here, and Chord Ava's Publish tab
       // invokes THIS — there is no IDE-only publish path.
       const positional = rest.find((a) => !a.startsWith('-'));
       return runPublishCommand(

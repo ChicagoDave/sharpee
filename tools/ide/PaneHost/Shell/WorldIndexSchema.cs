@@ -15,7 +15,7 @@ using PaneHost.Protocol;
 
 namespace PaneHost.Shell;
 
-/// <summary>A world-index document whose schema this version of Chord Writer does not read.</summary>
+/// <summary>A world-index document whose schema this version of Chord Ava does not read.</summary>
 internal sealed class WorldIndexSchemaException : IOException
 {
     /// <summary>The schema the document carried, or null when it carried none.</summary>
@@ -48,7 +48,7 @@ internal static class WorldIndexSchema
                 : null;
         if (found == Current) return;
         throw new WorldIndexSchemaException(found, found is null
-            ? $"The analyzer's document names no schema; this version of Chord Writer reads {Current}. Update one to match the other."
-            : $"The analyzer speaks {found}; this version of Chord Writer reads {Current}. Update one to match the other.");
+            ? $"The analyzer's document names no schema; this version of Chord Ava reads {Current}. Update one to match the other."
+            : $"The analyzer speaks {found}; this version of Chord Ava reads {Current}. Update one to match the other.");
     }
 }

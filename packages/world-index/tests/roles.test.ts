@@ -153,7 +153,7 @@ end before
   });
 
   it('roles every declared entity, not only the ones this extractor reached', () => {
-    // The table is published whole so Chord Writer can role edges the analyzer
+    // The table is published whole so Chord Ava can role edges the analyzer
     // never made. The six `accusable` suspects were once the proof: proper-named,
     // so the article-gated extractor reached none of them. The English extractor's
     // tagger reads names (ADR-407 D4), so now every suspect is reached and is a

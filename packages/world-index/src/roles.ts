@@ -15,7 +15,7 @@
  * is atmosphere".
  *
  * **Both sides read one derivation rather than running one rule twice.** The
- * analyzer roles the edges it resolved; Chord Writer roles the edges it chunks
+ * analyzer roles the edges it resolved; Chord Ava roles the edges it chunks
  * for itself under D11, which include entities the analyzer's article-gated
  * extractor never reached — The Alderman's six `accusable` suspects are all
  * proper-named, so not one of them appears in an analyzer edge today. A rule

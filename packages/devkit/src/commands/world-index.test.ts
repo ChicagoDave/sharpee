@@ -4,7 +4,7 @@
  * naming its cause at exit 1.
  *
  * The analysis itself is @sharpee/world-index's to test; what is asserted here
- * is that the CLI face keeps the contract Chord Writer's World tab decodes
+ * is that the CLI face keeps the contract Chord Ava's World tab decodes
  * against — one JSON document, always, and an exit code that says which kind.
  */
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

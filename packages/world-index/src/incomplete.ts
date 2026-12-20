@@ -418,7 +418,7 @@ function phraseLocator(source: SourceReader): (site: ProseSite, words: readonly 
 /**
  * The extractor's shared filters, published for the IDE (D11).
  *
- * Chord Writer chunks by part of speech rather than by article, so it does NOT
+ * Chord Ava chunks by part of speech rather than by article, so it does NOT
  * share the extractor's boundary words — those end a run inside the extractor,
  * and the tagger ends runs for the other. What the two MUST agree on is what
  * counts as a head worth reporting, because a candidate list filtered by two

@@ -516,7 +516,31 @@ What Phase 6 wrote, each claim against its source:
   not run again in this phase. The census script reads documents, not `.story`
   files.
 
+### Phase 7, 2026-12-19 (session 161cc4): the primer on the published 5.8.2
+
+Run with `@sharpee/devkit@5.8.2` installed from npm into a scratch prefix,
+`NODE_PATH` unset; `sharpee --version` printed "Sharpee 5.8.2 · Chord 4.4.0".
+
+- `node docs/work/update-all-docs/fence-census.cjs README.md docs/work/chord-primer`
+  exited 0 at 19:16 CST: "Read 3 documents holding 16 Chord fences (1
+  untagged)", "Findings: none".
+- `compose --check` read "gate-clean" on all five stories under
+  `docs/work/chord-primer/example/` (`forms.story` is new).
+- `sharpee test` on a scratch copy of the example: "12 cards passing, 15
+  assertions passing", "Endings reached: 1 / 1", exit 0.
+- Each 4.0.2 gap's state at 4.4.0 is in the table at the top of
+  `docs/work/chord-primer/chord-4.0.2-gaps.md`.
+- 79 one-construct stories were compiled for the primer's diagnostic codes.
+  They were scratch files and are not kept; the codes are in the primer.
+
 ## The repository's own docs
+
+Phase 7, 2026-12-19 (session 161cc4): the lines below are as the census found
+them. `README.md` now holds no "Chord Writer" and its example has no finding;
+the `basic-combat` line reads `context.world.playerCharacter`; the six
+core-concepts lines name Chord Ava and its Tests tab. A search of every
+tracked README added `docs/roadmap/README.md:9` (fixed) and three READMEs
+under `tools/ide/` (left for David, issue 978).
 
 - `README.md`: "Chord Writer" at lines 8, 55, 57, 124, 189 and 199. Its
   example (the untagged fence opening at line 17) has `aka` body lines at 20,

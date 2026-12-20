@@ -7,7 +7,7 @@ Authors write stories in **Chord**, Sharpee's story language (`.story` files), w
 
 ### Where the work is
 
-**The platform is now secondary to the Chord language and the IDE.** The engine, world model, stdlib, and the rest of `packages/` are the mature layer underneath; the active product is Chord — what an author actually writes — and the macOS IDE, where they write it.
+**The platform is now secondary to the Chord language and the IDE.** The engine, world model, stdlib, and the rest of `packages/` are the mature layer underneath; the active product is Chord — what an author actually writes — and Chord Ava, the desktop app for macOS, Windows and Linux where they write it.
 
 Secondary does not mean subordinate. **Sharpee and Chord need to align as elegantly as possible**, and that is a two-sided obligation: a platform concept that Chord cannot express cleanly is as much a platform problem as a language one, and the fix belongs on whichever side makes the seam simpler. The recurring failure is a capability that exists in the engine with no natural way to say it in a `.story` file — a channel whose value is a record while `define channel` can only describe a scalar, say — which leaves authors reaching around the language for something the platform already does.
 
@@ -80,7 +80,7 @@ Twenty-nine packages under `packages/`. Grouped by what they are for, not by dep
 
 ### Channels and clients
 
-**`@sharpee/channel-service`** — The channel-I/O wire producer (ADR-163), the universal surface carrying every story→UI signal: prose, status, media, layout. It runs in-process wherever the engine runs — Node CLI, browser clients, the IDE's Play and Testing surfaces. The full guide — the three packets, channel modes and emit policy, the shipped inventory, why the prose is seven channels, and how a story declares its own — is [`channel-io.md`](./channel-io.md), beside this file.
+**`@sharpee/channel-service`** — The channel-I/O wire producer (ADR-163), the universal surface carrying every story→UI signal: prose, status, media, layout. It runs in-process wherever the engine runs — Node CLI, browser clients, Chord Ava's Play and Tests tabs. The full guide — the three packets, channel modes and emit policy, the shipped inventory, why the prose is seven channels, and how a story declares its own — is [`channel-io.md`](./channel-io.md), beside this file.
 
 **`@sharpee/platform-browser`** — Browser client infrastructure: `BrowserClient`, a renderer per channel, and managers for save/restore, themes, menus, dialogs, input, and display. Framework-free, with `lz-string` as its only runtime dependency.
 
@@ -96,7 +96,7 @@ Twenty-nine packages under `packages/`. Grouped by what they are for, not by dep
 
 **`@sharpee/transcript-tester`** — Transcript-based testing: the `.transcript` parser and its matched canonical serializer, the runner, golden recordings, coverage, outcome search, and watch mode. It owns the transcript grammar, so parser and serializer ship as a pair pinned by their own tests. The full guide — syntax, assertions, directives, CLI flags — is [`transcript-testing.md`](./transcript-testing.md), beside this file.
 
-**`@sharpee/branch-tester`** — The tree-document testing runtime (ADR-307). One test tree per story, stored as the directory `<story-id>.tests/`: a `manifest.json` holding the version, story and pinned seed, plus one file per run of cards between fork points, each named by its stable id (ADR-355). The walker replays it against a real engine and owns the shared assertion machinery — channel claims, policy synthesis — that both the walker and the IDE's Testing tab consume. Distinct from `transcript-tester`, which owns the `.transcript` grammar for Sharpee's own hand-authored suites; the Chord/IDE world uses this one.
+**`@sharpee/branch-tester`** — The tree-document testing runtime (ADR-307). One test tree per story, stored as the directory `<story-id>.tests/`: a `manifest.json` holding the version, story and pinned seed, plus one file per run of cards between fork points, each named by its stable id (ADR-355). The walker replays it against a real engine and owns the shared assertion machinery — channel claims, policy synthesis — that both the walker and Chord Ava's Tests tab consume. Distinct from `transcript-tester`, which owns the `.transcript` grammar for Sharpee's own hand-authored suites; the Chord/IDE world uses this one.
 
 **`@sharpee/sharpee`** — The umbrella package aggregating the others for consumption. It deliberately does not re-export everything (ADR-178); the baseline sub-packages remain the import contract.
 
@@ -892,7 +892,7 @@ Two runtimes run a story and assert on what it says. They are split by **who aut
 
 **`@sharpee/transcript-tester`** owns the `.transcript` text grammar and Sharpee's own hand-authored suites — Dungeo's `wt-*` walkthrough chain and the unit transcripts under `stories/{story}/tests/transcripts/`. It also owns the **assertion core** that both runtimes evaluate their claims with (ADR-340 D1).
 
-**`@sharpee/branch-tester`** owns the tree-document runtime (ADR-307): one test tree per story as the `<story-id>.tests/` directory (ADR-355), a walker that replays it against a real engine, and the channel-claim and policy-synthesis machinery the walker and the IDE's Testing tab both consume. It imports the assertion core and never copies it (ADR-340 D3).
+**`@sharpee/branch-tester`** owns the tree-document runtime (ADR-307): one test tree per story as the `<story-id>.tests/` directory (ADR-355), a walker that replays it against a real engine, and the channel-claim and policy-synthesis machinery the walker and Chord Ava's Tests tab both consume. It imports the assertion core and never copies it (ADR-340 D3).
 
 So a **Chord** feature's runtime test belongs in a tree document, and a **platform** feature exercised through Sharpee's own in-repo stories belongs in a transcript. The failure this prevents is writing a Dungeo transcript for a Chord construct: Dungeo declares none of them, and it is not a design input for Chord work.
 

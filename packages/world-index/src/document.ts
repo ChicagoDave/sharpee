@@ -156,7 +156,7 @@ export interface WorldIndexDocument {
    * The role every entity's mentions carry (D12), published whole.
    *
    * Every declared entity is listed, not only the ones the analyzer's own edges
-   * reached, because Chord Writer chunks phrases this extractor cannot see and
+   * reached, because Chord Ava chunks phrases this extractor cannot see and
    * must role them by the same rule. Publishing the table rather than the rule is
    * what keeps a Swift re-implementation from drifting — the same posture the
    * vocabulary surface takes for resolution.
@@ -165,7 +165,7 @@ export interface WorldIndexDocument {
   /**
    * The story's naming surface (D11).
    *
-   * Chord Writer chunks phrases this package's article-gated extractor never
+   * Chord Ava chunks phrases this package's article-gated extractor never
    * reads, and a chunk is worth nothing until it resolves against something.
    * The analyzer alone BUILDS this — `deriveNameVocabulary` is the parser's own
    * function and modelling it twice is the mistake this whole package exists to

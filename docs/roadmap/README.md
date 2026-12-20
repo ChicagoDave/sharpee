@@ -6,7 +6,7 @@ What is planned, what is being designed, and what has shipped. One file per item
 worth pursuing; its status says how far it has actually got. Where an item traces to
 Architecture Decision Records, those ADRs are the detail and this page is the summary.
 
-**Current versions**: Sharpee `5.0.0` · Chord language `3.0.0` · Chord Writer `1.0.0`.
+**Current versions**: Sharpee `5.8.2` · Chord language `4.4.0` · Chord Ava `3.1.1`.
 The three move independently (ADR-257), which is why an item's target names *which* version
 it means.
 
@@ -66,7 +66,7 @@ silently picking one.
 
 ### Target
 
-Three separate target fields because Sharpee, the Chord language, and Chord Writer version
+Three separate target fields because Sharpee, the Chord language, and Chord Ava version
 independently (ADR-257). An item may target one, two, or all three; `n/a` is a real answer.
 
 `TBD` is honest and is the default. A target is a deliberate act, not something inferred

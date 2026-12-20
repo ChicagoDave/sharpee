@@ -4,7 +4,7 @@
  *
  * Purpose: after a turn fully renders, post its record — monotonic ordinal,
  * typed command, engine-composed output, structured channel captures — to the
- * posting them down the host's `turnEvents` channel, so the Sharpee IDE can
+ * posting them down the host's `turnEvents` channel, so Chord Ava can
  * promote played turns into a `.transcript` (ADR-305). A restart posts a
  * fence record instead: everything before it is dead lineage (ADR-305 D3).
  * This ships in the same client bundle authors' players use, so outside the

@@ -2,7 +2,7 @@
  * story-template.test.ts — the New Story template opens clean (GH #660).
  *
  * The Chord story template is the first story every author sees, in `sharpee init`
- * and in Chord Writer's New Story (which mirrors this file byte for byte). The
+ * and in Chord Ava's New Story (which mirrors this file byte for byte). The
  * World tab's first lesson is whether its findings can be trusted, so the template
  * must compile gate-clean AND give the World Index nothing to report: no Incomplete
  * finding of any class and no unnamed tool. Pinned here because the two findings

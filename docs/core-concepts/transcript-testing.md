@@ -33,7 +33,7 @@ sharpee test --stop-on-failure --verbose
 ```
 
 That reads the `<story-id>.tests/` directory beside your `.story` and replays it against a
-real engine. Tests are recorded in the IDE's Testing tab rather than hand-written.
+real engine. Tests are recorded in Chord Ava's Tests tab rather than hand-written.
 Everything from "Writing Transcripts" down is the *other* harness and does not
 apply to it. `--chain` and `--coverage` are retired there (ADR-302 D10,
 ADR-307 cutover).

@@ -1,4 +1,4 @@
-// The tool-owned story config sidecar (ADR-309): Chord Writer's half of what devkit
+// The tool-owned story config sidecar (ADR-309): Chord Ava's half of what devkit
 // implements in `story-config.ts`. The schema is a WIRE CONTRACT between the hosts — a story
 // created on the CLI and opened here, or the reverse, must read as one story — so it is
 // written byte for byte as devkit writes it.

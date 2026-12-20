@@ -1,9 +1,9 @@
 # PaneHost — the Avalonia desktop head
 
-The cross-platform Chord Writer shell: one codebase for Windows, macOS and Linux, natively
-rendered by Avalonia's own Skia renderer. It lives beside `SharpeeIDE/` (the shipping Swift
-app) for the duration of the parity period, and shares the three web panes under
-`tools/ide/web/` unchanged.
+Chord Ava, the desktop app for Chord stories: one codebase for Windows, macOS and Linux,
+natively rendered by Avalonia's own Skia renderer. It lives beside `SharpeeIDE/`, the Swift
+head it replaced (retired on 2026-12-04 and kept as reference), and hosts the three web panes
+under `tools/ide/web/`.
 
 Ported into the repository 2026-09-16 from the evaluation spike at
 `/Users/david/repos/spikes/avalonia-ide/pane/`, with no capability added beyond what that

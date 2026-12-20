@@ -60,7 +60,7 @@ public sealed class WorldIndexSchemaTests
 
         var refusal = Assert.Throws<WorldIndexSchemaException>(() => WorldIndexSchema.Require(Root(document)));
         Assert.Equal("world-index/3", refusal.Found);
-        Assert.Equal($"The analyzer speaks world-index/3; this version of Chord Writer reads {WorldIndexSchema.Current}. "
+        Assert.Equal($"The analyzer speaks world-index/3; this version of Chord Ava reads {WorldIndexSchema.Current}. "
                      + "Update one to match the other.", refusal.Message);
     }
 

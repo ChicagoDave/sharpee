@@ -5,7 +5,7 @@
  * self-contained browser build. Unzip anywhere, open `index.html`, the story
  * runs — which is also exactly the shape itch.io's HTML-project flow accepts.
  *
- * The mechanics live HERE, not in the IDE (D1): Chord Writer's Publish tab
+ * The mechanics live HERE, not in the IDE (D1): Chord Ava's Publish tab
  * invokes this through the resolved toolchain, so a terminal author and an IDE
  * author get the identical artifact and there is no IDE-only publish path.
  *
@@ -122,7 +122,7 @@ export function checkPublishable(storyFile: string): PublishTarget {
       `${path.basename(resolved)} has no identity — no story config and no \`ifid:\` ` +
         `header. If this story ever had one, restore its ` +
         `\`<story-name>.config.json\` from version control; otherwise run ` +
-        `\`sharpee build\` once (or open the story in Chord Writer) to mint it.`,
+        `\`sharpee build\` once (or open the story in Chord Ava) to mint it.`,
     );
   }
 

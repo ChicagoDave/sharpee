@@ -117,9 +117,9 @@ function parseUserAgent(ua: string) {
   if (ua.includes('Mobile') || ua.includes('Android')) device = 'mobile';
   else if (ua.includes('iPad') || ua.includes('Tablet')) device = 'tablet';
 
-  // macOS on Apple silicon is the Chord Writer requirement, and a browser will
-  // not tell us the architecture — but it is worth knowing how many visitors
-  // are even on a Mac when reading download numbers.
+  // Chord Ava ships for macOS, Windows and Linux. A browser will not tell us
+  // the architecture, so the operating system is what there is to count when
+  // reading download numbers.
   return { browser, os, device };
 }
 

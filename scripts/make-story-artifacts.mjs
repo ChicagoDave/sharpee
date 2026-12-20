@@ -14,7 +14,7 @@
  * from stdout: an assertion that is not in the real transcript cannot appear in
  * the output, and regenerating is the fix for any drift.
  *
- * The tests document is a TREE (ADR-302 shape, the same one Chord Writer's
+ * The tests document is a TREE (ADR-302 shape, the same one Chord Ava's
  * Testing tab records): a spine of `turn` cards under one `opening` card, which
  * holds what the story's opening printed (ADR-404 decision 12), where a card
  * may carry `branches` — alternate continuations replayed from that

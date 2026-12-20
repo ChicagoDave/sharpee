@@ -65,7 +65,7 @@ public sealed class ChordIndentationStrategy : IIndentationStrategy
         if (indent.Length > 0) document.Insert(line.Offset, indent);
     }
 
-    /// <summary>Re-indents a range of lines — not a Chord Writer command; nothing is changed.</summary>
+    /// <summary>Re-indents a range of lines — not a Chord Ava command; nothing is changed.</summary>
     public void IndentLines(TextDocument document, int beginLine, int endLine)
     {
     }

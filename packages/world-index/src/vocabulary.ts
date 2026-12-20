@@ -22,7 +22,7 @@
  * Public interface: buildVocabularyIndex, resolvePhrase, publishVocabulary,
  * irNamingSurface, entityVocabulary, VocabularyIndex, VocabularySurface.
  *
- * **The index is also published on the wire.** Chord Writer chunks phrases this
+ * **The index is also published on the wire.** Chord Ava chunks phrases this
  * package's article-gated extractor never sees, and a chunk is worth nothing
  * until it resolves, so the IDE is handed the naming surface rather than asked
  * to rebuild it. `publishVocabulary` is the one place the in-process

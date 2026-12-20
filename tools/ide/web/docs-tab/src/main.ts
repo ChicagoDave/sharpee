@@ -284,7 +284,7 @@ async function boot(): Promise<void> {
   // The nav's own first page, rather than a hardcoded one. The tab used to open
   // on `/chord/getting-started/first-story`, which is no longer bundled at all:
   // Chord's command-line Getting Started group is excluded in favour of the
-  // Chord Writer section (GH #238). Following the nav means this cannot go
+  // Chord Ava section (GH #238). Following the nav means this cannot go
   // stale again the next time the first page changes.
   await showPage(index.pages[0]?.href ?? '');
   host({ type: 'ready' });

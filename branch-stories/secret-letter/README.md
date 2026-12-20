@@ -42,7 +42,7 @@ Layout follows `branch-stories/fernhill/`, the pilot Chord story.
 | `secret-letter.config.json` | IFID + format version | Final — the IFID is permanent |
 | `secret-letter.recipe.json` | Input to `scripts/make-story-artifacts.mjs`: the winning path (`spine`) and its branches | Empty spine — filled as chapters land |
 | `secret-letter.tests.json` | The recorded test tree (ADR-302 shape), **generated from a real run**, never hand-written | 2 cards (opening + boot) |
-| `secret-letter.world-ignore.json` | Chord Writer's world-view exclusions | Empty |
+| `secret-letter.world-ignore.json` | Chord Ava's world-view exclusions | Empty |
 
 Not present yet, and each has a trigger:
 

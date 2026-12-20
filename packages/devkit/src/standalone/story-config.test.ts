@@ -156,7 +156,7 @@ describe('broken config stops the line (D5 / AC-4)', () => {
   });
 });
 
-describe('the cross-host byte contract (shared with Chord Writer)', () => {
+describe('the cross-host byte contract (shared with Chord Ava)', () => {
   it('writes exactly the bytes the IDE writes for the same config', () => {
     // Pinned as a LITERAL on both sides (the IDE's StoryIdentityTests pins the
     // same string): the two hosts write the same story's identity file, so a

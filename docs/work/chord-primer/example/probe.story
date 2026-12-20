@@ -23,24 +23,26 @@ extend action lighting
 remove from action taking
   get the item
 
-create the Hall, a room
+create the Hall
+  a room
   up to the Attic while the hatch is open
   east is deadly: fell
 
   A hall with a hatch overhead.
 
-create the Attic, a room
+create the Attic
+  a room
 
   An attic.
 
 create the hatch
-  a thing, scenery, openable, starts closed
+  a thing, singular, scenery, openable, starts closed
   in the Hall
 
   A hatch.
 
 create the dial
-  a thing, scenery
+  a thing, singular, scenery
   in the Hall
   states, reversible: low, high
   counter clicks starts 0 between 0 and 5
@@ -62,13 +64,13 @@ create the dial
   end on
 
 create the lamp
-  a thing, light-source, starts unlit
+  a thing, singular, light-source, starts unlit
   in the Hall
 
   A lamp.
 
 create the hat
-  a thing, wearable
+  a thing, singular, wearable
   in the Hall
 
   A hat.

@@ -48,7 +48,7 @@ An NPC that should fight back is a behavior that acts:
 engine.getNpcService().registerBehavior({
   id: 'brawler',
   onTurn(context) {
-    const player = context.world.getPlayer();
+    const player = context.world.playerCharacter;
     if (player && context.playerVisible) context.act('if.action.attacking', { directObject: player });
   },
 });

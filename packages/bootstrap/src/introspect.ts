@@ -2,7 +2,7 @@
  * Project introspection — runtime world → IDE manifest (ADR-184).
  *
  * Purpose: project a constructed story world into the {@link ProjectManifest} the
- *   Sharpee IDE renders as its Sharpee-aware project tree. This is the semantic
+ *   Chord Ava renders as its Sharpee-aware project tree. This is the semantic
  *   half of ADR-184: categories and trait data come from the *runtime* world
  *   (ground truth), not from static source analysis. Source positions (file:line)
  *   are added IDE-side from the tree-sitter name index and are absent here.

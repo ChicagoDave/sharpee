@@ -1,7 +1,7 @@
 /**
  * @sharpee/ide-protocol
  *
- * Shared wire types for the Sharpee IDE project-introspection manifest. The single
+ * Shared wire types for Chord Ava's project-introspection manifest. The single
  * source of truth for the contract between the platform's introspection emitters
  * (the `--introspect` CLI and the Play-panel bridge) and the IDE that renders the
  * Sharpee-aware project tree. Types only — no runtime dependencies — so both the

@@ -14,7 +14,7 @@
  * Public interface: STORY_CONFIG_VERSION, StoryConfig, StoryConfigError,
  *   configPathFor, readStoryConfig, writeStoryConfig, mintStoryConfig,
  *   reconcileHeader.
- * Owner context: @sharpee/devkit (author tool). Chord Writer implements the
+ * Owner context: @sharpee/devkit (author tool). Chord Ava implements the
  *   same schema and reconciliation on its save path — byte-identical config
  *   shape, one behavior in two hosts (ADR-309 D2).
  */
@@ -101,7 +101,7 @@ export function readStoryConfig(configPath: string): StoryConfigRead {
 
 /**
  * Write the config deterministically: 2-space indent, keys SORTED, trailing
- * newline. The sort is what keeps this byte-identical to Chord Writer's
+ * newline. The sort is what keeps this byte-identical to Chord Ava's
  * writer (Foundation's `.sortedKeys`) — a story that moves between the two
  * hosts must never produce a spurious diff on the file that holds its
  * identity. `StoryConfigTests`/`story-config.test.ts` pin the same bytes on

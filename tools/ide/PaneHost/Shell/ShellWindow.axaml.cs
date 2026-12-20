@@ -1,4 +1,4 @@
-// The shell — the window an installed Chord Writer opens.
+// The shell — the window an installed Chord Ava opens.
 //
 // IT STAYS OPEN. Until 2026-09-16 this ran its scripted sequence and then closed itself
 // unless --hold was passed, which is correct for an evaluation harness and wrong for an

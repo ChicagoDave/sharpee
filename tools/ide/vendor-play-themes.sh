@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # -------------------------------------------------------------------
 # vendor-play-themes.sh — mirror the platform-browser built-in theme set into
-# Chord Writer's own resources (go-live Phase 6b, proposal phase-6-fallout P-2).
+# Chord Ava's own resources (go-live Phase 6b, proposal phase-6-fallout P-2).
 #
 # Owner context: tools/ide — packaging.
 #

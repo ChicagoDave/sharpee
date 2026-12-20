@@ -1,7 +1,7 @@
 /**
  * vocabulary.test.ts — the published naming surface, and the drift guard on it.
  *
- * D11 hands Chord Writer the story's vocabulary rather than asking it to rebuild
+ * D11 hands Chord Ava the story's vocabulary rather than asking it to rebuild
  * one, because a chunk the IDE makes is worth nothing until it resolves. That
  * only holds if a resolver written against the SURFACE answers exactly what the
  * analyzer's own resolver answers against the INDEX — so the guard here is a

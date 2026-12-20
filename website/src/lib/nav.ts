@@ -399,7 +399,7 @@ export const NAV: NavSection[] = [
   },
   {
     // Deliberately its own section rather than pages under Sharpee or Chord:
-    // both the roadmap and the release notes span both (and Chord Writer), so
+    // both the roadmap and the release notes span both (and Chord Ava), so
     // filing either under one of them would misstate its scope. No `version`:
     // it documents no one artifact, and the release notes name every version
     // themselves.

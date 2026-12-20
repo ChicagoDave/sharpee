@@ -1,6 +1,6 @@
 // Runs `sharpee publish` for the Publish tab (ADR-284 D1). It drives the resolved toolchain
 // and nothing else: the preconditions, the build and the zip all live in devkit, so an author
-// who publishes from Chord Writer and one who types the command get the identical artifact.
+// who publishes from Chord Ava and one who types the command get the identical artifact.
 //
 // Ported from SharpeeIDE/Publish/PublishController.swift: the destination goes in as `--out`
 // rather than being parsed back out of the command's prose; `--no-menu` is passed only when

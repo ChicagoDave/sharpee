@@ -1,5 +1,5 @@
 /**
- * Wire types for the Sharpee IDE project-introspection manifest.
+ * Wire types for Chord Ava's project-introspection manifest.
  *
  * Purpose: the single, shared definition of the manifest the platform emits
  *   (`--introspect` on the platform-bundle CLI, and the Play-panel WKWebView

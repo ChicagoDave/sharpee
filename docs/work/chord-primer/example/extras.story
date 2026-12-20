@@ -60,9 +60,11 @@ override message taking-taken
   Yours now.
 end override
 
-create the Yard, a region
+create the Yard
+  a region
 
-create the Porch, a room
+create the Porch
+  a room
   in the Yard
   north to the Parlour
 
@@ -73,7 +75,8 @@ create the Porch, a room
       climb through [the] window
   end passage
 
-create the Parlour, a room
+create the Parlour
+  a room
   in the Yard
   west is blocked while calm: west-shut
 
@@ -83,20 +86,19 @@ create the Parlour, a room
     Parlour (bell ringing)
 
 create the red lamp
-  a thing, lamp
+  a thing, singular, lamp
   in the Parlour
 
   A red lamp.
 
 create the green lamp
-  a thing, lamp
+  a thing, singular, lamp
   in the Parlour
 
   A green lamp.
 
-create the match box
-  aka matches
-  a thing
+create the match box aka matches
+  a thing, singular
   in the Porch
 
   A box of matches.

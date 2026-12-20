@@ -1,6 +1,6 @@
 # @sharpee/ide-protocol
 
-Wire types for the Sharpee IDE project-introspection manifest (ADR-184).
+Wire types for Chord Ava's project-introspection manifest (ADR-184).
 
 ## Installation
 
@@ -10,7 +10,7 @@ npm install @sharpee/ide-protocol
 
 ## Overview
 
-The single source of truth for the manifest contract between the platform's introspection emitters and the Sharpee IDE:
+The single source of truth for the manifest contract between the platform's introspection emitters and Chord Ava:
 
 - **Protocol contract** - Types plus small runtime guard functions and consts (the `is*` guards, `SCHEMA_VERSION`, `IR_FORMAT` via `@sharpee/chord`); no runtime-specific types (`Buffer`, `fs`, DOM), so both the Node `--introspect` CLI emitter and the browser Play-panel bridge import it cleanly (DEVARCH 8b).
 - **`ProjectManifest`** - A flat list of introspected entities plus a build-status header; the IDE buckets entities into categories client-side.

@@ -5,7 +5,7 @@
 Sharpee is a platform for writing parser-based interactive fiction. It has three parts:
 
 - **Chord**, the story language. An author writes a `.story` file in plain, indented prose-like text.
-- **Chord Writer**, the desktop app for writing, building, playing and testing Chord stories.
+- **Chord Ava**, the desktop app for writing, building, playing and testing Chord stories, on macOS, Windows and Linux.
 - **The platform**, a set of TypeScript packages (engine, world model, standard actions, parser, English text) that runs every story. Stories can also be written directly in TypeScript against these packages.
 
 Documentation, downloads and playable stories are at [sharpee.net](https://sharpee.net).
@@ -15,9 +15,8 @@ Documentation, downloads and playable stories are at [sharpee.net](https://sharp
 This is part of [Cloak of Darkness](./stories/cloak-of-darkness/cloak.story), the standard IF demonstration, in Chord:
 
 ```
-create the Foyer Bar
+create the Foyer Bar aka bar
   a room, dark while the player has the velvet cloak
-  aka bar
 
   The bar, much rougher than you'd have guessed after the opulence of
   the foyer to the north, is completely empty. There seems to be some
@@ -31,30 +30,28 @@ create the Foyer Bar
       change the message to obliterated
   end after
 
-create the velvet cloak
-  aka cloak
-  a thing, wearable
+create the velvet cloak aka cloak
+  a thing, singular, wearable
 
   A handsome cloak, of velvet trimmed with satin, and slightly
   splattered with raindrops. Its blackness is so deep that it almost
   seems to suck light from the room.
 
-create the brass hook
-  aka hook, peg
-  a supporter, scenery
+create the brass hook aka hook, peg
+  a supporter, singular, scenery
   holds 1
   in the Cloakroom
 
   It's just a small brass hook, screwed to the wall.
 ```
 
-The whole game is 107 lines. The [Chord guide](https://sharpee.net/chord) covers the language from the first room onward.
+The whole game is 101 lines. The [Chord guide](https://sharpee.net/chord) covers the language from the first room onward.
 
 ## Quick start
 
-### With Chord Writer (macOS)
+### With Chord Ava (macOS, Windows and Linux)
 
-[Download Chord Writer](https://sharpee.net/chord-writer/download). It bundles the whole toolchain, so there is nothing else to install. [Your first story](https://sharpee.net/chord-writer/your-first-story) walks through it.
+[Download Chord Ava](https://sharpee.net/chord-writer/download). It bundles the whole toolchain, so there is nothing else to install. [Your first story](https://sharpee.net/chord-writer/your-first-story) walks through it.
 
 ### With the command line
 
@@ -121,7 +118,7 @@ A few principles hold across the platform:
 2. **Actions run in four phases**: validate, execute, report, and blocked.
 3. **Behaviors own mutations.** Actions coordinate; behaviors change the world.
 4. **Traits compose what an entity can do**: container, openable, lockable, wearable and so on.
-5. **Output travels over channels.** Prose, status, media and layout reach the client the same way, so one story runs in the terminal, the browser and Chord Writer.
+5. **Output travels over channels.** Prose, status, media and layout reach the client the same way, so one story runs in the terminal, the browser and Chord Ava.
 
 [`docs/core-concepts/README.md`](./docs/core-concepts/README.md) is the full reference.
 
@@ -186,7 +183,7 @@ Three commands carry the name, and they do different jobs:
 - `./sharpee` is the author tool (`@sharpee/devkit`) run from the repository.
 - `dist/cli/sharpee.js` is the bundle `./repokit build` produces. It runs transcript tests and interactive play.
 
-Chord Writer's source is in [`tools/ide/`](./tools/ide/README.md). Design decisions are recorded as ADRs in [`docs/architecture/adrs/`](./docs/architecture/adrs/); they record what was decided at the time, so read the code before taking one as a description of how something works now. See [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
+Chord Ava's source is in [`tools/ide/`](./tools/ide/README.md). Design decisions are recorded as ADRs in [`docs/architecture/adrs/`](./docs/architecture/adrs/); they record what was decided at the time, so read the code before taking one as a description of how something works now. See [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
 
 ## License
 
@@ -196,7 +193,7 @@ MIT License. Copyright 2025-2026 David Cornelson.
 
 - [Website and documentation](https://sharpee.net)
 - [Chord guide](https://sharpee.net/chord)
-- [Chord Writer download](https://sharpee.net/chord-writer/download)
+- [Chord Ava download](https://sharpee.net/chord-writer/download)
 - [Play stories in the browser](https://sharpee.net/play)
 - [Releases](https://sharpee.net/releases) and [roadmap](https://sharpee.net/roadmap)
 - [npm package](https://www.npmjs.com/package/@sharpee/sharpee)

@@ -53,7 +53,7 @@ The file covers:
 - Behaviors vs Actions (behaviors own mutations, actions coordinate)
 - Event system and handlers
 - Reporting is done after a turn completes by a customized report service
-- Where the active work is — Chord and the macOS IDE, with `packages/` as the mature
+- Where the active work is — Chord and Chord Ava, with `packages/` as the mature
   layer underneath, and the two-sided obligation to keep platform and language aligned
 
 ## Per-Package Instructions

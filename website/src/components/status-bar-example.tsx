@@ -1,11 +1,11 @@
 /**
- * status-bar-example.tsx — the Chord Writer status-bar line, rendered from the
+ * status-bar-example.tsx — the Chord Ava status-bar line, rendered from the
  * repository's real versions rather than retyped into prose.
  *
  * Public interface: <StatusBarExample title?>.
  * Owner context: website components.
  *
- * WHY THIS IS A COMPONENT. The line appears on two pages (the Chord Writer
+ * WHY THIS IS A COMPONENT. The line appears on two pages (the Chord Ava
  * landing page and its download page) and names three versions that move
  * independently. Written by hand it was wrong on both pages within a day: it
  * read "Chord Writer 1.2.0 · Sharpee 5.1.0" while 1.3.1 and 5.1.1 were what
