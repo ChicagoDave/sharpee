@@ -54,8 +54,8 @@ export function renderInline(text) {
 function renderInlineNoCode(text) {
   let out = escapeHtml(text);
   // Images before links: `![alt](src)` is a link with a `!` in front. The alt
-  // may be empty, which is how mdx.mjs writes a screenshot, and the link rule
-  // below needs a label, so without this an image reached the page as typed.
+  // may be empty, and the link rule below needs a label, so without this an
+  // image with no alt reached the page as typed.
   // Both parts are already escaped by the line above.
   out = out.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_all, alt, src) => `<img src="${src}" alt="${alt}">`);
   // Links before emphasis: a URL can hold underscores that would otherwise

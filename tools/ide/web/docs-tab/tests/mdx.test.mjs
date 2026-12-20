@@ -9,14 +9,22 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { reduceMdx, parseGrammarBlocks } from '../src/mdx.mjs';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { reduceMdx, parseGrammarBlocks, parseScreenshotAlts } from '../src/mdx.mjs';
 import { renderMarkdown } from '../src/markdown.mjs';
 
 const grammarBlocks = {
   'if.action.looking': 'define action looking\n  grammar\n    look\n    l',
 };
 
-const reduce = (source) => reduceMdx(source, { grammarBlocks });
+const screenshotAlts = {
+  'chord-writer/play': 'The Chord Ava window with a story open and playing.',
+  'chord-writer/quoted': 'A card headed "define phrase".',
+  'chord-writer/bracketed': 'A list [of names].',
+};
+
+const reduce = (source) => reduceMdx(source, { grammarBlocks, screenshotAlts });
 
 describe('parseGrammarBlocks', () => {
   it('reads the generated data module', () => {
@@ -39,6 +47,57 @@ export const grammarBlocks: Record<string, string> = {
   });
 });
 
+describe('parseScreenshotAlts', () => {
+  const registry = `
+const SHOTS = {
+  "chord-writer/play": {
+    src: play,
+    kind: "window",
+    alt: "The window, with the story's first room.",
+  },
+  "chord-writer/phrase-card": {
+    src: phraseCard,
+    kind: "detail",
+    alt: "A card headed \\"define phrase\\".",
+  },
+} as const satisfies Record<string, Shot>;
+`;
+
+  it('reads each screenshot name and its alt text from the registry', () => {
+    expect(parseScreenshotAlts(registry)).toEqual({
+      'chord-writer/play': "The window, with the story's first room.",
+      'chord-writer/phrase-card': 'A card headed "define phrase".',
+    });
+  });
+
+  it('reads the website registry as it stands, and every screenshot there has alt text', () => {
+    // The real file, not a sample of it: the build reads this one.
+    const path = fileURLToPath(
+      new URL('../../../../../website/src/components/screenshot.tsx', import.meta.url),
+    );
+    const alts = parseScreenshotAlts(readFileSync(path, 'utf8'));
+    expect(Object.keys(alts)).toContain('chord-writer/play');
+    for (const [name, alt] of Object.entries(alts)) {
+      expect(alt.trim(), name).not.toBe('');
+    }
+  });
+
+  it('REJECTS a module with no SHOTS registry rather than returning nothing', () => {
+    // Returning {} would stop every page that uses a screenshot one at a time,
+    // each naming a missing screenshot, when the registry's shape is the cause.
+    expect(() => parseScreenshotAlts('export const somethingElse = 1;')).toThrow(/SHOTS/);
+  });
+
+  it('REJECTS a registry with no entries', () => {
+    expect(() => parseScreenshotAlts('const SHOTS = {\n} as const;')).toThrow(/no screenshots/);
+  });
+
+  it('REJECTS an entry with no alt string, naming it', () => {
+    const source = 'const SHOTS = {\n  "chord-writer/play": {\n    src: play,\n    kind: "window",\n  },\n} as const;';
+    expect(() => parseScreenshotAlts(source)).toThrow(/"chord-writer\/play" has no alt/);
+  });
+});
+
 describe('reduceMdx', () => {
   it('prints the status-bar line as Chord Ava prints it, from the versions it is handed', () => {
     // AppIdentity.StatusBarLabel: the product name and its version, then the toolchain.
@@ -53,22 +112,54 @@ describe('reduceMdx', () => {
     expect(() => reduceMdx('<StatusBarExample />', { grammarBlocks, versions })).toThrow(/no `chord`/);
   });
 
-  it('turns a Screenshot into an image the tab draws, with its caption under it', () => {
+  it('turns a Screenshot into an image the tab draws, with the registry alt text and its caption under it', () => {
     // The reducer and the renderer together: the first page to use a
-    // screenshot (2026-12-19) showed `![](images/…)` as text in the tab.
+    // screenshot (2026-12-19) showed `![](images/…)` as text in the tab, and
+    // until 2026-12-20 the image was drawn with empty alt text (issue 974).
     const { markdown, unsupported } = reduce(
       '<Screenshot name="chord-writer/play" caption="The window." />',
     );
-    expect(markdown).toBe('![](images/chord-writer/play.png)\n\n*The window.*');
+    expect(markdown).toBe(
+      '![The Chord Ava window with a story open and playing.](images/chord-writer/play.png)\n\n*The window.*',
+    );
     expect(unsupported).toEqual([]);
     const html = renderMarkdown(markdown);
-    expect(html).toContain('<p><img src="images/chord-writer/play.png" alt=""></p>');
+    expect(html).toContain(
+      '<p><img src="images/chord-writer/play.png" alt="The Chord Ava window with a story open and playing."></p>',
+    );
     expect(html).toContain('<p><em>The window.</em></p>');
     expect(html).not.toContain('![');
   });
 
+  it('keeps a double quote in the alt text inside the attribute', () => {
+    const { markdown } = reduce('<Screenshot name="chord-writer/quoted" />');
+    expect(renderMarkdown(markdown)).toContain(
+      '<img src="images/chord-writer/quoted.png" alt="A card headed &quot;define phrase&quot;.">',
+    );
+  });
+
   it('REJECTS a Screenshot with no name', () => {
     expect(() => reduce('<Screenshot caption="The window." />')).toThrow(/without a name/);
+  });
+
+  it('REJECTS a Screenshot the registry does not hold, naming it', () => {
+    // The website stops at its type check on an unknown name; the tab must not
+    // draw the image with no description instead.
+    expect(() => reduce('<Screenshot name="chord-writer/nope" />')).toThrow(
+      /name="chord-writer\/nope".*no such screenshot/,
+    );
+  });
+
+  it('REJECTS a Screenshot when no registry was handed in', () => {
+    expect(() => reduceMdx('<Screenshot name="chord-writer/play" />', { grammarBlocks })).toThrow(
+      /no such screenshot/,
+    );
+  });
+
+  it('REJECTS alt text the image form cannot carry, naming the screenshot', () => {
+    expect(() => reduce('<Screenshot name="chord-writer/bracketed" />')).toThrow(
+      /name="chord-writer\/bracketed".*cannot carry/,
+    );
   });
 
   it('expands GrammarBlock into a verbatim chord fence', () => {

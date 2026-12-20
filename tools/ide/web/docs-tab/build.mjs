@@ -32,7 +32,7 @@ import {
 import { join, dirname, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
-import { reduceMdx, parseGrammarBlocks } from './src/mdx.mjs';
+import { reduceMdx, parseGrammarBlocks, parseScreenshotAlts } from './src/mdx.mjs';
 import { renderMarkdown } from './src/markdown.mjs';
 import { shippedNav } from './src/nav-bridge.mjs';
 
@@ -193,6 +193,13 @@ const versions = JSON.parse(
   readFileSync(resolve(repoRoot, 'website/src/lib/versions.json'), 'utf8'),
 );
 
+// The alt text <Screenshot> is drawn with. The SAME registry the website
+// component reads, so an image is described once, beside its import, and the
+// tab cannot describe it differently or not at all (issue 974).
+const screenshotAlts = parseScreenshotAlts(
+  readFileSync(resolve(repoRoot, 'website/src/components/screenshot.tsx'), 'utf8'),
+);
+
 const files = SECTIONS.flatMap((section) => findContentFiles(join(appDir, section)));
 if (files.length === 0) {
   throw new Error(`no content.mdx found under ${appDir} — is the website checked out?`);
@@ -253,7 +260,7 @@ const unsupportedFound = new Map();
 for (const navPage of navPages) {
   const mdxPath = mdxByHref.get(navPage.href);
   const raw = readFileSync(mdxPath, 'utf8');
-  const { markdown, unsupported } = reduceMdx(raw, { grammarBlocks, versions });
+  const { markdown, unsupported } = reduceMdx(raw, { grammarBlocks, versions, screenshotAlts });
   if (unsupported.length > 0) {
     unsupportedFound.set(navPage.href, unsupported);
   }

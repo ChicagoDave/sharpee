@@ -12,8 +12,8 @@
  *   added to the website later must fail this build loudly rather than vanish
  *   from the IDE's copy of the page.
  *
- * Public interface: reduceMdx(source, {grammarBlocks, versions}),
- *   parseGrammarBlocks(ts).
+ * Public interface: reduceMdx(source, {grammarBlocks, versions, screenshotAlts}),
+ *   parseGrammarBlocks(ts), parseScreenshotAlts(tsx).
  * Owner context: tools/ide — the Documentation tab's web bundle.
  */
 
@@ -40,14 +40,66 @@ export function parseGrammarBlocks(source) {
 }
 
 /**
+ * Parse the website's screenshot registry for each image's alt text.
+ *
+ * The registry is the `SHOTS` object in `screenshot.tsx`: one entry per image,
+ * keyed by the name a page gives `<Screenshot>`, each holding its alt text as a
+ * double-quoted string on one line. The alt text lives there, with the image,
+ * so the tab reads it from there and never keeps a copy.
+ *
+ * @param {string} source contents of website/src/components/screenshot.tsx
+ * @returns {Record<string,string>} screenshot name -> alt text
+ * @throws when the module has no `SHOTS` object, when that object has no
+ *   entries, or when an entry has no alt string. Returning {} would instead
+ *   stop each page that uses a screenshot over a name that is in fact there.
+ */
+export function parseScreenshotAlts(source) {
+  const declared = source.indexOf('const SHOTS');
+  const start = declared < 0 ? -1 : source.indexOf('{', declared);
+  const end = start < 0 ? -1 : source.indexOf('} as const', start);
+  if (start < 0 || end <= start) {
+    throw new Error('screenshot.tsx: could not find the SHOTS registry object');
+  }
+  const body = source.slice(start + 1, end);
+  // An entry opens with its quoted name at the start of a line. Each entry runs
+  // to the next one, so an alt text may hold braces without ending it early.
+  const heads = [...body.matchAll(/^\s*"([^"]+)":\s*\{/gm)];
+  if (heads.length === 0) {
+    throw new Error('screenshot.tsx: the SHOTS registry holds no screenshots');
+  }
+  /** @type {Record<string,string>} */
+  const alts = {};
+  heads.forEach((head, i) => {
+    const name = head[1];
+    const entry = body.slice(head.index, i + 1 < heads.length ? heads[i + 1].index : body.length);
+    const literal = entry.match(/\balt:\s*("(?:[^"\\\n]|\\.)*")/)?.[1];
+    if (literal === undefined) {
+      throw new Error(`screenshot.tsx: "${name}" has no alt string`);
+    }
+    try {
+      // A double-quoted TypeScript string with no template parts is JSON.
+      alts[name] = JSON.parse(literal);
+    } catch {
+      throw new Error(`screenshot.tsx: the alt string of "${name}" could not be read`);
+    }
+  });
+  return alts;
+}
+
+/**
  * Reduce one MDX document to markdown.
  *
  * @param {string} source the `content.mdx` text
- * @param {{grammarBlocks: Record<string,string>, versions: Record<string,string>}} context
+ * @param {{grammarBlocks: Record<string,string>, versions: Record<string,string>,
+ *   screenshotAlts: Record<string,string>}} context `screenshotAlts` is the
+ *   website registry's alt text by screenshot name (parseScreenshotAlts)
  * @returns {{markdown: string, unsupported: string[]}} `unsupported` lists any
  *   JSX left over; a caller that ignores it ships silently-missing content.
+ * @throws on a `<GrammarBlock>` naming no action, a `<StatusBarExample>` with a
+ *   version missing, and a `<Screenshot>` with no name, with a name the
+ *   registry does not hold, or with alt text the image form cannot carry.
  */
-export function reduceMdx(source, { grammarBlocks, versions }) {
+export function reduceMdx(source, { grammarBlocks, versions, screenshotAlts }) {
   let text = source.replace(/\r\n/g, '\n');
 
   // `import x from '…'` / `export const … = …` lines are module plumbing for
@@ -83,16 +135,35 @@ export function reduceMdx(source, { grammarBlocks, versions }) {
   // <Screenshot name="dir/file" caption="…" /> — an app screenshot. The website
   // resolves `name` through a registry of static imports; here the name IS the
   // path, because build.mjs copies website/src/images/ into the bundle whole.
+  // The alt text comes from that same registry, so the tab describes an image
+  // in the words the website does.
   // Attributes are written across several lines in the source, hence [\s\S].
   text = text.replace(/<Screenshot\b([\s\S]*?)\/>/g, (all, attrs) => {
     const name = attrs.match(/\bname="([^"]*)"/)?.[1];
     if (!name) {
       throw new Error('<Screenshot> without a name attribute');
     }
+    // Mirrors the website, whose type check refuses a name the registry does
+    // not hold. Drawing the image with no description instead is issue 974.
+    if (!screenshotAlts || !Object.hasOwn(screenshotAlts, name)) {
+      throw new Error(
+        `<Screenshot name="${name}">: no such screenshot in website/src/components/screenshot.tsx`,
+      );
+    }
+    const alt = screenshotAlts[name];
+    // The alt text travels as a markdown image's label. markdown.mjs ends the
+    // label at `]`, lifts a backtick out as code and reads `*` as emphasis, so
+    // any of them would break the attribute it is written into.
+    if (/[[\]`*\n]/.test(alt)) {
+      throw new Error(
+        `<Screenshot name="${name}">: its alt text holds [, ], a backtick, * or a line break, ` +
+          `which the tab's image form cannot carry`,
+      );
+    }
     const caption = attrs.match(/\bcaption="([^"]*)"/)?.[1];
     // Markdown image + emphasised caption: the renderer already handles both,
     // and no new HTML path is introduced for one component.
-    const img = `![](images/${name}.png)`;
+    const img = `![${alt}](images/${name}.png)`;
     return caption ? `${img}\n\n*${caption}*` : img;
   });
 

@@ -251,9 +251,16 @@ targets:
         # pinned at Chord 4.3.0, so an author with 5.8.2 installed from npm is
         # warned of a newer Chord although the language is the same. A patch:
         # no change to how the app works.
+        # 3.1.2 — the Documentation tab carries the pages brought to Sharpee
+        # 5.8.2 and Chord 4.4.0 (David, 2026-12-20: "plan the docs update to
+        # the IDE (3.1.2)"). 3.1.1 was built before those pages were written,
+        # so its tab still teaches forms Chord 4.3.0 removed. The tab now draws
+        # the Chord Ava pages' seven screenshots, each with the description
+        # the website gives it (issue 974). A patch: no change to how the app
+        # works.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "3.1.1"
-        CFBundleVersion: "15"
+        CFBundleShortVersionString: "3.1.2"
+        CFBundleVersion: "16"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified
