@@ -475,7 +475,7 @@ Read the counts as a list of what nobody has checked. The Relighting has
 three endings and the tree reaches two. The third, `night-falls`, needs a
 hundred and sixty turns of doing nothing, and it has been left out on
 purpose so that this report has something to show you. In your own story,
-an ending in that list is an ending no test has ever seen.
+an ending in that list is one that no test reaches.
 
 ## The lens
 
@@ -600,7 +600,8 @@ give an existing thing another word on its `create` line, reword the
 sentence, or leave it.
 
 Most of a first report is Not answered, and most of that will be left.
-The use of the list is the handful of lines that make you wince.
+A handful of its lines will be ones you want to fix, and those are what
+the list is for.
 
 The report ends by saying what it is worth.
 

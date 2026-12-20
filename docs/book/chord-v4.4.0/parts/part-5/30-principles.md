@@ -66,7 +66,7 @@ holds it wrong to commit. There are seven: `betrays a confidence`, `lies`,
 the act in the third person, as it reads after the person's name.
 
 With that line, a question that would have Hobb reveal a confided thing
-meets his principle, and the principle wins.
+is not answered.
 
 ```text
 > ask hobb about last night
@@ -77,7 +77,8 @@ Nothing in the row refused. The platform judged that answering would be
 the forbidden act, and withheld the row. What the player reads is the
 story's line for a subject a person has nothing to say about, the one The
 Relighting overrode in chapter 27. From outside, a kept confidence and
-plain ignorance look the same, which is the point of keeping one.
+plain ignorance look the same, so the player cannot tell that anything
+was withheld.
 
 A principle may have an exception, written after a comma.
 
@@ -96,16 +97,17 @@ Chord has a word for how a person settles that.
 
 The platform recognises five forces that can move a person: `fear`,
 `desire`, `duty`, `honor` and `love`. A principle is a duty. A feeling of
-trust or devotion toward someone is love. When two forces disagree about
-an act, the stronger one wins, unless the person has a `temperament` line
-that ranks them.
+trust or devotion toward someone is love. When two forces point to
+different acts, the person follows the stronger one, unless they have a
+`temperament` line that ranks the two.
 
 ```chord
 temperament love over duty
 ```
 
 A temperament is one or more pairs, each `<force> over <force>`, joined
-with `and`. This one says that where love and duty collide, love decides.
+with `and`. This one says that where love and duty point to different acts,
+the person follows love.
 
 Here is Hobb in full.
 
@@ -162,8 +164,8 @@ a confided thing to whoever asks.
 
 Its use is in the collision. A person with both lines has two duties, one
 forbidding the answer and one requiring it, and a temperament ranks forces
-and not two duties against each other. The platform's answer to that is
-the human one. The person evades.
+and not two duties against each other. In that case the platform has the
+person evade, as a human being might.
 
 ```chord
 create Cy
@@ -182,7 +184,7 @@ create Cy
 Cy says, "I don't know anything about that."
 ```
 
-And a feeling can close a mouth as well as open one. A person who
+A feeling can also stop a person from telling. A person who
 `answers honestly` and has no rule against telling still keeps a
 confidence from someone they hate.
 

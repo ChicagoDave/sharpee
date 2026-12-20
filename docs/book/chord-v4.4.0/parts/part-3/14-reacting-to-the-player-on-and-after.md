@@ -56,8 +56,8 @@ The kettle is still on the floor of the Lodge. The taking action never ran.
 
 A clause is written on the thing it is about. This is the most important
 habit in Chord, and the language holds you to it. There is no place in a
-story file for a rule that says "when the player takes the kettle". There is
-only the kettle, and what the kettle does about being taken.
+story file for a rule that says "when the player takes the kettle". A rule
+about taking the kettle is written in the kettle's block, as a clause.
 
 The gain shows as a story grows. Everything that can happen to the kettle is
 in the kettle's block, and to find out why the grille will not move you read

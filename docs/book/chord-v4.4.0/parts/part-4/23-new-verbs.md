@@ -8,8 +8,7 @@ platform knows.
 This chapter adds them. A new verb in Chord is a new action, and you declare
 one with `define action`. By the end of the chapter all four workings can be
 typed, each asks for its page, and each then finds that nothing answers it.
-That last part is not a failure of the chapter. It is the most important
-idea in it.
+That last part is deliberate, and the chapter explains why.
 
 ## Declaring an action
 
@@ -128,8 +127,8 @@ first statement.
 
 ## What an action may not ask
 
-Here is the rule that shapes everything else. An action never asks which
-thing was named.
+An action never asks which thing was named, and the rest of the chapter
+follows from that rule.
 
 You cannot write, in the mending action, that if the target is the lens then
 the crack closes. Chord has no way to say it. If you try, with a line such
@@ -142,8 +141,8 @@ things it could mend, then adding a mendable thing to the story would mean
 editing the action, and the facts about the lens would be in two places.
 
 So an action knows three things: what the player may type, what must be true
-of the player, and what to say when nothing answers. Everything else belongs
-to the thing.
+of the player, and what to say when nothing answers. The rest is written in
+the block of the thing the player named.
 
 ## When nothing answers
 
@@ -238,7 +237,8 @@ define action blessing
 
 This action has a body. After its refusals come ordinary statements, and
 they run whenever the action succeeds. There is no `otherwise refuse`,
-because nothing needs to answer. The action answers for itself.
+because the action's own statements are the answer and no thing needs to
+give one.
 
 ```text
 > gnusto

@@ -141,8 +141,8 @@ is not.
 
 Add `--propose` to the command and it writes nothing. It prints the same
 report as far as the needs, and then the block it would have written,
-under the heading `Proposed block (not written):`. That is the way to
-look before you lock.
+under the heading `Proposed block (not written):`. Use it to read a block
+before you lock it.
 
 ## The claims file
 

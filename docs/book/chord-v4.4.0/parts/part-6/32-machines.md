@@ -50,8 +50,8 @@ create the shutter crank aka crank, handle
 ```
 
 The shutter has two states because the player can see two conditions of
-it. The crank has no states and no clauses. Everything it does, the machine
-will say.
+it. The crank has no states and no clauses, because the machine will say
+everything it does.
 
 ## The machine
 
@@ -272,5 +272,4 @@ be open before the word will take. A player who arrives on the roof with a
 mended lens has perhaps six commands still to find.
 
 The lens itself is as wide as a cartwheel, and so far Ansel has carried it
-up the tower stair under one arm. The next chapter has an opinion about
-that.
+up the tower stair under one arm. The next chapter deals with that.

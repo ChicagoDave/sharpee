@@ -294,9 +294,8 @@ The subject is named by the first spelling of its row, without quotes. The
 test is kept for each pair of people, so what Ansel has discussed with
 Hobb is not what Ansel has discussed with Tamsin.
 
-This one condition does a great deal. A table whose rows open one another
-in this way has an order that the player discovers by asking, and the
-author never has to draw it.
+With this one condition, a table whose rows open one another has an order
+that the player discovers by asking, and the author never has to draw it.
 
 ### Sending a subject elsewhere
 

@@ -4,6 +4,13 @@ These rules apply to every edit under `docs/book/`, in any session, on any
 machine, including container and cloud runs. They were set by David on
 2026-07-03 after em-dashes crept back in through sessions that never saw them.
 
+## Each edition is tied to its platform version
+
+Each edition is tied to the Sharpee version it was written for, so a later
+platform release creates no work on it: no chapter is updated and no page is
+added about what the release changed (David, 2026-12-19, for the v2.0.0 book).
+A book for the current platform would be a new edition, and none is planned.
+
 ## Voice and style (chapter prose)
 
 1. **Match the v1.5.0 edition's voice.** Before writing new prose, read a page

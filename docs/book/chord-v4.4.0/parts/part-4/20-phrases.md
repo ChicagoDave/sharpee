@@ -330,7 +330,7 @@ The foot of the tower. A stair winds up around the well where the bell rope hang
 ```
 
 When the grille is lifted, the sentence is simply absent, and nothing in the
-room's block had to know.
+room's block had to change.
 
 A phrase set into a description may have variants and a strategy as well,
 and then the description changes a little each time the player looks.

@@ -132,7 +132,7 @@ its trait word beside it. Write <code>starts locked</code> on something
 that is not <code>lockable</code> and the compiler objects:</p>
 <pre class="text"><code>relighting.story:95:31 error [analysis.starts-state-pairing] `starts locked` requires `lockable` composed on this entity.</code></pre>
 <p>The key is an ordinary thing. Nothing in its own block says that it
-is a key. It is a key because a lock names it.</p>
+is a key, and it becomes one only when a lock names it.</p>
 <pre class="chord"><code>create the library key
   a thing, singular
   in the oak press
@@ -225,7 +225,8 @@ to “the library door west” in the Cloister’s description.</p>
 <pre class="shell"><code>sharpee compose relighting.story --check
 sharpee play .</code></pre>
 <p>Play the chain from the Lodge to the Library. Then, standing in the
-Library, close the door and lock it behind you, and try to leave.</p>
+Library, close the door and lock it behind you, and try to leave. It is
+the same door from this side, with the same lock.</p>
 <pre class="text"><code>&gt; close door
 You close the library door.
 
@@ -234,7 +235,6 @@ You lock the library door with the library key.
 
 &gt; east
 The library door is locked.</code></pre>
-<p>The door is the same door from both sides.</p>
 <div class="under-the-hood">
 <p><strong>Under the Hood: one fact, many readers</strong> ·
 <code>if.action.unlocking</code></p>

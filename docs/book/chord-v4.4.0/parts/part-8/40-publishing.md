@@ -57,14 +57,14 @@ identifier where you see the title. The file is the original. If the two
 ever differ, the next build writes the file's value back into the
 header, and says nothing about it.
 
-Three rules follow, and they are the whole of what you need to know.
+Three rules follow.
 
 Keep `relighting.config.json` with the story. If you keep your story
 under version control, the file goes in. If you copy the story to
 another machine, the file is copied too.
 
 Never make a second identifier for the same story. A new release of The
-Relighting is still The Relighting.
+Relighting keeps the identifier of the first.
 
 Do make a new one for a different story. If you copy this folder to
 begin a story of your own, delete the config file and the header's
@@ -334,5 +334,5 @@ sentences that say what it is for.
 
 The appendices that follow are for looking things up: the grammar, the
 kinds and trait words, the standard actions, and the rest. The last of
-them lists the defects this edition works around. The next story is
-yours.
+them lists the defects this edition works around. After them, the next
+thing to write is a story of your own.

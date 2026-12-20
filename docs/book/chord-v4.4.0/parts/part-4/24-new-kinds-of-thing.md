@@ -1,8 +1,8 @@
 # New kinds of thing
 
 The last chapter ended with four verbs and nothing to use them on. The
-sparking action knows who may spark. It does not know what a flame does to
-a lamp, and it has been forbidden to find out.
+sparking action says who may spark. It says nothing of what a flame does to
+a lamp, and chapter 23's rule does not let it.
 
 That knowledge goes in a **trait**. You have used traits since chapter 6
 without defining one: `openable`, `wearable` and `light-source` are trait
@@ -66,20 +66,19 @@ It is burning already, and the word slides off it.
 A slow draught moves through the Hall, one way and then the other.
 ```
 
-Follow the command through, because this is the centre of the language. The
-player types `spark lamp`. The sparking action checks its own lines: the
+Follow the command through. The player types `spark lamp`. The sparking action checks its own lines: the
 lamp is reachable and the page has been learned. It then asks the lamp for
 an answer. The lamp has the `wick` trait, and the trait has a clause for
 sparking, so that clause runs with `it` meaning the lamp. Had the player
 named the grimoire, there would be no such clause, and the action's
 `otherwise refuse` line would speak.
 
-The action never learned what a lamp is. The lamp never learned what the
-player must know. Each holds its own half.
+Nothing in the action mentions a lamp, and nothing in the lamp's trait
+mentions what the player must know.
 
 The line `change it to lit` deserves a second look. `lit` is not a state you
 declared. It belongs to `light-source`, and chapter 13 said that such states
-are read and changed like your own. Here is where that matters. A working
+are read and changed like your own. That matters here, because a working
 that could only set states of your own invention could never light a real
 lamp, and the Undercroft would stay dark.
 

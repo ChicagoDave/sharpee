@@ -196,13 +196,13 @@ relighting.story:31:3 error [analysis.player-target-not-playable] `ansel` is not
 If you write two start blocks, the compiler asks you to merge them.
 
 The fourth mistake is leaving out `starts in the Lodge`. The compiler accepts
-that story, and the mistake shows itself only when you try to play:
+that story, so give every playable person a place to start whether or not
+the compiler asks for one. The mistake shows itself only when you try to
+play:
 
 ```text
 Error loading story: Story player "Ansel" (ansel) is not placed in the world — an unplaced player character is nowhere to play.
 ```
-
-So give every playable person a place to start, whatever the compiler says.
 
 ::: under-the-hood
 **Under the Hood: the player role** · `sharpee compose`

@@ -2,7 +2,7 @@
 
 The oldest way to talk to a character in interactive fiction is to ask
 about a subject: `ask hobb about the bell`. It has lasted because it is
-honest about what the game can do. The player names a subject, the
+something the game can really do. The player names a subject, the
 character has something to say about it or has not, and nobody has to
 pretend the program understands English.
 
@@ -288,8 +288,9 @@ because a goal is part of it.
 
 ## Manner
 
-A character who answers every question in one flat paragraph is a
-reference book. People do something before they speak.
+A character who answers every question in one flat paragraph reads like a
+reference book. A manner gives the person something to do before the
+answer.
 
 ```chord
 define manner for Hobb

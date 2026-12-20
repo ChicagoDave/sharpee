@@ -8,8 +8,8 @@
 
 Hobb and Tamsin Vey can now say a great deal, and what they say depends on
 things: whether the bell is tolling, whether a bargain is struck, what has
-been asked before. All of that is the state of the world. None of it is the
-state of the person.
+been asked before. All of that is the state of the world around them. The
+person's own state has not come into it yet.
 
 A person in Chord has an inside as well, and the language calls it the
 **character model**. You have already written one line of it, the `mood
@@ -52,8 +52,8 @@ end manner
 ```
 
 In chapter 27 these two rows asked about the bell. They now ask about
-Hobb, which is what a manner should be about. The bell is the reason, and
-the reason is written once, somewhere else.
+Hobb, which is what a manner should be about. The bell is why he is
+rattled, and that is written once, in the clause that changes his mood.
 
 ### A mood of your own
 
@@ -102,8 +102,8 @@ something to be rattled by. Hush the bell and he settles. For the first
 few turns afterwards his answers come with no sentence of manner at all,
 and then he is calm again and turning his kettle.
 
-This is worth designing around. A mood is the right tool for how someone
-is taking the present moment. For a change that should last, use a
+So a mood is the right tool for how someone is taking the present
+moment. For a change that should last, use a
 feeling, or a state.
 
 ## Feelings
@@ -286,7 +286,7 @@ The player, standing in the Yard, is told only that something was said.
 In another room the player would be told nothing, and Tom would know all
 the same.
 
-That is rumour, in two lines for each person. A fact witnessed in the kitchen can
+Rumour takes two lines for each person. A fact witnessed in the kitchen can
 reach the drawing room by way of whoever walks between them, and what the
 people there will say to the player changes as it arrives.
 

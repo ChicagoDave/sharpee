@@ -90,8 +90,8 @@ is a command the platform knows.</p>
 <p>This chapter adds them. A new verb in Chord is a new action, and you
 declare one with <code>define action</code>. By the end of the chapter
 all four workings can be typed, each asks for its page, and each then
-finds that nothing answers it. That last part is not a failure of the
-chapter. It is the most important idea in it.</p>
+finds that nothing answers it. That last part is deliberate, and the
+chapter explains why.</p>
 <h2 data-number="23.1" id="declaring-an-action"><span
 class="header-section-number">23.1</span> Declaring an action</h2>
 <pre class="chord"><code>define action mending
@@ -211,8 +211,8 @@ requirements stand above its first statement.</p>
 <h2 data-number="23.5" id="what-an-action-may-not-ask"><span
 class="header-section-number">23.5</span> What an action may not
 ask</h2>
-<p>Here is the rule that shapes everything else. An action never asks
-which thing was named.</p>
+<p>An action never asks which thing was named, and the rest of the
+chapter follows from that rule.</p>
 <p>You cannot write, in the mending action, that if the target is the
 lens then the crack closes. Chord has no way to say it. If you try, with
 a line such as <code>refuse when the target is the kettle</code>, the
@@ -224,8 +224,8 @@ listed the things it could mend, then adding a mendable thing to the
 story would mean editing the action, and the facts about the lens would
 be in two places.</p>
 <p>So an action knows three things: what the player may type, what must
-be true of the player, and what to say when nothing answers. Everything
-else belongs to the thing.</p>
+be true of the player, and what to say when nothing answers. The rest is
+written in the block of the thing the player named.</p>
 <h2 data-number="23.6" id="when-nothing-answers"><span
 class="header-section-number">23.6</span> When nothing answers</h2>
 <pre class="chord"><code>  otherwise refuse nothing-to-mend</code></pre>
@@ -299,8 +299,8 @@ Lanternhall ever managed to cast.</p>
   phrase gnusto-said</code></pre>
 <p>This action has a body. After its refusals come ordinary statements,
 and they run whenever the action succeeds. There is no
-<code>otherwise refuse</code>, because nothing needs to answer. The
-action answers for itself.</p>
+<code>otherwise refuse</code>, because the action’s own statements are
+the answer and no thing needs to give one.</p>
 <pre class="text"><code>&gt; gnusto
 &quot;Gnusto,&quot; you say, as everybody does, and the morning is exactly as bright as it was. It is a word about sunlight. The scholars here always said it had been a working once, somewhere over the water, and could never say what it did.</code></pre>
 <p>Use a body for a verb that is about the player or the story: praying,

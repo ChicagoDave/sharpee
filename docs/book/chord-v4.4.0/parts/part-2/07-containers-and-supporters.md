@@ -54,8 +54,8 @@ You put the grimoire on the reading desk.
 ```
 
 The desk is scenery, so the room does not list it. What is on the desk is
-listed all the same, in a sentence of its own. Scenery hides the holder and
-not what it holds.
+listed all the same, in a sentence of its own, because being scenery keeps
+the desk out of the list and does nothing to what the desk holds.
 
 ## Opening and closing
 
@@ -119,7 +119,7 @@ There's no room in the crate.
 ```
 
 `holds` goes with the short facts, on a line of its own. It counts things and
-knows nothing of their size, so a crate that `holds 1` will take a lens the
+takes no account of their size, so a crate that `holds 1` will take a lens the
 width of a cartwheel or a wax taper, but not both. Without a `holds` line
 there is no limit.
 
@@ -156,7 +156,7 @@ create the oak press aka press, cupboard
   under a painted label. Most of the labels have faded past reading.
 ```
 
-It is empty, and the story notices:
+It is empty, and the reply says so:
 
 ```text
 > open press

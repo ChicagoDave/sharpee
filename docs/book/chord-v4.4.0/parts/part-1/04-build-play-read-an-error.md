@@ -126,11 +126,11 @@ I don't understand that.
 Three of those answers are worth a second look, because you wrote none of
 them.
 
-"You can't see any such thing" is the story telling the truth. The Lodge's
-description mentions a lamp, but a description is only words. There is no lamp
-in the story until you create one, and chapter 6 does. Every noun you put in a
-description is a promise to the player that it can be examined, and for now
-The Relighting is breaking several such promises in one paragraph.
+"You can't see any such thing" is true. The Lodge's description mentions a
+lamp, but a description is only words. There is no lamp in the story until
+you create one, and chapter 6 does. Every noun you put in a description is a
+promise you make to the player that it can be examined, and for now you
+have broken several in one paragraph.
 
 "There are no obvious exits" and "Time passes..." are answers that came with
 the platform. You did not teach the story what going north means, or what
@@ -212,7 +212,8 @@ compose: Chord 4.4.0 — relighting.story is gate-clean (--check: IR not emitted
 
 The story is still gate-clean and it will still play. The warning is the
 compiler pointing at something that is legal and probably not what you meant.
-Treat a warning as a question. Sometimes the answer is that you did mean it.
+Read each warning and decide whether you meant what it describes, because
+sometimes you did.
 
 Restore the description, check once more, and make sure you are back to a
 single gate-clean line.

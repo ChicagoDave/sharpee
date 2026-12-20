@@ -206,7 +206,7 @@ is true or false takes the word `true` or `false`.
 | `can-move` | all five | Set to `false`, it holds the person still. |
 | `announces-movement` | all five | Whether the player is told of comings and goings. |
 
-The last one matters more than it looks. Without it a person who moves is
+The last one changes what the player is told. Without it a person who moves is
 simply in the room or not in it, and the player learns of the move from the
 room's list. With it, the platform reports each move the player can see.
 
@@ -265,7 +265,7 @@ standard action will do, and so will an action of your own from chapter 23:
 no grammar has is an error when you build.
 
 The person performs the action and does not merely have its result. This
-is the difference between `move` and acting, and it is worth a moment.
+is the difference between `move` and acting.
 `move the library key to Hobb` puts the key in his hands by decree, from
 anywhere, with no report. An acting statement has the person do the thing
 as a player would, under the action's own checks, and the platform tells
@@ -477,8 +477,8 @@ clause from chapter 14 says `on the player taking, pushing, pulling`, and
 it concerns the player only, so Tamsin's push goes through to the standard
 action and its standard result.
 
-That is the whole of a second character's morning in fourteen lines, and
-none of it is a clause on a thing. A goal belongs to the person who has it.
+A second character's morning takes fourteen lines, and none of them is a
+clause on a thing. All fourteen are written on Tamsin, in her goal.
 
 ## Build and try it
 
@@ -543,9 +543,8 @@ and not a method.
 
 Lanternhall has three people in it besides Ansel. Hobb shuts his press
 behind you. Tamsin Vey sorts her brass, measures a bracket in the Cloister,
-and goes to the grille when the bell starts. A wisp follows the lamp.
-
-None of them can be spoken to.
+and goes to the grille when the bell starts. A wisp follows the lamp. None
+of the three can be spoken to yet.
 
 ```text
 > talk to hobb

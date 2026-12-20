@@ -131,8 +131,8 @@ end override</code></pre>
 new text, and closes with <code>end override</code>.</p>
 <pre class="text"><code>&gt; down
 You are at the foot of the steps, in the dark, and that is all you can say for certain. You were a student here, and you remember what the Undercroft does to shins.</code></pre>
-<p>If you mistype an alias, the compiler knows the list as well as you
-do.</p>
+<p>If you mistype an alias, the compiler checks it against the same
+list.</p>
 <pre class="text"><code>probe.story:7:1 error [analysis.unknown-message-alias] `taking-takn` is not a standard-action message alias — did you mean `taking-taken`?.</code></pre>
 <h2 data-number="22.3" id="an-override-is-a-phrase"><span
 class="header-section-number">22.3</span> An override is a phrase</h2>
@@ -207,8 +207,8 @@ it.</p>
 <p>Before you override a message to change what one thing says, ask
 whether that thing should say it. The kettle’s refusal is a clause on
 the kettle, and <code>taking-taken</code> was left alone for it. An
-override changes a sentence everywhere. A clause changes it for one
-thing.</p>
+override changes a sentence everywhere, where a clause changes it for
+one thing.</p>
 <h2 data-number="22.7" id="phrasebooks"><span
 class="header-section-number">22.7</span> Phrasebooks</h2>
 <p>The phrasebook answers the opposite problem. Two of the story’s own
@@ -251,10 +251,10 @@ The tower bell strikes once, and the sound goes through the stones under your fe
 <p>The grille’s clause still says <code>refuse grille-fixed</code>, as
 it has since chapter 14.</p>
 <p>Three rules keep phrasebooks working.</p>
-<p>Order decides. Put the conditional books first and the book with no
-condition last. If <code>hall-asleep</code> stood first it would always
-be chosen, since it always holds, and the waking book would never be
-reached.</p>
+<p>The first book whose condition holds is chosen, so put the
+conditional books first and the book with no condition last. If
+<code>hall-asleep</code> stood first it would always be chosen, since it
+always holds, and the waking book would never be reached.</p>
 <p>A key lives in the books or outside them. A key declared by
 <code>define phrases</code> or <code>define phrase</code> always wins
 over a phrasebook. When you move a key into phrasebooks, take its entry
@@ -277,8 +277,7 @@ over.</p>
 <p>It is the wrong tool for a single thing in a single state, which is a
 <code>detail</code> phrase or a <code>select on</code>. And it is easy
 to overuse. Each book you add is another place a reader has to look to
-find out what a key says. Two or three books is a design. Ten is a
-puzzle.</p>
+find out what a key says, so keep to two or three books.</p>
 <h2 data-number="22.9" id="phrases-in-a-file-of-their-own"><span
 class="header-section-number">22.9</span> Phrases in a file of their
 own</h2>
@@ -334,11 +333,11 @@ would test a condition inside the message itself.</p>
 </div>
 <h2 data-number="22.11" id="what-you-have-so-far-21"><span
 class="header-section-number">22.11</span> What you have so far</h2>
-<p>Lanternhall speaks with one voice. Its darkness is its own, waiting
-has three things to say, and the Hall sounds different once it has begun
-to wake. Every command a player can type is still one the platform
-supplied, though, and this is a story about four words that are not in
-any standard list. The next chapter adds verbs.</p>
+<p>Lanternhall’s messages are now its own. The dark has the story’s own
+line, waiting prints one of three, and the Hall’s lines change once it
+has begun to wake. Every command a player can type is still one the
+platform supplied, though, and this is a story about four words that are
+not in any standard list. The next chapter adds verbs.</p>
 <nav class="book-nav-bottom"><a class="prev" href="21-a-things-own-words.html">← A thing’s own words</a><a class="next" href="23-new-verbs.html">New verbs →</a></nav>
 </body>
 </html>

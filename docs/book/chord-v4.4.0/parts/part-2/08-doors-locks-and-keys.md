@@ -64,8 +64,8 @@ on something that is not `lockable` and the compiler objects:
 relighting.story:95:31 error [analysis.starts-state-pairing] `starts locked` requires `lockable` composed on this entity.
 ```
 
-The key is an ordinary thing. Nothing in its own block says that it is a key.
-It is a key because a lock names it.
+The key is an ordinary thing. Nothing in its own block says that it is a key,
+and it becomes one only when a lock names it.
 
 ```chord
 create the library key
@@ -190,7 +190,8 @@ sharpee play .
 ```
 
 Play the chain from the Lodge to the Library. Then, standing in the Library,
-close the door and lock it behind you, and try to leave.
+close the door and lock it behind you, and try to leave. It is the same door
+from this side, with the same lock.
 
 ```text
 > close door
@@ -202,8 +203,6 @@ You lock the library door with the library key.
 > east
 The library door is locked.
 ```
-
-The door is the same door from both sides.
 
 ::: under-the-hood
 **Under the Hood: one fact, many readers** · `if.action.unlocking`

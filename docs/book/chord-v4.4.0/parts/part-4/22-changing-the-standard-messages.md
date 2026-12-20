@@ -68,7 +68,7 @@ closes with `end override`.
 You are at the foot of the steps, in the dark, and that is all you can say for certain. You were a student here, and you remember what the Undercroft does to shins.
 ```
 
-If you mistype an alias, the compiler knows the list as well as you do.
+If you mistype an alias, the compiler checks it against the same list.
 
 ```text
 probe.story:7:1 error [analysis.unknown-message-alias] `taking-takn` is not a standard-action message alias — did you mean `taking-taken`?.
@@ -173,7 +173,7 @@ player never does the thing that prints it.
 Before you override a message to change what one thing says, ask whether
 that thing should say it. The kettle's refusal is a clause on the kettle,
 and `taking-taken` was left alone for it. An override changes a sentence
-everywhere. A clause changes it for one thing.
+everywhere, where a clause changes it for one thing.
 
 ## Phrasebooks
 
@@ -230,8 +230,8 @@ chapter 14.
 
 Three rules keep phrasebooks working.
 
-Order decides. Put the conditional books first and the book with no
-condition last. If `hall-asleep` stood first it would always be chosen,
+The first book whose condition holds is chosen, so put the conditional
+books first and the book with no condition last. If `hall-asleep` stood first it would always be chosen,
 since it always holds, and the waking book would never be reached.
 
 A key lives in the books or outside them. A key declared by `define
@@ -255,8 +255,8 @@ asleep and the Hall awake. One line turns the whole set over.
 
 It is the wrong tool for a single thing in a single state, which is a
 `detail` phrase or a `select on`. And it is easy to overuse. Each book you
-add is another place a reader has to look to find out what a key says. Two
-or three books is a design. Ten is a puzzle.
+add is another place a reader has to look to find out what a key says, so
+keep to two or three books.
 
 ## Phrases in a file of their own
 
@@ -323,8 +323,8 @@ inside the message itself.
 
 ## What you have so far
 
-Lanternhall speaks with one voice. Its darkness is its own, waiting has
-three things to say, and the Hall sounds different once it has begun to
-wake. Every command a player can type is still one the platform supplied,
+Lanternhall's messages are now its own. The dark has the story's own line,
+waiting prints one of three, and the Hall's lines change once it has begun
+to wake. Every command a player can type is still one the platform supplied,
 though, and this is a story about four words that are not in any standard
 list. The next chapter adds verbs.

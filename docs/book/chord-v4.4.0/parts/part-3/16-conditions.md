@@ -85,7 +85,7 @@ the rule changes, because the Lantern turns out to need a shutter as well,
 you change it in one place.
 
 A named condition is worked out afresh each time it is asked. It stores
-nothing. It is a name for a question, and the answer is always current.
+nothing, so its answer is never out of date.
 
 ## Conditions with a gap: it
 
@@ -177,7 +177,8 @@ state, this clause will wake it too, and nobody will have to remember to
 come back and edit it.
 
 That is the difference between `each` and writing two `change` lines. The
-two lines name what is in the story today. The block says what you mean.
+two lines name what is in the story today, and the block also covers
+whatever you add later.
 
 A faded page should not be readable, and that is a prohibition on the page.
 
@@ -253,8 +254,8 @@ sharpee play .
 
 Walk to the third stack, which is three rooms north of the Library,
 before you read anything. Try the hush page there, and
-then come back for the spark page. The order matters now, and the story
-knows it.
+then come back for the spark page. The order you do these in now changes
+what happens.
 
 ::: under-the-hood
 **Under the Hood: a condition is a tree** · Story IR `conditions`

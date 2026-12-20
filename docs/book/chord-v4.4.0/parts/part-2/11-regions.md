@@ -91,8 +91,9 @@ You can't see any such thing.
 ```
 
 If a room is later added to the Grounds, the tower is visible from it without
-another word from you. That is the argument for regions in one example: say a
-thing once, at the level where it is true.
+another word from you. That is the reason to use a region. A thing that is
+true of several rooms is written once, on the region, and every room in it
+has it.
 
 ## A run of rooms
 
@@ -168,8 +169,8 @@ the room names.
 
 ## A backdrop for the stacks
 
-The stacks, like every room, have made a promise: shelves and spines. A
-backdrop over the Library and its three stacks keeps it.
+The descriptions of the stacks mention shelves and spines, so you owe the
+player both. A backdrop over the Library and its three stacks makes them.
 
 ```chord
 create the shelves aka spines, books

@@ -33,8 +33,8 @@ conversations and machines need no permission.
 
 A few systems are larger than a word. They bring vocabulary of their own,
 they run something on every turn, and they print lines the author did not
-write. A story that does not want them should not pay for them or be
-surprised by them. Those systems are opt-in, and `use <name>` in the story
+write. An author who does not want them should not have them running or
+printing in the story. Those systems are opt-in, and `use <name>` in the story
 header is how a story opts in.
 
 A `use` line does two things. It admits the system's words, so that the

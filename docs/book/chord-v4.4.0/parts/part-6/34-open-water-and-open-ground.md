@@ -439,4 +439,4 @@ a hoist that knows where it is wanted, and a boat. It can be won in one
 way and lost in three.
 
 One chapter of this Part remains, and it adds nothing to the game. It is
-about the systems this story chose not to use.
+about the systems The Relighting does not use.

@@ -28,9 +28,9 @@ each chapter, with a test that replays the chapter's commands and checks
 what the story said.
 
 Where a part of the language could not be shown working, the chapter
-leaves it out. A manual that describes what a language is supposed to do
-is easy to write and teaches people things that are not so. This one
-describes what the language did when it was asked.
+leaves it out. A manual written from what a language is supposed to do
+teaches people things that are not so, and this one is written from what
+the language did when it was run.
 
 ## The edition
 

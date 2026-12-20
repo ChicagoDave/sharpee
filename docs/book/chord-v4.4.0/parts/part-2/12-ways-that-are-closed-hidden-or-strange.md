@@ -110,7 +110,7 @@ You step up onto the parapet to see the court. The court comes up to meet you.
 Be sparing with this, and be fair. The Gallery's description now says, "To
 the east a low parapet is all there is between you and the court." A player
 who has read that and walks east has been warned. A deadly way that the prose
-did not signal is a trap, and there is very little that players forgive less.
+did not signal is unfair to the player.
 
 Because the stair is sealed, you cannot reach the parapet in the story as it
 stands. To see it work, wait until you have copied this chapter's story into
@@ -136,9 +136,9 @@ the bookcase opens, the exit is simply there.
 
 The difference between the two is what the player knows. Use `blocked` when
 they should see the obstacle and wonder how to get past it. Use a `while` exit
-when discovering that the way exists is itself the puzzle.
-
-The Relighting has no hidden exit of this kind. It has something stranger.
+when discovering that the way exists is itself the puzzle. The Relighting has
+no hidden exit of this kind, and the next section shows the unusual way it
+has in its place.
 
 ## A way with its own command
 

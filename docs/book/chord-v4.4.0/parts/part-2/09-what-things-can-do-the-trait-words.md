@@ -12,8 +12,8 @@ The pattern is the same every time, and it is worth stating once. A trait word
 pairs a thing with one of the platform's standard actions. The action already
 exists, the player already knows its verbs, and all of its replies are already
 written. Your one word says that this thing is the kind of thing the action
-applies to. Without the word, the action refuses politely. With it, the action
-works.
+applies to. A thing without the word gets a polite refusal, and a thing with
+it gets the action's ordinary result.
 
 The list of trait words is closed. You choose from it and cannot add to it by
 typing a new adjective. Chapter 24 shows the proper way to make a trait of

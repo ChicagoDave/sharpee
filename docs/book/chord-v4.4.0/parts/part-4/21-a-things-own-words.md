@@ -60,8 +60,8 @@ A slow draught moves through the Hall, one way and then the other.
 ```
 
 The sentence joins the paragraph. It is not printed as a line of its own, as
-a clause's phrase would be, and that is the difference between the two.
-Detail is part of what the thing looks like.
+a clause's phrase would be, and that is the difference between the two,
+because a detail is part of the description of the thing.
 
 Three rules go with it. A `detail` phrase must have a `while`, because a
 sentence that is always true belongs in the description. It has one text and
@@ -109,8 +109,8 @@ The tower bell tolls.
 ```
 
 Look at the condition: `the candles is lit`. The candles are plural, and
-English wants "are". Chord does not. A condition's verb is always `is`,
-whatever the thing. Written as `the candles are lit`, the line is refused
+in English the verb would be "are". In Chord a condition's verb is always
+`is`, whatever the thing. Written as `the candles are lit`, the line is refused
 twice, because the word is neither a verb a condition may use nor the name
 of a condition.
 
@@ -238,12 +238,12 @@ in a thing's block is that thing's own version of a piece of text.
 You will see the broader use in chapter 24. A trait there declares a phrase
 that every thing with the trait prints when it is mended. One thing with the
 trait wants a sentence of its own, and it gets one by writing a `phrase`
-line with the same key in its block. The trait says what happens. The thing
-says how it reads.
+line with the same key in its block. The trait's clause decides what
+happens, and the thing's phrase decides the words.
 
-That division is the one this book keeps returning to. What happens is a
-clause, and it lives with whatever causes it. How it reads is a phrase, and
-it lives with whatever it describes.
+This book keeps to that division. A clause, which is what happens, is
+written on whatever causes it, and a phrase, which is the wording, is
+written on whatever it describes.
 
 ## Build and try it
 

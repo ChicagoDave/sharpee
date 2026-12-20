@@ -87,7 +87,7 @@ the room does not list it, and it cannot be taken.
 The chair is fixed in place.
 ```
 
-Scenery is how you keep the promises a room description makes. Read each of
+Scenery is how you keep the promises you made in a room description. Read each of
 your descriptions as a player would, note every noun in it, and make a scenery
 thing for each one that a player might reasonably examine. The Relighting now
 does this for the blue flame on the sill, the chair, the newspapers, the gate,
@@ -129,8 +129,8 @@ kettle also answers to `kettles`, and the newspapers to `newspaper`.
 A black iron kettle, still warm.
 ```
 
-The rule is deliberately modest, and where it would guess wrong it refuses to
-guess. A singular name that ends in `f`, `fe`, `o`, `us` or `is` has no
+The rule is deliberately modest. Where a guess would be wrong, no form is
+worked out. A singular name that ends in `f`, `fe`, `o`, `us` or `is` has no
 worked-out plural, and neither does a plural name that ends in `ses`, `xes`,
 `zes`, `ches`, `shes`, `ies`, `ves`, `oes`, `ss`, `us` or `is`. A shelf in
 another story shows what the compiler says:
@@ -339,8 +339,8 @@ You can see a hand lamp here.
 ```
 
 Then examine everything a description mentions, in every room. Where the
-answer is "You can't see any such thing", you have found a promise the story
-is not yet keeping. Some of those are deliberate, because the Library's desks
+answer is "You can't see any such thing", you have found a promise you have
+not kept yet. Some of those are deliberate, because the Library's desks
 and the bell rope have chapters of their own coming. Others stay unkept in
 The Relighting, which makes scenery only of what the game uses. Nothing in
 this step needs fixing. In a story of your own, each of them is a line to

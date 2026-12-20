@@ -136,7 +136,8 @@ reading.
         phrase spark-learned
 ```
 
-On the turns that follow, the timer speaks, whatever the player is doing.
+On the turns that follow, the timer's lines are printed, whatever the player
+is doing.
 
 ```text
 > light lamp

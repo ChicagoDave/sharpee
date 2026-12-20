@@ -2,7 +2,7 @@
 
 A state says which of a few named conditions a thing is in. Some facts are
 not like that. How many times the rope has been pulled, how many workings
-Ansel has back, how well the player is doing: these are numbers. This
+Ansel has back and how well the player is doing are all numbers. This
 chapter covers the numbers a story keeps, the score built on them, and the
 statements that bring a story to its end.
 

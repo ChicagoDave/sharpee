@@ -69,9 +69,9 @@ export default function Home() {
           a browser build with sound and images.
         </Card>
         <Card href="/play" title="Play — in the browser">
-          Two stories, playable now: The Folly at Fernhill, the tutorial
-          story, and The Relighting, the story The Chord Manual builds. Each
-          is a self-contained static page, the same kind of build every
+          Two stories are playable now. The Folly at Fernhill is the tutorial
+          story, and The Relighting is the story The Chord Manual builds.
+          Each is a self-contained static page, the same kind of build every
           author gets from one command.
         </Card>
       </div>

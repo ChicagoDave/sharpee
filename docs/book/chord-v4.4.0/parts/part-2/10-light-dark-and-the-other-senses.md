@@ -47,8 +47,8 @@ The grue is the platform's stock line for entering a dark room, kept in
 honour of the games that invented this kind of puzzle. It has no place in
 Lanternhall, where the only thing in the dark is a crate. Chapter 22 shows how
 to replace any of the platform's messages with your own, and this is the first
-one The Relighting replaces. Until then, leave it. Knowing which lines in your
-story are not yours is worth a little embarrassment.
+one The Relighting replaces. Until then, leave it, because it is useful to see
+which lines in your story are not yours.
 
 ## A light to carry
 
@@ -121,15 +121,16 @@ With two words added, The Relighting has changed shape. The lens is in a crate
 in the Undercroft, the Undercroft is dark, and the lamp is in the Lodge. A
 player who goes straight down the steps learns that they need a light, and has
 to go back for one. The world now has an order in which things must be done,
-and you wrote no rule to enforce it. The darkness enforces it.
+and you wrote no rule to enforce it. The order comes from the dark room
+alone, since nothing in it can be seen without a light.
 
-There is one thing wrong, and it is worth seeing clearly. The lamp lights when
+One thing is wrong. The lamp lights when
 the player types `light lamp`. In the finished story, lighting that lamp is
 the first act of magic anyone has performed in thirty years, and it should not
 be available for the asking. For now it is. The standard action that lights a
-light source does not know that this one is special. Teaching it takes a
+light source does not know that this one is special. Changing that takes a
 requirement from chapter 15 and a new verb from chapter 23, and until then the
-lamp is merely a lamp.
+lamp can be lit by anyone who asks.
 
 ## Seeing in the dark
 
@@ -245,8 +246,8 @@ action and the player sits a perception step, which asks whether the player
 can see where they are. If they cannot, it replaces what the action reported
 with a single event saying that sight was blocked, and "It's pitch dark, and
 you can't see a thing" is how that event is worded. This is why you did not
-have to write a dark version of the room. There is only one version, and the
-platform decides whether the player gets it.
+have to write a dark version of the room. The room has one description, and
+the perception step either passes it on or replaces it.
 :::
 
 ::: from-another-system
@@ -256,9 +257,9 @@ Both systems have this model, and it will feel like home. Inform 10 has dark
 rooms and lit things, and TADS 3 has a brightness on rooms and on light
 sources. Chord's version is the simple one: a room is dark or it is not, a
 light source is lit or it is not, and one lit source in the room is enough.
-There are no degrees of brightness. The surprise for both kinds of author
-comes later: lighting a light source is an ordinary standard action that you
-restrict, not a rule you write from nothing.
+There are no degrees of brightness. Authors from both systems meet one
+surprise later, which is that lighting a light source is an ordinary standard
+action that you restrict, and not a rule you write from nothing.
 :::
 
 ## What you have so far

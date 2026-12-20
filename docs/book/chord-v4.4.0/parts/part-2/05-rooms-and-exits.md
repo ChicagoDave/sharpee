@@ -67,9 +67,8 @@ between them (`northeast`, `northwest`, `southeast`, `southwest`), and `up`,
 
 Notice the sentence added to the end of the Lodge's description: "The door to
 the court is north." The story does not list a room's exits for the player.
-Telling the player which ways lead out is the description's job, and a room
-whose description forgets to do it is a room the player cannot leave except by
-trying every direction.
+You tell the player which ways lead out in the description. If you leave that
+out, the player can leave the room only by trying every direction.
 
 ## The way back is free
 
@@ -324,6 +323,6 @@ block. There is no separate place where the map is described.
 ## What you have so far
 
 Lanternhall has its eight rooms, and every one of them can be reached. They
-are empty. The descriptions promise a lamp, a kettle, a gate, a hearth and a
-Great Lantern, and not one of them exists. The next chapter starts keeping
-those promises.
+are empty. Your descriptions mention a lamp, a kettle, a gate, a hearth and a
+Great Lantern, and not one of them exists. The next chapter starts making
+them.

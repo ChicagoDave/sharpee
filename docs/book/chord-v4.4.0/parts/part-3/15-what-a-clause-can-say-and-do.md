@@ -62,8 +62,8 @@ The Great Lantern has two requirements, and they are checked in order.
 ```
 
 A player who has not read the page is told about the word. A player who has
-read it and brought no lens is told about the lens. The first requirement
-that fails is the one that speaks.
+read it and brought no lens is told about the lens. The player reads the
+phrase of the first requirement that fails.
 
 ## Prohibitions: refuse when
 
@@ -320,8 +320,8 @@ Both Inform 10 and TADS 3 let you put a conditional block wherever
 statements go. Chord does not. A refusal is a `must` or a `refuse when` at
 the top of the clause, a single conditional effect takes a `when` suffix, and
 a real branch is a `select` block from chapter 17. If you find yourself
-wanting three or four `when` suffixes with the same condition, that is the
-language telling you the thing has a state you have not named yet.
+wanting three or four `when` suffixes with the same condition, the thing
+probably has a state you have not named yet.
 :::
 
 ## What you have so far
