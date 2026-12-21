@@ -24,6 +24,7 @@
 #   host:       build the editor bridge and the Documentation tab bundle,
 #               assemble the Linux toolchain
 #   container:  dotnet publish linux-x64, self-contained
+#   host:       check the publish carries the pinned .NET runtime
 #   host:       stage the product assets, the toolchain and the bundle marker
 #               beside the published app
 #   container:  vpk pack  →  an AppImage
@@ -149,6 +150,10 @@ step "Assembling the Linux toolchain ($ARCH)"
 step "Publishing PaneHost for linux-x64"
 bash "$CONTAINER" publish --version "$VERSION" || die "the Linux publish failed."
 [ -x "$PUBLISH/PaneHost" ] || die "the publish reported success and left no $PUBLISH/PaneHost."
+# The runtime the app carries is the pinned one. Checked here, before anything
+# is staged or packed, so a publish on another runtime costs seconds.
+bash "$IDE_DIR/check-runtime-pin.sh" "$PUBLISH" \
+  || die "the publish does not carry the pinned .NET runtime (reason above). Nothing was packed."
 
 # --- 3. Stage the product assets beside the app --------------------
 # Beside the executable, because that directory is what RepoPaths resolves

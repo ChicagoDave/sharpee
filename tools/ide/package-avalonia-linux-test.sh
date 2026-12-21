@@ -51,6 +51,8 @@ trap 'rm -rf "$SCRATCH"' EXIT
 readonly APP_VERSION="9.9.9"
 readonly SHARPEE_VERSION="7.7.7"
 readonly CHORD_VERSION="6.6.6"
+# The .NET runtime the scratch project file pins, and the stand-in publish carries.
+readonly RUNTIME_PIN="5.5.5"
 readonly ARTIFACT_NAME="ChordAva-$APP_VERSION-x86_64.AppImage"
 readonly STALE_TEXT="an artifact from an earlier run"
 
@@ -101,6 +103,10 @@ begin() {
   # The real licence stager, not a stand-in: it only copies and compares files,
   # so it runs as it is over one bundled family this suite writes.
   cp "$HERE/stage-font-licences.sh" "$IDE/stage-font-licences.sh"
+  # The real runtime check too: it only reads two files, so it runs as it is
+  # over a project file this suite writes and the stand-in publish's deps.json.
+  cp "$HERE/check-runtime-pin.sh" "$IDE/check-runtime-pin.sh"
+  printf '<Project>\n  <PropertyGroup>\n    <RuntimeFrameworkVersion>%s</RuntimeFrameworkVersion>\n  </PropertyGroup>\n</Project>\n' "$RUNTIME_PIN" > "$IDE/PaneHost/PaneHost.csproj"
   printf 'font bytes\n' > "$IDE/PaneHost/Fonts/Sample/Sample-Regular.ttf"
   printf 'the licence of Sample\n' > "$IDE/PaneHost/Fonts/Sample/OFL.txt"
   printf '      properties:\n        CFBundleShortVersionString: "%s"\n' "$APP_VERSION" > "$IDE/project.yml"
@@ -176,6 +182,12 @@ case "$1" in
     mkdir -p "$out/publish/toolchain" "$out/publish/docs-tab"
     printf '#!/bin/sh\n' > "$out/publish/PaneHost"
     chmod +x "$out/publish/PaneHost"
+    # The runtime pack a self-contained publish names. `none` names no pack.
+    if [ "${STUB_RUNTIME:-5.5.5}" = none ]; then
+      printf '{ "libraries": {} }\n' > "$out/publish/PaneHost.deps.json"
+    else
+      printf '{\n  "libraries": {\n    "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64/%s": {\n      "type": "runtimepack"\n    }\n  }\n}\n' "${STUB_RUNTIME:-5.5.5}" > "$out/publish/PaneHost.deps.json"
+    fi
     # What an earlier run staged here, which this run's staging must replace.
     printf 'stale\n' > "$out/publish/toolchain/stale"
     printf 'stale\n' > "$out/publish/docs-tab/stale"
@@ -342,6 +354,24 @@ begin "the publish exits 0 and leaves no PaneHost"
 ENVIRONMENT=(STUB_PUBLISH=hollow)
 stops "the publish reported success and left no" "container pack"
 
+begin "REFUSAL: a publish that carries another .NET runtime than the pinned one"
+ENVIRONMENT=(STUB_RUNTIME=5.5.4)
+stops "the publish does not carry the pinned .NET runtime" "container pack"
+check "and both runtimes are named" sh -c "grep -qF '.NET 5.5.4' '$CASE/stderr' && grep -qF '.NET $RUNTIME_PIN' '$CASE/stderr'"
+check "and nothing was staged beside the app" test ! -e "$OUT/publish/chord-ava.bundle"
+
+begin "REFUSAL: a publish that names no runtime pack"
+ENVIRONMENT=(STUB_RUNTIME=none)
+stops "the publish does not carry the pinned .NET runtime" "container pack"
+check "and the reason is given" says "names no runtime pack"
+check "and nothing was staged beside the app" test ! -e "$OUT/publish/chord-ava.bundle"
+
+begin "REFUSAL: a project file that pins no runtime"
+printf '<Project>\n</Project>\n' > "$IDE/PaneHost/PaneHost.csproj"
+stops "the publish does not carry the pinned .NET runtime" "container pack"
+check "and the reason is given" says "sets no RuntimeFrameworkVersion"
+check "and nothing was staged beside the app" test ! -e "$OUT/publish/chord-ava.bundle"
+
 begin "a product asset is missing"
 rm -r "$IDE/PaneHost/Resources/play-themes"
 stops "missing product asset" "container pack"
@@ -403,6 +433,7 @@ check "an earlier staged asset folder was replaced, not added to" sh -c "! grep 
 check "the staged bridge is the one this run built" test "$(cat "$OUT/publish/editor-bridge/lexer-server.js")" = "the bridge this run built"
 check "the staged completion service is the one this run built" test "$(cat "$OUT/publish/editor-bridge/completion-server.js")" = "the completion service this run built"
 check "the staged font licence is the bundled family's own text" test "$(cat "$OUT/publish/font-licences/Sample/OFL.txt")" = "the licence of Sample"
+check "it says the publish carries the pinned runtime" prints "    runtime: .NET $RUNTIME_PIN, the pinned one"
 check "it says the packed toolchain is the workspace's own" prints "packed toolchain is the workspace's own: Sharpee $SHARPEE_VERSION · Chord $CHORD_VERSION"
 check "its OK line names the artifact" prints "package-avalonia-linux: OK (x86_64) — $ARTIFACT"
 check "and the artifact's real size and SHA-256" prints "    $(wc -c < "$ARTIFACT" | tr -d ' ') bytes, sha256 $(shasum -a 256 "$ARTIFACT" | cut -d' ' -f1)"

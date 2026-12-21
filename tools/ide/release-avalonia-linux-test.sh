@@ -137,7 +137,29 @@ set -u
 echo "container $*" >> "$STUB_CALLS"
 case "$1" in
   packaged-exit-state) [ "${STUB_LAUNCH:-ok}" = ok ] || { echo "the run did not reach 'app exit state: done'" >&2; exit 1; } ;;
-  packaged-distributions) [ "${STUB_SURVEY:-ok}" = ok ] || exit 1 ;;
+  packaged-distributions)
+    [ "${STUB_SURVEY:-ok}" = ok ] || exit 1
+    # The survey's rows, in the file and the shape the real survey writes them.
+    # `none` exits 0 having written no file; `empty` writes a file with no row;
+    # `blank` writes a file that holds only blank lines.
+    rows="$CHORD_AVA_LINUX_OUT/distributions.txt"
+    launched="launched: app exit state done, bundled, exited 0"
+    case "${STUB_ROWS:-launched}" in
+      none) ;;
+      empty) : > "$rows" ;;
+      blank) printf '\n\n' > "$rows" ;;
+      launched)
+        printf '%s\n' "ubuntu-24.04 | $launched | WebKitGTK 2.52.6 | log /out/a.log" \
+                      "debian-13 | $launched | WebKitGTK 2.54.3 | log /out/b.log" > "$rows" ;;
+      one-failed)
+        printf '%s\n' "ubuntu-24.04 | $launched | WebKitGTK 2.52.6 | log /out/a.log" \
+                      "fedora-45 | FAILED: run-in-container: the run did not reach 'app exit state: done' (exit 134). | WebKitGTK 2.54.3-2.fc45 | log /out/c.log" > "$rows" ;;
+      no-image)
+        printf '%s\n' "ubuntu-24.04 | $launched | WebKitGTK 2.52.6 | log /out/a.log" \
+                      "debian-13 | image did not build | - | see /out/distribution-debian-13-build.log" \
+                      "fedora-45 | FAILED: run-in-container: the run did not reach 'app exit state: done' (exit 134). | WebKitGTK 2.54.3-2.fc45 | log /out/c.log" > "$rows" ;;
+    esac
+    ;;
   *) echo "the stand-in container has no '$1'" >&2; exit 64 ;;
 esac
 STUB
@@ -254,6 +276,18 @@ begin "the per-distribution survey cannot run"
 ENVIRONMENT=(STUB_SURVEY=fail)
 stops "the per-distribution survey could not run (output above). Nothing was collected." ""
 
+begin "the survey exits 0 and leaves no rows"
+ENVIRONMENT=(STUB_ROWS=none)
+stops "the per-distribution survey reported success and left no rows" ""
+
+begin "the survey exits 0 and leaves a rows file with no row in it"
+ENVIRONMENT=(STUB_ROWS=empty)
+stops "the per-distribution survey reported success and left no rows" ""
+
+begin "the survey exits 0 and leaves a rows file that holds only blank lines"
+ENVIRONMENT=(STUB_ROWS=blank)
+stops "the per-distribution survey reported success and left no rows" ""
+
 begin "the file that launched is not the file named for release"
 ENVIRONMENT=(STUB_PACKAGER=different)
 stops "is not the one named for release" ""
@@ -278,7 +312,40 @@ check "the arm64 disk image is still there, byte for byte" cmp -s "$CASE/built/C
 check "and the x86_64 disk image" cmp -s "$CASE/built/ChordAva-$APP_VERSION-x86_64.dmg" "$DOWNLOADS/ChordAva-$APP_VERSION-x86_64.dmg"
 check "CHECKSUMS.txt lists all three" lists 3
 check "and each line verifies against the folder" verifies
-check "it closes on its Done line" prints "Done — Chord Ava $APP_VERSION for Linux"
+check "it says every distribution launched" prints "    survey: all 2 distributions launched"
+check "it closes on its Done line, and nothing follows it" test "$(tail -1 "$CASE/stdout")" = "=== Done — Chord Ava $APP_VERSION for Linux"
+
+echo "=== release-avalonia-linux.sh ends by naming each distribution that did not launch"
+
+# after_done — what the run printed from its closing "=== Done" line to the end.
+after_done() { sed -n '/^=== Done — /,$p' "$CASE/stdout"; }
+
+begin "a survey in which one distribution did not launch"
+ENVIRONMENT=(STUB_ROWS=one-failed)
+run
+check "it still exits 0" test "$STATUS" = 0
+check "the AppImage is still collected, byte for byte" cmp -s "$LAUNCHED" "$DOWNLOADS/$ARTIFACT_NAME"
+check "CHECKSUMS.txt lists all three, and each line verifies" sh -c "[ \"\$(wc -l < '$CHECKSUMS' | tr -d ' ')\" = 3 ] && cd '$DOWNLOADS' && shasum -a 256 -c '$CHECKSUMS' >/dev/null 2>&1"
+check "its Done line counts the ones that did not launch" test "$(after_done | head -1)" = "=== Done — Chord Ava $APP_VERSION for Linux, with 1 of 2 distributions NOT launched:"
+check "the row that failed follows it, with its verdict" sh -c "sed -n '/^=== Done — /,\$p' '$CASE/stdout' | grep -qF \"fedora-45 | FAILED: run-in-container: the run did not reach 'app exit state: done' (exit 134).\""
+check "a row that launched is not among them" sh -c "! sed -n '/^=== Done — /,\$p' '$CASE/stdout' | grep -q 'ubuntu-24.04'"
+check "it says the AppImage was collected" sh -c "sed -n '/^=== Done — /,\$p' '$CASE/stdout' | grep -qF 'The AppImage was collected.'"
+check "it does not say every distribution launched" sh -c "! grep -q 'survey: all' '$CASE/stdout'"
+
+begin "a survey in which one image did not build and one launch failed"
+ENVIRONMENT=(STUB_ROWS=no-image)
+run
+check "it still exits 0" test "$STATUS" = 0
+check "its Done line counts both" test "$(after_done | head -1)" = "=== Done — Chord Ava $APP_VERSION for Linux, with 2 of 3 distributions NOT launched:"
+check "the image that did not build is named" sh -c "sed -n '/^=== Done — /,\$p' '$CASE/stdout' | grep -qF 'debian-13 | image did not build'"
+check "and the launch that failed" sh -c "sed -n '/^=== Done — /,\$p' '$CASE/stdout' | grep -qF 'fedora-45 | FAILED:'"
+
+begin "a run with --skip-distributions, with rows left by an earlier run's survey"
+printf '%s\n' "fedora-45 | FAILED: an earlier run's row | WebKitGTK 2.54.3 | log /out/old.log" > "$OUT/distributions.txt"
+run --skip-distributions
+check "it exits 0" test "$STATUS" = 0
+check "it reports no survey, since none ran" sh -c "! grep -q -e 'survey:' -e 'fedora-45' '$CASE/stdout'"
+check "it closes on the plain Done line" test "$(tail -1 "$CASE/stdout")" = "=== Done — Chord Ava $APP_VERSION for Linux"
 
 begin "a run with --skip-distributions, --version, and --story with a trailing slash"
 mkdir -p "$CASE/my-story"

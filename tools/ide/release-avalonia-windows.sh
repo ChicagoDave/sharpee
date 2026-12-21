@@ -38,6 +38,9 @@
 #   5. ITS REAL PAGES PASS HERE. check-real-pages.sh --log judges the arrived
 #      log again, on this machine, with this checkout's judge.
 #   6. ITS NAME CARRIES THE VERSION, since a release folder holds one version.
+#   7. IT RAN ON THE PINNED .NET RUNTIME. The Mac never sees the PC's publish,
+#      so check-runtime-pin.sh reads the runtime from the arrived log's host
+#      line and compares it with the one this checkout's PaneHost.csproj pins.
 #
 # WHAT THIS DOES NOT REPEAT. run-clean.sh's judge also checks that the clean
 # machine had no toolchain on PATH, that the app used its bundled toolchain and
@@ -142,6 +145,10 @@ VERSION_LINE="$(recorded "$RESULT/toolchain.txt" "version line")"
 say "Judging the installed app's log on this machine"
 bash "$IDE_DIR/check-real-pages.sh" --log "$RESULT/shell-log.txt" \
   || die "the installed app's real pages did not pass the judge here (reason above). Nothing was collected."
+
+# --- 7. It ran on the pinned .NET runtime --------------------------
+bash "$IDE_DIR/check-runtime-pin.sh" --log "$RESULT/shell-log.txt" \
+  || die "the installed app did not run on the pinned .NET runtime (reason above). Nothing was collected."
 
 # --- Collect -------------------------------------------------------
 say "Collecting release-avalonia/$VERSION/"

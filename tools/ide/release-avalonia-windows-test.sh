@@ -40,6 +40,8 @@ readonly APP_VERSION="9.9.9"
 readonly SETUP_NAME="ChordAva-$APP_VERSION-x86_64-Setup.exe"
 readonly VERSION_LINE="Sharpee 7.7.7 · Chord 6.6.6"
 readonly SIGNER="CN=A Test Signer"
+# The .NET runtime the scratch project file pins, and the arrived log names.
+readonly RUNTIME_PIN="5.5.5"
 
 passed=0
 failed=0
@@ -65,6 +67,13 @@ signatures() {
     "$1" "$SIGNER" "${3:-True}" "$2" "$SIGNER" "${3:-True}" > "$HANDOFF/result/signature.txt"
 }
 
+# app_log <runtime> — write the clean machine's log: the committed passing log
+# under the host line a real log opens with, naming the runtime given.
+app_log() {
+  { printf '[   0.300s]   host: native host — .NET %s on Microsoft Windows 10.0.26100 (X64); pid 7732\n' "$1"
+    cat "$HERE/test-fixtures/real-pages-passing-log.txt"; } > "$HANDOFF/result/shell-log.txt"
+}
+
 # snapshot — every file under the release root with its checksum, for
 # comparing the folder before a run and after it.
 snapshot() {
@@ -82,8 +91,9 @@ begin() {
   HANDOFF="$CASE/chord-ava-$APP_VERSION-windows"
   RELEASE_ROOT="$CASE/release-avalonia"
   DOWNLOADS="$RELEASE_ROOT/$APP_VERSION/downloads"
-  mkdir -p "$TREE/tools/ide" "$TREE/packages/devkit" "$TREE/packages/chord/src" "$HANDOFF/result" "$DOWNLOADS"
-  cp "$HERE/$SCRIPT_NAME" "$HERE/release-collect.sh" "$HERE/check-real-pages.sh" "$TREE/tools/ide/"
+  mkdir -p "$TREE/tools/ide/PaneHost" "$TREE/packages/devkit" "$TREE/packages/chord/src" "$HANDOFF/result" "$DOWNLOADS"
+  cp "$HERE/$SCRIPT_NAME" "$HERE/release-collect.sh" "$HERE/check-real-pages.sh" "$HERE/check-runtime-pin.sh" "$TREE/tools/ide/"
+  printf '<Project>\n  <PropertyGroup>\n    <RuntimeFrameworkVersion>%s</RuntimeFrameworkVersion>\n  </PropertyGroup>\n</Project>\n' "$RUNTIME_PIN" > "$TREE/tools/ide/PaneHost/PaneHost.csproj"
   printf 'targets:\n  App:\n    info:\n      properties:\n        CFBundleShortVersionString: "%s"\n' "$APP_VERSION" > "$TREE/tools/ide/project.yml"
   printf '{\n  "name": "@sharpee/devkit",\n  "version": "7.7.7"\n}\n' > "$TREE/packages/devkit/package.json"
   printf "export const CHORD_LANGUAGE_VERSION = '6.6.6';\n" > "$TREE/packages/chord/src/version.ts"
@@ -103,7 +113,7 @@ begin() {
   printf 'exit: 0\r\nversion line: %s\r\n' "$VERSION_LINE" > "$HANDOFF/result/toolchain.txt"
   printf 'exit: 0\r\nstill running afterwards: nothing\r\n' > "$HANDOFF/result/run.txt"
   printf '0123456789abcdef0123456789abcdef01234567\n' > "$HANDOFF/result/commit.txt"
-  cp "$HERE/test-fixtures/real-pages-passing-log.txt" "$HANDOFF/result/shell-log.txt"
+  app_log "$RUNTIME_PIN"
   signatures "Valid" "Valid"
   sums
   BEFORE="$(snapshot)"
@@ -143,6 +153,7 @@ check "and every line checks" sh -c "cd '$DOWNLOADS' && shasum -a 256 -c ../CHEC
 check "it ends with the done line" test "$(tail -1 "$CASE/stdout")" = "=== Done — Chord Ava $APP_VERSION for Windows"
 check "it prints the signature the clean machine read" prints "    signature — setup: Valid; signer: $SIGNER; timestamped: True"
 check "it prints the real judge's verdict on the log" prints "check-real-pages: passed — play turn"
+check "it prints the runtime the installed app ran on" prints "    runtime: .NET $RUNTIME_PIN, the pinned one"
 
 begin "an installer that arrived readable by its owner alone, as a Windows share leaves it"
 chmod 700 "$HANDOFF/$SETUP_NAME"
@@ -254,6 +265,25 @@ begin "REFUSAL: a log that fails the judge"
 grep -v 'game errors: the Play page threw' "$HERE/test-fixtures/real-pages-passing-log.txt" > "$HANDOFF/result/shell-log.txt"
 sums
 refuses "the installed app's real pages did not pass the judge here" "$HANDOFF"
+
+echo "=== $SCRIPT_NAME: it ran on the pinned .NET runtime"
+
+begin "REFUSAL: an installed app that ran on another .NET runtime, as the 3.1.2 installer did"
+app_log "5.5.4"
+sums
+refuses "the installed app did not run on the pinned .NET runtime" "$HANDOFF"
+check "and both runtimes are named" sh -c "grep -qF '.NET 5.5.4' '$CASE/stderr' && grep -qF '.NET $RUNTIME_PIN' '$CASE/stderr'"
+
+begin "REFUSAL: a log that passes the judge and has no host line"
+cp "$HERE/test-fixtures/real-pages-passing-log.txt" "$HANDOFF/result/shell-log.txt"
+sums
+refuses "the installed app did not run on the pinned .NET runtime" "$HANDOFF"
+check "and the reason is given" says "has no host line"
+
+begin "REFUSAL: a checkout whose project file pins no runtime"
+printf '<Project>\n</Project>\n' > "$TREE/tools/ide/PaneHost/PaneHost.csproj"
+refuses "the installed app did not run on the pinned .NET runtime" "$HANDOFF"
+check "and the reason is given" says "sets no RuntimeFrameworkVersion"
 
 printf '\n%s passing, %s failures\n' "$passed" "$failed"
 [ "$failed" = 0 ]

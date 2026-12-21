@@ -54,6 +54,8 @@ trap 'rm -rf "$SCRATCH"' EXIT
 readonly APP_VERSION="9.9.9"
 readonly SHARPEE_VERSION="7.7.7"
 readonly CHORD_VERSION="6.6.6"
+# The .NET runtime the scratch project file pins, and the stand-in publish carries.
+readonly RUNTIME_PIN="5.5.5"
 readonly ARTIFACT_NAME="ChordAva-$APP_VERSION-x86_64-Setup.exe"
 readonly STALE_TEXT="an artifact from an earlier run"
 # The made-up secret the stand-in powershell returns. No output may carry it.
@@ -118,6 +120,10 @@ begin() {
 
   cp "$HERE/$SCRIPT_NAME" "$IDE/$SCRIPT_NAME"
   cp "$HERE/stage-font-licences.sh" "$IDE/stage-font-licences.sh"
+  # The real runtime check too: it only reads two files, so it runs as it is
+  # over a project file this suite writes and the stand-in publish's deps.json.
+  cp "$HERE/check-runtime-pin.sh" "$IDE/check-runtime-pin.sh"
+  printf '<Project>\n  <PropertyGroup>\n    <RuntimeFrameworkVersion>%s</RuntimeFrameworkVersion>\n  </PropertyGroup>\n</Project>\n' "$RUNTIME_PIN" > "$IDE/PaneHost/PaneHost.csproj"
   printf 'font bytes\n' > "$IDE/PaneHost/Fonts/Sample/Sample-Regular.ttf"
   printf 'the licence of Sample\n' > "$IDE/PaneHost/Fonts/Sample/OFL.txt"
   printf 'icon bytes\n' > "$IDE/PaneHost/Resources/app-icon/chord-ava.ico"
@@ -195,6 +201,12 @@ case "${STUB_PUBLISH:-ok}" in fail) exit 1 ;; hollow) exit 0 ;; esac
 out="$(cygpath -u "$out")"
 [ -z "$(ls -A "$out")" ] || { echo "the publish folder was not empty" >&2; exit 1; }
 printf 'MZ\n' > "$out/PaneHost.exe"
+# The runtime pack a self-contained publish names. `none` names no pack.
+if [ "${STUB_RUNTIME:-5.5.5}" = none ]; then
+  printf '{ "libraries": {} }\n' > "$out/PaneHost.deps.json"
+else
+  printf '{\n  "libraries": {\n    "runtimepack.Microsoft.NETCore.App.Runtime.win-x64/%s": {\n      "type": "runtimepack"\n    }\n  }\n}\n' "${STUB_RUNTIME:-5.5.5}" > "$out/PaneHost.deps.json"
+fi
 if [ "${STUB_PUBLISH:-ok}" = junction ]; then
   mkdir -p "$out/../junction-target"
   "$(cygpath -u "$COMSPEC")" //c mklink //J "$(cygpath -w "$out/linked")" "$(cygpath -w "$out/../junction-target")" > /dev/null
@@ -439,6 +451,24 @@ begin "the publish exits 0 and leaves no PaneHost.exe"
 ENVIRONMENT=(STUB_PUBLISH=hollow)
 stops "the publish reported success and left no" "vpk"
 
+begin "REFUSAL: a publish that carries another .NET runtime than the pinned one"
+ENVIRONMENT=(STUB_RUNTIME=5.5.4)
+stops "the publish does not carry the pinned .NET runtime" "vpk"
+check "and both runtimes are named" sh -c "grep -qF '.NET 5.5.4' '$CASE/stderr' && grep -qF '.NET $RUNTIME_PIN' '$CASE/stderr'"
+check "and nothing was staged beside the app" test ! -e "$OUT/publish/toolchain"
+
+begin "REFUSAL: a publish that names no runtime pack"
+ENVIRONMENT=(STUB_RUNTIME=none)
+stops "the publish does not carry the pinned .NET runtime" "vpk"
+check "and the reason is given" says "names no runtime pack"
+check "and nothing was staged beside the app" test ! -e "$OUT/publish/toolchain"
+
+begin "REFUSAL: a project file that pins no runtime"
+printf '<Project>\n</Project>\n' > "$IDE/PaneHost/PaneHost.csproj"
+stops "the publish does not carry the pinned .NET runtime" "vpk"
+check "and the reason is given" says "sets no RuntimeFrameworkVersion"
+check "and nothing was staged beside the app" test ! -e "$OUT/publish/toolchain"
+
 begin "a product asset is missing"
 rm -r "$IDE/PaneHost/Resources/play-themes"
 stops "missing product asset" "vpk"
@@ -512,6 +542,7 @@ powershell signature PaneHost.exe
 realpath-test lib/app/toolchain"
 check "it prints Setup.exe's signature status and signer" prints "    Setup.exe: signature Valid, signer CN=A Test Signer"
 check "and the packed executable's" prints "    the packed PaneHost.exe: signature Valid, signer CN=A Test Signer"
+check "it says the publish carries the pinned runtime" prints "    runtime: .NET $RUNTIME_PIN, the pinned one"
 check "the secret is in nothing it printed" sh -c "! grep -qF -- '$STUB_SECRET' '$CASE/stdout' '$CASE/stderr'"
 check "and in no file it left in the work directory or the release folder" sh -c "! grep -rqF -- '$STUB_SECRET' '$OUT' '$ARTIFACT_DIR'"
 # The stand-in's Setup.exe lists what was beside the app when the pack ran.

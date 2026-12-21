@@ -18,10 +18,22 @@ Changing one is a decision, not an upgrade chore.
 | | Version |
 | --- | --- |
 | .NET SDK | 10.0.300 |
+| .NET runtime the packaged app carries | 10.0.16 |
 | Avalonia | 12.1.2 |
 | `Avalonia.Controls.WebView` | 12.1.0 |
 | `Avalonia.AvaloniaEdit` | 12.0.0 |
 | `vpk` (Velopack) | 1.2.0 |
+
+The runtime has its own row because the SDK no longer decides it. `PaneHost.csproj` sets
+`RuntimeFrameworkVersion` to 10.0.16 for self-contained publishes, which is how all three
+packagers publish, so the macOS, Windows and Linux apps carry the same runtime whichever
+SDK built them. A build or test run from a checkout is not self-contained and uses the
+runtime installed on the machine. The SDK row stays 10.0.300.
+
+The app needs 10.0.15 or later to start on Fedora 45, which ships only OpenSSL 4: earlier
+.NET 10 runtimes cannot load it, and the app stopped there with "No usable version of libssl
+was found". Each packager runs `tools/ide/check-runtime-pin.sh` on its publish and stops
+when the publish carries any other runtime than the one this table names.
 
 ## The build gate is local, and deliberately so
 

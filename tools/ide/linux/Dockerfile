@@ -15,6 +15,12 @@
 # versions"): .NET SDK 10.0.300 and vpk 1.2.0. Changing either here is a
 # decision, not an upgrade chore, and it is David's.
 #
+# THE RUNTIME THE APP CARRIES IS NOT THIS IMAGE'S. SDK 10.0.300 brings runtime
+# 10.0.8, and the packaged app carries 10.0.16: PaneHost.csproj sets
+# RuntimeFrameworkVersion for self-contained publishes, so the publish fetches
+# that runtime pack from NuGet into the named volume. That pin is in the same
+# table, and it is not set or changed here.
+#
 # NO NODE, DELIBERATELY. Every `node` a run uses must come from the vendored
 # toolchain (tools/ide/vendor-toolchain.sh --target linux), because that is
 # the only Node an author's machine is promised. A Node on this image's PATH

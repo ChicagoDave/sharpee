@@ -33,7 +33,8 @@
 #
 #   1. build the editor bridge and the Documentation tab bundle, assemble the
 #      win32 toolchain — each by this run, never taken from disk on trust
-#   2. dotnet publish win-x64, self-contained, with the application icon
+#   2. dotnet publish win-x64, self-contained, with the application icon; then
+#      check-runtime-pin.sh, so a publish on another .NET runtime stops here
 #   3. stage the product assets, the toolchain, the bundle marker and the font
 #      licences beside the published app; refuse a symlink or junction there
 #   4. vpk pack, signing through Azure Trusted Signing  →  Setup.exe and the
@@ -236,6 +237,10 @@ dotnet publish "$(cygpath -m "$IDE_DIR/PaneHost/PaneHost.csproj")" \
   -o "$(cygpath -m "$PUBLISH")" --artifacts-path "$(cygpath -m "$OUT/artifacts")" --nologo -v quiet \
   || die "the Windows publish failed."
 [ -s "$PUBLISH/$MAIN_EXE" ] || die "the publish reported success and left no $PUBLISH/$MAIN_EXE."
+# The runtime the app carries is the pinned one. Checked here, before anything
+# is staged, packed or signed, so a publish on another runtime costs seconds.
+bash "$IDE_DIR/check-runtime-pin.sh" "$PUBLISH" \
+  || die "the publish does not carry the pinned .NET runtime (reason above). Nothing was packed."
 
 # --- 3. Stage the product assets beside the app --------------------
 # Beside the executable, because that directory is what RepoPaths resolves

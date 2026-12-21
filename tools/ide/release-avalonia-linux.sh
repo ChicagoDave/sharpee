@@ -14,6 +14,10 @@
 #                           requirement line, not this artifact's fitness)
 #   Produces release-avalonia/<version>/downloads/ChordAva-<version>-x86_64.AppImage
 #   and rewrites release-avalonia/<version>/CHECKSUMS.txt.
+#   Exit 0: collected. The last line is "=== Done — Chord Ava <version> for
+#   Linux" when every distribution of the survey launched, or when the survey
+#   was skipped. When a distribution did not launch, the Done line counts them
+#   and the lines after it name each one with its verdict.
 # Owner context: tools/ide — Linux release tooling for the Avalonia desktop head.
 #
 # A DRIVER, NOT A SECOND PIPELINE, as release-avalonia.sh is for macOS.
@@ -34,6 +38,13 @@
 # The file itself running, off FUSE, on an x86_64 kernel is the run in the
 # QEMU guest (the Linux download plan's D-5, findings section 10), which is not
 # this script's. Nothing here or there is real hardware.
+#
+# THE SURVEY REPORTS, AND THE LAST LINES REPEAT WHAT IT FOUND. A distribution
+# that does not launch does not stop the collection: the survey's rows are what
+# the download page's requirement line is chosen from, and a distribution the
+# page does not name may fail without making the file unfit. But a failed row
+# far above a plain "Done" is easy to miss, so the script ends by naming each
+# distribution that did not launch (David's ruling, 2026-12-20; GH #983).
 set -euo pipefail
 
 readonly IDE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -78,8 +89,12 @@ docker image inspect "$RUNTIME_IMAGE" >/dev/null 2>&1 \
   || die "no image '$RUNTIME_IMAGE'. Build it first: bash tools/ide/linux/run-in-container.sh image"
 
 readonly ARTIFACT="$IDE_DIR/release-avalonia/linux-$ARCH/$PACK_ID-$VERSION-$ARCH.AppImage"
+# The container's output directory, as run-in-container.sh reads it.
+readonly LINUX_OUT="${CHORD_AVA_LINUX_OUT:-$HOME/Library/Caches/net.sharpee.panehost/linux/out}"
 # What the launch proofs run: the packed file in the container's output directory.
-readonly LAUNCHED="${CHORD_AVA_LINUX_OUT:-$HOME/Library/Caches/net.sharpee.panehost/linux/out}/pack/Releases/$PACK_ID.AppImage"
+readonly LAUNCHED="$LINUX_OUT/pack/Releases/$PACK_ID.AppImage"
+# Where the survey writes one row per distribution: name | verdict | WebKitGTK | log.
+readonly SURVEY_ROWS="$LINUX_OUT/distributions.txt"
 
 say "$ARCH — Chord Ava $VERSION for Linux"
 bash "$IDE_DIR/package-avalonia-linux.sh" --version "$VERSION" \
@@ -90,10 +105,23 @@ say "Launching the packed app in the runtime image"
 bash "$CONTAINER" packaged-exit-state "$STORY" \
   || die "the packed app did not complete its launch (output above). Nothing was collected."
 
+SURVEYED=0
+NOT_LAUNCHED=""
 if [ "$DISTRIBUTIONS" = 1 ]; then
   say "Launching the packed app on each distribution release"
   bash "$CONTAINER" packaged-distributions "$STORY" \
     || die "the per-distribution survey could not run (output above). Nothing was collected."
+  # The rows are read now, before the collection, so the closing lines report
+  # the survey this run made. A survey that says it ran and left no row has
+  # reported nothing, and the page's requirement line would have no basis.
+  # Counted as non-blank lines, so a file that is missing, empty or all blank
+  # lines is refused by name. (`grep -c` exits 1 on a count of zero.)
+  [ ! -f "$SURVEY_ROWS" ] || SURVEYED="$(grep -c . "$SURVEY_ROWS" || true)"
+  [ "${SURVEYED:-0}" -gt 0 ] \
+    || die "the per-distribution survey reported success and left no rows at $SURVEY_ROWS. Nothing was collected."
+  # A row whose second field does not begin "launched:" is a distribution on
+  # which the app did not launch: a failed launch, or an image that did not build.
+  NOT_LAUNCHED="$(grep . "$SURVEY_ROWS" | grep -v '^[^|]* | launched: ' || true)"
 fi
 
 # The file that launched and the file being collected are two copies. They are
@@ -106,4 +134,11 @@ say "Collecting release-avalonia/$VERSION/"
 bash "$IDE_DIR/release-collect.sh" "$VERSION" --kind AppImage "$ARTIFACT" \
   || die "could not collect the AppImage into release-avalonia/$VERSION/."
 
-say "Done — Chord Ava $VERSION for Linux"
+if [ -n "$NOT_LAUNCHED" ]; then
+  say "Done — Chord Ava $VERSION for Linux, with $(printf '%s\n' "$NOT_LAUNCHED" | grep -c .) of $SURVEYED distributions NOT launched:"
+  printf '%s\n' "$NOT_LAUNCHED" | sed 's/^/    /'
+  echo "    The AppImage was collected. The download page may name only a distribution whose row reads \"launched\"."
+else
+  [ "$DISTRIBUTIONS" = 0 ] || echo "    survey: all $SURVEYED distributions launched"
+  say "Done — Chord Ava $VERSION for Linux"
+fi

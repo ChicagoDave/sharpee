@@ -258,9 +258,15 @@ targets:
         # the Chord Ava pages' seven screenshots, each with the description
         # the website gives it (issue 974). A patch: no change to how the app
         # works.
+        # 3.1.3 — the app carries .NET runtime 10.0.16 on all three platforms,
+        # so it starts on Fedora 45 (David, 2026-12-20: "let's see if we can
+        # get the Fedora pass working", then "a" to setting the runtime by one
+        # line in PaneHost.csproj; issue 983). Fedora 45 ships only OpenSSL 4,
+        # and the runtime 3.1.2 carried could not load it. A patch: the app
+        # works as before.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "3.1.2"
-        CFBundleVersion: "16"
+        CFBundleShortVersionString: "3.1.3"
+        CFBundleVersion: "17"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified

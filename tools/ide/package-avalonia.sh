@@ -140,6 +140,10 @@ dotnet publish "$IDE_DIR/PaneHost/PaneHost.csproj" \
   -c Release -r "$RID" --self-contained true -p:Version="$VERSION" \
   -o "$PUBLISH" --nologo -v quiet
 [ -f "$PUBLISH/$MAIN_EXE" ] || die "publish produced no AppHost at $PUBLISH/$MAIN_EXE."
+# The runtime the app carries is the pinned one. Checked here, before the
+# vendoring, signing and notarizing, so a publish on another runtime costs seconds.
+bash "$IDE_DIR/check-runtime-pin.sh" "$PUBLISH" \
+  || die "the publish does not carry the pinned .NET runtime (reason above). Nothing was packed."
 
 # --- 2. Vendor the toolchain ---------------------------------------
 # Into the publish directory, so step 3 relocates it to Contents/Resources along

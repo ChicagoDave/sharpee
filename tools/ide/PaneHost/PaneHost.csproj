@@ -11,6 +11,18 @@
     <Version>0.0.0</Version>
   </PropertyGroup>
 
+  <!-- The .NET runtime the packaged app carries, on all three platforms. The runtime that
+       SDK 10.0.300 brings (10.0.8) cannot load OpenSSL 4, which is all Fedora 45 has, so the
+       app stopped there with "No usable version of libssl was found" (issue 983); 10.0.15 is
+       the first runtime that can. Self-contained publishes only, which is how every packager
+       publishes: a build or test run from a checkout is framework-dependent and must keep
+       using the runtime installed on the machine, or it would ask for one that is not there.
+       tools/ide/check-runtime-pin.sh reads this line and stops a packager whose publish
+       carries another runtime. Changing it is a decision (README.md, "Pinned versions"). -->
+  <PropertyGroup Condition="'$(SelfContained)' == 'true'">
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+  </PropertyGroup>
+
   <ItemGroup>
     <!-- The test project reaches two seams that are internal on purpose: the state
          file's directory (so a test cannot overwrite the author's own remembered
