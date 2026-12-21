@@ -9,7 +9,7 @@
  * place" is a property of the code, not of a run.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { compile } from '../src';
 import { MOVEMENT_TABLE } from '../src/analyzer/vehicles';
@@ -148,7 +148,7 @@ function analyzerSources(): Array<{ path: string; text: string }> {
     for (const name of readdirSync(dir)) {
       const full = join(dir, name);
       if (statSync(full).isDirectory()) walk(full);
-      else if (name.endsWith('.ts')) out.push({ path: full.slice(root.length + 1), text: readFileSync(full, 'utf8') });
+      else if (name.endsWith('.ts')) out.push({ path: full.slice(root.length + 1).split(sep).join('/'), text: readFileSync(full, 'utf8') });
     }
   };
   walk(join(root, 'analyzer'));

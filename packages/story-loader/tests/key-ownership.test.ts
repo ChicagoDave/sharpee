@@ -16,7 +16,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 
 const repoRoot = resolve(__dirname, '../../..');
 const PACKAGE_ROOTS = ['packages', 'packages/extensions'];
@@ -60,8 +60,9 @@ describe('AC-5 — the loader keys have one writer', () => {
 
   it('scans a real set of source files', () => {
     expect(files.length).toBeGreaterThan(100);
-    expect(files.some((f) => f.includes('/branch-tester/src/'))).toBe(true);
-    expect(files.some((f) => f.includes('/transcript-tester/src/'))).toBe(true);
+    const posix = files.map((f) => f.split(sep).join('/'));
+    expect(posix.some((f) => f.includes('/branch-tester/src/'))).toBe(true);
+    expect(posix.some((f) => f.includes('/transcript-tester/src/'))).toBe(true);
   });
 
   it('no source file outside packages/story-loader/src spells a loader key', () => {

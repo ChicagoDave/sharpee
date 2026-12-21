@@ -6,7 +6,7 @@
  */
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { findTreeDirectory } from './test-tree-document.js';
 
@@ -27,7 +27,7 @@ describe('findTreeDirectory', () => {
       mkdirSync(join(dir, 'fernhill.tests'));
       return findTreeDirectory(dir)?.slice(dir.length);
     });
-    expect(found).toBe('/fernhill.tests');
+    expect(found).toBe(`${sep}fernhill.tests`);
   });
 
   it('returns undefined when the project has no tree directory', () => {
@@ -77,7 +77,7 @@ describe('findTreeDirectory', () => {
       mkdirSync(join(dir, 'beta.tests'));
       return findTreeDirectory(dir)?.slice(dir.length);
     });
-    expect(found).toBe('/beta.tests');
+    expect(found).toBe(`${sep}beta.tests`);
   });
 
   it('with two stories that both have trees, the first in code-unit order wins — never locale order', () => {
@@ -90,7 +90,7 @@ describe('findTreeDirectory', () => {
       mkdirSync(join(dir, 'Zed.tests'));
       return findTreeDirectory(dir)?.slice(dir.length);
     });
-    expect(found).toBe('/Zed.tests');
+    expect(found).toBe(`${sep}Zed.tests`);
   });
 
   it('keys off the .story stem — a tree under another name is not found', () => {

@@ -13,7 +13,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 
 const REPO = join(__dirname, '..', '..', '..');
 const PACKAGES = join(REPO, 'packages');
@@ -43,7 +43,7 @@ function walk(dir: string, out: string[]): void {
     if (statSync(full).isDirectory()) {
       walk(full, out);
     } else if (/\.ts$/.test(entry) && !/\.test\.ts$/.test(entry) && !/\.d\.ts$/.test(entry)) {
-      out.push(relative(REPO, full));
+      out.push(relative(REPO, full).split(sep).join('/'));
     }
   }
 }

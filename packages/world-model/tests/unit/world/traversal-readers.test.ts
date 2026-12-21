@@ -73,14 +73,19 @@ const RAW_READS = [/\.exits\b/, /\.blockedExits\b/, /\bexit\.blocked\./, /\bexit
  */
 const OUTSIDE_THE_WORLD = new Set(['chord']);
 
+/** A path with forward slashes on every platform, so the scan and the tables above read the same on Windows. */
+function posix(p: string): string {
+  return p.split(path.sep).join('/');
+}
+
 function sourceFiles(dir: string, out: string[] = []): string[] {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name === 'dist-esm' || entry.name === '_archive') continue;
     if (dir === PACKAGES && OUTSIDE_THE_WORLD.has(entry.name)) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (dir === PACKAGES || entry.name === 'src' || full.includes('/src/')) sourceFiles(full, out);
-    } else if (entry.isFile() && entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts') && !/\.test\.ts$|\.spec\.ts$/.test(entry.name) && full.includes('/src/')) {
+      if (dir === PACKAGES || entry.name === 'src' || posix(full).includes('/src/')) sourceFiles(full, out);
+    } else if (entry.isFile() && entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts') && !/\.test\.ts$|\.spec\.ts$/.test(entry.name) && posix(full).includes('/src/')) {
       out.push(full);
     }
   }
@@ -95,7 +100,7 @@ describe('traversal has one home (ADR-379 D2, AC-4)', () => {
   const files = sourceFiles(PACKAGES);
 
   test('the scan sees the platform (sanity: the home and going are among the files)', () => {
-    const relative = files.map((f) => path.relative(PACKAGES, f));
+    const relative = files.map((f) => posix(path.relative(PACKAGES, f)));
     expect(relative).toContain(HOME);
     expect(relative).toContain('stdlib/src/actions/standard/going/going.ts');
   });
@@ -103,7 +108,7 @@ describe('traversal has one home (ADR-379 D2, AC-4)', () => {
   test('no source outside the enumerated readers touches a room\'s raw exits or the exit.* keys', () => {
     const offenders: string[] = [];
     for (const file of files) {
-      const relative = path.relative(PACKAGES, file);
+      const relative = posix(path.relative(PACKAGES, file));
       if (relative in ALLOWED_READERS) continue;
       const code = stripComments(fs.readFileSync(file, 'utf8'));
       if (!HANDLES_ROOM_DATA.test(code)) continue;
@@ -133,7 +138,7 @@ describe('traversal has one home (ADR-379 D2, AC-4)', () => {
     };
     const offenders: string[] = [];
     for (const file of files) {
-      const relative = path.relative(PACKAGES, file);
+      const relative = posix(path.relative(PACKAGES, file));
       if (relative in ADMITTANCE) continue;
       const code = stripComments(fs.readFileSync(file, 'utf8'));
       if (/\.admits\b|\badmitsPushed\b/.test(code)) offenders.push(relative);
