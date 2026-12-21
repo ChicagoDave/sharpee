@@ -33,8 +33,8 @@ compile-time checks that refuse a story with a rule written in the wrong place. 
 - `the sword is scenery` holds when the thing's block composes that trait word. Until now every
   trait adjective but `dark` compiled and read false.
 - A `define action` that tests which thing was named (`the item is the sword`) no longer compiles.
-  Write the rule on the thing, as an `on the player <gerund>` clause. An action's refusals come
-  first in its block.
+  Write the rule on the thing, as an `on the player <gerund>` clause. An action's refusals must
+  be written first in its block.
 - A story action that repeats a standard action's grammar no longer compiles. The suggested fix
   names the three ways to write it: a clause on the thing, `extend action`, and
   `remove from action`. `smell` or `listen` with no noun is answered by the room.

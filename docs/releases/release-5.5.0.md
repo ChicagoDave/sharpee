@@ -15,7 +15,8 @@ where rooms used to be nested inside it. The language also gains a vehicle kind 
 moving, with sailing and open-field expanses as extensions built on it. It gains passages named by
 a command and exits that exist while a condition holds. It gains backdrops, night vision and
 listeners, and things that are attached, breakable or lit. It gains clauses with two nouns and
-clauses for conversation, and a dozen standard verbs that work with no clause written for them.
+clauses for conversation. A dozen standard verbs that had no action behind them, such as jump,
+kiss, wave and empty, now work, and print a stock line that a story's clause can replace.
 State machines are part of the core language. A test tree can lock a state it has reached as a
 claim, and the lock proposes the claim's necessary set from the line that reached the state. Under
 all of this, the English parser was reviewed from end to end and rebuilt in seven steps. It now

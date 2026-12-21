@@ -24,8 +24,9 @@ edition is pinned to the release after it.
   of the same name. A thing may not declare a word of a state trait it carries (ADR-399, #707).
 - Every interceptor binding on an entity is consulted, a thing's own clauses first. `, before
   <trait>` and `, after <trait>` place a clause (#708).
-- A forward-only refusal spells the whole `states, reversible:` line, `reversible` is not a state
-  name, and `change` is checked on every composer of a trait (#709).
+- The error for changing a thing back to an earlier state now shows the whole corrected line,
+  `states, reversible: …`. `reversible` can no longer be used as a state's name, and `change` is
+  checked on every composer of a trait (#709).
 - A manner beat is selected for every line a character speaks and printed before it (#710).
 - A line a character speaks to the player on its own turn prints as written, and walking out of a
   conversation closes it that turn with its `on parting` line ahead of the new room (#711).
@@ -33,9 +34,10 @@ edition is pinned to the release after it.
   action never advances a machine (#712).
 - A sound prints only the `heard:` and `heard from afar:` lines its `define sound` block states,
   and an `emit` event name is one word (#713).
-- Every trait that answers a story action now runs, and a refused command spends no firing.
-  Derived tests read every platform state word, arrange a gated action and skip removed grammar
-  (#772).
+- When more than one trait on a thing answers a story action, every one of those clauses now
+  runs. A clause is counted as having fired only when the whole command passes, so a refused
+  command uses up none of its firings. Derived tests read every platform state word, arrange a
+  gated action and skip removed grammar (#772).
 - A claim is held or unproven. `violated` and the `never` flag are gone from the claims language,
   the runner and the wire (ADR-397).
 - `sharpee build` and `sharpee publish` work on a Chord project that is one folder with no

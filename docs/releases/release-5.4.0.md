@@ -25,8 +25,9 @@ three defects behind that report are fixed with it.
   `kill` has always compiled to `killPlayer`. Only the first ending counts: a second call on a
   world that has ended writes nothing and emits nothing.
 - **`Story.isComplete()` is removed.** A story calls `endStory` when it ends, and the engine no
-  longer asks once a turn. Nothing in the repository used the hook to detect an ending, and it
-  could have answered "complete" while the world held no ending record. This change removes that
+  longer asks once a turn. No story in the repository worked out its ending inside the hook.
+  Chord's own version only read back a flag that had already been set. The hook could also have
+  answered "complete" while the world held no ending record, and this change removes that
   possibility.
 - The engine reads the record. The stage of the turn that checks for an ending used to work the
   answer out from three separate sources every turn.
