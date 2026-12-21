@@ -54,31 +54,43 @@ type Download = {
 // From 3.0.1 there is a Windows file too, which tools/ide/package-avalonia-
 // windows.sh names ChordAva-<version>-x86_64-Setup.exe on the Windows PC and
 // tools/ide/release-avalonia-windows.sh collects on the Mac.
-// Measured from the 3.1.2 release folder of 2026-12-20: 111,747,664 bytes
-// (arm64), 119,051,294 (Intel), 118,987,456 (Windows) and 113,912,312 (Linux).
-// macOS 12 is the minimum the packaged .NET runtime declares (minos 12.0).
+// Measured from the 3.1.3 release folder of 2026-12-20: 114,863,836 bytes
+// (arm64), 119,487,819 (Intel) and 113,940,984 (Linux). THE WINDOWS FIGURE IS
+// STILL 3.1.2's, 118,987,456: the 3.1.3 installer had not been built when this
+// was written, and its size is set here when it is collected.
+// macOS 12 is the minimum the packaged .NET runtime declares (minos 12.0,
+// read again from both 3.1.3 apps, which carry runtime 10.0.16).
 
 /**
  * The Linux download. Unsigned, so its SHA-256 is published on the page beside
  * a `sha256sum` check. The requirement line names only the distribution
- * releases the packed app was launched on: Ubuntu 22.04, 24.04 and 26.04, and
- * Debian 12 and 13. Ubuntu 22.04 joined at 2.0.2, which is the first release
- * that starts there (#885; named on David's ruling, 2026-12-04). For 3.1.2 the
- * basis is the release run's survey of 2026-12-20, which launched the file's
- * unpacked contents in a container of each of the five. The survey never
- * starts the AppImage file itself (tools/ide/linux/run-in-container.sh says
- * why), and #887 still asks for that on a real 22.04 system.
- * Fedora 45 does not launch ("No usable version of libssl was found") and is
- * not named.
+ * releases the packed app was launched on: Ubuntu 22.04, 24.04 and 26.04,
+ * Debian 12 and 13, and Fedora 45. Ubuntu 22.04 joined at 2.0.2, which is the
+ * first release that starts there (#885; named on David's ruling, 2026-12-04).
+ * Fedora 45 joined at 3.1.3 (named on David's ruling, 2026-12-21; #983): it
+ * ships only OpenSSL 4, which the .NET runtime of earlier releases could not
+ * load, and 3.1.3 carries runtime 10.0.16, which can. It is named without a
+ * "+" because 45 is the only Fedora release the app was launched on. For 3.1.3
+ * the basis is the release run's survey of 2026-12-20, which launched the
+ * file's unpacked contents in a container of each of the six, each with only
+ * its one package installed. The survey never starts the AppImage file itself
+ * (tools/ide/linux/run-in-container.sh says why), and #887 still asks for that
+ * on a real 22.04 system.
+ *
+ * The one package is WebKitGTK 4.1 on every one of them, under the name each
+ * family's own installer knows it by.
  */
-const LINUX: Download & { sha256: string; packageName: string } = {
+const LINUX: Download & { sha256: string; packageName: string; fedoraPackageName: string } = {
   file: `ChordAva-${versions.chordWriter}-x86_64.AppImage`,
   label: "Linux",
-  requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+",
+  requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+ · Fedora 45",
   format: ".AppImage",
   size: "114 MB",
-  sha256: "e14cd383aa254d096d28226b997ed0f68f789afe0fbad7899355af3e841c80f4",
+  sha256: "c5cfe7e15e7e5734fc232fca17bb6e5ecb2fcd24bf0887a9a5e8cd8bd5fbffac",
+  /** For `apt`, on Ubuntu and Debian. */
   packageName: "libwebkit2gtk-4.1-0",
+  /** For `dnf`, on Fedora. */
+  fedoraPackageName: "webkit2gtk4.1",
 };
 
 /**
@@ -107,7 +119,7 @@ const DOWNLOADS: Download[] = [
     label: "Apple silicon",
     requirement: "M1 or later · macOS 12+",
     format: ".dmg",
-    size: "112 MB",
+    size: "115 MB",
   },
   {
     file: `ChordAva-${versions.chordWriter}-x86_64.dmg`,
@@ -160,12 +172,19 @@ export function DownloadRow() {
 /**
  * The commands that install and start the Linux download, with the real file
  * name: the one package it needs, the checksum, the executable bit, the launch.
+ * The package has one install line per family, each a whole command with the
+ * family named after it, padded so the two names line up.
  */
 export function LinuxCommands() {
+  const installs = [
+    { command: `sudo apt install ${LINUX.packageName}`, family: "Ubuntu and Debian" },
+    { command: `sudo dnf install ${LINUX.fedoraPackageName}`, family: "Fedora" },
+  ];
+  const width = Math.max(...installs.map((install) => install.command.length));
   return (
     <CodeBlock>
       {[
-        `sudo apt install ${LINUX.packageName}`,
+        ...installs.map((install) => `${install.command.padEnd(width)}  # ${install.family}`),
         `sha256sum ${LINUX.file}`,
         `chmod +x ${LINUX.file}`,
         `./${LINUX.file}`,
