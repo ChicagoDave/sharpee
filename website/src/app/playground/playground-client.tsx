@@ -227,10 +227,15 @@ export function PlaygroundClient() {
               // allow-same-origin is needed for the runtime's localStorage (saves,
               // theme); Phase 4 tightens isolation (AC-7) — e.g. a distinct origin.
               sandbox="allow-scripts allow-same-origin"
-              className="h-full w-full border-0"
+              // Positioned in its box, not sized by a percentage. Below the wide
+              // layout this column's height comes only from its minimum, which
+              // a percentage height cannot resolve against, so the frame fell
+              // back to the 150px a frame gets by default and the game showed
+              // in a strip at the top of an empty panel.
+              className="absolute inset-0 h-full w-full border-0"
             />
           ) : (
-            <div className="flex h-full items-center justify-center px-6 text-center text-[13px] text-muted">
+            <div className="absolute inset-0 flex items-center justify-center px-6 text-center text-[13px] text-muted">
               {manifestMissing
                 ? 'The playground bundle is not built. Run ./repokit build --playground.'
                 : 'Press ▶ Play to compile and run your story here.'}
