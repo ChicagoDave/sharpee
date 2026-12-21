@@ -54,10 +54,8 @@ type Download = {
 // From 3.0.1 there is a Windows file too, which tools/ide/package-avalonia-
 // windows.sh names ChordAva-<version>-x86_64-Setup.exe on the Windows PC and
 // tools/ide/release-avalonia-windows.sh collects on the Mac.
-// Measured from the 3.1.3 release folder of 2026-12-20: 114,863,836 bytes
-// (arm64), 119,487,819 (Intel) and 113,940,984 (Linux). THE WINDOWS FIGURE IS
-// STILL 3.1.2's, 118,987,456: the 3.1.3 installer had not been built when this
-// was written, and its size is set here when it is collected.
+// Measured from the 3.1.3 release folder of 2026-12-21: 114,863,836 bytes
+// (arm64), 119,487,819 (Intel), 119,008,904 (Windows) and 113,940,984 (Linux).
 // macOS 12 is the minimum the packaged .NET runtime declares (minos 12.0,
 // read again from both 3.1.3 apps, which carry runtime 10.0.16).
 
