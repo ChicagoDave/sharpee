@@ -29,15 +29,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-
-/**
- * npm's executable name for this platform.
- *
- * Windows ships npm as `npm.cmd`, and execFileSync spawns WITHOUT a shell, so
- * the bare name is ENOENT there (GH #448). Naming the launcher is preferable to
- * `shell: true`, which would put every argument back through cmd.exe's quoting.
- */
-const NPM = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+import { resolveNpm } from './npm-bin.js';
 
 const SHARPEE = '@sharpee/';
 /**
@@ -253,9 +245,11 @@ export function generateConsumer(opts: GenerateConsumerOptions): GenerateConsume
       const cached = packed.get(name);
       if (cached !== undefined) return cached;
       const dir = join(opts.stagingDir, staging[name]);
+      // npm is run with no shell on every platform (GH #448, GH #984): see npm-bin.ts.
+      const npm = resolveNpm();
       const out = execFileSync(
-        NPM,
-        ['pack', dir, '--pack-destination', vendorDir, '--ignore-scripts', '--json'],
+        npm.command,
+        [...npm.prefixArgs, 'pack', dir, '--pack-destination', vendorDir, '--ignore-scripts', '--json'],
         { encoding: 'utf8' },
       );
       const filename = packFilenameFrom(out, name);
