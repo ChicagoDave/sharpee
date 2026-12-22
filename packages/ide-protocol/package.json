@@ -1,6 +1,6 @@
 {
   "name": "@sharpee/ide-protocol",
-  "version": "5.8.2",
+  "version": "5.8.3",
   "description": "Wire types for Chord Ava's project-introspection manifest (ADR-184)",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -123,7 +123,7 @@ describe('a tree the tester cannot read runs nothing and exits 2', () => {
     writeFileSync(join(treeDir, 'manifest.json'), `${JSON.stringify(JSON.parse(original['manifest.json']), null, 1)}\n`, 'utf-8');
     // Exactly the manifest is named: every segment is still canonical.
     expect(refusedRun()).toBe(
-      'test: orchard.tests/ has files not in canonical form (re-save them from the Testing tab):\n  manifest.json\n',
+      'test: orchard.tests/ has files not in canonical form (re-save them from the Tests tab):\n  manifest.json\n',
     );
   }, 60_000);
 

@@ -410,7 +410,7 @@ describe('sharpee test --tree over a tree document (ADR-307 Phase 2, REAL-PATH)'
     const { code, out, err } = await runOver('non-canonical', files);
     expect(code).toBe(2);
     expect(err).toBe(
-      'test: mini.tests/ has files not in canonical form (re-save them from the Testing tab):\n  branch01.json',
+      'test: mini.tests/ has files not in canonical form (re-save them from the Tests tab):\n  branch01.json',
     );
     expect(out).not.toContain('Loading story');
   });

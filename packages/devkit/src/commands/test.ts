@@ -78,7 +78,7 @@ export async function runTestCommand(rest: string[]): Promise<number> {
       return 2;
     } else if (arg.endsWith('.transcript')) {
       console.error(
-        `test: '.transcript' files are retired for Chord projects — tests live in the story's test tree (the <story-id>.tests/ directory), recorded by the Testing tab\n${USAGE}`,
+        `test: '.transcript' files are retired for Chord projects — tests live in the story's test tree (the <story-id>.tests/ directory), recorded by the Tests tab\n${USAGE}`,
       );
       return 2;
     } else if (arg.endsWith('.story')) {
@@ -119,7 +119,7 @@ export async function runTestCommand(rest: string[]): Promise<number> {
   const treePath = findTreeDirectory(dir);
   if (treePath === undefined) {
     console.error(
-      `test: no test tree found in ${dir} — expected a <story-id>.tests/ directory beside the .story file (record tests in the IDE's Testing tab)`,
+      `test: no test tree found in ${dir} — expected a <story-id>.tests/ directory beside the .story file (record tests in Chord Ava's Tests tab)`,
     );
     return 2;
   }

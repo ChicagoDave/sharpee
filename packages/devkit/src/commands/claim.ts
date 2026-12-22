@@ -160,7 +160,7 @@ export async function runClaimCommand(rest: string[]): Promise<number> {
   if (read.status !== 'ok') return refuse(`${treeName}: ${read.message}`, 2);
   const gate = checkCanonicalTree(files);
   if (gate.status === 'non-canonical') {
-    return refuse(`${treeName} has files not in canonical form (re-save them from the Testing tab):\n${gate.files.map((f) => `  ${f}`).join('\n')}`, 2);
+    return refuse(`${treeName} has files not in canonical form (re-save them from the Tests tab):\n${gate.files.map((f) => `  ${f}`).join('\n')}`, 2);
   }
   const document = read.document;
 
@@ -248,7 +248,7 @@ export async function runClaimCommand(rest: string[]): Promise<number> {
   // Everything that can refuse does so before the first write, so a lock is
   // never half on disk: the card must carry an id, and the fragment must not
   // already declare the name (a duplicate would be two claims with one name).
-  if (proposal.cardId === undefined) return refuse('the card carries no id, so the lock cannot be recorded on it (re-save the tree from the Testing tab)', 2);
+  if (proposal.cardId === undefined) return refuse('the card carries no id, so the lock cannot be recorded on it (re-save the tree from the Tests tab)', 2);
   const declared = existing === undefined ? undefined : existing.split('\n').map((l) => l.trim()).find((l) => l === `claim ${proposal.name}`);
   if (declared !== undefined) {
     return refuse(`${claimsFile} already declares \`${declared}\` — give this lock another name with --name, or lock a different fact; nothing written`, 2);

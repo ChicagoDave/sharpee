@@ -185,7 +185,7 @@ export async function runTreeDocumentCommand(
   const gate = checkCanonicalTree(files);
   if (gate.status === 'non-canonical') {
     console.error(
-      `test: ${treeName} has files not in canonical form (re-save them from the Testing tab):\n` +
+      `test: ${treeName} has files not in canonical form (re-save them from the Tests tab):\n` +
         gate.files.map((name) => `  ${name}`).join('\n'),
     );
     return 2;
