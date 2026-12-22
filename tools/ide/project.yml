@@ -264,9 +264,14 @@ targets:
         # line in PaneHost.csproj; issue 983). Fedora 45 ships only OpenSSL 4,
         # and the runtime 3.1.2 carried could not load it. A patch: the app
         # works as before.
+        # 3.1.4 — the app's bundled toolchain follows the publish of Sharpee
+        # 5.8.3, the first built with TypeScript 7.1.2, and Chord stays 4.4.0
+        # (David, 2026-12-21: "we need to rebuild the IDEs, but Chord remains
+        # at 4.4.0 (I think)"). 3.1.3 carries Sharpee 5.8.2. A patch: no change
+        # to how the app works.
         # package.sh and package-avalonia.sh read this line for the DMG filenames.
-        CFBundleShortVersionString: "3.1.3"
-        CFBundleVersion: "17"
+        CFBundleShortVersionString: "3.1.4"
+        CFBundleVersion: "18"
         # 12.0, matching MACOSX_DEPLOYMENT_TARGET above — NOT 26.0, which this
         # key carried from the first IDE commit (2f6df711) through 1.0.0 and
         # 1.0.1. Every binary in the bundle was minos 11.0 then (verified
