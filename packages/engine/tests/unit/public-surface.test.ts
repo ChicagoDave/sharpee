@@ -5,12 +5,15 @@
  * that appears or disappears fails here by name, and `index.ts` carries
  * no `export *` (ADR-342 D4), so a module added under `src/` stays
  * internal until someone adds it to the list — and to this fixture.
+ *
+ * The checker is TypeScript 7.1's, reached through `typescript/sync`. The
+ * bare `typescript` import holds no compiler API from 7.0 on.
  */
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import ts from 'typescript';
+import { API } from 'typescript/sync';
 
 const PACKAGE_ROOT = join(__dirname, '..', '..');
 const ENTRY = join(PACKAGE_ROOT, 'src', 'index.ts');
@@ -59,16 +62,23 @@ const CONTRACT = [
 
 /** The export names of `src/index.ts` as the checker sees them, sorted. */
 function exportedNames(): string[] {
-  const configPath = join(PACKAGE_ROOT, 'tsconfig.json');
-  const config = ts.readConfigFile(configPath, ts.sys.readFile);
-  const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, PACKAGE_ROOT);
-  const program = ts.createProgram([ENTRY], { ...parsed.options, noEmit: true });
-  const checker = program.getTypeChecker();
-  const source = program.getSourceFile(ENTRY);
-  if (!source) throw new Error(`no source file for ${ENTRY}`);
-  const moduleSymbol = checker.getSymbolAtLocation(source);
-  if (!moduleSymbol) throw new Error(`no module symbol for ${ENTRY}`);
-  return checker.getExportsOfModule(moduleSymbol).map((s) => s.name).sort();
+  const api = new API({ cwd: PACKAGE_ROOT });
+  try {
+    const parsed = api.parseConfigFile(join(PACKAGE_ROOT, 'tsconfig.json'));
+    if (parsed.errors.length > 0) throw new Error(`tsconfig.json did not parse: ${parsed.errors[0].text}`);
+    const program = api.createProgram([ENTRY], { ...parsed.options, noEmit: true });
+    try {
+      if (!program.getSourceFile(ENTRY)) throw new Error(`no source file for ${ENTRY}`);
+      const checker = program.getProject().checker;
+      const moduleSymbol = checker.getSymbolOfSourceFile(ENTRY);
+      if (!moduleSymbol) throw new Error(`no module symbol for ${ENTRY}`);
+      return checker.getExportsOfModule(moduleSymbol).map((s) => s.name).sort();
+    } finally {
+      program.dispose();
+    }
+  } finally {
+    api.close();
+  }
 }
 
 describe('the engine package contract (ADR-342)', () => {

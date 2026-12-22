@@ -17,6 +17,12 @@
  * translate produces a decoder that is wrong in exactly the way hand-mirroring
  * was.
  *
+ * The compiler API is TypeScript 7.1's own: `typescript/sync` holds the program
+ * and the checker, and `typescript/ast` tells the nodes apart. The bare
+ * `typescript` import holds no compiler API from 7.0 on. The compiler runs
+ * beside this process, so the program and its API are open for the whole read
+ * and closed when it ends.
+ *
  * Public interface: buildProtocolModel, ProtocolModel, DeclModel, StructModel,
  * EnumModel, FieldModel, TypeRef.
  * Owner context: tools/repokit — the in-repo platform build tool (unpublished).
@@ -27,7 +33,54 @@
  *   across a language boundary, generated rather than hand-written.
  */
 import { join } from 'node:path';
-import * as ts from 'typescript';
+import {
+  SyntaxKind,
+  getJSDocCommentsAndTags,
+  getTextOfJSDocComment,
+  isArrayTypeNode,
+  isIdentifier,
+  isIndexSignatureDeclaration,
+  isInterfaceDeclaration,
+  isJSDoc,
+  isLiteralTypeNode,
+  isNamedTupleMember,
+  isOptionalTypeNode,
+  isParenthesizedTypeNode,
+  isPropertySignatureDeclaration,
+  isRestTypeNode,
+  isStringLiteral,
+  isTupleTypeNode,
+  isTypeAliasDeclaration,
+  isTypeLiteralNode,
+  isTypeOperatorNode,
+  isTypeQueryNode,
+  isTypeReferenceNode,
+  isUnionTypeNode,
+} from 'typescript/ast';
+import type {
+  Declaration,
+  InterfaceDeclaration,
+  Node,
+  PropertySignatureDeclaration,
+  TupleTypeNode,
+  TypeAliasDeclaration,
+  TypeLiteralNode,
+  TypeNode,
+  TypeQueryNode,
+  TypeReferenceNode,
+  UnionTypeNode,
+} from 'typescript/ast';
+import {
+  API,
+  ModuleKind,
+  ModuleResolutionKind,
+  ScriptTarget,
+  SymbolFlags,
+  flattenDiagnosticMessage,
+  isNumberLiteralType,
+  isStringLiteralType,
+} from 'typescript/sync';
+import type { Checker, Program, RawCompilerOptions, Symbol as CompilerSymbol } from 'typescript/sync';
 import { ProtocolSpec, RootSpec } from './protocol-spec';
 
 /** A primitive the wire can carry. */
@@ -104,17 +157,18 @@ class ProtocolModelError extends Error {
 /**
  * Compiler options for the read. `paths` points `@sharpee/chord` at its SOURCE
  * so the IR projection resolves against the same text the compiler builds, not
- * against whatever `dist/` happens to hold.
+ * against whatever `dist/` happens to hold. The entries are absolute, so no
+ * `baseUrl` is needed, and resolution is `bundler` as in the workspace's base
+ * tsconfig.
  */
-function programOptions(root: string): ts.CompilerOptions {
+function programOptions(root: string): RawCompilerOptions {
   return {
-    target: ts.ScriptTarget.ES2022,
-    module: ts.ModuleKind.CommonJS,
-    moduleResolution: ts.ModuleResolutionKind.Node10,
+    target: ScriptTarget.ES2022,
+    module: ModuleKind.CommonJS,
+    moduleResolution: ModuleResolutionKind.Bundler,
     strict: true,
     skipLibCheck: true,
     noEmit: true,
-    baseUrl: root,
     paths: {
       '@sharpee/chord': [join(root, 'packages/chord/src/index.ts')],
       '@sharpee/chord/*': [join(root, 'packages/chord/src/*')],
@@ -127,10 +181,10 @@ function programOptions(root: string): ts.CompilerOptions {
 }
 
 /** The doc comment on a declaration or property, as plain text. */
-function docOf(node: ts.Node): string | undefined {
-  const jsDocs = ts.getJSDocCommentsAndTags(node).filter(ts.isJSDoc);
+function docOf(node: Node): string | undefined {
+  const jsDocs = getJSDocCommentsAndTags(node).filter(isJSDoc);
   if (jsDocs.length === 0) return undefined;
-  const text = ts.getTextOfJSDocComment(jsDocs[jsDocs.length - 1].comment);
+  const text = getTextOfJSDocComment(jsDocs[jsDocs.length - 1].comment);
   if (!text) return undefined;
   return (
     text
@@ -140,6 +194,11 @@ function docOf(node: ts.Node): string | undefined {
       .replace(/\s*\n\s*/g, ' ')
       .trim() || undefined
   );
+}
+
+/** Whether a property is written with `?`. TypeScript 7 keeps `?` and `!` in one field. */
+function isOptionalProperty(member: PropertySignatureDeclaration): boolean {
+  return member.postfixToken?.kind === SyntaxKind.QuestionToken;
 }
 
 /** PascalCase name for an anonymous type generated from a field. */
@@ -154,7 +213,7 @@ function pascal(name: string): string {
  * declaration list through the walk; `buildProtocolModel` is the entry point.
  */
 class ModelReader {
-  private readonly checker: ts.TypeChecker;
+  private readonly checker: Checker;
   private readonly decls: DeclModel[] = [];
   /** TS type name -> the root spec that names it, and its spec order. */
   private readonly rootsByTsName = new Map<string, { spec: RootSpec; order: number }>();
@@ -164,11 +223,11 @@ class ModelReader {
   private anonymousOrder = ANONYMOUS_ORDER_BASE;
 
   constructor(
-    private readonly program: ts.Program,
+    private readonly program: Program,
     private readonly spec: ProtocolSpec,
     private readonly root: string,
   ) {
-    this.checker = program.getTypeChecker();
+    this.checker = program.getProject().checker;
     this.spec.roots.forEach((root, order) => {
       if (this.rootsByTsName.has(root.ts)) {
         throw new ProtocolModelError(`spec lists '${root.ts}' twice`);
@@ -201,15 +260,15 @@ class ModelReader {
   }
 
   /** The declaration a spec root names, if a spec source exports it. */
-  private findDeclaration(name: string): ts.Declaration | undefined {
+  private findDeclaration(name: string): Declaration | undefined {
     for (const relative of this.spec.sources) {
-      const file = this.program.getSourceFile(join(this.root, relative));
-      if (!file) throw new ProtocolModelError(`spec source not loaded: ${relative}`);
-      const moduleSymbol = this.checker.getSymbolAtLocation(file);
+      const path = join(this.root, relative);
+      if (!this.program.getSourceFile(path)) throw new ProtocolModelError(`spec source not loaded: ${relative}`);
+      const moduleSymbol = this.checker.getSymbolOfSourceFile(path);
       if (!moduleSymbol) continue;
       for (const exported of this.checker.getExportsOfModule(moduleSymbol)) {
-        if (exported.getName() !== name) continue;
-        const declaration = this.resolve(exported)?.declarations?.[0];
+        if (exported.name !== name) continue;
+        const declaration = this.firstDeclaration(exported);
         if (declaration) return declaration;
       }
     }
@@ -217,13 +276,18 @@ class ModelReader {
   }
 
   /** Follow an import alias to the symbol that actually declares the type. */
-  private resolve(symbol: ts.Symbol | undefined): ts.Symbol | undefined {
+  private resolve(symbol: CompilerSymbol | undefined): CompilerSymbol | undefined {
     if (!symbol) return undefined;
-    return symbol.flags & ts.SymbolFlags.Alias ? this.checker.getAliasedSymbol(symbol) : symbol;
+    return symbol.flags & SymbolFlags.Alias ? this.checker.getAliasedSymbol(symbol) : symbol;
+  }
+
+  /** The first declaration of the symbol a name resolves to, past any import alias. */
+  private firstDeclaration(symbol: CompilerSymbol | undefined): Declaration | undefined {
+    return this.resolve(symbol)?.declarations[0]?.resolve();
   }
 
   /** Emit one declaration under its spec name, if it has not been emitted already. */
-  private emitDeclaration(tsName: string, declaration: ts.Declaration): void {
+  private emitDeclaration(tsName: string, declaration: Declaration): void {
     if (this.emitted.has(tsName)) return;
     this.emitted.add(tsName);
     const root = this.rootsByTsName.get(tsName);
@@ -234,11 +298,11 @@ class ModelReader {
       );
     }
     const name = root.spec.as ?? root.spec.ts;
-    if (ts.isInterfaceDeclaration(declaration)) {
+    if (isInterfaceDeclaration(declaration)) {
       this.decls.push(this.readInterface(declaration, name, root.spec.nestUnder, root.order));
       return;
     }
-    if (ts.isTypeAliasDeclaration(declaration)) {
+    if (isTypeAliasDeclaration(declaration)) {
       this.decls.push(this.readStringUnionAlias(declaration, name, root.spec.nestUnder, root.order));
       return;
     }
@@ -250,7 +314,7 @@ class ModelReader {
 
   /** An interface becomes a struct; its members become fields. */
   private readInterface(
-    declaration: ts.InterfaceDeclaration,
+    declaration: InterfaceDeclaration,
     name: string,
     nestUnder: string | undefined,
     order: number,
@@ -273,14 +337,15 @@ class ModelReader {
    * @param owner the qualified native type an anonymous shape nests under
    * @throws if a base is not a plain interface, or a field is declared twice
    */
-  private readInterfaceFields(declaration: ts.InterfaceDeclaration, owner: string): FieldModel[] {
+  private readInterfaceFields(declaration: InterfaceDeclaration, owner: string): FieldModel[] {
     const tsName = declaration.name.text;
     const fields: FieldModel[] = [];
     for (const clause of declaration.heritageClauses ?? []) {
       for (const base of clause.types) {
-        const baseDeclaration = this.resolve(this.checker.getSymbolAtLocation(base.expression))
-          ?.declarations?.[0];
-        if (!baseDeclaration || !ts.isInterfaceDeclaration(baseDeclaration) || base.typeArguments?.length) {
+        // TypeScript 7 writes a base as a type reference; an expression form is read too.
+        const baseName = isTypeReferenceNode(base) ? base.typeName : base.expression;
+        const baseDeclaration = this.firstDeclaration(this.checker.getSymbolAtLocation(baseName));
+        if (!baseDeclaration || !isInterfaceDeclaration(baseDeclaration) || base.typeArguments?.length) {
           throw new ProtocolModelError(
             `${tsName} extends '${base.getText()}', which is not a plain interface — only a ` +
               "plain interface's fields can be read into the record that extends it",
@@ -290,7 +355,7 @@ class ModelReader {
       }
     }
     for (const member of declaration.members) {
-      if (ts.isIndexSignatureDeclaration(member)) {
+      if (isIndexSignatureDeclaration(member)) {
         if (!this.spec.indexSignatureIgnoredOn.includes(tsName)) {
           throw new ProtocolModelError(
             `${tsName} carries an index signature the spec does not account for — list it in ` +
@@ -299,10 +364,10 @@ class ModelReader {
         }
         continue;
       }
-      if (!ts.isPropertySignature(member) || !member.type) {
+      if (!isPropertySignatureDeclaration(member) || !member.type) {
         throw new ProtocolModelError(`${tsName} has a member that is not a typed property`);
       }
-      if (!ts.isIdentifier(member.name)) {
+      if (!isIdentifier(member.name)) {
         throw new ProtocolModelError(`${tsName} has a property whose name is not an identifier`);
       }
       const fieldName = member.name.text;
@@ -312,7 +377,7 @@ class ModelReader {
         );
       }
       let type = this.readType(member.type, `${tsName}.${fieldName}`, owner);
-      if (member.questionToken && type.kind !== 'optional') {
+      if (isOptionalProperty(member) && type.kind !== 'optional') {
         type = { kind: 'optional', inner: type };
       }
       fields.push({ name: fieldName, type, doc: docOf(member), literal: this.literalOf(member.type) });
@@ -321,16 +386,16 @@ class ModelReader {
   }
 
   /** The constant a `typeof CONST` field always carries, or undefined for any other type. */
-  private literalOf(node: ts.TypeNode): string | number | undefined {
-    if (!ts.isTypeQueryNode(node)) return undefined;
+  private literalOf(node: TypeNode): string | number | undefined {
+    if (!isTypeQueryNode(node)) return undefined;
     const type = this.checker.getTypeAtLocation(node);
-    if (type.isStringLiteral() || type.isNumberLiteral()) return type.value;
+    if (isStringLiteralType(type) || isNumberLiteralType(type)) return type.value;
     return undefined;
   }
 
   /** A type alias to a union of string literals becomes an enum. */
   private readStringUnionAlias(
-    declaration: ts.TypeAliasDeclaration,
+    declaration: TypeAliasDeclaration,
     name: string,
     nestUnder: string | undefined,
     order: number,
@@ -346,11 +411,11 @@ class ModelReader {
   }
 
   /** The string values of a union of string literals, or undefined if it is not one. */
-  private readStringLiteralUnion(node: ts.TypeNode): string[] | undefined {
-    const members = ts.isUnionTypeNode(node) ? node.types : [node];
+  private readStringLiteralUnion(node: TypeNode): string[] | undefined {
+    const members = isUnionTypeNode(node) ? node.types : [node];
     const cases: string[] = [];
     for (const member of members) {
-      if (!ts.isLiteralTypeNode(member) || !ts.isStringLiteral(member.literal)) return undefined;
+      if (!isLiteralTypeNode(member) || !isStringLiteral(member.literal)) return undefined;
       cases.push(member.literal.text);
     }
     return cases.length > 0 ? cases : undefined;
@@ -363,40 +428,40 @@ class ModelReader {
    * @param path `Type.field`, used in errors and to look up float overrides
    * @param owner the qualified native type an anonymous shape nests under
    */
-  private readType(node: ts.TypeNode, path: string, owner: string): TypeRef {
+  private readType(node: TypeNode, path: string, owner: string): TypeRef {
     switch (node.kind) {
-      case ts.SyntaxKind.StringKeyword:
+      case SyntaxKind.StringKeyword:
         return { kind: 'primitive', name: 'string' };
-      case ts.SyntaxKind.BooleanKeyword:
+      case SyntaxKind.BooleanKeyword:
         return { kind: 'primitive', name: 'bool' };
-      case ts.SyntaxKind.NumberKeyword:
+      case SyntaxKind.NumberKeyword:
         return { kind: 'primitive', name: this.numberKind(path) };
       default:
         break;
     }
-    if (ts.isArrayTypeNode(node)) {
+    if (isArrayTypeNode(node)) {
       return { kind: 'array', element: this.readType(node.elementType, path, owner) };
     }
     // `readonly T[]` is a TypeScript-side promise with no wire form: it decodes
     // as the plain array it is.
-    if (ts.isTypeOperatorNode(node) && node.operator === ts.SyntaxKind.ReadonlyKeyword) {
+    if (isTypeOperatorNode(node) && node.operator === SyntaxKind.ReadonlyKeyword) {
       return this.readType(node.type, path, owner);
     }
-    if (ts.isParenthesizedTypeNode(node)) return this.readType(node.type, path, owner);
+    if (isParenthesizedTypeNode(node)) return this.readType(node.type, path, owner);
     // `ok: true` and `ok: false` are how a TypeScript union names its
     // discriminator. On the wire each is a boolean; which record to decode is
     // the reader's own question, asked before it decodes either.
     if (
-      ts.isLiteralTypeNode(node) &&
-      (node.literal.kind === ts.SyntaxKind.TrueKeyword || node.literal.kind === ts.SyntaxKind.FalseKeyword)
+      isLiteralTypeNode(node) &&
+      (node.literal.kind === SyntaxKind.TrueKeyword || node.literal.kind === SyntaxKind.FalseKeyword)
     ) {
       return { kind: 'primitive', name: 'bool' };
     }
-    if (ts.isTupleTypeNode(node)) return this.readTuple(node, path, owner);
-    if (ts.isUnionTypeNode(node)) return this.readUnion(node, path, owner);
-    if (ts.isTypeLiteralNode(node)) return this.readAnonymousShape(node, path, owner);
-    if (ts.isTypeQueryNode(node)) return this.readTypeQuery(node, path);
-    if (ts.isTypeReferenceNode(node)) return this.readTypeReference(node, path, owner);
+    if (isTupleTypeNode(node)) return this.readTuple(node, path, owner);
+    if (isUnionTypeNode(node)) return this.readUnion(node, path, owner);
+    if (isTypeLiteralNode(node)) return this.readAnonymousShape(node, path, owner);
+    if (isTypeQueryNode(node)) return this.readTypeQuery(node, path);
+    if (isTypeReferenceNode(node)) return this.readTypeReference(node, path, owner);
     throw new ProtocolModelError(
       `${path}: unsupported type '${node.getText()}' — the wire model covers primitives, ` +
         'records, arrays, string maps, closed string sets and optionality',
@@ -409,13 +474,13 @@ class ModelReader {
    * TypeScript-side promise with no native form, as `readonly` is. A tuple of
    * mixed types has no array to become, and is refused.
    */
-  private readTuple(node: ts.TupleTypeNode, path: string, owner: string): TypeRef {
+  private readTuple(node: TupleTypeNode, path: string, owner: string): TypeRef {
     const elements = node.elements.map((element) => {
-      if (ts.isNamedTupleMember(element)) {
+      if (isNamedTupleMember(element)) {
         if (element.questionToken || element.dotDotDotToken) return undefined;
         return this.readType(element.type, path, owner);
       }
-      if (ts.isOptionalTypeNode(element) || ts.isRestTypeNode(element)) return undefined;
+      if (isOptionalTypeNode(element) || isRestTypeNode(element)) return undefined;
       return this.readType(element, path, owner);
     });
     const first = elements[0];
@@ -436,7 +501,7 @@ class ModelReader {
   }
 
   /** `T | null`, `T | undefined`, and closed string sets written inline. */
-  private readUnion(node: ts.UnionTypeNode, path: string, owner: string): TypeRef {
+  private readUnion(node: UnionTypeNode, path: string, owner: string): TypeRef {
     const literals = this.readStringLiteralUnion(node);
     if (literals) {
       const name = pascal(path.split('.').pop()!);
@@ -445,8 +510,8 @@ class ModelReader {
     }
     const nullable = node.types.filter(
       (t) =>
-        (ts.isLiteralTypeNode(t) && t.literal.kind === ts.SyntaxKind.NullKeyword) ||
-        t.kind === ts.SyntaxKind.UndefinedKeyword,
+        (isLiteralTypeNode(t) && t.literal.kind === SyntaxKind.NullKeyword) ||
+        t.kind === SyntaxKind.UndefinedKeyword,
     );
     const rest = node.types.filter((t) => !nullable.includes(t));
     if (nullable.length === 0 || rest.length !== 1) {
@@ -458,18 +523,18 @@ class ModelReader {
   }
 
   /** An inline `{ … }` becomes a struct nested under the field's owner. */
-  private readAnonymousShape(node: ts.TypeLiteralNode, path: string, owner: string): TypeRef {
+  private readAnonymousShape(node: TypeLiteralNode, path: string, owner: string): TypeRef {
     const name = pascal(path.split('.').pop()!);
     const qualified = `${owner}.${name}`;
     const order = this.anonymousOrder++;
     const fields: FieldModel[] = [];
     for (const member of node.members) {
-      if (!ts.isPropertySignature(member) || !member.type || !ts.isIdentifier(member.name)) {
+      if (!isPropertySignatureDeclaration(member) || !member.type || !isIdentifier(member.name)) {
         throw new ProtocolModelError(`${path}: inline shape has a member that is not a typed property`);
       }
       const fieldName = member.name.text;
       let type = this.readType(member.type, `${path}.${fieldName}`, qualified);
-      if (member.questionToken && type.kind !== 'optional') {
+      if (isOptionalProperty(member) && type.kind !== 'optional') {
         type = { kind: 'optional', inner: type };
       }
       fields.push({ name: fieldName, type, doc: docOf(member), literal: this.literalOf(member.type) });
@@ -479,25 +544,25 @@ class ModelReader {
   }
 
   /** `typeof CONST` where CONST is a literal — the schema-version fields. */
-  private readTypeQuery(node: ts.TypeQueryNode, path: string): TypeRef {
+  private readTypeQuery(node: TypeQueryNode, path: string): TypeRef {
     const type = this.checker.getTypeAtLocation(node);
-    if (type.isNumberLiteral()) return { kind: 'primitive', name: this.numberKind(path) };
-    if (type.isStringLiteral()) return { kind: 'primitive', name: 'string' };
+    if (isNumberLiteralType(type)) return { kind: 'primitive', name: this.numberKind(path) };
+    if (isStringLiteralType(type)) return { kind: 'primitive', name: 'string' };
     throw new ProtocolModelError(
       `${path}: \`typeof\` translates only for a literal constant, and '${node.getText()}' is not one`,
     );
   }
 
   /** A named reference: the built-in containers, or another emitted type. */
-  private readTypeReference(node: ts.TypeReferenceNode, path: string, owner: string): TypeRef {
-    const written = ts.isIdentifier(node.typeName) ? node.typeName.text : node.typeName.right.text;
+  private readTypeReference(node: TypeReferenceNode, path: string, owner: string): TypeRef {
+    const written = isIdentifier(node.typeName) ? node.typeName.text : node.typeName.right.text;
     const args = node.typeArguments ?? [];
 
     if ((written === 'Array' || written === 'ReadonlyArray') && args.length === 1) {
       return { kind: 'array', element: this.readType(args[0], path, owner) };
     }
     if (written === 'Record' && args.length === 2) {
-      if (args[0].kind !== ts.SyntaxKind.StringKeyword) {
+      if (args[0].kind !== SyntaxKind.StringKeyword) {
         throw new ProtocolModelError(`${path}: only \`Record<string, …>\` translates to a map`);
       }
       return { kind: 'map', value: this.readType(args[1], path, owner) };
@@ -508,7 +573,7 @@ class ModelReader {
     // all 1,700 lines of it.
     const name = this.spec.substitutions[written] ?? written;
     const declaration = name === written
-      ? this.resolve(this.checker.getSymbolAtLocation(node.typeName))?.declarations?.[0]
+      ? this.firstDeclaration(this.checker.getSymbolAtLocation(node.typeName))
       : this.findDeclaration(name);
     if (!declaration) {
       throw new ProtocolModelError(`${path}: cannot resolve the declaration of '${name}'`);
@@ -536,16 +601,23 @@ class ModelReader {
  */
 export function buildProtocolModel(root: string, spec: ProtocolSpec): ProtocolModel {
   const files = spec.sources.map((relative) => join(root, relative));
-  const program = ts.createProgram(files, programOptions(root));
-  const diagnostics = program
-    .getSemanticDiagnostics()
-    .filter((d) => d.file && files.includes(d.file.fileName));
-  if (diagnostics.length > 0) {
-    const first = diagnostics[0];
-    throw new ProtocolModelError(
-      `the protocol sources do not type-check, so the model would be a guess: ` +
-        ts.flattenDiagnosticMessageText(first.messageText, ' '),
-    );
+  const api = new API({ cwd: root });
+  try {
+    const program = api.createProgram(files, programOptions(root));
+    try {
+      // An option the compiler refuses is reported here, not as a semantic error.
+      const diagnostics = [...program.getProgramDiagnostics(), ...program.getSemanticDiagnostics(files)];
+      if (diagnostics.length > 0) {
+        throw new ProtocolModelError(
+          `the protocol sources do not type-check, so the model would be a guess: ` +
+            flattenDiagnosticMessage(diagnostics[0], ' '),
+        );
+      }
+      return new ModelReader(program, spec, root).read();
+    } finally {
+      program.dispose();
+    }
+  } finally {
+    api.close();
   }
-  return new ModelReader(program, spec, root).read();
 }

@@ -1793,15 +1793,15 @@ import type { ValidationResult } from '@sharpee/stdlib';
  */
 export declare const SharedDataKeys: {
     /** Whether pronoun inference was performed (ADR-104) */
-    readonly INFERENCE_PERFORMED: "inferencePerformed";
+    readonly INFERENCE_PERFORMED: 'inferencePerformed';
     /** The original target entity before inference */
-    readonly ORIGINAL_TARGET: "originalTarget";
+    readonly ORIGINAL_TARGET: 'originalTarget';
     /** The inferred target entity after inference */
-    readonly INFERRED_TARGET: "inferredTarget";
+    readonly INFERRED_TARGET: 'inferredTarget';
     /** Events from implicit take actions (ADR-104) */
-    readonly IMPLICIT_TAKE_EVENTS: "implicitTakeEvents";
+    readonly IMPLICIT_TAKE_EVENTS: 'implicitTakeEvents';
     /** Validation result from the validate phase */
-    readonly VALIDATION_RESULT: "validationResult";
+    readonly VALIDATION_RESULT: 'validationResult';
 };
 /**
  * Type for the value type of a SharedDataKey

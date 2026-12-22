@@ -18,8 +18,6 @@
 !tsconfig.json
 !tsconfig.base.json
 !tsconfig.base-esm.json
-!tsconfig.package.json
-!tsconfig.dev.json
 !turbo.json
 !ts-forge.config.json
 

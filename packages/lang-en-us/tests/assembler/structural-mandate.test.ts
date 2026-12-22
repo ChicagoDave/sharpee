@@ -14,12 +14,25 @@
  * AC map: ADR-202 AC-1 (no structure-recovery string ops outside the allowlist),
  * ADR-202 AC-2 (the exempt helpers stay token-local / whitespace-only),
  * ADR-201 AC-6 (≡ ADR-202 AC-1 — one gate, implemented once).
+ *
+ * The AST comes from TypeScript 7.1's own API: `typescript/sync` parses the
+ * source and `typescript/ast` tells the nodes apart. The bare `typescript`
+ * import holds no compiler API from 7.0 on.
  */
 
-import { describe, it, expect } from 'vitest';
+import { afterAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import * as ts from 'typescript';
+import {
+  isCallExpression,
+  isFunctionDeclaration,
+  isIdentifier,
+  isNewExpression,
+  isPropertyAccessExpression,
+  isRegularExpressionLiteral,
+  type Node,
+} from 'typescript/ast';
+import { API } from 'typescript/sync';
 
 /**
  * The exempt allowlist from ADR-202 AC-1 — each entry applies a single
@@ -36,6 +49,10 @@ const ALLOWLIST = new Set([
 
 const ASSEMBLER_SRC = resolve(process.cwd(), 'src/assembler/english-assembler.ts');
 
+/** One compiler for the suite's parses, closed when the suite ends. */
+const api = new API();
+afterAll(() => api.close());
+
 interface Finding {
   fnName: string;
   line: number;
@@ -48,31 +65,36 @@ interface Finding {
  * each. A finding whose `fnName` is not on the allowlist is a mandate violation.
  */
 function scanStructuralStringOps(source: string, fileName = 'scan.ts'): Finding[] {
-  const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true);
+  const retained = api.createSourceFile(fileName, source);
+  const sf = retained.sourceFile;
   const findings: Finding[] = [];
 
-  const isReplaceCall = (n: ts.Node): boolean =>
-    ts.isCallExpression(n) &&
-    ts.isPropertyAccessExpression(n.expression) &&
+  const isReplaceCall = (n: Node): boolean =>
+    isCallExpression(n) &&
+    isPropertyAccessExpression(n.expression) &&
     n.expression.name.text === 'replace';
 
-  const isNewRegExp = (n: ts.Node): boolean =>
-    ts.isNewExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'RegExp';
+  const isNewRegExp = (n: Node): boolean =>
+    isNewExpression(n) && isIdentifier(n.expression) && n.expression.text === 'RegExp';
 
-  const record = (node: ts.Node, fnName: string): void => {
+  const record = (node: Node, fnName: string): void => {
     const { line } = sf.getLineAndCharacterOfPosition(node.getStart(sf));
     findings.push({ fnName, line: line + 1, text: node.getText(sf).slice(0, 48) });
   };
 
-  const visit = (node: ts.Node, fnName: string): void => {
-    const current = ts.isFunctionDeclaration(node) && node.name ? node.name.text : fnName;
-    if (node.kind === ts.SyntaxKind.RegularExpressionLiteral || isReplaceCall(node) || isNewRegExp(node)) {
+  const visit = (node: Node, fnName: string): void => {
+    const current = isFunctionDeclaration(node) && node.name ? node.name.text : fnName;
+    if (isRegularExpressionLiteral(node) || isReplaceCall(node) || isNewRegExp(node)) {
       record(node, current);
     }
-    ts.forEachChild(node, (child) => visit(child, current));
+    node.forEachChild((child) => visit(child, current));
   };
 
-  visit(sf, '<module>');
+  try {
+    visit(sf, '<module>');
+  } finally {
+    retained.dispose();
+  }
   return findings;
 }
 

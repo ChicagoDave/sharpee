@@ -35,7 +35,7 @@
   "devDependencies": {
     "@types/node": "^20.11.19",
     "rimraf": "^5.0.5",
-    "typescript": "^5.3.3",
+    "typescript": "~7.1.2",
     "vitest": "^3.2.4"
   },
   "keywords": [

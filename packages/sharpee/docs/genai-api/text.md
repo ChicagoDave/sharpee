@@ -229,29 +229,29 @@ export interface ITextBlock {
  */
 export declare const CORE_BLOCK_KEYS: {
     /** Room title */
-    readonly ROOM_NAME: "room.name";
+    readonly ROOM_NAME: 'room.name';
     /** Room description */
-    readonly ROOM_DESCRIPTION: "room.description";
+    readonly ROOM_DESCRIPTION: 'room.description';
     /** Items visible in room */
-    readonly ROOM_CONTENTS: "room.contents";
+    readonly ROOM_CONTENTS: 'room.contents';
     /** Action success result */
-    readonly ACTION_RESULT: "action.result";
+    readonly ACTION_RESULT: 'action.result';
     /** Action blocked message */
-    readonly ACTION_BLOCKED: "action.blocked";
+    readonly ACTION_BLOCKED: 'action.blocked';
     /** Current room (status bar) */
-    readonly STATUS_ROOM: "status.room";
+    readonly STATUS_ROOM: 'status.room';
     /** Current score (status bar) */
-    readonly STATUS_SCORE: "status.score";
+    readonly STATUS_SCORE: 'status.score';
     /** Turn count (status bar) */
-    readonly STATUS_TURNS: "status.turns";
+    readonly STATUS_TURNS: 'status.turns';
     /** System error */
-    readonly ERROR: "error";
+    readonly ERROR: 'error';
     /** Command prompt */
-    readonly PROMPT: "prompt";
+    readonly PROMPT: 'prompt';
     /** Game/story message */
-    readonly GAME_MESSAGE: "game.message";
+    readonly GAME_MESSAGE: 'game.message';
     /** Game opening banner */
-    readonly GAME_BANNER: "game.banner";
+    readonly GAME_BANNER: 'game.banner';
 };
 ```
 
@@ -453,7 +453,7 @@ export declare function resolveClassName(rawName: string, registered?: ReadonlyS
  * @see ADR-174 §Closed platform vocabulary
  * @see ADR-414 D2, D7, D8
  */
-declare const VOCABULARY_NAMES: readonly ["em", "strong", "u", "st", "code", "super", "sub", "item", "npc", "room", "direction", "command", "quote", "color-red", "color-blue", "color-green", "color-yellow", "color-magenta", "color-cyan", "color-white", "color-grey", "color-black", "bgcolor-red", "bgcolor-blue", "bgcolor-green", "bgcolor-yellow", "bgcolor-magenta", "bgcolor-cyan", "bgcolor-white", "bgcolor-grey", "bgcolor-black", "size-small", "size-large", "font-mono", "br", "p", "indent", "center", "right"];
+declare const VOCABULARY_NAMES: readonly ['em', 'strong', 'u', 'st', 'code', 'super', 'sub', 'item', 'npc', 'room', 'direction', 'command', 'quote', 'color-red', 'color-blue', 'color-green', 'color-yellow', 'color-magenta', 'color-cyan', 'color-white', 'color-grey', 'color-black', 'bgcolor-red', 'bgcolor-blue', 'bgcolor-green', 'bgcolor-yellow', 'bgcolor-magenta', 'bgcolor-cyan', 'bgcolor-white', 'bgcolor-grey', 'bgcolor-black', 'size-small', 'size-large', 'font-mono', 'br', 'p', 'indent', 'center', 'right'];
 /**
  * Names that take **no content** — written `[br]` / `[p]` (no colon). The
  * parser treats a colon-less `[name]` as a void decoration iff `name` is
@@ -611,8 +611,8 @@ export { PLATFORM_VOCABULARY, PLATFORM_VOCABULARY_NAMES, VOID_MACROS, LINE_START
 export { checkBrowserClassNames, PLATFORM_CLASS_PREFIX, type BrowserClassProblem, type BrowserClassRule, } from './brackets/browser-classes.js';
 export { extractPlainText } from './brackets/plain-text.js';
 export declare const BLOCK_KEY_PREFIXES: {
-    readonly STATUS: "status.";
-    readonly ROOM: "room.";
-    readonly ACTION: "action.";
+    readonly STATUS: 'status.';
+    readonly ROOM: 'room.';
+    readonly ACTION: 'action.';
 };
 ```

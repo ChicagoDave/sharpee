@@ -32,7 +32,6 @@
     "test:ci": "vitest run",
     "test:coverage": "vitest run --coverage",
     "clean": "rimraf dist dist-esm tsconfig.tsbuildinfo tsconfig.esm.tsbuildinfo",
-    "lint": "eslint src --ext .ts",
     "build:npm": "tsc --outDir dist"
   },
   "dependencies": {
@@ -43,11 +42,8 @@
   },
   "devDependencies": {
     "@types/node": "^18.15.11",
-    "@typescript-eslint/eslint-plugin": "^5.57.1",
-    "@typescript-eslint/parser": "^5.57.1",
-    "eslint": "^8.38.0",
     "rimraf": "^4.4.1",
-    "typescript": "^5.0.4"
+    "typescript": "~7.1.2"
   },
   "files": [
     "dist",

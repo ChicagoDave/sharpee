@@ -4,7 +4,7 @@ Thank you for your interest in contributing to Sharpee! This guide covers what y
 
 ## Prerequisites
 
-- Node.js 22+
+- Node.js 22.12 or later
 - pnpm 10.13.1+ — `corepack enable && corepack prepare pnpm@10.13.1 --activate`
 - Git
 - TypeScript knowledge

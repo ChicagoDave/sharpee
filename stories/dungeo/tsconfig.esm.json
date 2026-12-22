@@ -13,7 +13,6 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "baseUrl": ".",
     "paths": {
       "@sharpee/core": ["./node_modules/@sharpee/core"],
       "@sharpee/world-model": ["./node_modules/@sharpee/world-model"],

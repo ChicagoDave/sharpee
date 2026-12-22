@@ -535,7 +535,7 @@ export interface PronounContext {
 /**
  * Standard pronouns that the parser should recognize
  */
-export declare const RECOGNIZED_PRONOUNS: readonly ["it", "them", "him", "her", "xem", "zir", "hir", "em", "faer"];
+export declare const RECOGNIZED_PRONOUNS: readonly ['it', 'them', 'him', 'her', 'xem', 'zir', 'hir', 'em', 'faer'];
 export type RecognizedPronoun = typeof RECOGNIZED_PRONOUNS[number];
 /**
  * Check if a word is a recognized pronoun

@@ -48,15 +48,15 @@ export interface ScopeCheckResult {
  */
 export declare const ScopeErrors: {
     /** Entity is completely unknown to the player */
-    readonly NOT_KNOWN: "scope.not_known";
+    readonly NOT_KNOWN: 'scope.not_known';
     /** Entity is known but not currently visible */
-    readonly NOT_VISIBLE: "scope.not_visible";
+    readonly NOT_VISIBLE: 'scope.not_visible';
     /** Entity is visible but not physically reachable */
-    readonly NOT_REACHABLE: "scope.not_reachable";
+    readonly NOT_REACHABLE: 'scope.not_reachable';
     /** Entity must be carried but is not in inventory */
-    readonly NOT_CARRIED: "scope.not_carried";
+    readonly NOT_CARRIED: 'scope.not_carried';
     /** Generic scope failure */
-    readonly OUT_OF_SCOPE: "scope.out_of_scope";
+    readonly OUT_OF_SCOPE: 'scope.out_of_scope';
 };
 /**
  * Result from an implicit take attempt.
@@ -759,23 +759,23 @@ export type ActionDefinition = Omit<Action, 'execute'> & {
  * Standard message namespaces
  */
 export declare const MessageNamespaces: {
-    readonly SYSTEM: "if.system";
-    readonly ACTION: "if.action";
-    readonly ERROR: "if.error";
-    readonly GAME: "if.game";
-    readonly STORY: "story";
-    readonly EXTENSION: "ext";
+    readonly SYSTEM: 'if.system';
+    readonly ACTION: 'if.action';
+    readonly ERROR: 'if.error';
+    readonly GAME: 'if.game';
+    readonly STORY: 'story';
+    readonly EXTENSION: 'ext';
 };
 /**
  * Standard event types
  */
 export declare const EventTypes: {
-    readonly TEXT: "text";
-    readonly ACTION_SUCCESS: "action.success";
-    readonly ACTION_ERROR: "action.error";
-    readonly ACTION_FAILED: "action.failed";
-    readonly GAME_MESSAGE: "game.message";
-    readonly SYSTEM_MESSAGE: "system.message";
+    readonly TEXT: 'text';
+    readonly ACTION_SUCCESS: 'action.success';
+    readonly ACTION_ERROR: 'action.error';
+    readonly ACTION_FAILED: 'action.failed';
+    readonly GAME_MESSAGE: 'game.message';
+    readonly SYSTEM_MESSAGE: 'system.message';
 };
 ```
 
@@ -1113,95 +1113,95 @@ export declare class StandardActionRegistry implements IActionRegistry {
  * These are the common verbs/actions that players can perform
  */
 export declare const ActionIDs: {
-    readonly GOING: "if.action.going";
-    readonly LOOKING: "if.action.looking";
-    readonly EXAMINING: "if.action.examining";
-    readonly TAKING: "if.action.taking";
-    readonly DROPPING: "if.action.dropping";
-    readonly OPENING: "if.action.opening";
-    readonly INVENTORY: "if.action.inventory";
+    readonly GOING: 'if.action.going';
+    readonly LOOKING: 'if.action.looking';
+    readonly EXAMINING: 'if.action.examining';
+    readonly TAKING: 'if.action.taking';
+    readonly DROPPING: 'if.action.dropping';
+    readonly OPENING: 'if.action.opening';
+    readonly INVENTORY: 'if.action.inventory';
 };
 export declare const IFActions: {
-    readonly GOING: "if.action.going";
-    readonly ENTERING_ROOM: "if.action.entering_room";
-    readonly ENTERING: "if.action.entering";
-    readonly EXITING: "if.action.exiting";
-    readonly CLIMBING: "if.action.climbing";
-    readonly JUMPING: "if.action.jumping";
-    readonly LOOKING: "if.action.looking";
-    readonly EXAMINING: "if.action.examining";
-    readonly SEARCHING: "if.action.searching";
-    readonly LOOKING_UNDER: "if.action.looking_under";
-    readonly LISTENING: "if.action.listening";
-    readonly SMELLING: "if.action.smelling";
-    readonly TOUCHING: "if.action.touching";
-    readonly TASTING: "if.action.tasting";
-    readonly TAKING: "if.action.taking";
-    readonly DROPPING: "if.action.dropping";
-    readonly PUTTING: "if.action.putting";
-    readonly INSERTING: "if.action.inserting";
-    readonly REMOVING: "if.action.removing";
-    readonly THROWING: "if.action.throwing";
-    readonly OPENING: "if.action.opening";
-    readonly CLOSING: "if.action.closing";
-    readonly EMPTYING: "if.action.emptying";
-    readonly LOCKING: "if.action.locking";
-    readonly UNLOCKING: "if.action.unlocking";
-    readonly CUTTING: "if.action.cutting";
-    readonly DIGGING: "if.action.digging";
-    readonly WEARING: "if.action.wearing";
-    readonly TAKING_OFF: "if.action.taking_off";
-    readonly SWITCHING_ON: "if.action.switching_on";
-    readonly SWITCHING_OFF: "if.action.switching_off";
-    readonly PUSHING: "if.action.pushing";
-    readonly PULLING: "if.action.pulling";
-    readonly TURNING: "if.action.turning";
-    readonly SETTING: "if.action.setting";
-    readonly EATING: "if.action.eating";
-    readonly DRINKING: "if.action.drinking";
-    readonly TALKING: "if.action.talking";
-    readonly ASKING: "if.action.asking";
-    readonly ASKING_FOR: "if.action.asking_for";
-    readonly TELLING: "if.action.telling";
-    readonly ANSWERING: "if.action.answering";
-    readonly SAYING_GOODBYE: "if.action.saying_goodbye";
-    readonly SAYING_YES: "if.action.saying_yes";
-    readonly SAYING_NO: "if.action.saying_no";
-    readonly SAYING_SORRY: "if.action.saying_sorry";
-    readonly SHOWING: "if.action.showing";
-    readonly GIVING: "if.action.giving";
-    readonly BUYING: "if.action.buying";
-    readonly TYING: "if.action.tying";
-    readonly UNTYING: "if.action.untying";
-    readonly LIGHTING: "if.action.lighting";
-    readonly EXTINGUISHING: "if.action.extinguishing";
-    readonly STEERING: "if.action.steering";
-    readonly SETTING_COURSE: "if.action.setting_course";
-    readonly ATTACKING: "if.action.attacking";
-    readonly KISSING: "if.action.kissing";
-    readonly BURNING: "if.action.burning";
-    readonly BREAKING: "if.action.breaking";
-    readonly WAVING: "if.action.waving";
-    readonly HIDING: "if.action.hiding";
-    readonly REVEALING: "if.action.revealing";
-    readonly LOWERING: "if.action.lowering";
-    readonly RAISING: "if.action.raising";
-    readonly CONSULTING: "if.action.consulting";
-    readonly READING: "if.action.reading";
-    readonly INVENTORY: "if.action.inventory";
-    readonly WAITING: "if.action.waiting";
-    readonly SLEEPING: "if.action.sleeping";
-    readonly WAKING: "if.action.waking";
-    readonly SAVING: "if.action.saving";
-    readonly RESTORING: "if.action.restoring";
-    readonly RESTARTING: "if.action.restarting";
-    readonly QUITTING: "if.action.quitting";
-    readonly UNDOING: "if.action.undoing";
-    readonly AGAIN: "if.action.again";
-    readonly SCORING: "if.action.scoring";
-    readonly VERSION: "if.action.version";
-    readonly HELP: "if.action.help";
-    readonly ABOUT: "if.action.about";
+    readonly GOING: 'if.action.going';
+    readonly ENTERING_ROOM: 'if.action.entering_room';
+    readonly ENTERING: 'if.action.entering';
+    readonly EXITING: 'if.action.exiting';
+    readonly CLIMBING: 'if.action.climbing';
+    readonly JUMPING: 'if.action.jumping';
+    readonly LOOKING: 'if.action.looking';
+    readonly EXAMINING: 'if.action.examining';
+    readonly SEARCHING: 'if.action.searching';
+    readonly LOOKING_UNDER: 'if.action.looking_under';
+    readonly LISTENING: 'if.action.listening';
+    readonly SMELLING: 'if.action.smelling';
+    readonly TOUCHING: 'if.action.touching';
+    readonly TASTING: 'if.action.tasting';
+    readonly TAKING: 'if.action.taking';
+    readonly DROPPING: 'if.action.dropping';
+    readonly PUTTING: 'if.action.putting';
+    readonly INSERTING: 'if.action.inserting';
+    readonly REMOVING: 'if.action.removing';
+    readonly THROWING: 'if.action.throwing';
+    readonly OPENING: 'if.action.opening';
+    readonly CLOSING: 'if.action.closing';
+    readonly EMPTYING: 'if.action.emptying';
+    readonly LOCKING: 'if.action.locking';
+    readonly UNLOCKING: 'if.action.unlocking';
+    readonly CUTTING: 'if.action.cutting';
+    readonly DIGGING: 'if.action.digging';
+    readonly WEARING: 'if.action.wearing';
+    readonly TAKING_OFF: 'if.action.taking_off';
+    readonly SWITCHING_ON: 'if.action.switching_on';
+    readonly SWITCHING_OFF: 'if.action.switching_off';
+    readonly PUSHING: 'if.action.pushing';
+    readonly PULLING: 'if.action.pulling';
+    readonly TURNING: 'if.action.turning';
+    readonly SETTING: 'if.action.setting';
+    readonly EATING: 'if.action.eating';
+    readonly DRINKING: 'if.action.drinking';
+    readonly TALKING: 'if.action.talking';
+    readonly ASKING: 'if.action.asking';
+    readonly ASKING_FOR: 'if.action.asking_for';
+    readonly TELLING: 'if.action.telling';
+    readonly ANSWERING: 'if.action.answering';
+    readonly SAYING_GOODBYE: 'if.action.saying_goodbye';
+    readonly SAYING_YES: 'if.action.saying_yes';
+    readonly SAYING_NO: 'if.action.saying_no';
+    readonly SAYING_SORRY: 'if.action.saying_sorry';
+    readonly SHOWING: 'if.action.showing';
+    readonly GIVING: 'if.action.giving';
+    readonly BUYING: 'if.action.buying';
+    readonly TYING: 'if.action.tying';
+    readonly UNTYING: 'if.action.untying';
+    readonly LIGHTING: 'if.action.lighting';
+    readonly EXTINGUISHING: 'if.action.extinguishing';
+    readonly STEERING: 'if.action.steering';
+    readonly SETTING_COURSE: 'if.action.setting_course';
+    readonly ATTACKING: 'if.action.attacking';
+    readonly KISSING: 'if.action.kissing';
+    readonly BURNING: 'if.action.burning';
+    readonly BREAKING: 'if.action.breaking';
+    readonly WAVING: 'if.action.waving';
+    readonly HIDING: 'if.action.hiding';
+    readonly REVEALING: 'if.action.revealing';
+    readonly LOWERING: 'if.action.lowering';
+    readonly RAISING: 'if.action.raising';
+    readonly CONSULTING: 'if.action.consulting';
+    readonly READING: 'if.action.reading';
+    readonly INVENTORY: 'if.action.inventory';
+    readonly WAITING: 'if.action.waiting';
+    readonly SLEEPING: 'if.action.sleeping';
+    readonly WAKING: 'if.action.waking';
+    readonly SAVING: 'if.action.saving';
+    readonly RESTORING: 'if.action.restoring';
+    readonly RESTARTING: 'if.action.restarting';
+    readonly QUITTING: 'if.action.quitting';
+    readonly UNDOING: 'if.action.undoing';
+    readonly AGAIN: 'if.action.again';
+    readonly SCORING: 'if.action.scoring';
+    readonly VERSION: 'if.action.version';
+    readonly HELP: 'if.action.help';
+    readonly ABOUT: 'if.action.about';
 };
 export type IFActionType = typeof IFActions[keyof typeof IFActions];
 ```
@@ -3407,9 +3407,9 @@ export interface NpcBehavior {
  * Message IDs the standard behaviors narrate
  */
 export declare const NpcMessages: {
-    readonly NPC_NOTICES_PLAYER: "npc.notices_player";
-    readonly NPC_FOLLOWS: "npc.follows";
-    readonly GUARD_BLOCKS: "npc.guard.blocks";
+    readonly NPC_NOTICES_PLAYER: 'npc.notices_player';
+    readonly NPC_FOLLOWS: 'npc.follows';
+    readonly GUARD_BLOCKS: 'npc.guard.blocks';
 };
 /**
  * Type for NPC message IDs
@@ -3437,13 +3437,13 @@ export type NpcMessageId = (typeof NpcMessages)[keyof typeof NpcMessages];
  * author channel ("explain this NPC's turn").
  */
 export declare const CharacterMessages: {
-    readonly LUCIDITY_SHIFT: "npc.character.lucidity_shift";
-    readonly LUCIDITY_BASELINE_RESTORED: "npc.character.lucidity_baseline_restored";
-    readonly HALLUCINATION_ONSET: "npc.character.hallucination_onset";
-    readonly MOOD_CHANGED: "npc.character.mood_changed";
-    readonly THREAT_CHANGED: "npc.character.threat_changed";
-    readonly DISPOSITION_CHANGED: "npc.character.disposition_changed";
-    readonly FACT_LEARNED: "npc.character.fact_learned";
+    readonly LUCIDITY_SHIFT: 'npc.character.lucidity_shift';
+    readonly LUCIDITY_BASELINE_RESTORED: 'npc.character.lucidity_baseline_restored';
+    readonly HALLUCINATION_ONSET: 'npc.character.hallucination_onset';
+    readonly MOOD_CHANGED: 'npc.character.mood_changed';
+    readonly THREAT_CHANGED: 'npc.character.threat_changed';
+    readonly DISPOSITION_CHANGED: 'npc.character.disposition_changed';
+    readonly FACT_LEARNED: 'npc.character.fact_learned';
 };
 /**
  * Type for character model message IDs.
@@ -3784,7 +3784,7 @@ export declare function killPlayer(world: WorldModel, player: IFEntity, opts: IK
  * `cause` among falls, grue, and gas. Retires the pre-ADR-224 split across
  * `combat.player_died`, `if.event.death` (player case), and the bare `player.died`.
  */
-export declare const PLAYER_DIED_EVENT: "if.event.player.died";
+export declare const PLAYER_DIED_EVENT: 'if.event.player.died';
 /**
  * Payload of a {@link PLAYER_DIED_EVENT}. Carried on the event's `data` field.
  */
@@ -3821,7 +3821,7 @@ export interface IPlayerDiedPayload {
  */
 import { type RandomService } from '@sharpee/core';
 /** The probabilistic-death hazard's choice point (single yes/no draw). */
-export declare const PROBABILISTIC_DEATH_POINT: import("@sharpee/core").ChoicePoint<"yes" | "no">;
+export declare const PROBABILISTIC_DEATH_POINT: import("@sharpee/core").ChoicePoint<"no" | "yes">;
 /**
  * Whether a probabilistic hazard is lethal this time. One draw on the
  * `stdlib.probabilistic-death.lethal` point's own stream.
@@ -3863,7 +3863,7 @@ import type { IParsedCommand, WorldModel } from '@sharpee/world-model';
  * deterministic short-circuits that sit outside the point and draw nothing
  * (D8).
  */
-export declare const DEADLY_ROOM_LETHAL_POINT: import("@sharpee/core").ChoicePoint<"yes" | "no">;
+export declare const DEADLY_ROOM_LETHAL_POINT: import("@sharpee/core").ChoicePoint<"no" | "yes">;
 /** The generic platform action a lethal deadly-room verb is redirected to. */
 export declare const DEADLY_ROOM_DEATH_ACTION_ID = "if.action.deadly_room_death";
 /** `extras` key carrying the death cause from the transformer to the death action. */
@@ -4246,9 +4246,9 @@ import type { IBlockSource, TextContent } from '@sharpee/text-blocks';
  */
 export declare const STANDARD_CHANNEL_EVENTS: {
     readonly PLAYER_DIED: "if.event.player.died";
-    readonly GAME_WON: "game.won";
-    readonly GAME_LOST: "game.lost";
-    readonly SCORE_CHANGED: "game.score_changed";
+    readonly GAME_WON: 'game.won';
+    readonly GAME_LOST: 'game.lost';
+    readonly SCORE_CHANGED: 'game.score_changed';
 };
 /**
  * Project one text block into a `ProseEntry`. Shared by every prose
@@ -4532,32 +4532,32 @@ export declare const STANDARD_CHANNELS: ReadonlyArray<IOChannel>;
  * and consumers that need string-literal types.
  */
 export declare const STANDARD_CHANNEL_IDS: {
-    readonly ROOM_NAME: "room-name";
-    readonly ROOM_DESCRIPTION: "room-description";
-    readonly ROOM_CONTENTS: "room-contents";
-    readonly ACTION_RESULT: "action-result";
-    readonly ACTION_BLOCKED: "action-blocked";
-    readonly ERROR: "error";
-    readonly GAME_MESSAGE: "game-message";
-    readonly PREFERRED_LAYOUT: "preferred-layout";
-    readonly PROMPT: "prompt";
-    readonly LOCATION: "location";
-    readonly SCORE: "score";
-    readonly TURN: "turn";
-    readonly INFO: "info";
-    readonly IFID: "ifid";
-    readonly PROLOGUE: "prologue";
-    readonly BANNER: "banner";
-    readonly DEATH: "death";
-    readonly ENDGAME: "endgame";
-    readonly STORY_ENDING: "story-ending";
-    readonly SCORE_NOTIFY: "score_notify";
-    readonly LIFECYCLE: "lifecycle";
-    readonly CHARACTER: "character";
-    readonly SCENE: "scene";
-    readonly EXCHANGE_AFFORDANCES: "exchange-affordances";
-    readonly THREAD_AFFORDANCES: "thread-affordances";
-    readonly DIAGNOSTICS: "diagnostics";
+    readonly ROOM_NAME: 'room-name';
+    readonly ROOM_DESCRIPTION: 'room-description';
+    readonly ROOM_CONTENTS: 'room-contents';
+    readonly ACTION_RESULT: 'action-result';
+    readonly ACTION_BLOCKED: 'action-blocked';
+    readonly ERROR: 'error';
+    readonly GAME_MESSAGE: 'game-message';
+    readonly PREFERRED_LAYOUT: 'preferred-layout';
+    readonly PROMPT: 'prompt';
+    readonly LOCATION: 'location';
+    readonly SCORE: 'score';
+    readonly TURN: 'turn';
+    readonly INFO: 'info';
+    readonly IFID: 'ifid';
+    readonly PROLOGUE: 'prologue';
+    readonly BANNER: 'banner';
+    readonly DEATH: 'death';
+    readonly ENDGAME: 'endgame';
+    readonly STORY_ENDING: 'story-ending';
+    readonly SCORE_NOTIFY: 'score_notify';
+    readonly LIFECYCLE: 'lifecycle';
+    readonly CHARACTER: 'character';
+    readonly SCENE: 'scene';
+    readonly EXCHANGE_AFFORDANCES: 'exchange-affordances';
+    readonly THREAD_AFFORDANCES: 'thread-affordances';
+    readonly DIAGNOSTICS: 'diagnostics';
 };
 export type StandardChannelId = (typeof STANDARD_CHANNEL_IDS)[keyof typeof STANDARD_CHANNEL_IDS];
 ```
@@ -4751,19 +4751,19 @@ import type { ISemanticEvent } from '@sharpee/core';
  * ADR-163 §7).
  */
 export declare const MEDIA_EVENT_TYPES: {
-    readonly IMAGE_SHOW: "media.image.show";
-    readonly IMAGE_HIDE: "media.image.hide";
-    readonly IMAGE_PRELOAD: "media.image.preload";
-    readonly SOUND_PLAY: "media.sound.play";
-    readonly MUSIC_PLAY: "media.music.play";
-    readonly MUSIC_STOP: "media.music.stop";
-    readonly AMBIENT_PLAY: "media.ambient.play";
-    readonly AMBIENT_STOP: "media.ambient.stop";
-    readonly ANIMATION_PLAY: "media.animation.play";
-    readonly ANIMATE: "media.animate";
-    readonly TRANSITION: "media.transition";
-    readonly LAYOUT_CONFIGURE: "media.layout.configure";
-    readonly CLEAR: "media.clear";
+    readonly IMAGE_SHOW: 'media.image.show';
+    readonly IMAGE_HIDE: 'media.image.hide';
+    readonly IMAGE_PRELOAD: 'media.image.preload';
+    readonly SOUND_PLAY: 'media.sound.play';
+    readonly MUSIC_PLAY: 'media.music.play';
+    readonly MUSIC_STOP: 'media.music.stop';
+    readonly AMBIENT_PLAY: 'media.ambient.play';
+    readonly AMBIENT_STOP: 'media.ambient.stop';
+    readonly ANIMATION_PLAY: 'media.animation.play';
+    readonly ANIMATE: 'media.animate';
+    readonly TRANSITION: 'media.transition';
+    readonly LAYOUT_CONFIGURE: 'media.layout.configure';
+    readonly CLEAR: 'media.clear';
 };
 export type MediaEventType = (typeof MEDIA_EVENT_TYPES)[keyof typeof MEDIA_EVENT_TYPES];
 /**
@@ -4839,17 +4839,17 @@ export declare const MEDIA_CHANNELS: ReadonlyArray<IOChannel>;
  * Channel id literals for the static media set.
  */
 export declare const MEDIA_CHANNEL_IDS: {
-    readonly IMAGE_PRELOAD: "image:preload";
-    readonly IMAGE_BACKGROUND: "image:background";
-    readonly IMAGE_MAIN: "image:main";
-    readonly IMAGE_OVERLAY: "image:overlay";
-    readonly SOUND: "sound";
-    readonly MUSIC: "music";
-    readonly ANIMATION: "animation";
-    readonly ANIMATE: "animate";
-    readonly TRANSITION: "transition";
-    readonly LAYOUT: "layout";
-    readonly CLEAR: "clear";
+    readonly IMAGE_PRELOAD: 'image:preload';
+    readonly IMAGE_BACKGROUND: 'image:background';
+    readonly IMAGE_MAIN: 'image:main';
+    readonly IMAGE_OVERLAY: 'image:overlay';
+    readonly SOUND: 'sound';
+    readonly MUSIC: 'music';
+    readonly ANIMATION: 'animation';
+    readonly ANIMATE: 'animate';
+    readonly TRANSITION: 'transition';
+    readonly LAYOUT: 'layout';
+    readonly CLEAR: 'clear';
 };
 export type MediaChannelId = (typeof MEDIA_CHANNEL_IDS)[keyof typeof MEDIA_CHANNEL_IDS];
 ```
@@ -4916,7 +4916,7 @@ export declare const audibilityChannel: IOChannel<IAudibilityEvent>;
  * stable bucket.
  */
 export declare const SOUND_CHANNELS: ReadonlyArray<IOChannel>;
-export declare const SOUND_CHANNEL_IDS: readonly ["audibility"];
+export declare const SOUND_CHANNEL_IDS: readonly ['audibility'];
 export type SoundChannelId = typeof SOUND_CHANNEL_IDS[number];
 ```
 

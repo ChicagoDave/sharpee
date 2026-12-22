@@ -14,12 +14,24 @@
  * The pattern is the one packages/chord/tests/removed-forms.test.ts holds the
  * compiler to. The fixture, fixtures/record-citations/cites-a-record.ts.txt,
  * is source the scan is known to fail on.
+ *
+ * The parser is TypeScript 7.1's own API: `typescript/sync` parses the text and
+ * `typescript/ast` tells the nodes apart. The bare `typescript` import holds no
+ * compiler API from 7.0 on.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import {
+  isNoSubstitutionTemplateLiteral,
+  isStringLiteral,
+  isTemplateHead,
+  isTemplateMiddle,
+  isTemplateTail,
+  type Node,
+} from 'typescript/ast';
+import { API } from 'typescript/sync';
+import { afterAll, describe, expect, it } from 'vitest';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SRC = join(here, '..', 'src');
@@ -27,15 +39,24 @@ const SRC = join(here, '..', 'src');
 /** A reference an author cannot follow: a decision-record number or a design-record name. */
 const CITATION = /ADR-\d+|\bGH #\d+|\bratchet\b|\bgiven \d|ownership package|grammar log|\bDecision \d/;
 
+/** One compiler for the suite's parses, closed when the suite ends. */
+const api = new API();
+afterAll(() => api.close());
+
 /** Every string and template literal in a source text, comments and regex literals excluded. */
 function literalsOf(source: string): string[] {
   const literals: string[] = [];
-  const visit = (node: ts.Node): void => {
-    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) literals.push(node.text);
-    else if (ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) literals.push(node.text);
-    ts.forEachChild(node, visit);
+  const visit = (node: Node): void => {
+    if (isStringLiteral(node) || isNoSubstitutionTemplateLiteral(node)) literals.push(node.text);
+    else if (isTemplateHead(node) || isTemplateMiddle(node) || isTemplateTail(node)) literals.push(node.text);
+    node.forEachChild(visit);
   };
-  visit(ts.createSourceFile('scanned.ts', source, ts.ScriptTarget.ES2022, true));
+  const retained = api.createSourceFile('scanned.ts', source);
+  try {
+    visit(retained.sourceFile);
+  } finally {
+    retained.dispose();
+  }
   return literals;
 }
 

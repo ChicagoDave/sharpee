@@ -14,99 +14,99 @@ Domain events, contracts, grammar system, language/parser provider interfaces.
  * Extensions can add their own events using namespaced identifiers.
  */
 export declare const IFEvents: {
-    readonly TAKEN: "taken";
-    readonly DROPPED: "dropped";
-    readonly MOVED: "moved";
-    readonly EXAMINED: "examined";
-    readonly PUT_IN: "put_in";
-    readonly PUT_ON: "put_on";
-    readonly REMOVED_FROM: "removed_from";
-    readonly ITEM_PUT_ON: "item_put_on";
-    readonly ITEM_REMOVED_FROM: "item_removed_from";
-    readonly CONTAINER_EMPTIED: "container_emptied";
-    readonly CONTAINER_NOT_OPEN: "container_not_open";
-    readonly NOT_A_CONTAINER: "not_a_container";
-    readonly NOT_A_SUPPORTER: "not_a_supporter";
-    readonly DOESNT_FIT: "doesnt_fit";
-    readonly OPENED: "opened";
-    readonly CLOSED: "closed";
-    readonly NOT_OPENABLE: "not_openable";
-    readonly LOCKED: "locked";
-    readonly UNLOCKED: "unlocked";
-    readonly CONTAINER_LOCKED: "container_locked";
-    readonly CONTAINER_UNLOCKED: "container_unlocked";
-    readonly ALREADY_LOCKED: "already_locked";
-    readonly ALREADY_UNLOCKED: "already_unlocked";
-    readonly UNLOCK_FAILED: "unlock_failed";
-    readonly NOT_LOCKABLE: "not_lockable";
-    readonly SWITCHED_ON: "switched_on";
-    readonly SWITCHED_OFF: "switched_off";
-    readonly DEVICE_SWITCHED_ON: "device_switched_on";
-    readonly DEVICE_SWITCHED_OFF: "device_switched_off";
-    readonly DEVICE_ACTIVATED: "device_activated";
-    readonly WORN: "worn";
-    readonly REMOVED: "removed";
-    readonly EATEN: "eaten";
-    readonly DRUNK: "drunk";
-    readonly ITEM_EATEN: "item_eaten";
-    readonly ITEM_DRUNK: "item_drunk";
-    readonly ITEM_DESTROYED: "item_destroyed";
-    readonly ACTOR_MOVED: "actor_moved";
-    readonly ACTOR_ENTERED: "actor_entered";
-    readonly ACTOR_EXITED: "actor_exited";
-    readonly MOVEMENT_BLOCKED: "movement_blocked";
-    readonly ENTERED: "entered";
-    readonly EXITED: "exited";
-    readonly EVACUATED: "evacuated";
-    readonly CLIMBED: "climbed";
-    readonly ROOM_ENTERED: "room_entered";
-    readonly ROOM_EXITED: "room_exited";
-    readonly ROOM_DESCRIBED: "room_described";
-    readonly ROOM_FIRST_ENTERED: "room_first_entered";
-    readonly ROOM_ILLUMINATED: "room_illuminated";
-    readonly ROOM_DARKENED: "room_darkened";
-    readonly NEW_EXIT_REVEALED: "new_exit_revealed";
-    readonly LIGHT_CHANGED: "light_changed";
-    readonly LOCATION_ILLUMINATED: "location_illuminated";
-    readonly LOCATION_DARKENED: "location_darkened";
-    readonly FUEL_DEPLETED: "fuel_depleted";
-    readonly FUEL_LOW: "fuel_low";
-    readonly REFUELED: "refueled";
-    readonly READ: "read";
-    readonly SEARCHED: "searched";
-    readonly LISTENED: "listened";
-    readonly SMELLED: "smelled";
-    readonly TOUCHED: "touched";
-    readonly GIVEN: "given";
-    readonly SHOWN: "shown";
-    readonly THROWN: "thrown";
-    readonly PUSHED: "pushed";
-    readonly PULLED: "pulled";
-    readonly TURNED: "turned";
-    readonly USED: "used";
-    readonly CUSTOM_MESSAGE: "custom_message";
-    readonly VISIBILITY_CHANGED: "visibility_changed";
-    readonly ACTION_PREVENTED: "action_prevented";
-    readonly ACTION_FAILED: "action_failed";
-    readonly ACTION_SUCCEEDED: "action_succeeded";
-    readonly WAITED: "waited";
-    readonly SCORE_DISPLAYED: "score_displayed";
-    readonly HELP_DISPLAYED: "help_displayed";
-    readonly ABOUT_DISPLAYED: "about_displayed";
-    readonly SCORE_GAINED: "if.event.score_gained";
-    readonly SCORE_LOST: "if.event.score_lost";
-    readonly BAND_CROSSED: "if.event.band_crossed";
+    readonly TAKEN: 'taken';
+    readonly DROPPED: 'dropped';
+    readonly MOVED: 'moved';
+    readonly EXAMINED: 'examined';
+    readonly PUT_IN: 'put_in';
+    readonly PUT_ON: 'put_on';
+    readonly REMOVED_FROM: 'removed_from';
+    readonly ITEM_PUT_ON: 'item_put_on';
+    readonly ITEM_REMOVED_FROM: 'item_removed_from';
+    readonly CONTAINER_EMPTIED: 'container_emptied';
+    readonly CONTAINER_NOT_OPEN: 'container_not_open';
+    readonly NOT_A_CONTAINER: 'not_a_container';
+    readonly NOT_A_SUPPORTER: 'not_a_supporter';
+    readonly DOESNT_FIT: 'doesnt_fit';
+    readonly OPENED: 'opened';
+    readonly CLOSED: 'closed';
+    readonly NOT_OPENABLE: 'not_openable';
+    readonly LOCKED: 'locked';
+    readonly UNLOCKED: 'unlocked';
+    readonly CONTAINER_LOCKED: 'container_locked';
+    readonly CONTAINER_UNLOCKED: 'container_unlocked';
+    readonly ALREADY_LOCKED: 'already_locked';
+    readonly ALREADY_UNLOCKED: 'already_unlocked';
+    readonly UNLOCK_FAILED: 'unlock_failed';
+    readonly NOT_LOCKABLE: 'not_lockable';
+    readonly SWITCHED_ON: 'switched_on';
+    readonly SWITCHED_OFF: 'switched_off';
+    readonly DEVICE_SWITCHED_ON: 'device_switched_on';
+    readonly DEVICE_SWITCHED_OFF: 'device_switched_off';
+    readonly DEVICE_ACTIVATED: 'device_activated';
+    readonly WORN: 'worn';
+    readonly REMOVED: 'removed';
+    readonly EATEN: 'eaten';
+    readonly DRUNK: 'drunk';
+    readonly ITEM_EATEN: 'item_eaten';
+    readonly ITEM_DRUNK: 'item_drunk';
+    readonly ITEM_DESTROYED: 'item_destroyed';
+    readonly ACTOR_MOVED: 'actor_moved';
+    readonly ACTOR_ENTERED: 'actor_entered';
+    readonly ACTOR_EXITED: 'actor_exited';
+    readonly MOVEMENT_BLOCKED: 'movement_blocked';
+    readonly ENTERED: 'entered';
+    readonly EXITED: 'exited';
+    readonly EVACUATED: 'evacuated';
+    readonly CLIMBED: 'climbed';
+    readonly ROOM_ENTERED: 'room_entered';
+    readonly ROOM_EXITED: 'room_exited';
+    readonly ROOM_DESCRIBED: 'room_described';
+    readonly ROOM_FIRST_ENTERED: 'room_first_entered';
+    readonly ROOM_ILLUMINATED: 'room_illuminated';
+    readonly ROOM_DARKENED: 'room_darkened';
+    readonly NEW_EXIT_REVEALED: 'new_exit_revealed';
+    readonly LIGHT_CHANGED: 'light_changed';
+    readonly LOCATION_ILLUMINATED: 'location_illuminated';
+    readonly LOCATION_DARKENED: 'location_darkened';
+    readonly FUEL_DEPLETED: 'fuel_depleted';
+    readonly FUEL_LOW: 'fuel_low';
+    readonly REFUELED: 'refueled';
+    readonly READ: 'read';
+    readonly SEARCHED: 'searched';
+    readonly LISTENED: 'listened';
+    readonly SMELLED: 'smelled';
+    readonly TOUCHED: 'touched';
+    readonly GIVEN: 'given';
+    readonly SHOWN: 'shown';
+    readonly THROWN: 'thrown';
+    readonly PUSHED: 'pushed';
+    readonly PULLED: 'pulled';
+    readonly TURNED: 'turned';
+    readonly USED: 'used';
+    readonly CUSTOM_MESSAGE: 'custom_message';
+    readonly VISIBILITY_CHANGED: 'visibility_changed';
+    readonly ACTION_PREVENTED: 'action_prevented';
+    readonly ACTION_FAILED: 'action_failed';
+    readonly ACTION_SUCCEEDED: 'action_succeeded';
+    readonly WAITED: 'waited';
+    readonly SCORE_DISPLAYED: 'score_displayed';
+    readonly HELP_DISPLAYED: 'help_displayed';
+    readonly ABOUT_DISPLAYED: 'about_displayed';
+    readonly SCORE_GAINED: 'if.event.score_gained';
+    readonly SCORE_LOST: 'if.event.score_lost';
+    readonly BAND_CROSSED: 'if.event.band_crossed';
 };
 export type IFEventType = typeof IFEvents[keyof typeof IFEvents];
 /**
  * Event categories for filtering and handling
  */
 export declare const IFEventCategory: {
-    readonly MANIPULATION: "manipulation";
-    readonly MOVEMENT: "movement";
-    readonly STATE_CHANGE: "state_change";
-    readonly PERCEPTION: "perception";
-    readonly META: "meta";
+    readonly MANIPULATION: 'manipulation';
+    readonly MOVEMENT: 'movement';
+    readonly STATE_CHANGE: 'state_change';
+    readonly PERCEPTION: 'perception';
+    readonly META: 'meta';
 };
 export type IFEventCategoryType = typeof IFEventCategory[keyof typeof IFEventCategory];
 /**
@@ -1225,17 +1225,17 @@ export {};
  * Part of speech categories
  */
 export declare const PartOfSpeech: {
-    readonly VERB: "verb";
-    readonly NOUN: "noun";
-    readonly ADJECTIVE: "adjective";
-    readonly PREPOSITION: "preposition";
-    readonly ARTICLE: "article";
-    readonly PRONOUN: "pronoun";
-    readonly DIRECTION: "direction";
-    readonly SPECIAL: "special";
-    readonly DETERMINER: "determiner";
-    readonly CONJUNCTION: "conjunction";
-    readonly NUMBER: "number";
+    readonly VERB: 'verb';
+    readonly NOUN: 'noun';
+    readonly ADJECTIVE: 'adjective';
+    readonly PREPOSITION: 'preposition';
+    readonly ARTICLE: 'article';
+    readonly PRONOUN: 'pronoun';
+    readonly DIRECTION: 'direction';
+    readonly SPECIAL: 'special';
+    readonly DETERMINER: 'determiner';
+    readonly CONJUNCTION: 'conjunction';
+    readonly NUMBER: 'number';
 };
 export type PartOfSpeech = typeof PartOfSpeech[keyof typeof PartOfSpeech];
 /**
@@ -2674,7 +2674,7 @@ export declare const PREFERRED_LAYOUT_CHANNEL = "preferred-layout";
  * Order is registration order, not render order — render order is
  * per-turn and rides `preferred-layout`.
  */
-export declare const PROSE_CHANNEL_IDS: readonly ["room-name", "room-description", "room-contents", "action-result", "action-blocked", "error", "game-message"];
+export declare const PROSE_CHANNEL_IDS: readonly ['room-name', 'room-description', 'room-contents', 'action-result', 'action-blocked', 'error', 'game-message'];
 /** One of the platform's prose channel ids. */
 export type ProseChannelId = (typeof PROSE_CHANNEL_IDS)[number];
 /**
@@ -3182,14 +3182,14 @@ export declare const SOUND_EVENT_TYPES: {
      * the engine's sound stage gathers every such event of the turn into the
      * sound buffer, beside the sounds actions emit through `context.emitSound`.
      */
-    readonly EMITTED: "sound.emitted";
+    readonly EMITTED: 'sound.emitted';
     /**
      * A listener perceived a propagated sound. Event `data` is an
      * `IAudibilityEvent` (per-listener tier, source-room, optional
      * crossing wall, content if content-bearing). The sound stage applies
      * these through the world's event handlers, so a listener can react.
      */
-    readonly AUDIBILITY_HEARD: "sound.audibility.heard";
+    readonly AUDIBILITY_HEARD: 'sound.audibility.heard';
 };
 export type SoundEventType = typeof SOUND_EVENT_TYPES[keyof typeof SOUND_EVENT_TYPES];
 /**
@@ -3958,9 +3958,9 @@ export declare function extractSnippetMarkers(text: string): string[];
 /** Semantic event types emitted when a story ends. */
 export declare const StoryEndingEvents: {
     /** The player has won (`win` in Chord; `story.victory` by convention). */
-    readonly VICTORY: "story.victory";
+    readonly VICTORY: 'story.victory';
     /** The player has lost (`lose` in Chord; `story.defeat` by convention). */
-    readonly DEFEAT: "story.defeat";
+    readonly DEFEAT: 'story.defeat';
 };
 /** How a story ended. */
 export type StoryEndingKind = 'victory' | 'defeat';

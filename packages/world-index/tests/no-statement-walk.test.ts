@@ -5,31 +5,52 @@
  * `branches.ts` and `story.ts` read a statement's own key by right and are not
  * looked at.
  *
+ * The syntax is read with TypeScript 7.1's own API: `typescript/sync` parses
+ * the file and `typescript/ast` tells the nodes apart. The bare `typescript`
+ * import holds no compiler API from 7.0 on.
+ *
  * Public interface: test suite only.
  * Owner context: @sharpee/world-index tests.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import {
+  isElementAccessExpression,
+  isNoSubstitutionTemplateLiteral,
+  isPropertyAccessExpression,
+  isStringLiteral,
+  type Node,
+} from 'typescript/ast';
+import { API } from 'typescript/sync';
+import { afterAll, describe, expect, it } from 'vitest';
 
 /** The statement's phrase key, and the properties a walk of a story's statements starts from. */
 const STATEMENT_PROPERTIES = new Set(['phraseKey', 'onClauses', 'topics', 'actions', 'body', 'sequences', 'timers']);
 
+/** One compiler for the suite's parses, closed when the suite ends. */
+const api = new API();
+afterAll(() => api.close());
+
 /** What one file reads of the story's statements, as `.name`, each once. */
 function statementReads(path: string): string[] {
   const file = fileURLToPath(new URL(path, import.meta.url));
-  const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+  const retained = api.createSourceFile(file, readFileSync(file, 'utf8'));
   const found = new Set<string>();
-  const visit = (node: ts.Node): void => {
-    if (ts.isPropertyAccessExpression(node) && STATEMENT_PROPERTIES.has(node.name.text)) found.add(`.${node.name.text}`);
-    if (ts.isElementAccessExpression(node) && ts.isStringLiteralLike(node.argumentExpression)) {
-      const name = node.argumentExpression.text;
-      if (STATEMENT_PROPERTIES.has(name)) found.add(`.${name}`);
+  const visit = (node: Node): void => {
+    if (isPropertyAccessExpression(node) && STATEMENT_PROPERTIES.has(node.name.text)) found.add(`.${node.name.text}`);
+    if (isElementAccessExpression(node)) {
+      const argument = node.argumentExpression;
+      if (isStringLiteral(argument) || isNoSubstitutionTemplateLiteral(argument)) {
+        if (STATEMENT_PROPERTIES.has(argument.text)) found.add(`.${argument.text}`);
+      }
     }
-    ts.forEachChild(node, visit);
+    node.forEachChild(visit);
   };
-  visit(source);
+  try {
+    visit(retained.sourceFile);
+  } finally {
+    retained.dispose();
+  }
   return [...found].sort();
 }
 

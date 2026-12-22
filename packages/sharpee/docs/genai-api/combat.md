@@ -147,34 +147,34 @@ export declare function applyCombatResult(target: IFEntity, result: CombatResult
  * Message IDs for combat events
  */
 export declare const CombatMessages: {
-    readonly ATTACK_MISSED: "combat.attack.missed";
-    readonly ATTACK_HIT: "combat.attack.hit";
-    readonly ATTACK_HIT_LIGHT: "combat.attack.hit_light";
-    readonly ATTACK_HIT_HEAVY: "combat.attack.hit_heavy";
-    readonly ATTACK_KNOCKED_OUT: "combat.attack.knocked_out";
-    readonly ATTACK_KILLED: "combat.attack.killed";
-    readonly DEFEND_BLOCKED: "combat.defend.blocked";
-    readonly DEFEND_PARRIED: "combat.defend.parried";
-    readonly DEFEND_DODGED: "combat.defend.dodged";
-    readonly HEALTH_HEALTHY: "combat.health.healthy";
-    readonly HEALTH_WOUNDED: "combat.health.wounded";
-    readonly HEALTH_BADLY_WOUNDED: "combat.health.badly_wounded";
-    readonly HEALTH_NEAR_DEATH: "combat.health.near_death";
-    readonly HEALTH_UNCONSCIOUS: "combat.health.unconscious";
-    readonly HEALTH_DEAD: "combat.health.dead";
-    readonly SWORD_GLOWS: "combat.special.sword_glows";
-    readonly SWORD_STOPS_GLOWING: "combat.special.sword_stops_glowing";
-    readonly BLESSED_WEAPON_EFFECT: "combat.special.blessed_weapon";
-    readonly CANNOT_ATTACK: "combat.cannot_attack";
-    readonly ALREADY_DEAD: "combat.already_dead";
-    readonly NOT_HOSTILE: "combat.not_hostile";
-    readonly NO_TARGET: "combat.no_target";
-    readonly TARGET_UNCONSCIOUS: "combat.target_unconscious";
-    readonly NEED_WEAPON: "combat.need_weapon";
-    readonly COMBAT_STARTED: "combat.started";
-    readonly COMBAT_ENDED: "combat.ended";
-    readonly PLAYER_DIED: "combat.player_died";
-    readonly PLAYER_RESURRECTED: "combat.player_resurrected";
+    readonly ATTACK_MISSED: 'combat.attack.missed';
+    readonly ATTACK_HIT: 'combat.attack.hit';
+    readonly ATTACK_HIT_LIGHT: 'combat.attack.hit_light';
+    readonly ATTACK_HIT_HEAVY: 'combat.attack.hit_heavy';
+    readonly ATTACK_KNOCKED_OUT: 'combat.attack.knocked_out';
+    readonly ATTACK_KILLED: 'combat.attack.killed';
+    readonly DEFEND_BLOCKED: 'combat.defend.blocked';
+    readonly DEFEND_PARRIED: 'combat.defend.parried';
+    readonly DEFEND_DODGED: 'combat.defend.dodged';
+    readonly HEALTH_HEALTHY: 'combat.health.healthy';
+    readonly HEALTH_WOUNDED: 'combat.health.wounded';
+    readonly HEALTH_BADLY_WOUNDED: 'combat.health.badly_wounded';
+    readonly HEALTH_NEAR_DEATH: 'combat.health.near_death';
+    readonly HEALTH_UNCONSCIOUS: 'combat.health.unconscious';
+    readonly HEALTH_DEAD: 'combat.health.dead';
+    readonly SWORD_GLOWS: 'combat.special.sword_glows';
+    readonly SWORD_STOPS_GLOWING: 'combat.special.sword_stops_glowing';
+    readonly BLESSED_WEAPON_EFFECT: 'combat.special.blessed_weapon';
+    readonly CANNOT_ATTACK: 'combat.cannot_attack';
+    readonly ALREADY_DEAD: 'combat.already_dead';
+    readonly NOT_HOSTILE: 'combat.not_hostile';
+    readonly NO_TARGET: 'combat.no_target';
+    readonly TARGET_UNCONSCIOUS: 'combat.target_unconscious';
+    readonly NEED_WEAPON: 'combat.need_weapon';
+    readonly COMBAT_STARTED: 'combat.started';
+    readonly COMBAT_ENDED: 'combat.ended';
+    readonly PLAYER_DIED: 'combat.player_died';
+    readonly PLAYER_RESURRECTED: 'combat.player_resurrected';
 };
 /**
  * Type for combat message IDs

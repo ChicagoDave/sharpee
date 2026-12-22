@@ -32,6 +32,10 @@ Once `./repokit` is built these steps are never needed again — `./repokit clea
 2026-07-28). `clean` preserves repokit's own `dist/`, and repokit loads
 `@sharpee/devkit` only for `--browser`/`--playground`.
 
+After a TypeScript or tsf upgrade, build once from clean: `pnpm -r run clean`,
+delete `.tsf-cache/`, then the three cold-start steps above. tsf's cache does not
+record which compiler wrote its output (done this way on 2026-12-21).
+
 ## Commands
 
 ```bash

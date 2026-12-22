@@ -2037,7 +2037,7 @@ export declare function classifyChange(changedPath: string, watchedTranscripts: 
 export declare class BlessPolicy {
     private readonly promptBless?;
     private blessAll;
-    constructor(promptBless?: ((transcriptPath: string) => Promise<"y" | "n" | "all">) | undefined);
+    constructor(promptBless?: ((transcriptPath: string) => Promise<'y' | 'n' | 'all'>) | undefined);
     decide(transcriptPath: string): Promise<boolean>;
 }
 /** Host-supplied callbacks: run one transcript (all its matrix seeds), log. */

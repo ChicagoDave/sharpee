@@ -18,7 +18,7 @@
 #
 # Nothing in this repo needs a global tsc — every package resolves its own.
 # This upgrades rather than removes it, so that anything ELSE on the host
-# expecting `tsc` on PATH keeps working, and pins it to the same 5.9.3 the
+# expecting `tsc` on PATH keeps working, and pins it to the same 7.1.2 the
 # workspace resolves, so a stray PATH resolution now produces byte-identical
 # output to a workspace one instead of silently different output.
 #
@@ -29,7 +29,7 @@
 #
 set -euo pipefail
 
-TARGET_VERSION=5.9.3
+TARGET_VERSION=7.1.2
 PREFIX=/usr/local
 
 if [ "$(id -u)" -ne 0 ]; then

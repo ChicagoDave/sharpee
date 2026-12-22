@@ -415,27 +415,27 @@ export declare class EntityStore {
  */
 export declare const EntityType: {
     /** A location in the game world */
-    readonly ROOM: "room";
+    readonly ROOM: 'room';
     /** A doorway or portal between rooms */
-    readonly DOOR: "door";
+    readonly DOOR: 'door';
     /** A generic takeable object */
-    readonly ITEM: "item";
+    readonly ITEM: 'item';
     /** A character (NPC or player) */
-    readonly ACTOR: "actor";
+    readonly ACTOR: 'actor';
     /** An object that can contain other objects */
-    readonly CONTAINER: "container";
+    readonly CONTAINER: 'container';
     /** An object that can support other objects on top */
-    readonly SUPPORTER: "supporter";
+    readonly SUPPORTER: 'supporter';
     /** Fixed decorative objects that can't be taken */
-    readonly SCENERY: "scenery";
+    readonly SCENERY: 'scenery';
     /** A physical adjacency between two rooms (ADR-173) */
-    readonly WALL: "wall";
+    readonly WALL: 'wall';
     /** A geographic grouping of rooms (ADR-149) */
-    readonly REGION: "region";
+    readonly REGION: 'region';
     /** A temporal phase of the story (ADR-149) */
-    readonly SCENE: "scene";
+    readonly SCENE: 'scene';
     /** Generic object type (default) */
-    readonly OBJECT: "object";
+    readonly OBJECT: 'object';
 };
 /**
  * Type representing valid entity types
@@ -1565,50 +1565,50 @@ export declare class HealthBehavior extends Behavior {
  * The language layer maps these to appropriate messages.
  */
 export declare const ActionFailureReason: {
-    readonly NOT_VISIBLE: "not_visible";
-    readonly NOT_REACHABLE: "not_reachable";
-    readonly NOT_IN_SCOPE: "not_in_scope";
-    readonly FIXED_IN_PLACE: "fixed_in_place";
-    readonly ALREADY_OPEN: "already_open";
-    readonly ALREADY_CLOSED: "already_closed";
-    readonly NOT_OPENABLE: "not_openable";
-    readonly LOCKED: "locked";
-    readonly NOT_LOCKABLE: "not_lockable";
-    readonly ALREADY_LOCKED: "already_locked";
-    readonly ALREADY_UNLOCKED: "already_unlocked";
-    readonly CONTAINER_FULL: "container_full";
-    readonly CONTAINER_CLOSED: "container_closed";
-    readonly NOT_A_CONTAINER: "not_a_container";
-    readonly NOT_A_SUPPORTER: "not_a_supporter";
-    readonly ALREADY_IN_CONTAINER: "already_in_container";
-    readonly NOT_WEARABLE: "not_wearable";
-    readonly ALREADY_WEARING: "already_wearing";
-    readonly NOT_WEARING: "not_wearing";
-    readonly WORN_BY_OTHER: "worn_by_other";
-    readonly TOO_HEAVY: "too_heavy";
-    readonly CARRYING_TOO_MUCH: "carrying_too_much";
-    readonly WRONG_KEY: "wrong_key";
-    readonly NO_KEY_SPECIFIED: "no_key_specified";
-    readonly NOT_A_KEY: "not_a_key";
-    readonly ALREADY_ON: "already_on";
-    readonly ALREADY_OFF: "already_off";
-    readonly NOT_SWITCHABLE: "not_switchable";
-    readonly NO_POWER: "no_power";
-    readonly NO_EXIT_THAT_WAY: "no_exit_that_way";
-    readonly CANT_GO_THAT_WAY: "cant_go_that_way";
-    readonly DOOR_CLOSED: "door_closed";
-    readonly DOOR_LOCKED: "door_locked";
-    readonly CANT_DO_THAT: "cant_do_that";
-    readonly NOT_IMPLEMENTED: "not_implemented";
-    readonly INVALID_TARGET: "invalid_target";
-    readonly NOTHING_HAPPENS: "nothing_happens";
-    readonly ACTOR_CANT_SEE: "actor_cant_see";
-    readonly ACTOR_CANT_REACH: "actor_cant_reach";
-    readonly ACTOR_BUSY: "actor_busy";
-    readonly NOT_EDIBLE: "not_edible";
-    readonly NOTHING_LEFT: "nothing_left";
-    readonly NOT_READABLE: "not_readable";
-    readonly NOTHING_WRITTEN: "nothing_written";
+    readonly NOT_VISIBLE: 'not_visible';
+    readonly NOT_REACHABLE: 'not_reachable';
+    readonly NOT_IN_SCOPE: 'not_in_scope';
+    readonly FIXED_IN_PLACE: 'fixed_in_place';
+    readonly ALREADY_OPEN: 'already_open';
+    readonly ALREADY_CLOSED: 'already_closed';
+    readonly NOT_OPENABLE: 'not_openable';
+    readonly LOCKED: 'locked';
+    readonly NOT_LOCKABLE: 'not_lockable';
+    readonly ALREADY_LOCKED: 'already_locked';
+    readonly ALREADY_UNLOCKED: 'already_unlocked';
+    readonly CONTAINER_FULL: 'container_full';
+    readonly CONTAINER_CLOSED: 'container_closed';
+    readonly NOT_A_CONTAINER: 'not_a_container';
+    readonly NOT_A_SUPPORTER: 'not_a_supporter';
+    readonly ALREADY_IN_CONTAINER: 'already_in_container';
+    readonly NOT_WEARABLE: 'not_wearable';
+    readonly ALREADY_WEARING: 'already_wearing';
+    readonly NOT_WEARING: 'not_wearing';
+    readonly WORN_BY_OTHER: 'worn_by_other';
+    readonly TOO_HEAVY: 'too_heavy';
+    readonly CARRYING_TOO_MUCH: 'carrying_too_much';
+    readonly WRONG_KEY: 'wrong_key';
+    readonly NO_KEY_SPECIFIED: 'no_key_specified';
+    readonly NOT_A_KEY: 'not_a_key';
+    readonly ALREADY_ON: 'already_on';
+    readonly ALREADY_OFF: 'already_off';
+    readonly NOT_SWITCHABLE: 'not_switchable';
+    readonly NO_POWER: 'no_power';
+    readonly NO_EXIT_THAT_WAY: 'no_exit_that_way';
+    readonly CANT_GO_THAT_WAY: 'cant_go_that_way';
+    readonly DOOR_CLOSED: 'door_closed';
+    readonly DOOR_LOCKED: 'door_locked';
+    readonly CANT_DO_THAT: 'cant_do_that';
+    readonly NOT_IMPLEMENTED: 'not_implemented';
+    readonly INVALID_TARGET: 'invalid_target';
+    readonly NOTHING_HAPPENS: 'nothing_happens';
+    readonly ACTOR_CANT_SEE: 'actor_cant_see';
+    readonly ACTOR_CANT_REACH: 'actor_cant_reach';
+    readonly ACTOR_BUSY: 'actor_busy';
+    readonly NOT_EDIBLE: 'not_edible';
+    readonly NOTHING_LEFT: 'nothing_left';
+    readonly NOT_READABLE: 'not_readable';
+    readonly NOTHING_WRITTEN: 'nothing_written';
 };
 export type ActionFailureReasonType = typeof ActionFailureReason[keyof typeof ActionFailureReason];
 ```
@@ -1623,18 +1623,18 @@ export type ActionFailureReasonType = typeof ActionFailureReason[keyof typeof Ac
  * The parser owns the mapping from English words to these constants.
  */
 export declare const Direction: {
-    readonly NORTH: "NORTH";
-    readonly SOUTH: "SOUTH";
-    readonly EAST: "EAST";
-    readonly WEST: "WEST";
-    readonly NORTHEAST: "NORTHEAST";
-    readonly NORTHWEST: "NORTHWEST";
-    readonly SOUTHEAST: "SOUTHEAST";
-    readonly SOUTHWEST: "SOUTHWEST";
-    readonly UP: "UP";
-    readonly DOWN: "DOWN";
-    readonly IN: "IN";
-    readonly OUT: "OUT";
+    readonly NORTH: 'NORTH';
+    readonly SOUTH: 'SOUTH';
+    readonly EAST: 'EAST';
+    readonly WEST: 'WEST';
+    readonly NORTHEAST: 'NORTHEAST';
+    readonly NORTHWEST: 'NORTHWEST';
+    readonly SOUTHEAST: 'SOUTHEAST';
+    readonly SOUTHWEST: 'SOUTHWEST';
+    readonly UP: 'UP';
+    readonly DOWN: 'DOWN';
+    readonly IN: 'IN';
+    readonly OUT: 'OUT';
 };
 export type DirectionType = typeof Direction[keyof typeof Direction];
 /**
@@ -2127,63 +2127,63 @@ export declare class TraitRegistry {
  * Trait types as a const object for extensibility
  */
 export declare const TraitType: {
-    readonly IDENTITY: "identity";
-    readonly CONTAINER: "container";
-    readonly SUPPORTER: "supporter";
-    readonly ROOM: "room";
-    readonly WEARABLE: "wearable";
-    readonly EDIBLE: "edible";
-    readonly SCENERY: "scenery";
+    readonly IDENTITY: 'identity';
+    readonly CONTAINER: 'container';
+    readonly SUPPORTER: 'supporter';
+    readonly ROOM: 'room';
+    readonly WEARABLE: 'wearable';
+    readonly EDIBLE: 'edible';
+    readonly SCENERY: 'scenery';
     /** Sees in the dark (ADR-328 D5) — presence is the fact */
-    readonly NIGHT_VISION: "if.trait.night_vision";
+    readonly NIGHT_VISION: 'if.trait.night_vision';
     /** Present in many rooms (ADR-374 D1) */
-    readonly BACKDROP: "if.trait.backdrop";
+    readonly BACKDROP: 'if.trait.backdrop';
     /** Smells, and how strongly (ADR-392 D5) */
-    readonly SCENT: "if.trait.scent";
+    readonly SCENT: 'if.trait.scent';
     /** Sounds, and how loud (ADR-392 D5) */
-    readonly SOUNDING: "if.trait.sounding";
-    readonly OPENABLE: "openable";
-    readonly LOCKABLE: "lockable";
-    readonly CUTTABLE: "cuttable";
-    readonly DIGGABLE: "diggable";
-    readonly FLAMMABLE: "flammable";
-    readonly PURCHASABLE: "purchasable";
-    readonly SWITCHABLE: "switchable";
-    readonly READABLE: "readable";
-    readonly LIGHT_SOURCE: "lightSource";
-    readonly PULLABLE: "pullable";
-    readonly ATTACHED: "attached";
-    readonly PUSHABLE: "pushable";
-    readonly BUTTON: "button";
-    readonly MOVEABLE_SCENERY: "moveableScenery";
-    readonly DOOR: "door";
-    readonly CLIMBABLE: "climbable";
-    readonly REGION: "region";
-    readonly SCENE: "scene";
-    readonly ACTOR: "actor";
-    readonly WEAPON: "weapon";
-    readonly BREAKABLE: "breakable";
-    readonly DESTRUCTIBLE: "destructible";
-    readonly COMBATANT: "combatant";
-    readonly EQUIPPED: "equipped";
-    readonly HEALTH: "health";
-    readonly DEADLY_ROOM: "deadlyRoom";
-    readonly NPC: "npc";
-    readonly OPEN_INVENTORY: "openInventory";
-    readonly CHARACTER_MODEL: "characterModel";
-    readonly VEHICLE: "vehicle";
-    readonly ABOARD: "aboard";
-    readonly ENTERABLE: "enterable";
-    readonly EXPANSE: "expanse";
-    readonly FLOATING: "floating";
-    readonly SIGHT: "sight";
-    readonly LANDMARK: "landmark";
-    readonly CONCEALMENT: "if.trait.concealment";
-    readonly CONCEALED_STATE: "if.trait.concealed_state";
-    readonly ACOUSTIC: "if.trait.acoustic";
-    readonly ACOUSTIC_DAMPENER: "if.trait.acoustic_dampener";
-    readonly LISTENER: "if.trait.listener";
-    readonly STORY_INFO: "storyInfo";
+    readonly SOUNDING: 'if.trait.sounding';
+    readonly OPENABLE: 'openable';
+    readonly LOCKABLE: 'lockable';
+    readonly CUTTABLE: 'cuttable';
+    readonly DIGGABLE: 'diggable';
+    readonly FLAMMABLE: 'flammable';
+    readonly PURCHASABLE: 'purchasable';
+    readonly SWITCHABLE: 'switchable';
+    readonly READABLE: 'readable';
+    readonly LIGHT_SOURCE: 'lightSource';
+    readonly PULLABLE: 'pullable';
+    readonly ATTACHED: 'attached';
+    readonly PUSHABLE: 'pushable';
+    readonly BUTTON: 'button';
+    readonly MOVEABLE_SCENERY: 'moveableScenery';
+    readonly DOOR: 'door';
+    readonly CLIMBABLE: 'climbable';
+    readonly REGION: 'region';
+    readonly SCENE: 'scene';
+    readonly ACTOR: 'actor';
+    readonly WEAPON: 'weapon';
+    readonly BREAKABLE: 'breakable';
+    readonly DESTRUCTIBLE: 'destructible';
+    readonly COMBATANT: 'combatant';
+    readonly EQUIPPED: 'equipped';
+    readonly HEALTH: 'health';
+    readonly DEADLY_ROOM: 'deadlyRoom';
+    readonly NPC: 'npc';
+    readonly OPEN_INVENTORY: 'openInventory';
+    readonly CHARACTER_MODEL: 'characterModel';
+    readonly VEHICLE: 'vehicle';
+    readonly ABOARD: 'aboard';
+    readonly ENTERABLE: 'enterable';
+    readonly EXPANSE: 'expanse';
+    readonly FLOATING: 'floating';
+    readonly SIGHT: 'sight';
+    readonly LANDMARK: 'landmark';
+    readonly CONCEALMENT: 'if.trait.concealment';
+    readonly CONCEALED_STATE: 'if.trait.concealed_state';
+    readonly ACOUSTIC: 'if.trait.acoustic';
+    readonly ACOUSTIC_DAMPENER: 'if.trait.acoustic_dampener';
+    readonly LISTENER: 'if.trait.listener';
+    readonly STORY_INFO: 'storyInfo';
 };
 /**
  * Type for trait type values
@@ -2193,9 +2193,9 @@ export type TraitType = typeof TraitType[keyof typeof TraitType];
  * Trait categories for organization
  */
 export declare const TraitCategory: {
-    readonly STANDARD: "standard";
-    readonly INTERACTIVE: "interactive";
-    readonly ADVANCED: "advanced";
+    readonly STANDARD: 'standard';
+    readonly INTERACTIVE: 'interactive';
+    readonly ADVANCED: 'advanced';
 };
 /**
  * Type for trait category values
@@ -3525,7 +3525,7 @@ export interface IPurchasableData {
  */
 export declare class PurchasableTrait implements ITrait, IPurchasableData {
     static readonly type: "purchasable";
-    static readonly capabilities: readonly ["if.action.buying"];
+    static readonly capabilities: readonly ['if.action.buying'];
     readonly type: "purchasable";
     price: number;
     currency: string;
@@ -4505,13 +4505,13 @@ export declare const PRONOUNS: {
  * Standard honorifics/titles (ADR-089)
  */
 export declare const HONORIFICS: {
-    readonly MR: "Mr.";
-    readonly MRS: "Mrs.";
-    readonly MS: "Ms.";
-    readonly MX: "Mx.";
-    readonly MISS: "Miss";
-    readonly DR: "Dr.";
-    readonly PROF: "Prof.";
+    readonly MR: 'Mr.';
+    readonly MRS: 'Mrs.';
+    readonly MS: 'Ms.';
+    readonly MX: 'Mx.';
+    readonly MISS: 'Miss';
+    readonly DR: 'Dr.';
+    readonly PROF: 'Prof.';
 };
 /**
  * Grammatical gender for localization (ADR-089)
@@ -5177,8 +5177,8 @@ export interface INpcData {
  * registered with the NpcService.
  */
 export declare class NpcTrait implements ITrait, INpcData {
-    static readonly type: "npc";
-    readonly type: "npc";
+    static readonly type: 'npc';
+    readonly type: 'npc';
     isHostile: boolean;
     canMove: boolean;
     allowedRooms?: EntityId[];
@@ -5988,23 +5988,23 @@ export declare function takesCommandSet(vehicle: IFEntity, set: string): boolean
 /** The semantic-event types of the vehicle domain. */
 export declare const VEHICLE_EVENT_TYPES: {
     /** A vehicle reached a room (ADR-366 D5e). */
-    readonly ARRIVED: "if.event.vehicle_arrived";
+    readonly ARRIVED: 'if.event.vehicle_arrived';
     /** A vehicle left the room it was in (Q5). */
-    readonly DEPARTED: "if.event.vehicle_departed";
+    readonly DEPARTED: 'if.event.vehicle_departed';
     /** A vehicle ran out of way and halted. */
-    readonly STOPPED: "if.event.vehicle_stopped";
+    readonly STOPPED: 'if.event.vehicle_stopped';
     /** An open vehicle stopped alongside a floating thing (ADR-376 D10). */
-    readonly ALONGSIDE: "if.event.vehicle_alongside";
+    readonly ALONGSIDE: 'if.event.vehicle_alongside';
     /** An open vehicle reached an edge of its expanse (ADR-376 D8). */
-    readonly EDGE_REACHED: "if.event.expanse_edge_reached";
+    readonly EDGE_REACHED: 'if.event.expanse_edge_reached';
     /** A sailing vehicle was caught in irons (ADR-375 D5), once. */
-    readonly CAUGHT_IN_IRONS: "if.event.vehicle_caught_in_irons";
+    readonly CAUGHT_IN_IRONS: 'if.event.vehicle_caught_in_irons';
     /** A line vehicle reached the end of its line on `send` (ADR-366 D5f). */
-    readonly REACHED_END: "if.event.vehicle_reached_end";
+    readonly REACHED_END: 'if.event.vehicle_reached_end';
     /** A floating thing drifted one cell (ADR-376 D10; D11, David's answer a). */
-    readonly DRIFTED: "if.event.drifted";
+    readonly DRIFTED: 'if.event.drifted';
     /** A floating thing drifted into a landmark and washed up in its room (ADR-376 D10). */
-    readonly WASHED_UP: "if.event.washed_up";
+    readonly WASHED_UP: 'if.event.washed_up';
 };
 export type VehicleEventType = typeof VEHICLE_EVENT_TYPES[keyof typeof VEHICLE_EVENT_TYPES];
 /**
@@ -6014,20 +6014,20 @@ export type VehicleEventType = typeof VEHICLE_EVENT_TYPES[keyof typeof VEHICLE_E
  * literal and lang holds each line once.
  */
 export declare const VEHICLE_REPORT_MESSAGES: {
-    readonly ARRIVED: "if.action.going.vehicle_arrived";
-    readonly DEPARTED: "if.action.going.vehicle_departed";
-    readonly STOPPED: "if.action.going.vehicle_stopped";
-    readonly ALONGSIDE: "if.action.going.vehicle_alongside";
+    readonly ARRIVED: 'if.action.going.vehicle_arrived';
+    readonly DEPARTED: 'if.action.going.vehicle_departed';
+    readonly STOPPED: 'if.action.going.vehicle_stopped';
+    readonly ALONGSIDE: 'if.action.going.vehicle_alongside';
     /** The stock line for an edge with no phrase: steering, setting a course and the machine alike. */
-    readonly EXPANSE_EDGE: "if.action.going.expanse_edge";
+    readonly EXPANSE_EDGE: 'if.action.going.expanse_edge';
     /** ADR-375 D6: the unwritten edge of a sea under sail is weather. */
-    readonly SAILING_EDGE: "if.action.going.sailing_edge";
-    readonly IN_IRONS: "if.action.going.vehicle_in_irons";
-    readonly AT_END: "if.action.going.vehicle_at_end";
+    readonly SAILING_EDGE: 'if.action.going.sailing_edge';
+    readonly IN_IRONS: 'if.action.going.vehicle_in_irons';
+    readonly AT_END: 'if.action.going.vehicle_at_end';
     /** Going's line for an authored refusal, rendering the phrase verbatim (an edge's phrase). */
-    readonly MOVEMENT_BLOCKED: "if.action.going.movement_blocked";
-    readonly DRIFTED: "if.action.going.thing_drifted";
-    readonly WASHED_UP: "if.action.going.thing_washed_up";
+    readonly MOVEMENT_BLOCKED: 'if.action.going.movement_blocked';
+    readonly DRIFTED: 'if.action.going.thing_drifted';
+    readonly WASHED_UP: 'if.action.going.thing_washed_up';
 };
 ```
 
@@ -6207,7 +6207,7 @@ export declare class SightTrait implements ITrait, ISightData {
     static readonly type: "sight";
     readonly type: "sight";
     /** The action an instrument takes over (ADR-090): `look through` is searching's. */
-    static readonly capabilities: readonly ["if.action.searching"];
+    static readonly capabilities: readonly ['if.action.searching'];
     sight: number;
     /** @throws when the sight is not a number of zero or more */
     constructor(data: ISightData);
@@ -6435,8 +6435,8 @@ import { ITrait } from '../trait.js';
  * in the game world. Actions read it via world.findByTrait().
  */
 export declare class StoryInfoTrait implements ITrait {
-    static readonly type: "storyInfo";
-    readonly type: "storyInfo";
+    static readonly type: 'storyInfo';
+    readonly type: 'storyInfo';
     title: string;
     author: string;
     version: string;
@@ -6598,8 +6598,8 @@ export type CharacterPredicate = (trait: CharacterModelTrait) => boolean;
  * use after construction OR rehydration.
  */
 export declare class CharacterModelTrait implements ITrait {
-    static readonly type: "characterModel";
-    readonly type: "characterModel";
+    static readonly type: 'characterModel';
+    readonly type: 'characterModel';
     schemaVersion: number;
     personality: Record<string, number>;
     dispositions: Record<string, number>;
@@ -8153,8 +8153,8 @@ export interface IEquippedData {
  * is in EquipmentBehavior.
  */
 export declare class EquippedTrait implements ITrait, IEquippedData {
-    static readonly type: "equipped";
-    readonly type: "equipped";
+    static readonly type: 'equipped';
+    readonly type: 'equipped';
     slot: 'weapon' | 'armor' | 'shield' | 'helmet' | 'boots' | 'gloves' | 'ring' | 'amulet' | 'accessory';
     isEquipped: boolean;
     equipMessage?: string;
@@ -8360,8 +8360,8 @@ export interface IWeaponData {
  * is in WeaponBehavior and AttackBehavior.
  */
 export declare class WeaponTrait implements ITrait, IWeaponData {
-    static readonly type: "weapon";
-    readonly type: "weapon";
+    static readonly type: 'weapon';
+    readonly type: 'weapon';
     damage: number;
     skillBonus: number;
     isBlessed: boolean;
@@ -8406,8 +8406,8 @@ export interface IBreakableData {
  * sounds, debris, etc.) should be handled through event handlers.
  */
 export declare class BreakableTrait implements ITrait, IBreakableData {
-    static readonly type: "breakable";
-    readonly type: "breakable";
+    static readonly type: 'breakable';
+    readonly type: 'breakable';
     broken: boolean;
     fragile: boolean;
     constructor(data?: IBreakableData);
@@ -8451,8 +8451,8 @@ export interface IDestructibleData {
  * injected into events during the report phase.
  */
 export declare class DestructibleTrait implements ITrait, IDestructibleData {
-    static readonly type: "destructible";
-    readonly type: "destructible";
+    static readonly type: 'destructible';
+    readonly type: 'destructible';
     hitPoints: number;
     maxHitPoints: number;
     requiresWeapon: boolean;
@@ -8519,8 +8519,8 @@ export interface ICombatantData {
  * required {@link HealthTrait}. All combat logic is in `CombatBehavior`.
  */
 export declare class CombatantTrait implements ITrait, ICombatantData {
-    static readonly type: "combatant";
-    readonly type: "combatant";
+    static readonly type: 'combatant';
+    readonly type: 'combatant';
     skill: number;
     baseDamage: number;
     armor: number;
@@ -8590,8 +8590,8 @@ export interface IHealthData {
  * purely derived from `health` (ADR-226 §1 F1).
  */
 export declare class HealthTrait implements ITrait, IHealthData {
-    static readonly type: "health";
-    readonly type: "health";
+    static readonly type: 'health';
+    readonly type: 'health';
     health: number;
     maxHealth: number;
     dead: boolean;
@@ -8647,8 +8647,8 @@ export interface IDeadlyRoomData {
  * The deadly-room trigger trait. Data-only; see file header.
  */
 export declare class DeadlyRoomTrait implements ITrait, IDeadlyRoomData {
-    static readonly type: "deadlyRoom";
-    readonly type: "deadlyRoom";
+    static readonly type: 'deadlyRoom';
+    readonly type: 'deadlyRoom';
     cause: string;
     messageId?: string;
     safeVerbs: string[];
@@ -10638,19 +10638,19 @@ export interface ICapabilityRegistration {
     initialData?: ICapabilityData;
 }
 export declare const StandardCapabilities: {
-    readonly SCORING: "scoring";
-    readonly SAVE_RESTORE: "saveRestore";
-    readonly CONVERSATION: "conversation";
-    readonly GAME_META: "gameMeta";
-    readonly COMMAND_HISTORY: "commandHistory";
-    readonly DEBUG: "debug";
+    readonly SCORING: 'scoring';
+    readonly SAVE_RESTORE: 'saveRestore';
+    readonly CONVERSATION: 'conversation';
+    readonly GAME_META: 'gameMeta';
+    readonly COMMAND_HISTORY: 'commandHistory';
+    readonly DEBUG: 'debug';
     /**
      * Persistent per-`(entityId, messageKey)` text-state counters backing
      * deterministic `Choice` variation (ADR-196). Data shape:
      * `{ [entityId]: { [messageKey]: number } }`. Serializes with the world so
      * cycling/first-time positions survive save/restore.
      */
-    readonly TEXT_STATE: "textState";
+    readonly TEXT_STATE: 'textState';
 };
 export type StandardCapabilityName = typeof StandardCapabilities[keyof typeof StandardCapabilities];
 ```

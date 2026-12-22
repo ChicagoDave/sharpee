@@ -13,7 +13,6 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["node"],
-    "baseUrl": ".",
     "paths": {
       "@chord/*": ["../../../packages/chord/src/*"]
     }

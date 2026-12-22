@@ -24,7 +24,6 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": [],
-    "baseUrl": ".",
     "paths": {
       "@sharpee/branch-tester/auto-assertion": ["../../../../packages/branch-tester/src/auto-assertion.ts"],
       "@sharpee/branch-tester/types": ["../../../../packages/branch-tester/src/types.ts"],

@@ -19,7 +19,6 @@
     "clean": "rimraf dist dist-esm tsconfig.tsbuildinfo tsconfig.esm.tsbuildinfo",
     "test": "vitest",
     "test:ci": "vitest run",
-    "lint": "eslint src --ext .ts",
     "build:npm": "tsc --outDir dist"
   },
   "dependencies": {
@@ -30,11 +29,8 @@
   },
   "devDependencies": {
     "@types/node": "^20.8.0",
-    "@typescript-eslint/eslint-plugin": "^6.7.4",
-    "@typescript-eslint/parser": "^6.7.4",
-    "eslint": "^8.50.0",
     "rimraf": "^5.0.5",
-    "typescript": "^5.2.2"
+    "typescript": "~7.1.2"
   },
   "files": [
     "dist",

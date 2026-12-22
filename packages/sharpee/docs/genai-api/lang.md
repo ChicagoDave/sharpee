@@ -33,7 +33,7 @@ import { NarrativeContext } from './perspective/index.js';
 export declare class EnglishLanguageProvider implements ParserLanguageProvider {
     readonly languageCode = "en-US";
     readonly languageName = "English (US)";
-    readonly textDirection: "ltr";
+    readonly textDirection: 'ltr';
     private messages;
     private customActionPatterns;
     private narrativeContext;
@@ -318,84 +318,84 @@ export default _default;
  * These match the action IDs used in the IF system
  */
 export declare const IFActions: {
-    readonly GOING: "if.action.going";
-    readonly ENTERING: "if.action.entering";
-    readonly EXITING: "if.action.exiting";
-    readonly CLIMBING: "if.action.climbing";
-    readonly LOOKING: "if.action.looking";
-    readonly EXAMINING: "if.action.examining";
-    readonly READING: "if.action.reading";
-    readonly SEARCHING: "if.action.searching";
-    readonly LISTENING: "if.action.listening";
-    readonly SMELLING: "if.action.smelling";
-    readonly TOUCHING: "if.action.touching";
-    readonly TAKING: "if.action.taking";
-    readonly DROPPING: "if.action.dropping";
-    readonly PUTTING: "if.action.putting";
-    readonly INSERTING: "if.action.inserting";
-    readonly OPENING: "if.action.opening";
-    readonly CLOSING: "if.action.closing";
-    readonly LOCKING: "if.action.locking";
-    readonly UNLOCKING: "if.action.unlocking";
-    readonly SWITCHING_ON: "if.action.switching_on";
-    readonly SWITCHING_OFF: "if.action.switching_off";
-    readonly PUSHING: "if.action.pushing";
-    readonly PULLING: "if.action.pulling";
-    readonly TURNING: "if.action.turning";
-    readonly GIVING: "if.action.giving";
-    readonly SHOWING: "if.action.showing";
-    readonly THROWING: "if.action.throwing";
-    readonly ATTACKING: "if.action.attacking";
-    readonly TALKING: "if.action.talking";
-    readonly ASKING: "if.action.asking";
-    readonly TELLING: "if.action.telling";
-    readonly ANSWERING: "if.action.answering";
-    readonly SAYING_GOODBYE: "if.action.saying_goodbye";
-    readonly WEARING: "if.action.wearing";
-    readonly TAKING_OFF: "if.action.taking_off";
-    readonly EATING: "if.action.eating";
-    readonly DRINKING: "if.action.drinking";
-    readonly LOWERING: "if.action.lowering";
-    readonly RAISING: "if.action.raising";
-    readonly CUTTING: "if.action.cutting";
-    readonly DIGGING: "if.action.digging";
-    readonly REMOVING: "if.action.removing";
-    readonly HIDING: "if.action.hiding";
-    readonly REVEALING: "if.action.revealing";
-    readonly JUMPING: "if.action.jumping";
-    readonly KISSING: "if.action.kissing";
-    readonly WAVING: "if.action.waving";
-    readonly SAYING_YES: "if.action.saying_yes";
-    readonly SAYING_NO: "if.action.saying_no";
-    readonly SAYING_SORRY: "if.action.saying_sorry";
-    readonly LOOKING_UNDER: "if.action.looking_under";
-    readonly EMPTYING: "if.action.emptying";
-    readonly BURNING: "if.action.burning";
-    readonly SETTING: "if.action.setting";
-    readonly ASKING_FOR: "if.action.asking_for";
-    readonly CONSULTING: "if.action.consulting";
-    readonly BUYING: "if.action.buying";
-    readonly TYING: "if.action.tying";
-    readonly UNTYING: "if.action.untying";
-    readonly LIGHTING: "if.action.lighting";
-    readonly EXTINGUISHING: "if.action.extinguishing";
-    readonly STEERING: "if.action.steering";
-    readonly SETTING_COURSE: "if.action.setting_course";
-    readonly INVENTORY: "if.action.inventory";
-    readonly WAITING: "if.action.waiting";
-    readonly SLEEPING: "if.action.sleeping";
-    readonly WAKING: "if.action.waking";
-    readonly SAVING: "if.action.saving";
-    readonly RESTORING: "if.action.restoring";
-    readonly RESTARTING: "if.action.restarting";
-    readonly QUITTING: "if.action.quitting";
-    readonly HELP: "if.action.help";
-    readonly ABOUT: "if.action.about";
-    readonly SCORING: "if.action.scoring";
-    readonly AGAIN: "if.action.again";
-    readonly UNDOING: "if.action.undoing";
-    readonly VERSION: "if.action.version";
-    readonly TRACE: "author.trace";
+    readonly GOING: 'if.action.going';
+    readonly ENTERING: 'if.action.entering';
+    readonly EXITING: 'if.action.exiting';
+    readonly CLIMBING: 'if.action.climbing';
+    readonly LOOKING: 'if.action.looking';
+    readonly EXAMINING: 'if.action.examining';
+    readonly READING: 'if.action.reading';
+    readonly SEARCHING: 'if.action.searching';
+    readonly LISTENING: 'if.action.listening';
+    readonly SMELLING: 'if.action.smelling';
+    readonly TOUCHING: 'if.action.touching';
+    readonly TAKING: 'if.action.taking';
+    readonly DROPPING: 'if.action.dropping';
+    readonly PUTTING: 'if.action.putting';
+    readonly INSERTING: 'if.action.inserting';
+    readonly OPENING: 'if.action.opening';
+    readonly CLOSING: 'if.action.closing';
+    readonly LOCKING: 'if.action.locking';
+    readonly UNLOCKING: 'if.action.unlocking';
+    readonly SWITCHING_ON: 'if.action.switching_on';
+    readonly SWITCHING_OFF: 'if.action.switching_off';
+    readonly PUSHING: 'if.action.pushing';
+    readonly PULLING: 'if.action.pulling';
+    readonly TURNING: 'if.action.turning';
+    readonly GIVING: 'if.action.giving';
+    readonly SHOWING: 'if.action.showing';
+    readonly THROWING: 'if.action.throwing';
+    readonly ATTACKING: 'if.action.attacking';
+    readonly TALKING: 'if.action.talking';
+    readonly ASKING: 'if.action.asking';
+    readonly TELLING: 'if.action.telling';
+    readonly ANSWERING: 'if.action.answering';
+    readonly SAYING_GOODBYE: 'if.action.saying_goodbye';
+    readonly WEARING: 'if.action.wearing';
+    readonly TAKING_OFF: 'if.action.taking_off';
+    readonly EATING: 'if.action.eating';
+    readonly DRINKING: 'if.action.drinking';
+    readonly LOWERING: 'if.action.lowering';
+    readonly RAISING: 'if.action.raising';
+    readonly CUTTING: 'if.action.cutting';
+    readonly DIGGING: 'if.action.digging';
+    readonly REMOVING: 'if.action.removing';
+    readonly HIDING: 'if.action.hiding';
+    readonly REVEALING: 'if.action.revealing';
+    readonly JUMPING: 'if.action.jumping';
+    readonly KISSING: 'if.action.kissing';
+    readonly WAVING: 'if.action.waving';
+    readonly SAYING_YES: 'if.action.saying_yes';
+    readonly SAYING_NO: 'if.action.saying_no';
+    readonly SAYING_SORRY: 'if.action.saying_sorry';
+    readonly LOOKING_UNDER: 'if.action.looking_under';
+    readonly EMPTYING: 'if.action.emptying';
+    readonly BURNING: 'if.action.burning';
+    readonly SETTING: 'if.action.setting';
+    readonly ASKING_FOR: 'if.action.asking_for';
+    readonly CONSULTING: 'if.action.consulting';
+    readonly BUYING: 'if.action.buying';
+    readonly TYING: 'if.action.tying';
+    readonly UNTYING: 'if.action.untying';
+    readonly LIGHTING: 'if.action.lighting';
+    readonly EXTINGUISHING: 'if.action.extinguishing';
+    readonly STEERING: 'if.action.steering';
+    readonly SETTING_COURSE: 'if.action.setting_course';
+    readonly INVENTORY: 'if.action.inventory';
+    readonly WAITING: 'if.action.waiting';
+    readonly SLEEPING: 'if.action.sleeping';
+    readonly WAKING: 'if.action.waking';
+    readonly SAVING: 'if.action.saving';
+    readonly RESTORING: 'if.action.restoring';
+    readonly RESTARTING: 'if.action.restarting';
+    readonly QUITTING: 'if.action.quitting';
+    readonly HELP: 'if.action.help';
+    readonly ABOUT: 'if.action.about';
+    readonly SCORING: 'if.action.scoring';
+    readonly AGAIN: 'if.action.again';
+    readonly UNDOING: 'if.action.undoing';
+    readonly VERSION: 'if.action.version';
+    readonly TRACE: 'author.trace';
 };
 export interface VerbDefinition {
     action: string;
@@ -426,18 +426,18 @@ export declare const englishVerbs: VerbDefinition[];
  * For example, Japanese has particles, Turkish has postpositions, etc.
  */
 export declare const EnglishPartsOfSpeech: Readonly<{
-    readonly VERB: "verb";
-    readonly NOUN: "noun";
-    readonly ADJECTIVE: "adjective";
-    readonly ARTICLE: "article";
-    readonly PREPOSITION: "preposition";
-    readonly PRONOUN: "pronoun";
-    readonly DETERMINER: "determiner";
-    readonly CONJUNCTION: "conjunction";
-    readonly INTERJECTION: "interjection";
-    readonly DIRECTION: "direction";
-    readonly ADVERB: "adverb";
-    readonly AUXILIARY: "auxiliary";
+    readonly VERB: 'verb';
+    readonly NOUN: 'noun';
+    readonly ADJECTIVE: 'adjective';
+    readonly ARTICLE: 'article';
+    readonly PREPOSITION: 'preposition';
+    readonly PRONOUN: 'pronoun';
+    readonly DETERMINER: 'determiner';
+    readonly CONJUNCTION: 'conjunction';
+    readonly INTERJECTION: 'interjection';
+    readonly DIRECTION: 'direction';
+    readonly ADVERB: 'adverb';
+    readonly AUXILIARY: 'auxiliary';
 }>;
 /**
  * Type for English parts of speech values
@@ -450,52 +450,52 @@ export type EnglishPartOfSpeech = typeof EnglishPartsOfSpeech[keyof typeof Engli
  */
 export declare const EnglishGrammarPatterns: {
     readonly VERB_ONLY: {
-        readonly name: "verb_only";
-        readonly elements: readonly ["VERB"];
-        readonly example: "look";
-        readonly description: "Simple intransitive verb";
+        readonly name: 'verb_only';
+        readonly elements: readonly ['VERB'];
+        readonly example: 'look';
+        readonly description: 'Simple intransitive verb';
     };
     readonly VERB_NOUN: {
-        readonly name: "verb_noun";
-        readonly elements: readonly ["VERB", "NOUN_PHRASE"];
-        readonly example: "take ball";
-        readonly description: "Transitive verb with direct object";
+        readonly name: 'verb_noun';
+        readonly elements: readonly ['VERB', 'NOUN_PHRASE'];
+        readonly example: 'take ball';
+        readonly description: 'Transitive verb with direct object';
     };
     readonly VERB_NOUN_PREP_NOUN: {
-        readonly name: "verb_noun_prep_noun";
-        readonly elements: readonly ["VERB", "NOUN_PHRASE", "PREP", "NOUN_PHRASE"];
-        readonly example: "put ball in box";
-        readonly description: "Ditransitive verb with direct and indirect objects";
+        readonly name: 'verb_noun_prep_noun';
+        readonly elements: readonly ['VERB', 'NOUN_PHRASE', 'PREP', 'NOUN_PHRASE'];
+        readonly example: 'put ball in box';
+        readonly description: 'Ditransitive verb with direct and indirect objects';
     };
     readonly VERB_PREP_NOUN: {
-        readonly name: "verb_prep_noun";
-        readonly elements: readonly ["VERB", "PREP", "NOUN_PHRASE"];
-        readonly example: "look at painting";
-        readonly description: "Verb with prepositional phrase";
+        readonly name: 'verb_prep_noun';
+        readonly elements: readonly ['VERB', 'PREP', 'NOUN_PHRASE'];
+        readonly example: 'look at painting';
+        readonly description: 'Verb with prepositional phrase';
     };
     readonly VERB_PARTICLE_NOUN: {
-        readonly name: "verb_particle_noun";
-        readonly elements: readonly ["VERB", "PARTICLE", "NOUN_PHRASE"];
-        readonly example: "pick up ball";
-        readonly description: "Phrasal verb with direct object";
+        readonly name: 'verb_particle_noun';
+        readonly elements: readonly ['VERB', 'PARTICLE', 'NOUN_PHRASE'];
+        readonly example: 'pick up ball';
+        readonly description: 'Phrasal verb with direct object';
     };
     readonly VERB_NOUN_PARTICLE: {
-        readonly name: "verb_noun_particle";
-        readonly elements: readonly ["VERB", "NOUN_PHRASE", "PARTICLE"];
-        readonly example: "put ball down";
-        readonly description: "Phrasal verb with object before particle";
+        readonly name: 'verb_noun_particle';
+        readonly elements: readonly ['VERB', 'NOUN_PHRASE', 'PARTICLE'];
+        readonly example: 'put ball down';
+        readonly description: 'Phrasal verb with object before particle';
     };
     readonly VERB_DIRECTION: {
-        readonly name: "verb_direction";
-        readonly elements: readonly ["VERB", "DIRECTION"];
-        readonly example: "go north";
-        readonly description: "Movement verb with direction";
+        readonly name: 'verb_direction';
+        readonly elements: readonly ['VERB', 'DIRECTION'];
+        readonly example: 'go north';
+        readonly description: 'Movement verb with direction';
     };
     readonly DIRECTION_ONLY: {
-        readonly name: "direction_only";
-        readonly elements: readonly ["DIRECTION"];
-        readonly example: "north";
-        readonly description: "Implicit movement command";
+        readonly name: 'direction_only';
+        readonly elements: readonly ['DIRECTION'];
+        readonly example: 'north';
+        readonly description: 'Implicit movement command';
     };
 };
 /**
@@ -557,7 +557,7 @@ export declare const EnglishGrammarUtils: {
     /**
      * Get the indefinite article for a word
      */
-    getIndefiniteArticle(word: string): "a" | "an";
+    getIndefiniteArticle(word: string): 'a' | 'an';
 };
 /**
  * Export all grammar types and constants
@@ -652,24 +652,6 @@ export * from './setting-course.js';
  * All standard action language definitions
  */
 export declare const standardActionLanguage: ({
-    actionId: string;
-    patterns: string[];
-    messages: {
-        no_target: string;
-        not_visible: string;
-        not_reachable: string;
-        cant_pull_that: string;
-        worn: string;
-        wont_budge: string;
-        pulled: string;
-        detached: string;
-    };
-    help: {
-        description: string;
-        examples: string;
-        summary: string;
-    };
-} | {
     actionId: string;
     patterns: string[];
     messages: {
@@ -1031,42 +1013,6 @@ export declare const standardActionLanguage: ({
     patterns: string[];
     messages: {
         no_target: string;
-        not_cuttable: string;
-        cant_cut: string;
-        no_tool: string;
-        needs_tool: string;
-        tool_not_held: string;
-        wrong_tool: string;
-        cut: string;
-    };
-    help: {
-        description: string;
-        examples: string;
-        summary: string;
-    };
-} | {
-    actionId: string;
-    patterns: string[];
-    messages: {
-        no_target: string;
-        not_diggable: string;
-        cant_dig: string;
-        no_tool: string;
-        needs_tool: string;
-        tool_not_held: string;
-        wrong_tool: string;
-        dug: string;
-    };
-    help: {
-        description: string;
-        examples: string;
-        summary: string;
-    };
-} | {
-    actionId: string;
-    patterns: string[];
-    messages: {
-        no_target: string;
         not_enterable: string;
         already_inside: string;
         container_closed: string;
@@ -1317,6 +1263,24 @@ export declare const standardActionLanguage: ({
         wont_budge: string;
         pushing_does_nothing: string;
         fixed_in_place: string;
+    };
+    help: {
+        description: string;
+        examples: string;
+        summary: string;
+    };
+} | {
+    actionId: string;
+    patterns: string[];
+    messages: {
+        no_target: string;
+        not_visible: string;
+        not_reachable: string;
+        cant_pull_that: string;
+        worn: string;
+        wont_budge: string;
+        pulled: string;
+        detached: string;
     };
     help: {
         description: string;
@@ -1730,6 +1694,38 @@ export declare const standardActionLanguage: ({
     actionId: string;
     patterns: string[];
     messages: {
+        behind: string;
+        under: string;
+        on: string;
+        inside: string;
+        nothing_to_hide: string;
+        cant_hide_there_behind: string;
+        cant_hide_there_under: string;
+        cant_hide_there_on: string;
+        cant_hide_there_inside: string;
+        already_hidden: string;
+    };
+    help: {
+        description: string;
+        examples: string;
+        summary: string;
+    };
+} | {
+    actionId: string;
+    patterns: string[];
+    messages: {
+        revealed: string;
+        not_hidden: string;
+    };
+    help: {
+        description: string;
+        examples: string;
+        summary: string;
+    };
+} | {
+    actionId: string;
+    patterns: string[];
+    messages: {
         waited: string;
         waited_patiently: string;
         time_passes: string;
@@ -2002,16 +1998,14 @@ export declare const standardActionLanguage: ({
     actionId: string;
     patterns: string[];
     messages: {
-        behind: string;
-        under: string;
-        on: string;
-        inside: string;
-        nothing_to_hide: string;
-        cant_hide_there_behind: string;
-        cant_hide_there_under: string;
-        cant_hide_there_on: string;
-        cant_hide_there_inside: string;
-        already_hidden: string;
+        no_target: string;
+        not_cuttable: string;
+        cant_cut: string;
+        no_tool: string;
+        needs_tool: string;
+        tool_not_held: string;
+        wrong_tool: string;
+        cut: string;
     };
     help: {
         description: string;
@@ -2022,8 +2016,14 @@ export declare const standardActionLanguage: ({
     actionId: string;
     patterns: string[];
     messages: {
-        revealed: string;
-        not_hidden: string;
+        no_target: string;
+        not_diggable: string;
+        cant_dig: string;
+        no_tool: string;
+        needs_tool: string;
+        tool_not_held: string;
+        wrong_tool: string;
+        dug: string;
     };
     help: {
         description: string;
@@ -2469,28 +2469,28 @@ export interface PronounSet {
  */
 export declare const PRONOUNS: {
     readonly HE_HIM: {
-        readonly subject: "he";
-        readonly object: "him";
-        readonly possessive: "his";
-        readonly possessiveAdj: "his";
-        readonly reflexive: "himself";
-        readonly verbForm: "singular";
+        readonly subject: 'he';
+        readonly object: 'him';
+        readonly possessive: 'his';
+        readonly possessiveAdj: 'his';
+        readonly reflexive: 'himself';
+        readonly verbForm: 'singular';
     };
     readonly SHE_HER: {
-        readonly subject: "she";
-        readonly object: "her";
-        readonly possessive: "hers";
-        readonly possessiveAdj: "her";
-        readonly reflexive: "herself";
-        readonly verbForm: "singular";
+        readonly subject: 'she';
+        readonly object: 'her';
+        readonly possessive: 'hers';
+        readonly possessiveAdj: 'her';
+        readonly reflexive: 'herself';
+        readonly verbForm: 'singular';
     };
     readonly THEY_THEM: {
-        readonly subject: "they";
-        readonly object: "them";
-        readonly possessive: "theirs";
-        readonly possessiveAdj: "their";
-        readonly reflexive: "themselves";
-        readonly verbForm: "plural";
+        readonly subject: 'they';
+        readonly object: 'them';
+        readonly possessive: 'theirs';
+        readonly possessiveAdj: 'their';
+        readonly reflexive: 'themselves';
+        readonly verbForm: 'plural';
     };
 };
 /**
@@ -2895,7 +2895,7 @@ export declare const englishWords: {
      */
     determiners: ReadonlyArray<{
         word: string;
-        possessive?: "first" | "second" | "third";
+        possessive?: 'first' | 'second' | 'third';
     }>;
     /**
      * The words that mean "everything" and the words that mean "except", in
@@ -3043,18 +3043,18 @@ export declare const ordinalNumbers: Record<string, number>;
  * @see ADR-172 — Spatial Sound Propagation §Audibility tier, §Channel routing
  */
 export declare const soundMessages: {
-    readonly 'sound.heard.default.full': "{You} {hear} {verbatim:kind}.";
-    readonly 'sound.heard.default.muffled': "{You} {hear} a muffled {verbatim:kind}.";
-    readonly 'sound.heard.default.fragments': "{You} {catch} broken {verbatim:kind}.";
-    readonly 'sound.heard.default.presence-only': "{You} {hear} something distant.";
-    readonly 'sound.heard.speech.full': "{You} {hear}: \"{verbatim:content}\"";
-    readonly 'sound.heard.speech.muffled': "{You} {catch} a muffled voice: \"{verbatim:content}\"";
-    readonly 'sound.heard.speech.fragments': "{You} {catch} fragments of speech.";
-    readonly 'sound.heard.speech.presence-only': "{You} {hear} voices nearby.";
-    readonly 'sound.heard.ambient.full': "{You} {hear} {verbatim:kind}.";
-    readonly 'sound.heard.ambient.muffled': "{You} {hear} a muffled {verbatim:kind}.";
-    readonly 'sound.heard.ambient.fragments': "{You} {catch} the faint sound of {verbatim:kind}.";
-    readonly 'sound.heard.ambient.presence-only': "{You} {hear} something at the edge of hearing.";
+    readonly 'sound.heard.default.full': '{You} {hear} {verbatim:kind}.';
+    readonly 'sound.heard.default.muffled': '{You} {hear} a muffled {verbatim:kind}.';
+    readonly 'sound.heard.default.fragments': '{You} {catch} broken {verbatim:kind}.';
+    readonly 'sound.heard.default.presence-only': '{You} {hear} something distant.';
+    readonly 'sound.heard.speech.full': '{You} {hear}: "{verbatim:content}"';
+    readonly 'sound.heard.speech.muffled': '{You} {catch} a muffled voice: "{verbatim:content}"';
+    readonly 'sound.heard.speech.fragments': '{You} {catch} fragments of speech.';
+    readonly 'sound.heard.speech.presence-only': '{You} {hear} voices nearby.';
+    readonly 'sound.heard.ambient.full': '{You} {hear} {verbatim:kind}.';
+    readonly 'sound.heard.ambient.muffled': '{You} {hear} a muffled {verbatim:kind}.';
+    readonly 'sound.heard.ambient.fragments': '{You} {catch} the faint sound of {verbatim:kind}.';
+    readonly 'sound.heard.ambient.presence-only': '{You} {hear} something at the edge of hearing.';
 };
 export type SoundMessageId = keyof typeof soundMessages;
 /**

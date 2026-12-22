@@ -2288,11 +2288,11 @@ export declare function wasDiscussed(access: ConversationMemoryAccess, holderId:
  */
 export declare function boundaryKindOnOpen(access: ConversationMemoryAccess, holderId: string, partnerId: string): 'first-meeting' | 'return';
 /** The frozen recency scale (Phase 3 freeze §3). */
-export declare const RECENCY_WORDS: readonly ["fresh", "recent", "stale"];
+export declare const RECENCY_WORDS: readonly ['fresh', 'recent', 'stale'];
 /** The frozen absence words on `return` boundaries (Phase 3 freeze). */
-export declare const ABSENCE_WORDS: readonly ["again-so-soon", "after-a-while", "after-days"];
+export declare const ABSENCE_WORDS: readonly ['again-so-soon', 'after-a-while', 'after-days'];
 /** The frozen repetition words (Phase 3/4 freeze). */
-export declare const ASKED_WORDS: readonly ["once", "again", "many-times"];
+export declare const ASKED_WORDS: readonly ['once', 'again', 'many-times'];
 /**
  * The recency word for something learned/last-touched at `sinceTurn`,
  * read at `currentTurn` (D6 — the runtime's curve, revisable freely).
@@ -2792,43 +2792,43 @@ export declare function registerCharacterDialogue(world: WorldModel, dialogue: C
  */
 export declare const ConversationMessages: {
     /** Framing for deflect responses. */
-    readonly RESPONSE_DEFLECT: "character.conversation.response.deflect";
+    readonly RESPONSE_DEFLECT: 'character.conversation.response.deflect';
     /** Framing for refuse responses. */
-    readonly RESPONSE_REFUSE: "character.conversation.response.refuse";
+    readonly RESPONSE_REFUSE: 'character.conversation.response.refuse';
     /** Framing for confabulate responses (NPC fills in gaps). */
-    readonly RESPONSE_CONFABULATE: "character.conversation.response.confabulate";
+    readonly RESPONSE_CONFABULATE: 'character.conversation.response.confabulate';
     /** Framing for omit responses (NPC knows but stays silent). */
-    readonly RESPONSE_OMIT: "character.conversation.response.omit";
+    readonly RESPONSE_OMIT: 'character.conversation.response.omit';
     /** Fragmented speech (low coherence). */
-    readonly COGNITIVE_FRAGMENTED: "character.conversation.cognitive.fragmented";
+    readonly COGNITIVE_FRAGMENTED: 'character.conversation.cognitive.fragmented';
     /** Drifting speech (mid coherence, tangential). */
-    readonly COGNITIVE_DRIFTING: "character.conversation.cognitive.drifting";
+    readonly COGNITIVE_DRIFTING: 'character.conversation.cognitive.drifting';
     /** Detached speech (low selfModel, flat affect). */
-    readonly COGNITIVE_DETACHED: "character.conversation.cognitive.detached";
+    readonly COGNITIVE_DETACHED: 'character.conversation.cognitive.detached';
     /** Eager NPC, first non-conversation turn. */
-    readonly BETWEEN_TURN_EAGER_1: "character.conversation.between.eager.1";
+    readonly BETWEEN_TURN_EAGER_1: 'character.conversation.between.eager.1';
     /** Eager NPC, third+ non-conversation turn. */
-    readonly BETWEEN_TURN_EAGER_3: "character.conversation.between.eager.3";
+    readonly BETWEEN_TURN_EAGER_3: 'character.conversation.between.eager.3';
     /** Reluctant NPC, first non-conversation turn. */
-    readonly BETWEEN_TURN_RELUCTANT_1: "character.conversation.between.reluctant.1";
+    readonly BETWEEN_TURN_RELUCTANT_1: 'character.conversation.between.reluctant.1';
     /** Hostile NPC, first non-conversation turn. */
-    readonly BETWEEN_TURN_HOSTILE_1: "character.conversation.between.hostile.1";
+    readonly BETWEEN_TURN_HOSTILE_1: 'character.conversation.between.hostile.1';
     /** Confessing NPC, first non-conversation turn. */
-    readonly BETWEEN_TURN_CONFESSING_1: "character.conversation.between.confessing.1";
+    readonly BETWEEN_TURN_CONFESSING_1: 'character.conversation.between.confessing.1';
     /** Confessing NPC, third non-conversation turn. */
-    readonly BETWEEN_TURN_CONFESSING_3: "character.conversation.between.confessing.3";
+    readonly BETWEEN_TURN_CONFESSING_3: 'character.conversation.between.confessing.3';
     /** Neutral NPC, third+ non-conversation turn (default decay). */
-    readonly BETWEEN_TURN_NEUTRAL_3: "character.conversation.between.neutral.3";
+    readonly BETWEEN_TURN_NEUTRAL_3: 'character.conversation.between.neutral.3';
     /** NPC yields attention when player redirects to another NPC. */
-    readonly ATTENTION_YIELDS: "character.conversation.attention.yields";
+    readonly ATTENTION_YIELDS: 'character.conversation.attention.yields';
     /** NPC protests when player redirects but doesn't block. */
-    readonly ATTENTION_PROTESTS: "character.conversation.attention.protests";
+    readonly ATTENTION_PROTESTS: 'character.conversation.attention.protests';
     /** NPC blocks player from redirecting (strong attention hold). */
-    readonly ATTENTION_BLOCKS: "character.conversation.attention.blocks";
+    readonly ATTENTION_BLOCKS: 'character.conversation.attention.blocks';
     /** Conversation ends naturally (goodbye). */
-    readonly CONVERSATION_ENDS: "character.conversation.ends";
+    readonly CONVERSATION_ENDS: 'character.conversation.ends';
     /** NPC initiates conversation. */
-    readonly CONVERSATION_INITIATES: "character.conversation.initiates";
+    readonly CONVERSATION_INITIATES: 'character.conversation.initiates';
 };
 /** Type for conversation message IDs. */
 export type ConversationMessageId = (typeof ConversationMessages)[keyof typeof ConversationMessages];
@@ -3190,17 +3190,17 @@ export declare function buildPropagationProfile(opts: PropagationOptions): Propa
  */
 export declare const PropagationMessages: {
     /** Neutral telling: "{speaker} mentions {topic} to {listener}." */
-    readonly WITNESSED_NEUTRAL: "character.propagation.witnessed.neutral";
+    readonly WITNESSED_NEUTRAL: 'character.propagation.witnessed.neutral';
     /** Dramatic telling: "{speaker} excitedly tells {listener} about {topic}." */
-    readonly WITNESSED_DRAMATIC: "character.propagation.witnessed.dramatic";
+    readonly WITNESSED_DRAMATIC: 'character.propagation.witnessed.dramatic';
     /** Vague telling: "{speaker} vaguely alludes to {topic} near {listener}." */
-    readonly WITNESSED_VAGUE: "character.propagation.witnessed.vague";
+    readonly WITNESSED_VAGUE: 'character.propagation.witnessed.vague';
     /** Fearful telling: "{speaker} nervously whispers about {topic} to {listener}." */
-    readonly WITNESSED_FEARFUL: "character.propagation.witnessed.fearful";
+    readonly WITNESSED_FEARFUL: 'character.propagation.witnessed.fearful';
     /** Conspiratorial telling: "{speaker} leans close to {listener}, muttering about {topic}." */
-    readonly WITNESSED_CONSPIRATORIAL: "character.propagation.witnessed.conspiratorial";
+    readonly WITNESSED_CONSPIRATORIAL: 'character.propagation.witnessed.conspiratorial';
     /** Player overhears NPC-to-NPC exchange. */
-    readonly EAVESDROPPED: "character.propagation.eavesdropped";
+    readonly EAVESDROPPED: 'character.propagation.eavesdropped';
 };
 /** Type for propagation message IDs. */
 export type PropagationMessageId = (typeof PropagationMessages)[keyof typeof PropagationMessages];
@@ -4316,17 +4316,17 @@ export declare class InfluenceBuilder<TParent extends {
  */
 export declare const InfluenceMessages: {
     /** Default witnessed message when target is affected. */
-    readonly WITNESSED_DEFAULT: "character.influence.witnessed.default";
+    readonly WITNESSED_DEFAULT: 'character.influence.witnessed.default';
     /** Default resisted message when target resists. */
-    readonly RESISTED_DEFAULT: "character.influence.resisted.default";
+    readonly RESISTED_DEFAULT: 'character.influence.resisted.default';
     /** Player's focus is clouded (conversation context cleared). */
-    readonly PC_FOCUS_CLOUDED: "character.influence.pc.focus_clouded";
+    readonly PC_FOCUS_CLOUDED: 'character.influence.pc.focus_clouded';
     /** Player's action is intercepted by influence. */
-    readonly PC_ACTION_INTERCEPTED: "character.influence.pc.action_intercepted";
+    readonly PC_ACTION_INTERCEPTED: 'character.influence.pc.action_intercepted';
     /** Influence effect wears off (momentary or lingering expired). */
-    readonly EFFECT_EXPIRED: "character.influence.effect.expired";
+    readonly EFFECT_EXPIRED: 'character.influence.effect.expired';
     /** Influence effect cleared because influencer departed. */
-    readonly EFFECT_DEPARTED: "character.influence.effect.departed";
+    readonly EFFECT_DEPARTED: 'character.influence.effect.departed';
 };
 /** Type for influence message IDs. */
 export type InfluenceMessageId = (typeof InfluenceMessages)[keyof typeof InfluenceMessages];

@@ -21,18 +21,14 @@
     "test:verbose": "vitest run --reporter=verbose",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "lint": "eslint src --ext .ts",
     "clean": "rimraf dist dist-esm tsconfig.tsbuildinfo tsconfig.esm.tsbuildinfo",
     "build:npm": "tsc --outDir dist"
   },
   "devDependencies": {
     "@types/node": "^18.0.0",
-    "@typescript-eslint/eslint-plugin": "^5.59.0",
-    "@typescript-eslint/parser": "^5.59.0",
     "cross-env": "^7.0.3",
-    "eslint": "^8.38.0",
     "rimraf": "^5.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "~7.1.2"
   },
   "files": [
     "dist",

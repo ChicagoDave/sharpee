@@ -1160,15 +1160,15 @@ export interface ISystemEvent {
  * Common subsystem identifiers
  */
 export declare const Subsystems: {
-    readonly PARSER: "parser";
-    readonly VALIDATOR: "validator";
-    readonly EXECUTOR: "executor";
-    readonly WORLD_MODEL: "world-model";
-    readonly TEXT_SERVICE: "text-service";
-    readonly EVENT_PROCESSOR: "event-processor";
-    readonly RULE_ENGINE: "rule-engine";
+    readonly PARSER: 'parser';
+    readonly VALIDATOR: 'validator';
+    readonly EXECUTOR: 'executor';
+    readonly WORLD_MODEL: 'world-model';
+    readonly TEXT_SERVICE: 'text-service';
+    readonly EVENT_PROCESSOR: 'event-processor';
+    readonly RULE_ENGINE: 'rule-engine';
     /** The randomness subsystem — per-draw trace records (ADR-293 D16, Phase C). */
-    readonly RANDOM: "random";
+    readonly RANDOM: 'random';
 };
 /**
  * Helper to create a system event with common fields
@@ -1192,25 +1192,25 @@ import { IQuitContext, IRestartContext, type IRestoreReconciliation } from '../t
  * Platform event types for save, restore, quit, and restart operations
  */
 export declare const PlatformEventType: {
-    readonly SAVE_REQUESTED: "platform.save_requested";
-    readonly RESTORE_REQUESTED: "platform.restore_requested";
-    readonly QUIT_REQUESTED: "platform.quit_requested";
-    readonly RESTART_REQUESTED: "platform.restart_requested";
-    readonly UNDO_REQUESTED: "platform.undo_requested";
-    readonly AGAIN_REQUESTED: "platform.again_requested";
-    readonly SAVE_COMPLETED: "platform.save_completed";
-    readonly RESTORE_COMPLETED: "platform.restore_completed";
-    readonly QUIT_CONFIRMED: "platform.quit_confirmed";
-    readonly RESTART_COMPLETED: "platform.restart_completed";
-    readonly UNDO_COMPLETED: "platform.undo_completed";
+    readonly SAVE_REQUESTED: 'platform.save_requested';
+    readonly RESTORE_REQUESTED: 'platform.restore_requested';
+    readonly QUIT_REQUESTED: 'platform.quit_requested';
+    readonly RESTART_REQUESTED: 'platform.restart_requested';
+    readonly UNDO_REQUESTED: 'platform.undo_requested';
+    readonly AGAIN_REQUESTED: 'platform.again_requested';
+    readonly SAVE_COMPLETED: 'platform.save_completed';
+    readonly RESTORE_COMPLETED: 'platform.restore_completed';
+    readonly QUIT_CONFIRMED: 'platform.quit_confirmed';
+    readonly RESTART_COMPLETED: 'platform.restart_completed';
+    readonly UNDO_COMPLETED: 'platform.undo_completed';
     /** A restore reconciled the save against an edited story (ADR-388 D5); payload is the report. */
-    readonly SAVE_RECONCILED: "platform.save_reconciled";
-    readonly SAVE_FAILED: "platform.save_failed";
-    readonly RESTORE_FAILED: "platform.restore_failed";
-    readonly QUIT_CANCELLED: "platform.quit_cancelled";
-    readonly RESTART_CANCELLED: "platform.restart_cancelled";
-    readonly UNDO_FAILED: "platform.undo_failed";
-    readonly AGAIN_FAILED: "platform.again_failed";
+    readonly SAVE_RECONCILED: 'platform.save_reconciled';
+    readonly SAVE_FAILED: 'platform.save_failed';
+    readonly RESTORE_FAILED: 'platform.restore_failed';
+    readonly QUIT_CANCELLED: 'platform.quit_cancelled';
+    readonly RESTART_CANCELLED: 'platform.restart_cancelled';
+    readonly UNDO_FAILED: 'platform.undo_failed';
+    readonly AGAIN_FAILED: 'platform.again_failed';
 };
 export type PlatformEventTypeValue = typeof PlatformEventType[keyof typeof PlatformEventType];
 /**
@@ -1520,27 +1520,27 @@ export interface GameLifecyclePcSwitchedData {
  * Game event types for lifecycle transitions
  */
 export declare const GameEventType: {
-    readonly GAME_INITIALIZING: "game.initializing";
-    readonly GAME_INITIALIZED: "game.initialized";
-    readonly STORY_LOADING: "game.story_loading";
-    readonly STORY_LOADED: "game.story_loaded";
-    readonly GAME_STARTING: "game.starting";
-    readonly GAME_STARTED: "game.started";
-    readonly GAME_ENDING: "game.ending";
-    readonly GAME_ENDED: "game.ended";
-    readonly GAME_WON: "game.won";
-    readonly GAME_LOST: "game.lost";
-    readonly GAME_QUIT: "game.quit";
-    readonly GAME_ABORTED: "game.aborted";
-    readonly GAME_RESUMED: "game.resumed";
-    readonly SESSION_SAVING: "game.session_saving";
-    readonly SESSION_SAVED: "game.session_saved";
-    readonly SESSION_RESTORING: "game.session_restoring";
-    readonly SESSION_RESTORED: "game.session_restored";
-    readonly PC_SWITCHED: "game.pc_switched";
-    readonly INITIALIZATION_FAILED: "game.initialization_failed";
-    readonly STORY_LOAD_FAILED: "game.story_load_failed";
-    readonly FATAL_ERROR: "game.fatal_error";
+    readonly GAME_INITIALIZING: 'game.initializing';
+    readonly GAME_INITIALIZED: 'game.initialized';
+    readonly STORY_LOADING: 'game.story_loading';
+    readonly STORY_LOADED: 'game.story_loaded';
+    readonly GAME_STARTING: 'game.starting';
+    readonly GAME_STARTED: 'game.started';
+    readonly GAME_ENDING: 'game.ending';
+    readonly GAME_ENDED: 'game.ended';
+    readonly GAME_WON: 'game.won';
+    readonly GAME_LOST: 'game.lost';
+    readonly GAME_QUIT: 'game.quit';
+    readonly GAME_ABORTED: 'game.aborted';
+    readonly GAME_RESUMED: 'game.resumed';
+    readonly SESSION_SAVING: 'game.session_saving';
+    readonly SESSION_SAVED: 'game.session_saved';
+    readonly SESSION_RESTORING: 'game.session_restoring';
+    readonly SESSION_RESTORED: 'game.session_restored';
+    readonly PC_SWITCHED: 'game.pc_switched';
+    readonly INITIALIZATION_FAILED: 'game.initialization_failed';
+    readonly STORY_LOAD_FAILED: 'game.story_load_failed';
+    readonly FATAL_ERROR: 'game.fatal_error';
 };
 export type GameEventTypeValue = typeof GameEventType[keyof typeof GameEventType];
 /**

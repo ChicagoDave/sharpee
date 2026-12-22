@@ -16,12 +16,24 @@
  * template literal in src/, which catches a message held in a constant or
  * reported under a computed code. Their fixture, fixtures/diagnostic-wording/
  * cites-a-record.ts.txt, is source both are known to fail on.
+ *
+ * The literal scan's parser is TypeScript 7.1's own API: `typescript/sync`
+ * parses the text and `typescript/ast` tells the nodes apart. The bare
+ * `typescript` import holds no compiler API from 7.0 on.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import {
+  isNoSubstitutionTemplateLiteral,
+  isStringLiteral,
+  isTemplateHead,
+  isTemplateMiddle,
+  isTemplateTail,
+  type Node,
+} from 'typescript/ast';
+import { API } from 'typescript/sync';
+import { afterAll, describe, expect, it } from 'vitest';
 import { compile, REMOVED_FORMS, removedFormMessage } from '../src';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -105,14 +117,23 @@ function readCall(source: string, start: number): { literals: string[]; end: num
  */
 function literalsOf(source: string): string[] {
   const literals: string[] = [];
-  const visit = (node: ts.Node): void => {
-    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) literals.push(node.text);
-    else if (ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) literals.push(node.text);
-    ts.forEachChild(node, visit);
+  const visit = (node: Node): void => {
+    if (isStringLiteral(node) || isNoSubstitutionTemplateLiteral(node)) literals.push(node.text);
+    else if (isTemplateHead(node) || isTemplateMiddle(node) || isTemplateTail(node)) literals.push(node.text);
+    node.forEachChild(visit);
   };
-  visit(ts.createSourceFile('scanned.ts', source, ts.ScriptTarget.ES2022, true));
+  const retained = api.createSourceFile('scanned.ts', source);
+  try {
+    visit(retained.sourceFile);
+  } finally {
+    retained.dispose();
+  }
   return literals;
 }
+
+/** One compiler for the suite's parses, closed when the suite ends. */
+const api = new API();
+afterAll(() => api.close());
 
 /** Every diagnostic call in a source text whose code is a string literal. */
 function scanCalls(source: string, where: string): CallSite[] {

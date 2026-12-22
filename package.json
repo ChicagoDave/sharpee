@@ -4,6 +4,9 @@
   "description": "A TypeScript-based Interactive Fiction Engine",
   "private": true,
   "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "workspaces": [
     "packages/core",
     "packages/world-model",
@@ -52,7 +55,7 @@
     "publish:beta": "tsf build --npm && tsf publish --tag beta"
   },
   "devDependencies": {
-    "@davidcornelson/tsf": "^1.1.0",
+    "@davidcornelson/tsf": "^2.0.0",
     "@stryker-mutator/core": "^9.6.0",
     "@stryker-mutator/vitest-runner": "^9.6.0",
     "@types/node": "^20.8.0",
@@ -62,7 +65,7 @@
     "fflate": "^0.8.2",
     "rimraf": "^5.0.5",
     "turbo": "^2.5.6",
-    "typescript": "^5.2.2",
+    "typescript": "~7.1.2",
     "vitest": "^3.2.4"
   },
   "author": "",
