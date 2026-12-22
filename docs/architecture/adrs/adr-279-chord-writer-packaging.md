@@ -411,6 +411,12 @@ so updates must reach writers without a manual download ritual.
   key to the secret set, and a deployment coupling to sharpee.net: releasing
   now includes publishing an appcast entry to the site, so the release
   script needs a publish path to the VPS.
+  - Dated note, 2026-12-21 (David, session f973f8): this no longer holds for
+    Chord Ava. No platform's release publishes an update feed. ADR-412 D2
+    ships the Windows Setup.exe with no update channel, and ADR-412's Context
+    records that the macOS and Linux files ship with none
+    (`tools/ide/release-avalonia.sh` says so in its header). A release
+    uploads the installer files and deploys the site.
 
 ## Amendment A1 — the window title carries the story title (2026-08-02, session 7dd736)
 

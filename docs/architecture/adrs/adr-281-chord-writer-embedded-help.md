@@ -99,6 +99,10 @@ Acceptance 5) and the state is testable.
 - Book/reference edits reach writers only via app releases — consistent
   with the ADR-279 D4 update model, and Sparkle (ADR-279 D7) is the
   delivery path.
+  - Dated note, 2026-12-21 (David, session f973f8): Sparkle is not the
+    delivery path for Chord Ava. No platform has an update feed (ADR-412 D2
+    and its Context), so an author gets new pages by downloading the next
+    release.
 - `package.sh` acquires a docs-rendering dependency (the corpus is
   markdown; the renderer choice is Q-1).
 
