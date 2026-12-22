@@ -146,7 +146,7 @@ repository was a scanner's skip-list. If you see one, it is a leftover, not a ta
 
 ## Publishing to npm
 
-**Publishing is not a local command.** Running `tsf publish` from a workstation fails with `npm error code EOTP`. The npm account requires two-factor authentication to publish, and npm does that through a browser handshake — it prints a `https://www.npmjs.com/auth/cli/…` URL and waits for approval — so it needs an interactive terminal, which `tsf publish` shelling out once per package across 33 packages is not. There is no token to fix in `~/.npmrc` and no `--otp` code to pass; neither is the route.
+**Publishing is not a local command.** Running `tsf publish` from a workstation fails with `npm error code EOTP`. The npm account requires two-factor authentication to publish, and npm does that through a browser handshake — it prints a `https://www.npmjs.com/auth/cli/…` URL and waits for approval — so it needs an interactive terminal, which `tsf publish` shelling out once per package across 34 packages is not. There is no token to fix in `~/.npmrc` and no `--otp` code to pass; neither is the route.
 
 **The release path is the `Publish to npm` GitHub Actions workflow** (`.github/workflows/publish-npm.yml`), dispatched by hand. It authenticates by OIDC trusted publishing (`id-token: write`), so no npm credential exists anywhere in the repository or the runner. The `dry_run` input defaults to `true`, which packs and validates without publishing:
 
@@ -160,7 +160,9 @@ gh run list --workflow=publish-npm.yml --limit 1              # watch it
 
 **`tsf publish --changed` carries no `--tag`, so everything lands on `latest`.** That is the channel every published release has used. `--changed` also means only packages whose version is ahead of the registry ship, which makes a re-dispatch after a partial failure safe: it resumes where the last run stopped instead of erroring on conflicts.
 
-**`./repokit verify` is the local pre-flight, not the publish.** It runs `tsf build --npm` plus a publish dry-run and answers "would this pack and validate," which is worth knowing before spending seven minutes of CI. Note that its dry-run passes `--tag beta`; that is a verification detail with no bearing on the release channel, and reading it as one has cost a session before.
+**A dry run fails when no version has moved.** With every package already on the registry at the repository's version, `tsf publish --changed --dry-run` has nothing to pack: it prints `No publishable packages found` and exits 1, so the run ends red at "Publish (dry run)" although the build and validate steps passed. That happened on 2026-12-21 (run 50955187172), with repository and registry both at 5.8.2. Dropping `--changed` does not get around it, because `npm publish --dry-run` refuses a version that is already published ("You cannot publish over the previously published versions"). So the publish step can only be tried after a version cut is committed, and a dry run dispatched before the cut checks the build and validate steps only.
+
+**`./repokit verify` is the local pre-flight, not the publish.** It runs `tsf build --npm` plus a publish dry-run and answers "would this pack and validate," which is worth knowing before spending three or four minutes of CI (the dry run of 5.8.3 took 3m33s on TSF 2.0.0; runs before it took seven to eleven minutes). Note that its dry-run passes `--tag beta`; that is a verification detail with no bearing on the release channel, and reading it as one has cost a session before.
 
 ### First publish of a new package
 
