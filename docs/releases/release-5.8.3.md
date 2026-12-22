@@ -27,8 +27,12 @@ language is the same in both.
   union in another order. The types are the same.
 - **A TypeScript story can use TypeScript 5 or TypeScript 7.** A large story was compiled against
   the packages from npm on TypeScript 5.9.3 and on TypeScript 7.1.2, with the declaration files
-  included in the check. Both reported no errors.
+  included in the check. Both reported no errors. On TypeScript 7, a `tsconfig.json` that sets
+  `"moduleResolution": "node"` is refused with `error TS5108`; set it to `"bundler"` or
+  `"NodeNext"`.
 - **The compiled story format did not move.** It is still `story language 8`.
+- **Chord Ava.** Since this note was written, Chord Ava 3.1.4 has been released. It carries
+  Sharpee 5.8.3 and Chord 4.4.0.
 
 ## Upgrading
 
