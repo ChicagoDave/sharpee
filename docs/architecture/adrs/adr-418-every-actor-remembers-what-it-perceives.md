@@ -23,7 +23,7 @@
 - **ADR-385** and **ADR-386** (one noun matcher; the parser searches). How a phrase comes to name an entity. This record changes which entities the validator lets through, never how a name is matched.
 - **ADR-214** (parity). Every platform capability has a Chord surface; D7 is this record's.
 - **ADR-213** (`WorldModel.onEntityRemoved`). D20 uses it to drop a memory of a thing that is deleted.
-- **Issue 996**, second part (a thing out of sight cannot be named as a noun). This record answers it. The first part (sight of another place) is ADR-419's.
+- **Issue 996**, second part (a thing out of sight cannot be named as a noun). This record answers it. The first part (sight of another place) is ADR-419's. (Note, 2026-12-24, session 3e8eb3, on ADR-419's acceptance: ADR-419 no longer gives an actor sight of another place, so the first part stays open and is no record's.)
 - **Issue 1001** (the gaps found while porting an extension). The work that led here.
 
 ## Context — read in the source at `e0171dbb7`, 2026-12-22
@@ -318,6 +318,8 @@ Forming a memory emits no event. It happens for every actor on every turn and is
 - *A statement that names something that is not a person* is a compile error, as ADR-400 D12 made it for `make … know`.
 - *`block`, `unblock` or `erase` for something the person does not remember* changes nothing and emits no event.
 
+*Note, 2026-12-24, session 3e8eb3, on ADR-419's acceptance.* ADR-419 D11 takes the step D3 set aside, resolving a thing that is out of sight so that the refusal can name it, for one case: a thing on a far side that a portal is showing the actor now. A thing the actor only remembers keeps the refusal D3 left it. ADR-419 D6 also sets D16's two marks, `been-in` and `arrived`, for a person who arrives through a portal. No decision in this record changes.
+
 ## Consequences
 
 - **No existing refusal moves.** An earlier draft of this record said every story's refusals would change. That was wrong: under D3 a standard action asks for the level it asks for today, and a remembered thing elsewhere is below it. The Dungeo chain is still run once and its census reviewed, for D16 and for the level numbers; a line that moves stops for a ruling.
@@ -331,7 +333,7 @@ Forming a memory emits no event. It happens for every actor on every turn and is
 - **The Chord manual gains a chapter section on memory,** with D15's guidance: tell the player when a character's memory is volatile, and do not let a fading memory block the story's completion.
 - **`docs/core-concepts/README.md` gains memory** in its Perception and Scope sections, and its list of scope levels is replaced by the six of D3.
 - **Two earlier records get a dated line at landing, and neither is replaced.** ADR-310 D4 and D5 say the cognitive dimensions are five; the session that lands D5 here adds a line under each saying `memory` is the sixth. ADR-330 D2's `visits <room> for the first time` reads the key D16 removes; the session that lands D16 adds a line there. Neither record's `**Planning**` line changes.
-- **Issue 996's second part closes at this record's landing.** Its first part stays open for ADR-419.
+- **Issue 996's second part closes at this record's landing.** Its first part stays open for ADR-419. (Note, 2026-12-24: it stays open, and ADR-419 does not answer it.)
 
 ## Acceptance criteria
 
