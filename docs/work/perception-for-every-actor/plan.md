@@ -171,8 +171,8 @@ All phases are built on a branch named perception-for-every-actor and merged to 
 - **Files**: `docs/work/perception-for-every-actor/census-20261224.md` (new), `stories/dungeo/`
 - **Exit state**: Every floor is at or above its baseline, or each difference is in the census with David's ruling beside it; no line was re-recorded before his review.
 - **Demonstration**: `pnpm exec turbo run test:ci`, `pnpm test:scripts`, `node dist/cli/sharpee.js --test --chain stories/dungeo/walkthroughs/wt-*.transcript` and `node dist/cli/sharpee.js --test --seed 42 stories/dungeo/tests/transcripts/*.transcript` are each run once, with the testing-surface, PaneHost and test-story runs; the Demonstrated line gives each result against its baseline and David's ruling on the census.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-24)
+- **Demonstrated**: 2026-12-24: every floor matches its baseline. `pnpm exec turbo run test:ci`: 74 of 74 tasks, exit 0 (68 from cache). `pnpm test:scripts`: 195 passed. Testing surface: 386 passed. PaneHost.Tests: 1349 of 1349. Dungeo walkthrough chain: 949 passed. Dungeo unit transcripts at seed 42: 1715 passed, 10 failed, 10 expected failures, 2 skipped, 2 transcript errors, the baseline's counts. The six test stories and the four repository checks: exit 0 each. The full Dungeo output of this branch and of `30c2fc10f`, the commit before Phase 1, was compared line by line, off-stage acts included: no line moved once clock times and generated ids were masked. The census is `census-20261224.md`; David accepted it that day ("yes"), and no line was re-recorded. [verified: the summary writer read the session's run logs, written 2026-12-24 02:58 to 03:07 CST on the bundle built at 02:58:29, with no source edited afterwards: 74 of 74 tasks (68 from cache), 195, 386, 1349, 949, and 1715 passed with 10 failed, and the four checks' success lines; it also compared the logs of both bundles itself at 03:18, the chain and both unit runs, and found no line different once times and generated ids were masked. The test stories' and checks' exit codes and David's approval are reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 7: The documentation and the records move with the landing
 - **Tier**: Medium
@@ -184,7 +184,7 @@ All phases are built on a branch named perception-for-every-actor and merged to 
 - **Exit state**: No page in the Files list describes perception as the player's alone or a witness as whoever shares the room; ADR-400 is IMPLEMENTED in the index; the website builds.
 - **Demonstration**: `grep -n "whoever is present" website/src/app/chord/guide/characters-and-conversation/goals/content.mdx` prints nothing, `bash ~/.claude/scripts/adr-index.sh` rebuilds the index with ADR-400 as IMPLEMENTED, and the website build exits 0; the Demonstrated line names each page changed.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-24)
 
 ### Phase 8: Language phase for the perception documentation and the two Chord diagnostics
 - **Tier**: Small

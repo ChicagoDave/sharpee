@@ -1877,8 +1877,9 @@ export declare function composeProse(payload: unknown): unknown[];
  * channel.
  *
  * Presence-tagged entries (ADR-328 D3) are presented per `opts`: by
- * default an `absent` entry is skipped; in omniscient mode every entry
- * shows, labelled by location.
+ * default an `absent` entry, or one the player did not perceive (ADR-400
+ * D9), is skipped; in omniscient mode every entry shows, labelled by
+ * location.
  *
  * @param entries — prose entries in reading order.
  * @param opts — presence presentation; absent = the platform default.
@@ -1894,7 +1895,8 @@ export type ProsePresence = 'present' | 'absent' | 'concealed';
  * How a surface presents presence-tagged prose (ADR-328 D3).
  *
  * - `default` — the platform default: `present` and `concealed` entries
- *   show, `absent` entries are hidden. What a player sees, and what a
+ *   show; `absent` entries, and entries the player was there for and did
+ *   not perceive (ADR-400 D9), are hidden. What a player sees, and what a
  *   transcript's goldens mean.
  * - `omniscient` — every entry shows; tagged entries are prefixed with a
  *   `[<location>]` label so off-stage narration reads as such. The IDE's
@@ -1911,10 +1913,17 @@ export interface ProsePresentationOptions {
     locationLabel?: (locationId: string) => string;
 }
 /**
- * The default-mode rule, stated once: hide `absent`, show everything else.
- * Omniscient shows all.
+ * The default-mode rule, stated once: hide an entry the player was absent
+ * from or did not perceive (ADR-400 D9), show everything else. Omniscient
+ * shows all.
+ *
+ * @param entry the entry's `presence` and `perceived` marks
+ * @param opts how the surface presents marked prose; absent = default
  */
-export declare function showsEntry(presence: ProsePresence | undefined, opts?: ProsePresentationOptions): boolean;
+export declare function showsEntry(entry: {
+    presence?: ProsePresence;
+    perceived?: boolean;
+}, opts?: ProsePresentationOptions): boolean;
 /**
  * The omniscient label for a tagged entry — `[<location>]`, or `[<presence>]`
  * when the entry carries no location. Empty in default mode and for

@@ -12498,6 +12498,56 @@ export interface ThreadContinuability {
 }
 ```
 
+### capabilities/spoken-line
+
+```typescript
+/**
+ * spoken-line.ts — who said a line in a conversation, where, and to whom.
+ *
+ * A line can come out as the answer to a command or on the speaker's own
+ * turn, and three places put it on the scene wire. Each stamps the wire's
+ * event with what this module works out, so a line is the same located
+ * event, done by its speaker, whichever way it came.
+ *
+ * Public interface: spokenLineEntities, spokenLineOf, SPOKEN_LINE_EVENTS,
+ * SpokenLine.
+ * Owner context: world-model (per-world wiring surface).
+ *
+ * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire).
+ */
+import type { ISemanticEvent } from '@sharpee/core';
+import type { WorldModel } from '../world/WorldModel.js';
+import type { SceneWireEvent } from './scene-wire.js';
+/** The wire events that carry a line somebody said. A thread's parting line is one. */
+export declare const SPOKEN_LINE_EVENTS: readonly string[];
+/** A line said in a conversation, read from its event. */
+export interface SpokenLine {
+    /** The key of the phrase that was said. */
+    phraseKey: string;
+    speakerId: string;
+    /** Everyone else in the conversation. */
+    others: readonly string[];
+}
+/**
+ * The entities of a wire event that carries a line: the speaker as its
+ * actor, the speaker's room, and the others in the conversation.
+ *
+ * @param world the live world, as the line is said
+ * @param wire the wire event
+ * @returns the entities, or undefined for a wire event that carries no line
+ */
+export declare function spokenLineEntities(world: WorldModel, wire: SceneWireEvent): ISemanticEvent['entities'] | undefined;
+/**
+ * Read a spoken line back from its event. Who it was said to is read from
+ * the line's own data as well as from the event's entities: a line that
+ * travels as an interceptor's effect keeps only its speaker there.
+ *
+ * @param event any event
+ * @returns the line, or undefined when the event carries none
+ */
+export declare function spokenLineOf(event: ISemanticEvent): SpokenLine | undefined;
+```
+
 ### capabilities/interceptor-helpers
 
 ```typescript

@@ -316,3 +316,62 @@ R='/Users/david/repos/sharpee/pac
 [08:30:55] GIT: Git operation — { git status --porcelain --untracked-files=all | cut -c4- > /private/tmp/claude-
 [08:33:26] EDIT: File changed via Bash — docs/context/.session-state-3c5c43.json.Khw0PU
 ```
+
+## Activity Log (auto-captured)
+```
+[08:33:38] EDIT: File changed via Bash — docs/context/session-20261224-0156-perception-for-every-actor.md
+[08:34:46] EDIT: File changed via Bash — packages/chord/src/analyzer.ts
+[08:34:46] EDIT: File changed via Bash — packages/chord/src/ast.ts
+[08:34:46] EDIT: File changed via Bash — packages/chord/src/claims-cone-rules.ts
+[08:34:46] EDIT: File changed via Bash — packages/chord/src/clause-ids.ts
+[08:34:46] EDIT: File changed via Bash — packages/chord/src/ir-statements.ts
+[08:34:46] EDIT: File changed via Bash — packages/chord/src/ir.ts
+[08:34:46] EDIT: File changed via Bash — packages/chord/src/parser.ts
+[08:34:46] EDIT: File changed via Bash — packages/chord/src/validate-ir.ts
+[08:35:43] EDIT: File changed via Bash — packages/character/src/conversation/scene-sub-step.ts
+[08:35:43] EDIT: File changed via Bash — packages/engine/src/game-engine.ts
+[08:35:43] EDIT: File changed via Bash — packages/engine/src/install/story.ts
+[08:35:43] EDIT: File changed via Bash — packages/stdlib/src/actions/helpers/dialogue-selector.ts
+[08:35:43] EDIT: File changed via Bash — packages/story-loader/src/build/engine-ready/engine-seams.ts
+[08:35:43] EDIT: File changed via Bash — packages/story-loader/src/runtime.ts
+[08:35:43] EDIT: File changed via Bash — packages/story-loader/src/runtime/conversation-threads.ts
+[08:35:43] EDIT: File changed via Bash — packages/story-loader/src/runtime/core.ts
+[08:35:44] EDIT: File changed via Bash — packages/story-loader/src/runtime/event-clauses.ts
+[08:35:44] EDIT: File changed via Bash — packages/story-loader/src/runtime/on-clauses.ts
+[08:35:44] EDIT: File changed via Bash — packages/story-loader/src/runtime/statements.ts
+[08:35:44] EDIT: File changed via Bash — packages/story-loader/src/select-ids.ts
+[08:35:44] EDIT: File changed via Bash — packages/story-loader/tests/helpers/stub-story-engine.ts
+[08:35:44] EDIT: File changed via Bash — packages/world-index/src/branches.ts
+[08:35:44] EDIT: File changed via Bash — packages/world-model/src/capabilities/index.ts
+[08:35:44] EDIT: File changed via Bash — packages/world-model/src/capabilities/spoken-line.ts
+[08:35:55] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+R='/Users/david/repos/sharpee/pac
+[08:36:28] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+R='/Users/david/repos/sharpee/pac
+[08:36:36] BUILD: Build passed — cd /Users/david/repos/sharpee; pnpm --filter '@sharpee/engine' build | tail -3; 
+[08:37:22] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+R='/Users/david/repos/sharpee/'
+d
+[08:37:22] EDIT: File changed via Bash — docs/architecture/chord-grammar-changes.md
+[08:37:22] EDIT: File changed via Bash — packages/chord/chord.ebnf
+[08:37:22] EDIT: File changed via Bash — packages/chord/src/version.ts
+[08:37:22] EDIT: File changed via Bash — packages/chord/tests/adr-400-hearing-a-line-and-make-know.test.ts
+[08:37:22] EDIT: File changed via Bash — packages/story-loader/tests/adr-400-perception-for-every-actor.test.ts
+[08:37:36] EDIT: File changed via Bash — packages/chord/tests/language-version.test.ts
+[08:40:16] EDIT: File changed via Bash — docs/architecture/adrs/adr-400-perception-runs-for-every-actor.md
+[08:40:16] EDIT: File changed via Bash — docs/work/perception-for-every-actor/plan.md
+[08:40:16] EDIT: File changed via Bash — website/public/chord.ebnf
+[08:41:57] TEST: Tests failed — 195 passed 386 passed 949 passed 1715 passed 10 failed
+[08:43:25] BUILD: Build failed — cd /Users/david/repos/sharpee; python3 - <<'E'
+R='/Users/david/repos/sharpee/pac
+[08:43:25] EDIT: File changed via Bash — packages/engine/tests/unit/presence-tagging.test.ts
+[08:43:25] EDIT: File changed via Bash — packages/world-index/tests/branches.test.ts
+[08:47:00] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 - <<'E'
+f='/Users/david/repos/sharpee/doc
+[08:48:21] TEST: Tests passed — 1 passed 17 passed 1 passed 16 passed
+[08:48:22] BUILD: Build passed — cd /Users/david/repos/sharpee; for c in grammar manifest protocol aliases; do ./
+[08:50:10] TEST: Tests passed — 14 passed 156 passed
+[08:50:19] EDIT: File written — .commit-files
+[08:50:20] EDIT: File written — .commit-msg
+[08:50:24] GIT: Git operation — bash $HOME/.claude/scripts/git-commit.sh --push
+```

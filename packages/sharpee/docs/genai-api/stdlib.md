@@ -3151,34 +3151,66 @@ export declare class StandardWitnessSystem implements WitnessSystem {
 
 ```typescript
 /**
- * PerceptionService - Filters events based on what the player can perceive
+ * PerceptionService - what an actor perceives of an event
  *
- * This service sits between action execution and the text service, transforming
- * events that describe things the player cannot perceive (due to darkness,
- * blindness, etc.) into appropriate alternative events.
+ * The one home of that question, for the player and every other actor.
+ * `filterEvents` is the player's reader of the answer: it picks the line an
+ * event is told through, and says so when a description cannot be perceived.
  *
- * @see ADR-069 Perception-Based Event Filtering
+ * Public interface: `PerceptionService`; the contract's types re-exported
+ *   from `@sharpee/if-services`.
+ * Owner context: `@sharpee/stdlib` — perception.
+ *
+ * References: ADR-069 (perception-based event filtering), ADR-400
+ * (perception runs for every actor).
  */
 import { type ISemanticEvent, type Presence } from '@sharpee/core';
 import { IFEntity, type IWorldModel } from '@sharpee/world-model';
-export type { Sense, Rendering, PerSenseRenderings, PerceptionBlockReason, PerceptionBlockedData, IPerceptionService, Presence, } from '@sharpee/if-services';
-import type { Sense, IPerceptionService } from '@sharpee/if-services';
+export type { Sense, Rendering, PerSenseRenderings, PerceptionBlockReason, PerceptionBlockedData, IPerceptionService, Percept, Presence, } from '@sharpee/if-services';
+import type { Sense, IPerceptionService, Percept } from '@sharpee/if-services';
 /**
  * Default implementation of IPerceptionService
  *
- * Filters events based on environmental and actor state:
+ * What keeps an event from an actor who was there:
  * - Darkness (room is dark, no light source)
  * - Blindness (future: actor has blind trait)
  * - Blindfold (future: actor wearing something over eyes)
+ * - Who did it is out of sight (hidden, or enclosed)
  */
 export declare class PerceptionService implements IPerceptionService {
     /**
-     * Filter events based on what the actor can perceive.
+     * What one actor perceives of one event (ADR-400 D2).
      *
-     * Visual events (room descriptions, contents lists) are transformed
-     * into perception-blocked events when the player cannot see.
+     * An actor is present at its own event and needs no sight of itself, but
+     * a description still needs sight: LOOK in the dark is the looker's own.
+     */
+    perceive(event: ISemanticEvent, actor: IFEntity, world: IWorldModel): Percept;
+    /**
+     * Turn what the player perceived into the events the player is told.
+     *
+     * An event the player was absent from passes through untouched: turning
+     * it into "you can't see" would narrate the wrong place (ADR-328 D3). An
+     * event that declares its senses stays the fact it is and takes the
+     * chosen sense's line. A description or a declared event that did not
+     * reach the player becomes a perception-blocked event.
      */
     filterEvents(events: ISemanticEvent[], actor: IFEntity, world: IWorldModel): ISemanticEvent[];
+    /**
+     * A hearing belongs to its listener and reaches nobody else (ADR-400 D2
+     * rule 7). It happened where the listener is; the location it names is
+     * the sound's.
+     */
+    private perceiveHearing;
+    /**
+     * Sight of an act is sight of its actor (ADR-400 D2 rule 6), asked of the
+     * visibility system. An event nobody did, or whose actor has left the
+     * place since, is seen when the room is not dark for the perceiver.
+     */
+    private perceiveBySight;
+    /** Whether an actor holds the player role. */
+    private isPlayer;
+    /** Whether an actor has a sense where it stands; outside any room nothing dulls one. */
+    private hasSense;
     /**
      * Check if an actor can perceive using a specific sense.
      */
@@ -3262,6 +3294,7 @@ export declare class PerceptionService implements IPerceptionService {
  * Owner context: stdlib / npc (decision layer; the engine owns the tick).
  */
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
+import type { Percept } from '@sharpee/if-services';
 import { IFEntity, WorldModel, type DirectionType } from '@sharpee/world-model';
 /**
  * The resolved slots of an action an NPC performs. There is no parser
@@ -3315,8 +3348,15 @@ export interface NpcContext {
     npcLocation: EntityId;
     /** Items in NPC's inventory */
     npcInventory: IFEntity[];
-    /** Whether the player is in the same room as the NPC */
+    /** Whether the NPC can see the player: false in the dark, or when the player is hidden */
     playerVisible: boolean;
+    /**
+     * What this NPC perceived since its last turn, in the order it happened:
+     * acts it saw and sounds it heard, never its own acts. Every hook of one
+     * turn is given the same list, so a behavior that answers a percept in
+     * `onTurn` sees it again in `onPlayerEnters` or `onPlayerLeaves`.
+     */
+    perceived: readonly Percept[];
     /** Get entities in the NPC's current room */
     getEntitiesInRoom(): IFEntity[];
     /** Get exits from the NPC's current room the NPC is allowed to take */
@@ -3471,6 +3511,7 @@ export type CharacterMessageId = (typeof CharacterMessages)[keyof typeof Charact
  */
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
 import type { ISound } from '@sharpee/if-domain';
+import type { Percept } from '@sharpee/if-services';
 import { IFEntity, WorldModel } from '@sharpee/world-model';
 import { type NpcBehavior, type ExecutionEntry } from './types.js';
 /**
@@ -3494,12 +3535,10 @@ export interface NpcTickContext {
      */
     act: ExecutionEntry;
     /**
-     * The player action's events this turn (ADR-310 Phase 5) — input for
-     * observation-driven tick phases (the character model's observe
-     * sub-step). Optional and additive: callers without action events
-     * (tests, bare harnesses) simply produce no observations.
+     * What an actor perceived since its last turn (ADR-400 D4). The engine
+     * supplies it from the queues it drained at the start of the phase.
      */
-    actionEvents?: ISemanticEvent[];
+    perceivedBy: (actorId: EntityId) => readonly Percept[];
     /**
      * Feed the engine's per-turn sound buffer (ADR-172; ADR-320 Phase 8) —
      * NPC↔NPC scene moves emit conversation sounds through this seam so
@@ -3524,12 +3563,14 @@ export interface INpcService {
     setBehaviorStates?(states: Record<string, Record<string, unknown>>): void;
     /** Register a tick phase handler (ADR-142/144/145/146) */
     registerTickPhase(name: string, handler: NpcTickPhase): void;
+    /** The NPCs that can take a turn now: alive, conscious, and not the player. */
+    getActiveNpcs(world: WorldModel): IFEntity[];
     /** Run the NPC turn: every eligible NPC's `onTurn`, then the tick phases */
     tick(context: NpcTickContext): ISemanticEvent[];
     /** Notify NPCs that player entered a room */
-    onPlayerEnters(world: WorldModel, roomId: EntityId, random: RandomService, turn: number, act: ExecutionEntry): ISemanticEvent[];
+    onPlayerEnters(world: WorldModel, roomId: EntityId, random: RandomService, turn: number, act: ExecutionEntry, perceivedBy: (actorId: EntityId) => readonly Percept[]): ISemanticEvent[];
     /** Notify NPCs that player left a room */
-    onPlayerLeaves(world: WorldModel, roomId: EntityId, random: RandomService, turn: number, act: ExecutionEntry): ISemanticEvent[];
+    onPlayerLeaves(world: WorldModel, roomId: EntityId, random: RandomService, turn: number, act: ExecutionEntry, perceivedBy: (actorId: EntityId) => readonly Percept[]): ISemanticEvent[];
 }
 /**
  * NPC Service implementation
@@ -3563,11 +3604,11 @@ export declare class NpcService implements INpcService {
     /**
      * Notify NPCs that player entered a room
      */
-    onPlayerEnters(world: WorldModel, roomId: EntityId, random: RandomService, turn: number, act: ExecutionEntry): ISemanticEvent[];
+    onPlayerEnters(world: WorldModel, roomId: EntityId, random: RandomService, turn: number, act: ExecutionEntry, perceivedBy: (actorId: EntityId) => readonly Percept[]): ISemanticEvent[];
     /**
      * Notify NPCs that player left a room
      */
-    onPlayerLeaves(world: WorldModel, roomId: EntityId, random: RandomService, turn: number, act: ExecutionEntry): ISemanticEvent[];
+    onPlayerLeaves(world: WorldModel, roomId: EntityId, random: RandomService, turn: number, act: ExecutionEntry, perceivedBy: (actorId: EntityId) => readonly Percept[]): ISemanticEvent[];
     /**
      * Whether an NPC can take a turn: it is an NPC, it is not the character
      * currently being played (ADR-327 D9), and — if it carries life-state —
@@ -3592,7 +3633,13 @@ export declare class NpcService implements INpcService {
      * through its own `setState(npc, {})` — a restore is a reset, not a merge.
      */
     setBehaviorStates(states: Record<string, Record<string, unknown>>): void;
-    private getActiveNpcs;
+    /**
+     * The NPCs that can take a turn now. The engine asks this too, so that it
+     * puts each event to exactly the actors the phase runs (ADR-400 D3).
+     *
+     * @param world - The live world
+     */
+    getActiveNpcs(world: WorldModel): IFEntity[];
     private getBehaviorForNpc;
     /**
      * Build one NPC's context. `act` curries the execution entry to this
@@ -4264,6 +4311,7 @@ export declare function toProseEntry(block: {
     tight?: boolean;
     className?: string;
     presence?: ProseEntry['presence'];
+    perceived?: boolean;
     location?: string;
     source?: IBlockSource;
 }): ProseEntry;
