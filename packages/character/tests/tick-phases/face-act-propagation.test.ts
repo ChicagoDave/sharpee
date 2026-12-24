@@ -12,6 +12,7 @@
  */
 import { describe, expect, it, beforeEach } from 'vitest';
 import { unexpectedAct } from "./scaffold-entry";
+import { perceivedIn } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -100,7 +101,7 @@ describe('318-AC4 — witnessed face-act reaches a third NPC via propagation', (
     });
   });
 
-  function tick(turn: number, actionEvents?: ISemanticEvent[]) {
+  function tick(turn: number, happened: ISemanticEvent[] = []) {
     return createCharacterModelPhase(registry)([witness, gossip, thief], {
       world,
       turn,
@@ -108,7 +109,7 @@ describe('318-AC4 — witnessed face-act reaches a third NPC via propagation', (
       playerLocation: kitchen.id,
       playerId: player.id,
       act: unexpectedAct,
-      ...(actionEvents ? { actionEvents } : {}),
+      perceivedBy: perceivedIn(world, happened),
     });
   }
 
@@ -118,7 +119,7 @@ describe('318-AC4 — witnessed face-act reaches a third NPC via propagation', (
       id: 'e1',
       type: 'if.event.taken',
       timestamp: 0,
-      entities: { actor: thief.id },
+      entities: { actor: thief.id, location: kitchen.id },
       data: { fromLocation: player.id },
     };
   }

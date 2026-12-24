@@ -9,7 +9,7 @@
  * Public interface: none (tests).
  * Owner context: `@sharpee/engine` — the turn cycle.
  *
- * References: ADR-400 D3, D4 and D7; Acceptances 6 (first half), 7 and 9.
+ * References: ADR-400 D3, D4, D7 and D8; Acceptances 6, 7 and 9.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -22,6 +22,7 @@ import {
   Direction,
   EntityType,
   HealthTrait,
+  NightVisionTrait,
   NpcTrait,
   RoomTrait,
   type IFEntity,
@@ -84,6 +85,42 @@ function shelfFalls(location: string, actor?: string): ISemanticEvent {
     entities: { location, ...(actor ? { actor } : {}) }, data: {},
   };
 }
+
+describe('an NPC sees the player with its own eyes (playerVisible)', () => {
+  const visibleOnATurn = async (arrange: (s: ReturnType<typeof stage>) => void): Promise<boolean> => {
+    const seen: boolean[] = [];
+    const s = stage((context) => { seen.push(context.playerVisible); });
+    await s.engine.start();
+    seen.length = 0;
+    arrange(s);
+    await s.engine.executeTurn('wait');
+    expect(seen).toHaveLength(1);
+    return seen[0];
+  };
+
+  it('is true for a player standing in the same lit room', async () => {
+    expect(await visibleOnATurn(() => undefined)).toBe(true);
+  });
+
+  it('is false when the player is in another room', async () => {
+    expect(await visibleOnATurn(({ world, orrin, yard }) => { world.moveEntity(orrin.id, yard.id); })).toBe(false);
+  });
+
+  it('is false for a hidden player in a lit room', async () => {
+    expect(await visibleOnATurn(({ player, hall }) => {
+      player.add(new ConcealedStateTrait({ targetId: hall.id, position: 'behind', quality: 'good' }));
+    })).toBe(false);
+  });
+
+  it('is false in the dark, and true there for an NPC that sees in the dark', async () => {
+    const darken = (hall: IFEntity): void => { hall.get(RoomTrait)!.requiresLight = true; };
+    expect(await visibleOnATurn(({ hall }) => darken(hall))).toBe(false);
+    expect(await visibleOnATurn(({ hall, orrin }) => {
+      darken(hall);
+      orrin.add(new NightVisionTrait());
+    })).toBe(true);
+  });
+});
 
 describe('an NPC acts on what it perceived', () => {
   it('sees the player take the coin and picks up the lamp in answer, in the same turn', async () => {

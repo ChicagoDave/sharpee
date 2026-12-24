@@ -54,13 +54,6 @@ export interface NpcTickContext {
    */
   perceivedBy: (actorId: EntityId) => readonly Percept[];
   /**
-   * The player action's events this turn (ADR-310 Phase 5) — input for
-   * observation-driven tick phases (the character model's observe
-   * sub-step). Optional and additive: callers without action events
-   * (tests, bare harnesses) simply produce no observations.
-   */
-  actionEvents?: ISemanticEvent[];
-  /**
    * Feed the engine's per-turn sound buffer (ADR-172; ADR-320 Phase 8) —
    * NPC↔NPC scene moves emit conversation sounds through this seam so
    * eavesdropping rides the spatial propagation path. Optional and
@@ -406,7 +399,7 @@ export class NpcService implements INpcService {
       playerLocation,
       npcLocation,
       npcInventory,
-      playerVisible: npcLocation === playerLocation,
+      playerVisible: world.canSee(npc.id, world.playerCharacter.id),
       perceived,
       getEntitiesInRoom: () => world.getContents(npcLocation),
       getAvailableExits: () => this.getExitsFromRoom(world, npcLocation, npc),

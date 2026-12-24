@@ -7,6 +7,7 @@
  */
 import { describe, expect, it, beforeEach } from 'vitest';
 import { unexpectedAct } from "./scaffold-entry";
+import { nothingPerceived } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -55,6 +56,7 @@ function runPhase(registry: CharacterPhaseRegistry, world: WorldModel, npc: IFEn
     playerLocation: room.id,
     playerId: player.id,
     act: unexpectedAct,
+    perceivedBy: nothingPerceived,
   });
 }
 

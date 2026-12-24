@@ -18,6 +18,7 @@ import { bootEngine } from './helpers/boot-engine';
 import { PluginRegistry } from '@sharpee/plugins';
 import { CharacterModelTrait, IFEntity, NpcTrait, TraitType, WorldModel } from '@sharpee/world-model';
 import { ChordStory, createStory } from '../src';
+import { putToActors } from './helpers/perceive';
 
 const SOURCE =
   'story\n  title: T\n  authors:\n    N\n  id: char-phase5\n  story-version: 0.0.1\n\n' +
@@ -63,15 +64,15 @@ describe('Phase 5 — character blocks through the real loader', () => {
   const duke = () => world.getEntity('duke')!;
   const maidTrait = () => maid().get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
 
-  const tick = (actionEvents: ISemanticEvent[] = []) => {
+  const tick = (happened: ISemanticEvent[] = []) => {
     turn += 1;
+    putToActors(world, happened);
     return phase.onAfterAction({
       world,
       turn,
       random,
       playerLocation: world.getLocation(player.id)!,
       playerId: player.id,
-      actionEvents,
     } as never);
   };
 
@@ -107,7 +108,7 @@ describe('Phase 5 — character blocks through the real loader', () => {
 
   it('the tick phase runs through the engine\'s real actor phase: observation mutates the trait', () => {
     const threatBefore = maidTrait().threatValue;
-    tick([{ id: 'e1', type: 'if.event.attacked', timestamp: 0, entities: { actor: player.id }, data: {} }]);
+    tick([{ id: 'e1', type: 'if.event.attacked', timestamp: 0, entities: { actor: player.id, location: world.getLocation(player.id)! }, data: {} }]);
     expect(maidTrait().threatValue).toBeGreaterThan(threatBefore);
     // ADR-310 D10: the raw wire type never becomes knowledge; the witnessed
     // attack lands only as act detection's derived topic (stable player name).

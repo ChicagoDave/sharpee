@@ -44,6 +44,7 @@ import {
 } from '@sharpee/core';
 import { ChordStory, createStory } from '../src';
 import { runValidatePhase, runExecutePhase, runReportPhase } from '@sharpee/stdlib';
+import { putToActors } from './helpers/perceive';
 
 const PHRASES =
   'define phrase weather-line\n  "Rain again."\nend phrase\n' +
@@ -154,14 +155,14 @@ const threadState = (l: Loaded) =>
   traitOf(l, 'kemp').conversationThreads?.[l.player.id]?.['the-defection'];
 
 /** One NPC turn through the engine's actor phase (the engine's own call shape). */
-function tick(l: Loaded, turn: number, actionEvents: ISemanticEvent[] = []): ISemanticEvent[] {
+function tick(l: Loaded, turn: number, happened: ISemanticEvent[] = []): ISemanticEvent[] {
+  putToActors(l.world, happened);
   const events = l.phase.onAfterAction({
     world: l.world,
     turn,
     playerId: l.player.id,
     playerLocation: l.world.getLocation(l.player.id)!,
     random: fixtureRandom(),
-    actionEvents,
     emitSound: (s) => l.sounds.push(s),
   });
   for (const event of events) {
@@ -190,7 +191,7 @@ function makeContext(l: Loaded, action: typeof askingAction, command: Record<str
         ? { ok: true }
         : { ok: false, error: { valid: false, error: 'not_in_scope' } },
     event: (type: string, data: Record<string, unknown>): ISemanticEvent =>
-      ({ id: `t-${type}`, type, timestamp: 0, entities: { actor: l.player.id }, data }) as ISemanticEvent,
+      ({ id: `t-${type}`, type, timestamp: 0, entities: { actor: l.player.id, location: l.world.getLocation(l.player.id)! }, data }) as ISemanticEvent,
   };
 }
 

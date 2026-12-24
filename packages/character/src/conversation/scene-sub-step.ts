@@ -250,30 +250,31 @@ export function runSceneSubStep(
     );
   };
 
-  // 1) World acts break live scenes in their room — any grip, `blocking`
-  // included (D8's exemption). Resolved and applied through the binding
+  // 1) World acts break the live scenes of whoever perceived them — any
+  // grip, `blocking` included (D8's exemption). Resolved and applied through the binding
   // so the interruption wire and memory folds match the dispatch path.
   for (const act of surface.acts) {
     for (const scene of Object.values(readSceneStore(world).scenes)) {
-      const inRoom = scene.participantIds.some((p) => world.getLocation(p) === act.roomId);
-      if (!inRoom) continue;
+      if (!scene.participantIds.some((p) => act.perceiverIds.includes(p))) continue;
       pushWire(runtime.resolveIntrusion(scene.id, act.actorId, true).wireEvents);
     }
   }
 
-  // 2) Witnessed-event occasions (D7): the first co-located modeled NPC
-  // (id order — deterministic) whose authored row forces the moment
+  // 2) Witnessed-event occasions (D7): the first modeled NPC who perceived
+  // the act and can still see who did it (id order — deterministic) whose authored row forces the moment
   // seizes it; disposition alone never seizes a content-bearing occasion
   // (design §3.6). The seizure addresses the act's actor — the PC
-  // included: this is the NPC-initiates-with-the-player surface.
+  // included: this is the NPC-initiates-with-the-player surface. An act may
+  // have been perceived on an earlier turn, and nobody opens a scene with
+  // someone who has left since.
   if (runtime.seizeInitiative) {
     for (const act of surface.acts) {
       const candidates = npcs
         .filter(
           (n) =>
             n.id !== act.actorId &&
-            n.has(TraitType.CHARACTER_MODEL) &&
-            world.getLocation(n.id) === act.roomId,
+            act.perceiverIds.includes(n.id) &&
+            world.canSee(n.id, act.actorId),
         )
         .sort((a, b) => (a.id < b.id ? -1 : 1));
       for (const npc of candidates) {

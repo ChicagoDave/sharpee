@@ -80,8 +80,6 @@ export class ActorTurnPlugin implements TurnPlugin {
       playerId: ctx.playerId,
       act: this.act,
       perceivedBy,
-      // ADR-310 Phase 5: observation input for character-model NPCs.
-      ...(ctx.actionEvents ? { actionEvents: ctx.actionEvents } : {}),
       // ADR-320 Phase 8: scene moves emit conversation sounds through the
       // engine's per-turn buffer (eavesdropping via spatial propagation).
       ...(ctx.emitSound ? { emitSound: ctx.emitSound } : {})

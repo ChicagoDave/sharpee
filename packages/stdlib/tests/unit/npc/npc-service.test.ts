@@ -51,6 +51,7 @@ function createMockWorld(entities: IFEntity[] = []): WorldModel {
   return {
     getEntity: vi.fn((id: string) => entityMap.get(id)),
     getLocation: vi.fn().mockReturnValue('room-1'),
+    canSee: vi.fn().mockReturnValue(true),
     getContents: vi.fn().mockReturnValue([]),
     hasPlayerCharacter: true,
     playerCharacter: { id: 'player' },

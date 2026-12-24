@@ -1,13 +1,19 @@
 /**
- * observe-substep.test.ts — ADR-310 Phase 5: the observe sub-step
- * forwards the turn's player-action events (ctx.actionEvents) to
- * co-located character-model NPCs through stdlib's observeEvent.
- * Assertions land on trait state: threat/mood deltas and the witnessed
- * fact. Room-scoped; traitless NPCs untouched (D7); absent actionEvents
- * observe nothing.
+ * observe-substep.test.ts — the observe sub-step hands each event to the
+ * modeled NPCs who perceived it. Assertions land on trait state (threat,
+ * mood, witnessed knowledge) and on the acts handed to the scenes sub-step.
+ *
+ * What each NPC perceived comes from the real perception service.
+ *
+ * Public interface: none (tests).
+ * Owner context: @sharpee/character — act detection.
+ *
+ * References: ADR-310 Phase 5 (the observer in the tick), ADR-400 D5 (who
+ * observed is who perceived).
  */
 import { describe, expect, it, beforeEach } from 'vitest';
 import { unexpectedAct } from "./scaffold-entry";
+import { nothingPerceived, perceivedIn } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -17,10 +23,13 @@ import {
   RoomTrait,
   ContainerTrait,
   ActorTrait,
+  SupporterTrait,
   TraitType,
 } from '@sharpee/world-model';
 import type { RandomService, ISemanticEvent } from '@sharpee/core';
 import { CharacterPhaseRegistry, createCharacterModelPhase, CHARACTER_TURN_KEY } from '../../src/tick-phases';
+import { emptySceneTickSurface } from '../../src/tick-support';
+import { runObserveSubStep } from '../../src/act-detection/observe-sub-step';
 
 function room(world: WorldModel, name: string): IFEntity {
   const r = world.createEntity(name, 'room');
@@ -41,7 +50,7 @@ function npcIn(world: WorldModel, name: string, at: IFEntity, withModel: boolean
   return npc;
 }
 
-describe('Phase 5 — observe sub-step over ctx.actionEvents', () => {
+describe('the observe sub-step over what each NPC perceived', () => {
   let world: WorldModel;
   let kitchen: IFEntity;
   let cellar: IFEntity;
@@ -66,31 +75,45 @@ describe('Phase 5 — observe sub-step over ctx.actionEvents', () => {
       id: 'e1',
       type: 'if.event.attacked',
       timestamp: 0,
-      entities: { actor: player.id },
+      entities: { actor: player.id, location: kitchen.id },
       data: {},
     };
   });
 
-  function runPhase(npcs: IFEntity[], actionEvents?: ISemanticEvent[]) {
-    return createCharacterModelPhase(registry)(npcs, {
+  function context(perceivedBy: ReturnType<typeof perceivedIn>) {
+    return {
       world,
       turn: 3,
       random: {} as unknown as RandomService,
-      playerLocation: kitchen.id,
+      playerLocation: world.getLocation(player.id)!,
       playerId: player.id,
       act: unexpectedAct,
-      ...(actionEvents ? { actionEvents } : {}),
-    });
+      perceivedBy,
+    };
+  }
+
+  function runPhase(npcs: IFEntity[], happened: ISemanticEvent[] = []) {
+    return createCharacterModelPhase(registry)(npcs, context(perceivedIn(world, happened)));
+  }
+
+  /** A theft from the player, by someone, somewhere. */
+  function theftBy(actor: IFEntity, at: IFEntity, id: string): ISemanticEvent {
+    return {
+      id, type: 'if.event.taken', timestamp: 0,
+      entities: { actor: actor.id, location: at.id }, data: { fromLocation: player.id },
+    };
   }
 
   it('a co-located character-model NPC observes the action: threat rises, no raw-type topic minted', () => {
     const cook = npcIn(world, 'Cook', kitchen, true);
     const trait = cook.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
     const threatBefore = trait.threatValue;
+    const moodBefore = trait.moodValence;
 
     runPhase([cook], [ATTACK_EVENT]);
 
     expect(trait.threatValue).toBeGreaterThan(threatBefore);
+    expect(trait.moodValence).toBeLessThan(moodBefore);
     // ADR-310 D10: the wire type never becomes knowledge; the same attack
     // reaches knowledge only as act detection's derived topic.
     expect(trait.knowledge['if.event.attacked']).toBeUndefined();
@@ -107,14 +130,76 @@ describe('Phase 5 — observe sub-step over ctx.actionEvents', () => {
     expect(trait.knowledge['if.event.attacked']).toBeUndefined();
   });
 
-  it('no actionEvents in the context observes nothing (older callers unchanged)', () => {
+  it('an NPC in the room who cannot see who did it observes nothing', () => {
+    kitchen.get(RoomTrait)!.requiresLight = true;
     const cook = npcIn(world, 'Cook', kitchen, true);
     const trait = cook.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
 
-    runPhase([cook]);
+    runPhase([cook], [ATTACK_EVENT]);
 
     expect(trait.threatValue).toBe(0);
-    expect(trait.knowledge['if.event.attacked']).toBeUndefined();
+    expect(trait.knows('the player harmed')).toBe(false);
+  });
+
+  it('an NPC away from the player observes what another NPC does beside it, in that room', () => {
+    const ghost = npcIn(world, 'Ghost', cellar, true);
+    const thief = npcIn(world, 'Thief', cellar, false);
+    const surface = emptySceneTickSurface();
+
+    runObserveSubStep([ghost, thief], context(perceivedIn(world, [theftBy(thief, cellar, 'e4')])), registry, surface);
+
+    const trait = ghost.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
+    expect(trait.knowledge['Thief stole']).toMatchObject({ source: 'witnessed' });
+    expect(trait.getDispositionValue(thief.id)).toBeLessThan(0);
+    expect(surface.acts).toEqual([
+      { actorId: thief.id, action: 'steal', eventId: 'e4', roomId: cellar.id, perceiverIds: [ghost.id] },
+    ]);
+  });
+
+  it('an act that happened on something in a room is put in that room', () => {
+    const ghost = npcIn(world, 'Ghost', cellar, true);
+    const thief = npcIn(world, 'Thief', cellar, false);
+    const shelf = world.createEntity('Shelf', 'supporter');
+    shelf.add(new SupporterTrait());
+    world.moveEntity(shelf.id, cellar.id);
+    const surface = emptySceneTickSurface();
+
+    runObserveSubStep([ghost, thief], context(perceivedIn(world, [theftBy(thief, shelf, 'e5')])), registry, surface);
+
+    expect(surface.acts.map((act) => act.roomId)).toEqual([cellar.id]);
+  });
+
+  it('events come in the order they happened when each NPC missed some of them', () => {
+    const cook = npcIn(world, 'Cook', kitchen, true);
+    const maid = npcIn(world, 'Maid', kitchen, true);
+    const thief = npcIn(world, 'Thief', kitchen, false);
+    const all = perceivedIn(world, ['first', 'second', 'third'].map((id) => theftBy(thief, kitchen, id)));
+    const missed: Record<string, string> = { [cook.id]: 'second', [maid.id]: 'first' };
+    const surface = emptySceneTickSurface();
+
+    runObserveSubStep(
+      [cook, maid, thief],
+      context((actorId) => all(actorId).filter((p) => p.event.id !== missed[actorId])),
+      registry,
+      surface,
+    );
+
+    expect(surface.acts.map((act) => [act.eventId, act.perceiverIds])).toEqual([
+      ['first', [cook.id]],
+      ['second', [maid.id]],
+      ['third', [cook.id, maid.id]],
+    ]);
+  });
+
+  it('an NPC that perceived nothing observes nothing', () => {
+    const cook = npcIn(world, 'Cook', kitchen, true);
+    const trait = cook.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
+
+    const events = createCharacterModelPhase(registry)([cook], context(nothingPerceived));
+
+    expect(events).toEqual([]);
+    expect(trait.threatValue).toBe(0);
+    expect(trait.knowledge).toEqual({});
   });
 
   it('every tick mirrors its turn into world state (the dialogue surfaces read it back)', () => {
@@ -143,7 +228,7 @@ describe('Phase 5 — observe sub-step over ctx.actionEvents', () => {
       id: 'e2',
       type: 'if.event.taken',
       timestamp: 0,
-      entities: { actor: thief.id },
+      entities: { actor: thief.id, location: kitchen.id },
       data: { fromLocation: victim.id },
     };
     const events = runPhase([cook, victim, thief], [theft]);
@@ -165,7 +250,7 @@ describe('Phase 5 — observe sub-step over ctx.actionEvents', () => {
       id: 'e3',
       type: 'if.event.taken',
       timestamp: 0,
-      entities: { actor: thief.id },
+      entities: { actor: thief.id, location: kitchen.id },
       data: { fromLocation: victim.id },
     };
     runPhase([cook, victim, thief], [theft]);

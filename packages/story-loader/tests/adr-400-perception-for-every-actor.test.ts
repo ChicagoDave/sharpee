@@ -1,19 +1,20 @@
 /**
  * What an NPC of a Chord story perceives: nothing of an event in another
- * room, and a played sound when the story marks it a `listener`.
+ * room, and a played sound when the story marks it a `listener`. A character
+ * with a mood thinks less of someone it sees take a thing.
  *
  * REAL-PATH: real chord compile, the loader's real binding and
- * `GameEngine.executeTurn`. The one thing the test adds is a behavior that
- * writes down what its NPC perceived.
+ * `GameEngine.executeTurn`. The tests add only behaviors: one writes down
+ * what its NPC perceived, one takes the bell.
  *
  * Public interface: none (test module).
  * Owner context: story-loader tests
  *
- * References: ADR-400 D2 and D6, Acceptance 5.
+ * References: ADR-400 D2 and D6, Acceptances 4 and 5.
  */
 import { describe, expect, it } from 'vitest';
-import type { Percept } from '@sharpee/stdlib';
-import { NpcTrait } from '@sharpee/world-model';
+import { IFActions, type Percept } from '@sharpee/stdlib';
+import { CharacterModelTrait, ConcealedStateTrait, NpcTrait } from '@sharpee/world-model';
 import { bootTurns } from './helpers/boot-turns';
 
 const SOURCE = `story
@@ -104,5 +105,100 @@ describe('what an NPC of a Chord story perceives (ADR-400)', () => {
     expect(from('orrin', 'sound.audibility.heard')[0].event.entities.target).toBe(booted.id('orrin'));
     expect(from('vey', 'sound.audibility.heard')).toEqual([]);
     expect(seen.brannoc).toEqual([]);
+  });
+});
+
+const REFECTORY = `story
+  title: Refectory
+  authors:
+    T
+  id: refectory-theft
+  story-version: 0.0.1
+
+before the game starts
+  change the player to Alex
+end before
+
+create the Refectory
+  a room
+  east to the Cloister
+
+  A long room of benches.
+
+create the Cloister
+  a room
+  west to the Refectory
+
+  A covered walk.
+
+create the bell
+  a thing, singular
+  in the Refectory
+
+  A brass handbell.
+
+create Orrin
+  a person, proper
+  in the Refectory
+  mood calm
+
+  A lay brother.
+
+create Vey
+  a person, proper, passive
+  in the Refectory
+
+  The keeper.
+
+create Alex
+  a person
+  playable
+  starts in the Cloister
+
+  You.
+`;
+
+/** Vey takes the bell on the first turn, with the player next door. */
+async function veyTakesTheBell(arrange: (booted: Awaited<ReturnType<typeof bootTurns>>) => void = () => undefined) {
+  const booted = await bootTurns(REFECTORY);
+  const { world, engine, id } = booted;
+  engine.getNpcService().registerBehavior({
+    id: 'test-taker',
+    onTurn: (context) => {
+      const bell = world.getEntity(id('bell'))!;
+      if (world.getLocation(bell.id) !== context.npc.id) context.act(IFActions.TAKING, { directObject: bell });
+    },
+  });
+  world.getEntity(id('vey'))!.get(NpcTrait)!.behaviorId = 'test-taker';
+  arrange(booted);
+  const feelingForVey = (): number =>
+    world.getEntity(id('orrin'))!.get(CharacterModelTrait)!.getDispositionValue(id('vey'));
+  return { ...booted, feelingForVey };
+}
+
+describe('a character answers what another character does (ADR-400 D5)', () => {
+  it('Orrin sees Vey take the bell, and thinks less of Vey on his next turn', async () => {
+    const { world, turn, id, feelingForVey } = await veyTakesTheBell();
+    await turn('wait');
+    expect(world.getLocation(id('bell'))).toBe(id('vey'));
+    expect(feelingForVey()).toBe(0);
+
+    await turn('wait');
+    expect(feelingForVey()).toBe(-5);
+
+    await turn('wait');
+    expect(feelingForVey()).toBe(-5);
+  });
+
+  it('thinks no less of Vey when he cannot see who took it', async () => {
+    const { world, turn, id, feelingForVey } = await veyTakesTheBell(({ world, id }) => {
+      world.getEntity(id('vey'))!.add(
+        new ConcealedStateTrait({ targetId: id('refectory'), position: 'behind', quality: 'good' }),
+      );
+    });
+    await turn('wait');
+    await turn('wait');
+    expect(world.getLocation(id('bell'))).toBe(id('vey'));
+    expect(feelingForVey()).toBe(0);
   });
 });

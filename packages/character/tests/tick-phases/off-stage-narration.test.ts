@@ -8,6 +8,7 @@
  */
 import { describe, it, expect, beforeEach } from 'vitest';
 import { unexpectedAct } from "./scaffold-entry";
+import { nothingPerceived } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -69,6 +70,7 @@ describe('character narration fires off-stage, located (ADR-328 D3)', () => {
       playerLocation: garden.id,
       playerId: player.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
 
   const only = (events: ISemanticEvent[], type: string): ISemanticEvent[] => events.filter((e) => e.type === type);

@@ -80,7 +80,7 @@ export interface NpcContext {
   /** Items in NPC's inventory */
   npcInventory: IFEntity[];
 
-  /** Whether the player is in the same room as the NPC */
+  /** Whether the NPC can see the player: false in the dark, or when the player is hidden */
   playerVisible: boolean;
 
   /**

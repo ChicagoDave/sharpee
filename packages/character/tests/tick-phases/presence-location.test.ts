@@ -8,6 +8,7 @@
  */
 import { describe, expect, it, beforeEach } from 'vitest';
 import { unexpectedAct } from "./scaffold-entry";
+import { nothingPerceived } from './perceived';
 import {
   WorldModel,
   IdentityTrait,
@@ -71,6 +72,7 @@ describe('propagation witnessed event is located (ADR-328 D3)', () => {
       playerLocation: room.id,
       playerId: player.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
     const witnessed = events.filter((e) => e.type === 'character.propagation.witnessed');
     expect(witnessed.length).toBeGreaterThan(0);
