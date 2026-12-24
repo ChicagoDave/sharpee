@@ -1,25 +1,44 @@
 /**
  * One enrichment funnel (ADR-334 D4): `enrichTurnEvents` stamps a batch
- * from its source and applies perception when configured.
+ * from its source and tells it as the player perceives it.
  *
  * The action funnel and the plugin funnel were two copies; this pins the
  * one function's contract — the transaction id each source produces, the
- * defaults filled in, an existing stamp left alone, and perception
- * filtering applied only when a service is supplied. `processEvent`'s
+ * defaults filled in, an existing stamp left alone, and a description the
+ * player cannot see replaced. What other actors perceive is pinned by
+ * `perception-queue.test.ts`. `processEvent`'s
  * own stamping rules stay pinned by `adr-296-transaction-stamping.test.ts`.
  */
 
 import { describe, it, expect } from 'vitest';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { IFEntity, WorldModel } from '@sharpee/world-model';
-import type { IPerceptionService } from '@sharpee/stdlib';
+import { ActorTrait, EntityType, RoomTrait, WorldModel, type IFEntity } from '@sharpee/world-model';
+import { PerceptionService } from '@sharpee/stdlib';
 import { enrichTurnEvents, transactionIdFor } from '../../src/turn/turn-event-processor';
 
 function makeEvent(type: string, data?: Record<string, unknown>, entities: ISemanticEvent['entities'] = {}): ISemanticEvent {
   return { id: `e-${type}`, type, timestamp: 1, entities, data };
 }
 
-const base = { turn: 4, playerId: 'player', locationId: 'hall' };
+/** A world whose player stands in a dark room. */
+function darkRoom(): { world: WorldModel; player: IFEntity; room: IFEntity } {
+  const world = new WorldModel();
+  const room = world.createEntity('Cellar', EntityType.ROOM);
+  room.add(new RoomTrait({ requiresLight: true }));
+  const player = world.createEntity('You', EntityType.ACTOR);
+  player.add(new ActorTrait({ isPlayable: true }));
+  world.moveEntity(player.id, room.id);
+  world.setPlayer(player.id);
+  return { world, player, room };
+}
+
+const stage = darkRoom();
+const base = {
+  turn: 4,
+  playerId: 'player',
+  locationId: 'hall',
+  perception: { service: new PerceptionService(), player: stage.player, others: [], world: stage.world, onPercept: () => undefined }
+};
 
 describe('transactionIdFor', () => {
   it('names the action transaction and each plugin batch by its id', () => {
@@ -53,19 +72,14 @@ describe('enrichTurnEvents', () => {
     expect(input.data).toEqual({});
   });
 
-  it('applies perception filtering only when a service is supplied', () => {
-    const events = [makeEvent('if.event.room.description', {}), makeEvent('action.failure', {})];
-    const unfiltered = enrichTurnEvents(events, { kind: 'action' }, base);
-    expect(unfiltered.map((e) => e.type)).toEqual(['if.event.room.description', 'action.failure']);
-
-    const service = {
-      filterEvents: (batch: ISemanticEvent[]) => batch.filter((e) => e.type !== 'if.event.room.description')
-    } as unknown as IPerceptionService;
-    const filtered = enrichTurnEvents(events, { kind: 'action' }, {
-      ...base,
-      perception: { service, player: {} as IFEntity, world: {} as WorldModel }
-    });
-    expect(filtered.map((e) => e.type)).toEqual(['action.failure']);
-    expect((filtered[0].data as Record<string, unknown>)._transactionId).toBe('txn:4:action');
+  it('tells the batch as the player perceives it: a dark room is not described', () => {
+    const { world, player, room } = darkRoom();
+    const out = enrichTurnEvents(
+      [makeEvent('if.event.room.description', {}, { actor: player.id, location: room.id }), makeEvent('action.failure', {})],
+      { kind: 'action' },
+      { turn: 4, playerId: player.id, locationId: room.id, perception: { ...base.perception, player, world } }
+    );
+    expect(out.map((e) => e.type)).toEqual(['if.event.perception.blocked', 'action.failure']);
+    expect((out[1].data as Record<string, unknown>)._transactionId).toBe('txn:4:action');
   });
 });

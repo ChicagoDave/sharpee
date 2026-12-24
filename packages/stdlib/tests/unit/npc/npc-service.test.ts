@@ -87,6 +87,7 @@ function behaviorContext(overrides: Partial<NpcContext> = {}): NpcContext & { en
     npcLocation: 'room-1',
     npcInventory: [],
     playerVisible: true,
+    perceived: [],
     getEntitiesInRoom: () => [],
     getAvailableExits: () => [],
     act: (actionId: string, slots?: Parameters<ExecutionEntry>[2]) => entry(npc.id, actionId, slots),
@@ -137,7 +138,7 @@ describe('NpcService', () => {
 
   describe('tick', () => {
     const tickWith = (world: WorldModel, act: ExecutionEntry = recordingEntry()) =>
-      service.tick({ world, turn: 1, random, playerLocation: 'room-1', playerId: 'player', act });
+      service.tick({ world, turn: 1, random, playerLocation: 'room-1', playerId: 'player', act, perceivedBy: () => [] });
 
     it('should call onTurn for active NPCs', () => {
       const onTurnFn = vi.fn();
@@ -289,7 +290,7 @@ describe('NpcService', () => {
       const world = createMockWorld([npc]);
       (world.getContents as ReturnType<typeof vi.fn>).mockReturnValue([npc]);
 
-      const events = service.onPlayerEnters(world, 'room-1', random, 1, recordingEntry());
+      const events = service.onPlayerEnters(world, 'room-1', random, 1, recordingEntry(), () => []);
 
       expect(onPlayerEntersFn).toHaveBeenCalled();
       expect(events.map(e => e.type)).toEqual(['game.message']);
@@ -311,7 +312,7 @@ describe('NpcService', () => {
       const world = createMockWorld([npc]);
       (world.getContents as ReturnType<typeof vi.fn>).mockReturnValue([npc]);
 
-      service.onPlayerLeaves(world, 'room-1', random, 1, recordingEntry());
+      service.onPlayerLeaves(world, 'room-1', random, 1, recordingEntry(), () => []);
 
       expect(onPlayerLeavesFn).toHaveBeenCalled();
     });
@@ -455,7 +456,7 @@ describe('ADR-226 AC-2: a combat kill removes the NPC from the turn loop', () =>
 
     const world = createMockWorld([npc]);
     const tickOnce = () =>
-      service.tick({ world, turn: 1, random, playerLocation: 'room-1', playerId: 'player', act: recordingEntry() });
+      service.tick({ world, turn: 1, random, playerLocation: 'room-1', playerId: 'player', act: recordingEntry(), perceivedBy: () => [] });
 
     // Alive: the daemon runs this turn.
     tickOnce();

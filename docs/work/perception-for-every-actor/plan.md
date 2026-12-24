@@ -86,6 +86,8 @@ ADR-418 adds `sensedBy(actor, world)` to `IPerceptionService`: a question asked 
 - **R3.** The plugin tick, and so the actor phase, runs only on a turn whose action succeeded (`packages/engine/src/turn/plugin-tick.ts:101`). On any other turn the queues are not drained and keep their percepts until the phase next runs, which D4's "since its last turn" already allows.
 - **R5 (found in Phase 1).** Rule 1 makes an actor present at its own event and exempts its own act from rule 6. Rules 4 and 5 still apply to it, because LOOK in a dark room is the player's own event and Acceptance 2 keeps its refusal.
 - **R6 (found in Phase 1).** `perceive` reads the event as its producer made it, so Phase 2 runs `filterEvents` before the funnel fills in the default actor and location. Until then the engine still hands it filled-in events: one that names no actor and happened elsewhere reads as the player's own. Its presence tag still says absent, so nothing shows.
+- **R7 (found in Phase 2).** The queues are written in `packages/engine/src/events/perception-queues.ts`, because `src/turn/` holds stages only. `witnessedByListener` in `sound-dispatch.ts` is gone: `perceive` answers for a hearing.
+- **R8 (found in Phase 2).** A Chord person with no NPC behavior and no character model is not an actor the phase runs, so nothing is queued for it. D12's clause asks `perceive` directly and does not depend on a queue.
 - **R4.** The real-engine tests compile inline Chord sources through `packages/story-loader/tests/helpers/boot-turns.ts`, as `packages/story-loader/tests/gh-711-spoken-lines-and-parting.test.ts` does. They explore no state space, so no new test story is needed; the six existing test stories with trees are the floor.
 
 ## How the work lands
@@ -115,8 +117,9 @@ All phases are built on a branch named perception-for-every-actor and merged to 
 - **Files**: `packages/engine/src/turn/turn-event-processor.ts`, `packages/engine/src/turn/enrich-events.ts`, `packages/engine/src/turn/sound-dispatch.ts`, `packages/engine/src/turn/plugin-tick.ts`, `packages/engine/src/turn/context.ts`, `packages/engine/src/plugins/actor-turn-plugin.ts`, `packages/engine/src/game-engine.ts`, `packages/stdlib/src/npc/npc-service.ts`, `packages/stdlib/src/npc/types.ts`, `packages/character/src/tick-support.ts`, `packages/engine/tests/`, `packages/story-loader/tests/`
 - **Exit state**: Every located event is asked of every actor the phase runs and of the player in one place; the player's prose is byte-identical across the engine's existing perception and presence suites (the engine half of Acceptance 2); Acceptances 5, 6 (first half), 7 and 9 pass on the real engine; the D7 census is in front of David; `pnpm exec turbo run test:ci` has been run once and every failure in it is either in the census or reported.
 - **Demonstration**: "pnpm --filter '@sharpee/engine' test perception-queue" and "pnpm --filter '@sharpee/story-loader' test adr-400" pass, then `pnpm exec turbo run test:ci` is run once; the Demonstrated line names the new tests, the task count, and each failing suite with its count of moved assertions.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-24)
+- **Demonstrated**: 2026-12-24, session 3924a9, uncommitted over `612481ccf`. `perception-queue.test.ts` 15 passed (Acceptances 6 first half, 7 and 9, plus undo; five of them added after the mutation check, which ran after the full suite) and story-loader's `adr-400-perception-for-every-actor.test.ts` 1 passed (Acceptance 5). `pnpm exec turbo run test:ci` 74 of 74 tasks: engine 907 passed and 7 skipped, stdlib 2003, character 641, story-loader 1803 and 1 skipped, dungeo 58.
+  Census, from the first full run (70 of 74 tasks), reported to David, who said yes to the fixes: 13 existing tests called the service or the funnel without the new argument (stdlib `npc-service` 8, engine `actor-turn-plugin` 1, `enrich-turn-events` 4) and now pass it, and Dungeo's `thief-lair-deposit` test gained the new field; one test of the removed no-service case (`enrich-turn-events`) was rewritten. No other expected result changed. The other two failures were this phase's own and were fixed: a module in the wrong folder and a mistake in the new story test. `typecheck:tests` already failed in engine and character; `perceivedBy` adds 25 errors in character's tick tests, which Phase 3 rewrites. [verified: event log, tests passed 2026-12-24 01:48:31 CST with 2003, 641, 907, 1803 and 58, before five tests were added and the turn processor was last saved at 01:50:43; the summary writer then ran `test:ci` for four packages, 01:51:13 to 01:51:43, exit 0 each: engine 912 passed and 7 skipped, stdlib 2003, character 641, story-loader 1803 and 1 skipped. The count of 74 tasks is reported by the session, unverified]
+- **Status**: DONE
 
 ### Phase 3: The observer and the decision layer read what their actor perceived
 - **Tier**: Large
@@ -128,7 +131,7 @@ All phases are built on a branch named perception-for-every-actor and merged to 
 - **Exit state**: No observer is chosen by standing in the player's room; `playerVisible` asks the visibility system; the structural test passes and fails when a co-location rule is added outside its list (shown by a fixture that adds one); Acceptances 4, 6 and 8 pass; each listed copy has an issue number in the test's entry.
 - **Demonstration**: "pnpm --filter '@sharpee/stdlib' test perception-readers" passes and fails on its own planted fixture, and "pnpm --filter '@sharpee/character' test observe" and "pnpm --filter '@sharpee/story-loader' test adr-400" pass; the Demonstrated line names the copy list, the issue filed for each, and the fixture's failure message.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-24)
 
 ### Phase 4: An act the player cannot see is marked unperceived and the default client hides it
 - **Tier**: Medium

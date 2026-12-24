@@ -6,36 +6,23 @@
  * are kept ahead of the action's. Platform requests among the enriched
  * events go to the pending list the platform-operations stage drains.
  *
- * Public interface: `enrichEventsStage`, `enrichWithEngineContext`,
- *   `presenceResolver`.
+ * Public interface: `enrichEventsStage`, `enrichWithEngineContext`.
  * Owner context: `@sharpee/engine` — the turn cycle.
  *
- * References: ADR-334 D4 (the one funnel).
+ * References: ADR-334 D4 (the one funnel), ADR-400 D3 (each event is put
+ * to every actor the actor phase runs, and to the player).
  */
 
-import { isPlatformRequestEvent, type IPlatformEvent, type ISemanticEvent, type Presence } from '@sharpee/core';
+import { isPlatformRequestEvent, type IPlatformEvent, type ISemanticEvent } from '@sharpee/core';
+import { queuePercept } from '../events/perception-queues.js';
 import { enrichTurnEvents, type TurnEventSource } from './turn-event-processor.js';
 import type { TurnStage, TurnEngine } from './context.js';
 
 /**
- * The presence resolver enrichment stamps events with: the current
- * player's presence at the location a producer stamped, asked of the
- * perception service. None when the engine has no perception service.
- *
- * @param engine the turn-facing engine surface
- * @returns the resolver, or undefined without a perception service
- */
-export function presenceResolver(engine: TurnEngine): ((locationId: string) => Presence) | undefined {
-  const service = engine.perceptionService;
-  if (!service) return undefined;
-  return (locationId) => service.presenceOf(engine.context.player, locationId, engine.world);
-}
-
-/**
  * The one enrichment funnel with the engine's context filled in: the
- * turn, the player, the location the producer ran at, presence, and
- * perception filtering. Both the action's events and each plugin's batch
- * pass through here.
+ * turn, the player, the location the producer ran at, and who perceives.
+ * The action's events, each plugin's batch and the sound stage's hearings
+ * pass through here. What another actor perceives joins its queue.
  * @param engine the turn-facing engine surface
  * @param events the batch to enrich
  * @param turn the turn the batch belongs to
@@ -54,10 +41,13 @@ export function enrichWithEngineContext(
     turn,
     playerId: engine.player.viewpointId,
     locationId: locationId ?? undefined,
-    presenceOf: presenceResolver(engine),
-    perception: engine.perceptionService
-      ? { service: engine.perceptionService, player: engine.player.character, world: engine.world }
-      : undefined
+    perception: {
+      service: engine.perceptionService,
+      player: engine.player.character,
+      others: engine.perceivers(),
+      world: engine.world,
+      onPercept: (actorId, percept) => queuePercept(engine.world, actorId, percept)
+    }
   });
 }
 

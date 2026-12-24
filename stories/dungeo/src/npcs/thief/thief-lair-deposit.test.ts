@@ -68,6 +68,7 @@ function stage(playerAtLair: boolean) {
     npcLocation: lair.id,
     npcInventory: world.getContents(thief.id),
     playerVisible: playerAtLair,
+    perceived: [],
     getEntitiesInRoom: () => world.getContents(lair.id),
     getAvailableExits: () => [],
     act: () => { throw new Error('a deposit turn acts nothing'); },

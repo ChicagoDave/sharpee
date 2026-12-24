@@ -16,6 +16,7 @@
 
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
 import type { ISound } from '@sharpee/if-domain';
+import type { Percept } from '@sharpee/if-services';
 import { IFEntity, WorldModel, TraitType, NpcTrait, HealthTrait, HealthBehavior, RoomTrait, type IExitInfo, type DirectionType } from '@sharpee/world-model';
 import {
   type NpcBehavior,
@@ -47,6 +48,11 @@ export interface NpcTickContext {
    * engine supplies it; the service curries it per NPC as `NpcContext.act`.
    */
   act: ExecutionEntry;
+  /**
+   * What an actor perceived since its last turn (ADR-400 D4). The engine
+   * supplies it from the queues it drained at the start of the phase.
+   */
+  perceivedBy: (actorId: EntityId) => readonly Percept[];
   /**
    * The player action's events this turn (ADR-310 Phase 5) — input for
    * observation-driven tick phases (the character model's observe
@@ -84,6 +90,9 @@ export interface INpcService {
   /** Register a tick phase handler (ADR-142/144/145/146) */
   registerTickPhase(name: string, handler: NpcTickPhase): void;
 
+  /** The NPCs that can take a turn now: alive, conscious, and not the player. */
+  getActiveNpcs(world: WorldModel): IFEntity[];
+
   /** Run the NPC turn: every eligible NPC's `onTurn`, then the tick phases */
   tick(context: NpcTickContext): ISemanticEvent[];
 
@@ -93,7 +102,8 @@ export interface INpcService {
     roomId: EntityId,
     random: RandomService,
     turn: number,
-    act: ExecutionEntry
+    act: ExecutionEntry,
+    perceivedBy: (actorId: EntityId) => readonly Percept[]
   ): ISemanticEvent[];
 
   /** Notify NPCs that player left a room */
@@ -102,7 +112,8 @@ export interface INpcService {
     roomId: EntityId,
     random: RandomService,
     turn: number,
-    act: ExecutionEntry
+    act: ExecutionEntry,
+    perceivedBy: (actorId: EntityId) => readonly Percept[]
   ): ISemanticEvent[];
 }
 
@@ -174,7 +185,7 @@ export class NpcService implements INpcService {
    */
   tick(context: NpcTickContext): ISemanticEvent[] {
     const events: ISemanticEvent[] = [];
-    const { world, turn, random, playerLocation, act } = context;
+    const { world, turn, random, playerLocation, act, perceivedBy } = context;
     this.lastWorld = world;
 
     // Find all NPCs that can act
@@ -196,6 +207,7 @@ export class NpcService implements INpcService {
         playerLocation,
         npcLocation,
         act,
+        perceivedBy(npc.id),
         events
       );
 
@@ -221,7 +233,8 @@ export class NpcService implements INpcService {
     roomId: EntityId,
     random: RandomService,
     turn: number,
-    act: ExecutionEntry
+    act: ExecutionEntry,
+    perceivedBy: (actorId: EntityId) => readonly Percept[]
   ): ISemanticEvent[] {
     const events: ISemanticEvent[] = [];
 
@@ -244,6 +257,7 @@ export class NpcService implements INpcService {
         roomId,
         roomId,
         act,
+        perceivedBy(npc.id),
         events
       );
 
@@ -261,7 +275,8 @@ export class NpcService implements INpcService {
     roomId: EntityId,
     random: RandomService,
     turn: number,
-    act: ExecutionEntry
+    act: ExecutionEntry,
+    perceivedBy: (actorId: EntityId) => readonly Percept[]
   ): ISemanticEvent[] {
     const events: ISemanticEvent[] = [];
     const playerId = world.playerCharacter.id;
@@ -285,6 +300,7 @@ export class NpcService implements INpcService {
         playerLocation,
         roomId,
         act,
+        perceivedBy(npc.id),
         events
       );
 
@@ -345,7 +361,13 @@ export class NpcService implements INpcService {
     }
   }
 
-  private getActiveNpcs(world: WorldModel): IFEntity[] {
+  /**
+   * The NPCs that can take a turn now. The engine asks this too, so that it
+   * puts each event to exactly the actors the phase runs (ADR-400 D3).
+   *
+   * @param world - The live world
+   */
+  getActiveNpcs(world: WorldModel): IFEntity[] {
     const allEntities = world.getAllEntities();
     return allEntities.filter((e) => this.canNpcAct(e, world));
   }
@@ -371,6 +393,7 @@ export class NpcService implements INpcService {
     playerLocation: EntityId,
     npcLocation: EntityId,
     entry: ExecutionEntry,
+    perceived: readonly Percept[],
     sink: ISemanticEvent[]
   ): NpcContext {
     const npcInventory = world.getContents(npc.id);
@@ -384,6 +407,7 @@ export class NpcService implements INpcService {
       npcLocation,
       npcInventory,
       playerVisible: npcLocation === playerLocation,
+      perceived,
       getEntitiesInRoom: () => world.getContents(npcLocation),
       getAvailableExits: () => this.getExitsFromRoom(world, npcLocation, npc),
       act: (actionId, slots) => {

@@ -18,7 +18,7 @@
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
 import type { ISound } from '@sharpee/if-domain';
 import { type WorldModel, TraitType } from '@sharpee/world-model';
-import type { ExecutionEntry } from '@sharpee/stdlib';
+import type { ExecutionEntry, Percept } from '@sharpee/stdlib';
 import type { PropagationColoring } from './propagation/propagation-types.js';
 import { sceneWith } from './conversation/scene-store.js';
 
@@ -37,6 +37,8 @@ export interface TickContext {
    * it every tick; the goal sub-step is its only consumer here.
    */
   act: ExecutionEntry;
+  /** What an actor perceived since its last turn (ADR-400 D4). */
+  perceivedBy: (actorId: EntityId) => readonly Percept[];
   /**
    * The player action's events this turn (ADR-310 Phase 5) — the observe
    * sub-step's input. Absent (older callers, unit harnesses) = nothing

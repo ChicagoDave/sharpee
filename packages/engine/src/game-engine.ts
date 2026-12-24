@@ -23,6 +23,7 @@ import {
   CommandHistoryCapabilitySchema,
   IFActions,
   type IPerceptionService,
+  PerceptionService,
   registerStandardChains,
   channelRegistry,
   createDeadlyRoomTransformer,
@@ -43,6 +44,7 @@ import { EngineRandomService } from './session/engine-random-service.js';
 import { PluginRegistry } from '@sharpee/plugins';
 import { SceneEvaluationPlugin } from './plugins/scene-evaluation-plugin.js';
 import { ActorTurnPlugin } from './plugins/actor-turn-plugin.js';
+import { drainPercepts } from './events/perception-queues.js';
 
 
 import {
@@ -380,7 +382,7 @@ export class GameEngine implements StoryEngine {
    * not. Never serialized — a restore starts with no question pending.
    */
   private heldCommand?: HeldCommand;
-  private perceptionService?: IPerceptionService;
+  private perceptionService: IPerceptionService;
   private pluginRegistry: PluginRegistry;
   private actorTurnPlugin!: ActorTurnPlugin;
 
@@ -445,7 +447,7 @@ export class GameEngine implements StoryEngine {
   }) {
     this.world = options.world;
     this.player = createPlayer(this.world);
-    this.perceptionService = options.perceptionService;
+    this.perceptionService = options.perceptionService ?? new PerceptionService();
 
     // Register essential engine capabilities (stories can register additional ones)
     // Command history is required for the AGAIN command to function
@@ -550,7 +552,10 @@ export class GameEngine implements StoryEngine {
     // ADR-328 D5: the engine owns the actor turn phase. Its execution entry
     // is this executor, curried over the live world and turn context, so a
     // behavior's chosen act runs the same four phases a typed command does.
-    this.actorTurnPlugin = new ActorTurnPlugin((actorId, actionId, slots) => this.executeAsActor(actorId, actionId, slots));
+    this.actorTurnPlugin = new ActorTurnPlugin(
+      (actorId, actionId, slots) => this.executeAsActor(actorId, actionId, slots),
+      () => drainPercepts(this.world)
+    );
     this.pluginRegistry.register(this.actorTurnPlugin);
 
     // ADR-224: auto-register the deadly-room death transformer so every story
@@ -1106,6 +1111,7 @@ export class GameEngine implements StoryEngine {
       get saveRestoreService() { return engine.saveRestoreService; },
       get channelService() { return engine.channelServiceForTurn; },
       get perceptionService() { return engine.perceptionService; },
+      perceivers: () => engine.getNpcService().getActiveNpcs(engine.world),
       get eventSource() { return engine.eventSource; },
       turnEventsOf: (turn) => {
         let events = engine.turnEvents.get(turn);
