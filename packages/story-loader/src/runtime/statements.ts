@@ -20,7 +20,7 @@ import type { ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, type Choice, type ISound } from '@sharpee/if-domain';
 import { killPlayer } from '@sharpee/stdlib';
 import { directionOfWord } from '../direction-words.js';
-import { type IFEntity, isAboardVehicle, sendVehicle, setExpanseVisibility, setExpanseWind, setSails, startVehicle, stopVehicle, TraitType, VEHICLE_EVENT_TYPES, VEHICLE_REPORT_MESSAGES, VehicleTrait, WearableBehavior, type WearableTrait, WorldModel } from '@sharpee/world-model';
+import { type CharacterModelTrait, type ConfidenceWord, type FactSource, type IFEntity, isAboardVehicle, sendVehicle, setExpanseVisibility, setExpanseWind, setSails, startVehicle, stopVehicle, TraitType, VEHICLE_EVENT_TYPES, VEHICLE_REPORT_MESSAGES, VehicleTrait, WearableBehavior, type WearableTrait, WorldModel } from '@sharpee/world-model';
 import { DecisionLedger } from '../decisions.js';
 import { LoadError } from '../errors.js';
 import { EVENT_TRIGGERS } from '../event-contract.js';
@@ -261,6 +261,19 @@ export class StatementsSection {
               WearableBehavior.wear(item, actor);
             } else if (wearable.worn && wearable.wornBy === actor.id) {
               WearableBehavior.remove(item, actor);
+            }
+          }
+          break;
+        }
+        case 'know': {
+          // ADR-400 D12: the character holds the topic from here on. What it
+          // held already stays as it was learned. Narrates nothing.
+          if (phase !== 'reports' && holds) {
+            const learner = ctx.world.getEntity(this.core.evaluator.entityValue(stmt.character, ctx));
+            const model = learner?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+            if (!model) throw new LoadError('`make … know` names a character with a character line.', stmt.span);
+            if (!model.knows(stmt.topic)) {
+              model.addFact(stmt.topic, stmt.source as FactSource, stmt.confidence as ConfidenceWord, this.core.dialogueTurn(ctx.world));
             }
           }
           break;

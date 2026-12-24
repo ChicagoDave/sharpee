@@ -26,7 +26,7 @@
  */
 import type { IRStatement, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { Action, ActResult, ActSlots } from '@sharpee/stdlib';
+import type { Action, ActResult, ActSlots, IPerceptionService } from '@sharpee/stdlib';
 import { registerLookThroughBehavior } from '@sharpee/stdlib';
 import { type DialogueSelectorRegistration, type InitiativeSeizure, type SceneOccasion, type SceneStrength, WorldModel } from '@sharpee/world-model';
 import { Evaluator } from './evaluator.js';
@@ -107,6 +107,11 @@ export class ChordRuntime extends RuntimeCore {
   /** Facade: see `TimersSection.setExecutionEntry`. */
   setExecutionEntry(entry: (actorId: string, actionId: string, slots?: ActSlots) => ActResult): void {
     return this.timers.setExecutionEntry(entry);
+  }
+
+  /** Facade: see `EventClausesSection.setPerceptionService`. */
+  setPerceptionService(service: IPerceptionService): void {
+    return this.eventClauses.setPerceptionService(service);
   }
 
   /** Facade: see `TimersSection.hasActingStatements`. */

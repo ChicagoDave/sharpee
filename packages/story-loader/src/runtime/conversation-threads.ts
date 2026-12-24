@@ -17,7 +17,7 @@ import { activeThreadFor, advanceThreadBeat, arbitrateConfidedReveal, type Conve
 import { conditionRequiresSelfBreaking, type IRCondition, type IRConversation, type IREntity, type IRStatement, type IRTopicRow, normalizeTopic } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { hasTraversableExit } from '@sharpee/stdlib';
-import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type SceneStrength, type SceneWireEvent, sceneWith, TraitType, WorldModel } from '@sharpee/world-model';
+import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type SceneStrength, type SceneWireEvent, sceneWith, spokenLineEntities, TraitType, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { CHORD_OCCURRENCE_PREFIX, CHORD_STATE_PREFIX } from '../state-keys.js';
@@ -386,7 +386,7 @@ export class ConversationThreadsSection {
       const memory = createTraitMemoryAccess(world);
       const events: ISemanticEvent[] = [];
       const pushWire = (wire: SceneWireEvent[]): void => {
-        events.push(...this.wireToEvents(wire));
+        events.push(...this.wireToEvents(world, wire));
       };
 
       if (move.kind === 'advance') {
@@ -454,13 +454,15 @@ export class ConversationThreadsSection {
    * event the prose pipeline renders by its messageId, the same event the
    * dispatch path has always emitted for a same-pair park.
    *
+   * @param world - The live world; a line's event names its speaker and room
    * @param wire - The wire events
    * @returns The semantic events, in order
    */
-  private wireToEvents(wire: SceneWireEvent[]): ISemanticEvent[] {
+  private wireToEvents(world: WorldModel, wire: SceneWireEvent[]): ISemanticEvent[] {
     const events: ISemanticEvent[] = [];
     for (const w of wire) {
-      events.push(this.core.rawEvent(`character.scene.${w.kind}`, { ...w }));
+      const event = this.core.rawEvent(`character.scene.${w.kind}`, { ...w });
+      events.push({ ...event, entities: spokenLineEntities(world, w) ?? event.entities });
       if (w.kind === 'thread-parting') {
         events.push(
           this.core.rawEvent('character.thread.parting', {
@@ -682,7 +684,7 @@ export class ConversationThreadsSection {
         );
       }
     }
-    events.push(...this.wireToEvents(wire));
+    events.push(...this.wireToEvents(world, wire));
     return events;
   }
 
@@ -911,7 +913,7 @@ export class ConversationThreadsSection {
                 }]
               : [];
             if (scene) stampThreadContinuability(world, scene.id, undefined);
-            data.chordThreadPark = [...(line?.events ?? []), ...runtime.wireToEvents([...parkWire, ...partingWire])];
+            data.chordThreadPark = [...(line?.events ?? []), ...runtime.wireToEvents(world, [...parkWire, ...partingWire])];
           }
         }
         return null;
@@ -1017,7 +1019,7 @@ export class ConversationThreadsSection {
               messageId: result.override.messageId,
               beats: beat ? [beat.beatKey] : [],
             };
-            for (const event of runtime.wireToEvents([utterance])) emit.push(toEffect(event));
+            for (const event of runtime.wireToEvents(world, [utterance])) emit.push(toEffect(event));
           }
 
           // The mint rule (D9): a delivered claims-tagged line contradicting

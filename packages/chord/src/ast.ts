@@ -1705,6 +1705,11 @@ export interface OnClause {
    * only on a single two-noun gerund (analyzer gate).
    */
   counterpart?: ValueExpr | null;
+  /**
+   * The spoken line of `after hearing <phrase-key>` (ADR-400 D12): the key as
+   * written, told from a sound by having no article. `action` is `hearing`.
+   */
+  heardLine?: { key: string; span: Span } | null;
   /** `while <condition>` qualifier (all bindings since the ownership package). */
   condition: ConditionNode | null;
   /** `, once` clause modifier — one lifetime firing (ratchet D5). */
@@ -2316,6 +2321,7 @@ export type Statement =
   | ChangeFeelingStmt
   | MoveStmt
   | WearStmt
+  | KnowStmt
   | ActStmt
   | RemoveStmt
   | AwardStmt
@@ -2616,6 +2622,20 @@ export interface WearStmt {
   kind: 'wear' | 'take-off';
   actor: NameRef;
   item: NameRef;
+  stmtWhen: ConditionNode | null;
+  span: Span;
+}
+
+/**
+ * `make <character> know <topic>[, <source>][, <confidence>] [when <cond>]`
+ * (ADR-400 D12): the character holds the topic from here on. The slots are
+ * the `knows` line's, both optional; the analyzer classifies them.
+ */
+export interface KnowStmt {
+  kind: 'know';
+  character: NameRef;
+  topic: NameRef;
+  slots: Array<{ word: string; span: Span }>;
   stmtWhen: ConditionNode | null;
   span: Span;
 }

@@ -68,10 +68,10 @@ export class OnClausesSection {
         // floating `when` rules. A REGION owner re-homes the verb onto the
         // crossing events (ADR-236 D6): entering → region_entered, leaving
         // → region_exited.
-        const trigger = this.core.eventClauses.eventTriggerFor(entity, clause);
-        if (trigger) {
+        const triggers = this.core.eventClauses.eventTriggersFor(entity, clause);
+        if (triggers.length > 0) {
           refuseUnplacedOrdering(clause);
-          this.core.eventClauses.bindEventClause(world, entity, clause, clauseIndex, trigger);
+          this.core.eventClauses.bindEventClause(world, entity, clause, clauseIndex, triggers);
           return;
         }
         if (REGION_EVENT_TRIGGERS[clause.action] && !EVENT_TRIGGERS[clause.action]) {

@@ -23,6 +23,7 @@ import {
   type IFEntity,
   TraitType,
   type CharacterModelTrait,
+  spokenLineEntities,
   type SceneWireEvent,
   type ConversationSceneState,
   type SceneOccasion,
@@ -95,7 +96,8 @@ export function runSceneSubStep(
 
   const pushWire = (wire: SceneWireEvent[]): void => {
     for (const w of wire) {
-      events.push(createEvent(`character.scene.${w.kind}`, { ...w }));
+      const said = createEvent(`character.scene.${w.kind}`, { ...w });
+      events.push({ ...said, entities: spokenLineEntities(world, w) ?? said.entities });
       // ADR-320 D10a: a parked thread's `on parting` line is wire data
       // like every scene move (never rendered as `character.scene.*`);
       // the prose event is this one, the same the dispatch path emits.

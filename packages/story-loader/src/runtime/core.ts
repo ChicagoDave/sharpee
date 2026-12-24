@@ -37,7 +37,7 @@ import { dialogueTurn, type KindMembership } from '@sharpee/character';
 import { actionRoles, type ActionRoles, type IRCondition, type IREntity, type IRPhrase, type IRTimerClause, type IRTimerDef, type StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { Choice, StoryEndingKind, TemplateChoice } from '@sharpee/if-domain';
-import type { ActResult, ActSlots } from '@sharpee/stdlib';
+import type { ActResult, ActSlots, IPerceptionService } from '@sharpee/stdlib';
 import { type CapabilityEffect, type CapabilityValidationResult, type InterceptorResult, type ITrait, type TemperamentDef, TraitType, WorldModel } from '@sharpee/world-model';
 import { DecisionLedger } from '../decisions.js';
 import { EvalContext, Evaluator } from '../evaluator.js';
@@ -303,6 +303,9 @@ export class RuntimeCore {
 
   /** ADR-329 D4: the engine's execution entry, wired at engine-ready; null headless. */
   executionEntry: ((actorId: string, actionId: string, slots?: ActSlots) => ActResult) | null = null;
+
+  /** ADR-400 D12: the engine's perception service, wired at engine-ready; null headless. */
+  perceptionService: IPerceptionService | null = null;
 
   /** Events an acting statement produced inside an action or handler, awaiting the flush plugin / drain daemon. */
   readonly pendingActEvents: ISemanticEvent[] = [];

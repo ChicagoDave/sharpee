@@ -130,9 +130,15 @@ end after
 
 A TypeScript story says the same thing in a behavior: it finds the line in `ctx.perceived` and calls `addFact`. The clause fires for lines that are located events. Today that is a line said in a scene the player is in (`character.line.spoken`); a line between two NPCs is a sound only, and ADR-401 D6 makes every line a located event at its own landing.
 
+**Amended 2026-12-24** (David, session 3c5c43: "yes, all three approved, build phase 5", on the two questions and the listing below). Where this and D12's text above differ, this holds.
+
+- *Which event the clause listens to.* `character.line.spoken` is raised only for a line said on the speaker's own turn. The same line said as the answer to the player's ASK or TALK raises `character.scene.utterance`, as a line on the speaker's own turn does too. The clause fires for both, so it listens to `character.scene.utterance`, and to `character.scene.thread-parting`, the line a character says on breaking off a thread. Those events now name the speaker as their actor and the speaker's room as their location, where they named the player or nobody. The clause fires only for a conversation the player is in; a line between two characters waits for ADR-401. Some lines raise neither event and so never reach the clause: those of a speaker with no character model, those said while the player is still in a conversation with someone else, and a goal's line to someone with no character model (issue 1015). Another limit: an answer the loader hands back as an interceptor's effect keeps its speaker, and its location is where the player is, because the effect has no location field.
+- *How the loader reaches the service.* `StoryEngine` gains the read-only `getPerceptionService()`, taken up at engine-ready, so the story asks the service the engine asks.
+- *Unwritten slots.* `make <character> know <topic>` with no source is `told`, and with no confidence `believes`.
+
 ## On paper
 
-One scene, said twice, to test what the service offers. Vey and Orrin are in the Refectory with the player; Brannoc is in the Cloister next door; something lives in the dark Undercroft below. Neither listing has been compiled. Lines marked *new* exist only under this record or ADR-401.
+One scene, said twice, to test what the service offers. Vey and Orrin are in the Refectory with the player; Brannoc is in the Cloister next door; something lives in the dark Undercroft below. The Sharpee listing has not been compiled. The Chord listing is the one David approved on 2026-12-24, corrected for the Chord of that day; it compiles, and `packages/story-loader/tests/adr-400-perception-for-every-actor.test.ts` plays it. In it, Orrin's `after hearing vey-names-price` clause is new under D12.
 
 ### In Sharpee
 
@@ -219,17 +225,14 @@ create the Undercroft
   Black as a well.
 
 create the bell
+  a thing, singular
   in the Refectory
 
   A brass handbell.
 
-  ## Sight, as a condition: the visibility system's answer, for Orrin.
-  after the player taking it while Orrin can see the player
-    phrase orrin-frowns
-  end after
-
-  after the player taking it
+  after the player taking
     play sound tolling
+    phrase orrin-frowns when Orrin can see the player
   end after
 
 create Vey
@@ -246,13 +249,10 @@ create Orrin
 
   A lay brother on the far bench.
 
-  ## New under D12: Orrin perceives Vey's line, and the story says what
-  ## he learns from it.
   after hearing vey-names-price
     make Orrin know the price, told
   end after
 
-  ## Knowledge, as a condition: what Orrin perceived and kept.
   goal fetch-the-prior, medium
     active when Orrin knows the price
     move to the Cloister
@@ -265,9 +265,6 @@ create Brannoc
 
   The prior.
 
-  ## Hearing. Brannoc is marked `listener`. Under ADR-401 he hears the
-  ## bell from the Cloister only if the way to the Refectory is marked
-  ## for hearing; that mark's word is not yet chosen and is not written here.
   after hearing the tolling, once
     phrase brannoc-looks-up
   end after
@@ -295,6 +292,8 @@ define conversation the-bargain for Vey
     phrase vey-has-it
   beat:
     phrase vey-names-price
+  conclusion:
+    phrase vey-concluded
 end conversation
 
 define phrase vey-has-it
@@ -303,6 +302,10 @@ end phrase
 
 define phrase vey-names-price
   "Here is my price," says Vey.
+end phrase
+
+define phrase vey-concluded
+  "Then we've said it," says Vey.
 end phrase
 
 define phrase orrin-frowns

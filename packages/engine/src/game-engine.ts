@@ -1273,6 +1273,14 @@ export class GameEngine implements StoryEngine {
   }
 
   /**
+   * The perception service this engine asks of every event (ADR-400 D1), so
+   * a story that asks who perceived one gets the same answer.
+   */
+  getPerceptionService(): IPerceptionService {
+    return this.perceptionService;
+  }
+
+  /**
    * The execution entry (ADR-328 D2; ADR-329 D4): perform one standard or
    * story action NOW as `actorId`, through the same four phases a typed
    * command runs — validate, interceptors, capability dispatch, report —
