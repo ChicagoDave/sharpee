@@ -200,7 +200,8 @@ export type EntityRemovalObserver = (entity: IFEntity, lastRoomId: string | null
 
 // Interface and class with same name in same file - TypeScript standard pattern
 /**
- * Options for `connectRooms` (ADR-234 D4 `, one-way`, GH #327).
+ * Options for `connectRooms` (ADR-234 D4 `, one-way`, GH #327; ADR-401 D1
+ * `, audible`).
  */
 export interface ConnectRoomsOptions {
   /**
@@ -209,6 +210,11 @@ export interface ConnectRoomsOptions {
    * directions, the platform's standing behaviour.
    */
   oneWay?: boolean;
+  /**
+   * Mark every exit this call writes as carrying sound: both directions,
+   * or the written one alone when it is one-way. Default: neither.
+   */
+  audible?: boolean;
 }
 
 export interface IWorldModel {
@@ -2119,8 +2125,8 @@ export class WorldModel implements IWorldModel {
     const opposite = isDirection(direction) ? getOppositeDirection(direction) : undefined;
 
     if (doorId === undefined) {
-      RoomBehavior.setExit(room1, direction, room2Id);
-      if (!oneWay && opposite !== undefined) RoomBehavior.setExit(room2, opposite, room1Id);
+      RoomBehavior.setExit(room1, direction, room2Id, undefined, options?.audible);
+      if (!oneWay && opposite !== undefined) RoomBehavior.setExit(room2, opposite, room1Id, undefined, options?.audible);
       return;
     }
 
@@ -2144,11 +2150,11 @@ export class WorldModel implements IWorldModel {
       );
     }
 
-    RoomBehavior.setExit(room1, direction, room2Id, doorId);
+    RoomBehavior.setExit(room1, direction, room2Id, doorId, options?.audible);
     if (oneWay || opposite === undefined) {
       doorTrait.bidirectional = false;
     } else {
-      RoomBehavior.setExit(room2, opposite, room1Id, doorId);
+      RoomBehavior.setExit(room2, opposite, room1Id, doorId, options?.audible);
     }
 
     // Place door in room1 for scope resolution

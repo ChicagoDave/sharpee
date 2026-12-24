@@ -45,8 +45,9 @@ const LISTED: Record<string, Entry> = {
   'world-model/src/world/WorldModel.ts': { role: 'sight', decides: 'canSee, handed to VisibilityBehavior; also which room a door leads to' },
   'world-model/src/world/PresenceBehavior.ts': { role: 'sight', decides: 'where a door or backdrop is present (ADR-374 D1)' },
 
+  'world-model/src/world/HearingBehavior.ts': { role: 'hearing', decides: 'who hears, and how clearly a sound reaches them (ADR-401)' },
   'engine/src/sound/dispatcher.ts': { role: 'hearing', decides: 'who is asked whether a sound reaches them' },
-  'engine/src/sound/propagation.ts': { role: 'hearing', decides: 'whether a sound was made in the listener\'s own room' },
+  'engine/src/sound/propagation.ts': { role: 'hearing', decides: 'that a sound in the listener\'s own room is full, until ADR-401\'s default lands' },
 
   'stdlib/src/actions/context-adapter.ts': { role: 'asks sight', decides: 'canSee for an action, handed to the scope resolver' },
   'stdlib/src/actions/standard/going/going.ts': { role: 'asks sight', decides: 'whether the room arrived in is dark for the actor' },
@@ -98,7 +99,7 @@ const LOOKUP = String.raw`[\w.!]*(?:getLocation|getContainingRoom|[rR]oomOf)(?:\
 /** A name for a place: `roomId`, `playerRoom.id`, `act.roomId`. */
 const PLACE = String.raw`[\w.]*(?:[rR]oom|[lL]ocation)(?:Id)?(?:\?*\.id)?\b(?!\()`;
 /** A name for the place someone is in: `playerLocation`, `ctx.npcRoom`. */
-const WHOSE = String.raw`(?:\w+\.)*(?:player|npc|actor|observer|listener|speaker|viewer|target|owner|influencer|leaver|subject|place)(?:Room|Location)(?:Id)?(?:\?*\.id)?\b(?!\()`;
+const WHOSE = String.raw`(?:\w+\.)*(?:player|npc|actor|observer|listener|hearer|speaker|viewer|target|owner|influencer|leaver|subject|place)(?:Room|Location)(?:Id)?(?:\?*\.id)?\b(?!\()`;
 const IS = String.raw`\s*[!=]==\s*`;
 
 /** The ways a file decides who shares a place or what an actor senses. */
@@ -115,6 +116,9 @@ const DECIDES: readonly RegExp[] = [
   // Who a sound was for, and every actor asked what it hears or smells.
   /entities\??\.target\s*[!=]==\s*\w*(?:player|listener|npc|actor)|findByTrait\(TraitType\.LISTENER\)/i,
   /scopeResolver\.can(?:Hear|Smell)\(actor,/,
+  // Who is a hearer. `!player.has(TraitType.LISTENER)` is not one: the engine
+  // asks it before it gives the player the trait.
+  /\.has(?:Trait)?\(TraitType\.ACUTE_HEARING\)|(?<![!\w.])\w[\w.]*\.has(?:Trait)?\(TraitType\.LISTENER\)/,
 ];
 
 /** The Chord compiler never touches the world (ADR-210). */
@@ -225,6 +229,8 @@ describe('perception has one home (ADR-400 D1, D8)', () => {
     ['darkness asked directly', 'const blind = VisibilityBehavior.isDarkFor(npc, room, world);'],
     ['a sense of its own', 'function canHear(actor: IFEntity): boolean {\n  return true;\n}'],
     ['NPCs picked from a room', 'world.getContents(roomId).filter((e) => e.has(TraitType.NPC))'],
+    ['who is a listener', 'return npc.has(TraitType.LISTENER);'],
+    ['who hears acutely', 'if (!npc.has(TraitType.ACUTE_HEARING)) return;'],
   ])('it fails on a planted file: %s', (_name, line) => {
     const planted: SourceText = { file: 'character/src/planted.ts', text: `/** A planted rule. */\n${line}\n` };
     expect(unlisted([...files, planted])).toEqual(['character/src/planted.ts']);

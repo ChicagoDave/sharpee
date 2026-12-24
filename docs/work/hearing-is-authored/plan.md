@@ -64,7 +64,7 @@ ADR-418 adds `sensedBy(actor, world)`, a question asked of an actor, not of an e
 
 ## Questions for David, marked by the phase each blocks
 
-Claude's pick is given with each; none is settled here.
+Claude's pick is given with each. David approved the plan and settled Q1 to Q5 on 2026-12-24 (session e9a2a8: "proceed", in answer to the five questions with A recommended for each): **Q1 A, Q2 A, Q3 A, Q4 A, Q5 A**. Q6 to Q18 are open, each until the phase it blocks. The same day David approved Phase 1's moves and types and ruled on one more case (session e9a2a8: "a"): a closed container muffles a thing in it only for a hearer outside that container, so two people shut in one wardrobe hear each other. ADR-401 D5 carries the dated line.
 
 - **Q1 (blocks Phase 1) — how does this land?** ADR-401 does not say. (A) On a branch `hearing-is-authored`, merged to main once after the last phase, as ADR-400 D11 did. (B) Each phase lands on main as it finishes. Claude would take (A). D1's change and D6's content change must not reach main before their censuses are reviewed. A half-built rule on main would also let the condition, the command and the delivery give different answers.
 - **Q2 (blocks Phase 1) — where does the one hearing rule live?** (A) Make it a hearing system in `packages/world-model/src/world/`, beside the visibility system. It is static functions that say who is a hearer, which ways carry a sound, and at what tier it arrives, moved out of `packages/engine/src/sound/propagation.ts`. The engine's delivery, `canPerceive(…, 'hearing')`, `ScopeResolver.canHear`, a new `world.canHear` for Chord's condition and later ADR-418's `sensedBy` all ask it. ADR-379 D6's Sound row names the new home. (B) Keep propagation in the engine and hand stdlib a hearing function when the service is built. (C) Put the rule in stdlib's `PerceptionService`. Claude would take (A). Sight already has this shape, the Chord evaluator already asks the world for `can see` (ADR-246), and stdlib cannot import the engine. Moving the file out of the engine is a deletion, so Phase 1 starts with its file list in front of you.
@@ -87,7 +87,7 @@ Claude's pick is given with each; none is settled here.
 
 ## Readings the plan takes (confirm at approval; no phase waits on them unless David objects)
 
-- **R1.** Today's rule is the acute hearer's rule (D1). So until Phase 3 the branch delivers every sound as if every hearer were acute, and no delivery changes before the census. The interim is one call in the dispatcher on the branch, and it does not reach main.
+- **R1.** Today's rule is the acute hearer's rule (D1). So until Phase 3 the branch delivers every sound as if every hearer were acute, and a sound in the listener's own room is still `full`. One delivery changes before the census: from Phase 1 an exit hidden by its `while` condition carries nothing (Q5), so Phase 3's census also reads for sounds heard through hidden exits. The interim is one call in the dispatcher on the branch, and it does not reach main.
 - **R2.** Delivery starts from who could hear (D2). The dispatcher first gathers the hearers that are in the sound's room, joined to it by marked ways, or acute and joined to it by any exits. It propagates only to those. With none, propagation is not called.
 - **R3.** `acute-hearing` is a marker for people only, as `night-vision` is. Its owner may write `after hearing the <sound>`, the dispatcher walks it with `listener`, and it is a hearer for the condition and for `perceive`.
 - **R4.** `canPerceive(actor, place, world, 'hearing')` keeps its signature. The place may be a room or a thing; the closed-container rule applies to a thing.
@@ -114,8 +114,8 @@ As Q1 settles, and under (A) on a branch `hearing-is-authored` from `46676d316`,
 - **Files**: `packages/world-model/src/world/HearingBehavior.ts` (new), `packages/world-model/src/traits/acute-hearing/` (new), `packages/world-model/src/traits/room/roomTrait.ts`, `packages/world-model/src/world/WorldModel.ts`, `packages/world-model/src/traits/trait-types.ts`, `packages/world-model/src/traits/implementations.ts`, `packages/world-model/src/traits/index.ts`, `packages/world-model/src/index.ts`, `packages/engine/src/sound/`, `packages/world-model/tests/unit/world/hearing-behavior.test.ts` (new), `packages/world-model/tests/unit/world/traversal-readers.test.ts`, `packages/stdlib/tests/unit/services/perception-readers.test.ts`, `packages/engine/tests/sound/`
 - **Exit state**: The home answers every case as tested. The engine's sound suites pass with no test changed, so delivery is the same as on main. A saved world restores an audible way and an acute hearer (the save half of Acceptance 8). The world-model, engine and stdlib suites pass.
 - **Demonstration**: "pnpm --filter '@sharpee/world-model' test hearing-behavior" passes with one test per case, and "pnpm --filter '@sharpee/engine' test sound" passes with no test changed. The Demonstrated line names both counts and the save round trip.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-24)
+- **Demonstrated**: 2026-12-24 04:38 CST, session e9a2a8. `hearing-behavior`: 20 of 20 passed, one test per case. They include "a save restores an audible exit and an acute hearer", which saves a world, loads it into a new one, and reads the `audible` flags, the trait and what each hearer hears. `@sharpee/engine` `test sound`: 54 of 54 passed, and `git diff` shows no engine test changed. Full suites at 04:37, before the last three hearing tests were added: world-model 1718 passed, engine 929 passed and 7 skipped, stdlib 2019 passed. [verified: the output of the session's `pnpm exec turbo run test:ci`, read by the summary writer, 2026-12-24 04:39 to 04:41 CST, after the last source and test edit at 04:38:50: 74 of 74 tasks; `hearing-behavior` 20, the seven engine sound files 54, world-model 1721, engine 929 and 7 skipped, stdlib 2019; the event log has no test rows for this session]
+- **Status**: DONE
 
 ### Phase 2: Chord says `audible`, `acute-hearing`, `use action-sounds` and `can hear`
 - **Tier**: Large
@@ -127,7 +127,7 @@ As Q1 settles, and under (A) on a branch `hearing-is-authored` from `46676d316`,
 - **Exit state**: All four compile, lower and report their diagnostics. The approved listing compiles as shown. The four repository checks pass. `can hear` asks the hearing home; whether it agrees with the delivery is Phase 3's test, once the delivery follows the authored rule. If any new diagnostic's message lives in a file other than `packages/chord/src/analyzer.ts`, `packages/chord/src/validate-ir.ts` or `packages/chord/src/parser.ts`, Phase 8's Files line names that file.
 - **Demonstration**: "pnpm --filter '@sharpee/chord' test adr-401" passes, and `./repokit grammar --check`, `./repokit manifest --check`, `./repokit protocol --check` and `./repokit aliases --check` each exit 0. The Demonstrated line names David's approval of the listing with its date.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-24)
 
 ### Phase 3: A sound is heard only where the story says: the census, then the change
 - **Tier**: Large

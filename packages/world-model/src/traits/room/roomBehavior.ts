@@ -57,9 +57,15 @@ export class RoomBehavior extends Behavior {
   }
   
   /**
-   * Add or update an exit in this room
+   * Add an exit to this room, or replace the one it has that way.
+   *
+   * @param room - The room the exit leaves
+   * @param direction - A compass direction or a passage key
+   * @param destination - The id of the room it leads to
+   * @param via - The id of the door on it, if any
+   * @param audible - Whether sound carries out by it (ADR-401 D1)
    */
-  static setExit(room: IFEntity, direction: ExitKey, destination: string, via?: string): void {
+  static setExit(room: IFEntity, direction: ExitKey, destination: string, via?: string, audible?: boolean): void {
     const roomTrait = RoomBehavior.require<RoomTrait>(room, TraitType.ROOM);
     
     // Initialize exits if needed
@@ -69,7 +75,8 @@ export class RoomBehavior extends Behavior {
     
     roomTrait.exits[direction] = {
       destination,
-      via
+      via,
+      ...(audible ? { audible } : {})
     };
     
     // Remove any blocked message for this direction

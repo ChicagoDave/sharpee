@@ -53,7 +53,7 @@ const ALLOWED_READERS: Record<string, { role: Role; reads: string; why: string }
   'character/src/goals/goal-sub-step.ts': { role: 'lister', reads: 'builds a room graph from RoomTrait.exits for seeking; exitDirectionTo', why: 'a graph for the character\'s plan; the move itself runs the real going action (ADR-328 D5), where the home gates it' },
   'branch-tester/src/claims/claim-candidates.ts': { role: 'lister', reads: 'exitsOf(room) to emit `go <direction>` candidates', why: 'a candidate list, decides no traversal' },
   'event-processor/src/effects/effect-processor.ts': { role: 'writer', reads: 'applyUpdateExitsEffect writes exits from an effect', why: 'ADR-075 effect; construction at runtime' },
-  'engine/src/sound/propagation.ts': { role: 'lister', reads: 'acoustic edges from exits, a door\'s state as a cost', why: 'ADR-379 D7: a candidate reader of the home, unscheduled' },
+  'world-model/src/world/HearingBehavior.ts': { role: 'lister', reads: 'the keys of RoomTrait.exits, then each exit through exitOf, for the ways a sound can take', why: 'ADR-379 D7: the hearing home; a hidden way is the traversal home\'s to say, and no mover is asked about' },
   'bootstrap/src/introspect.ts': { role: 'lister', reads: 'Object.keys(room.exits) for the project tree', why: 'IDE lint data, decides no traversal' },
 };
 

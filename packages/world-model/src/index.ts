@@ -55,6 +55,7 @@ export * from './traits/light-source/index.js';
 export * from './traits/climbable/index.js';
 export * from './traits/scenery/index.js';
 export * from './traits/night-vision/index.js';
+export * from './traits/acute-hearing/index.js';
 export * from './traits/backdrop/index.js';
 export * from './traits/scent/index.js';
 export * from './traits/sounding/index.js';

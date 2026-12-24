@@ -85,6 +85,7 @@ import { ListenerTrait } from './listener/listenerTrait.js';
 // System traits
 import { StoryInfoTrait } from './story-info/storyInfoTrait.js';
 import { NightVisionTrait } from './night-vision/nightVisionTrait.js';
+import { AcuteHearingTrait } from './acute-hearing/acuteHearingTrait.js';
 import { BackdropTrait } from './backdrop/backdropTrait.js';
 import { ScentTrait } from './scent/scentTrait.js';
 import { SoundingTrait } from './sounding/soundingTrait.js';
@@ -100,6 +101,7 @@ export const TRAIT_IMPLEMENTATIONS: Record<TraitType, ITraitConstructor> = {
   [TraitType.ROOM]: RoomTrait,
   [TraitType.WEARABLE]: WearableTrait,
   [TraitType.NIGHT_VISION]: NightVisionTrait,
+  [TraitType.ACUTE_HEARING]: AcuteHearingTrait,
   [TraitType.BACKDROP]: BackdropTrait,
   [TraitType.SCENT]: ScentTrait,
   [TraitType.SOUNDING]: SoundingTrait,

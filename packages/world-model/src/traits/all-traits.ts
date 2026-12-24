@@ -7,6 +7,8 @@
  * const openable = entity.get(TraitType.OPENABLE) as Traits.OpenableTrait;
  */
 
+import type { ITrait } from './trait.js';
+
 // Import all trait classes
 import { ActorTrait } from './actor/actorTrait.js';
 import { AttachedTrait } from './attached/attachedTrait.js';
@@ -26,6 +28,7 @@ import { ReadableTrait } from './readable/readableTrait.js';
 import { RoomTrait } from './room/roomTrait.js';
 import { SceneryTrait } from './scenery/sceneryTrait.js';
 import { NightVisionTrait } from './night-vision/nightVisionTrait.js';
+import { AcuteHearingTrait } from './acute-hearing/acuteHearingTrait.js';
 import { BackdropTrait } from './backdrop/backdropTrait.js';
 import { ScentTrait } from './scent/scentTrait.js';
 import { SoundingTrait } from './sounding/soundingTrait.js';
@@ -60,6 +63,7 @@ export const Traits = {
   RoomTrait,
   SceneryTrait,
   NightVisionTrait,
+  AcuteHearingTrait,
   BackdropTrait,
   ScentTrait,
   SoundingTrait,
@@ -95,6 +99,7 @@ export type {
   RoomTrait,
   SceneryTrait,
   NightVisionTrait,
+  AcuteHearingTrait,
   BackdropTrait,
   ScentTrait,
   SoundingTrait,
@@ -130,6 +135,7 @@ export type AnyTrait =
   | RoomTrait
   | SceneryTrait
   | NightVisionTrait
+  | AcuteHearingTrait
   | BackdropTrait
   | ScentTrait
   | SoundingTrait
@@ -191,6 +197,11 @@ export function isSceneryTrait(trait: any): trait is SceneryTrait {
 
 export function isNightVisionTrait(trait: any): trait is NightVisionTrait {
   return trait?.type === 'if.trait.night_vision';
+}
+
+/** Whether a trait is `AcuteHearingTrait`. */
+export function isAcuteHearingTrait(trait: ITrait | undefined): trait is AcuteHearingTrait {
+  return trait?.type === 'if.trait.acute_hearing';
 }
 
 export function isBackdropTrait(trait: any): trait is BackdropTrait {
