@@ -69,6 +69,7 @@ export function lowerExit(e: ExitDecl, resolve: (ref: NameRef) => string | null,
     // A passage is one-way by construction (ADR-378 D1): the loader infers
     // no reverse from its key, so the flag is never written for it.
     ...(e.oneWay && !e.passage ? { oneWay: true as const } : {}),
+    ...(e.audible ? { audible: true as const } : {}),
     ...(tails && e.condition ? { condition: tails.resolveCondition(e.condition) } : {}),
     ...(admits ? { admits } : {}),
     span: e.span,

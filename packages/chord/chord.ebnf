@@ -226,7 +226,8 @@ use-line     = use-scoring-line | use-hunger-line | use-plain-line ;
 use-plain-line = "use" WORD [ announce-suffix ] NL ;       (* ADR-215: one trusted
                                                               platform extension per
                                                               line (combat, chapters
-                                                              — ADR-330; expanses —
+                                                              — ADR-330; action-sounds
+                                                              — ADR-401 D3; expanses —
                                                               ADR-376, which may
                                                               contribute a kind noun and
                                                               a movement type under
@@ -950,7 +951,7 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
                                                               owner); one of each kind
                                                               (analysis.exit-table-
                                                               duplicate) *)
-             | exit [ "," "one-way" ]
+             | exit exit-marks
                [ "admits" admits-list ] [ "while" condition ] NL
                                                            (* ADR-378 D6, D3: on a single
                                                               exit line only, `admits` says
@@ -1469,10 +1470,23 @@ group-line   = composition { "," composition } NL          (* trait adjectives o
                                                               description warns once on
                                                               its `rooms` line (D7) *)
 
-exit-table   = "exits" [ "," "one-way" ] NL >>> exit-row { exit-row } ;
+exit-marks   = [ "," "one-way" ] [ "," "audible" ]
+             | "," "audible" "," "one-way" ;               (* in either order. `one-way`:
+                                                              no way back is inferred
+                                                              (ADR-234 D4). `audible`:
+                                                              sound carries through the
+                                                              exit, both ways unless it
+                                                              is one-way; when both rooms
+                                                              write the exit, either line
+                                                              may say it (ADR-401 D1). An
+                                                              exit `to outside` carries no
+                                                              sound: analysis.audible-
+                                                              outside *)
+exit-table   = "exits" exit-marks NL >>> exit-row { exit-row } ;
                   (* ADR-360 D3: a region's exits, one row per member room. In
                      `exits, one-way` every exit is one-way; a plain table's exits
-                     infer their reverse. A row's exits join the room's own, so
+                     infer their reverse. In `exits, audible` every exit carries
+                     sound (ADR-401 D1). One table of each head as written. A row's exits join the room's own, so
                      two in one direction are analysis.duplicate-exit (D3a). *)
 exit-row     = name ":" exit { "," exit } NL ;            (* the row's room must be a
                                                               member (analysis.exit-row-
@@ -1480,12 +1494,16 @@ exit-row     = name ":" exit { "," exit } NL ;            (* the row's room must
                                                               deadly exit here is
                                                               parse.exit-row-blocked; a
                                                               row exit's own `, one-way`
-                                                              is parse.exit-row-one-way *)
-exits-line   = "exits" [ "," "one-way" ] ":" exit { "," exit } NL ;
+                                                              is parse.exit-row-one-way and
+                                                              its own `, audible` is
+                                                              parse.exit-row-audible *)
+exits-line   = "exits" exit-marks ":" exit { "," exit } NL ;
                   (* ADR-362 D2: the same exits as one per line, each the shared `exit`
                      production with a span of its own (D4). `exits, one-way:` makes
-                     every exit on the line one-way; a per-exit `, one-way` is
-                     parse.exits-line-one-way, a blocked or deadly exit on the line is
+                     every exit on the line one-way, and `exits, audible:` makes every
+                     exit on it carry sound (ADR-401 D1); a per-exit `, one-way` is
+                     parse.exits-line-one-way, a per-exit `, audible` is
+                     parse.exits-line-audible, a blocked or deadly exit on the line is
                      parse.exits-line-blocked, leftover words are parse.exit-trailing, and
                      an empty line is parse.exits-line-empty. Legal only in a room block
                      (analysis.exit-line-owner); in a `rooms` group body it is
@@ -1521,6 +1539,10 @@ passage-pattern = passage-elem { passage-elem } ;          (* ADR-380 D2: `the` 
 passage-elem = WORD { "or" WORD } | "[" WORD { "or" WORD } "]" ;
 passage-line = "while" condition NL                        (* the passage exists only
                                                               while it holds (ADR-378 D3) *)
+             | "audible" NL                                (* sound carries through it,
+                                                              its own way only (ADR-401
+                                                              D1); on the head it is
+                                                              parse.exit-trailing *)
              | "blocked" [ "while" condition ] ":" phrase-key NL
                                                            (* it exists and refuses with
                                                               the phrase; hidden wins *)
@@ -2659,7 +2681,11 @@ predicate    = "is" [ "not" ] ( ( "a" | "an" ) WORD { WORD }   (* is-a: the clas
              | "was" "discussed"                              (* ADR-320 D9: the subject
                                                                   is a TOPIC; per-pair
                                                                   discussed-ness *)
-             | "can" ( "see" | "reach" ) name
+             | "can" ( "see" | "reach" | "hear" ) name        (* hear: ADR-401 D5 — the
+                                                                  subject is a hearer and
+                                                                  the thing's sound, at its
+                                                                  own loudness, reaches
+                                                                  them *)
              | compare-op NUMBER ;                            (* ADR-264 D3 symbolic form *)
 recency-word = "fresh" | "recent" | "stale" ;                 (* frozen 2026-08-17 *)
 word-compare = "at" "least" | "more" "than" | "at" "most" | "less" "than" ;

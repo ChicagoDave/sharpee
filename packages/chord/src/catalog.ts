@@ -66,6 +66,7 @@ export const TRAIT_ADJECTIVES: ReadonlySet<string> = new Set([
   'powered', // ADR-374 D10 — `powered by <the thing> [and <the thing>]`: SwitchableTrait.powerSourceIds; switchable containers only (analyzer gates); has power while every source is inside it
   'listener', // ADR-374 D6 — composes ListenerTrait (ADR-172): it hears the story's sounds; `after hearing the <sound>` reacts
   'night-vision', // ADR-374 D3 — person-only, unconditional marker: NightVisionTrait; the visibility gates and the observer's own view read it
+  'acute-hearing', // ADR-401 D1 — person-only, unconditional marker: AcuteHearingTrait; it hears through every exit and wall, not only the audible ones, and `after hearing the <sound>` reacts
   'fragile', // ADR-373 D4 — marker beside `breakable` only (analyzer gate): BreakableTrait.fragile = true; dropping on a floor or throwing breaks it
   'smelly', // ADR-392 D6 — composes ScentTrait at `strong`: its scent escapes a closed container; no gate
   'loud', // ADR-392 D6 — composes SoundingTrait at `raised` (ADR-172's VolumeTier): it is heard from inside a closed container; no gate

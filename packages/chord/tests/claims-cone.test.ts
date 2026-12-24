@@ -215,6 +215,13 @@ describe('claimCone — what a reaches-the-Gate claim can depend on', () => {
     expect(loaf.span?.line).toBe(guardLine);
   });
 
+  it('a thing someone must hear at a guarded exit is kept (ADR-401 D5)', () => {
+    const source = story({ laneExtra: '  east is blocked while Alex can hear the pebble: loaf-guard\n' });
+    const cone = claimCone(irOf(source), GATE_CLAIM, CALM_SET);
+    expect(cone.inert).toEqual(['apple', 'banana', 'loaf', 'brass-key', 'box', 'coin']);
+    expect(cone.kept.find((k) => k.thing === 'pebble')!.span?.line).toBe(lineOf(source, 'can hear the pebble'));
+  });
+
   it('a construct the cone cannot narrow keeps every thing and says so', () => {
     const source = story({ top: 'define condition is-nicked: it is nicked\n', laneExtra: '  east is blocked while any is-nicked: sealed-up\n' });
     const cone = claimCone(irOf(source), GATE_CLAIM, CALM_SET);

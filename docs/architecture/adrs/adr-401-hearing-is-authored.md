@@ -97,6 +97,8 @@ The scenes sub-step's speak path (`packages/character/src/conversation/scene-sub
 
 The scene of ADR-400's exercise, with the sound decisions applied. The three marks whose words are open are written as comments, not as syntax. Not compiled.
 
+*2026-12-24 (David, session e9a2a8):* the sentence above is out of date. David approved the words on 2026-11-15, and the listing writes them as syntax. He approved the corrected listing on this date, and it compiles as shown in `packages/chord/tests/adr-401-hearing-words.test.ts`. It differs from the one below in four ways: the bell's clause is `after the player taking`; the bell is `a thing, singular`; a player (the monk) and a `before the game starts` block are added; and the indented comments are gone.
+
 ```
 story
   title: Refectory

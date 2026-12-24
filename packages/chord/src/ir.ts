@@ -1237,6 +1237,12 @@ export interface IRExit {
    * byte-identical).
    */
   oneWay?: true;
+  /**
+   * `, audible` (ADR-401 D1): sound carries through this exit, and through
+   * its reverse unless the exit is one-way. The loader sets it on the world's
+   * exits. Present only when written.
+   */
+  audible?: true;
   span: Span;
 }
 
@@ -2273,8 +2279,8 @@ export type IRCondition =
   | { kind: 'client-has'; capability: string }
   | {
       kind: 'predicate';
-      /** 'can-see'/'can-reach' land with Phase B (design.md §2.7). */
-      pred: 'is' | 'is-a' | 'is-in' | 'is-here' | 'has' | 'holds' | 'wears' | 'can-see' | 'can-reach';
+      /** 'can-see'/'can-reach' land with Phase B (design.md §2.7); 'can-hear' is ADR-401 D5. */
+      pred: 'is' | 'is-a' | 'is-in' | 'is-here' | 'has' | 'holds' | 'wears' | 'can-see' | 'can-reach' | 'can-hear';
       negated: boolean;
       subject: IRValue;
       object: IRValue;

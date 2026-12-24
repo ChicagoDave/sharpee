@@ -12,6 +12,7 @@ import {
   AcousticTrait,
   ActorTrait,
   AcuteHearingTrait,
+  BackdropTrait,
   ContainerTrait,
   Direction,
   DoorTrait,
@@ -20,6 +21,7 @@ import {
   ListenerTrait,
   OpenableTrait,
   RoomTrait,
+  SoundingTrait,
   TraitType,
   TraversalBehavior,
   WorldModel,
@@ -270,6 +272,62 @@ describe('HearingBehavior (ADR-401)', () => {
       putIn(box, wardrobe);
       putIn(listener, wardrobe);
       expect(heardFrom(watch, 'normal')).toBeNull();
+    });
+  });
+
+  describe('canHear: a thing, at its own loudness', () => {
+    const makeThing = (name: string, room: IFEntity, tier?: VolumeTier): IFEntity => {
+      const thing = world.createEntity(name, 'object');
+      if (tier) thing.add(new SoundingTrait({ tier }));
+      world.moveEntity(thing.id, room.id);
+      return thing;
+    };
+
+    it('a thing with no loudness of its own is asked about at `normal`', () => {
+      const bell = makeThing('bell', hall);
+      const mouse = makeThing('mouse', hall, 'whisper');
+      expect(HearingBehavior.canHear(listener, bell, world)).toBe(false);
+
+      connect(hall, cloister, { audible: true });
+      expect(HearingBehavior.canHear(listener, bell, world)).toBe(true);
+      expect(HearingBehavior.canHear(listener, mouse, world)).toBe(false);
+    });
+
+    it('a closed container hides an ordinary thing, and not a raised one', () => {
+      const box = makeBox(false, cloister);
+      const watch = makeThing('watch', cloister);
+      const alarm = makeThing('alarm', cloister, 'raised');
+      expect(HearingBehavior.canHear(listener, watch, world)).toBe(true);
+      putIn(watch, box);
+      putIn(alarm, box);
+      expect(HearingBehavior.canHear(listener, watch, world)).toBe(false);
+      expect(HearingBehavior.canHear(listener, alarm, world)).toBe(true);
+    });
+
+    it('a backdrop is heard from each room it is present at', () => {
+      const sea = makeThing('sea', hall);
+      expect(HearingBehavior.canHear(listener, sea, world)).toBe(false);
+      sea.add(new BackdropTrait({ roomIds: [hall.id, cloister.id] }));
+      expect(HearingBehavior.canHear(listener, sea, world)).toBe(true);
+    });
+
+    it('a door is heard from both its rooms, and a room is heard from inside it', () => {
+      const gardener = makeActor('gardener', garden);
+      gardener.add(new ListenerTrait());
+      const door = makeDoor(true);
+      world.moveEntity(door.id, hall.id);
+      expect(HearingBehavior.canHear(listener, door, world)).toBe(true);
+      expect(HearingBehavior.canHear(gardener, door, world)).toBe(false);
+      expect(HearingBehavior.canHear(gardener, garden, world)).toBe(true);
+      expect(HearingBehavior.canHear(listener, garden, world)).toBe(false);
+    });
+
+    it('is false for someone who hears nothing, and for a thing that is nowhere', () => {
+      const bell = makeThing('bell', cloister);
+      const monk = makeActor('monk', cloister);
+      expect(HearingBehavior.canHear(listener, bell, world)).toBe(true);
+      expect(HearingBehavior.canHear(monk, bell, world)).toBe(false);
+      expect(HearingBehavior.canHear(listener, world.createEntity('lost', 'object'), world)).toBe(false);
     });
   });
 

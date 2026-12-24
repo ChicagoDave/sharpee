@@ -30,8 +30,9 @@
  * - ADR-264 D1/D5 — per-entity counters seeded into world state.
  * - ADR-374 D1 — backdrops; ADR-376 D10 — a `floats` thing's cell.
  * - ADR-388 D5 — the reconciler wires an added exit through `wireExit`.
+ * - ADR-401 D1 — an `audible` line marks the exits that carry sound.
  */
-import type { IREntity, IRExit } from '@sharpee/chord';
+import { exitRoomId, type IREntity, type IRExit } from '@sharpee/chord';
 import {
   AuthorModel,
   BackdropTrait,
@@ -43,6 +44,7 @@ import {
   getOppositeDirection,
   IFEntity,
   isPassageKey,
+  RoomBehavior,
   RoomTrait,
   TraitType,
   WearableTrait,
@@ -147,7 +149,7 @@ export function wireEntity(story: BuildContext, world: WorldModel, author: Autho
   // ADR-289 D6: exits wire into RoomTrait.exits, so they are a room's —
   // validateIR refused every exit form on a non-room upstream
   // (analysis.exit-non-room, ADR-389 D4).
-  for (const exit of irEntity.exits) wireExit(world, irEntity, entity, exit);
+  for (const exit of irEntity.exits) wireExit(story, world, irEntity, entity, exit);
   // ADR-366: the vehicle's model, the rooms that admit it, and the rooms
   // aboard it — every id resolvable now that every entity is built.
   if (irEntity.vehicle) wireVehicle(story, world, irEntity, entity);
@@ -201,12 +203,13 @@ export function wireEntity(story: BuildContext, world: WorldModel, author: Autho
  * is verified and skipped. The reconciler calls this for an exit a story
  * edit added to a room the save already holds (ADR-388 D5).
  *
+ * @param story the build context, for the far room's own line back
  * @param world the world
  * @param irEntity the room's IR
  * @param entity the room's world entity
  * @param exit the exit line
  */
-export function wireExit(world: WorldModel, irEntity: IREntity, entity: IFEntity, exit: IRExit): void {
+export function wireExit(story: BuildContext, world: WorldModel, irEntity: IREntity, entity: IFEntity, exit: IRExit): void {
   // ADR-366 D7: `to outside` names no room — it is wired as the aboard
   // room's computed exit below, resolved on each use to the vehicle's room.
   if (exit.to.kind === 'outside') return;
@@ -234,6 +237,7 @@ export function wireExit(world: WorldModel, irEntity: IREntity, entity: IFEntity
       );
     }
     world.connectRooms(entity.id, toId, direction, undefined, { oneWay });
+    markAudible(story, world, irEntity, entity, exit, direction, toId);
     return;
   }
   // ADR-234 D1/D2 via ADR-237 D4: the door exit wires through the
@@ -258,6 +262,43 @@ export function wireExit(world: WorldModel, irEntity: IREntity, entity: IFEntity
   }
   door?.add(new DoorTrait({ room1: entity.id, room2: toId }));
   world.connectRooms(entity.id, toId, direction, doorId, { oneWay });
+  markAudible(story, world, irEntity, entity, exit, direction, toId);
+}
+
+/**
+ * Set which directions of a wired connection carry sound (ADR-401 D1). A
+ * line that says `audible` carries both ways, or only its own way when it
+ * is one-way, and either room's line may say it. Both lines are read from
+ * the story, so the answer is the same whichever room was wired last:
+ * a second `connectRooms` rewrites both exits.
+ */
+function markAudible(
+  story: BuildContext,
+  world: WorldModel,
+  irEntity: IREntity,
+  entity: IFEntity,
+  exit: IRExit,
+  direction: ExitKey,
+  toId: string,
+): void {
+  if (isPassageKey(direction)) {
+    if (exit.audible) setAudible(entity, direction);
+    return;
+  }
+  const back = getOppositeDirection(direction as DirectionType);
+  const far = story.ir.entities.find((e) => e.id === toId);
+  const lineBack = far?.exits.find((e) => toDirection(e.direction, far) === back && exitRoomId(e) === irEntity.id);
+  if (exit.audible || (lineBack?.audible && !lineBack.oneWay)) setAudible(entity, direction);
+  if (lineBack?.audible || (exit.audible && !exit.oneWay)) {
+    const farRoom = requireEntity(world, toId, irEntity);
+    if (RoomBehavior.getExit(farRoom, back)?.destination === entity.id) setAudible(farRoom, back);
+  }
+}
+
+/** Mark a room's exit as carrying sound. */
+function setAudible(room: IFEntity, direction: ExitKey): void {
+  const exit = RoomBehavior.getExit(room, direction);
+  if (exit) exit.audible = true;
 }
 
 /** Chord exit word → world-model exit key, or a load error for a word that names none. */

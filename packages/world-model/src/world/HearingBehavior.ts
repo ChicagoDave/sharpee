@@ -21,7 +21,7 @@
  *
  * Every function reads the world and changes nothing.
  *
- * Public interface: HearingBehavior.isHearer, hear, carry, clarityToTier;
+ * Public interface: HearingBehavior.isHearer, hear, canHear, carry, clarityToTier;
  *   the types SoundSource, Hearing, HearingWays.
  * Owner context: `@sharpee/world-model` — hearing (the system's home).
  */
@@ -36,7 +36,9 @@ import { AcousticDampenerTrait } from '../traits/acoustic/acousticDampenerTrait.
 import { findTraitsOnObstructors } from '../traits/obstructor-protocol.js';
 import { OpenableBehavior } from '../traits/openable/openableBehavior.js';
 import { RoomTrait, type IExitInfo } from '../traits/room/roomTrait.js';
+import { SoundingTrait } from '../traits/sounding/soundingTrait.js';
 import { TraitType } from '../traits/trait-types.js';
+import { PresenceBehavior } from './PresenceBehavior.js';
 import { TraversalBehavior } from './TraversalBehavior.js';
 import type { WorldModel } from './WorldModel.js';
 
@@ -102,6 +104,25 @@ export class HearingBehavior {
   static hear(source: SoundSource, hearer: IFEntity, world: WorldModel): Hearing | null {
     if (!this.isHearer(hearer, world)) return null;
     return this.carry(source, hearer, hearer.has(TraitType.ACUTE_HEARING) ? 'every' : 'audible', world);
+  }
+
+  /**
+   * Whether someone can hear a thing where it is now, at the thing's own
+   * loudness: its `SoundingTrait` tier, or `normal` when it has none
+   * (ADR-401 D5). A door or a backdrop is heard from any room it is
+   * present at.
+   *
+   * @param hearer - Who might hear it
+   * @param thing - What they might hear; a room stands for itself
+   * @param world - The live world
+   * @returns false when the hearer hears nothing at all, or the thing is nowhere
+   */
+  static canHear(hearer: IFEntity, thing: IFEntity, world: WorldModel): boolean {
+    const tier = thing.get<SoundingTrait>(TraitType.SOUNDING)?.tier ?? 'normal';
+    const homeId = thing.has(TraitType.ROOM) ? thing.id : world.getContainingRoom(thing.id)?.id;
+    const roomIds = new Set(PresenceBehavior.roomsBeyondHome(thing));
+    if (homeId !== undefined) roomIds.add(homeId);
+    return [...roomIds].some((roomId) => this.hear({ roomId, tier, thingId: thing.id }, hearer, world) !== null);
   }
 
   /**

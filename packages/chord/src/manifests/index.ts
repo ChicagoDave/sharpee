@@ -11,6 +11,7 @@
  * the manifest types.
  * Owner context: @sharpee/chord (language frontend; browser-safe).
  */
+import { ACTION_SOUNDS_MANIFEST } from './action-sounds.js';
 import { CHAPTERS_MANIFEST } from './chapters.js';
 import { COMBAT_MANIFEST } from './combat.js';
 import { EXPANSES_MANIFEST } from './expanses.js';
@@ -22,6 +23,7 @@ import { STATE_MACHINES_MANIFEST } from './state-machines.js';
 import type { ExtensionManifest, ManifestAdjective } from './types.js';
 
 export type { ExtensionManifest, ManifestAdjective, ManifestField } from './types.js';
+export { ACTION_SOUNDS_MANIFEST } from './action-sounds.js';
 export { CHAPTERS_MANIFEST } from './chapters.js';
 export { COMBAT_MANIFEST } from './combat.js';
 export { EXPANSES_MANIFEST } from './expanses.js';
@@ -37,7 +39,7 @@ export { STATE_MACHINES_MANIFEST } from './state-machines.js';
  * state-machines) are always admitted and refuse a `use` line.
  */
 export const EXTENSION_MANIFESTS: ReadonlyMap<string, ExtensionManifest> = new Map(
-  [CHAPTERS_MANIFEST, COMBAT_MANIFEST, EXPANSES_MANIFEST, HUNGER_MANIFEST, NPC_MANIFEST, SAILING_MANIFEST, SCORING_MANIFEST, STATE_MACHINES_MANIFEST].map((m) => [m.name, m]),
+  [ACTION_SOUNDS_MANIFEST, CHAPTERS_MANIFEST,COMBAT_MANIFEST, EXPANSES_MANIFEST, HUNGER_MANIFEST, NPC_MANIFEST, SAILING_MANIFEST, SCORING_MANIFEST, STATE_MACHINES_MANIFEST].map((m) => [m.name, m]),
 );
 
 /** The manifest contributing a kind noun (`expanse`), or null for a core kind or an unknown word. */
