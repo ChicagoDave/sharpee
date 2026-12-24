@@ -221,7 +221,7 @@ export interface ProseParagraphOptions {
  *   content array
  * @param opts the channel class and the presence presentation
  * @returns the paragraph, not yet attached; or null when `raw` is not an
- *   entry, or its presence is hidden under the presentation
+ *   entry, or the presentation hides it
  */
 export function buildProseParagraph(
   doc: Document,
@@ -232,8 +232,9 @@ export function buildProseParagraph(
   if (!entry) return null;
   const presentation = opts.presentation ?? {};
   // ADR-328 D3: presentation is the client's — the default hides what the
-  // player was absent from; omniscient shows and labels it.
-  if (!showsEntry(entry.presence, presentation)) return null;
+  // player was absent from or did not perceive (ADR-400 D9); omniscient
+  // shows and labels it.
+  if (!showsEntry(entry, presentation)) return null;
   const p = doc.createElement('p');
   p.classList.add('main-entry');
   if (opts.channelClass) p.classList.add(`prose-${opts.channelClass}`);
@@ -294,6 +295,7 @@ function normalizeEntry(raw: unknown): ProseEntry | null {
       tight?: unknown;
       className?: unknown;
       presence?: unknown;
+      perceived?: unknown;
       location?: unknown;
       source?: unknown;
     };
@@ -324,6 +326,7 @@ function normalizeEntry(raw: unknown): ProseEntry | null {
         ? { className: obj.className }
         : {}),
       ...(presence ? { presence } : {}),
+      ...(obj.perceived === false ? { perceived: false } : {}),
       ...(typeof obj.location === 'string' && obj.location ? { location: obj.location } : {}),
       ...(sourceId ? { source: { messageId: sourceId, ...(Object.keys(facts).length > 0 ? { facts } : {}) } } : {}),
     };

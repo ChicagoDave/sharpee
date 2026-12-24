@@ -90,6 +90,7 @@ ADR-418 adds `sensedBy(actor, world)` to `IPerceptionService`: a question asked 
 - **R8 (found in Phase 2).** A Chord person with no NPC behavior and no character model is not an actor the phase runs, so nothing is queued for it. D12's clause asks `perceive` directly and does not depend on a queue.
 - **R9 (found in Phase 3; David, 2026-12-24, session 3c5c43: "keep R9").** An NPC opens a scene over an act only if it can still see who did it (`world.canSee`). A queued act can be from an earlier turn, and its actor may have left since.
 - **R10 (found in Phase 3, reported to David).** By rule 6 an NPC that cannot see the speaker, because the room is dark for it, does not learn from the player's TELL, even when it is the one told. That lasts until ADR-401 adds hearing. The act's room is still on the scene surface as D5 asks, but nothing reads it: both scene checks read who perceived the act.
+- **R11 (found in Phase 4, reported to David).** An event that names a place and nobody as its actor is marked too when that place is dark for the player, by rule 6 as written. So an authored line of that kind, a bell heard in a dark room for one, does not show until ADR-401 adds hearing, unless its event declares the senses that carry it.
 - **R4.** The real-engine tests compile inline Chord sources through `packages/story-loader/tests/helpers/boot-turns.ts`, as `packages/story-loader/tests/gh-711-spoken-lines-and-parting.test.ts` does. They explore no state space, so no new test story is needed; the six existing test stories with trees are the floor.
 
 ## How the work lands
@@ -145,8 +146,9 @@ All phases are built on a branch named perception-for-every-actor and merged to 
 - **Files**: `packages/core/src/events/types.ts`, `packages/engine/src/turn/turn-event-processor.ts`, `packages/engine/src/prose-pipeline/pipeline.ts`, `packages/text-blocks/src/types.ts`, `packages/if-domain/src/channels/types.ts`, `packages/stdlib/src/channels/standard.ts`, `packages/channel-service/src/utils/prose.ts`, `packages/platform-browser/src/channels/prose.ts`, `packages/engine/tests/unit/unperceived-acts.test.ts` (new), `packages/channel-service/tests/prose.test.ts`, `packages/platform-browser/tests/channels/prose.test.ts`
 - **Exit state**: Acceptance 10 passes; the player's own acts never carry the mark; the omniscient presentation shows every entry; the channel-service and platform-browser suites pass.
 - **Demonstration**: "pnpm --filter '@sharpee/engine' test unperceived-acts", "pnpm --filter '@sharpee/channel-service' test prose" and "pnpm --filter '@sharpee/platform-browser' test prose" pass; the Demonstrated line names the hidden entry's text and the omniscient run that shows it.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-24)
+- **Demonstrated**: 2026-12-24, session 3c5c43, uncommitted over `c59c7fa0f`. `unperceived-acts.test.ts`: in a dark hall Orrin, who has night vision, takes the coin beside the player. The stored event reads `presence: 'present', perceived: false`; the default prose leaves out his "Taken." line, and `packetProseText(payload, { presence: 'omniscient' })` shows it. The same holds for an actor hidden in a lit room and for a hidden player in the dark; in the light the line shows, unmarked. The player's own `wait` and `look` in the dark are never marked and still print. The mark is asserted on the text block, the prose entry, channel-service's joined text and the browser's paragraphs.
+  `pnpm exec turbo run test:ci`: 74 of 74 tasks, exit 0; engine 928 passed and 7 skipped, stdlib 2017, channel-service 143, platform-browser 289, story-loader 1805 and 1 skipped, dungeo 58. `mutation-verification` found no fault in the source; it found one assertion that could not fail and six untested conditions, and all seven were fixed or covered. Dungeo's walkthroughs were not run (Phase 6). `showsEntry` now takes the entry's two marks as one object. [verified: the session's run log, written 2026-12-24 02:27:57 CST, reads 74 of 74 tasks (41 from cache; the four packages with changed tests ran) with these counts; the one file edited later, `unperceived-acts.test.ts` at 02:28:15, was run again by the summary writer at 02:29:42, 11 passed. The `mutation-verification` findings are reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 5: Chord learns from a perceived line: `after hearing <phrase-key>` and `make <character> know <topic>`
 - **Tier**: Large
@@ -158,7 +160,7 @@ All phases are built on a branch named perception-for-every-actor and merged to 
 - **Exit state**: Both constructs compile, run and report their diagnostics; Acceptance 3 passes on the real engine; the four repository checks pass; the listing David approved compiles as shown; if the two diagnostics' messages live in a file other than `packages/chord/src/validate-ir.ts`, Phase 8's Files line names that file instead.
 - **Demonstration**: "pnpm --filter '@sharpee/chord' test adr-400" and "pnpm --filter '@sharpee/story-loader' test adr-400" pass, and `./repokit grammar --check`, `./repokit manifest --check`, `./repokit protocol --check` and `./repokit aliases --check` each exit 0; the Demonstrated line names David's approval of the listing with its date, and the three outcomes of Acceptance 3.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-24)
 
 ### Phase 6: The regression floor and the Dungeo census
 - **Tier**: Medium

@@ -60,7 +60,8 @@ import type { IProsePipeline, ProseSource, SlotContributor, SlotEntry } from './
 
 /**
  * ADR-328 D3, the client-facing half: copy an event's `presence` tag (and
- * the `entities.location` it was computed from) onto every block the event
+ * the `entities.location` it was computed from, and the mark of an act the
+ * player did not perceive, ADR-400 D9) onto every block the event
  * rendered to. The one chokepoint between events and blocks — nothing is
  * dropped here; an absent event renders like any other and the client
  * decides. Events without a tag (the player's own actions, system
@@ -77,6 +78,7 @@ function tagPresence(event: ISemanticEvent, blocks: ITextBlock[]): ITextBlock[] 
     ...block,
     presence: event.presence,
     ...(location !== undefined ? { location } : {}),
+    ...(event.perceived === false ? { perceived: false } : {}),
   }));
 }
 

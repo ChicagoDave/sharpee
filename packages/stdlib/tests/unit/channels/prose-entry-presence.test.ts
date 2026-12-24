@@ -22,6 +22,14 @@ describe('prose channels carry the presence tag (ADR-328 D3)', () => {
     expect(entries).toEqual([{ content: ['The owl hoots.'], presence: 'absent', location: 'r_barn' }]);
   });
 
+  it('copies the mark of an act the player did not perceive (ADR-400 D9)', () => {
+    const block = { key: 'game.message', content: ['Taken.'], presence: 'present', location: 'r_hall' };
+    expect(produce([{ ...block, perceived: false }, { ...block, perceived: true }])).toEqual([
+      { content: ['Taken.'], presence: 'present', location: 'r_hall', perceived: false },
+      { content: ['Taken.'], presence: 'present', location: 'r_hall' },
+    ]);
+  });
+
   it('emits no presence keys at all for an untagged block', () => {
     const entries = produce([{ key: 'game.message', content: ['You wait.'] }]);
     expect(entries).toEqual([{ content: ['You wait.'] }]);

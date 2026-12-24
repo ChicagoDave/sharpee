@@ -157,6 +157,17 @@ function tagPresence(event: ISemanticEvent, presence: () => Presence): ISemantic
   return event.entities.location && event.presence === undefined ? { ...event, presence: presence() } : event;
 }
 
+/**
+ * Mark an event the player was there for and did not perceive (ADR-400
+ * D9). Only the event itself is marked: a perception-blocked event made
+ * from it is the line that says the player could not see.
+ */
+function tagUnperceived(event: ISemanticEvent, percept: Percept): ISemanticEvent {
+  const missed = event.entities.location !== undefined
+    && event.presence !== 'absent' && percept.presence !== 'absent' && !percept.perceived;
+  return missed ? { ...event, perceived: false } : event;
+}
+
 /** Tag the event's family from its type. */
 function tagFamily(event: ISemanticEvent): ISemanticEvent {
   const enriched = { ...event, tags: event.tags ?? [] };
@@ -251,9 +262,10 @@ export function enrichTurnEvents(
       if (percept.perceived) onPercept(actor.id, percept);
     }
 
-    const tagged = tagFamily(tagPresence(fact, () => service.perceive(fact, player, world).presence));
+    const percept = service.perceive(fact, player, world);
+    const tagged = tagFamily(tagPresence(fact, () => percept.presence));
     // A producer that said the player was absent has answered already.
     const told = tagged.presence === 'absent' ? [tagged] : service.filterEvents([tagged], player, world);
-    return told.map((one) => fillDefaults(one, context));
+    return told.map((one) => fillDefaults(one === tagged ? tagUnperceived(one, percept) : one, context));
   });
 }

@@ -91,6 +91,13 @@ export interface ProseEntry {
    */
   readonly presence?: Presence;
   /**
+   * `false` when the player was where the narrated event happened and did
+   * not perceive it (ADR-400 D9). Mirrors `ITextBlock.perceived`; absent
+   * otherwise. The default client hides such an entry; an omniscient
+   * client shows it.
+   */
+  readonly perceived?: boolean;
+  /**
    * The id of the place the narrated event happened in (ADR-328 D3).
    * Mirrors `ITextBlock.location`; set only alongside `presence`.
    */
