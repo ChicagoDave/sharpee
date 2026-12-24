@@ -7,7 +7,7 @@
 ## Phase Context
 - **Plan**: Build ADR-401, hearing is authored (`docs/work/hearing-is-authored/plan.md`)
 - **Phases executed**: Phase 1, "The hearing system's one home, the audible way and the acute hearer" (Large); Phase 2, "Chord says `audible`, `acute-hearing`, `use action-sounds` and `can hear`" (Large)
-- **Tool calls used**: 295 / 400 for the session when this was written
+- **Tool calls used**: 324 / 400 for the session when this was written
 - **Phase outcome**: Both completed. The plan reads DONE for Phases 1 and 2 and CURRENT for Phase 3, which has not started.
 - **Out-of-scope changes** (Phase 1's flip, as the main session listed them; none were passed on for Phase 2, whose Files line was extended before the flip):
   - out of scope: `docs/architecture/adrs/adr-401-hearing-is-authored.md`
@@ -21,7 +21,7 @@
 - `packages/world-model/src/world/HearingBehavior.ts` (new) says who is a hearer, which ways carry a sound, and how clearly it arrives. `packages/engine/src/sound/propagation.ts` now asks `HearingBehavior.carry`.
 - An exit can be marked `audible`, through `connectRooms` or `setExit`. `AcuteHearingTrait` is a new marker. Both survive a save and restore.
 
-### Phase 2: the Chord words
+### Phase 2: the Chord words (commit `05e5da964`)
 - `, audible` can be written on every exit form: a single exit, an `exits, audible:` line, an `exits, audible` table in a region, and a line in a passage block. It goes with `, one-way` in either order.
 - `acute-hearing` is an adjective for a person. That person may have `after hearing the <sound>` without `listener`.
 - `use action-sounds` compiles and loads. It has no effect until Phase 4.
@@ -54,7 +54,10 @@ Until Phase 3, sounds are delivered as if every listener had acute hearing, as b
 ## Next Phase
 - **Phase 3**: "A sound is heard only where the story says: the census, then the change". First it lists every story, test and golden file in which a sound would reach a hearer differently. David rules on each entry, and only then does the delivery change.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: David answers Q9 (which of issues 1009 and 1013 this work takes in) and Q10 (whether `heard:` and `heard from afar:` go by room or by loudness, issue 753), and says to go. The plan recommends A for both.
+- **Entry state**: Phases 1 and 2 are DONE. David still has to answer Q9 and Q10 and say to go. David closed the session without answering them, so neither is decided.
+  - **Q9**: what related clean-up joins Phase 3. (A) Move the hearing check and the bare `listen` to the new home, and leave smell in issue 1009 and the prose handler in issue 1013. (B) Also move smell, which closes 1009. (C) Also take in 1013. Claude recommends A.
+  - **Q10**: which line a sound prints, issue 753. (A) By room: `heard:` in the sound's own room, `heard from afar:` in any other. (B) By how clearly it arrives, as built now. Claude recommends A.
+- **Next step**: get those two answers, then run Phase 3's census before any change to the delivery.
 
 ## Open Items
 
@@ -71,7 +74,7 @@ Until Phase 3, sounds are delivered as if every listener had acute hearing, as b
 
 ## Files Modified
 
-Phase 1's files are in `3b01f305b`. Phase 2's are below.
+Phase 1's files are in `3b01f305b`. Phase 2's are in `05e5da964` and are listed below. That commit also moves `session-20261224-0024-main.md` into `docs/context/archive/`; the commit script did that.
 
 **chord source** (12 files):
 - `chord.ebnf`, `src/parser.ts`, `src/ast.ts`, `src/analyzer.ts`, `src/analyzer/entity/exits.ts`, `src/ir.ts`, `src/validate-ir.ts`, `src/claims-cone.ts`, `src/catalog.ts`, `src/version.ts`
@@ -95,11 +98,13 @@ Phase 1's files are in `3b01f305b`. Phase 2's are below.
 
 ## Notes
 
-**Session duration**: about 40 minutes so far
+**Session duration**: about 45 minutes
 
 **Approach**: Phase 1 moved the rule first and held delivery as it was. Phase 2 had the full example listing approved before the grammar was built.
 
-**Asked and not answered**: whether the session may, for the rest of this plan, fix and rerun a mistake in a test it wrote in the same phase without stopping first. Until David answers, it stops and reports each time.
+**Asked and not answered**: whether the session may, for the rest of this plan, fix and rerun a mistake in a test it wrote in the same phase without stopping first. David closed the session without answering, so it is not granted. The next session stops and reports each time.
+
+**Plan file**: Phase 2's `**Demonstrated**` line in `plan.md` has no `[verified: ...]` mark, because this last write was limited to the summary. The evidence for its test counts and checks is under Test Coverage Delta below. The next summary write can add the mark.
 
 **Older saves**: adding or removing `audible` on an exit that a save already holds does not change that save. This is ADR-388 as written, and was left alone. An `audible` exit added by a story edit does carry sound both ways in a restored save.
 
@@ -110,12 +115,12 @@ The state file also lists `docs/context/session-20261224-0426-hearing-is-authore
 ## Session Metadata
 
 - **Session**: e9a2a8
-- **Status**: IN-FLIGHT
+- **Status**: COMPLETE
 - **Blocker** (if any): N/A
 - **Blocker Category**: N/A
 - **Estimated Remaining** (if incomplete): N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: `3b01f305b` (Phase 1) — this write, with Phase 2, is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261224-0424-hearing-is-authored.md`
+- **Commits**: `3b01f305b` (Phase 1), `05e5da964` (Phase 2) — this write is staged by the next commit (rule 18), which is then pushed with the branch; its hash is in `git log -- docs/context/session-20261224-0424-hearing-is-authored.md`
 
 ## Dependency/Prerequisite Check
 
@@ -137,15 +142,16 @@ The state file also lists `docs/context/session-20261224-0426-hearing-is-authore
 ## Test Coverage Delta
 
 - Tests added: 67 (20 in Phase 1; 47 in Phase 2: chord 27, story-loader 15, world-model 5)
-- Full suite: 74 of 74 tasks succeeded, 10 from cache (evidence: saved output of `pnpm exec turbo run test:ci`, 2026-12-24 05:01 to 05:02 CST, read by the summary writer; the last source or test edit was made just before it started)
+- Full suite: 74 of 74 tasks succeeded, 10 from cache (evidence: saved output of `pnpm exec turbo run test:ci`, 2026-12-24 05:01 to 05:02 CST, read by the summary writer; the last source or test edit was made just before it started, and the working tree matched `05e5da964` when this was written)
 - Tests passing, after Phase 1 → after Phase 2: chord 2163 → 2190, story-loader 1818 → 1833 (1 skipped), world-model 1721 → 1726, engine 929 → 929 (7 skipped)
-- `./repokit` checks for `grammar`, `manifest`, `protocol` and `aliases`: each exited 0 (evidence: session output, 2026-12-24 05:02 CST)
+- `./repokit` checks for `grammar`, `manifest`, `protocol` and `aliases`: each exited 0 (evidence: run again by the summary writer, 2026-12-24 05:06 CST, on `05e5da964`)
 - Known untested areas: whether any story's sounds change because hidden exits no longer carry them; Phase 3's census covers this. Dungeo's walkthroughs were not run; they are part of Phases 3 and 6.
 
 ---
 
 **Progressive update**: checkpoint 2026-12-24 04:42 — Phase 1 done and tested, Phase 2 waiting for David's answers to Q6, Q7 and Q8.
 **Progressive update**: checkpoint 2026-12-24 05:04 — Phase 2 done and tested, Phase 3 waiting for David's answers to Q9 and Q10.
+**Progressive update**: session completed 2026-12-24 05:06 — Phase 2 committed as `05e5da964`; Q9, Q10 and the question about fixing test mistakes recorded as open.
 
 ## Activity Log (auto-captured)
 ```
