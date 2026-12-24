@@ -4,6 +4,7 @@
 
 export {
   IPerceptionService,
+  Percept,
   Sense,
   PerceptionService,
   PerceptionBlockReason,
