@@ -1,12 +1,14 @@
 # ADR-415: The compiler reports where each phrase is written and used, and Chord Ava edits phrases from that
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: The Story IR's phrase table says, for every phrase the author named, where its name and each of its texts are written and in which of Chord's four written forms, and lists every place the name is used with the span of the name itself. The missing-phrase error is sited on the name, not the line, a `{name}` marker's three errors are sited on the marker, and the missing-phrase error is newly raised at the places a phrase name was written unchecked (a rank's and a hunger band's `says`, a channel's `return phrase`, alone or as a record's member). Chord Ava reads these through the generated protocol types and nothing else: it draws phrase names as pills, counts uses, and changes the source for the author (add, edit, rename everywhere, refuse a taken name) from a Phrases grid that is a seventh work tab and also a modal. Each such change is a transaction under ADR-416: it saves nothing and its undo takes all of it back; a rename also rewrites the story's test claims through the Testing page. Because the IR comes only from a clean check, what the IDE knows about phrases is as old as the last clean check. `packages/world-index` drops its own walk for phrase references and reads the compiler's uses, and `packages/story-loader` stops scanning descriptions for `{name}` markers and splices the marker uses the compiler reports, so there is one reader. The compiler also gains an entry point that says whether a phrase name may stand at the caret, reached through a completion service in the editor bridge: the first part of ADR-358 D4 to be built. A plan that changes the phrase table in the IR, the span of a phrase error, the work tabs, how the IDE writes Chord source for the author, or completion at the caret bears on this record.
 
 **Status**: **ACCEPTED** (2026-12-17, session 6d1fba, at David's "Yes" to "Mark ADR-415 ACCEPTED?"). The rulings quoted below are his; the wording of this record and the field names in D1 are Claude's. Three points are Claude's readings, told to David and not ruled by themselves: `analysis.verbatim-marker` moves onto the marker with the two errors he ruled on (D2); `IR_FORMAT` moves (Consequences); a rename carries another locale's entry under the name (D6, criterion 23). Left open by design: the shape of the compiler's answer in D8, settled in the discussion D8 names.
 
 **Date**: 2026-12-16
+
+**Implemented**: 2026-12-17 and 2026-12-18, in the eight phases of `docs/work/archive/chord-ava-phrase-pills/plan.md`. The compiler's table is 3c3638c29, the rename 7684f6bcc, the answer at the caret 44b943d08, and Chord Ava 3.1.0 carries it (46bbea153).
 
 **Kind**: technical
 

@@ -1,12 +1,14 @@
 # ADR-413: The prologue is rendered as a phrase and carried as prose entries
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: A story's prologue is rendered through the same path as a `phrase` statement, whether it is written in the header or names a phrase, and the `prologue` channel carries prose entries (the shape turn prose uses) instead of one string, so paragraphs, `{br}` lines, strategy variants, `verbatim` shape and decorations reach every surface as they do for any other phrase. A phrase marked `verbatim` keeps its spaces in the browser through one platform class, for every phrase. This replaces ADR-298 D3's reading of the prologue as one piece of text ("names the text emitted before the banner") and ADR-300 D16's "The prologue stays a scalar", and nothing else in either record. A plan that changes how the prologue is rendered, what its channel carries, how a surface draws it, or how `verbatim` text is drawn in the browser bears on this record.
 
-**Status**: **ACCEPTED** (2026-12-15, session 536c9c, at David's "accept ADR-413 as written", after he was shown D1 to D4 in four lines and the header-prologue consequence in one paragraph; he did not say he had read the whole record). Written the same day on his rulings in the prologue plan (`docs/work/prologue-fidelity/plan-20261215-prologue-fidelity.md`, Rulings Q1, Q3, Q4 and Q5) and his "yes, write ADR-413 as a draft". The rulings are his; the wording of this record is Claude's. It carries no open questions, and no `adr-review` was run on it. One correction was made after his acceptance and before the flip: the Parent and Summary first quoted ADR-298 D3 as saying "resolved to text", words that are the channel's code comment and not the record's; they now quote the record. No decision moved. The two dated lines its Parent calls for were added to ADR-298 and ADR-300 in the same change as this flip. Nothing it decides is built.
+**Status**: **ACCEPTED** (2026-12-15, session 536c9c, at David's "accept ADR-413 as written", after he was shown D1 to D4 in four lines and the header-prologue consequence in one paragraph; he did not say he had read the whole record). Written the same day on his rulings in the prologue plan (`docs/work/archive/prologue-fidelity/plan-20261215-prologue-fidelity.md`, Rulings Q1, Q3, Q4 and Q5) and his "yes, write ADR-413 as a draft". The rulings are his; the wording of this record is Claude's. It carries no open questions, and no `adr-review` was run on it. One correction was made after his acceptance and before the flip: the Parent and Summary first quoted ADR-298 D3 as saying "resolved to text", words that are the channel's code comment and not the record's; they now quote the record. No decision moved. The two dated lines its Parent calls for were added to ADR-298 and ADR-300 in the same change as this flip. When it was accepted, nothing it decides was built; all of it is now (see Implemented, below).
 
 **Date**: 2026-12-15
+
+**Implemented**: 2026-12-16. D1 to D3 are cd2e7c1f0 and D4 is e735efb29. The plan is `docs/work/archive/prologue-fidelity/plan-20261215-prologue-fidelity.md`.
 
 **Kind**: technical
 

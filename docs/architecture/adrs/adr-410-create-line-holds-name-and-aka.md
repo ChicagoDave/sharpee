@@ -1,12 +1,14 @@
 # ADR-410: The `create` line holds the name and its aka words, and nothing else
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: A Chord block's aka words are part of its head line: `create the jars aka crocks, pots`, and `rooms Cell 1 to 3 aka cell` for a room group. The head holds nothing else, so the kind always goes on line 2. The `aka` body line is removed (`parse.removed-aka-line`), and ADR-362 D1's folded kind (`create the Den, a room`) is removed (`parse.removed-folded-kind`). The kind still leads the block's composition lines (ADR-359 D1), and the rest of the block is in any order. Every in-repo story migrates by hand within Chord 4.2.0. This bears on chord's parser, `chord.ebnf` and removed-forms registry; devkit's lens fix, which writes aka words; the IDE heads' templates, generators and lexer corpus; and every in-repo `.story` file and inline test story.
 
 **Status**: **ACCEPTED** (David, 2026-11-28, session 2eb181: "yes, accept and commit"). The rulings it records are his, quoted in Context.
 
 **Date**: 2026-11-28
+
+**Implemented**: 2026-11-28 (aca0031b4, 73844423b). It shipped in Chord 4.3.0 with Sharpee 5.8.0 (45227ac0b).
 
 **Kind**: technical
 
@@ -105,4 +107,4 @@ A `rooms` group's line takes its aka words the same way: `rooms Cell 1 to 3 aka 
 
 ## Session
 
-Session 2eb181, 2026-11-28, during Phase 5 of `docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md`.
+Session 2eb181, 2026-11-28, during Phase 5 of `docs/work/archive/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md`.

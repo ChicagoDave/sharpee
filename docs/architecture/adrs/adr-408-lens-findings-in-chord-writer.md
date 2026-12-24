@@ -122,6 +122,7 @@ Four things in the code shaped this record.
 ## Acceptance Criteria
 
 - **AC-1** — `sharpee lens examinable test-stories/orchard/orchard.story --seed 42` reproduces the spike's orchard pin (5 of 5 rooms, 92 forms, 40 not-in-scope, 6 described, 6 number-form). Scullery reproduces OB-54 to OB-60.
+  - *Note (2026-12-24, ADR-409):* the kind `number-form` is now `singular-plural`, and the pins moved when things began answering to both numbers. Run on 2026-12-24 at seed 42, orchard gives 40 not answered, 6 described and no singular-plural finding; scullery gives 2, "mice" and "bunch".
 - **AC-2** — On scullery, the whetstone's `resolved-default` row carries the Scullery's description key and the whetstone's IR id. That key equals a `prose[].key` in `sharpee world-index`'s document for the same IR.
 - **AC-3** — In both heads, the Testing tab shows scullery's whetstone as a No-text finding. Activating it selects the text "whetstone" on `test-stories/scullery/scullery.story:19`. This is checked by an automated real-path test in SharpeeIDETests and by PaneHost.Tests, with no click-through.
 - **AC-4** — Two cases render in the page, each with its own message:

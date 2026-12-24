@@ -125,6 +125,9 @@ already do.
 - **Pluralization: heuristic + override.** Default rendering uses the `pluralize()`
   heuristic (regular `+s`/`+es`); an **optional `plural` field on `IdentityTrait`**
   (a world-model change) overrides it for irregulars (goose→geese) or special forms.
+  *Note (2026-12-24, ADR-409 D8):* a Chord story now sets `plural` too, from the author's
+  `plural of …` or from the form the compiler works out, so the heuristic is left for a
+  TypeScript entity that sets none.
 - **The serial-comma setting is new story configuration** — a small, save-irrelevant
   story-level flag (default on) the language layer reads at render time.
 - **Docs and the book become accurate showcases.** The Formatter Chain chapter's list

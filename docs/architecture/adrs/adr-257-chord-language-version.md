@@ -130,6 +130,12 @@ author-visible, and not a version the owner tracks (David, 2026-08-29).
 > (session effb6f) — all additive over 3.5.0. The EBNF pin hash is unchanged by the bump. The
 > public delta at publish is Chord 3.3.0 → 3.6.0.
 
+> **Recorded exception (written 2026-12-24, session 3924a9 — singular and plural).** ADR-409 makes
+> `singular` or `plural` required on every thing and door, so stories that compiled before stop
+> compiling, which this rule's letter calls a major. The owner ruled on 2026-11-24 that it ships as
+> a minor ("nope Chord 4.2.0 and sharpee 5.8.0"). A one-time override, not an amendment. The
+> public number at the publish was 4.3.0.
+
 ### D3 — "Breaking change" quantified: two independent axes; the loader gates only on the wire
 
 A "breaking change" in Chord is **two distinct events on independent axes**, and

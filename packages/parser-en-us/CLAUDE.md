@@ -40,6 +40,8 @@
   constants; a word is a direction everywhere or nowhere. `upward` is in no
   table. `./repokit grammar --check` holds every `directions` block of the
   standard grammar to going's.
+- **The parser works out no singular or plural.** A Chord thing already carries
+  both forms when the story loads (ADR-409), and the noun matcher reads them.
 - **Parser state is per instance.** `EnglishParser` owns its
   `VocabularyRegistry` and its `PronounContextManager`; constructing a second
   parser touches nothing of the first (`tests/adr-387-d4-two-parsers.test.ts`).
