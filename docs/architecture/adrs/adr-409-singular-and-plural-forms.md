@@ -1,6 +1,6 @@
 # ADR-409: Every thing is declared singular or plural; plain forms are worked out by a few suffix rules, and the author writes the rest
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: Every Chord thing, person and door is declared `singular` or `plural`. Its other form either comes from a handful of English suffix rules, applied once at compile time to the name's last word and to each aka word (`candles`↔`candle`, `jar`↔`jars`, `box`→`boxes`, `berry`→`berries`), or is written by the author (`plural of cactus`, `singular of mice`). The analyzer refuses a bare declaration on endings the rules cannot handle safely (`shelf`, `potato`, `cactus`, `houses`). There is no dictionary and no word list. The rules are locale data in lang-en-us, carried to chord through the stdlib manifest. The IR carries every form, and a written form outranks a worked-out one. The runtime matcher works nothing out. GH #836's `examine candle` works with a bare `plural`. This bears on Chord (4.2.0), the manifest's locale facts, the story loader, world-model's naming surface and noun ranking, world-index, the examinable lens, `lemmatize`, and every in-repo `.story` file.
 
@@ -9,6 +9,8 @@
 **Amended**: Amendment 1 (2026-11-24, session 4a60b3, David: "a", after "this is an effort to make the IDE v1.0.0 worthy") adds D7 and AC-9 to AC-12: Chord Writer surfaces the forms. Amendment 2 (2026-11-24, session ce3248, David: "IdentityTrait should have .plural and .singular properties, not gramaticalNumber", then ".name is its name and .plural and .singular are filled regardless...if we need a signal we can have a calculated property .isPlural = (.name == .plural)") adds D8: the singular and the plural are both filled, and `grammaticalNumber` is removed. Amendment 3 (2026-11-24, session ce3248, David: "I guess an object with a room or a person don't need to follow the plural rule") adds D9: a person need not be declared.
 
 **Date**: 2026-11-24
+
+**Implemented**: 2026-11-24 to 2026-11-29, closed 2026-12-24 (session 3924a9). The language is 0ab4237cd, the fix on the refusal c8faf66d6, the runtime d4587b940, the lens's finding 6454d1937, and the Testing tab's card 89c70dd8b. It shipped as Chord 4.3.0 in Sharpee 5.8.0 (45227ac0b), not as the 4.2.0 named under Consequences. The gates were run once on 2026-12-24: `turbo run test:ci`, 74 of 74 tasks; the Dungeo chain, 949 passed; the Dungeo unit transcripts at seed 42, 1715 passed with the baseline's 10 failures and 2 seed refusals; `test:scripts`, 195 passed; the Testing page's suite, 386 passed, AC-12's test among them; PaneHost.Tests, 1349 passed. The Swift app's tests were not run in the closing run, because that app was retired on 2026-12-04; they last passed for this record on 2026-11-28 (640 tests).
 
 **Kind**: technical
 
@@ -49,7 +51,7 @@ create the candles
 
 (`tutorials/relighting/chord-v4.1.0/chapter-40/relighting.story:767`). `examine candles` works, and `examine candle`, `take candle` and `take pricket` print "You can't see any such thing." Closed issue 512 is the same gap the other way: Secret Letter's `examine support posts` fails on a "support post". Players type either.
 
-What the code does now (measured 2026-11-24 at 4560c4811, `docs/work/thing-answers-both-numbers/census-20261124.md` §2):
+What the code does now (measured 2026-11-24 at 4560c4811, `docs/work/archive/thing-answers-both-numbers/census-20261124.md` §2):
 - **The matcher.** The one noun matcher (`packages/world-model/src/traits/identity/noun-match.ts`, ADR-385) matches the name, alias and adjective words as written. ADR-385 D2 says: "It does not recognise plurals."
 - **Chord's marker.** Chord's only marker is the optional `plural` adjective (`packages/chord/src/catalog.ts:46`), and leaving it off silently means singular. `plural` sets `IdentityTrait.grammaticalNumber`, the existing field that picks "it" or "them" (ADR-089), and does nothing else (`packages/story-loader/src/build/trait-routes.ts:368`).
 - **The rendering plural.** `IdentityTrait.plural` (ADR-190) is an author-supplied plural for rendering, which only TypeScript can set. It has no singular counterpart.
@@ -306,4 +308,4 @@ Acceptance: AC-9 to AC-12 below.
 
 ## Session
 
-Session 4a60b3, 2026-11-24, Phase 1 of `docs/work/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md` (GH #836). The interview moved through derivation at match time, then no derivation, then this design. The record of each step is in this session's summary.
+Session 4a60b3, 2026-11-24, Phase 1 of `docs/work/archive/thing-answers-both-numbers/plan-20261124-thing-answers-both-numbers.md` (GH #836). The interview moved through derivation at match time, then no derivation, then this design. The record of each step is in this session's summary.

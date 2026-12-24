@@ -48,6 +48,7 @@ import {
   type DialogueSelectionContext,
   type DialogueSelectionResult,
   type SceneDirective,
+  spokenLineEntities,
   type SceneWireEvent,
 } from '@sharpee/world-model';
 import { ActionContext } from '../enhanced-types.js';
@@ -261,9 +262,13 @@ export function consultDialogueSelector(
   return selection?.handled ? selection : undefined;
 }
 
-/** A wire event as a semantic event (`character.scene.<kind>`, Phase 9's feed). */
+/**
+ * A wire event as a semantic event (`character.scene.<kind>`, Phase 9's
+ * feed). A line is its speaker's, not the actor's who asked (ADR-400 D12).
+ */
 function toSceneEvent(context: ActionContext, wire: SceneWireEvent): ISemanticEvent {
-  return context.event(`character.scene.${wire.kind}`, { ...wire });
+  const event = context.event(`character.scene.${wire.kind}`, { ...wire });
+  return { ...event, entities: spokenLineEntities(context.world, wire) ?? event.entities };
 }
 
 /** The event type of a manner beat's prose event (GH #710). */

@@ -31,10 +31,11 @@ Vault`. The line is matched against the standard grammar and the story's
 own `define action` grammar exactly as an
 [acting statement](/chord/guide/behavior/the-statements) is, and it runs
 the real action through the same pipeline as a typed command — it can be
-refused by an `on` clause, witnessed by whoever is present, and reacted
-to with `after`. Such a step acts *now*: nothing waits for it, and a
-refusal is retried next turn, narrating each time the player is there to
-see it. The standard verbs keep their plan: `take the key`, `pick up the
+refused by an `on` clause, witnessed by anyone there who can see the
+person doing it, and reacted to with `after`. The person carries out such
+a step *now*, without waiting for anything. If it is refused, they try
+again next turn, and the refusal is narrated each time the player is there
+to see it. The standard verbs keep their plan: `take the key`, `pick up the
 key`, or `get the key` are the same step as `acquire the key`, `hand the
 key to the player` is `give`, and `discard the key` is `drop`. There is
 no `when` on a step — a step that should not run yet waits, with `wait

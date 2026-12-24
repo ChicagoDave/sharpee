@@ -685,6 +685,8 @@ class RuleExtractor {
           reads: [],
         };
       }
+      case 'know':
+        return { writes: resolveValue(stmt.character, binding).map((id) => ({ fact: `flag:${id}`, value: null })), reads: [] };
       case 'act':
         return this.actWrites(stmt, binding);
       case 'remove':

@@ -3,7 +3,7 @@
 **Created**: 2026-12-05 (session ae59f3)
 **Revised**: 2026-12-05 (session ae59f3). David sent the plan back with its review: "a and remember: alignment and elegance". This revision opens eight more records, folds in the review's findings, and re-judges every seam. Each seam now says why its form is the simplest fit and which existing mechanism it reuses.
 **Approved**: 2026-12-05 (session ae59f3). David answered "A" to "Approve the plan and commit the pending documentation work on main", after the full plan review and its four corrections.
-**Plan Status**: ACTIVE
+**Plan Status**: DONE
 **Superseded by**: docs/work/chord-ava-windows/plan-20261212-windows-build.md (2026-12-12, still live — kept resumable; David answered "b" in session 208556. Phase 9 stays CURRENT: the sharpee.net deploy and step 6 are still to finish.)
 **Overall scope**: Build ADR-411's decisions D1 to D13 in Chord Ava and ship them as Chord Ava 3.0.0.
 - The window loses its rail, left pane and bottom panel.
@@ -974,5 +974,5 @@ The order is real where stated:
   - David's AC-12 reading is quoted with its date.
   - The download page offers 3.0.0.
   - Closes AC-12.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-06)
+- **Demonstrated**: closed 2026-12-24, session 3924a9, as done but unmarked, at David's "yes, clear those five" to a question that named closing this plan. Chord Ava 3.0.0 was merged (a6eff80a9) and published on 2026-12-12, as step 5 records, and later versions have replaced it. Issues 887 and 888 are still open.
+- **Status**: DONE

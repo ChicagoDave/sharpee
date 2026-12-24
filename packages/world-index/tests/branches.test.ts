@@ -490,3 +490,49 @@ describe('clause identity — root and compiler id (ADR-356 D2, occurrence ordin
     expect(story[0].clause).toMatchObject({ root: { kind: 'story' }, id: 'story.on-every-turn' });
   });
 });
+
+describe('a clause on a spoken line (ADR-400 D12)', () => {
+  it('names the line, and offers no command that would say it', () => {
+    const ir = compileSource(`story
+  title: Hall
+  authors:
+    T
+  id: hall
+  story-version: 0.0.1
+
+create the Hall
+  a room
+
+  A hall.
+
+create Orrin
+  a person, proper
+  in the Hall
+  mood calm
+
+  Orrin.
+
+  after hearing names-price
+    make Orrin know the price
+  end after
+
+create Alex
+  a person
+  playable
+  starts in the Hall
+
+  You.
+
+before the game starts
+  change the player to Alex
+end before
+
+define phrase names-price
+  A price.
+end phrase
+`);
+    const [branch] = collectClauseBranches(ir).filter((b) => b.clause.kind === 'on' && b.clause.action === 'hearing');
+    expect(branch.clause).toMatchObject({ line: 'names-price' });
+    expect(branch.command).toEqual({ kind: 'none', surface: 'hearing names-price' });
+  });
+});

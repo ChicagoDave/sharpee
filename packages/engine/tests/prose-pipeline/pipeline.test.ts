@@ -82,6 +82,19 @@ describe('ProsePipeline.processTurn — presence tag rides to the block (ADR-328
     }
   });
 
+  it('copies the mark of an unperceived act onto every block, and adds no such key otherwise (ADR-400 D9)', () => {
+    const pipeline = makePipeline({ 'owl.hoot': 'The owl hoots.' });
+    const seen = {
+      ...makeEvent('game.message', { messageId: 'owl.hoot' }),
+      entities: { actor: 'a_owl', location: 'r_barn' },
+      presence: 'present' as const,
+    };
+    const marked = pipeline.processTurn([{ ...seen, perceived: false }]);
+    expect(marked.length).toBeGreaterThan(0);
+    expect(marked.map((block) => block.perceived)).toEqual(marked.map(() => false));
+    expect(pipeline.processTurn([seen]).filter((block) => 'perceived' in block)).toEqual([]);
+  });
+
   it('leaves blocks from an untagged event without presence keys', () => {
     const pipeline = makePipeline({ 'you.wait': 'Time passes.' });
     const blocks = pipeline.processTurn([makeEvent('game.message', { messageId: 'you.wait' })]);

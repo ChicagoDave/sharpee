@@ -10,12 +10,18 @@ Runtime service interfaces (perception).
 /**
  * Perception service interface for Interactive Fiction
  *
- * Perception services filter events based on what the player can perceive.
- * They sit between action execution and the text service, transforming
- * events that describe things the player cannot perceive (due to darkness,
- * blindness, etc.) into appropriate alternative events.
+ * A perception service answers one question, "what does this actor perceive
+ * of this event?", for the player and every other actor alike. For the
+ * player it also turns events that describe what the player cannot perceive
+ * (a dark room's description) into events that say so.
  *
- * @see ADR-069 Perception-Based Event Filtering
+ * Public interface: `IPerceptionService`, `Percept`, `Sense`, `Rendering`,
+ *   `PerSenseRenderings`, `SENSE_PRECEDENCE`, `PerceptionBlockReason`,
+ *   `PerceptionBlockedData`, `Presence`.
+ * Owner context: `@sharpee/if-services` — runtime service contracts.
+ *
+ * References: ADR-069 (perception-based event filtering), ADR-400
+ * (perception runs for every actor).
  */
 import type { ISemanticEvent, Presence } from '@sharpee/core';
 import type { IFEntity, IWorldModel } from '@sharpee/world-model';
@@ -50,7 +56,7 @@ export declare const SENSE_PRECEDENCE: readonly Sense[];
 /**
  * Reasons why perception might be blocked
  */
-export type PerceptionBlockReason = 'darkness' | 'blindness' | 'blindfolded' | 'unknown';
+export type PerceptionBlockReason = 'darkness' | 'blindness' | 'blindfolded' | 'out-of-sight' | 'unknown';
 /**
  * Data for a perception-blocked event
  */
@@ -65,21 +71,46 @@ export interface PerceptionBlockedData {
     originalData?: unknown;
 }
 /**
- * Service interface for filtering events based on player perception.
- *
- * The perception service determines what the player can perceive based on:
- * - Environmental factors (darkness, noise, etc.)
- * - Actor state (blindness, deafness, etc.)
- * - Equipment (blindfold, earplugs, etc.)
- *
- * Events that describe things the player cannot perceive are transformed
- * or removed before being sent to the text service.
- *
- * @see ADR-069 Perception-Based Event Filtering
+ * What one actor perceived of one event. The event is the fact, untouched.
+ */
+export interface Percept {
+    readonly event: ISemanticEvent;
+    /** The actor's presence where it happened. */
+    readonly presence: Presence;
+    /** Whether it reached the actor at all. */
+    readonly perceived: boolean;
+    /**
+     * The sense it came through. Absent when the event did not reach the
+     * actor, and when no sense was asked: an actor's own act, or an event
+     * that happened nowhere in particular.
+     */
+    readonly sense?: Sense;
+    /** Why it did not reach an actor who was there. */
+    readonly blocked?: PerceptionBlockReason;
+}
+/**
+ * Service interface for perception: the one home of the question "what does
+ * this actor perceive of this event?". Every reader asks it here, and a
+ * co-location or sense rule written anywhere else is a defect.
  */
 export interface IPerceptionService {
     /**
-     * Filter events based on what the actor can perceive.
+     * What one actor perceives of one event.
+     *
+     * The event is read as its producer made it: an event that names no
+     * location happened nowhere in particular and reaches only the player.
+     * Changes nothing: not the event, the actor or the world.
+     *
+     * @param event - The event that happened
+     * @param actor - The one perceiving, the player or anyone else
+     * @param world - The world it happened in
+     * @returns The actor's percept of the event
+     */
+    perceive(event: ISemanticEvent, actor: IFEntity, world: IWorldModel): Percept;
+    /**
+     * The player's reader of `perceive`: picks the line an event is told
+     * through, and replaces a description the player cannot perceive with an
+     * event that says so. An act the player cannot see is left as it is.
      *
      * @param events - Raw events from action execution
      * @param actor - The perceiving actor (usually the player)

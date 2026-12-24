@@ -28,7 +28,7 @@
  */
 
 import type { ISemanticEvent, ISemanticEventSource, IPlatformEvent } from '@sharpee/core';
-import type { WorldModel, IParsedCommand } from '@sharpee/world-model';
+import type { IFEntity, WorldModel, IParsedCommand } from '@sharpee/world-model';
 import type { StandardActionRegistry, IPerceptionService } from '@sharpee/stdlib';
 import type { ISound } from '@sharpee/if-domain';
 import type { ITextBlock } from '@sharpee/text-blocks';
@@ -118,8 +118,10 @@ export interface TurnEngine {
   readonly saveRestoreService: SaveRestoreService;
   /** The channel-I/O producer. Constructed by `start()`, before the phase becomes playing, so a turn always has one (ADR-345 D7). */
   readonly channelService: ChannelService;
-  /** The perception service, when one was given; enrichment and presence tagging read it. */
-  readonly perceptionService: IPerceptionService | undefined;
+  /** What an actor perceives of an event; the enrichment funnel asks it. */
+  readonly perceptionService: IPerceptionService;
+  /** The actors, the player aside, that each event is put to: the ones the actor phase runs. */
+  perceivers(): readonly IFEntity[];
   readonly eventSource: ISemanticEventSource;
   /** Platform requests queued this turn, read-only; `queuePlatformOperation` adds, `drainPendingPlatformOperations` takes. */
   readonly pendingPlatformOps: readonly IPlatformEvent[];

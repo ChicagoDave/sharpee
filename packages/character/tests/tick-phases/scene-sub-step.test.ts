@@ -6,6 +6,7 @@
  */
 import { describe, expect, it, beforeEach } from 'vitest';
 import { scaffoldEntry } from "./scaffold-entry";
+import { perceivedIn } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -90,7 +91,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
 
   function tick(
     turn: number,
-    opts?: { npcs?: IFEntity[]; playerAt?: string; actionEvents?: ISemanticEvent[] },
+    opts?: { npcs?: IFEntity[]; playerAt?: string; happened?: ISemanticEvent[]; perceivedBy?: ReturnType<typeof perceivedIn> },
   ): ISemanticEvent[] {
     return createCharacterModelPhase(registry)(opts?.npcs ?? [alice, bert], {
       world,
@@ -99,7 +100,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       playerLocation: opts?.playerAt ?? world.getLocation(player.id)!,
       playerId: player.id,
       act: scaffoldEntry(world).act,
-      actionEvents: opts?.actionEvents ?? [],
+      perceivedBy: opts?.perceivedBy ?? perceivedIn(world, opts?.happened ?? []),
       emitSound: (s) => sounds.push(s),
     });
   }
@@ -118,7 +119,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       id: 'evt-attack-1',
       type: 'if.event.attacked',
       timestamp: 0,
-      entities: { actor: player.id },
+      entities: { actor: player.id, location: parlor.id },
       data: { target: alice.id },
     };
   }
@@ -367,7 +368,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
         strength: 'blocking',
       });
 
-      const events = tick(1, { actionEvents: [attackEvent()] });
+      const events = tick(1, { happened: [attackEvent()] });
 
       expect(Object.values(readSceneStore(world).scenes)).toHaveLength(0);
       const interruption = events.find((e) => e.type === 'character.scene.interruption');
@@ -389,7 +390,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
         },
       });
 
-      const events = tick(1, { npcs: [bert, alice], actionEvents: [attackEvent()] });
+      const events = tick(1, { npcs: [bert, alice], happened: [attackEvent()] });
 
       // The first candidate in id order seized; the call carried the
       // committed action id and the act's actor as audience.
@@ -401,6 +402,10 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       const scenes = Object.values(readSceneStore(world).scenes);
       expect(scenes).toHaveLength(1);
       expect(scenes[0].participantIds).toContain(player.id);
+      // Both saw it; the first by id answers, and the moment is taken.
+      const [first] = [alice.id, bert.id].sort();
+      expect(scenes[0].openedBy).toEqual({ kind: 'initiative', openerId: first });
+      expect(calls.filter((c) => c.occasion.kind === 'witnessed-event').map((c) => c.pid)).toEqual([first]);
       const utterance = events.find((e) => e.type === 'character.scene.utterance');
       expect((utterance!.data as { messageId?: string }).messageId).toBe('alice-condemns');
       // Said to the player, so it prints as the phrase and makes no sound (GH #711).
@@ -412,12 +417,91 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       expect(sounds.some((s) => s.content?.messageId === 'alice-condemns')).toBe(false);
     });
 
+    it('a scene goes on when nobody in it perceived the act, though they are in the room', () => {
+      openScene(world, {
+        participantIds: [alice.id, bert.id],
+        openedBy: { kind: 'initiative', openerId: alice.id },
+      });
+      const cara = actorIn(world, 'Cara', parlor, { model: true });
+      const onlyCaraSaw = perceivedIn(world, [attackEvent()]);
+
+      tick(1, {
+        npcs: [alice, bert, cara],
+        perceivedBy: (actorId) => (actorId === cara.id ? onlyCaraSaw(actorId) : []),
+      });
+
+      expect(traitOf(cara).knows('the player harmed')).toBe(true);
+      expect(Object.values(readSceneStore(world).scenes)).toHaveLength(1);
+    });
+
+    it('an act in another room than the player breaks the scene of whoever saw it there', () => {
+      world.moveEntity(alice.id, hall.id);
+      world.moveEntity(bert.id, hall.id);
+      const thief = actorIn(world, 'Thief', hall);
+      openScene(world, {
+        participantIds: [alice.id, bert.id],
+        openedBy: { kind: 'initiative', openerId: alice.id },
+      });
+
+      tick(1, {
+        happened: [{
+          id: 'evt-theft', type: 'if.event.taken', timestamp: 0,
+          entities: { actor: thief.id, location: hall.id }, data: { fromLocation: bert.id },
+        }],
+      });
+
+      expect(world.getLocation(player.id)).toBe(parlor.id);
+      expect(Object.values(readSceneStore(world).scenes)).toHaveLength(0);
+      expect(traitOf(alice).conversationMemory?.[bert.id]?.visits).toBe(1);
+    });
+
+    it('someone who missed the act opens no scene over it, though they can see who did it', () => {
+      const [missedIt, sawIt] = [alice, bert].sort((a, b) => (a.id < b.id ? -1 : 1));
+      const asked: string[] = [];
+      registerCharacterScenes(world, createTraitMemoryAccess(world), {
+        seizeInitiative: (pid, occasion) => {
+          if (occasion.kind !== 'witnessed-event') return undefined;
+          asked.push(pid);
+          return { events: [], spokenMessageId: 'condemns' };
+        },
+      });
+      const seen = perceivedIn(world, [attackEvent()]);
+
+      tick(1, { perceivedBy: (actorId) => (actorId === sawIt.id ? seen(actorId) : []) });
+
+      expect(world.canSee(missedIt.id, player.id)).toBe(true);
+      expect(asked).toEqual([sawIt.id]);
+      const scenes = Object.values(readSceneStore(world).scenes);
+      expect(scenes).toHaveLength(1);
+      expect([...scenes[0].participantIds].sort()).toEqual([sawIt.id, player.id].sort());
+    });
+
+    it('nobody opens a scene over an act whose actor has left since', () => {
+      const seized: string[] = [];
+      registerCharacterScenes(world, createTraitMemoryAccess(world), {
+        seizeInitiative: (pid, occasion) => {
+          if (occasion.kind !== 'witnessed-event') return undefined;
+          seized.push(pid);
+          return { events: [], spokenMessageId: 'alice-condemns' };
+        },
+      });
+      const seen = perceivedIn(world, [attackEvent()]);
+      world.moveEntity(player.id, hall.id);
+
+      const events = tick(1, { perceivedBy: seen });
+
+      expect(traitOf(alice).knows('the player harmed')).toBe(true);
+      expect(seized).toEqual([]);
+      expect(Object.values(readSceneStore(world).scenes)).toHaveLength(0);
+      expect(events.some((e) => e.type === 'character.line.spoken')).toBe(false);
+    });
+
     it('no forcing row means no seizure — disposition alone never seizes', () => {
       registerCharacterScenes(world, createTraitMemoryAccess(world), {
         seizeInitiative: () => undefined,
       });
 
-      tick(1, { actionEvents: [attackEvent()] });
+      tick(1, { happened: [attackEvent()] });
 
       expect(Object.values(readSceneStore(world).scenes)).toHaveLength(0);
       expect(sounds).toHaveLength(0);
@@ -536,7 +620,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
             : undefined,
       });
 
-      const events = tick(1, { actionEvents: [attackEvent()] });
+      const events = tick(1, { happened: [attackEvent()] });
 
       // The scene opened with the actor (the player) and carries the open
       // exchange on real store state — the wedge case now serves.

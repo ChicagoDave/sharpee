@@ -9,10 +9,10 @@
  * for the event family. `enrichTurnEvents` is the stage-level funnel over
  * a batch: it stamps every event with the transaction id its source
  * determines (the player action is one transaction; each plugin's batch
- * is its own) and then applies perception filtering when a perception
- * service is configured. The engine calls it once for the action's
- * events and once per plugin batch; no other path builds an enrichment
- * context.
+ * is its own), puts it to every actor who could have perceived it, and
+ * tells it as the player perceived it. The engine calls it once for the
+ * action's events, once per plugin batch and once for the sound stage; no
+ * other path builds an enrichment context.
  *
  * Public interface: `processEvent`, `enrichTurnEvents`,
  * `transactionIdFor`, `EventProcessingContext`, `TurnEventSource`,
@@ -22,12 +22,13 @@
  * References: ADR-296 D1 (transaction stamping at the funnel, idempotent
  * over `executeChains` inheritance); ADR-328 D3 (presence tagging from
  * the producer's location before the player-location default); ADR-334
- * D4 (one funnel, the source as a parameter).
+ * D4 (one funnel, the source as a parameter); ADR-400 D3 (one question,
+ * asked of every actor).
  */
 
 import { type ISemanticEvent, type Presence } from '@sharpee/core';
 import type { WorldModel, IFEntity } from '@sharpee/world-model';
-import { type IPerceptionService } from '@sharpee/stdlib';
+import type { IPerceptionService, Percept } from '@sharpee/if-services';
 
 /**
  * Context for event processing pipeline
@@ -77,13 +78,16 @@ export interface TurnEnrichment {
   playerId: string;
   /** The player's location; the default location for events that name none. */
   locationId: string | undefined;
-  /** Presence at a producer-stamped location; absent leaves events untagged. */
-  presenceOf?: (locationId: string) => Presence;
-  /** Perception filtering, applied after enrichment when configured. */
-  perception?: {
+  /** Who perceives the batch (ADR-400 D3). */
+  perception: {
     service: IPerceptionService;
+    /** The player: its percept is the event's presence tag and picks its line. */
     player: IFEntity;
+    /** Every other actor the batch is put to. */
+    others: readonly IFEntity[];
     world: WorldModel;
+    /** Takes what one of the others perceived; never told of an actor's own act. */
+    onPercept: (actorId: string, percept: Percept) => void;
   };
 }
 
@@ -111,13 +115,14 @@ function normalizeEvent(event: ISemanticEvent): ISemanticEvent {
 }
 
 /**
- * Event enrichment - adds turn, actor, and location context
+ * The event as its producer made it, normalized and stamped with the turn
+ * and the transaction: the fact every actor's perception is asked of.
  */
-function enrichEvent(
+function stampEvent(
   event: ISemanticEvent,
   context?: EventProcessingContext
 ): ISemanticEvent {
-  const enriched = { ...event };
+  const enriched = normalizeEvent(event);
 
   if (context) {
     if (context.turn !== undefined && enriched.data && typeof enriched.data === 'object') {
@@ -139,29 +144,33 @@ function enrichEvent(
         enriched.data = { ...enriched.data, _transactionId: context.transactionId };
       }
     }
-    // ADR-328 D3: tag presence from the producer's location, before the
-    // player-location default can stand in for it. The player is present
-    // at their own events by identity — the action context locates them
-    // at context creation (`action-context-factory.ts`), so a `going`
-    // event sits at the origin room after the move and would otherwise
-    // read as unwitnessed.
-    if (context.presenceOf && enriched.entities.location && enriched.presence === undefined) {
-      enriched.presence =
-        context.playerId !== undefined && enriched.entities.actor === context.playerId
-          ? 'present'
-          : context.presenceOf(enriched.entities.location);
-    }
-    if (context.playerId && !enriched.entities.actor) {
-      enriched.entities = { ...enriched.entities, actor: context.playerId };
-    }
-    if (context.locationId && !enriched.entities.location) {
-      enriched.entities = { ...enriched.entities, location: context.locationId };
-    }
   }
+  return enriched;
+}
 
-  if (!enriched.tags) {
-    enriched.tags = [];
-  }
+/**
+ * The player's presence on an event that names where it happened, unless
+ * its producer already said (ADR-328 D3). An event that names no place is
+ * left untagged.
+ */
+function tagPresence(event: ISemanticEvent, presence: () => Presence): ISemanticEvent {
+  return event.entities.location && event.presence === undefined ? { ...event, presence: presence() } : event;
+}
+
+/**
+ * Mark an event the player was there for and did not perceive (ADR-400
+ * D9). Only the event itself is marked: a perception-blocked event made
+ * from it is the line that says the player could not see.
+ */
+function tagUnperceived(event: ISemanticEvent, percept: Percept): ISemanticEvent {
+  const missed = event.entities.location !== undefined
+    && event.presence !== 'absent' && percept.presence !== 'absent' && !percept.perceived;
+  return missed ? { ...event, perceived: false } : event;
+}
+
+/** Tag the event's family from its type. */
+function tagFamily(event: ISemanticEvent): ISemanticEvent {
+  const enriched = { ...event, tags: event.tags ?? [] };
   if (enriched.type.startsWith('action.') && !enriched.tags.includes('action')) {
     enriched.tags = [...enriched.tags, 'action'];
   } else if (enriched.type.startsWith('system.') && !enriched.tags.includes('system')) {
@@ -173,6 +182,16 @@ function enrichEvent(
   return enriched;
 }
 
+/** Fill in the player and their location for an event that names neither. */
+function fillDefaults(event: ISemanticEvent, context: EventProcessingContext): ISemanticEvent {
+  const actor = event.entities.actor || context.playerId;
+  const location = event.entities.location || context.locationId;
+  return {
+    ...event,
+    entities: { ...event.entities, ...(actor ? { actor } : {}), ...(location ? { location } : {}) }
+  };
+}
+
 /**
  * Process an event through normalization and enrichment
  */
@@ -180,7 +199,16 @@ export function processEvent(
   event: ISemanticEvent,
   context?: EventProcessingContext
 ): ISemanticEvent {
-  return enrichEvent(normalizeEvent(event), context);
+  const fact = stampEvent(event, context);
+  if (!context) return tagFamily(fact);
+  const { presenceOf, playerId } = context;
+  // The player is present at their own events by identity: a `going` event
+  // sits at the room left, and would otherwise read as unwitnessed.
+  const tagged = presenceOf
+    ? tagPresence(fact, () =>
+        playerId !== undefined && fact.entities.actor === playerId ? 'present' : presenceOf(fact.entities.location!))
+    : fact;
+  return fillDefaults(tagFamily(tagged), context);
 }
 
 /**
@@ -203,13 +231,16 @@ export function transactionIdFor(turn: number, source: TurnEventSource): string 
 }
 
 /**
- * Enrich a batch of turn events from one source, then filter them by
- * perception when a service is configured. The returned events are new
- * objects; the input batch is untouched.
+ * Enrich a batch of turn events from one source, and ask every actor what
+ * it perceives of each. Perception is asked of the event as its producer
+ * made it, before the player and their location are filled in as defaults:
+ * a default is not a fact about who acted or where. The returned events
+ * are new objects, told as the player perceived them; the input batch is
+ * untouched.
  *
  * @param events - The batch as the source produced it
  * @param source - Who produced it; decides the transaction stamp
- * @param enrichment - The turn's context and optional perception
+ * @param enrichment - The turn's context and who perceives
  */
 export function enrichTurnEvents(
   events: readonly ISemanticEvent[],
@@ -220,12 +251,21 @@ export function enrichTurnEvents(
     turn: enrichment.turn,
     playerId: enrichment.playerId,
     locationId: enrichment.locationId,
-    transactionId: transactionIdFor(enrichment.turn, source),
-    presenceOf: enrichment.presenceOf
+    transactionId: transactionIdFor(enrichment.turn, source)
   };
-  const enriched = events.map((event) => processEvent(event, context));
-  const perception = enrichment.perception;
-  return perception
-    ? perception.service.filterEvents(enriched, perception.player, perception.world)
-    : enriched;
+  const { service, player, others, world, onPercept } = enrichment.perception;
+  return events.flatMap((event) => {
+    const fact = stampEvent(event, context);
+    for (const actor of others) {
+      if (fact.entities.actor === actor.id) continue;
+      const percept = service.perceive(fact, actor, world);
+      if (percept.perceived) onPercept(actor.id, percept);
+    }
+
+    const percept = service.perceive(fact, player, world);
+    const tagged = tagFamily(tagPresence(fact, () => percept.presence));
+    // A producer that said the player was absent has answered already.
+    const told = tagged.presence === 'absent' ? [tagged] : service.filterEvents([tagged], player, world);
+    return told.map((one) => fillDefaults(one === tagged ? tagUnperceived(one, percept) : one, context));
+  });
 }

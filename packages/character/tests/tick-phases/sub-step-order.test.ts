@@ -12,6 +12,7 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { unexpectedAct } from './scaffold-entry';
+import { nothingPerceived } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -100,6 +101,7 @@ describe('character tick sub-step order (ADR-339 D3)', () => {
         playerLocation: room.id,
         playerId: player.id,
         act: unexpectedAct,
+        perceivedBy: nothingPerceived,
       });
 
       for (const [index, spy] of spies.entries()) {

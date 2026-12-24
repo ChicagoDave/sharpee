@@ -107,6 +107,7 @@ import {
   GreedySlotDecl,
   MoveStmt,
   WearStmt,
+  KnowStmt,
   SlotTypeDecl,
   RemoveStmt,
   MustRequirement,
@@ -7845,6 +7846,7 @@ class Parser {
     let role: string | null = null;
     let valueTail: string | null = null;
     let counterpart: ValueExpr | null = null;
+    let heardLine: OnClause['heardLine'] = null;
     let condition: ConditionNode | null = null;
     let once = false;
     let ordering: OnClause['ordering'] = null;
@@ -7872,6 +7874,9 @@ class Parser {
       if (tail) {
         counterpart = this.headActorExpr(headWords.slice(tail.nameStart));
         headWords.length = tail.start;
+      } else {
+        heardLine = heardLineTail(headWords);
+        if (heardLine) headWords.length -= 1;
       }
       if (headWords.length === 0) {
         this.diagnostics.error('parse.on-head', `Expected \`${clauseKind} <who acts> <action>\` — e.g. \`${clauseKind} the player taking\`.`, c.restSpan());
@@ -7899,7 +7904,8 @@ class Parser {
         }
         actionWord = gerundTok.text;
         actionSpan = gerundTok.span;
-        this.parseGerundList(c, actionWord, moreGerunds);
+        // A spoken line is one key; a comma after it opens a modifier.
+        if (!heardLine) this.parseGerundList(c, actionWord, moreGerunds);
         // ADR-371 D4: `to <value>` — the clause fires only for that value
         // (legal on a `setting` head; the analyzer gates the gerund).
         // ADR-372 D1: several words after `to`, or an article, are a
@@ -8000,6 +8006,7 @@ class Parser {
       role,
       ...(valueTail !== null ? { valueTail } : {}),
       ...(counterpart !== null ? { counterpart } : {}),
+      ...(heardLine ? { heardLine } : {}),
       condition,
       once,
       ordering,
@@ -9652,15 +9659,28 @@ class Parser {
         // `make <actor> take off <item>`, each with the ordinary `when` tail.
         // The actor's name runs up to the verb (`wear`, or `take` followed by
         // `off`); the item's name runs to `when` or the end of the line.
+        // ADR-400 D12: `make <character> know <topic>[, <slot>]…`.
         this.pos++;
         c.next();
         const actor = this.parseNameRef(
           c,
-          (t) => t.kind === 'word' && (t.text === 'wear' || (t.text === 'take' && c.isWord('off', 1))),
+          (t) => t.kind === 'word' && (t.text === 'wear' || t.text === 'know' || (t.text === 'take' && c.isWord('off', 1))),
         );
         if (actor.words.length === 0) {
-          this.diagnostics.error('parse.make-actor', 'Expected an actor after `make` — `make <actor> wear <item>` or `make <actor> take off <item>`.', c.restSpan());
+          this.diagnostics.error('parse.make-actor', 'Expected an actor after `make` — `make <actor> wear <item>`, `make <actor> take off <item>` or `make <character> know <topic>`.', c.restSpan());
           return null;
+        }
+        if (c.matchWord('know')) {
+          const topic = this.parseNameRef(c, (t) => t.kind === 'word' && t.text === 'when');
+          if (topic.words.length === 0) {
+            this.diagnostics.error('parse.make-topic', 'Expected a topic after `know` (e.g. `make Orrin know the price, told`).', c.restSpan());
+            return null;
+          }
+          const slots = this.parseWordSlots(c, 'know', 'make Orrin know the price, told');
+          if (slots === null) return null;
+          const stmtWhen = this.parseStatementWhen(c, line);
+          const known: KnowStmt = { kind: 'know', character: actor, topic, slots, stmtWhen, span: lineSpan(line) };
+          return known;
         }
         let verb: 'wear' | 'take-off';
         if (c.matchWord('wear')) {
@@ -9670,7 +9690,7 @@ class Parser {
           c.next();
           verb = 'take-off';
         } else {
-          this.diagnostics.error('parse.make-verb', `Expected \`wear\` or \`take off\` after the actor in the \`make\` statement.${this.misparseHint(line)}`, c.restSpan());
+          this.diagnostics.error('parse.make-verb', `Expected \`wear\`, \`take off\` or \`know\` after the actor in the \`make\` statement.${this.misparseHint(line)}`, c.restSpan());
           return null;
         }
         const item = this.parseNameRef(c, (t) => t.kind === 'word' && t.text === 'when');
@@ -10976,6 +10996,20 @@ class Parser {
     c.next();
     return { kind: 'condition-ref', name: t.text, span: t.span };
   }
+}
+
+/**
+ * The spoken line of `hearing <phrase-key>` (ADR-400 D12): a head's last
+ * word when a tailed event verb stands right before it. An article between
+ * them makes it a sound (ADR-374 D6), which {@link splitCounterpartTail} takes.
+ *
+ * @param words - The head's words, `to` excluded
+ * @returns the key and its span, or null when the head names no line
+ */
+function heardLineTail(words: readonly Token[]): { key: string; span: Span } | null {
+  if (words.length < 2 || !TAILED_EVENT_VERBS.has(words[words.length - 2].text)) return null;
+  const last = words[words.length - 1];
+  return ARTICLES.has(last.text) || last.text === 'it' ? null : { key: last.text, span: last.span };
 }
 
 /**

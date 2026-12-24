@@ -8,7 +8,9 @@
  * fires the room-entry/exit hooks when the player's action moved them.
  * Every act a behavior chooses runs through the engine's execution entry
  * — the same four phases the player's commands take — so this phase
- * executes nothing of its own; it sequences.
+ * executes nothing of its own; it sequences. It drains every actor's
+ * perception queue once, at its start, so each actor acts on what it
+ * perceived since its last turn (ADR-400 D4).
  *
  * Registered by `GameEngine` itself in its constructor (like the scene
  * evaluation plugin); stories reach the decision layer through
@@ -19,6 +21,7 @@
  */
 
 import { type ISemanticEvent, type EntityId } from '@sharpee/core';
+import type { Percept } from '@sharpee/if-services';
 import { TURN_BANDS, type TurnPlugin, type TurnPluginContext } from '@sharpee/plugins';
 import {
   type ExecutionEntry,
@@ -42,8 +45,13 @@ export class ActorTurnPlugin implements TurnPlugin {
    * @param act - The engine's execution entry, curried over its world and
    *   turn context: how a behavior's chosen act becomes a real
    *   `(action, actorId)` invocation.
+   * @param drainPercepts - Empties every actor's perception queue and
+   *   returns what was in them, by actor.
    */
-  constructor(private readonly act: ExecutionEntry) {
+  constructor(
+    private readonly act: ExecutionEntry,
+    private readonly drainPercepts: () => (actorId: EntityId) => readonly Percept[]
+  ) {
     this.service = createNpcService();
     // Register standard NPC behaviors (ADR-070)
     this.service.registerBehavior(guardBehavior);
@@ -63,6 +71,7 @@ export class ActorTurnPlugin implements TurnPlugin {
    * `onPlayerEnters`.
    */
   onAfterAction(ctx: TurnPluginContext): ISemanticEvent[] {
+    const perceivedBy = this.drainPercepts();
     const events = this.service.tick({
       world: ctx.world,
       turn: ctx.turn,
@@ -70,8 +79,7 @@ export class ActorTurnPlugin implements TurnPlugin {
       playerLocation: ctx.playerLocation,
       playerId: ctx.playerId,
       act: this.act,
-      // ADR-310 Phase 5: observation input for character-model NPCs.
-      ...(ctx.actionEvents ? { actionEvents: ctx.actionEvents } : {}),
+      perceivedBy,
       // ADR-320 Phase 8: scene moves emit conversation sounds through the
       // engine's per-turn buffer (eavesdropping via spatial propagation).
       ...(ctx.emitSound ? { emitSound: ctx.emitSound } : {})
@@ -83,10 +91,10 @@ export class ActorTurnPlugin implements TurnPlugin {
     if (move) {
       const { fromRoom, toRoom } = (move.data ?? {}) as { fromRoom?: EntityId; toRoom?: EntityId };
       if (fromRoom) {
-        events.push(...this.service.onPlayerLeaves(ctx.world, fromRoom, ctx.random, ctx.turn, this.act));
+        events.push(...this.service.onPlayerLeaves(ctx.world, fromRoom, ctx.random, ctx.turn, this.act, perceivedBy));
       }
       if (toRoom) {
-        events.push(...this.service.onPlayerEnters(ctx.world, toRoom, ctx.random, ctx.turn, this.act));
+        events.push(...this.service.onPlayerEnters(ctx.world, toRoom, ctx.random, ctx.turn, this.act, perceivedBy));
       }
     }
 

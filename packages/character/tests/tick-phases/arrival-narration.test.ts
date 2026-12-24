@@ -21,6 +21,7 @@
  */
 import { describe, expect, it, beforeEach } from 'vitest';
 import { unexpectedAct } from "./scaffold-entry";
+import { nothingPerceived } from './perceived';
 import {
   WorldModel,
   IdentityTrait,
@@ -82,6 +83,7 @@ describe('propagation — the platform does not narrate an arrival the story nar
       playerLocation: room.id,
       playerId: player.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
   }
 
@@ -211,6 +213,7 @@ describe('propagation — the story reacts to an arrival on the tick it lands', 
       playerLocation: yard.id,
       playerId: player.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
   }
 
@@ -267,6 +270,7 @@ describe('propagation — the story reacts to an arrival on the tick it lands', 
       playerLocation: yard.id,
       playerId: player.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
 
     const listenerTrait = listener.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;

@@ -3,24 +3,34 @@
  *
  * Event clauses: an entity's `after entering it` and its kin bound to the
  * event stream per the selector contract, a region owner re-homing the verb
- * onto the crossing events, and the firing that runs a clause's body when
+ * onto the crossing events, a character's `after hearing <phrase-key>` bound
+ * to the events that carry a spoken line, and the firing that runs a clause's body when
  * its event arrives with the actor and place it names.
  *
  * Public interface: EventClausesSection.
  * Owner context: @sharpee/story-loader (one section of the Chord runtime).
  *
  * References:
+ * - ADR-400 D12 — a perceived line fires its hearer's clause; the engine's
+ *   perception service says who perceived it.
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
 import type { IREntity, IROnClause } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
-import { WorldModel } from '@sharpee/world-model';
+import type { IPerceptionService } from '@sharpee/stdlib';
+import { SPOKEN_LINE_EVENTS, spokenLineOf, WorldModel } from '@sharpee/world-model';
 import { crossingRegionId, enteringDestination, EVENT_TRIGGERS, heardSound, LISTENER_EVENT_TRIGGERS, movedActorId, REGION_EVENT_TRIGGERS } from '../event-contract.js';
+import { worldIdOf } from '../identity.js';
 import { CHORD_VISITED_PREFIX, clauseOccurrenceKey } from '../state-keys.js';
 import { ExecContext, type RuntimeCore } from './core.js';
 
 export class EventClausesSection {
   constructor(private readonly core: RuntimeCore) {}
+
+  /** ADR-400 D12: the engine's perception service, set at engine-ready. */
+  setPerceptionService(service: IPerceptionService): void {
+    this.core.perceptionService = service;
+  }
 
   /**
    * Stamp the visited fact on every WALKED arrival of the player (GH #368):
@@ -54,17 +64,26 @@ export class EventClausesSection {
    * replacement for floating `when` rules: the same firing semantics,
    * owned by the entity the event is about.
    */
-  bindEventClause(world: WorldModel, entity: IREntity, clause: IROnClause, clauseIndex: number, trigger: string): void {
+  bindEventClause(world: WorldModel, entity: IREntity, clause: IROnClause, clauseIndex: number, triggers: readonly string[]): void {
     const key = `chord.clause.${entity.id}.${clause.action}.${clauseIndex}`;
-    world.chainEvent(
-      trigger,
-      (event, w) => this.fireEventClause(entity, clause, key, event, w as WorldModel),
-      { key },
-    );
+    for (const trigger of triggers) {
+      world.chainEvent(
+        trigger,
+        (event, w) => this.fireEventClause(entity, clause, key, event, w as WorldModel),
+        { key },
+      );
+    }
   }
 
-  /** The clause's trigger event type by owner kind, or undefined for non-event clauses. */
-  eventTriggerFor(entity: IREntity, clause: IROnClause): string | undefined {
+  /** The event types a clause reacts to, by its head and its owner's kind; empty for non-event clauses. */
+  eventTriggersFor(entity: IREntity, clause: IROnClause): readonly string[] {
+    // ADR-400 D12: a spoken line, however it came out.
+    if (clause.line !== undefined) return SPOKEN_LINE_EVENTS;
+    const trigger = this.eventTriggerFor(entity, clause);
+    return trigger === undefined ? [] : [trigger];
+  }
+
+  private eventTriggerFor(entity: IREntity, clause: IROnClause): string | undefined {
     // ADR-374 D6: a listener hears what ADR-172's propagation delivers to it,
     // whatever kind of thing it is.
     const heard = LISTENER_EVENT_TRIGGERS[clause.action];
@@ -84,13 +103,32 @@ export class EventClausesSection {
     const out: ISemanticEvent[] = [];
     for (const entity of this.core.ir.entities) {
       entity.onClauses.forEach((clause, clauseIndex) => {
-        if (clause.binding === 'every-turn' || this.eventTriggerFor(entity, clause) !== event.type) return;
+        if (clause.binding === 'every-turn' || !this.eventTriggersFor(entity, clause).includes(event.type)) return;
         const key = `chord.clause.${entity.id}.${clause.action}.${clauseIndex}`;
         const produced = this.fireEventClause(entity, clause, key, event, world);
         if (produced) out.push(...produced);
       });
     }
     return out;
+  }
+
+  /**
+   * ADR-400 D12: whether the clause's owner perceived this line. The line
+   * counts when it was said in a conversation the player is in (a line
+   * between two characters waits for ADR-401), and nobody hears their own.
+   */
+  private perceivesLine(entity: IREntity, phraseKey: string, event: ISemanticEvent, world: WorldModel): boolean {
+    const said = spokenLineOf(event);
+    if (!said || said.phraseKey !== phraseKey) return false;
+    const hearerId = worldIdOf(world, entity.id);
+    const hearer = hearerId === undefined ? undefined : world.getEntity(hearerId);
+    if (!hearer || hearer.id === said.speakerId) return false;
+    const playerId = world.playerCharacter.id;
+    if (said.speakerId !== playerId && !said.others.includes(playerId)) return false;
+    if (!this.core.perceptionService) {
+      throw new Error('A line was said before the engine was ready: the runtime has no perception service to ask.');
+    }
+    return this.core.perceptionService.perceive(event, hearer, world).perceived;
   }
 
   private fireEventClause(
@@ -104,7 +142,9 @@ export class EventClausesSection {
     // crossing event names which boundary was crossed — fire only for this
     // region's own boundary (the emitter's getRegionCrossings already made
     // parent reactions crossing-accurate; no transitive widening here).
-    if (LISTENER_EVENT_TRIGGERS[clause.action]) {
+    if (clause.line !== undefined) {
+      if (!this.perceivesLine(entity, clause.line, event, world)) return null;
+    } else if (LISTENER_EVENT_TRIGGERS[clause.action]) {
       // ADR-374 D6: this listener heard this sound, read through the contract.
       const heard = heardSound(event);
       if (!heard || heard.listenerId !== entity.id || heard.kind !== clause.sound) return null;

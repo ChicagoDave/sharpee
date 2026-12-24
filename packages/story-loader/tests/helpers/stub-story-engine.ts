@@ -18,7 +18,7 @@
 import type { StoryEngine } from '@sharpee/engine';
 import { DEFAULT_TEXT_CAPABILITIES, EngineRandomService } from '@sharpee/engine';
 import { PluginRegistry, type TurnPlugin } from '@sharpee/plugins';
-import { createNpcService } from '@sharpee/stdlib';
+import { createNpcService, PerceptionService } from '@sharpee/stdlib';
 import { WorldModel } from '@sharpee/world-model';
 
 /**
@@ -60,6 +60,7 @@ export function stubStoryEngine(overrides: Partial<StoryEngine> = {}): StoryEngi
   const registry = new PluginRegistry();
   const npcService = createNpcService();
   const random = new EngineRandomService(7);
+  const perception = new PerceptionService();
   const base: StoryEngine = {
     // Registration — no-ops unless a test is watching one.
     getPluginRegistry: () => registry,
@@ -80,6 +81,7 @@ export function stubStoryEngine(overrides: Partial<StoryEngine> = {}): StoryEngi
     }),
     getLanguageProvider: () => undefined as never,
     getEventProcessor: () => undefined as never,
+    getPerceptionService: () => perception,
     getRandomService: () => random,
     getClientCapabilities: () => DEFAULT_TEXT_CAPABILITIES,
 

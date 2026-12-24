@@ -716,7 +716,7 @@ head         = actor gerund { "," gerund }           (* explicit actor — ADR-3
                                                         player's or a person's
                                                         block (analysis.head-bare-
                                                         outside-actor) *)
-             | "hearing" ARTICLE WORD ;              (* ADR-374 D6: a listener's
+             | "hearing" ARTICLE WORD                (* ADR-374 D6: a listener's
                                                         reaction, `after` only — the
                                                         hearer is the block's owner
                                                         (a person or a thing), the
@@ -726,6 +726,16 @@ head         = actor gerund { "," gerund }           (* explicit actor — ADR-3
                                                         analysis.hearing-not-listener,
                                                         -unknown-sound, -after-only,
                                                         -actor, -needs-article *)
+             | "hearing" phrase-key ;                (* ADR-400 D12: a person's
+                                                        reaction to a line said in
+                                                        a conversation, `after`
+                                                        only. No article: the word
+                                                        is a phrase's key, and the
+                                                        owner needs no `listener`.
+                                                        analysis.missing-phrase,
+                                                        analysis.hearing-line-
+                                                        not-person, -after-only,
+                                                        -actor *)
                                                      (* ADR-368 D1: a head may list
                                                         gerunds; it means one clause
                                                         per gerund, same actor, tail,
@@ -2273,6 +2283,18 @@ statement    = "refuse" phrase-key { param } NL            (* not in `after` bod
                                                               here/offstage ends the
                                                               name; elsewhere it is
                                                               part of it *)
+             | "make" name "know" name { "," WORD }
+               [ stmt-when ] NL                            (* ADR-400 D12: the
+                                                              character holds the topic
+                                                              from here on; one who
+                                                              holds it already is left
+                                                              as they were. The slots
+                                                              are the `knows` line's
+                                                              source and confidence,
+                                                              both optional (`told`,
+                                                              `believes`). Narrates
+                                                              nothing. analysis.know-
+                                                              not-character *)
              | "make" name ( "wear" | "take" "off" ) name
                [ stmt-when ] NL                            (* ADR-325 Amendment W1: a
                                                               put in the `move` family —

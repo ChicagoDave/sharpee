@@ -4495,8 +4495,8 @@ export interface TickSubStep {
  * The tick's sub-steps, in the order they run. Each entry's `requires`
  * names the earlier sub-steps whose same-turn output it consumes, so the
  * order is a stated dependency rather than a position: decay settles mood
- * and lucidity before anything evaluates them; observe records what the
- * player just did, and everything after reacts to it; influence expires and
+ * and lucidity before anything evaluates them; observe records what each
+ * NPC perceived since its last turn, and everything after reacts to it; influence expires and
  * then applies effects so propagation and goals see them; propagation moves
  * knowledge before goals re-evaluate activation conditions that read it;
  * scenes consume the acts, transfers, says, and moves the earlier sub-steps

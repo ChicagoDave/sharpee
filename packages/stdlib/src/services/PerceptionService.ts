@@ -1,15 +1,21 @@
 /**
- * PerceptionService - Filters events based on what the player can perceive
+ * PerceptionService - what an actor perceives of an event
  *
- * This service sits between action execution and the text service, transforming
- * events that describe things the player cannot perceive (due to darkness,
- * blindness, etc.) into appropriate alternative events.
+ * The one home of that question, for the player and every other actor.
+ * `filterEvents` is the player's reader of the answer: it picks the line an
+ * event is told through, and says so when a description cannot be perceived.
  *
- * @see ADR-069 Perception-Based Event Filtering
+ * Public interface: `PerceptionService`; the contract's types re-exported
+ *   from `@sharpee/if-services`.
+ * Owner context: `@sharpee/stdlib` — perception.
+ *
+ * References: ADR-069 (perception-based event filtering), ADR-400
+ * (perception runs for every actor).
  */
 
 import { type ISemanticEvent, type Presence } from '@sharpee/core';
 import { IFEntity, type IWorldModel, TraitType, VisibilityBehavior, WorldModel } from '@sharpee/world-model';
+import { SOUND_EVENT_TYPES } from '@sharpee/if-domain';
 import { SENSE_PRECEDENCE } from '@sharpee/if-services';
 
 // Re-export interface types from if-services for convenience
@@ -20,6 +26,7 @@ export type {
   PerceptionBlockReason,
   PerceptionBlockedData,
   IPerceptionService,
+  Percept,
   Presence,
 } from '@sharpee/if-services';
 
@@ -29,22 +36,78 @@ import type {
   PerceptionBlockReason,
   PerceptionBlockedData,
   IPerceptionService,
+  Percept,
 } from '@sharpee/if-services';
+
+/** The senses an event declares it can be perceived through, if it does. */
+function declaredRenderings(event: ISemanticEvent): PerSenseRenderings | undefined {
+  return (event.data as { renderings?: PerSenseRenderings } | undefined)?.renderings;
+}
 
 /**
  * Default implementation of IPerceptionService
  *
- * Filters events based on environmental and actor state:
+ * What keeps an event from an actor who was there:
  * - Darkness (room is dark, no light source)
  * - Blindness (future: actor has blind trait)
  * - Blindfold (future: actor wearing something over eyes)
+ * - Who did it is out of sight (hidden, or enclosed)
  */
 export class PerceptionService implements IPerceptionService {
   /**
-   * Filter events based on what the actor can perceive.
+   * What one actor perceives of one event (ADR-400 D2).
    *
-   * Visual events (room descriptions, contents lists) are transformed
-   * into perception-blocked events when the player cannot see.
+   * An actor is present at its own event and needs no sight of itself, but
+   * a description still needs sight: LOOK in the dark is the looker's own.
+   */
+  perceive(event: ISemanticEvent, actor: IFEntity, world: IWorldModel): Percept {
+    if (event.type === SOUND_EVENT_TYPES.AUDIBILITY_HEARD) {
+      return this.perceiveHearing(event, actor, world);
+    }
+
+    const place = event.entities?.location;
+    const isOwn = event.entities?.actor === actor.id;
+    const reachesPlayer = place === undefined && this.isPlayer(actor, world);
+    const presence: Presence = isOwn || reachesPlayer
+      ? 'present'
+      : place === undefined ? 'absent' : this.presenceOf(actor, place, world);
+    if (presence === 'absent') {
+      return { event, presence, perceived: false };
+    }
+
+    const room = this.getActorRoom(actor, world);
+
+    const renderings = declaredRenderings(event);
+    if (renderings !== undefined) {
+      const sense = SENSE_PRECEDENCE.find(
+        (candidate) => renderings[candidate] !== undefined && this.hasSense(actor, room, world, candidate)
+      );
+      return sense !== undefined
+        ? { event, presence, perceived: true, sense }
+        : { event, presence, perceived: false, blocked: this.getBlockReason(actor, room, world) };
+    }
+
+    if (this.isVisualEvent(event)) {
+      return this.hasSense(actor, room, world, 'sight')
+        ? { event, presence, perceived: true, sense: 'sight' }
+        : { event, presence, perceived: false, blocked: this.getBlockReason(actor, room, world) };
+    }
+
+    if (isOwn || reachesPlayer) {
+      return { event, presence, perceived: true };
+    }
+
+    return this.perceiveBySight(event, presence, actor, room, world);
+  }
+
+  /**
+   * Turn what the player perceived into the events the player is told.
+   *
+   * An event the player was absent from passes through untouched: turning
+   * it into "you can't see" would narrate the wrong place (ADR-328 D3). An
+   * event that declares its senses stays the fact it is and takes the
+   * chosen sense's line. A description or a declared event that did not
+   * reach the player becomes a perception-blocked event.
    */
   filterEvents(
     events: ISemanticEvent[],
@@ -56,51 +119,75 @@ export class PerceptionService implements IPerceptionService {
       return events; // Can't determine location, pass through
     }
 
-    const canSee = this.canPerceive(actor, location, world, 'sight');
-
     return events.map((event) => {
-      // ADR-328 D3: an event the player was absent from is already tagged
-      // for the client to hide. Darkness (ADR-069) is a fact about the room
-      // the player IS in; transforming an off-stage event into "you can't
-      // see" would narrate the wrong place — so absent events pass through
-      // untouched, tag intact.
-      if (event.presence === 'absent') {
+      const percept = this.perceive(event, actor, world);
+      if (percept.presence === 'absent') {
         return event;
       }
 
-      // Witnessable facts carry a per-sense renderings map. Select the rendering
-      // for the perceiver's highest-precedence available sense. This is generic —
-      // it keys off the presence of `renderings`, not off NPC/movement specifics —
-      // so future witnessable facts (combat, object sounds, smells) reuse it.
-      // The fact stays the fact: its type and domain data are kept, and only
-      // the line it renders through becomes the chosen sense's.
-      const data = event.data as ({ renderings?: PerSenseRenderings } & Record<string, unknown>) | undefined;
-      const renderings = data?.renderings;
-      if (renderings !== undefined) {
-        for (const sense of SENSE_PRECEDENCE) {
-          const r = renderings[sense];
-          if (r && this.canPerceive(actor, location, world, sense)) {
-            const { renderings: _chosen, ...facts } = data!;
-            return { ...event, data: { ...facts, messageId: r.messageId, params: r.params } };
-          }
-        }
-        // Present but nothing perceivable (incl. empty `{}`) ⇒ imperceptible.
-        return this.createPerceptionBlockedEvent(event, actor, location, world);
-      }
-
-      // Only filter visual events
-      if (!this.isVisualEvent(event)) {
+      const renderings = declaredRenderings(event);
+      if (renderings === undefined && !this.isVisualEvent(event)) {
         return event;
       }
-
-      // If player can see, pass through unchanged
-      if (canSee) {
-        return event;
+      if (!percept.perceived) {
+        return this.createPerceptionBlockedEvent(event, percept.blocked ?? 'unknown');
       }
 
-      // Transform to perception-blocked event
-      return this.createPerceptionBlockedEvent(event, actor, location, world);
+      const chosen = percept.sense && renderings?.[percept.sense];
+      if (!chosen) {
+        return event;
+      }
+      const { renderings: _declared, ...facts } = event.data as Record<string, unknown>;
+      return { ...event, data: { ...facts, messageId: chosen.messageId, params: chosen.params } };
     });
+  }
+
+  /**
+   * A hearing belongs to its listener and reaches nobody else (ADR-400 D2
+   * rule 7). It happened where the listener is; the location it names is
+   * the sound's.
+   */
+  private perceiveHearing(event: ISemanticEvent, actor: IFEntity, world: IWorldModel): Percept {
+    const listenerId = event.entities?.target;
+    if (listenerId === actor.id) {
+      return { event, presence: 'present', perceived: true, sense: 'hearing' };
+    }
+    const presence = listenerId === undefined ? 'absent' : this.presenceOf(actor, listenerId, world);
+    return { event, presence, perceived: false };
+  }
+
+  /**
+   * Sight of an act is sight of its actor (ADR-400 D2 rule 6), asked of the
+   * visibility system. An event nobody did, or whose actor has left the
+   * place since, is seen when the room is not dark for the perceiver.
+   */
+  private perceiveBySight(
+    event: ISemanticEvent,
+    presence: Presence,
+    actor: IFEntity,
+    room: IFEntity | null,
+    world: IWorldModel
+  ): Percept {
+    const doerId = event.entities.actor;
+    const doer = doerId === undefined ? undefined : world.getEntity(doerId);
+    const place = event.entities.location;
+    const stillThere = doer !== undefined && place !== undefined && this.presenceOf(doer, place, world) !== 'absent';
+    const seen = stillThere ? world.canSee(actor.id, doer.id) : this.hasSense(actor, room, world, 'sight');
+    if (seen) {
+      return { event, presence, perceived: true, sense: 'sight' };
+    }
+    const reason = this.getBlockReason(actor, room, world);
+    return { event, presence, perceived: false, blocked: reason === 'unknown' ? 'out-of-sight' : reason };
+  }
+
+  /** Whether an actor holds the player role. */
+  private isPlayer(actor: IFEntity, world: IWorldModel): boolean {
+    return world.hasPlayerCharacter && world.playerCharacter.id === actor.id;
+  }
+
+  /** Whether an actor has a sense where it stands; outside any room nothing dulls one. */
+  private hasSense(actor: IFEntity, room: IFEntity | null, world: IWorldModel, sense: Sense): boolean {
+    return room === null || this.canPerceive(actor, room, world, sense);
   }
 
   /**
@@ -276,12 +363,8 @@ export class PerceptionService implements IPerceptionService {
    */
   private createPerceptionBlockedEvent(
     originalEvent: ISemanticEvent,
-    actor: IFEntity,
-    location: IFEntity,
-    world: IWorldModel
+    reason: PerceptionBlockReason
   ): ISemanticEvent {
-    const reason = this.getBlockReason(actor, location, world);
-
     const blockedData: PerceptionBlockedData = {
       originalType: originalEvent.type,
       reason,
@@ -301,7 +384,7 @@ export class PerceptionService implements IPerceptionService {
    */
   private getBlockReason(
     actor: IFEntity,
-    location: IFEntity,
+    room: IFEntity | null,
     world: IWorldModel
   ): PerceptionBlockReason {
     if (this.isBlind(actor)) {
@@ -312,7 +395,7 @@ export class PerceptionService implements IPerceptionService {
       return 'blindfolded';
     }
 
-    if (VisibilityBehavior.isDarkFor(actor, location, world as WorldModel)) {
+    if (room && VisibilityBehavior.isDarkFor(actor, room, world as WorldModel)) {
       return 'darkness';
     }
 

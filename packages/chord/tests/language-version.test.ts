@@ -323,7 +323,11 @@ const PINNED = {
   // owner's ruling: "yes, the next publish carries a minor". So this is the
   // 4.3.0 pin re-recorded, and the minor is given at the next cut. That cut
   // was 4.4.0 on 2026-12-18, with this hash unchanged.
-  ebnfSha256: '46e81acaf2f9b2a5f3683ac38ce93a5f5e49e1ccc79e8f864a2a79a0f5fb6d3b',
+  // Re-pinned 2026-12-24 (session 3c5c43, ADR-400 D12): `head` gains
+  // `"hearing" phrase-key`, a reaction to a spoken line, and `statement`
+  // gains `make <character> know <topic>`. Both additive; the number moves at
+  // the next cut, so this is the 4.4.0 pin re-recorded.
+  ebnfSha256: 'f41a4f89107dc2f1f5adad9caf726ce76aef0b6678d5af40c51fc4c36510b79f',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

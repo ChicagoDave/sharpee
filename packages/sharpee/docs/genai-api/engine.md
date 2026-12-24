@@ -207,7 +207,7 @@ export declare class GameEngine implements StoryEngine {
      * not. Never serialized — a restore starts with no question pending.
      */
     private heldCommand?;
-    private perceptionService?;
+    private perceptionService;
     private pluginRegistry;
     private actorTurnPlugin;
     /**
@@ -482,6 +482,11 @@ export declare class GameEngine implements StoryEngine {
      * behaviors and tick phases the engine's actor turn phase drives.
      */
     getNpcService(): INpcService;
+    /**
+     * The perception service this engine asks of every event (ADR-400 D1), so
+     * a story that asks who perceived one gets the same answer.
+     */
+    getPerceptionService(): IPerceptionService;
     /**
      * The execution entry (ADR-328 D2; ADR-329 D4): perform one standard or
      * story action NOW as `actorId`, through the same four phases a typed
@@ -1130,6 +1135,7 @@ export declare function createPlayer(world: WorldModel): Player;
 import { WorldModel, IFEntity, type IGameEvent, type SimpleEventHandler } from '@sharpee/world-model';
 import { type LanguageProvider, type IChannelRegistry, type ClientCapabilities, type Parser } from '@sharpee/if-domain';
 import { type INpcService, type ActSlots, type ActResult, type Action } from '@sharpee/stdlib';
+import type { IPerceptionService } from '@sharpee/if-services';
 import { EventProcessor } from '@sharpee/event-processor';
 import { PluginRegistry } from '@sharpee/plugins';
 import { type IRestoreIdentity, type IRestoreReconciliation, type ISemanticEvent, type RandomService } from '@sharpee/core';
@@ -1141,7 +1147,7 @@ import { NarrativeConfig } from './narrative/index.js';
  * The engine as a story sees it at ready time (ADR-343).
  *
  * `Story.onEngineReady` receives this, not the `GameEngine` class: the
- * thirteen members a story registers on or reads from an engine that has
+ * fourteen members a story registers on or reads from an engine that has
  * finished installing. `GameEngine` implements it, so the compiler holds
  * the facade to the role. The lifecycle (`start`/`stop`/`resume`/
  * `installStory`), save and restore, player switching, the text service,
@@ -1170,6 +1176,8 @@ export interface StoryEngine {
     getLanguageProvider(): LanguageProvider;
     /** The event processor, for stories that register their own handlers. */
     getEventProcessor(): EventProcessor;
+    /** The engine's perception service: what an actor perceives of an event (ADR-400 D1, D12). */
+    getPerceptionService(): IPerceptionService;
     /** The session's seeded random source (ADR-293). */
     getRandomService(): RandomService;
     /** The capabilities the client negotiated at `start()` (ADR-216). */
@@ -1919,7 +1927,7 @@ export declare const OPENING_STAGES: readonly TurnStage[];
  * through this surface).
  */
 import type { ISemanticEvent, ISemanticEventSource, IPlatformEvent } from '@sharpee/core';
-import type { WorldModel, IParsedCommand } from '@sharpee/world-model';
+import type { IFEntity, WorldModel, IParsedCommand } from '@sharpee/world-model';
 import type { StandardActionRegistry, IPerceptionService } from '@sharpee/stdlib';
 import type { ISound } from '@sharpee/if-domain';
 import type { ITextBlock } from '@sharpee/text-blocks';
@@ -2004,8 +2012,10 @@ export interface TurnEngine {
     readonly saveRestoreService: SaveRestoreService;
     /** The channel-I/O producer. Constructed by `start()`, before the phase becomes playing, so a turn always has one (ADR-345 D7). */
     readonly channelService: ChannelService;
-    /** The perception service, when one was given; enrichment and presence tagging read it. */
-    readonly perceptionService: IPerceptionService | undefined;
+    /** What an actor perceives of an event; the enrichment funnel asks it. */
+    readonly perceptionService: IPerceptionService;
+    /** The actors, the player aside, that each event is put to: the ones the actor phase runs. */
+    perceivers(): readonly IFEntity[];
     readonly eventSource: ISemanticEventSource;
     /** Platform requests queued this turn, read-only; `queuePlatformOperation` adds, `drainPendingPlatformOperations` takes. */
     readonly pendingPlatformOps: readonly IPlatformEvent[];
@@ -2471,7 +2481,9 @@ export declare function createSaveRestoreService(config?: UndoConfig): SaveResto
  * fires the room-entry/exit hooks when the player's action moved them.
  * Every act a behavior chooses runs through the engine's execution entry
  * — the same four phases the player's commands take — so this phase
- * executes nothing of its own; it sequences.
+ * executes nothing of its own; it sequences. It drains every actor's
+ * perception queue once, at its start, so each actor acts on what it
+ * perceived since its last turn (ADR-400 D4).
  *
  * Registered by `GameEngine` itself in its constructor (like the scene
  * evaluation plugin); stories reach the decision layer through
@@ -2480,13 +2492,15 @@ export declare function createSaveRestoreService(config?: UndoConfig): SaveResto
  * Public interface: ActorTurnPlugin, ACTOR_TURN_PLUGIN_ID.
  * Owner context: @sharpee/engine — turn cycle
  */
-import { type ISemanticEvent } from '@sharpee/core';
+import { type ISemanticEvent, type EntityId } from '@sharpee/core';
+import type { Percept } from '@sharpee/if-services';
 import { type TurnPlugin, type TurnPluginContext } from '@sharpee/plugins';
 import { type ExecutionEntry, type INpcService } from '@sharpee/stdlib';
 /** The plugin id this phase saves behavior state under. */
 export declare const ACTOR_TURN_PLUGIN_ID = "sharpee.engine.actors";
 export declare class ActorTurnPlugin implements TurnPlugin {
     private readonly act;
+    private readonly drainPercepts;
     /** Stable plugin id. */
     id: string;
     /** Run order within a turn: first of the platform phases (ADR-332). */
@@ -2496,8 +2510,10 @@ export declare class ActorTurnPlugin implements TurnPlugin {
      * @param act - The engine's execution entry, curried over its world and
      *   turn context: how a behavior's chosen act becomes a real
      *   `(action, actorId)` invocation.
+     * @param drainPercepts - Empties every actor's perception queue and
+     *   returns what was in them, by actor.
      */
-    constructor(act: ExecutionEntry);
+    constructor(act: ExecutionEntry, drainPercepts: () => (actorId: EntityId) => readonly Percept[]);
     /**
      * Tick the decision layer for this turn and return the events actors
      * produced.

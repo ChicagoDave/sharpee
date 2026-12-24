@@ -6,7 +6,7 @@
  * line's scope (a kind or a story trait), a `define action` that tests its
  * slot for identity with a named thing, composition and trait adjectives with their
  * settings, the opening's routine list, the story-event vocabulary, exits on a non-room, worn items, tool-gated gerunds, listeners,
- * conditional deadly exits, every door's connection, and the flag entity
+ * who a `make … know` statement teaches, conditional deadly exits, every door's connection, and the flag entity
  * that only holds a state for something else (a warning). Each is a fact of
  * the IR alone — no AST, no analyzer state —
  * so the compile reports it as its last analysis pass and the loader asks
@@ -25,12 +25,14 @@
  * - ADR-394 D6 — a story action does not repeat standard grammar.
  * - ADR-394 D7 — a flag entity draws a warning.
  * - ADR-394 D9 — a story action runs no thing's own `on` clause and no bare head.
+ * - ADR-400 D12 — only a character with a model can be made to know a topic.
  * - ADR-405 — the story-event vocabulary matches the story's `emit` statements.
  */
 import { KIND_NOUNS, TRAIT_ADJECTIVES } from './catalog.js';
 import { type Diagnostic, DiagnosticBag } from './diagnostics.js';
 import { nearest } from './edit-distance.js';
 import type { IRActionDef, IREntity, IROnClause, IRTraitDef, StoryIR } from './ir.js';
+import { collectStatements } from './ir-statements.js';
 import { manifestForAdjective, manifestForKindNoun, manifestForMovementType } from './manifests/index.js';
 import type { PatternElement } from '@sharpee/if-domain';
 import { expandReadings, lowerParts, renderPattern, samePatternShape } from './patterns.js';
@@ -824,13 +826,32 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
   for (const entity of ir.entities) {
     if (entity.traits.some((t) => t.name === 'listener')) continue;
     for (const clause of entity.onClauses) {
-      if (clause.action !== 'hearing' || clause.binding === 'every-turn') continue;
+      // ADR-400 D12: a spoken line reaches a person by any sense.
+      if (clause.action !== 'hearing' || clause.binding === 'every-turn' || clause.line !== undefined) continue;
       diagnostics.error(
         'analysis.hearing-not-listener',
         `\`${entity.name}\` reacts to a sound but cannot hear one — add \`listener\` to it.`,
         clause.span,
       );
     }
+  }
+
+  // ADR-400 D12: knowledge lives on the character model, so whoever is made
+  // to know a topic must have one. `the player` is whoever holds the role,
+  // so every playable person needs it.
+  for (const stmt of collectStatements(ir, 'know')) {
+    const who = stmt.character;
+    const learners = who.kind === 'player' ? ir.entities.filter((e) => e.isPlayable)
+      : who.kind === 'entity' ? ir.entities.filter((e) => e.id === who.id) : [];
+    if (learners.length > 0 && learners.every((e) => e.character !== undefined)) continue;
+    const named = learners.find((e) => e.character === undefined)?.name;
+    diagnostics.error(
+      'analysis.know-not-character',
+      named === undefined
+        ? '`make … know` names who learns — a character declared in this story, or `the player`.'
+        : `\`${named}\` cannot know a topic: only a person with a character line (\`mood\`, \`knows\`, \`feels\`, a goal) keeps knowledge. Add one to that block, e.g. \`mood calm\`.`,
+      stmt.span,
+    );
   }
 
   // ADR-394 D9: a story's own action runs a thing's `after` clauses and the

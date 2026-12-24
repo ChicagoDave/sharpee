@@ -1372,6 +1372,12 @@ export interface IROnClause {
    * D6) — the declared `define sound` name, which is the world sound's kind.
    */
   sound?: string;
+  /**
+   * The spoken line `after hearing <phrase-key>` reacts to (ADR-400 D12):
+   * the phrase's key. The clause fires when its owner perceives that line
+   * said in a conversation. Never beside `sound`.
+   */
+  line?: string;
   /** `while` qualifier (every-turn clauses). */
   condition: IRCondition | null;
   /** Explicit `before`/`after` ordering between traits on the same action. */
@@ -2055,6 +2061,13 @@ export type IRStatement =
    * narrates. `actor` is `player` or an entity value.
    */
   | { kind: 'wear' | 'take-off'; actor: IRValue; item: IRValue; stmtWhen?: IRCondition | null; span: Span }
+  /**
+   * `make <character> know <topic>` (ADR-400 D12, additive): the character's
+   * model gains the topic, unless it holds it already. `source` and
+   * `confidence` are always present; an unwritten one is `told` and
+   * `believes`. Narrates nothing.
+   */
+  | { kind: 'know'; character: IRValue; topic: string; source: string; confidence: string; stmtWhen?: IRCondition | null; span: Span }
   /**
    * `<actor> <verb> …` (ADR-329 D1): one standard or story action performed
    * NOW as `actor` through the engine's execution entry. `action` is the bare

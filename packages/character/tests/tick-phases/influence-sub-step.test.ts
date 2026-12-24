@@ -30,6 +30,7 @@ import type { RandomService } from '@sharpee/core';
 import { CharacterPhaseRegistry, createCharacterModelPhase } from '../../src/tick-phases';
 import { isUnderInfluence, type InfluenceDef } from '../../src/influence';
 import { unexpectedAct } from './scaffold-entry';
+import { nothingPerceived } from './perceived';
 
 const CALMING: InfluenceDef = {
   name: 'calming',
@@ -90,6 +91,7 @@ describe('influence sub-step through the tick', () => {
       playerLocation: vestry.id,
       playerId: player.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
   }
 

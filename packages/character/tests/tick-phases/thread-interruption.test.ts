@@ -9,6 +9,7 @@
  */
 import { describe, expect, it, beforeEach } from 'vitest';
 import { scaffoldEntry } from './scaffold-entry';
+import { nothingPerceived } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -109,7 +110,7 @@ describe('step 4a — an opens-when thread interrupts the player\'s scene (D10a)
       playerLocation: ballroom.id,
       playerId: player.id,
       act: scaffoldEntry(world).act,
-      actionEvents: [],
+      perceivedBy: nothingPerceived,
       emitSound: (s) => sounds.push(s),
     });
   }

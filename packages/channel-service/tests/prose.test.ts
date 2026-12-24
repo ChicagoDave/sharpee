@@ -147,6 +147,24 @@ describe('presence presentation (ADR-328 D3)', () => {
     expect(text).toBe('First.\nSecond.');
   });
 
+  it('hides an entry the player did not perceive by default, and omniscient shows it (ADR-400 D9)', () => {
+    const unseen = [
+      { content: ['You wait.'] },
+      { content: ['Orrin takes the coin.'], presence: 'present', perceived: false, location: 'r_hall' },
+    ];
+    expect(joinProseEntries(unseen)).toBe('You wait.');
+    expect(joinProseEntries(unseen, { presence: 'omniscient' })).toBe('You wait.\n\n[r_hall] Orrin takes the coin.');
+  });
+
+  it('only `false` marks an entry unperceived; any other value shows', () => {
+    expect(
+      joinProseEntries([
+        { content: ['Seen.'], presence: 'present', perceived: true },
+        { content: ['Odd.'], presence: 'present', perceived: 'no' },
+      ]),
+    ).toBe('Seen.\n\nOdd.');
+  });
+
   it('packetProseText forwards the presentation', () => {
     const payload = {
       'preferred-layout': ['game-message', 'game-message'],

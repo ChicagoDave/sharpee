@@ -18,7 +18,7 @@
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
 import type { ISound } from '@sharpee/if-domain';
 import { type WorldModel, TraitType } from '@sharpee/world-model';
-import type { ExecutionEntry } from '@sharpee/stdlib';
+import type { ExecutionEntry, Percept } from '@sharpee/stdlib';
 import type { PropagationColoring } from './propagation/propagation-types.js';
 import { sceneWith } from './conversation/scene-store.js';
 
@@ -38,11 +38,10 @@ export interface TickContext {
    */
   act: ExecutionEntry;
   /**
-   * The player action's events this turn (ADR-310 Phase 5) — the observe
-   * sub-step's input. Absent (older callers, unit harnesses) = nothing
-   * observed this turn.
+   * What an actor perceived since its last turn (ADR-400 D4), in the order
+   * it happened — the observe sub-step's input.
    */
-  actionEvents?: ISemanticEvent[];
+  perceivedBy: (actorId: EntityId) => readonly Percept[];
   /**
    * Feed the engine's per-turn sound buffer (ADR-172; ADR-320 Phase 8) —
    * the scenes sub-step emits conversation sounds here so eavesdropping
@@ -86,8 +85,16 @@ export function createEvent(
 
 /** One turn's scene-relevant happenings, accumulated across sub-steps. */
 export interface SceneTickSurface {
-  /** Acts detected from this turn's player-action events (observe sub-step). */
-  acts: Array<{ actorId: string; action: string; eventId: string; roomId: string }>;
+  /** Acts detected in what the modeled NPCs perceived (observe sub-step). */
+  acts: Array<{
+    actorId: string;
+    action: string;
+    eventId: string;
+    /** The room the act happened in. */
+    roomId: string | undefined;
+    /** The modeled NPCs who perceived the act. */
+    perceiverIds: readonly string[];
+  }>;
 
   /** Applied NPC↔NPC transfers eligible for scene wrapping (propagation). */
   transfers: Array<{

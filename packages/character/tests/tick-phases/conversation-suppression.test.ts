@@ -9,6 +9,7 @@
  */
 import { describe, expect, it, beforeEach } from 'vitest';
 import { unexpectedAct } from "./scaffold-entry";
+import { nothingPerceived } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -87,6 +88,7 @@ describe('D16 — a conversation in progress suppresses goal pursuit', () => {
       playerLocation: room.id,
       playerId: player.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
   }
 

@@ -212,6 +212,14 @@ export interface ITextBlock {
   readonly presence?: 'present' | 'absent' | 'concealed';
 
   /**
+   * `false` when the player was where the narrated event happened and did
+   * not perceive it (ADR-400 D9). Copied by the prose pipeline from the
+   * source event, only alongside `presence`; absent otherwise. The default
+   * renderers hide such a block; an omniscient client shows it.
+   */
+  readonly perceived?: boolean;
+
+  /**
    * The id of the place the narrated event happened in (ADR-328 D3) —
    * a room or region entity id, from the source event's
    * `entities.location`. Set only alongside `presence`. A client that

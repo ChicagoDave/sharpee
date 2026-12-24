@@ -1,5 +1,4 @@
-Eleven statements do the story's work. The pumpkin below uses most of
-them:
+There are twelve statements. The pumpkin below uses most of them:
 
 ```chord
   on the player measuring
@@ -70,6 +69,18 @@ them:
   disguise writes `make the player wear the woolen cap`. The garment
   must be `wearable` and the wearer `the player` or `a person`; the
   compiler refuses anything else by name.
+- **`make <character> know <topic>`** gives a character a piece of
+  [knowledge](/chord/guide/characters-and-conversation/feelings-and-knowledge)
+  during play, where a `knows` line sets what they know at the start. A
+  source and a confidence may follow, in either order, with the same words a
+  `knows` line uses: `make Orrin know the price, witnessed, certain`. Without
+  them the source is `told` and the confidence is `believes`. A character who
+  already knows the topic is left as they were, and nothing is printed. The
+  character must be a person with at least one character line, such as `mood`
+  or `knows`; anyone else is `analysis.know-not-character`. It is often
+  written in an [`after hearing
+  <phrase-key>`](/chord/guide/world/sound-music-and-images#hearing-a-line)
+  clause.
 - **`<character> <verb> [<object>] [<preposition> <object>]`** — the
   acting statement — has that character perform one action now, through
   the same pipeline as a typed command: `the guards take the sword`,

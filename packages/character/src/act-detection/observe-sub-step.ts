@@ -1,9 +1,9 @@
 /**
- * The observe sub-step: the player action's events reach every co-located
- * modeled NPC through the observer (perception, witnessed facts, mood and
- * threat transitions, lucidity triggers), acts are detected and their
- * derived topics land as witnessed knowledge, and a TELL lands as a
- * witnessed claim. Detected acts go on the surface for the scenes sub-step.
+ * The observe sub-step: each event reaches the modeled NPCs who perceived
+ * it. The observer moves their mood, threat and disposition and records
+ * what they learned; acts are detected and their derived topics land as
+ * witnessed knowledge, and a TELL lands as a witnessed claim. Detected acts
+ * go on the surface for the scenes sub-step.
  *
  * Public interface: runObserveSubStep.
  * Owner context: @sharpee/character — act detection.
@@ -12,30 +12,71 @@
  *   ADR-141 — the observer; ADR-310 Phase 5 wired it into the tick.
  *   ADR-318 D4/D12a — act detection and `witnessed as` aliases.
  *   ADR-320 D11 — the statement site: a TELL as a witnessed claim.
- *   ADR-339 D1 — this body moved here from tick-phases.ts unchanged.
+ *   ADR-339 D1 — this body moved here from tick-phases.ts.
+ *   ADR-400 D5 — who observed is who perceived, read from the drained queues.
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
-import { type IFEntity, TraitType } from '@sharpee/world-model';
+import type { Percept } from '@sharpee/stdlib';
+import { type IFEntity, type WorldModel, TraitType } from '@sharpee/world-model';
 import { observeEvent } from './character-observer.js';
 import { normalizeTopic } from '@sharpee/chord';
 import { detectActs, witnessActs, witnessStatement } from './index.js';
 import { type TickContext, type SceneTickSurface, createEvent } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
 
-// ---------------------------------------------------------------------------
-// Observe sub-step (ADR-141 observer, wired per ADR-310 Phase 5)
-// ---------------------------------------------------------------------------
+/** One event and the modeled NPCs who perceived it. */
+interface ObservedEvent {
+  event: ISemanticEvent;
+  observers: IFEntity[];
+}
 
 /**
- * Forward the player action's events to co-located character-model NPCs
- * through stdlib's `observeEvent` (perception filter, witnessed-fact
- * recording, mood/threat/disposition transitions, lucidity triggers),
- * and classify them through act detection (ADR-318 D4/D12a): a detected
- * act's derived topic — story-aliased via `witnessed as` — lands as
- * witnessed knowledge on the same co-located observers, so reputation
- * travels by propagation. Room-scoped: the events happened where the
- * player acted. NPCs without the trait are untouched (ADR-310 D7).
+ * Turn each NPC's own list of percepts into one list of events, each with
+ * everyone who perceived it.
+ *
+ * Every list holds its events in the order they happened, so an event is
+ * taken only when no other list still has something before it. That keeps
+ * each NPC's order, whoever else missed what.
+ */
+function observedEvents(
+  npcs: readonly IFEntity[],
+  perceivedBy: (actorId: string) => readonly Percept[],
+): ObservedEvent[] {
+  const waiting = npcs
+    .filter((npc) => npc.has(TraitType.CHARACTER_MODEL))
+    .map((npc) => ({ npc, events: perceivedBy(npc.id).map((percept) => percept.event) }));
+  const observed: ObservedEvent[] = [];
+
+  for (;;) {
+    const heads = waiting.flatMap(({ events }) => events.slice(0, 1));
+    if (heads.length === 0) return observed;
+    const next =
+      heads.find((head) => waiting.every(({ events }) => events.findIndex((e) => e.id === head.id) <= 0)) ?? heads[0];
+    const observers: IFEntity[] = [];
+    for (const list of waiting) {
+      if (list.events[0]?.id !== next.id) continue;
+      list.events.shift();
+      observers.push(list.npc);
+    }
+    observed.push({ event: next, observers });
+  }
+}
+
+/** The room an event happened in, when it names a place. */
+function roomOfEvent(event: ISemanticEvent, world: WorldModel): string | undefined {
+  const place = event.entities.location;
+  return place === undefined ? undefined : (world.getContainingRoom(place)?.id ?? place);
+}
+
+/**
+ * Hand each event to the modeled NPCs who perceived it since their last
+ * turn, through `observeEvent` (perception filter, mood, threat and
+ * disposition transitions, lucidity triggers), and classify it through act
+ * detection (ADR-318 D4/D12a): a detected act's derived topic, aliased when
+ * the story says `witnessed as`, lands as witnessed knowledge on the same
+ * NPCs, so reputation travels by propagation. NPCs without a character
+ * model are untouched (ADR-310 D7).
  */
 export function runObserveSubStep(
   npcs: IFEntity[],
@@ -44,15 +85,9 @@ export function runObserveSubStep(
   surface: SceneTickSurface,
 ): ISemanticEvent[] {
   const events: ISemanticEvent[] = [];
-  const { world, turn, playerLocation, actionEvents } = ctx;
-  if (!actionEvents?.length) return events;
+  const { world, turn, perceivedBy } = ctx;
 
-  const observers = npcs.filter(
-    (npc) => npc.has(TraitType.CHARACTER_MODEL) && world.getLocation(npc.id) === playerLocation,
-  );
-  if (observers.length === 0) return events;
-
-  for (const event of actionEvents) {
+  for (const { event, observers } of observedEvents(npcs, perceivedBy)) {
     for (const npc of observers) {
       events.push(...observeEvent(npc, event, world, turn));
     }
@@ -81,13 +116,14 @@ export function runObserveSubStep(
           actorId: act.actorId,
           action: (act.category ?? act.faceAct)!,
           eventId: event.id,
-          roomId: playerLocation,
+          roomId: roomOfEvent(event, world),
+          perceiverIds: observers.map((npc) => npc.id),
         });
       }
     }
 
     // The statement site (ADR-320 D11): the player's TELL lands as a
-    // witnessed claim in every co-located modeled hearer. Claims tags for
+    // witnessed claim in every modeled NPC who perceived it. Claims tags for
     // authored lines ride the loader's dialogue path, not this event.
     if (event.type === 'if.event.told') {
       const speakerId = event.entities.actor;

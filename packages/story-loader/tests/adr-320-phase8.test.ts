@@ -47,6 +47,7 @@ import {
 } from '@sharpee/core';
 import { ChordStory, createStory } from '../src';
 import { runValidatePhase, runExecutePhase, runReportPhase } from '@sharpee/stdlib';
+import { putToActors } from './helpers/perceive';
 
 const CHARACTER_TURN_KEY = 'character.turn';
 
@@ -140,14 +141,14 @@ const traitOf = (l: Loaded, irId: string): CharacterModelTrait =>
   entity(l, irId).get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
 
 /** One NPC turn through the engine's actor phase (the engine's own call shape). */
-function tick(l: Loaded, turn: number, actionEvents: ISemanticEvent[] = []): ISemanticEvent[] {
+function tick(l: Loaded, turn: number, happened: ISemanticEvent[] = []): ISemanticEvent[] {
+  putToActors(l.world, happened);
   return l.phase.onAfterAction({
     world: l.world,
     turn,
     playerId: l.player.id,
     playerLocation: l.world.getLocation(l.player.id)!,
     random: fixtureRandom(),
-    actionEvents,
     emitSound: (s) => l.sounds.push(s),
   });
 }
@@ -172,7 +173,7 @@ function makeContext(l: Loaded, action: typeof askingAction, command: Record<str
     event: (type: string, data: Record<string, unknown>): ISemanticEvent =>
       // The real ActionContext stamps the acting player on every event;
       // the statement site (observe sub-step) reads `entities.actor`.
-      ({ id: `t-${type}`, type, timestamp: 0, entities: { actor: l.player.id }, data }) as ISemanticEvent,
+      ({ id: `t-${type}`, type, timestamp: 0, entities: { actor: l.player.id, location: l.world.getLocation(l.player.id)! }, data }) as ISemanticEvent,
   };
 }
 
@@ -246,7 +247,7 @@ describe('Phase 8 initiative runner — a forcing `on <act>` row seizes a witnes
       id: 'evt-attack',
       type: 'if.event.attacked',
       timestamp: 0,
-      entities: { actor: l.player.id },
+      entities: { actor: l.player.id, location: l.world.getLocation(l.player.id)! },
       data: { target: entity(l, 'aemilia').id },
     };
     const events = tick(l, 1, [attack]);
@@ -276,7 +277,7 @@ describe('Phase 8 initiative runner — a forcing `on <act>` row seizes a witnes
       id: 'evt-attack',
       type: 'if.event.attacked',
       timestamp: 0,
-      entities: { actor: l.player.id },
+      entities: { actor: l.player.id, location: l.world.getLocation(l.player.id)! },
       data: {},
     };
     tick(l, 1, [attack]);
@@ -303,7 +304,7 @@ describe('#273 — an initiative-row `then asks` opens its exchange in a player 
       id: 'evt-attack',
       type: 'if.event.attacked',
       timestamp: 0,
-      entities: { actor: l.player.id },
+      entities: { actor: l.player.id, location: l.world.getLocation(l.player.id)! },
       data: { target: entity(l, 'aemilia').id },
     };
     const events = tick(l, 1, [attack]);
@@ -406,7 +407,7 @@ describe('GH #349 — `leave` served on the speaker’s own turn (publish-readin
       id: 'evt-attack',
       type: 'if.event.attacked',
       timestamp: 0,
-      entities: { actor: l.player.id },
+      entities: { actor: l.player.id, location: l.world.getLocation(l.player.id)! },
       data: { target: entity(l, 'aemilia').id },
     };
     const events = tick(l, 1, [attack]);

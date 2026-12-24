@@ -107,6 +107,11 @@ export type BranchClause =
        * D6). Absent on every other clause.
        */
       sound?: string;
+      /**
+       * The phrase key of the spoken line `after hearing <phrase-key>` reacts
+       * to (ADR-400 D12). Absent on every other clause.
+       */
+      line?: string;
       /** What owns the clause's list. */
       root: ClauseRoot;
       /**
@@ -704,6 +709,7 @@ function classify(
           ...(typeof n.valueTail === 'string' ? { valueTail: n.valueTail } : {}),
           ...(typeof n.counterpart === 'string' ? { counterpart: n.counterpart } : {}),
           ...(typeof n.sound === 'string' ? { sound: n.sound } : {}),
+          ...(typeof n.line === 'string' ? { line: n.line } : {}),
           root,
           ...(typeof n.id === 'string' && n.id.length > 0 ? { id: n.id } : {}),
         },
@@ -812,7 +818,10 @@ export function collectClauseBranches(ir: StoryIR): ClauseBranch[] {
   const heardBy = soundCommands(ir);
   return branches.map((branch) => {
     const c = branch.clause;
-    if (c.kind !== 'on' || c.action !== 'hearing' || c.sound === undefined) return branch;
+    if (c.kind !== 'on' || c.action !== 'hearing') return branch;
+    // ADR-400 D12: a line comes out of a conversation, not one command.
+    if (c.line !== undefined) return { ...branch, command: { kind: 'none', surface: `hearing ${c.line}` } };
+    if (c.sound === undefined) return branch;
     return { ...branch, command: heardBy.get(c.sound) ?? { kind: 'none', surface: `hearing ${c.sound}` } };
   });
 }

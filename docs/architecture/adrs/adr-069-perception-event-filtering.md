@@ -508,3 +508,21 @@ witnessable fact still has its rendering selected per sense.
 
 **Session.** 2026-08-28, session 5c0980 — Phase 2b of
 `docs/work/adr-328-actors-platform-concept/plan.md`.
+
+## Amendment — Perception is asked for every actor (ADR-400, 2026-12-24)
+
+**Context.** This record asks what the player can perceive. NPCs perceive too, and several
+other places had worked out their own answer for them.
+
+**Change.** [ADR-400](adr-400-perception-runs-for-every-actor.md) gives the service one
+question for any actor, `perceive(event, actor, world)`, which returns a percept and leaves
+the event as it was. Where this record says "what the player can perceive", read "what an
+actor can perceive". `filterEvents` is now the player's reader of `perceive`: it no longer
+reads `event.presence`, and it still picks the line for the sense and still turns a
+description the player cannot see into `if.event.perception.blocked`. Another actor's act
+that the player cannot see is not turned into a blocked event. It passes through and is
+marked `perceived: false`, and the default client hides it. The engine builds the service
+when none is passed; the option remains as an override.
+
+**Session.** 2026-12-24, session 9bff24 — Phase 7 of
+`docs/work/archive/perception-for-every-actor/plan.md`.

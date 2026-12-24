@@ -15,6 +15,7 @@
  */
 
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
+import type { Percept } from '@sharpee/if-services';
 import { IFEntity, WorldModel, type DirectionType } from '@sharpee/world-model';
 
 /**
@@ -79,8 +80,16 @@ export interface NpcContext {
   /** Items in NPC's inventory */
   npcInventory: IFEntity[];
 
-  /** Whether the player is in the same room as the NPC */
+  /** Whether the NPC can see the player: false in the dark, or when the player is hidden */
   playerVisible: boolean;
+
+  /**
+   * What this NPC perceived since its last turn, in the order it happened:
+   * acts it saw and sounds it heard, never its own acts. Every hook of one
+   * turn is given the same list, so a behavior that answers a percept in
+   * `onTurn` sees it again in `onPlayerEnters` or `onPlayerLeaves`.
+   */
+  perceived: readonly Percept[];
 
   /** Get entities in the NPC's current room */
   getEntitiesInRoom(): IFEntity[];

@@ -5,6 +5,7 @@
 import { WorldModel, IFEntity, type IGameEvent, type SimpleEventHandler } from '@sharpee/world-model';
 import { type LanguageProvider, type IChannelRegistry, type ClientCapabilities, type Parser } from '@sharpee/if-domain';
 import { type INpcService, type ActSlots, type ActResult, type Action } from '@sharpee/stdlib';
+import type { IPerceptionService } from '@sharpee/if-services';
 import { EventProcessor } from '@sharpee/event-processor';
 import { PluginRegistry } from '@sharpee/plugins';
 import { EventEmitter } from '../events/event-emitter.js';
@@ -18,7 +19,7 @@ import { NarrativeConfig } from './narrative/index.js';
  * The engine as a story sees it at ready time (ADR-343).
  *
  * `Story.onEngineReady` receives this, not the `GameEngine` class: the
- * thirteen members a story registers on or reads from an engine that has
+ * fourteen members a story registers on or reads from an engine that has
  * finished installing. `GameEngine` implements it, so the compiler holds
  * the facade to the role. The lifecycle (`start`/`stop`/`resume`/
  * `installStory`), save and restore, player switching, the text service,
@@ -60,6 +61,9 @@ export interface StoryEngine {
 
   /** The event processor, for stories that register their own handlers. */
   getEventProcessor(): EventProcessor;
+
+  /** The engine's perception service: what an actor perceives of an event (ADR-400 D1, D12). */
+  getPerceptionService(): IPerceptionService;
 
   /** The session's seeded random source (ADR-293). */
   getRandomService(): RandomService;

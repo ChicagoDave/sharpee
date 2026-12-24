@@ -21,6 +21,7 @@ import type { RandomService } from '@sharpee/core';
 import { CharacterPhaseRegistry, createCharacterModelPhase } from '../../src/tick-phases';
 import { IFActions } from '@sharpee/stdlib';
 import { scaffoldEntry } from './scaffold-entry';
+import { nothingPerceived } from './perceived';
 import type { GoalStep } from '../../src/goals';
 
 function room(world: WorldModel, name: string): IFEntity {
@@ -96,6 +97,7 @@ describe('D6 — goal steps mutate the world', () => {
       playerLocation: world.getLocation(player.id)!,
       playerId: player.id,
       act: entry.act,
+      perceivedBy: nothingPerceived,
     });
   }
 

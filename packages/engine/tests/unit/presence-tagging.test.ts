@@ -77,7 +77,7 @@ describe('processEvent presence tagging (unit)', () => {
 });
 
 describe('presence tagging through the live engine (REAL PATH)', () => {
-  function buildEngine(): { engine: GameEngine; world: WorldModel; player: IFEntity; hall: IFEntity; cellar: IFEntity; thief: IFEntity } {
+  function buildEngine(perceptionService = new PerceptionService()): { engine: GameEngine; world: WorldModel; player: IFEntity; hall: IFEntity; cellar: IFEntity; thief: IFEntity } {
     const world = new WorldModel();
     registerStandardCapabilities(world);
 
@@ -112,7 +112,7 @@ describe('presence tagging through the live engine (REAL PATH)', () => {
       world,
       parser,
       language,
-      perceptionService: new PerceptionService(),
+      perceptionService,
     });
     engine.installStory(story);
 
@@ -125,6 +125,11 @@ describe('presence tagging through the live engine (REAL PATH)', () => {
       thief: world.getEntity(ids!.thief)!,
     };
   }
+
+  it('gives a story the perception service it asks itself (ADR-400 D12)', () => {
+    const service = new PerceptionService();
+    expect(buildEngine(service).engine.getPerceptionService()).toBe(service);
+  });
 
   async function runOneTurn(npcRoom: (rooms: { hall: IFEntity; cellar: IFEntity }) => IFEntity) {
     const built = buildEngine();

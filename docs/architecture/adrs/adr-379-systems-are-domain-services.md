@@ -64,6 +64,7 @@ A vehicle on a heading drives through a blocked exit. An NPC walks through a clo
 | Reach | can this actor touch that? | `ReachabilityBehavior` | one home |
 | Illumination | is this room dark for this observer? | `VisibilityBehavior.isDark`, `isDarkFor` | one home |
 | Presence | is this thing here? (doors, backdrops) | `PresenceBehavior` | one home |
+| Perception | what does this actor perceive of this event? | `PerceptionService.perceive` (`packages/stdlib/src/services/PerceptionService.ts`) | **leaking** — row added 2026-12-24 by ADR-400 D1, which gives it one home; the copies that remain are GH #1008 to #1014, listed in `perception-readers.test.ts`, and #1017, which that test does not find |
 | Traversal | may this mover take this way now? | six copies (Context, as corrected) | **leaking** — ADR-378 D0 gives it one home; `going`, the machine and pushing read it in Phase 14; the three remaining copies (NPC movement, `hasTraversableExit`, `adjacentRooms`) are GH #601 |
 | Containment | may this go in there, and what moves with what? | `ContainerBehavior.canAccept` plus per-mover carrying | **split** — named here, not decided; its record is owed when a second mover needs it |
 | Time | what fires this turn? | scheduler service, state-machine plugin, vehicle tick | one home per clock; whether they are one system is open |

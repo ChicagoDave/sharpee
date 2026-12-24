@@ -137,6 +137,8 @@ A determiner does not name anything. The one determiner that narrows is `my`: it
 
 The words for "all" and "except" come from the language (`getSpecialVocabulary().allWords`, `exceptWords`). The slot consumer stops hard-coding them, so `take everything` is `take all`. `all` followed by noun words means every candidate the matcher names among the expansion (`take all coins` takes the coins). It does not recognise plurals: "coins" matches an entity only when its vocabulary holds "coins".
 
+> **Note (2026-12-24, ADR-409).** This still holds: the matcher works nothing out. What changed is the vocabulary it reads. For a Chord story the compiler now puts the other number of each name and aka word there, so "coins" matches a thing named "coin".
+
 ### D3 — The parse-time gate asks the matcher
 
 `GrammarScopeResolver.findEntitiesByName` becomes: the entities in the constraint's scope base, after its filters, that `matchNoun` names at any tier. Substring matching is deleted, so `wind ice` no longer passes the gate through "dice". An adjective now counts at the gate as it does in the validator, so a TypeScript story's `brass` adjective admits `wind brass clock`. The unread `context.slots` write (`entity-slot-consumer.ts:466-467`) is deleted.

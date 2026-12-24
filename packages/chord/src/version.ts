@@ -498,5 +498,13 @@
  * 2026-12-16 is the 4.4.0 surface. Ships with Sharpee 5.8.2. Chord Ava
  * 3.1.0, released the same day, carries this language under the number
  * 4.3.0, because it was built before the cut.
+ *
+ * **Pending publish — ADR-400 D12, 2026-12-24 (session 3c5c43): a character
+ * learns from a line it perceives.** Two additive forms: the head `after
+ * hearing <phrase-key>`, and the statement `make <character> know <topic>`
+ * with an optional source and confidence. No story stops compiling, and
+ * `IR_FORMAT` does not move, because IR without them reads as before. An
+ * additive construct is a minor (ADR-257 D2); the owner sets the number when
+ * the next version is cut, not here. The EBNF hash is re-recorded.
  */
 export const CHORD_LANGUAGE_VERSION = '4.4.0';

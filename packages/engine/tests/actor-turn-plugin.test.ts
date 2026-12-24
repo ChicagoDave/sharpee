@@ -164,6 +164,7 @@ describe('the actor turn phase (ADR-328 D5)', () => {
       playerLocation: engine.getWorld().getLocation(engine.getWorld().playerCharacter.id)!,
       playerId: engine.getWorld().playerCharacter.id,
       act: () => ({ success: true, events: [] }),
+      perceivedBy: () => [],
     });
 
     const saved = service.createSaveData(engine);

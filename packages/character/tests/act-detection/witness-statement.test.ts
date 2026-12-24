@@ -7,6 +7,7 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { unexpectedAct } from "../tick-phases/scaffold-entry";
+import { perceivedIn } from '../tick-phases/perceived';
 import {
   WorldModel,
   IFEntity,
@@ -147,26 +148,33 @@ describe('the observe sub-step statement site (if.event.told)', () => {
     const bystander = makeActor(world, 'Kemp', true);
     world.moveEntity(bystander.id, room.id);
 
+    const cellar = world.createEntity('Cellar', 'room');
+    cellar.add(new RoomTrait());
+    const elsewhere = makeActor(world, 'Shakespeare', true);
+    world.moveEntity(elsewhere.id, cellar.id);
+
     const told: ISemanticEvent = {
       id: 't1', type: 'if.event.told', timestamp: 0,
-      entities: { actor: player.id, target: target.id },
+      entities: { actor: player.id, target: target.id, location: room.id },
       data: { topic: 'The Play-Book' },
     };
 
-    const events = createCharacterModelPhase(new CharacterPhaseRegistry())([target, bystander], {
+    const events = createCharacterModelPhase(new CharacterPhaseRegistry())([target, bystander, elsewhere], {
       world,
       turn: 1,
       random: {} as unknown as RandomService,
       playerLocation: room.id,
       playerId: player.id,
       act: unexpectedAct,
-      actionEvents: [told],
+      perceivedBy: perceivedIn(world, [told]),
     });
 
     // Both the addressee and the bystander heard it — normalized topic key
     // (normalizeTopic lowercases and strips the leading article)
     expect(traitOf(target).knows('play-book')).toBe(true);
     expect(traitOf(bystander).knows('play-book')).toBe(true);
+    // Somebody in another room did not.
+    expect(traitOf(elsewhere).knows('play-book')).toBe(false);
     const witnessed = events.find((e) => e.type === 'character.author.statement_witnessed');
     expect(witnessed).toBeDefined();
     expect((witnessed!.data as { topic?: string }).topic).toBe('play-book');

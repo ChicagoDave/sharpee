@@ -1,10 +1,10 @@
 # ADR-400: Perception runs for every actor
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: Perception becomes a system with one question, "what does this actor perceive of this event?", asked of the one perception service for every actor when a batch of events passes the turn's funnel; sight of an act is sight of its actor, for the player and NPCs alike; the player's answer tags and renders the event, and every other actor's answer waits in that actor's perception queue until its turn, where its behavior and its character observer read it. Sound and hearing are ADR-401.
 
-**Status**: **ACCEPTED** (David, 2026-11-15, session 3b1492: "yes", after the open-questions interview and an `adr-review` of 14/14). Redrafted that day, replacing the first draft from session 50bec0. The direction is David's: "the observer should be run by NPCs too so they overhear sound and it goes into their perception queue"; "we just (recently) made the PC and NPCs run all actions the same so the perception service should also run the same for PC and NPC alike"; and, for this redraft, "the perception constructs must align with the platform and attempt to be as elegant as possible", with "a syntax exercise both in Sharpee and in Chord to test 'on paper' what the full perception service offers". The decisions are Claude's drafting of that direction, with David's rulings from the open-questions interview of 2026-11-15 quoted where they decide a point. The interview split the record: everything about sound moved to ADR-401 (David: "if it makes sense to split this into multiple ADRs, do it"). No question is open here; nothing is built.
+**Status**: **ACCEPTED** (David, 2026-11-15, session 3b1492: "yes", after the open-questions interview and an `adr-review` of 14/14). Redrafted that day, replacing the first draft from session 50bec0. The direction is David's: "the observer should be run by NPCs too so they overhear sound and it goes into their perception queue"; "we just (recently) made the PC and NPCs run all actions the same so the perception service should also run the same for PC and NPC alike"; and, for this redraft, "the perception constructs must align with the platform and attempt to be as elegant as possible", with "a syntax exercise both in Sharpee and in Chord to test 'on paper' what the full perception service offers". The decisions are Claude's drafting of that direction, with David's rulings from the open-questions interview of 2026-11-15 quoted where they decide a point. The interview split the record: everything about sound moved to ADR-401 (David: "if it makes sense to split this into multiple ADRs, do it"). No question is open here. Built on the branch `perception-for-every-actor` by the plan `docs/work/archive/perception-for-every-actor/plan.md`; Planning moved to `IMPLEMENTED` on 2026-12-24 in its Phase 7, before the branch was merged.
 
 ## Date: 2026-11-15
 
@@ -88,9 +88,13 @@ The rules:
 
 Rule 6 is David's, in two rulings of 2026-11-15. On darkness: "we already solved darkness and take including if the PC has a mechanism to 'see in the dark' so that has to carry to NPC's too, especially since an NPC (or a PC) could be non-human with a different vision spectrum." On a hidden actor: option A, sight of an act is `canSee(perceiver, actor)`. Sight is asked of the visibility system and never re-derived here, so a new way of seeing is a change to that system alone.
 
+> **Amended 2026-12-24 (David, session 3924a9: "a").** Perception is asked after the act, and by then its actor may have left. When the actor is no longer where the event happened, the act is judged as an event with no actor: seen when the room is not dark for the perceiver (`isDarkFor`). So a departure, and a line said by someone the story then moves away, are perceived by whoever was there. An actor who is still there is judged by `canSee`, as before.
+
 **D3 — The funnel asks once per actor: one loop, two sinks.** When a batch passes the one funnel (ADR-334 D4), each located event is put to every actor the actor phase runs this turn and to the player. The player's percept does what it does today: its `presence` is the tag on the event, and `filterEvents`, rewritten over `perceive`, picks the rendering or the blocked transform. `ISemanticEvent.presence` keeps its single field, now documented as the role holder's percept on the wire. Every other actor's percept, when `perceived`, goes to that actor's perception queue (D4). An actor's own act is not queued for it. Perception is asked when the batch passes the funnel, for every actor alike, which is the moment the player's presence is already fixed.
 
 **D4 — Each actor has a perception queue, drained on its turn.** The queue holds that actor's percepts in the order the funnel produced them. The actor phase drains every queue once, at its start. So an actor acts on everything it perceived since its last turn: the player's action of this turn, and whatever the actors, the later phases and the sound stage did after its last turn. There is no second observe pass and no ordering between NPCs to get right. The queues live in the actor phase's saved state, beside the behavior states `ActorTurnPlugin` already saves (`packages/engine/src/plugins/actor-turn-plugin.ts:100-111`), because a queue is non-empty at every turn boundary and belongs to actors with and without a character model. The engine hands the actor phase its queue accessor the way it hands it the execution entry (`packages/engine/src/game-engine.ts:530`), so `@sharpee/plugins` does not change. The drained lists travel as one field, `perceivedBy: (actorId: EntityId) => readonly Percept[]`, on `NpcTickContext` (stdlib) and on `TickContext` (character), beside `act`. A drain empties every queue, including the queue of an actor the phase does not run this turn: an actor that died or went inactive after being asked loses what it had perceived, and no queue outlives the turn it was drained in.
+
+> **Amended 2026-12-24 (David, session 3924a9: "approve the plan with your five picks").** The queues live in the world's own state, not in the actor phase's saved state. An undo restores the world and nothing else, so queues kept beside the behavior states would survive an undo with percepts from the undone turn. A queued percept holds the event as its producer made it, with only the turn and transaction stamps (and an id, if it had none) added.
 
 **D5 — A drained queue has two readers, and they read the same list.**
 
@@ -126,9 +130,15 @@ end after
 
 A TypeScript story says the same thing in a behavior: it finds the line in `ctx.perceived` and calls `addFact`. The clause fires for lines that are located events. Today that is a line said in a scene the player is in (`character.line.spoken`); a line between two NPCs is a sound only, and ADR-401 D6 makes every line a located event at its own landing.
 
+**Amended 2026-12-24** (David, session 3c5c43: "yes, all three approved, build phase 5", on the two questions and the listing below). Where this and D12's text above differ, this holds.
+
+- *Which event the clause listens to.* `character.line.spoken` is raised only for a line said on the speaker's own turn. The same line said as the answer to the player's ASK or TALK raises `character.scene.utterance`, as a line on the speaker's own turn does too. The clause fires for both, so it listens to `character.scene.utterance`, and to `character.scene.thread-parting`, the line a character says on breaking off a thread. Those events now name the speaker as their actor and the speaker's room as their location, where they named the player or nobody. The clause fires only for a conversation the player is in; a line between two characters waits for ADR-401. Some lines raise neither event and so never reach the clause: those of a speaker with no character model, those said while the player is still in a conversation with someone else, and a goal's line to someone with no character model (issue 1015). Another limit: an answer the loader hands back as an interceptor's effect keeps its speaker, and its location is where the player is, because the effect has no location field.
+- *How the loader reaches the service.* `StoryEngine` gains the read-only `getPerceptionService()`, taken up at engine-ready, so the story asks the service the engine asks.
+- *Unwritten slots.* `make <character> know <topic>` with no source is `told`, and with no confidence `believes`.
+
 ## On paper
 
-One scene, said twice, to test what the service offers. Vey and Orrin are in the Refectory with the player; Brannoc is in the Cloister next door; something lives in the dark Undercroft below. Neither listing has been compiled. Lines marked *new* exist only under this record or ADR-401.
+One scene, said twice, to test what the service offers. Vey and Orrin are in the Refectory with the player; Brannoc is in the Cloister next door; something lives in the dark Undercroft below. The Sharpee listing has not been compiled. The Chord listing is the one David approved on 2026-12-24, corrected for the Chord of that day; it compiles, and `packages/story-loader/tests/adr-400-perception-for-every-actor.test.ts` plays it. In it, Orrin's `after hearing vey-names-price` clause is new under D12.
 
 ### In Sharpee
 
@@ -215,17 +225,14 @@ create the Undercroft
   Black as a well.
 
 create the bell
+  a thing, singular
   in the Refectory
 
   A brass handbell.
 
-  ## Sight, as a condition: the visibility system's answer, for Orrin.
-  after the player taking it while Orrin can see the player
-    phrase orrin-frowns
-  end after
-
-  after the player taking it
+  after the player taking
     play sound tolling
+    phrase orrin-frowns when Orrin can see the player
   end after
 
 create Vey
@@ -242,13 +249,10 @@ create Orrin
 
   A lay brother on the far bench.
 
-  ## New under D12: Orrin perceives Vey's line, and the story says what
-  ## he learns from it.
   after hearing vey-names-price
     make Orrin know the price, told
   end after
 
-  ## Knowledge, as a condition: what Orrin perceived and kept.
   goal fetch-the-prior, medium
     active when Orrin knows the price
     move to the Cloister
@@ -261,9 +265,6 @@ create Brannoc
 
   The prior.
 
-  ## Hearing. Brannoc is marked `listener`. Under ADR-401 he hears the
-  ## bell from the Cloister only if the way to the Refectory is marked
-  ## for hearing; that mark's word is not yet chosen and is not written here.
   after hearing the tolling, once
     phrase brannoc-looks-up
   end after
@@ -291,6 +292,8 @@ define conversation the-bargain for Vey
     phrase vey-has-it
   beat:
     phrase vey-names-price
+  conclusion:
+    phrase vey-concluded
 end conversation
 
 define phrase vey-has-it
@@ -299,6 +302,10 @@ end phrase
 
 define phrase vey-names-price
   "Here is my price," says Vey.
+end phrase
+
+define phrase vey-concluded
+  "Then we've said it," says Vey.
 end phrase
 
 define phrase orrin-frowns

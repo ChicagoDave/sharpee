@@ -215,6 +215,38 @@ describe('createProseChannelRenderers', () => {
     expect(texts).toEqual(['You wait.\n\n[Barn] The owl hoots.']);
   });
 
+  it('hides an act the player did not perceive, and omniscient draws it (ADR-400 D9)', () => {
+    const packet = {
+      'game-message': [
+        { content: ['You wait.'] },
+        { content: ['Orrin takes the coin.'], presence: 'present', perceived: false, location: 'r_hall' },
+      ],
+    };
+    const layout = ['game-message', 'game-message'];
+
+    turn(build(), packet, layout);
+    expect([...slot.querySelectorAll('p')].map((p) => p.textContent)).toEqual(['You wait.']);
+
+    slot.replaceChildren();
+    turn(build({ presentation: { presence: 'omniscient' } }), packet, layout);
+    expect([...slot.querySelectorAll('p')].map((p) => p.textContent)).toEqual(['You wait.', '[r_hall] Orrin takes the coin.']);
+  });
+
+  it('counts only `false` as unperceived, whatever the presence', () => {
+    turn(
+      build(),
+      {
+        'game-message': [
+          { content: ['Text.'], presence: 'present', perceived: 'no' },
+          { content: ['Zero.'], presence: 'present', perceived: 0 },
+          { content: ['Unseen.'], presence: 'concealed', perceived: false },
+        ],
+      },
+      ['game-message', 'game-message', 'game-message'],
+    );
+    expect([...slot.querySelectorAll('p')].map((p) => p.textContent)).toEqual(['Text.', 'Zero.']);
+  });
+
   it('renders nothing for a turn that produced no prose', () => {
     const prose = build();
     turn(prose, {}, []);

@@ -1,7 +1,7 @@
 # Session Plan: A thing answers to both grammatical numbers (GH #836)
 
 **Created**: 2026-11-24
-**Plan Status**: ACTIVE
+**Plan Status**: DONE
 **Superseded by**: docs/work/ide-stable/plan-20261128-ide-stable.md
 **Overall scope**: A thing's name and aka words are matched only in the number they are written in: `examine candle` fails on a thing named "candles", and `examine support posts` fails on a "support post". This plan measures the gap, records the decision on where the other number comes from (ADR-409, with David, before any `packages/` edit), then teaches the one noun matcher both numbers and brings the lens, the World Index and the records into line with it.
 **Bounded contexts touched**: Naming (world-model identity: the naming surface and the one noun matcher), Language (lang-en-us's word table and English number), Parsing (parser-en-us's noun rank, stdlib's validator), World Index (world-index and Chord Writer's Incomplete view), Testing Intelligence (the examinable lens and `test-stories/`)
@@ -363,5 +363,11 @@
   - `./repokit protocol --check` is fresh.
   - The SharpeeIDE scheme reports TEST SUCCEEDED, and PaneHost.Tests passes.
   - `gh issue view 836 --json state` reads CLOSED.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-11-28)
+- **Demonstrated**: 2026-12-24, session 3924a9, on main at `02c32b18d`, with the CLI bundle built 2026-12-21 and no package source changed since.
+  - `./sharpee lens examinable test-stories/scullery --seed 42` printed two Singular/plural findings, each with its fix: "mice" (write `singular of mice`) and "bunch" (add `bunch` to aka).
+  - `./repokit protocol`, `grammar`, `manifest` and `aliases`, each with `--check`, exited 0.
+  - `pnpm exec turbo run test:ci --continue`: "Tasks: 74 successful, 74 total". `pnpm test:scripts`: 195 passed. The Testing page's suite: 386 passed, with AC-12's test in `lens-real-path.test.ts`. PaneHost.Tests, its variables set: 1349 of 1349.
+  - The Dungeo chain printed "949 passed"; the unit transcripts at seed 42 printed "1715 passed, 10 failed, 10 expected failures, 2 skipped, 2 transcript error(s)", which are the baseline's counts. The six test stories that have trees exited 0 under `./sharpee test`.
+  - Not run: the SharpeeIDE scheme. The Swift app was retired on 2026-12-04, after this phase was written.
+  - #839 was already closed; #836 is closed with this phase.
+- **Status**: DONE

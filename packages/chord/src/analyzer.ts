@@ -85,6 +85,7 @@ import {
   StateName,
   Statement,
   WearStmt,
+  KnowStmt,
   StoryFile,
   TextMarker,
   TextValue,
@@ -96,7 +97,7 @@ import {
   CoordinatesExpr,
   TopicRow,
 } from './ast.js';
-import { capabilityKeyOf, CHANGE_STATE_PAIRINGS, CLIENT_CAPABILITY_FLAGS, EVENT_VERBS, TAILED_EVENT_VERBS, MESSAGE_OVERRIDE_ALIASES, PLATFORM_STATE_PAIRS, PRONOUN_CASES, PRONOUN_WORDS, SCOPE_REQUIREMENT_PREDICATES, STARTS_STATE_PAIRINGS, STATE_ADJECTIVES, TRAIT_ADJECTIVES } from './catalog.js';
+import { capabilityKeyOf, CHANGE_STATE_PAIRINGS, CLIENT_CAPABILITY_FLAGS, EVENT_VERBS, MESSAGE_OVERRIDE_ALIASES, PLATFORM_STATE_PAIRS, PRONOUN_CASES, PRONOUN_WORDS, SCOPE_REQUIREMENT_PREDICATES, STARTS_STATE_PAIRINGS, STATE_ADJECTIVES, TRAIT_ADJECTIVES } from './catalog.js';
 import { STDLIB_MANIFEST } from './stdlib-manifest.js';
 import { expandReadings, lowerParts, renderPattern, samePatternShape, seatTable, type LowerableAction, type SeatProblem, type SeatTable } from './patterns.js';
 import type { PatternElement } from '@sharpee/if-domain';
@@ -2885,6 +2886,7 @@ export class Analyzer {
             case 'move':
             case 'wear':
             case 'take-off':
+            case 'know':
             case 'act':
             case 'remove':
             case 'award':
@@ -4274,6 +4276,7 @@ export class Analyzer {
         case 'move':
         case 'wear':
         case 'take-off':
+        case 'know':
         case 'act':
         case 'remove':
         case 'award':
@@ -5561,13 +5564,14 @@ export class Analyzer {
   }
 
   /**
-   * Classify `knows`/`thinks` comma slots (order-free): a source word, a
+   * Classify the comma slots of a `knows` or `thinks` line or a `make … know`
+   * statement (order-free): a source word, a
    * confidence word, at most one of each. Reports per-slot diagnostics;
    * `ok: false` means the line should not emit.
    */
   private classifyKnowledgeSlots(
     slots: Array<{ word: string; span: Span }>,
-    construct: 'knows' | 'thinks',
+    construct: 'knows' | 'thinks' | 'know',
   ): { source?: string; confidence?: string; confided?: boolean; ok: boolean } {
     let source: string | undefined;
     let confidence: string | undefined;
@@ -5796,6 +5800,52 @@ export class Analyzer {
     return name;
   }
 
+  /**
+   * ADR-400 D12: `after hearing <phrase-key>`, a character's reaction to a
+   * line said in a conversation. The one who hears is the block's owner, who
+   * needs no `listener`: any sense that brings the line will do. Reports each
+   * breach once.
+   *
+   * @param clause the clause, whose head names a line
+   * @param heard the key as written
+   * @param scope the clause's scope
+   */
+  private checkHeardLine(clause: OnClause, heard: { key: string; span: Span }, scope: Scope): void {
+    if (clause.clauseKind === 'on') {
+      this.diagnostics.error(
+        'analysis.hearing-after-only',
+        `\`on hearing\` would refuse a line that has already been said — react with \`after hearing ${heard.key}\`.`,
+        clause.actionSpan,
+      );
+      return;
+    }
+    if (clause.actor) {
+      this.diagnostics.error(
+        'analysis.hearing-actor',
+        `\`after ${valueExprText(clause.actor)} hearing …\` — the one who hears is this block's owner; write \`after hearing ${heard.key}\` in that character's block.`,
+        clause.actionSpan,
+      );
+      return;
+    }
+    if (this.assets.get(heard.key)?.kind === 'sound' && !this.phrases.get(DEFAULT_LOCALE)?.has(heard.key)) {
+      this.diagnostics.error(
+        'analysis.hearing-needs-article',
+        `\`after hearing ${heard.key}\` — name the sound with its article: \`after hearing the ${heard.key}\`.`,
+        clause.span,
+      );
+      return;
+    }
+    if (!scope.owner || !isActorSymbol(scope.owner)) {
+      this.diagnostics.error(
+        'analysis.hearing-line-not-person',
+        `\`after hearing ${heard.key}\` — only a person takes in a line someone says. Put the clause in the player's or a character's block.`,
+        clause.span,
+      );
+      return;
+    }
+    this.requirePhrase(heard.key, heard.span);
+  }
+
   private checkBareCounterpartName(clause: OnClause): boolean {
     if (clause.actor === null || clause.actor.kind !== 'ref' || clause.counterpart) return false;
     const actorWords = clause.actor.ref.words;
@@ -5814,15 +5864,6 @@ export class Analyzer {
     // ADR-374 D6: the hearer is the block's owner, whatever it is — a person
     // or a device; resolveHeardSound owns this head's rules.
     if (clause.action === 'hearing') return null;
-    // `after hearing klaxon` reads `hearing` as the actor; name the form.
-    if (clause.actor && TAILED_EVENT_VERBS.has(valueExprText(clause.actor).toLowerCase())) {
-      this.diagnostics.error(
-        'analysis.hearing-needs-article',
-        `\`${clause.clauseKind} ${valueExprText(clause.actor)} ${clause.action}\` — name the sound with its article: \`after hearing the ${clause.action}\`.`,
-        clause.span,
-      );
-      return null;
-    }
     const owner = scope.owner;
     const explicit = `${clause.clauseKind} the player ${clause.action}`;
 
@@ -5932,7 +5973,8 @@ export class Analyzer {
     // ADR-374 D6: a listener's `after hearing the <sound>` names a declared
     // sound in its tail, not an entity — resolved here, never as a counterpart.
     const isHearing = clause.action === 'hearing' && clause.binding !== 'every-turn';
-    const sound = isHearing ? this.resolveHeardSound(clause) : undefined;
+    if (isHearing && clause.heardLine) this.checkHeardLine(clause, clause.heardLine, scope);
+    const sound = isHearing && !clause.heardLine ? this.resolveHeardSound(clause) : undefined;
     const isCounterpartAction = STDLIB_MANIFEST.counterpartActions.has(`if.action.${clause.action}`);
     let valueTail = clause.valueTail ?? undefined;
     let counterpartExpr = isHearing ? null : clause.counterpart ?? null;
@@ -5980,6 +6022,8 @@ export class Analyzer {
       ...(valueTail ? { valueTail } : {}),
       ...(counterpartId ? { counterpart: counterpartId } : {}),
       ...(sound ? { sound } : {}),
+      // Kept on a refused head too, so no later check takes it for a sound's.
+      ...(clause.heardLine ? { line: clause.heardLine.key } : {}),
       condition,
       ordering: clause.ordering,
       routing,
@@ -6027,6 +6071,7 @@ export class Analyzer {
         case 'move':
         case 'wear':
         case 'take-off':
+        case 'know':
         case 'act':
         case 'remove':
         case 'award':
@@ -6325,6 +6370,26 @@ export class Analyzer {
       return dead;
     }
     return { kind: stmt.kind, actor, item, stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope), span: stmt.span };
+  }
+
+  /**
+   * ADR-400 D12: `make <character> know <topic>`. The topic is keyed as the
+   * `knows` line keys it, and the slots are that line's, minus `confided`. An
+   * unwritten source is `told` and an unwritten confidence `believes`, what a
+   * told topic carries. That the character has a model is `validateIR`'s.
+   */
+  private resolveKnowStatement(stmt: KnowStmt, scope: Scope): IRStatement {
+    this.checkTheoryOfMind(stmt.topic, 'knows');
+    const { source, confidence } = this.classifyKnowledgeSlots(stmt.slots, 'know');
+    return {
+      kind: 'know',
+      character: this.resolveEntityValue(stmt.character, scope),
+      topic: normalizeTopic(stmt.topic.words.join(' ')),
+      source: source ?? 'told',
+      confidence: confidence ?? 'believes',
+      stmtWhen: this.resolveStmtWhen(stmt.stmtWhen, scope),
+      span: stmt.span,
+    };
   }
 
   private resolveStatement(stmt: Statement, scope: Scope, path: string): IRStatement {
@@ -6718,6 +6783,8 @@ export class Analyzer {
       case 'wear':
       case 'take-off':
         return this.resolveWearStatement(stmt, scope);
+      case 'know':
+        return this.resolveKnowStatement(stmt, scope);
       case 'act':
         return this.resolveActStatement(stmt, scope);
       case 'award': {

@@ -4,7 +4,8 @@
  * The first engine-ready step. The runtime reads the turn from the
  * engine's live counter and performs acting statements through the
  * engine's execution entry; the evaluator reads the client's negotiated
- * capabilities and draws on the engine's session random service. When
+ * capabilities and draws on the engine's session random service. A clause
+ * about a spoken line asks the engine's perception service who took it in. When
  * any acting statement defers its narration, one flush plugin registers
  * first of the story reactions, so an act narrates right after the
  * report that caused it.
@@ -18,6 +19,7 @@
  * - ADR-216 — `client has` reads the live capability source.
  * - ADR-326 D6 — the adjacent-room draw uses the engine's random service.
  * - ADR-329 D4 — acting statements run through the engine's execution entry.
+ * - ADR-400 D12 — who perceives a line is the engine's one service's answer.
  * - ADR-332 — the story-reactions band leads; the flush is its first plugin.
  */
 import type { StoryEngine } from '@sharpee/engine';
@@ -27,7 +29,7 @@ import type { BuildContext } from '../context.js';
 
 /**
  * The `engine-seams` step: turn provider, capabilities, random service,
- * execution entry, and the acted-events flush when narration is deferred.
+ * execution entry, perception service, and the acted-events flush when narration is deferred.
  * @param story the build context
  * @param _world the built world (unused; the seams are engine-side)
  * @param engine the story-facing engine role
@@ -55,6 +57,7 @@ export function wireEngineSeams(story: BuildContext, _world: WorldModel, engine:
   // actor phase (ADR-332: the story-reactions band leads) — so the act narrates immediately after the report
   // that caused it. Acts fired inside scheduler daemons drain on the tick.
   story.runtime.setExecutionEntry(engine.executeAsActor.bind(engine));
+  story.runtime.setPerceptionService(engine.getPerceptionService());
   if (story.runtime.hasDeferredNarration()) {
     engine.getPluginRegistry().register({
       id: 'chord.acted-events',

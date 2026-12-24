@@ -130,6 +130,14 @@ export type {
   ThreadContinuability
 } from './scene-wire.js';
 
+// A line said in a conversation (ADR-400 D12): who said it, where, to whom.
+export {
+  spokenLineEntities,
+  spokenLineOf,
+  SPOKEN_LINE_EVENTS,
+  type SpokenLine
+} from './spoken-line.js';
+
 // Interceptor helpers
 export {
   findTraitWithInterceptor,

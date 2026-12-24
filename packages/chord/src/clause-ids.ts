@@ -55,6 +55,7 @@ export interface ClauseHeadFields {
   valueTail?: string;
   counterpart?: string;
   sound?: string;
+  line?: string;
 }
 
 /** The word the id and the spoken form use for a head's actor. */
@@ -78,12 +79,14 @@ function actorWord(actor: IRValue | null): string | undefined {
  */
 export function clauseHeadWordsOf(clause: ClauseHeadFields): ClauseHeadWords {
   const actor = actorWord(clause.actor);
+  // A sound heard and a line heard stand in the same place in a head.
+  const heard = clause.sound ?? clause.line;
   return {
     clauseKind: clause.clauseKind,
     action: clause.action,
     ...(actor === undefined ? {} : { actor }),
     ...(clause.role === null ? {} : { role: clause.role }),
-    ...(clause.sound === undefined ? {} : { sound: clause.sound }),
+    ...(heard === undefined ? {} : { sound: heard }),
     ...(clause.valueTail === undefined ? {} : { valueTail: clause.valueTail }),
     ...(clause.counterpart === undefined ? {} : { counterpart: clause.counterpart }),
   };

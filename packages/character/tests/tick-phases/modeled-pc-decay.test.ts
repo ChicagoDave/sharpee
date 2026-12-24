@@ -7,6 +7,7 @@
 
 import { describe, it, expect, beforeEach } from 'vitest';
 import { unexpectedAct } from "./scaffold-entry";
+import { nothingPerceived } from './perceived';
 import {
   WorldModel,
   IFEntity,
@@ -52,6 +53,7 @@ describe('modeled PC in the character-model phase', () => {
       playerLocation: room.id,
       playerId: player.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
   }
 
@@ -100,6 +102,7 @@ describe('modeled PC in the character-model phase', () => {
       playerLocation: room.id,
       playerId: bare.id,
       act: unexpectedAct,
+      perceivedBy: nothingPerceived,
     });
 
     expect(events).toEqual([]);

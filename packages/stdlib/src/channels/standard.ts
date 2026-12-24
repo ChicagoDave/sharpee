@@ -137,6 +137,7 @@ export function toProseEntry(block: {
   tight?: boolean;
   className?: string;
   presence?: ProseEntry['presence'];
+  perceived?: boolean;
   location?: string;
   source?: IBlockSource;
 }): ProseEntry {
@@ -147,6 +148,7 @@ export function toProseEntry(block: {
     // ADR-328 D3: the presence tag rides the wire with the entry — the
     // client decides what to show, so the channel never drops on it.
     ...(block.presence ? { presence: block.presence } : {}),
+    ...(block.perceived === false ? { perceived: false } : {}),
     ...(block.location ? { location: block.location } : {}),
     // ADR-333 D1: provenance rides the wire with the entry; the client
     // resolves the id, the channel never drops it. The facts (who, about

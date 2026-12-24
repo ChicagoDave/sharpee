@@ -85,6 +85,15 @@ export interface ISemanticEvent {
   presence?: Presence;
 
   /**
+   * `false` when the player was where this event happened and did not
+   * perceive it: another actor's act in the dark, or by someone hidden
+   * (ADR-400 D9). Set by the enrichment funnel beside `presence`, never by
+   * a producer, and never on the player's own acts. Absent otherwise. The
+   * event stays in the turn; the client decides whether to show it.
+   */
+  perceived?: boolean;
+
+  /**
    * Whether the world has reacted to this event: stamped by the engine's
    * one door for applying events (`withWorldReactions`) on each event it
    * applies and each reaction it produces. A later stage that delivers the
