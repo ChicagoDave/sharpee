@@ -5,7 +5,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CommandValidator } from '../src/validation/command-validator';
 import { StandardActionRegistry } from '../src/actions/registry';
-import { WorldModel, AuthorModel, IFEntity, TraitType, EntityType, ActorTrait, ContainerTrait, IdentityTrait, EdibleTrait, RoomTrait, OpenableTrait, DoorTrait, SoundingTrait } from '@sharpee/world-model';
+import { Direction, WorldModel, AuthorModel, IFEntity, TraitType, EntityType, ActorTrait, ContainerTrait, IdentityTrait, EdibleTrait, RoomTrait, OpenableTrait, DoorTrait, SoundingTrait } from '@sharpee/world-model';
 import { StandardScopeResolver } from '../src/scope/scope-resolver';
 import { ScopeLevel } from '../src/scope/types';
 import { takingAction } from '../src/actions/standard/taking/taking';
@@ -227,6 +227,7 @@ describe('Scope Integration Tests', () => {
       passage.add(new DoorTrait({ room1: room.id, room2: nextRoom.id }));
       passage.add(new OpenableTrait({ isOpen: true }));
       author.moveEntity(passage.id, room.id);
+      world.connectRooms(room.id, nextRoom.id, Direction.NORTH, passage.id, { audible: true });
       
       // Create a loud chime in the next room (avoiding "bell" vs "doorbell" confusion)
       const chime = author.createEntity('chime', EntityType.OBJECT);
@@ -298,12 +299,9 @@ describe('Scope Integration Tests', () => {
       expect(valueOf(result).directObject?.entity.name).toBe('cheese');
     });
     
-    it('should resolve entity behind closed door at AWARE scope (sound passes through)', () => {
-      // Smelling's directObjectScope is AWARE. The scope resolver's
-      // canHear() returns true even through closed doors (sound is
-      // muffled but not blocked). So the cheese is findable at AWARE
-      // scope. The smelling action's validate phase then handles the
-      // "too far to smell" rejection for different rooms.
+    it('should not find a thing to smell behind a closed door', () => {
+      // Smelling asks for AWARE scope: what can be smelled or heard. The
+      // cheese makes no sound, and its smell stops at the door.
       const nextRoom = author.createEntity('Kitchen', EntityType.ROOM);
       nextRoom.add(new RoomTrait());
 
@@ -338,9 +336,7 @@ describe('Scope Integration Tests', () => {
 
       const result = validator.validate(command);
 
-      // Cheese is findable at AWARE scope (canHear returns true through closed doors)
-      expect(result.success).toBe(true);
-      expect(valueOf(result).directObject?.entity.name).toBe('cheese');
+      expect(result.success).toBe(false);
     });
   });
   

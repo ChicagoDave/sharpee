@@ -5,10 +5,12 @@
  *
  * Closes the loop between `emitSound` (authoring API; Step 6.1) and the
  * `audibility` channel (Phase 5). For each `ISound` buffered during a
- * turn, the dispatcher walks every entity carrying `ListenerTrait`,
- * calls `propagate(sound, listenerId, world, timestamp)`, and emits one
+ * turn, the dispatcher takes the hearers it could reach
+ * (`HearingBehavior.hearersInReach`, ADR-401 D2), calls
+ * `propagate(sound, listenerId, world, timestamp)` for each, and emits one
  * `sound.audibility.heard` `ISemanticEvent` per (sound × listener) pair
- * that produced a non-null `IAudibilityEvent`.
+ * that produced a non-null `IAudibilityEvent`. With no hearer in reach it
+ * propagates nothing.
  *
  * The dispatcher is pure: same buffer + same world state + same
  * timestamp → same event array. Listeners are processed in entity-id
@@ -27,7 +29,7 @@
 
 import { createEvent, type ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, type IAudibilityEvent, type ISound } from '@sharpee/if-domain';
-import { TraitType, type IFEntity, type WorldModel } from '@sharpee/world-model';
+import { HearingBehavior, type WorldModel } from '@sharpee/world-model';
 import { propagate as defaultPropagate } from './propagation.js';
 
 /**
@@ -65,7 +67,7 @@ export class SoundDispatcher {
   }
 
   /**
-   * Dispatch every buffered sound to every listener.
+   * Dispatch every buffered sound to every hearer it could reach.
    *
    * @param buffer    The per-turn sound buffer; iterated in insertion
    *                  order. May be empty (quiet turn).
@@ -86,19 +88,10 @@ export class SoundDispatcher {
     world: WorldModel,
     timestamp: number,
   ): ISemanticEvent[] {
-    if (buffer.length === 0) return [];
-
-    const listeners = world
-      .findByTrait(TraitType.LISTENER)
-      .slice()
-      .sort((a: IFEntity, b: IFEntity) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-
-    if (listeners.length === 0) return [];
-
     const events: ISemanticEvent[] = [];
 
     for (const sound of buffer) {
-      for (const listener of listeners) {
+      for (const listener of HearingBehavior.hearersInReach(sound.sourceLocation, world)) {
         const audibility = this.propagate(sound, listener.id, world, timestamp);
         if (!audibility) continue;
         events.push(buildAudibilityEvent(audibility, listener.id));

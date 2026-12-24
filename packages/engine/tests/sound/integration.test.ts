@@ -146,9 +146,9 @@ class TapestryStory implements Story {
 
     this._rooms = { parlor, hall, library };
 
-    // Open exit Parlor ↔ Hall (no door → exit cost 1).
-    RoomBehavior.setExit(parlor, 'north', hall.id);
-    RoomBehavior.setExit(hall, 'south', parlor.id);
+    // Open exit Parlor ↔ Hall, marked audible (no door → exit cost 1).
+    RoomBehavior.setExit(parlor, 'north', hall.id, undefined, true);
+    RoomBehavior.setExit(hall, 'south', parlor.id, undefined, true);
 
     // Tapestry — placed in Hall before the wall references it as an
     // obstructor (createWall validates the obstructor is located in the

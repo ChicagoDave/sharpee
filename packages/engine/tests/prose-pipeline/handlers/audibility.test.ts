@@ -180,4 +180,26 @@ describe('handleAudibilityHeard', () => {
     expect(handleAudibilityHeard(heard('thud'), makeContext(provider))[0].content).toEqual(['You hear thud.']);
     expect(handleAudibilityHeard(heard('catch'), makeContext(provider))).toEqual([]);
   });
+
+  it('a kind with a line for each place is told by where it was heard, at any tier', () => {
+    const templates: Record<string, string> = {
+      'sound.heard.bell.own-room': 'The bell tolls over you.',
+      'sound.heard.bell.another-room': 'A bell tolls somewhere.',
+      'sound.heard.gong.own-room': 'The gong booms.',
+      'sound.heard.gong.another-room': '',
+      'sound.heard.default.full': 'You hear {kind}.',
+    };
+    const provider = { ...makeProvider(templates), getTemplate: (id: string) => templates[id] };
+    const heard = (kind: string, targetRoomId: string, audibilityTier: string) =>
+      handleAudibilityHeard(makeEvent('sound.audibility.heard', {
+        sourceRoomId: 'r1', targetRoomId, sourceEntityId: 'e1', kind, volumeTier: 'normal', audibilityTier, timestamp: 8,
+      }), makeContext(provider)).map((block) => block.content);
+
+    for (const tier of ['full', 'muffled', 'fragments', 'presence-only']) {
+      expect(heard('bell', 'r1', tier)).toEqual([['The bell tolls over you.']]);
+      expect(heard('bell', 'r2', tier)).toEqual([['A bell tolls somewhere.']]);
+    }
+    expect(heard('gong', 'r1', 'full')).toEqual([['The gong booms.']]);
+    expect(heard('gong', 'r2', 'full')).toEqual([]);
+  });
 });

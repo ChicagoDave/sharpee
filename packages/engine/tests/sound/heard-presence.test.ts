@@ -67,8 +67,8 @@ class BellStory implements Story {
     this.hall = world.createEntity('Hall', 'room');
     this.hall.add(new RoomTrait());
     this.hall.add(new IdentityTrait({ name: 'Hall', article: 'the' }));
-    RoomBehavior.setExit(this.parlor, 'north', this.hall.id);
-    RoomBehavior.setExit(this.hall, 'south', this.parlor.id);
+    RoomBehavior.setExit(this.parlor, 'north', this.hall.id, undefined, true);
+    RoomBehavior.setExit(this.hall, 'south', this.parlor.id, undefined, true);
 
     this.bell = world.createEntity('bell', 'object');
     this.bell.add(new IdentityTrait({ name: 'bell', article: 'the' }));

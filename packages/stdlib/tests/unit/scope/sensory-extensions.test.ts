@@ -4,7 +4,7 @@
  */
 
 import { describe, test, expect, beforeEach } from 'vitest';
-import { WorldModel, AuthorModel, TraitType, IFEntity, EntityType, IdentityTrait, RoomTrait, LightSourceTrait, ActorTrait, ContainerTrait, DoorTrait, OpenableTrait, EdibleTrait, ScentTrait, SoundingTrait } from '@sharpee/world-model';
+import { Direction, WorldModel, AuthorModel, TraitType, IFEntity, EntityType, IdentityTrait, RoomTrait, LightSourceTrait, ActorTrait, ContainerTrait, DoorTrait, OpenableTrait, EdibleTrait, ScentTrait, SoundingTrait } from '@sharpee/world-model';
 import { StandardScopeResolver } from '../../../src/scope/scope-resolver';
 import { ScopeLevel } from '../../../src/scope/types';
 import { TEST_MARKER_TRAIT } from '../../test-utils';
@@ -60,13 +60,14 @@ describe('Sensory Extensions', () => {
       expect(resolver.getScope(player, radio)).toBe(ScopeLevel.REACHABLE);
     });
 
-    test('should hear through open doors', () => {
+    test('should hear through an open door on a marked way', () => {
       // Create door connecting the rooms
       const door = author.createEntity(EntityType.DOOR, EntityType.DOOR);
       door.add(new DoorTrait({ room1: room.id, room2: hallway.id }));
       door.add(new OpenableTrait({ isOpen: true }));
       // Door must be placed in one of the rooms
       author.moveEntity(door.id, room.id);
+      world.connectRooms(room.id, hallway.id, Direction.EAST, door.id, { audible: true });
 
       const npc = author.createEntity('Bob', EntityType.ACTOR);
       npc.add(new ActorTrait());
@@ -78,13 +79,14 @@ describe('Sensory Extensions', () => {
       expect(resolver.getScope(player, npc)).toBe(ScopeLevel.AWARE);
     });
 
-    test('should hear through closed doors (muffled)', () => {
+    test('should hear through a closed door on a marked way', () => {
       // Create closed door
       const door = author.createEntity(EntityType.DOOR, EntityType.DOOR);
       door.add(new DoorTrait({ room1: room.id, room2: hallway.id }));
       door.add(new OpenableTrait({ isOpen: false }));
       // Place door in one of the rooms
       author.moveEntity(door.id, room.id);
+      world.connectRooms(room.id, hallway.id, Direction.EAST, door.id, { audible: true });
 
       const npc = author.createEntity('Bob', EntityType.ACTOR);
       npc.add(new ActorTrait());
@@ -93,6 +95,21 @@ describe('Sensory Extensions', () => {
 
       expect(resolver.canHear(player, npc)).toBe(true);
       expect(resolver.getScope(player, npc)).toBe(ScopeLevel.AWARE);
+    });
+
+    test('should not hear through an open door on an unmarked way (ADR-401 D1)', () => {
+      const door = author.createEntity(EntityType.DOOR, EntityType.DOOR);
+      door.add(new DoorTrait({ room1: room.id, room2: hallway.id }));
+      door.add(new OpenableTrait({ isOpen: true }));
+      author.moveEntity(door.id, room.id);
+      world.connectRooms(room.id, hallway.id, Direction.EAST, door.id);
+
+      const radio = author.createEntity('radio', EntityType.OBJECT);
+      radio.add(new IdentityTrait({ name: 'radio' }));
+      author.moveEntity(radio.id, hallway.id);
+
+      expect(resolver.canHear(player, radio)).toBe(false);
+      expect(resolver.getScope(player, radio)).toBe(ScopeLevel.UNAWARE);
     });
 
     test('should not hear in unconnected rooms', () => {
@@ -119,6 +136,7 @@ describe('Sensory Extensions', () => {
       door.add(new OpenableTrait({ isOpen: false }));
       // Place door in one of the rooms
       author.moveEntity(door.id, room.id);
+      world.connectRooms(room.id, hallway.id, Direction.EAST, door.id, { audible: true });
 
       const npc = author.createEntity('Bob', EntityType.ACTOR);
       npc.add(new ActorTrait());

@@ -14,7 +14,7 @@
  */
 
 import { type ISemanticEvent, type Presence } from '@sharpee/core';
-import { IFEntity, type IWorldModel, TraitType, VisibilityBehavior, WorldModel } from '@sharpee/world-model';
+import { IFEntity, type IWorldModel, TraitType, HearingBehavior, VisibilityBehavior, WorldModel } from '@sharpee/world-model';
 import { SOUND_EVENT_TYPES } from '@sharpee/if-domain';
 import { SENSE_PRECEDENCE } from '@sharpee/if-services';
 
@@ -275,15 +275,15 @@ export class PerceptionService implements IPerceptionService {
   }
 
   /**
-   * Check if actor can hear. Currently always true (future extension point).
+   * Whether an actor hears what is at a place: a room, or a thing
+   * (ADR-401 D5). Only a hearer does.
    */
   private canHear(
-    _actor: IFEntity,
-    _location: IFEntity,
-    _world: IWorldModel
+    actor: IFEntity,
+    location: IFEntity,
+    world: IWorldModel
   ): boolean {
-    // Future: check deafness trait, earplugs, etc.
-    return true;
+    return HearingBehavior.canHear(actor, location, world as WorldModel);
   }
 
   /**

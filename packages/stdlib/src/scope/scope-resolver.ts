@@ -13,7 +13,7 @@
  * evaluation during parsing).
  */
 
-import { IFEntity, WorldModel, TraitType, OpenableTrait, DoorTrait, VisibilityBehavior, ScentTrait, SoundingTrait, LightSourceTrait } from '@sharpee/world-model';
+import { IFEntity, WorldModel, TraitType, HearingBehavior, SmellBehavior, VisibilityBehavior } from '@sharpee/world-model';
 import { ScopeLevel, ScopeResolver } from './types.js';
 
 /**
@@ -114,92 +114,20 @@ export class StandardScopeResolver implements ScopeResolver {
   }
 
   /**
-   * Check if actor can hear the target
+   * Check if actor can hear the target.
+   * Delegates to HearingBehavior, the platform's one hearing definition
+   * (ADR-401 D5): the delivery of a sound asks the same rule.
    */
   canHear(actor: IFEntity, target: IFEntity): boolean {
-    // Can't hear if no location
-    const actorLocation = this.world.getLocation(actor.id);
-    const targetLocation = this.world.getLocation(target.id);
-    
-    if (!actorLocation || !targetLocation) {
-      return false;
-    }
-
-    // Get rooms
-    const actorRoom = this.getContainingRoom(actor.id);
-    const targetRoom = this.getContainingRoom(target.id);
-    
-    if (!actorRoom || !targetRoom) {
-      return false;
-    }
-
-    // Same room - check if sound is blocked by containers
-    if (actorRoom.id === targetRoom.id) {
-      // Check if target is in a closed container that blocks sound
-      if (this.isInClosedContainer(target.id)) {
-        // Only a loud thing escapes a closed container: `raised` or above on
-        // ADR-172's scale (ADR-392 D5).
-        const tier = target.getTrait(SoundingTrait)?.tier;
-        return tier === 'raised' || tier === 'shouting';
-      }
-      return true;
-    }
-
-    // Check if rooms are connected by an open door
-    const connection = this.getRoomConnection(actorRoom, targetRoom);
-    if (connection) {
-      // Open doors allow full sound
-      if (connection.isOpen) {
-        return true;
-      }
-      // Closed doors muffle but don't block sound
-      return true;
-    }
-
-    // TODO: Check for thin walls or other sound conductors
-    // For now, sound doesn't travel between unconnected rooms
-    return false;
+    return HearingBehavior.canHear(actor, target, this.world);
   }
 
   /**
-   * Check if actor can smell the target
+   * Check if actor can smell the target.
+   * Delegates to SmellBehavior, the platform's one smell definition.
    */
   canSmell(actor: IFEntity, target: IFEntity): boolean {
-    // Can't smell if no location
-    const actorLocation = this.world.getLocation(actor.id);
-    const targetLocation = this.world.getLocation(target.id);
-    
-    if (!actorLocation || !targetLocation) {
-      return false;
-    }
-
-    // Get rooms
-    const actorRoom = this.getContainingRoom(actor.id);
-    const targetRoom = this.getContainingRoom(target.id);
-    
-    if (!actorRoom || !targetRoom) {
-      return false;
-    }
-
-    // Same room - check if scent is blocked by containers
-    if (actorRoom.id === targetRoom.id) {
-      // Closed containers block most scents
-      if (this.isInClosedContainer(target.id)) {
-        // Only a strong scent escapes a closed container (ADR-392 D5).
-        return target.getTrait(ScentTrait)?.strength === 'strong';
-      }
-      return this.hasScent(target);
-    }
-
-    // Check if rooms are connected and air can flow
-    const connection = this.getRoomConnection(actorRoom, targetRoom);
-    if (connection && connection.isOpen) {
-      // Open connections allow scent to travel
-      return this.hasScent(target);
-    }
-
-    // Scent doesn't travel through closed doors or unconnected rooms
-    return false;
+    return SmellBehavior.canSmell(actor, target, this.world);
   }
 
   /**
@@ -355,110 +283,6 @@ export class StandardScopeResolver implements ScopeResolver {
     }
 
     return null;
-  }
-
-
-  /**
-   * Check if two rooms are connected by a door
-   */
-  private getRoomConnection(room1: IFEntity, room2: IFEntity): { isOpen: boolean } | null {
-    // Get all entities in both rooms
-    const room1Entities = this.world.getAllEntities().filter(e => 
-      this.world.getLocation(e.id) === room1.id
-    );
-    const room2Entities = this.world.getAllEntities().filter(e => 
-      this.world.getLocation(e.id) === room2.id
-    );
-    
-    // Look for doors that connect these rooms
-    const checkDoors = (entities: IFEntity[]) => {
-      for (const entity of entities) {
-        if (entity.has(TraitType.DOOR)) {
-          const doorTrait = entity.get(DoorTrait);
-          if (!doorTrait) continue;
-          // Check if this door connects our two rooms
-          if ((doorTrait.room1 === room1.id && doorTrait.room2 === room2.id) ||
-              (doorTrait.room1 === room2.id && doorTrait.room2 === room1.id)) {
-            // Found a connecting door, check if it's open
-            if (entity.has(TraitType.OPENABLE)) {
-              const openable = entity.get(OpenableTrait);
-              return { isOpen: openable?.isOpen ?? false };
-            }
-            // Door without openable trait is always open
-            return { isOpen: true };
-          }
-        }
-      }
-      return null;
-    };
-    
-    // Check doors in both rooms
-    const result = checkDoors(room1Entities);
-    if (result) return result;
-    
-    return checkDoors(room2Entities);
-  }
-
-  /**
-   * Check if an entity has a scent
-   */
-  private hasScent(entity: IFEntity): boolean {
-    // A declared scent, at any strength (ADR-392 D5)
-    if (entity.has(TraitType.SCENT)) {
-      return true;
-    }
-
-    // Food items have scent
-    if (entity.has(TraitType.EDIBLE)) {
-      return true;
-    }
-    
-    // Actors have scent
-    if (entity.has(TraitType.ACTOR)) {
-      return true;
-    }
-
-    // A lit light source smells of burning — the smelling action has always
-    // reported it, so the scope set it reads must admit it (#668)
-    if (entity.getTrait(LightSourceTrait)?.isLit === true) {
-      return true;
-    }
-
-    return false;
-  }
-
-
-  /**
-   * Check if entity is inside any closed container
-   */
-  private isInClosedContainer(entityId: string): boolean {
-    let current = entityId;
-    let maxDepth = 10;
-
-    while (current && maxDepth-- > 0) {
-      const location = this.world.getLocation(current);
-      if (!location) return false;
-
-      const container = this.world.getEntity(location);
-      if (!container) return false;
-
-      // If we reach a room, we're not in a closed container
-      if (container.has(TraitType.ROOM)) {
-        return false;
-      }
-
-      // Check if this is a closed container
-      if (container.has(TraitType.CONTAINER) && container.has(TraitType.OPENABLE)) {
-        const openable = container.getTrait(OpenableTrait);
-        if (openable && !openable.isOpen) {
-          return true;
-        }
-      }
-
-      current = location;
-    }
-
-    return false;
   }
 }
 

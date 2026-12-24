@@ -12,7 +12,7 @@
 import { describe, test, expect, beforeEach } from 'vitest';
 import { listeningAction } from '../../../src/actions/standard/listening';
 import { IFActions } from '../../../src/actions/constants';
-import { TraitType, ContainerTrait, SwitchableTrait, EdibleTrait, SoundingTrait, OpenableTrait, RoomTrait, DoorTrait, type IFEntity, type WorldModel } from '@sharpee/world-model';
+import { Direction, TraitType, ContainerTrait, SwitchableTrait, EdibleTrait, SoundingTrait, OpenableTrait, RoomTrait, DoorTrait, type IFEntity, type WorldModel } from '@sharpee/world-model';
 import {
   createRealTestContext,
   setupBasicWorld,
@@ -557,7 +557,10 @@ describe('listeningAction (Golden Pattern)', () => {
       });
     });
 
-    test('listen does not name a loud thing in the next room', () => {
+    test.each([
+      ['marked', true, 'sounds_nearby', 'active_devices'],
+      ['unmarked', false, 'silence', 'silence'],
+    ])('over a %s way, listen names what sounds in the next room only when the way carries it', (_way, audible, withChime, withFan) => {
       const { world, room } = setupBasicWorld();
       const hallway = world.createEntity('Hallway', 'room');
       hallway.add(new RoomTrait());
@@ -565,15 +568,41 @@ describe('listeningAction (Golden Pattern)', () => {
       door.add(new DoorTrait({ room1: room.id, room2: hallway.id }));
       door.add(new OpenableTrait({ isOpen: true }));
       world.moveEntity(door.id, room.id);
+      world.connectRooms(room.id, hallway.id, Direction.NORTH, door.id, { audible });
       const chime = world.createEntity('wind chime', 'object');
       chime.add(new SoundingTrait({ tier: 'raised' }));
       world.moveEntity(chime.id, hallway.id);
+      const listen = () => executeWithValidation(listeningAction,
+        createRealTestContext(listeningAction, world, createCommand(IFActions.LISTENING, {})));
+
+      expectEvent(listen(), 'if.event.listened', {
+        listeningToEnvironment: true,
+        roomId: room.id,
+        soundSources: audible ? [chime.id] : undefined,
+        messageId: expect.stringContaining(withChime)
+      });
+
+      const fan = world.createEntity('electric fan', 'object');
+      fan.add(new SwitchableTrait({ isOn: true }));
+      world.moveEntity(fan.id, hallway.id);
+      expectEvent(listen(), 'if.event.listened', {
+        soundSources: audible ? [fan.id, chime.id] : undefined,
+        messageId: expect.stringContaining(withFan)
+      });
+    });
+
+    test('listen does not name a far thing the author keeps in scope but no way carries', () => {
+      const { world, room } = setupBasicWorld();
+      const tower = world.createEntity('Tower', 'room');
+      tower.add(new RoomTrait());
+      const bell = world.createEntity('tower bell', 'object');
+      bell.add(new SoundingTrait({ tier: 'raised' }));
+      bell.setMinimumScope(1);
+      world.moveEntity(bell.id, tower.id);
 
       const context = createRealTestContext(listeningAction, world, createCommand(IFActions.LISTENING, {}));
-      const events = executeWithValidation(listeningAction, context);
-
-      expectEvent(events, 'if.event.listened', {
-        listeningToEnvironment: true,
+      expect(context.scopeResolver.getAudible(context.actor)).toContain(bell);
+      expectEvent(executeWithValidation(listeningAction, context), 'if.event.listened', {
         roomId: room.id,
         soundSources: undefined,
         messageId: expect.stringContaining('silence')

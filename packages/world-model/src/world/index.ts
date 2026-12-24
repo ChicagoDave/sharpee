@@ -65,6 +65,7 @@ export {
 } from './TraversalBehavior.js';
 
 // What a hearer hears (ADR-401 D1, D5)
+export { SmellBehavior } from './SmellBehavior.js';
 export { HearingBehavior, type SoundSource, type Hearing, type HearingWays } from './HearingBehavior.js';
 
 // The per-turn location-heading projection (ADR-349 D3/D11)

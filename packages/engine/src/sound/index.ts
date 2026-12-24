@@ -12,7 +12,7 @@
  *    `AudibilityEvent` (or null) for a single listener.
  *  - `clarityToTier(clarity)` — `HearingBehavior`'s clarity table.
  *  - `SoundDispatcher` — per-turn fan-out: for each buffered sound,
- *    propagate to every `ListenerTrait` entity and emit one
+ *    propagate to every hearer it could reach and emit one
  *    `sound.audibility.heard` semantic event per non-silent result
  *    (Phase 6 Step 6.2).
  *  - The event types it fires are `SOUND_EVENT_TYPES` in `@sharpee/if-domain`.

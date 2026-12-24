@@ -331,6 +331,34 @@ describe('HearingBehavior (ADR-401)', () => {
     });
   });
 
+  describe('hearersInReach', () => {
+    const inReach = (room: IFEntity) => HearingBehavior.hearersInReach(room.id, world).map((hearer) => hearer.id);
+
+    it('takes hearers in the room and over marked ways, however many, and no others', () => {
+      makeActor('monk', hall);
+      const cook = makeActor('cook', hall);
+      cook.add(new ListenerTrait());
+      const gardener = makeActor('gardener', garden);
+      gardener.add(new ListenerTrait());
+      expect(inReach(hall)).toEqual([cook.id]);
+      connect(hall, cloister, { audible: true });
+      expect(inReach(hall)).toEqual([cook.id, listener.id].sort());
+      connect(cloister, garden, { audible: true });
+      expect(inReach(hall)).toEqual([cook.id, listener.id, gardener.id].sort());
+    });
+
+    it('takes an acute hearer over unmarked ways, and the player with no listener trait', () => {
+      connect(hall, cloister);
+      const hound = makeActor('hound', cloister);
+      hound.add(new AcuteHearingTrait());
+      expect(inReach(hall)).toEqual([hound.id]);
+      const player = makeActor('player', hall);
+      player.get(ActorTrait)!.isPlayable = true;
+      world.setPlayer(player.id);
+      expect(inReach(hall)).toEqual([hound.id, player.id].sort());
+    });
+  });
+
   it('a save restores an audible exit and an acute hearer', () => {
     connect(hall, cloister, { audible: true });
     connect(cloister, garden);

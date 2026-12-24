@@ -5,7 +5,7 @@
  * already has 27 tests in `propagation.test.ts`). A fake propagate is
  * injected so these tests measure ONLY:
  *
- *   - listener enumeration (find by trait + entity-id sort)
+ *   - who is asked: the hearers in reach of the sound's room, by entity id
  *   - fan-out (sound × listener)
  *   - null-result skipping
  *   - empty-buffer / no-listener short-circuit
@@ -17,7 +17,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   ActorTrait,
+  AcuteHearingTrait,
   ContainerTrait,
+  Direction,
   IdentityTrait,
   IFEntity,
   ListenerTrait,
@@ -108,7 +110,7 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
       return makeAudibility();
     });
 
-    const events = dispatcher.dispatch([makeSound()], world, 5);
+    const events = dispatcher.dispatch([makeSound({ sourceLocation: room.id })], world, 5);
 
     expect(events).toEqual([]);
     expect(propagateCalls).toBe(0);
@@ -119,7 +121,7 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
     addListener(world, 'bob', room);
 
     const dispatcher = new SoundDispatcher(() => makeAudibility());
-    const events = dispatcher.dispatch([makeSound(), makeSound({ kind: 'glass-break' })], world, 7);
+    const events = dispatcher.dispatch([makeSound({ sourceLocation: room.id }), makeSound({ sourceLocation: room.id, kind: 'glass-break' })], world, 7);
 
     expect(events).toHaveLength(4); // 2 sounds × 2 listeners
     for (const e of events) {
@@ -137,7 +139,7 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
       return listenerId === alice.id ? makeAudibility({ targetRoomId: alice.id }) : null;
     });
 
-    const events = dispatcher.dispatch([makeSound()], world, 1);
+    const events = dispatcher.dispatch([makeSound({ sourceLocation: room.id })], world, 1);
 
     expect(events).toHaveLength(1);
     expect(events[0].entities.target).toBe(alice.id);
@@ -161,7 +163,7 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
       return makeAudibility();
     });
 
-    dispatcher.dispatch([makeSound()], world, 1);
+    dispatcher.dispatch([makeSound({ sourceLocation: room.id })], world, 1);
 
     expect(seenListenerIds).toEqual(expectedOrder);
   });
@@ -178,7 +180,7 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
     });
 
     dispatcher.dispatch(
-      [makeSound({ kind: 'first' }), makeSound({ kind: 'second' })],
+      [makeSound({ sourceLocation: room.id, kind: 'first' }), makeSound({ sourceLocation: room.id, kind: 'second' })],
       world,
       1,
     );
@@ -199,7 +201,7 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
       return makeAudibility({ timestamp: ts });
     });
 
-    dispatcher.dispatch([makeSound()], world, 42);
+    dispatcher.dispatch([makeSound({ sourceLocation: room.id })], world, 42);
 
     expect(seenTimestamp).toBe(42);
   });
@@ -220,7 +222,7 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
     });
 
     const dispatcher = new SoundDispatcher(() => audibility);
-    const events = dispatcher.dispatch([makeSound()], world, 9);
+    const events = dispatcher.dispatch([makeSound({ sourceLocation: room.id })], world, 9);
 
     expect(events).toHaveLength(1);
     const e = events[0];
@@ -233,14 +235,55 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
     });
   });
 
-  it('uses the production propagate by default when no fake is injected (smoke test, no propagation expected)', () => {
-    // Listener not in any room → propagate returns null → empty event list.
-    const dispatcher = new SoundDispatcher();
-    const detached = world.createEntity('detached', 'actor');
-    detached.add(new ListenerTrait());
+  describe('asks only the hearers a sound could reach (ADR-401 D2)', () => {
+    let hall: IFEntity;
+    let asked: string[];
+    let dispatcher: SoundDispatcher;
 
-    const events = dispatcher.dispatch([makeSound({ sourceLocation: 'nowhere' })], world, 1);
+    beforeEach(() => {
+      hall = world.createEntity('Hall', 'room');
+      hall.add(new RoomTrait());
+      asked = [];
+      dispatcher = new SoundDispatcher((_sound, listenerId) => {
+        asked.push(listenerId);
+        return makeAudibility();
+      });
+    });
 
-    expect(events).toEqual([]);
+    const fromParlor = () => dispatcher.dispatch([makeSound({ sourceLocation: room.id })], world, 1);
+
+    it('with no hearer in reach it makes no heard event and propagates nothing', () => {
+      addListener(world, 'alice', hall);
+      world.connectRooms(room.id, hall.id, Direction.NORTH);
+      expect(fromParlor()).toEqual([]);
+      expect(asked).toEqual([]);
+    });
+
+    it('a listener over a marked exit is asked', () => {
+      const alice = addListener(world, 'alice', hall);
+      world.connectRooms(room.id, hall.id, Direction.NORTH, undefined, { audible: true });
+      expect(fromParlor()).toHaveLength(1);
+      expect(asked).toEqual([alice.id]);
+    });
+
+    it('an acute hearer over an unmarked exit is asked, and a listener beside them is not', () => {
+      addListener(world, 'alice', hall);
+      const hound = world.createEntity('hound', 'actor');
+      hound.add(new ActorTrait());
+      hound.add(new AcuteHearingTrait());
+      world.moveEntity(hound.id, hall.id);
+      world.connectRooms(room.id, hall.id, Direction.NORTH);
+      expect(fromParlor().map((e) => e.entities.target)).toEqual([hound.id]);
+      expect(asked).toEqual([hound.id]);
+    });
+  });
+
+  it('uses the production propagate by default when no fake is injected ', () => {
+    const alice = addListener(world, 'alice', room);
+
+    const events = new SoundDispatcher().dispatch([makeSound({ sourceLocation: room.id, volumeTier: 'whisper' })], world, 1);
+
+    expect(events.map((e) => [e.entities.target, (e.data as IAudibilityEvent).audibilityTier]))
+      .toEqual([[alice.id, 'presence-only']]);
   });
 });

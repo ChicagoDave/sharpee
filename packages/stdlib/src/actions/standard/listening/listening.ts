@@ -141,14 +141,12 @@ function analyzeListening(context: ActionContext): ListeningAnalysis {
     eventData.listeningToEnvironment = true;
     
     // Walk what the scope layer says the actor can hear — the same answer
-    // `listen to <thing>` resolves against (#668) — kept to the actor's own
-    // room: `listen` describes where you stand, not the next room over.
+    // `listen to <thing>` resolves against (#668), so a sound from the next
+    // room counts when the way between carries it (ADR-401 D5). A thing the
+    // author keeps in scope from far away can be named, but is not heard.
     const location = context.currentLocation;
-    const actorRoom = context.world.getContainingRoom(context.actor.id);
-    const audible = context.scopeResolver.getAudible(context.actor).filter(entity => {
-      const room = context.world.getContainingRoom(entity.id);
-      return !!actorRoom && !!room && room.id === actorRoom.id;
-    });
+    const audible = context.scopeResolver.getAudible(context.actor)
+      .filter(entity => context.scopeResolver.canHear(context.actor, entity));
 
     const devices = audible.filter(isSwitchedOn);
     const declared = audible.filter(entity => entity.has(TraitType.SOUNDING) && !isSwitchedOn(entity));

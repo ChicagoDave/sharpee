@@ -339,3 +339,12 @@ sed -i '' -
 [10:59:39] EDIT: File changed via Bash — packages/chord/tests/claims-cone.test.ts
 [10:59:39] EDIT: File changed via Bash — packages/story-loader/tests/adr-388-reconcile.test.ts
 ```
+
+## Activity Log (auto-captured)
+```
+[11:05:39] TEST: Tests passed — 14 passed 156 passed
+[11:06:52] EDIT: File changed via Bash — docs/context/session-20261224-0424-hearing-is-authored.md
+[11:07:27] EDIT: File written — .commit-files
+[11:07:27] EDIT: File written — .commit-msg
+[11:07:37] GIT: Git operation — bash $HOME/.claude/scripts/git-commit.sh --push
+```

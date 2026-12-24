@@ -7,7 +7,9 @@
  * engine's sound dispatcher in Phase 6) into a single text block via
  * the `sound.heard.<kind>.<tier>` template family registered in the
  * active language pack (lang-en-us ships defaults; stories override
- * per kind).
+ * per kind). A sound a story declares has a line by place instead of by
+ * tier: `sound.heard.<kind>.own-room` where the sound is made, and
+ * `sound.heard.<kind>.another-room` anywhere else (ADR-401's plan, Q10).
  *
  * Naming discipline:
  *   - `audio`      — Web Audio playback (ADR-169 `AudioManager`).
@@ -44,7 +46,8 @@ const AUDIBILITY_TEMPLATE_PREFIX = 'sound.heard';
 /**
  * Handle a `sound.audibility.heard` event.
  *
- * Resolves `sound.heard.<kind>.<tier>` from the language provider,
+ * Resolves the kind's line for the place it was heard in, when it has one,
+ * or `sound.heard.<kind>.<tier>` from the language provider,
  * falling back to `sound.heard.default.<tier>` when the kind-specific
  * template is not registered. Returns one `ITextBlock` per event, or
  * `[]` when the event is malformed, the tier is `silent`, the kind's own
@@ -78,7 +81,11 @@ export function handleAudibilityHeard(
     kind: data.kind,
   };
 
-  const kindId = `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${data.audibilityTier}`;
+  const place = data.sourceRoomId === data.targetRoomId ? 'own-room' : 'another-room';
+  const placeId = `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${place}`;
+  const kindId = provider.getTemplate?.(placeId) !== undefined
+    ? placeId
+    : `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${data.audibilityTier}`;
   const fallbackId = `${AUDIBILITY_TEMPLATE_PREFIX}.default.${data.audibilityTier}`;
 
   // A kind whose own line is registered empty is silent in prose: the sound

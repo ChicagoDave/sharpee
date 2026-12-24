@@ -21,7 +21,7 @@
  *
  * Every function reads the world and changes nothing.
  *
- * Public interface: HearingBehavior.isHearer, hear, canHear, carry, clarityToTier;
+ * Public interface: HearingBehavior.isHearer, hearersInReach, hear, canHear, carry, clarityToTier;
  *   the types SoundSource, Hearing, HearingWays.
  * Owner context: `@sharpee/world-model` — hearing (the system's home).
  */
@@ -93,6 +93,35 @@ export class HearingBehavior {
   }
 
   /**
+   * The hearers a sound made in a room could reach, however loud it is: those
+   * in the room, those joined to it by ways that carry sound, and acute
+   * hearers joined to it by any exit or wall.
+   *
+   * @param roomId - The room the sound is made in
+   * @param world - The live world
+   * @returns The hearers, sorted by entity id
+   */
+  static hearersInReach(roomId: EntityId, world: WorldModel): IFEntity[] {
+    const hearers = new Map<EntityId, IFEntity>();
+    for (const type of [TraitType.LISTENER, TraitType.ACUTE_HEARING]) {
+      for (const hearer of world.findByTrait(type)) hearers.set(hearer.id, hearer);
+    }
+    if (world.hasPlayerCharacter) hearers.set(world.playerCharacter.id, world.playerCharacter);
+
+    const reached = new Map<HearingWays, Set<EntityId>>();
+    return [...hearers.values()]
+      .filter((hearer) => {
+        const hearerRoomId = this.roomOf(hearer, world);
+        if (hearerRoomId === undefined || hearerRoomId === roomId) return hearerRoomId === roomId;
+        const ways = this.waysFor(hearer);
+        let rooms = reached.get(ways);
+        if (!rooms) reached.set(ways, rooms = this.roomsJoinedTo(roomId, ways, world));
+        return rooms.has(hearerRoomId);
+      })
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }
+
+  /**
    * What a hearer hears of a sound, by the authored rule.
    *
    * @param source - The sound
@@ -103,7 +132,7 @@ export class HearingBehavior {
    */
   static hear(source: SoundSource, hearer: IFEntity, world: WorldModel): Hearing | null {
     if (!this.isHearer(hearer, world)) return null;
-    return this.carry(source, hearer, hearer.has(TraitType.ACUTE_HEARING) ? 'every' : 'audible', world);
+    return this.carry(source, hearer, this.waysFor(hearer), world);
   }
 
   /**
@@ -137,7 +166,7 @@ export class HearingBehavior {
    * @returns How it arrives, or null when it does not or the entity is in no room
    */
   static carry(source: SoundSource, hearer: IFEntity, ways: HearingWays, world: WorldModel): Hearing | null {
-    const hearerRoomId = hearer.has(TraitType.ROOM) ? hearer.id : world.getContainingRoom(hearer.id)?.id;
+    const hearerRoomId = this.roomOf(hearer, world);
     if (hearerRoomId === undefined) return null;
     if (source.thingId !== undefined && !this.escapesContainers(source.thingId, source.tier, hearer, world)) return null;
 
@@ -193,6 +222,26 @@ export class HearingBehavior {
       locationId = world.getLocation(locationId);
     }
     return holders;
+  }
+
+  /** The ways that carry sound to a hearer. */
+  private static waysFor(hearer: IFEntity): HearingWays {
+    return hearer.has(TraitType.ACUTE_HEARING) ? 'every' : 'audible';
+  }
+
+  /** The room an entity is in, or is. */
+  private static roomOf(entity: IFEntity, world: WorldModel): EntityId | undefined {
+    return entity.has(TraitType.ROOM) ? entity.id : world.getContainingRoom(entity.id)?.id;
+  }
+
+  /** Every room a sound could get to from a room, itself included. */
+  private static roomsJoinedTo(roomId: EntityId, ways: HearingWays, world: WorldModel): Set<EntityId> {
+    const joined = new Set<EntityId>([roomId]);
+    // A set visits what is added to it while it is being walked.
+    for (const from of joined) {
+      for (const edge of this.edgesFrom(from, ways, world)) joined.add(edge.to);
+    }
+    return joined;
   }
 
   /** The ways a sound can leave a room, with their costs. */

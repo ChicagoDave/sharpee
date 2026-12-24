@@ -3004,11 +3004,14 @@ export declare class StandardScopeResolver implements ScopeResolver {
      */
     canReach(actor: IFEntity, target: IFEntity): boolean;
     /**
-     * Check if actor can hear the target
+     * Check if actor can hear the target.
+     * Delegates to HearingBehavior, the platform's one hearing definition
+     * (ADR-401 D5): the delivery of a sound asks the same rule.
      */
     canHear(actor: IFEntity, target: IFEntity): boolean;
     /**
-     * Check if actor can smell the target
+     * Check if actor can smell the target.
+     * Delegates to SmellBehavior, the platform's one smell definition.
      */
     canSmell(actor: IFEntity, target: IFEntity): boolean;
     /**
@@ -3041,18 +3044,6 @@ export declare class StandardScopeResolver implements ScopeResolver {
      * Get the room containing an entity
      */
     private getContainingRoom;
-    /**
-     * Check if two rooms are connected by a door
-     */
-    private getRoomConnection;
-    /**
-     * Check if an entity has a scent
-     */
-    private hasScent;
-    /**
-     * Check if entity is inside any closed container
-     */
-    private isInClosedContainer;
 }
 /**
  * Create a standard scope resolver
@@ -3237,7 +3228,8 @@ export declare class PerceptionService implements IPerceptionService {
      */
     private canSeeVisually;
     /**
-     * Check if actor can hear. Currently always true (future extension point).
+     * Whether an actor hears what is at a place: a room, or a thing
+     * (ADR-401 D5). Only a hearer does.
      */
     private canHear;
     /**

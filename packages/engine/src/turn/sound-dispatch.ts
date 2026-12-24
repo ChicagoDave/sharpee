@@ -1,5 +1,5 @@
 /**
- * The sound stage: fan every sound made this turn out to every listener,
+ * The sound stage: fan every sound made this turn out to every hearer in reach,
  * one audibility event per (sound × listener) pair delivered.
  *
  * A sound is made two ways, and both land in the buffer before the fan-out:
@@ -47,7 +47,7 @@ export const soundDispatchStage: TurnStage = {
         engine,
         engine.withWorldReactions(heard, turn),
         turn,
-        engine.world.getLocation(engine.context.player.id),
+        engine.world.getLocation(engine.player.viewpointId),
         { kind: 'sound' }
       );
       if (audibilityEvents.length > 0) {
