@@ -76,6 +76,46 @@ A line the sound does not state prints nothing. `play sound latch-click`
 plays its file and is heard by every listener in reach, and the prose for
 it is whatever the clause that plays it says with `phrase`.
 
+### Hearing a line
+
+A person can also react to something said in front of them. `after hearing
+<phrase-key>` in a person's block runs when that person perceives the line
+with that key being said, in the same turn. There is no `the` before the
+key: `after hearing the depot-klaxon` names a sound, and `after hearing
+vey-names-price` names a line.
+
+```chord
+create Orrin
+  a person, proper
+  in the Refectory
+  mood calm
+
+  A lay brother on the far bench.
+
+  after hearing vey-names-price
+    make Orrin know the price, told
+  end after
+
+define phrase vey-names-price
+  "Here is my price," says Vey.
+end phrase
+```
+
+The person does not have to be a `listener`, but they do have to be able to
+see who is speaking. If the room is dark to them, or the speaker is hidden,
+the clause does not run. Nobody reacts to a line they say themselves.
+
+The clause runs for a line said in a conversation the player is in, whether
+the speaker says it on their own turn or as the answer to a command. It does
+not run for a line between two other characters, or for a line printed by a
+`phrase` statement outside a conversation.
+
+Like the sound form, it is `after` only and names no actor. A key that names
+no phrase is `analysis.missing-phrase`, and a clause in the block of
+something that is not a person is `analysis.hearing-line-not-person`.
+[`make <character> know <topic>`](/chord/guide/behavior/the-statements) is
+the usual thing to put in it.
+
 ## Playing and showing
 
 ```chord

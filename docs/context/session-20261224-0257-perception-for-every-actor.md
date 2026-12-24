@@ -136,3 +136,27 @@ No source code was written this session.
 ---
 
 **Progressive update**: session completed 2026-12-24 03:19 — Phase 6 done: every floor at its baseline, no Dungeo line moved, census accepted; Phase 7 waiting on David's go.
+
+## Activity Log (auto-captured)
+```
+[08:57:35] TEST: Tests failed — 195 passed 386 passed 949 passed 1715 passed 10 failed 1 passed 17 passed 1 passed 16 passed 14 passed 156 passed
+[08:57:39] BUILD: Build failed — npx tsc --noEmit 2>&1 | tail -20; grep -h "TEST:" docs/context/session-20261224-
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/character.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/core.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/engine.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/if-domain.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/if-services.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/presentation.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/stdlib.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/text.md
+[08:58:29] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[08:58:29] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[09:08:23] EDIT: File changed via Bash — docs/work/perception-for-every-actor/census-20261224.md
+[09:12:09] EDIT: File changed via Bash — docs/work/perception-for-every-actor/plan.md
+[09:19:27] EDIT: File changed via Bash — docs/context/session-20261224-0257-perception-for-every-actor.md
+[09:19:56] TEST: Tests passed — 14 passed 156 passed
+[09:20:03] EDIT: File written — .commit-files
+[09:20:03] EDIT: File written — .commit-msg
+[09:20:07] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

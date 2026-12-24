@@ -604,30 +604,24 @@ world.registerEventHandler('if.event.pushed', (event, world) => {
 
 ## Perception System
 
-The perception system filters events based on what the player can perceive, handling darkness, blindness, and other sensory restrictions.
+For every event that happens in a turn, the engine works out what each actor perceives of it, by the same rules for the player and for NPCs. It uses what the player perceived to choose how the event is told. It keeps what each NPC perceived until that NPC's next turn.
 
-### PerceptionService (ADR-069)
+### PerceptionService (ADR-069, ADR-400)
 
-The PerceptionService sits between action execution and the prose pipeline, transforming events that describe things the player cannot perceive into appropriate alternative events.
+`PerceptionService` is the only place that decides who perceives an event. Do not compare locations or test for darkness somewhere else to decide it: ask the service.
 
 **Location:**
 - Interface: `/packages/if-services/src/perception-service.ts`
 - Implementation: `/packages/stdlib/src/services/PerceptionService.ts`
 
-### Basic Usage
+The engine always has one. `GameEngine` builds a `PerceptionService` when none is passed, and the `perceptionService` option replaces it:
 
 ```typescript
-import { PerceptionService } from '@sharpee/stdlib';
-
-// Create service
-const perceptionService = new PerceptionService();
-
-// Wire to engine
 const engine = new GameEngine({
   world,
   parser,
   language,
-  perceptionService,  // Enable perception filtering
+  perceptionService,  // optional: replaces the default
   config              // optional (seed, narrative settings)
 });
 ```
@@ -637,49 +631,62 @@ from the story's own source, and the install seam refuses one that is not placed
 not an actor, or not `playable` (ADR-344 D1, D6). Every caller used to satisfy a
 required `player` option with a placeholder the install discarded seconds later.
 
-### How It Works
+### The percept
 
-1. Action generates events (room description, contents list, etc.)
-2. PerceptionService filters events before they reach the prose pipeline
-3. Visual events are blocked or transformed when player can't see
-4. Non-visual events (action.failure, game.message) pass through unchanged
-
-### Sense Types
+`perceive(event, actor, world)` returns a `Percept`. It changes nothing: not the event, the actor or the world.
 
 ```typescript
-type Sense = 'sight' | 'hearing' | 'smell' | 'touch';
-```
-
-Currently only `sight` is fully implemented. Other senses are extension points for future features.
-
-### Checking Perception
-
-```typescript
-// Check if actor can perceive
-const canSee = perceptionService.canPerceive(actor, location, world, 'sight');
-
-// Perception checks (for sight):
-// 1. Is actor blind? (future)
-// 2. Is actor blindfolded? (future)
-// 3. Is location dark? (via VisibilityBehavior)
-```
-
-### Event Filtering
-
-The service filters these visual event types when the player can't see:
-- `if.event.room.description` → `if.event.perception.blocked`
-- `if.event.contents.listed` → `if.event.perception.blocked`
-- `action.success` with `messageId: 'contents_list'` → `if.event.perception.blocked`
-
-The blocked event contains:
-```typescript
-interface PerceptionBlockedData {
-  originalType: string;  // What was blocked
-  reason: PerceptionBlockReason;  // Why (darkness, blindness, blindfolded)
-  sense: Sense;  // Which sense was blocked
-  originalData?: unknown;  // Original event data for debugging
+interface Percept {
+  event: ISemanticEvent;           // the event as it happened
+  presence: Presence;              // 'present' | 'concealed' | 'absent'
+  perceived: boolean;              // whether it reached the actor
+  sense?: Sense;                   // 'sight' | 'hearing' | 'smell' | 'touch'
+  blocked?: PerceptionBlockReason; // why it did not reach an actor who was there
 }
 ```
+
+The rules, in the order the service applies them:
+
+1. A heard sound (`sound.audibility.heard`) is perceived by its listener and nobody else.
+2. An actor who was somewhere else perceives nothing. An event that names no place reaches only the player.
+3. An event that declares its senses (`data.renderings`) is perceived through the first of sight, hearing, smell and touch that it declares and the actor has.
+4. A room description or a contents list needs sight, even when the actor asked for it: LOOK in the dark is refused.
+5. An actor perceives its own acts.
+6. Any other event is perceived by sight, and **seeing an act means seeing who does it**: `world.canSee(perceiver, whoever did it)`. Darkness, night vision, hiding and closed containers all count. When nobody did it, or whoever did it has since left, it is seen if the room is not dark for the perceiver.
+
+Only sight is worked out in full. `canPerceive` returns `true` for hearing, smell and touch. The rules for hearing are in ADR-401, which is not built yet.
+
+### What the player is told
+
+The engine makes the player's percept visible in three ways:
+
+- `event.presence` says whether the player was there. The default client hides `absent`.
+- `event.perceived` is `false` when the player was there and did not perceive the event, and is not set otherwise. The default client hides those too. The omniscient presentation shows everything. The player's own acts are never marked.
+- `filterEvents` picks the line for the sense the event came through, and replaces a description the player cannot see with `if.event.perception.blocked`, which prints nothing itself. The looking action prints its own line for a dark room.
+
+No event is dropped. An act the player cannot see stays in the turn, with its mark, and the client decides what to show.
+
+### What other actors do with a percept: the perception queue
+
+Each NPC that takes turns has a perception queue. Every event it perceives joins its queue in the order things happened, except its own acts. The actor phase empties every queue once, when it starts. So an NPC reacts to the player's action in the same turn, and to what another NPC did, or to a sound, on its next turn. The queues are kept in the world's state, so a save and an undo both carry them.
+
+Two readers get the same list:
+
+- **An NPC behavior** reads `ctx.perceived`. `ctx.playerVisible` is separate, and asks `world.canSee(npc, player)`.
+- **The character model's observer** changes mood, threat and disposition, and records witnessed acts, for characters who perceived the event.
+
+```typescript
+const sentry: NpcBehavior = {
+  id: 'refectory.sentry',
+  onTurn(ctx) {
+    if (ctx.perceived.some((percept) => percept.event.type === 'if.event.taken')) {
+      ctx.narrate('refectory.sentry.saw_theft');
+    }
+  },
+};
+```
+
+In Chord, `after hearing <phrase-key>` asks the service whether the clause's owner perceived a line, and `make <character> know <topic>` gives a character knowledge. A bystander who perceives a line learns nothing from it unless the story says so.
 
 ### Story Integration Example
 
@@ -688,23 +695,14 @@ interface PerceptionBlockedData {
 const bar = world.createEntity('Dark Bar', EntityType.ROOM);
 bar.add(new RoomTrait({ requiresLight: true }));  // Dark until lit
 
-// When player enters while carrying cloak (absorbs light):
-// - Room description is filtered to perception.blocked
-// - "Blundering in dark" message still appears (game.message)
-// - Action failures still appear
+// When the player enters carrying the cloak (which absorbs light):
+// - The room description becomes if.event.perception.blocked
+// - "Blundering in dark" still prints (game.message)
+// - Action failures still print
 
-// When cloak is hung (bar becomes lit):
+// When the cloak is hung and the bar is lit:
 roomTrait.requiresLight = false;
-// Now room description shows normally
-```
-
-### Prose Pipeline Handling
-
-The prose pipeline handles blocked perception events:
-```typescript
-case 'if.event.perception.blocked':
-  // Show "It's pitch dark, and you can't see a thing."
-  return this.languageProvider.getMessage('perception.blocked.darkness');
+// The room description shows normally
 ```
 
 ## Command Processing Flow
@@ -740,6 +738,8 @@ case 'if.event.perception.blocked':
 ### Systems (ADR-379)
 
 A **system** is a rule over the whole world that answers one question for every entity and belongs to none of them: "may this mover take this way now?" (`TraversalBehavior.wayFor`), "can this actor see here?" (`VisibilityBehavior`). It lives in `packages/world-model/src/world/` as static functions over `WorldModel`, and it has **one home**: every mover (the walking player, a steered vehicle, a pushed thing, an NPC) and every action that asks the question reads that one answer, and none keeps a copy of the gates. The test for when a rule is a system: it is consulted by more than one mover, more than one action, or by both an action and a Chord condition. A structural test (`traversal-readers.test.ts`) enumerates the allowed readers of the raw data and fails on any other, so a second copy cannot creep back in.
+
+A system that the turn cycle runs lives in the engine or in a stdlib service the engine calls, not in `world-model` (ADR-379 D3). **Perception** is one: "what does this actor perceive of this event?" is answered by `PerceptionService.perceive` in stdlib, for the player and every NPC (see [Perception System](#perception-system)). `perception-readers.test.ts` in stdlib lists every file that still decides this for itself, each with the issue that will move it, and fails when a file not on the list starts to.
 
 ## Capability Dispatch (ADR-090)
 

@@ -210,6 +210,17 @@ bookkeeping entity, or one moved offstage) speaks its named-turn prose from the 
 rather than tagged `absent` — the clock is the story's, and its beats must be heard
 (GH #372; `timers-runtime.test.ts`).
 
+**Amended 2026-12-24 (ADR-400, accepted by David 2026-11-15; written at its landing, session
+9bff24).** D3 tags what *the player* witnesses.
+[ADR-400](adr-400-perception-runs-for-every-actor.md) asks the same question for every actor:
+each event with a place is put to the player and to every NPC the actor phase runs, and what
+an NPC perceived waits in its perception queue for its next turn. `presence` keeps its meaning
+and stays the player's. Beside it an event can now carry `perceived: false`, when the player
+was there and did not perceive it (another actor's act in a room that is dark for the player,
+or by someone hidden). The rule of this decision holds for both marks: perception tags and
+never drops, and the client decides. The default presentation hides `absent` and unperceived
+entries, and `omniscient` shows them.
+
 ### D4. Voice is a rendering property — any actor, any person
 
 Grammatical person is resolved per actor at render time, never authored into template
