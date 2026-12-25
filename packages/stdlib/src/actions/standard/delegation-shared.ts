@@ -22,6 +22,7 @@ import { createActionContext } from '../enhanced-context.js';
 import { ValidatedCommand } from '../../validation/types.js';
 import {
   ActionLifecycleDescriptor,
+  noteDelegatedReport,
   resolveLifecycle,
   getLifecycleState,
   runPreValidate,
@@ -35,6 +36,8 @@ export interface Delegation {
   readonly action: Action;
   readonly lifecycle: ActionLifecycleDescriptor;
   readonly context: ActionContext;
+  /** The context of the action that delegated. */
+  readonly outer: ActionContext;
 }
 
 /**
@@ -56,7 +59,7 @@ export function delegateValidate(
 ): { delegation: Delegation; result: ValidationResult } {
   // Inherits the outer context's action RNG stream (ADR-231 D6).
   const context = createActionContext(outer.world, outer.actor, action, command, outer.random);
-  const delegation: Delegation = { action, lifecycle, context };
+  const delegation: Delegation = { action, lifecycle, context, outer };
   const state = resolveLifecycle(context, lifecycle);
   const preVeto = runPreValidate(context, state);
   if (preVeto) return { delegation, result: preVeto };
@@ -86,13 +89,12 @@ export function delegateExecute(delegation: Delegation): void {
  * @returns The inner action's events, as its hooks left them
  */
 export function delegateReport(delegation: Delegation): ISemanticEvent[] {
-  const { action, lifecycle, context } = delegation;
+  const { action, lifecycle, context, outer } = delegation;
   const events = action.report ? action.report(context) : [];
   const state = getLifecycleState(context);
-  if (state) {
-    const primary = typeof lifecycle.reportEventType === 'function' ? lifecycle.reportEventType(context) : lifecycle.reportEventType;
-    runPostReport(context, state, events, primary);
-  }
+  const primary = typeof lifecycle.reportEventType === 'function' ? lifecycle.reportEventType(context) : lifecycle.reportEventType;
+  if (state) runPostReport(context, state, events, primary);
+  noteDelegatedReport(outer, { descriptor: lifecycle, primary, events: [...events] });
   return events;
 }
 

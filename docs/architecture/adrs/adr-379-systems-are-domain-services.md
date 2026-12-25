@@ -68,7 +68,8 @@ A vehicle on a heading drives through a blocked exit. An NPC walks through a clo
 | Traversal | may this mover take this way now? | six copies (Context, as corrected) | **leaking** — ADR-378 D0 gives it one home; `going`, the machine and pushing read it in Phase 14; the three remaining copies (NPC movement, `hasTraversableExit`, `adjacentRooms`) are GH #601 |
 | Containment | may this go in there, and what moves with what? | `ContainerBehavior.canAccept` plus per-mover carrying | **split** — named here, not decided; its record is owed when a second mover needs it |
 | Time | what fires this turn? | scheduler service, state-machine plugin, vehicle tick | one home per clock; whether they are one system is open |
-| Sound | what does this listener hear? | `engine/src/sound/propagation.ts` | one home; reads doors on its own edge model (D7) |
+| Sound | does this sound reach this hearer, and how clearly? | `HearingBehavior` (`packages/world-model/src/world/HearingBehavior.ts`) | one home — moved out of `engine/src/sound/propagation.ts` on 2026-12-24 by ADR-401 (Q2 of its plan); the delivery, `canPerceive`, the scope resolver, LISTEN and Chord's `can hear` ask it; it asks traversal's home which exits exist, and keeps its own cost for a door (D7) |
+| Smell | can this actor smell that? | `SmellBehavior` (`packages/world-model/src/world/SmellBehavior.ts`) | one home — row added 2026-12-24, ADR-401's plan, Q9 |
 | NPC decision | what does this NPC do? | `npc-service.ts` | one home; its movement reads traversal's copy, not traversal (Context) |
 | Scoring, chapters, combat, hunger, expanses, sailing | each `use` extension's rule set | one platform home each, packaged by its manifest (ADR-215) | one home; the shipped shape an author-defined system would take (D9) |
 

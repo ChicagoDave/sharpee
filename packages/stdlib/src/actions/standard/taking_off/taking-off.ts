@@ -38,6 +38,7 @@ export const takingOffLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.TAKING_OFF,
   reportEventType: 'if.event.removed',
   blockedEventType: 'if.event.take_off_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'item',

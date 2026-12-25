@@ -9,7 +9,7 @@
  */
 
 import { describe, test, expect, beforeEach } from 'vitest';
-import { WorldModel, IFEntity, EntityType, RoomTrait, IdentityTrait, ActorTrait } from '@sharpee/world-model';
+import { Direction, WorldModel, IFEntity, EntityType, RoomTrait, IdentityTrait, ActorTrait } from '@sharpee/world-model';
 import { ISemanticEvent } from '@sharpee/core';
 import { PerceptionService } from '../../../src/services/PerceptionService';
 
@@ -90,9 +90,23 @@ describe('PerceptionService', () => {
       expect(canSee).toBe(false);
     });
 
-    test('should return true for hearing in any room', () => {
+    test('hearing: the player hears its own room, dark or lit, and another only over a marked way', () => {
+      world.setPlayer(player.id);
       expect(service.canPerceive(player, litRoom, world, 'hearing')).toBe(true);
+      expect(service.canPerceive(player, darkRoom, world, 'hearing')).toBe(false);
+      world.connectRooms(litRoom.id, darkRoom.id, Direction.NORTH);
+      expect(service.canPerceive(player, darkRoom, world, 'hearing')).toBe(false);
+      world.connectRooms(litRoom.id, darkRoom.id, Direction.NORTH, undefined, { audible: true });
       expect(service.canPerceive(player, darkRoom, world, 'hearing')).toBe(true);
+      world.moveEntity(player.id, darkRoom.id);
+      expect(service.canPerceive(player, darkRoom, world, 'hearing')).toBe(true);
+    });
+
+    test('hearing: someone who is not a hearer hears nothing, even in its own room', () => {
+      const monk = world.createEntity('Monk', EntityType.ACTOR);
+      monk.add(new ActorTrait());
+      world.moveEntity(monk.id, litRoom.id);
+      expect(service.canPerceive(monk, litRoom, world, 'hearing')).toBe(false);
     });
 
     test('should return true for smell in any room', () => {

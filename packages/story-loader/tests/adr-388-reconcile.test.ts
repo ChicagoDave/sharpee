@@ -32,7 +32,7 @@ import { GameEngine } from '@sharpee/engine';
 import { EnglishLanguageProvider } from '@sharpee/lang-en-us';
 import { EnglishParser } from '@sharpee/parser-en-us';
 import { PerceptionService } from '@sharpee/stdlib';
-import { type RoomTrait, TraitType, WorldModel } from '@sharpee/world-model';
+import { Direction, RoomBehavior, type RoomTrait, TraitType, WorldModel } from '@sharpee/world-model';
 import { createStory } from '../src';
 import { clauseOccurrenceKey, landingKey, type LandingRecord } from '../src/state-keys';
 import { compileSource } from './helpers/boot-engine';
@@ -320,5 +320,18 @@ describe('ADR-388 AC-7 — equal stamps skip the reconciler', () => {
     expect(reconciledEvent(events)).toBeUndefined();
     expect(playerLine(events)).toHaveLength(0);
     expect(same.world.getStateValue(LAMP_LOOK)).toBe(1);
+  });
+});
+
+describe('ADR-401 D1 — an `audible` exit the edit added', () => {
+  it('carries sound both ways in the restored save, and the exit the save already held stays unmarked', async () => {
+    const { save } = await playedSave();
+    const b = await boot({ ...EDITED, hallExits: '  east to the Yard\n  north to the Attic, audible' });
+    await b.restore(save);
+    const exit = (room: string, way: 'NORTH' | 'SOUTH' | 'EAST') => RoomBehavior.getExit(b.world.getEntity(room)!, Direction[way]);
+    expect(exit('hall', 'NORTH')).toMatchObject({ destination: 'attic', audible: true });
+    expect(exit('attic', 'SOUTH')).toMatchObject({ destination: 'hall', audible: true });
+    expect(exit('hall', 'EAST')!.destination).toBe('yard');
+    expect(exit('hall', 'EAST')!.audible).toBeUndefined();
   });
 });

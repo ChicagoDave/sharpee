@@ -32,6 +32,8 @@ export {
   vetoOf
 } from './lifecycle-engine.js';
 
+export { noteConsequence, noteDelegatedReport } from './act-sound.js';
+
 export {
   MultiObjectItemState,
   runMultiObjectValidate,

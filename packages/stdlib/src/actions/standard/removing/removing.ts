@@ -69,6 +69,7 @@ export const removingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.REMOVING,
   reportEventType: 'if.event.taken',
   blockedEventType: 'if.event.remove_blocked',
+  sound: 'whisper',
   contracts: { handlesMultiObject: true },
   slots: [
     {

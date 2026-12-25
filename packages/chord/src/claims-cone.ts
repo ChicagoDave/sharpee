@@ -609,6 +609,7 @@ function predicateConditionReads(condition: Extract<IRCondition, { kind: 'predic
       return objects.flatMap((id) => [`flag:${id}`, `place:${id}`]);
     case 'can-see':
     case 'can-reach':
+    case 'can-hear':
       return [...objects.map((id) => `place:${id}`), ...subjects.map((id) => `place:${id}`)];
   }
 }

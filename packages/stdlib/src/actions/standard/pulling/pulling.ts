@@ -46,6 +46,8 @@ export const pullingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.PULLING,
   reportEventType: 'if.event.pulled',
   blockedEventType: 'if.event.pulled',
+  sound: 'subdued',
+  toldBy: { act: ['if.event.pulled', 'if.event.detached'] },
   slots: [
     {
       id: 'target',

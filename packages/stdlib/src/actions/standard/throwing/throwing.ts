@@ -65,6 +65,7 @@ export const throwingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.THROWING,
   reportEventType: 'if.event.thrown',
   blockedEventType: 'if.event.throw_blocked',
+  sound: 'subdued',
   slots: [
     {
       id: 'item',

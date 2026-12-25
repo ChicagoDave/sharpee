@@ -1874,19 +1874,22 @@ export class Analyzer {
         }
         continue;
       }
-      const seenKinds = new Map<boolean, Span>();
+      const seenKinds = new Map<string, Span>();
       const members = new Set(owner.containing.map((m) => m.id));
       for (const table of decl.exitTables) {
-        const prior = seenKinds.get(table.oneWay);
+        // The head as written is the table's kind: `exits`, with `, one-way`
+        // and `, audible` (ADR-401 D1) or without.
+        const head = `exits${table.oneWay ? ', one-way' : ''}${table.audible ? ', audible' : ''}`;
+        const prior = seenKinds.get(head);
         if (prior) {
           this.diagnostics.error(
             'analysis.exit-table-duplicate',
-            `\`${owner.name}\` already has an \`${table.oneWay ? 'exits, one-way' : 'exits'}\` table (line ${prior.line}) — a region has one table of each kind. Move these rows into it.`,
+            `\`${owner.name}\` already has an \`${head}\` table (line ${prior.line}) — a region has one table of each kind. Move these rows into it.`,
             table.headSpan,
           );
           continue;
         }
-        seenKinds.set(table.oneWay, table.headSpan);
+        seenKinds.set(head, table.headSpan);
         for (const row of table.rows) {
           const roomId = this.resolveEntityId(row.room);
           if (roomId === null) continue; // reported by resolveEntityId
@@ -8664,7 +8667,7 @@ export class Analyzer {
             // with the loader phases.
             return {
               kind: 'predicate',
-              pred: cond.predicate.ability === 'see' ? 'can-see' : 'can-reach',
+              pred: `can-${cond.predicate.ability}`,
               negated: false,
               subject,
               object: this.resolveEntityValue(cond.predicate.thing, scope),

@@ -62,6 +62,7 @@ export const pushingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.PUSHING,
   reportEventType: 'if.event.pushed',
   blockedEventType: 'if.event.pushed',
+  sound: 'subdued',
   slots: [
     {
       id: 'target',

@@ -14,6 +14,9 @@
  * actions declare postValidate too, because a gripped input (ADR-320
  * D16) must never reach the topic table's occurrence bump.
  *
+ * The report phase also makes the act's sound (ADR-401 D3), so no action
+ * makes its own.
+ *
  * Tests that drive an action's phases directly call these functions too,
  * so they see the same hook placement the executor gives a real turn.
  *
@@ -38,6 +41,7 @@ import {
   runPostReport,
   runOnBlocked
 } from './lifecycle-engine.js';
+import { primaryEventType, soundAct, soundSpokenLines } from './act-sound.js';
 import { lifecycleDescriptorFor } from './registry.js';
 
 /**
@@ -105,7 +109,7 @@ export function runExecutePhase(action: Action, context: ActionContext): ReturnT
 
 /**
  * Report, then run postReport against the action's primary event unless
- * the action runs that hook itself.
+ * the action runs that hook itself, then make the act's sound.
  * @param action - the action being run
  * @param context - the context `runExecutePhase` ran
  * @returns the action's success events, decorated by the interceptors
@@ -118,9 +122,11 @@ export function runReportPhase(action: Action, context: ActionContext): ISemanti
   const descriptor = lifecycleFor(action, context);
   const state = descriptor ? getLifecycleState(context) : undefined;
   if (descriptor && state && !runsOwnHook(descriptor, 'postReport')) {
-    const primary = descriptor.reportEventType;
-    runPostReport(context, state, events, typeof primary === 'function' ? primary(context) : primary);
+    runPostReport(context, state, events, primaryEventType(descriptor, context));
   }
+  const own = lifecycleDescriptorFor(action.id);
+  if (own) soundAct(context, own, events);
+  soundSpokenLines(context, events);
   return events;
 }
 
@@ -142,5 +148,6 @@ export function runBlockedPhase(action: Action, context: ActionContext, result: 
   if (descriptor && state && result.error) {
     runOnBlocked(context, state, events, descriptor.blockedEventType, result.error);
   }
+  soundSpokenLines(context, events);
   return events;
 }

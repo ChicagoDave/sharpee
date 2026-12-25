@@ -165,6 +165,7 @@ function makeContext(l: Loaded, action: typeof askingAction, command: Record<str
     currentLocation,
     command,
     sharedData: {},
+    emitSound: () => undefined,
     canSee: (target: IFEntity) => l.world.getVisible(l.player.id).some((e) => e.id === target.id),
     requireScope: (target: IFEntity) =>
       l.world.getInScope(l.player.id).some((e) => e.id === target.id)
@@ -260,13 +261,15 @@ describe('Phase 8 initiative runner — a forcing `on <act>` row seizes a witnes
     const utterance = events.find((e) => e.type === 'character.scene.utterance');
     expect(utterance).toBeDefined();
     expect((utterance!.data as { messageId?: string }).messageId).toBe('bram-condemns');
-    // Said to the player, so it prints as the phrase and makes no sound (GH #711).
+    // It prints as the phrase (GH #711), with one sound for whoever cannot see him say it (ADR-401 D6).
     expect(
       events.some(
         (e) => e.type === 'character.line.spoken' && (e.data as { messageId?: string }).messageId === 'bram-condemns',
       ),
     ).toBe(true);
-    expect(l.sounds.some((s) => s.content?.messageId === 'bram-condemns')).toBe(false);
+    expect(l.sounds.filter((s) => s.content?.messageId === 'bram-condemns').map((s) => s.ofEvent)).toEqual([
+      events.find((e) => e.type === 'character.scene.utterance')!.id,
+    ]);
     expect(l.world.getStateValue('chord.occurrence.initiative.bram.0')).toBe(1);
   });
 
@@ -323,13 +326,15 @@ describe('#273 — an initiative-row `then asks` opens its exchange in a player 
     const opened = events.find((e) => e.type === 'character.exchange.opened');
     expect(opened).toBeDefined();
     expect(opened!.data).toMatchObject({ exchangeId: 'bram.bram-question', word: 'asks' });
-    // Said to the player, so it prints as the phrase and makes no sound (GH #711).
+    // It prints as the phrase (GH #711), with one sound for whoever cannot see him say it (ADR-401 D6).
     expect(
       events.some(
         (e) => e.type === 'character.line.spoken' && (e.data as { messageId?: string }).messageId === 'bram-condemns',
       ),
     ).toBe(true);
-    expect(l.sounds.some((s) => s.content?.messageId === 'bram-condemns')).toBe(false);
+    expect(l.sounds.filter((s) => s.content?.messageId === 'bram-condemns').map((s) => s.ofEvent)).toEqual([
+      events.find((e) => e.type === 'character.scene.utterance')!.id,
+    ]);
 
     // The engine is not wedged — the next turn ticks clean.
     expect(() => tick(l, 2)).not.toThrow();
@@ -412,13 +417,15 @@ describe('GH #349 — `leave` served on the speaker’s own turn (publish-readin
     };
     const events = tick(l, 1, [attack]);
 
-    // Said to the player, so it prints as the phrase and makes no sound (GH #711).
+    // It prints as the phrase (GH #711), with one sound for whoever cannot see him say it (ADR-401 D6).
     expect(
       events.some(
         (e) => e.type === 'character.line.spoken' && (e.data as { messageId?: string }).messageId === 'bram-condemns',
       ),
     ).toBe(true);
-    expect(l.sounds.some((s) => s.content?.messageId === 'bram-condemns')).toBe(false);
+    expect(l.sounds.filter((s) => s.content?.messageId === 'bram-condemns').map((s) => s.ofEvent)).toEqual([
+      events.find((e) => e.type === 'character.scene.utterance')!.id,
+    ]);
     expect(events.some((e) => e.type === 'command.failed')).toBe(false);
     // Bram's scene with the player opened, he spoke, and the `leave` closed it
     // on the exit boundary — the floor-turn counterpart of the reply path.

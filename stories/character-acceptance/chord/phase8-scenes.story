@@ -7,14 +7,14 @@ story
 
 create the Stage
   a room
-  west to the Corridor
+  west to the Corridor, audible
 
   Boards, ropes, and a painted sky.
 
 create the Corridor
   a room
   east to the Stage
-  west to the Green Room
+  west to the Green Room, audible
 
   A narrow passage behind the scenes.
 

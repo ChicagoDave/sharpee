@@ -50,6 +50,7 @@ export const tellingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.TELLING,
   reportEventType: 'if.event.told',
   blockedEventType: 'if.event.tell_blocked',
+  speech: { statement: (ctx) => ctx.command.topic?.text },
   contracts: { runsOwnHooks: ['postValidate', 'postExecute', 'postReport'] },
   slots: [
     {

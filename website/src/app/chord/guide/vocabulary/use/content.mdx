@@ -1,6 +1,6 @@
 A `use <extension>` line in the story header admits one trusted platform
 extension's vocabulary (`combat`, `scoring`, `hunger`, `chapters`,
-`expanses`, `sailing`) and triggers its runtime registration; a
+`expanses`, `sailing`, `action-sounds`) and triggers its runtime registration; a
 `use`-only story stays pure IR.
 (NPC vocabulary and state machines are core and always on: `define
 machine … end machine` needs no `use` line, and writing `use
@@ -18,6 +18,9 @@ with sight in distance bands, edges, floating things that drift, and the
 `use expanses` and must be written beside it, bearings in degrees, the
 `naval` command set, the expanse's `wind:`, the vehicle's `sailing` block
 of paces by the angle off the wind, and sails (ADR-375).
+`use action-sounds` adds no words. With it, an act the player cannot see,
+such as someone taking a thing in the dark, is heard instead
+([Hearing what someone does](/chord/guide/world/sound-music-and-images)).
 Alongside these, the media surface (`define
 sound/image/music … from "<file>"`, `play sound`, `play ambient`, `show
 image`, `define channel` data projections, and the `client has

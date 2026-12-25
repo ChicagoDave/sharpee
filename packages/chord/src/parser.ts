@@ -446,9 +446,7 @@ function beforeAka(tokens: Token[]): Token[] {
  * one-way:` — the colon is what tells the line from ADR-360's table.
  */
 function isExitsLineHead(line: Line): boolean {
-  const t = line.tokens;
-  if (t[1]?.kind === 'colon') return true;
-  return t[1]?.kind === 'comma' && t[2]?.kind === 'word' && t[2].text === 'one-way' && t[3]?.kind === 'colon';
+  return line.tokens[readExitMarks(line.tokens, 1).next]?.kind === 'colon';
 }
 
 /**
@@ -456,9 +454,39 @@ function isExitsLineHead(line: Line): boolean {
  * one-way`. `exits:` with a colon is ADR-362's line form, not a table.
  */
 function isExitTableHead(line: Line): boolean {
-  const t = line.tokens;
-  if (t.length === 1) return true;
-  return t.length === 3 && t[1].kind === 'comma' && t[2].kind === 'word' && t[2].text === 'one-way';
+  return readExitMarks(line.tokens, 1).next === line.tokens.length;
+}
+
+/** What an exit form says after a comma: `, one-way` (ADR-234 D4) and `, audible` (ADR-401 D1). */
+interface ExitMarks {
+  oneWay: boolean;
+  audible: boolean;
+}
+
+/**
+ * Read an exit form's marks, `, one-way` and `, audible`, in either order
+ * and each at most once. A single exit line, an `exits:` line and an exit
+ * table's head all read them here.
+ * @param tokens the line's tokens
+ * @param at where the first mark's comma would be
+ * @returns the marks, and the index of the first token after them
+ */
+function readExitMarks(tokens: readonly Token[], at: number): ExitMarks & { next: number } {
+  const marks = { oneWay: false, audible: false, next: at };
+  while (tokens[marks.next]?.kind === 'comma') {
+    const word = tokens[marks.next + 1];
+    if (word?.kind !== 'word') break;
+    if (word.text === 'one-way' && !marks.oneWay) marks.oneWay = true;
+    else if (word.text === 'audible' && !marks.audible) marks.audible = true;
+    else break;
+    marks.next += 2;
+  }
+  return marks;
+}
+
+/** An `exits` head as the author wrote its marks, for a message: `exits, one-way, audible`. */
+function exitsHeadText(marks: ExitMarks): string {
+  return `exits${marks.oneWay ? ', one-way' : ''}${marks.audible ? ', audible' : ''}`;
 }
 
 /**
@@ -3024,12 +3052,8 @@ class Parser {
         // #327): the exit is traversable in the written direction only —
         // the loader infers no reverse exit, and a door on the line is
         // one-way too. The comma-modifier slot is the `, once` pattern.
-        let oneWay = false;
-        if (cur.peek()?.kind === 'comma' && cur.isWord('one-way', 1)) {
-          cur.next();
-          cur.next();
-          oneWay = true;
-        }
+        // `, audible` (ADR-401 D1) sits beside it, in either order.
+        const { oneWay, audible } = this.takeExitMarks(cur);
         // ADR-378 D6/D3: the `admits <list>` and `while <condition>` tails.
         // ADR-362 D5 (GH #573): the exit line ends there. Words left over
         // used to be dropped, so `, one way` compiled as a two-way exit.
@@ -3037,7 +3061,7 @@ class Parser {
           cur,
           line,
           true,
-          'An exit line is `<direction> to <room>`, optionally followed by `through <door>`, `, one-way`, `admits <list>` and `while <condition>`.',
+          'An exit line is `<direction> to <room>`, optionally followed by `through <door>`, `, one-way`, `, audible`, `admits <list>` and `while <condition>`.',
         );
         decl.exits.push({
           kind: 'exit',
@@ -3045,6 +3069,7 @@ class Parser {
           to,
           via,
           ...(oneWay ? { oneWay: true as const } : {}),
+          ...(audible ? { audible: true as const } : {}),
           ...(toOutside ? { toOutside: true as const } : {}),
           ...(tails.admits ? { admits: tails.admits } : {}),
           ...(tails.condition ? { condition: tails.condition } : {}),
@@ -3128,6 +3153,19 @@ class Parser {
   }
 
   /**
+   * Take an exit form's `, one-way` and `, audible` at the cursor, in either
+   * order and each at most once.
+   * @param c positioned where the first mark's comma would be; moved past the marks
+   */
+  private takeExitMarks(c: Cursor): ExitMarks {
+    const ahead: Token[] = [];
+    for (let token = c.peek(); token && ahead.length < 4; token = c.peek(ahead.length)) ahead.push(token);
+    const { oneWay, audible, next } = readExitMarks(ahead, 0);
+    for (let taken = 0; taken < next; taken++) c.next();
+    return { oneWay, audible };
+  }
+
+  /**
    * The destination half of the shared `exit` production, after `to`:
    * `( <room> | outside ) [ through <door> ]`. A compass exit and a passage
    * line (ADR-378 D1) both end this way, so the door tail is parsed once.
@@ -3170,13 +3208,13 @@ class Parser {
   }
 
   /**
-   * The tails a single exit line takes after its destination, door and
-   * `, one-way` (ADR-378): `admits <name>, …` (D6; a compass exit only — a
+   * The tails a single exit line takes after its destination, door,
+   * `, one-way` and `, audible` (ADR-378): `admits <name>, …` (D6; a compass exit only — a
    * passage is not a direction, so nothing is pushed through it) and
    * `while <condition>` (D3), in that order, the condition running to the
    * end of the line. Leftover words are `parse.exit-trailing`, as on any
    * exit line.
-   * @param c positioned after the exit's destination (and `, one-way`)
+   * @param c positioned after the exit's destination (and `, one-way`, `, audible`)
    * @param line the exit line
    * @param admitsAllowed false on a passage line
    * @param shape the line's shape, for the trailing-words hint
@@ -3238,8 +3276,8 @@ class Parser {
    * indented under it and written in the `define action` pattern language,
    * except that `the` is a word here, not a slot (D2); each pattern expands
    * to the commands it admits. After it, in any order, at most one `while
-   * <condition>`, one `blocked [while <condition>]: <phrase>` and one
-   * `deadly: <phrase>`; a second of any is `parse.passage-line-duplicate`,
+   * <condition>`, one `audible` (ADR-401 D1), one `blocked [while
+   * <condition>]: <phrase>` and one `deadly: <phrase>`; a second of any is `parse.passage-line-duplicate`,
    * anything else is `parse.passage-line`. The exit key is
    * `passage:<first command, hyphenated>`. The retired one-line form
    * `passage <words> to …` is `parse.passage-line-form`, with the block as
@@ -3271,12 +3309,15 @@ class Parser {
         ? ' A passage is not a direction, so nothing is pushed through it and it takes no `admits`.'
         : c.isWord('while') || c.isWord('during')
           ? ' A passage\'s `while` is a line inside the block.'
+          : c.peek()?.kind === 'comma' && c.isWord('audible', 1)
+            ? ' A passage\'s `audible` is a line of its own inside the block, after `grammar`.'
           : ' The head is `passage to <room>`, optionally followed by `through <door>`.';
       this.diagnostics.error('parse.exit-trailing', `Unexpected words at the end of this passage's head: \`${restText(c)}\`.${hint}`, c.restSpan());
     }
 
     let forms: string[] | null = null;
     let condition: ConditionNode | undefined;
+    let audible = false;
     let blocked: BlockedExitDecl | null = null;
     let deadly: DeadlyExitDecl | null = null;
     const seen = new Map<string, Span>();
@@ -3313,6 +3354,8 @@ class Parser {
         if (word === 'while') lc.next();
         const cond = this.parseCondition(lc, line);
         if (!duplicate('while', at)) condition = cond;
+      } else if (word === 'audible' && line.tokens.length === 1) {
+        if (!duplicate('audible', lineSpan(line))) audible = true;
       } else if (word === 'blocked' || word === 'deadly') {
         // `blocked [while <condition>]: <phrase>` / `deadly: <phrase>` read as
         // the exit lines they lower to, with the passage's key as their way.
@@ -3324,7 +3367,7 @@ class Parser {
       } else {
         this.diagnostics.error(
           'parse.passage-line',
-          'A passage block holds `grammar` and its commands, then at most one each of `while <condition>`, `blocked: <phrase>` and `deadly: <phrase>`.',
+          'A passage block holds `grammar` and its commands, then at most one each of `while <condition>`, `audible`, `blocked: <phrase>` and `deadly: <phrase>`.',
           lineSpan(line),
         );
       }
@@ -3346,6 +3389,7 @@ class Parser {
       to,
       via,
       ...(oneWay ? { oneWay: true as const } : {}),
+      ...(audible ? { audible: true as const } : {}),
       ...(toOutside ? { toOutside: true as const } : {}),
       ...(condition ? { condition } : {}),
       span: mergeSpans(span, endSpan),
@@ -3401,8 +3445,9 @@ class Parser {
    * comma-separated, each the shared `exit` production, appended to the
    * block's exits exactly as single lines would be. Each exit's span is its
    * own stretch of the line (D4); every exit on an `exits, one-way:` line is
-   * one-way. A per-exit `, one-way`, a blocked or deadly exit, and leftover
-   * words are each refused at the spot. The caller has checked the head with
+   * one-way, and every exit on an `exits, audible:` line carries sound
+   * (ADR-401 D1). A per-exit `, one-way` or `, audible`, a blocked or deadly
+   * exit, and leftover words are each refused at the spot. The caller has checked the head with
    * `isExitsLineHead` and advanced past the line.
    * @param line the `exits:` line
    * @param decl the block the exits belong to
@@ -3410,14 +3455,11 @@ class Parser {
   private parseExitsLine(line: Line, decl: CreateDecl): void {
     const c = new Cursor(line.tokens, line);
     c.next(); // exits
-    const oneWay = c.peek()?.kind === 'comma';
-    if (oneWay) {
-      c.next(); // comma
-      c.next(); // one-way
-    }
+    const marks = this.takeExitMarks(c);
+    const { oneWay, audible } = marks;
     const colon = c.next()!;
     const exitsLine = mergeSpans(line.tokens[0].span, colon.span);
-    const form = oneWay ? 'exits, one-way:' : 'exits:';
+    const form = `${exitsHeadText(marks)}:`;
     if (c.atEnd()) {
       this.diagnostics.error(
         'parse.exits-line-empty',
@@ -3452,6 +3494,7 @@ class Parser {
         to: core.to,
         via: core.via,
         ...(oneWay ? { oneWay: true as const } : {}),
+        ...(audible ? { audible: true as const } : {}),
         ...(core.toOutside ? { toOutside: true as const } : {}),
         exitsLine,
         span: core.span,
@@ -3461,6 +3504,14 @@ class Parser {
         this.diagnostics.error(
           'parse.exits-line-one-way',
           'An exit on an `exits:` line takes no `, one-way` of its own — a comma there separates exits. Put the one-way exits on an `exits, one-way:` line instead.',
+          c.restSpan(),
+        );
+        return;
+      }
+      if (c.peek()?.kind === 'comma' && c.isWord('audible', 1)) {
+        this.diagnostics.error(
+          'parse.exits-line-audible',
+          'An exit on an `exits:` line takes no `, audible` of its own, because a comma there separates exits. Put the exits that carry sound on an `exits, audible:` line instead.',
           c.restSpan(),
         );
         return;
@@ -3496,20 +3547,28 @@ class Parser {
   }
 
   /**
-   * An `exits` or `exits, one-way` table and its indented rows (ADR-360 D3).
+   * An `exits` table and its indented rows (ADR-360 D3), with `, one-way`
+   * and `, audible` (ADR-401 D1) on its head as written.
    * The caller has checked the head with `isExitTableHead`.
    * @param line the `exits` line, at `this.pos`
    */
   private parseExitTable(line: Line): ExitTableDecl {
     this.pos++;
-    const oneWay = line.tokens.length === 3;
-    const table: ExitTableDecl = { kind: 'exit-table', oneWay, rows: [], headSpan: lineSpan(line), span: lineSpan(line) };
+    const { oneWay, audible } = readExitMarks(line.tokens, 1);
+    const table: ExitTableDecl = {
+      kind: 'exit-table',
+      oneWay,
+      ...(audible ? { audible: true as const } : {}),
+      rows: [],
+      headSpan: lineSpan(line),
+      span: lineSpan(line),
+    };
     let rowLines = 0;
     while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent && !isEndLine(this.lines[this.pos])) {
       const rowLine = this.lines[this.pos++];
       rowLines++;
       table.span = mergeSpans(table.span, lineSpan(rowLine));
-      const row = this.parseExitRow(rowLine, oneWay);
+      const row = this.parseExitRow(rowLine, { oneWay, audible });
       if (row) table.rows.push(row);
     }
     // A row refused above has its own error; empty means no row was written.
@@ -3526,12 +3585,13 @@ class Parser {
   /**
    * One table row: `<room>: <exit>, <exit>, …`. A row holds only exits that
    * lead somewhere, so a blocked or deadly exit is an error at the row; and
-   * a row's exits take no `, one-way` of their own, because the table says it.
+   * a row's exits take no `, one-way` or `, audible` of their own, because
+   * the table says it.
    * @param line the row line
-   * @param oneWay the table is `exits, one-way`
+   * @param marks what the table's head says of every exit in it
    * @returns the row, or null when it could not be read
    */
-  private parseExitRow(line: Line, oneWay: boolean): ExitRowDecl | null {
+  private parseExitRow(line: Line, { oneWay, audible }: ExitMarks): ExitRowDecl | null {
     const c = new Cursor(line.tokens, line);
     const room = this.parseNameRef(c, () => false);
     if (room.words.length === 0 || c.peek()?.kind !== 'colon') {
@@ -3570,10 +3630,19 @@ class Parser {
         to: core.to,
         via: core.via,
         ...(oneWay ? { oneWay: true as const } : {}),
+        ...(audible ? { audible: true as const } : {}),
         ...(core.toOutside ? { toOutside: true as const } : {}),
         span: core.span,
       } as ExitDecl);
       if (c.atEnd()) break;
+      if (c.peek()?.kind === 'comma' && c.isWord('audible', 1)) {
+        this.diagnostics.error(
+          'parse.exit-row-audible',
+          'An exit in a table row takes no `, audible` of its own. Put the row in an `exits, audible` table instead.',
+          c.restSpan(),
+        );
+        return null;
+      }
       if (c.peek()?.kind === 'comma' && c.isWord('one-way', 1)) {
         this.diagnostics.error(
           'parse.exit-row-one-way',
@@ -10976,11 +11045,12 @@ class Parser {
     }
 
     if (t.text === 'can') {
-      // `can see <thing>` / `can reach <thing>` (design.md §2.7, Phase B).
+      // `can see <thing>` / `can reach <thing>` (design.md §2.7, Phase B),
+      // and `can hear <thing>` (ADR-401 D5).
       c.next();
       const ability = c.next();
-      if (!ability || ability.kind !== 'word' || (ability.text !== 'see' && ability.text !== 'reach')) {
-        this.diagnostics.error('parse.predicate-can', 'Expected `see` or `reach` after `can`.', ability?.span ?? c.restSpan());
+      if (!ability || ability.kind !== 'word' || (ability.text !== 'see' && ability.text !== 'reach' && ability.text !== 'hear')) {
+        this.diagnostics.error('parse.predicate-can', 'Expected `see`, `reach` or `hear` after `can`.', ability?.span ?? c.restSpan());
         return { kind: 'condition-ref', name: 'can', span: t.span };
       }
       const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
@@ -10992,7 +11062,7 @@ class Parser {
       };
     }
 
-    this.diagnostics.error('parse.predicate', `Unknown predicate \`${t.text}\` — expected is, is a, is in, has, holds, wears, feels, knows, or can see/reach.`, t.span);
+    this.diagnostics.error('parse.predicate', `Unknown predicate \`${t.text}\` — expected is, is a, is in, has, holds, wears, feels, knows, or can see/reach/hear.`, t.span);
     c.next();
     return { kind: 'condition-ref', name: t.text, span: t.span };
   }

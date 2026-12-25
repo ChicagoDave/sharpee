@@ -44,6 +44,7 @@
  */
 import type { IRComposition, IREntity, Span } from '@sharpee/chord';
 import {
+  AcuteHearingTrait,
   AttachedBehavior,
   BreakableTrait,
   ClimbableTrait,
@@ -314,6 +315,8 @@ export const CORE_TRAIT_ROUTES: ReadonlyMap<string, TraitRoute> = new Map<string
   ['listener', addOnce(TraitType.LISTENER, () => new ListenerTrait())],
   // The observer-side darkness marker.
   ['night-vision', addOnce(TraitType.NIGHT_VISION, () => new NightVisionTrait())],
+  // The hearer-side marker (ADR-401 D1): it hears through every exit and wall.
+  ['acute-hearing', addOnce(TraitType.ACUTE_HEARING, () => new AcuteHearingTrait())],
   // Qualifiers, applied by `attached` and `breakable` above.
   ['detachable', qualifier],
   ['fragile', qualifier],

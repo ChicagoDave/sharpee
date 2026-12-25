@@ -44,6 +44,7 @@ export const climbingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.CLIMBING,
   reportEventType: 'if.event.climbed',
   blockedEventType: 'if.event.climbed',
+  sound: 'subdued',
   slots: [
     {
       id: 'target',

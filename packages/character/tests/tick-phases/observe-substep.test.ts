@@ -258,4 +258,22 @@ describe('the observe sub-step over what each NPC perceived', () => {
     const cookTrait = cook.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
     expect(cookTrait.knowledge['Thief stole']).toMatchObject({ source: 'witnessed' });
   });
+
+  it('a TELL that is heard teaches its hearer the topic, and one whose words did not arrive teaches nothing (ADR-401 D3)', () => {
+    const cook = npcIn(world, 'Cook', kitchen, true);
+    const maid = npcIn(world, 'Maid', kitchen, true);
+    const heardBy = (listener: IFEntity, statement?: string): ISemanticEvent => ({
+      id: `heard-${listener.id}`,
+      type: 'sound.audibility.heard',
+      timestamp: 0,
+      entities: { actor: player.id, location: cellar.id, target: listener.id },
+      data: { sourceEntityId: player.id, kind: 'speech', audibilityTier: statement ? 'full' : 'fragments', statement },
+    });
+    const events = runPhase([cook, maid], [heardBy(cook, 'the fire'), heardBy(maid)]);
+
+    const known = (npc: IFEntity) => (npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait).knowledge;
+    expect(Object.values(known(cook))).toEqual([expect.objectContaining({ source: 'told', turnLearned: 3 })]);
+    expect(known(maid)).toEqual({});
+    expect(events.filter((e) => e.type === 'character.author.statement_witnessed')).toHaveLength(1);
+  });
 });

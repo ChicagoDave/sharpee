@@ -77,6 +77,7 @@ export function createSayingAction(spec: {
     actionId: spec.actionId,
     reportEventType: spec.reportEventType,
     blockedEventType: spec.blockedEventType,
+    speech: {},
     slots: [
       {
         id: 'target',

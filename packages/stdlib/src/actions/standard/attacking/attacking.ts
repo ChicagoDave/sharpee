@@ -66,6 +66,7 @@ export const attackingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.ATTACKING,
   reportEventType: 'if.event.attacked',
   blockedEventType: 'if.event.attacked',
+  sound: 'normal',
   slots: [
     {
       id: 'target',

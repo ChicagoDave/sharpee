@@ -54,6 +54,9 @@ export {
 } from './data/words.js';
 
 
+// Export the standard actions' heard lines (ADR-401)
+export { actionSoundMessages } from './action-sound-messages.js';
+
 // Export spatial sound prose defaults (ADR-172)
 export {
   soundMessages,

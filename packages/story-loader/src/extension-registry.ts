@@ -40,6 +40,7 @@
 import type { IRCondition, IRStatement, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { WorldModel } from '@sharpee/world-model';
+import { ACTION_SOUNDS_EXTENSION } from './extensions/action-sounds.js';
 import { CHAPTERS_EXTENSION } from './extensions/chapters.js';
 import { COMBAT_EXTENSION } from './extensions/combat.js';
 import { EXPANSES_EXTENSION } from './extensions/expanses.js';
@@ -182,4 +183,5 @@ export const EXTENSION_REGISTRY: ReadonlyMap<string, ExtensionRegistration> = ne
   ['chapters', CHAPTERS_EXTENSION],
   ['expanses', EXPANSES_EXTENSION],
   ['sailing', SAILING_EXTENSION],
+  ['action-sounds', ACTION_SOUNDS_EXTENSION],
 ]);

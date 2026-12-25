@@ -1,10 +1,10 @@
 # ADR-401: Hearing is authored
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: A sound is heard in its own room and reaches another room only over a connection the author marked for hearing or to an actor with acute hearing, replacing ADR-172's every-exit default; an action may have a sound side at an ADR-172 volume tier, off unless the story turns it on, so an actor that cannot see an act hears it instead; and Chord gains `<subject> can hear <thing>`, reading the same rule sounds are delivered by.
 
-**Status**: **ACCEPTED** (David, 2026-11-15, session 3b1492: "yes", after the open-questions interview and an `adr-review` of 14/14). Split out of ADR-400 during its open-questions interview (David: "if it makes sense to split this into multiple ADRs, do it"). Every decision below is a ruling David gave in that interview, quoted where it decides a point; the shapes are Claude's drafting, with reasons. No question is open (Q-1 to Q-5 resolved 2026-11-15); nothing is built.
+**Status**: **ACCEPTED** (David, 2026-11-15, session 3b1492: "yes", after the open-questions interview and an `adr-review` of 14/14). Split out of ADR-400 during its open-questions interview (David: "if it makes sense to split this into multiple ADRs, do it"). Every decision below is a ruling David gave in that interview, quoted where it decides a point; the shapes are Claude's drafting, with reasons. No question is open (Q-1 to Q-5 resolved 2026-11-15). Built on the branch `hearing-is-authored` by the plan `docs/work/archive/hearing-is-authored/plan.md`; Planning moved to `IMPLEMENTED` on 2026-12-24 in session 7e5e73, before the branch merged.
 
 ## Date: 2026-11-15
 
@@ -47,6 +47,8 @@ The two marks, in the words David approved (2026-11-15: option A):
 - *`, audible` on the exit line.* `west to the Cloister, audible` joins the exit's trailing modifiers, beside `, one-way` (`packages/chord/chord.ebnf:905`). Like the exit it applies both ways unless the exit is `one-way`. It lowers to `IExitInfo.audible?: boolean` on the exit's data in `RoomTrait.exits`, and propagation makes an edge of an exit only when the flag is set. A way through a door keeps ADR-172's door costs, so a closed door muffles. Chord cannot write a wall, so in Chord the way is the only carrier; in a TypeScript story a wall carries sound when it has an `AcousticTrait`, which is that author's mark, and a wall without one carries nothing.
 - *`acute-hearing` on an actor.* An adjective like `night-vision`, lowering to a marker trait with no data, `AcuteHearingTrait` (`TraitType.ACUTE_HEARING`), beside `NightVisionTrait`. It makes the actor a hearer without also writing `listener`. For an acute hearer every exit is an edge at ADR-172's costs, marked or not, so loudness and closed doors set how far it hears: the rule every listener has today becomes the acute hearer's rule.
 
+*2026-12-24 (David, session e9a2a8: Q3 to Q5, Q7 and Q8 of the plan):* a sound's loudness also decides how it arrives in its own room, as D3's table says. Marked ways chain as far as the loudness carries. A way hidden by its `while` condition carries nothing. `audible` is written on every form of exit, and when both rooms write the exit, either one may mark it. `can hear` (D5) measures at the thing's own loudness, or at `normal` when it has none.
+
 **D2 — A sound exists as its hearings.** (David, 2026-11-15: "a tree that falls in the forest makes no sound if no one is there to hear it!") Delivery starts from who could hear: a hearer in the room, across a marked connection, or with acute hearing in reach. With none, nothing is propagated, nothing is rendered and no reaction runs. A sound nobody hears leaves the turn's record of it being made and nothing else.
 
 **D3 — An act has a sound side, and a story turns it on.** (David, 2026-11-15: "should we add a property actions for 'sound level'?", then "we might have sound perception as default 'off' and the author has to explicitly turn it on.")
@@ -78,9 +80,15 @@ No tier is `full` in its own room without being `full` next door, so a quiet act
 
 The verbs in "the thing decides" have no standard meaning (ADR-371), so their sound belongs to the target's behavior, which emits one if it wants one. Each sounding action gets its own heard lines in `lang-en-us`, because the default line prints the sound's kind verbatim (`packages/lang-en-us/src/sound-messages.ts:39`); those lines are drafted at implementation for David's review.
 
+*2026-12-24 (David, session 7b6656):* the player's conversation acts, asking, telling, answering and talking among them, make a `speech` sound at `normal` in every story, whether or not it says `use action-sounds`, as D6's lines do. A hearer who cannot see the teller learns from a TELL heard at `full` or `muffled`. "Off by default" above is about the other acts. Breaking makes its own sound beside its cause's, revealing is silent, and each primary event of a command for several things makes its own sound.
+
+*2026-12-24 (David, session 69ba9d: "accept all four", issue 1025):* four points of the build stand as built. The sound of a walk names both the departure and the arrival (`ISound.arrivalEvent`), and a hearer who perceives either one gets no footsteps. Speech that arrives without its words prints "You hear voices nearby.", at any loudness. An act that comes to nothing, such as an attack that does nothing, is silent, as a refused act is. An NPC that overhears a TELL learns from it one turn later than an NPC that sees it, because sounds are delivered after the NPCs have taken in the turn.
+
 **D4 — A perceiver gets one side of an act: the act if it can see the actor, its sound if it cannot.** (David, 2026-11-15: "the reaction to hearing something would be if an actor was out of sight.") Hearing is what a perceiver gets of an actor it cannot see. An actor who sees the act perceives the act (ADR-400 D2 rule 6). A hearer in the room who cannot see the actor perceives the sound. A hearer in another room perceives it where D1 lets it carry. A reaction to hearing an act therefore never fires beside the seen act. The service decides which side by the sense order it already has, `SENSE_PRECEDENCE`, and it can because the sound names its event. The decision is taken at delivery: the sound stage asks the service, and a hearer whose percept of the named event was `perceived` is not delivered the sound at all, so no heard event exists for a seen act, for the player or for an NPC's queue. The player in the dark, in a story with action sounds on, reads the heard line through the `sound.heard.<kind>.<tier>` templates the prose pipeline already resolves; in a story with them off, ADR-400 D9 holds and the player reads nothing.
 
 **D5 — Chord gains `<subject> can hear <thing>`, and it reads the rule sounds are delivered by.** (David, 2026-11-15: option B.) The condition sits beside `can see` and `can reach`. It is true when the subject is a hearer (ADR-400 D6) and the thing is in its room, or across a connection marked for hearing, or within the subject's acute hearing. That rule becomes the body of `canPerceive(…, 'hearing')`, so a condition can never say yes where a sound would not arrive. `ScopeResolver.canHear` moves onto the same rule in this landing (David, 2026-11-15: option A). It says same room or any connected room today, which D1 contradicts, and `listening` and the command validator read it, so the LISTEN command and what a player may refer to by sound now follow `audible` ways and acute hearing. Its one case of its own joins the rule for every reader: a thing in a closed container is heard only when it is `raised` or louder (ADR-392 D5; `packages/stdlib/src/scope/scope-resolver.ts:136-146`). With that, the condition, the command and the delivery cannot give three answers about one sound.
+
+*2026-12-24 (David, session e9a2a8):* the closed-container case applies only to a hearer outside that container. Two people shut in one wardrobe hear each other at any loudness.
 
 **D6 — A spoken line is an event with a sound side, like an act.** (David, 2026-11-15: option A.) Every line said in a scene is a located event, `character.line.spoken`, with a `speech` sound named as its sound side, whoever it is addressed to. The two carriers of Context become one rule:
 
@@ -91,9 +99,13 @@ The verbs in "the thing decides" have no standard meaning (ADR-371), so their so
 
 The scenes sub-step's speak path (`packages/character/src/conversation/scene-sub-step.ts:150-190`) loses both its branches: it emits the event and the sound for every line.
 
+*2026-12-24 (David, session 2b103f):* every line raises two events. The wire event, `character.scene.utterance` or `character.scene.thread-parting`, is the one the sound names and the one `after hearing <phrase-key>` and the perception queues read. `character.line.spoken` is the prose event, which a watcher reads as written. A parting line has a sound side too. A goal's line said to someone with no character model is raised the same way, though it is said in no scene. *2026-12-24 (David, session bf09ff):* so is a goal's line said to nobody in particular, to someone in another room, or to someone in another conversation.
+
 ### On paper
 
 The scene of ADR-400's exercise, with the sound decisions applied. The three marks whose words are open are written as comments, not as syntax. Not compiled.
+
+*2026-12-24 (David, session e9a2a8):* the sentence above is out of date. David approved the words on 2026-11-15, and the listing writes them as syntax. He approved the corrected listing on this date, and it compiles as shown in `packages/chord/tests/adr-401-hearing-words.test.ts`. It differs from the one below in four ways: the bell's clause is `after the player taking`; the bell is `a thing, singular`; a player (the monk) and a `before the game starts` block are added; and the indented comments are gone.
 
 ```
 story
@@ -167,7 +179,7 @@ export const takingLifecycle: ActionLifecycleDescriptor = {
   reportEventType: 'if.event.taken',
   blockedEventType: 'if.event.take_blocked',
   slots: [/* as today */],
-  sound: 'subdued',
+  sound: 'whisper', // corrected 2026-12-24 to the table in D3 (David, session 7b6656)
 };
 
 // The one hearing rule (D5), behind both the condition and the delivery.
@@ -194,11 +206,11 @@ Each criterion names where it is discharged. Criteria that wait on a question sa
 
 1. A real-engine test with three rooms in a row: a sound played in the first runs `after hearing` on a hearer in the second only when the way between them is marked for hearing, runs it on an acute hearer with no mark, and runs it on nobody in the third; a `one-way` audible exit carries one way only, and a closed door on an audible way lowers the tier (story-loader test over engine, world-model, chord).
 2. With no hearer in reach, the sound stage produces no heard event and propagation is not called (engine).
-3. A story without `use action-sounds`: no standard action emits a sound, and the Dungeo chain is byte-identical on that account (repository; stdlib). `use action-sounds` compiles, and an unknown `use` word still fails as it does today (chord).
+3. A story without `use action-sounds`: no standard action emits a sound (*2026-12-24, David, session 7b6656:* apart from the conversation acts, see D3), and the Dungeo chain is byte-identical on that account (repository; stdlib). `use action-sounds` compiles, and an unknown `use` word still fails as it does today (chord).
 4. A story with the header line: an act by an actor the player cannot see prints its heard line, an act the player can see prints once and with no heard line, and a `listener` NPC who cannot see the actor finds the hearing, not the act, in `ctx.perceived` (story-loader test over engine, stdlib, lang-en-us). A structural test fails when a standard action's descriptor disagrees with D3's table or a sounding action has no heard line (stdlib, lang-en-us).
 5. `<subject> can hear <thing>` compiles and answers by D1's rule: true for a `listener` in the thing's room, true across a marked connection, false across an unmarked one, false for a subject that is not a hearer; and in each case it agrees with whether a sound from that thing is delivered (chord tests; story-loader real-engine test over stdlib).
 6. The census of stories with a cross-room sound is reviewed before the default changes (repository).
-7. A real-engine test of speech: a player in the room with two NPCs talking reads the line as written and no heard-speech line; a `listener` across an `audible` way hears a line said to the player; that listener's `after hearing <phrase-key>` runs at `full` and at `muffled` behind a closed door, and does not run across an unmarked way (story-loader test over engine, character, chord).
+7. A real-engine test of speech: a player in the room with two NPCs talking reads the line as written and no heard-speech line; a `listener` across an `audible` way hears a line said to the player; that listener's `after hearing <phrase-key>` runs at `full` and at `muffled` behind a closed door, and does not run across an unmarked way (story-loader test over engine, character, chord). *2026-12-24 (David, session 2b103f):* behind a closed door a `raised` line arrives `muffled` and the clause runs; a `normal` one arrives `presence-only`, by D3's table, and it does not.
 8. LISTEN names a sounding thing across an `audible` way and refuses one across an unmarked way; a quiet thing in a closed container is not heard by the command, the condition or the delivery, and a `raised` one is heard by all three; a save taken in a story with an `audible` way and an acute hearer restores both (stdlib; story-loader real-engine test).
 
 ## Session

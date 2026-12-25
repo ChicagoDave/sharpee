@@ -7,7 +7,9 @@
  * engine's sound dispatcher in Phase 6) into a single text block via
  * the `sound.heard.<kind>.<tier>` template family registered in the
  * active language pack (lang-en-us ships defaults; stories override
- * per kind).
+ * per kind). A sound a story declares has a line by place instead of by
+ * tier: `sound.heard.<kind>.own-room` where the sound is made, and
+ * `sound.heard.<kind>.another-room` anywhere else (ADR-401's plan, Q10).
  *
  * Naming discipline:
  *   - `audio`      — Web Audio playback (ADR-169 `AudioManager`).
@@ -34,7 +36,7 @@
 import type { ITextBlock } from '@sharpee/text-blocks';
 import { BLOCK_KEYS } from '@sharpee/text-blocks';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { IAudibilityEvent } from '@sharpee/if-domain';
+import { SPEECH_SOUND_KIND, type IAudibilityEvent } from '@sharpee/if-domain';
 import type { HandlerContext } from './types.js';
 import { createBlocks } from '../assemble.js';
 import { phraseAvailable, renderViaPhrase, flattenBlocks } from '../phrase-render.js';
@@ -44,7 +46,8 @@ const AUDIBILITY_TEMPLATE_PREFIX = 'sound.heard';
 /**
  * Handle a `sound.audibility.heard` event.
  *
- * Resolves `sound.heard.<kind>.<tier>` from the language provider,
+ * Resolves the kind's line for the place it was heard in, when it has one,
+ * or `sound.heard.<kind>.<tier>` from the language provider,
  * falling back to `sound.heard.default.<tier>` when the kind-specific
  * template is not registered. Returns one `ITextBlock` per event, or
  * `[]` when the event is malformed, the tier is `silent`, the kind's own
@@ -78,8 +81,15 @@ export function handleAudibilityHeard(
     kind: data.kind,
   };
 
-  const kindId = `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${data.audibilityTier}`;
-  const fallbackId = `${AUDIBILITY_TEMPLATE_PREFIX}.default.${data.audibilityTier}`;
+  // Speech whose words the sound does not carry is heard as voices: the lines
+  // for the clearer tiers quote the words.
+  const tier = data.kind === SPEECH_SOUND_KIND && !data.content ? 'presence-only' : data.audibilityTier;
+  const place = data.sourceRoomId === data.targetRoomId ? 'own-room' : 'another-room';
+  const placeId = `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${place}`;
+  const kindId = provider.getTemplate?.(placeId) !== undefined
+    ? placeId
+    : `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${tier}`;
+  const fallbackId = `${AUDIBILITY_TEMPLATE_PREFIX}.default.${tier}`;
 
   // A kind whose own line is registered empty is silent in prose: the sound
   // was heard, and its author wrote nothing for it. It gets no block, and it

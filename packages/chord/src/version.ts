@@ -506,5 +506,13 @@
  * `IR_FORMAT` does not move, because IR without them reads as before. An
  * additive construct is a minor (ADR-257 D2); the owner sets the number when
  * the next version is cut, not here. The EBNF hash is re-recorded.
+ *
+ * **Pending publish — ADR-401 D1, D3 and D5, 2026-12-24 (session e9a2a8): a
+ * story says where sound carries.** Four additive forms: `, audible` on every
+ * exit form, the `acute-hearing` adjective, `use action-sounds`, and the
+ * condition `<subject> can hear <thing>`. No story stops compiling, and
+ * `IR_FORMAT` does not move, because IR without them reads as before. An
+ * additive construct is a minor (ADR-257 D2); the owner sets the number when
+ * the next version is cut, not here. The EBNF hash is re-recorded.
  */
 export const CHORD_LANGUAGE_VERSION = '4.4.0';

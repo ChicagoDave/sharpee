@@ -20,7 +20,7 @@ import {
   Direction,
   type SceneOccasion,
 } from '@sharpee/world-model';
-import { IFActions } from '@sharpee/stdlib';
+import { IFActions, nounPhraseFor } from '@sharpee/stdlib';
 import type { RandomService, ISemanticEvent } from '@sharpee/core';
 import type { ISound } from '@sharpee/if-domain';
 import { CharacterPhaseRegistry, createCharacterModelPhase } from '../../src/tick-phases';
@@ -226,27 +226,102 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       expect(sounds).toHaveLength(1);
       expect(sounds[0].content?.messageId).toBe('alice-greets-bert');
       expect(sounds[0].volumeTier).toBe('normal');
+      expect(sounds[0].ofEvent).toBe(utterance!.id);
+      expect(events.filter((e) => e.type === 'character.scene.utterance')).toHaveLength(1);
+      expect(events.filter((e) => e.type === 'character.line.spoken')).toHaveLength(1);
+      expect(Object.values(traitOf(alice).goalState).map((g) => g.active)).toEqual([false]);
     });
 
-    it('a say at an unmodeled partner keeps the legacy witnessed path', () => {
-      const dora = actorIn(world, 'Dora', parlor); // no character model
+    /** Give Alice one thing to say, and the goal that says it. */
+    function aliceSays(target?: string, coloring?: 'conspiratorial' | 'dramatic'): void {
       registry.register(alice.id, {
+        ...(coloring ? { propagationProfile: { ...chattyProfile(coloring), tendency: 'mute' as const } } : {}),
         goalDefs: [{
-          id: 'greet-dora',
+          id: 'speak-up',
           activatesWhen: [],
           priority: 'high',
           mode: 'sequential',
-          steps: [{ type: 'say', messageId: 'alice-greets-dora', target: dora.id }],
+          steps: [{ type: 'say', messageId: 'alice-speaks', ...(target !== undefined ? { target } : {}) }],
         }],
       });
+    }
 
+    /** Alice's line came out once, outside any scene, as both events and one sound, and her goal is done. */
+    function expectLineOutsideAScene(events: ISemanticEvent[], addresseeId?: string, loudness = 'normal'): void {
+      const [utterance, ...more] = events.filter((e) => e.type === 'character.scene.utterance');
+      expect(more).toEqual([]);
+      expect(utterance.data).toEqual({
+        kind: 'utterance',
+        speakerId: alice.id,
+        messageId: 'alice-speaks',
+        beats: [],
+        ...(addresseeId !== undefined ? { addresseeId } : {}),
+      });
+      expect(utterance.entities).toEqual({
+        actor: alice.id,
+        location: parlor.id,
+        others: addresseeId !== undefined ? [addresseeId] : [],
+        ...(addresseeId !== undefined ? { target: addresseeId } : {}),
+      });
+      const words = { messageId: 'alice-speaks', params: { speaker: nounPhraseFor(alice) } };
+      const spoken = events.filter((e) => e.type === 'character.line.spoken');
+      expect(spoken).toHaveLength(1);
+      expect(spoken[0].data).toMatchObject(words);
+      expect(sounds).toEqual([{
+        kind: 'speech',
+        volumeTier: loudness,
+        sourceEntity: alice.id,
+        sourceLocation: parlor.id,
+        ofEvent: utterance.id,
+        content: words,
+      }]);
+      expect(events.some((e) => e.type === 'character.goal.step')).toBe(false);
+      expect(traitOf(alice).goalState['speak-up'].active).toBe(false);
+    }
+
+    it('a say to someone with no character model is a line outside any scene', () => {
+      const dora = actorIn(world, 'Dora', parlor); // no character model
+      aliceSays(dora.id);
       const events = tick(1, { npcs: [alice, bert, dora] });
-
       expect(Object.values(readSceneStore(world).scenes)).toHaveLength(0);
-      const step = events.find((e) => e.type === 'character.goal.step');
-      expect(step).toBeDefined();
-      expect((step!.data as { messageId?: string }).messageId).toBe('alice-greets-dora');
-      expect(sounds).toHaveLength(0);
+      expectLineOutsideAScene(events, dora.id);
+    });
+
+    it.each([['conspiratorial', 'whisper'], ['dramatic', 'raised']] as const)(
+      'a line outside any scene is as loud as its speaker: %s is a %s',
+      (coloring, loudness) => {
+        aliceSays(undefined, coloring);
+        expectLineOutsideAScene(tick(1), undefined, loudness);
+      },
+    );
+
+    it('a say to nobody in particular is a line outside any scene', () => {
+      aliceSays();
+      const events = tick(1);
+      expect(Object.values(readSceneStore(world).scenes)).toHaveLength(0);
+      expectLineOutsideAScene(events);
+    });
+
+    it('a say to someone in another room is a line outside any scene', () => {
+      world.moveEntity(bert.id, hall.id);
+      aliceSays(bert.id);
+      const events = tick(1);
+      expect(Object.values(readSceneStore(world).scenes)).toHaveLength(0);
+      expectLineOutsideAScene(events, bert.id);
+    });
+
+    it('a say to someone in another conversation is a line outside it, and leaves it alone', () => {
+      const cara = actorIn(world, 'Cara', parlor, { model: true });
+      const { scene } = openScene(world, {
+        participantIds: [bert.id, cara.id],
+        openedBy: { kind: 'initiative', openerId: bert.id },
+      });
+      aliceSays(bert.id);
+      const events = tick(1, { npcs: [alice, bert, cara] });
+      expect(Object.values(readSceneStore(world).scenes).map((s) => [s.id, new Set(s.participantIds)])).toEqual([
+        [scene.id, new Set([bert.id, cara.id])],
+      ]);
+      expectLineOutsideAScene(events, bert.id);
     });
   });
 
@@ -408,13 +483,15 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       expect(calls.filter((c) => c.occasion.kind === 'witnessed-event').map((c) => c.pid)).toEqual([first]);
       const utterance = events.find((e) => e.type === 'character.scene.utterance');
       expect((utterance!.data as { messageId?: string }).messageId).toBe('alice-condemns');
-      // Said to the player, so it prints as the phrase and makes no sound (GH #711).
+      // It prints as the phrase (GH #711), with a sound for whoever cannot see her say it (ADR-401 D6).
       expect(
         events.some(
           (e) => e.type === 'character.line.spoken' && (e.data as { messageId?: string }).messageId === 'alice-condemns',
         ),
       ).toBe(true);
-      expect(sounds.some((s) => s.content?.messageId === 'alice-condemns')).toBe(false);
+      expect(sounds.filter((s) => s.kind === 'speech').map((s) => [s.content?.messageId, s.ofEvent])).toEqual([
+        ['alice-condemns', utterance!.id],
+      ]);
     });
 
     it('a scene goes on when nobody in it perceived the act, though they are in the room', () => {

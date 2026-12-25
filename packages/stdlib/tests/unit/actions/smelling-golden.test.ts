@@ -73,6 +73,23 @@ describe('smellingAction (Golden Pattern)', () => {
       });
     });
 
+    test('refuses a thing in another room as too far, even with its smell coming through', () => {
+      const { world, room } = setupBasicWorld();
+      const pantry = world.createEntity('Pantry', 'room');
+      pantry.add(new RoomTrait());
+      const door = world.createEntity('oak door', 'door');
+      door.add(new DoorTrait({ room1: room.id, room2: pantry.id }));
+      door.add(new OpenableTrait({ isOpen: true }));
+      world.moveEntity(door.id, room.id);
+      const bread = world.createEntity('fresh bread', 'object');
+      bread.add(new EdibleTrait({ liquid: false }));
+      world.moveEntity(bread.id, pantry.id);
+
+      const context = createRealTestContext(smellingAction, world, createCommand(IFActions.SMELLING, { entity: bread }));
+      expect(context.scopeResolver.canSmell(context.actor, bread)).toBe(true);
+      expect(smellingAction.validate(context)).toMatchObject({ valid: false, error: 'too_far' });
+    });
+
     test('should detect drink scent', () => {
       const { world, player } = setupBasicWorld();
       const coffee = world.createEntity('hot coffee', 'object');

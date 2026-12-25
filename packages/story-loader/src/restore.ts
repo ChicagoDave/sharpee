@@ -76,7 +76,7 @@ export function reconcileRestoredWorld(story: BuildContext, world: WorldModel, i
       const direction = toDirection(exit.direction, irEntity);
       if ((room.exits as Record<string, unknown>)[direction] !== undefined) continue;
       if (exit.via !== null && requireEntity(world, exit.via, irEntity).has(TraitType.DOOR)) continue;
-      wireExit(world, irEntity, entity, exit);
+      wireExit(story, world, irEntity, entity, exit);
       addedExits.push(`${irEntity.id} ${exit.direction} -> ${exit.to.id}`);
     }
   }

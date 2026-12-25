@@ -45,6 +45,7 @@ export const enteringLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.ENTERING,
   reportEventType: 'if.event.entered',
   blockedEventType: 'if.event.entered',
+  sound: 'subdued',
   slots: [
     {
       id: 'target',

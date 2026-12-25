@@ -67,6 +67,7 @@ import { CommandExecutor, createCommandExecutor, ParsedCommandTransformer, Befor
 import { SoundDispatcher } from './sound/index.js';
 import { runTurnStages, TURN_STAGES, META_STAGES, wasRefused, splitChainedInput, runOpeningRoutines } from './turn/index.js';
 import { resolveRoute } from './turn/parse.js';
+import { ActWitnesses } from './events/act-witnesses.js';
 import type { TurnEngine, TurnStageContext } from './turn/context.js';
 import { adaptParser, type EngineParser } from './ports/parser-interface.js';
 import { hasNarrativeSettings } from './ports/language-provider-interface.js';
@@ -394,6 +395,9 @@ export class GameEngine implements StoryEngine {
    * because sounds do not survive turn boundaries.
    */
   private soundBuffer: ISound[] = [];
+
+  /** Who perceived this turn's acts that make a sound; emptied with the buffer (ADR-401 D4). */
+  private readonly actWitnesses = new ActWitnesses();
 
   /**
    * Per-turn sound dispatcher (ADR-172 Phase 6). Stateless — owns no
@@ -1133,6 +1137,7 @@ export class GameEngine implements StoryEngine {
       withWorldReactions: (events, turn) => withWorldReactions(engine.eventProcessor, events, turn),
       get pendingPlatformOps() { return engine.pendingPlatformOps; },
       get soundBuffer() { return engine.soundBuffer; },
+      get actWitnesses() { return engine.actWitnesses; },
       get soundDispatcher() { return engine.soundDispatcher; },
       get inputModeHandlers() { return engine.inputModeHandlers; },
       emit: (event, ...args) => this.emit(event, ...args),

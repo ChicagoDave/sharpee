@@ -23,7 +23,8 @@
  * over `executeChains` inheritance); ADR-328 D3 (presence tagging from
  * the producer's location before the player-location default); ADR-334
  * D4 (one funnel, the source as a parameter); ADR-400 D3 (one question,
- * asked of every actor).
+ * asked of every actor); ADR-401 D4 (who perceived an act that makes a
+ * sound).
  */
 
 import { type ISemanticEvent, type Presence } from '@sharpee/core';
@@ -88,6 +89,14 @@ export interface TurnEnrichment {
     world: WorldModel;
     /** Takes what one of the others perceived; never told of an actor's own act. */
     onPercept: (actorId: string, percept: Percept) => void;
+  };
+  /** The acts that make a sound, and who is asked whether they perceived one (ADR-401 D4). */
+  acts?: {
+    hasSound: (eventId: string) => boolean;
+    /** The hearers with senses of their own, whether or not the batch is put to them. */
+    hearers: readonly IFEntity[];
+    /** Takes each hearer who perceived such an act, its doer among them. */
+    onWitness: (eventId: string, actorId: string) => void;
   };
 }
 
@@ -260,6 +269,13 @@ export function enrichTurnEvents(
       if (fact.entities.actor === actor.id) continue;
       const percept = service.perceive(fact, actor, world);
       if (percept.perceived) onPercept(actor.id, percept);
+    }
+
+    if (enrichment.acts?.hasSound(fact.id)) {
+      for (const hearer of enrichment.acts.hearers) {
+        const witnessed = fact.entities.actor === hearer.id || service.perceive(fact, hearer, world).perceived;
+        if (witnessed) enrichment.acts.onWitness(fact.id, hearer.id);
+      }
     }
 
     const percept = service.perceive(fact, player, world);

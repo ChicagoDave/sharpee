@@ -49,6 +49,7 @@ export const tyingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.TYING,
   reportEventType: 'if.event.tied',
   blockedEventType: 'if.event.tie_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'item',

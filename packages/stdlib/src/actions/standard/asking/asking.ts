@@ -50,6 +50,7 @@ export const askingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.ASKING,
   reportEventType: 'if.event.asked',
   blockedEventType: 'if.event.ask_blocked',
+  speech: {},
   contracts: { runsOwnHooks: ['postValidate', 'postExecute', 'postReport'] },
   slots: [
     {

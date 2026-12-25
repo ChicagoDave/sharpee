@@ -27,6 +27,7 @@ import { PLATFORM_STATE_READS, platformStateHolds, type PlatformStateFields } fr
 import {
   AttachedBehavior,
   CharacterModelTrait,
+  HearingBehavior,
   LightSourceBehavior,
   LockableBehavior,
   PresenceBehavior,
@@ -494,6 +495,12 @@ export class Evaluator {
         const subjectId = this.entityValue(cond.subject, ctx);
         const objectId = this.entityValue(cond.object, ctx);
         return raw(cond.pred === 'can-see' ? ctx.world.canSee(subjectId, objectId) : ctx.world.canReach(subjectId, objectId));
+      }
+      case 'can-hear': {
+        // ADR-401 D5: the hearing system's own answer, at the thing's loudness.
+        const subject = ctx.world.getEntity(this.entityValue(cond.subject, ctx));
+        const object = ctx.world.getEntity(this.entityValue(cond.object, ctx));
+        return raw(subject !== undefined && object !== undefined && HearingBehavior.canHear(subject, object, ctx.world));
       }
     }
   }

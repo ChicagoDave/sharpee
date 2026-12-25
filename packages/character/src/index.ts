@@ -160,6 +160,7 @@ export {
   // Conversation marker (ADR-310 D16 — goal-pursuit suppression)
   markConversationTurn,
   conversationSuppressesGoals,
+  loudnessOf,
 } from './conversation/index.js';
 
 // Information propagation (ADR-144)

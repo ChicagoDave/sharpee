@@ -36,6 +36,7 @@ export const unlockingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.UNLOCKING,
   reportEventType: 'if.event.unlocked',
   blockedEventType: 'if.event.unlock_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'target',

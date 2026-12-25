@@ -32,6 +32,7 @@ import {
   type InterruptionOutcome,
   type SceneWireEvent,
 } from '@sharpee/world-model';
+import type { VolumeTier } from '@sharpee/if-domain';
 import { openScene, recordSceneMove, applySceneDirectives, closeScene, type PartingLine } from './scene-runtime.js';
 import { activeThreadFor } from './thread-runtime.js';
 import { scoreFloor, sceneGrip, resolveInterruption, strongerStrength } from './scene-scoring.js';
@@ -74,6 +75,9 @@ export interface SceneBindingOptions {
     occasion: SceneOccasion,
     witnessedAction?: string,
   ) => 'forces' | 'suppresses' | undefined;
+
+  /** How loudly a character says a line (ADR-401 D6). Absent = `normal`. */
+  loudnessOf?: (speakerId: string) => VolumeTier;
 
   /**
    * Run an authored initiative seizure (ADR-320 D7; Phase 8) — the loader
@@ -275,6 +279,8 @@ export function createSceneRuntimeBinding(
       }
       return { outcome, wireEvents };
     },
+
+    ...(options.loudnessOf ? { loudnessOf: options.loudnessOf } : {}),
 
     ...(options.seizeInitiative
       ? {

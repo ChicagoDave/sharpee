@@ -40,6 +40,7 @@ import type { IProsePipeline } from '../prose-pipeline/index.js';
 import type { SoundDispatcher } from '../sound/index.js';
 import type { Story } from '../install/story.js';
 import type { Player } from '../player.js';
+import type { ActWitnesses } from '../events/act-witnesses.js';
 import type { PlatformOperationHost } from './platform-dispatcher.js';
 import type { EngineParser } from '../ports/parser-interface.js';
 import type { SaveRestoreService } from '../session/save-restore-service.js';
@@ -132,6 +133,8 @@ export interface TurnEngine {
    * the collection's identity is the contract, so an operation would only wrap it.
    */
   readonly soundBuffer: ISound[];
+  /** Who perceived this turn's acts that make a sound: the funnel fills it, the sound stage reads it. */
+  readonly actWitnesses: ActWitnesses;
   readonly soundDispatcher: SoundDispatcher;
   readonly inputModeHandlers: ReadonlyMap<string, InputModeHandler>;
 

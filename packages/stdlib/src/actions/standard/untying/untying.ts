@@ -60,6 +60,7 @@ export const untyingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.UNTYING,
   reportEventType: 'if.event.untied',
   blockedEventType: 'if.event.untie_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'item',

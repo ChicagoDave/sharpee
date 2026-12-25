@@ -18,6 +18,8 @@ export const TraitType = {
   SCENERY: 'scenery',
   /** Sees in the dark (ADR-328 D5) — presence is the fact */
   NIGHT_VISION: 'if.trait.night_vision',
+  /** Hears through every exit and wall (ADR-401 D1); a marker with no data */
+  ACUTE_HEARING: 'if.trait.acute_hearing',
   /** Present in many rooms (ADR-374 D1) */
   BACKDROP: 'if.trait.backdrop',
   /** Smells, and how strongly (ADR-392 D5) */
@@ -130,6 +132,7 @@ export const TRAIT_CATEGORIES: Record<TraitType, TraitCategory> = {
   [TraitType.EDIBLE]: TraitCategory.STANDARD,
   [TraitType.SCENERY]: TraitCategory.STANDARD,
   [TraitType.NIGHT_VISION]: TraitCategory.STANDARD,
+  [TraitType.ACUTE_HEARING]: TraitCategory.STANDARD,
   [TraitType.BACKDROP]: TraitCategory.STANDARD,
   [TraitType.SCENT]: TraitCategory.STANDARD,
   [TraitType.SOUNDING]: TraitCategory.STANDARD,

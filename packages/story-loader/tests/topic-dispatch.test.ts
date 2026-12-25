@@ -73,6 +73,7 @@ function makeContext(l: Loaded, action: { id: string }, command: Record<string, 
     currentLocation,
     command,
     sharedData: {},
+    emitSound: () => undefined,
     // LIVE platform visibility (VisibilityBehavior through the world) —
     // asking/telling validate canSee + same-location, both real here.
     canSee: (target: IFEntity) => l.world.getVisible(l.player.id).some((e) => e.id === target.id),

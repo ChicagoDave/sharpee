@@ -13,10 +13,12 @@
  *   ADR-318 D4/D12a — act detection and `witnessed as` aliases.
  *   ADR-320 D11 — the statement site: a TELL as a witnessed claim.
  *   ADR-339 D1 — this body moved here from tick-phases.ts.
+ *   ADR-401 D3 — a TELL heard at a tier that carries its words teaches too.
  *   ADR-400 D5 — who observed is who perceived, read from the drained queues.
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
+import { SOUND_EVENT_TYPES, type IAudibilityEvent } from '@sharpee/if-domain';
 import type { Percept } from '@sharpee/stdlib';
 import { type IFEntity, type WorldModel, TraitType } from '@sharpee/world-model';
 import { observeEvent } from './character-observer.js';
@@ -61,6 +63,21 @@ function observedEvents(
     }
     observed.push({ event: next, observers });
   }
+}
+
+/** Who stated what, in a TELL that was seen or in the sound of one. */
+function statementOf(event: ISemanticEvent): { speakerId: string; topicText: string } | undefined {
+  let speakerId: string | undefined;
+  let topicText: string | undefined;
+  if (event.type === 'if.event.told') {
+    speakerId = event.entities.actor;
+    topicText = (event.data as { topic?: string } | undefined)?.topic;
+  } else if (event.type === SOUND_EVENT_TYPES.AUDIBILITY_HEARD) {
+    const heard = event.data as IAudibilityEvent;
+    speakerId = heard.sourceEntityId;
+    topicText = heard.statement;
+  }
+  return speakerId && topicText ? { speakerId, topicText } : undefined;
 }
 
 /** The room an event happened in, when it names a place. */
@@ -123,24 +140,22 @@ export function runObserveSubStep(
     }
 
     // The statement site (ADR-320 D11): the player's TELL lands as a
-    // witnessed claim in every modeled NPC who perceived it. Claims tags for
+    // witnessed claim in every modeled NPC who perceived it, by sight or by
+    // hearing the words (ADR-401 D3). Claims tags for
     // authored lines ride the loader's dialogue path, not this event.
-    if (event.type === 'if.event.told') {
-      const speakerId = event.entities.actor;
-      const topicText = (event.data as { topic?: string } | undefined)?.topic;
-      if (speakerId && topicText) {
-        const statement = witnessStatement(
-          world, speakerId, normalizeTopic(topicText), observers, turn,
-        );
-        if (Object.keys(statement.learned).length > 0) {
-          events.push(createEvent('character.author.statement_witnessed', {
-            speakerId,
-            topic: normalizeTopic(topicText),
-            learned: statement.learned,
-          }));
-        }
-        events.push(...statement.authorEvents);
+    const stated = statementOf(event);
+    if (stated) {
+      const { speakerId, topicText } = stated;
+      const topic = normalizeTopic(topicText);
+      const statement = witnessStatement(world, speakerId, topic, observers, turn);
+      if (Object.keys(statement.learned).length > 0) {
+        events.push(createEvent('character.author.statement_witnessed', {
+          speakerId,
+          topic,
+          learned: statement.learned,
+        }));
       }
+      events.push(...statement.authorEvents);
     }
   }
 

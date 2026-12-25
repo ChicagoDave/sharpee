@@ -53,6 +53,7 @@ export const emptyingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.EMPTYING,
   reportEventType: 'if.event.emptied',
   blockedEventType: 'if.event.empty_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'target',

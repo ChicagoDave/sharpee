@@ -16,7 +16,7 @@
 
 import { Action, ActionContext, ValidationResult } from '../../enhanced-types.js';
 import { type ISemanticEvent } from '@sharpee/core';
-import { IFEntity, TraitType, EdibleTrait, LightSourceTrait, ScentTrait } from '@sharpee/world-model';
+import { IFEntity, TraitType, EdibleTrait, LightSourceTrait, ScentTrait, SmellBehavior } from '@sharpee/world-model';
 import { IFActions } from '../../constants.js';
 import { SmelledEventData } from './smelling-events.js';
 import { ActionMetadata } from '../../../validation/index.js';
@@ -135,11 +135,8 @@ function analyzeSmellAction(context: ActionContext): SmellAnalysis {
     // Walk what the scope layer says the actor can smell — the same answer
     // `smell <thing>` resolves against (#668) — kept to the actor's own room.
     const location = context.currentLocation;
-    const actorRoom = context.world.getContainingRoom(context.actor.id);
-    const smellable = context.scopeResolver.getSmellable(context.actor).filter(entity => {
-      const room = context.world.getContainingRoom(entity.id);
-      return !!actorRoom && !!room && room.id === actorRoom.id;
-    });
+    const smellable = context.scopeResolver.getSmellable(context.actor)
+      .filter(entity => SmellBehavior.isNear(context.actor, entity, context.world));
 
     const scentSources: string[] = [];
     const declared: IFEntity[] = [];
@@ -215,18 +212,12 @@ export const smellingAction: Action & { metadata: ActionMetadata } = {
     const target = context.command.directObject?.entity;
 
     // If target specified, check distance
-    if (target) {
-      // Check if in different rooms first (too far to smell)
-      const targetRoom = context.world.getContainingRoom(target.id);
-      const actorRoom = context.world.getContainingRoom(actor.id);
-
-      if (targetRoom && actorRoom && targetRoom.id !== actorRoom.id) {
-        return {
-          valid: false,
-          error: 'too_far',
-          params: { target: nounPhraseFor(target) }
-        };
-      }
+    if (target && SmellBehavior.isTooFar(actor, target, context.world)) {
+      return {
+        valid: false,
+        error: 'too_far',
+        params: { target: nounPhraseFor(target) }
+      };
     }
 
     // Scent analysis happens in execute phase

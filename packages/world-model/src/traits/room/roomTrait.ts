@@ -45,6 +45,12 @@ export interface IExitInfo {
    * absent here is the room's to decide.
    */
   admits?: Partial<Admittance>;
+  /**
+   * Whether sound carries out of this room by this exit (ADR-401 D1). Not
+   * set means it does not, except for a hearer with acute hearing. Read only
+   * by the hearing system (`HearingBehavior`).
+   */
+  audible?: boolean;
 }
 
 export interface IRoomData {

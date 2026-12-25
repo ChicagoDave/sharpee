@@ -511,6 +511,16 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
         );
       }
     }
+    // ADR-401 D1: `to outside` leads to a different room as the vehicle
+    // moves, and a way with no fixed room carries no sound.
+    for (const exit of entity.exits) {
+      if (!exit.audible || exit.to.kind !== 'outside') continue;
+      diagnostics.error(
+        'analysis.audible-outside',
+        `An exit \`to outside\` carries no sound, because where it leads changes as the vehicle moves. Remove \`audible\` from it.`,
+        exit.span,
+      );
+    }
 
     // ADR-215: extension vocabulary is admitted only under its `use` line
     // (core manifests — npc — always), and its `with`-fields are the
@@ -632,6 +642,27 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
           diagnostics.error(
             'analysis.conditional-composition-unsupported',
             `\`night-vision\` is what \`${entity.name}\` is, not a state it changes — write it without \`while\`.`,
+            comp.span,
+          );
+          continue;
+        }
+      }
+      // ADR-401 D1: acute hearing is a property of whoever listens — a
+      // person, and unconditionally.
+      if (comp.name === 'acute-hearing') {
+        const kind = entity.kinds[0]?.name ?? 'thing';
+        if (kind !== 'person') {
+          diagnostics.error(
+            'analysis.acute-hearing-not-person',
+            `\`acute-hearing\` is how a person hears, and \`${entity.name}\` is a ${kind}. Give it to the one who listens.`,
+            comp.span,
+          );
+          continue;
+        }
+        if (comp.condition !== null) {
+          diagnostics.error(
+            'analysis.conditional-composition-unsupported',
+            `\`acute-hearing\` is what \`${entity.name}\` is, not a state it changes. Write it without \`while\`.`,
             comp.span,
           );
           continue;
@@ -822,9 +853,10 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
   // capability surface was reachable only through a TS hatch, and hatches
   // are gone (ADR-361), so both halves are decided here.
   // ADR-374 D6: only a listener hears — `after hearing` on anything else
-  // would never fire.
+  // would never fire. A person with acute hearing is a listener too
+  // (ADR-401 D1).
   for (const entity of ir.entities) {
-    if (entity.traits.some((t) => t.name === 'listener')) continue;
+    if (entity.traits.some((t) => t.name === 'listener' || t.name === 'acute-hearing')) continue;
     for (const clause of entity.onClauses) {
       // ADR-400 D12: a spoken line reaches a person by any sense.
       if (clause.action !== 'hearing' || clause.binding === 'every-turn' || clause.line !== undefined) continue;

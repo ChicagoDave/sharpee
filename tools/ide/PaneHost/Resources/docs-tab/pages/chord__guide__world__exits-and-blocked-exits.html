@@ -22,8 +22,18 @@
   up is blocked while the ladder is not here: no-way-up
 
   Apple trees stand in crooked rows.</code></pre>
+<h2 id="exits-that-carry-sound">Exits that carry sound</h2>
+<p>What happens in one room is not heard in the next unless the exit between them says <code>, audible</code>. Then a sound, or somebody's voice, carries through it:</p>
+<pre><code class="language-chord">create the Parlour
+  a room
+  north to the Hall, audible
+  east to the Study through the oak door, audible
+
+  Two armchairs and a cold grate.</code></pre>
+<p>Sound carries both ways, as walking does. On a <code>, one-way</code> exit it carries only the way the exit leads, and the two words go in either order. When both rooms write the exit, <code>audible</code> on either one marks it for both. A closed door muffles what comes through it. A blocked exit still carries sound, and one hidden by its <code>while</code> condition does not. An exit <code>to outside</code> cannot be <code>audible</code>, because where it leads changes as the vehicle moves.</p>
+<p><a href="/chord/guide/world/sound-music-and-images">Sound, music, and images</a> says who hears what comes through.</p>
 <h2 id="exits-on-one-line">Exits on one line</h2>
-<p>A room with several exits can list them on one <code>exits:</code> line, separated by commas. Each is the same <code>&lt;direction&gt; to &lt;room&gt;</code> as a single line, with <code>through &lt;door&gt;</code> allowed, and a plain <code>exits:</code> line infers the return exits just as single lines do. <code>exits, one-way:</code> makes every exit on the line one-way, which is how a port of an older game transcribes its exit table exactly, with no phantom ways back. A blocked exit keeps its own line beside the <code>exits:</code> line and guards that one direction:</p>
+<p>A room with several exits can list them on one <code>exits:</code> line, separated by commas. Each is the same <code>&lt;direction&gt; to &lt;room&gt;</code> as a single line, with <code>through &lt;door&gt;</code> allowed, and a plain <code>exits:</code> line infers the return exits just as single lines do. <code>exits, one-way:</code> makes every exit on the line one-way, which is how a port of an older game transcribes its exit table exactly, with no phantom ways back. A blocked exit keeps its own line beside the <code>exits:</code> line and guards that one direction. <code>exits, audible:</code> makes every exit on the line carry sound, and <code>exits, one-way, audible:</code> does both:</p>
 <pre><code class="language-chord">create the Mine Entrance
   a room
   exits, one-way: northeast to the Upper Tunnel, southeast to the Lower Tunnel, up to the Mine
@@ -50,7 +60,7 @@ create the Mine
 define phrases en-US
   too-dark:
     The corridor below is too dark to try.</code></pre>
-<p>A per-exit <code>, one-way</code> is not allowed inside an <code>exits:</code> line, because a comma there already separates exits. A room that mixes the two writes an <code>exits:</code> line and an <code>exits, one-way:</code> line, or single lines. An <code>exits:</code> line belongs in a room block; a region lists its rooms' exits in an <code>exits</code> table instead.</p>
+<p>A per-exit <code>, one-way</code> or <code>, audible</code> is not allowed inside an <code>exits:</code> line, because a comma there already separates exits. A room that mixes the two writes an <code>exits:</code> line and an <code>exits, one-way:</code> line, or single lines. An <code>exits:</code> line belongs in a room block; a region lists its rooms' exits in an <code>exits</code> table instead, and the table's first line takes the same words (<code>exits, audible</code>).</p>
 <h2 id="passages-an-exit-named-by-its-command">Passages: an exit named by its command</h2>
 <p>Some ways out of a room have no compass word. The player types <code>xyzzy</code>, or <code>climb the rope</code>, or <code>follow the cables</code>. A <code>passage</code> block names such an exit by the commands the player types, and leads somewhere exactly as a compass exit does:</p>
 <pre><code class="language-chord">create the Cable Trench
@@ -76,6 +86,16 @@ define phrases en-US
       follow the cables
       crawl along the cables
     blocked while the grating is shut: grating-shut
+  end passage</code></pre>
+<p>A passage carries sound when its block has an <code>audible</code> line after <code>grammar</code>. The sound goes only the way the passage leads:</p>
+<pre><code class="language-chord">create the Cable Trench
+  a room, dark
+
+  passage to the Sorting Room
+    grammar
+      follow the cables
+      crawl along the cables
+    audible
   end passage</code></pre>
 <h2 id="exits-that-exist-while-a-condition-holds">Exits that exist while a condition holds</h2>
 <p>A single compass exit line takes a <code>while &lt;condition&gt;</code> tail, and a passage takes a <code>while &lt;condition&gt;</code> line inside its block. While the condition is false the exit is not there: going refuses as with no exit written, a passage's commands are not grammar, and the map draws it as a conditional exit. This is a <em>hidden</em> exit, and it is not the same as a blocked one: a blocked exit exists and refuses with your phrase; a hidden exit does not exist and refuses with the platform's &quot;You can't go that way.&quot; An exit that is both hidden and blocked is hidden.</p>
@@ -110,4 +130,4 @@ create the mail trolley
   pushing
     between the Sorting Room and the Loading Dock
   end pushing</code></pre>
-<p>Either way, <code>push trolley east</code> moves the trolley and the player into the Loading Dock together, and the dock is described with the trolley in it. Every refusal the player's own step would meet refuses the push in the same words: no exit, a hidden way, the blocked phrase, a closed or locked door, a vehicle the player is riding. A way that exists but does not admit pushing refuses with &quot;You can't push the trolley that way.&quot; An exit line's <code>admits</code> comes after the door and <code>, one-way</code> and before <code>while</code>.</p>
+<p>Either way, <code>push trolley east</code> moves the trolley and the player into the Loading Dock together, and the dock is described with the trolley in it. Every refusal the player's own step would meet refuses the push in the same words: no exit, a hidden way, the blocked phrase, a closed or locked door, a vehicle the player is riding. A way that exists but does not admit pushing refuses with &quot;You can't push the trolley that way.&quot; An exit line's <code>admits</code> comes after the door, <code>, one-way</code> and <code>, audible</code>, and before <code>while</code>.</p>

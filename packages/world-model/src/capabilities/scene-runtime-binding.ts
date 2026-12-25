@@ -22,6 +22,7 @@
  */
 
 import type { EntityId, ISemanticEvent } from '@sharpee/core';
+import type { VolumeTier } from '@sharpee/if-domain';
 import type {
   ConversationSceneState,
   ExchangeState,
@@ -194,6 +195,15 @@ export interface SceneRuntimeBinding {
     interrupterId: EntityId,
     worldAct: boolean,
   ): { outcome: InterruptionOutcome; wireEvents: SceneWireEvent[] };
+
+  /**
+   * How loudly a character says a line (ADR-401 D6). Absent when the
+   * registrar gave no reader; a line is then said at `normal`.
+   *
+   * @param speakerId - Who says it (world id)
+   * @returns The volume tier of the speech sound the line makes
+   */
+  loudnessOf?(speakerId: EntityId): VolumeTier;
 
   /**
    * Run an authored initiative seizure (ADR-320 D7; Phase 8): the

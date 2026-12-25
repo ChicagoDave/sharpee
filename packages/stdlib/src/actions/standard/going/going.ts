@@ -261,6 +261,8 @@ export const goingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.GOING,
   reportEventType: 'if.event.went',
   blockedEventType: 'if.event.went',
+  sound: 'subdued',
+  toldBy: { act: ['if.event.actor_exited'], arrival: 'if.event.actor_entered' },
   slots: [
     {
       id: 'source',

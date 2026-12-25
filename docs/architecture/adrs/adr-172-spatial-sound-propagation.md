@@ -5,6 +5,14 @@
 
 ## Status: ACCEPTED
 
+> **Amended 2026-12-24 by [ADR-401](adr-401-hearing-is-authored.md)** (David, 2026-11-15; written at its landing, session 7e5e73, Phase 7 of `docs/work/archive/hearing-is-authored/plan.md`). Where this record differs, ADR-401 holds.
+>
+> - *Which ways carry sound.* This record lets every exit carry sound. ADR-401 D1 replaces that. An exit carries sound only when the story marks it `audible`, and a wall only when it has an `AcousticTrait`. A hearer with `AcuteHearingTrait` still hears through every exit and wall, by this record's costs. An exit hidden by its `while` condition carries nothing.
+> - *A sound in the listener's own room.* This record makes it `full` whatever its loudness. Its loudness now decides (David, 2026-12-24, Q3 of the plan): a `whisper` arrives as `presence-only`, a `subdued` sound as `fragments`, and anything louder as `full`.
+> - *Where the rule lives.* The path search and the cost table are now `HearingBehavior` in `packages/world-model/src/world/`. The engine keeps the delivery.
+>
+> The loudness budgets, the edge costs and the four audibility tiers are unchanged.
+
 ## Date: 2026-05-08 (Proposed), 2026-05-09 (Accepted — L1 Phases 1–6 implemented)
 
 ## Builds on

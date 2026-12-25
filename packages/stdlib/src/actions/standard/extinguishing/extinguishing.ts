@@ -42,6 +42,7 @@ export const extinguishingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.EXTINGUISHING,
   reportEventType: 'if.event.extinguished',
   blockedEventType: 'if.event.extinguish_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'target',

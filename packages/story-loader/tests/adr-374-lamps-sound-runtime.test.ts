@@ -44,14 +44,14 @@ define sound chime
 
 create the Dock
   a room
-  east to the Hall
+  east to the Hall, audible
 
   A dock.
 
 create the Hall
   a room
   west to the Dock
-  east to the Vault
+  east to the Vault, audible
 
   A hall.
 
@@ -154,7 +154,7 @@ async function boot() {
 const types = (result: { events: ISemanticEvent[] }) => result.events.map((e) => e.type);
 
 describe('a sound heard in the world (ADR-374 D6)', () => {
-  it('pulling the lever makes the klaxon; the robot next door hears it this turn', async () => {
+  it('pulling the lever makes the klaxon; the robot next door hears it this turn over a marked way', async () => {
     const b = await boot();
     expect(b.state('loader-robot')).toBe('idle');
     const result = await b.engine.executeTurn('pull lever');
@@ -163,7 +163,7 @@ describe('a sound heard in the world (ADR-374 D6)', () => {
     expect(b.state('loader-robot')).toBe('alerted');
   });
 
-  it('who hears is ADR-172\'s propagation, not a rule of its own: the sensor two rooms on hears too', async () => {
+  it('who hears is ADR-172\'s propagation, not a rule of its own: the sensor two marked ways on hears too', async () => {
     const b = await boot();
     expect(b.state('far-sensor')).toBe('waiting');
     await b.engine.executeTurn('pull lever');

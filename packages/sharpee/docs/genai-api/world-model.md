@@ -2136,6 +2136,8 @@ export declare const TraitType: {
     readonly SCENERY: 'scenery';
     /** Sees in the dark (ADR-328 D5) — presence is the fact */
     readonly NIGHT_VISION: 'if.trait.night_vision';
+    /** Hears through every exit and wall (ADR-401 D1); a marker with no data */
+    readonly ACUTE_HEARING: 'if.trait.acute_hearing';
     /** Present in many rooms (ADR-374 D1) */
     readonly BACKDROP: 'if.trait.backdrop';
     /** Smells, and how strongly (ADR-392 D5) */
@@ -3001,6 +3003,12 @@ export interface IExitInfo {
      * absent here is the room's to decide.
      */
     admits?: Partial<Admittance>;
+    /**
+     * Whether sound carries out of this room by this exit (ADR-401 D1). Not
+     * set means it does not, except for a hearer with acute hearing. Read only
+     * by the hearing system (`HearingBehavior`).
+     */
+    audible?: boolean;
 }
 export interface IRoomData {
     /** Whether this room has been visited by the player */
@@ -3147,9 +3155,15 @@ export declare class RoomBehavior extends Behavior {
      */
     static getBlockedMessage(room: IFEntity, direction: ExitKey): string | undefined;
     /**
-     * Add or update an exit in this room
+     * Add an exit to this room, or replace the one it has that way.
+     *
+     * @param room - The room the exit leaves
+     * @param direction - A compass direction or a passage key
+     * @param destination - The id of the room it leads to
+     * @param via - The id of the door on it, if any
+     * @param audible - Whether sound carries out by it (ADR-401 D1)
      */
-    static setExit(room: IFEntity, direction: ExitKey, destination: string, via?: string): void;
+    static setExit(room: IFEntity, direction: ExitKey, destination: string, via?: string, audible?: boolean): void;
     /**
      * Block an exit with a message
      */
@@ -3749,6 +3763,29 @@ import { ITrait } from '../trait.js';
 export declare class NightVisionTrait implements ITrait {
     static readonly type: "if.trait.night_vision";
     readonly type: "if.trait.night_vision";
+}
+```
+
+### traits/acute-hearing/acuteHearingTrait
+
+```typescript
+import { ITrait } from '../trait.js';
+/**
+ * Acute hearing marks an actor that hears through every exit and wall,
+ * whether or not the story marked the way as audible (ADR-401 D1).
+ *
+ * It is the hearing counterpart of `NightVisionTrait`: a fact about the
+ * hearer, with no data. Its carrier hears sounds without also carrying
+ * `ListenerTrait`. Loudness, doors and walls still limit how far it hears.
+ *
+ * Read by `HearingBehavior`.
+ *
+ * Public interface: AcuteHearingTrait.
+ * Owner context: `@sharpee/world-model` — sensory traits.
+ */
+export declare class AcuteHearingTrait implements ITrait {
+    static readonly type: "if.trait.acute_hearing";
+    readonly type: "if.trait.acute_hearing";
 }
 ```
 
@@ -8833,7 +8870,8 @@ export { ScoreEntry, RankDefinition } from './ScoreLedger.js';
  */
 export type EntityRemovalObserver = (entity: IFEntity, lastRoomId: string | null) => void;
 /**
- * Options for `connectRooms` (ADR-234 D4 `, one-way`, GH #327).
+ * Options for `connectRooms` (ADR-234 D4 `, one-way`, GH #327; ADR-401 D1
+ * `, audible`).
  */
 export interface ConnectRoomsOptions {
     /**
@@ -8842,6 +8880,11 @@ export interface ConnectRoomsOptions {
      * directions, the platform's standing behaviour.
      */
     oneWay?: boolean;
+    /**
+     * Mark every exit this call writes as carrying sound: both directions,
+     * or the written one alone when it is one-way. Default: neither.
+     */
+    audible?: boolean;
 }
 export interface IWorldModel {
     getDataStore(): IDataStore;
@@ -9194,6 +9237,11 @@ export declare class WorldModel implements IWorldModel {
      */
     private sceneRuntime?;
     /**
+     * ADR-401 D3: whether the story gave its acts a sound side. Same lifecycle
+     * as the bindings above: never serialized, registered again on story load.
+     */
+    private actionSounds;
+    /**
      * ADR-240: the per-world evaluator registry — named world-evaluators
      * consulted at point of use (live derived state; no cached derivations).
      * Lives and dies with this WorldModel instance, like the binding maps.
@@ -9273,6 +9321,14 @@ export declare class WorldModel implements IWorldModel {
      * @returns The binding, or `undefined`
      */
     getSceneRuntime(): SceneRuntimeBinding | undefined;
+    /**
+     * Give the acts of this world a sound side (ADR-401 D3): a hearer who
+     * cannot see an act hears it. Chord's `use action-sounds` makes this call,
+     * and so may a TypeScript story, on every load.
+     */
+    registerActionSounds(): void;
+    /** Whether the acts of this world have a sound side. */
+    hasActionSounds(): boolean;
     getExitResolver(traitType: string): ExitResolver | undefined;
     getAllExitResolvers(): ReadonlyMap<string, ExitResolver>;
     private generateId;
@@ -10366,6 +10422,221 @@ export declare class TraversalBehavior {
      *   caller to resolve once; or the refusal with its reason
      */
     static wayFor(world: WorldModel, room: IFEntity, key: ExitKey, mover: TraversalMover): Way;
+}
+```
+
+### world/SmellBehavior
+
+```typescript
+/**
+ * SmellBehavior — the one answer to "can this actor smell that thing?"
+ *
+ * A system in ADR-379's sense: one rule over the whole world, asked by the
+ * scope resolver and the smelling action.
+ *
+ * The rule:
+ * - A declared scent, food, a person and a lit light source can be smelled.
+ * - In the actor's own room it is smelled unless a closed container is
+ *   around it. Only a `strong` declared scent gets out of one (ADR-392 D5).
+ * - From another room it is smelled only through an open door between the
+ *   two rooms.
+ *
+ * Every function reads the world and changes nothing.
+ *
+ * Public interface: SmellBehavior.canSmell, isNear, isTooFar.
+ * Owner context: `@sharpee/world-model` — smell (the system's home).
+ */
+import { IFEntity } from '../entities/if-entity.js';
+import type { WorldModel } from './WorldModel.js';
+export declare class SmellBehavior {
+    /**
+     * Whether an actor can smell a thing from where it stands.
+     *
+     * @param actor - Who might smell it
+     * @param thing - What they might smell
+     * @param world - The live world
+     * @returns false when either of them is in no room
+     */
+    static canSmell(actor: IFEntity, thing: IFEntity, world: WorldModel): boolean;
+    /**
+     * Whether a thing is in the actor's own room, which is all a bare `smell`
+     * describes.
+     *
+     * @param actor - Who smells
+     * @param thing - The thing asked about
+     * @param world - The live world
+     */
+    static isNear(actor: IFEntity, thing: IFEntity, world: WorldModel): boolean;
+    /**
+     * Whether a thing is in a different room from the actor, too far for
+     * `smell <thing>`. A thing in no room at all is not too far.
+     *
+     * @param actor - Who smells
+     * @param thing - The thing asked about
+     * @param world - The live world
+     */
+    static isTooFar(actor: IFEntity, thing: IFEntity, world: WorldModel): boolean;
+    /** Whether a thing has a smell at all. */
+    private static hasScent;
+    /** Whether a closed container is anywhere around a thing. */
+    private static isShutIn;
+    /**
+     * Whether the door joining two rooms is open. A door with nothing to open
+     * counts as open. With two such doors, one standing in the actor's room
+     * is asked first.
+     */
+    private static openDoorBetween;
+}
+```
+
+### world/HearingBehavior
+
+```typescript
+/**
+ * HearingBehavior — the one answer to "does this sound reach this hearer,
+ * and how clearly?"
+ *
+ * A system in ADR-379's sense: one rule over the whole world, asked by
+ * everything that needs to know what someone hears.
+ *
+ * The rule (ADR-401 D1):
+ * - The player, a carrier of `ListenerTrait` and a carrier of
+ *   `AcuteHearingTrait` are hearers. Nobody else hears.
+ * - A sound is heard in its own room. It leaves the room by an exit marked
+ *   `audible` or a wall with an `AcousticTrait`, and passes through as many
+ *   of them as its loudness allows. For an acute hearer it leaves by every
+ *   exit and wall.
+ * - An exit hidden by its `while` condition carries nothing. A blocked exit
+ *   still carries sound, and a door sets the cost by being open or closed.
+ *   A computed exit carries nothing, because it has no fixed destination.
+ * - A thing in a closed container is heard only at `raised` or louder,
+ *   unless the hearer is in that container too.
+ * - Clarity is the loudness budget less the cost of the path (ADR-172).
+ *
+ * Every function reads the world and changes nothing.
+ *
+ * Public interface: HearingBehavior.isHearer, hearers, hearersInReach, hear, canHear, carry, clarityToTier;
+ *   the types SoundSource, Hearing, HearingWays.
+ * Owner context: `@sharpee/world-model` — hearing (the system's home).
+ */
+import type { EntityId } from '@sharpee/core';
+import { type AudibilityTier, type VolumeTier } from '@sharpee/if-domain';
+import { IFEntity } from '../entities/if-entity.js';
+import type { WorldModel } from './WorldModel.js';
+/** A sound to ask about: where it is made, how loud, and what makes it. */
+export interface SoundSource {
+    /** The room the sound is made in. */
+    roomId: EntityId;
+    /** How loud it is, on ADR-172's scale. */
+    tier: VolumeTier;
+    /** The thing that makes it. When given, a closed container around it counts. */
+    thingId?: EntityId;
+}
+/** What reached a hearer. */
+export interface Hearing {
+    /** How clearly it was heard. */
+    tier: Exclude<AudibilityTier, 'silent'>;
+    /** The room the hearer is in. */
+    hearerRoomId: EntityId;
+    /** The wall the sound came through, when its path crossed exactly one. */
+    wallId?: EntityId;
+}
+/** Which ways carry sound: those the story marked, or every exit and wall. */
+export type HearingWays = 'audible' | 'every';
+export declare class HearingBehavior {
+    /**
+     * Whether an entity hears at all: the player, a listener, or an actor with
+     * acute hearing.
+     *
+     * @param entity - The entity asked about
+     * @param world - The live world
+     */
+    static isHearer(entity: IFEntity, world: WorldModel): boolean;
+    /**
+     * Everyone who hears at all, wherever they are.
+     *
+     * @param world - The live world
+     * @returns The hearers, sorted by entity id
+     */
+    static hearers(world: WorldModel): IFEntity[];
+    /**
+     * The hearers a sound made in a room could reach, however loud it is: those
+     * in the room, those joined to it by ways that carry sound, and acute
+     * hearers joined to it by any exit or wall.
+     *
+     * @param roomId - The room the sound is made in
+     * @param world - The live world
+     * @returns The hearers, sorted by entity id
+     */
+    static hearersInReach(roomId: EntityId, world: WorldModel): IFEntity[];
+    /**
+     * What a hearer hears of a sound, by the authored rule.
+     *
+     * @param source - The sound
+     * @param hearer - Who might hear it
+     * @param world - The live world
+     * @returns How it was heard, or null when the entity is not a hearer or
+     *   the sound does not reach it
+     */
+    static hear(source: SoundSource, hearer: IFEntity, world: WorldModel): Hearing | null;
+    /**
+     * Whether someone can hear a thing where it is now, at the thing's own
+     * loudness: its `SoundingTrait` tier, or `normal` when it has none
+     * (ADR-401 D5). A door or a backdrop is heard from any room it is
+     * present at.
+     *
+     * @param hearer - Who might hear it
+     * @param thing - What they might hear; a room stands for itself
+     * @param world - The live world
+     * @returns false when the hearer hears nothing at all, or the thing is nowhere
+     */
+    static canHear(hearer: IFEntity, thing: IFEntity, world: WorldModel): boolean;
+    /**
+     * How clearly a sound arrives where an entity is, over the given ways,
+     * without asking whether the entity is a hearer. Use `hear` for what
+     * someone hears.
+     *
+     * @param source - The sound
+     * @param hearer - The entity it would reach
+     * @param ways - Which exits and walls carry it
+     * @param world - The live world
+     * @returns How it arrives, or null when it does not or the entity is in no room
+     */
+    static carry(source: SoundSource, hearer: IFEntity, ways: HearingWays, world: WorldModel): Hearing | null;
+    /**
+     * How clearly a sound is heard, by ADR-172's table.
+     *
+     * @param clarity - The loudness budget less the cost of the path
+     */
+    static clarityToTier(clarity: number): AudibilityTier;
+    /**
+     * Whether a thing's sound gets out of the closed containers around it: it
+     * is `raised` or louder, or each of them holds the hearer too (ADR-392 D5,
+     * ADR-401 D5 as amended 2026-12-24).
+     */
+    private static escapesContainers;
+    /** Everything an entity is in or on, from the inside out, up to its room. */
+    private static holdersOf;
+    /** The ways that carry sound to a hearer. */
+    private static waysFor;
+    /** The room an entity is in, or is. */
+    private static roomOf;
+    /** Every room a sound could get to from a room, itself included. */
+    private static roomsJoinedTo;
+    /** The ways a sound can leave a room, with their costs. */
+    private static edgesFrom;
+    /** An open passage or door costs 1, a closed door 4 (ADR-172). */
+    private static exitCost;
+    /**
+     * A wall's own cost plus what stands against either side of it, never
+     * below 0: a hole in a wall does not make a sound louder.
+     */
+    private static wallCost;
+    /**
+     * The cheapest path between two rooms (Dijkstra). It costs the sum of its
+     * edges, plus 1 for each room passed through on the way.
+     */
+    private static cheapestPath;
 }
 ```
 
@@ -12102,6 +12373,7 @@ export interface DialogueSelectorRegistration {
  * Owner: world-model (per-world wiring surface).
  */
 import type { EntityId, ISemanticEvent } from '@sharpee/core';
+import type { VolumeTier } from '@sharpee/if-domain';
 import type { ConversationSceneState, ExchangeState, SceneOpenedBy } from '../traits/character-model/conversation-scene.js';
 import type { ForceReading } from '../traits/character-model/character-vocabulary.js';
 import type { SceneDirective } from './dialogue-selector-binding.js';
@@ -12262,6 +12534,14 @@ export interface SceneRuntimeBinding {
         wireEvents: SceneWireEvent[];
     };
     /**
+     * How loudly a character says a line (ADR-401 D6). Absent when the
+     * registrar gave no reader; a line is then said at `normal`.
+     *
+     * @param speakerId - Who says it (world id)
+     * @returns The volume tier of the speech sound the line makes
+     */
+    loudnessOf?(speakerId: EntityId): VolumeTier;
+    /**
      * Run an authored initiative seizure (ADR-320 D7; Phase 8): the
      * registrar's row runner — the loader binds compiled `define initiative`
      * row bodies here. Returns undefined when no forcing row answers the
@@ -12364,7 +12644,8 @@ export type SceneWireEvent = {
     boundary: SceneBoundaryKind;
 } | {
     kind: 'utterance';
-    sceneId: string;
+    /** Absent for a line said outside any scene (ADR-401's plan, Q18). */
+    sceneId?: string;
     speakerId: EntityId;
     addresseeId?: EntityId;
     messageId: string;
@@ -12507,15 +12788,18 @@ export interface ThreadContinuability {
  * A line can come out as the answer to a command or on the speaker's own
  * turn, and three places put it on the scene wire. Each stamps the wire's
  * event with what this module works out, so a line is the same located
- * event, done by its speaker, whichever way it came.
+ * event, done by its speaker, whichever way it came, with the same sound
+ * for whoever cannot see the speaker.
  *
- * Public interface: spokenLineEntities, spokenLineOf, SPOKEN_LINE_EVENTS,
- * SpokenLine.
+ * Public interface: spokenLineEntities, spokenLineOf, spokenLineSound,
+ * SPOKEN_LINE_EVENTS, SpokenLine.
  * Owner context: world-model (per-world wiring surface).
  *
- * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire).
+ * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire);
+ * ADR-401 D6 (a line's sound side).
  */
 import type { ISemanticEvent } from '@sharpee/core';
+import { type ISound, type VolumeTier } from '@sharpee/if-domain';
 import type { WorldModel } from '../world/WorldModel.js';
 import type { SceneWireEvent } from './scene-wire.js';
 /** The wire events that carry a line somebody said. A thread's parting line is one. */
@@ -12546,6 +12830,20 @@ export declare function spokenLineEntities(world: WorldModel, wire: SceneWireEve
  * @returns the line, or undefined when the event carries none
  */
 export declare function spokenLineOf(event: ISemanticEvent): SpokenLine | undefined;
+/**
+ * The sound side of a spoken line (ADR-401 D6): what someone who cannot see
+ * the speaker gets of it.
+ *
+ * @param event the wire event that carries the line
+ * @param volumeTier how loudly it was said
+ * @param heard the phrase's params, and who has already read the words elsewhere
+ * @returns the sound, or undefined when the event carries no line or its
+ *   speaker is in no room
+ */
+export declare function spokenLineSound(event: ISemanticEvent, volumeTier: VolumeTier, heard?: {
+    params?: Record<string, unknown>;
+    toldTo?: string;
+}): ISound | undefined;
 ```
 
 ### capabilities/interceptor-helpers

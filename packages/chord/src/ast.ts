@@ -1536,6 +1536,11 @@ export interface ExitDecl {
    */
   oneWay?: true;
   /**
+   * `, audible` (ADR-401 D1): sound carries through this exit, whichever
+   * form it is written in. Present only when written.
+   */
+  audible?: true;
+  /**
    * `<direction> to outside` (ADR-366 D7): the destination is the containing
    * vehicle's current room, resolved on each use. `to` then carries the
    * word `outside` and is never resolved as a name. Present only when
@@ -1565,12 +1570,15 @@ export interface ExitRowDecl {
 
 /**
  * A region's `exits` or `exits, one-way` table (ADR-360 D3). In a one-way
- * table every exit carries `oneWay`, so the loader infers no reverse. Legal
+ * table every exit carries `oneWay`, so the loader infers no reverse; in an
+ * `exits, audible` table every exit carries `audible` (ADR-401 D1). Legal
  * only in a region block, one of each kind (the analyzer's gates).
  */
 export interface ExitTableDecl {
   kind: 'exit-table';
   oneWay: boolean;
+  /** `, audible` on the head. Present only when written. */
+  audible?: true;
   rows: ExitRowDecl[];
   /** The `exits` line alone. */
   headSpan: Span;
@@ -2942,8 +2950,8 @@ export type Predicate =
   /** `<timer> has started` / `has expired` (ADR-325 D3d) — the lifecycle reads. */
   | { kind: 'timer-has'; negated: boolean; what: 'started' | 'expired'; span: Span }
   | { kind: 'wears'; thing: NameRef; span: Span }
-  /** `can see <thing>` / `can reach <thing>` (design.md §2.7; Phase B). */
-  | { kind: 'can'; ability: string; thing: NameRef; span: Span }
+  /** `can see <thing>` / `can reach <thing>` (design.md §2.7; Phase B) / `can hear <thing>` (ADR-401 D5). */
+  | { kind: 'can'; ability: 'see' | 'reach' | 'hear'; thing: NameRef; span: Span }
   /** `<subject> feels <disposition> toward <entity>` (ADR-310 D13) — interior-state predicate. */
   | { kind: 'feels'; disposition: string; target: NameRef; span: Span }
   /** `<subject> knows <topic>` (ADR-310 D13) — held-topic predicate. */

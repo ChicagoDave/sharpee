@@ -8,7 +8,7 @@ story
 
 create the Hall
   a room
-  north to the Cellar through the cellar door
+  north to the Cellar through the cellar door, audible
   east to the Barn
 
   A stone hall. A cellar door is set in the north wall, and a wide doorway leads east to the barn.

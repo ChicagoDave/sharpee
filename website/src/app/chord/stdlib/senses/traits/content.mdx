@@ -25,10 +25,18 @@ position <word>` narrows to one. Hidden *items* use the identity
 
 **acoustic** (a trait, TypeScript-only, ADR-172/173). It sits on walls
 and rates how sound crosses them: thin / default / thick / soundproof,
-with a dampener variant for tapestries and peepholes.
+with a dampener variant for tapestries and peepholes. A wall without it
+carries no sound. In Chord, sound goes through exits marked `, audible`.
 
-**listener** (a trait, TypeScript-only, ADR-172/173). It marks an
-entity as receiving propagated sounds, and the engine attaches it to
-the player automatically; each delivered sound arrives as a
-`sound-audibility-heard` event with rendered prose. No story ships on
-this system yet; it is the platform's eavesdropping substrate.
+**listener** (`listener`; an adjective for a person or a thing). It makes
+its owner hear: sounds in the same room, and sounds that arrive through an
+`audible` exit. The owner can then react with `after hearing the <sound>`.
+The player always hears and does not need it.
+
+**acute-hearing** (`acute-hearing`; an adjective for a person). It makes
+its owner hear as a `listener` does, and through every exit, whether or not
+the exit is `audible`. A closed door still muffles a sound. It cannot be
+given to a thing, and it takes no `while`.
+
+[Sound, music, and images](/chord/guide/world/sound-music-and-images)
+teaches both words.

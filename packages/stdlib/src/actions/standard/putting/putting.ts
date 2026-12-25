@@ -63,6 +63,7 @@ export const puttingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.PUTTING,
   reportEventType: puttingPrimaryEventType,
   blockedEventType: 'if.event.put_blocked',
+  sound: 'whisper',
   contracts: { handlesMultiObject: true },
   slots: [
     {

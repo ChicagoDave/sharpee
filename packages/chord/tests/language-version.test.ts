@@ -327,7 +327,12 @@ const PINNED = {
   // `"hearing" phrase-key`, a reaction to a spoken line, and `statement`
   // gains `make <character> know <topic>`. Both additive; the number moves at
   // the next cut, so this is the 4.4.0 pin re-recorded.
-  ebnfSha256: 'f41a4f89107dc2f1f5adad9caf726ce76aef0b6678d5af40c51fc4c36510b79f',
+  // Re-pinned 2026-12-24 (session e9a2a8, ADR-401 D1, D3 and D5): `exit-marks`
+  // puts `, audible` beside `, one-way` on every exit form, `passage-line`
+  // gains `audible`, and `can` takes `hear`. `acute-hearing` and `use
+  // action-sounds` are vocabulary, not productions. All additive; the 4.4.0
+  // pin re-recorded.
+  ebnfSha256: 'c1244704a3675fa08848ffc657d55e076c8e67ecbd9cec396e058cd026b30425',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

@@ -102,21 +102,18 @@ describe('a sound says what its declaration wrote (GH #713)', () => {
     expect(text).toBe('You pull the brass latch.\nThe latch gives with a small click.\n> ');
   });
 
-  it('registers each sound under every tier: its own line where stated, empty where not', () => {
+  it('registers each sound for its own room and for any other: its own line where stated, empty where not', () => {
     const story = createStory(compileSource(SOURCE), { seed: 7 });
     const language = new EnglishLanguageProvider();
     // Before the story is installed the language knows neither sound.
-    expect(language.getTemplate('sound.heard.tolling.full')).toBeUndefined();
-    expect(language.getTemplate('sound.heard.catch.full')).toBeUndefined();
+    expect(language.getTemplate('sound.heard.tolling.own-room')).toBeUndefined();
+    expect(language.getTemplate('sound.heard.catch.own-room')).toBeUndefined();
 
     story.extendLanguage(language);
 
-    expect(language.getTemplate('sound.heard.tolling.full')).toBe('The bell tolls, close and enormous.');
-    for (const tier of ['muffled', 'fragments', 'presence-only']) {
-      expect(language.getTemplate(`sound.heard.tolling.${tier}`)).toBe('A bell tolls somewhere above you.');
-    }
-    for (const tier of ['full', 'muffled', 'fragments', 'presence-only']) {
-      expect(language.getTemplate(`sound.heard.catch.${tier}`)).toBe('');
-    }
+    expect(language.getTemplate('sound.heard.tolling.own-room')).toBe('The bell tolls, close and enormous.');
+    expect(language.getTemplate('sound.heard.tolling.another-room')).toBe('A bell tolls somewhere above you.');
+    expect(language.getTemplate('sound.heard.catch.own-room')).toBe('');
+    expect(language.getTemplate('sound.heard.catch.another-room')).toBe('');
   });
 });

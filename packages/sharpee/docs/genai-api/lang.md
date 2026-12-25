@@ -3007,6 +3007,27 @@ export declare function parseCardinal(words: readonly string[]): number | null;
 export declare const ordinalNumbers: Record<string, number>;
 ```
 
+### action-sound-messages
+
+```typescript
+/**
+ * English (US) lines for the sounds of the standard actions: what the player
+ * reads of an act by someone they cannot see, in a story that says
+ * `use action-sounds`.
+ *
+ * Each action that makes a sound has a line at each of the four tiers. A line
+ * never says who acted. The `presence-only` line says there was a noise, and
+ * not what the act was. David approved the wording on 2026-12-24
+ * (`docs/work/hearing-is-authored/heard-lines-draft.md`).
+ *
+ * Public interface: actionSoundMessages.
+ * Owner context: `@sharpee/lang-en-us` — sound prose.
+ *
+ * References: ADR-401 D3 (each sounding action has its own lines).
+ */
+export declare const actionSoundMessages: Readonly<Record<string, string>>;
+```
+
 ### sound-messages
 
 ```typescript

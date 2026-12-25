@@ -47,6 +47,7 @@ describe('gamekeeper interrogation vignette (ADR-239 elegance parity)', () => {
         currentLocation: world.getContainingRoom(player.id)!,
         command: { directObject: { entity: keeper }, topic },
         sharedData: {},
+        emitSound: () => undefined,
         canSee: (target: IFEntity) => world.getVisible(player.id).some((e) => e.id === target.id),
         requireScope: (target: IFEntity) =>
           world.getInScope(player.id).some((e) => e.id === target.id)

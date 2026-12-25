@@ -21,6 +21,7 @@ export * from './light-source/index.js';
 export * from './climbable/index.js';
 export * from './scenery/index.js';
 export * from './night-vision/index.js';
+export * from './acute-hearing/index.js';
 export * from './backdrop/index.js';
 export * from './scent/index.js';
 export * from './sounding/index.js';

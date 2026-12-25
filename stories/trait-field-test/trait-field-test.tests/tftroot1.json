@@ -202,10 +202,9 @@
     {
       "assertions": {
         "contains": [
-          "You hear a brass bell."
+          "You hear a brass bell and a wind chime."
         ],
         "notContains": [
-          "wind chime",
           "nothing out of the ordinary"
         ]
       },

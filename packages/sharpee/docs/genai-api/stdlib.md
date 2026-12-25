@@ -366,8 +366,9 @@ export interface ActionContext {
      * recursive implicit-take path, or a hand-built test mock), this is a
      * silent no-op — emission is dropped without error.
      *
-     * @param sound A partial `ISound` omitting `sourceEntity` and
-     *              `sourceLocation`; the context fills both from the actor.
+     * @param sound A partial `ISound`. The context fills `sourceEntity` and
+     *              `sourceLocation` from the actor when the sound names neither;
+     *              a line someone else says in answer names both.
      *
      * @example
      * // Speech sound with content (in an action's report phase)
@@ -381,7 +382,7 @@ export interface ActionContext {
      * // Ambient sound, no content
      * context.emitSound({ kind: 'glass-break', volumeTier: 'raised' });
      */
-    emitSound(sound: Omit<ISound, 'sourceEntity' | 'sourceLocation'>): void;
+    emitSound(sound: Omit<ISound, 'sourceEntity' | 'sourceLocation'> & Partial<Pick<ISound, 'sourceEntity' | 'sourceLocation'>>): void;
 }
 /**
  * Result from action validation
@@ -1237,10 +1238,12 @@ export type IFActionType = typeof IFActions[keyof typeof IFActions];
  * `LifecycleContracts`.
  *
  * References: ADR-228 (the lifecycle engine and its rulings), ADR-337 D1
- * (the executor as the one call site), ADR-320 D16 (answering's grip).
+ * (the executor as the one call site), ADR-320 D16 (answering's grip),
+ * ADR-401 D3 (an act's sound side).
  * Owner: stdlib standard-action infrastructure (ADR-228).
  */
 import { IFEntity } from '@sharpee/world-model';
+import type { VolumeTier } from '@sharpee/if-domain';
 import { ActionContext, ValidationResult } from '../enhanced-types.js';
 /**
  * One consultable entity slot of a command.
@@ -1394,6 +1397,28 @@ export interface ActionLifecycleDescriptor {
      * object → indirect/instrument → implicit entities.
      */
     slots: EntitySlotSpec[];
+    /**
+     * How loud the act is to a hearer who cannot see it, in a story that turned
+     * action sounds on (ADR-401 D3). Absent: the act is silent.
+     */
+    sound?: VolumeTier;
+    /**
+     * The events that tell a witness the act happened, when the primary event
+     * does not on every path: a move is told by its departure and its arrival,
+     * and never by `if.event.went`. Read only for the sound side of the act.
+     */
+    toldBy?: {
+        act: readonly string[];
+        arrival?: string;
+    };
+    /**
+     * The act is someone speaking: it makes a `speech` sound at `normal` in
+     * every story (ADR-401 D3, amended 2026-12-24). `statement` gives the topic
+     * the words state as true, for an act that states one.
+     */
+    speech?: {
+        statement?(context: ActionContext): string | undefined;
+    };
     /** Rare special contracts (D7.3). Omit unless the ADR names one. */
     contracts?: LifecycleContracts;
     /**
@@ -1639,6 +1664,86 @@ export declare function runPostReport(context: ActionContext, state: LifecycleSt
 export declare function runOnBlocked(context: ActionContext, state: LifecycleState, events: ISemanticEvent[], blockedEventType: string, error: string, searchFrom?: number): void;
 ```
 
+### actions/lifecycle/act-sound
+
+```typescript
+/**
+ * The sound side of an act: what a hearer gets of it when they cannot see
+ * who acts.
+ *
+ * An action's descriptor says how loud it is. In a story that turned action
+ * sounds on, a successful act makes one sound at that loudness, or one for
+ * each thing it was done to, named as the sound of the event that tells of it. A conversation act makes a `speech` sound
+ * in every story, and so does each line a character says in the report of an
+ * act, an answer or a parting word. The engine's sound stage decides who hears it.
+ *
+ * Public interface: `soundAct`, `soundSpokenLines`, `noteDelegatedReport`,
+ * `noteConsequence`, `primaryEventType`.
+ * Owner: stdlib standard-action infrastructure.
+ *
+ * References: ADR-401 D3 (the sound side, off by default; amended
+ * 2026-12-24 for conversation), D4 (one side of an act per hearer), D6 (a
+ * spoken line's sound side).
+ */
+import type { ISemanticEvent } from '@sharpee/core';
+import type { ActionContext } from '../enhanced-types.js';
+import type { ActionLifecycleDescriptor } from './descriptor.js';
+/**
+ * The event type that says an act succeeded.
+ *
+ * @param descriptor - The action's descriptor
+ * @param context - The context the act was reported in
+ */
+export declare function primaryEventType(descriptor: ActionLifecycleDescriptor, context: ActionContext): string;
+/** An inner action's report, inside the action that delegated to it. */
+interface DelegatedReport {
+    descriptor: ActionLifecycleDescriptor;
+    /** The inner action's primary event type, for the command it was given. */
+    primary: string;
+    events: readonly ISemanticEvent[];
+}
+/**
+ * Note what an inner action reported, for the sound of the act.
+ *
+ * @param outer - The context of the action that handed the act over
+ * @param report - What the inner action is and reported
+ */
+export declare function noteDelegatedReport(outer: ActionContext, report: DelegatedReport): void;
+/** An act another act caused (a blow breaks a vase), and what it reported. */
+interface Consequence {
+    descriptor: ActionLifecycleDescriptor;
+    events: readonly ISemanticEvent[];
+}
+/**
+ * Note an act this one caused, so that its sound follows its cause's.
+ *
+ * @param context - The causing action's context
+ * @param consequence - What was caused, and what it reported
+ */
+export declare function noteConsequence(context: ActionContext, consequence: Consequence): void;
+/**
+ * Make the sound of an act that succeeded, once it is all reported, and then
+ * the sounds of what it caused. An
+ * action that handed the whole act to another sounds as the other: a lamp lit
+ * by its switch clicks. When both name the same primary event the act keeps
+ * its own sound: inserting is putting, and sounds as inserting.
+ *
+ * @param context - The acting context
+ * @param own - The descriptor of the action the command named
+ * @param events - Everything the act reported
+ */
+export declare function soundAct(context: ActionContext, own: ActionLifecycleDescriptor, events: readonly ISemanticEvent[]): void;
+/**
+ * Make the sound of every line said in an act's report, at its speaker's
+ * loudness. The one it answers has read it, and does not hear it as well.
+ *
+ * @param context - The acting context
+ * @param events - Everything the act reported, refused or not
+ */
+export declare function soundSpokenLines(context: ActionContext, events: readonly ISemanticEvent[]): void;
+export {};
+```
+
 ### actions/lifecycle/multi-object-lifecycle
 
 ```typescript
@@ -1830,6 +1935,9 @@ export declare const counterpartActionIds: ReadonlySet<string>;
  * actions declare postValidate too, because a gripped input (ADR-320
  * D16) must never reach the topic table's occurrence bump.
  *
+ * The report phase also makes the act's sound (ADR-401 D3), so no action
+ * makes its own.
+ *
  * Tests that drive an action's phases directly call these functions too,
  * so they see the same hook placement the executor gives a real turn.
  *
@@ -1864,7 +1972,7 @@ export declare function runValidatePhase(action: Action, context: ActionContext)
 export declare function runExecutePhase(action: Action, context: ActionContext): ReturnType<Action['execute']>;
 /**
  * Report, then run postReport against the action's primary event unless
- * the action runs that hook itself.
+ * the action runs that hook itself, then make the act's sound.
  * @param action - the action being run
  * @param context - the context `runExecutePhase` ran
  * @returns the action's success events, decorated by the interceptors
@@ -3004,11 +3112,14 @@ export declare class StandardScopeResolver implements ScopeResolver {
      */
     canReach(actor: IFEntity, target: IFEntity): boolean;
     /**
-     * Check if actor can hear the target
+     * Check if actor can hear the target.
+     * Delegates to HearingBehavior, the platform's one hearing definition
+     * (ADR-401 D5): the delivery of a sound asks the same rule.
      */
     canHear(actor: IFEntity, target: IFEntity): boolean;
     /**
-     * Check if actor can smell the target
+     * Check if actor can smell the target.
+     * Delegates to SmellBehavior, the platform's one smell definition.
      */
     canSmell(actor: IFEntity, target: IFEntity): boolean;
     /**
@@ -3041,18 +3152,6 @@ export declare class StandardScopeResolver implements ScopeResolver {
      * Get the room containing an entity
      */
     private getContainingRoom;
-    /**
-     * Check if two rooms are connected by a door
-     */
-    private getRoomConnection;
-    /**
-     * Check if an entity has a scent
-     */
-    private hasScent;
-    /**
-     * Check if entity is inside any closed container
-     */
-    private isInClosedContainer;
 }
 /**
  * Create a standard scope resolver
@@ -3237,7 +3336,8 @@ export declare class PerceptionService implements IPerceptionService {
      */
     private canSeeVisually;
     /**
-     * Check if actor can hear. Currently always true (future extension point).
+     * Whether an actor hears what is at a place: a room, or a thing
+     * (ADR-401 D5). Only a hearer does.
      */
     private canHear;
     /**

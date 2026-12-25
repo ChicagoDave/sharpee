@@ -32,7 +32,8 @@ export type SceneWireEvent =
   | { kind: 'scene-closed'; sceneId: string; boundary: SceneBoundaryKind }
   | {
       kind: 'utterance';
-      sceneId: string;
+      /** Absent for a line said outside any scene (ADR-401's plan, Q18). */
+      sceneId?: string;
       speakerId: EntityId;
       addresseeId?: EntityId;
       messageId: string;

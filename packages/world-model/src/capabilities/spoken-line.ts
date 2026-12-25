@@ -4,16 +4,19 @@
  * A line can come out as the answer to a command or on the speaker's own
  * turn, and three places put it on the scene wire. Each stamps the wire's
  * event with what this module works out, so a line is the same located
- * event, done by its speaker, whichever way it came.
+ * event, done by its speaker, whichever way it came, with the same sound
+ * for whoever cannot see the speaker.
  *
- * Public interface: spokenLineEntities, spokenLineOf, SPOKEN_LINE_EVENTS,
- * SpokenLine.
+ * Public interface: spokenLineEntities, spokenLineOf, spokenLineSound,
+ * SPOKEN_LINE_EVENTS, SpokenLine.
  * Owner context: world-model (per-world wiring surface).
  *
- * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire).
+ * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire);
+ * ADR-401 D6 (a line's sound side).
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
+import { SPEECH_SOUND_KIND, type ISound, type VolumeTier } from '@sharpee/if-domain';
 import { readSceneStore } from '../traits/character-model/conversation-scene-store.js';
 import type { WorldModel } from '../world/WorldModel.js';
 import type { SceneWireEvent } from './scene-wire.js';
@@ -45,7 +48,7 @@ export function spokenLineEntities(world: WorldModel, wire: SceneWireEvent): ISe
   if (wire.kind !== 'utterance' && wire.kind !== 'thread-parting') return undefined;
   const speakerId = wire.kind === 'utterance' ? wire.speakerId : wire.ownerId;
   const saidTo = wire.kind === 'utterance' ? wire.addresseeId : wire.partnerId;
-  const seated = readSceneStore(world).scenes[wire.sceneId]?.participantIds ?? [];
+  const seated = wire.sceneId === undefined ? [] : readSceneStore(world).scenes[wire.sceneId]?.participantIds ?? [];
   const others = new Set([...seated, ...(saidTo !== undefined ? [saidTo] : [])]);
   others.delete(speakerId);
   const location = world.getContainingRoom(speakerId)?.id;
@@ -74,4 +77,33 @@ export function spokenLineOf(event: ISemanticEvent): SpokenLine | undefined {
   if ('addresseeId' in data && typeof data.addresseeId === 'string') others.add(data.addresseeId);
   if ('partnerId' in data && typeof data.partnerId === 'string') others.add(data.partnerId);
   return { phraseKey: data.messageId, speakerId: entities.actor, others: [...others] };
+}
+
+/**
+ * The sound side of a spoken line (ADR-401 D6): what someone who cannot see
+ * the speaker gets of it.
+ *
+ * @param event the wire event that carries the line
+ * @param volumeTier how loudly it was said
+ * @param heard the phrase's params, and who has already read the words elsewhere
+ * @returns the sound, or undefined when the event carries no line or its
+ *   speaker is in no room
+ */
+export function spokenLineSound(
+  event: ISemanticEvent,
+  volumeTier: VolumeTier,
+  heard: { params?: Record<string, unknown>; toldTo?: string } = {},
+): ISound | undefined {
+  const said = spokenLineOf(event);
+  const sourceLocation = event.entities.location;
+  if (!said || sourceLocation === undefined) return undefined;
+  return {
+    kind: SPEECH_SOUND_KIND,
+    volumeTier,
+    sourceEntity: said.speakerId,
+    sourceLocation,
+    ofEvent: event.id,
+    content: { messageId: said.phraseKey, ...(heard.params ? { params: heard.params } : {}) },
+    ...(heard.toldTo !== undefined ? { toldTo: heard.toldTo } : {}),
+  };
 }

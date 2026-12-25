@@ -397,8 +397,9 @@ export interface ActionContext {
    * recursive implicit-take path, or a hand-built test mock), this is a
    * silent no-op — emission is dropped without error.
    *
-   * @param sound A partial `ISound` omitting `sourceEntity` and
-   *              `sourceLocation`; the context fills both from the actor.
+   * @param sound A partial `ISound`. The context fills `sourceEntity` and
+   *              `sourceLocation` from the actor when the sound names neither;
+   *              a line someone else says in answer names both.
    *
    * @example
    * // Speech sound with content (in an action's report phase)
@@ -412,7 +413,7 @@ export interface ActionContext {
    * // Ambient sound, no content
    * context.emitSound({ kind: 'glass-break', volumeTier: 'raised' });
    */
-  emitSound(sound: Omit<ISound, 'sourceEntity' | 'sourceLocation'>): void;
+  emitSound(sound: Omit<ISound, 'sourceEntity' | 'sourceLocation'> & Partial<Pick<ISound, 'sourceEntity' | 'sourceLocation'>>): void;
 }
 
 /**

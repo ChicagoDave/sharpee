@@ -41,6 +41,7 @@ export const sayingGoodbyeLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.SAYING_GOODBYE,
   reportEventType: 'if.event.said_goodbye',
   blockedEventType: 'if.event.goodbye_blocked',
+  speech: {},
   slots: [
     {
       id: 'target',

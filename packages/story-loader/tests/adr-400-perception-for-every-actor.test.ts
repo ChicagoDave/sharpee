@@ -438,19 +438,23 @@ describe('a character learns from a line it perceives (ADR-400 D12)', () => {
     expect(alex.knows('price')).toBe(true);
   });
 
-  it('leaves a line between two other characters alone', async () => {
+  it('learns from a line said to another character, when he sees her say it (ADR-401 D6)', async () => {
     const { engine, model, id } = await bargain();
-    const said = (addresseeId: string): ISemanticEvent => ({
-      id: `said-to-${addresseeId}`,
+    const said: ISemanticEvent = {
+      id: 'said-to-brannoc',
       type: 'character.scene.utterance',
       timestamp: 0,
-      entities: { actor: id('vey'), target: addresseeId, location: id('refectory'), others: [addresseeId] },
-      data: { kind: 'utterance', sceneId: 'none', speakerId: id('vey'), addresseeId, messageId: 'vey-names-price', beats: [] },
-    });
-    engine.getEventProcessor().processEvents([said(id('brannoc'))]);
+      entities: { actor: id('vey'), target: id('brannoc'), location: id('refectory'), others: [id('brannoc')] },
+      data: { kind: 'utterance', sceneId: 'none', speakerId: id('vey'), addresseeId: id('brannoc'), messageId: 'vey-names-price', beats: [] },
+    };
     expect(model.knows('price')).toBe(false);
-    engine.getEventProcessor().processEvents([said(id('alex'))]);
+    engine.getEventProcessor().processEvents([said]);
     expect(model.knows('price')).toBe(true);
+
+    const unseen = await bargain();
+    unseen.hideVey();
+    unseen.engine.getEventProcessor().processEvents([said]);
+    expect(unseen.model.knows('price')).toBe(false);
   });
 
   it('learns nothing when the statement\'s `when` is false', async () => {

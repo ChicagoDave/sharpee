@@ -75,6 +75,7 @@ export const givingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.GIVING,
   reportEventType: 'if.event.given',
   blockedEventType: 'if.event.give_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'item',

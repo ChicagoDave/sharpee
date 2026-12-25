@@ -36,6 +36,7 @@ const built = createImplementationDispatchingAction({
   group: 'social',
   reportEventType: 'if.event.bought',
   blockedEventType: 'if.event.buy_blocked',
+  sound: 'whisper',
   targetScope: ScopeLevel.VISIBLE,
   messages: {
     noTarget: BuyingMessages.NO_TARGET,

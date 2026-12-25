@@ -9,9 +9,9 @@
  *
  * Coverage:
  *  - clarityToTier mapping (AC-1: every (volume × cost) → tier).
- *  - Same-room degenerate full audibility.
+ *  - A sound in the listener's own room, at each loudness.
  *  - Open / closed door costs (AC-2).
- *  - Wall acoustic tiers — thin / default / thick / soundproof (AC-3).
+ *  - Wall acoustic tiers — thin / thick / soundproof, and no trait at all (AC-3).
  *  - AcousticDampenerTrait per-side contributions sum across sides.
  *  - Obstructor lift when moved out of room (AC-7).
  *  - Non-acoustic obstructor doesn't affect propagation (AC-8).
@@ -125,35 +125,37 @@ describe('clarityToTier — clarity → audibility-tier mapping (AC-1)', () => {
 });
 
 // =============================================================================
-// Same-room degenerate
+// Same room
 // =============================================================================
 
-describe('propagate — same-room emission (degenerate full audibility)', () => {
-  it('returns full audibility regardless of volume tier', () => {
+describe('propagate — same-room emission', () => {
+  it('how loud a sound is decides how clearly it is heard (ADR-401 D3)', () => {
     const { world, author, parlor, alderman, listener } = setupTwoRooms();
     // Move listener into the parlor so source and listener share a room.
     author.moveEntity(listener.id, parlor.id);
 
-    for (const volume of ['whisper', 'subdued', 'normal', 'raised', 'shouting'] as const) {
+    for (const [volume, tier] of [
+      ['whisper', 'presence-only'], ['subdued', 'fragments'], ['normal', 'full'], ['raised', 'full'], ['shouting', 'full'],
+    ] as const) {
       const sound = emit({ source: alderman, room: parlor, volume });
       const result = propagate(sound, listener.id, world, 1);
 
       expect(result).not.toBeNull();
-      expect(result!.audibilityTier).toBe('full');
+      expect(result!.audibilityTier).toBe(tier);
       expect(result!.sourceRoomId).toBe(parlor.id);
       expect(result!.targetRoomId).toBe(parlor.id);
       expect(result!.wallId).toBeUndefined();
     }
   });
 
-  it('returns full audibility when listener is the sound source itself', () => {
+  it('a listener hears its own whisper as faintly as anyone in the room', () => {
     const { world, parlor, alderman } = setupTwoRooms();
     alderman.add(new ListenerTrait());
 
     const sound = emit({ source: alderman, room: parlor, volume: 'whisper' });
     const result = propagate(sound, alderman.id, world, 1);
 
-    expect(result?.audibilityTier).toBe('full');
+    expect(result?.audibilityTier).toBe('presence-only');
   });
 });
 
@@ -175,8 +177,8 @@ describe('propagate — door-mediated propagation', () => {
 
     const aTrait = a.get<RoomTrait>(TraitType.ROOM)!;
     const bTrait = b.get<RoomTrait>(TraitType.ROOM)!;
-    aTrait.exits = { ...aTrait.exits, north: { destination: b.id, via: door.id } };
-    bTrait.exits = { ...bTrait.exits, south: { destination: a.id, via: door.id } };
+    aTrait.exits = { ...aTrait.exits, north: { destination: b.id, via: door.id, audible: true } };
+    bTrait.exits = { ...bTrait.exits, south: { destination: a.id, via: door.id, audible: true } };
     return door;
   }
 
@@ -201,11 +203,12 @@ describe('propagate — door-mediated propagation', () => {
       kind: 'speech',
       content: { messageId: 'dungeo.alderman.line-3' },
     });
-    const result = propagate(sound, listener.id, world, 42);
+    const result = propagate({ ...sound, statement: 'the fire' }, listener.id, world, 42);
 
     expect(result).not.toBeNull();
     expect(result!.audibilityTier).toBe('muffled');
     expect(result!.content?.messageId).toBe('dungeo.alderman.line-3');
+    expect(result!.statement).toBe('the fire'); // the words still arrive (ADR-401 D3)
     expect(result!.timestamp).toBe(42);
     expect(result!.wallId).toBeUndefined(); // door, not wall
   });
@@ -249,13 +252,12 @@ describe('propagate — wall-mediated propagation (AC-3)', () => {
     expect(result?.audibilityTier).toBe('muffled');
   });
 
-  it('default wall (no AcousticTrait, cost 4) + normal (5) → presence-only (clarity 1)', () => {
+  it('a wall with no AcousticTrait carries nothing (ADR-401 D1)', () => {
     const { world, parlor, library, alderman, listener } = setupTwoRooms();
-    attachWall(world, parlor, library); // no AcousticTrait → defaults to 'default' tier (cost 4)
+    attachWall(world, parlor, library);
 
     const sound = emit({ source: alderman, room: parlor, volume: 'normal' });
-    const result = propagate(sound, listener.id, world, 1);
-    expect(result?.audibilityTier).toBe('presence-only');
+    expect(propagate(sound, listener.id, world, 1)).toBeNull();
   });
 
   it('AcousticTrait("thick") (cost 6) + normal (5) → silent → null', () => {
@@ -356,7 +358,8 @@ describe('propagate — acoustic dampener obstructors (AC-7)', () => {
 
     world.createWall({
       between: [parlor, library],
-      // default wall (cost 4) + peephole (-2) = effective cost 2.
+      // 'default' wall (cost 4) + peephole (-2) = effective cost 2.
+      whole: [new AcousticTrait('default')],
       sides: {
         [parlor.id]: { adjective: 'oak', obstructedBy: peephole.id },
         [library.id]: { adjective: 'brick' },
@@ -461,11 +464,11 @@ describe('propagate — multi-hop paths', () => {
       author.moveEntity(door.id, from.id);
       from.get<RoomTrait>(TraitType.ROOM)!.exits = {
         ...from.get<RoomTrait>(TraitType.ROOM)!.exits,
-        [dirA]: { destination: to.id, via: door.id },
+        [dirA]: { destination: to.id, via: door.id, audible: true },
       };
       to.get<RoomTrait>(TraitType.ROOM)!.exits = {
         ...to.get<RoomTrait>(TraitType.ROOM)!.exits,
-        [dirB]: { destination: from.id, via: door.id },
+        [dirB]: { destination: from.id, via: door.id, audible: true },
       };
     }
 

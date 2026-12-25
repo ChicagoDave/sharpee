@@ -36,6 +36,7 @@ export const lockingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.LOCKING,
   reportEventType: 'if.event.locked',
   blockedEventType: 'if.event.lock_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'target',

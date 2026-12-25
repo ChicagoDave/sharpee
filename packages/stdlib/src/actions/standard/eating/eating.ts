@@ -38,6 +38,7 @@ export const eatingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.EATING,
   reportEventType: 'if.event.eaten',
   blockedEventType: 'if.event.eaten',
+  sound: 'whisper',
   slots: [
     {
       id: 'item',

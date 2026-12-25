@@ -17,6 +17,7 @@ import {
   IFEntity,
   NightVisionTrait,
   RoomTrait,
+  ListenerTrait,
   SupporterTrait,
   WorldModel,
   registerConcealedVisibilityBehavior,
@@ -122,6 +123,8 @@ describe('PerceptionService.perceive', () => {
       const mole = person('mole', undercroft);
       mole.add(new NightVisionTrait());
       world.moveEntity(orrin.id, undercroft.id);
+      expect(service.perceive(fall, orrin, world)).toMatchObject({ perceived: false });
+      orrin.add(new ListenerTrait());
       expect(service.perceive(fall, mole, world)).toMatchObject({ perceived: true, sense: 'sight' });
       expect(service.perceive(fall, orrin, world)).toMatchObject({ perceived: true, sense: 'hearing' });
     });

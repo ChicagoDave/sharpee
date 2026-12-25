@@ -25,8 +25,10 @@ const HOME = 'stdlib/src/services/PerceptionService.ts';
 type Role =
   | 'home'              // the one answer
   | 'sight'             // the visibility system the home asks, and what it is built from
-  | 'hearing'           // ADR-401's: which sounds reach a listener
+  | 'hearing'           // ADR-401's: which sounds reach a hearer
+  | 'smell'             // which scents reach an actor
   | 'asks sight'        // reads the visibility system's answer
+  | 'asks a sense'      // hands the question to the sense's own system
   | 'another question'  // compares places, but not to say who perceives what
   | 'copy';             // answers the home's question itself — a defect with an issue
 
@@ -45,9 +47,10 @@ const LISTED: Record<string, Entry> = {
   'world-model/src/world/WorldModel.ts': { role: 'sight', decides: 'canSee, handed to VisibilityBehavior; also which room a door leads to' },
   'world-model/src/world/PresenceBehavior.ts': { role: 'sight', decides: 'where a door or backdrop is present (ADR-374 D1)' },
 
-  'engine/src/sound/dispatcher.ts': { role: 'hearing', decides: 'who is asked whether a sound reaches them' },
-  'engine/src/sound/propagation.ts': { role: 'hearing', decides: 'whether a sound was made in the listener\'s own room' },
+  'world-model/src/world/HearingBehavior.ts': { role: 'hearing', decides: 'who hears, and how clearly a sound reaches them (ADR-401)' },
+  'world-model/src/world/SmellBehavior.ts': { role: 'smell', decides: 'what an actor can smell' },
 
+  'stdlib/src/scope/scope-resolver.ts': { role: 'asks a sense', decides: 'canSee, canHear and canSmell, each handed to its system' },
   'stdlib/src/actions/context-adapter.ts': { role: 'asks sight', decides: 'canSee for an action, handed to the scope resolver' },
   'stdlib/src/actions/standard/going/going.ts': { role: 'asks sight', decides: 'whether the room arrived in is dark for the actor' },
   'stdlib/src/actions/standard/illumination-shared.ts': { role: 'asks sight', decides: 'whether a light changed what the actor can see' },
@@ -73,9 +76,6 @@ const LISTED: Record<string, Entry> = {
   'character/src/propagation/propagation-sub-step.ts': { role: 'copy', decides: 'which characters pass facts to each other', issue: 1008 },
   'character/src/propagation/visibility.ts': { role: 'copy', decides: 'resolvePlayerPresence, a second presenceOf', issue: 1008 },
   'stdlib/src/actions/helpers/dialogue-selector.ts': { role: 'copy', decides: 'who was left behind in a scene', issue: 1008 },
-  'stdlib/src/scope/scope-resolver.ts': { role: 'copy', decides: 'canSmell, and canHear until ADR-401 moves it', issue: 1009 },
-  'stdlib/src/actions/standard/listening/listening.ts': { role: 'copy', decides: 'which sounds are in the actor\'s own room', issue: 1009 },
-  'stdlib/src/actions/standard/smelling/smelling.ts': { role: 'copy', decides: 'which scents are in the actor\'s own room', issue: 1009 },
   'stdlib/src/actions/standard/asking/asking.ts': { role: 'copy', decides: 'whether the one asked is here', issue: 1010 },
   'stdlib/src/actions/standard/asking_for/asking-for.ts': { role: 'copy', decides: 'whether the one asked is here', issue: 1010 },
   'stdlib/src/actions/standard/showing/showing.ts': { role: 'copy', decides: 'whether the viewer is here', issue: 1010 },
@@ -98,7 +98,7 @@ const LOOKUP = String.raw`[\w.!]*(?:getLocation|getContainingRoom|[rR]oomOf)(?:\
 /** A name for a place: `roomId`, `playerRoom.id`, `act.roomId`. */
 const PLACE = String.raw`[\w.]*(?:[rR]oom|[lL]ocation)(?:Id)?(?:\?*\.id)?\b(?!\()`;
 /** A name for the place someone is in: `playerLocation`, `ctx.npcRoom`. */
-const WHOSE = String.raw`(?:\w+\.)*(?:player|npc|actor|observer|listener|speaker|viewer|target|owner|influencer|leaver|subject|place)(?:Room|Location)(?:Id)?(?:\?*\.id)?\b(?!\()`;
+const WHOSE = String.raw`(?:\w+\.)*(?:player|npc|actor|observer|listener|hearer|speaker|viewer|target|owner|influencer|leaver|subject|place)(?:Room|Location)(?:Id)?(?:\?*\.id)?\b(?!\()`;
 const IS = String.raw`\s*[!=]==\s*`;
 
 /** The ways a file decides who shares a place or what an actor senses. */
@@ -115,6 +115,9 @@ const DECIDES: readonly RegExp[] = [
   // Who a sound was for, and every actor asked what it hears or smells.
   /entities\??\.target\s*[!=]==\s*\w*(?:player|listener|npc|actor)|findByTrait\(TraitType\.LISTENER\)/i,
   /scopeResolver\.can(?:Hear|Smell)\(actor,/,
+  // Who is a hearer. `!player.has(TraitType.LISTENER)` is not one: the engine
+  // asks it before it gives the player the trait.
+  /\.has(?:Trait)?\(TraitType\.ACUTE_HEARING\)|(?<![!\w.])\w[\w.]*\.has(?:Trait)?\(TraitType\.LISTENER\)/,
 ];
 
 /** The Chord compiler never touches the world (ADR-210). */
@@ -198,14 +201,11 @@ describe('perception has one home (ADR-400 D1, D8)', () => {
       'stdlib/src/actions/helpers/dialogue-selector.ts',
       'stdlib/src/actions/standard/asking/asking.ts',
       'stdlib/src/actions/standard/asking_for/asking-for.ts',
-      'stdlib/src/actions/standard/listening/listening.ts',
       'stdlib/src/actions/standard/showing/showing.ts',
-      'stdlib/src/actions/standard/smelling/smelling.ts',
       'stdlib/src/actions/standard/talking/talking.ts',
       'stdlib/src/actions/standard/telling/telling.ts',
       'stdlib/src/actions/standard/throwing/throwing.ts',
       'stdlib/src/npc/npc-service.ts',
-      'stdlib/src/scope/scope-resolver.ts',
       'stdlib/src/scope/witness-system.ts',
       'story-loader/src/build/engine-ready/present-entries.ts',
       'story-loader/src/build/removal-observer.ts',
@@ -225,6 +225,8 @@ describe('perception has one home (ADR-400 D1, D8)', () => {
     ['darkness asked directly', 'const blind = VisibilityBehavior.isDarkFor(npc, room, world);'],
     ['a sense of its own', 'function canHear(actor: IFEntity): boolean {\n  return true;\n}'],
     ['NPCs picked from a room', 'world.getContents(roomId).filter((e) => e.has(TraitType.NPC))'],
+    ['who is a listener', 'return npc.has(TraitType.LISTENER);'],
+    ['who hears acutely', 'if (!npc.has(TraitType.ACUTE_HEARING)) return;'],
   ])('it fails on a planted file: %s', (_name, line) => {
     const planted: SourceText = { file: 'character/src/planted.ts', text: `/** A planted rule. */\n${line}\n` };
     expect(unlisted([...files, planted])).toEqual(['character/src/planted.ts']);
