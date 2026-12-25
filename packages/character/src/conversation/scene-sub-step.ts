@@ -33,7 +33,7 @@ import type { PropagationColoring } from '../propagation/propagation-types.js';
 import { dialogueTurn } from '../character-clock.js';
 import { markConversationTurn } from './conversation-marker.js';
 import { readSceneStore, sceneWith } from './scene-store.js';
-import { loudnessOf, raiseLine, volumeFromColoring } from './raise-line.js';
+import { loudnessOf, paramsOfLine, raiseLine, volumeFromColoring } from './raise-line.js';
 import {
   openScene,
   recordSceneMove,
@@ -254,7 +254,15 @@ export function runSceneSubStep(
   for (const say of surface.says) {
     const scene = ensureScene(say.npcId, say.targetId);
     if (!scene) continue;
-    speak(scene.id, say.npcId, say.targetId, say.messageId, coloringOf(registry, say.npcId));
+    const speaker = world.getEntity(say.npcId);
+    speak(
+      scene.id,
+      say.npcId,
+      say.targetId,
+      say.messageId,
+      coloringOf(registry, say.npcId),
+      speaker ? paramsOfLine(world, speaker, say.messageId) : undefined,
+    );
   }
 
   // 4) Applied transfers are the scene's moves (D10 — one machinery):

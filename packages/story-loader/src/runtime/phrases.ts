@@ -137,6 +137,26 @@ export class PhrasesSection {
   }
 
   /**
+   * The reader of a character's own lines (GH #1031, #1028): the speaker's noun
+   * phrase, with what the phrase's template needs bound, counted on the counter
+   * a `phrase` statement naming it uses. A key only a phrasebook covers gets the
+   * speaker alone; the render path supplies the rest.
+   *
+   * @param world the world the speakers are in
+   * @returns the reader the scene runtime is registered with
+   */
+  buildLineParams(world: WorldModel): (speakerId: string, messageId: string) => Record<string, unknown> {
+    return (speakerId, messageId) => {
+      const table = this.core.ir.phrases.locales[this.core.ir.phrases.defaultLocale] ?? {};
+      const speaker = world.getEntity(speakerId);
+      return {
+        ...(speaker ? { speaker: nounPhraseFor(speaker) } : {}),
+        ...phraseTemplateParams(table[messageId] ?? null, messageId),
+      };
+    };
+  }
+
+  /**
    * Stage the render params a phrase's template consumes — grammar-slot
    * bindings, verbatim text, and the strategy variants as a persistent
    * Choice atom. Shared by `phraseEvent`

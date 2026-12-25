@@ -80,6 +80,12 @@ export interface SceneBindingOptions {
   loudnessOf?: (speakerId: string) => VolumeTier;
 
   /**
+   * The params a character's own line is printed with (GH #1031, #1028); the
+   * loader reads them from the phrase. Absent = the speaker alone.
+   */
+  lineParams?: (speakerId: string, messageId: string) => Record<string, unknown>;
+
+  /**
    * Run an authored initiative seizure (ADR-320 D7; Phase 8) — the loader
    * binds compiled `define initiative` row BODIES here: a forcing row's
    * body executes (occurrence keys, pins, claims — the serve-path rules)
@@ -281,6 +287,7 @@ export function createSceneRuntimeBinding(
     },
 
     ...(options.loudnessOf ? { loudnessOf: options.loudnessOf } : {}),
+    ...(options.lineParams ? { lineParams: options.lineParams } : {}),
 
     ...(options.seizeInitiative
       ? {

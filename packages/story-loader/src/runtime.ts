@@ -159,6 +159,11 @@ export class ChordRuntime extends RuntimeCore {
     return this.dialogue.buildDialogueRegistration();
   }
 
+  /** Facade: see `PhrasesSection.buildLineParams`. */
+  buildLineParams(world: WorldModel): (speakerId: string, messageId: string) => Record<string, unknown> {
+    return this.phrases.buildLineParams(world);
+  }
+
   /** Facade: see `DialogueSection.buildAuthoredInitiative`. */
   buildAuthoredInitiative(world: WorldModel): (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => 'forces' | 'suppresses' | undefined {
     return this.dialogue.buildAuthoredInitiative(world);

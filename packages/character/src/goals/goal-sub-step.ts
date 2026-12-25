@@ -33,7 +33,7 @@ import {
 import type { IRCondition } from '@sharpee/chord';
 import { nounPhraseFor, IFActions, type ActSlots, type ExecutionEntry } from '@sharpee/stdlib';
 import { conversationSuppressesGoals } from '../conversation/conversation-marker.js';
-import { loudnessOf, raiseLine } from '../conversation/raise-line.js';
+import { loudnessOf, paramsOfLine, raiseLine } from '../conversation/raise-line.js';
 import { drainPressure } from '../arbiter/pressure.js';
 import {
   type GoalStepContext,
@@ -168,7 +168,7 @@ function executeNpcGoals(
           speakerId: npc.id,
           ...(targetId !== undefined ? { addresseeId: targetId } : {}),
           messageId,
-          params: { speaker: nounPhraseFor(npc) },
+          params: paramsOfLine(world, npc, messageId),
         },
         loudnessOf(registry, npc.id),
       ));
@@ -189,6 +189,7 @@ function executeNpcGoals(
       step: activeGoal.state.currentStep,
       messageId: stepResult.witnessed,
       speaker: nounPhraseFor(npc),
+      params: paramsOfLine(world, npc, stepResult.witnessed),
     }, npc.id, npcLocation));
   }
 

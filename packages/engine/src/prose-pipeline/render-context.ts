@@ -24,6 +24,7 @@
 
 import type { EntityId, IEntity } from '@sharpee/core';
 import type { BracketReadOptions } from '@sharpee/text-blocks';
+import { isTemplateChoice, type TemplateChoice } from '@sharpee/if-domain';
 import type {
   LocaleSettings,
   Mentioned,
@@ -224,6 +225,38 @@ export type RenderContextFactory = (
 ) => RenderContext;
 
 /**
+ * The text state one saying of a phrase is rendered with (GH #1031). A line can
+ * be rendered twice in a turn, as it was written and as it was heard, and both
+ * carry the one variants object made when it was said. The first rendering reads
+ * and moves the counters; a later one is given what the first read and moves
+ * nothing, so both tell the same text.
+ */
+class SayingTextState implements TextStateStore {
+  private readonly read = new Map<string, number | undefined>();
+  private again = false;
+
+  constructor(private readonly store: TextStateStore) {}
+
+  /** Mark the renderings after the first. */
+  renderAgain(): void {
+    this.again = true;
+  }
+
+  get(entityId: EntityId, messageKey: string): number | undefined {
+    const key = `${entityId}\0${messageKey}`;
+    if (this.again && this.read.has(key)) return this.read.get(key);
+    const value = this.store.get(entityId, messageKey);
+    if (!this.again && !this.read.has(key)) this.read.set(key, value);
+    return value;
+  }
+
+  set(entityId: EntityId, messageKey: string, value: number): void {
+    if (this.again && this.read.has(`${entityId}\0${messageKey}`)) return;
+    this.store.set(entityId, messageKey, value);
+  }
+}
+
+/**
  * Build the per-turn render-context factory.
  *
  * World, locale settings, and the seams are the turn's invariants and are
@@ -231,7 +264,8 @@ export type RenderContextFactory = (
  * called once per rendered message. The `contribute` / `slotContributions` pair
  * shares one turn-scoped {@link TurnSlotStore} across every message context, so a
  * slot contribution staged while building one message is visible when another
- * message's `{slot:key}` realizes (ADR-195 §2).
+ * message's `{slot:key}` realizes (ADR-195 §2). A line rendered twice in the turn,
+ * as written and as heard, picks its text once (see {@link SayingTextState}).
  *
  * @param world the read-only render world (see {@link createRenderWorld})
  * @param settings the locale realization settings for this turn
@@ -261,6 +295,19 @@ export function createRenderContextFactory(
     opts?: SlotContributionOptions,
   ): void => slots.contribute(slotKey, phrase, opts);
   const slotContributions = (slotKey: string): Phrase[] => slots.read(slotKey);
+  const sayings = new WeakMap<TemplateChoice, SayingTextState>();
+  const textStateFor = (params: Record<string, unknown>): TextStateStore => {
+    const variants = Object.values(params).find(isTemplateChoice);
+    if (!variants) return textState;
+    const said = sayings.get(variants);
+    if (said) {
+      said.renderAgain();
+      return said;
+    }
+    const saying = new SayingTextState(textState);
+    sayings.set(variants, saying);
+    return saying;
+  };
 
   return (params) => ({
     world,
@@ -268,7 +315,7 @@ export function createRenderContextFactory(
     settings,
     narrative,
     reference,
-    textState,
+    textState: textStateFor(params),
     contribute,
     slotContributions,
     ...(brackets ? { brackets } : {}),

@@ -174,6 +174,8 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
       authoredFor: story.runtime.buildAuthoredInitiative(world),
       // ADR-401 D6: an answer is said as loudly as any other line of its speaker's.
       loudnessOf: (speakerId) => (story.characterRegistry ? loudnessOf(story.characterRegistry, speakerId) : 'normal'),
+      // GH #1031, #1028: a goal's line is printed with what its phrase needs, and the speaker.
+      lineParams: story.runtime.buildLineParams(world),
       // Phase 8: the initiative RUNNER — forcing row bodies execute
       // through the loader (occurrence keys, pins, claims).
       seizeInitiative: story.runtime.buildInitiativeSeizure(world),

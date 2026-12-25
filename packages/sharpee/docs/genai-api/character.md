@@ -2687,6 +2687,11 @@ export interface SceneBindingOptions {
     /** How loudly a character says a line (ADR-401 D6). Absent = `normal`. */
     loudnessOf?: (speakerId: string) => VolumeTier;
     /**
+     * The params a character's own line is printed with (GH #1031, #1028); the
+     * loader reads them from the phrase. Absent = the speaker alone.
+     */
+    lineParams?: (speakerId: string, messageId: string) => Record<string, unknown>;
+    /**
      * Run an authored initiative seizure (ADR-320 D7; Phase 8) — the loader
      * binds compiled `define initiative` row BODIES here: a forcing row's
      * body executes (occurrence keys, pins, claims — the serve-path rules)
@@ -2845,8 +2850,8 @@ export type ConversationMessageId = (typeof ConversationMessages)[keyof typeof C
  * the events a watcher perceives and reads, and the speech sound for a hearer
  * who cannot see the speaker.
  *
- * Public interface: raiseLine, SCENE_LINE_SPOKEN_EVENT, volumeFromColoring,
- *   loudnessOf, SaidLine.
+ * Public interface: raiseLine, paramsOfLine, SCENE_LINE_SPOKEN_EVENT,
+ *   volumeFromColoring, loudnessOf, SaidLine.
  * Owner context: @sharpee/character — conversation.
  *
  * References:
@@ -2856,6 +2861,7 @@ export type ConversationMessageId = (typeof ConversationMessages)[keyof typeof C
  */
 import type { ISemanticEvent } from '@sharpee/core';
 import type { VolumeTier } from '@sharpee/if-domain';
+import { type IFEntity, type WorldModel } from '@sharpee/world-model';
 import type { PropagationColoring } from '../propagation/propagation-types.js';
 import { type TickContext } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
@@ -2869,6 +2875,18 @@ export declare const SCENE_LINE_SPOKEN_EVENT = "character.line.spoken";
 export declare function volumeFromColoring(coloring?: PropagationColoring): VolumeTier;
 /** How loudly a character speaks, from the authored coloring of its profile. */
 export declare function loudnessOf(registry: CharacterPhaseRegistry, npcId: string): VolumeTier;
+/**
+ * The params one of a character's own lines is printed with, the same whether
+ * or not it is said in a conversation (GH #1028). A story's phrases supply what
+ * their templates need through the scene runtime (GH #1031); a builder story
+ * binds no reader, and its lines get the speaker alone.
+ *
+ * @param world - The world, whose scene runtime holds the reader
+ * @param speaker - Who says it
+ * @param messageId - The phrase's key
+ * @returns The params, `speaker` among them
+ */
+export declare function paramsOfLine(world: WorldModel, speaker: IFEntity, messageId: string): Record<string, unknown>;
 /** One line, as it is said. */
 export interface SaidLine {
     /** The scene it is said in; absent for a line said outside any. */

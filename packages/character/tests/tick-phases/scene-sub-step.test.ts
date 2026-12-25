@@ -224,7 +224,10 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       expect(utterance).toBeDefined();
       expect((utterance!.data as { messageId?: string }).messageId).toBe('alice-greets-bert');
       expect(sounds).toHaveLength(1);
-      expect(sounds[0].content?.messageId).toBe('alice-greets-bert');
+      // No story binds a reader here, so the line has its speaker and nothing else (GH #1028).
+      const words = { messageId: 'alice-greets-bert', params: { speaker: nounPhraseFor(alice) } };
+      expect(sounds[0].content).toEqual(words);
+      expect(events.find((e) => e.type === 'character.line.spoken')!.data).toMatchObject(words);
       expect(sounds[0].volumeTier).toBe('normal');
       expect(sounds[0].ofEvent).toBe(utterance!.id);
       expect(events.filter((e) => e.type === 'character.scene.utterance')).toHaveLength(1);

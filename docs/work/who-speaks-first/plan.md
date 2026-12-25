@@ -159,8 +159,8 @@ As Q1 settles. Approving this plan approves the interfaces above, and each phase
 - **Files**: `logs/who-speaks-first/baseline/` (new), `docs/work/who-speaks-first/census-baseline.md` (new), `packages/world-model/src/capabilities/scene-runtime-binding.ts`, `packages/story-loader/src/build/characters.ts`, `packages/story-loader/src/runtime/phrases.ts`, `packages/character/src/conversation/raise-line.ts`, `packages/character/src/goals/goal-sub-step.ts`, `packages/character/src/conversation/scene-sub-step.ts`, `packages/character/tests/`, `packages/story-loader/tests/issue-1031-goal-line-variants.test.ts` (new)
 - **Exit state**: The baseline's outputs and counts are recorded. Issue 1031's story prints "Bram one." and then "Bram one again.", in a conversation and outside one, and a goal's phrase gets `speaker` both ways. Every floor is at its baseline, or each moved line has David's ruling.
 - **Demonstration**: "pnpm --filter '@sharpee/story-loader' test issue-1031" passes, and `pnpm exec turbo run test:ci --continue` is run once after the fix. The Demonstrated line gives each baseline count from the census file and names every moved line with its ruling (none is predicted).
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-25)
+- **Demonstrated**: 2026-12-25 03:07 CST, session 85bd59. "issue-1031" passes, 9 of 9 on the real engine: "Bram one." then "Bram one again." outside a conversation, in one, on an `act` step, heard from the next room and heard in the dark; `speaker` both ways and on `act`; a verbatim phrase. `pnpm exec turbo run test:ci --continue` after the fix: 74 of 74. Baseline counts, and the same after the fix: scripts 195, testing surface 386, PaneHost.Tests 1349 of 1349, Dungeo chain exit 0, Dungeo units 1715 passed and 10 failed, six test stories exit 0. No line a player reads moved; six event records gained the speaker, accepted by David ("a", 2026-12-25). Added with his approval ("a", to "Fix it now"): one saying picks its text once a turn, in `packages/engine/src/prose-pipeline/render-context.ts`, with two engine tests. `docs/work/who-speaks-first/census-baseline.md` has the full record. [verified: `logs/who-speaks-first/after-p1b/turbo.txt` 74 of 74 with issue-1031 9 of 9, written 03:05 CST; event log "Tests passed: 195 passed 386 passed" 2026-12-25T09:07:21Z; PaneHost.Tests group totals sum to 1349, 0 failed, 03:07 CST; all after the last source edit at 03:04:05 CST; `compare.py` rerun by the summary writer: six event records moved, nothing else. David's rulings are reported by the session]
+- **Status**: DONE
 
 ### Phase 2: Held and waiting lines on the character model, and the rule for who speaks
 - **Tier**: Medium
@@ -172,7 +172,7 @@ As Q1 settles. Approving this plan approves the interfaces above, and each phase
 - **Exit state**: Criterion 6 passes on the rule. Pending lines survive a save and a restore. No printed output has changed, and the suites pass.
 - **Demonstration**: "pnpm --filter '@sharpee/character' test who-speaks" and "pnpm --filter '@sharpee/world-model' test character-model" pass. The Demonstrated line names criterion 6's three cases and how many interruption patterns were run.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-25)
 
 ### Phase 3: One step decides who speaks on a character's turn
 - **Tier**: Large

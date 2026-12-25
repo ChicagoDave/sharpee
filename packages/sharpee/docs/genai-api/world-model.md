@@ -12542,6 +12542,17 @@ export interface SceneRuntimeBinding {
      */
     loudnessOf?(speakerId: EntityId): VolumeTier;
     /**
+     * The params a character's own line is printed with (GH #1031, #1028): the
+     * speaker, and whatever the phrase's template needs bound, which is its
+     * variants or its verbatim text. Absent when the registrar bound no reader
+     * (builder-authored stories).
+     *
+     * @param speakerId - Who says it (world id)
+     * @param messageId - The phrase's key
+     * @returns The params, `speaker` among them
+     */
+    lineParams?(speakerId: EntityId, messageId: string): Record<string, unknown>;
+    /**
      * Run an authored initiative seizure (ADR-320 D7; Phase 8): the
      * registrar's row runner — the loader binds compiled `define initiative`
      * row bodies here. Returns undefined when no forcing row answers the
