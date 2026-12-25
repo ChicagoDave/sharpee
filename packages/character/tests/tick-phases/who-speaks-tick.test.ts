@@ -27,7 +27,7 @@ import { markConversationTurn } from '../../src/conversation/conversation-marker
 import { createTraitMemoryAccess, registerCharacterScenes, type SceneBindingOptions } from '../../src/conversation/scene-binding';
 import { closeScene, noteTopicMove, openScene } from '../../src/conversation/scene-runtime';
 import { sceneWith } from '../../src/conversation/scene-store';
-import type { GoalDef, GoalPriority } from '../../src/goals/goal-types';
+import type { GoalDef, GoalPriority, SayEntry } from '../../src/goals/goal-types';
 import { type CharacterPhaseConfig, CharacterPhaseRegistry, createCharacterModelPhase } from '../../src/tick-phases';
 import { perceivedIn } from './perceived';
 import { scaffoldEntry } from './scaffold-entry';
@@ -101,7 +101,7 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
     activatesWhen: [],
     priority,
     mode: 'sequential',
-    steps: lines.map((messageId) => ({ type: 'say', messageId, ...(to ? { target: to.id } : {}) })),
+    steps: lines.map((messageId) => ({ type: 'say', messageId, ...(to ? { to: { kind: 'entity' as const, id: to.id } } : {}) })),
   });
   const tells = (...excludes: IFEntity[]): CharacterPhaseConfig['propagationProfile'] =>
     ({ tendency: 'chatty', audience: 'anyone', pace: 'eager', excludes: excludes.map((e) => e.id) });
@@ -110,8 +110,31 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
     entities: { actor: player.id, location: parlor.id }, data: { target: cara.id },
   });
   const reaction = (messageId: string) => ({
-    events: [], line: { rowId: '0', say: { kind: 'phrase' as const, messageId }, priority: 'medium' as const },
+    source: { kind: 'reaction' as const, rowId: '0' },
+    events: [],
+    line: { say: { kind: 'phrase' as const, messageId }, choice: { messageId }, priority: 'medium' as const },
   });
+  /** A thread's beat with one line, and how often it ran and its thread moved. */
+  function thread(owner: () => IFEntity, messageId: string | undefined, priority: GoalPriority = 'medium') {
+    const count = { ran: 0, moved: 0 };
+    const source = () => ({ kind: 'thread' as const, threadKey: 'the-thread', partnerId: player.id });
+    const hooks: SceneBindingOptions = {
+      threadTurnReady: (ownerId) =>
+        ownerId === owner().id && count.moved === 0 && !model(owner()).pendingLineFrom(source()) ? priority : undefined,
+      runBeat: () => {
+        count.ran++;
+        return {
+          source: source(),
+          events: [],
+          ...(messageId !== undefined
+            ? { line: { say: { kind: 'phrase' as const, messageId }, choice: { messageId }, priority } }
+            : {}),
+        };
+      },
+      advanceThread: () => { count.moved++; return []; },
+    };
+    return { count, hooks };
+  }
 
   const spoken = (events: ISemanticEvent[]): string[] =>
     events.filter((e) => e.type === 'character.line.spoken').map((e) => (e.data as { messageId: string }).messageId);
@@ -183,19 +206,13 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
       openedBy: { kind: 'initiative', openerId: cara.id },
       strength: 'blocking',
     });
-    const served: string[] = [];
-    scenes({
-      threadTurnReady: (ownerId) => ownerId === william.id,
-      threadTurn: (ownerId) => {
-        served.push(ownerId);
-        return { events: [], spokenMessageId: 'william-begins' };
-      },
-    });
+    const { count, hooks } = thread(() => william, 'william-begins');
+    scenes(hooks);
     registry.register(william.id, { interrupts: [{ target: alice.id, phrase: 'william-cuts-in' }] });
     registry.register(alice.id, { goalDefs: [says('warn', ['alice-warns'], player)] });
 
     expect(linesOf(tick(1))).toEqual(['alice-warns']);
-    expect(served).toEqual([]);
+    expect(count).toEqual({ ran: 0, moved: 0 });
     expect(sceneWith(world, player.id)!.participantIds).toEqual([cara.id, player.id]);
     expect(model(alice).goalState.warn.active).toBe(false);
   });
@@ -299,10 +316,19 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
       expect(told()).toBe(true);
     });
 
+    it('not someone who holds their tongue', () => {
+      registry.register(william.id, {
+        interrupts: [{ target: alice.id }],
+        goalDefs: [{ id: 'alibi', activatesWhen: [], priority: 'medium', mode: 'sequential', steps: [{ type: 'say', list: [{ holdTongue: true }] }] }],
+      });
+      tick(1);
+      expect(told()).toBe(true);
+    });
+
     it('someone with a reaction ready, and someone who has just answered the player', () => {
       registry.register(william.id, { interrupts: [{ target: alice.id }] });
       scenes({
-        reactionReady: (id) => id === william.id,
+        reactionReady: (id) => (id === william.id ? 'medium' : undefined),
         seizeInitiative: (id, occasion) =>
           occasion.kind === 'witnessed-event' && id === william.id ? reaction('william-objects') : undefined,
       });
@@ -379,11 +405,8 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
 
     it('someone can end the player\'s conversation and then be interrupted', () => {
       openScene(world, { participantIds: [cara.id, player.id], openedBy: { kind: 'initiative', openerId: cara.id } });
-      const served: string[] = [];
-      scenes({
-        threadTurnReady: (ownerId) => ownerId === william.id,
-        threadTurn: (ownerId) => { served.push(ownerId); return { events: [], spokenMessageId: 'william-begins' }; },
-      });
+      const { count, hooks } = thread(() => william, 'william-begins');
+      scenes(hooks);
       registry.register(alice.id, { interrupts: [{ target: william.id }] });
       model(alice).putPendingLine({
         source: { kind: 'reaction', rowId: '0' }, addressee: { kind: 'entity', id: player.id },
@@ -391,7 +414,9 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
       });
 
       expect(linesOf(tick(1))).toEqual(['alice-asks']);
-      expect(served).toEqual([]);
+      // His beat has run, once, and its line is held (D4).
+      expect(count).toEqual({ ran: 1, moved: 0 });
+      expect(model(william).heldLines()).toMatchObject([{ source: { kind: 'thread' }, held: { by: [alice.id] } }]);
       expect(sceneWith(world, player.id)!.participantIds).toEqual([alice.id, player.id]);
       expect(sceneWith(world, cara.id)).toBeUndefined();
     });
@@ -403,7 +428,7 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
       seizeInitiative: (id, occasion) => {
         if (occasion.kind !== 'witnessed-event' || id !== alice.id) return undefined;
         ran++;
-        return { events: [], line: { ...reaction('alice-asks').line, question: 'why' } };
+        return { ...reaction('alice-asks'), line: { ...reaction('alice-asks').line, question: 'why' } };
       },
       sayPendingLine: (_id, line) => ({
         messageId: line.say.kind === 'phrase' ? line.say.messageId : '', params: {}, events: [], openWord: 'asks',
@@ -429,7 +454,7 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
     }).scene.id;
     scenes({
       seizeInitiative: (id, occasion) => occasion.kind === 'subject-change' && id === alice.id
-        ? { events: [], line: { ...reaction('alice-remarks').line, question: 'why' } }
+        ? { ...reaction('alice-remarks'), line: { ...reaction('alice-remarks').line, question: 'why' } }
         : undefined,
       sayPendingLine: () => ({
         messageId: 'alice-remarks', params: {}, events: [], openWord: 'asks',
@@ -451,13 +476,113 @@ describe('who speaks on a character\'s turn (ADR-421)', () => {
     expect(sceneWith(world, player.id)!.openExchange).toMatchObject({ exchangeId: 'alice.why' });
   });
 
-  it('a line the story lets go is not said, and its goal moves on', () => {
-    scenes({ sayPendingLine: () => 'hold-tongue' });
-    registry.register(alice.id, { goalDefs: [says('warn', ['alice-warns'], player)] });
-    const events = tick(1);
-    expect(linesOf(events)).toEqual([]);
+  describe('a list under `say` (D4)', () => {
+    /** A goal with one step, a list, then one plain line. */
+    const chooses = (list: SayEntry[], priority: GoalPriority = 'medium'): GoalDef => ({
+      id: 'warn', activatesWhen: [], priority, mode: 'sequential',
+      steps: [
+        { type: 'say', to: { kind: 'player' }, list },
+        { type: 'say', to: { kind: 'player' }, messageId: 'alice-adds' },
+      ],
+    });
+    const williamSpeaks = (...lines: string[]) =>
+      registry.register(william.id, { interrupts: [{ target: alice.id }], goalDefs: [says('alibi', lines, player)] });
+
+    it('says the entry that applies when it is said, not when it was held', () => {
+      williamSpeaks('alibi-one');
+      registry.register(alice.id, { goalDefs: [chooses([{ messageId: 'alice-tries-again', when: ['interrupted'] }, { messageId: 'alice-warns' }])] });
+      expect(linesOf(tick(1))).toEqual(['alibi-one']);
+      expect(model(alice).pendingLines).toMatchObject([{ say: { kind: 'list', listId: 'warn' }, addressee: { kind: 'player' } }]);
+      expect(linesOf(tick(2))).toEqual(['alice-tries-again']);
+      expect(linesOf(tick(3))).toEqual(['alice-adds']);
+    });
+
+    it('hold their tongue says nothing, drops the line, moves the goal on, and holds nobody back', () => {
+      registry.register(william.id, { goalDefs: [says('alibi', ['alibi-one'], player, 'low')] });
+      registry.register(alice.id, { interrupts: [{ target: william.id }], goalDefs: [chooses([{ holdTongue: true }], 'high')] });
+      const events = tick(1);
+      expect(linesOf(events)).toEqual(['alibi-one']);
+      expect(model(william).heldLines()).toEqual([]);
+      expect(model(alice).pendingLines).toEqual([]);
+      expect(model(alice).goalState.warn).toMatchObject({ active: true, currentStep: 1 });
+      expect(events.filter((e) => e.type === 'character.author.line_dropped')).toHaveLength(1);
+    });
+
+    it('a held line keeps its choice of holding their tongue until nobody interrupts it', () => {
+      williamSpeaks('alibi-one', 'alibi-two');
+      registry.register(alice.id, { goalDefs: [chooses([{ holdTongue: true, when: ['interrupted'] }, { messageId: 'alice-warns' }])] });
+      tick(1);
+      tick(2);
+      expect(model(alice).heldLines()).toHaveLength(1);
+      expect(linesOf(tick(3))).toEqual([]);
+      expect(model(alice).goalState.warn).toMatchObject({ currentStep: 1 });
+    });
+
+    it('when nothing applies the line stays, holds nobody back and is said once something does', () => {
+      registry.register(william.id, { goalDefs: [says('alibi', ['alibi-one'], player, 'low')] });
+      registry.register(alice.id, {
+        interrupts: [{ target: william.id }], goalDefs: [chooses([{ messageId: 'alice-warns', when: ['threatened'] }], 'high')],
+      });
+      expect(linesOf(tick(1))).toEqual(['alibi-one']);
+      expect(model(alice).goalState.warn).toMatchObject({ active: true, currentStep: 0 });
+      expect(model(alice).pendingLines).toHaveLength(1);
+      model(alice).setThreat('cornered');
+      expect(linesOf(tick(2))).toEqual(['alice-warns']);
+    });
+
+    it('a compiled `when` with no story to read it is refused', () => {
+      registry.register(alice.id, { goalDefs: [chooses([{ messageId: 'alice-warns', when: { kind: 'story-state', state: 'met' } }])] });
+      expect(() => tick(1)).toThrow(/no story oracle is bound/);
+    });
+  });
+
+  describe('a thread\'s beat (D4)', () => {
+    it('interrupted, it runs once and its line waits; the thread moves when the line is said', () => {
+      const { count, hooks } = thread(() => alice, 'alice-begins');
+      scenes(hooks);
+      registry.register(william.id, { interrupts: [{ target: alice.id, phrase: 'william-cuts-in' }], goalDefs: [says('alibi', ['alibi-one', 'alibi-two'], undefined)] });
+
+      expect(linesOf(tick(1))).toEqual(['william-cuts-in', 'alibi-one']);
+      expect(count).toEqual({ ran: 1, moved: 0 });
+      expect(model(alice).heldLines()).toMatchObject([{ source: { kind: 'thread', threadKey: 'the-thread', partnerId: player.id } }]);
+      expect(linesOf(tick(2))).toEqual(['alibi-two']);
+      expect(linesOf(tick(3))).toEqual(['alice-begins']);
+      expect(count).toEqual({ ran: 1, moved: 1 });
+      expect(model(alice).pendingLines).toEqual([]);
+    });
+
+    it('with no words, it is passed without holding a line', () => {
+      const { count, hooks } = thread(() => alice, undefined);
+      scenes(hooks);
+      expect(linesOf(tick(1))).toEqual([]);
+      expect(count).toEqual({ ran: 1, moved: 1 });
+      expect(model(alice).pendingLines).toEqual([]);
+    });
+
+    it('speaks at its thread\'s own priority', () => {
+      scenes(thread(() => alice, 'alice-begins', 'high').hooks);
+      registry.register(william.id, { goalDefs: [says('alibi', ['alibi-one'], player)] });
+      expect(linesOf(tick(1))).toEqual(['alice-begins', 'alibi-one']);
+    });
+  });
+
+  it('a line for someone the story has removed is dropped, and the next one is said (criterion 17)', () => {
+    let gone = false;
+    registry.setOracle({ evalCondition: () => true, isKindMember: () => false, isGone: (id) => gone && id === cara.id });
+    registry.register(alice.id, { goalDefs: [says('warn', ['alice-warns'], cara, 'high'), says('greet', ['alice-greets'], player, 'low')] });
+    world.moveEntity(cara.id, hall.id);
+    expect(linesOf(tick(1))).toEqual(['alice-greets']);
+    gone = true;
+    tick(2);
     expect(model(alice).pendingLines).toEqual([]);
     expect(model(alice).goalState.warn.active).toBe(false);
+  });
+
+  it('two people who are nowhere are not in one room', () => {
+    for (const person of [william, alice]) world.moveEntity(person.id, null);
+    registry.register(alice.id, { goalDefs: [says('warn', ['alice-warns'], william)] });
+    expect(linesOf(tick(1))).toEqual([]);
+    expect(model(alice).pendingLines).toHaveLength(1);
   });
 
   it('a goal that ends in a confession drains the pressure when its line is said, not while it is held', () => {

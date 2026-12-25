@@ -18,8 +18,11 @@
 import type { ISemanticEvent } from '@sharpee/core';
 import {
   type CharacterModelTrait,
+  type ChosenPhrase,
   type ConversationSceneState,
   type IFEntity,
+  type InitiativeSeizure,
+  type LineChoice,
   type PendingLine,
   type SaidPendingLine,
   TraitType,
@@ -28,6 +31,7 @@ import { finishGoalStep } from '../goals/goal-sub-step.js';
 import type { TickContext, SceneTickSurface } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
 import { createAuthorEvent } from './author-events.js';
+import { chooseLineNow } from './choose-line.js';
 import { answeredDuringCommand, clearAnsweredDuringCommand } from './conversation-marker.js';
 import { recordTopicDiscussed } from './conversation-memory.js';
 import { loudnessOf, paramsOfLine, raiseLine, volumeFromColoring } from './raise-line.js';
@@ -38,7 +42,7 @@ import { readSceneStore, sceneWith } from './scene-store.js';
 import { threadMoveReady } from './threads-sub-step.js';
 import { type SettledSpeakers, type SpeakerOnTurn, chooseCutIns, chooseOwnLine, settleWhoSpeaks } from './who-speaks.js';
 
-/** A pending line, as opposed to a thread's beat, which is served when it is said. */
+/** A pending line, as opposed to a thread's beat that has not run. */
 const isPending = (line: ReadyLine): line is PendingLine => 'addressee' in line;
 
 /**
@@ -79,16 +83,16 @@ export function runSpeechSubStep(
     }));
   };
 
-  /** Remove a line that is over, and move its goal on. */
-  const finish = (npcId: string, trait: CharacterModelTrait, line: PendingLine): void => {
-    trait.dropLine(line.source);
+  /** Move a goal past the line it was on, once that line is said or let go. */
+  const moveGoalOn = (npcId: string, trait: CharacterModelTrait, line: PendingLine): void => {
     const manager = registry.getGoalManager(npcId);
     if (line.source.kind === 'goal' && manager?.sayStepOf(trait, line.source.goalId)) {
       events.push(...finishGoalStep(npcId, trait, manager, line.source.goalId));
     }
   };
   const letGo = (npcId: string, trait: CharacterModelTrait, line: PendingLine): void => {
-    finish(npcId, trait, line);
+    trait.dropLine(line.source);
+    moveGoalOn(npcId, trait, line);
     note('dropped', npcId, line);
   };
 
@@ -100,11 +104,21 @@ export function runSpeechSubStep(
 
   // -- Who speaks ----------------------------------------------------------
 
+  /** What a line says this turn. A row that has just run picked its own; any other is read once. */
+  const choiceOf = (npc: IFEntity, line: PendingLine): LineChoice | undefined => {
+    if (!surface.choices.has(line)) surface.choices.set(line, chooseLineNow(npc, line, world, registry));
+    return surface.choices.get(line);
+  };
+  /** Owners whose thread met a conversation that would not let the player go. */
+  const barred = new Set<string>();
+
   let ready = new Map<string, ReadyLine[]>();
   let speakers: SpeakerOnTurn[] = [];
-  const settle = (): SettledSpeakers => {
-    ready = new Map(people.map(({ npc }) =>
-      [npc.id, readyLinesOf(npc, ctx, registry, surface.readyThreads.has(npc.id))] as const));
+  const settleOnce = (): SettledSpeakers => {
+    ready = new Map(people.map(({ npc }) => [npc.id, readyLinesOf(
+      npc, ctx, registry, surface.readyThreads.get(npc.id),
+      (line) => (line.source.kind === 'thread' && barred.has(npc.id) ? undefined : choiceOf(npc, line)),
+    )] as const));
     speakers = people.flatMap(({ npc, trait }) => {
       const highest = chooseOwnLine(ready.get(npc.id) ?? []);
       const answeredPlayer = answeredDuringCommand(trait);
@@ -121,6 +135,24 @@ export function runSpeechSubStep(
   };
   const lineOf = (npcId: string): ReadyLine | undefined => chooseOwnLine(ready.get(npcId) ?? []);
 
+  /**
+   * Settle, letting go the line of anyone who would speak and holds their
+   * tongue instead. They have nothing to say, so they hold nobody back, and
+   * it is settled again without them.
+   */
+  const settle = (): SettledSpeakers => {
+    for (;;) {
+      const settled = settleOnce();
+      const silent = settled.speak.flatMap((id) => {
+        const person = personOf.get(id)!;
+        const line = lineOf(id);
+        return line && isPending(line) && choiceOf(person.npc, line) === 'hold-tongue' ? [{ ...person, line }] : [];
+      });
+      if (silent.length === 0) return settled;
+      for (const { npc, trait, line } of silent) letGo(npc.id, trait, line);
+    }
+  };
+
   let settled = settle();
 
   // A thread may break into the conversation the player is in with somebody
@@ -134,11 +166,18 @@ export function runSpeechSubStep(
   if (runtime && foreign && challengerId !== undefined) {
     const challenge = runtime.resolveIntrusion(foreign.id, challengerId, false);
     talk.pushWire(challenge.wireEvents);
-    for (const npcId of [...surface.readyThreads]) {
-      const stillReady = challenge.outcome === 'blocks'
-        ? foreign.participantIds.includes(npcId)
-        : threadMoveReady(personOf.get(npcId)!.npc, ctx);
-      if (!stillReady) surface.readyThreads.delete(npcId);
+    for (const { npc, trait } of people) {
+      if (challenge.outcome === 'blocks') {
+        if (foreign.participantIds.includes(npc.id)) continue;
+        barred.add(npc.id);
+        surface.readyThreads.delete(npc.id);
+        continue;
+      }
+      // The conversation that ended may have set a thread aside.
+      for (const line of trait.pendingLines ?? []) if (line.source.kind === 'thread') surface.choices.delete(line);
+      const priority = surface.readyThreads.has(npc.id) ? threadMoveReady(npc, ctx) : undefined;
+      if (priority) surface.readyThreads.set(npc.id, priority);
+      else surface.readyThreads.delete(npc.id);
     }
     settled = settle();
   }
@@ -174,10 +213,43 @@ export function runSpeechSubStep(
 
   // -- Who is held ---------------------------------------------------------
 
+  /** A beat's line, in the shape every pending line has. */
+  const beatLine = (run: InitiativeSeizure, line: NonNullable<InitiativeSeizure['line']>): PendingLine => ({
+    source: run.source,
+    addressee: { kind: 'entity', id: playerId },
+    say: line.say,
+    priority: line.priority,
+    ...(line.question !== undefined ? { question: line.question } : {}),
+  });
+
+  /** Move a thread past a part that had no words, and do what else it asks. */
+  const passSilentBeat = (npcId: string, run: InitiativeSeizure): void => {
+    if (run.source.kind !== 'thread') return;
+    const scene = talk.ensureScene(npcId, playerId);
+    events.push(...(runtime?.advanceThread?.(run.source, npcId, scene?.id ?? '') ?? []), ...run.events);
+    if (scene) talk.applyAfterLine(scene, run);
+  };
+
   const firstHeld = new Set<string>();
   for (const [npcId, by] of settled.held) {
-    const { trait } = personOf.get(npcId)!;
+    const { npc, trait } = personOf.get(npcId)!;
     const lines = (ready.get(npcId) ?? []).filter(isPending);
+    // An interrupted beat runs now, once, and its words wait with the rest. In
+    // a room where the player is talking to somebody else it has not been
+    // asked whether it could break in, so it does not run, and tries again.
+    const players = sceneWith(world, playerId);
+    if (surface.readyThreads.has(npcId) && (!players || players.participantIds.includes(npcId))) {
+      const run = runtime?.runBeat?.(npc.id, playerId);
+      if (run?.line) {
+        events.push(...run.events);
+        trait.putPendingLine(beatLine(run, run.line));
+        lines.push(trait.pendingLineFrom(run.source)!);
+      } else if (run) {
+        // Only words are held back. She has none, so the thread goes on, and
+        // what else the beat asks is done before anyone takes the conversation.
+        passSilentBeat(npcId, run);
+      }
+    }
     if (lines.length > 0 && trait.heldLines().length === 0) firstHeld.add(npcId);
     for (const line of lines) {
       const alreadyHeld = line.held !== undefined;
@@ -221,28 +293,34 @@ export function runSpeechSubStep(
     return talk.ensureScene(npc.id, listenerId);
   };
 
-  const sayPending = (npc: IFEntity, trait: CharacterModelTrait, line: PendingLine): void => {
+  /**
+   * Say a line: cut in, open the conversation it needs, raise it, and do what
+   * it causes. A thread's line that cannot take its conversation now, or a
+   * question that cannot be asked in one, waits.
+   *
+   * @param run - The beat that has just run, when its line was never pending
+   */
+  const say = (npc: IFEntity, trait: CharacterModelTrait, line: PendingLine, choice: ChosenPhrase, run?: InitiativeSeizure): void => {
+    const { source } = line;
     const listenerId = listenerIdOf(line);
-    // Someone who spoke earlier this turn may have taken the conversation
-    // the question needs.
-    if (!canAskNow(world, npc.id, line, playerId)) return;
-
-    const said: SaidPendingLine | 'hold-tongue' | undefined = runtime?.sayPendingLine
-      ? runtime.sayPendingLine(npc.id, line, { asked: false })
-      : line.say.kind === 'phrase'
-        ? { messageId: line.say.messageId, params: paramsOfLine(world, npc, line.say.messageId), events: [] }
-        : undefined;
-    if (said === undefined) return;
-    if (said === 'hold-tongue') {
-      letGo(npc.id, trait, line);
-      return;
+    const threadScene = source.kind === 'thread' ? talk.ensureScene(npc.id, source.partnerId) : undefined;
+    if (source.kind === 'thread') {
+      if (!threadScene || threadScene.openExchange) return;
+    } else if (!canAskNow(world, npc.id, line, playerId)) {
+      return; // someone who spoke earlier this turn took the conversation the question needs
     }
 
+    const said: SaidPendingLine = runtime?.sayPendingLine?.(npc.id, line, choice) ?? {
+      messageId: choice.messageId,
+      params: choice.params ?? paramsOfLine(world, npc, choice.messageId),
+      events: [],
+    };
     cutIn(npc);
-    const scene = sceneFor(npc, line, listenerId);
+    const scene = threadScene ?? sceneFor(npc, line, listenerId);
     if (line.held) note('released', npc.id, line);
-    trait.dropLine(line.source);
-    events.push(...said.events);
+    if (!run) trait.dropLine(source);
+    if (threadScene && source.kind === 'thread') events.push(...(runtime?.advanceThread?.(source, npc.id, threadScene.id) ?? []));
+    events.push(...(run?.events ?? []), ...said.events);
     const words = {
       speakerId: npc.id,
       ...(listenerId !== undefined ? { addresseeId: listenerId } : {}),
@@ -251,34 +329,31 @@ export function runSpeechSubStep(
     };
     if (scene) talk.speak(scene.id, words, loudnessOf(registry, npc.id));
     else events.push(...raiseLine(ctx, words, loudnessOf(registry, npc.id)));
-    finish(npc.id, trait, line);
+    moveGoalOn(npc.id, trait, line);
     if (scene) talk.applyAfterLine(scene, said);
   };
 
-  const sayBeat = (npc: IFEntity): void => {
-    if (!runtime?.threadTurn || !threadMoveReady(npc, ctx)) return;
+  /** Give a thread's owner the floor: run its next part, and say what it says. */
+  const runAndSay = (npc: IFEntity, trait: CharacterModelTrait): void => {
+    if (!threadMoveReady(npc, ctx)) return;
     const scene = talk.ensureScene(npc.id, playerId);
     if (!scene || scene.openExchange) return; // the beat waits a turn
-    const turn = runtime.threadTurn(npc.id, playerId, scene.id);
-    if (!turn) return;
-    if (turn.spokenMessageId) cutIn(npc);
-    events.push(...turn.events);
-    if (turn.spokenMessageId) {
-      talk.speak(
-        scene.id,
-        { speakerId: npc.id, addresseeId: playerId, messageId: turn.spokenMessageId, params: turn.spokenParams },
-        loudnessOf(registry, npc.id),
-      );
-    }
-    talk.applyAfterLine(scene, turn);
+    const run = runtime?.runBeat?.(npc.id, playerId, scene.id);
+    if (!run) return;
+    if (run.line) say(npc, trait, beatLine(run, run.line), run.line.choice, run);
+    else passSilentBeat(npc.id, run);
   };
 
   for (const npcId of settled.speak) {
     const { npc, trait } = personOf.get(npcId)!;
     const line = lineOf(npcId);
     if (!line) continue;
-    if (isPending(line)) sayPending(npc, trait, line);
-    else sayBeat(npc);
+    if (!isPending(line)) {
+      runAndSay(npc, trait);
+      continue;
+    }
+    const choice = choiceOf(npc, line);
+    if (choice !== undefined && choice !== 'hold-tongue') say(npc, trait, line, choice);
   }
 
   // A reaction that said nothing may still ask a question or leave.

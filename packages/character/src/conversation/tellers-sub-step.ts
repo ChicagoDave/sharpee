@@ -18,14 +18,15 @@
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
-import { type CharacterModelTrait, type IFEntity, TraitType } from '@sharpee/world-model';
+import { type CharacterModelTrait, type IFEntity, type LineChoice, TraitType } from '@sharpee/world-model';
+import { chooseLineNow, chooseSayStep } from './choose-line.js';
 import { boundCompiledEval } from '../goals/goal-sub-step.js';
 import { tellersByRoom, transfersOf } from '../propagation/propagation-sub-step.js';
 import type { TickContext, SceneTickSurface } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
 import { answeredDuringCommand, conversationSuppressesGoals } from './conversation-marker.js';
 import { readInterruptions } from './interruptions-sub-step.js';
-import { areInSameRoom, fileOrder, readyLinesOf, roomOf } from './ready-lines.js';
+import { areInSameRoom, fileOrder, listenerOf, readyLinesOf, roomOf } from './ready-lines.js';
 import { threadMoveReady } from './threads-sub-step.js';
 import { chooseOwnLine, settleWhoSpeaks, type RankedLine, type SpeakerOnTurn } from './who-speaks.js';
 
@@ -86,6 +87,9 @@ export function runTellersSubStep(
   return [];
 }
 
+/** A choice that has words in it; someone who holds their tongue has nothing to say, and stops nobody. */
+const saysWords = (choice: LineChoice | undefined): LineChoice | undefined => (choice === 'hold-tongue' ? undefined : choice);
+
 /**
  * What someone was already ready to say before facts are passed: the lines
  * they have pending, the lines their goals come to this turn, a thread's
@@ -99,23 +103,25 @@ function linesBeforeFacts(
   surface: SceneTickSurface,
 ): RankedLine[] {
   const { world, turn } = ctx;
-  const lines: RankedLine[] = readyLinesOf(npc, ctx, registry, threadMoveReady(npc, ctx));
+  const lines: RankedLine[] = readyLinesOf(
+    npc, ctx, registry, threadMoveReady(npc, ctx), (line) => saysWords(chooseLineNow(npc, line, world, registry)));
 
   if (!conversationSuppressesGoals(trait, turn)) {
     const manager = registry.getGoalManager(npc.id);
     for (const { def, step } of manager?.previewSays(trait, boundCompiledEval(registry, npc.id, world)) ?? []) {
-      if (step.target === undefined || areInSameRoom(world, step.target, npc.id)) {
+      const listener = listenerOf(world, step.to ?? { kind: 'nobody' }, ctx.playerId);
+      const canBeSaid = listener === 'nobody' || (listener !== 'never' && areInSameRoom(world, listener.id, npc.id));
+      if (canBeSaid && saysWords(chooseSayStep(npc, step, world, registry))) {
         lines.push({ source: { kind: 'goal' }, priority: def.priority });
       }
     }
   }
 
   const runtime = world.getSceneRuntime();
-  const answersAnAct = surface.acts.some((act) =>
-    act.actorId !== npc.id
-    && act.perceiverIds.includes(npc.id)
-    && world.canSee(npc.id, act.actorId)
-    && runtime?.reactionReady?.(npc.id, { kind: 'witnessed-event', eventId: act.eventId }, act.action));
-  if (answersAnAct) lines.push({ source: { kind: 'reaction' }, priority: 'medium' });
+  for (const act of surface.acts) {
+    if (act.actorId === npc.id || !act.perceiverIds.includes(npc.id) || !world.canSee(npc.id, act.actorId)) continue;
+    const priority = runtime?.reactionReady?.(npc.id, { kind: 'witnessed-event', eventId: act.eventId }, act.action);
+    if (priority) lines.push({ source: { kind: 'reaction' }, priority });
+  }
   return lines;
 }

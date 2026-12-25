@@ -72,7 +72,7 @@ describe('Phase 5 — IR→world id translation through the one seam', () => {
     expect(applied.goalDefs?.[0].steps[0]).toMatchObject({ type: 'seek', target: 'w-knife', from: 'w-kitchen' });
   });
 
-  it('a `say` step of one phrase is lowered, and a list is refused until it is run (ADR-421 D4)', () => {
+  it('a `say` step is lowered as one phrase or as its list, and `to the player` stays a role (ADR-421 D4)', () => {
     const step = (say: string) => {
       const result = compile(SOURCE.replace('    seek the kitchen knife in the Kitchen\n', say) + '\ndefine phrase one\n  One.\nend phrase\n');
       expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
@@ -80,10 +80,28 @@ describe('Phase 5 — IR→world id translation through the one seam', () => {
       const npc = new WorldModel().createEntity('Maid', 'actor');
       return applyCompiledCharacter(npc, maid.character!, { resolveEntityId: (id) => WORLD_IDS[id] }).goalDefs![0].steps![0];
     };
-    expect(step('    say one to the Duke\n')).toEqual({ type: 'say', messageId: 'one', target: 'w-duke' });
-    for (const list of ['phrase one when the Maid is interrupted', 'hold their tongue', 'hold their tongue when the Maid is interrupted\n      phrase one']) {
-      expect(() => step(`    say to the Duke:\n      ${list}\n`)).toThrow(/not run yet \(ADR-421\)/);
-    }
+    expect(step('    say one to the Duke\n')).toEqual({ type: 'say', messageId: 'one', to: { kind: 'entity', id: 'w-duke' } });
+    expect(step('    say one to the player\n')).toEqual({ type: 'say', messageId: 'one', to: { kind: 'player' } });
+    const interrupted = expect.objectContaining({ kind: 'predicate', object: { kind: 'symbol', name: 'interrupted' } });
+    expect(step('    say to the Duke:\n      hold their tongue when the Maid is interrupted\n      phrase one\n')).toEqual({
+      type: 'say', to: { kind: 'entity', id: 'w-duke' }, list: [{ holdTongue: true, when: interrupted }, { messageId: 'one' }],
+    });
+    expect(step('    say:\n      phrase one when the Maid is interrupted\n')).toEqual({ type: 'say', list: [{ messageId: 'one', when: interrupted }] });
+    expect(step('    say:\n      hold their tongue\n')).toEqual({ type: 'say', list: [{ holdTongue: true }] });
+  });
+
+  it('an `interrupts` line is lowered with its condition and its phrase (ADR-421 D3)', () => {
+    const rules = (line: string) => {
+      const result = compile(SOURCE.replace('  goal ', `${line}\n  goal `) + '\ndefine phrase one\n  One.\nend phrase\n');
+      expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+      const maid = result.ir.entities.find((e) => e.id === 'maid')!;
+      const npc = new WorldModel().createEntity('Maid', 'actor');
+      return applyCompiledCharacter(npc, maid.character!, { resolveEntityId: (id) => WORLD_IDS[id] }).interrupts;
+    };
+    expect(rules('  interrupts the Duke')).toEqual([{ target: 'w-duke' }]);
+    expect(rules('  interrupts the Duke while the Duke is here:\n    phrase one')).toEqual([
+      { target: 'w-duke', while: expect.objectContaining({ kind: 'predicate' }), phrase: 'one' },
+    ]);
   });
 
   it('identity default: without a resolver, IR ids pass through unchanged', () => {

@@ -43,6 +43,17 @@ export interface CompiledStoryOracle {
   isKindMember(entityId: string, kind: string): boolean;
 
   /**
+   * Whether the story has taken someone out of play (Chord's `remove`), so a
+   * line for them will never be said (ADR-421 D4). Absent when the story has
+   * no such thing.
+   *
+   * @param entityId - WORLD entity id
+   * @param world - The live world
+   * @returns True while they are out of play
+   */
+  isGone?(entityId: string, world: WorldModel): boolean;
+
+  /**
    * Read conditions ahead of the readings that count (ADR-421 D7): whatever
    * `read` evaluates, the story's random stream ends where it began, so a
    * `one chance in n` read here moves no later draw. Absent when the story

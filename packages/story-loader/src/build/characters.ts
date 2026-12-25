@@ -118,6 +118,7 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
         ...(applied.movementProfile ? { movementProfile: applied.movementProfile } : {}),
         ...(applied.influenceDefs ? { influenceDefs: applied.influenceDefs } : {}),
         ...(applied.resistanceDefs ? { resistanceDefs: applied.resistanceDefs } : {}),
+        ...(applied.interrupts ? { interrupts: applied.interrupts } : {}),
         baselineMood: applied.baselineMood,
       });
     }
@@ -179,12 +180,15 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
       // Phase 8: the initiative RUNNER — forcing row bodies execute
       // through the loader (occurrence keys, pins, claims).
       seizeInitiative: story.runtime.buildInitiativeSeizure(world),
-      // ADR-421: a row's line waits to be said, and is made ready when it is.
+      // ADR-421: a row's or a beat's line waits to be said. One that waited is
+      // chosen again, and it is made ready when it is said.
       reactionReady: story.runtime.buildReactionReady(world),
+      chooseLine: story.runtime.buildChooseLine(world),
       sayPendingLine: story.runtime.buildSayPendingLine(world),
       ...(hasThreads
         ? {
-            threadTurn: story.runtime.buildThreadTurn(world),
+            runBeat: story.runtime.buildRunBeat(world),
+            advanceThread: story.runtime.buildAdvanceThread(world),
             threadTurnReady: story.runtime.buildThreadTurnReady(world),
             // ADR-320 D10a (2026-09-02): the thread-aware grip and the
             // parting deliverer every park-on-close path consults.
@@ -217,6 +221,7 @@ export function storyOracle(story: BuildContext): CompiledStoryOracle {
       const irEntity = story.ir.entities.find((e) => e.id === entityId);
       return irEntity !== undefined && classifiesAs(irEntity, kind, storyTraits);
     },
+    isGone: (entityId, world) => story.runtime.isGone(entityId, world),
     lookAhead: (world, read) => story.evaluator.withDrawsPutBack(world, read),
   };
 }

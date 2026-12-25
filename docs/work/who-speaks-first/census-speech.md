@@ -39,3 +39,27 @@ and that output is now `baseline/branch-ides.txt`. The floor script runs it from
 | `gh-275-subject-change-occasion`, was skipped | The row never ran | It runs that turn; the line is said on the next | Choice A, then D1 | as the row above |
 | `character-model-phase`, event order | A passed fact's told event came before goals' events | It comes after them | D7 | follows from the accepted ADR |
 | `character-dialogue` and `selector`, the conversation marker | Partner and turn | Also `duringCommand` | Phase 3 interface 1 | accepted: David, "a", 2026-12-25 |
+
+## Phase 5, 2026-12-25, session e8a778
+
+Built on `a3bb3cb3f`, with Phase 5 uncommitted. Outputs are in `logs/who-speaks-first/p5/`
+(`floors-2`, `turbo.txt`), compared with Phase 4's last run (`p4/floors-last`).
+
+| Floor | Result | Against Phase 4's outputs |
+|---|---|---|
+| Package suites | 74 of 74 tasks | 74 of 74 |
+| Repository scripts | 195 passed | 195 |
+| Testing surface | 386 passed | 386 |
+| PaneHost.Tests, on the toolchain staged for this branch | 1,352 of 1,352 | 1,352 |
+| Dungeo chain and units, each also with every actor shown | 10 known unit failures (11 with every actor shown) | no line moved |
+| Test stories: ferry, lodge, orchard, quay, scullery, stationer | exit 0 each | no line moved |
+| The Alderman, Character Acceptance, Ides of March (for information) | `b3-seek-out-recycle` fails, as before (issue 1034) | no line moved |
+
+No story line moved, so there is nothing to rule on.
+
+### Tests changed to follow a rule
+
+| Test | Before | Now | Rule | Ruling |
+|---|---|---|---|---|
+| `who-speaks-tick`, someone ends the player's conversation and is then interrupted | His beat does not run | It runs once, and its line is held | D4 | accepted: David, "yes", 2026-12-25 |
+| `who-speaks-tick`, `scene-sub-step`, `thread-interruption`, `goal-builder`, `compiled-roundtrip`, `id-translation` | The old shapes of a seizure, a thread turn and a `say` step | The shapes in the plan's "Phase 5's interfaces" | no behaviour moved | approved with the interfaces |

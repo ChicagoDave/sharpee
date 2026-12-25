@@ -18,7 +18,7 @@
  *
  * Public interface: `SceneRuntimeBinding`, `SceneOccasion`, `FloorBid`,
  *   `FloorDecision`, `InterruptionOutcome`, `InitiativeSeizure`,
- *   `SaidPendingLine`.
+ *   `ChosenPhrase`, `LineChoice`, `SaidPendingLine`.
  * Owner: world-model (per-world wiring surface).
  */
 
@@ -29,7 +29,7 @@ import type {
   ExchangeState,
   SceneOpenedBy,
 } from '../traits/character-model/conversation-scene.js';
-import type { ForceReading, PendingLine } from '../traits/character-model/character-vocabulary.js';
+import type { ForceReading, PendingLine, PendingLineSource } from '../traits/character-model/character-vocabulary.js';
 import type { SceneDirective } from './dialogue-selector-binding.js';
 import type { SceneWireEvent } from './scene-wire.js';
 
@@ -92,45 +92,40 @@ export interface FloorDecision {
 export type InterruptionOutcome = 'yields' | 'protests' | 'blocks';
 
 /**
- * What an authored initiative seizure produced (ADR-320 D7; Phase 8):
- * the forcing row's body ran — its events ride the turn stream, and
- * `spokenMessageId` carries the seizure's line when the body spoke one
- * (the caller renders it through the observability surface).
+ * What running an authored row or a thread's beat produced (ADR-320 D7, D14):
+ * its statements have run, once, and its words are handed back unsaid
+ * (ADR-421 D4).
  */
 export interface InitiativeSeizure {
-  /** Events the row body produced (author channel and report events). */
+  /** The row or the thread that ran. */
+  source: PendingLineSource;
+
+  /** Events the body produced (author channel and report events). */
   events: ISemanticEvent[];
 
   /**
-   * A reaction row's line, not said yet (ADR-421 D4): the rest of the row has
-   * run, and the caller keeps the line until it can be said. Its question, its
-   * `leave` and its claims come with it, through `sayPendingLine`. Absent when
-   * the row has no line, and for a thread's turn, which is said at once.
+   * The body's line, not said yet: the caller keeps it until it can be said.
+   * Its question, its `leave` and its claims come with it, through
+   * `sayPendingLine`. Absent when no phrase applied as the body ran.
    */
   line?: {
-    /** What names the row among the character's rows. */
-    rowId: string;
     say: PendingLine['say'];
+    /** The phrase the body picked as it ran, which is the one said if it is said this turn. */
+    choice: ChosenPhrase;
     question?: string;
     priority: PendingLine['priority'];
   };
 
-  /** The spoken line's message id, when a thread's turn delivered a phrase. */
-  spokenMessageId?: string;
-
-  /** Params for the spoken line's template, when any. */
-  spokenParams?: Record<string, unknown>;
-
   /**
-   * The exchange a row's `then asks`/`then invites` would open (#273; ADR-320
-   * Phase 10.3): built by the seize runner, applied by the tick caller — and
-   * only against a scene that includes the player, because an exchange
-   * targets the player. An NPC↔NPC seizure drops it (no-op), never throws.
+   * The exchange a `then asks`/`then invites` opens when the body has no line
+   * (#273; ADR-320 Phase 10.3): applied by the tick caller, and only against a
+   * scene that includes the player, because an exchange targets the player.
+   * An NPC↔NPC seizure drops it (no-op), never throws.
    */
   openExchange?: ExchangeState;
 
   /**
-   * The body carried a `leave` whose condition held (GH #349): the speaker
+   * The body had no line and carried a `leave` (GH #349): the speaker
    * ends the conversation on their own turn. Built by the seize runner,
    * applied by the tick caller as a `close-scene` (`exit`) directive against
    * the scene the seizure ran in — the floor-turn counterpart of the
@@ -141,6 +136,15 @@ export interface InitiativeSeizure {
   /** The opening word (`asks`/`invites`) for the author channel, when `openExchange` is set. */
   openWord?: string;
 }
+
+/** The phrase a line says, with the values its template takes when the choice settled them. */
+export interface ChosenPhrase {
+  messageId: string;
+  params?: Record<string, unknown>;
+}
+
+/** What a line's list comes to when it is read: a phrase, or saying nothing and letting the line go. */
+export type LineChoice = ChosenPhrase | 'hold-tongue';
 
 /** A pending line at the moment it is said (ADR-421 D4). */
 export interface SaidPendingLine {
@@ -274,62 +278,81 @@ export interface SceneRuntimeBinding {
    * @param participantId - The character whose rows answer
    * @param occasion - The live occasion
    * @param witnessedAction - For witnessed-event occasions, the committed action id
-   * @returns True when a matching row has a phrase in it
+   * @returns The row's priority when a matching row has a phrase in it; otherwise undefined
    */
-  reactionReady?(participantId: EntityId, occasion: SceneOccasion, witnessedAction?: string): boolean;
+  reactionReady?(
+    participantId: EntityId,
+    occasion: SceneOccasion,
+    witnessedAction?: string,
+  ): PendingLine['priority'] | undefined;
 
   /**
-   * Turn a pending line into what is said (ADR-421 D4), at the moment it is
-   * said: its phrase and params, its question, and whether the speaker leaves.
-   * Records the claims it makes, so it is called only for a line that is about
-   * to be said. Absent when the registrar bound none (builder-authored
-   * stories): the line's own phrase is said, with the speaker as its param.
+   * Choose again what a reaction's or a beat's line says (ADR-421 D4), for a
+   * line that was not said on the turn its body ran. Changes nothing but the
+   * story's random stream, so the tick asks once a turn. Absent when the
+   * registrar bound no rows or threads.
+   *
+   * @param speakerId - Who would say it (world id)
+   * @param line - The pending line
+   * @returns The choice, or undefined when nothing applies now, or when its
+   *   thread cannot go on now; the line then stays as it is
+   */
+  chooseLine?(speakerId: EntityId, line: PendingLine): LineChoice | undefined;
+
+  /**
+   * Turn a line into what is said (ADR-421 D4), at the moment it is said: its
+   * params, its question, and whether the speaker leaves. Records the claims
+   * it makes, so it is called only for a line that is about to be said. Absent
+   * when the registrar bound none (builder-authored stories): the phrase is
+   * said with the speaker as its param.
    *
    * @param speakerId - Who says it (world id)
-   * @param line - The pending line
-   * @param how - `asked`: the player asked for it
-   * @returns What is said, `hold-tongue` to let the line go, or undefined when
-   *   nothing in its list applies and it stays as it is
+   * @param line - The line
+   * @param choice - The phrase chosen for it
+   * @returns What is said
    */
-  sayPendingLine?(
-    speakerId: EntityId,
-    line: PendingLine,
-    how: { asked: boolean },
-  ): SaidPendingLine | 'hold-tongue' | undefined;
+  sayPendingLine?(speakerId: EntityId, line: PendingLine, choice: ChosenPhrase): SaidPendingLine;
 
   /**
-   * Take one thread floor turn (ADR-320 D14; Phase 10.4): the registrar's
-   * thread runner — the loader binds compiled `define conversation`
-   * blocks here. The owner's ready thread move (an `opens when` open, a
-   * parked resume, or the active thread's next beat) executes against the
-   * pair's live scene and the spoken line comes back for the
-   * observability surface. Returns undefined when no thread claims the
-   * moment, when the thread already advanced this turn cycle (one beat
-   * per turn across both paths), or when the next beat is held. Absent
-   * when the registrar bound no runner (no threads declared).
+   * Run the owner's ready thread move (ADR-320 D14, ADR-421 D4): a beat, the
+   * conclusion, or `on resuming`. Its statements run once and its line comes
+   * back unsaid; the thread does not move. Absent when no threads are
+   * declared.
    *
    * @param ownerId - The thread owner (world id)
    * @param partnerId - The conversation partner (world id — the player)
-   * @param sceneId - The pair's live scene
-   * @returns The served turn, or undefined when nothing claims it
+   * @param sceneId - The pair's live scene when the line is about to be said;
+   *   absent when the owner is interrupted
+   * @returns What ran, or undefined when nothing claims the moment, or the
+   *   thread already moved this turn cycle (one beat per turn on every path)
    */
-  threadTurn?(
-    ownerId: EntityId,
-    partnerId: EntityId,
-    sceneId: string,
-  ): InitiativeSeizure | undefined;
+  runBeat?(ownerId: EntityId, partnerId: EntityId, sceneId?: string): InitiativeSeizure | undefined;
 
   /**
-   * Pure probe for `threadTurn` (ADR-320 D14): would the owner take a
-   * thread floor turn toward this partner right now? Consulted by the
-   * tick BEFORE opening a scene for an `opens when` thread — the probe
-   * must not mutate. Absent alongside `threadTurn`.
+   * Move a thread past the part that has run, once its line is said or it had
+   * none: open or resume it as needed, then step to the next beat or conclude
+   * it. The beat's own gate is not read again. Absent alongside `runBeat`.
+   *
+   * @param source - The thread, as `runBeat` named it
+   * @param ownerId - The thread owner (world id)
+   * @param sceneId - The scene it moves in
+   * @returns The lifecycle's events
+   */
+  advanceThread?(
+    source: Extract<PendingLineSource, { kind: 'thread' }>,
+    ownerId: EntityId,
+    sceneId: string,
+  ): ISemanticEvent[];
+
+  /**
+   * Pure probe for `runBeat`: would the owner's thread have something to run
+   * toward this partner now? A beat that has run and waits is not one.
    *
    * @param ownerId - The thread owner (world id)
    * @param partnerId - The conversation partner (world id)
-   * @returns True when a thread move is ready
+   * @returns The thread's priority when a move is ready; otherwise undefined
    */
-  threadTurnReady?(ownerId: EntityId, partnerId: EntityId): boolean;
+  threadTurnReady?(ownerId: EntityId, partnerId: EntityId): PendingLine['priority'] | undefined;
 
   /**
    * Deliver a parked thread's authored `on parting` line (ADR-320 D10a,

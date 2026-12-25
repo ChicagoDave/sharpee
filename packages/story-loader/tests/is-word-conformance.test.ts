@@ -28,6 +28,7 @@ const ACCEPTED_PLATFORM_WORDS: readonly string[] = [
   ...CHARACTER_MANIFEST.moods,
   ...CHARACTER_MANIFEST.threats,
   ...CHARACTER_MANIFEST.pressureBands,
+  'interrupted', 'asked', // a character's held line (ADR-421)
 ];
 
 describe('every accepted `is` word has a reader', () => {

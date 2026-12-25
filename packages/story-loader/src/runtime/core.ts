@@ -33,7 +33,7 @@
  * - ADR-335 D2 — the mutable-field split, asserted rather than promised.
  * - ADR-207/208 — per-world, keyed registration.
  */
-import { dialogueTurn, type KindMembership } from '@sharpee/character';
+import { dialogueTurn, GOAL_PRIORITIES, type GoalPriority, type KindMembership } from '@sharpee/character';
 import { actionRoles, type ActionRoles, type IRCondition, type IREntity, type IRPhrase, type IRTimerClause, type IRTimerDef, type StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { Choice, StoryEndingKind, TemplateChoice } from '@sharpee/if-domain';
@@ -177,6 +177,16 @@ export function knownTopicsIn(condition: IRCondition | null): Set<string> {
   };
   walk(condition);
   return topics;
+}
+
+/** A priority word as compiled; a row or thread with none counts as `medium` (ADR-421 D2). */
+export function priorityOf(word: string | undefined): GoalPriority {
+  return GOAL_PRIORITIES.find((priority) => priority === word) ?? 'medium';
+}
+
+/** Whether a statement's phrase key is the one said, as written or as the owner's own text under it. */
+export function isPhraseKeyOf(phraseKey: string, messageId: string, ownerId: string): boolean {
+  return messageId === phraseKey || messageId === `${ownerId}.${phraseKey}`;
 }
 
 /** Hooks the runtime needs from the story (implemented by ChordStory). */

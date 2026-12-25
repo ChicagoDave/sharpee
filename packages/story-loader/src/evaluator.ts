@@ -22,7 +22,7 @@ import { createSeededRandom, type RandomService, type SeededRandom } from '@shar
 import type { ClientCapabilities } from '@sharpee/if-domain';
 import { exitBlockedKey } from '@sharpee/stdlib';
 import { classifiesAs, composesAdjective } from './kind-classification.js';
-import { isWordReader, STATE_ADJECTIVE_READS } from './is-word-readers.js';
+import { HELD_LINE_READS, isWordReader, STATE_ADJECTIVE_READS } from './is-word-readers.js';
 import { PLATFORM_STATE_READS, platformStateHolds, type PlatformStateFields } from './platform-state-reads.js';
 import {
   AttachedBehavior,
@@ -47,7 +47,7 @@ import {
 import { sceneWith } from '@sharpee/world-model';
 import { bearingOf, distance, type IFEntity, inSight, isUnderWay, landmarkCellOf, lookoutOf, placeOf, sightingOf, VehicleTrait } from '@sharpee/world-model';
 import { directionOfWord } from './direction-words.js';
-import { askedWordFor, dialogueTurn, recencyWordFor } from '@sharpee/character';
+import { askedWordFor, dialogueTurn, isInterrupted, recencyWordFor } from '@sharpee/character';
 import { CHAPTER_CURRENT_KEY } from '@sharpee/ext-chapters';
 import { LoadError } from './errors.js';
 import { worldIdOf } from './identity.js';
@@ -80,6 +80,11 @@ export interface EvalContext {
    * text rows: the normalized primary), for `asked`'s per-topic count.
    */
   conversationTopic?: string;
+  /**
+   * The player has asked `it` for the line now being chosen (ADR-421 D4, D5):
+   * what `is asked` reads. Set only while a line is chosen in answer to them.
+   */
+  asked?: boolean;
 }
 
 export class Evaluator {
@@ -536,9 +541,15 @@ export class Evaluator {
             return irEntity !== undefined && composesAdjective(irEntity, symbol);
           }
           case 'character-model': {
+            // ADR-421 D6: whether a line of theirs is held, and asked for.
             // ADR-310 D16 / ADR-318: interior classification — mood, threat,
             // and pressure-band words read the character-model trait, the
             // same pure-read pattern as the state adjectives above.
+            // A person who declares a state of the same name keeps the word.
+            if (HELD_LINE_READS.has(symbol)) {
+              if (this.irEntityById.get(subject)?.states.includes(symbol)) return false;
+              return symbol === 'interrupted' ? isInterrupted(ctx.world, subject) : ctx.asked === true && ctx.it === subject;
+            }
             const character = entity.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
             return character ? this.characterWordHolds(character, symbol) ?? false : false;
           }

@@ -13,15 +13,15 @@
  * References:
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
-import { activeThreadFor, advanceThreadBeat, arbitrateConfidedReveal, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, drainPressure, markConversationTurn, openThread, parkThread, pinAllowsClaim, readyThreadMove, recordAsked, recordClaimDelivery, resumeThread, revealConfidedTopic, selectMannerBeat, stampThreadContinuability, threadContinuabilityFor, threadStateFor, witnessActs } from '@sharpee/character';
+import { activeThreadFor, advanceThreadBeat, arbitrateConfidedReveal, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, drainPressure, markConversationTurn, openThread, parkThread, pinAllowsClaim, readyThreadMove, recordAsked, recordClaimDelivery, resumeThread, revealConfidedTopic, selectMannerBeat, stampThreadContinuability, threadContinuabilityFor, type ThreadMove, threadStateFor, witnessActs } from '@sharpee/character';
 import { conditionRequiresSelfBreaking, type IRCondition, type IRConversation, type IREntity, type IRStatement, type IRTopicRow, normalizeTopic } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { hasTraversableExit } from '@sharpee/stdlib';
-import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type SceneStrength, type SceneWireEvent, sceneWith, spokenLineEntities, TraitType, WorldModel } from '@sharpee/world-model';
+import { type ActionInterceptor, type CapabilityEffect, CharacterModelTrait, type ChosenPhrase, type ConversationIntent, type ConversationSceneState, type DialogueSelectionContext, type DialogueSelectionResult, IFEntity, type InitiativeSeizure, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, type PendingLine, type PendingLineSource, type SceneStrength, type SceneWireEvent, sceneWith, spokenLineEntities, TraitType, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { CHORD_OCCURRENCE_PREFIX, CHORD_STATE_PREFIX } from '../state-keys.js';
-import { ExecContext, toEffect, type RuntimeCore } from './core.js';
+import { ExecContext, isPhraseKeyOf, priorityOf, toEffect, type RuntimeCore } from './core.js';
 
 export class ConversationThreadsSection {
   constructor(private readonly core: RuntimeCore) {}
@@ -102,6 +102,19 @@ export class ConversationThreadsSection {
     return { scene: opened.scene, wire: opened.wireEvents };
   }
 
+  /**
+   * What is left to say of a body that has run: the phrase chosen for it now,
+   * the question it was found to ask as it ran, and its `leave`.
+   */
+  private wordsOf(body: IRStatement[], line: PendingLine, choice: ChosenPhrase, ownerId: string): IRStatement[] {
+    const phrase = this.collectPhraseStatements(body).find((s) => isPhraseKeyOf(s.phraseKey, choice.messageId, ownerId));
+    return [
+      ...(phrase ? [{ ...phrase, stmtWhen: null }] : []),
+      ...body.flatMap((s): IRStatement[] => (s.kind === 'then-open' && s.exchange === line.question ? [{ ...s, stmtWhen: null } as IRStatement] : [])).slice(0, 1),
+      ...body.filter((s) => s.kind === 'leave'),
+    ];
+  }
+
   /** Pure mirror of `ensureThreadScene`'s reachability (the probe's leg). */
   private canShareThreadScene(world: WorldModel, npcWorldId: string, actorId: string): boolean {
     const shared = sceneWith(world, npcWorldId);
@@ -133,7 +146,15 @@ export class ConversationThreadsSection {
     const sceneId = ensured.scene.id;
     const evalFor = this.threadEval(world, owner.id, actorId);
 
-    const advance = advanceThreadBeat(world, sceneId, npc.id, actorId, thread, evalFor, memory);
+    // A beat that ran on the owner's turn and was interrupted has only its
+    // words left (ADR-421 D4): its gate and its statements are done. While
+    // none of them applies it is held, like a beat whose gate is shut.
+    const waiting = this.waitingLine(world, npc.id, actorId, thread.name);
+    const choice = waiting && this.core.dialogue.choosePhrase(world, npc.id, waiting);
+    const gate = waiting ? () => true : evalFor;
+    const advance = waiting && !choice
+      ? undefined
+      : advanceThreadBeat(world, sceneId, npc.id, actorId, thread, gate, memory);
     if (!advance) {
       // Held (unmet `beat, when`): re-serve the current beat — the thread
       // wins while unconcluded — or fall through when nothing served yet.
@@ -162,10 +183,12 @@ export class ConversationThreadsSection {
         : `${CHORD_OCCURRENCE_PREFIX}thread.${owner.id}.${thread.name}.beat.${(served?.beatCursor ?? 1) - 1}`;
     const res = this.core.dialogue.serveConversationBody({
       world, owner, npc, actorId, scene: ensured.scene, memory,
-      body: advance.body,
+      body: waiting && choice ? this.wordsOf(advance.body, waiting, choice, owner.id) : advance.body,
       occurrenceKey,
       closesExchange: false,
+      wordsOnly: waiting !== undefined,
     });
+    if (waiting) (npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait).dropLine(waiting.source);
     stampThreadContinuability(
       world,
       sceneId,
@@ -272,8 +295,14 @@ export class ConversationThreadsSection {
       if (state?.status === 'parked') {
         const ensured = this.ensureThreadScene(world, npc.id, actorId);
         if (!ensured) return undefined;
+        // An `on resuming` that ran and was held has only its words left. The
+        // player has taken the thread up, so it is over whatever it says.
+        const pending = this.waitingLine(world, npc.id, actorId, thread.name);
+        const held = pending && this.isResumingLine(world, owner.id, thread, pending) ? pending : undefined;
+        const heldChoice = held && this.core.dialogue.choosePhrase(world, npc.id, held);
+        if (held) (npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait).dropLine(held.source);
         const resumeWire = resumeThread(world, ensured.scene.id, npc.id, actorId, thread.name);
-        if (thread.onResuming) {
+        if (thread.onResuming && !(held && !heldChoice)) {
           // The resume IS this cycle's thread move (the tick path's own
           // one-move-per-turn rule): stamp the pair's cycle key so the
           // same-cycle owner floor turn stands down and the next beat
@@ -283,7 +312,8 @@ export class ConversationThreadsSection {
           world.setStateValue(this.threadCycleKey(owner.id, actorId), this.core.dialogueTurn(world));
           const res = this.core.dialogue.serveConversationBody({
             world, owner, npc, actorId, scene: ensured.scene, memory,
-            body: thread.onResuming,
+            body: held && heldChoice ? this.wordsOf(thread.onResuming, held, heldChoice, owner.id) : thread.onResuming,
+            wordsOnly: held !== undefined,
             occurrenceKey: `${CHORD_OCCURRENCE_PREFIX}thread.${owner.id}.${thread.name}.resuming`,
             closesExchange: false,
           });
@@ -301,7 +331,7 @@ export class ConversationThreadsSection {
           ? { ...res, wireEvents: [...resumeWire, ...(res.wireEvents ?? [])] }
           : { handled: true, wireEvents: [...ensured.wire, ...resumeWire] };
       }
-      if (state === undefined && this.threadBeatReady(thread, 0, evalFor)) {
+      if (state === undefined && this.canServeBeat(world, npc.id, actorId, thread, 0, evalFor)) {
         const ensured = this.ensureThreadScene(world, npc.id, actorId);
         if (!ensured) return undefined;
         const openWire = openThread(world, ensured.scene.id, npc.id, actorId, thread.name);
@@ -336,13 +366,10 @@ export class ConversationThreadsSection {
     if (active) {
       const thread = threads.find((t) => t.name === active.threadKey);
       if (!thread) return false;
-      if (intent.type === 'talk-to') {
-        return this.threadBeatReady(thread, active.state.beatCursor, evalFor);
-      }
-      if (this.matchesThreadFilter(thread, intent, world)) {
-        // An advance, or a held re-serve of the current beat.
-        return this.threadBeatReady(thread, active.state.beatCursor, evalFor) || active.state.beatCursor > 0;
-      }
+      const beatReady = this.canServeBeat(world, npc.id, actorId, thread, active.state.beatCursor, evalFor);
+      if (intent.type === 'talk-to') return beatReady;
+      // An advance, or a re-serve of the current beat while the next one's gate is shut.
+      if (this.matchesThreadFilter(thread, intent, world)) return beatReady || active.state.beatCursor > 0;
       const strength = thread.strength ?? 'passive';
       if (strength === 'blocking') return true;
       return (
@@ -357,94 +384,202 @@ export class ConversationThreadsSection {
       if (!this.matchesThreadFilter(thread, intent, world)) continue;
       const state = threadStateFor(world, npc.id, actorId, thread.name);
       if (state?.status === 'parked') return this.canShareThreadScene(world, npc.id, actorId);
-      if (state === undefined && this.threadBeatReady(thread, 0, evalFor)) {
+      if (state === undefined && this.canServeBeat(world, npc.id, actorId, thread, 0, evalFor)) {
         return this.canShareThreadScene(world, npc.id, actorId);
       }
     }
     return false;
   }
 
+  /** The line of a thread's part that has run and waits to be said (ADR-421 D4), if any. */
+  private waitingLine(world: WorldModel, ownerId: string, partnerId: string, threadKey: string): PendingLine | undefined {
+    const trait = world.getEntity(ownerId)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    return trait?.pendingLineFrom({ kind: 'thread', threadKey, partnerId });
+  }
+
+  /** What names one part of a thread: its runs are counted, and its waiting line's list is known, by this. */
+  private partKey(ownerId: string, thread: IRConversation, part: 'resuming' | 'conclusion' | number): string {
+    return `thread.${ownerId}.${thread.name}.${typeof part === 'number' ? `beat.${part}` : part}`;
+  }
+
+  /** Whether a line is the thread's `on resuming`, and not a beat's. Only a thread that is set aside has one to say. */
+  private isResumingLine(world: WorldModel, ownerId: string, thread: IRConversation, { say, source }: PendingLine): boolean {
+    if (!thread.onResuming || source.kind !== 'thread') return false;
+    if (threadStateFor(world, ownerId, source.partnerId, thread.name)?.status !== 'parked') return false;
+    if (say.kind === 'list') return say.listId === this.partKey(ownerId, thread, 'resuming');
+    return this.collectPhraseStatements(thread.onResuming).some((s) => isPhraseKeyOf(s.phraseKey, say.messageId, ownerId));
+  }
+
+  /** The beat a thread is on, or its conclusion past the last one. */
+  private beatAt(thread: IRConversation, cursor: number): { part: 'conclusion' | number; body: IRStatement[] } {
+    return cursor < thread.beats.length
+      ? { part: cursor, body: thread.beats[cursor].body }
+      : { part: 'conclusion', body: thread.conclusion };
+  }
+
+  /** Whether a beat was already said in reply to the player in the command this tick follows. */
+  private servedThisCycle(world: WorldModel, ownerId: string, partnerId: string): boolean {
+    return world.getStateValue(this.threadCycleKey(ownerId, partnerId)) === this.core.dialogueTurn(world) - 1;
+  }
+
+  /** A thread by its key, among its owner's. */
+  private threadOf(ownerId: string, threadKey: string): IRConversation | undefined {
+    return this.core.dialogue.irOwnerOf(ownerId)?.conversations?.find((t) => t.name === threadKey);
+  }
+
   /**
-   * The scene binding's thread RUNNER (ADR-320 D14; Phase 10.4) — the
-   * owner's-own-floor-turn half of the advance clause: the tick calls it
-   * for the co-located player pair and the ready move executes — an
-   * `opens when` open (first beat spoken), a parked resume (`on resuming`
-   * as the turn's line when authored), or the active thread's next beat.
-   * One beat per turn cycle across both paths: a dispatch-path advance
-   * this cycle stamps the pair's cycle key and the runner stands down.
+   * The statements of the part a thread's line came from: its `on resuming`,
+   * or the beat the thread is still on.
+   *
+   * @param world - The live world
+   * @param ownerId - The thread's owner
+   * @param line - The line
+   * @returns The part's body, or undefined when there is no such thread
    */
-  buildThreadTurn(
+  partOfLine(world: WorldModel, ownerId: string, line: PendingLine): IRStatement[] | undefined {
+    const { source } = line;
+    const thread = source.kind === 'thread' ? this.threadOf(ownerId, source.threadKey) : undefined;
+    if (!thread || source.kind !== 'thread') return undefined;
+    if (this.isResumingLine(world, ownerId, thread, line)) return thread.onResuming;
+    return this.beatAt(thread, threadStateFor(world, ownerId, source.partnerId, thread.name)?.beatCursor ?? 0).body;
+  }
+
+  /**
+   * Whether a waiting line's thread can go on, on its owner's own turn
+   * (ADR-421 D4). A thread set aside goes on by its own `opens when`, and says
+   * its `on resuming` before a beat that was held; a thread that never opened
+   * goes on unless another of the pair's is running.
+   *
+   * @param world - The live world
+   * @param ownerId - The thread's owner
+   * @param line - The waiting line
+   * @returns True when the line can be said now
+   */
+  canGoOn(world: WorldModel, ownerId: string, line: PendingLine): boolean {
+    const { source } = line;
+    if (source.kind !== 'thread') return false;
+    const { threadKey, partnerId } = source;
+    const thread = this.threadOf(ownerId, threadKey);
+    if (!thread || this.servedThisCycle(world, ownerId, partnerId)) return false;
+
+    const status = threadStateFor(world, ownerId, partnerId, threadKey)?.status;
+    const running = activeThreadFor(world, ownerId, partnerId);
+    if (status === 'concluded' || (running && running.threadKey !== threadKey)) return false;
+    if (status !== 'parked') return true;
+    if (!thread.opensWhen || !this.threadEval(world, ownerId, partnerId)(thread.opensWhen)) return false;
+    return !thread.onResuming || this.isResumingLine(world, ownerId, thread, line);
+  }
+
+  /**
+   * Whether the player can be given a thread's beat now: one that has run and
+   * waits, when it has words that apply, or the next one, when its gate is
+   * open.
+   */
+  private canServeBeat(
     world: WorldModel,
-  ): (ownerId: string, partnerId: string, sceneId: string) => InitiativeSeizure | undefined {
+    ownerId: string,
+    actorId: string,
+    thread: IRConversation,
+    cursor: number,
+    evalFor: (condition: IRCondition) => boolean,
+  ): boolean {
+    const waiting = this.waitingLine(world, ownerId, actorId, thread.name);
+    return waiting && !this.isResumingLine(world, ownerId, thread, waiting)
+      ? this.core.dialogue.choosePhrase(world, ownerId, waiting) !== undefined
+      : this.threadBeatReady(thread, cursor, evalFor);
+  }
+
+  /**
+   * The owner's ready thread move toward a partner (ADR-320 D14): the next
+   * beat, an `opens when` open, or a resume. A part that has run and waits to
+   * be said is not one, so it never runs twice; it goes on as its line does.
+   * One beat a turn: a beat served in reply this cycle leaves nothing to run.
+   */
+  private threadMoveNow(world: WorldModel, owner: IREntity, partnerId: string): ThreadMove | undefined {
+    const evalFor = this.threadEval(world, owner.id, partnerId);
+    const move = readyThreadMove(world, owner.id, partnerId, owner.conversations ?? [], evalFor);
+    if (!move) return undefined;
+    const waiting = this.waitingLine(world, owner.id, partnerId, move.thread.name);
+    const saysResuming = move.kind === 'resume' && move.thread.onResuming !== undefined;
+    if (waiting && !(saysResuming && !this.isResumingLine(world, owner.id, move.thread, waiting))) return undefined;
+    if (move.kind === 'advance') return this.servedThisCycle(world, owner.id, partnerId) ? undefined : move;
+    if (saysResuming) return move;
+    // Open or resume only when the turn will say something: no lifecycle
+    // churn for a beat whose own gate is shut.
+    const cursor = threadStateFor(world, owner.id, partnerId, move.thread.name)?.beatCursor ?? 0;
+    return this.threadBeatReady(move.thread, cursor, evalFor) ? move : undefined;
+  }
+
+  /**
+   * The scene binding's thread RUNNER (ADR-320 D14, ADR-421 D4): the owner's
+   * ready part runs, once, and its line comes back unsaid. The thread stays
+   * where it is until `buildAdvanceThread` moves it.
+   *
+   * @param world - The live world
+   * @returns The runner the binding calls
+   */
+  buildRunBeat(world: WorldModel): (ownerId: string, partnerId: string, sceneId?: string) => InitiativeSeizure | undefined {
     return (ownerId, partnerId, sceneId) => {
       const owner = this.core.dialogue.irOwnerOf(ownerId);
-      const threads = owner?.conversations ?? [];
-      if (!owner || threads.length === 0) return undefined;
-      const evalFor = this.threadEval(world, owner.id, partnerId);
-      const move = readyThreadMove(world, ownerId, partnerId, threads, evalFor);
-      if (!move) return undefined;
-      const memory = createTraitMemoryAccess(world);
-      const events: ISemanticEvent[] = [];
-      const pushWire = (wire: SceneWireEvent[]): void => {
-        events.push(...this.wireToEvents(world, wire));
-      };
-
-      if (move.kind === 'advance') {
-        const stamp = world.getStateValue(this.threadCycleKey(owner.id, partnerId));
-        if (stamp === this.core.dialogueTurn(world) - 1) return undefined; // dispatch advanced this cycle
-      } else {
-        // Open/resume only when the turn will actually say something —
-        // no lifecycle churn for a held first/next beat.
-        const state = threadStateFor(world, ownerId, partnerId, move.thread.name);
-        const cursor = state?.beatCursor ?? 0;
-        if (!move.thread.onResuming || move.kind === 'open') {
-          if (!this.threadBeatReady(move.thread, cursor, evalFor)) return undefined;
-        }
-      }
-
-      const lifecycleWire: SceneWireEvent[] = [];
-      if (move.kind === 'open') {
-        lifecycleWire.push(...openThread(world, sceneId, ownerId, partnerId, move.thread.name));
-      } else if (move.kind === 'resume') {
-        lifecycleWire.push(...resumeThread(world, sceneId, ownerId, partnerId, move.thread.name));
-        if (move.thread.onResuming) {
-          pushWire(lifecycleWire);
-          const delivery = this.core.dialogue.deliverSeizureBody(
-            world, owner, ownerId, move.thread.onResuming,
-            `${CHORD_OCCURRENCE_PREFIX}thread.${owner.id}.${move.thread.name}.resuming`,
-            partnerId,
-          );
-          stampThreadContinuability(
-            world, sceneId,
-            threadContinuabilityFor(world, sceneId, ownerId, partnerId, threads, evalFor),
-          );
-          return { ...delivery, events: [...events, ...delivery.events] };
-        }
-      }
-
-      const advance = advanceThreadBeat(world, sceneId, ownerId, partnerId, move.thread, evalFor, memory);
-      if (!advance) {
-        pushWire(lifecycleWire);
-        return events.length > 0 ? { events } : undefined;
-      }
-      if (move.thread.filter) {
-        this.core.dialogue.stampSceneThread(world, ownerId, partnerId, this.core.dialogue.canonicalTopic(move.thread.filter));
-      }
-      const served = threadStateFor(world, ownerId, partnerId, move.thread.name);
-      const occurrenceKey =
-        advance.kind === 'conclusion'
-          ? `${CHORD_OCCURRENCE_PREFIX}thread.${owner.id}.${move.thread.name}.conclusion`
-          : `${CHORD_OCCURRENCE_PREFIX}thread.${owner.id}.${move.thread.name}.beat.${(served?.beatCursor ?? 1) - 1}`;
-      const delivery = this.core.dialogue.deliverSeizureBody(world, owner, ownerId, advance.body, occurrenceKey, partnerId);
-      stampThreadContinuability(
-        world, sceneId,
-        advance.kind === 'conclusion'
-          ? undefined
-          : threadContinuabilityFor(world, sceneId, ownerId, partnerId, threads, evalFor),
-      );
-      pushWire([...lifecycleWire, ...advance.wireEvents]);
-      return { ...delivery, events: [...events, ...delivery.events] };
+      const move = owner && this.threadMoveNow(world, owner, partnerId);
+      if (!owner || !move) return undefined;
+      const { thread } = move;
+      // A thread has one line waiting at most. A held beat keeps its place,
+      // and an interrupted `on resuming` is tried again on a later turn.
+      if (sceneId === undefined && this.waitingLine(world, ownerId, partnerId, thread.name)) return undefined;
+      const cursor = threadStateFor(world, ownerId, partnerId, thread.name)?.beatCursor ?? 0;
+      const { part, body } = move.kind === 'resume' && thread.onResuming
+        ? { part: 'resuming' as const, body: thread.onResuming }
+        : this.beatAt(thread, cursor);
+      // The subject is stamped before the beat's conditions are read, so `the
+      // subject changes` holds in the beat that changes it.
+      if (sceneId !== undefined && part !== 'resuming') this.stampThreadTopic(world, thread, ownerId, partnerId);
+      const key = this.partKey(ownerId, thread, part);
+      const ran = this.core.dialogue.runSpokenBody(world, owner, body, `${CHORD_OCCURRENCE_PREFIX}${key}`, partnerId);
+      return this.core.dialogue.seizureOf(world, owner, ran, { kind: 'thread', threadKey: thread.name, partnerId }, key, thread.priority);
     };
+  }
+
+  /**
+   * Move a thread past the part that has run (ADR-421 D4): opened or resumed
+   * as needed, then on to its next beat, or concluded. `on resuming` is a part
+   * of its own, and leaves the beat for the next turn. The beat's gate was
+   * read when it ran, and is not read again.
+   *
+   * @param world - The live world
+   * @returns The mover the binding calls
+   */
+  buildAdvanceThread(
+    world: WorldModel,
+  ): (source: Extract<PendingLineSource, { kind: 'thread' }>, ownerId: string, sceneId: string) => ISemanticEvent[] {
+    return ({ threadKey, partnerId }, ownerId, sceneId) => {
+      const threads = this.core.dialogue.irOwnerOf(ownerId)?.conversations ?? [];
+      const thread = threads.find((t) => t.name === threadKey);
+      if (!thread) return [];
+      const state = threadStateFor(world, ownerId, partnerId, threadKey);
+      const wire: SceneWireEvent[] = [];
+      if (!state) wire.push(...openThread(world, sceneId, ownerId, partnerId, threadKey));
+      if (state?.status === 'parked') wire.push(...resumeThread(world, sceneId, ownerId, partnerId, threadKey));
+
+      let concluded = false;
+      if (!(wire.length > 0 && state && thread.onResuming)) {
+        const advance = advanceThreadBeat(world, sceneId, ownerId, partnerId, thread, () => true, createTraitMemoryAccess(world));
+        this.stampThreadTopic(world, thread, ownerId, partnerId);
+        concluded = advance?.kind === 'conclusion';
+        wire.push(...(advance?.wireEvents ?? []));
+      }
+      stampThreadContinuability(
+        world,
+        sceneId,
+        concluded ? undefined : threadContinuabilityFor(world, sceneId, ownerId, partnerId, threads, this.threadEval(world, ownerId, partnerId)),
+      );
+      return this.wireToEvents(world, wire);
+    };
+  }
+
+  /** Make a thread's `about` topic the subject of the pair's conversation. */
+  private stampThreadTopic(world: WorldModel, thread: IRConversation, ownerId: string, partnerId: string): void {
+    if (thread.filter) this.core.dialogue.stampSceneThread(world, ownerId, partnerId, this.core.dialogue.canonicalTopic(thread.filter));
   }
 
   /**
@@ -514,36 +649,25 @@ export class ConversationThreadsSection {
       const owner = this.core.dialogue.irOwnerOf(ownerId);
       const thread = owner?.conversations?.find((t) => t.name === threadKey);
       if (!owner || !thread?.onParting) return undefined;
-      const delivery = this.core.dialogue.deliverSeizureBody(
+      const { events, pick } = this.core.dialogue.runSpokenBody(
         world,
         owner,
-        ownerId,
         thread.onParting.filter((st) => st.kind !== 'then-open' && st.kind !== 'deflect' && st.kind !== 'leave'),
         `${CHORD_OCCURRENCE_PREFIX}thread.${owner.id}.${thread.name}.parting`,
         partnerId,
       );
-      if (!delivery.spokenMessageId) return undefined;
-      return { messageId: delivery.spokenMessageId, params: delivery.spokenParams ?? {}, events: delivery.events };
+      if (!pick) return undefined;
+      const claims = this.core.dialogue.recordClaimsOf(world, ownerId, partnerId, pick.messageId);
+      return { messageId: pick.messageId, params: pick.params ?? {}, events: [...events, ...claims] };
     };
   }
 
-  /** The pure probe for `buildThreadTurn` — would the owner take a thread turn now? */
-  buildThreadTurnReady(world: WorldModel): (ownerId: string, partnerId: string) => boolean {
+  /** The pure probe for `buildRunBeat`: the thread's priority when its owner has a part to run now. */
+  buildThreadTurnReady(world: WorldModel): (ownerId: string, partnerId: string) => PendingLine['priority'] | undefined {
     return (ownerId, partnerId) => {
       const owner = this.core.dialogue.irOwnerOf(ownerId);
-      const threads = owner?.conversations ?? [];
-      if (!owner || threads.length === 0) return false;
-      const evalFor = this.threadEval(world, owner.id, partnerId);
-      const move = readyThreadMove(world, ownerId, partnerId, threads, evalFor);
-      if (!move) return false;
-      if (move.kind === 'advance') {
-        const stamp = world.getStateValue(this.threadCycleKey(owner.id, partnerId));
-        return stamp !== this.core.dialogueTurn(world) - 1;
-      }
-      const state = threadStateFor(world, ownerId, partnerId, move.thread.name);
-      const cursor = state?.beatCursor ?? 0;
-      if (move.kind === 'resume' && move.thread.onResuming) return true;
-      return this.threadBeatReady(move.thread, cursor, evalFor);
+      const move = owner && this.threadMoveNow(world, owner, partnerId);
+      return move ? priorityOf(move.thread.priority) : undefined;
     };
   }
 
@@ -689,7 +813,7 @@ export class ConversationThreadsSection {
   }
 
   /**
-   * Phrase statements of a row body, top-level and inside select alternatives.
+   * Phrase statements of a row body, top-level and inside every block it holds.
    *
    * @param body the row's statements
    * @returns every phrase statement, in order
@@ -700,6 +824,10 @@ export class ConversationThreadsSection {
       if (stmt.kind === 'phrase') out.push(stmt);
       else if (stmt.kind === 'select-strategy') {
         for (const alt of stmt.alternatives) out.push(...this.collectPhraseStatements(alt));
+      } else if (stmt.kind === 'select-on') {
+        for (const arm of stmt.arms) out.push(...this.collectPhraseStatements(arm.body));
+      } else if (stmt.kind === 'ordinal' || stmt.kind === 'each') {
+        out.push(...this.collectPhraseStatements(stmt.body));
       }
     }
     return out;

@@ -8,7 +8,7 @@
  * Owner context: @sharpee/character / goals
  */
 
-import type { GoalRuntimeState } from '@sharpee/world-model';
+import type { GoalRuntimeState, LineAddressee } from '@sharpee/world-model';
 import type { IRCondition } from '@sharpee/chord';
 
 // ---------------------------------------------------------------------------
@@ -89,12 +89,25 @@ export interface ActStep extends StepBase {
   messageId: string;
 }
 
-/** Initiate conversation. */
-export interface SayStep extends StepBase {
-  type: 'say';
-  messageId: string;
-  target?: string;
-}
+/**
+ * One entry of a `say` step's list (ADR-421 D4): a phrase, or holding one's
+ * tongue, which lets the line go. `when` takes the two forms a goal's own
+ * activation does: predicate names that must all hold, or a compiled
+ * condition. The entry with none is every other case, and comes last.
+ */
+export type SayEntry =
+  | { messageId: string; when?: string[] | IRCondition }
+  | { holdTongue: true; when?: string[] | IRCondition };
+
+/**
+ * Say something: one phrase, or a list read when the line is said. `to` is
+ * who it is for; absent means nobody in particular. A line to the player is
+ * for whoever is the player when it is said.
+ */
+export type SayStep = StepBase & { type: 'say'; to?: LineAddressee } & (
+  | { messageId: string; list?: undefined }
+  | { list: SayEntry[]; messageId?: undefined }
+);
 
 /** Hand an item to another entity. */
 export interface GiveStep extends StepBase {

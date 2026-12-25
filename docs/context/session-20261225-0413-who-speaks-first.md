@@ -144,3 +144,81 @@ Known failures, unchanged: ten in Dungeo's unit transcripts (eleven when every a
 
 **Progressive update**: checkpoint 2026-12-25 14:02 — first write: Phase 4 of ADR-421, the Chord forms
 **Progressive update**: session completed 2026-12-25 14:19 — final status; the test results and the mutation audit were checked again against the saved outputs and the tests
+
+## Activity Log (auto-captured)
+```
+[10:14:07] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20
+[10:16:12] EDIT: File changed via Bash — docs/work/who-speaks-first/messages-phase4.md
+[10:22:43] EDIT: File changed via Bash — packages/chord/src/ast.ts
+[10:22:43] EDIT: File changed via Bash — packages/chord/src/ir.ts
+[10:24:26] EDIT: File changed via Bash — packages/chord/src/parser.ts
+[10:24:26] EDIT: File changed via Bash — packages/chord/src/who-speaks-words.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/analyzer.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/assemble.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/character-lines.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/context.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/index.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/interrupts.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/analyzer/room-groups.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/clause-ids.ts
+[10:25:40] EDIT: File changed via Bash — packages/chord/src/condition-disjoint.ts
+[10:25:53] BUILD: Build passed — cat > /private/tmp/claude-501/s/392048649097/scratchpad/p4/rest.py <<'E'
+import 
+[10:25:54] EDIT: File changed via Bash — packages/character/src/apply-compiled.ts
+[10:25:54] EDIT: File changed via Bash — packages/chord/src/version.ts
+[10:25:54] EDIT: File changed via Bash — packages/story-loader/src/runtime/dialogue.ts
+[10:26:10] EDIT: File changed via Bash — packages/chord/chord.ebnf
+[10:26:33] EDIT: File changed via Bash — packages/chord/src/validate-ir.ts
+[10:26:34] EDIT: File changed via Bash — packages/chord/tests/adr-327-phase1.test.ts
+[10:26:34] EDIT: File changed via Bash — packages/chord/tests/adr-327-phase3.test.ts
+[10:26:34] EDIT: File changed via Bash — packages/chord/tests/analyzer.test.ts
+[10:26:34] EDIT: File changed via Bash — packages/devkit/src/commands/compose.test.ts
+[10:26:34] EDIT: File changed via Bash — packages/devkit/src/standalone/browser-core-build.test.ts
+[10:26:34] EDIT: File changed via Bash — packages/devkit/src/standalone/chord-build.test.ts
+[10:26:34] EDIT: File changed via Bash — packages/story-loader/tests/loader.test.ts
+[10:26:34] EDIT: File changed via Bash — packages/story-loader/tests/select-ids.test.ts
+[10:27:49] EDIT: File changed via Bash — packages/chord/tests/adr-320-phase4.test.ts
+[10:27:49] EDIT: File changed via Bash — packages/chord/tests/adr-329-d10-perform-step.test.ts
+[10:27:49] EDIT: File changed via Bash — packages/chord/tests/adr-421-who-speaks.test.ts
+[10:27:49] EDIT: File changed via Bash — packages/chord/tests/fixtures/drawing-room.story
+[10:27:49] EDIT: File changed via Bash — packages/chord/tests/language-version.test.ts
+[10:28:00] TEST: Tests failed — 10 failed 11 failed 2233 passed
+[17:57:41] TEST: Tests passed — 134 passed 2244 passed
+[17:57:41] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/analyzer-each-package.test.ts.snap
+[17:57:41] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/analyzer-phase-b.test.ts.snap
+[17:57:41] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/analyzer.test.ts.snap
+[17:57:41] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser-each-package.test.ts.snap
+[17:57:41] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser-phase-b.test.ts.snap
+[17:57:41] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser.test.ts.snap
+[17:57:41] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/zoo-phase-c-parse.test.ts.snap
+[17:57:41] EDIT: File changed via Bash — packages/chord/tests/entity-line-builders.test.ts
+[17:57:49] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[17:57:49] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[18:21:16] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/ChordCompletionServiceRealPathTests.cs
+[18:21:16] EDIT: File changed via Bash — tools/ide/PaneHost.Tests/PhraseRenameTests.cs
+[18:22:54] EDIT: File changed via Bash — docs/architecture/adrs/adr-388-persisted-identity-for-chord-saves.md
+[18:22:54] EDIT: File changed via Bash — docs/architecture/chord-grammar-changes.md
+[18:22:54] EDIT: File changed via Bash — packages/story-loader/tests/adr-421-who-speaks.test.ts
+[18:24:49] TEST: Tests passed — 386 passed
+[18:51:27] EDIT: File changed via Bash — packages/story-loader/tests/adr-320-phase8.test.ts
+[18:51:27] EDIT: File changed via Bash — packages/story-loader/tests/gh-275-subject-change-occasion.test.ts
+[18:51:27] EDIT: File changed via Bash — packages/world-index/src/branches.ts
+[18:51:27] EDIT: File changed via Bash — packages/world-index/tests/branches.test.ts
+[18:51:48] EDIT: File changed via Bash — packages/character/tests/roundtrip/id-translation.test.ts
+[18:51:58] EDIT: File edited — packages/character/tests/conversation/initiative.test.ts
+[18:52:03] EDIT: File changed via Bash — packages/character/tests/conversation/initiative.test.ts
+[18:52:37] BUILD: Build passed — cd /Users/david/repos/sharpee; S=/private/tmp/claude-501/s/392048649097/scratchp
+[18:53:27] TEST: Tests passed — 1 passed 54 passed 3 passed 17 passed 1 passed 29 passed
+[18:55:49] TEST: Tests failed — 1 failed 2235 passed 1 failed 2235 passed 1 failed 2235 passed 1 failed 2235 passed 1 failed 2235 passed
+[18:57:29] BUILD: Build passed — cat > /private/tmp/claude-501/s/392048649097/scratchpad/p4/mut.py <<'E'
+import s
+[19:57:09] BUILD: Build failed — cd /Users/david/repos/sharpee; python3 - <<'E'
+import sys; sys.path.insert(0,'/p
+[19:59:07] TEST: Tests passed — 134 passed 2257 passed
+[20:00:53] TEST: Tests passed — 1352 passed 195 passed 386 passed
+[20:01:08] EDIT: File changed via Bash — docs/work/who-speaks-first/plan.md
+[20:02:40] EDIT: File changed via Bash — docs/context/session-20261225-0413-who-speaks-first.md
+[20:21:32] EDIT: File written — .commit-files
+[20:21:32] EDIT: File written — .commit-msg
+[20:21:36] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

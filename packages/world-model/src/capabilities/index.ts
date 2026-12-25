@@ -116,6 +116,8 @@ export type {
   FloorDecision,
   InterruptionOutcome,
   InitiativeSeizure,
+  ChosenPhrase,
+  LineChoice,
   SaidPendingLine
 } from './scene-runtime-binding.js';
 

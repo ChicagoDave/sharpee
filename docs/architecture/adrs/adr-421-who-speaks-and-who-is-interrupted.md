@@ -106,6 +106,8 @@ What she says can depend on how she comes to say it. (David, 2026-12-24, answeri
 
 A `say` step may hold a list of phrases, each with a `when`, and a last phrase with none for every other case. (Claude's drafting: the spelling. It is the form a topic row already has: two phrases whose conditions can both hold are `analysis.phrase-overlap`, so the order they are written in never decides.) The phrase is chosen at the moment the line is said, not when it was held. A held reaction or beat chooses among its own `phrase … when …` lines in the same way.
 
+(2026-12-25, session e8a778; David: "approve the revised interfaces and build Phase 5", to choice A.) A reaction's or a beat's `when` is read where it stands as the row runs, which is ADR-289's rule for every body, and read again only if the line has to wait. So a line said on the turn its row fires is the one the row picks today, and a `change` written after it does not alter it. A row or beat in which no phrase applies as it runs says nothing and is over, as today. A line that waited is chosen again on the turn it could be said. If nothing in the row can apply any more, because the row itself changed what its `when` reads, the line stays held; the author's remedy is a last phrase with no `when`, and the guide says so.
+
 ```
 say to Cara:
   phrase alice-warns-cara when Alice can see Cara and after-murder and Alice is not interrupted

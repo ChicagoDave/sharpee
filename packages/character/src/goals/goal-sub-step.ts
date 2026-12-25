@@ -207,11 +207,11 @@ function keepReadyLines(
       surface.newLines.push({ npcId: npc.id, source });
       turnUsed = true;
     }
-    const { target, messageId } = says.step;
+    const { to, messageId } = says.step;
     trait.putPendingLine({
       source,
-      addressee: target !== undefined ? { kind: 'entity', id: target } : { kind: 'nobody' },
-      say: { kind: 'phrase', messageId },
+      addressee: to ?? { kind: 'nobody' },
+      say: messageId !== undefined ? { kind: 'phrase', messageId } : { kind: 'list', listId: goal.def.id },
       priority: goal.def.priority,
     });
   }

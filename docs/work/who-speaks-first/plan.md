@@ -141,6 +141,20 @@ The author-channel events (Q7) are `character.author.line_held`, `line_waiting`,
 
 **From Phase 4, 2026-12-25, session 8bec5d, for Phase 5.** `packages/character/src/apply-compiled.ts` refuses a story with more than one entry under `say` ("not run yet"), so that no wrong line is said; Phase 5 replaces the refusal. `interrupted` and `asked` have no reader yet and read as false. A reaction row is saved and counted by its id, `<owner>.initiative.<head>`, already. `packages/world-index/src/branches.ts` skips a `say` step's phrases, which looked like a rule's body to it.
 
+**Phase 5's interfaces, approved 2026-12-25, session e8a778** (David: "approve the revised interfaces and build Phase 5"). A line has four steps, and each kind of line takes the same four: run, choose, say, move on.
+
+1. Run: `runBeat?(ownerId, partnerId, sceneId?)` runs a beat's statements once, as `seizeInitiative` runs a row's. Both return an `InitiativeSeizure` with its `source` and, when it has words, a `line` that carries this turn's pick (`choice`: the phrase and its `with` values). `sceneId` is given only when the beat is about to be said.
+2. Choose: `chooseLine?(speakerId, line)` picks again for a line that waited. It only reads.
+3. Say: `sayPendingLine?(speakerId, line, choice)` says the chosen phrase, for all three kinds.
+4. Move on: `advanceThread?(source, ownerId, sceneId)` moves the thread, as `finishGoalStep` moves a goal. `threadTurn` is gone.
+5. `threadTurnReady` and `reactionReady` return the priority, or undefined.
+6. `CompiledStoryOracle.isGone?(entityId, world)`: a person taken out with `remove`.
+7. A goal's `say` step names who it is for with `to: LineAddressee`, so `to the player` is resolved when the line is said.
+
+`is asked` is a fact of the loader's conversation frame, beside the partner and the topic. A phrase is picked as its row runs and again only if the line waits (ADR-421 D4, dated note). A beat runs when its owner has the floor or is interrupted, and not earlier, because of GH #354.
+
+**From Phase 5, for Phases 6 and 8.** `is asked` reads `EvalContext.asked`, which nothing sets yet; Phase 6 sets it while it chooses a line in answer to the player, and `choosePhrase` in `packages/story-loader/src/runtime/dialogue.ts` is where a row's or beat's phrase is chosen. Phase 8's guide says: end a row whose own `change` alters what its `when` reads with a phrase that has no `when`, or an interrupted line can stay held for good. A conclusion's body that reads `is concluded` about its own thread reads false on the owner's turn and true when the player asked for it, because the thread is concluded once the line is said. Issue 1036 (other goal steps keep the player from load) was found here and is not part of this plan.
+
 ## Readings the plan takes (confirm at approval; no phase waits on them unless David objects)
 
 - **R1.** The code uses the word `held`, because the goal flag `interrupted` already means something else (ADR-421 Consequences).
@@ -224,8 +238,8 @@ As Q1 settles. Approving this plan approves the interfaces above, and each phase
 - **Files**: `packages/character/src/apply-compiled.ts`, `packages/character/src/goals/goal-types.ts`, `packages/character/src/goals/builder.ts`, `packages/character/src/goals/goal-sub-step.ts`, `packages/character/src/conversation/scene-binding.ts`, `packages/character/src/conversation/speech-sub-step.ts`, `packages/world-model/src/capabilities/scene-runtime-binding.ts`, `packages/story-loader/src/build/characters.ts`, `packages/story-loader/src/runtime/dialogue.ts`, `packages/story-loader/src/runtime/conversation-threads.ts`, `packages/story-loader/src/is-word-readers.ts`, `packages/story-loader/src/evaluator.ts`, `packages/character/tests/`, `packages/story-loader/tests/`, `docs/work/who-speaks-first/census-speech.md`, `stories/thealderman/`, `stories/character-acceptance/`
 - **Exit state**: Criteria 5, 11, 13, 14, 15, 17, 18, 19 and 20 pass on the real engine. A reaction row's statements run once, whenever its line is said. Every census entry has David's ruling. `pnpm exec turbo run test:ci --continue` has been run once, and every failure in it is in the census or reported.
 - **Demonstration**: "pnpm --filter '@sharpee/story-loader' test adr-421" and "pnpm --filter '@sharpee/character' test who-speaks" pass, then `pnpm exec turbo run test:ci --continue` is run once. The Demonstrated line names the criteria proven and each census entry with David's ruling.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-25)
+- **Demonstrated**: 2026-12-25 15:53 CST, session e8a778. "adr-421" (story-loader) and "who-speaks" (character) pass on the real engine and the tick: criteria 5, 11, 13, 14, 15, 17, 18, 19 and 20, and the halves of 4, 12 and 21 that need no asking; also the Drawing Room listing when the player looks at Alice first. A row's or beat's statements run once, whenever its line is said, also when its thread is set aside and taken up again. `pnpm exec turbo run test:ci --continue`: 74 of 74 (character 717, story-loader 1,929). Scripts 195, testing surface 386, PaneHost.Tests 1,352 of 1,352 on the toolchain staged for this branch. The census has no moved line in 18 outputs against Phase 4, so no entry needed a ruling. David approved the interfaces, and choice A for when a `when` is read ("approve the revised interfaces and build Phase 5"). mutation-verification reported seven bugs: six fixed, each with a test; the seventh needs `leave when`, which Chord does not have. Outputs in `logs/who-speaks-first/p5/`. [verified: event log, tests passed, "43 passed 57 passed" (adr-421 43; who-speaks 19 and who-speaks-tick 38), 2026-12-25 15:53:38 CST; `turbo.txt` 74 of 74, run started 15:49, after the last source edit at 15:49:05]
+- **Status**: DONE
 
 ### Phase 6: The player asks for a held line
 - **Tier**: Large
@@ -237,7 +251,7 @@ As Q1 settles. Approving this plan approves the interfaces above, and each phase
 - **Exit state**: Criteria 3, 4, 7, 8, 12, 16, 21, 22 and 25 pass on the real engine, and the Drawing Room listing plays as the ADR prints it in both ways. Every census entry has David's ruling. `pnpm exec turbo run test:ci --continue` has been run once, and every failure in it is in the census or reported.
 - **Demonstration**: "pnpm --filter '@sharpee/story-loader' test adr-421" and "pnpm --filter '@sharpee/stdlib' test talking-held-line" pass, then `pnpm exec turbo run test:ci --continue` is run once. The Demonstrated line names the criteria proven, the test story if Q8 added one, and each census entry with David's ruling.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-25)
 
 ### Phase 7: The regression floor, compared line by line with the baseline
 - **Tier**: Medium

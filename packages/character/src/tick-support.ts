@@ -17,7 +17,7 @@
 
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
 import type { ISound } from '@sharpee/if-domain';
-import { type InitiativeSeizure, type PendingLineSource, type WorldModel, TraitType } from '@sharpee/world-model';
+import { type InitiativeSeizure, type LineChoice, type PendingLine, type PendingLineSource, type WorldModel, TraitType } from '@sharpee/world-model';
 import type { ExecutionEntry, Percept } from '@sharpee/stdlib';
 import type { PropagationColoring } from './propagation/propagation-types.js';
 import type { Interruption } from './conversation/who-speaks.js';
@@ -137,8 +137,15 @@ export interface SceneTickSurface {
   /** Reactions whose row had no line; what else they ask of a conversation is done after the lines. */
   silentReactions: Array<{ npcId: string; seizure: InitiativeSeizure; sceneId?: string; actorId?: string }>;
 
-  /** NPCs whose conversation thread has a move ready toward the player. */
-  readyThreads: Set<string>;
+  /**
+   * What each line says this turn, once that is settled (ADR-421 D4): the
+   * phrase a row picked as it ran, or a waiting line's choice, read once.
+   * Undefined for a line in which nothing applies.
+   */
+  choices: Map<PendingLine, LineChoice | undefined>;
+
+  /** NPCs whose conversation thread has a move ready toward the player, with the thread's priority. */
+  readyThreads: Map<string, PendingLine['priority']>;
 
   /** NPCs whose goal step moved them this turn (exit-close detection). */
   movedNpcIds: Set<string>;
@@ -156,7 +163,8 @@ export function emptySceneTickSurface(): SceneTickSurface {
     newLines: [],
     silenceLines: [],
     silentReactions: [],
-    readyThreads: new Set(),
+    choices: new Map(),
+    readyThreads: new Map(),
     movedNpcIds: new Set(),
   };
 }

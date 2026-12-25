@@ -22,6 +22,7 @@ import type {
   ActCategory,
   FaceAct,
   Force,
+  LineAddressee,
   TemperamentDef,
 } from '@sharpee/world-model';
 import { MOOD_AXES, applyMoodModifier } from '@sharpee/world-model';
@@ -30,7 +31,7 @@ import { conditionRequiresSelfBreaking } from '@sharpee/chord';
 import { CharacterBuilder } from './character-builder.js';
 import { applyCharacter, AppliedCharacter } from './apply.js';
 import { VocabularyExtension } from './vocabulary-extension.js';
-import type { GoalPriority, GoalStep, PerformSlots } from './goals/goal-types.js';
+import type { GoalPriority, GoalStep, PerformSlots, SayEntry } from './goals/goal-types.js';
 import type { GoalBuilder } from './goals/builder.js';
 
 /**
@@ -146,13 +147,23 @@ function mapGoalStep(step: IRGoalStep, resolve: ResolveEntityId, resolveAction: 
     case 'act':
       return { type: 'act', messageId: step.phraseKey };
     case 'say': {
-      const [only] = step.phrases;
-      if (step.phrases.length !== 1 || only.kind !== 'phrase' || only.condition !== null) {
-        // ADR-421 Phase 5 lowers these. Saying the wrong entry, or none,
-        // would be silent, so the story is refused until then.
-        throw new Error('This story has a list of phrases under `say`, which is not run yet (ADR-421).');
+      // `to the player` names a role, resolved when the line is said (ADR-390).
+      const to: LineAddressee | undefined =
+        step.target === undefined ? undefined
+          : step.target === 'player' ? { kind: 'player' }
+            : { kind: 'entity', id: resolve(step.target) };
+      const said = { type: 'say' as const, ...(to ? { to } : {}) };
+      const [first] = step.phrases;
+      if (step.phrases.length === 1 && first.kind === 'phrase' && first.condition === null) {
+        return { ...said, messageId: first.phraseKey };
       }
-      return { type: 'say', messageId: only.phraseKey, ...(step.target !== undefined ? { target: resolve(step.target) } : {}) };
+      return {
+        ...said,
+        list: step.phrases.map((entry): SayEntry => ({
+          ...(entry.kind === 'phrase' ? { messageId: entry.phraseKey } : { holdTongue: true as const }),
+          ...(entry.condition !== null ? { when: entry.condition } : {}),
+        })),
+      };
     }
     case 'give':
       return { type: 'give', item: resolve(step.item), target: resolve(step.target) };
@@ -241,6 +252,12 @@ export function applyCompiledCharacter(
       if (conditionRequiresSelfBreaking(g.activeWhen)) gb.discharges();
     }
     gb.done();
+  }
+  for (const rule of data.interrupts) {
+    builder.interrupts(resolve(rule.target), {
+      ...(rule.condition !== null ? { while: rule.condition } : {}),
+      ...(rule.phrase !== undefined ? { phrase: rule.phrase } : {}),
+    });
   }
   for (const inf of data.influences) {
     const ib = builder

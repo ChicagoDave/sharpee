@@ -67,10 +67,11 @@ function traitOf(e: IFEntity): CharacterModelTrait {
 
 /** A reaction row's line, as the loader hands it back unsaid (ADR-421 D4). */
 const reactionLine = (messageId: string) => ({
-  rowId: '0',
   say: { kind: 'phrase' as const, messageId },
+  choice: { messageId },
   priority: 'medium' as const,
 });
+const ROW = { kind: 'reaction' as const, rowId: '0' };
 
 describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () => {
   let world: WorldModel;
@@ -215,7 +216,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
           activatesWhen: [],
           priority: 'high',
           mode: 'sequential',
-          steps: [{ type: 'say', messageId: 'alice-greets-bert', target: bert.id }],
+          steps: [{ type: 'say', messageId: 'alice-greets-bert', to: { kind: 'entity', id: bert.id } }],
         }],
       });
 
@@ -252,7 +253,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
           activatesWhen: [],
           priority: 'high',
           mode: 'sequential',
-          steps: [{ type: 'say', messageId: 'alice-speaks', ...(target !== undefined ? { target } : {}) }],
+          steps: [{ type: 'say', messageId: 'alice-speaks', ...(target !== undefined ? { to: { kind: 'entity' as const, id: target } } : {}) }],
         }],
       });
     }
@@ -475,7 +476,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
         seizeInitiative: (pid, occasion, witnessedAction, audienceId) => {
           calls.push({ pid, occasion, action: witnessedAction, audience: audienceId });
           if (occasion.kind !== 'witnessed-event') return undefined;
-          return { events: [], line: reactionLine(`${pid}-condemns`) };
+          return { source: ROW, events: [], line: reactionLine(`${pid}-condemns`) };
         },
       });
 
@@ -555,7 +556,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
         seizeInitiative: (pid, occasion) => {
           if (occasion.kind !== 'witnessed-event') return undefined;
           asked.push(pid);
-          return { events: [], line: reactionLine('condemns') };
+          return { source: ROW, events: [], line: reactionLine('condemns') };
         },
       });
       const seen = perceivedIn(world, [attackEvent()]);
@@ -575,7 +576,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
         seizeInitiative: (pid, occasion) => {
           if (occasion.kind !== 'witnessed-event') return undefined;
           seized.push(pid);
-          return { events: [], line: reactionLine('alice-condemns') };
+          return { source: ROW, events: [], line: reactionLine('alice-condemns') };
         },
       });
       const seen = perceivedIn(world, [attackEvent()]);
@@ -635,7 +636,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       registerCharacterScenes(world, createTraitMemoryAccess(world), {
         seizeInitiative: (pid, occasion) =>
           occasion.kind === 'silence'
-            ? { events: [], line: reactionLine('alice-fills-the-silence') }
+            ? { source: ROW, events: [], line: reactionLine('alice-fills-the-silence') }
             : undefined,
       });
 
@@ -717,7 +718,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       registerCharacterScenes(world, createTraitMemoryAccess(world), {
         seizeInitiative: (pid, occasion) =>
           occasion.kind === 'witnessed-event' && pid === alice.id
-            ? { events: [], line: { ...reactionLine('alice-demands'), question: 'the-question' } }
+            ? { source: ROW, events: [], line: { ...reactionLine('alice-demands'), question: 'the-question' } }
             : undefined,
         sayPendingLine: sayWithQuestion,
       });
@@ -743,7 +744,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       registerCharacterScenes(world, createTraitMemoryAccess(world), {
         seizeInitiative: (pid, occasion) =>
           occasion.kind === 'silence'
-            ? { events: [], line: { ...reactionLine('alice-fills-the-silence'), question: 'the-question' } }
+            ? { source: ROW, events: [], line: { ...reactionLine('alice-fills-the-silence'), question: 'the-question' } }
             : undefined,
         sayPendingLine: sayWithQuestion,
       });

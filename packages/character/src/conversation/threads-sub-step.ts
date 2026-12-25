@@ -1,7 +1,7 @@
 /**
  * The threads sub-step: find the characters whose conversation thread has a
- * move ready toward the player. A thread's beat is served when it is said, in
- * the speech sub-step, so nothing changes here.
+ * move ready toward the player. A thread's beat runs in the speech sub-step,
+ * when its owner has the floor or is interrupted, so nothing changes here.
  *
  * Public interface: runThreadsSubStep, threadMoveReady.
  * Owner context: @sharpee/character — conversation.
@@ -12,11 +12,10 @@
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
-import { type IFEntity, TraitType } from '@sharpee/world-model';
+import { type IFEntity, type PendingLine, TraitType } from '@sharpee/world-model';
 import type { TickContext, SceneTickSurface } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
-import { areInSameRoom } from './ready-lines.js';
-import { sceneWith } from './scene-store.js';
+import { canTalkToPlayer } from './ready-lines.js';
 
 /**
  * Whether a character's thread has something to say to the player now. True
@@ -25,17 +24,17 @@ import { sceneWith } from './scene-store.js';
  *
  * @param npc - The thread's owner
  * @param ctx - The tick context
- * @returns True when a move is ready and its owner is free to talk to the player
+ * @returns The thread's priority when a move is ready and its owner is free to talk to the player
  */
-export function threadMoveReady(npc: IFEntity, ctx: Pick<TickContext, 'world' | 'playerId'>): boolean {
+export function threadMoveReady(
+  npc: IFEntity,
+  ctx: Pick<TickContext, 'world' | 'playerId'>,
+): PendingLine['priority'] | undefined {
   const { world, playerId } = ctx;
   const runtime = world.getSceneRuntime();
-  if (!runtime?.threadTurn || !runtime.threadTurnReady) return false;
-  if (!npc.has(TraitType.CHARACTER_MODEL)) return false;
-  if (!areInSameRoom(world, npc.id, playerId)) return false;
-  const own = sceneWith(world, npc.id);
-  if (own && !own.participantIds.includes(playerId)) return false;
-  if (own?.openExchange) return false; // a `then asks` beat waits for its answer
+  if (!runtime?.runBeat || !runtime.threadTurnReady) return undefined;
+  if (!npc.has(TraitType.CHARACTER_MODEL)) return undefined;
+  if (!canTalkToPlayer(world, npc.id, playerId)) return undefined;
   return runtime.threadTurnReady(npc.id, playerId);
 }
 
@@ -55,7 +54,8 @@ export function runThreadsSubStep(
   surface: SceneTickSurface,
 ): ISemanticEvent[] {
   for (const npc of npcs) {
-    if (threadMoveReady(npc, ctx)) surface.readyThreads.add(npc.id);
+    const priority = threadMoveReady(npc, ctx);
+    if (priority) surface.readyThreads.set(npc.id, priority);
   }
   return [];
 }

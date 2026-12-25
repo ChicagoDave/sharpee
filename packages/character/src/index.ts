@@ -161,6 +161,9 @@ export {
   markConversationTurn,
   conversationSuppressesGoals,
   loudnessOf,
+  // Whether someone's line is held, and what a `say` list comes to (ADR-421)
+  isInterrupted,
+  chooseEntry,
   // Whom a character interrupts (ADR-421) — the builder's and the loader's authored shape
   type InterruptsRule,
 } from './conversation/index.js';
@@ -199,6 +202,9 @@ export {
 // NPC goal pursuit (ADR-145)
 export {
   type GoalPriority,
+  GOAL_PRIORITIES,
+  type SayEntry,
+  type SayStep,
   type PursuitMode,
   type GoalStep,
   type GoalDef,

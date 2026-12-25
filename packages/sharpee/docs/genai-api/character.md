@@ -2698,7 +2698,7 @@ export declare function threadContinuabilityFor(world: WorldModel, sceneId: stri
  *   createSceneRuntimeBinding, registerCharacterScenes.
  * Owner context: @sharpee/character / conversation
  */
-import { type SceneStrength, WorldModel, type SceneRuntimeBinding, type SceneOccasion, type InitiativeSeizure, type PendingLine, type SaidPendingLine } from '@sharpee/world-model';
+import { type SceneStrength, WorldModel, type SceneRuntimeBinding, type SceneOccasion, type InitiativeSeizure } from '@sharpee/world-model';
 import type { VolumeTier } from '@sharpee/if-domain';
 import { type PartingLine } from './scene-runtime.js';
 import type { ConversationMemoryAccess } from './conversation-memory.js';
@@ -2737,29 +2737,28 @@ export interface SceneBindingOptions {
      * Absent = authored occasions never run (builder-authored stories).
      */
     seizeInitiative?: (participantId: string, occasion: SceneOccasion, witnessedAction?: string, audienceId?: string) => InitiativeSeizure | undefined;
-    /** Pure probe for `seizeInitiative` (ADR-421 D7): would a row answer with a line? */
-    reactionReady?: (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => boolean;
+    /** Pure probe for `seizeInitiative` (ADR-421 D7): the priority of a row that would answer with a line. */
+    reactionReady?: SceneRuntimeBinding['reactionReady'];
+    /** Choose again what a row's or a beat's waiting line says (ADR-421 D4). Absent = its own phrase. */
+    chooseLine?: SceneRuntimeBinding['chooseLine'];
     /**
-     * What a pending line says at the moment it is said (ADR-421 D4). Absent =
-     * its own phrase, with the speaker alone (builder-authored stories).
+     * What a line says at the moment it is said (ADR-421 D4). Absent = the
+     * chosen phrase, with the speaker alone (builder-authored stories).
      */
-    sayPendingLine?: (speakerId: string, line: PendingLine, how: {
-        asked: boolean;
-    }) => SaidPendingLine | 'hold-tongue' | undefined;
+    sayPendingLine?: SceneRuntimeBinding['sayPendingLine'];
     /**
-     * Take one thread floor turn (ADR-320 D14; Phase 10.4) — the loader
-     * binds compiled `define conversation` blocks here: the owner's ready
-     * thread move executes against the pair's live scene and the spoken
-     * line comes back for the observability surface. Absent = no threads
+     * Run a thread's next part (ADR-320 D14, ADR-421 D4) — the loader binds
+     * compiled `define conversation` blocks here. Absent = no threads
      * declared (the tick's thread step no-ops, the D2 cost leg).
      */
-    threadTurn?: (ownerId: string, partnerId: string, sceneId: string) => InitiativeSeizure | undefined;
+    runBeat?: SceneRuntimeBinding['runBeat'];
+    /** Move a thread past the part that has run. Present with `runBeat`. */
+    advanceThread?: SceneRuntimeBinding['advanceThread'];
     /**
-     * Pure probe for `threadTurn`: would the owner take a thread floor
-     * turn toward this partner right now? Consulted before opening a scene
-     * for an `opens when` thread — must not mutate.
+     * Pure probe for `runBeat`: the thread's priority when its owner has a
+     * part to run toward this partner now — must not mutate.
      */
-    threadTurnReady?: (ownerId: string, partnerId: string) => boolean;
+    threadTurnReady?: SceneRuntimeBinding['threadTurnReady'];
     /**
      * The declared strength of one thread (ADR-320 D10a, 2026-09-02): the
      * loader reads `define conversation …, <strength>` here so an intrusion
@@ -2996,6 +2995,157 @@ export declare function chooseOwnLine<Line extends RankedLine>(lines: readonly L
  * @returns At most one interruption for each interrupter, in speaking order
  */
 export declare function chooseCutIns(settled: SettledSpeakers, speakers: readonly SpeakerOnTurn[], firstHeld: ReadonlySet<string>): Interruption[];
+```
+
+### conversation/ready-lines
+
+```typescript
+/**
+ * ready-lines.ts — which of a character's lines can be said now (ADR-421 D1,
+ * D4). Read-only: the speech sub-step, and the check of who stops a teller,
+ * both ask here.
+ *
+ * Public interface: readyLinesOf, lineStanding, listenerOf, canAskNow,
+ *   canTalkToPlayer, isInterrupted, areInSameRoom, roomOf, fileOrder,
+ *   ReadyLine, ThreadBeat.
+ * Owner context: @sharpee/character — conversation.
+ */
+import { type IFEntity, type LineAddressee, type LineChoice, type PendingLine, type WorldModel } from '@sharpee/world-model';
+import type { TickContext } from '../tick-support.js';
+import type { CharacterPhaseRegistry } from '../tick-phases.js';
+/**
+ * A conversation thread's next beat, before it has run. It runs when its
+ * owner has the floor or is interrupted, so until then it is only a claim to
+ * speak. Once run, its line is a pending one like any other.
+ */
+export interface ThreadBeat {
+    source: {
+        kind: 'thread';
+    };
+    priority: PendingLine['priority'];
+}
+/** One line a person could say this turn. */
+export type ReadyLine = PendingLine | ThreadBeat;
+/** The room someone is in, through whatever holds them. */
+export declare function roomOf(world: WorldModel, entityId: string): string | undefined;
+/**
+ * Whether two people are in one room, so that one can speak to the other or
+ * interrupt them (ADR-421 D3). Light, hiding and hearing do not come into it.
+ */
+export declare function areInSameRoom(world: WorldModel, aId: string, bId: string): boolean;
+/** Each entity's place in file order: the order the loader creates them in. */
+export declare function fileOrder(world: WorldModel): (entityId: string) => number;
+/**
+ * Whether a line of someone's is held because someone interrupted them
+ * (ADR-421 D6): what `is interrupted` reads. False of whoever is the player,
+ * and while the person is dead, asleep or unconscious.
+ *
+ * @param world - The live world
+ * @param personId - Their entity id
+ * @returns True while a line of theirs is held
+ */
+export declare function isInterrupted(world: WorldModel, personId: string): boolean;
+/**
+ * Whether a character is with the player and free to go on with a
+ * conversation thread: in no conversation, or in one with the player where no
+ * question is open. True also while the player is in someone else's.
+ */
+export declare function canTalkToPlayer(world: WorldModel, npcId: string, playerId: string): boolean;
+/**
+ * Who a line is said to, as things stand now.
+ *
+ * @param world - The live world
+ * @param addressee - The line's addressee
+ * @param playerId - Whoever is the player now
+ * @returns Their entity id, `nobody`, or `never` when they are dead or no longer exist
+ */
+export declare function listenerOf(world: WorldModel, addressee: LineAddressee, playerId: string): {
+    id: string;
+} | 'nobody' | 'never';
+/**
+ * Whether the question that follows a line could open now (D2). It opens
+ * inside a conversation with the player: the one a line to the player is said
+ * in, or for a line to nobody the one its speaker is already in. A line with
+ * no question, or one to somebody else, has nothing to wait for.
+ *
+ * @param world - The live world
+ * @param speakerId - Who says the line
+ * @param line - The line
+ * @param playerId - Whoever is the player now
+ * @returns False while the line should wait for its question
+ */
+export declare function canAskNow(world: WorldModel, speakerId: string, line: PendingLine, playerId: string): boolean;
+/**
+ * Whether a pending line can be said now.
+ *
+ * @param npc - The speaker
+ * @param line - The line
+ * @param ctx - The tick context
+ * @param registry - Character phase registry
+ * @returns `ready`; `waits` when it cannot be said this turn; `never` when it
+ *   never will be, so it is dropped
+ */
+export declare function lineStanding(npc: IFEntity, line: PendingLine, ctx: Pick<TickContext, 'world' | 'turn' | 'playerId'>, registry: CharacterPhaseRegistry): 'ready' | 'waits' | 'never';
+/**
+ * Everything a character could say now, in file order.
+ *
+ * @param npc - The character
+ * @param ctx - The tick context
+ * @param registry - Character phase registry
+ * @param thread - The priority of their conversation thread, when it has a beat to run
+ * @param choiceOf - What a line says now; a line in which nothing applies is not ready
+ * @returns The lines, none for someone dead, asleep or unconscious
+ */
+export declare function readyLinesOf(npc: IFEntity, ctx: Pick<TickContext, 'world' | 'turn' | 'playerId'>, registry: CharacterPhaseRegistry, thread: PendingLine['priority'] | undefined, choiceOf: (line: PendingLine) => LineChoice | undefined): ReadyLine[];
+```
+
+### conversation/choose-line
+
+```typescript
+/**
+ * choose-line.ts — what a pending line says now: one phrase, or whichever
+ * entry of its list applies (ADR-421 D4). A goal's list is read here; a
+ * reaction's and a beat's belong to the story, which reads them through the
+ * scene runtime.
+ *
+ * Reading changes nothing but the story's random stream, so the tick reads
+ * each line once a turn and keeps the answer.
+ *
+ * Public interface: chooseEntry, chooseSayStep, chooseLineNow.
+ * Owner context: @sharpee/character — conversation.
+ */
+import { type IFEntity, type LineChoice, type PendingLine, type WorldModel } from '@sharpee/world-model';
+import type { SayEntry, SayStep } from '../goals/goal-types.js';
+import type { CharacterPhaseRegistry } from '../tick-phases.js';
+/**
+ * The first entry of a `say` list that applies.
+ *
+ * @param entries - The list, in the order written; an entry with no `when` always applies
+ * @param holds - Reads an entry's `when`
+ * @returns The entry's phrase, `hold-tongue`, or undefined when none applies
+ */
+export declare function chooseEntry(entries: readonly SayEntry[], holds: (when: NonNullable<SayEntry['when']>) => boolean): LineChoice | undefined;
+/**
+ * What a goal's `say` step says now.
+ *
+ * @param npc - The goal's owner
+ * @param step - The step
+ * @param world - The live world
+ * @param registry - Character phase registry, holding the story oracle
+ * @returns The choice, or undefined when nothing in the step's list applies
+ * @throws Error when a compiled condition has no story oracle to read it
+ */
+export declare function chooseSayStep(npc: IFEntity, step: SayStep, world: WorldModel, registry: CharacterPhaseRegistry): LineChoice | undefined;
+/**
+ * What a pending line says now.
+ *
+ * @param npc - The speaker
+ * @param line - The line
+ * @param world - The live world
+ * @param registry - Character phase registry
+ * @returns The choice, or undefined when nothing applies and the line stays as it is
+ */
+export declare function chooseLineNow(npc: IFEntity, line: PendingLine, world: WorldModel, registry: CharacterPhaseRegistry): LineChoice | undefined;
 ```
 
 ### conversation/raise-line
@@ -3448,7 +3598,7 @@ export type PropagationMessageId = (typeof PropagationMessages)[keyof typeof Pro
  * Public interface: All exported types.
  * Owner context: @sharpee/character / goals
  */
-import type { GoalRuntimeState } from '@sharpee/world-model';
+import type { GoalRuntimeState, LineAddressee } from '@sharpee/world-model';
 import type { IRCondition } from '@sharpee/chord';
 /** Goal priority levels. */
 export type GoalPriority = 'critical' | 'high' | 'medium' | 'low';
@@ -3501,12 +3651,34 @@ export interface ActStep extends StepBase {
     type: 'act';
     messageId: string;
 }
-/** Initiate conversation. */
-export interface SayStep extends StepBase {
-    type: 'say';
+/**
+ * One entry of a `say` step's list (ADR-421 D4): a phrase, or holding one's
+ * tongue, which lets the line go. `when` takes the two forms a goal's own
+ * activation does: predicate names that must all hold, or a compiled
+ * condition. The entry with none is every other case, and comes last.
+ */
+export type SayEntry = {
     messageId: string;
-    target?: string;
-}
+    when?: string[] | IRCondition;
+} | {
+    holdTongue: true;
+    when?: string[] | IRCondition;
+};
+/**
+ * Say something: one phrase, or a list read when the line is said. `to` is
+ * who it is for; absent means nobody in particular. A line to the player is
+ * for whoever is the player when it is said.
+ */
+export type SayStep = StepBase & {
+    type: 'say';
+    to?: LineAddressee;
+} & ({
+    messageId: string;
+    list?: undefined;
+} | {
+    list: SayEntry[];
+    messageId?: undefined;
+});
 /** Hand an item to another entity. */
 export interface GiveStep extends StepBase {
     type: 'give';
@@ -4860,6 +5032,16 @@ export interface CompiledStoryOracle {
      * @returns Whether the entity is one of the story's `<kind>`s
      */
     isKindMember(entityId: string, kind: string): boolean;
+    /**
+     * Whether the story has taken someone out of play (Chord's `remove`), so a
+     * line for them will never be said (ADR-421 D4). Absent when the story has
+     * no such thing.
+     *
+     * @param entityId - WORLD entity id
+     * @param world - The live world
+     * @returns True while they are out of play
+     */
+    isGone?(entityId: string, world: WorldModel): boolean;
     /**
      * Read conditions ahead of the readings that count (ADR-421 D7): whatever
      * `read` evaluates, the story's random stream ends where it began, so a

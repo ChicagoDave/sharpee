@@ -5,11 +5,13 @@
  * A word the compiler accepts after `is` names a declared state (read from
  * the entity's Chord state first, whatever the word), darkness, a live
  * state adjective (`open`, `lit`), a composed trait adjective (`scenery`),
- * or a character-model word (a mood, a threat, a pressure band). Every
+ * or a character-model word (a mood, a threat, a pressure band, `interrupted`,
+ * `asked`). Every
  * platform word belongs to exactly one reader, and `unreadIsWords` names
  * any word that belongs to none, which is what the conformance test pins.
  *
- * Public interface: IsWordReader, isWordReader, unreadIsWords, STATE_ADJECTIVE_READS.
+ * Public interface: IsWordReader, isWordReader, unreadIsWords, STATE_ADJECTIVE_READS,
+ *   HELD_LINE_READS.
  * Owner context: @sharpee/story-loader (runtime reading of the Story IR).
  *
  * References:
@@ -40,6 +42,9 @@ export const STATE_ADJECTIVE_READS: ReadonlySet<string> = new Set([
   'attached',
 ]);
 
+/** The words about a character's held line (ADR-421 D4, D6): someone interrupted them, and the player asked for it. */
+export const HELD_LINE_READS: ReadonlySet<string> = new Set(['interrupted', 'asked']);
+
 /**
  * The reader for a word after `is`, or null when none reads it.
  *
@@ -55,6 +60,7 @@ export function isWordReader(word: string, moodWords: ReadonlySet<string>): IsWo
   if (word === 'dark') return 'darkness';
   if (STATE_ADJECTIVE_READS.has(word)) return 'state-adjective';
   if (TRAIT_ADJECTIVES.has(word)) return 'composition';
+  if (HELD_LINE_READS.has(word)) return 'character-model';
   if (moodWords.has(word)) return 'character-model';
   if ((THREAT_LEVELS as readonly string[]).includes(word)) return 'character-model';
   if ((PRESSURE_BANDS as readonly string[]).includes(word)) return 'character-model';

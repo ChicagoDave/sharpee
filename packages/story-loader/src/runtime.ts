@@ -28,7 +28,7 @@ import type { IRStatement, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { Action, ActResult, ActSlots, IPerceptionService } from '@sharpee/stdlib';
 import { registerLookThroughBehavior } from '@sharpee/stdlib';
-import { type DialogueSelectorRegistration, type InitiativeSeizure, type PendingLine, type SaidPendingLine, type SceneOccasion, type SceneStrength, WorldModel } from '@sharpee/world-model';
+import { type ChosenPhrase, type DialogueSelectorRegistration, type InitiativeSeizure, type LineChoice, type PendingLine, type PendingLineSource, type SaidPendingLine, type SceneOccasion, type SceneStrength, WorldModel } from '@sharpee/world-model';
 import { Evaluator } from './evaluator.js';
 import { BindSection } from './runtime/bind.js';
 import { ConversationThreadsSection } from './runtime/conversation-threads.js';
@@ -182,15 +182,18 @@ export class ChordRuntime extends RuntimeCore {
   }
 
   /** Facade: see `DialogueSection.buildReactionReady`. */
-  buildReactionReady(world: WorldModel): (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => boolean {
+  buildReactionReady(world: WorldModel): (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => PendingLine['priority'] | undefined {
     return this.dialogue.buildReactionReady(world);
   }
 
   /** Facade: see `DialogueSection.buildSayPendingLine`. */
-  buildSayPendingLine(
-    world: WorldModel,
-  ): (speakerId: string, line: PendingLine, how: { asked: boolean }) => SaidPendingLine | undefined {
+  buildSayPendingLine(world: WorldModel): (speakerId: string, line: PendingLine, choice: ChosenPhrase) => SaidPendingLine {
     return this.dialogue.buildSayPendingLine(world);
+  }
+
+  /** Facade: see `DialogueSection.buildChooseLine`. */
+  buildChooseLine(world: WorldModel): (speakerId: string, line: PendingLine) => LineChoice | undefined {
+    return this.dialogue.buildChooseLine(world);
   }
 
   /** Facade: see `DispatchVerbsSection.buildDispatchActions`. */
@@ -198,11 +201,16 @@ export class ChordRuntime extends RuntimeCore {
     return this.dispatchVerbs.buildDispatchActions();
   }
 
-  /** Facade: see `ConversationThreadsSection.buildThreadTurn`. */
-  buildThreadTurn(
+  /** Facade: see `ConversationThreadsSection.buildRunBeat`. */
+  buildRunBeat(world: WorldModel): (ownerId: string, partnerId: string, sceneId?: string) => InitiativeSeizure | undefined {
+    return this.threads.buildRunBeat(world);
+  }
+
+  /** Facade: see `ConversationThreadsSection.buildAdvanceThread`. */
+  buildAdvanceThread(
     world: WorldModel,
-  ): (ownerId: string, partnerId: string, sceneId: string) => InitiativeSeizure | undefined {
-    return this.threads.buildThreadTurn(world);
+  ): (source: Extract<PendingLineSource, { kind: 'thread' }>, ownerId: string, sceneId: string) => ISemanticEvent[] {
+    return this.threads.buildAdvanceThread(world);
   }
 
   /** Facade: see `ConversationThreadsSection.buildThreadStrength`. */
@@ -222,7 +230,7 @@ export class ChordRuntime extends RuntimeCore {
   }
 
   /** Facade: see `ConversationThreadsSection.buildThreadTurnReady`. */
-  buildThreadTurnReady(world: WorldModel): (ownerId: string, partnerId: string) => boolean {
+  buildThreadTurnReady(world: WorldModel): (ownerId: string, partnerId: string) => PendingLine['priority'] | undefined {
     return this.threads.buildThreadTurnReady(world);
   }
 

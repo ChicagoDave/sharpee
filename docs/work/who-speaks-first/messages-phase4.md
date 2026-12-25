@@ -78,7 +78,7 @@ Messages 8, 10, 12 to 14, 18, 21 and 23 also go beyond the ADR's list, but only 
 
 ## Added while building
 
-Session 8bec5d, 2026-12-25. These were not in the list David approved. The first was named to him the same day, before he said to continue.
+Session 8bec5d, 2026-12-25. These were not in the list David approved. The first was named to him the same day, before he said to continue. **David approved all four on 2026-12-25** (session e8a778).
 
 | The author writes | Message |
 |---|---|

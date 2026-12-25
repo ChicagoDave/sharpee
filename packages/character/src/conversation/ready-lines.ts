@@ -4,7 +4,8 @@
  * both ask here.
  *
  * Public interface: readyLinesOf, lineStanding, listenerOf, canAskNow,
- *   areInSameRoom, roomOf, fileOrder, ReadyLine, ThreadBeat.
+ *   canTalkToPlayer, isInterrupted, areInSameRoom, roomOf, fileOrder,
+ *   ReadyLine, ThreadBeat.
  * Owner context: @sharpee/character — conversation.
  */
 
@@ -14,6 +15,7 @@ import {
   type HealthTrait,
   type IFEntity,
   type LineAddressee,
+  type LineChoice,
   type PendingLine,
   TraitType,
   type WorldModel,
@@ -24,12 +26,13 @@ import { conversationSuppressesGoals } from './conversation-marker.js';
 import { sceneWith } from './scene-store.js';
 
 /**
- * A conversation thread's next beat. It is served when it is said, so until
- * then it is only a claim to speak, at the priority of a thread with no word.
+ * A conversation thread's next beat, before it has run. It runs when its
+ * owner has the floor or is interrupted, so until then it is only a claim to
+ * speak. Once run, its line is a pending one like any other.
  */
 export interface ThreadBeat {
   source: { kind: 'thread' };
-  priority: 'medium';
+  priority: PendingLine['priority'];
 }
 
 /** One line a person could say this turn. */
@@ -45,7 +48,8 @@ export function roomOf(world: WorldModel, entityId: string): string | undefined 
  * interrupt them (ADR-421 D3). Light, hiding and hearing do not come into it.
  */
 export function areInSameRoom(world: WorldModel, aId: string, bId: string): boolean {
-  return roomOf(world, aId) === roomOf(world, bId);
+  const room = roomOf(world, aId);
+  return room !== undefined && room === roomOf(world, bId);
 }
 
 /** Each entity's place in file order: the order the loader creates them in. */
@@ -58,6 +62,34 @@ export function fileOrder(world: WorldModel): (entityId: string) => number {
 function canSpeak(entity: IFEntity): boolean {
   const health = entity.get(TraitType.HEALTH) as HealthTrait | undefined;
   return !health || HealthBehavior.canAct(health);
+}
+
+/**
+ * Whether a line of someone's is held because someone interrupted them
+ * (ADR-421 D6): what `is interrupted` reads. False of whoever is the player,
+ * and while the person is dead, asleep or unconscious.
+ *
+ * @param world - The live world
+ * @param personId - Their entity id
+ * @returns True while a line of theirs is held
+ */
+export function isInterrupted(world: WorldModel, personId: string): boolean {
+  const person = world.getEntity(personId);
+  const trait = person?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+  if (!person || !trait || trait.heldLines().length === 0) return false;
+  if (world.hasPlayerCharacter && world.playerCharacter.id === personId) return false;
+  return canSpeak(person);
+}
+
+/**
+ * Whether a character is with the player and free to go on with a
+ * conversation thread: in no conversation, or in one with the player where no
+ * question is open. True also while the player is in someone else's.
+ */
+export function canTalkToPlayer(world: WorldModel, npcId: string, playerId: string): boolean {
+  if (!areInSameRoom(world, npcId, playerId)) return false;
+  const own = sceneWith(world, npcId);
+  return !own || (own.participantIds.includes(playerId) && !own.openExchange);
 }
 
 /**
@@ -122,6 +154,12 @@ export function lineStanding(
   const trait = npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
   const listener = listenerOf(world, line.addressee, ctx.playerId);
   if (listener === 'never') return 'never';
+  if (typeof listener === 'object' && registry.getOracle()?.isGone?.(listener.id, world)) return 'never';
+
+  if (line.source.kind === 'thread') {
+    // A thread is with one person, and goes on only while they are the player.
+    return line.source.partnerId === ctx.playerId && canTalkToPlayer(world, npc.id, ctx.playerId) ? 'ready' : 'waits';
+  }
 
   if (line.source.kind === 'goal') {
     const says = registry.getGoalManager(npc.id)?.sayStepOf(trait, line.source.goalId);
@@ -142,14 +180,16 @@ export function lineStanding(
  * @param npc - The character
  * @param ctx - The tick context
  * @param registry - Character phase registry
- * @param threadReady - Whether their conversation thread has a beat to say
+ * @param thread - The priority of their conversation thread, when it has a beat to run
+ * @param choiceOf - What a line says now; a line in which nothing applies is not ready
  * @returns The lines, none for someone dead, asleep or unconscious
  */
 export function readyLinesOf(
   npc: IFEntity,
   ctx: Pick<TickContext, 'world' | 'turn' | 'playerId'>,
   registry: CharacterPhaseRegistry,
-  threadReady: boolean,
+  thread: PendingLine['priority'] | undefined,
+  choiceOf: (line: PendingLine) => LineChoice | undefined,
 ): ReadyLine[] {
   const trait = npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
   if (!trait || !canSpeak(npc)) return [];
@@ -157,7 +197,7 @@ export function readyLinesOf(
   const place = (line: PendingLine): number =>
     line.source.kind === 'goal' ? (manager?.indexOf(line.source.goalId) ?? 0) : 0;
   const pending = (trait.pendingLines ?? [])
-    .filter((line) => lineStanding(npc, line, ctx, registry) === 'ready')
+    .filter((line) => lineStanding(npc, line, ctx, registry) === 'ready' && choiceOf(line) !== undefined)
     .sort((a, b) => place(a) - place(b));
-  return threadReady ? [...pending, { source: { kind: 'thread' }, priority: 'medium' }] : pending;
+  return thread ? [...pending, { source: { kind: 'thread' }, priority: thread }] : pending;
 }

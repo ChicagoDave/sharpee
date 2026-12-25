@@ -203,7 +203,7 @@ describe('ADR-310 Acceptance 1 — round-trip per construct', () => {
       },
       { type: 'moveTo', target: 'kitchen' },
       { type: 'act', messageId: 'colonel-acts' },
-      { type: 'say', messageId: 'colonel-says', target: 'greta' },
+      { type: 'say', messageId: 'colonel-says', to: { kind: 'entity', id: 'greta' } },
       { type: 'give', item: 'kitchen-knife', target: 'greta' },
       { type: 'drop', item: 'kitchen-knife', location: 'kitchen' },
     ]);

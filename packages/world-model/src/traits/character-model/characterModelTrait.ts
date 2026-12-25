@@ -1144,6 +1144,9 @@ export class CharacterModelTrait implements ITrait {
       this.registerPredicate(band, (t) => t.pressure.band === band);
     }
 
+    // --- A line held back because someone interrupted them (ADR-421 D6) ---
+    this.registerPredicate('interrupted', (t) => t.heldLines().length > 0);
+
     // --- Cognitive state ---
     this.registerPredicate('lucid', (t) =>
       t.currentLucidityState === 'lucid' || t.currentLucidityState === 'stable');

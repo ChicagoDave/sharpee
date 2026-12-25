@@ -29,8 +29,6 @@ import {
   type FloorDecision,
   type ForceReading,
   type InitiativeSeizure,
-  type PendingLine,
-  type SaidPendingLine,
   type InterruptionOutcome,
   type SceneWireEvent,
 } from '@sharpee/world-model';
@@ -101,38 +99,33 @@ export interface SceneBindingOptions {
     audienceId?: string,
   ) => InitiativeSeizure | undefined;
 
-  /** Pure probe for `seizeInitiative` (ADR-421 D7): would a row answer with a line? */
-  reactionReady?: (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => boolean;
+  /** Pure probe for `seizeInitiative` (ADR-421 D7): the priority of a row that would answer with a line. */
+  reactionReady?: SceneRuntimeBinding['reactionReady'];
+
+  /** Choose again what a row's or a beat's waiting line says (ADR-421 D4). Absent = its own phrase. */
+  chooseLine?: SceneRuntimeBinding['chooseLine'];
 
   /**
-   * What a pending line says at the moment it is said (ADR-421 D4). Absent =
-   * its own phrase, with the speaker alone (builder-authored stories).
+   * What a line says at the moment it is said (ADR-421 D4). Absent = the
+   * chosen phrase, with the speaker alone (builder-authored stories).
    */
-  sayPendingLine?: (
-    speakerId: string,
-    line: PendingLine,
-    how: { asked: boolean },
-  ) => SaidPendingLine | 'hold-tongue' | undefined;
+  sayPendingLine?: SceneRuntimeBinding['sayPendingLine'];
 
   /**
-   * Take one thread floor turn (ADR-320 D14; Phase 10.4) — the loader
-   * binds compiled `define conversation` blocks here: the owner's ready
-   * thread move executes against the pair's live scene and the spoken
-   * line comes back for the observability surface. Absent = no threads
+   * Run a thread's next part (ADR-320 D14, ADR-421 D4) — the loader binds
+   * compiled `define conversation` blocks here. Absent = no threads
    * declared (the tick's thread step no-ops, the D2 cost leg).
    */
-  threadTurn?: (
-    ownerId: string,
-    partnerId: string,
-    sceneId: string,
-  ) => InitiativeSeizure | undefined;
+  runBeat?: SceneRuntimeBinding['runBeat'];
+
+  /** Move a thread past the part that has run. Present with `runBeat`. */
+  advanceThread?: SceneRuntimeBinding['advanceThread'];
 
   /**
-   * Pure probe for `threadTurn`: would the owner take a thread floor
-   * turn toward this partner right now? Consulted before opening a scene
-   * for an `opens when` thread — must not mutate.
+   * Pure probe for `runBeat`: the thread's priority when its owner has a
+   * part to run toward this partner now — must not mutate.
    */
-  threadTurnReady?: (ownerId: string, partnerId: string) => boolean;
+  threadTurnReady?: SceneRuntimeBinding['threadTurnReady'];
 
   /**
    * The declared strength of one thread (ADR-320 D10a, 2026-09-02): the
@@ -304,7 +297,11 @@ export function createSceneRuntimeBinding(
     ...(options.loudnessOf ? { loudnessOf: options.loudnessOf } : {}),
     ...(options.lineParams ? { lineParams: options.lineParams } : {}),
     ...(options.reactionReady ? { reactionReady: options.reactionReady } : {}),
+    ...(options.chooseLine ? { chooseLine: options.chooseLine } : {}),
     ...(options.sayPendingLine ? { sayPendingLine: options.sayPendingLine } : {}),
+    ...(options.runBeat ? { runBeat: options.runBeat } : {}),
+    ...(options.advanceThread ? { advanceThread: options.advanceThread } : {}),
+    ...(options.threadTurnReady ? { threadTurnReady: options.threadTurnReady } : {}),
 
     ...(options.seizeInitiative
       ? {
@@ -314,20 +311,6 @@ export function createSceneRuntimeBinding(
             witnessedAction?: string,
             audienceId?: string,
           ) => options.seizeInitiative!(participantId, occasion, witnessedAction, audienceId),
-        }
-      : {}),
-
-    ...(options.threadTurn
-      ? {
-          threadTurn: (ownerId: string, partnerId: string, sceneId: string) =>
-            options.threadTurn!(ownerId, partnerId, sceneId),
-        }
-      : {}),
-
-    ...(options.threadTurnReady
-      ? {
-          threadTurnReady: (ownerId: string, partnerId: string) =>
-            options.threadTurnReady!(ownerId, partnerId),
         }
       : {}),
 
