@@ -1,10 +1,10 @@
 # ADR-401: Hearing is authored
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: A sound is heard in its own room and reaches another room only over a connection the author marked for hearing or to an actor with acute hearing, replacing ADR-172's every-exit default; an action may have a sound side at an ADR-172 volume tier, off unless the story turns it on, so an actor that cannot see an act hears it instead; and Chord gains `<subject> can hear <thing>`, reading the same rule sounds are delivered by.
 
-**Status**: **ACCEPTED** (David, 2026-11-15, session 3b1492: "yes", after the open-questions interview and an `adr-review` of 14/14). Split out of ADR-400 during its open-questions interview (David: "if it makes sense to split this into multiple ADRs, do it"). Every decision below is a ruling David gave in that interview, quoted where it decides a point; the shapes are Claude's drafting, with reasons. No question is open (Q-1 to Q-5 resolved 2026-11-15); nothing is built.
+**Status**: **ACCEPTED** (David, 2026-11-15, session 3b1492: "yes", after the open-questions interview and an `adr-review` of 14/14). Split out of ADR-400 during its open-questions interview (David: "if it makes sense to split this into multiple ADRs, do it"). Every decision below is a ruling David gave in that interview, quoted where it decides a point; the shapes are Claude's drafting, with reasons. No question is open (Q-1 to Q-5 resolved 2026-11-15). Built on the branch `hearing-is-authored` by the plan `docs/work/archive/hearing-is-authored/plan.md`; Planning moved to `IMPLEMENTED` on 2026-12-24 in session 7e5e73, before the branch merged.
 
 ## Date: 2026-11-15
 
@@ -46,6 +46,8 @@ The two marks, in the words David approved (2026-11-15: option A):
 
 - *`, audible` on the exit line.* `west to the Cloister, audible` joins the exit's trailing modifiers, beside `, one-way` (`packages/chord/chord.ebnf:905`). Like the exit it applies both ways unless the exit is `one-way`. It lowers to `IExitInfo.audible?: boolean` on the exit's data in `RoomTrait.exits`, and propagation makes an edge of an exit only when the flag is set. A way through a door keeps ADR-172's door costs, so a closed door muffles. Chord cannot write a wall, so in Chord the way is the only carrier; in a TypeScript story a wall carries sound when it has an `AcousticTrait`, which is that author's mark, and a wall without one carries nothing.
 - *`acute-hearing` on an actor.* An adjective like `night-vision`, lowering to a marker trait with no data, `AcuteHearingTrait` (`TraitType.ACUTE_HEARING`), beside `NightVisionTrait`. It makes the actor a hearer without also writing `listener`. For an acute hearer every exit is an edge at ADR-172's costs, marked or not, so loudness and closed doors set how far it hears: the rule every listener has today becomes the acute hearer's rule.
+
+*2026-12-24 (David, session e9a2a8: Q3 to Q5, Q7 and Q8 of the plan):* a sound's loudness also decides how it arrives in its own room, as D3's table says. Marked ways chain as far as the loudness carries. A way hidden by its `while` condition carries nothing. `audible` is written on every form of exit, and when both rooms write the exit, either one may mark it. `can hear` (D5) measures at the thing's own loudness, or at `normal` when it has none.
 
 **D2 — A sound exists as its hearings.** (David, 2026-11-15: "a tree that falls in the forest makes no sound if no one is there to hear it!") Delivery starts from who could hear: a hearer in the room, across a marked connection, or with acute hearing in reach. With none, nothing is propagated, nothing is rendered and no reaction runs. A sound nobody hears leaves the turn's record of it being made and nothing else.
 

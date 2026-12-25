@@ -6,7 +6,7 @@ define music dawn-theme from &quot;audio/dawn-theme.wav&quot;
 define image folly-photograph from &quot;images/folly-photograph.png&quot;</code></pre>
 <p>Three kinds: a <strong>sound</strong> is a one-shot cue, <strong>music</strong> is a track, an <strong>image</strong> is a picture. The path is relative to <code>assets/</code>. Every <code>play</code> or <code>show</code> names one of these declarations, and the compiler checks the name and the kind — a <code>play music</code> of a <code>define sound</code> is a diagnostic, and a misspelled asset carries a nearest-match suggestion.</p>
 <h2 id="sounds-in-the-world">Sounds in the world</h2>
-<p>A sound is heard in the world as well as on the player's speakers. <code>play sound</code> plays the file, if it has one, and also makes the sound in the room of the block it is written in. A <code>listener</code>, which can be a person or a thing, reacts with <code>after hearing the &lt;sound&gt;</code> in its own block, in the same turn, if the sound carries far enough to reach it. A sound with no file is heard in the world and played on no speaker.</p>
+<p>A sound is heard in the world as well as on the player's speakers. <code>play sound</code> plays the file, if it has one, and also makes the sound in the room of the block it is written in. A <code>listener</code>, which can be a person or a thing, reacts with <code>after hearing the &lt;sound&gt;</code> in its own block, in the same turn, if the sound reaches it. A sound with no file is heard in the world and played on no speaker.</p>
 <pre><code class="language-chord">define sound depot-klaxon
 
 create the call button
@@ -25,9 +25,75 @@ create the loader robot
     move the mail sack to the Loading Dock
     phrase robot-fetches-sack
   end after</code></pre>
-<p>How far a sound carries, through open exits and past walls, is the platform's to work out; a story only says who listens. <code>hearing</code> takes no <code>on</code> form, since a sound cannot be refused after it was made. A <code>play sound</code> written <code>when client has sound</code> is a sound the world hears only on clients that play audio, so leave that condition off a sound something in the story must hear.</p>
+<p><code>hearing</code> takes no <code>on</code> form, since a sound cannot be refused after it was made. If you write <code>when client has sound</code> after a <code>play sound</code>, listeners hear the sound only on clients that play audio. Leave that condition off when someone in the story has to hear it.</p>
+<h3 id="hearing-from-another-room">Hearing from another room</h3>
+<p>A sound is heard in the room it is made in. It reaches another room only where the story says so, and there are two ways to say it.</p>
+<p>Write <code>, audible</code> on an exit, and sound carries through it. Here the sacristan in the Vestry hears a bell rung in the Nave:</p>
+<pre><code class="language-chord">define sound handbell-ring
+
+create the Nave
+  a room
+  north to the Vestry, audible
+
+  Bare stone, and rows of chairs.
+
+create the Vestry
+  a room
+
+  A narrow room of cupboards.
+
+create the handbell
+  a thing, singular
+  in the Nave
+
+  A brass handbell.
+
+  after the player taking
+    play sound handbell-ring
+  end after
+
+create the sacristan
+  a person, listener
+  in the Vestry
+
+  The sacristan, folding linen.
+
+  after hearing the handbell-ring
+    move the sacristan to the Nave
+  end after</code></pre>
+<p><code>audible</code> works on every form of exit. See <a href="/chord/guide/world/exits-and-blocked-exits">exits</a>.</p>
+<p>Or give a person <code>acute-hearing</code>. Sound reaches that person through every exit, marked or not. They do not need to be a <code>listener</code> as well:</p>
+<pre><code class="language-chord">create the hound
+  a person, acute-hearing
+  in the Vestry
+
+  It has one ear up.
+
+  after hearing the handbell-ring
+    phrase hound-pricks-up
+  end after
+
+define phrase hound-pricks-up
+  Somewhere a dog barks once.
+end phrase</code></pre>
+<p>A played sound grows fainter with each exit it goes through. It carries through one or two open exits, or through one closed door, and no further.</p>
+<h3 id="asking-who-can-hear">Asking who can hear</h3>
+<p><code>can hear</code> is a condition, like <code>can see</code>. It is true when the person or thing named first could hear the second one now:</p>
+<pre><code class="language-chord">create the sexton
+  a person, listener
+  in the Vestry
+
+  on every turn while the sexton can hear the handbell and one chance in 4
+    phrase sexton-listens
+  end on
+
+define phrase sexton-listens
+  The sexton tilts his head toward the nave.
+end phrase</code></pre>
+<p>It is false for anyone who is not the player, a <code>listener</code> or a person with <code>acute-hearing</code>, because nobody else in a story hears anything.</p>
+<p>A thing shut in a closed container is not heard outside it, unless it is <code>loud</code>. A <code>loud</code> thing is also heard through more exits. <code>play sound</code> is always made at an ordinary loudness, even from a <code>loud</code> thing, so <code>can hear</code> can be true of a <code>loud</code> thing whose played sound does not arrive.</p>
 <h3 id="what-the-player-reads">What the player reads</h3>
-<p>A sound prints only what its declaration says. Give a sound a block, and <code>heard:</code> is the line the player reads when the sound is made in the room they are in; <code>heard from afar:</code> is the line when it reaches them from somewhere else. A sound may state either line, both, or neither.</p>
+<p>A sound prints only what its declaration says. Give a sound a block, and <code>heard:</code> is the line the player reads when the sound is made in the room they are in; <code>heard from afar:</code> is the line when it reaches them in any other room. A sound may state either line, both, or neither.</p>
 <pre><code class="language-chord">define sound depot-klaxon from &quot;audio/klaxon.wav&quot;
   heard: The klaxon blares, flat and enormous.
   heard from afar: A klaxon is sounding somewhere in the depot.
@@ -35,6 +101,37 @@ end sound
 
 define sound latch-click from &quot;audio/click.wav&quot;</code></pre>
 <p>A line the sound does not state prints nothing. <code>play sound latch-click</code> plays its file and is heard by every listener in reach, and the prose for it is whatever the clause that plays it says with <code>phrase</code>.</p>
+<h3 id="hearing-what-someone-does">Hearing what someone does</h3>
+<p>Sounds are only described by events the author defines. Write <code>use action-sounds</code> in the header, and an act the player cannot see is heard instead:</p>
+<pre><code class="language-chord">story
+  title: The Dark Cellar
+  authors:
+    ref
+  id: dark-cellar
+  story-version: 0.0.1
+  use action-sounds</code></pre>
+<p>With that line, someone who picks up a glass in a dark cellar is heard, and the player reads &quot;You hear a small movement.&quot; An act the player sees prints as it always has, with no second line for its sound. A <code>listener</code> or a person with <code>acute-hearing</code> is treated the same way.</p>
+<p>Each act has its own loudness. Taking and dropping are quiet, and are heard only in the same room. Walking and opening are louder, and carry faintly through an open <code>audible</code> exit. Attacking and jumping are as loud as a played sound. Looking, waiting and reading make no sound, and neither does an act that was refused. The platform supplies the lines, and they never say who it was.</p>
+<h3 id="hearing-a-line">Hearing a line</h3>
+<p>A person can also react to something said in front of them. <code>after hearing &lt;phrase-key&gt;</code> in a person's block runs when that person perceives the line with that key being said, in the same turn. There is no <code>the</code> before the key: <code>after hearing the depot-klaxon</code> names a sound, and <code>after hearing vey-names-price</code> names a line.</p>
+<pre><code class="language-chord">create Orrin
+  a person, proper
+  in the Refectory
+  mood calm
+
+  A lay brother on the far bench.
+
+  after hearing vey-names-price
+    make Orrin know the price, told
+  end after
+
+define phrase vey-names-price
+  &quot;Here is my price,&quot; says Vey.
+end phrase</code></pre>
+<p>Someone who can see the speaker does not have to be a <code>listener</code>. Someone who cannot, because the room is dark to them, the speaker is hidden or they are in another room, has to be a <code>listener</code> or have <code>acute-hearing</code>, and the line has to reach them clearly enough to make out the words. Speech carries as far as a played sound does. The words arrive through one open <code>audible</code> exit. Behind a closed door, or two exits away, only a voice is heard and the clause does not run. Nobody reacts to a line they say themselves.</p>
+<p>The clause runs for a line said to the player, a line between two other characters, and a line a goal says with <code>say</code>. It does not run for a line printed by a <code>phrase</code> statement. It also misses two kinds of answer to the player: one from a person with no character settings such as <code>mood</code> or <code>knows</code>, and one given while the player is still in a conversation with someone else.</p>
+<p>The player hears speech by the same rule. A player who can see two people talking reads their lines as you wrote them. A player in the next room, over an <code>audible</code> exit, reads the same line as something heard, beginning &quot;You hear&quot;.</p>
+<p>Like the sound form, it is <code>after</code> only and names no actor. A key that names no phrase is <code>analysis.missing-phrase</code>, and a clause in the block of something that is not a person is <code>analysis.hearing-line-not-person</code>. <a href="/chord/guide/behavior/the-statements"><code>make &lt;character&gt; know &lt;topic&gt;</code></a> is the usual thing to put in it.</p>
 <h2 id="playing-and-showing">Playing and showing</h2>
 <pre><code class="language-chord">create the primer plunger aka plunger
   a thing, singular, scenery

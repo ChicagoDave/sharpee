@@ -52,6 +52,30 @@ create the Orchard
   Apple trees stand in crooked rows.
 ```
 
+## Exits that carry sound
+
+What happens in one room is not heard in the next unless the exit between
+them says `, audible`. Then a sound, or somebody's voice, carries through it:
+
+```chord
+create the Parlour
+  a room
+  north to the Hall, audible
+  east to the Study through the oak door, audible
+
+  Two armchairs and a cold grate.
+```
+
+Sound carries both ways, as walking does. On a `, one-way` exit it carries
+only the way the exit leads, and the two words go in either order. When both
+rooms write the exit, `audible` on either one marks it for both. A closed
+door muffles what comes through it. A blocked exit still carries sound, and
+one hidden by its `while` condition does not. An exit `to outside` cannot be
+`audible`, because where it leads changes as the vehicle moves.
+
+[Sound, music, and images](/chord/guide/world/sound-music-and-images) says
+who hears what comes through.
+
 ## Exits on one line
 
 A room with several exits can list them on one `exits:` line, separated
@@ -60,7 +84,9 @@ with `through <door>` allowed, and a plain `exits:` line infers the
 return exits just as single lines do. `exits, one-way:` makes every exit
 on the line one-way, which is how a port of an older game transcribes its
 exit table exactly, with no phantom ways back. A blocked exit keeps its
-own line beside the `exits:` line and guards that one direction:
+own line beside the `exits:` line and guards that one direction.
+`exits, audible:` makes every exit on the line carry sound, and
+`exits, one-way, audible:` does both:
 
 ```chord
 create the Mine Entrance
@@ -91,11 +117,12 @@ define phrases en-US
     The corridor below is too dark to try.
 ```
 
-A per-exit `, one-way` is not allowed inside an `exits:` line, because a
-comma there already separates exits. A room that mixes the two writes an
-`exits:` line and an `exits, one-way:` line, or single lines. An
-`exits:` line belongs in a room block; a region lists its rooms' exits
-in an `exits` table instead.
+A per-exit `, one-way` or `, audible` is not allowed inside an `exits:`
+line, because a comma there already separates exits. A room that mixes the
+two writes an `exits:` line and an `exits, one-way:` line, or single lines.
+An `exits:` line belongs in a room block; a region lists its rooms' exits
+in an `exits` table instead, and the table's first line takes the same words
+(`exits, audible`).
 
 ## Passages: an exit named by its command
 
@@ -148,6 +175,21 @@ create the Cable Trench
       follow the cables
       crawl along the cables
     blocked while the grating is shut: grating-shut
+  end passage
+```
+
+A passage carries sound when its block has an `audible` line after
+`grammar`. The sound goes only the way the passage leads:
+
+```chord
+create the Cable Trench
+  a room, dark
+
+  passage to the Sorting Room
+    grammar
+      follow the cables
+      crawl along the cables
+    audible
   end passage
 ```
 
@@ -224,5 +266,5 @@ Every refusal the player's own step would meet refuses the push in the
 same words: no exit, a hidden way, the blocked phrase, a closed or locked
 door, a vehicle the player is riding. A way that exists but does not
 admit pushing refuses with "You can't push the trolley that way." An
-exit line's `admits` comes after the door and `, one-way` and before
-`while`.
+exit line's `admits` comes after the door, `, one-way` and `, audible`, and
+before `while`.

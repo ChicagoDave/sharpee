@@ -122,3 +122,27 @@ Entries 1, 9 and 11 needed no change: four lines in The Alderman lose the "You h
 ---
 
 **Progressive update**: session completed 2026-12-24 20:17 — Phase 5 is done: David accepted the census, entries 8 and 10 are built, and the eight old tests follow the new rule.
+
+## Activity Log (auto-captured)
+```
+[01:53:52] BUILD: Build passed — ls tsconfig.json packages/*/tsconfig.json 2>/dev/null | head -5; npx tsc --noEmi
+[01:53:55] BUILD: Build passed — grep -n -E "Phase [0-9]|\*\*Status\*\*|Plan Status|Demonstrated" docs/work/heari
+[01:54:19] EDIT: File edited — packages/character/src/goals/goal-sub-step.ts
+[01:54:19] EDIT: File edited — packages/character/src/goals/goal-sub-step.ts
+[01:54:20] EDIT: File edited — packages/character/src/goals/goal-sub-step.ts
+[01:54:57] EDIT: File changed via Bash — packages/character/src/goals/goal-sub-step.ts
+[01:54:57] EDIT: File changed via Bash — packages/character/tests/tick-phases/scene-sub-step.test.ts
+[01:54:57] EDIT: File changed via Bash — packages/character/tests/tick-phases/thread-interruption.test.ts
+[01:54:57] EDIT: File changed via Bash — packages/story-loader/tests/adr-320-phase10-threads.test.ts
+[01:54:57] EDIT: File changed via Bash — packages/story-loader/tests/adr-320-phase8.test.ts
+[01:54:57] EDIT: File changed via Bash — packages/story-loader/tests/adr-400-perception-for-every-actor.test.ts
+[01:54:57] EDIT: File changed via Bash — packages/story-loader/tests/adr-401-hearing-is-authored.test.ts
+[01:54:57] BUILD: Build passed — cd packages/character && npx tsc --noEmit -p . ; npx vitest run 2>/dev/null | ta
+[01:55:58] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[01:58:42] EDIT: File changed via Bash — docs/architecture/adrs/adr-401-hearing-is-authored.md
+[01:58:42] EDIT: File changed via Bash — docs/work/hearing-is-authored/plan.md
+[01:58:42] EDIT: File changed via Bash — docs/work/hearing-is-authored/speech-census.md
+[02:17:14] EDIT: File changed via Bash — docs/context/session-20261224-1952-hearing-is-authored.md
+[02:18:07] GIT: Git operation — cat > .commit-files <<'EOF'
+docs/architecture/adrs/adr-401-hearing-is-authored.m
+```

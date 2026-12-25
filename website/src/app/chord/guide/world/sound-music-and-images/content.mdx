@@ -25,8 +25,8 @@ A sound is heard in the world as well as on the player's speakers. `play
 sound` plays the file, if it has one, and also makes the sound in the room
 of the block it is written in. A `listener`, which can be a person or a
 thing, reacts with `after hearing the <sound>` in its own block, in the
-same turn, if the sound carries far enough to reach it. A sound with no
-file is heard in the world and played on no speaker.
+same turn, if the sound reaches it. A sound with no file is heard in the
+world and played on no speaker.
 
 ```chord
 define sound depot-klaxon
@@ -49,19 +49,112 @@ create the loader robot
   end after
 ```
 
-How far a sound carries, through open exits and past walls, is the
-platform's to work out; a story only says who listens. `hearing` takes no
-`on` form, since a sound cannot be refused after it was made. A `play sound`
-written `when client has sound` is a sound the world hears only on clients
-that play audio, so leave that condition off a sound something in the story
-must hear.
+`hearing` takes no `on` form, since a sound cannot be refused after it was
+made. If you write `when client has sound` after a `play sound`, listeners
+hear the sound only on clients that play audio. Leave that condition off when
+someone in the story has to hear it.
+
+### Hearing from another room
+
+A sound is heard in the room it is made in. It reaches another room only
+where the story says so, and there are two ways to say it.
+
+Write `, audible` on an exit, and sound carries through it. Here the
+sacristan in the Vestry hears a bell rung in the Nave:
+
+```chord
+define sound handbell-ring
+
+create the Nave
+  a room
+  north to the Vestry, audible
+
+  Bare stone, and rows of chairs.
+
+create the Vestry
+  a room
+
+  A narrow room of cupboards.
+
+create the handbell
+  a thing, singular
+  in the Nave
+
+  A brass handbell.
+
+  after the player taking
+    play sound handbell-ring
+  end after
+
+create the sacristan
+  a person, listener
+  in the Vestry
+
+  The sacristan, folding linen.
+
+  after hearing the handbell-ring
+    move the sacristan to the Nave
+  end after
+```
+
+`audible` works on every form of exit. See
+[exits](/chord/guide/world/exits-and-blocked-exits).
+
+Or give a person `acute-hearing`. Sound reaches that person through every
+exit, marked or not. They do not need to be a `listener` as well:
+
+```chord
+create the hound
+  a person, acute-hearing
+  in the Vestry
+
+  It has one ear up.
+
+  after hearing the handbell-ring
+    phrase hound-pricks-up
+  end after
+
+define phrase hound-pricks-up
+  Somewhere a dog barks once.
+end phrase
+```
+
+A played sound grows fainter with each exit it goes through. It carries
+through one or two open exits, or through one closed door, and no further.
+
+### Asking who can hear
+
+`can hear` is a condition, like `can see`. It is true when the person or
+thing named first could hear the second one now:
+
+```chord
+create the sexton
+  a person, listener
+  in the Vestry
+
+  on every turn while the sexton can hear the handbell and one chance in 4
+    phrase sexton-listens
+  end on
+
+define phrase sexton-listens
+  The sexton tilts his head toward the nave.
+end phrase
+```
+
+It is false for anyone who is not the player, a `listener` or a person with
+`acute-hearing`, because nobody else in a story hears anything.
+
+A thing shut in a closed container is not heard outside it, unless it is
+`loud`. A `loud` thing is also heard through more exits. `play sound` is
+always made at an ordinary loudness, even from a `loud` thing, so `can hear`
+can be true of a `loud` thing whose played sound does not arrive.
 
 ### What the player reads
 
 A sound prints only what its declaration says. Give a sound a block, and
 `heard:` is the line the player reads when the sound is made in the room
-they are in; `heard from afar:` is the line when it reaches them from
-somewhere else. A sound may state either line, both, or neither.
+they are in; `heard from afar:` is the line when it reaches them in any
+other room. A sound may state either line, both, or neither.
 
 ```chord
 define sound depot-klaxon from "audio/klaxon.wav"
@@ -75,6 +168,34 @@ define sound latch-click from "audio/click.wav"
 A line the sound does not state prints nothing. `play sound latch-click`
 plays its file and is heard by every listener in reach, and the prose for
 it is whatever the clause that plays it says with `phrase`.
+
+### Hearing what someone does
+
+Sounds are only described by events the author defines. Write
+`use action-sounds` in the header, and an act the player cannot see is heard
+instead:
+
+```chord
+story
+  title: The Dark Cellar
+  authors:
+    ref
+  id: dark-cellar
+  story-version: 0.0.1
+  use action-sounds
+```
+
+With that line, someone who picks up a glass in a dark cellar is heard, and
+the player reads "You hear a small movement." An act the player sees prints
+as it always has, with no second line for its sound. A `listener` or a
+person with `acute-hearing` is treated the same way.
+
+Each act has its own loudness. Taking and dropping are quiet, and are heard
+only in the same room. Walking and opening are louder, and carry faintly
+through an open `audible` exit. Attacking and jumping are as loud as a
+played sound. Looking, waiting and reading make no sound, and neither does
+an act that was refused. The platform supplies the lines, and they never
+say who it was.
 
 ### Hearing a line
 
@@ -101,14 +222,25 @@ define phrase vey-names-price
 end phrase
 ```
 
-The person does not have to be a `listener`, but they do have to be able to
-see who is speaking. If the room is dark to them, or the speaker is hidden,
-the clause does not run. Nobody reacts to a line they say themselves.
+Someone who can see the speaker does not have to be a `listener`. Someone
+who cannot, because the room is dark to them, the speaker is hidden or they
+are in another room, has to be a `listener` or have `acute-hearing`, and the
+line has to reach them clearly enough to make out the words. Speech carries
+as far as a played sound does. The words arrive through one open `audible`
+exit. Behind a closed door, or two exits away, only a voice is heard and the
+clause does not run. Nobody reacts to a line they say themselves.
 
-The clause runs for a line said in a conversation the player is in, whether
-the speaker says it on their own turn or as the answer to a command. It does
-not run for a line between two other characters, or for a line printed by a
-`phrase` statement outside a conversation.
+The clause runs for a line said to the player, a line between two other
+characters, and a line a goal says with `say`. It does not run for a line
+printed by a `phrase` statement. It also misses two kinds of answer to the
+player: one from a person with no character settings such as `mood` or
+`knows`, and one given while the player is still in a conversation with
+someone else.
+
+The player hears speech by the same rule. A player who can see two people
+talking reads their lines as you wrote them. A player in the next room, over
+an `audible` exit, reads the same line as something heard, beginning
+"You hear".
 
 Like the sound form, it is `after` only and names no actor. A key that names
 no phrase is `analysis.missing-phrase`, and a clause in the block of

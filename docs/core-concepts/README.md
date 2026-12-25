@@ -647,14 +647,29 @@ interface Percept {
 
 The rules, in the order the service applies them:
 
-1. A heard sound (`sound.audibility.heard`) is perceived by its listener and nobody else.
+1. A heard sound (`sound.audibility.heard`) is perceived by the hearer it was delivered to and nobody else.
 2. An actor who was somewhere else perceives nothing. An event that names no place reaches only the player.
 3. An event that declares its senses (`data.renderings`) is perceived through the first of sight, hearing, smell and touch that it declares and the actor has.
 4. A room description or a contents list needs sight, even when the actor asked for it: LOOK in the dark is refused.
 5. An actor perceives its own acts.
 6. Any other event is perceived by sight, and **seeing an act means seeing who does it**: `world.canSee(perceiver, whoever did it)`. Darkness, night vision, hiding and closed containers all count. When nobody did it, or whoever did it has since left, it is seen if the room is not dark for the perceiver.
 
-Only sight is worked out in full. `canPerceive` returns `true` for hearing, smell and touch. The rules for hearing are in ADR-401, which is not built yet.
+Sight and hearing are worked out in full. `canPerceive(actor, place, world, 'hearing')` asks `HearingBehavior`, described next. `canPerceive` still returns `true` for smell and touch.
+
+### Hearing (ADR-401)
+
+`HearingBehavior` (`/packages/world-model/src/world/HearingBehavior.ts`) is the only place that decides who hears a sound, and how clearly. The engine's sound stage, `canPerceive`, the scope resolver, LISTEN and Chord's `can hear` all ask it.
+
+- **Who hears.** The player, an entity with `ListenerTrait` (Chord's `listener`), and an actor with `AcuteHearingTrait` (Chord's `acute-hearing`). Nobody else hears anything.
+- **Where a sound goes.** It is heard in its own room. It leaves the room only by an exit whose data says `audible: true` (Chord's `, audible`), or by a wall that has an `AcousticTrait`. For an acute hearer it leaves by every exit and every wall. An exit hidden by its `while` condition carries nothing.
+- **How clearly it arrives.** The sound's loudness is a budget, and each way it crosses costs some of it (ADR-172). An open exit costs 1 and a closed door 4, and each room passed through adds 1. What is left gives one of four tiers: `full`, `muffled`, `fragments` or `presence-only`. With nothing left, the sound does not arrive. Loudness also counts in the sound's own room, where a whisper arrives as `presence-only`.
+- **Closed containers.** A thing in a closed container is heard outside it only at `raised` or louder.
+
+When no hearer is in reach, the sound stage works nothing out and makes no heard event.
+
+**An act has a sound side.** Each standard action's lifecycle descriptor can declare a loudness (`sound: 'whisper'`). In a story that says `use action-sounds`, or that calls `world.registerActionSounds()`, a successful act makes a sound at that loudness, and the sound names the act's event. A hearer who perceived the act is not sent the sound, so nobody gets both. An action's code never emits this sound itself. The player's conversation acts, such as ASK and TELL, are speech, and make a sound in every story.
+
+**A spoken line has a sound side.** Every line raises a wire event (`character.scene.utterance` or `character.scene.thread-parting`) and a prose event (`character.line.spoken`), and makes a `speech` sound that names the wire event. Someone who sees the speaker perceives the line. A hearer who cannot see the speaker gets the sound, with the words when it arrives at `full` or `muffled`.
 
 ### What the player is told
 
@@ -686,7 +701,7 @@ const sentry: NpcBehavior = {
 };
 ```
 
-In Chord, `after hearing <phrase-key>` asks the service whether the clause's owner perceived a line, and `make <character> know <topic>` gives a character knowledge. A bystander who perceives a line learns nothing from it unless the story says so.
+In Chord, `after hearing <phrase-key>` asks the service whether the clause's owner perceived a line, by seeing the speaker or by hearing the words, and `make <character> know <topic>` gives a character knowledge. A bystander who perceives a line learns nothing from it unless the story says so.
 
 ### Story Integration Example
 
@@ -739,7 +754,7 @@ roomTrait.requiresLight = false;
 
 A **system** is a rule over the whole world that answers one question for every entity and belongs to none of them: "may this mover take this way now?" (`TraversalBehavior.wayFor`), "can this actor see here?" (`VisibilityBehavior`). It lives in `packages/world-model/src/world/` as static functions over `WorldModel`, and it has **one home**: every mover (the walking player, a steered vehicle, a pushed thing, an NPC) and every action that asks the question reads that one answer, and none keeps a copy of the gates. The test for when a rule is a system: it is consulted by more than one mover, more than one action, or by both an action and a Chord condition. A structural test (`traversal-readers.test.ts`) enumerates the allowed readers of the raw data and fails on any other, so a second copy cannot creep back in.
 
-A system that the turn cycle runs lives in the engine or in a stdlib service the engine calls, not in `world-model` (ADR-379 D3). **Perception** is one: "what does this actor perceive of this event?" is answered by `PerceptionService.perceive` in stdlib, for the player and every NPC (see [Perception System](#perception-system)). `perception-readers.test.ts` in stdlib lists every file that still decides this for itself, each with the issue that will move it, and fails when a file not on the list starts to.
+A system that the turn cycle runs lives in the engine or in a stdlib service the engine calls, not in `world-model` (ADR-379 D3). **Perception** is one: "what does this actor perceive of this event?" is answered by `PerceptionService.perceive` in stdlib, for the player and every NPC (see [Perception System](#perception-system)). **Hearing** is a system over the world, so it lives in `world-model`: "does this sound reach this hearer, and how clearly?" is answered by `HearingBehavior`, and "can this actor smell that?" by `SmellBehavior` beside it. `perception-readers.test.ts` in stdlib lists every file that still works out perception, hearing or smell for itself, each with the issue that will move it, and fails when a file not on the list starts to.
 
 ## Capability Dispatch (ADR-090)
 
