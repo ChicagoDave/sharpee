@@ -104,7 +104,7 @@ import type { PatternElement } from '@sharpee/if-domain';
 import { CHARACTER_MANIFEST } from './character-manifest.js';
 import { nearest } from './edit-distance.js';
 import { removedFormMessage } from './removed-forms.js';
-import { assignClauseIds } from './clause-ids.js';
+import { assignClauseIds, assignRowIds } from './clause-ids.js';
 import { normalizeTopic } from './analyzer/topic.js';
 import { requiresOrderViolations, type OrderViolation } from './analyzer/requires.js';
 import { windToIR } from './analyzer/sailing.js';
@@ -170,6 +170,7 @@ import {
   IRFeelsEntry,
   IRGoalDef,
   IRGoalStep,
+  IRSayEntry,
   IRPerformSlots,
   IRInfluenceDef,
   IRKnowsEntry,
@@ -476,6 +477,12 @@ export interface Scope {
   dialogue?: boolean;
   /** What fires the body being read, recorded on each phrase use in it (ADR-415 D9). */
   firedBy?: IRPhraseFiredBy;
+  /**
+   * Set on a condition that chooses what a character says in a line that can
+   * be held (ADR-421 D4): the character. `is asked` holds only there, and
+   * only about them.
+   */
+  heldLineSpeaker?: EntitySymbol | null;
 }
 
 const TOP_SCOPE: Scope = { owner: null, fields: null, slots: null, ownStates: null, scoreOwner: null, inEach: false };
@@ -2685,8 +2692,18 @@ export class Analyzer {
       }
 
       const scope: Scope = { ...entityScope(sym), dialogue: true };
+      const axes = this.phraseAxesFor(owner);
       const rows: IRInitiativeRow[] = [];
+      const heads: string[][] = [];
       for (const row of decl.rows) {
+        // ADR-421 D2: a priority orders lines, and this row has none.
+        if (row.priority && !holdsPhraseLine(row.body)) {
+          this.diagnostics.error(
+            'analysis.initiative-priority-silent',
+            `This row says nothing, so a priority has no effect on it. Remove \`${row.priority.word}\`.`,
+            row.priority.span,
+          );
+        }
         // A suppression cannot also speak: `hold their tongue` is the
         // row's only statement, or an error.
         if (row.body.some((s) => s.kind === 'hold-tongue') && row.body.length > 1) {
@@ -2699,16 +2716,22 @@ export class Analyzer {
         }
         const occasion: IRInitiativeRow['occasion'] =
           row.head.kind === 'act' ? { kind: 'act', action: row.head.action } : { kind: row.head.kind };
-        rows.push({
+        const lowered: IRInitiativeRow = {
+          id: '', // assigned below, once every head is known
           occasion,
+          ...(row.priority ? { priority: row.priority.word } : {}),
           condition: row.condition ? this.resolveCondition(row.condition, scope) : null,
           body: row.body.map((s, j) =>
-            this.resolveStatement(s, scope, `initiative.${ownerId}.row-${rows.length}.${j}`),
+            this.resolveStatement(s, heldLineScope(s, scope, sym), `initiative.${ownerId}.row-${rows.length}.${j}`),
           ),
           span: row.span,
-        });
+        };
+        rows.push(lowered);
+        heads.push(row.headWords);
+        this.checkPhraseExclusivity(lowered, axes);
         this.checkPhaseOrder(row.body, { ended: null });
       }
+      assignRowIds(rows, heads, ownerId);
       owner.initiative = rows;
     }
   }
@@ -2766,6 +2789,9 @@ export class Analyzer {
       const keyOf = (part: string): string => `conversation.${ownerId}.${decl.name}.${part}`;
       const lowerBody = (body: Statement[], part: string): IRStatement[] =>
         body.map((s, j) => this.resolveStatement(s, scope, `${keyOf(part)}.${j}`));
+      // ADR-421 D4: a beat's line, and the conclusion's, can be held.
+      const lowerSpokenBody = (body: Statement[], part: string): IRStatement[] =>
+        body.map((s, j) => this.resolveStatement(s, heldLineScope(s, scope, sym), `${keyOf(part)}.${j}`));
 
       // The `about` filter — the exchange-answer lowering: entity tier
       // resolves to a world id; the text tier carries its spellings.
@@ -2784,7 +2810,7 @@ export class Analyzer {
         this.checkPhaseOrder(beat.body, { ended: null });
         return {
           condition: beat.condition ? this.resolveCondition(beat.condition, scope) : null,
-          body: lowerBody(beat.body, `beat-${i}`),
+          body: lowerSpokenBody(beat.body, `beat-${i}`),
           span: beat.span,
         };
       });
@@ -2792,13 +2818,14 @@ export class Analyzer {
       const conversation: IRConversation = {
         name: decl.name,
         ...(decl.strength ? { strength: decl.strength } : {}),
+        ...(decl.priority ? { priority: decl.priority.word } : {}),
         ...(filter ? { filter } : {}),
         ...(decl.opensWhen ? { opensWhen: this.resolveCondition(decl.opensWhen, scope) } : {}),
         beats,
         ...(decl.onParting ? { onParting: lowerBody(decl.onParting, 'parting') } : {}),
         ...(decl.onResuming ? { onResuming: lowerBody(decl.onResuming, 'resuming') } : {}),
         ...(decl.onRefusing ? { onRefusing: lowerBody(decl.onRefusing, 'refusing') } : {}),
-        conclusion: lowerBody(decl.conclusion ?? [], 'conclusion'),
+        conclusion: lowerSpokenBody(decl.conclusion ?? [], 'conclusion'),
         span: decl.span,
       };
       for (const body of [decl.onParting, decl.onResuming, decl.onRefusing, decl.conclusion]) {
@@ -2807,6 +2834,7 @@ export class Analyzer {
 
       const axes = this.phraseAxesFor(owner);
       for (const beat of conversation.beats) this.checkPhraseExclusivity(beat, axes);
+      this.checkPhraseExclusivity({ body: conversation.conclusion }, axes);
 
       (owner.conversations ??= []).push(conversation);
     }
@@ -2943,14 +2971,19 @@ export class Analyzer {
    * mood word is reachable through both reads — the builder drops any
    * cross-axis collision, and we pre-filter the platform adjectives.
    */
-  private phraseAxesFor(owner: IREntity): SingleValuedAxes {
+  private phraseAxesFor(owner: Pick<IREntity, 'states'>): SingleValuedAxes {
     const platformAdjectives = new Set<string>([...STATE_ADJECTIVES, 'dark']);
-    return buildSingleValuedAxes({
+    const axes = buildSingleValuedAxes({
       mood: [...CHARACTER_MANIFEST.moods, ...this.customMoods.keys()],
       band: CHARACTER_MANIFEST.pressureBands,
       threat: CHARACTER_MANIFEST.threats,
       'entity-state': owner.states.filter((s) => !platformAdjectives.has(s)),
     });
+    // ADR-421 D4: whoever is asked for a held line is interrupted. A state
+    // the person declares under either word is that state, and says nothing
+    // about the other.
+    const declaresEither = owner.states.some((s) => HELD_LINE_WORDS.has(s));
+    return declaresEither ? axes : { ...axes, implies: new Map([['asked', 'interrupted']]) };
   }
 
   /**
@@ -2967,37 +3000,58 @@ export class Analyzer {
     const phrases = row.body.filter(
       (s): s is Extract<IRStatement, { kind: 'phrase' }> => s.kind === 'phrase',
     );
-    const defaults = phrases.filter((p) => !p.stmtWhen);
-    for (let i = 1; i < defaults.length; i++) {
-      this.diagnostics.error(
-        'analysis.phrase-overlap',
-        `This row already has an unconditional response \`${defaults[0].phraseKey}\` (line ${defaults[0].span?.line}) — one default per row; give \`${defaults[i].phraseKey}\` a \`when\`.`,
-        defaults[i].span,
-      );
-    }
-    // The default is "when no conditional line matches" — order-free
-    // semantics, but the runtime resolves first-in-order, so the default
-    // must sit last or it would shadow a matched conditional line.
+    const name = (choice: LineChoice): string => choice.name;
+    this.reportChoiceOverlaps(
+      phrases.map((p) => ({ name: `\`${p.phraseKey}\``, condition: p.stmtWhen ?? null, span: p.span })),
+      axes,
+      {
+        // The default is "when no conditional line matches" — order-free
+        // semantics, but the runtime resolves first-in-order, so the default
+        // must sit last or it would shadow a matched conditional line.
+        secondDefault: (first, second) =>
+          `This row already has an unconditional response ${name(first)} (line ${first.span.line}) — one default per row; give ${name(second)} a \`when\`.`,
+        defaultNotLast: (choice, next) =>
+          `The unconditional response ${name(choice)} must be the row's last line — written here it would shadow ${name(next)} even when its \`when\` matches.`,
+        bothHold: (first, second) =>
+          `${name(first)} (line ${first.span.line}) and ${name(second)} can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, \`feels\`) or add a \`not\`; for deliberate variety, use \`or\`-separated variants inside one phrase.`,
+      },
+    );
+  }
+
+  /**
+   * The same rule for a `say` list (ADR-421 D4), with its own messages: the
+   * entry to say is never decided by the order the entries are written in.
+   */
+  private checkSayList(entries: readonly IRSayEntry[], speaker: EntitySymbol): void {
+    this.reportChoiceOverlaps(
+      entries.map((e) => ({ name: e.kind === 'phrase' ? `\`${e.phraseKey}\`` : '`hold their tongue`', condition: e.condition, span: e.span })),
+      this.phraseAxesFor(speaker),
+      {
+        secondDefault: (first, second) =>
+          `This list already has an entry with no \`when\`: ${first.name}, at line ${first.span.line}. Give ${second.name} a \`when\`, or remove one of them.`,
+        defaultNotLast: (choice, _next, last) => `${choice.name} has no \`when\`, so it must be the last entry. Move it below ${last.name}.`,
+        bothHold: (first, second) =>
+          `${first.name} (line ${first.span.line}) and ${second.name} can apply at the same time, so the story cannot tell which one to say. Change one \`when\` so that only one of them can be true, for example with \`not\`.`,
+      },
+    );
+  }
+
+  /** Report every way a set of choices leaves more than one open, as `analysis.phrase-overlap`. */
+  private reportChoiceOverlaps(choices: readonly LineChoice[], axes: SingleValuedAxes, say: ChoiceOverlapMessages): void {
+    const report = (message: string, span: Span): void => {
+      this.diagnostics.error('analysis.phrase-overlap', message, span);
+    };
+    const defaults = choices.filter((c) => !c.condition);
+    for (const extra of defaults.slice(1)) report(say.secondDefault(defaults[0], extra), extra.span);
     if (defaults.length === 1) {
-      const defaultIndex = phrases.indexOf(defaults[0]);
-      const shadowed = phrases.find((p, i) => i > defaultIndex && p.stmtWhen);
-      if (shadowed) {
-        this.diagnostics.error(
-          'analysis.phrase-overlap',
-          `The unconditional response \`${defaults[0].phraseKey}\` must be the row's last line — written here it would shadow \`${shadowed.phraseKey}\` even when its \`when\` matches.`,
-          defaults[0].span,
-        );
-      }
+      const after = choices.slice(choices.indexOf(defaults[0]) + 1);
+      if (after.length > 0) report(say.defaultNotLast(defaults[0], after[0], after[after.length - 1]), defaults[0].span);
     }
-    const conditional = phrases.filter((p) => p.stmtWhen);
+    const conditional = choices.filter((c) => c.condition);
     for (let i = 0; i < conditional.length; i++) {
       for (let j = i + 1; j < conditional.length; j++) {
-        if (!provablyDisjoint(conditional[i].stmtWhen!, conditional[j].stmtWhen!, axes)) {
-          this.diagnostics.error(
-            'analysis.phrase-overlap',
-            `\`${conditional[i].phraseKey}\` (line ${conditional[i].span?.line}) and \`${conditional[j].phraseKey}\` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, \`feels\`) or add a \`not\`; for deliberate variety, use \`or\`-separated variants inside one phrase.`,
-            conditional[j].span,
-          );
+        if (!provablyDisjoint(conditional[i].condition!, conditional[j].condition!, axes)) {
+          report(say.bothHold(conditional[i], conditional[j]), conditional[j].span);
         }
       }
     }
@@ -5672,6 +5726,8 @@ export class Analyzer {
         vehicles: this.vehicles,
         expanses: this.expanses,
         resolveCondition: (cond, scope) => this.resolveCondition(cond, scope),
+        playableIds: () => this.playableIds(),
+        checkSayList: (entries, speaker) => this.checkSayList(entries, speaker),
         suggestText: (input, candidates) => this.suggestText(input, candidates),
         requirePhrase: (key, nameSpan, thing) => this.requirePhrase(key, nameSpan, { thing }),
         routeProfileComposition: (comp, isPerson, entityName, isDuplicate) =>
@@ -9042,6 +9098,12 @@ export class Analyzer {
           ? this.declaredStateUnion()
           : subjectEntity?.states ?? (subject.kind === 'it' ? scope.ownStates ?? this.declaredStateUnion() : []);
       if (validStates.includes(word)) return { kind: 'symbol', name: word };
+      // ADR-421 D4/D6: whether a person's line is held, and whether the
+      // player has just asked for it.
+      if (HELD_LINE_WORDS.has(word)) {
+        this.checkHeldLineWord(word, subject, scope, span);
+        return { kind: 'symbol', name: word };
+      }
       if (TRAIT_ADJECTIVES.has(word)) return { kind: 'symbol', name: word };
       // State adjectives (ratchet D1): read live from world trait state.
       if (STATE_ADJECTIVES.has(word)) return { kind: 'symbol', name: word };
@@ -9063,6 +9125,38 @@ export class Analyzer {
       return { kind: 'symbol', name: word };
     }
     return this.resolveValue(expr, scope);
+  }
+
+  /**
+   * The gates of `is interrupted` and `is asked` (ADR-421 D4, D6). A subject
+   * known only when the story runs (a trait's `it`, `the match`) is let
+   * through for `interrupted`, which is false of anything with no lines.
+   */
+  private checkHeldLineWord(word: string, subject: IRValue, scope: Scope, span: Span): void {
+    const sym = subject.kind === 'entity' ? this.byId.get(subject.id) ?? null : subject.kind === 'it' ? scope.owner : null;
+    if (word === 'asked') {
+      const speaker = scope.heldLineSpeaker;
+      if (!speaker) {
+        this.diagnostics.error(
+          'analysis.asked-outside-line',
+          '`is asked` can be used only where a character\'s line is chosen: in a list under `say`, or on a `phrase` line of a `define initiative` row or of a conversation\'s `beat:` or `conclusion:`.',
+          span,
+        );
+      } else if (sym?.id !== speaker.id) {
+        this.diagnostics.error(
+          'analysis.asked-not-speaker',
+          `\`is asked\` can be used only about the character who is speaking, and here that is \`${entityDisplayName(speaker)}\`.`,
+          span,
+        );
+      }
+      return;
+    }
+    const playable = this.playableIds();
+    if (subject.kind === 'player' || (sym !== null && playable.length === 1 && playable[0] === sym.id)) {
+      this.diagnostics.error('analysis.interrupted-player', 'The player is never interrupted, so this is never true.', span);
+    } else if (sym !== null && !isPersonDecl(sym.decl)) {
+      this.diagnostics.error('analysis.interrupted-not-person', `\`${entityDisplayName(sym)}\` is not a person, so it is never interrupted.`, span);
+    }
   }
 
   /**
@@ -9467,6 +9561,50 @@ export class Analyzer {
  * the passes it reads from; `analysisPassOrderViolations` checks the order.
  */
 export const ANALYSIS_PASSES: ReadonlyArray<AnalysisPass> = Analyzer.PASSES;
+
+/** The words after `is` that read a held line (ADR-421): a declared state of the same name comes first. */
+const HELD_LINE_WORDS: ReadonlySet<string> = new Set(['interrupted', 'asked']);
+
+/** One of the things a character may say, for the check that only one can apply. */
+interface LineChoice {
+  /** The phrase name, or the statement's words, in backticks. */
+  name: string;
+  /** Null for the one that covers every other case. */
+  condition: IRCondition | null;
+  span: Span;
+}
+
+/** What each kind of overlap is called where the choices stand. */
+interface ChoiceOverlapMessages {
+  secondDefault(first: LineChoice, second: LineChoice): string;
+  /** `next` follows the default directly; `last` is the end of the list. */
+  defaultNotLast(choice: LineChoice, next: LineChoice, last: LineChoice): string;
+  bothHold(first: LineChoice, second: LineChoice): string;
+}
+
+/** Whether a body has a `phrase` line anywhere in it, a `select`'s arms and the other blocks included. */
+function holdsPhraseLine(body: readonly Statement[]): boolean {
+  return body.some((stmt) => {
+    switch (stmt.kind) {
+      case 'phrase':
+        return true;
+      case 'select-on':
+        return stmt.arms.some((arm) => holdsPhraseLine(arm.body));
+      case 'select-strategy':
+        return stmt.alternatives.some((alternative) => holdsPhraseLine(alternative));
+      case 'ordinal':
+      case 'each':
+        return holdsPhraseLine(stmt.body);
+      default:
+        return false;
+    }
+  });
+}
+
+/** The scope of a statement in a row or beat: a `phrase` line there can be held, so its `when` may read `is asked`. */
+function heldLineScope(stmt: Statement, scope: Scope, speaker: EntitySymbol | null): Scope {
+  return stmt.kind === 'phrase' ? { ...scope, heldLineSpeaker: speaker } : scope;
+}
 
 /** Where a phrase name's line stands: what `requirePhrase` needs beyond the name. */
 interface PhraseSite {

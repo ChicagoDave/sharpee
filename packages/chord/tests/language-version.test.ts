@@ -332,7 +332,12 @@ const PINNED = {
   // gains `audible`, and `can` takes `hear`. `acute-hearing` and `use
   // action-sounds` are vocabulary, not productions. All additive; the 4.4.0
   // pin re-recorded.
-  ebnfSha256: 'c1244704a3675fa08848ffc657d55e076c8e67ecbd9cec396e058cd026b30425',
+  // Re-pinned 2026-12-25 (session 8bec5d, ADR-421 D2 to D4): `create-line`
+  // gains `interrupts-line`, `goal-line` gains the `say` list with
+  // `say-entry`, and `priority-word` stands on `initiative-row` and
+  // `define-conversation`. `interrupted` and `asked` are vocabulary after
+  // `is`. All additive; the 4.4.0 pin re-recorded.
+  ebnfSha256: '56fd4f9da2d74603166839c3a6443ac22078026252bde354511ff01b069de14b',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

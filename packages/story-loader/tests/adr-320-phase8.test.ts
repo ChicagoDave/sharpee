@@ -270,7 +270,7 @@ describe('Phase 8 initiative runner — a forcing `on <act>` row seizes a witnes
     expect(l.sounds.filter((s) => s.content?.messageId === 'bram-condemns').map((s) => s.ofEvent)).toEqual([
       events.find((e) => e.type === 'character.scene.utterance')!.id,
     ]);
-    expect(l.world.getStateValue('chord.occurrence.initiative.bram.0')).toBe(1);
+    expect(l.world.getStateValue('chord.occurrence.row.bram.initiative.on-harm')).toBe(1);
   });
 
   it('no forcing row for the occasion: nothing seizes, nothing opens', () => {

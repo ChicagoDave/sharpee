@@ -72,6 +72,20 @@ describe('Phase 5 — IR→world id translation through the one seam', () => {
     expect(applied.goalDefs?.[0].steps[0]).toMatchObject({ type: 'seek', target: 'w-knife', from: 'w-kitchen' });
   });
 
+  it('a `say` step of one phrase is lowered, and a list is refused until it is run (ADR-421 D4)', () => {
+    const step = (say: string) => {
+      const result = compile(SOURCE.replace('    seek the kitchen knife in the Kitchen\n', say) + '\ndefine phrase one\n  One.\nend phrase\n');
+      expect(result.diagnostics.filter((d) => d.severity === 'error')).toEqual([]);
+      const maid = result.ir.entities.find((e) => e.id === 'maid')!;
+      const npc = new WorldModel().createEntity('Maid', 'actor');
+      return applyCompiledCharacter(npc, maid.character!, { resolveEntityId: (id) => WORLD_IDS[id] }).goalDefs![0].steps![0];
+    };
+    expect(step('    say one to the Duke\n')).toEqual({ type: 'say', messageId: 'one', target: 'w-duke' });
+    for (const list of ['phrase one when the Maid is interrupted', 'hold their tongue', 'hold their tongue when the Maid is interrupted\n      phrase one']) {
+      expect(() => step(`    say to the Duke:\n      ${list}\n`)).toThrow(/not run yet \(ADR-421\)/);
+    }
+  });
+
   it('identity default: without a resolver, IR ids pass through unchanged', () => {
     const applied = applyMaid();
     expect(Object.keys(applied.trait.dispositions)).toEqual(['duke']);

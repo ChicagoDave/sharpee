@@ -598,15 +598,14 @@ export class DialogueSection {
       );
       if (!answer || answer.authored !== 'forces') return undefined;
 
-      const rowIndex = rows.indexOf(answer.row);
       return this.deliverSeizureBody(
         world,
         owner,
         participantId,
         answer.row.body,
-        `${CHORD_OCCURRENCE_PREFIX}initiative.${owner.id}.${rowIndex}`,
+        `${CHORD_OCCURRENCE_PREFIX}row.${answer.row.id}`,
         audienceId,
-        String(rowIndex),
+        answer.row.id,
       );
     };
   }
@@ -650,7 +649,8 @@ export class DialogueSection {
       if (line.say.kind !== 'phrase') return undefined; // lists arrive with their lowering (ADR-421)
       const { messageId } = line.say;
       const owner = this.irOwnerOf(speakerId);
-      const row = line.source.kind === 'reaction' ? owner?.initiative?.[Number(line.source.rowId)] : undefined;
+      const { source } = line;
+      const row = source.kind === 'reaction' ? owner?.initiative?.find((r) => r.id === source.rowId) : undefined;
       if (!owner || !row) return { messageId, params: lineParams(speakerId, messageId), events: [] };
 
       const audienceId =

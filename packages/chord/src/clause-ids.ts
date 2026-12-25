@@ -14,7 +14,8 @@
  *
  * Public interface: {@link ClauseHeadWords}, {@link clauseHeadWordsOf},
  * {@link clauseHeadId}, {@link spokenClauseHead}, {@link clauseIdOf},
- * {@link clauseOrdinalOf}, {@link assignClauseIds}, {@link assignSelectIds}.
+ * {@link clauseOrdinalOf}, {@link assignClauseIds}, {@link assignSelectIds},
+ * {@link assignRowIds}.
  * Owner context: `@sharpee/chord` (browser-safe; imports nothing from the
  * platform). Published on its own subpath, `@sharpee/chord/clause-ids`, so
  * the browser-bundled assertion core can compose a clause key without
@@ -24,6 +25,7 @@
  * - ADR-388 D2 — head-derived clause ids, `#n` among identical heads,
  *   select ids under the clause id.
  * - ADR-388 D7 — the spoken form the pin grammar reads.
+ * - ADR-421 — an `initiative` row is named the same way, from its head.
  * - ADR-289 D2 — the select id is never bare digits and is a strict prefix
  *   of every per-owner key.
  */
@@ -214,4 +216,29 @@ export function assignSelectIds(body: IRStatement[], prefix: string): void {
     }
   };
   walk(body);
+}
+
+/**
+ * Give every `initiative` row of one person its id:
+ * `<owner>.initiative.<head>`, the head's words joined with hyphens, and
+ * `#1`, `#2`, … in source order when several rows have the same head.
+ * Mutates `id` on each row.
+ *
+ * @param rows the person's rows, in source order
+ * @param heads each row's head as written, occasion and `when`, in the same order
+ * @param ownerId the person's IR id
+ */
+export function assignRowIds(rows: Array<{ id: string }>, heads: ReadonlyArray<readonly string[]>, ownerId: string): void {
+  const names = heads.map((words) => words.join('-').toLowerCase().replace(/\s+/g, '-'));
+  const counts = new Map<string, number>();
+  for (const name of names) counts.set(name, (counts.get(name) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  rows.forEach((row, index) => {
+    const name = names[index];
+    row.id = `${ownerId}.initiative.${name}`;
+    if ((counts.get(name) ?? 0) < 2) return;
+    const ordinal = (seen.get(name) ?? 0) + 1;
+    seen.set(name, ordinal);
+    row.id += `#${ordinal}`;
+  });
 }

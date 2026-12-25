@@ -125,6 +125,22 @@ end exchange
     expect(linesIn((await strikeCara(game)).text)).toEqual(['"William objects."', '"Alice objects. Well?"']);
   });
 
+  it('a row is counted in a save under its head, and not under its place in the block (ADR-388 D2)', async () => {
+    const rows = `
+define initiative for Alice
+  on dropping:
+    phrase alice-is-glad
+  on harm, when Alice is calm:
+    phrase alice-objects
+end initiative
+`;
+    const game = await bootTurns(parlor(person('Alice') + person('Cara')) + rows);
+    const key = 'chord.occurrence.row.alice.initiative.on-harm-when-alice-is-calm';
+    expect(game.world.getStateValue(key)).toBeUndefined();
+    expect(linesIn((await strikeCara(game)).text)).toEqual(['"Alice objects. Well?"']);
+    expect(game.world.getStateValue(key)).toBe(1);
+  });
+
   it('a claim is recorded when the line that makes it is said, not while it waits', async () => {
     const source = parlor(
       person('Alice', goal('alice-speaks', 'high', 'the player')).replace('  mood calm\n', '  mood calm\n  thinks the culprit is William, certain\n')

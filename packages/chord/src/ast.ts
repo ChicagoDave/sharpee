@@ -790,6 +790,8 @@ export interface DefineConversation {
   owner: NameRef;
   /** Header comma-modifier; null = the runtime derives strength from intent. */
   strength: StrengthWord | null;
+  /** The priority word after the strength (ADR-421 D2); null when unwritten, which counts as `medium`. */
+  priority: PriorityWord | null;
   /** The `about <topic-keys>` filter; null when the line is absent. */
   about: TopicRow['filter'] | null;
   /** The `opens when <condition>` NPC-opened entry; null when absent. */
@@ -844,6 +846,10 @@ export interface DefineInitiative {
 export interface InitiativeRow {
   kind: 'initiative-row';
   head: InitiativeHead;
+  /** The head's words as written, without the priority: what the row's id is made from (ADR-388 D2). */
+  headWords: string[];
+  /** The priority word after the occasion (ADR-421 D2); null when unwritten, which counts as `medium`. */
+  priority: PriorityWord | null;
   /** The `, when <condition>` refinement; null = the occasion alone. */
   condition: ConditionNode | null;
   body: Statement[];
@@ -1101,6 +1107,8 @@ export interface CreateDecl {
   influences: InfluenceDecl[];
   /** `resists <influence>[, except from <ref>]` lines (ADR-310 D9). */
   resists: ResistsDecl[];
+  /** `interrupts <person>` lines (ADR-421 D3), one for each person interrupted. */
+  interrupts: InterruptsDecl[];
   /** `temperament …` binding lines (ADR-318 D3/D7). */
   temperaments: TemperamentDecl[];
   /** `never <category> [scope][, except …]` principle lines (ADR-318 D4). */
@@ -1183,6 +1191,12 @@ export interface TemperamentDecl {
   span: Span;
 }
 
+/** A priority word where it was written: `critical`, `high`, `medium` or `low`. */
+export interface PriorityWord {
+  word: string;
+  span: Span;
+}
+
 /** One `<force> over <force>` ordering pair (ADR-318 D3) — force words resolve in the analyzer. */
 export interface ForcePairDecl {
   first: { word: string; span: Span };
@@ -1220,10 +1234,29 @@ export type GoalStepDecl =
   | { kind: 'wait-for'; condition: ConditionNode; span: Span }
   | { kind: 'move-to'; target: NameRef; span: Span }
   | { kind: 'act'; phraseKey: string; nameSpan: Span; span: Span }
-  | { kind: 'say'; phraseKey: string; nameSpan: Span; target: NameRef | null; span: Span }
+  | { kind: 'say'; target: NameRef | null; entries: SayEntryDecl[]; span: Span }
   | { kind: 'give'; item: NameRef; target: NameRef; span: Span }
   | { kind: 'drop'; item: NameRef; in: NameRef | null; span: Span }
   | { kind: 'perform'; words: Array<{ text: string; span: Span }>; span: Span };
+
+/**
+ * One entry of a `say` step (ADR-421 D4). `say <phrase> to <person>` on one
+ * line is a list of one phrase with no condition.
+ */
+export type SayEntryDecl =
+  | { kind: 'phrase'; phraseKey: string; nameSpan: Span; condition: ConditionNode | null; span: Span }
+  | { kind: 'hold-tongue'; condition: ConditionNode | null; span: Span };
+
+/**
+ * One `interrupts <person> [while <condition>][:]` line (ADR-421 D3), with
+ * the phrase the interrupter cuts in with when the line has one.
+ */
+export interface InterruptsDecl {
+  target: NameRef;
+  condition: ConditionNode | null;
+  cutIn: { phraseKey: string; nameSpan: Span } | null;
+  span: Span;
+}
 
 /**
  * An `influence` block (ADR-310 D9): author-invented name, mode and range

@@ -145,8 +145,15 @@ function mapGoalStep(step: IRGoalStep, resolve: ResolveEntityId, resolveAction: 
       return { type: 'moveTo', target: resolve(step.target) };
     case 'act':
       return { type: 'act', messageId: step.phraseKey };
-    case 'say':
-      return { type: 'say', messageId: step.phraseKey, ...(step.target !== undefined ? { target: resolve(step.target) } : {}) };
+    case 'say': {
+      const [only] = step.phrases;
+      if (step.phrases.length !== 1 || only.kind !== 'phrase' || only.condition !== null) {
+        // ADR-421 Phase 5 lowers these. Saying the wrong entry, or none,
+        // would be silent, so the story is refused until then.
+        throw new Error('This story has a list of phrases under `say`, which is not run yet (ADR-421).');
+      }
+      return { type: 'say', messageId: only.phraseKey, ...(step.target !== undefined ? { target: resolve(step.target) } : {}) };
+    }
     case 'give':
       return { type: 'give', item: resolve(step.item), target: resolve(step.target) };
     case 'drop':

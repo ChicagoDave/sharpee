@@ -131,3 +131,69 @@ Known failures, all in the baseline: ten in Dungeo's unit transcripts (eleven wh
 ---
 
 **Progressive update**: session completed 2026-12-25 04:10 — first and only write: Phases 2 and 3 of ADR-421
+
+## Activity Log (auto-captured)
+```
+[09:23:50] BUILD: Build passed — npx tsc --noEmit; echo "exit $?"; grep -hiE '"(Tests (passed|failed))|BUILD:|"ki
+[09:27:18] EDIT: File written — packages/character/src/conversation/who-speaks.ts
+[09:27:18] EDIT: File edited — packages/world-model/src/traits/character-model/character-vocabulary.ts
+[09:27:18] EDIT: File changed via Bash — packages/character/src/apply.ts
+[09:27:18] EDIT: File changed via Bash — packages/character/src/character-builder.ts
+[09:27:18] EDIT: File changed via Bash — packages/character/src/conversation/index.ts
+[09:27:18] EDIT: File changed via Bash — packages/character/src/conversation/who-speaks.ts
+[09:27:19] EDIT: File changed via Bash — packages/character/src/index.ts
+[09:27:19] EDIT: File changed via Bash — packages/character/src/tick-phases.ts
+[09:27:19] EDIT: File changed via Bash — packages/character/tests/character-builder.test.ts
+[09:27:19] EDIT: File changed via Bash — packages/world-model/src/traits/character-model/character-vocabulary.ts
+[09:27:19] EDIT: File changed via Bash — packages/world-model/src/traits/character-model/characterModelTrait.ts
+[09:27:19] EDIT: File changed via Bash — packages/world-model/tests/unit/traits/character-model.test.ts
+[09:27:19] EDIT: File written — packages/character/tests/conversation/who-speaks.test.ts
+[09:27:28] EDIT: File changed via Bash — packages/character/tests/conversation/who-speaks.test.ts
+[09:32:27] EDIT: File changed via Bash — docs/work/who-speaks-first/plan.md
+[09:39:36] EDIT: File changed via Bash — packages/character/src/conversation/conversation-marker.ts
+[09:39:36] EDIT: File changed via Bash — packages/character/src/conversation/scene-binding.ts
+[09:39:36] EDIT: File changed via Bash — packages/character/src/conversation/selector.ts
+[09:39:36] EDIT: File changed via Bash — packages/character/src/goals/goal-activation.ts
+[09:39:36] EDIT: File changed via Bash — packages/character/src/goals/goal-sub-step.ts
+[09:39:36] EDIT: File changed via Bash — packages/character/src/propagation/propagation-sub-step.ts
+[09:39:36] EDIT: File changed via Bash — packages/character/src/tick-support.ts
+[09:39:36] EDIT: File changed via Bash — packages/world-model/src/capabilities/index.ts
+[09:39:36] EDIT: File changed via Bash — packages/world-model/src/capabilities/scene-runtime-binding.ts
+[09:41:53] EDIT: File changed via Bash — packages/character/src/conversation/interruptions-sub-step.ts
+[09:41:53] EDIT: File changed via Bash — packages/character/src/conversation/reactions-sub-step.ts
+[09:41:53] EDIT: File changed via Bash — packages/character/src/conversation/ready-lines.ts
+[09:41:53] EDIT: File changed via Bash — packages/character/src/conversation/scene-sub-step.ts
+[09:41:53] EDIT: File changed via Bash — packages/character/src/conversation/scene-talk.ts
+[09:41:53] EDIT: File changed via Bash — packages/character/src/conversation/speech-sub-step.ts
+[09:41:53] EDIT: File changed via Bash — packages/character/src/conversation/tellers-sub-step.ts
+[09:41:53] EDIT: File changed via Bash — packages/character/src/conversation/threads-sub-step.ts
+[09:42:56] EDIT: File changed via Bash — packages/story-loader/src/build/characters.ts
+[09:42:56] EDIT: File changed via Bash — packages/story-loader/src/runtime.ts
+[09:42:56] EDIT: File changed via Bash — packages/story-loader/src/runtime/conversation-threads.ts
+[09:42:56] EDIT: File changed via Bash — packages/story-loader/src/runtime/dialogue.ts
+[09:45:02] EDIT: File changed via Bash — packages/character/tests/conversation/selector.test.ts
+[09:45:02] EDIT: File changed via Bash — packages/character/tests/tick-phases/character-model-phase.test.ts
+[09:45:02] EDIT: File changed via Bash — packages/character/tests/tick-phases/scene-sub-step.test.ts
+[09:45:02] EDIT: File changed via Bash — packages/character/tests/tick-phases/sub-step-order.test.ts
+[09:45:02] EDIT: File changed via Bash — packages/character/tests/tick-phases/who-speaks-tick.test.ts
+[09:45:02] EDIT: File changed via Bash — packages/story-loader/tests/adr-401-hearing-is-authored.test.ts
+[09:45:03] EDIT: File changed via Bash — packages/story-loader/tests/adr-421-who-speaks.test.ts
+[09:45:03] EDIT: File changed via Bash — packages/story-loader/tests/character-dialogue.test.ts
+[09:45:03] EDIT: File changed via Bash — packages/story-loader/tests/gh-275-subject-change-occasion.test.ts
+[09:50:15] EDIT: File changed via Bash — packages/story-loader/tests/adr-320-phase10-threads.test.ts
+[09:58:50] EDIT: File changed via Bash — packages/character/src/story-oracle.ts
+[09:58:50] EDIT: File changed via Bash — packages/stdlib/tests/unit/services/perception-readers.test.ts
+[09:58:50] EDIT: File changed via Bash — packages/story-loader/src/evaluator.ts
+[10:02:31] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/character.md
+[10:02:31] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[10:02:31] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[10:02:31] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[10:04:02] EDIT: File changed via Bash — docs/work/who-speaks-first/census-speech.md
+[10:08:02] EDIT: File changed via Bash — branch-stories/ides-of-march/ides-of-march.tests/298g68xi.json
+[10:08:02] EDIT: File changed via Bash — branch-stories/ides-of-march/ides-of-march.tests/ltq14g31.json
+[10:10:29] EDIT: File changed via Bash — docs/context/session-20261225-0323-who-speaks-first.md
+[10:12:31] TEST: Tests passed — 14 passed 156 passed
+[10:12:48] EDIT: File written — .commit-files
+[10:12:48] EDIT: File written — .commit-msg
+[10:12:52] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

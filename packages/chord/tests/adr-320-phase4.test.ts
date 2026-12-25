@@ -422,7 +422,7 @@ end initiative
 `).some((d) => d.code === 'analysis.initiative-host')).toBe(true);
   });
 
-  it('rejects unknown occasion heads and a comma not followed by `when`', () => {
+  it('rejects unknown occasion heads and a comma not followed by a priority or `when`', () => {
     expect(errorsOf(`define initiative for Will Kemp
   at dawn:
     phrase a-key
@@ -434,7 +434,7 @@ end initiative
     phrase a-key
       X.
 end initiative
-`).some((d) => d.code === 'parse.initiative-when')).toBe(true);
+`).some((d) => d.code === 'parse.initiative-priority')).toBe(true);
   });
 });
 

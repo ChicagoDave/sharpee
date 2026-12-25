@@ -18,6 +18,7 @@ import { requiresOrderViolations, type OrderViolation } from '../requires.js';
 import type { EntityLineBuilder } from './context.js';
 import { characterHostBuilder } from './character-host.js';
 import { characterLinesBuilder } from './character-lines.js';
+import { interruptsBuilder } from './interrupts.js';
 import { clausesBuilder } from './clauses.js';
 import { compositionsBuilder } from './compositions.js';
 import { countersBuilder } from './counters.js';
@@ -53,6 +54,7 @@ export const ENTITY_LINE_BUILDERS: ReadonlyArray<EntityLineBuilder> = [
   identityBuilder,
   characterHostBuilder,
   characterLinesBuilder,
+  interruptsBuilder,
   normativeLinesBuilder,
   hostGatesBuilder,
   placementBuilder,

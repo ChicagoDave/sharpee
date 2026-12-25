@@ -137,9 +137,9 @@ describe('GH #275: a player-made subject change seizes `when the subject changes
     const isRemark = (e: ISemanticEvent) =>
       e.type === 'character.scene.utterance' && (e.data as { messageId?: string }).messageId === 'aemilia-marks-the-turn';
     expect(l.tick(3).some(isRemark)).toBe(false);
-    expect(l.world.getStateValue('chord.occurrence.initiative.aemilia.0')).toBe(1);
+    expect(l.world.getStateValue('chord.occurrence.row.aemilia.initiative.when-the-subject-changes')).toBe(1);
     const events = l.tick(4);
-    expect(l.world.getStateValue('chord.occurrence.initiative.aemilia.0')).toBe(1);
+    expect(l.world.getStateValue('chord.occurrence.row.aemilia.initiative.when-the-subject-changes')).toBe(1);
 
     expect(events.filter(isRemark)).toHaveLength(1);
     expect(l.sounds.some((s) => s.content?.messageId === 'aemilia-marks-the-turn')).toBe(true);

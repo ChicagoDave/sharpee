@@ -31,6 +31,7 @@ describe('ENTITY_LINE_BUILDERS order', () => {
       'identity',
       'character-host',
       'character-lines',
+      'interrupts',
       'normative-lines',
       'host-gates',
       'placement',

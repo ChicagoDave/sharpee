@@ -18,7 +18,7 @@ function initiativeRow(
   body: IRStatement[],
   condition: IRInitiativeRow['condition'] = null,
 ): IRInitiativeRow {
-  return { occasion, condition, body, span: SPAN };
+  return { id: `owner.initiative.${occasion.kind}`, occasion, condition, body, span: SPAN };
 }
 
 const OPEN_FLOOR: SceneOccasion = { kind: 'open-floor', sceneId: 'scene-1' };

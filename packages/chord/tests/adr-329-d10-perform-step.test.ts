@@ -145,7 +145,7 @@ describe('a goal line in an action\'s own words lowers to a step (ADR-329 D10)',
     expect(stepsOf(['seek the player', 'conjure the key into the Vault', 'say wizard-gloats'])).toMatchObject([
       { kind: 'seek', target: 'player' },
       { kind: 'perform', action: 'conjuring' },
-      { kind: 'say', phraseKey: 'wizard-gloats' },
+      { kind: 'say', phrases: [{ kind: 'phrase', phraseKey: 'wizard-gloats', condition: null }] },
     ]);
   });
 });

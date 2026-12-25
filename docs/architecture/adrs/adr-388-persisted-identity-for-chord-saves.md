@@ -74,6 +74,8 @@ The rule, for every family in the table above and every family added later: the 
 
 *(As landed in Phase 2, 2026-10-29: every tail carries a marker word — `by`, `as`, `to`, `with` — so the id reads back without ambiguity when an actor's own id contains hyphens; the sound follows the action directly, since it is the action's object. The composer is `clauseHeadId` in `packages/chord/src/clause-ids.ts`, the one home for the shape.)*
 
+*(Added 2026-12-25, session 8bec5d, for ADR-421, by David's answer to Q4 of its plan: an `initiative` row is named the same way. Its id is `<owner>.initiative.<head>[#<n>]`, the head being the occasion and its `when` as written, without the priority word. A held reaction is saved under it, and the row's occurrence is counted at `chord.occurrence.row.<row-id>`, where it used the row's position. The composer is `assignRowIds` in the same file.)*
+
 - `<owner>` is the entity's IR id, or `story`. For a clause declared on a trait the compiler's id begins with `trait.<name>` (`trait.glowing.on-rubbing-by-player`), the prefix ADR-289 already used, so a trait's clause can never collide with an entity whose id is the trait's name; the compiler sees no carrier, and the loader keys the clause per carrier as `chord.occurrence.clause.<carrier-ir-id>.<trait-clause-id>`, so a trait clause still counts per composing entity as today.
 - `<kind>` is `on` or `after`; `<action>` is the gerund as written, or `every-turn`.
 - `<actor>` is `player`, or the named character's IR id; absent for `self` and `every-turn`. `<role>` is the role name for a role-bound head. `to-<value>`, `with-<counterpart>` and the sound name carry the ADR-371 D4, ADR-372 D1 and ADR-374 D6 tails when the head has them.

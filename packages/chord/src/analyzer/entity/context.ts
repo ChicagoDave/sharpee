@@ -65,6 +65,8 @@ import type {
   IRPlacement,
   IRPrincipleEntry,
   IRResistsEntry,
+  IRInterrupts,
+  IRSayEntry,
   IRScopeRef,
   IRSpreads,
   IRTextSource,
@@ -119,6 +121,7 @@ export interface EntityDraft {
   goals: IRGoalDef[];
   influences: IRInfluenceDef[];
   resists: IRResistsEntry[];
+  interrupts: IRInterrupts[];
   temperaments: IRTemperamentBinding[];
   principles: IRPrincipleEntry[];
   obligations: IRObligationEntry[];
@@ -199,6 +202,14 @@ export interface EntityBuildContext {
   /** Every `expanse` block's declaration, by entity id (ADR-376). */
   readonly expanses: ReadonlyMap<string, ExpanseDecl>;
   resolveCondition(cond: ConditionNode, scope: Scope): IRCondition;
+  /** The ids of the characters who may hold the player role, in file order. */
+  playableIds(): string[];
+  /**
+   * Check that a `say` list never leaves a choice open: one entry with no
+   * `when`, last, and no two entries that can both apply (ADR-421 D4).
+   * @param speaker whose list it is
+   */
+  checkSayList(entries: readonly IRSayEntry[], speaker: EntitySymbol): void;
   suggestText(input: string, candidates: string[]): string;
   /**
    * Check that a phrase name on a line resolves, and record the use.
@@ -285,6 +296,7 @@ export function newEntityDraft(decl: CreateDecl, sym: EntitySymbol | null, scope
     goals: [],
     influences: [],
     resists: [],
+    interrupts: [],
     temperaments: [],
     principles: [],
     obligations: [],
