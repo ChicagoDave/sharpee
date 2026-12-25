@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharpee English phrases</title>
+<style>
+:root { color-scheme: light dark; --bg:#f7f8f8; --panel:#fff; --ink:#1d2426; --soft:#5d6a6d; --line:#d5dcdd; --accent:#0b6670; --mark:#fff3cf; --bad:#a52a1c; --good:#2c6e3f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#15191a; --panel:#1d2324; --ink:#e4eaea; --soft:#9aa8aa; --line:#364042; --accent:#6cc5cf; --mark:#3b3419; --bad:#f0988b; --good:#8ccc9c; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, sans-serif; }
+button, input, select, textarea { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:5px 9px; }
+button { cursor:pointer; } button.main { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+header { position:sticky; top:0; z-index:2; background:var(--panel); border-bottom:1px solid var(--line); padding:10px 18px; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+h1 { font-size:17px; margin:0 12px 0 0; } #search { flex:1 1 200px; min-width:140px; }
+#status { color:var(--soft); margin-top:6px; font-size:13px; } #status.bad { color:var(--bad); }
+.layout { display:grid; grid-template-columns:210px minmax(0,1fr); }
+nav { position:sticky; top:var(--top,92px); height:calc(100vh - var(--top,92px)); overflow:auto; padding:12px 6px 30px 18px; border-right:1px solid var(--line); font-size:13px; }
+nav b { display:block; margin:12px 0 3px; } nav a { display:flex; justify-content:space-between; gap:8px; color:var(--ink); text-decoration:none; padding:2px 8px 2px 0; } nav a:hover { color:var(--accent); } nav span { color:var(--soft); font-variant-numeric:tabular-nums; }
+main { padding:4px 22px 60vh; max-width:1100px; }
+details.how { margin:14px 0; } details.how p { max-width:70ch; margin:8px 0; }
+section { scroll-margin-top:var(--top,92px); } h2 { font-size:17px; margin:28px 0 6px; } h2 small { color:var(--soft); font-weight:400; }
+.row { border-top:1px solid var(--line); padding:10px 0 12px 10px; border-left:3px solid transparent; content-visibility:auto; contain-intrinsic-size:auto 118px; }
+.row.changed { border-left-color:var(--accent); background:var(--mark); } .row.ok { border-left-color:var(--good); }
+.meta { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12.5px; color:var(--soft); margin-bottom:5px; } .meta code { color:var(--ink); overflow-wrap:anywhere; }
+textarea { width:100%; resize:vertical; font:14px/1.45 ui-monospace, Menlo, Consolas, monospace; display:block; field-sizing:content; }
+.shown { margin:6px 0; white-space:pre-wrap; font-family:Georgia, serif; font-size:16px; overflow-wrap:anywhere; }
+.was, .warn { font-size:13px; margin:4px 0; white-space:pre-wrap; overflow-wrap:anywhere; } .was { color:var(--soft); } .warn { color:var(--bad); }
+.tools { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; font-size:13.5px; } .tools input[type=text] { flex:1 1 180px; min-width:0; } .tools button { padding:3px 8px; }
+[hidden] { display:none !important; }
+@media (max-width:760px) { .layout { grid-template-columns:minmax(0,1fr); } nav { display:none; } main { padding:4px 14px 40vh; } header { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Sharpee English phrases</h1>
+    <input id="search" type="search" placeholder="Find words or an id" aria-label="Find words or an id">
+    <select id="show" aria-label="Which phrases to show">
+      <option value="all">All phrases</option><option value="todo">Not checked yet</option><option value="changed">Changed</option>
+      <option value="notes">With a note</option><option value="warn">With a warning</option>
+    </select>
+    <select id="voice" aria-label="Who acts in the preview">
+      <option value="you">Preview: you</option><option value="I">Preview: I</option><option value="thief">Preview: the thief</option>
+    </select>
+    <button id="save" class="main">Download changes</button>
+    <button id="copy">Copy changes</button>
+    <button id="load">Load changes</button><input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <div id="status" role="status"></div>
+</header>
+<div class="layout">
+  <nav id="nav" aria-label="Sections"></nav>
+  <main>
+    <details class="how" open>
+      <summary>How to use this page</summary>
+      <p>Edit a phrase in its box. The line under the box shows how a player would read it, with sample things such as a brass lamp. Tick “Right as it is” when a phrase needs no change. Use the note for anything that is not a rewording, such as “delete this”.</p>
+      <p>Keep the words in braces unless you mean to change them. <code>{You}</code> and <code>{take}</code> change with who is acting, <code>{the item}</code> is the thing, and <code>{verb:is item}</code> is a verb that agrees with it. The page warns you when one is added, lost or cannot be read.</p>
+      <p>Your work is kept in this browser as you go. When you are done, download the changes and give the file to Claude, or copy and paste them.</p>
+    </details>
+    <div id="list"></div>
+    <p id="none" hidden>No phrases match.</p>
+  </main>
+</div>
+<script>/*LANG*/</script>
+<script>/*SAMPLE*/</script>
+<script>/*DATA*/</script>
+<script>
+const KEY = 'sharpee-lang-en-us-review';
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const $ = (id) => document.getElementById(id);
+const { renderSample, placeholdersIn } = PhraseSample;
+let work = {}, saveFailed = false;
+try { work = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { saveFailed = true; }
+const rows = [];
+
+function keep() {
+  try { localStorage.setItem(KEY, JSON.stringify(work)); saveFailed = false; } catch { saveFailed = true; }
+  tell();
+}
+function tell(message) {
+  const all = Object.values(work);
+  const changed = all.filter((w) => w.now !== undefined).length, right = all.filter((w) => w.ok).length;
+  const base = `${rows.length} phrases. ${changed} changed, ${right} marked right, ${all.filter((w) => w.note).length} with a note.`;
+  $('status').className = saveFailed ? 'bad' : '';
+  $('status').textContent = base + (saveFailed ? ' This browser is not keeping your work. Download your changes before you close the page.' : '') + (message ? ` ${message}` : '');
+}
+function put(row, field, value) {
+  const entry = work[row.id] || {};
+  if (value === undefined || value === '' && field === 'note' || value === false) delete entry[field]; else entry[field] = value;
+  if (entry.now !== undefined || entry.ok || entry.note) work[row.id] = { ...entry, was: row.text }; else delete work[row.id];
+  keep();
+}
+function warnings(row, text) {
+  const out = [];
+  if (row.help) return out;
+  const before = placeholdersIn(row.text), after = placeholdersIn(text);
+  const lost = [...new Set(before)].filter((p) => !after.includes(p)), added = [...new Set(after)].filter((p) => !before.includes(p));
+  if (lost.length) out.push(`No longer used: ${lost.join(' ')}`);
+  if (added.length) out.push(`New here: ${added.join(' ')}`);
+  if (text.replace(/\{[^{}]*\}/g, '').match(/[{}]/)) out.push('A brace is not closed.');
+  return out;
+}
+function draw(row) {
+  const entry = work[row.id] || {}, text = entry.now ?? row.text;
+  const shown = row.help ? { text } : renderSample(LANG, text, $('voice').value);
+  const warn = warnings(row, text);
+  if (shown.error) warn.push(`This cannot be shown: ${shown.error}`);
+  if (!text.trim()) warn.push('The phrase is empty.');
+  row.warned = warn.length > 0;
+  row.shown.textContent = shown.text ?? ''; row.shown.hidden = shown.text === undefined || shown.text === text;
+  row.was.textContent = entry.now === undefined ? '' : `Was: ${row.text}`; row.was.hidden = entry.now === undefined;
+  row.warn.textContent = warn.join('\n'); row.warn.hidden = !warn.length;
+  row.undo.hidden = entry.now === undefined; row.right.checked = !!entry.ok;
+  row.node.classList.toggle('changed', entry.now !== undefined); row.node.classList.toggle('ok', !!entry.ok && entry.now === undefined);
+}
+function fill(row) { const e = work[row.id] || {}; row.box.value = e.now ?? row.text; row.note.value = e.note || ''; draw(row); }
+
+for (const [index, part] of DATA.entries()) {
+  const id = `s${index}`;
+  if (!index || DATA[index - 1].group !== part.group) $('nav').append(el('b', { textContent: part.group }));
+  part.link = el('a', { href: `#${id}` }, part.section, el('span', { textContent: part.rows.length }));
+  $('nav').append(part.link);
+  part.node = el('section', { id }, el('h2', {}, `${part.section} `, el('small', { textContent: part.group })));
+  for (const row of part.rows) {
+    row.box = el('textarea', { rows: Math.max(1, row.text.split('\n').length), spellcheck: true }); row.box.setAttribute('aria-label', row.id);
+    row.shown = el('div', { className: 'shown' }); row.was = el('div', { className: 'was' }); row.warn = el('div', { className: 'warn' });
+    row.right = el('input', { type: 'checkbox' }); row.undo = el('button', { type: 'button', textContent: 'Undo change' });
+    row.note = el('input', { type: 'text', placeholder: 'Note' }); row.note.setAttribute('aria-label', `Note on ${row.id}`);
+    const meta = el('div', { className: 'meta' }, el('code', { textContent: row.id }), el('span', { textContent: row.at }));
+    row.node = el('div', { className: 'row' }, meta, row.box, row.shown, row.was, row.warn,
+      el('div', { className: 'tools' }, el('label', {}, row.right, ' Right as it is'), row.undo, row.note));
+    row.box.addEventListener('input', () => { put(row, 'now', row.box.value === row.text ? undefined : row.box.value); if (row.box.value !== row.text) put(row, 'ok', false); draw(row); });
+    row.right.addEventListener('change', () => {
+      const on = row.right.checked;
+      if (on && work[row.id]?.now !== undefined) { row.right.checked = false; tell('Undo the change first, then mark the phrase right.'); return; }
+      put(row, 'ok', on); draw(row);
+    });
+    row.undo.addEventListener('click', () => { put(row, 'now', undefined); fill(row); row.box.focus(); });
+    row.note.addEventListener('input', () => put(row, 'note', row.note.value));
+    part.node.append(row.node); rows.push(row); fill(row);
+  }
+  $('list').append(part.node);
+}
+function filter() {
+  const words = $('search').value.trim().toLowerCase(), show = $('show').value; let any = false;
+  for (const part of DATA) {
+    let seen = 0;
+    for (const row of part.rows) {
+      const e = work[row.id] || {};
+      const fits = show === 'all' || show === 'todo' && !e.ok && e.now === undefined || show === 'changed' && e.now !== undefined || show === 'notes' && e.note || show === 'warn' && row.warned;
+      const hit = fits && (!words || `${row.id}\n${row.box.value}\n${row.shown.textContent}`.toLowerCase().includes(words));
+      row.node.hidden = !hit; if (hit) seen++;
+    }
+    part.node.hidden = !seen; part.link.hidden = !seen; part.link.lastChild.textContent = seen; any ||= seen > 0;
+  }
+  $('none').hidden = any;
+}
+const changes = () => JSON.stringify({ package: '@sharpee/lang-en-us', source: COMMIT, phrases: work }, null, 2);
+$('search').addEventListener('input', filter); $('show').addEventListener('change', filter);
+$('voice').addEventListener('change', () => { rows.forEach(draw); filter(); });
+$('save').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([changes()], { type: 'application/json' }));
+  el('a', { href: url, download: 'lang-en-us-changes.json' }).click(); setTimeout(() => URL.revokeObjectURL(url), 1000); tell('Downloaded lang-en-us-changes.json.');
+});
+$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(changes()); tell('Copied.'); } catch { tell('This browser did not allow copying. Use Download changes.'); } });
+$('load').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', async () => {
+  const file = $('file').files[0]; $('file').value = ''; if (!file) return;
+  try {
+    const found = JSON.parse(await file.text()).phrases; if (!found || typeof found !== 'object') throw new Error();
+    const known = new Set(rows.map((r) => r.id)), entries = Object.entries(found);
+    for (const [id, entry] of entries) if (known.has(id)) work[id] = entry;
+    keep(); rows.forEach(fill); filter(); const missing = entries.filter(([id]) => !known.has(id)).length;
+    tell(`Loaded ${entries.length - missing}.${missing ? ` ${missing} name phrases that are not on this page.` : ''}`);
+  } catch { tell('That file does not hold changes from this page.'); }
+});
+const size = () => document.documentElement.style.setProperty('--top', `${document.querySelector('header').offsetHeight}px`);
+addEventListener('resize', size); size(); tell();
+</script>
+</body>
+</html>

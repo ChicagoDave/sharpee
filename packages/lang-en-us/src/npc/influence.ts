@@ -14,7 +14,7 @@ export const influenceLanguage = {
     // -----------------------------------------------------------------------
 
     'character.influence.witnessed.default':
-      '{verbatim:influencerName} exerts a subtle influence on {verbatim:targetName}.',
+      '{verbatim:influencerName} seems to exert a subtle influence on {verbatim:targetName}.',
     'character.influence.resisted.default':
       '{verbatim:targetName} seems unaffected by {verbatim:influencerName}.',
 
