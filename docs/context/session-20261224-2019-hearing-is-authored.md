@@ -142,3 +142,60 @@ Plan complete: all eight phases are DONE. Two things wait for David: his ruling 
 
 **Progressive update**: checkpoint 2026-12-24 21:16 — Phases 6, 7 and 8 are done and the plan is complete; the merge to main is David's decision.
 **Progressive update**: session completed 2026-12-24 21:20 — The plan is archived, the ADRs point to its new place, and issue 1025 and the merge wait for David.
+
+## Activity Log (auto-captured)
+```
+[02:25:28] TEST: Tests failed — 35 passed 949 passed 5 passed 1715 passed 10 failed 5 passed 1714 passed 11 failed 35 passed 949 passed
+[02:27:34] TEST: Tests failed — 1715 passed 10 failed 1714 passed 11 failed
+[02:34:37] EDIT: File changed via Bash — docs/work/hearing-is-authored/census-floor.md
+[02:36:08] EDIT: File changed via Bash — docs/work/hearing-is-authored/plan.md
+[02:38:15] EDIT: File changed via Bash — docs/core-concepts/README.md
+[02:38:15] EDIT: File changed via Bash — website/src/app/chord/guide/behavior/conditions/content.mdx
+[02:38:15] EDIT: File changed via Bash — website/src/app/chord/guide/vocabulary/use/content.mdx
+[02:38:15] EDIT: File changed via Bash — website/src/app/chord/guide/world/exits-and-blocked-exits/content.mdx
+[02:38:15] EDIT: File changed via Bash — website/src/app/chord/guide/world/sound-music-and-images/content.mdx
+[02:38:15] EDIT: File changed via Bash — website/src/app/chord/stdlib/senses/listening-and-smelling/content.mdx
+[02:38:15] EDIT: File changed via Bash — website/src/app/chord/stdlib/senses/traits/content.mdx
+[02:38:15] EDIT: File changed via Bash — website/src/app/chord/stdlib/traits/content.mdx
+[02:39:00] TEST: Tests passed — 4 passed 370 passed
+[02:39:00] EDIT: File changed via Bash — docs/architecture/adrs/INDEX.md
+[02:39:00] EDIT: File changed via Bash — docs/architecture/adrs/adr-172-spatial-sound-propagation.md
+[02:39:00] EDIT: File changed via Bash — docs/architecture/adrs/adr-374-backdrop-night-vision-listener.md
+[02:39:00] EDIT: File changed via Bash — docs/architecture/adrs/adr-379-systems-are-domain-services.md
+[02:39:00] EDIT: File changed via Bash — docs/architecture/adrs/adr-400-perception-runs-for-every-actor.md
+[02:39:00] EDIT: File changed via Bash — docs/architecture/adrs/adr-401-hearing-is-authored.md
+[02:39:00] EDIT: File changed via Bash — docs/architecture/adrs/adr-402-a-sound-says-only-what-its-author-wrote.md
+[02:39:00] EDIT: File changed via Bash — packages/story-loader/tests/tmp-phase7-docs.test.ts
+[02:39:00] EDIT: File changed via Bash — website/public/chord.ebnf
+[02:39:00] EDIT: File changed via Bash — website/public/search-index.json
+[02:39:09] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee; rm packages/story-loader/tests/tmp-phase7-docs.te
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/docs-index.json
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__conditions.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__the-statements.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__feelings-and-knowledge.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__goals.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__influence-and-face-acts.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__vocabulary__use.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__exits-and-blocked-exits.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__world__sound-music-and-images.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__senses__listening-and-smelling.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__senses__traits.html
+[02:39:09] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__stdlib__traits.html
+[03:01:58] TEST: Tests passed — 3 passed 361 passed
+[03:14:53] TEST: Tests failed — 10 failing
+[03:15:29] TEST: Tests passed — 3 passed 58 passed
+[03:15:59] EDIT: File written — docs/context/session-20261224-2019-hearing-is-authored.md
+[03:15:59] EDIT: File changed via Bash — docs/context/session-20261224-2019-hearing-is-authored.md
+[03:18:13] EDIT: File changed via Bash — docs/context/.current-plan
+[03:18:13] EDIT: File changed via Bash — docs/work/archive/hearing-is-authored/census-floor.md
+[03:18:13] EDIT: File changed via Bash — docs/work/archive/hearing-is-authored/census-hearing.md
+[03:18:13] EDIT: File changed via Bash — docs/work/archive/hearing-is-authored/heard-lines-draft.md
+[03:18:13] EDIT: File changed via Bash — docs/work/archive/hearing-is-authored/plan.md
+[03:18:13] EDIT: File changed via Bash — docs/work/archive/hearing-is-authored/speech-census.md
+[03:18:13] EDIT: File changed via Bash — docs/work/hearing-is-authored/census-hearing.md
+[03:18:13] EDIT: File changed via Bash — docs/work/hearing-is-authored/heard-lines-draft.md
+[03:18:13] EDIT: File changed via Bash — docs/work/hearing-is-authored/speech-census.md
+[03:19:02] TEST: Tests failed — 35 passed 949 passed 5 passed 1715 passed 10 failed 5 passed 1714 passed 11 failed 35 passed 949 passed 1715 passed 10 failed 1714 passed 11 failed 4 passed 370 passed 3 passed 361 passed 10 failing 3 passed 58 passed
+[03:21:14] TEST: Tests passed — 14 passed 156 passed
+[03:21:27] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```
