@@ -75,16 +75,18 @@ export function runGoalSubStep(
  * @param registry - The phase registry holding the oracle
  * @param npcId - The NPC the conditions are about
  * @param world - The live world
+ * @param asked - The player has asked the NPC for the line being chosen (ADR-421 D4)
  * @returns The evaluator, or undefined
  */
 export function boundCompiledEval(
   registry: CharacterPhaseRegistry,
   npcId: string,
   world: WorldModel,
+  asked = false,
 ): ((cond: IRCondition) => boolean) | undefined {
   const oracle = registry.getOracle();
   if (!oracle) return undefined;
-  return (cond) => oracle.evalCondition(cond, { self: npcId, world });
+  return (cond) => oracle.evalCondition(cond, { self: npcId, world, ...(asked ? { asked } : {}) });
 }
 
 /**
@@ -183,7 +185,8 @@ function executeNpcGoals(
  *
  * A goal that comes to a new line uses the turn, as saying it always did, so
  * no other goal acts beside it. A line still pending from an earlier turn
- * does not hold the others back (ADR-421 D4).
+ * does not hold the others back (ADR-421 D4). A goal whose line was given
+ * during the player's command has had its turn.
  *
  * @returns The highest-priority goal with a step to perform, if any may act
  */
@@ -198,6 +201,7 @@ function keepReadyLines(
   for (const goal of activeGoals) {
     const says = manager.sayStepOf(trait, goal.def.id);
     if (says === 'suspended' || goal.state.paused || goal.state.interrupted) continue;
+    if (trait.saidDuringCommand?.goalIds.includes(goal.def.id)) continue;
     if (!says) {
       if (turnUsed) continue;
       return goal; // it acts, and the goals below it wait, as they always have

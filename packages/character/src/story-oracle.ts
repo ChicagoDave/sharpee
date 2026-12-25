@@ -27,10 +27,11 @@ export interface CompiledStoryOracle {
    * @param cond - The compiled condition (refs in IR terms — the oracle
    *   owns the translation, mirroring the loader's evaluator)
    * @param opts - self: the asking NPC's WORLD entity id (bound to `it`);
-   *   world: the live world model
+   *   world: the live world model; asked: the player has asked `self` for
+   *   the line being chosen, which `is asked` reads (ADR-421 D4)
    * @returns Whether the condition holds this turn
    */
-  evalCondition(cond: IRCondition, opts: { self: string; world: WorldModel }): boolean;
+  evalCondition(cond: IRCondition, opts: { self: string; world: WorldModel; asked?: boolean }): boolean;
 
   /**
    * Reserved for the Phase 6 arbitration seam: does the entity belong to

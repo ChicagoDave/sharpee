@@ -30,7 +30,7 @@ export {
 // D9/D11) — one implementation for the TS dialogue extension and the
 // loader's topic dispatch.
 export { pinAllowsClaim, recordClaimDelivery, type ClaimTag } from './claims.js';
-export { markConversationTurn, conversationSuppressesGoals } from './conversation-marker.js';
+export { markConversationTurn, noteSaidDuringCommand, conversationSuppressesGoals } from './conversation-marker.js';
 export { createAuthorEvent } from './author-events.js';
 
 export {
@@ -202,6 +202,7 @@ export {
 // Whether someone's line is held, and what a `say` list comes to (ADR-421 D4, D6)
 export { isInterrupted } from './ready-lines.js';
 export { chooseEntry } from './choose-line.js';
+export { giveChosenLine } from './give-line.js';
 
 // How loudly a character says a line (ADR-401 D6)
 export { loudnessOf } from './raise-line.js';

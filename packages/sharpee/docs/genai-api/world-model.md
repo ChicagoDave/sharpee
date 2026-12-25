@@ -6523,7 +6523,8 @@ export declare class StoryInfoTrait implements ITrait {
  * recorded exception to "behaviors own mutations".
  *
  * Public interface: ICharacterModelData, CharacterModelTrait,
- *   CharacterPredicate, ActiveConversation, CHARACTER_MODEL_SCHEMA_VERSION.
+ *   CharacterPredicate, ActiveConversation, SaidDuringCommand,
+ *   CHARACTER_MODEL_SCHEMA_VERSION.
  * Owner context: world-model / character-model trait
  */
 import { ITrait } from '../trait.js';
@@ -6602,6 +6603,8 @@ export interface ICharacterModelData {
      * while it is fresh. Decays by turn distance — never cleared in place.
      */
     activeConversation?: ActiveConversation;
+    /** Set while this character has spoken during the player's command (ADR-421 D1). */
+    saidDuringCommand?: SaidDuringCommand;
     /** Lucidity window configuration. */
     lucidityConfig?: LucidityConfig;
     /** Current lucidity state name (e.g., 'lucid', 'hallucinating', baseline). */
@@ -6625,14 +6628,16 @@ export interface ActiveConversation {
     partnerId: string;
     /** The turn dialogue last reached this character. */
     lastTurn: number;
-    /**
-     * Set when the marker was stamped during the player's command, and cleared
-     * at the end of the character tick: this character has just answered the
-     * player, so they say nothing more on their own turn (ADR-421 D1). The turn
-     * number cannot say it, because a line said on their own last turn carries
-     * the same one.
-     */
-    duringCommand?: true;
+}
+/**
+ * That a character has spoken during the player's command (ADR-421 D1): they
+ * say nothing more on their own turn, and still interrupt others on it. It is
+ * apart from the conversation marker because giving a held line starts no
+ * pause (D4). Cleared at the end of the character tick.
+ */
+export interface SaidDuringCommand {
+    /** The goals whose lines were said or let go, which take their next step on the next turn. */
+    goalIds: string[];
 }
 /** A predicate function that evaluates character state. */
 export type CharacterPredicate = (trait: CharacterModelTrait) => boolean;
@@ -6671,6 +6676,7 @@ export declare class CharacterModelTrait implements ITrait {
     conversationMemory: Record<string, ConversationMemory>;
     conversationThreads: Record<string, Record<string, ConversationThreadState>>;
     activeConversation?: ActiveConversation;
+    saidDuringCommand?: SaidDuringCommand;
     lucidityConfig?: LucidityConfig;
     currentLucidityState: string;
     lucidityWindowTurns: number;
@@ -12499,7 +12505,7 @@ import type { EntityId, ISemanticEvent } from '@sharpee/core';
 import type { VolumeTier } from '@sharpee/if-domain';
 import type { ConversationSceneState, ExchangeState, SceneOpenedBy } from '../traits/character-model/conversation-scene.js';
 import type { ForceReading, PendingLine, PendingLineSource } from '../traits/character-model/character-vocabulary.js';
-import type { SceneDirective } from './dialogue-selector-binding.js';
+import type { DialogueSelectionResult, SceneDirective } from './dialogue-selector-binding.js';
 import type { SceneWireEvent } from './scene-wire.js';
 /**
  * An occasion a disposition can seize (ADR-320 D7): a witnessed event, a
@@ -12737,10 +12743,36 @@ export interface SceneRuntimeBinding {
      *
      * @param speakerId - Who would say it (world id)
      * @param line - The pending line
+     * @param asked - The player has asked for it, which `is asked` reads
      * @returns The choice, or undefined when nothing applies now, or when its
      *   thread cannot go on now; the line then stays as it is
      */
-    chooseLine?(speakerId: EntityId, line: PendingLine): LineChoice | undefined;
+    chooseLine?(speakerId: EntityId, line: PendingLine, asked?: boolean): LineChoice | undefined;
+    /**
+     * Whether the player would be given a held line of this character's by
+     * asking for it now (ADR-421 D5). Changes nothing. A conversation that
+     * would refuse the player, or one of the player's own that will not yield
+     * to a line that needs one with them, leaves nothing to give. Absent when
+     * the registrar gave no character registry.
+     *
+     * @param speakerId - Who holds the line (world id)
+     * @param askerId - Who asks; only the player is given one
+     * @returns The line's priority, or undefined when there is none to give
+     */
+    heldLineReady?(speakerId: EntityId, askerId: EntityId): PendingLine['priority'] | undefined;
+    /**
+     * Give the player the held line they asked for (ADR-421 D5): the phrase is
+     * chosen with `is asked` true, and the line's goal, reaction or thread moves
+     * on, unless the line was meant for somebody else who did not perceive it.
+     * Then it is no longer held, and is still to be said to them. A line whose
+     * list comes to `hold their tongue` is let go, and the next one is tried.
+     *
+     * @param speakerId - Who holds the line (world id)
+     * @param askerId - Who asks; only the player is given one
+     * @returns What is said; `handled: false` when lines were let go and none
+     *   was given; undefined when there was nothing to give
+     */
+    giveLine?(speakerId: EntityId, askerId: EntityId): DialogueSelectionResult | undefined;
     /**
      * Turn a line into what is said (ADR-421 D4), at the moment it is said: its
      * params, its question, and whether the speaker leaves. Records the claims
@@ -12999,18 +13031,20 @@ export interface ThreadContinuability {
  * for whoever cannot see the speaker.
  *
  * Public interface: spokenLineEntities, spokenLineOf, spokenLineSound,
- * SPOKEN_LINE_EVENTS, SpokenLine.
+ * SPOKEN_LINE_EVENTS, TIERS_WITH_WORDS, SpokenLine.
  * Owner context: world-model (per-world wiring surface).
  *
  * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire);
  * ADR-401 D6 (a line's sound side).
  */
 import type { ISemanticEvent } from '@sharpee/core';
-import { type ISound, type VolumeTier } from '@sharpee/if-domain';
+import { type AudibilityTier, type ISound, type VolumeTier } from '@sharpee/if-domain';
 import type { WorldModel } from '../world/WorldModel.js';
 import type { SceneWireEvent } from './scene-wire.js';
 /** The wire events that carry a line somebody said. A thread's parting line is one. */
 export declare const SPOKEN_LINE_EVENTS: readonly string[];
+/** The clearness at which the words of a line arrive (ADR-401 D6). */
+export declare const TIERS_WITH_WORDS: readonly AudibilityTier[];
 /** A line said in a conversation, read from its event. */
 export interface SpokenLine {
     /** The key of the phrase that was said. */

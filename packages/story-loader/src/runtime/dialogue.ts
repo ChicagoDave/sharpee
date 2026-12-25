@@ -13,7 +13,7 @@
  * References:
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
-import { absenceWordFor, askedWordFor, authoredInitiativeFor, boundaryKindOnOpen, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, markConversationTurn, noteTopicMove, pinAllowsClaim, recordAsked, recordClaimDelivery, recordTopicDiscussed, renderSilence, selectMannerBeat } from '@sharpee/character';
+import { absenceWordFor, askedWordFor, authoredInitiativeFor, boundaryKindOnOpen, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, markConversationTurn, noteSaidDuringCommand, noteTopicMove, pinAllowsClaim, recordAsked, recordClaimDelivery, recordTopicDiscussed, renderSilence, selectMannerBeat } from '@sharpee/character';
 import { type IRCondition, type IREntity, type IRExchange, type IRGreetingRow, type IRStatement, normalizeTopic } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { hasTraversableExit } from '@sharpee/stdlib';
@@ -230,8 +230,6 @@ export class DialogueSection {
     /** Every key the served row answers to (aliases included); defaults to the canonical alone. */
     discussTopics?: string[];
     closesExchange: boolean;
-    /** The body ran on the speaker's own turn, and only its words are left (ADR-421 D4): it is not counted again. */
-    wordsOnly?: boolean;
   }): DialogueSelectionResult {
     const { world, owner, npc, actorId, scene, memory } = args;
     const frame = {
@@ -251,6 +249,9 @@ export class DialogueSection {
     if (leaveApplies && scene) {
       const room = world.getContainingRoom(npc.id)?.id ?? world.getLocation(npc.id);
       if (!room || !hasTraversableExit(world, room)) {
+        // Her silence is her answer, so nothing more comes this turn.
+        const model = npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+        if (model) noteSaidDuringCommand(model);
         return {
           handled: true,
           authorEvents: [this.core.rawEvent('character.scene.exit_refused', { sceneId: scene.id, leaverId: npc.id })],
@@ -287,9 +288,7 @@ export class DialogueSection {
         if (stmt.kind === 'then-open' || stmt.kind === 'deflect' || stmt.kind === 'leave') convo.push(stmt);
         else plain.push(stmt);
       }
-      const occurrence = args.wordsOnly && depth === 0
-        ? ((world.getStateValue(occurrenceKey) as number | undefined) ?? 1)
-        : bump(occurrenceKey);
+      const occurrence = bump(occurrenceKey);
       const ctx: ExecContext = {
         world,
         it: owner.id,
@@ -442,7 +441,8 @@ export class DialogueSection {
         return runtime.matchExchangeRow(open.exchange, intent, ctx.world) >= 0;
       },
 
-      threadClaims: (npc, intent, ctx): boolean => runtime.core.threads.probeThreadClaims(npc, intent, ctx),
+      threadClaims: (npc, intent, ctx): boolean =>
+        runtime.core.evaluator.withDrawsPutBack(ctx.world, () => runtime.core.threads.probeThreadClaims(npc, intent, ctx)),
 
       select: (npc, intent, ctx): DialogueSelectionResult | undefined => {
         const world = ctx.world;
@@ -640,11 +640,24 @@ export class DialogueSection {
    * @param world - The live world
    * @returns The chooser the binding calls
    */
-  buildChooseLine(world: WorldModel): (speakerId: string, line: PendingLine) => LineChoice | undefined {
-    return (speakerId, line) =>
+  buildChooseLine(world: WorldModel): (speakerId: string, line: PendingLine, asked?: boolean) => LineChoice | undefined {
+    return (speakerId, line, asked) =>
       line.source.kind === 'thread' && !this.core.threads.canGoOn(world, speakerId, line)
         ? undefined
-        : this.choosePhrase(world, speakerId, line);
+        : this.choosePhrase(world, speakerId, line, asked);
+  }
+
+  /**
+   * The manner beat a character's answer is given with (ADR-320 D5): the
+   * first of its manner rows that applies, one beat on from its last.
+   *
+   * @param world - The live world
+   * @returns The reader the binding calls
+   */
+  buildMannerBeatOf(world: WorldModel): (speakerId: string, askerId: string) => string | undefined {
+    return (speakerId, askerId) =>
+      selectMannerBeat(world, speakerId, this.irOwnerOf(speakerId)?.manner ?? [], ({ condition }) =>
+        this.core.evaluator.evalCondition(condition, { world, it: speakerId, conversationPartnerId: askerId }))?.beatKey;
   }
 
   /**
@@ -655,11 +668,12 @@ export class DialogueSection {
    * @param world - The live world
    * @param speakerId - Whose line it is
    * @param line - The line
+   * @param asked - The player has asked for it: what `is asked` reads
    * @returns The phrase, or undefined when none applies
    */
-  choosePhrase(world: WorldModel, speakerId: string, line: PendingLine): ChosenPhrase | undefined {
+  choosePhrase(world: WorldModel, speakerId: string, line: PendingLine, asked = false): ChosenPhrase | undefined {
     const body = this.bodyOfLine(world, speakerId, line) ?? [];
-    const frame = this.lineFrame(world, speakerId, line);
+    const frame: ExecContext = { ...this.lineFrame(world, speakerId, line), ...(asked ? { asked } : {}) };
     const { say } = line;
     const statements = say.kind === 'phrase'
       ? this.core.threads.collectPhraseStatements(body).filter((s) => isPhraseKeyOf(s.phraseKey, say.messageId, speakerId)).slice(0, 1)
@@ -688,17 +702,18 @@ export class DialogueSection {
     const lineParams = this.core.phrases.buildLineParams(world);
     return (speakerId, line, { messageId, params }) => {
       const said = { messageId, params: params ?? lineParams(speakerId, messageId) };
+      const frame = this.lineFrame(world, speakerId, line);
+      const events = this.recordClaimsOf(world, speakerId, frame.conversationPartnerId, messageId);
       const owner = this.irOwnerOf(speakerId);
       const body = this.bodyOfLine(world, speakerId, line);
-      if (!owner || !body) return { ...said, events: [] };
+      if (!owner || !body) return { ...said, events }; // a goal's line: nothing follows it
 
-      const frame = this.lineFrame(world, speakerId, line);
       const opening = line.question !== undefined
         ? body.find((s): s is Extract<IRStatement, { kind: 'then-open' }> => s.kind === 'then-open' && s.exchange === line.question)
         : undefined;
       return {
         ...said,
-        events: this.recordClaimsOf(world, speakerId, frame.conversationPartnerId, messageId),
+        events,
         ...(opening ? { openExchange: this.exchangeStateOf(world, owner, speakerId, opening), openWord: opening.word } : {}),
         ...(this.leavesAfter(body, frame) ? { leaves: true } : {}),
       };

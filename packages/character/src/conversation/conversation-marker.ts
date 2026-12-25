@@ -12,8 +12,13 @@
  * (story-loader's topic arm) and the TS-API selector socket — one
  * semantics, the same pattern as the claim bookkeeping in claims.ts.
  *
- * Public interface: markConversationTurn, answeredDuringCommand,
- *   clearAnsweredDuringCommand, conversationSuppressesGoals.
+ * Beside it is the record that a character has spoken during the player's
+ * command (ADR-421 D1), which an answer sets together with the marker and a
+ * held line given on asking sets alone.
+ *
+ * Public interface: markConversationTurn, noteSaidDuringCommand,
+ *   answeredDuringCommand, clearAnsweredDuringCommand,
+ *   conversationSuppressesGoals.
  * Owner context: @sharpee/character / conversation
  */
 
@@ -44,11 +49,19 @@ export function markConversationTurn(
   currentTurn: number,
   when?: 'during-command',
 ): void {
-  trait.activeConversation = {
-    partnerId,
-    lastTurn: currentTurn,
-    ...(when === 'during-command' ? { duringCommand: true } : {}),
-  };
+  trait.activeConversation = { partnerId, lastTurn: currentTurn };
+  if (when === 'during-command') noteSaidDuringCommand(trait);
+}
+
+/**
+ * Record that this character has spoken during the player's command, so they
+ * say nothing more until the next turn (ADR-421 D1). It starts no pause.
+ *
+ * @param trait - The speaker's character model trait (mutated)
+ * @param goalIds - The goals whose lines were said or let go, if any
+ */
+export function noteSaidDuringCommand(trait: CharacterModelTrait, goalIds: readonly string[] = []): void {
+  trait.saidDuringCommand = { goalIds: [...(trait.saidDuringCommand?.goalIds ?? []), ...goalIds] };
 }
 
 /**
@@ -59,7 +72,7 @@ export function markConversationTurn(
  * @returns True until the tick's speech step clears it
  */
 export function answeredDuringCommand(trait: CharacterModelTrait): boolean {
-  return trait.activeConversation?.duringCommand === true;
+  return trait.saidDuringCommand !== undefined;
 }
 
 /**
@@ -69,7 +82,7 @@ export function answeredDuringCommand(trait: CharacterModelTrait): boolean {
  * @param trait - The character model trait (mutated)
  */
 export function clearAnsweredDuringCommand(trait: CharacterModelTrait): void {
-  if (trait.activeConversation) delete trait.activeConversation.duringCommand;
+  delete trait.saidDuringCommand;
 }
 
 /**

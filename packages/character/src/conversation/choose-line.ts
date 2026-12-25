@@ -46,6 +46,7 @@ export function chooseEntry(
  * @param step - The step
  * @param world - The live world
  * @param registry - Character phase registry, holding the story oracle
+ * @param asked - The player has asked for the line: what `is asked` reads
  * @returns The choice, or undefined when nothing in the step's list applies
  * @throws Error when a compiled condition has no story oracle to read it
  */
@@ -54,12 +55,16 @@ export function chooseSayStep(
   step: SayStep,
   world: WorldModel,
   registry: CharacterPhaseRegistry,
+  asked = false,
 ): LineChoice | undefined {
   if (step.messageId !== undefined) return { messageId: step.messageId };
   const trait = npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
   return chooseEntry(step.list, (when) => {
-    if (Array.isArray(when)) return when.every((predicate) => trait.evaluate(predicate));
-    const evaluate = boundCompiledEval(registry, npc.id, world);
+    if (Array.isArray(when)) {
+      return when.every((predicate) =>
+        predicate === 'asked' ? asked : predicate === 'not asked' ? !asked : trait.evaluate(predicate));
+    }
+    const evaluate = boundCompiledEval(registry, npc.id, world, asked);
     if (!evaluate) {
       throw new Error(`\`${npc.id}\` has a \`say\` list with a compiled condition but no story oracle is bound.`);
     }
@@ -74,6 +79,7 @@ export function chooseSayStep(
  * @param line - The line
  * @param world - The live world
  * @param registry - Character phase registry
+ * @param asked - The player has asked for the line: what `is asked` reads
  * @returns The choice, or undefined when nothing applies and the line stays as it is
  */
 export function chooseLineNow(
@@ -81,13 +87,14 @@ export function chooseLineNow(
   line: PendingLine,
   world: WorldModel,
   registry: CharacterPhaseRegistry,
+  asked = false,
 ): LineChoice | undefined {
   if (line.source.kind === 'goal') {
     const trait = npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
     const says = registry.getGoalManager(npc.id)?.sayStepOf(trait, line.source.goalId);
-    return says && says !== 'suspended' ? chooseSayStep(npc, says.step, world, registry) : undefined;
+    return says && says !== 'suspended' ? chooseSayStep(npc, says.step, world, registry, asked) : undefined;
   }
   const runtime = world.getSceneRuntime();
-  if (runtime?.chooseLine) return runtime.chooseLine(npc.id, line);
+  if (runtime?.chooseLine) return runtime.chooseLine(npc.id, line, asked);
   return line.say.kind === 'phrase' ? { messageId: line.say.messageId } : undefined;
 }

@@ -4,8 +4,8 @@
  *
  * Priority and file order between characters (criteria 2, 11), who is
  * interrupted and when the cut-in prints (5, 18, 20), what becomes of a held
- * line (4, 12, 14, 15, 17, 19, 21), and a teller who is interrupted (13).
- * Asking for a held line is not covered here.
+ * line (4, 12, 14, 15, 17, 19, 21), a teller who is interrupted (13), and the
+ * player asking for a held line (3, 4, 7, 8, 12, 16, 21, 22, 25).
  *
  * Owner context: story-loader tests
  */
@@ -762,5 +762,543 @@ end initiative
     expect(modelOf(game, 'alice').ledger).toEqual([]);
     expect(await hers(game)).toEqual(['alice-one']);
     expect(modelOf(game, 'alice').ledger).toMatchObject([{ audience: game.player.id, claimedValue: 'nobody' }]);
+  });
+});
+
+describe('the Drawing Room listing, when the player asks at once (criterion 3)', () => {
+  it('prints as the ADR has it, and nobody repeats a line', async () => {
+    const { turnText } = await bootTurns(readFileSync(resolve(__dirname, '../../chord/tests/fixtures/drawing-room.story'), 'utf8'));
+    await turnText('north');
+    const asked = (await turnText('talk to alice')).text;
+    expect(asked).toContain('"He\'s wrong, Detective. I heard the kitchen door, just before the');
+    expect(asked).not.toContain('Detective, please');
+    for (const command of ['wait', 'south', 'north', 'wait']) expect((await turnText(command)).text).not.toContain('Detective');
+  });
+});
+
+describe('the player asks for a held line (D5)', () => {
+  /** William has a line every turn, so whoever he interrupts stays held. */
+  const EVERY_TURN = Array.from({ length: 12 }, () => 'william-one');
+  const WILLIAM_ALWAYS = someone('William', { lines: '  interrupts Alice\n', goals: tells('alibi', 'low', ...EVERY_TURN) });
+  /** A goal whose line depends on how it comes to be said, and then another line. */
+  const LIST = `
+  goal speak-up, medium
+    say to the player:
+      phrase alice-late when Alice is interrupted and Alice is asked
+      phrase alice-again when Alice is interrupted and Alice is not asked
+      phrase alice-one
+    say alice-two to the player
+  end goal
+`;
+  const ALICE_LIST = someone('Alice', { goals: LIST });
+  const hers = async (game: BootedTurns, command = 'wait') =>
+    saidIn((await game.turnText(command)).text).filter((phrase) => phrase.startsWith('alice'));
+  const stepOf = (game: BootedTurns, goalId: string) => modelOf(game, 'alice').goalState[goalId]?.currentStep;
+
+  it('she gives the phrase for being asked, once, with one line event and one sound (criterion 4)', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + ALICE_LIST) + WORDS);
+    await game.turnText('wait');
+    expect([isInterrupted(game.world, game.id('alice')), stepOf(game, 'speak-up')]).toEqual([true, 0]);
+
+    const { text, events } = await game.turnText('talk to alice');
+    expect(saidIn(text)).toEqual(['alice-late', 'william-one']);
+    const wire = events.filter((e) => e.type === 'character.scene.utterance' && (e.data as { speakerId: string }).speakerId === game.id('alice'));
+    expect(wire).toHaveLength(1);
+    expect(events.filter((e) => e.type === 'if.event.talked')).toMatchObject([{ data: { messageId: 'alice-late' } }]);
+    expect(events.filter((e) => e.type === 'character.author.line_released')).toHaveLength(1);
+    expect(isInterrupted(game.world, game.id('alice'))).toBe(false);
+    expect([modelOf(game, 'alice').pendingLines, stepOf(game, 'speak-up')]).toEqual([[], 1]);
+  });
+
+  it('it starts no pause, and her goal goes on from the next turn', async () => {
+    const game = await bootTurns(house(WILLIAM_ONCE + ALICE_LIST) + WORDS);
+    await game.turnText('wait');
+    expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+    expect(modelOf(game, 'alice').activeConversation).toBeUndefined();
+    expect(modelOf(game, 'alice').saidDuringCommand).toBeUndefined();
+    expect(await hers(game)).toEqual(['alice-two']);
+  });
+
+  it('a goal whose line was given does not act again on that turn', async () => {
+    const game = await bootTurns(house(WILLIAM_ONCE + someone('Alice', { goals: `
+  goal speak-up, medium
+    say alice-one to the player
+    move to the Hall
+  end goal
+` })) + WORDS);
+    await game.turnText('wait');
+    expect(await hers(game, 'talk to alice')).toEqual(['alice-one']);
+    expect(game.world.getLocation(game.id('alice'))).toBe(game.id('parlor'));
+    await game.turnText('wait');
+    expect(game.world.getLocation(game.id('alice'))).toBe(game.id('hall'));
+  });
+
+  it('with several held, they come out one at a time, the highest priority first', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', {
+      goals: tells('small', 'low', 'alice-one') + tells('large', 'high', 'alice-two') })) + WORDS);
+    await game.turnText('wait'); // `large` comes to its line, and uses the turn
+    await game.turnText('wait');
+    expect(modelOf(game, 'alice').heldLines()).toHaveLength(2);
+    expect(await hers(game, 'talk to alice')).toEqual(['alice-two']);
+    expect(isInterrupted(game.world, game.id('alice'))).toBe(true);
+    expect(await hers(game, 'talk to alice')).toEqual(['alice-one']);
+    expect((await game.turnText('talk to alice')).text).toContain('Alice doesn\'t respond');
+  });
+
+  it('a topic is answered from the table and leaves the line held; it is said next turn, without the pause (criterion 7)', async () => {
+    const game = await bootTurns(house(WILLIAM_ONCE + ALICE_LIST) + `
+define topics for Alice
+  about "the kitchen":
+    phrase alice-two
+end topics
+` + WORDS);
+    await game.turnText('wait');
+    expect(await hers(game, 'ask alice about the kitchen')).toEqual(['alice-two']);
+    expect(isInterrupted(game.world, game.id('alice'))).toBe(true);
+    expect(await hers(game)).toEqual(['alice-again']);
+  });
+
+  it('a save and an undo keep the held line, and it can still be asked for (criterion 8)', async () => {
+    type Saver = { createSaveData(): unknown; loadSaveData(data: unknown): void };
+    const source = house(WILLIAM_ALWAYS + ALICE_LIST) + WORDS;
+    const first = await bootTurns(source);
+    await first.turnText('wait');
+    const save = JSON.parse(JSON.stringify((first.engine as unknown as Saver).createSaveData()));
+    const second = await bootTurns(source);
+    (second.engine as unknown as Saver).loadSaveData(save);
+    expect(isInterrupted(second.world, second.id('alice'))).toBe(true);
+    expect(await hers(second, 'talk to alice')).toEqual(['alice-late']);
+
+    expect(await hers(first, 'talk to alice')).toEqual(['alice-late']);
+    expect(isInterrupted(first.world, first.id('alice'))).toBe(false);
+    expect(first.engine.undo()).toBe(true);
+    expect(isInterrupted(first.world, first.id('alice'))).toBe(true);
+    expect(await hers(first, 'talk to alice')).toEqual(['alice-late']);
+  });
+
+  it('a list in which nothing applies when she is asked gives the usual reply, and the line stays (criterion 21)', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: `
+  goal speak-up, medium
+    say to the player:
+      phrase alice-late when met
+  end goal
+` })) + WORDS);
+    setStory(game, 'met');
+    await game.turnText('wait');
+    setStory(game, 'before');
+    expect((await game.turnText('talk to alice')).text).toContain('Alice doesn\'t respond');
+    expect(modelOf(game, 'alice').heldLines()).toHaveLength(1);
+    setStory(game, 'met');
+    expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+  });
+
+  it('`hold their tongue` chosen as she is asked lets the line go, and she gives her usual reply (criterion 21)', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: `
+  goal speak-up, medium
+    say to the player:
+      hold their tongue when Alice is interrupted and Alice is asked
+      phrase alice-one
+    say alice-two to the player
+  end goal
+` })) + WORDS);
+    await game.turnText('wait');
+    const { text, events } = await game.turnText('talk to alice');
+    expect(text).toContain('Alice doesn\'t respond');
+    expect(events.filter((e) => e.type === 'character.author.line_dropped')).toHaveLength(1);
+    expect([modelOf(game, 'alice').pendingLines, stepOf(game, 'speak-up')]).toEqual([[], 1]);
+  });
+
+  it('only a phrase for being asked: she is quiet until the player asks (criterion 21)', async () => {
+    const game = await bootTurns(house(WILLIAM_ONCE + someone('Alice', { goals: `
+  goal speak-up, medium
+    say to the player:
+      phrase alice-late when Alice is asked
+      phrase alice-one when Alice is not interrupted
+  end goal
+` })) + WORDS);
+    await game.turnText('wait');
+    expect([await hers(game), await hers(game)]).toEqual([[], []]);
+    expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+  });
+
+  describe('a line meant for Cara (criterion 16)', () => {
+    const TO_CARA = `
+  goal warn-her, medium
+    say to Cara:
+      phrase alice-late when Alice is interrupted and Alice is asked
+      phrase alice-one
+  end goal
+`;
+    const boot = () => bootTurns(house(WILLIAM_ONCE + someone('Alice', { goals: TO_CARA }) + someone('Cara')) + WORDS);
+
+    it('with Cara there, the reply does for her too', async () => {
+      const game = await boot();
+      await game.turnText('wait');
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+      expect(modelOf(game, 'alice').pendingLines).toEqual([]);
+      expect([await hers(game), await hers(game)]).toEqual([[], []]);
+    });
+
+    it('with Cara elsewhere, it is no longer held, and Alice still tells her when they meet', async () => {
+      const game = await boot();
+      await game.turnText('wait');
+      game.world.moveEntity(game.id('cara'), game.id('hall'));
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+      expect([isInterrupted(game.world, game.id('alice')), stepOf(game, 'warn-her')]).toEqual([false, 0]);
+      expect((await game.turnText('talk to alice')).text).toContain('Alice doesn\'t respond');
+      game.world.moveEntity(game.id('cara'), game.id('parlor'));
+      expect(await hers(game)).toEqual(['alice-one']);
+      expect(await hers(game)).toEqual([]);
+    });
+
+    it('Cara, who hears the words from the next room, has been told', async () => {
+      const source = (house(WILLIAM_ONCE + someone('Alice', { goals: TO_CARA }) + someone('Cara')) + WORDS)
+        .replace('  north to the Hall\n', '  north to the Hall, audible\n')
+        .replace('  south to the Parlor\n', '  south to the Parlor, audible\n')
+        .replace('create Cara\n  a person, proper\n', 'create Cara\n  a person, proper, listener\n');
+      const game = await bootTurns(source);
+      await game.turnText('wait');
+      game.world.moveEntity(game.id('cara'), game.id('hall'));
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+      expect(modelOf(game, 'alice').pendingLines).toEqual([]);
+    });
+  });
+
+  describe('a reaction and a beat', () => {
+    const QUESTION = `
+define exchange the-question for Alice
+  answer "yes":
+    phrase alice-again
+end exchange
+`;
+    const ALICE = someone('Alice', { lines: '  states: steady, shaken\n  counter tally starts 0\n' });
+    const BODY = `    phrase alice-late when Alice is asked
+    phrase alice-one when Alice is not interrupted
+    change Alice to shaken
+    raise Alice's tally by 1
+    then asks the-question
+`;
+    const tally = (game: BootedTurns) => game.world.getStateValue(counterKey('tally', 'alice')) ?? 0;
+    const ROW = `\ndefine initiative for Alice\n  on harm:\n${BODY}end initiative\n`;
+    const THREAD = `
+define conversation the-warning for Alice
+  about "manners"
+  opens when Alice is steady
+  beat:
+${BODY}  conclusion:
+    phrase alice-two
+end conversation
+`;
+    const openQuestion = (game: BootedTurns) => sceneWith(game.world, game.player.id)?.openExchange;
+
+    it('a reaction is said and its question opens; what it changed does not happen again (criterion 12)', async () => {
+      const game = await bootTurns(house(WILLIAM_ALWAYS + ALICE + someone('Cara')) + ROW + QUESTION + WORDS);
+      await strikeCara(game);
+      expect([tally(game), openQuestion(game)]).toEqual([1, undefined]);
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+      expect(openQuestion(game)).toMatchObject({ exchangeId: 'alice.the-question' });
+      expect(tally(game)).toBe(1);
+      expect(await hers(game, 'yes')).toEqual(['alice-again']);
+    });
+
+    it('a beat is the same, and its thread moves on when it is given (criterion 12)', async () => {
+      const game = await bootTurns(house(WILLIAM_ALWAYS + ALICE) + THREAD + QUESTION + WORDS);
+      const state = () => threadStateFor(game.world, game.id('alice'), game.player.id, 'the-warning');
+      await game.turnText('wait');
+      expect([tally(game), state()]).toEqual([1, undefined]);
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+      expect([tally(game), state()]).toMatchObject([1, { status: 'active', beatCursor: 1 }]);
+      expect(openQuestion(game)).toMatchObject({ exchangeId: 'alice.the-question' });
+    });
+
+    it('`is asked` is true also when the player asks about the thread\'s own topic', async () => {
+      const game = await bootTurns(house(WILLIAM_ALWAYS + ALICE) + THREAD + QUESTION + WORDS);
+      await game.turnText('wait');
+      expect(await hers(game, 'ask alice about manners')).toEqual(['alice-late']);
+      expect(tally(game)).toBe(1);
+      expect(modelOf(game, 'alice').pendingLines).toEqual([]);
+    });
+
+    it('a question closes the player\'s other conversation first, when it yields', async () => {
+      const game = await bootTurns(house(WILLIAM_ALWAYS + ALICE + someone('Cara')) + ROW + QUESTION + WORDS);
+      await strikeCara(game);
+      await game.turnText('talk to william');
+      expect(sceneWith(game.world, game.player.id)!.participantIds).toContain(game.id('william'));
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-late']);
+      expect(sceneWith(game.world, game.id('william'))).toBeUndefined();
+      expect(openQuestion(game)).toMatchObject({ exchangeId: 'alice.the-question' });
+    });
+
+    it('and stays held, with her usual reply, when it does not', async () => {
+      const grip = `
+define conversation the-grip for William, blocking
+  about "tea"
+  beat:
+    phrase william-two
+  beat, when met:
+    phrase william-three
+  conclusion:
+    phrase william-three
+end conversation
+`;
+      const game = await bootTurns(house(WILLIAM_ALWAYS + ALICE + someone('Cara')) + ROW + grip + QUESTION + WORDS);
+      await strikeCara(game);
+      expect(saidIn((await game.turnText('ask william about tea')).text)).toContain('william-two');
+      expect((await game.turnText('talk to alice')).text).toContain('Alice doesn\'t respond');
+      expect(modelOf(game, 'alice').heldLines()).toHaveLength(1);
+      expect(sceneWith(game.world, game.player.id)!.participantIds).toContain(game.id('william'));
+    });
+  });
+
+  it('while the player is in a conversation with William, the line has its events and sound, and Cara\'s clause runs (criterion 25)', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: tells('speak-up', 'medium', 'alice-one') })
+      + someone('Cara', { lines: '  states: calm-faced, aware\n', goals: `
+  after hearing alice-one
+    change Cara to aware
+  end after
+` })) + WORDS);
+    await game.turnText('wait');
+    await game.turnText('talk to william');
+    expect(sceneWith(game.world, game.player.id)!.participantIds).toContain(game.id('william'));
+    const { text, events } = await game.turnText('talk to alice');
+    expect(saidIn(text)[0]).toBe('alice-one');
+    expect(events.filter((e) => e.type === 'character.scene.utterance' && (e.data as { messageId: string }).messageId === 'alice-one')).toHaveLength(1);
+    expect(game.world.getStateValue(`${CHORD_STATE_PREFIX}cara`)).toBe('aware');
+    expect(sceneWith(game.world, game.player.id)!.participantIds).toContain(game.id('william'));
+  });
+
+  describe('`go on` with nobody named (criterion 22)', () => {
+    const threadFor = (name: string) => `
+define conversation the-story for ${name}
+  about "tea"
+  beat:
+    phrase ${name.toLowerCase()}-two
+  beat:
+    phrase ${name.toLowerCase()}-late
+  conclusion:
+    phrase ${name.toLowerCase()}-again
+end conversation
+`;
+    const MORE = phrases('william-late', 'william-again', 'cara-one');
+
+    it('goes on with William\'s running thread before Alice\'s held line', async () => {
+      const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: tells('speak-up', 'critical', 'alice-one') }))
+        + threadFor('William') + WORDS + MORE);
+      await game.turnText('ask william about tea');
+      expect(modelOf(game, 'alice').heldLines()).toHaveLength(1);
+      expect(saidIn((await game.turnText('go on')).text)[0]).toBe('william-late');
+    });
+
+    it('goes on with a person\'s own thread before the line they hold, which `talk to` gives first', async () => {
+      const source = house(WILLIAM_ALWAYS + someone('Alice', { goals: tells('speak-up', 'critical', 'alice-one') })) + threadFor('Alice') + WORDS;
+      const [goesOn, talksTo] = [await bootTurns(source), await bootTurns(source)];
+      for (const game of [goesOn, talksTo]) {
+        await game.turnText('wait'); // her goal's line is held before her thread starts
+        expect(await hers(game, 'ask alice about tea')).toEqual(['alice-two']);
+        expect(modelOf(game, 'alice').heldLines()).toMatchObject([{ source: { kind: 'goal' } }]);
+      }
+      expect(await hers(goesOn, 'go on')).toEqual(['alice-late']);
+      expect(await hers(talksTo, 'talk to alice')).toEqual(['alice-one']);
+    });
+
+    it('with no thread, two held lines come by priority, and one who cannot be reached is passed over', async () => {
+      const both = '  interrupts Alice\n  interrupts Cara\n';
+      const source = house(someone('William', { lines: both, goals: tells('alibi', 'low', ...EVERY_TURN) })
+        + someone('Alice', { goals: tells('speak-up', 'medium', 'alice-one') })
+        + someone('Cara', { goals: tells('speak-up', 'high', 'cara-one') })) + WORDS + MORE;
+      const game = await bootTurns(source);
+      await game.turnText('wait');
+      expect(saidIn((await game.turnText('go on')).text)[0]).toBe('cara-one');
+      expect(saidIn((await game.turnText('go on')).text)[0]).toBe('alice-one');
+
+      const away = await bootTurns(source);
+      await away.turnText('wait');
+      away.world.moveEntity(away.id('cara'), away.id('hall'));
+      expect(saidIn((await away.turnText('go on')).text)[0]).toBe('alice-one');
+    });
+
+    it('`talk to` reaches her on a sofa', async () => {
+      const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: tells('speak-up', 'medium', 'alice-one') }), `
+create the sofa
+  a supporter, enterable, singular
+  in the Parlor
+
+  A sofa.
+`) + WORDS);
+      game.world.moveEntity(game.id('alice'), game.id('sofa'));
+      await game.turnText('wait');
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-one']);
+    });
+  });
+
+  describe('what is let go, and what is given after it', () => {
+    /** A goal whose line is let go as she is asked, and what follows it. */
+    const quiet = (rest = '') => `
+  goal quiet, high
+    say to the player:
+      hold their tongue when Alice is interrupted and Alice is asked
+      phrase alice-one
+${rest}  end goal
+`;
+
+    it('the next line is given, and neither goal acts again that turn', async () => {
+      const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', {
+        goals: quiet('    move to the Hall\n') + tells('small', 'medium', 'alice-two') })) + WORDS);
+      await game.turnText('wait');
+      await game.turnText('wait');
+      expect(modelOf(game, 'alice').heldLines()).toHaveLength(2);
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-two']);
+      expect(modelOf(game, 'alice').pendingLines).toEqual([]);
+      expect(game.world.getLocation(game.id('alice'))).toBe(game.id('parlor'));
+    });
+
+    it('a thread\'s held beat is given after it', async () => {
+      const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: quiet() })) + `
+define conversation the-warning for Alice
+  about "manners"
+  opens when before
+  beat:
+    phrase alice-two
+  conclusion:
+    phrase alice-late
+end conversation
+` + WORDS);
+      await game.turnText('wait');
+      expect(modelOf(game, 'alice').heldLines()).toHaveLength(2);
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-two']);
+      expect(modelOf(game, 'alice').pendingLines).toEqual([]);
+      expect(threadStateFor(game.world, game.id('alice'), game.player.id, 'the-warning')).toMatchObject({ beatCursor: 1 });
+    });
+  });
+
+  describe('claims', () => {
+    const claiming = (value: string, people: string, rest = '') => (house(people) + rest + WORDS)
+      .replace('create Alice\n  a person, proper\n  in the Parlor\n  mood calm\n', 'create Alice\n  a person, proper\n  in the Parlor\n  mood calm\n  thinks the culprit is William, certain\n')
+      .replace('create the Parlor', 'define fact the culprit\n  William, nobody\nend fact\n\ncreate the Parlor')
+      .replace('define phrase alice-one', `define phrase alice-one, claims the culprit is ${value}`);
+
+    it('the claim is recorded against the player who asked', async () => {
+      const game = await bootTurns(claiming('nobody', WILLIAM_ALWAYS + someone('Alice', { goals: goal('alice-one', 'medium') }) + someone('Cara')));
+      await game.turnText('wait');
+      expect(modelOf(game, 'alice').ledger).toEqual([]);
+      expect(await hers(game, 'talk to alice')).toEqual(['alice-one']);
+      expect(modelOf(game, 'alice').ledger).toMatchObject([{ audience: game.player.id, claimedValue: 'nobody' }]);
+    });
+
+    it('a goal\'s line said on her own turn records its claim, against whoever it is said to', async () => {
+      const game = await bootTurns(claiming('nobody', someone('Alice', { goals: goal('alice-one', 'medium') }) + someone('Cara')));
+      expect(await hers(game)).toEqual(['alice-one']);
+      expect(modelOf(game, 'alice').ledger).toMatchObject([{ audience: game.id('cara'), claimedValue: 'nobody' }]);
+    });
+
+    it('a lie she keeps to with the player stops a line that was meant for William', async () => {
+      const game = await bootTurns(claiming('William', WILLIAM_ALWAYS + someone('Alice') + someone('Cara'), `
+define initiative for Alice
+  on harm:
+    phrase alice-one
+end initiative
+`));
+      const attack: ISemanticEvent = {
+        id: 'evt-attack', type: 'if.event.attacked', timestamp: 0,
+        entities: { actor: game.id('william'), location: game.id('parlor') }, data: { target: game.id('cara') },
+      };
+      putToActors(game.world, [attack]);
+      await game.turnText('wait');
+      const alice = modelOf(game, 'alice');
+      expect(alice.heldLines()).toHaveLength(1);
+      const { build } = game.story as unknown as { build: BuildContext };
+      const claim = (build.runtime as unknown as { topicTables: { claimsFor(key: string): { factId: string } } }).topicTables.claimsFor('alice-one');
+      alice.ledger.push({ ...claim, kind: 'claim', audience: game.player.id, claimedValue: 'nobody', turnMinted: 1, pinned: true });
+      expect((await game.turnText('talk to alice')).text).toContain('Alice doesn\'t respond');
+      expect(alice.heldLines()).toHaveLength(1);
+      expect(alice.ledger).toMatchObject([{ claimedValue: 'nobody', pinned: true }]);
+    });
+  });
+
+  it('checking whether she holds a line, and a `go on` that finds nothing, leave the random stream where it was', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: `
+  goal speak-up, medium
+    say to the player:
+      phrase alice-one when one chance in 2
+  end goal
+` })) + WORDS);
+    for (let i = 0; i < 6 && !isInterrupted(game.world, game.id('alice')); i++) await game.turnText('wait');
+    expect(isInterrupted(game.world, game.id('alice'))).toBe(true);
+    const before = game.world.getStateValue(CHORD_RNG_KEY);
+    const pending = JSON.stringify(modelOf(game, 'alice').pendingLines);
+    const ready = () => game.world.getSceneRuntime()!.heldLineReady!(game.id('alice'), game.player.id);
+    expect(ready()).toBe(ready());
+    expect(game.world.getStateValue(CHORD_RNG_KEY)).toBe(before);
+    expect(JSON.stringify(modelOf(game, 'alice').pendingLines)).toBe(pending);
+  });
+
+  it('only the player is given a line, and nobody is given one whose listener is gone', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: goal('alice-one', 'medium') }) + someone('Cara')) + WORDS);
+    await game.turnText('wait');
+    const runtime = game.world.getSceneRuntime()!;
+    expect(runtime.heldLineReady!(game.id('alice'), game.id('cara'))).toBeUndefined();
+    expect(runtime.giveLine!(game.id('alice'), game.id('cara'))).toBeUndefined();
+    expect(runtime.heldLineReady!(game.id('alice'), game.player.id)).toBe('medium');
+    game.world.removeEntity(game.id('cara'));
+    expect(runtime.heldLineReady!(game.id('alice'), game.player.id)).toBeUndefined();
+    expect(modelOf(game, 'alice').heldLines()).toHaveLength(1);
+  });
+
+  it('the line comes with her manner beat, and a `leave` after it ends the conversation', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice') + someone('Cara')) + `
+define initiative for Alice
+  on harm:
+    phrase alice-one
+    leave
+end initiative
+
+define manner for Alice
+  when Alice is calm:
+    beat "She twists her glove."
+end manner
+` + WORDS);
+    await strikeCara(game);
+    const { text } = await game.turnText('talk to alice');
+    expect(text.indexOf('She twists her glove.')).toBeGreaterThan(-1);
+    expect(text.indexOf('"alice-one"')).toBeGreaterThan(text.indexOf('She twists her glove.'));
+    expect(sceneWith(game.world, game.id('alice'))).toBeUndefined();
+  });
+
+  it('a beat whose `leave` is refused is still her thread\'s one move that turn', async () => {
+    const game = await bootTurns(parlor(someone('Alice')) + `
+define conversation the-warning for Alice
+  about "manners"
+  beat:
+    phrase alice-one
+    leave
+  beat:
+    phrase alice-two
+  conclusion:
+    phrase alice-late
+end conversation
+` + WORDS);
+    const { text, events } = await game.turnText('ask alice about manners');
+    expect(saidIn(text)).toEqual([]);
+    expect(events.filter((e) => e.type === 'character.scene.thread-beat')).toHaveLength(1);
+    expect(threadStateFor(game.world, game.id('alice'), game.player.id, 'the-warning')).toMatchObject({ beatCursor: 1 });
+  });
+
+  it('that someone spoke during the command is forgotten by the end of the turn, also when they are the player by then', async () => {
+    const game = await bootTurns(house(someone('Alice').replace('a person, proper', 'a person, proper, playable')) + WORDS);
+    modelOf(game, 'alice').saidDuringCommand = { goalIds: ['speak-up'] };
+    game.world.changePlayer(game.id('alice'));
+    await game.turnText('wait');
+    expect(modelOf(game, 'alice').saidDuringCommand).toBeUndefined();
+  });
+
+  it('a confession given on asking releases its pressure', async () => {
+    const game = await bootTurns(house(WILLIAM_ALWAYS + someone('Alice', { goals: tells('speak-up', 'medium', 'alice-one') })) + WORDS);
+    await game.turnText('wait');
+    const alice = modelOf(game, 'alice');
+    alice.pressure = { value: 90, band: 'breaking' };
+    const { build } = game.story as unknown as { build: BuildContext };
+    build.characterRegistry!.getGoalManager(game.id('alice'))!.getActiveGoals(alice)[0].def.discharges = true;
+    await game.turnText('talk to alice');
+    expect(alice.pressure.band).toBe('clear');
   });
 });

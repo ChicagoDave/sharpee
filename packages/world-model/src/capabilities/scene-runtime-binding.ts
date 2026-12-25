@@ -30,7 +30,7 @@ import type {
   SceneOpenedBy,
 } from '../traits/character-model/conversation-scene.js';
 import type { ForceReading, PendingLine, PendingLineSource } from '../traits/character-model/character-vocabulary.js';
-import type { SceneDirective } from './dialogue-selector-binding.js';
+import type { DialogueSelectionResult, SceneDirective } from './dialogue-selector-binding.js';
 import type { SceneWireEvent } from './scene-wire.js';
 
 /**
@@ -294,10 +294,38 @@ export interface SceneRuntimeBinding {
    *
    * @param speakerId - Who would say it (world id)
    * @param line - The pending line
+   * @param asked - The player has asked for it, which `is asked` reads
    * @returns The choice, or undefined when nothing applies now, or when its
    *   thread cannot go on now; the line then stays as it is
    */
-  chooseLine?(speakerId: EntityId, line: PendingLine): LineChoice | undefined;
+  chooseLine?(speakerId: EntityId, line: PendingLine, asked?: boolean): LineChoice | undefined;
+
+  /**
+   * Whether the player would be given a held line of this character's by
+   * asking for it now (ADR-421 D5). Changes nothing. A conversation that
+   * would refuse the player, or one of the player's own that will not yield
+   * to a line that needs one with them, leaves nothing to give. Absent when
+   * the registrar gave no character registry.
+   *
+   * @param speakerId - Who holds the line (world id)
+   * @param askerId - Who asks; only the player is given one
+   * @returns The line's priority, or undefined when there is none to give
+   */
+  heldLineReady?(speakerId: EntityId, askerId: EntityId): PendingLine['priority'] | undefined;
+
+  /**
+   * Give the player the held line they asked for (ADR-421 D5): the phrase is
+   * chosen with `is asked` true, and the line's goal, reaction or thread moves
+   * on, unless the line was meant for somebody else who did not perceive it.
+   * Then it is no longer held, and is still to be said to them. A line whose
+   * list comes to `hold their tongue` is let go, and the next one is tried.
+   *
+   * @param speakerId - Who holds the line (world id)
+   * @param askerId - Who asks; only the player is given one
+   * @returns What is said; `handled: false` when lines were let go and none
+   *   was given; undefined when there was nothing to give
+   */
+  giveLine?(speakerId: EntityId, askerId: EntityId): DialogueSelectionResult | undefined;
 
   /**
    * Turn a line into what is said (ADR-421 D4), at the moment it is said: its

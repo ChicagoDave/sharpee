@@ -173,6 +173,10 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
     const hasThreads = story.ir.entities.some((e) => (e.conversations ?? []).length > 0);
     registerCharacterScenes(world, createTraitMemoryAccess(world), {
       authoredFor: story.runtime.buildAuthoredInitiative(world),
+      // ADR-421 D5: the player can ask for a held line, and it is given with a
+      // manner beat like any other answer.
+      ...(story.characterRegistry ? { registry: story.characterRegistry } : {}),
+      mannerBeatOf: story.runtime.buildMannerBeatOf(world),
       // ADR-401 D6: an answer is said as loudly as any other line of its speaker's.
       loudnessOf: (speakerId) => (story.characterRegistry ? loudnessOf(story.characterRegistry, speakerId) : 'normal'),
       // GH #1031, #1028: a goal's line is printed with what its phrase needs, and the speaker.
@@ -215,8 +219,8 @@ export function storyOracle(story: BuildContext): CompiledStoryOracle {
   return {
     // `it` is bound only for a story entity; a platform-made actor has no
     // clauses of its own, and an `it`-scoped predicate on it stays an error.
-    evalCondition: (cond, { self, world }) =>
-      story.evaluator.evalCondition(cond, { world, ...(story.ir.entities.some((e) => e.id === self) ? { it: self } : {}) }),
+    evalCondition: (cond, { self, world, asked }) =>
+      story.evaluator.evalCondition(cond, { world, ...(asked ? { asked } : {}), ...(story.ir.entities.some((e) => e.id === self) ? { it: self } : {}) }),
     isKindMember: (entityId, kind) => {
       const irEntity = story.ir.entities.find((e) => e.id === entityId);
       return irEntity !== undefined && classifiesAs(irEntity, kind, storyTraits);

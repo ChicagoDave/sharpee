@@ -1036,8 +1036,13 @@ export declare function recordClaimDelivery(trait: CharacterModelTrait, npcId: s
  * (story-loader's topic arm) and the TS-API selector socket — one
  * semantics, the same pattern as the claim bookkeeping in claims.ts.
  *
- * Public interface: markConversationTurn, answeredDuringCommand,
- *   clearAnsweredDuringCommand, conversationSuppressesGoals.
+ * Beside it is the record that a character has spoken during the player's
+ * command (ADR-421 D1), which an answer sets together with the marker and a
+ * held line given on asking sets alone.
+ *
+ * Public interface: markConversationTurn, noteSaidDuringCommand,
+ *   answeredDuringCommand, clearAnsweredDuringCommand,
+ *   conversationSuppressesGoals.
  * Owner context: @sharpee/character / conversation
  */
 import type { CharacterModelTrait } from '@sharpee/world-model';
@@ -1052,6 +1057,14 @@ import type { CharacterModelTrait } from '@sharpee/world-model';
  *   them (ADR-421 D1); absent for a line said on a character's own turn
  */
 export declare function markConversationTurn(trait: CharacterModelTrait, partnerId: string, currentTurn: number, when?: 'during-command'): void;
+/**
+ * Record that this character has spoken during the player's command, so they
+ * say nothing more until the next turn (ADR-421 D1). It starts no pause.
+ *
+ * @param trait - The speaker's character model trait (mutated)
+ * @param goalIds - The goals whose lines were said or let go, if any
+ */
+export declare function noteSaidDuringCommand(trait: CharacterModelTrait, goalIds?: readonly string[]): void;
 /**
  * Whether this character answered the player during the command this tick
  * follows (ADR-421 D1).
@@ -2702,6 +2715,7 @@ import { type SceneStrength, WorldModel, type SceneRuntimeBinding, type SceneOcc
 import type { VolumeTier } from '@sharpee/if-domain';
 import { type PartingLine } from './scene-runtime.js';
 import type { ConversationMemoryAccess } from './conversation-memory.js';
+import type { CharacterPhaseRegistry } from '../tick-phases.js';
 /**
  * The production memory home (ADR-320 Phase 7; contracts §2): per-pair
  * records live on the holder's `CharacterModelTrait.conversationMemory`,
@@ -2722,6 +2736,16 @@ export interface SceneBindingOptions {
      * rows here (Phase 7). Absent = disposition alone decides.
      */
     authoredFor?: (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => 'forces' | 'suppresses' | undefined;
+    /**
+     * The characters' phase registry: with it, the player can ask for a held
+     * line (ADR-421 D5). Absent = a held line is only said on its speaker's turn.
+     */
+    registry?: CharacterPhaseRegistry;
+    /**
+     * The manner beat a character's answer is given with (ADR-320 D5), advanced
+     * by one for each answer. Absent = none.
+     */
+    mannerBeatOf?: (speakerId: string, askerId: string) => string | undefined;
     /** How loudly a character says a line (ADR-401 D6). Absent = `normal`. */
     loudnessOf?: (speakerId: string) => VolumeTier;
     /**
@@ -2898,7 +2922,7 @@ export type ConversationMessageId = (typeof ConversationMessages)[keyof typeof C
  * nothing at random. The caller has already read every `interrupts`
  * condition and worked out who has a line that can be said.
  *
- * Public interface: settleWhoSpeaks, chooseOwnLine, chooseCutIns,
+ * Public interface: settleWhoSpeaks, inOwnOrder, chooseOwnLine, chooseCutIns,
  *   SpeakerOnTurn, Interruption, SettledSpeakers, InterruptsRule, RankedLine.
  * Owner context: @sharpee/character / conversation
  */
@@ -2971,9 +2995,15 @@ export interface RankedLine {
     priority: PendingLine['priority'];
 }
 /**
- * Choose the one line a person says this turn (ADR-421 D2): the highest
+ * One person's lines in the order they say them (ADR-421 D2): the highest
  * priority, then a reaction before a thread before a goal, then file order.
- * Their other lines wait.
+ *
+ * @param lines - The person's lines, in file order
+ * @returns The same lines, the first to be said first
+ */
+export declare function inOwnOrder<Line extends RankedLine>(lines: readonly Line[]): Line[];
+/**
+ * Choose the one line a person says this turn. Their other lines wait.
  *
  * @param lines - The person's lines that can be said this turn, in file order
  * @returns The line to say, or undefined when there is none
@@ -3132,10 +3162,11 @@ export declare function chooseEntry(entries: readonly SayEntry[], holds: (when: 
  * @param step - The step
  * @param world - The live world
  * @param registry - Character phase registry, holding the story oracle
+ * @param asked - The player has asked for the line: what `is asked` reads
  * @returns The choice, or undefined when nothing in the step's list applies
  * @throws Error when a compiled condition has no story oracle to read it
  */
-export declare function chooseSayStep(npc: IFEntity, step: SayStep, world: WorldModel, registry: CharacterPhaseRegistry): LineChoice | undefined;
+export declare function chooseSayStep(npc: IFEntity, step: SayStep, world: WorldModel, registry: CharacterPhaseRegistry, asked?: boolean): LineChoice | undefined;
 /**
  * What a pending line says now.
  *
@@ -3143,9 +3174,58 @@ export declare function chooseSayStep(npc: IFEntity, step: SayStep, world: World
  * @param line - The line
  * @param world - The live world
  * @param registry - Character phase registry
+ * @param asked - The player has asked for the line: what `is asked` reads
  * @returns The choice, or undefined when nothing applies and the line stays as it is
  */
-export declare function chooseLineNow(npc: IFEntity, line: PendingLine, world: WorldModel, registry: CharacterPhaseRegistry): LineChoice | undefined;
+export declare function chooseLineNow(npc: IFEntity, line: PendingLine, world: WorldModel, registry: CharacterPhaseRegistry, asked?: boolean): LineChoice | undefined;
+```
+
+### conversation/give-line
+
+```typescript
+/**
+ * give-line.ts — a held line given to the player who asked for it (ADR-421
+ * D5). The line does what it does when its speaker says it on their own turn:
+ * a phrase is chosen, it is said, and its goal, reaction or thread moves on.
+ * It is said to the player, whoever it was meant for.
+ *
+ * Public interface: createAsking, giveChosenLine, Asking, AskingOptions.
+ * Owner context: @sharpee/character — conversation.
+ */
+import { type ChosenPhrase, type DialogueSelectionResult, type IFEntity, type InterruptionOutcome, type PendingLine, type SceneRuntimeBinding, type WorldModel } from '@sharpee/world-model';
+import type { CharacterPhaseRegistry } from '../tick-phases.js';
+/** What asking reads besides the world. */
+export interface AskingOptions {
+    /** The characters' goals, and the oracle their compiled lists are read by. */
+    registry: CharacterPhaseRegistry;
+    /** What a conversation answers someone who would break into it; it changes nothing. */
+    outcomeOf: (sceneId: string, interrupterId: string) => InterruptionOutcome;
+    /** The manner beat a speaker's answer is given with, if any. */
+    mannerBeatOf?: (speakerId: string, askerId: string) => string | undefined;
+}
+/** The scene runtime's two methods for asking. */
+export type Asking = Required<Pick<SceneRuntimeBinding, 'heldLineReady' | 'giveLine'>>;
+/**
+ * Give the player a line whose phrase is chosen.
+ *
+ * @param world - The live world
+ * @param npc - Whose line it is
+ * @param line - The pending line, as it stands on their trait
+ * @param choice - The phrase
+ * @param askerId - The player
+ * @param options - The registry, needed for a goal's line, and the manner beat's reader
+ * @returns The answer, with its conversation events in the order they happened
+ * @throws Error when a thread's line has no conversation with the player to be said in
+ */
+export declare function giveChosenLine(world: WorldModel, npc: IFEntity, line: PendingLine, choice: ChosenPhrase, askerId: string, options: Partial<Pick<AskingOptions, 'registry' | 'mannerBeatOf'>>): DialogueSelectionResult;
+/**
+ * The scene runtime's side of asking for a held line.
+ *
+ * @param world - The live world
+ * @param options - What asking reads besides it
+ * @returns The two methods the binding carries
+ */
+export declare function createAsking(world: WorldModel, options: AskingOptions): Asking;
 ```
 
 ### conversation/raise-line
@@ -5016,12 +5096,14 @@ export interface CompiledStoryOracle {
      * @param cond - The compiled condition (refs in IR terms — the oracle
      *   owns the translation, mirroring the loader's evaluator)
      * @param opts - self: the asking NPC's WORLD entity id (bound to `it`);
-     *   world: the live world model
+     *   world: the live world model; asked: the player has asked `self` for
+     *   the line being chosen, which `is asked` reads (ADR-421 D4)
      * @returns Whether the condition holds this turn
      */
     evalCondition(cond: IRCondition, opts: {
         self: string;
         world: WorldModel;
+        asked?: boolean;
     }): boolean;
     /**
      * Reserved for the Phase 6 arbitration seam: does the entity belong to

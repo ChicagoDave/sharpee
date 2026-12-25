@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"He's wrong, Detective. I heard the kitchen door, just before the scream.\""
+        ]
+      },
+      "command": "talk to alice",
+      "id": "drwturn2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Alice doesn't respond."
+        ]
+      },
+      "command": "talk to alice",
+      "id": "drwturn3",
+      "type": "turn"
+    }
+  ],
+  "id": "drwasks1",
+  "ordinal": 0,
+  "parent": "drwmain1"
+}

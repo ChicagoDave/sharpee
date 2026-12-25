@@ -5,7 +5,7 @@
  * nothing at random. The caller has already read every `interrupts`
  * condition and worked out who has a line that can be said.
  *
- * Public interface: settleWhoSpeaks, chooseOwnLine, chooseCutIns,
+ * Public interface: settleWhoSpeaks, inOwnOrder, chooseOwnLine, chooseCutIns,
  *   SpeakerOnTurn, Interruption, SettledSpeakers, InterruptsRule, RankedLine.
  * Owner context: @sharpee/character / conversation
  */
@@ -177,18 +177,27 @@ export interface RankedLine {
 const SOURCE_ORDER: Record<PendingLine['source']['kind'], number> = { reaction: 0, thread: 1, goal: 2 };
 
 /**
- * Choose the one line a person says this turn (ADR-421 D2): the highest
+ * One person's lines in the order they say them (ADR-421 D2): the highest
  * priority, then a reaction before a thread before a goal, then file order.
- * Their other lines wait.
+ *
+ * @param lines - The person's lines, in file order
+ * @returns The same lines, the first to be said first
+ */
+export function inOwnOrder<Line extends RankedLine>(lines: readonly Line[]): Line[] {
+  // The sort is stable, so equal lines keep the file order they came in.
+  return [...lines].sort((a, b) =>
+    GOAL_PRIORITY_VALUES[b.priority] - GOAL_PRIORITY_VALUES[a.priority]
+    || SOURCE_ORDER[a.source.kind] - SOURCE_ORDER[b.source.kind]);
+}
+
+/**
+ * Choose the one line a person says this turn. Their other lines wait.
  *
  * @param lines - The person's lines that can be said this turn, in file order
  * @returns The line to say, or undefined when there is none
  */
 export function chooseOwnLine<Line extends RankedLine>(lines: readonly Line[]): Line | undefined {
-  // The sort is stable, so equal lines keep the file order they came in.
-  return [...lines].sort((a, b) =>
-    GOAL_PRIORITY_VALUES[b.priority] - GOAL_PRIORITY_VALUES[a.priority]
-    || SOURCE_ORDER[a.source.kind] - SOURCE_ORDER[b.source.kind])[0];
+  return inOwnOrder(lines)[0];
 }
 
 /**

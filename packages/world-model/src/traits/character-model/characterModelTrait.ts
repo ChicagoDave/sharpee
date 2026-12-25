@@ -20,7 +20,8 @@
  * recorded exception to "behaviors own mutations".
  *
  * Public interface: ICharacterModelData, CharacterModelTrait,
- *   CharacterPredicate, ActiveConversation, CHARACTER_MODEL_SCHEMA_VERSION.
+ *   CharacterPredicate, ActiveConversation, SaidDuringCommand,
+ *   CHARACTER_MODEL_SCHEMA_VERSION.
  * Owner context: world-model / character-model trait
  */
 
@@ -164,6 +165,9 @@ export interface ICharacterModelData {
    */
   activeConversation?: ActiveConversation;
 
+  /** Set while this character has spoken during the player's command (ADR-421 D1). */
+  saidDuringCommand?: SaidDuringCommand;
+
   /** Lucidity window configuration. */
   lucidityConfig?: LucidityConfig;
 
@@ -199,15 +203,17 @@ export interface ActiveConversation {
 
   /** The turn dialogue last reached this character. */
   lastTurn: number;
+}
 
-  /**
-   * Set when the marker was stamped during the player's command, and cleared
-   * at the end of the character tick: this character has just answered the
-   * player, so they say nothing more on their own turn (ADR-421 D1). The turn
-   * number cannot say it, because a line said on their own last turn carries
-   * the same one.
-   */
-  duringCommand?: true;
+/**
+ * That a character has spoken during the player's command (ADR-421 D1): they
+ * say nothing more on their own turn, and still interrupt others on it. It is
+ * apart from the conversation marker because giving a held line starts no
+ * pause (D4). Cleared at the end of the character tick.
+ */
+export interface SaidDuringCommand {
+  /** The goals whose lines were said or let go, which take their next step on the next turn. */
+  goalIds: string[];
 }
 
 // ---------------------------------------------------------------------------
@@ -333,6 +339,9 @@ export class CharacterModelTrait implements ITrait {
   // -- Conversation marker (ADR-310 D16): goal pursuit suppression --
   activeConversation?: ActiveConversation;
 
+  // -- Spoken during the player's command (ADR-421 D1) --
+  saidDuringCommand?: SaidDuringCommand;
+
   // -- Lucidity --
   lucidityConfig?: LucidityConfig;
   currentLucidityState: string;
@@ -437,6 +446,7 @@ export class CharacterModelTrait implements ITrait {
 
     // Conversation marker (ADR-310 D16)
     this.activeConversation = data.activeConversation ? { ...data.activeConversation } : undefined;
+    this.saidDuringCommand = data.saidDuringCommand ? { goalIds: [...data.saidDuringCommand.goalIds] } : undefined;
 
     // Lucidity
     this.lucidityConfig = data.lucidityConfig;

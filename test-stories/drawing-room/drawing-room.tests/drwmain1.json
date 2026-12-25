@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A hall."
+        ]
+      },
+      "id": "drwopen1",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"I'm sorry, Alice, I must speak first.\"",
+          "\"Detective, I can assure you no one was in the kitchen at the time of the murder.\""
+        ]
+      },
+      "command": "north",
+      "id": "drwturn1",
+      "type": "turn"
+    }
+  ],
+  "id": "drwmain1"
+}

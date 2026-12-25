@@ -63,3 +63,27 @@ No story line moved, so there is nothing to rule on.
 |---|---|---|---|---|
 | `who-speaks-tick`, someone ends the player's conversation and is then interrupted | His beat does not run | It runs once, and its line is held | D4 | accepted: David, "yes", 2026-12-25 |
 | `who-speaks-tick`, `scene-sub-step`, `thread-interruption`, `goal-builder`, `compiled-roundtrip`, `id-translation` | The old shapes of a seizure, a thread turn and a `say` step | The shapes in the plan's "Phase 5's interfaces" | no behaviour moved | approved with the interfaces |
+
+## Phase 6, 2026-12-25, session 9daf73
+
+Built on `63f565846`, with Phase 6 uncommitted. Outputs are in `logs/who-speaks-first/p6/`
+(`floors-1`, `turbo.txt`), compared with Phase 5's last run (`p5/floors-2`).
+
+| Floor | Result | Against Phase 5's outputs |
+|---|---|---|
+| Package suites | 74 of 74 tasks | 74 of 74 |
+| Repository scripts | 195 passed | 195 |
+| Testing surface | 386 passed | 386 |
+| PaneHost.Tests, on this branch's toolchain, staged again | 1,352 of 1,352 | 1,352 |
+| Dungeo chain and units, each also with every actor shown | the known unit failures | no line moved |
+| Test stories: ferry, lodge, orchard, quay, scullery, stationer | exit 0 each | no line moved |
+| Test story `drawing-room`, new | 6 of 6 cards | new |
+| The Alderman, Character Acceptance, Ides of March (for information) | `b3-seek-out-recycle` fails, as before (issue 1034) | no line moved |
+
+No story line moved, so there is nothing to rule on.
+
+### Tests changed to follow a rule
+
+| Test | Before | Now | Rule | Ruling |
+|---|---|---|---|---|
+| `character-dialogue`, `selector`, the conversation marker | `duringCommand` on the marker | `saidDuringCommand` beside it | Phase 6 interface 2 | approved: David, "approve the revised interfaces and build Phase 6", 2026-12-25 |

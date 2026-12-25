@@ -24,18 +24,16 @@ import {
   type InitiativeSeizure,
   type LineChoice,
   type PendingLine,
-  type SaidPendingLine,
   TraitType,
 } from '@sharpee/world-model';
-import { finishGoalStep } from '../goals/goal-sub-step.js';
 import type { TickContext, SceneTickSurface } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
-import { createAuthorEvent } from './author-events.js';
 import { chooseLineNow } from './choose-line.js';
 import { answeredDuringCommand, clearAnsweredDuringCommand } from './conversation-marker.js';
 import { recordTopicDiscussed } from './conversation-memory.js';
 import { loudnessOf, paramsOfLine, raiseLine, volumeFromColoring } from './raise-line.js';
 import { type ReadyLine, canAskNow, fileOrder, lineStanding, listenerOf, readyLinesOf, roomOf } from './ready-lines.js';
+import { letLineGo, lineNote, moveGoalOn, takeLine, wordsOfLine } from './say-line.js';
 import { applySceneDirectives, noteTopicMove } from './scene-runtime.js';
 import { createSceneTalk } from './scene-talk.js';
 import { readSceneStore, sceneWith } from './scene-store.js';
@@ -72,28 +70,8 @@ export function runSpeechSubStep(
   });
   const personOf = new Map(people.map((person) => [person.npc.id, person] as const));
 
-  /** Say on the author channel what became of a line that was not said at once. */
-  const note = (what: 'held' | 'waiting' | 'released' | 'dropped', npcId: string, line: PendingLine): void => {
-    events.push(createAuthorEvent(`character.author.line_${what}`, npcId, {
-      npcId,
-      source: line.source,
-      addressee: line.addressee,
-      say: line.say,
-      ...(what === 'held' ? { by: line.held?.by ?? [] } : {}),
-    }));
-  };
-
-  /** Move a goal past the line it was on, once that line is said or let go. */
-  const moveGoalOn = (npcId: string, trait: CharacterModelTrait, line: PendingLine): void => {
-    const manager = registry.getGoalManager(npcId);
-    if (line.source.kind === 'goal' && manager?.sayStepOf(trait, line.source.goalId)) {
-      events.push(...finishGoalStep(npcId, trait, manager, line.source.goalId));
-    }
-  };
   const letGo = (npcId: string, trait: CharacterModelTrait, line: PendingLine): void => {
-    trait.dropLine(line.source);
-    moveGoalOn(npcId, trait, line);
-    note('dropped', npcId, line);
+    events.push(...letLineGo(registry, npcId, trait, line));
   };
 
   for (const { npc, trait } of people) {
@@ -254,7 +232,7 @@ export function runSpeechSubStep(
     for (const line of lines) {
       const alreadyHeld = line.held !== undefined;
       trait.holdLine(line.source, { by, turn: ctx.turn, cutInSaid: false });
-      if (!alreadyHeld) note('held', npcId, line);
+      if (!alreadyHeld) events.push(lineNote('held', npcId, line));
     }
   }
   const cutIns = new Map(
@@ -310,16 +288,10 @@ export function runSpeechSubStep(
       return; // someone who spoke earlier this turn took the conversation the question needs
     }
 
-    const said: SaidPendingLine = runtime?.sayPendingLine?.(npc.id, line, choice) ?? {
-      messageId: choice.messageId,
-      params: choice.params ?? paramsOfLine(world, npc, choice.messageId),
-      events: [],
-    };
+    const said = wordsOfLine(world, npc, line, choice);
     cutIn(npc);
     const scene = threadScene ?? sceneFor(npc, line, listenerId);
-    if (line.held) note('released', npc.id, line);
-    if (!run) trait.dropLine(source);
-    if (threadScene && source.kind === 'thread') events.push(...(runtime?.advanceThread?.(source, npc.id, threadScene.id) ?? []));
+    events.push(...takeLine(world, npc.id, trait, line, threadScene?.id));
     events.push(...(run?.events ?? []), ...said.events);
     const words = {
       speakerId: npc.id,
@@ -329,7 +301,7 @@ export function runSpeechSubStep(
     };
     if (scene) talk.speak(scene.id, words, loudnessOf(registry, npc.id));
     else events.push(...raiseLine(ctx, words, loudnessOf(registry, npc.id)));
-    moveGoalOn(npc.id, trait, line);
+    events.push(...moveGoalOn(registry, npc.id, trait, line));
     if (scene) talk.applyAfterLine(scene, said);
   };
 
@@ -366,7 +338,7 @@ export function runSpeechSubStep(
 
   for (const { npcId, source } of surface.newLines) {
     const line = personOf.get(npcId)?.trait.pendingLineFrom(source);
-    if (line && !line.held) note('waiting', npcId, line);
+    if (line && !line.held) events.push(lineNote('waiting', npcId, line));
   }
 
   // -- The facts passed this turn ------------------------------------------
@@ -393,6 +365,9 @@ export function runSpeechSubStep(
     talk.speak(scene.id, line, loudness);
   }
 
-  for (const { trait } of people) clearAnsweredDuringCommand(trait);
+  // Everyone's, also of someone the command made the player or struck down.
+  for (const person of world.findByTrait(TraitType.CHARACTER_MODEL)) {
+    clearAnsweredDuringCommand(person.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait);
+  }
   return events;
 }

@@ -24,12 +24,17 @@ import { ScopeLevel } from '../../../scope/types.js';
 import { nounPhraseFor } from '../../../utils/index.js';
 import {
   consultDialogueSelector,
+  giveHeldLine,
+  heldLineReady,
+  isHeldLineGripped,
+  markHeldLineGripped,
+  roomOf,
   exchangeGrips,
   isExchangeGripped,
   isThreadGripped,
   markExchangeGripped,
   markThreadGripped,
-  resolveImplicitThreadPartner,
+  resolveImplicitPartner,
   threadGrips,
   runConversationScene,
   placeMannerBeats,
@@ -93,6 +98,44 @@ function talkTarget(context: ActionContext): IFEntity | undefined {
   return context.command.directObject?.entity ?? getTalkingSharedData(context).implicitTarget;
 }
 
+/**
+ * Why this person cannot be talked to now, or undefined when they can.
+ */
+function refusalToTalk(context: ActionContext, target: IFEntity): ValidationResult | undefined {
+  const { actor, world } = context;
+
+  if (!context.canSee(target)) {
+    return { valid: false, error: 'not_visible' };
+  }
+
+  // Anyone in the same room is near enough, also on a sofa (ADR-421 D5).
+  if (roomOf(world, target.id) !== roomOf(world, actor.id)) {
+    return { valid: false, error: 'too_far' };
+  }
+
+  if (!target.has(TraitType.ACTOR)) {
+    return { valid: false, error: 'not_actor', params: { target: nounPhraseFor(target) } };
+  }
+
+  // Prevent talking to self
+  if (target.id === actor.id) {
+    return { valid: false, error: 'self' };
+  }
+
+  // Check if NPC is available to talk
+  // Handle both direct trait property and customProperties
+  const conversation = target.getTrait(ActorTrait)?.customProperties?.['conversation'];
+  if (conversation && conversation.isAvailable !== undefined && !conversation.isAvailable) {
+    return { valid: false, error: 'not_available', params: { target: nounPhraseFor(target) } };
+  }
+  return undefined;
+}
+
+/** Whether an open question, a held line or a thread answers this firing in place of the usual reply. */
+function isGripped(context: ActionContext): boolean {
+  return isExchangeGripped(context) || isHeldLineGripped(context) || isThreadGripped(context);
+}
+
 export const talkingAction: Action & { metadata: ActionMetadata } = {
   id: IFActions.TALKING,
   requiredMessages: [
@@ -117,15 +160,14 @@ export const talkingAction: Action & { metadata: ActionMetadata } = {
   ],
   
   validate(context: ActionContext): ValidationResult {
-    const actor = context.actor;
     let target = context.command.directObject?.entity;
 
-    // A targetless firing is a continuation prompt (ADR-320 D14): the
-    // partner is the co-located NPC whose thread claims a talk-to intent.
-    // No claimant leaves the default no-target path standing (the frozen
-    // forms are inert without an active, ready thread).
+    // A targetless firing is a continuation prompt (ADR-320 D14): it goes to
+    // whoever has more to say, a running thread before a held line (ADR-421
+    // D5). With nobody, the default no-target path stands.
+    const isContinuation = !target;
     if (!target) {
-      target = resolveImplicitThreadPartner(context);
+      target = resolveImplicitPartner(context, (person) => !refusalToTalk(context, person));
       if (target) getTalkingSharedData(context).implicitTarget = target;
     }
 
@@ -137,53 +179,8 @@ export const talkingAction: Action & { metadata: ActionMetadata } = {
       };
     }
 
-    // Check if target is visible
-    if (!context.canSee(target)) {
-      return { 
-        valid: false, 
-        error: 'not_visible'
-      };
-    }
-    
-    // Check if target is in same location
-    const targetLocation = context.world.getLocation(target.id);
-    const actorLocation = context.world.getLocation(actor.id);
-    
-    if (targetLocation !== actorLocation) {
-      return { 
-        valid: false, 
-        error: 'too_far'
-      };
-    }
-    
-    // Check if target is an actor (can talk)
-    if (!target.has(TraitType.ACTOR)) {
-      return {
-        valid: false,
-        error: 'not_actor',
-        params: { target: nounPhraseFor(target) }
-      };
-    }
-    
-    // Prevent talking to self
-    if (target.id === actor.id) {
-      return { 
-        valid: false, 
-        error: 'self'
-      };
-    }
-    
-    // Check if NPC is available to talk
-    // Handle both direct trait property and customProperties
-    const targetActor = target.getTrait(ActorTrait);
-    const conversation = targetActor?.customProperties?.['conversation'];
-    if (conversation && conversation.isAvailable !== undefined && !conversation.isAvailable) {
-      return {
-        valid: false,
-        error: 'not_available',
-        params: { target: nounPhraseFor(target) }
-      };
-    }
+    const refusal = refusalToTalk(context, target);
+    if (refusal) return refusal;
 
     // ADR-320 D16: an open exchange claiming this input grips the firing —
     // the innermost active context wins outright, so the interceptor
@@ -191,6 +188,12 @@ export const talkingAction: Action & { metadata: ActionMetadata } = {
     // table bookkeeping runs. The probe is pure; selection happens in report.
     if (exchangeGrips(context, target, { type: 'talk-to' })) {
       markExchangeGripped(context);
+    } else if (isContinuation && threadGrips(context, target, { type: 'talk-to' })) {
+      markThreadGripped(context); // `go on` goes on with a running thread first
+    } else if (heldLineReady(context, target)) {
+      // ADR-421 D5: a held line comes before a thread's next beat, and that
+      // before the usual reply.
+      markHeldLineGripped(context);
     } else if (threadGrips(context, target, { type: 'talk-to' })) {
       // ADR-320 D14: a conversation thread claiming the input grips the
       // firing the same way — the precedence extends innermost-wins:
@@ -278,7 +281,7 @@ export const talkingAction: Action & { metadata: ActionMetadata } = {
     sharedData.eventData = eventData;
 
     const state = getLifecycleState(context);
-    if (state && !isExchangeGripped(context) && !isThreadGripped(context)) runPostExecute(context, state);
+    if (state && !isGripped(context)) runPostExecute(context, state);
   },
 
   blocked(context: ActionContext, result: ValidationResult): ISemanticEvent[] {
@@ -321,9 +324,19 @@ export const talkingAction: Action & { metadata: ActionMetadata } = {
     // ADR-310 D15: character-modeled NPCs greet through the world's
     // dialogue selector; no selection falls through to the default.
     // Selector messageIds are fully-qualified — no action-id prefix.
-    const selection = target && !intrusion.blocks
-      ? consultDialogueSelector(context, target, { type: 'talk-to' })
+    // A held line comes first (ADR-421 D5), unless this firing was already
+    // settled for a question, or `go on` for a running thread. One let go
+    // here, because its list came to saying nothing, leaves the usual reply.
+    const goesOnWithThread = isThreadGripped(context) && !context.command.directObject;
+    const given = target && !intrusion.blocks && !isExchangeGripped(context) && !goesOnWithThread
+      ? giveHeldLine(context, target)
       : undefined;
+    if (given?.handled) markHeldLineGripped(context);
+    const selection = given?.handled
+      ? given
+      : target && !intrusion.blocks
+        ? consultDialogueSelector(context, target, { type: 'talk-to' })
+        : undefined;
 
     // ADR-320 D4: the address drives scene lifecycle (open on first
     // contact, move stamp, the selection's directives) — mutations run
@@ -332,7 +345,13 @@ export const talkingAction: Action & { metadata: ActionMetadata } = {
       ? runConversationScene(context, target, selection)
       : [];
 
-    events.push(...intrusion.events);
+    // Asking for a line can close the player's other conversation first, and
+    // its parting words come before the line.
+    const lineAt = given?.handled ? sceneEvents.findIndex((event) => event.type === 'character.scene.utterance') : 0;
+    const before = sceneEvents.slice(0, Math.max(0, lineAt));
+
+    events.push(...intrusion.events, ...before);
+    if (given && !given.handled) events.push(...(given.authorEvents ?? []));
     events.push(context.event('if.event.talked', {
       messageId: selection?.messageId ?? `${context.action.id}.${sharedData.messageId || 'talked'}`,
       params: {
@@ -343,10 +362,10 @@ export const talkingAction: Action & { metadata: ActionMetadata } = {
     }));
     // Author-channel events from the selection (ADR-318 D11)
     events.push(...(selection?.authorEvents ?? []));
-    events.push(...sceneEvents);
+    events.push(...sceneEvents.slice(before.length));
 
     const state = getLifecycleState(context);
-    if (state && !isExchangeGripped(context) && !isThreadGripped(context)) runPostReport(context, state, events, 'if.event.talked');
+    if (state && !isGripped(context)) runPostReport(context, state, events, 'if.event.talked');
     // A manner beat leads into the greeting it colors (GH #710).
     placeMannerBeats(context, events, 'if.event.talked');
 

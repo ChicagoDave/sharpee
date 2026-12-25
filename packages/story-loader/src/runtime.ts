@@ -192,8 +192,13 @@ export class ChordRuntime extends RuntimeCore {
   }
 
   /** Facade: see `DialogueSection.buildChooseLine`. */
-  buildChooseLine(world: WorldModel): (speakerId: string, line: PendingLine) => LineChoice | undefined {
+  buildChooseLine(world: WorldModel): (speakerId: string, line: PendingLine, asked?: boolean) => LineChoice | undefined {
     return this.dialogue.buildChooseLine(world);
+  }
+
+  /** Facade: see `DialogueSection.buildMannerBeatOf`. */
+  buildMannerBeatOf(world: WorldModel): (speakerId: string, askerId: string) => string | undefined {
+    return this.dialogue.buildMannerBeatOf(world);
   }
 
   /** Facade: see `DispatchVerbsSection.buildDispatchActions`. */

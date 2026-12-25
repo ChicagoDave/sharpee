@@ -159,11 +159,13 @@ export {
   createAuthorEvent,
   // Conversation marker (ADR-310 D16 — goal-pursuit suppression)
   markConversationTurn,
+  noteSaidDuringCommand,
   conversationSuppressesGoals,
   loudnessOf,
   // Whether someone's line is held, and what a `say` list comes to (ADR-421)
   isInterrupted,
   chooseEntry,
+  giveChosenLine,
   // Whom a character interrupts (ADR-421) — the builder's and the loader's authored shape
   type InterruptsRule,
 } from './conversation/index.js';

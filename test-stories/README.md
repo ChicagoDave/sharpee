@@ -25,6 +25,7 @@ These stories exist only as test targets.
 | `refectory` | 1 | naming a thing in the other number: a plural thing and its plural alias answering to their worked-out singulars, and a written irregular plural | `scripts/__tests__/forms-real-path.test.ts` |
 | `signwriter` | 2 | brackets in prose: every platform name, the story's own names in a `define browser classes` block, and every place an author writes prose, a chapter card included | `packages/story-loader/tests/brackets-real-path.test.ts`; `scripts/__tests__/brackets-heads.test.ts`; `packages/platform-browser/tests/brackets-real-path.test.ts`; `packages/platform-browser/tests/visual/brackets.spec.ts`; `packages/chord/tests/browser-classes.test.ts` (with the copies under `seeded/`) |
 | `stationer` | 5 | every way a phrase is written and every line that names one, across three imported files, one of them outside its folder (`stationer-outside.chord`, beside this file) | `tools/ide/PaneHost.Tests/PhraseBookRealPathTests.cs`, `PhrasePillsRouteTests.cs`, `StoryFilesTests.cs` |
+| `drawing-room` | 2 | two people with something to say on one turn: one interrupts the other, whose line is given when the player asks, or comes by itself | `./sharpee test test-stories/drawing-room/drawing-room.story` |
 
 A test finds this directory through its package's test configuration, never by walking up from its own file, so a published package with no test stories skips those tests.
 

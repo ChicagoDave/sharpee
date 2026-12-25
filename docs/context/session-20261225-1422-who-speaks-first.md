@@ -139,3 +139,64 @@ Not part of this plan.
 
 **Progressive update**: checkpoint 2026-12-25 15:54 — Phase 5 done, Phase 6 current
 **Progressive update**: session completed 2026-12-25 16:05 — final status set; the plan's status, mutation-verification's smaller points and the mutation evidence corrected; no code, test or build changed since the checkpoint
+
+## Activity Log (auto-captured)
+```
+[20:22:24] BUILD: Build passed — cd /Users/david/repos/sharpee; npx tsc --noEmit 2>&1 | tail -20
+[20:23:23] EDIT: File changed via Bash — docs/work/who-speaks-first/messages-phase4.md
+[21:23:48] EDIT: File changed via Bash — docs/architecture/adrs/adr-421-who-speaks-and-who-is-interrupted.md
+[21:23:48] EDIT: File changed via Bash — docs/work/who-speaks-first/plan.md
+[21:23:48] EDIT: File changed via Bash — packages/character/src/apply-compiled.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/conversation/choose-line.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/conversation/reactions-sub-step.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/conversation/ready-lines.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/conversation/scene-binding.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/conversation/tellers-sub-step.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/conversation/threads-sub-step.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/goals/goal-sub-step.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/goals/goal-types.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/story-oracle.ts
+[21:23:48] EDIT: File changed via Bash — packages/character/src/tick-support.ts
+[21:23:48] EDIT: File changed via Bash — packages/world-model/src/capabilities/index.ts
+[21:23:48] EDIT: File changed via Bash — packages/world-model/src/capabilities/scene-runtime-binding.ts
+[21:23:48] EDIT: File changed via Bash — packages/world-model/src/traits/character-model/characterModelTrait.ts
+[21:24:21] EDIT: File changed via Bash — packages/character/src/conversation/index.ts
+[21:24:21] EDIT: File changed via Bash — packages/character/src/conversation/speech-sub-step.ts
+[21:24:21] EDIT: File changed via Bash — packages/character/src/goals/index.ts
+[21:26:18] BUILD: Build passed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/093765999540/scra
+[21:26:19] EDIT: File changed via Bash — packages/character/src/index.ts
+[21:26:19] EDIT: File changed via Bash — packages/story-loader/src/build/characters.ts
+[21:26:19] EDIT: File changed via Bash — packages/story-loader/src/evaluator.ts
+[21:26:19] EDIT: File changed via Bash — packages/story-loader/src/is-word-readers.ts
+[21:26:19] EDIT: File changed via Bash — packages/story-loader/src/runtime.ts
+[21:26:19] EDIT: File changed via Bash — packages/story-loader/src/runtime/conversation-threads.ts
+[21:26:19] EDIT: File changed via Bash — packages/story-loader/src/runtime/dialogue.ts
+[21:26:31] BUILD: Build passed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/093765999540/scra
+[21:26:37] BUILD: Build passed — cd /Users/david/repos/sharpee; sed -n 1,60p vitest.shared.ts; ls packages/extens
+[21:27:33] BUILD: Build failed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/093765999540/scra
+[21:27:34] EDIT: File changed via Bash — packages/character/tests/goals/goal-builder.test.ts
+[21:27:34] EDIT: File changed via Bash — packages/character/tests/roundtrip/compiled-roundtrip.test.ts
+[21:27:34] EDIT: File changed via Bash — packages/character/tests/roundtrip/id-translation.test.ts
+[21:27:34] EDIT: File changed via Bash — packages/character/tests/tick-phases/scene-sub-step.test.ts
+[21:27:34] EDIT: File changed via Bash — packages/character/tests/tick-phases/thread-interruption.test.ts
+[21:27:34] EDIT: File changed via Bash — packages/character/tests/tick-phases/who-speaks-tick.test.ts
+[21:27:34] EDIT: File changed via Bash — packages/story-loader/tests/is-word-conformance.test.ts
+[21:29:13] EDIT: File changed via Bash — packages/story-loader/tests/adr-421-who-speaks.test.ts
+[21:42:39] BUILD: Build failed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/093765999540/scra
+[21:42:39] EDIT: File changed via Bash — packages/story-loader/src/runtime/core.ts
+[21:43:14] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[21:43:40] EDIT: File changed via Bash — packages/story-loader/tests/zz-player-probe.test.ts
+[21:43:40] EDIT: File changed via Bash — packages/story-loader/tests/zz-player-probe.test.ts
+[21:43:40] EDIT: File changed via Bash — packages/story-loader/tests/zz-player-probe.test.ts
+[21:43:42] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/character.md
+[21:43:42] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[21:43:42] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[21:48:44] BUILD: Build failed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/093765999540/scra
+[21:49:09] BUILD: Build passed — cd /Users/david/repos/sharpee; cat > /private/tmp/claude-501/s/093765999540/scra
+[21:53:38] TEST: Tests passed — 43 passed 57 passed
+[21:53:38] EDIT: File changed via Bash — docs/work/who-speaks-first/census-speech.md
+[21:54:59] EDIT: File changed via Bash — docs/context/session-20261225-1422-who-speaks-first.md
+[22:06:58] TEST: Tests passed — 14 passed 156 passed
+[22:07:17] GIT: Git operation — cat > /Users/david/repos/sharpee/.commit-files <<'EOF'
+docs/architecture/adrs/ad
+```

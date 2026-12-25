@@ -37,6 +37,8 @@ import { openScene, recordSceneMove, applySceneDirectives, closeScene, type Part
 import { activeThreadFor } from './thread-runtime.js';
 import { scoreFloor, sceneGrip, resolveInterruption, strongerStrength } from './scene-scoring.js';
 import type { ConversationMemoryAccess } from './conversation-memory.js';
+import type { CharacterPhaseRegistry } from '../tick-phases.js';
+import { createAsking } from './give-line.js';
 
 /**
  * The production memory home (ADR-320 Phase 7; contracts §2): per-pair
@@ -75,6 +77,18 @@ export interface SceneBindingOptions {
     occasion: SceneOccasion,
     witnessedAction?: string,
   ) => 'forces' | 'suppresses' | undefined;
+
+  /**
+   * The characters' phase registry: with it, the player can ask for a held
+   * line (ADR-421 D5). Absent = a held line is only said on its speaker's turn.
+   */
+  registry?: CharacterPhaseRegistry;
+
+  /**
+   * The manner beat a character's answer is given with (ADR-320 D5), advanced
+   * by one for each answer. Absent = none.
+   */
+  mannerBeatOf?: (speakerId: string, askerId: string) => string | undefined;
 
   /** How loudly a character says a line (ADR-401 D6). Absent = `normal`. */
   loudnessOf?: (speakerId: string) => VolumeTier;
@@ -208,6 +222,43 @@ export function createSceneRuntimeBinding(
   memory: ConversationMemoryAccess,
   options: SceneBindingOptions = {},
 ): SceneRuntimeBinding {
+  /** What a conversation answers someone who would break into it. Changes nothing. */
+  const outcomeOf = (sceneId: string, interrupterId: string, worldAct = false): InterruptionOutcome => {
+    const scene = sceneOf(world, sceneId);
+    if (!scene) return 'yields';
+
+    // Grip: innermost authored strength wins; nothing authored derives
+    // `passive` (blocking is never derived — Phase 5's rule). ADR-320
+    // D10a (2026-09-02): the grip is thread-aware — every ACTIVE thread
+    // between the participants raises it to its declared strength, so
+    // a `blocking` thread holds against an interjection (D14).
+    let grip = sceneGrip(scene);
+    for (const holderId of scene.participantIds) {
+      for (const partnerId of scene.participantIds) {
+        if (holderId === partnerId) continue;
+        const active = activeThreadFor(world, holderId, partnerId);
+        if (!active) continue;
+        grip = strongerStrength(
+          grip,
+          options.activeThreadStrength?.(holderId, partnerId, active.threadKey) ?? 'passive',
+        );
+      }
+    }
+    return resolveInterruption(
+      {
+        sceneId,
+        interrupterId,
+        bid: {
+          participantId: interrupterId,
+          occasion: { kind: 'open-floor', sceneId },
+          readings: [],
+        },
+        worldAct,
+      },
+      grip,
+    );
+  };
+
   return {
     openScene: (participantIds, openedBy) => openScene(world, { participantIds, openedBy }),
 
@@ -247,39 +298,8 @@ export function createSceneRuntimeBinding(
       interrupterId,
       worldAct,
     ): { outcome: InterruptionOutcome; wireEvents: SceneWireEvent[] } => {
-      const scene = sceneOf(world, sceneId);
-      if (!scene) return { outcome: 'yields', wireEvents: [] };
-
-      // Grip: innermost authored strength wins; nothing authored derives
-      // `passive` (blocking is never derived — Phase 5's rule). ADR-320
-      // D10a (2026-09-02): the grip is thread-aware — every ACTIVE thread
-      // between the participants raises it to its declared strength, so
-      // a `blocking` thread holds against an interjection (D14).
-      let grip = sceneGrip(scene);
-      for (const holderId of scene.participantIds) {
-        for (const partnerId of scene.participantIds) {
-          if (holderId === partnerId) continue;
-          const active = activeThreadFor(world, holderId, partnerId);
-          if (!active) continue;
-          grip = strongerStrength(
-            grip,
-            options.activeThreadStrength?.(holderId, partnerId, active.threadKey) ?? 'passive',
-          );
-        }
-      }
-      const outcome = resolveInterruption(
-        {
-          sceneId,
-          interrupterId,
-          bid: {
-            participantId: interrupterId,
-            occasion: { kind: 'open-floor', sceneId },
-            readings: [],
-          },
-          worldAct,
-        },
-        grip,
-      );
+      if (!sceneOf(world, sceneId)) return { outcome: 'yields', wireEvents: [] };
+      const outcome = outcomeOf(sceneId, interrupterId, worldAct);
 
       const wireEvents: SceneWireEvent[] = [
         { kind: 'interruption', sceneId, interrupterId, outcome },
@@ -294,6 +314,9 @@ export function createSceneRuntimeBinding(
       return { outcome, wireEvents };
     },
 
+    ...(options.registry
+      ? createAsking(world, { registry: options.registry, outcomeOf, ...(options.mannerBeatOf ? { mannerBeatOf: options.mannerBeatOf } : {}) })
+      : {}),
     ...(options.loudnessOf ? { loudnessOf: options.loudnessOf } : {}),
     ...(options.lineParams ? { lineParams: options.lineParams } : {}),
     ...(options.reactionReady ? { reactionReady: options.reactionReady } : {}),

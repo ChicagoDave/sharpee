@@ -139,6 +139,7 @@ export {
   spokenLineOf,
   spokenLineSound,
   SPOKEN_LINE_EVENTS,
+  TIERS_WITH_WORDS,
   type SpokenLine
 } from './spoken-line.js';
 
