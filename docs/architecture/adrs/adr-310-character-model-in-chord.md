@@ -306,6 +306,8 @@ ADR-141's own "opt-in per NPC." Fernhill and Dungeo are unaffected.
 
 ### D8. A goal is a named, ordered block with an activation condition.
 
+> **Note, 2026-12-25 (ADR-421, accepted that day, not built).** A goal's priority will also be compared between characters who speak on the same turn (ADR-421 D2), and a goal will move past a `say` step when the line is said, not when it is attempted (D4).
+
 ADR-145's builder is already a sentence: activates when conditions hold, has a
 priority, pursues an ordered sequence of steps whose types are verbs — `seek`,
 `acquire`, `waitFor`, `moveTo`, `act`, `say`, `give`, `drop`.
@@ -744,6 +746,8 @@ D11a's normalization pass so the documentation is legible to anyone arriving fro
 the literature.
 
 ### D16. When gates stack, the innermost active context wins outright.
+
+> **Note, 2026-12-25 (ADR-421, accepted that day, not built).** A line held because someone interrupted it will ignore the pause that a conversation puts on goals (ADR-421 D4).
 
 Resolves Open Question 7. TADS 3 shipped this answer and has lived with it for
 twenty years: an actor has at most one active `ConvNode`, and while it is active it
