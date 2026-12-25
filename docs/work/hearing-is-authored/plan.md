@@ -162,8 +162,8 @@ As Q1 settles, and under (A) on a branch `hearing-is-authored` from `46676d316`,
 - **Files**: `packages/character/src/conversation/scene-sub-step.ts`, `packages/character/src/goals/goal-sub-step.ts`, `packages/world-model/src/capabilities/spoken-line.ts`, `packages/story-loader/src/runtime/event-clauses.ts`, `packages/character/tests/`, `packages/story-loader/tests/`, `packages/story-loader/tests/adr-401-hearing-is-authored.test.ts` (new), `docs/work/hearing-is-authored/speech-census.md` (new)
 - **Exit state**: Acceptance 7 passes on the real engine. No line was re-recorded before David's ruling. `pnpm exec turbo run test:ci` has been run once, and every failure in it is in the speech census or reported.
 - **Demonstration**: "pnpm --filter '@sharpee/story-loader' test adr-401" and "pnpm --filter '@sharpee/character' test scene-sub-step" pass, then `pnpm exec turbo run test:ci` is run once. The Demonstrated line names each speech-census entry with David's ruling.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-24)
+- **Demonstrated**: 2026-12-24 19:58 CST, session bf09ff. David accepted all eleven speech-census entries as proposed on 2026-12-24 ("accept all eleven census entries"): 1, four lines in The Alderman lose the "You hear" frame; 2 to 7, eight tests moved to the new rule; 8, a goal's `say` with no `to` is a line; 9, a whispered line prints in full for a player who sees the speaker; 10, a goal's `say` to someone in another conversation or another room is a line; 11, `witnessed` text on a `say` to someone with no character model stays ignored. `pnpm exec turbo run test:ci`, ended 19:57:36: 74 of 74 tasks. After it only `packages/character/tests/tick-phases/scene-sub-step.test.ts` changed, and the whole character suite was run again: 655 of 655. The ADR-320, ADR-400 and ADR-401 story-loader files the census names: 104 of 104, Acceptance 7 on the real engine among them. No transcript was re-recorded. Dungeo's chain (5,626 lines) and unit transcripts (22,083 lines) print the same before and after entries 8 and 10, apart from a session id, the clock and build dates. The Alderman's transcripts: 46 and 29 passed. Not run: `pnpm test:scripts`, testing-surface, PaneHost.Tests and the story trees, which are Phase 6's. [verified: the session's saved run output, read by the summary writer. `turbo run test:ci`, ended 2026-12-24 19:57:36 CST: 74 of 74 tasks. Dungeo's two outputs, from before and after the build at 19:56:10, compared again with times and ids masked: the chain has no difference, and the unit transcripts differ in 9 lines, all a session id, the clock or build dates. The Alderman, 19:58:01: 46 and 29 passed. Run again by the summary writer, 20:16:37 to 20:16:44, after the last test edit at 19:58:02: story-loader `adr-401` 57 of 57, character 655 of 655]
+- **Status**: DONE
 
 ### Phase 6: The regression floor and the Dungeo census
 - **Tier**: Medium
@@ -175,7 +175,7 @@ As Q1 settles, and under (A) on a branch `hearing-is-authored` from `46676d316`,
 - **Exit state**: Every floor is at or above its baseline, or each difference is in the census with David's ruling beside it. No line was re-recorded before his review.
 - **Demonstration**: `pnpm exec turbo run test:ci`, `pnpm test:scripts`, `node dist/cli/sharpee.js --test --chain stories/dungeo/walkthroughs/wt-*.transcript` and `node dist/cli/sharpee.js --test --seed 42 stories/dungeo/tests/transcripts/*.transcript` are each run once, with the testing-surface, PaneHost and test-story runs and the line-by-line comparison. The Demonstrated line gives each result against its baseline and David's ruling on the census.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-24)
 
 ### Phase 7: The documentation and the records move with the landing
 - **Tier**: Medium

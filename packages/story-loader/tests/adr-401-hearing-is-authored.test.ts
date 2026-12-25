@@ -409,10 +409,10 @@ end phrase
 
 const PRICE = '"Here is my price," says Vey.';
 const timesIn = (text: string, line: string): number => text.split(line).length - 1;
-/** A goal of Vey's that says the price to someone, first thing. */
-const says = (to: string): string => `
+/** A goal of Vey's that says the price first thing, to someone or to nobody in particular. */
+const says = (to?: string): string => `
   goal name-the-price, high
-    say vey-names-price to ${to}
+    say vey-names-price${to === undefined ? '' : ` to ${to}`}
   end goal
 `;
 
@@ -475,11 +475,16 @@ describe('a spoken line is an event with a sound side (Acceptance 7)', () => {
     expect(knowsPrice()).toBe(true);
   });
 
-  it('a line to someone with no character model is a line like any other', async () => {
-    const { turnText, knowsPrice } = await speaking({ goal: says('Dora') });
+  it.each([
+    ['someone with no character model', 'Dora'],
+    ['nobody in particular', undefined],
+    ['someone in another room', 'Brannoc'],
+  ])('a line to %s is a line like any other', async (_whom, to) => {
+    const { turnText, knowsPrice } = await speaking({ goal: says(to) });
     const { events, text } = await turnText('wait');
     expect(eventsOfType(events, 'character.goal.step')).toEqual([]);
     expect(timesIn(text, PRICE)).toBe(1);
+    expect(reached(events)).toEqual({ brannoc: 'full' });
     expect(knowsPrice()).toBe(true);
   });
 

@@ -4,8 +4,9 @@
  * performed as the NPC through the execution entry, so it is validated,
  * interceptable, and witnessed like a typed command. A conversation in
  * progress suppresses pursuit. Applied moves and completed says go on the
- * surface for the scenes sub-step; a say to someone with no character model,
- * who can be in no scene, is raised here as the same kind of line.
+ * surface for the scenes sub-step; a say that can be in no scene (to nobody
+ * in particular, to someone with no character model, or to someone in another
+ * room or another conversation) is raised here as the same kind of line.
  *
  * Public interface: runGoalSubStep.
  * Owner context: @sharpee/character — goals.
@@ -147,9 +148,8 @@ function executeNpcGoals(
 
   // Phase 8 surfacing: applied moves feed exit-close detection; a
   // completed `say` at a co-located wrappable partner becomes a scene
-  // opening move, and one to someone with no character model is raised
-  // here. Either is a spoken line with events of its own, so the step
-  // event below is not made for exactly that firing.
+  // opening move, and any other is raised here. Either is a spoken line
+  // with events of its own, so the step event below is not made for it.
   const mutation = stepResult.status === 'completed' || stepResult.status === 'in-progress' ? stepResult.mutation : undefined;
   if (
     applied &&
@@ -157,29 +157,26 @@ function executeNpcGoals(
   ) {
     surface.movedNpcIds.add(npc.id);
   }
-  let saidAsLine = false;
-  if (stepDef?.type === 'say' && stepDef.target && stepResult.status === 'completed' && applied) {
-    const targetId = stepDef.target;
-    if (world.getLocation(targetId) === npcLocation && sceneWrappable(world, npc.id, targetId)) {
-      saidAsLine = true;
-      surface.says.push({
-        npcId: npc.id,
-        targetId,
-        messageId: stepDef.messageId,
-        roomId: npcLocation,
-      });
-    } else if (!world.getEntity(targetId)?.has(TraitType.CHARACTER_MODEL)) {
-      saidAsLine = true;
+  if (stepDef?.type === 'say' && stepResult.status === 'completed' && applied) {
+    const { target: targetId, messageId } = stepDef;
+    if (targetId !== undefined && world.getLocation(targetId) === npcLocation && sceneWrappable(world, npc.id, targetId)) {
+      surface.says.push({ npcId: npc.id, targetId, messageId, roomId: npcLocation });
+    } else {
       events.push(...raiseLine(
         ctx,
-        { speakerId: npc.id, addresseeId: targetId, messageId: stepDef.messageId, params: { speaker: nounPhraseFor(npc) } },
+        {
+          speakerId: npc.id,
+          ...(targetId !== undefined ? { addresseeId: targetId } : {}),
+          messageId,
+          params: { speaker: nounPhraseFor(npc) },
+        },
         loudnessOf(registry, npc.id),
       ));
     }
   }
 
   if (
-    !saidAsLine &&
+    stepDef?.type !== 'say' &&
     applied &&
     (stepResult.status === 'completed' || stepResult.status === 'in-progress') &&
     stepResult.witnessed

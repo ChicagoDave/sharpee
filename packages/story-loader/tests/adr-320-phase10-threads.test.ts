@@ -370,8 +370,8 @@ describe("AC14 — the owner's own floor turns (the tick path)", () => {
     const before = l.spoken.length;
     tick(l, 4);
     expect(l.spoken.length).toBe(before);
-    // A line said to the player makes no sound (GH #711).
-    expect(l.sounds).toHaveLength(0);
+    // Each line on her own turn makes one sound (ADR-401 D6).
+    expect(l.sounds.map((s) => s.content?.messageId)).toEqual(['beat-two', 'conclusion-line']);
   });
 
   it('a gated tick delivery speaks the winning phrase only; the surplus rides the author channel', () => {

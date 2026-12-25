@@ -95,7 +95,7 @@ The verbs in "the thing decides" have no standard meaning (ADR-371), so their so
 
 The scenes sub-step's speak path (`packages/character/src/conversation/scene-sub-step.ts:150-190`) loses both its branches: it emits the event and the sound for every line.
 
-*2026-12-24 (David, session 2b103f):* every line raises two events. The wire event, `character.scene.utterance` or `character.scene.thread-parting`, is the one the sound names and the one `after hearing <phrase-key>` and the perception queues read. `character.line.spoken` is the prose event, which a watcher reads as written. A parting line has a sound side too. A goal's line said to someone with no character model is raised the same way, though it is said in no scene.
+*2026-12-24 (David, session 2b103f):* every line raises two events. The wire event, `character.scene.utterance` or `character.scene.thread-parting`, is the one the sound names and the one `after hearing <phrase-key>` and the perception queues read. `character.line.spoken` is the prose event, which a watcher reads as written. A parting line has a sound side too. A goal's line said to someone with no character model is raised the same way, though it is said in no scene. *2026-12-24 (David, session bf09ff):* so is a goal's line said to nobody in particular, to someone in another room, or to someone in another conversation.
 
 ### On paper
 

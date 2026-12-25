@@ -157,9 +157,12 @@ describe('step 4a — an opens-when thread interrupts the player\'s scene (D10a)
     // The prose event for the parting line, with the id the pipeline renders by.
     const parting = events.find((e) => e.type === 'character.thread.parting');
     expect(parting?.data).toMatchObject({ ownerId: jacobs.id, partnerId: player.id, messageId: `parting.${jacobs.id}-hand` });
-    // The Princess's beat is said to the player: it prints as the phrase and makes no sound (GH #711).
+    // The Princess's beat prints as the phrase (GH #711). Her line and his parting line each make a sound (ADR-401 D6).
     expect(spokenIds(events)).toContain(`beat.${princess.id}-hand`);
-    expect(sounds).toHaveLength(0);
+    expect(sounds.map((s) => [s.kind, s.sourceEntity, s.content?.messageId])).toEqual([
+      ['speech', jacobs.id, `parting.${jacobs.id}-hand`],
+      ['speech', princess.id, `beat.${princess.id}-hand`],
+    ]);
   });
 
   it('a blocking thread holds: nothing changes, the Princess is skipped this turn and tried again next', () => {

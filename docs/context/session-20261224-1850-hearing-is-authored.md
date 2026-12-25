@@ -143,3 +143,56 @@ Claude chose these and told David about them.
 ---
 
 **Progressive update**: session completed 2026-12-24 19:51 — Phase 5 is built and not finished: David has not ruled on the 11 census entries, and 8 existing tests fail until he does.
+
+## Activity Log (auto-captured)
+```
+[00:50:28] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20; npx tsc --noEmit 2>&1 | grep -c 'error TS'
+[00:50:35] BUILD: Build failed — ls -a docs/context | grep -i event | head; grep -hE '"kind":"(build|test)"' docs (exit 1)
+[00:57:54] EDIT: File changed via Bash — docs/work/hearing-is-authored/plan.md
+[00:57:54] EDIT: File changed via Bash — packages/character/src/conversation/raise-line.ts
+[00:57:54] EDIT: File changed via Bash — packages/character/src/conversation/scene-binding.ts
+[00:57:54] EDIT: File changed via Bash — packages/character/src/conversation/scene-sub-step.ts
+[00:57:54] EDIT: File changed via Bash — packages/engine/src/command/action-context-factory.ts
+[00:57:54] EDIT: File changed via Bash — packages/engine/src/prose-pipeline/handlers/audibility.ts
+[00:57:54] EDIT: File changed via Bash — packages/engine/src/sound/dispatcher.ts
+[00:57:54] EDIT: File changed via Bash — packages/if-domain/src/sound/types.ts
+[00:57:54] EDIT: File changed via Bash — packages/stdlib/src/actions/enhanced-types.ts
+[00:57:54] EDIT: File changed via Bash — packages/stdlib/src/actions/lifecycle/act-sound.ts
+[00:57:54] EDIT: File changed via Bash — packages/stdlib/src/actions/lifecycle/index.ts
+[00:57:54] EDIT: File changed via Bash — packages/stdlib/src/actions/lifecycle/phase-runner.ts
+[00:57:54] EDIT: File changed via Bash — packages/story-loader/src/build/characters.ts
+[00:57:54] EDIT: File changed via Bash — packages/story-loader/src/event-contract.ts
+[00:57:54] EDIT: File changed via Bash — packages/story-loader/src/runtime/event-clauses.ts
+[00:57:54] EDIT: File changed via Bash — packages/world-model/src/capabilities/index.ts
+[00:57:54] EDIT: File changed via Bash — packages/world-model/src/capabilities/scene-runtime-binding.ts
+[00:57:55] EDIT: File changed via Bash — packages/world-model/src/capabilities/scene-wire.ts
+[00:57:55] EDIT: File changed via Bash — packages/world-model/src/capabilities/spoken-line.ts
+[00:58:12] EDIT: File changed via Bash — packages/character/src/conversation/index.ts
+[00:58:12] EDIT: File changed via Bash — packages/character/src/goals/goal-sub-step.ts
+[00:58:12] EDIT: File changed via Bash — packages/character/src/index.ts
+[00:58:29] BUILD: Build passed — for p in if-domain world-model stdlib character engine story-loader; do echo "==
+[00:58:41] BUILD: Build passed — python3 -I - <<'EOF'
+import pathlib,json
+p=pathlib.Path('/Users/david/repos/shar
+[00:59:15] BUILD: Build failed — 1 failed 11 failed 15 passed
+[01:31:43] EDIT: File changed via Bash — packages/story-loader/tests/adr-401-hearing-is-authored.test.ts
+[01:32:09] BUILD: Build failed — python3 -I - <<'EOF'
+import pathlib
+p=pathlib.Path('packages/story-loader/tests/
+[01:34:36] TEST: Tests failed — 949 passed 1720 passed 13 failed
+[01:35:20] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/character.md
+[01:35:20] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/if-domain.md
+[01:35:21] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[01:35:21] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/stdlib.md
+[01:35:21] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[01:35:21] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[01:35:46] TEST: Tests passed — 35 passed 949 passed
+[01:43:14] EDIT: File changed via Bash — docs/work/hearing-is-authored/speech-census.md
+[01:43:23] EDIT: File changed via Bash — docs/architecture/adrs/adr-401-hearing-is-authored.md
+[01:49:09] TEST: Tests failed — 35 passed 949 passed 5 passed 1715 passed 10 failed
+[01:50:14] EDIT: File written — docs/context/session-20261224-1850-hearing-is-authored.md
+[01:50:16] EDIT: File changed via Bash — docs/context/session-20261224-1850-hearing-is-authored.md
+[01:51:25] EDIT: File written — .commit-files
+[01:51:26] EDIT: File written — .commit-msg
+[01:51:29] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```
