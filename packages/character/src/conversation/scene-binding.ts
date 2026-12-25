@@ -29,6 +29,8 @@ import {
   type FloorDecision,
   type ForceReading,
   type InitiativeSeizure,
+  type PendingLine,
+  type SaidPendingLine,
   type InterruptionOutcome,
   type SceneWireEvent,
 } from '@sharpee/world-model';
@@ -98,6 +100,19 @@ export interface SceneBindingOptions {
     witnessedAction?: string,
     audienceId?: string,
   ) => InitiativeSeizure | undefined;
+
+  /** Pure probe for `seizeInitiative` (ADR-421 D7): would a row answer with a line? */
+  reactionReady?: (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => boolean;
+
+  /**
+   * What a pending line says at the moment it is said (ADR-421 D4). Absent =
+   * its own phrase, with the speaker alone (builder-authored stories).
+   */
+  sayPendingLine?: (
+    speakerId: string,
+    line: PendingLine,
+    how: { asked: boolean },
+  ) => SaidPendingLine | 'hold-tongue' | undefined;
 
   /**
    * Take one thread floor turn (ADR-320 D14; Phase 10.4) — the loader
@@ -288,6 +303,8 @@ export function createSceneRuntimeBinding(
 
     ...(options.loudnessOf ? { loudnessOf: options.loudnessOf } : {}),
     ...(options.lineParams ? { lineParams: options.lineParams } : {}),
+    ...(options.reactionReady ? { reactionReady: options.reactionReady } : {}),
+    ...(options.sayPendingLine ? { sayPendingLine: options.sayPendingLine } : {}),
 
     ...(options.seizeInitiative
       ? {

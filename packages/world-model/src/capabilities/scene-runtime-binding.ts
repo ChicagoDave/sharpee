@@ -17,7 +17,8 @@
  * author-facing compatibility surface; revisable at refactor cost.
  *
  * Public interface: `SceneRuntimeBinding`, `SceneOccasion`, `FloorBid`,
- *   `FloorDecision`, `InterruptionOutcome`, `InitiativeSeizure`.
+ *   `FloorDecision`, `InterruptionOutcome`, `InitiativeSeizure`,
+ *   `SaidPendingLine`.
  * Owner: world-model (per-world wiring surface).
  */
 
@@ -28,7 +29,7 @@ import type {
   ExchangeState,
   SceneOpenedBy,
 } from '../traits/character-model/conversation-scene.js';
-import type { ForceReading } from '../traits/character-model/character-vocabulary.js';
+import type { ForceReading, PendingLine } from '../traits/character-model/character-vocabulary.js';
 import type { SceneDirective } from './dialogue-selector-binding.js';
 import type { SceneWireEvent } from './scene-wire.js';
 
@@ -100,7 +101,21 @@ export interface InitiativeSeizure {
   /** Events the row body produced (author channel and report events). */
   events: ISemanticEvent[];
 
-  /** The spoken line's message id, when the body delivered a phrase. */
+  /**
+   * A reaction row's line, not said yet (ADR-421 D4): the rest of the row has
+   * run, and the caller keeps the line until it can be said. Its question, its
+   * `leave` and its claims come with it, through `sayPendingLine`. Absent when
+   * the row has no line, and for a thread's turn, which is said at once.
+   */
+  line?: {
+    /** What names the row among the character's rows. */
+    rowId: string;
+    say: PendingLine['say'];
+    question?: string;
+    priority: PendingLine['priority'];
+  };
+
+  /** The spoken line's message id, when a thread's turn delivered a phrase. */
   spokenMessageId?: string;
 
   /** Params for the spoken line's template, when any. */
@@ -125,6 +140,20 @@ export interface InitiativeSeizure {
 
   /** The opening word (`asks`/`invites`) for the author channel, when `openExchange` is set. */
   openWord?: string;
+}
+
+/** A pending line at the moment it is said (ADR-421 D4). */
+export interface SaidPendingLine {
+  messageId: string;
+  params: Record<string, unknown>;
+  /** What saying it recorded: its claims, for the author channel. */
+  events: ISemanticEvent[];
+  /** The exchange its question opens. */
+  openExchange?: ExchangeState;
+  /** The opening word (`asks`/`invites`), when `openExchange` is set. */
+  openWord?: string;
+  /** The speaker leaves the conversation after it. */
+  leaves?: boolean;
 }
 
 /**
@@ -236,6 +265,37 @@ export interface SceneRuntimeBinding {
     witnessedAction?: string,
     audienceId?: EntityId,
   ): InitiativeSeizure | undefined;
+
+  /**
+   * Pure probe for `seizeInitiative` (ADR-421 D7): would one of this
+   * character's rows answer the occasion with a line? Asked before facts are
+   * passed, when no row has run. Absent alongside `seizeInitiative`.
+   *
+   * @param participantId - The character whose rows answer
+   * @param occasion - The live occasion
+   * @param witnessedAction - For witnessed-event occasions, the committed action id
+   * @returns True when a matching row has a phrase in it
+   */
+  reactionReady?(participantId: EntityId, occasion: SceneOccasion, witnessedAction?: string): boolean;
+
+  /**
+   * Turn a pending line into what is said (ADR-421 D4), at the moment it is
+   * said: its phrase and params, its question, and whether the speaker leaves.
+   * Records the claims it makes, so it is called only for a line that is about
+   * to be said. Absent when the registrar bound none (builder-authored
+   * stories): the line's own phrase is said, with the speaker as its param.
+   *
+   * @param speakerId - Who says it (world id)
+   * @param line - The pending line
+   * @param how - `asked`: the player asked for it
+   * @returns What is said, `hold-tongue` to let the line go, or undefined when
+   *   nothing in its list applies and it stays as it is
+   */
+  sayPendingLine?(
+    speakerId: EntityId,
+    line: PendingLine,
+    how: { asked: boolean },
+  ): SaidPendingLine | 'hold-tongue' | undefined;
 
   /**
    * Take one thread floor turn (ADR-320 D14; Phase 10.4): the registrar's

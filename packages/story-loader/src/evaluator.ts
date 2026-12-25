@@ -1043,6 +1043,23 @@ export class Evaluator {
   }
 
   /**
+   * Run a reading and put the random stream back where it was, so that what
+   * it drew moves no later draw.
+   *
+   * @param world the live world
+   * @param read the reading
+   * @returns what `read` returned
+   */
+  withDrawsPutBack<Answer>(world: WorldModel, read: () => Answer): Answer {
+    const cursor = this.cursorOf(world);
+    try {
+      return read();
+    } finally {
+      if (this.cursorOf(world) !== cursor) world.setStateValue(CHORD_RNG_KEY, cursor);
+    }
+  }
+
+  /**
    * The random stream's cursor for this world: the one the world stores, or
    * the story seed when it stores none. The world is the stream's only
    * source — a world restored to a point before the story's first draw holds

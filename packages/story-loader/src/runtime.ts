@@ -28,7 +28,7 @@ import type { IRStatement, StoryIR } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { Action, ActResult, ActSlots, IPerceptionService } from '@sharpee/stdlib';
 import { registerLookThroughBehavior } from '@sharpee/stdlib';
-import { type DialogueSelectorRegistration, type InitiativeSeizure, type SceneOccasion, type SceneStrength, WorldModel } from '@sharpee/world-model';
+import { type DialogueSelectorRegistration, type InitiativeSeizure, type PendingLine, type SaidPendingLine, type SceneOccasion, type SceneStrength, WorldModel } from '@sharpee/world-model';
 import { Evaluator } from './evaluator.js';
 import { BindSection } from './runtime/bind.js';
 import { ConversationThreadsSection } from './runtime/conversation-threads.js';
@@ -179,6 +179,18 @@ export class ChordRuntime extends RuntimeCore {
     audienceId?: string,
   ) => InitiativeSeizure | undefined {
     return this.dialogue.buildInitiativeSeizure(world);
+  }
+
+  /** Facade: see `DialogueSection.buildReactionReady`. */
+  buildReactionReady(world: WorldModel): (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => boolean {
+    return this.dialogue.buildReactionReady(world);
+  }
+
+  /** Facade: see `DialogueSection.buildSayPendingLine`. */
+  buildSayPendingLine(
+    world: WorldModel,
+  ): (speakerId: string, line: PendingLine, how: { asked: boolean }) => SaidPendingLine | undefined {
+    return this.dialogue.buildSayPendingLine(world);
   }
 
   /** Facade: see `DispatchVerbsSection.buildDispatchActions`. */

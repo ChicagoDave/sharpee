@@ -41,4 +41,16 @@ export interface CompiledStoryOracle {
    * @returns Whether the entity is one of the story's `<kind>`s
    */
   isKindMember(entityId: string, kind: string): boolean;
+
+  /**
+   * Read conditions ahead of the readings that count (ADR-421 D7): whatever
+   * `read` evaluates, the story's random stream ends where it began, so a
+   * `one chance in n` read here moves no later draw. Absent when the story
+   * has no stream of its own.
+   *
+   * @param world - The live world, which holds the stream's cursor
+   * @param read - The reading; it changes nothing else
+   * @returns What `read` returned
+   */
+  lookAhead?<Answer>(world: WorldModel, read: () => Answer): Answer;
 }

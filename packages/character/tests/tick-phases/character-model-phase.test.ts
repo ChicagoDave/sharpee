@@ -145,15 +145,15 @@ describe('createCharacterModelPhase — assembled phase over a real world', () =
     expect(events.some(e => e.type === 'character.goal.step')).toBe(true);
   });
 
-  it('returns events in sub-step order: influence, propagation, goals', () => {
+  it('returns influence first, then what goals did, then the facts passed (ADR-421 D7)', () => {
     const events = runPhase();
     const firstInfluence = events.findIndex(e => e.type === 'character.influence.applied');
     const firstPropagation = events.findIndex(e => e.type === 'character.propagation.witnessed');
     const firstGoal = events.findIndex(e => e.type === 'character.goal.step');
 
     expect(firstInfluence).toBeGreaterThanOrEqual(0);
-    expect(firstPropagation).toBeGreaterThan(firstInfluence);
-    expect(firstGoal).toBeGreaterThan(firstPropagation);
+    expect(firstGoal).toBeGreaterThan(firstInfluence);
+    expect(firstPropagation).toBeGreaterThan(firstGoal);
   });
 
   it('does not re-propagate on a second run (told-record holds)', () => {

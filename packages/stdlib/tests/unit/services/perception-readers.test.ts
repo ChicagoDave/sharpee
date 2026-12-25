@@ -58,6 +58,7 @@ const LISTED: Record<string, Entry> = {
 
   'world-model/src/world/ReachabilityBehavior.ts': { role: 'another question', decides: 'what an actor can touch' },
   'branch-tester/src/derived-runner.ts': { role: 'another question', decides: 'which things a generated command can name' },
+  'character/src/conversation/ready-lines.ts': { role: 'another question', decides: 'whether two people are in one room to speak or interrupt, seen or not (ADR-421 D3)' },
   'character/src/goals/pathfinding.ts': { role: 'another question', decides: 'whether a route has arrived' },
   'character/src/goals/step-evaluator.ts': { role: 'another question', decides: 'whether a goal\'s move has arrived' },
   'plugin-state-machine/src/guard-evaluator.ts': { role: 'another question', decides: 'whether a named actor is in a named room, as the author wrote it' },
@@ -69,7 +70,7 @@ const LISTED: Record<string, Entry> = {
   'stdlib/src/npc/behaviors.ts': { role: 'another question', decides: 'whether a patrol has reached its next room' },
   'stdlib/src/validation/command-validator.ts': { role: 'another question', decides: 'whether a landmark is seen from outside it' },
 
-  'character/src/conversation/scene-sub-step.ts': { role: 'copy', decides: 'who is with the player for a thread turn, and who left a scene', issue: 1008 },
+  'character/src/conversation/scene-sub-step.ts': { role: 'copy', decides: 'who left a scene', issue: 1008 },
   'character/src/goals/goal-sub-step.ts': { role: 'copy', decides: 'whether a `say` step\'s listener is there', issue: 1008 },
   'character/src/influence/influence-duration.ts': { role: 'copy', decides: 'whether two characters are still together', issue: 1008 },
   'character/src/influence/influence-sub-step.ts': { role: 'copy', decides: 'who an influence reaches', issue: 1008 },

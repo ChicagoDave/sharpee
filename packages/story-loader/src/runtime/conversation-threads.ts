@@ -688,8 +688,13 @@ export class ConversationThreadsSection {
     return events;
   }
 
-  /** Phrase statements of a row body, top-level and inside select alternatives. */
-  private collectPhraseStatements(body: IRStatement[]): Array<Extract<IRStatement, { kind: 'phrase' }>> {
+  /**
+   * Phrase statements of a row body, top-level and inside select alternatives.
+   *
+   * @param body the row's statements
+   * @returns every phrase statement, in order
+   */
+  collectPhraseStatements(body: IRStatement[]): Array<Extract<IRStatement, { kind: 'phrase' }>> {
     const out: Array<Extract<IRStatement, { kind: 'phrase' }>> = [];
     for (const stmt of body) {
       if (stmt.kind === 'phrase') out.push(stmt);
@@ -936,7 +941,7 @@ export class ConversationThreadsSection {
         // in progress (ADR-310 D16) — evasions and row-misses included —
         // so the marker is stamped before the row is consulted.
         const modeledSpeaker = speakerOf(world);
-        if (modeledSpeaker) markConversationTurn(modeledSpeaker.trait, actorId, runtime.core.dialogueTurn(world));
+        if (modeledSpeaker) markConversationTurn(modeledSpeaker.trait, actorId, runtime.core.dialogueTurn(world), 'during-command');
 
         const rowIndex = rowIndexFor(world, data);
         const row = rows[rowIndex];

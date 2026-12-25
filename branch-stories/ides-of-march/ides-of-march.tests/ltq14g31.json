@@ -3,12 +3,21 @@
     {
       "assertions": {
         "contains": [
-          "\"No.\" He straightens, and the warmth goes out like a snuffed wick. \"Then we have been two men passing an evening, and nothing said.\"",
-          "\"Then it is finished.\" He says it lightly, and the lightness is the armour. \"The Rose was asked, and the Rose was answered, and Kemp keeps his own counsel from here. We shall not speak of it again.\""
+          "\"No.\" He straightens, and the warmth goes out like a snuffed wick. \"Then we have been two men passing an evening, and nothing said.\""
         ]
       },
       "command": "no",
       "id": "z7i22ygt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Then it is finished.\" He says it lightly, and the lightness is the armour. \"The Rose was asked, and the Rose was answered, and Kemp keeps his own counsel from here. We shall not speak of it again.\""
+        ]
+      },
+      "command": "wait",
+      "id": "p6n1vt9c",
       "type": "turn"
     }
   ],

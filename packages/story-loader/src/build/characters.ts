@@ -179,6 +179,9 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
       // Phase 8: the initiative RUNNER — forcing row bodies execute
       // through the loader (occurrence keys, pins, claims).
       seizeInitiative: story.runtime.buildInitiativeSeizure(world),
+      // ADR-421: a row's line waits to be said, and is made ready when it is.
+      reactionReady: story.runtime.buildReactionReady(world),
+      sayPendingLine: story.runtime.buildSayPendingLine(world),
       ...(hasThreads
         ? {
             threadTurn: story.runtime.buildThreadTurn(world),
@@ -214,5 +217,6 @@ export function storyOracle(story: BuildContext): CompiledStoryOracle {
       const irEntity = story.ir.entities.find((e) => e.id === entityId);
       return irEntity !== undefined && classifiesAs(irEntity, kind, storyTraits);
     },
+    lookAhead: (world, read) => story.evaluator.withDrawsPutBack(world, read),
   };
 }

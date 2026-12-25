@@ -2,7 +2,8 @@
  * The character-model NPC tick phase.
  *
  * One tick-phase registration running ordered sub-steps: decay, observe,
- * influence, propagation, goals, scenes, arrival reactions. The order is a
+ * influence, tellers, propagation, goals, interruptions, reactions, threads,
+ * speech, scenes, arrival reactions. The order is a
  * contract, which is why this is one registration rather than several, and
  * it lives as data in CHARACTER_TICK_SUB_STEPS, where each step names the
  * steps it requires. All mutable state rides CharacterModelTrait; the
@@ -20,7 +21,8 @@
  *   ADR-310 D15/D17 — one registration with ordered sub-steps; state on the trait.
  *   ADR-144/145/146 — the propagation, goal, and influence subsystems the sub-steps drive.
  *   ADR-320 Phase 8 — scenes run last, consuming the earlier sub-steps' same-turn output.
- *   GH #353 — arrival reactions, the seventh sub-step.
+ *   GH #353 — arrival reactions, the last sub-step.
+ *   ADR-421 D1 — who speaks is settled before anyone speaks.
  *   ADR-339 D3 — the order is data with per-step requires, pinned by a test.
  *   docs/work/archive/adr-310/contracts.md §2 — the ordering contract.
  */
@@ -31,6 +33,7 @@ import type { CompiledStoryOracle } from './story-oracle.js';
 import type { PropagationProfile } from './propagation/index.js';
 import { type GoalDef, type MovementProfile, GoalManager } from './goals/index.js';
 import type { InfluenceDef, ResistanceDef } from './influence/index.js';
+import type { InterruptsRule } from './conversation/who-speaks.js';
 import { CHARACTER_TURN_KEY } from './character-clock.js';
 import {
   type TickContext,
@@ -43,7 +46,12 @@ import { runObserveSubStep } from './act-detection/observe-sub-step.js';
 import { runInfluenceSubStep } from './influence/influence-sub-step.js';
 import { runPropagationSubStep } from './propagation/propagation-sub-step.js';
 import { runGoalSubStep } from './goals/goal-sub-step.js';
+import { runInterruptionsSubStep } from './conversation/interruptions-sub-step.js';
+import { runReactionsSubStep } from './conversation/reactions-sub-step.js';
 import { runSceneSubStep } from './conversation/scene-sub-step.js';
+import { runSpeechSubStep } from './conversation/speech-sub-step.js';
+import { runTellersSubStep } from './conversation/tellers-sub-step.js';
+import { runThreadsSubStep } from './conversation/threads-sub-step.js';
 import { runArrivalReactions } from './conversation/arrival-sub-step.js';
 
 // The shared shapes live with the support module; re-exported here so the
@@ -61,6 +69,8 @@ export interface CharacterPhaseConfig {
   movementProfile?: MovementProfile;
   influenceDefs?: InfluenceDef[];
   resistanceDefs?: ResistanceDef[];
+  /** Whom this character interrupts when both are ready to speak (ADR-421 D3). */
+  interrupts?: InterruptsRule[];
   /**
    * Authored starting mood as valence-arousal axes — the mood-decay
    * baseline (ADR-310 D6: the author declares a starting state; the
@@ -231,10 +241,14 @@ export interface TickSubStep {
  * order is a stated dependency rather than a position: decay settles mood
  * and lucidity before anything evaluates them; observe records what each
  * NPC perceived since its last turn, and everything after reacts to it; influence expires and
- * then applies effects so propagation and goals see them; propagation moves
- * knowledge before goals re-evaluate activation conditions that read it;
- * scenes consume the acts, transfers, says, and moves the earlier sub-steps
- * put on the surface; arrival reactions run last so goals and scenes saw the
+ * then applies effects so propagation and goals see them; tellers finds who
+ * is interrupted before a fact is passed; propagation moves knowledge before
+ * goals re-evaluate activation conditions that read it; goals move people
+ * before anyone's room is read; interruptions reads every `interrupts`
+ * condition once, before a reaction's row can change what it reads;
+ * reactions and threads find what else could be said; speech settles who
+ * speaks and says it; scenes closes what people left, once they have spoken;
+ * arrival reactions run last so goals and scenes saw the
  * world as it stood when each fact arrived. A modeled player joins only the
  * decay targets; the other sub-steps stay NPC-only.
  *
@@ -246,9 +260,14 @@ export const CHARACTER_TICK_SUB_STEPS: readonly TickSubStep[] = [
   { name: 'decay', requires: [], run: (s) => runDecaySubStep(s.decayTargets, s.ctx, s.registry) },
   { name: 'observe', requires: ['decay'], run: (s) => runObserveSubStep(s.npcs, s.ctx, s.registry, s.surface) },
   { name: 'influence', requires: ['decay', 'observe'], run: (s) => runInfluenceSubStep(s.npcs, s.ctx, s.registry) },
-  { name: 'propagation', requires: ['influence'], run: (s) => runPropagationSubStep(s.npcs, s.ctx, s.registry, s.surface) },
+  { name: 'tellers', requires: ['observe', 'influence'], run: (s) => runTellersSubStep(s.npcs, s.ctx, s.registry, s.surface) },
+  { name: 'propagation', requires: ['influence', 'tellers'], run: (s) => runPropagationSubStep(s.npcs, s.ctx, s.registry, s.surface) },
   { name: 'goals', requires: ['influence', 'propagation'], run: (s) => runGoalSubStep(s.npcs, s.ctx, s.registry, s.surface) },
-  { name: 'scenes', requires: ['observe', 'propagation', 'goals'], run: (s) => runSceneSubStep(s.npcs, s.ctx, s.registry, s.surface) },
+  { name: 'interruptions', requires: ['goals'], run: (s) => runInterruptionsSubStep(s.npcs, s.ctx, s.registry, s.surface) },
+  { name: 'reactions', requires: ['observe', 'goals', 'interruptions'], run: (s) => runReactionsSubStep(s.npcs, s.ctx, s.registry, s.surface) },
+  { name: 'threads', requires: ['goals', 'reactions'], run: (s) => runThreadsSubStep(s.npcs, s.ctx, s.registry, s.surface) },
+  { name: 'speech', requires: ['propagation', 'goals', 'interruptions', 'reactions', 'threads'], run: (s) => runSpeechSubStep(s.npcs, s.ctx, s.registry, s.surface) },
+  { name: 'scenes', requires: ['goals', 'speech'], run: (s) => runSceneSubStep(s.npcs, s.ctx, s.registry, s.surface) },
   { name: 'arrival-reactions', requires: ['propagation', 'scenes'], run: (s) => runArrivalReactions(s.ctx, s.registry, s.surface) },
 ];
 

@@ -2,10 +2,12 @@
  * The propagation sub-step: in every room holding two or more modeled NPCs
  * with a propagation profile, each speaker's transfers to each listener are
  * evaluated and applied. A wrappable pair's transfer becomes a scene move on
- * the surface; an ambient transfer narrates directly; an arrival the story
- * narrates itself is queued for the arrival reactions instead.
+ * the surface; an ambient transfer's told event goes there too, so every
+ * fact's line prints after the lines authors gave a priority (ADR-421 D7);
+ * an arrival the story narrates itself is queued for the arrival reactions
+ * instead. A teller someone interrupts passes nothing this turn.
  *
- * Public interface: runPropagationSubStep.
+ * Public interface: runPropagationSubStep, tellersByRoom, transfersOf.
  * Owner context: @sharpee/character — propagation.
  *
  * References:
@@ -19,7 +21,7 @@
 import type { ISemanticEvent } from '@sharpee/core';
 import { type IFEntity, type WorldModel, TraitType, type CharacterModelTrait } from '@sharpee/world-model';
 import {
-  type PropagationContext,
+  type PropagationTransfer,
   type RoomOccupant,
   evaluatePropagation,
   transferFact,
@@ -38,10 +40,27 @@ export function runPropagationSubStep(
   registry: CharacterPhaseRegistry,
   surface: SceneTickSurface,
 ): ISemanticEvent[] {
-  const events: ISemanticEvent[] = [];
   const { world, turn } = ctx;
+  for (const [roomId, roomNpcList] of tellersByRoom(npcs, world, registry)) {
+    handleRoomPropagation(roomId, roomNpcList, registry, world, turn, surface);
+  }
+  return [];
+}
 
-  // Group NPCs by room
+/**
+ * The NPCs who can pass or be passed a fact, by the room they are in. A room
+ * with fewer than two of them is left out.
+ *
+ * @param npcs - The tick's NPCs
+ * @param world - The live world
+ * @param registry - Character phase registry for configs
+ * @returns Room id to its NPCs, in the order given
+ */
+export function tellersByRoom(
+  npcs: IFEntity[],
+  world: WorldModel,
+  registry: CharacterPhaseRegistry,
+): Map<string, IFEntity[]> {
   const roomNpcs = new Map<string, IFEntity[]>();
   for (const npc of npcs) {
     const loc = world.getLocation(npc.id);
@@ -54,12 +73,35 @@ export function runPropagationSubStep(
     roomNpcs.set(loc, list);
   }
 
-  for (const [roomId, roomNpcList] of roomNpcs) {
-    if (roomNpcList.length < 2) continue;
-    handleRoomPropagation(roomId, roomNpcList, registry, world, turn, events, surface);
-  }
+  return new Map([...roomNpcs].filter(([, list]) => list.length >= 2));
+}
 
-  return events;
+/**
+ * What one speaker would pass to the others in the room this turn. Pure.
+ *
+ * @param speaker - The speaking NPC
+ * @param roomNpcList - Everyone in the room who can be told, the speaker included
+ * @param registry - Character phase registry for configs
+ * @param turn - Current turn number
+ * @returns The transfers, none applied
+ */
+export function transfersOf(
+  speaker: IFEntity,
+  roomNpcList: IFEntity[],
+  registry: CharacterPhaseRegistry,
+  turn: number,
+): PropagationTransfer[] {
+  const trait = speaker.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
+  const profile = registry.getConfig(speaker.id)?.propagationProfile;
+  if (!trait || !profile) return [];
+  const listeners: RoomOccupant[] = roomNpcList
+    .filter(n => n.id !== speaker.id)
+    .map(n => ({
+      id: n.id,
+      trait: n.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait,
+      profile: registry.getConfig(n.id)?.propagationProfile,
+    }));
+  return evaluatePropagation({ speaker: { id: speaker.id, trait, profile }, listeners, turn });
 }
 
 /**
@@ -70,7 +112,7 @@ export function runPropagationSubStep(
  * @param registry - Character phase registry for configs
  * @param world - World model for entity lookups
  * @param turn - Current turn number
- * @param events - Accumulator for narration events (ADR-328 D3: tagged, not dropped)
+ * @param surface - This tick's surface, which takes the facts passed
  */
 function handleRoomPropagation(
   roomId: string,
@@ -78,38 +120,19 @@ function handleRoomPropagation(
   registry: CharacterPhaseRegistry,
   world: WorldModel,
   turn: number,
-  events: ISemanticEvent[],
   surface: SceneTickSurface,
 ): void {
   for (const speaker of roomNpcList) {
-    const config = registry.getConfig(speaker.id)!;
+    if (surface.stoppedTellers.has(speaker.id)) continue;
     const trait = speaker.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
-    if (!trait || !config.propagationProfile) continue;
-
-    const listeners: RoomOccupant[] = roomNpcList
-      .filter(n => n.id !== speaker.id)
-      .map(n => ({
-        id: n.id,
-        trait: n.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait,
-        profile: registry.getConfig(n.id)?.propagationProfile,
-      }));
-
-    const propContext: PropagationContext = {
-      speaker: { id: speaker.id, trait, profile: config.propagationProfile },
-      listeners,
-      turn,
-    };
-
-    const transfers = evaluatePropagation(propContext);
-
-    for (const transfer of transfers) {
-      recordTransfer(transfer, speaker, trait, roomId, registry, world, turn, events, surface);
+    for (const transfer of transfersOf(speaker, roomNpcList, registry, turn)) {
+      recordTransfer(transfer, speaker, trait, roomId, registry, world, turn, surface);
     }
   }
 }
 
 /**
- * Apply a single propagation transfer and emit a witnessed event if visible.
+ * Apply a single propagation transfer and hand its line to the speech sub-step.
  *
  * @param transfer - The propagation transfer to apply
  * @param speaker - The speaking NPC entity
@@ -118,17 +141,16 @@ function handleRoomPropagation(
  * @param registry - Character phase registry for configs
  * @param world - World model for entity lookups
  * @param turn - Current turn number
- * @param events - Accumulator for narration events (ADR-328 D3: tagged, not dropped)
+ * @param surface - This tick's surface, which takes the transfer or its told event
  */
 function recordTransfer(
-  transfer: ReturnType<typeof evaluatePropagation>[number],
+  transfer: PropagationTransfer,
   speaker: IFEntity,
   speakerTrait: CharacterModelTrait,
   roomId: string,
   registry: CharacterPhaseRegistry,
   world: WorldModel,
   turn: number,
-  events: ISemanticEvent[],
   surface: SceneTickSurface,
 ): void {
   const listenerEntity = world.getEntity(transfer.listenerId);
@@ -203,7 +225,7 @@ function recordTransfer(
   if (!result.alreadyKnew && !authorNarratesArrival) {
     const visibility = getVisibilityResult(transfer, 'present');
     if (visibility.messageId) {
-      events.push(createEvent('character.propagation.witnessed', {
+      surface.ambientFacts.push(createEvent('character.propagation.witnessed', {
         speakerId: speaker.id,
         listenerId: transfer.listenerId,
         topic: transfer.topic,

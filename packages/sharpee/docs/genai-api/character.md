@@ -26,6 +26,7 @@ import { GoalDef, MovementProfile } from './goals/goal-types.js';
 import { GoalBuilder } from './goals/builder.js';
 import { InfluenceDef, ResistanceDef } from './influence/influence-types.js';
 import { InfluenceBuilder } from './influence/builder.js';
+import type { InterruptsRule } from './conversation/who-speaks.js';
 /** A compiled state mutation triggered by an event or condition. */
 export interface CompiledTrigger {
     triggerName: string;
@@ -147,6 +148,7 @@ export declare class CharacterBuilder {
     private _activeGoalBuilder?;
     private readonly _influenceDefs;
     private readonly _resistanceDefs;
+    private readonly _interrupts;
     private _activeInfluenceBuilder?;
     private readonly _temperaments;
     private readonly _principles;
@@ -338,6 +340,19 @@ export declare class CharacterBuilder {
         except: string[];
     }): CharacterBuilder;
     /**
+     * Declare that this character interrupts another when both are ready to
+     * speak in the same room on the same turn. The other's line is held back.
+     *
+     * @param personId - Entity id of the person interrupted
+     * @param options - `while`: when it applies, as predicate names that must
+     *   all hold or a compiled condition (default: always); `phrase`: message
+     *   id of what this character says to cut in
+     * @returns this for chaining
+     * @throws Error when the character interrupts themselves, or already
+     *   interrupts this person
+     */
+    interrupts(personId: string, options?: Omit<InterruptsRule, 'target'>): CharacterBuilder;
+    /**
      * Bind a named temperament — a force ordering (ADR-318 D3). Static when
      * `while` is absent; state-bound otherwise. Never directly mutated: the
      * entity-state ratchet is the only lever.
@@ -433,6 +448,8 @@ export interface CompiledCharacter {
     influenceDefs?: InfluenceDef[];
     /** Resistance definitions (ADR-146). */
     resistanceDefs?: ResistanceDef[];
+    /** Whom this character interrupts (ADR-421 D3). */
+    interrupts?: InterruptsRule[];
 }
 ```
 
@@ -576,6 +593,7 @@ import { CompiledCharacter } from './character-builder.js';
 import { PropagationProfile } from './propagation/propagation-types.js';
 import { GoalDef, MovementProfile } from './goals/goal-types.js';
 import { InfluenceDef, ResistanceDef } from './influence/influence-types.js';
+import type { InterruptsRule } from './conversation/who-speaks.js';
 /**
  * Result of applying a compiled character to an entity.
  * Contains the trait plus any behavior configuration for the NPC service.
@@ -593,6 +611,8 @@ export interface AppliedCharacter {
     influenceDefs?: InfluenceDef[];
     /** Resistance definitions (ADR-146), if defined. */
     resistanceDefs?: ResistanceDef[];
+    /** Whom this character interrupts (ADR-421 D3), if anyone. */
+    interrupts?: InterruptsRule[];
     /**
      * The authored starting mood as valence-arousal axes — the mood-decay
      * baseline for the tick phase (ADR-310 D6). Always present: the builder
@@ -1016,7 +1036,8 @@ export declare function recordClaimDelivery(trait: CharacterModelTrait, npcId: s
  * (story-loader's topic arm) and the TS-API selector socket — one
  * semantics, the same pattern as the claim bookkeeping in claims.ts.
  *
- * Public interface: markConversationTurn, conversationSuppressesGoals.
+ * Public interface: markConversationTurn, answeredDuringCommand,
+ *   clearAnsweredDuringCommand, conversationSuppressesGoals.
  * Owner context: @sharpee/character / conversation
  */
 import type { CharacterModelTrait } from '@sharpee/world-model';
@@ -1027,8 +1048,25 @@ import type { CharacterModelTrait } from '@sharpee/world-model';
  * @param trait - The speaker's character model trait (mutated)
  * @param partnerId - The conversing actor (the player on both surfaces)
  * @param currentTurn - The turn the dialogue happened in
+ * @param when - `during-command` when the player's command is what reached
+ *   them (ADR-421 D1); absent for a line said on a character's own turn
  */
-export declare function markConversationTurn(trait: CharacterModelTrait, partnerId: string, currentTurn: number): void;
+export declare function markConversationTurn(trait: CharacterModelTrait, partnerId: string, currentTurn: number, when?: 'during-command'): void;
+/**
+ * Whether this character answered the player during the command this tick
+ * follows (ADR-421 D1).
+ *
+ * @param trait - The character model trait to consult
+ * @returns True until the tick's speech step clears it
+ */
+export declare function answeredDuringCommand(trait: CharacterModelTrait): boolean;
+/**
+ * Forget that this character answered during the command; the marker itself
+ * stays. The speech step calls it once everyone has spoken.
+ *
+ * @param trait - The character model trait (mutated)
+ */
+export declare function clearAnsweredDuringCommand(trait: CharacterModelTrait): void;
 /**
  * Whether a conversation in progress suppresses this character's goal
  * pursuit (ADR-310 D16). True while the last dialogue delivery is within
@@ -2660,7 +2698,7 @@ export declare function threadContinuabilityFor(world: WorldModel, sceneId: stri
  *   createSceneRuntimeBinding, registerCharacterScenes.
  * Owner context: @sharpee/character / conversation
  */
-import { type SceneStrength, WorldModel, type SceneRuntimeBinding, type SceneOccasion, type InitiativeSeizure } from '@sharpee/world-model';
+import { type SceneStrength, WorldModel, type SceneRuntimeBinding, type SceneOccasion, type InitiativeSeizure, type PendingLine, type SaidPendingLine } from '@sharpee/world-model';
 import type { VolumeTier } from '@sharpee/if-domain';
 import { type PartingLine } from './scene-runtime.js';
 import type { ConversationMemoryAccess } from './conversation-memory.js';
@@ -2699,6 +2737,15 @@ export interface SceneBindingOptions {
      * Absent = authored occasions never run (builder-authored stories).
      */
     seizeInitiative?: (participantId: string, occasion: SceneOccasion, witnessedAction?: string, audienceId?: string) => InitiativeSeizure | undefined;
+    /** Pure probe for `seizeInitiative` (ADR-421 D7): would a row answer with a line? */
+    reactionReady?: (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => boolean;
+    /**
+     * What a pending line says at the moment it is said (ADR-421 D4). Absent =
+     * its own phrase, with the speaker alone (builder-authored stories).
+     */
+    sayPendingLine?: (speakerId: string, line: PendingLine, how: {
+        asked: boolean;
+    }) => SaidPendingLine | 'hold-tongue' | undefined;
     /**
      * Take one thread floor turn (ADR-320 D14; Phase 10.4) — the loader
      * binds compiled `define conversation` blocks here: the owner's ready
@@ -2840,6 +2887,115 @@ export declare const ConversationMessages: {
 };
 /** Type for conversation message IDs. */
 export type ConversationMessageId = (typeof ConversationMessages)[keyof typeof ConversationMessages];
+```
+
+### conversation/who-speaks
+
+```typescript
+/**
+ * Who speaks on a turn, and who is interrupted (ADR-421 D2, D3).
+ *
+ * Three rules, all pure: they read their arguments, change nothing and draw
+ * nothing at random. The caller has already read every `interrupts`
+ * condition and worked out who has a line that can be said.
+ *
+ * Public interface: settleWhoSpeaks, chooseOwnLine, chooseCutIns,
+ *   SpeakerOnTurn, Interruption, SettledSpeakers, InterruptsRule, RankedLine.
+ * Owner context: @sharpee/character / conversation
+ */
+import type { IRCondition } from '@sharpee/chord';
+import type { PendingLine } from '@sharpee/world-model';
+/** One authored `interrupts <person>` line (ADR-421 D3). Authored data only. */
+export interface InterruptsRule {
+    /** Entity id of the person interrupted. */
+    target: string;
+    /**
+     * When the rule applies; absent means always. A compiled story carries an
+     * IRCondition, a builder story carries predicate names that must all hold.
+     */
+    while?: IRCondition | string[];
+    /** Message id of the phrase the interrupter cuts in with. */
+    phrase?: string;
+}
+/** Someone who has a line that can be said this turn, or who has just answered the player. */
+export interface SpeakerOnTurn {
+    id: string;
+    /** The room they are in, also when they are in or on something there. */
+    roomId: string;
+    /** The priority of their highest line that can be said. */
+    priority: PendingLine['priority'];
+    /** Their place in file order: lower was created earlier. */
+    creationIndex: number;
+    /** They spoke during the player's command: they still interrupt, and say nothing more. */
+    answeredPlayer: boolean;
+}
+/** One `interrupts` line whose condition holds this turn. */
+export interface Interruption {
+    interrupterId: string;
+    interruptedId: string;
+}
+/** What settleWhoSpeaks decides. */
+export interface SettledSpeakers {
+    /** Everyone who says a line this turn, in the order they say it. */
+    speak: string[];
+    /**
+     * Everyone held back, with all who hold them. The first in each list is
+     * the one whose turn to speak held them back; the rest also interrupt them.
+     */
+    held: Map<string, string[]>;
+}
+/**
+ * Settle who speaks this turn and who is held back (ADR-421 D3), then put
+ * the speakers in order (D2).
+ *
+ * The highest-priority person whom nobody still waiting interrupts speaks,
+ * and holds back everyone waiting whom they interrupt; then again, until
+ * nobody is waiting. When everyone waiting is interrupted, the choice is
+ * among those who also interrupt each of their own interrupters, directly or
+ * through others. Someone who answered the player counts as having spoken
+ * before any of this.
+ *
+ * An interruption between people in different rooms, of oneself, or naming
+ * someone who is not in `speakers`, does nothing.
+ *
+ * @param speakers - Everyone ready to speak, and everyone who answered the player
+ * @param interruptions - The interruptions whose conditions hold this turn
+ * @returns Who speaks, in order, and who is held by whom
+ * @throws Error when one person is listed twice
+ */
+export declare function settleWhoSpeaks(speakers: readonly SpeakerOnTurn[], interruptions: readonly Interruption[]): SettledSpeakers;
+/** What one of a person's lines is ranked by. A pending line is one; so is a thread's next beat. */
+export interface RankedLine {
+    source: {
+        kind: PendingLine['source']['kind'];
+    };
+    priority: PendingLine['priority'];
+}
+/**
+ * Choose the one line a person says this turn (ADR-421 D2): the highest
+ * priority, then a reaction before a thread before a goal, then file order.
+ * Their other lines wait.
+ *
+ * @param lines - The person's lines that can be said this turn, in file order
+ * @returns The line to say, or undefined when there is none
+ */
+export declare function chooseOwnLine<Line extends RankedLine>(lines: readonly Line[]): Line | undefined;
+/**
+ * Choose who cuts in on whom before their own line (ADR-421 D3). A person is
+ * cut in on once, on the turn they are first held, by the one who held them
+ * back. An interrupter who first held several people cuts in on the one with
+ * the highest priority. Someone who only answered the player has no line of
+ * their own, so they do not cut in.
+ *
+ * A teller stopped from passing a fact holds no line, so the caller never
+ * names them in `firstHeld`.
+ *
+ * @param settled - What settleWhoSpeaks decided this turn
+ * @param speakers - The people it was given
+ * @param firstHeld - Ids of the people who were not already held before this turn
+ * @returns At most one interruption for each interrupter, in speaking order
+ */
+export declare function chooseCutIns(settled: SettledSpeakers, speakers: readonly SpeakerOnTurn[], firstHeld: ReadonlySet<string>): Interruption[];
 ```
 
 ### conversation/raise-line
@@ -3508,7 +3664,7 @@ export {};
  */
 import { CharacterModelTrait } from '@sharpee/world-model';
 import type { IRCondition } from '@sharpee/chord';
-import { GoalDef, ActiveGoal } from './goal-types.js';
+import { GoalDef, ActiveGoal, SayStep } from './goal-types.js';
 /** Pre-bound compiled-condition evaluator (the story oracle, closed over one NPC). */
 export type CompiledConditionEval = (cond: IRCondition) => boolean;
 /**
@@ -3565,6 +3721,42 @@ export declare class GoalManager {
      * @returns Active goals paired with their live trait state
      */
     getActiveGoals(trait: CharacterModelTrait): ActiveGoal[];
+    /**
+     * The line an active goal is on: its current step, when that step is a
+     * `say` and nothing has paused or interrupted the goal.
+     *
+     * @param trait - The NPC's CharacterModelTrait
+     * @param goalId - The goal ID
+     * @returns The goal with its say step; `suspended` when the goal is on one
+     *   but may not act; undefined when the goal is not on one
+     */
+    sayStepOf(trait: CharacterModelTrait, goalId: string): {
+        def: GoalDef;
+        step: SayStep;
+    } | 'suspended' | undefined;
+    /**
+     * The lines this NPC's goals would come to this turn, worked out without
+     * activating, interrupting or resuming anything. It follows the goal
+     * sub-step's order: the goals below one that has a step to perform have no
+     * line this turn, unless a goal above it has just come to a line.
+     *
+     * @param trait - The NPC's CharacterModelTrait
+     * @param evalCompiled - Compiled-condition evaluator, as for `evaluate`
+     * @returns Each goal with its say step, highest priority first
+     */
+    previewSays(trait: CharacterModelTrait, evalCompiled?: CompiledConditionEval): Array<{
+        def: GoalDef;
+        step: SayStep;
+    }>;
+    /** Whether a goal is, or is about to be, active with nothing suspending it. */
+    private wouldPursue;
+    /**
+     * A goal's place among this NPC's goals, in file order.
+     *
+     * @param goalId - The goal ID
+     * @returns The index, or -1 when there is no such goal
+     */
+    indexOf(goalId: string): number;
     /**
      * Advance the current step of a goal (after step completion). A completed
      * sequential goal deactivates; a completed prepared goal switches to
@@ -4413,7 +4605,8 @@ export type InfluenceMessageId = (typeof InfluenceMessages)[keyof typeof Influen
  * The character-model NPC tick phase.
  *
  * One tick-phase registration running ordered sub-steps: decay, observe,
- * influence, propagation, goals, scenes, arrival reactions. The order is a
+ * influence, tellers, propagation, goals, interruptions, reactions, threads,
+ * speech, scenes, arrival reactions. The order is a
  * contract, which is why this is one registration rather than several, and
  * it lives as data in CHARACTER_TICK_SUB_STEPS, where each step names the
  * steps it requires. All mutable state rides CharacterModelTrait; the
@@ -4431,7 +4624,8 @@ export type InfluenceMessageId = (typeof InfluenceMessages)[keyof typeof Influen
  *   ADR-310 D15/D17 — one registration with ordered sub-steps; state on the trait.
  *   ADR-144/145/146 — the propagation, goal, and influence subsystems the sub-steps drive.
  *   ADR-320 Phase 8 — scenes run last, consuming the earlier sub-steps' same-turn output.
- *   GH #353 — arrival reactions, the seventh sub-step.
+ *   GH #353 — arrival reactions, the last sub-step.
+ *   ADR-421 D1 — who speaks is settled before anyone speaks.
  *   ADR-339 D3 — the order is data with per-step requires, pinned by a test.
  *   docs/work/archive/adr-310/contracts.md §2 — the ordering contract.
  */
@@ -4441,6 +4635,7 @@ import type { CompiledStoryOracle } from './story-oracle.js';
 import type { PropagationProfile } from './propagation/index.js';
 import { type GoalDef, type MovementProfile, GoalManager } from './goals/index.js';
 import type { InfluenceDef, ResistanceDef } from './influence/index.js';
+import type { InterruptsRule } from './conversation/who-speaks.js';
 import { type TickContext, type SceneTickSurface, type ArrivedFact } from './tick-support.js';
 export type { TickContext, SceneTickSurface, ArrivedFact } from './tick-support.js';
 /** Per-NPC character configuration for the tick phase. Authored data only. */
@@ -4450,6 +4645,8 @@ export interface CharacterPhaseConfig {
     movementProfile?: MovementProfile;
     influenceDefs?: InfluenceDef[];
     resistanceDefs?: ResistanceDef[];
+    /** Whom this character interrupts when both are ready to speak (ADR-421 D3). */
+    interrupts?: InterruptsRule[];
     /**
      * Authored starting mood as valence-arousal axes — the mood-decay
      * baseline (ADR-310 D6: the author declares a starting state; the
@@ -4571,10 +4768,14 @@ export interface TickSubStep {
  * order is a stated dependency rather than a position: decay settles mood
  * and lucidity before anything evaluates them; observe records what each
  * NPC perceived since its last turn, and everything after reacts to it; influence expires and
- * then applies effects so propagation and goals see them; propagation moves
- * knowledge before goals re-evaluate activation conditions that read it;
- * scenes consume the acts, transfers, says, and moves the earlier sub-steps
- * put on the surface; arrival reactions run last so goals and scenes saw the
+ * then applies effects so propagation and goals see them; tellers finds who
+ * is interrupted before a fact is passed; propagation moves knowledge before
+ * goals re-evaluate activation conditions that read it; goals move people
+ * before anyone's room is read; interruptions reads every `interrupts`
+ * condition once, before a reaction's row can change what it reads;
+ * reactions and threads find what else could be said; speech settles who
+ * speaks and says it; scenes closes what people left, once they have spoken;
+ * arrival reactions run last so goals and scenes saw the
  * world as it stood when each fact arrived. A modeled player joins only the
  * decay targets; the other sub-steps stay NPC-only.
  *
@@ -4659,6 +4860,17 @@ export interface CompiledStoryOracle {
      * @returns Whether the entity is one of the story's `<kind>`s
      */
     isKindMember(entityId: string, kind: string): boolean;
+    /**
+     * Read conditions ahead of the readings that count (ADR-421 D7): whatever
+     * `read` evaluates, the story's random stream ends where it began, so a
+     * `one chance in n` read here moves no later draw. Absent when the story
+     * has no stream of its own.
+     *
+     * @param world - The live world, which holds the stream's cursor
+     * @param read - The reading; it changes nothing else
+     * @returns What `read` returned
+     */
+    lookAhead?<Answer>(world: WorldModel, read: () => Answer): Answer;
 }
 ```
 

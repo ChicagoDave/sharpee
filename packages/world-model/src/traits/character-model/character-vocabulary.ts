@@ -443,6 +443,54 @@ export interface GoalRuntimeState {
 }
 
 // ---------------------------------------------------------------------------
+// Pending lines (ADR-421 D2, D4)
+// ---------------------------------------------------------------------------
+
+/**
+ * Where a line that has not been said yet came from. It is also the line's
+ * identity: a character has at most one pending line for each source.
+ */
+export type PendingLineSource =
+  /** A goal, which stays on its current step until the line is said. */
+  | { kind: 'goal'; goalId: string }
+  /** A reaction row, by the id the compiler gave it. */
+  | { kind: 'reaction'; rowId: string }
+  /** A conversation thread with one partner, which stays on its current beat. */
+  | { kind: 'thread'; threadKey: string; partnerId: string };
+
+/** Who a pending line is for. */
+export type LineAddressee =
+  | { kind: 'entity'; id: string }
+  /** Whoever is the player when the line is said (ADR-390). */
+  | { kind: 'player' }
+  | { kind: 'nobody' };
+
+/**
+ * A line a character has ready and has not said (ADR-421). With `held` it is
+ * held because someone interrupted them; without it, it waits its turn
+ * behind another of their own lines. Plain data, saved with the trait.
+ */
+export interface PendingLine {
+  source: PendingLineSource;
+  addressee: LineAddressee;
+  /** One phrase, or a list kept in the story and read when the line is said. */
+  say:
+    | { kind: 'phrase'; messageId: string }
+    | { kind: 'list'; listId: string };
+  priority: 'critical' | 'high' | 'medium' | 'low';
+  /** The exchange a `then asks` opens after the line. */
+  question?: string;
+  held?: {
+    /** Entity ids of everyone who holds the line back; never empty. */
+    by: string[];
+    /** The turn the line was first held. */
+    sinceTurn: number;
+    /** Whether an interrupter's cut-in phrase has been said for it. */
+    cutInSaid: boolean;
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Influence in force (ADR-146, relocated per ADR-310 D17)
 // ---------------------------------------------------------------------------
 

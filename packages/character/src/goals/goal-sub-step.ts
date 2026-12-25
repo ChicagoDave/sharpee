@@ -3,19 +3,19 @@
  * the top active goal's current step is evaluated, and its intent is
  * performed as the NPC through the execution entry, so it is validated,
  * interceptable, and witnessed like a typed command. A conversation in
- * progress suppresses pursuit. Applied moves and completed says go on the
- * surface for the scenes sub-step; a say that can be in no scene (to nobody
- * in particular, to someone with no character model, or to someone in another
- * room or another conversation) is raised here as the same kind of line.
+ * progress suppresses pursuit. A `say` step is not performed here: its line
+ * is kept on the trait as pending, and the goal stays on the step until the
+ * speech sub-step says it. Applied moves go on the surface for the scenes
+ * sub-step.
  *
- * Public interface: runGoalSubStep.
+ * Public interface: runGoalSubStep, finishGoalStep, boundCompiledEval.
  * Owner context: @sharpee/character — goals.
  *
  * References:
  *   ADR-145 — goals and their steps.
  *   ADR-329 D6 — a step's act runs as one standard action through the entry.
  *   ADR-310 D16/D17 — conversation suppresses pursuit; state rides the trait.
- *   ADR-401 D6 — a line's events and its sound.
+ *   ADR-421 D2, D4 — a goal moves past a `say` step when the line is said.
  *   ADR-339 D1 — this body moved here from tick-phases.ts unchanged.
  */
 
@@ -25,6 +25,7 @@ import {
   type WorldModel,
   TraitType,
   type CharacterModelTrait,
+  type PendingLineSource,
   RoomTrait,
   Direction,
   type IExitInfo,
@@ -33,7 +34,7 @@ import {
 import type { IRCondition } from '@sharpee/chord';
 import { nounPhraseFor, IFActions, type ActSlots, type ExecutionEntry } from '@sharpee/stdlib';
 import { conversationSuppressesGoals } from '../conversation/conversation-marker.js';
-import { loudnessOf, paramsOfLine, raiseLine } from '../conversation/raise-line.js';
+import { paramsOfLine } from '../conversation/raise-line.js';
 import { drainPressure } from '../arbiter/pressure.js';
 import {
   type GoalStepContext,
@@ -41,8 +42,10 @@ import {
   type StepMutation,
   evaluateGoalStep,
   SimpleRoomGraph,
+  type ActiveGoal,
+  type GoalManager,
 } from './index.js';
-import { type TickContext, type SceneTickSurface, createEvent, sceneWrappable } from '../tick-support.js';
+import { type TickContext, type SceneTickSurface, createEvent } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
 
 // ---------------------------------------------------------------------------
@@ -66,10 +69,15 @@ export function runGoalSubStep(
 
 /**
  * The story oracle's condition evaluator pre-bound to one NPC — what goal
- * activation and wait-for steps consult for compiled Chord conditions.
- * Undefined when no oracle is bound (builder-authored stories).
+ * activation, wait-for steps and `interrupts` rules consult for compiled
+ * Chord conditions. Undefined when no oracle is bound (builder stories).
+ *
+ * @param registry - The phase registry holding the oracle
+ * @param npcId - The NPC the conditions are about
+ * @param world - The live world
+ * @returns The evaluator, or undefined
  */
-function boundCompiledEval(
+export function boundCompiledEval(
   registry: CharacterPhaseRegistry,
   npcId: string,
   world: WorldModel,
@@ -80,14 +88,15 @@ function boundCompiledEval(
 }
 
 /**
- * Evaluate and execute the top active goal for a single NPC. All pursuit
- * state reads and writes go through the trait (ADR-310 D17).
+ * Keep the lines a single NPC's goals have ready, and execute the top
+ * active goal's step when that is not a line. All pursuit state reads and
+ * writes go through the trait (ADR-310 D17).
  *
  * @param npc - The NPC entity to evaluate
  * @param registry - Character phase registry for configs and goal managers
  * @param ctx - The tick: the world, the turn being evaluated (D16
- *   suppression window), the execution entry the step's action runs through
- *   as this NPC, and the sound buffer
+ *   suppression window), and the execution entry the step's action runs
+ *   through as this NPC
  * @param events - Accumulator for narration events (ADR-328 D3: tagged, not dropped)
  */
 function executeNpcGoals(
@@ -111,7 +120,7 @@ function executeNpcGoals(
   // Activation above still re-evaluated — the goal simply does not act.
   if (conversationSuppressesGoals(trait, currentTurn)) return;
 
-  const activeGoal = activeGoals.find(g => !g.state.paused && !g.state.interrupted);
+  const activeGoal = keepReadyLines(npc, trait, manager, activeGoals, surface);
   if (!activeGoal) return;
 
   const config = registry.getConfig(npc.id);
@@ -129,15 +138,6 @@ function executeNpcGoals(
     ...(evalCompiled ? { evalCompiled } : {}),
   };
 
-  // The step definition under evaluation, for the Phase 8 say surfacing
-  // (opportunistic evaluation has no step to read).
-  const inSequentialLeg =
-    activeGoal.def.mode !== 'opportunistic' &&
-    !(activeGoal.def.mode === 'prepared' && activeGoal.state.prepared);
-  const stepDef = inSequentialLeg
-    ? activeGoal.def.steps?.[activeGoal.state.currentStep]
-    : undefined;
-
   const stepResult = evaluateGoalStep(activeGoal, stepContext);
 
   // ADR-310 D6 / ADR-329 D6: the evaluator computes intent; the phase
@@ -146,10 +146,7 @@ function executeNpcGoals(
   // next tick, and each witnessed refusal narrates (ADR-329 D5).
   const applied = performStep(stepResult, npc.id, npcLocation, world, act, events);
 
-  // Phase 8 surfacing: applied moves feed exit-close detection; a
-  // completed `say` at a co-located wrappable partner becomes a scene
-  // opening move, and any other is raised here. Either is a spoken line
-  // with events of its own, so the step event below is not made for it.
+  // Applied moves feed the scenes sub-step's exit-close detection.
   const mutation = stepResult.status === 'completed' || stepResult.status === 'in-progress' ? stepResult.mutation : undefined;
   if (
     applied &&
@@ -157,26 +154,8 @@ function executeNpcGoals(
   ) {
     surface.movedNpcIds.add(npc.id);
   }
-  if (stepDef?.type === 'say' && stepResult.status === 'completed' && applied) {
-    const { target: targetId, messageId } = stepDef;
-    if (targetId !== undefined && world.getLocation(targetId) === npcLocation && sceneWrappable(world, npc.id, targetId)) {
-      surface.says.push({ npcId: npc.id, targetId, messageId, roomId: npcLocation });
-    } else {
-      events.push(...raiseLine(
-        ctx,
-        {
-          speakerId: npc.id,
-          ...(targetId !== undefined ? { addresseeId: targetId } : {}),
-          messageId,
-          params: paramsOfLine(world, npc, messageId),
-        },
-        loudnessOf(registry, npc.id),
-      ));
-    }
-  }
 
   if (
-    stepDef?.type !== 'say' &&
     applied &&
     (stepResult.status === 'completed' || stepResult.status === 'in-progress') &&
     stepResult.witnessed
@@ -194,23 +173,82 @@ function executeNpcGoals(
   }
 
   if (stepResult.status === 'completed' && applied) {
-    manager.advanceStep(trait, activeGoal.def.id);
-
-    // Seam-2 ruling (2026-08-16): completing a breaking-gated outlet goal
-    // IS the confession — the curve drains (curve only; pins release per
-    // audience, seam 3). Edge-triggered activation (seam 1) then keeps
-    // the goal quiet until a genuine re-break re-edges it.
-    if (activeGoal.def.discharges && !manager.isActive(trait, activeGoal.def.id)) {
-      const transition = drainPressure(trait);
-      events.push(createEvent('character.author.pressure_drain', {
-        npcId: npc.id,
-        goalId: activeGoal.def.id,
-        value: trait.pressure.value,
-        band: trait.pressure.band,
-        ...(transition ? { transition } : {}),
-      }, npc.id));
-    }
+    events.push(...finishGoalStep(npc.id, trait, manager, activeGoal.def.id));
   }
+}
+
+/**
+ * Keep the line of every goal that is on a `say` step, and find the goal
+ * whose step is performed this turn.
+ *
+ * A goal that comes to a new line uses the turn, as saying it always did, so
+ * no other goal acts beside it. A line still pending from an earlier turn
+ * does not hold the others back (ADR-421 D4).
+ *
+ * @returns The highest-priority goal with a step to perform, if any may act
+ */
+function keepReadyLines(
+  npc: IFEntity,
+  trait: CharacterModelTrait,
+  manager: GoalManager,
+  activeGoals: ActiveGoal[],
+  surface: SceneTickSurface,
+): ActiveGoal | undefined {
+  let turnUsed = false;
+  for (const goal of activeGoals) {
+    const says = manager.sayStepOf(trait, goal.def.id);
+    if (says === 'suspended' || goal.state.paused || goal.state.interrupted) continue;
+    if (!says) {
+      if (turnUsed) continue;
+      return goal; // it acts, and the goals below it wait, as they always have
+    }
+    const source: PendingLineSource = { kind: 'goal', goalId: goal.def.id };
+    if (!trait.pendingLineFrom(source)) {
+      surface.newLines.push({ npcId: npc.id, source });
+      turnUsed = true;
+    }
+    const { target, messageId } = says.step;
+    trait.putPendingLine({
+      source,
+      addressee: target !== undefined ? { kind: 'entity', id: target } : { kind: 'nobody' },
+      say: { kind: 'phrase', messageId },
+      priority: goal.def.priority,
+    });
+  }
+  return undefined;
+}
+
+/**
+ * Move a goal past the step it has just completed.
+ *
+ * Seam-2 ruling (2026-08-16): completing a breaking-gated outlet goal IS the
+ * confession — the curve drains (curve only; pins release per audience,
+ * seam 3). Edge-triggered activation (seam 1) then keeps the goal quiet until
+ * a genuine re-break re-edges it.
+ *
+ * @param npcId - The NPC pursuing the goal
+ * @param trait - Its character model trait (mutated)
+ * @param manager - Its goal manager
+ * @param goalId - The goal
+ * @returns The pressure drain's author event, when the goal discharged
+ */
+export function finishGoalStep(
+  npcId: string,
+  trait: CharacterModelTrait,
+  manager: GoalManager,
+  goalId: string,
+): ISemanticEvent[] {
+  const discharges = manager.getActiveGoals(trait).find((goal) => goal.def.id === goalId)?.def.discharges;
+  manager.advanceStep(trait, goalId);
+  if (!discharges || manager.isActive(trait, goalId)) return [];
+  const transition = drainPressure(trait);
+  return [createEvent('character.author.pressure_drain', {
+    npcId,
+    goalId,
+    value: trait.pressure.value,
+    band: trait.pressure.band,
+    ...(transition ? { transition } : {}),
+  }, npcId)];
 }
 
 /**

@@ -18,6 +18,7 @@ import { CompiledCharacter } from './character-builder.js';
 import { PropagationProfile } from './propagation/propagation-types.js';
 import { GoalDef, MovementProfile } from './goals/goal-types.js';
 import { InfluenceDef, ResistanceDef } from './influence/influence-types.js';
+import type { InterruptsRule } from './conversation/who-speaks.js';
 
 /**
  * Result of applying a compiled character to an entity.
@@ -41,6 +42,9 @@ export interface AppliedCharacter {
 
   /** Resistance definitions (ADR-146), if defined. */
   resistanceDefs?: ResistanceDef[];
+
+  /** Whom this character interrupts (ADR-421 D3), if anyone. */
+  interrupts?: InterruptsRule[];
 
   /**
    * The authored starting mood as valence-arousal axes — the mood-decay
@@ -82,6 +86,7 @@ export function applyCharacter(
     movementProfile: compiled.movementProfile,
     influenceDefs: compiled.influenceDefs,
     resistanceDefs: compiled.resistanceDefs,
+    interrupts: compiled.interrupts,
     // Captured before any runtime mutation: the constructor has just resolved
     // the authored mood (word, custom axes, or the calm default) into axes.
     baselineMood: { valence: trait.moodValence, arousal: trait.moodArousal },

@@ -12,7 +12,8 @@
  * (story-loader's topic arm) and the TS-API selector socket — one
  * semantics, the same pattern as the claim bookkeeping in claims.ts.
  *
- * Public interface: markConversationTurn, conversationSuppressesGoals.
+ * Public interface: markConversationTurn, answeredDuringCommand,
+ *   clearAnsweredDuringCommand, conversationSuppressesGoals.
  * Owner context: @sharpee/character / conversation
  */
 
@@ -34,13 +35,41 @@ const SUPPRESSION_TURNS = DEFAULT_DECAY_THRESHOLDS.neutral;
  * @param trait - The speaker's character model trait (mutated)
  * @param partnerId - The conversing actor (the player on both surfaces)
  * @param currentTurn - The turn the dialogue happened in
+ * @param when - `during-command` when the player's command is what reached
+ *   them (ADR-421 D1); absent for a line said on a character's own turn
  */
 export function markConversationTurn(
   trait: CharacterModelTrait,
   partnerId: string,
   currentTurn: number,
+  when?: 'during-command',
 ): void {
-  trait.activeConversation = { partnerId, lastTurn: currentTurn };
+  trait.activeConversation = {
+    partnerId,
+    lastTurn: currentTurn,
+    ...(when === 'during-command' ? { duringCommand: true } : {}),
+  };
+}
+
+/**
+ * Whether this character answered the player during the command this tick
+ * follows (ADR-421 D1).
+ *
+ * @param trait - The character model trait to consult
+ * @returns True until the tick's speech step clears it
+ */
+export function answeredDuringCommand(trait: CharacterModelTrait): boolean {
+  return trait.activeConversation?.duringCommand === true;
+}
+
+/**
+ * Forget that this character answered during the command; the marker itself
+ * stays. The speech step calls it once everyone has spoken.
+ *
+ * @param trait - The character model trait (mutated)
+ */
+export function clearAnsweredDuringCommand(trait: CharacterModelTrait): void {
+  if (trait.activeConversation) delete trait.activeConversation.duringCommand;
 }
 
 /**

@@ -17,9 +17,10 @@
 
 import { type ISemanticEvent, type EntityId, type RandomService } from '@sharpee/core';
 import type { ISound } from '@sharpee/if-domain';
-import { type WorldModel, TraitType } from '@sharpee/world-model';
+import { type InitiativeSeizure, type PendingLineSource, type WorldModel, TraitType } from '@sharpee/world-model';
 import type { ExecutionEntry, Percept } from '@sharpee/stdlib';
 import type { PropagationColoring } from './propagation/propagation-types.js';
+import type { Interruption } from './conversation/who-speaks.js';
 import { sceneWith } from './conversation/scene-store.js';
 
 /** Tick context — mirrors NpcTickContext from stdlib. */
@@ -44,9 +45,9 @@ export interface TickContext {
   perceivedBy: (actorId: EntityId) => readonly Percept[];
   /**
    * Feed the engine's per-turn sound buffer (ADR-172; ADR-320 Phase 8) —
-   * the scenes sub-step emits conversation sounds here so eavesdropping
+   * the speech sub-step emits each line's sound here so eavesdropping
    * rides spatial propagation. Absent (older callers, unit harnesses) =
-   * scenes run silently (mutations land, no sounds).
+   * lines are said silently (mutations land, no sounds).
    */
   emitSound?: (sound: ISound) => void;
 }
@@ -118,8 +119,26 @@ export interface SceneTickSurface {
    */
   arrivals: ArrivedFact[];
 
-  /** Completed goal `say` steps addressed to a co-located wrappable partner. */
-  says: Array<{ npcId: string; targetId: string; messageId: string; roomId: string }>;
+  /** The told events of facts passed outside any conversation; they print with the other facts' lines. */
+  ambientFacts: ISemanticEvent[];
+
+  /** Tellers someone interrupts: they pass nothing this turn (ADR-421 D7). */
+  stoppedTellers: Set<string>;
+
+  /** The `interrupts` rules whose conditions hold this turn (ADR-421 D1). */
+  interruptions: Interruption[];
+
+  /** Lines that became pending this turn. */
+  newLines: Array<{ npcId: string; source: PendingLineSource }>;
+
+  /** This turn's silence lines, each dropped when anyone else speaks in its scene. */
+  silenceLines: Array<{ npcId: string; source: PendingLineSource; sceneId: string }>;
+
+  /** Reactions whose row had no line; what else they ask of a conversation is done after the lines. */
+  silentReactions: Array<{ npcId: string; seizure: InitiativeSeizure; sceneId?: string; actorId?: string }>;
+
+  /** NPCs whose conversation thread has a move ready toward the player. */
+  readyThreads: Set<string>;
 
   /** NPCs whose goal step moved them this turn (exit-close detection). */
   movedNpcIds: Set<string>;
@@ -127,7 +146,19 @@ export interface SceneTickSurface {
 
 /** A fresh, empty surface for one phase invocation. */
 export function emptySceneTickSurface(): SceneTickSurface {
-  return { acts: [], transfers: [], arrivals: [], says: [], movedNpcIds: new Set() };
+  return {
+    acts: [],
+    transfers: [],
+    ambientFacts: [],
+    arrivals: [],
+    stoppedTellers: new Set(),
+    interruptions: [],
+    newLines: [],
+    silenceLines: [],
+    silentReactions: [],
+    readyThreads: new Set(),
+    movedNpcIds: new Set(),
+  };
 }
 
 /**

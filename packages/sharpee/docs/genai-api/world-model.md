@@ -6527,7 +6527,7 @@ export declare class StoryInfoTrait implements ITrait {
  * Owner context: world-model / character-model trait
  */
 import { ITrait } from '../trait.js';
-import { PersonalityTrait, PersonalityExpr, DispositionWord, Mood, ThreatLevel, CognitiveProfile, ConfidenceWord, Fact, FactSource, ValuedBelief, ResistanceMode, Goal, GoalRuntimeState, InfluenceInForce, TemperamentBinding, PrincipleDecl, ObligationDecl, HonorDecl, PressureState, PressureBand, LedgerEntry, LucidityConfig, PerceptionFilterConfig, PerceivedEvent } from './character-vocabulary.js';
+import { PersonalityTrait, PersonalityExpr, DispositionWord, Mood, ThreatLevel, CognitiveProfile, ConfidenceWord, Fact, FactSource, ValuedBelief, ResistanceMode, Goal, GoalRuntimeState, PendingLine, PendingLineSource, InfluenceInForce, TemperamentBinding, PrincipleDecl, ObligationDecl, HonorDecl, PressureState, PressureBand, LedgerEntry, LucidityConfig, PerceptionFilterConfig, PerceivedEvent } from './character-vocabulary.js';
 import { ConversationMemory, ConversationThreadState } from './conversation-scene.js';
 /**
  * Current serialized shape version (ADR-310 D17 format discipline).
@@ -6566,6 +6566,8 @@ export interface ICharacterModelData {
     goals?: Goal[];
     /** Per-goal mutable pursuit state: goalId -> runtime state (ADR-310 D17). */
     goalState?: Record<string, GoalRuntimeState>;
+    /** Lines this character has ready and has not said (ADR-421). Absent reads as none. */
+    pendingLines?: PendingLine[];
     /** Influence effects currently applied to this character (ADR-310 D17). */
     influencesInForce?: InfluenceInForce[];
     /** Temperament bindings — static or state-bound orderings (ADR-318 D3). */
@@ -6623,6 +6625,14 @@ export interface ActiveConversation {
     partnerId: string;
     /** The turn dialogue last reached this character. */
     lastTurn: number;
+    /**
+     * Set when the marker was stamped during the player's command, and cleared
+     * at the end of the character tick: this character has just answered the
+     * player, so they say nothing more on their own turn (ADR-421 D1). The turn
+     * number cannot say it, because a line said on their own last turn carries
+     * the same one.
+     */
+    duringCommand?: true;
 }
 /** A predicate function that evaluates character state. */
 export type CharacterPredicate = (trait: CharacterModelTrait) => boolean;
@@ -6649,6 +6659,7 @@ export declare class CharacterModelTrait implements ITrait {
     told: Record<string, string[]>;
     goals: Goal[];
     goalState: Record<string, GoalRuntimeState>;
+    pendingLines: PendingLine[];
     influencesInForce: InfluenceInForce[];
     temperaments: TemperamentBinding[];
     principles: PrincipleDecl[];
@@ -6843,6 +6854,57 @@ export declare class CharacterModelTrait implements ITrait {
      * @returns The runtime state (a live reference; mutations persist)
      */
     getGoalState(goalId: string): GoalRuntimeState;
+    /**
+     * The line pending from a source.
+     *
+     * @param source - The line's source
+     * @returns The stored line, or undefined when none is pending from it
+     */
+    pendingLineFrom(source: PendingLineSource): PendingLine | undefined;
+    /**
+     * Keep a line this character has ready and has not said. It replaces a line
+     * already pending from the same source. If that line was held and the new
+     * one says nothing about it, the new one is held in its place, so a
+     * reaction that fires again while its line is held stays interrupted.
+     *
+     * @param line - The line to keep (copied)
+     */
+    putPendingLine(line: PendingLine): void;
+    /**
+     * Hold a pending line back because someone interrupted this character. A
+     * line that is already held keeps the turn it was first held and the record
+     * of its cut-in phrase, and takes the new interrupters.
+     *
+     * @param source - The line's source
+     * @param hold - Who interrupted, on which turn, and whether a cut-in phrase was said for it
+     * @throws Error when no line is pending from the source, or nobody is named as interrupting
+     */
+    holdLine(source: PendingLineSource, hold: {
+        by: readonly string[];
+        turn: number;
+        cutInSaid: boolean;
+    }): void;
+    /**
+     * Stop holding a line back. The line stays pending.
+     *
+     * @param source - The line's source
+     * @returns True when the line was held
+     */
+    releaseLine(source: PendingLineSource): boolean;
+    /**
+     * Remove a pending line, because it was said or because it never will be.
+     *
+     * @param source - The line's source
+     * @returns True when a line was pending from the source
+     */
+    dropLine(source: PendingLineSource): boolean;
+    /**
+     * The lines held back because someone interrupted this character. A line
+     * that only waits behind another of their own is not among them.
+     *
+     * @returns The held lines, in the order they became pending
+     */
+    heldLines(): readonly PendingLine[];
     /**
      * Record an influence effect applied to this character.
      *
@@ -7216,6 +7278,66 @@ export interface GoalRuntimeState {
      * sample is an edge, preserving first-turn activation).
      */
     conditionHeld?: boolean;
+}
+/**
+ * Where a line that has not been said yet came from. It is also the line's
+ * identity: a character has at most one pending line for each source.
+ */
+export type PendingLineSource = 
+/** A goal, which stays on its current step until the line is said. */
+{
+    kind: 'goal';
+    goalId: string;
+}
+/** A reaction row, by the id the compiler gave it. */
+ | {
+    kind: 'reaction';
+    rowId: string;
+}
+/** A conversation thread with one partner, which stays on its current beat. */
+ | {
+    kind: 'thread';
+    threadKey: string;
+    partnerId: string;
+};
+/** Who a pending line is for. */
+export type LineAddressee = {
+    kind: 'entity';
+    id: string;
+}
+/** Whoever is the player when the line is said (ADR-390). */
+ | {
+    kind: 'player';
+} | {
+    kind: 'nobody';
+};
+/**
+ * A line a character has ready and has not said (ADR-421). With `held` it is
+ * held because someone interrupted them; without it, it waits its turn
+ * behind another of their own lines. Plain data, saved with the trait.
+ */
+export interface PendingLine {
+    source: PendingLineSource;
+    addressee: LineAddressee;
+    /** One phrase, or a list kept in the story and read when the line is said. */
+    say: {
+        kind: 'phrase';
+        messageId: string;
+    } | {
+        kind: 'list';
+        listId: string;
+    };
+    priority: 'critical' | 'high' | 'medium' | 'low';
+    /** The exchange a `then asks` opens after the line. */
+    question?: string;
+    held?: {
+        /** Entity ids of everyone who holds the line back; never empty. */
+        by: string[];
+        /** The turn the line was first held. */
+        sinceTurn: number;
+        /** Whether an interrupter's cut-in phrase has been said for it. */
+        cutInSaid: boolean;
+    };
 }
 /**
  * An influence effect currently in force. Serializable relocation of the
@@ -12369,13 +12491,14 @@ export interface DialogueSelectorRegistration {
  * author-facing compatibility surface; revisable at refactor cost.
  *
  * Public interface: `SceneRuntimeBinding`, `SceneOccasion`, `FloorBid`,
- *   `FloorDecision`, `InterruptionOutcome`, `InitiativeSeizure`.
+ *   `FloorDecision`, `InterruptionOutcome`, `InitiativeSeizure`,
+ *   `SaidPendingLine`.
  * Owner: world-model (per-world wiring surface).
  */
 import type { EntityId, ISemanticEvent } from '@sharpee/core';
 import type { VolumeTier } from '@sharpee/if-domain';
 import type { ConversationSceneState, ExchangeState, SceneOpenedBy } from '../traits/character-model/conversation-scene.js';
-import type { ForceReading } from '../traits/character-model/character-vocabulary.js';
+import type { ForceReading, PendingLine } from '../traits/character-model/character-vocabulary.js';
 import type { SceneDirective } from './dialogue-selector-binding.js';
 import type { SceneWireEvent } from './scene-wire.js';
 /**
@@ -12448,7 +12571,20 @@ export type InterruptionOutcome = 'yields' | 'protests' | 'blocks';
 export interface InitiativeSeizure {
     /** Events the row body produced (author channel and report events). */
     events: ISemanticEvent[];
-    /** The spoken line's message id, when the body delivered a phrase. */
+    /**
+     * A reaction row's line, not said yet (ADR-421 D4): the rest of the row has
+     * run, and the caller keeps the line until it can be said. Its question, its
+     * `leave` and its claims come with it, through `sayPendingLine`. Absent when
+     * the row has no line, and for a thread's turn, which is said at once.
+     */
+    line?: {
+        /** What names the row among the character's rows. */
+        rowId: string;
+        say: PendingLine['say'];
+        question?: string;
+        priority: PendingLine['priority'];
+    };
+    /** The spoken line's message id, when a thread's turn delivered a phrase. */
     spokenMessageId?: string;
     /** Params for the spoken line's template, when any. */
     spokenParams?: Record<string, unknown>;
@@ -12469,6 +12605,19 @@ export interface InitiativeSeizure {
     leaves?: boolean;
     /** The opening word (`asks`/`invites`) for the author channel, when `openExchange` is set. */
     openWord?: string;
+}
+/** A pending line at the moment it is said (ADR-421 D4). */
+export interface SaidPendingLine {
+    messageId: string;
+    params: Record<string, unknown>;
+    /** What saying it recorded: its claims, for the author channel. */
+    events: ISemanticEvent[];
+    /** The exchange its question opens. */
+    openExchange?: ExchangeState;
+    /** The opening word (`asks`/`invites`), when `openExchange` is set. */
+    openWord?: string;
+    /** The speaker leaves the conversation after it. */
+    leaves?: boolean;
 }
 /**
  * The world's scene runtime (ADR-320 D4 — implemented by the character
@@ -12566,6 +12715,33 @@ export interface SceneRuntimeBinding {
      * @returns The seizure, or undefined when nothing forces
      */
     seizeInitiative?(participantId: EntityId, occasion: SceneOccasion, witnessedAction?: string, audienceId?: EntityId): InitiativeSeizure | undefined;
+    /**
+     * Pure probe for `seizeInitiative` (ADR-421 D7): would one of this
+     * character's rows answer the occasion with a line? Asked before facts are
+     * passed, when no row has run. Absent alongside `seizeInitiative`.
+     *
+     * @param participantId - The character whose rows answer
+     * @param occasion - The live occasion
+     * @param witnessedAction - For witnessed-event occasions, the committed action id
+     * @returns True when a matching row has a phrase in it
+     */
+    reactionReady?(participantId: EntityId, occasion: SceneOccasion, witnessedAction?: string): boolean;
+    /**
+     * Turn a pending line into what is said (ADR-421 D4), at the moment it is
+     * said: its phrase and params, its question, and whether the speaker leaves.
+     * Records the claims it makes, so it is called only for a line that is about
+     * to be said. Absent when the registrar bound none (builder-authored
+     * stories): the line's own phrase is said, with the speaker as its param.
+     *
+     * @param speakerId - Who says it (world id)
+     * @param line - The pending line
+     * @param how - `asked`: the player asked for it
+     * @returns What is said, `hold-tongue` to let the line go, or undefined when
+     *   nothing in its list applies and it stays as it is
+     */
+    sayPendingLine?(speakerId: EntityId, line: PendingLine, how: {
+        asked: boolean;
+    }): SaidPendingLine | 'hold-tongue' | undefined;
     /**
      * Take one thread floor turn (ADR-320 D14; Phase 10.4): the registrar's
      * thread runner — the loader binds compiled `define conversation`

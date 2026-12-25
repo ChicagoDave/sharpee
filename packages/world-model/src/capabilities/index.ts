@@ -115,7 +115,8 @@ export type {
   FloorBid,
   FloorDecision,
   InterruptionOutcome,
-  InitiativeSeizure
+  InitiativeSeizure,
+  SaidPendingLine
 } from './scene-runtime-binding.js';
 
 // Scene wire schema (ADR-320 D12; adr-320 contracts.md §3) — the

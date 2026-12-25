@@ -620,6 +620,35 @@ describe('applyCharacter', () => {
 });
 
 // ===========================================================================
+// Interruptions (ADR-421)
+// ===========================================================================
+
+describe('interrupts', () => {
+  it('reaches the applied configuration, with its condition and phrase', () => {
+    const compiled = new CharacterBuilder('william')
+      .interrupts('alice', { while: ['angry', 'not threatened'], phrase: 'william-cuts-in' })
+      .interrupts('cara')
+      .compile();
+    const applied = applyCharacter(new IFEntity('william', EntityType.ACTOR), compiled);
+    expect(applied.interrupts).toEqual([
+      { target: 'alice', while: ['angry', 'not threatened'], phrase: 'william-cuts-in' },
+      { target: 'cara' },
+    ]);
+  });
+
+  it('is absent when the character interrupts nobody', () => {
+    expect(new CharacterBuilder('alice').compile().interrupts).toBeUndefined();
+  });
+
+  it('refuses the character themselves and a second rule about one person', () => {
+    const builder = new CharacterBuilder('william').interrupts('alice');
+    expect(() => builder.interrupts('william')).toThrow(/cannot interrupt themselves/);
+    expect(() => builder.interrupts('alice', { phrase: 'again' })).toThrow(/already interrupts 'alice'/);
+    expect(builder.compile().interrupts).toEqual([{ target: 'alice' }]);
+  });
+});
+
+// ===========================================================================
 // Compilation roundtrip
 // ===========================================================================
 

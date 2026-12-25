@@ -161,6 +161,8 @@ export {
   markConversationTurn,
   conversationSuppressesGoals,
   loudnessOf,
+  // Whom a character interrupts (ADR-421) — the builder's and the loader's authored shape
+  type InterruptsRule,
 } from './conversation/index.js';
 
 // Information propagation (ADR-144)

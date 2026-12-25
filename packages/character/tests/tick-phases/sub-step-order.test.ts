@@ -1,5 +1,5 @@
 /**
- * Pins the character tick's sub-step list: the seven names in order, every
+ * Pins the character tick's sub-step list: the names in order, every
  * `requires` satisfied by an earlier entry, a violation reported by name,
  * and one tick running each sub-step exactly once in list order.
  *
@@ -31,10 +31,13 @@ import {
   type TickSubStep,
 } from '../../src/tick-phases';
 
-const EXPECTED_ORDER = ['decay', 'observe', 'influence', 'propagation', 'goals', 'scenes', 'arrival-reactions'];
+const EXPECTED_ORDER = [
+  'decay', 'observe', 'influence', 'tellers', 'propagation', 'goals',
+  'interruptions', 'reactions', 'threads', 'speech', 'scenes', 'arrival-reactions',
+];
 
 describe('character tick sub-step order (ADR-339 D3)', () => {
-  it('lists the seven sub-steps in the contract order', () => {
+  it('lists the sub-steps in the contract order (ADR-421 D1)', () => {
     expect(CHARACTER_TICK_SUB_STEPS.map((s) => s.name)).toEqual(EXPECTED_ORDER);
   });
 

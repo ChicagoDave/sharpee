@@ -17,7 +17,7 @@ import { absenceWordFor, askedWordFor, authoredInitiativeFor, boundaryKindOnOpen
 import { type IRCondition, type IREntity, type IRExchange, type IRGreetingRow, type IRStatement, normalizeTopic } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { hasTraversableExit } from '@sharpee/stdlib';
-import { CharacterModelTrait, type ConversationIntent, type ConversationSceneState, type DialogueSelectionResult, type DialogueSelectorRegistration, type ExchangeState, IFEntity, type InitiativeSeizure, type ResponseAffordance, type SceneDirective, type SceneOccasion, type SceneOpeningUtterance, type SceneWireEvent, sceneWith, TraitType, WorldModel } from '@sharpee/world-model';
+import { CharacterModelTrait, type ConversationIntent, type ConversationSceneState, type DialogueSelectionResult, type DialogueSelectorRegistration, type ExchangeState, IFEntity, type InitiativeSeizure, type PendingLine, type ResponseAffordance, type SaidPendingLine, type SceneDirective, type SceneOccasion, type SceneOpeningUtterance, type SceneWireEvent, sceneWith, TraitType, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { worldIdOf } from '../identity.js';
 import { CHORD_OCCURRENCE_PREFIX } from '../state-keys.js';
@@ -385,7 +385,7 @@ export class DialogueSection {
       }
     }
     // A served delivery is a conversation in progress (ADR-310 D16).
-    if (speakerTrait) markConversationTurn(speakerTrait, actorId, this.core.dialogueTurn(world));
+    if (speakerTrait) markConversationTurn(speakerTrait, actorId, this.core.dialogueTurn(world), 'during-command');
 
     // Manner coloring on the wire (D5). A delivery with no scene yet (a
     // greeting on the firing that opens it) is handed to the consulting
@@ -572,8 +572,9 @@ export class DialogueSection {
    * The scene binding's initiative RUNNER (ADR-320 D7; Phase 8 design §5):
    * a forcing `define initiative` row's body executes here — occurrence
    * key advanced, pin rule enforced against the occasion's principal when
-   * known, first phrase becomes the seizure's spoken line (the serve-path
-   * delivery rules), claims recorded on delivery. Returns undefined when
+   * known, first phrase becomes the seizure's line. The line comes back
+   * unsaid (ADR-421 D4): its question, its `leave` and its claims wait for
+   * `buildSayPendingLine`. Returns undefined when
    * no forcing row answers — disposition alone never seizes a
    * content-bearing occasion.
    */
@@ -605,8 +606,115 @@ export class DialogueSection {
         answer.row.body,
         `${CHORD_OCCURRENCE_PREFIX}initiative.${owner.id}.${rowIndex}`,
         audienceId,
+        String(rowIndex),
       );
     };
+  }
+
+  /**
+   * The scene binding's pure probe for the runner above (ADR-421 D7): would
+   * a forcing row answer the occasion with a phrase?
+   *
+   * @param world - The live world
+   * @returns The probe the binding calls
+   */
+  buildReactionReady(world: WorldModel): (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => boolean {
+    return (participantId, occasion, witnessedAction) => {
+      const owner = this.irOwnerOf(participantId);
+      if (!owner) return false;
+      const answer = authoredInitiativeFor(
+        owner.initiative ?? [],
+        occasion,
+        (row) => this.core.evaluator.evalCondition(row.condition!, { world, it: owner.id }),
+        witnessedAction,
+      );
+      return answer?.authored === 'forces' && this.core.threads.collectPhraseStatements(answer.row.body).length > 0;
+    };
+  }
+
+  /**
+   * What a pending line says at the moment it is said (ADR-421 D4). A goal's
+   * line is its phrase. A reaction's is the phrase its row chose, with the
+   * values its `with` words have now, the exchange its `then asks` opens, and
+   * its `leave`; the claims it makes are recorded here, against whoever it is
+   * said to.
+   *
+   * @param world - The live world
+   * @returns The reader the binding calls
+   */
+  buildSayPendingLine(
+    world: WorldModel,
+  ): (speakerId: string, line: PendingLine, how: { asked: boolean }) => SaidPendingLine | undefined {
+    const lineParams = this.core.phrases.buildLineParams(world);
+    return (speakerId, line) => {
+      if (line.say.kind !== 'phrase') return undefined; // lists arrive with their lowering (ADR-421)
+      const { messageId } = line.say;
+      const owner = this.irOwnerOf(speakerId);
+      const row = line.source.kind === 'reaction' ? owner?.initiative?.[Number(line.source.rowId)] : undefined;
+      if (!owner || !row) return { messageId, params: lineParams(speakerId, messageId), events: [] };
+
+      const audienceId =
+        line.addressee.kind === 'entity' ? line.addressee.id
+          : line.addressee.kind === 'player' ? world.playerCharacter.id
+            : undefined;
+      const frame: ExecContext = { world, it: owner.id, ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}) };
+      // The key was resolved when the row ran, so a statement matches it as
+      // written or as the owner's own override of it.
+      const statement = this.core.threads
+        .collectPhraseStatements(row.body)
+        .find((s) => s.phraseKey === messageId || `${owner.id}.${s.phraseKey}` === messageId);
+      const phrase = statement ? this.core.phrases.phraseEvent(statement.phraseKey, frame, statement.params) : undefined;
+      const params = (phrase?.data as { params?: Record<string, unknown> } | undefined)?.params ?? lineParams(speakerId, messageId);
+
+      const opening = line.question !== undefined
+        ? row.body.find((s): s is Extract<IRStatement, { kind: 'then-open' }> => s.kind === 'then-open' && s.exchange === line.question)
+        : undefined;
+      return {
+        messageId,
+        params,
+        events: this.recordClaimsOf(world, speakerId, audienceId, messageId),
+        ...(opening ? { openExchange: this.exchangeStateOf(world, owner, speakerId, opening), openWord: opening.word } : {}),
+        ...(this.leavesAfter(row.body, frame) ? { leaves: true } : {}),
+      };
+    };
+  }
+
+  /** Record the claims a delivered phrase makes to its audience, for the author channel. */
+  private recordClaimsOf(world: WorldModel, speakerId: string, audienceId: string | undefined, messageId: string): ISemanticEvent[] {
+    const trait = world.getEntity(speakerId)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    const claims = this.core.topicTables.claimsFor(messageId);
+    if (!trait || audienceId === undefined || !claims) return [];
+    return recordClaimDelivery(trait, speakerId, audienceId, claims, this.core.dialogueTurn(world));
+  }
+
+  /** The live exchange a `then asks`/`then invites` statement opens. */
+  private exchangeStateOf(
+    world: WorldModel,
+    owner: IREntity,
+    speakerId: string,
+    stmt: Extract<IRStatement, { kind: 'then-open' }>,
+  ): ExchangeState {
+    const target = (owner.exchanges ?? []).find((e) => e.name === stmt.exchange);
+    if (!target) {
+      throw new LoadError(`\`then ${stmt.word}\` names an unknown exchange \`${stmt.exchange}\` on \`${owner.id}\`.`, stmt.span);
+    }
+    const exchangeId = `${owner.id}.${target.name}`;
+    return {
+      exchangeId,
+      speakerId,
+      ...(target.strength ? { strength: target.strength } : {}),
+      openedTurn: this.core.dialogueTurn(world),
+      responses: this.exchangeResponses(exchangeId, target, world),
+    };
+  }
+
+  /** Whether a body holds a `leave` whose condition is true now (GH #349). */
+  private leavesAfter(body: IRStatement[], frame: ExecContext): boolean {
+    return body.some((s) => {
+      if (s.kind !== 'leave') return false;
+      const when = (s as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
+      return !when || this.core.evaluator.evalCondition(when, frame);
+    });
   }
 
   /**
@@ -618,6 +726,10 @@ export class DialogueSection {
    * against the audience when known, first phrase becomes the spoken
    * line, surplus rides the author channel, claims recorded on delivery.
    *
+   * With `rowId` the body is a reaction row's: its first phrase comes back as
+   * `line`, unsaid, and its claims, question and `leave` wait with it
+   * (ADR-421 D4). A row with no phrase asks and leaves at once, as before.
+   *
    * @returns The seizure-shaped delivery
    */
   deliverSeizureBody(
@@ -627,6 +739,7 @@ export class DialogueSection {
     body: IRStatement[],
     occurrenceKey: string,
     audienceId?: string,
+    rowId?: string,
   ): InitiativeSeizure {
     const occurrence = ((world.getStateValue(occurrenceKey) as number | undefined) ?? 0) + 1;
     world.setStateValue(occurrenceKey, occurrence);
@@ -638,11 +751,8 @@ export class DialogueSection {
     // exactly as one served in reply; here it is lifted out of the body
     // (the walker refuses conversation statements) and reported as
     // `leaves` for the tick caller to close the scene.
-    const leaveFrame = { world, it: owner.id, ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}) };
-    const leaves = body.some((s) => {
-      if (s.kind !== 'leave') return false;
-      const when = (s as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
-      return !when || this.core.evaluator.evalCondition(when, leaveFrame);
+    const leaves = this.leavesAfter(body, {
+      world, it: owner.id, ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}),
     });
     const reports = this.core.statements.execStatements(
       body.filter((s) => s.kind !== 'hold-tongue' && s.kind !== 'then-open' && s.kind !== 'leave'),
@@ -657,23 +767,14 @@ export class DialogueSection {
 
     let openExchange: ExchangeState | undefined;
     let openWord: string | undefined;
+    let question: string | undefined;
     for (const stmt of thenOpens) {
       const when = (stmt as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
       const frame = audienceId !== undefined ? { conversationPartnerId: audienceId } : {};
       if (when && !this.core.evaluator.evalCondition(when, { world, it: owner.id, ...frame })) continue;
-      const target = (owner.exchanges ?? []).find((e) => e.name === stmt.exchange);
-      if (!target) {
-        throw new LoadError(`\`then ${stmt.word}\` names an unknown exchange \`${stmt.exchange}\` on \`${owner.id}\`.`, stmt.span);
-      }
-      const exchangeId = `${owner.id}.${target.name}`;
-      openExchange = {
-        exchangeId,
-        speakerId: participantId,
-        ...(target.strength ? { strength: target.strength } : {}),
-        openedTurn: this.core.dialogueTurn(world),
-        responses: this.exchangeResponses(exchangeId, target, world),
-      };
+      openExchange = this.exchangeStateOf(world, owner, participantId, stmt);
       openWord = stmt.word;
+      question = stmt.exchange;
       break; // at most one open exchange (D4) — the first applying row's wins
     }
 
@@ -718,14 +819,18 @@ export class DialogueSection {
         events.push(event);
       }
     }
-    if (trait && audienceId !== undefined && spoken) {
-      const claims = this.core.topicTables.claimsFor(spoken.messageId);
-      if (claims) {
-        events.push(
-          ...recordClaimDelivery(trait, participantId, audienceId, claims, this.core.dialogueTurn(world)),
-        );
-      }
+    if (rowId !== undefined && spoken) {
+      return {
+        events,
+        line: {
+          rowId,
+          say: { kind: 'phrase', messageId: spoken.messageId },
+          priority: 'medium',
+          ...(question !== undefined ? { question } : {}),
+        },
+      };
     }
+    if (spoken) events.push(...this.recordClaimsOf(world, participantId, audienceId, spoken.messageId));
 
     return {
       events,

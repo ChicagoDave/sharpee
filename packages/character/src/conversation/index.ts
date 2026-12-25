@@ -188,5 +188,16 @@ export {
   type ConversationMessageId,
 } from './conversation-messages.js';
 
+// Who speaks on a turn, and who is interrupted (ADR-421)
+export {
+  type SpeakerOnTurn,
+  type Interruption,
+  type SettledSpeakers,
+  type InterruptsRule,
+  settleWhoSpeaks,
+  chooseOwnLine,
+  chooseCutIns,
+} from './who-speaks.js';
+
 // How loudly a character says a line (ADR-401 D6)
 export { loudnessOf } from './raise-line.js';

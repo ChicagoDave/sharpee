@@ -326,6 +326,7 @@ describe('createCharacterDialogueSelector — the world socket (ADR-310 D15)', (
     expect(trait.activeConversation).toEqual({
       partnerId: world.playerCharacter.id,
       lastTurn: 1,
+      duringCommand: true,
     });
   });
 

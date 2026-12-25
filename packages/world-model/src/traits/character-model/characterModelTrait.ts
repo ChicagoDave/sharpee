@@ -47,6 +47,8 @@ import {
   ResistanceMode,
   Goal,
   GoalRuntimeState,
+  PendingLine,
+  PendingLineSource,
   InfluenceInForce,
   TemperamentBinding,
   PrincipleDecl,
@@ -113,6 +115,9 @@ export interface ICharacterModelData {
 
   /** Per-goal mutable pursuit state: goalId -> runtime state (ADR-310 D17). */
   goalState?: Record<string, GoalRuntimeState>;
+
+  /** Lines this character has ready and has not said (ADR-421). Absent reads as none. */
+  pendingLines?: PendingLine[];
 
   /** Influence effects currently applied to this character (ADR-310 D17). */
   influencesInForce?: InfluenceInForce[];
@@ -194,6 +199,15 @@ export interface ActiveConversation {
 
   /** The turn dialogue last reached this character. */
   lastTurn: number;
+
+  /**
+   * Set when the marker was stamped during the player's command, and cleared
+   * at the end of the character tick: this character has just answered the
+   * player, so they say nothing more on their own turn (ADR-421 D1). The turn
+   * number cannot say it, because a line said on their own last turn carries
+   * the same one.
+   */
+  duringCommand?: true;
 }
 
 // ---------------------------------------------------------------------------
@@ -202,6 +216,33 @@ export interface ActiveConversation {
 
 /** A predicate function that evaluates character state. */
 export type CharacterPredicate = (trait: CharacterModelTrait) => boolean;
+
+// ---------------------------------------------------------------------------
+// Pending-line helpers (ADR-421)
+// ---------------------------------------------------------------------------
+
+/** True when two sources name the same goal, reaction row or thread. */
+function isSameSource(a: PendingLineSource, b: PendingLineSource): boolean {
+  switch (a.kind) {
+    case 'goal':
+      return b.kind === 'goal' && b.goalId === a.goalId;
+    case 'reaction':
+      return b.kind === 'reaction' && b.rowId === a.rowId;
+    case 'thread':
+      return b.kind === 'thread' && b.threadKey === a.threadKey && b.partnerId === a.partnerId;
+  }
+}
+
+/** A deep copy, so a caller's literal never aliases a saved line. */
+function copyPendingLine(line: PendingLine): PendingLine {
+  return {
+    ...line,
+    source: { ...line.source },
+    addressee: { ...line.addressee },
+    say: { ...line.say },
+    ...(line.held ? { held: { ...line.held, by: [...line.held.by] } } : {}),
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Trait implementation
@@ -261,6 +302,11 @@ export class CharacterModelTrait implements ITrait {
 
   // -- Per-goal pursuit state (ADR-310 D17): goalId -> runtime state --
   goalState: Record<string, GoalRuntimeState>;
+
+  // -- Lines ready and not said (ADR-421) --
+  // A trait restored from a save without the field lacks the property (no
+  // constructor runs), so every reader tolerates undefined.
+  pendingLines: PendingLine[];
 
   // -- Influence effects applied to this character (ADR-310 D17) --
   influencesInForce: InfluenceInForce[];
@@ -351,6 +397,9 @@ export class CharacterModelTrait implements ITrait {
 
     // Goal runtime state
     this.goalState = data.goalState ? { ...data.goalState } : {};
+
+    // Pending lines
+    this.pendingLines = (data.pendingLines ?? []).map(copyPendingLine);
 
     // Influences in force
     this.influencesInForce = data.influencesInForce ? [...data.influencesInForce] : [];
@@ -721,6 +770,96 @@ export class CharacterModelTrait implements ITrait {
   getGoalState(goalId: string): GoalRuntimeState {
     return this.goalState[goalId]
       ?? (this.goalState[goalId] = { active: false, currentStep: 0, paused: false, interrupted: false });
+  }
+
+  // =========================================================================
+  // Pending lines (ADR-421)
+  // =========================================================================
+
+  /**
+   * The line pending from a source.
+   *
+   * @param source - The line's source
+   * @returns The stored line, or undefined when none is pending from it
+   */
+  pendingLineFrom(source: PendingLineSource): PendingLine | undefined {
+    return this.pendingLines?.find((line) => isSameSource(line.source, source));
+  }
+
+  /**
+   * Keep a line this character has ready and has not said. It replaces a line
+   * already pending from the same source. If that line was held and the new
+   * one says nothing about it, the new one is held in its place, so a
+   * reaction that fires again while its line is held stays interrupted.
+   *
+   * @param line - The line to keep (copied)
+   */
+  putPendingLine(line: PendingLine): void {
+    const lines = (this.pendingLines ??= []);
+    const next = copyPendingLine(line);
+    const at = lines.findIndex((existing) => isSameSource(existing.source, line.source));
+    if (at < 0) {
+      lines.push(next);
+      return;
+    }
+    const held = next.held ?? lines[at].held;
+    lines[at] = held ? { ...next, held } : next;
+  }
+
+  /**
+   * Hold a pending line back because someone interrupted this character. A
+   * line that is already held keeps the turn it was first held and the record
+   * of its cut-in phrase, and takes the new interrupters.
+   *
+   * @param source - The line's source
+   * @param hold - Who interrupted, on which turn, and whether a cut-in phrase was said for it
+   * @throws Error when no line is pending from the source, or nobody is named as interrupting
+   */
+  holdLine(source: PendingLineSource, hold: { by: readonly string[]; turn: number; cutInSaid: boolean }): void {
+    const line = this.pendingLineFrom(source);
+    if (!line) throw new Error(`holdLine: no line is pending from ${JSON.stringify(source)}`);
+    if (hold.by.length === 0) throw new Error('holdLine: a held line needs someone who interrupted it');
+    line.held = {
+      by: [...hold.by],
+      sinceTurn: line.held?.sinceTurn ?? hold.turn,
+      cutInSaid: (line.held?.cutInSaid ?? false) || hold.cutInSaid,
+    };
+  }
+
+  /**
+   * Stop holding a line back. The line stays pending.
+   *
+   * @param source - The line's source
+   * @returns True when the line was held
+   */
+  releaseLine(source: PendingLineSource): boolean {
+    const line = this.pendingLineFrom(source);
+    if (!line?.held) return false;
+    delete line.held;
+    return true;
+  }
+
+  /**
+   * Remove a pending line, because it was said or because it never will be.
+   *
+   * @param source - The line's source
+   * @returns True when a line was pending from the source
+   */
+  dropLine(source: PendingLineSource): boolean {
+    const line = this.pendingLineFrom(source);
+    if (!line) return false;
+    this.pendingLines = this.pendingLines.filter((other) => other !== line);
+    return true;
+  }
+
+  /**
+   * The lines held back because someone interrupted this character. A line
+   * that only waits behind another of their own is not among them.
+   *
+   * @returns The held lines, in the order they became pending
+   */
+  heldLines(): readonly PendingLine[] {
+    return (this.pendingLines ?? []).filter((line) => line.held !== undefined);
   }
 
   // =========================================================================

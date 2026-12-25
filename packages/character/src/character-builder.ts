@@ -46,6 +46,7 @@ import { GoalDef, MovementProfile } from './goals/goal-types.js';
 import { GoalBuilder } from './goals/builder.js';
 import { InfluenceDef, ResistanceDef } from './influence/influence-types.js';
 import { InfluenceBuilder } from './influence/builder.js';
+import type { InterruptsRule } from './conversation/who-speaks.js';
 
 // ---------------------------------------------------------------------------
 // Trigger builder (fluent chain for .on() rules)
@@ -206,6 +207,7 @@ export class CharacterBuilder {
   private _activeGoalBuilder?: GoalBuilder<CharacterBuilder>;
   private readonly _influenceDefs: InfluenceDef[] = [];
   private readonly _resistanceDefs: ResistanceDef[] = [];
+  private readonly _interrupts: InterruptsRule[] = [];
   private _activeInfluenceBuilder?: InfluenceBuilder<CharacterBuilder>;
   private readonly _temperaments: TemperamentBinding[] = [];
   private readonly _principles: PrincipleDecl[] = [];
@@ -618,6 +620,39 @@ export class CharacterBuilder {
   }
 
   // =========================================================================
+  // Interruptions (ADR-421)
+  // =========================================================================
+
+  /**
+   * Declare that this character interrupts another when both are ready to
+   * speak in the same room on the same turn. The other's line is held back.
+   *
+   * @param personId - Entity id of the person interrupted
+   * @param options - `while`: when it applies, as predicate names that must
+   *   all hold or a compiled condition (default: always); `phrase`: message
+   *   id of what this character says to cut in
+   * @returns this for chaining
+   * @throws Error when the character interrupts themselves, or already
+   *   interrupts this person
+   */
+  interrupts(personId: string, options: Omit<InterruptsRule, 'target'> = {}): CharacterBuilder {
+    if (personId === this._id) {
+      throw new Error(`'${this._id}' cannot interrupt themselves`);
+    }
+    if (this._interrupts.some((rule) => rule.target === personId)) {
+      throw new Error(`'${this._id}' already interrupts '${personId}'`);
+    }
+    this._interrupts.push({
+      target: personId,
+      ...(options.while !== undefined
+        ? { while: Array.isArray(options.while) ? [...options.while] : options.while }
+        : {}),
+      ...(options.phrase !== undefined ? { phrase: options.phrase } : {}),
+    });
+    return this;
+  }
+
+  // =========================================================================
   // Normative layer (ADR-318)
   // =========================================================================
 
@@ -826,6 +861,7 @@ export class CharacterBuilder {
       goalDefs: this._goalDefs.length > 0 ? [...this._goalDefs] : undefined,
       influenceDefs: this._influenceDefs.length > 0 ? [...this._influenceDefs] : undefined,
       resistanceDefs: this._resistanceDefs.length > 0 ? [...this._resistanceDefs] : undefined,
+      interrupts: this._interrupts.length > 0 ? [...this._interrupts] : undefined,
     };
   }
 }
@@ -862,4 +898,7 @@ export interface CompiledCharacter {
 
   /** Resistance definitions (ADR-146). */
   resistanceDefs?: ResistanceDef[];
+
+  /** Whom this character interrupts (ADR-421 D3). */
+  interrupts?: InterruptsRule[];
 }
