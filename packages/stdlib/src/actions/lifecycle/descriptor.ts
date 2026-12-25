@@ -26,11 +26,13 @@
  * `LifecycleContracts`.
  *
  * References: ADR-228 (the lifecycle engine and its rulings), ADR-337 D1
- * (the executor as the one call site), ADR-320 D16 (answering's grip).
+ * (the executor as the one call site), ADR-320 D16 (answering's grip),
+ * ADR-401 D3 (an act's sound side).
  * Owner: stdlib standard-action infrastructure (ADR-228).
  */
 
 import { IFEntity } from '@sharpee/world-model';
+import type { VolumeTier } from '@sharpee/if-domain';
 import { ActionContext, ValidationResult } from '../enhanced-types.js';
 
 /**
@@ -199,6 +201,26 @@ export interface ActionLifecycleDescriptor {
    * object → indirect/instrument → implicit entities.
    */
   slots: EntitySlotSpec[];
+
+  /**
+   * How loud the act is to a hearer who cannot see it, in a story that turned
+   * action sounds on (ADR-401 D3). Absent: the act is silent.
+   */
+  sound?: VolumeTier;
+
+  /**
+   * The events that tell a witness the act happened, when the primary event
+   * does not on every path: a move is told by its departure and its arrival,
+   * and never by `if.event.went`. Read only for the sound side of the act.
+   */
+  toldBy?: { act: readonly string[]; arrival?: string };
+
+  /**
+   * The act is someone speaking: it makes a `speech` sound at `normal` in
+   * every story (ADR-401 D3, amended 2026-12-24). `statement` gives the topic
+   * the words state as true, for an act that states one.
+   */
+  speech?: { statement?(context: ActionContext): string | undefined };
 
   /** Rare special contracts (D7.3). Omit unless the ADR names one. */
   contracts?: LifecycleContracts;

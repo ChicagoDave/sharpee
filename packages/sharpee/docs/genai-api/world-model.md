@@ -9237,6 +9237,11 @@ export declare class WorldModel implements IWorldModel {
      */
     private sceneRuntime?;
     /**
+     * ADR-401 D3: whether the story gave its acts a sound side. Same lifecycle
+     * as the bindings above: never serialized, registered again on story load.
+     */
+    private actionSounds;
+    /**
      * ADR-240: the per-world evaluator registry — named world-evaluators
      * consulted at point of use (live derived state; no cached derivations).
      * Lives and dies with this WorldModel instance, like the binding maps.
@@ -9316,6 +9321,14 @@ export declare class WorldModel implements IWorldModel {
      * @returns The binding, or `undefined`
      */
     getSceneRuntime(): SceneRuntimeBinding | undefined;
+    /**
+     * Give the acts of this world a sound side (ADR-401 D3): a hearer who
+     * cannot see an act hears it. Chord's `use action-sounds` makes this call,
+     * and so may a TypeScript story, on every load.
+     */
+    registerActionSounds(): void;
+    /** Whether the acts of this world have a sound side. */
+    hasActionSounds(): boolean;
     getExitResolver(traitType: string): ExitResolver | undefined;
     getAllExitResolvers(): ReadonlyMap<string, ExitResolver>;
     private generateId;
@@ -10502,7 +10515,7 @@ export declare class SmellBehavior {
  *
  * Every function reads the world and changes nothing.
  *
- * Public interface: HearingBehavior.isHearer, hearersInReach, hear, canHear, carry, clarityToTier;
+ * Public interface: HearingBehavior.isHearer, hearers, hearersInReach, hear, canHear, carry, clarityToTier;
  *   the types SoundSource, Hearing, HearingWays.
  * Owner context: `@sharpee/world-model` — hearing (the system's home).
  */
@@ -10539,6 +10552,13 @@ export declare class HearingBehavior {
      * @param world - The live world
      */
     static isHearer(entity: IFEntity, world: WorldModel): boolean;
+    /**
+     * Everyone who hears at all, wherever they are.
+     *
+     * @param world - The live world
+     * @returns The hearers, sorted by entity id
+     */
+    static hearers(world: WorldModel): IFEntity[];
     /**
      * The hearers a sound made in a room could reach, however loud it is: those
      * in the room, those joined to it by ways that carry sound, and acute

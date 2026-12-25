@@ -38,6 +38,7 @@ export const switchingOffLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.SWITCHING_OFF,
   reportEventType: 'if.event.switched_off',
   blockedEventType: 'if.event.switch_off_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'target',

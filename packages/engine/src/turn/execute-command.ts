@@ -21,6 +21,7 @@ export const executeCommandStage: TurnStage = {
   async run(context) {
     const { engine } = context;
     engine.soundBuffer.length = 0;
+    engine.actWitnesses.clear();
 
     const result = await engine.commandExecutor.execute(
       context.input,

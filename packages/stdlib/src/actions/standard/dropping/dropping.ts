@@ -62,6 +62,7 @@ export const droppingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.DROPPING,
   reportEventType: 'if.event.dropped',
   blockedEventType: 'if.event.drop_blocked',
+  sound: 'whisper',
   contracts: { handlesMultiObject: true },
   slots: [
     {

@@ -47,6 +47,7 @@ export const askingForLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.ASKING_FOR,
   reportEventType: 'if.event.asked_for',
   blockedEventType: 'if.event.ask_for_blocked',
+  speech: {},
   slots: [
     {
       id: 'recipient',

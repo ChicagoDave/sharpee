@@ -53,6 +53,7 @@ export const exitingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.EXITING,
   reportEventType: 'if.event.exited',
   blockedEventType: 'if.event.exited',
+  sound: 'subdued',
   slots: [
     {
       id: 'container',

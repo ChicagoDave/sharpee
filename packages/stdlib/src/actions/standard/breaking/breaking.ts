@@ -9,7 +9,8 @@
  * line has spoken. That consults the thing's interceptors under the breaking
  * id (a Chord `after the player breaking` clause), runs their postExecute
  * and postReport, and returns the standard `if.event.broken` with whatever
- * the hooks added. A break is therefore one event however it happened.
+ * the hooks added. A break is therefore one event however it happened. It
+ * makes its own sound beside its cause's (ADR-401 D3).
  *
  * Public interface: breakingLifecycle, runBreakingLifecycle, BrokenEventData.
  * Owner context: stdlib / standard actions / object manipulation
@@ -21,6 +22,7 @@ import { ActionContext } from '../../enhanced-types.js';
 import { IFActions } from '../../constants.js';
 import {
   ActionLifecycleDescriptor,
+  noteConsequence,
   resolveLifecycle,
   runPostExecute,
   runPostReport
@@ -42,6 +44,7 @@ export const breakingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.BREAKING,
   reportEventType: 'if.event.broken',
   blockedEventType: 'if.event.break_blocked',
+  sound: 'normal',
   contracts: { firedAsConsequence: { causes: [IFActions.ATTACKING, IFActions.DROPPING, IFActions.THROWING] } },
   slots: [
     {
@@ -83,5 +86,6 @@ export function runBreakingLifecycle(context: ActionContext, broken: IFEntity): 
     } satisfies BrokenEventData)
   ];
   runPostReport(context, state, events, 'if.event.broken');
+  noteConsequence(context, { descriptor: breakingLifecycle, events: [...events] });
   return events;
 }

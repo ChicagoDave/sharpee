@@ -44,6 +44,7 @@ export const answeringLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.ANSWERING,
   reportEventType: 'if.event.answered',
   blockedEventType: 'if.event.answer_blocked',
+  speech: {},
   // postValidate is declared and never called: a valid answer is always gripped
   // by the open exchange (ADR-320 D16), so the topic table is never consulted.
   contracts: { runsOwnHooks: ['postValidate', 'postExecute', 'postReport'] },

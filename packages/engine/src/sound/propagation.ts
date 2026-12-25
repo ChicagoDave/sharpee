@@ -50,6 +50,10 @@ export function propagate(
     volumeTier: sound.volumeTier,
     audibilityTier: hearing.tier,
     content: sound.content,
+    // The words arrive only at the tiers that carry them (ADR-401 D3).
+    ...(sound.statement !== undefined && (hearing.tier === 'full' || hearing.tier === 'muffled')
+      ? { statement: sound.statement }
+      : {}),
     timestamp,
   };
 }

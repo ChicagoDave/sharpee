@@ -61,6 +61,7 @@ export const takingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.TAKING,
   reportEventType: 'if.event.taken',
   blockedEventType: 'if.event.take_blocked',
+  sound: 'whisper',
   contracts: { handlesMultiObject: true },
   slots: [
     {

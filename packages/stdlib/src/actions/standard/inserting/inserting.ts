@@ -45,6 +45,7 @@ export const insertingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.INSERTING,
   reportEventType: 'if.event.put_in',
   blockedEventType: 'if.event.insert_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'item',

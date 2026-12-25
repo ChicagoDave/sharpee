@@ -10,7 +10,8 @@
  * `propagate(sound, listenerId, world, timestamp)` for each, and emits one
  * `sound.audibility.heard` `ISemanticEvent` per (sound × listener) pair
  * that produced a non-null `IAudibilityEvent`. With no hearer in reach it
- * propagates nothing.
+ * propagates nothing. A hearer who perceived the act a sound is the sound
+ * side of is passed over (ADR-401 D4).
  *
  * The dispatcher is pure: same buffer + same world state + same
  * timestamp → same event array. Listeners are processed in entity-id
@@ -77,6 +78,8 @@ export class SoundDispatcher {
    * @param timestamp The turn-sequence integer the engine assigns to
    *                  this turn. Used as the `IAudibilityEvent.timestamp`
    *                  for ordering across multi-emission turns.
+   * @param perceivedAct Whether a listener perceived the act an event tells
+   *                  of. Asked only of a sound that names its event.
    * @returns         Array of `sound.audibility.heard` events, one per
    *                  (sound × listener) where `propagate()` returned
    *                  non-null. Order: outer iteration over the buffer in
@@ -87,11 +90,14 @@ export class SoundDispatcher {
     buffer: readonly ISound[],
     world: WorldModel,
     timestamp: number,
+    perceivedAct: (eventId: string, listenerId: string) => boolean = () => false,
   ): ISemanticEvent[] {
     const events: ISemanticEvent[] = [];
 
     for (const sound of buffer) {
+      const tellings = [sound.ofEvent, sound.arrivalEvent].filter((id) => id !== undefined);
       for (const listener of HearingBehavior.hearersInReach(sound.sourceLocation, world)) {
+        if (tellings.some((eventId) => perceivedAct(eventId, listener.id))) continue;
         const audibility = this.propagate(sound, listener.id, world, timestamp);
         if (!audibility) continue;
         events.push(buildAudibilityEvent(audibility, listener.id));

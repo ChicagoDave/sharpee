@@ -38,6 +38,7 @@ import { BLOCK_KEYS } from '@sharpee/text-blocks';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { IAudibilityEvent } from '@sharpee/if-domain';
 import type { HandlerContext } from './types.js';
+import { SPEECH_SOUND_KIND } from '@sharpee/stdlib';
 import { createBlocks } from '../assemble.js';
 import { phraseAvailable, renderViaPhrase, flattenBlocks } from '../phrase-render.js';
 
@@ -81,12 +82,15 @@ export function handleAudibilityHeard(
     kind: data.kind,
   };
 
+  // Speech whose words the sound does not carry is heard as voices: the lines
+  // for the clearer tiers quote the words.
+  const tier = data.kind === SPEECH_SOUND_KIND && !data.content ? 'presence-only' : data.audibilityTier;
   const place = data.sourceRoomId === data.targetRoomId ? 'own-room' : 'another-room';
   const placeId = `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${place}`;
   const kindId = provider.getTemplate?.(placeId) !== undefined
     ? placeId
-    : `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${data.audibilityTier}`;
-  const fallbackId = `${AUDIBILITY_TEMPLATE_PREFIX}.default.${data.audibilityTier}`;
+    : `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${tier}`;
+  const fallbackId = `${AUDIBILITY_TEMPLATE_PREFIX}.default.${tier}`;
 
   // A kind whose own line is registered empty is silent in prose: the sound
   // was heard, and its author wrote nothing for it. It gets no block, and it

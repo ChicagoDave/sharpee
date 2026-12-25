@@ -59,6 +59,8 @@ export interface ImplementationDispatchSpec {
   reportEventType: string;
   /** The blocked event (`if.event.lower_blocked`). */
   blockedEventType: string;
+  /** How loud the act is (ADR-401 D3). Absent: the thing's own behavior decides. */
+  sound?: ActionLifecycleDescriptor['sound'];
   /**
    * How near the target must be (default REACHABLE). Buying passes VISIBLE:
    * a seller's goods are in their hands, not the buyer's reach.
@@ -114,6 +116,7 @@ export function createImplementationDispatchingAction(spec: ImplementationDispat
     actionId: spec.actionId,
     reportEventType: spec.reportEventType,
     blockedEventType: spec.blockedEventType,
+    ...(spec.sound ? { sound: spec.sound } : {}),
     slots: [
       {
         id: 'target',

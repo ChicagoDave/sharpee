@@ -10,10 +10,12 @@
  * Owner context: `@sharpee/engine` — the turn cycle.
  *
  * References: ADR-334 D4 (the one funnel), ADR-400 D3 (each event is put
- * to every actor the actor phase runs, and to the player).
+ * to every actor the actor phase runs, and to the player), ADR-401 D4 (an
+ * act with a sound side is also put to every hearer).
  */
 
 import { isPlatformRequestEvent, type IPlatformEvent, type ISemanticEvent } from '@sharpee/core';
+import { HearingBehavior, TraitType } from '@sharpee/world-model';
 import { queuePercept } from '../events/perception-queues.js';
 import { enrichTurnEvents, type TurnEventSource } from './turn-event-processor.js';
 import type { TurnStage, TurnEngine } from './context.js';
@@ -22,7 +24,9 @@ import type { TurnStage, TurnEngine } from './context.js';
  * The one enrichment funnel with the engine's context filled in: the
  * turn, the player, the location the producer ran at, and who perceives.
  * The action's events, each plugin's batch and the sound stage's hearings
- * pass through here. What another actor perceives joins its queue.
+ * pass through here. What another actor perceives joins its queue. Who
+ * perceived an act that makes a sound is noted for the sound stage; a hearer
+ * that is a thing has no sight, and is not asked.
  * @param engine the turn-facing engine surface
  * @param events the batch to enrich
  * @param turn the turn the batch belongs to
@@ -37,6 +41,7 @@ export function enrichWithEngineContext(
   locationId: string | null | undefined,
   source: TurnEventSource
 ): ISemanticEvent[] {
+  const soundedIds = new Set(engine.soundBuffer.flatMap((sound) => [sound.ofEvent ?? [], sound.arrivalEvent ?? []].flat()));
   return enrichTurnEvents(events, source, {
     turn,
     playerId: engine.player.viewpointId,
@@ -47,6 +52,13 @@ export function enrichWithEngineContext(
       others: engine.perceivers(),
       world: engine.world,
       onPercept: (actorId, percept) => queuePercept(engine.world, actorId, percept)
+    },
+    acts: {
+      hasSound: (eventId) => soundedIds.has(eventId),
+      hearers: soundedIds.size === 0
+        ? []
+        : HearingBehavior.hearers(engine.world).filter((hearer) => hearer.has(TraitType.ACTOR)),
+      onWitness: (eventId, actorId) => engine.actWitnesses.add(eventId, actorId)
     }
   });
 }

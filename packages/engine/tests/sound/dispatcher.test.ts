@@ -278,6 +278,28 @@ describe('SoundDispatcher (ADR-172 Phase 6 Step 6.2)', () => {
     });
   });
 
+  it('passes over a hearer who perceived the act a sound is the sound side of, and nobody else (ADR-401 D4)', () => {
+    const alice = addListener(world, 'alice', room);
+    const bruno = addListener(world, 'bruno', room);
+    const sawTheAct = (eventId: string, listenerId: string) => eventId === 'act-1' && listenerId === alice.id;
+    const heardBy = (sound: Partial<ISound>) => new SoundDispatcher()
+      .dispatch([makeSound({ sourceLocation: room.id, ...sound })], world, 1, sawTheAct)
+      .map((e) => e.entities.target);
+    expect(heardBy({ ofEvent: 'act-1' })).toEqual([bruno.id]);
+    expect(heardBy({ ofEvent: 'act-2' })).toEqual([alice.id, bruno.id].sort());
+    expect(heardBy({})).toEqual([alice.id, bruno.id].sort());
+  });
+
+  it('a statement arrives only at the tiers that carry the words', () => {
+    addListener(world, 'alice', room);
+    const statementAt = (volumeTier: ISound['volumeTier']) => new SoundDispatcher()
+      .dispatch([makeSound({ sourceLocation: room.id, volumeTier, statement: 'the fire' })], world, 1)
+      .map((e) => (e.data as IAudibilityEvent).statement);
+    expect(statementAt('normal')).toEqual(['the fire']);
+    expect(statementAt('subdued')).toEqual([undefined]);
+    expect(statementAt('whisper')).toEqual([undefined]);
+  });
+
   it('uses the production propagate by default when no fake is injected ', () => {
     const alice = addListener(world, 'alice', room);
 

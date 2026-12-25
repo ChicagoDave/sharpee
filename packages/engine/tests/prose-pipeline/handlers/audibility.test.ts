@@ -202,4 +202,16 @@ describe('handleAudibilityHeard', () => {
     expect(heard('gong', 'r1', 'full')).toEqual([['The gong booms.']]);
     expect(heard('gong', 'r2', 'full')).toEqual([]);
   });
+
+  it('speech that carries no words is heard as voices, never as an empty quotation', () => {
+    const templates: Record<string, string> = {
+      'sound.heard.speech.full': 'You hear: "{content}"',
+      'sound.heard.speech.presence-only': 'You hear voices nearby.',
+    };
+    const provider = { ...makeProvider(templates), getTemplate: (id: string) => templates[id] };
+    const blocks = handleAudibilityHeard(makeEvent('sound.audibility.heard', {
+      sourceRoomId: 'r1', targetRoomId: 'r1', sourceEntityId: 'e1', kind: 'speech', volumeTier: 'normal', audibilityTier: 'full', timestamp: 8,
+    }), makeContext(provider));
+    expect(blocks.map((block) => block.content)).toEqual([['You hear voices nearby.']]);
+  });
 });

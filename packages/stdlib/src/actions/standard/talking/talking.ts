@@ -58,6 +58,7 @@ export const talkingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.TALKING,
   reportEventType: 'if.event.talked',
   blockedEventType: 'if.event.talk_blocked',
+  speech: {},
   contracts: { runsOwnHooks: ['postValidate', 'postExecute', 'postReport'] },
   slots: [
     {

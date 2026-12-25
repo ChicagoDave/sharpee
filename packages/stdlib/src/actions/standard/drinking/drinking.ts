@@ -40,6 +40,7 @@ export const drinkingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.DRINKING,
   reportEventType: 'if.event.drunk',
   blockedEventType: 'if.event.drunk',
+  sound: 'whisper',
   slots: [
     {
       id: 'item',

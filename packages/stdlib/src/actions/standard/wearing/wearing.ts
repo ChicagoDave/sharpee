@@ -41,6 +41,7 @@ export const wearingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.WEARING,
   reportEventType: 'if.event.worn',
   blockedEventType: 'if.event.wear_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'item',

@@ -203,11 +203,12 @@ describe('propagate — door-mediated propagation', () => {
       kind: 'speech',
       content: { messageId: 'dungeo.alderman.line-3' },
     });
-    const result = propagate(sound, listener.id, world, 42);
+    const result = propagate({ ...sound, statement: 'the fire' }, listener.id, world, 42);
 
     expect(result).not.toBeNull();
     expect(result!.audibilityTier).toBe('muffled');
     expect(result!.content?.messageId).toBe('dungeo.alderman.line-3');
+    expect(result!.statement).toBe('the fire'); // the words still arrive (ADR-401 D3)
     expect(result!.timestamp).toBe(42);
     expect(result!.wallId).toBeUndefined(); // door, not wall
   });

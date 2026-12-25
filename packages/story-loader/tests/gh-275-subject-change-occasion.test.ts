@@ -89,6 +89,7 @@ function load() {
       currentLocation,
       command: { directObject: { entity: entity(npcIrId) }, ...(text !== undefined ? { topic: { text } } : {}) },
       sharedData: {},
+      emitSound: () => undefined,
       canSee: (target: IFEntity) => world.getVisible(player.id).some((e) => e.id === target.id),
       requireScope: (target: IFEntity) =>
         world.getInScope(player.id).some((e) => e.id === target.id)

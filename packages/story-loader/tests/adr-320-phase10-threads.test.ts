@@ -185,6 +185,7 @@ function makeContext(l: Loaded, action: typeof askingAction, command: Record<str
     currentLocation,
     command,
     sharedData: {},
+    emitSound: () => undefined,
     canSee: (target: IFEntity) => l.world.getVisible(l.player.id).some((e) => e.id === target.id),
     requireScope: (target: IFEntity) =>
       l.world.getInScope(l.player.id).some((e) => e.id === target.id)

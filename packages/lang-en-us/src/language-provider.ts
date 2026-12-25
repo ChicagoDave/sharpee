@@ -26,6 +26,7 @@ import { pluralize as pluralizeNoun } from './pluralize.js';
 import { standardActionLanguage } from './actions/index.js';
 import { npcLanguage, conversationLanguage, propagationLanguage, influenceLanguage } from './npc/index.js';
 import { platformLanguage } from './platform-messages.js';
+import { actionSoundMessages } from './action-sound-messages.js';
 import { soundMessages } from './sound-messages.js';
 import {
   NarrativeContext,
@@ -209,7 +210,7 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
    * mechanism.
    */
   private loadSoundMessages(): void {
-    for (const [key, value] of Object.entries(soundMessages)) {
+    for (const [key, value] of Object.entries({ ...soundMessages, ...actionSoundMessages })) {
       this.messages.set(key, value);
     }
   }

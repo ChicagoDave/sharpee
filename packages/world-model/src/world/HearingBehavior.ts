@@ -21,7 +21,7 @@
  *
  * Every function reads the world and changes nothing.
  *
- * Public interface: HearingBehavior.isHearer, hearersInReach, hear, canHear, carry, clarityToTier;
+ * Public interface: HearingBehavior.isHearer, hearers, hearersInReach, hear, canHear, carry, clarityToTier;
  *   the types SoundSource, Hearing, HearingWays.
  * Owner context: `@sharpee/world-model` — hearing (the system's home).
  */
@@ -93,6 +93,21 @@ export class HearingBehavior {
   }
 
   /**
+   * Everyone who hears at all, wherever they are.
+   *
+   * @param world - The live world
+   * @returns The hearers, sorted by entity id
+   */
+  static hearers(world: WorldModel): IFEntity[] {
+    const hearers = new Map<EntityId, IFEntity>();
+    for (const type of [TraitType.LISTENER, TraitType.ACUTE_HEARING]) {
+      for (const hearer of world.findByTrait(type)) hearers.set(hearer.id, hearer);
+    }
+    if (world.hasPlayerCharacter) hearers.set(world.playerCharacter.id, world.playerCharacter);
+    return [...hearers.values()].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  }
+
+  /**
    * The hearers a sound made in a room could reach, however loud it is: those
    * in the room, those joined to it by ways that carry sound, and acute
    * hearers joined to it by any exit or wall.
@@ -102,23 +117,15 @@ export class HearingBehavior {
    * @returns The hearers, sorted by entity id
    */
   static hearersInReach(roomId: EntityId, world: WorldModel): IFEntity[] {
-    const hearers = new Map<EntityId, IFEntity>();
-    for (const type of [TraitType.LISTENER, TraitType.ACUTE_HEARING]) {
-      for (const hearer of world.findByTrait(type)) hearers.set(hearer.id, hearer);
-    }
-    if (world.hasPlayerCharacter) hearers.set(world.playerCharacter.id, world.playerCharacter);
-
     const reached = new Map<HearingWays, Set<EntityId>>();
-    return [...hearers.values()]
-      .filter((hearer) => {
-        const hearerRoomId = this.roomOf(hearer, world);
-        if (hearerRoomId === undefined || hearerRoomId === roomId) return hearerRoomId === roomId;
-        const ways = this.waysFor(hearer);
-        let rooms = reached.get(ways);
-        if (!rooms) reached.set(ways, rooms = this.roomsJoinedTo(roomId, ways, world));
-        return rooms.has(hearerRoomId);
-      })
-      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    return this.hearers(world).filter((hearer) => {
+      const hearerRoomId = this.roomOf(hearer, world);
+      if (hearerRoomId === undefined || hearerRoomId === roomId) return hearerRoomId === roomId;
+      const ways = this.waysFor(hearer);
+      let rooms = reached.get(ways);
+      if (!rooms) reached.set(ways, rooms = this.roomsJoinedTo(roomId, ways, world));
+      return rooms.has(hearerRoomId);
+    });
   }
 
   /**

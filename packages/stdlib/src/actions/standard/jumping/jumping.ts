@@ -38,6 +38,7 @@ export const jumpingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.JUMPING,
   reportEventType: 'if.event.jumped',
   blockedEventType: 'if.event.jump_blocked',
+  sound: 'normal',
   slots: [
     {
       id: 'location',

@@ -359,6 +359,22 @@ describe('HearingBehavior (ADR-401)', () => {
     });
   });
 
+  it('`hearers` is every hearer, wherever they are, and nobody else', () => {
+    makeActor('monk', hall);
+    const hound = makeActor('hound', garden);
+    hound.add(new AcuteHearingTrait());
+    expect(HearingBehavior.hearers(world).map((hearer) => hearer.id)).toEqual([hound.id, listener.id].sort());
+  });
+
+  it('action sounds are off until registered, and a save does not carry the registration', () => {
+    expect(world.hasActionSounds()).toBe(false);
+    world.registerActionSounds();
+    expect(world.hasActionSounds()).toBe(true);
+    const restored = new WorldModel();
+    restored.loadJSON(world.toJSON());
+    expect(restored.hasActionSounds()).toBe(false);
+  });
+
   it('a save restores an audible exit and an acute hearer', () => {
     connect(hall, cloister, { audible: true });
     connect(cloister, garden);

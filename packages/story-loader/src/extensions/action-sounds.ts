@@ -1,9 +1,8 @@
 /**
  * action-sounds.ts — the `use action-sounds` registry entry.
  *
- * It registers nothing yet: the actions' own loudness and the emission this
- * line turns on arrive with Phase 4 of the hearing plan
- * (`docs/work/hearing-is-authored/plan.md`), which fills this entry in.
+ * It gives the acts of the story's world a sound side: a hearer who cannot
+ * see an act hears it. How loud each action is belongs to the action.
  *
  * Public interface: ACTION_SOUNDS_EXTENSION.
  * Owner context: @sharpee/story-loader (language-neutral IR consumer).
@@ -13,4 +12,6 @@
  */
 import type { ExtensionRegistration } from '../extension-registry.js';
 
-export const ACTION_SOUNDS_EXTENSION: ExtensionRegistration = {};
+export const ACTION_SOUNDS_EXTENSION: ExtensionRegistration = {
+  registerWorld: (world) => world.registerActionSounds(),
+};

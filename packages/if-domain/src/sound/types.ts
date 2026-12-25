@@ -137,6 +137,18 @@ export interface ISound {
   readonly kind: SoundKind;
   readonly volumeTier: VolumeTier;
   readonly content?: ISoundContent;
+  /**
+   * The id of the event this is the sound side of. A hearer who perceived
+   * that event does not also hear this (ADR-401 D4).
+   */
+  readonly ofEvent?: string;
+  /**
+   * The id of the event that tells of the same act where it ended, for a move
+   * into another room. A hearer who perceived that end does not hear this.
+   */
+  readonly arrivalEvent?: string;
+  /** The topic the speaker states as true, when the sound is of a TELL. */
+  readonly statement?: string;
 }
 
 /**
@@ -190,6 +202,8 @@ export type SoundEventType = typeof SOUND_EVENT_TYPES[keyof typeof SOUND_EVENT_T
  *                       delivery entirely (no `AudibilityEvent` is
  *                       produced).
  *  - `content`        — copied from the emission iff content-bearing.
+ *  - `statement`      — the topic a TELL states, only at the tiers that carry
+ *                       the words: `full` and `muffled` (ADR-401 D3).
  *  - `timestamp`      — engine-provided turn-sequence integer for ordering.
  *
  * The prose layer maps `(kind, audibilityTier)` to a default rendering
@@ -210,5 +224,6 @@ export interface IAudibilityEvent {
   /** Always one of the *delivered* tiers — never `'silent'`. */
   readonly audibilityTier: Exclude<AudibilityTier, 'silent'>;
   readonly content?: ISoundContent;
+  readonly statement?: string;
   readonly timestamp: number;
 }

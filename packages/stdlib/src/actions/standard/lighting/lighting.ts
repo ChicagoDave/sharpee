@@ -54,6 +54,7 @@ export const lightingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.LIGHTING,
   reportEventType: 'if.event.lit',
   blockedEventType: 'if.event.light_blocked',
+  sound: 'whisper',
   slots: [
     {
       id: 'target',

@@ -28,6 +28,7 @@ export const openingLookStage: TurnStage = {
   async run(context) {
     const { engine } = context;
     engine.soundBuffer.length = 0;
+    engine.actWitnesses.clear();
     context.result = engine.commandExecutor.executeAsActor(
       { actionId: IFActions.LOOKING, actorId: engine.context.player.id },
       engine.world,

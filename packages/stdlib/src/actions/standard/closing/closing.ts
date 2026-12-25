@@ -37,6 +37,7 @@ export const closingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.CLOSING,
   reportEventType: 'if.event.closed',
   blockedEventType: 'if.event.close_blocked',
+  sound: 'subdued',
   slots: [
     {
       id: 'target',

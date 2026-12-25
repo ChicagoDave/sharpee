@@ -689,6 +689,12 @@ export class WorldModel implements IWorldModel {
   private sceneRuntime?: SceneRuntimeBinding;
 
   /**
+   * ADR-401 D3: whether the story gave its acts a sound side. Same lifecycle
+   * as the bindings above: never serialized, registered again on story load.
+   */
+  private actionSounds = false;
+
+  /**
    * ADR-240: the per-world evaluator registry — named world-evaluators
    * consulted at point of use (live derived state; no cached derivations).
    * Lives and dies with this WorldModel instance, like the binding maps.
@@ -1040,6 +1046,20 @@ export class WorldModel implements IWorldModel {
    */
   getSceneRuntime(): SceneRuntimeBinding | undefined {
     return this.sceneRuntime;
+  }
+
+  /**
+   * Give the acts of this world a sound side (ADR-401 D3): a hearer who
+   * cannot see an act hears it. Chord's `use action-sounds` makes this call,
+   * and so may a TypeScript story, on every load.
+   */
+  registerActionSounds(): void {
+    this.actionSounds = true;
+  }
+
+  /** Whether the acts of this world have a sound side. */
+  hasActionSounds(): boolean {
+    return this.actionSounds;
   }
 
   getExitResolver(traitType: string): ExitResolver | undefined {

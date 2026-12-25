@@ -100,6 +100,12 @@ export function createActionContext(
     ? world.getEntity(world.getLocation(actor.id)!)
     : actor;
 
+  // A sound is made in a room. An actor in a wardrobe or a boat is heard from
+  // the room around it, the one the action began in.
+  const soundRoomId = currentLocation?.has(TraitType.ROOM)
+    ? currentLocation.id
+    : world.getContainingRoom(actor.id)?.id ?? currentLocation?.id ?? actor.id;
+
   // Create sharedData object separately so it can be referenced in closures
   const sharedData: EngineSharedData = {};
 
@@ -357,7 +363,7 @@ export function createActionContext(
       soundBuffer.push({
         ...partial,
         sourceEntity: actor.id,
-        sourceLocation: currentLocation?.id ?? actor.id,
+        sourceLocation: soundRoomId,
       });
     }
   };

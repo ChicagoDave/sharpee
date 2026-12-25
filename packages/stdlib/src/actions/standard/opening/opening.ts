@@ -37,6 +37,7 @@ export const openingLifecycle: ActionLifecycleDescriptor = {
   actionId: IFActions.OPENING,
   reportEventType: 'if.event.opened',
   blockedEventType: 'if.event.open_blocked',
+  sound: 'subdued',
   slots: [
     {
       id: 'target',

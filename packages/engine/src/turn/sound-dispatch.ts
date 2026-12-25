@@ -22,11 +22,15 @@
  * perception service answers so, and the funnel asks it: each hearing joins
  * its listener's perception queue and nobody else's.
  *
+ * An act's sound goes only to a hearer who did not perceive the act. The
+ * funnel noted who did as the act passed it.
+ *
  * Public interface: `soundDispatchStage`.
  * Owner context: `@sharpee/engine` — the turn cycle.
  *
  * References: ADR-172 Phase 6 (spatial sound propagation), ADR-334 D4
- * (the one funnel), ADR-328 D3 (presence), ADR-400 D6 (hearings).
+ * (the one funnel), ADR-328 D3 (presence), ADR-400 D6 (hearings), ADR-401 D4
+ * (one side of an act per hearer).
  */
 
 import { SOUND_EVENT_TYPES, type ISound } from '@sharpee/if-domain';
@@ -42,7 +46,12 @@ export const soundDispatchStage: TurnStage = {
       if (event.type === SOUND_EVENT_TYPES.EMITTED) engine.soundBuffer.push(event.data as ISound);
     }
     if (engine.soundBuffer.length > 0) {
-      const heard = engine.soundDispatcher.dispatch(engine.soundBuffer, engine.world, turn);
+      const heard = engine.soundDispatcher.dispatch(
+        engine.soundBuffer,
+        engine.world,
+        turn,
+        (eventId, listenerId) => engine.actWitnesses.perceived(eventId, listenerId)
+      );
       const audibilityEvents = enrichWithEngineContext(
         engine,
         engine.withWorldReactions(heard, turn),
