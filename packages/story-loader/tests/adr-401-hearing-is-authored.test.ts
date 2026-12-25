@@ -5,16 +5,17 @@
  * and the text the player reads.
  *
  * Covers Acceptance 1 (three rooms in a row, one-way, a closed door),
- * 5 (`can hear` agrees with the delivery), 8 (LISTEN, closed containers,
+ * 5 (`can hear` agrees with the delivery), 7 (a spoken line and its sound), 8 (LISTEN, closed containers,
  * save and restore) and the `heard from afar:` line (issue 751).
  *
  * Public interface: none (test module).
  * Owner context: story-loader tests.
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CharacterPhaseRegistry } from '@sharpee/character';
 import type { ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, type IAudibilityEvent } from '@sharpee/if-domain';
-import { HearingBehavior, WorldModel } from '@sharpee/world-model';
+import { CharacterModelTrait, HearingBehavior, WorldModel } from '@sharpee/world-model';
 import { CHORD_STATE_PREFIX } from '../src/state-keys';
 import { bootTurns, eventsOfType, type BootedTurns } from './helpers/boot-turns';
 
@@ -298,5 +299,239 @@ describe('LISTEN and closed containers follow the same rule (Acceptance 8)', () 
     const box = later.getEntity(id('box'))!;
     expect(HearingBehavior.canHear(later.getEntity(id('monk'))!, later.getEntity(id('chime'))!, later)).toBe(false);
     expect(HearingBehavior.canHear(later.getEntity(id('hound'))!, box, later)).toBe(true);
+  });
+});
+
+/**
+ * Vey talks in the Refectory and Brannoc listens next door. Her thread, a
+ * topic table and the lines two others say give every way a line comes out.
+ */
+const refectory = ({ exit = 'east to the Cloister, audible', light = '', goal = '', player = 'Refectory', price = 'vey-names-price', orrinListens = false } = {}): string => `story
+  title: Refectory
+  authors:
+    T
+  id: refectory
+  story-version: 0.0.1
+
+create the Refectory
+  a room${light}
+  ${exit}
+
+  A long room of benches.
+
+create the Cloister
+  a room
+
+  A covered walk.
+${exit.includes('oak door') ? DOOR : ''}
+create Vey
+  a person, proper
+  in the Refectory
+  mood calm
+
+  The keeper.
+${goal}
+create Orrin
+  a person, proper${orrinListens ? ', listener' : ''}
+  in the Refectory
+  mood calm
+
+  A lay brother.
+${orrinListens ? `
+  after hearing vey-names-price
+    phrase orrin-nods
+  end after
+` : ''}
+create Dora
+  a person, proper
+  in the Refectory
+
+  A novice.
+
+create Brannoc
+  a person, proper, listener
+  in the Cloister
+  mood calm
+
+  The prior.
+
+  after hearing ${price}
+    make Brannoc know the price, told
+  end after
+
+create Alex
+  a person, playable
+  in the ${player}
+
+  You.
+
+before the game starts
+  change the player to Alex
+end before
+
+define conversation the-bargain for Vey
+  about "the page"
+  beat:
+    phrase vey-has-it
+  beat:
+    phrase vey-names-price
+  on parting:
+    phrase vey-parts
+  conclusion:
+    phrase vey-concluded
+end conversation
+
+define topics for Vey
+  about "the toll":
+    phrase vey-names-price
+end topics
+
+define phrase orrin-nods
+  Orrin nods.
+end phrase
+
+define phrase vey-has-it
+  "I have it," says Vey.
+end phrase
+
+define phrase vey-names-price
+  "Here is my price," says Vey.
+end phrase
+
+define phrase vey-concluded
+  "Then we've said it," says Vey.
+end phrase
+
+define phrase vey-parts
+  "Another time," says Vey.
+end phrase
+`;
+
+const PRICE = '"Here is my price," says Vey.';
+const timesIn = (text: string, line: string): number => text.split(line).length - 1;
+/** A goal of Vey's that says the price to someone, first thing. */
+const says = (to: string): string => `
+  goal name-the-price, high
+    say vey-names-price to ${to}
+  end goal
+`;
+
+/** Boot the refectory and read what Brannoc makes of what he hears. */
+async function speaking(options?: Parameters<typeof refectory>[0]) {
+  const booted = await bootTurns(refectory(options));
+  const model = booted.world.getEntity(booted.id('brannoc'))!.get(CharacterModelTrait)!;
+  return { ...booted, knowsPrice: () => model.knows('price') };
+}
+
+describe('a spoken line is an event with a sound side (Acceptance 7)', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  /** Chord has no word for how loudly someone speaks, so the voice is set where a TypeScript story sets it. */
+  const speakDramatically = (id: string): void => {
+    const configured = CharacterPhaseRegistry.prototype.getConfig;
+    vi.spyOn(CharacterPhaseRegistry.prototype, 'getConfig').mockImplementation(function (this: CharacterPhaseRegistry, entityId) {
+      const config = configured.call(this, entityId);
+      if (entityId !== id) return config;
+      return { ...config, propagationProfile: { tendency: 'mute', audience: 'anyone', pace: 'gradual', coloring: 'dramatic' } };
+    });
+  };
+
+  it('a player who sees two others talking reads the line as written, and hears no speech', async () => {
+    const { turnText } = await speaking({ goal: says('Orrin') });
+    const { events, text } = await turnText('wait');
+    expect(eventsOfType(events, 'character.scene.utterance').map((e) => e.entities.target)).toEqual(['orrin']);
+    expect(timesIn(text, PRICE)).toBe(1);
+    expect(text).not.toContain('You hear');
+    expect(reached(events)).toEqual({ brannoc: 'full' });
+  });
+
+  it('a listener over a marked way hears a line said to the player on the speaker\'s own turn, and acts on it', async () => {
+    const { turn, turnText, knowsPrice } = await speaking();
+    await turn('ask vey about page');
+    expect(knowsPrice()).toBe(false);
+    const { events, text } = await turnText('wait');
+    expect(reached(events)).toEqual({ brannoc: 'full' });
+    expect(knowsPrice()).toBe(true);
+    expect(timesIn(text, PRICE)).toBe(1);
+  });
+
+  it.each([['a thread', ['ask vey about page', 'ask vey about page']], ['a topic table', ['ask vey about toll']]])(
+    'hears the answer to a question, from %s, and the one who asked reads it once',
+    async (_from, commands) => {
+      const { turnText, knowsPrice } = await speaking();
+      let last = await turnText(commands[0]);
+      for (const command of commands.slice(1)) last = await turnText(command);
+      expect(knowsPrice()).toBe(true);
+      expect(timesIn(last.text, PRICE)).toBe(1);
+      expect(last.text).not.toContain('You hear');
+    },
+  );
+
+  it('hears the parting line, which the player walking out over the marked way reads once', async () => {
+    const { turn, turnText, knowsPrice } = await speaking({ price: 'vey-parts' });
+    await turn('ask vey about page');
+    const { text } = await turnText('east');
+    expect(timesIn(text, '"Another time," says Vey.')).toBe(1);
+    expect(knowsPrice()).toBe(true);
+  });
+
+  it('a line to someone with no character model is a line like any other', async () => {
+    const { turnText, knowsPrice } = await speaking({ goal: says('Dora') });
+    const { events, text } = await turnText('wait');
+    expect(eventsOfType(events, 'character.goal.step')).toEqual([]);
+    expect(timesIn(text, PRICE)).toBe(1);
+    expect(knowsPrice()).toBe(true);
+  });
+
+  it('a normal voice behind a closed door is heard without its words, and the clause does not run', async () => {
+    const { turn, knowsPrice } = await speaking({ exit: 'east to the Cloister through the oak door, audible' });
+    expect(reached(await turn('ask vey about toll'))).toEqual({ brannoc: 'presence-only' });
+    expect(knowsPrice()).toBe(false);
+  });
+
+  it('a raised voice behind a closed door arrives muffled, and the clause runs, for an answer and for a line of her own', async () => {
+    speakDramatically('vey');
+    const answer = await speaking({ exit: 'east to the Cloister through the oak door, audible' });
+    const speech = (await answer.turn('ask vey about toll')).filter((e) => e.type === SOUND_EVENT_TYPES.AUDIBILITY_HEARD && e.entities.actor === 'vey');
+    expect(reached(speech)).toEqual({ brannoc: 'muffled' });
+    expect(answer.knowsPrice()).toBe(true);
+
+    const own = await speaking({ exit: 'east to the Cloister through the oak door, audible', goal: says('Orrin') });
+    expect(reached(await own.turn('wait'))).toEqual({ brannoc: 'muffled' });
+    expect(own.knowsPrice()).toBe(true);
+  });
+
+  it('over an unmarked way nobody hears it', async () => {
+    const { turn, knowsPrice } = await speaking({ exit: 'east to the Cloister' });
+    expect(reached(await turn('ask vey about toll'))).toEqual({});
+    expect(knowsPrice()).toBe(false);
+  });
+
+  it('a player next door hears the line two others say', async () => {
+    const { turnText } = await speaking({ goal: says('Orrin'), player: 'Cloister' });
+    const { events, text } = await turnText('wait');
+    expect(reached(events).alex).toBe('full');
+    expect(timesIn(text, 'You hear: ""Here is my price," says Vey."')).toBe(1);
+    // The line as written is marked as elsewhere, and a client does not show it.
+    expect(eventsOfType(events, 'character.line.spoken').map((e) => e.presence)).toEqual(['absent']);
+  });
+
+  it.each([['Orrin himself', 'Orrin'], ['someone else in front of him', 'Dora']])(
+    'a listener who sees a line said to %s gets it once, by sight',
+    async (_whom, to) => {
+      const { turnText } = await speaking({ goal: says(to), orrinListens: true });
+      const { events, text } = await turnText('wait');
+      expect(reached(events)).toEqual({ brannoc: 'full' });
+      expect(timesIn(text, 'Orrin nods.')).toBe(1);
+    },
+  );
+
+  it('in the dark the player hears the line instead of reading it', async () => {
+    const { turnText } = await speaking({ goal: says('Orrin'), light: ', dark' });
+    const { events, text } = await turnText('wait');
+    expect(eventsOfType(events, 'character.line.spoken').map((e) => e.perceived)).toEqual([false]);
+    expect(reached(events)).toEqual({ alex: 'full', brannoc: 'full' });
+    expect(text).toContain('You hear: ');
+    expect(eventsOfType(events, SOUND_EVENT_TYPES.AUDIBILITY_HEARD).filter((e) => e.entities.target === 'alex')).toHaveLength(1);
   });
 });

@@ -4,7 +4,8 @@
  * performed as the NPC through the execution entry, so it is validated,
  * interceptable, and witnessed like a typed command. A conversation in
  * progress suppresses pursuit. Applied moves and completed says go on the
- * surface for the scenes sub-step.
+ * surface for the scenes sub-step; a say to someone with no character model,
+ * who can be in no scene, is raised here as the same kind of line.
  *
  * Public interface: runGoalSubStep.
  * Owner context: @sharpee/character — goals.
@@ -13,6 +14,7 @@
  *   ADR-145 — goals and their steps.
  *   ADR-329 D6 — a step's act runs as one standard action through the entry.
  *   ADR-310 D16/D17 — conversation suppresses pursuit; state rides the trait.
+ *   ADR-401 D6 — a line's events and its sound.
  *   ADR-339 D1 — this body moved here from tick-phases.ts unchanged.
  */
 
@@ -30,6 +32,7 @@ import {
 import type { IRCondition } from '@sharpee/chord';
 import { nounPhraseFor, IFActions, type ActSlots, type ExecutionEntry } from '@sharpee/stdlib';
 import { conversationSuppressesGoals } from '../conversation/conversation-marker.js';
+import { loudnessOf, raiseLine } from '../conversation/raise-line.js';
 import { drainPressure } from '../arbiter/pressure.js';
 import {
   type GoalStepContext,
@@ -52,10 +55,9 @@ export function runGoalSubStep(
   surface: SceneTickSurface,
 ): ISemanticEvent[] {
   const events: ISemanticEvent[] = [];
-  const { world } = ctx;
 
   for (const npc of npcs) {
-    executeNpcGoals(npc, registry, world, ctx.turn, ctx.act, events, surface);
+    executeNpcGoals(npc, registry, ctx, events, surface);
   }
 
   return events;
@@ -82,20 +84,19 @@ function boundCompiledEval(
  *
  * @param npc - The NPC entity to evaluate
  * @param registry - Character phase registry for configs and goal managers
- * @param world - World model for location lookups and room graph
- * @param currentTurn - The turn being evaluated (D16 suppression window)
- * @param act - The execution entry the step's action runs through, as this NPC
+ * @param ctx - The tick: the world, the turn being evaluated (D16
+ *   suppression window), the execution entry the step's action runs through
+ *   as this NPC, and the sound buffer
  * @param events - Accumulator for narration events (ADR-328 D3: tagged, not dropped)
  */
 function executeNpcGoals(
   npc: IFEntity,
   registry: CharacterPhaseRegistry,
-  world: WorldModel,
-  currentTurn: number,
-  act: ExecutionEntry,
+  ctx: TickContext,
   events: ISemanticEvent[],
   surface: SceneTickSurface,
 ): void {
+  const { world, turn: currentTurn, act } = ctx;
   const manager = registry.getGoalManager(npc.id);
   if (!manager) return;
 
@@ -146,8 +147,9 @@ function executeNpcGoals(
 
   // Phase 8 surfacing: applied moves feed exit-close detection; a
   // completed `say` at a co-located wrappable partner becomes a scene
-  // opening move — its observable surface is the sound path, so the
-  // legacy witnessed mint below is suppressed for exactly that firing.
+  // opening move, and one to someone with no character model is raised
+  // here. Either is a spoken line with events of its own, so the step
+  // event below is not made for exactly that firing.
   const mutation = stepResult.status === 'completed' || stepResult.status === 'in-progress' ? stepResult.mutation : undefined;
   if (
     applied &&
@@ -155,22 +157,29 @@ function executeNpcGoals(
   ) {
     surface.movedNpcIds.add(npc.id);
   }
-  let sceneWrappedSay = false;
+  let saidAsLine = false;
   if (stepDef?.type === 'say' && stepDef.target && stepResult.status === 'completed' && applied) {
     const targetId = stepDef.target;
     if (world.getLocation(targetId) === npcLocation && sceneWrappable(world, npc.id, targetId)) {
-      sceneWrappedSay = true;
+      saidAsLine = true;
       surface.says.push({
         npcId: npc.id,
         targetId,
         messageId: stepDef.messageId,
         roomId: npcLocation,
       });
+    } else if (!world.getEntity(targetId)?.has(TraitType.CHARACTER_MODEL)) {
+      saidAsLine = true;
+      events.push(...raiseLine(
+        ctx,
+        { speakerId: npc.id, addresseeId: targetId, messageId: stepDef.messageId, params: { speaker: nounPhraseFor(npc) } },
+        loudnessOf(registry, npc.id),
+      ));
     }
   }
 
   if (
-    !sceneWrappedSay &&
+    !saidAsLine &&
     applied &&
     (stepResult.status === 'completed' || stepResult.status === 'in-progress') &&
     stepResult.witnessed

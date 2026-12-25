@@ -9,12 +9,12 @@
  * tests/event-selector.test.ts and the golden transcript gates.
  *
  * Public interface: EVENT_TRIGGERS, MOVE_TRIGGERS, EVENT_PAYLOAD_FIELDS,
- * enteringDestination, movedActorId, LISTENER_EVENT_TRIGGERS, heardSound.
+ * enteringDestination, movedActorId, LISTENER_EVENT_TRIGGERS, heardSound, heardLine.
  * Owner context: @sharpee/story-loader (type-only stdlib dep; erased at emit).
  */
 import type { ActorMovedEventData } from '@sharpee/stdlib';
 import type { ISemanticEvent } from '@sharpee/core';
-import { SOUND_EVENT_TYPES, type IAudibilityEvent } from '@sharpee/if-domain';
+import { SOUND_EVENT_TYPES, SPEECH_SOUND_KIND, type IAudibilityEvent } from '@sharpee/if-domain';
 import { VEHICLE_EVENT_TYPES } from '@sharpee/world-model';
 
 /**
@@ -139,4 +139,24 @@ export function heardSound(event: ISemanticEvent): { listenerId: string; kind: I
   if (typeof listenerId !== 'string' || typeof data !== 'object' || data === null) return undefined;
   const kind = (data as Record<string, unknown>)[HEARD_PAYLOAD_FIELDS.kind];
   return typeof kind === 'string' ? { listenerId, kind } : undefined;
+}
+
+/** The clearness at which the words of a line arrive (ADR-401 D6). */
+const TIERS_WITH_WORDS: readonly unknown[] = ['full', 'muffled'];
+
+/**
+ * Type-guarded read of a line somebody heard and did not see said (ADR-401
+ * D6): a speech sound that arrived with its words.
+ *
+ * @param event any event
+ * @returns who heard it, who said it and the phrase's key, or undefined when
+ *   the event is no heard line or its words did not arrive
+ */
+export function heardLine(event: ISemanticEvent): { listenerId: string; speakerId: string | undefined; phraseKey: string } | undefined {
+  if (event.type !== SOUND_EVENT_TYPES.AUDIBILITY_HEARD) return undefined;
+  const heard = heardSound(event);
+  if (!heard || heard.kind !== SPEECH_SOUND_KIND) return undefined;
+  const { audibilityTier, content } = event.data as Partial<IAudibilityEvent>;
+  if (!TIERS_WITH_WORDS.includes(audibilityTier) || content === undefined) return undefined;
+  return { listenerId: heard.listenerId, speakerId: event.entities.actor, phraseKey: content.messageId };
 }

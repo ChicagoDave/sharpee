@@ -187,3 +187,6 @@ export {
   ConversationMessages,
   type ConversationMessageId,
 } from './conversation-messages.js';
+
+// How loudly a character says a line (ADR-401 D6)
+export { loudnessOf } from './raise-line.js';

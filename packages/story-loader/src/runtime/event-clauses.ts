@@ -4,7 +4,7 @@
  * Event clauses: an entity's `after entering it` and its kin bound to the
  * event stream per the selector contract, a region owner re-homing the verb
  * onto the crossing events, a character's `after hearing <phrase-key>` bound
- * to the events that carry a spoken line, and the firing that runs a clause's body when
+ * to the events that carry a spoken line, seen or heard, and the firing that runs a clause's body when
  * its event arrives with the actor and place it names.
  *
  * Public interface: EventClausesSection.
@@ -13,13 +13,15 @@
  * References:
  * - ADR-400 D12 — a perceived line fires its hearer's clause; the engine's
  *   perception service says who perceived it.
+ * - ADR-401 D6 — so does a line heard with its words, whoever it was said to.
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
 import type { IREntity, IROnClause } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { IPerceptionService } from '@sharpee/stdlib';
+import { SOUND_EVENT_TYPES } from '@sharpee/if-domain';
 import { SPOKEN_LINE_EVENTS, spokenLineOf, WorldModel } from '@sharpee/world-model';
-import { crossingRegionId, enteringDestination, EVENT_TRIGGERS, heardSound, LISTENER_EVENT_TRIGGERS, movedActorId, REGION_EVENT_TRIGGERS } from '../event-contract.js';
+import { crossingRegionId, enteringDestination, EVENT_TRIGGERS, heardLine, heardSound, LISTENER_EVENT_TRIGGERS, movedActorId, REGION_EVENT_TRIGGERS } from '../event-contract.js';
 import { worldIdOf } from '../identity.js';
 import { CHORD_VISITED_PREFIX, clauseOccurrenceKey } from '../state-keys.js';
 import { ExecContext, type RuntimeCore } from './core.js';
@@ -77,8 +79,8 @@ export class EventClausesSection {
 
   /** The event types a clause reacts to, by its head and its owner's kind; empty for non-event clauses. */
   eventTriggersFor(entity: IREntity, clause: IROnClause): readonly string[] {
-    // ADR-400 D12: a spoken line, however it came out.
-    if (clause.line !== undefined) return SPOKEN_LINE_EVENTS;
+    // A spoken line, however it came out, and its sound where only that arrives.
+    if (clause.line !== undefined) return [...SPOKEN_LINE_EVENTS, SOUND_EVENT_TYPES.AUDIBILITY_HEARD];
     const trigger = this.eventTriggerFor(entity, clause);
     return trigger === undefined ? [] : [trigger];
   }
@@ -113,18 +115,15 @@ export class EventClausesSection {
   }
 
   /**
-   * ADR-400 D12: whether the clause's owner perceived this line. The line
-   * counts when it was said in a conversation the player is in (a line
-   * between two characters waits for ADR-401), and nobody hears their own.
+   * Whether the clause's owner perceived this line: saw it said (ADR-400
+   * D12), or heard it with its words (ADR-401 D6). Nobody hears their own.
    */
   private perceivesLine(entity: IREntity, phraseKey: string, event: ISemanticEvent, world: WorldModel): boolean {
-    const said = spokenLineOf(event);
+    const said = spokenLineOf(event) ?? heardLine(event);
     if (!said || said.phraseKey !== phraseKey) return false;
     const hearerId = worldIdOf(world, entity.id);
     const hearer = hearerId === undefined ? undefined : world.getEntity(hearerId);
     if (!hearer || hearer.id === said.speakerId) return false;
-    const playerId = world.playerCharacter.id;
-    if (said.speakerId !== playerId && !said.others.includes(playerId)) return false;
     if (!this.core.perceptionService) {
       throw new Error('A line was said before the engine was ready: the runtime has no perception service to ask.');
     }

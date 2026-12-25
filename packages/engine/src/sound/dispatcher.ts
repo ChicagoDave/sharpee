@@ -11,7 +11,8 @@
  * `sound.audibility.heard` `ISemanticEvent` per (sound × listener) pair
  * that produced a non-null `IAudibilityEvent`. With no hearer in reach it
  * propagates nothing. A hearer who perceived the act a sound is the sound
- * side of is passed over (ADR-401 D4).
+ * side of is passed over (ADR-401 D4), and so is one the words were already
+ * told to (D6).
  *
  * The dispatcher is pure: same buffer + same world state + same
  * timestamp → same event array. Listeners are processed in entity-id
@@ -97,6 +98,7 @@ export class SoundDispatcher {
     for (const sound of buffer) {
       const tellings = [sound.ofEvent, sound.arrivalEvent].filter((id) => id !== undefined);
       for (const listener of HearingBehavior.hearersInReach(sound.sourceLocation, world)) {
+        if (listener.id === sound.toldTo) continue;
         if (tellings.some((eventId) => perceivedAct(eventId, listener.id))) continue;
         const audibility = this.propagate(sound, listener.id, world, timestamp);
         if (!audibility) continue;

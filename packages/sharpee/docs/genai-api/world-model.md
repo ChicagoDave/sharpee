@@ -12373,6 +12373,7 @@ export interface DialogueSelectorRegistration {
  * Owner: world-model (per-world wiring surface).
  */
 import type { EntityId, ISemanticEvent } from '@sharpee/core';
+import type { VolumeTier } from '@sharpee/if-domain';
 import type { ConversationSceneState, ExchangeState, SceneOpenedBy } from '../traits/character-model/conversation-scene.js';
 import type { ForceReading } from '../traits/character-model/character-vocabulary.js';
 import type { SceneDirective } from './dialogue-selector-binding.js';
@@ -12533,6 +12534,14 @@ export interface SceneRuntimeBinding {
         wireEvents: SceneWireEvent[];
     };
     /**
+     * How loudly a character says a line (ADR-401 D6). Absent when the
+     * registrar gave no reader; a line is then said at `normal`.
+     *
+     * @param speakerId - Who says it (world id)
+     * @returns The volume tier of the speech sound the line makes
+     */
+    loudnessOf?(speakerId: EntityId): VolumeTier;
+    /**
      * Run an authored initiative seizure (ADR-320 D7; Phase 8): the
      * registrar's row runner — the loader binds compiled `define initiative`
      * row bodies here. Returns undefined when no forcing row answers the
@@ -12635,7 +12644,8 @@ export type SceneWireEvent = {
     boundary: SceneBoundaryKind;
 } | {
     kind: 'utterance';
-    sceneId: string;
+    /** Absent for a line said outside any scene (ADR-401's plan, Q18). */
+    sceneId?: string;
     speakerId: EntityId;
     addresseeId?: EntityId;
     messageId: string;
@@ -12778,15 +12788,18 @@ export interface ThreadContinuability {
  * A line can come out as the answer to a command or on the speaker's own
  * turn, and three places put it on the scene wire. Each stamps the wire's
  * event with what this module works out, so a line is the same located
- * event, done by its speaker, whichever way it came.
+ * event, done by its speaker, whichever way it came, with the same sound
+ * for whoever cannot see the speaker.
  *
- * Public interface: spokenLineEntities, spokenLineOf, SPOKEN_LINE_EVENTS,
- * SpokenLine.
+ * Public interface: spokenLineEntities, spokenLineOf, spokenLineSound,
+ * SPOKEN_LINE_EVENTS, SpokenLine.
  * Owner context: world-model (per-world wiring surface).
  *
- * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire).
+ * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire);
+ * ADR-401 D6 (a line's sound side).
  */
 import type { ISemanticEvent } from '@sharpee/core';
+import { type ISound, type VolumeTier } from '@sharpee/if-domain';
 import type { WorldModel } from '../world/WorldModel.js';
 import type { SceneWireEvent } from './scene-wire.js';
 /** The wire events that carry a line somebody said. A thread's parting line is one. */
@@ -12817,6 +12830,20 @@ export declare function spokenLineEntities(world: WorldModel, wire: SceneWireEve
  * @returns the line, or undefined when the event carries none
  */
 export declare function spokenLineOf(event: ISemanticEvent): SpokenLine | undefined;
+/**
+ * The sound side of a spoken line (ADR-401 D6): what someone who cannot see
+ * the speaker gets of it.
+ *
+ * @param event the wire event that carries the line
+ * @param volumeTier how loudly it was said
+ * @param heard the phrase's params, and who has already read the words elsewhere
+ * @returns the sound, or undefined when the event carries no line or its
+ *   speaker is in no room
+ */
+export declare function spokenLineSound(event: ISemanticEvent, volumeTier: VolumeTier, heard?: {
+    params?: Record<string, unknown>;
+    toldTo?: string;
+}): ISound | undefined;
 ```
 
 ### capabilities/interceptor-helpers

@@ -134,6 +134,7 @@ export type {
 export {
   spokenLineEntities,
   spokenLineOf,
+  spokenLineSound,
   SPOKEN_LINE_EVENTS,
   type SpokenLine
 } from './spoken-line.js';

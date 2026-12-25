@@ -95,6 +95,8 @@ The verbs in "the thing decides" have no standard meaning (ADR-371), so their so
 
 The scenes sub-step's speak path (`packages/character/src/conversation/scene-sub-step.ts:150-190`) loses both its branches: it emits the event and the sound for every line.
 
+*2026-12-24 (David, session 2b103f):* every line raises two events. The wire event, `character.scene.utterance` or `character.scene.thread-parting`, is the one the sound names and the one `after hearing <phrase-key>` and the perception queues read. `character.line.spoken` is the prose event, which a watcher reads as written. A parting line has a sound side too. A goal's line said to someone with no character model is raised the same way, though it is said in no scene.
+
 ### On paper
 
 The scene of ADR-400's exercise, with the sound decisions applied. The three marks whose words are open are written as comments, not as syntax. Not compiled.
@@ -204,7 +206,7 @@ Each criterion names where it is discharged. Criteria that wait on a question sa
 4. A story with the header line: an act by an actor the player cannot see prints its heard line, an act the player can see prints once and with no heard line, and a `listener` NPC who cannot see the actor finds the hearing, not the act, in `ctx.perceived` (story-loader test over engine, stdlib, lang-en-us). A structural test fails when a standard action's descriptor disagrees with D3's table or a sounding action has no heard line (stdlib, lang-en-us).
 5. `<subject> can hear <thing>` compiles and answers by D1's rule: true for a `listener` in the thing's room, true across a marked connection, false across an unmarked one, false for a subject that is not a hearer; and in each case it agrees with whether a sound from that thing is delivered (chord tests; story-loader real-engine test over stdlib).
 6. The census of stories with a cross-room sound is reviewed before the default changes (repository).
-7. A real-engine test of speech: a player in the room with two NPCs talking reads the line as written and no heard-speech line; a `listener` across an `audible` way hears a line said to the player; that listener's `after hearing <phrase-key>` runs at `full` and at `muffled` behind a closed door, and does not run across an unmarked way (story-loader test over engine, character, chord).
+7. A real-engine test of speech: a player in the room with two NPCs talking reads the line as written and no heard-speech line; a `listener` across an `audible` way hears a line said to the player; that listener's `after hearing <phrase-key>` runs at `full` and at `muffled` behind a closed door, and does not run across an unmarked way (story-loader test over engine, character, chord). *2026-12-24 (David, session 2b103f):* behind a closed door a `raised` line arrives `muffled` and the clause runs; a `normal` one arrives `presence-only`, by D3's table, and it does not.
 8. LISTEN names a sounding thing across an `audible` way and refuses one across an unmarked way; a quiet thing in a closed container is not heard by the command, the condition or the delivery, and a `raised` one is heard by all three; a save taken in a story with an `audible` way and an acute hearer restores both (stdlib; story-loader real-engine test).
 
 ## Session

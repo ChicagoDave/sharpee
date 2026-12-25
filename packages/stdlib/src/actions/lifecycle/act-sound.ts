@@ -5,22 +5,23 @@
  * An action's descriptor says how loud it is. In a story that turned action
  * sounds on, a successful act makes one sound at that loudness, or one for
  * each thing it was done to, named as the sound of the event that tells of it. A conversation act makes a `speech` sound
- * in every story. The engine's sound stage decides who hears it.
+ * in every story, and so does each line a character says in the report of an
+ * act, an answer or a parting word. The engine's sound stage decides who hears it.
  *
- * Public interface: `soundAct`, `noteDelegatedReport`, `noteConsequence`,
- * `primaryEventType`, `SPEECH_SOUND_KIND`.
+ * Public interface: `soundAct`, `soundSpokenLines`, `noteDelegatedReport`,
+ * `noteConsequence`, `primaryEventType`.
  * Owner: stdlib standard-action infrastructure.
  *
  * References: ADR-401 D3 (the sound side, off by default; amended
- * 2026-12-24 for conversation), D4 (one side of an act per hearer).
+ * 2026-12-24 for conversation), D4 (one side of an act per hearer), D6 (a
+ * spoken line's sound side).
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
+import { SPEECH_SOUND_KIND } from '@sharpee/if-domain';
+import { spokenLineOf, spokenLineSound } from '@sharpee/world-model';
 import type { ActionContext } from '../enhanced-types.js';
 import type { ActionLifecycleDescriptor } from './descriptor.js';
-
-/** The kind of every sound that is someone speaking. */
-export const SPEECH_SOUND_KIND = 'speech';
 
 /**
  * The event type that says an act succeeded.
@@ -144,4 +145,39 @@ function soundOwnAct(
   const sameEvent = delegated.primary === primaryEventType(own, context);
   const soundsAs = sameEvent ? { ...own, contracts: delegated.descriptor.contracts } : delegated.descriptor;
   makeActSounds(context, soundsAs, delegated.events);
+}
+
+/** Who already read a line in an act's report: a parting word prints to the one it is said to. */
+function readerOf(context: ActionContext, event: ISemanticEvent): string {
+  const { partnerId } = event.data as { partnerId?: string };
+  return partnerId ?? context.actor.id;
+}
+
+/** The params a line's phrase was given: its own event's, or those of the event that prints it. */
+function paramsOfLine(phraseKey: string, events: readonly ISemanticEvent[]): Record<string, unknown> | undefined {
+  for (const { data } of events) {
+    const printed = data as { messageId?: string; params?: Record<string, unknown> } | undefined;
+    if (printed?.messageId === phraseKey && printed.params) return printed.params;
+  }
+  return undefined;
+}
+
+/**
+ * Make the sound of every line said in an act's report, at its speaker's
+ * loudness. The one it answers has read it, and does not hear it as well.
+ *
+ * @param context - The acting context
+ * @param events - Everything the act reported, refused or not
+ */
+export function soundSpokenLines(context: ActionContext, events: readonly ISemanticEvent[]): void {
+  for (const event of events) {
+    const said = spokenLineOf(event);
+    if (!said) continue;
+    const loudness = context.world.getSceneRuntime()?.loudnessOf?.(said.speakerId) ?? 'normal';
+    const sound = spokenLineSound(event, loudness, {
+      params: paramsOfLine(said.phraseKey, events),
+      toldTo: readerOf(context, event),
+    });
+    if (sound) context.emitSound(sound);
+  }
 }

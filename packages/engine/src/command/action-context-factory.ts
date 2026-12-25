@@ -353,7 +353,8 @@ export function createActionContext(
     event,
 
     // Sound emission (ADR-172 Phase 6) — fills sourceEntity from the
-    // actor and sourceLocation from the actor's current room,
+    // actor and sourceLocation from the actor's current room, unless the
+    // sound names its own source (a line someone else said),
     // then appends to the engine's per-turn sound buffer. When no
     // buffer was wired (test mocks, recursive contexts without one),
     // this is a silent no-op per ADR-172's "emission dropped silently"
@@ -361,9 +362,9 @@ export function createActionContext(
     emitSound: (partial) => {
       if (!soundBuffer) return;
       soundBuffer.push({
-        ...partial,
         sourceEntity: actor.id,
         sourceLocation: soundRoomId,
+        ...partial,
       });
     }
   };

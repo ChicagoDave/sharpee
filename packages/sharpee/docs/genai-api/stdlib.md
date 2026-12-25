@@ -366,8 +366,9 @@ export interface ActionContext {
      * recursive implicit-take path, or a hand-built test mock), this is a
      * silent no-op — emission is dropped without error.
      *
-     * @param sound A partial `ISound` omitting `sourceEntity` and
-     *              `sourceLocation`; the context fills both from the actor.
+     * @param sound A partial `ISound`. The context fills `sourceEntity` and
+     *              `sourceLocation` from the actor when the sound names neither;
+     *              a line someone else says in answer names both.
      *
      * @example
      * // Speech sound with content (in an action's report phase)
@@ -381,7 +382,7 @@ export interface ActionContext {
      * // Ambient sound, no content
      * context.emitSound({ kind: 'glass-break', volumeTier: 'raised' });
      */
-    emitSound(sound: Omit<ISound, 'sourceEntity' | 'sourceLocation'>): void;
+    emitSound(sound: Omit<ISound, 'sourceEntity' | 'sourceLocation'> & Partial<Pick<ISound, 'sourceEntity' | 'sourceLocation'>>): void;
 }
 /**
  * Result from action validation
@@ -1673,20 +1674,20 @@ export declare function runOnBlocked(context: ActionContext, state: LifecycleSta
  * An action's descriptor says how loud it is. In a story that turned action
  * sounds on, a successful act makes one sound at that loudness, or one for
  * each thing it was done to, named as the sound of the event that tells of it. A conversation act makes a `speech` sound
- * in every story. The engine's sound stage decides who hears it.
+ * in every story, and so does each line a character says in the report of an
+ * act, an answer or a parting word. The engine's sound stage decides who hears it.
  *
- * Public interface: `soundAct`, `noteDelegatedReport`, `noteConsequence`,
- * `primaryEventType`, `SPEECH_SOUND_KIND`.
+ * Public interface: `soundAct`, `soundSpokenLines`, `noteDelegatedReport`,
+ * `noteConsequence`, `primaryEventType`.
  * Owner: stdlib standard-action infrastructure.
  *
  * References: ADR-401 D3 (the sound side, off by default; amended
- * 2026-12-24 for conversation), D4 (one side of an act per hearer).
+ * 2026-12-24 for conversation), D4 (one side of an act per hearer), D6 (a
+ * spoken line's sound side).
  */
 import type { ISemanticEvent } from '@sharpee/core';
 import type { ActionContext } from '../enhanced-types.js';
 import type { ActionLifecycleDescriptor } from './descriptor.js';
-/** The kind of every sound that is someone speaking. */
-export declare const SPEECH_SOUND_KIND = "speech";
 /**
  * The event type that says an act succeeded.
  *
@@ -1732,6 +1733,14 @@ export declare function noteConsequence(context: ActionContext, consequence: Con
  * @param events - Everything the act reported
  */
 export declare function soundAct(context: ActionContext, own: ActionLifecycleDescriptor, events: readonly ISemanticEvent[]): void;
+/**
+ * Make the sound of every line said in an act's report, at its speaker's
+ * loudness. The one it answers has read it, and does not hear it as well.
+ *
+ * @param context - The acting context
+ * @param events - Everything the act reported, refused or not
+ */
+export declare function soundSpokenLines(context: ActionContext, events: readonly ISemanticEvent[]): void;
 export {};
 ```
 

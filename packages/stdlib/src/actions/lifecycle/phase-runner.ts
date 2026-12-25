@@ -41,7 +41,7 @@ import {
   runPostReport,
   runOnBlocked
 } from './lifecycle-engine.js';
-import { primaryEventType, soundAct } from './act-sound.js';
+import { primaryEventType, soundAct, soundSpokenLines } from './act-sound.js';
 import { lifecycleDescriptorFor } from './registry.js';
 
 /**
@@ -126,6 +126,7 @@ export function runReportPhase(action: Action, context: ActionContext): ISemanti
   }
   const own = lifecycleDescriptorFor(action.id);
   if (own) soundAct(context, own, events);
+  soundSpokenLines(context, events);
   return events;
 }
 
@@ -147,5 +148,6 @@ export function runBlockedPhase(action: Action, context: ActionContext, result: 
   if (descriptor && state && result.error) {
     runOnBlocked(context, state, events, descriptor.blockedEventType, result.error);
   }
+  soundSpokenLines(context, events);
   return events;
 }

@@ -15,7 +15,7 @@
  *    the propagation function (Phase 3) and routed through the sound
  *    channel (Phase 5).
  *
- * No behavior — pure shapes. Propagation logic lands in
+ * No behavior — pure shapes, and the names both sides must spell alike. Propagation logic lands in
  * `@sharpee/engine` (Phase 3); trait definitions land in
  * `@sharpee/world-model` (Phase 2). Both depend on this file.
  *
@@ -96,6 +96,9 @@ export type AudibilityTier = 'silent' | 'presence-only' | 'fragments' | 'muffled
  */
 export type SoundKind = string;
 
+/** The kind of every sound that is someone speaking. */
+export const SPEECH_SOUND_KIND = 'speech';
+
 /**
  * Optional structured content for a sound. Content-bearing sounds carry
  * a content payload that audibility tier modulates: at `full` the content
@@ -149,6 +152,12 @@ export interface ISound {
   readonly arrivalEvent?: string;
   /** The topic the speaker states as true, when the sound is of a TELL. */
   readonly statement?: string;
+  /**
+   * Who the words have already been told to by another event: the one a
+   * character answers reads the answer in the act of asking. They do not hear
+   * this as well (ADR-401 D6).
+   */
+  readonly toldTo?: EntityId;
 }
 
 /**

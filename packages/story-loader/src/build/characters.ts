@@ -29,6 +29,7 @@ import type { IROnClause } from '@sharpee/chord';
 import {
   applyCompiledCharacter,
   createTraitMemoryAccess,
+  loudnessOf,
   temperamentDefsFrom,
   CharacterPhaseRegistry,
   registerCharacterScenes,
@@ -171,6 +172,8 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
     const hasThreads = story.ir.entities.some((e) => (e.conversations ?? []).length > 0);
     registerCharacterScenes(world, createTraitMemoryAccess(world), {
       authoredFor: story.runtime.buildAuthoredInitiative(world),
+      // ADR-401 D6: an answer is said as loudly as any other line of its speaker's.
+      loudnessOf: (speakerId) => (story.characterRegistry ? loudnessOf(story.characterRegistry, speakerId) : 'normal'),
       // Phase 8: the initiative RUNNER — forcing row bodies execute
       // through the loader (occurrence keys, pins, claims).
       seizeInitiative: story.runtime.buildInitiativeSeizure(world),

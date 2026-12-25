@@ -32,7 +32,7 @@ export {
   vetoOf
 } from './lifecycle-engine.js';
 
-export { noteConsequence, noteDelegatedReport, SPEECH_SOUND_KIND } from './act-sound.js';
+export { noteConsequence, noteDelegatedReport } from './act-sound.js';
 
 export {
   MultiObjectItemState,

@@ -36,9 +36,8 @@
 import type { ITextBlock } from '@sharpee/text-blocks';
 import { BLOCK_KEYS } from '@sharpee/text-blocks';
 import type { ISemanticEvent } from '@sharpee/core';
-import type { IAudibilityEvent } from '@sharpee/if-domain';
+import { SPEECH_SOUND_KIND, type IAudibilityEvent } from '@sharpee/if-domain';
 import type { HandlerContext } from './types.js';
-import { SPEECH_SOUND_KIND } from '@sharpee/stdlib';
 import { createBlocks } from '../assemble.js';
 import { phraseAvailable, renderViaPhrase, flattenBlocks } from '../phrase-render.js';
 

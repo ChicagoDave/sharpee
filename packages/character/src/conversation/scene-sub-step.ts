@@ -3,11 +3,11 @@
  * seize their moments, goal says and propagation transfers open and continue
  * scenes, thread floor turns are served after every challenge resolves, a
  * participant who moved away closes on exit, and unattended scenes decay on
- * silence. A line between NPCs rides the sound pipeline only; a line in a
- * scene the player is seated in prints as its authored phrase (GH #711).
- * Every mutation lands regardless.
+ * silence. Every line, whoever it is said to, is an event whoever sees the
+ * speaker perceives, with a speech sound for whoever hears and does not
+ * (ADR-401 D6). Every mutation lands regardless.
  *
- * Public interface: runSceneSubStep, SCENE_LINE_SPOKEN_EVENT.
+ * Public interface: runSceneSubStep.
  * Owner context: @sharpee/character — conversation.
  *
  * References:
@@ -18,12 +18,12 @@
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
-import type { VolumeTier } from '@sharpee/if-domain';
 import {
   type IFEntity,
   TraitType,
   type CharacterModelTrait,
   spokenLineEntities,
+  spokenLineSound,
   type SceneWireEvent,
   type ConversationSceneState,
   type SceneOccasion,
@@ -33,6 +33,7 @@ import type { PropagationColoring } from '../propagation/propagation-types.js';
 import { dialogueTurn } from '../character-clock.js';
 import { markConversationTurn } from './conversation-marker.js';
 import { readSceneStore, sceneWith } from './scene-store.js';
+import { loudnessOf, raiseLine, volumeFromColoring } from './raise-line.js';
 import {
   openScene,
   recordSceneMove,
@@ -51,20 +52,6 @@ import type { CharacterPhaseRegistry } from '../tick-phases.js';
 // made visible, one machinery with two faces)
 // ---------------------------------------------------------------------------
 
-/**
- * The prose event of a line spoken to the player on the speaker's own turn
- * (GH #711). Its `messageId` is the authored phrase, which the prose
- * pipeline renders as written.
- */
-export const SCENE_LINE_SPOKEN_EVENT = 'character.line.spoken';
-
-/** The runtime-owned coloring→volume curve (Phase 8 design §3a). */
-function volumeFromColoring(coloring?: PropagationColoring): VolumeTier {
-  if (coloring === 'conspiratorial' || coloring === 'fearful') return 'whisper';
-  if (coloring === 'dramatic') return 'raised';
-  return 'normal';
-}
-
 /** The authored coloring of a speaker's profile, when any. */
 function coloringOf(registry: CharacterPhaseRegistry, npcId: string): PropagationColoring | undefined {
   return registry.getConfig(npcId)?.propagationProfile?.coloring;
@@ -75,8 +62,8 @@ function coloringOf(registry: CharacterPhaseRegistry, npcId: string): Propagatio
  * world acts break live scenes (D8's exemption), authored occasions
  * seize their moments (D7), goal `say` completions and propagation
  * transfers open and continue scenes, a participant moved away closes on
- * `exit`, and unattended scenes decay on `silence`. Observable text
- * rides the sound pipeline only (§3a); every mutation lands regardless.
+ * `exit`, and unattended scenes decay on `silence`. Every line raises its
+ * events and its sound (ADR-401 D6); every mutation lands regardless.
  */
 export function runSceneSubStep(
   npcs: IFEntity[],
@@ -96,12 +83,16 @@ export function runSceneSubStep(
 
   const pushWire = (wire: SceneWireEvent[]): void => {
     for (const w of wire) {
-      const said = createEvent(`character.scene.${w.kind}`, { ...w });
-      events.push({ ...said, entities: spokenLineEntities(world, w) ?? said.entities });
+      const raised = createEvent(`character.scene.${w.kind}`, { ...w });
+      const said = { ...raised, entities: spokenLineEntities(world, w) ?? raised.entities };
+      events.push(said);
       // ADR-320 D10a: a parked thread's `on parting` line is wire data
       // like every scene move (never rendered as `character.scene.*`);
       // the prose event is this one, the same the dispatch path emits.
+      // The one it is said to reads it there, so only others hear it.
       if (w.kind === 'thread-parting') {
+        const sound = spokenLineSound(said, loudnessOf(registry, w.ownerId), { params: w.params, toldTo: w.partnerId });
+        if (sound) ctx.emitSound?.(sound);
         events.push(
           createEvent('character.thread.parting', {
             sceneId: w.sceneId,
@@ -120,7 +111,7 @@ export function runSceneSubStep(
    * Stamp one on-floor move: the silence clock, the D16 marker on every
    * modeled participant (partner = the speaker; the speaker's partner is
    * the addressee or the first other seat), and — when a line was spoken —
-   * the utterance wire event plus the conversation sound (§3a).
+   * its events and its sound.
    */
   const speak = (
     sceneId: string,
@@ -146,48 +137,7 @@ export function runSceneSubStep(
       }
     }
     if (messageId) {
-      pushWire([
-        {
-          kind: 'utterance',
-          sceneId,
-          speakerId,
-          ...(addresseeId !== undefined ? { addresseeId } : {}),
-          messageId,
-          beats: [],
-        },
-      ]);
-      // A line spoken in a scene the player is seated in is said TO the
-      // player, not overheard (GH #711): it prints as the authored phrase,
-      // through its own prose event — the wire/prose split `thread-parting`
-      // uses — and never through the sound path, whose templates wrap the
-      // line as heard speech.
-      if (scene?.participantIds.includes(ctx.playerId)) {
-        events.push(
-          createEvent(
-            SCENE_LINE_SPOKEN_EVENT,
-            {
-              sceneId,
-              speakerId,
-              ...(addresseeId !== undefined ? { addresseeId } : {}),
-              messageId,
-              params: params ?? {},
-            },
-            speakerId,
-            roomOf(speakerId),
-          ),
-        );
-        return;
-      }
-      // Kind `speech` — the shipped ADR-172 content-bearing family:
-      // full/muffled embed the line, fragments/presence degrade it, and
-      // lang-en-us already carries the per-tier defaults (untouched).
-      ctx.emitSound?.({
-        sourceLocation: world.getLocation(speakerId) ?? '',
-        sourceEntity: speakerId,
-        kind: 'speech',
-        volumeTier: volumeFromColoring(coloring),
-        content: { messageId, ...(params ? { params } : {}) },
-      });
+      events.push(...raiseLine(ctx, { sceneId, speakerId, addresseeId, messageId, params }, volumeFromColoring(coloring)));
     }
   };
 
@@ -309,7 +259,7 @@ export function runSceneSubStep(
 
   // 4) Applied transfers are the scene's moves (D10 — one machinery):
   // thread and floor bookkeeping, discussed-pair recording on both
-  // sides, and the observable line through the sound path only.
+  // sides, and the line.
   for (const t of surface.transfers) {
     const scene = ensureScene(t.speakerId, t.listenerId);
     if (!scene) continue;
