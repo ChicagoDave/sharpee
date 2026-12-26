@@ -2,7 +2,9 @@
 <p>A row can also have a priority, <code>critical</code>, <code>high</code>, <code>medium</code> or <code>low</code>, right after the occasion: <code>on harm, critical:</code>. With a condition as well, the priority comes first: <code>on harm, critical, when Will Kemp is stung:</code>. A row without one counts as <code>medium</code>. The priority decides who speaks first when several people have a line on the same turn, and it is compared with their <a href="/chord/guide/characters-and-conversation/goals">goals</a> and <a href="/chord/guide/characters-and-conversation/conversation-threads">threads</a> too.</p>
 <p>Everyone who perceives an act and has a row for it reacts to it. When one person has several rows that match, the first one in the file runs. <code>on silence:</code> and <code>when the subject changes:</code> are answered by one person in the conversation.</p>
 <p>Every occasion takes an optional refinement, <code>, when &lt;condition&gt;</code> — so <code>on silence, when Will Kemp is cheerful:</code> fires only in that mood. Only the rows and their conditions decide whether a person speaks. To make two people behave differently, or one person behave differently as their mood changes, write that in the conditions.</p>
-<p>Bodies use the conversation statements. <code>hold their tongue</code> is the explicit choice to say nothing, which is how you stop a normally talkative character from filling every silence. <code>phrase &lt;key&gt;</code> speaks a line, and <code>then asks &lt;exchange&gt;</code> opens an <a href="/chord/guide/characters-and-conversation/exchanges">exchange</a>. Do not use <code>deflect to</code> in an initiative row yet. It compiles, but the story stops with an error when the row runs.</p>
+<p>Bodies use the conversation statements. <code>hold their tongue</code> is the explicit choice to say nothing, which is how you stop a normally talkative character from filling every silence. <code>phrase &lt;key&gt;</code> speaks a line, and <code>then asks &lt;exchange&gt;</code> opens an <a href="/chord/guide/characters-and-conversation/exchanges">exchange</a>.</p>
+<p><code>deflect to &quot;&lt;topic&gt;&quot;</code> brings the talk back to one of the person's own topics. They say the line of that topic row, and the topic becomes the subject again. It counts as discussed, but not as asked. When the two are already on that topic, the person says nothing. To have them speak about it again, for example on a silence, write a <code>phrase</code> line.</p>
+<p>Write <code>deflect to</code>, <code>then asks</code> and <code>leave</code> as lines of the row itself. They do not work yet inside a block such as <code>first time</code> or <code>select</code>.</p>
 <p>A row's line does not always come on the turn the row runs. The person may have a more urgent line of their own, or have just answered the player, or be <a href="/chord/guide/characters-and-conversation/interruptions">interrupted</a>. The row's other statements still run at once, and only once. The line waits, with the question of a <code>then asks</code> after it. So do not write a statement that depends on the line having been heard, even below the <code>phrase</code> line.</p>
 <p>Use initiative sparingly. A character who speaks at every chance becomes the scene, and an authored <code>on silence</code> row in particular keeps a conversation alive that would otherwise have ended.</p>
 <p>In this example <code>stung</code> is the story's own mood, made with <code>define mood stung like sad, but darker</code>.</p>
@@ -12,7 +14,7 @@
   on silence, when Will Kemp is stung:
     hold their tongue
   when the subject changes:
-    phrase kemp-goes-back-to-the-offer
+    deflect to &quot;the offer&quot;
   on harm, high:
     phrase kemp-on-violence
 end initiative</code></pre>

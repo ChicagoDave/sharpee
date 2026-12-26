@@ -2200,6 +2200,16 @@ export declare function recordSceneMove(world: WorldModel, sceneId: string): voi
  */
 export declare function noteTopicMove(world: WorldModel, sceneId: string, topic: string): void;
 /**
+ * Bring a scene back to a subject as its speaker steers it there (`deflect
+ * to`, GH #1039). It is not a change of subject, so it does not set off the
+ * rows that wait for one.
+ *
+ * @param world - The live world
+ * @param sceneId - The scene the line was said in
+ * @param topic - The normalized topic steered to
+ */
+export declare function steerToTopic(world: WorldModel, sceneId: string, topic: string): void;
+/**
  * Stamp — or clear — a scene's active-thread continuability snapshot
  * (ADR-320 D14; the D12 affordance surface). Written HERE because the
  * scene runtime is the store's single writer; callers (the thread
@@ -2263,12 +2273,13 @@ export declare function ageScenes(world: WorldModel, memory: ConversationMemoryA
  * without touching this module.
  *
  * Public interface: ConversationMemoryAccess, createMapMemoryAccess,
+ *   createTraitMemoryAccess,
  *   emptyConversationMemory, recordSceneClosed, recordTopicDiscussed,
  *   recordAsked, wasDiscussed, boundaryKindOnOpen, recencyWordFor,
  *   absenceWordFor, askedWordFor, RECENCY_WORDS, ABSENCE_WORDS, ASKED_WORDS.
  * Owner context: @sharpee/character / conversation
  */
-import type { ConversationMemory } from '@sharpee/world-model';
+import { type ConversationMemory, type WorldModel } from '@sharpee/world-model';
 /**
  * Where a holder's per-partner memory lives. `get` returns undefined for
  * a pair with no history yet — and implementations for unmodeled holders
@@ -2287,6 +2298,18 @@ export interface ConversationMemoryAccess {
  * @returns A fresh, empty access
  */
 export declare function createMapMemoryAccess(): ConversationMemoryAccess;
+/**
+ * The production memory home (ADR-320 Phase 7; contracts §2): per-pair
+ * records live on the holder's `CharacterModelTrait.conversationMemory`,
+ * so they ride the world snapshot with the rest of the model (D17). An
+ * unmodeled holder reads blank and ignores writes (ADR-310 D7: no model,
+ * no change). Pre-v2 rehydrated traits may lack the field — reads
+ * tolerate it, and the first write creates it.
+ *
+ * @param world - The world whose entities hold the memory
+ * @returns The trait-backed access
+ */
+export declare function createTraitMemoryAccess(world: WorldModel): ConversationMemoryAccess;
 /** A blank per-pair memory (no visits, nothing discussed). */
 export declare function emptyConversationMemory(): ConversationMemory;
 /**
@@ -2715,19 +2738,8 @@ import { type SceneStrength, WorldModel, type SceneRuntimeBinding, type SceneOcc
 import type { VolumeTier } from '@sharpee/if-domain';
 import { type PartingLine } from './scene-runtime.js';
 import type { ConversationMemoryAccess } from './conversation-memory.js';
+export { createTraitMemoryAccess } from './conversation-memory.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
-/**
- * The production memory home (ADR-320 Phase 7; contracts §2): per-pair
- * records live on the holder's `CharacterModelTrait.conversationMemory`,
- * so they ride the world snapshot with the rest of the model (D17). An
- * unmodeled holder reads blank and ignores writes (ADR-310 D7: no model,
- * no change). Pre-v2 rehydrated traits may lack the field — reads
- * tolerate it, and the first write creates it.
- *
- * @param world - The world whose entities hold the memory
- * @returns The trait-backed access
- */
-export declare function createTraitMemoryAccess(world: WorldModel): ConversationMemoryAccess;
 /** Registrar-supplied hooks for the binding. */
 export interface SceneBindingOptions {
     /**
@@ -3205,6 +3217,16 @@ export interface AskingOptions {
 }
 /** The scene runtime's two methods for asking. */
 export type Asking = Required<Pick<SceneRuntimeBinding, 'heldLineReady' | 'giveLine'>>;
+/**
+ * Whether somebody perceives a line this speaker says now: they see who says
+ * it, or hear it with its words (ADR-421 D5, ADR-401 D6).
+ *
+ * @param world - The live world
+ * @param speakerId - Who says it
+ * @param listener - Who may perceive it
+ * @returns True when the words reach them
+ */
+export declare function perceivesLineOf(world: WorldModel, speakerId: string, listener: IFEntity): boolean;
 /**
  * Give the player a line whose phrase is chosen.
  *

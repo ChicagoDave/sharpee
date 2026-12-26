@@ -114,6 +114,8 @@ export interface InitiativeSeizure {
     choice: ChosenPhrase;
     question?: string;
     priority: PendingLine['priority'];
+    /** The topic row a `deflect to` in the body took the line from. */
+    deflection?: PendingLine['deflection'];
   };
 
   /**
@@ -158,6 +160,8 @@ export interface SaidPendingLine {
   openWord?: string;
   /** The speaker leaves the conversation after it. */
   leaves?: boolean;
+  /** The topic row the line came from, by every key it has, the canonical one first; present when the partner perceives the line. */
+  steersTo?: { topics: string[]; partnerId: EntityId };
 }
 
 /**
@@ -278,12 +282,14 @@ export interface SceneRuntimeBinding {
    * @param participantId - The character whose rows answer
    * @param occasion - The live occasion
    * @param witnessedAction - For witnessed-event occasions, the committed action id
-   * @returns The row's priority when a matching row has a phrase in it; otherwise undefined
+   * @param audienceId - The occasion's principal, whom a `deflect to` would steer
+   * @returns The row's priority when a matching row would say a phrase; otherwise undefined
    */
   reactionReady?(
     participantId: EntityId,
     occasion: SceneOccasion,
     witnessedAction?: string,
+    audienceId?: EntityId,
   ): PendingLine['priority'] | undefined;
 
   /**

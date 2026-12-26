@@ -81,11 +81,15 @@ export function runReactionsSubStep(
       surface.silentReactions.push({ npcId: npc.id, seizure, ...place });
       return undefined;
     }
-    const { say, choice, question, priority } = seizure.line;
+    const { say, choice, question, priority, deflection } = seizure.line;
     const { source } = seizure;
     const trait = npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
     if (!trait.pendingLineFrom(source)) surface.newLines.push({ npcId: npc.id, source });
-    trait.putPendingLine({ source, addressee, say, priority, ...(question !== undefined ? { question } : {}) });
+    trait.putPendingLine({
+      source, addressee, say, priority,
+      ...(question !== undefined ? { question } : {}),
+      ...(deflection ? { deflection } : {}),
+    });
     surface.choices.set(trait.pendingLineFrom(source)!, choice);
     return source;
   };

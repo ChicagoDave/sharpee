@@ -391,11 +391,17 @@ export class ConversationThreadsSection {
   }
 
   /** Whether a line is the thread's `on resuming`, and not a beat's. Only a thread that is set aside has one to say. */
-  private isResumingLine(world: WorldModel, ownerId: string, thread: IRConversation, { say, source }: PendingLine): boolean {
+  private isResumingLine(world: WorldModel, ownerId: string, thread: IRConversation, line: PendingLine): boolean {
+    const { say, source } = line;
     if (!thread.onResuming || source.kind !== 'thread') return false;
     if (threadStateFor(world, ownerId, source.partnerId, thread.name)?.status !== 'parked') return false;
     if (say.kind === 'list') return say.listId === this.partKey(ownerId, thread, 'resuming');
-    return this.collectPhraseStatements(thread.onResuming).some((s) => isPhraseKeyOf(s.phraseKey, say.messageId, ownerId));
+    const owner = this.core.dialogue.irOwnerOf(ownerId);
+    const bodies = owner && line.deflection
+      ? this.core.dialogue.bodiesToward(owner, thread.onResuming, line.deflection.topic)
+      : [thread.onResuming];
+    return (bodies ?? []).some((body) =>
+      this.collectPhraseStatements(body).some((s) => isPhraseKeyOf(s.phraseKey, say.messageId, ownerId)));
   }
 
   /** The beat a thread is on, or its conclusion past the last one. */
@@ -691,19 +697,7 @@ export class ConversationThreadsSection {
       };
       const when = (stmt as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
       if (when && !this.core.evaluator.evalCondition(when, { world, it: entity.id, ...frame })) continue;
-      const target = stmt.target;
-      const index =
-        target.kind === 'entity'
-          ? rows.findIndex((r) => r.filter.kind === 'entity' && r.filter.id === target.id)
-          : rows.findIndex(
-              (r) =>
-                r.filter.kind === 'text' &&
-                (normalizeTopic(r.filter.primary) === normalizeTopic(target.primary) ||
-                  r.filter.aliases.some((a) => normalizeTopic(a) === normalizeTopic(target.primary))),
-            );
-      if (index < 0) {
-        throw new LoadError(`\`deflect to\` names no row of \`${entity.id}\`'s own table.`, stmt.span);
-      }
+      const index = this.core.dialogue.deflectedRow(entity, stmt);
       const key = `${CHORD_OCCURRENCE_PREFIX}topic.${entity.id}.${index}`;
       const occurrence = ((world.getStateValue(key) as number | undefined) ?? 0) + 1;
       world.setStateValue(key, occurrence);

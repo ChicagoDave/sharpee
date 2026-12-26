@@ -13,7 +13,7 @@
  * References:
  * - ADR-335 D1 — one module per runtime section over a shared core.
  */
-import { absenceWordFor, askedWordFor, authoredInitiativeFor, boundaryKindOnOpen, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, markConversationTurn, noteSaidDuringCommand, noteTopicMove, pinAllowsClaim, recordAsked, recordClaimDelivery, recordTopicDiscussed, renderSilence, selectMannerBeat } from '@sharpee/character';
+import { absenceWordFor, askedWordFor, authoredInitiativeFor, boundaryKindOnOpen, type ConversationMemoryAccess, createTraitMemoryAccess, dialogueTurn, markConversationTurn, noteSaidDuringCommand, noteTopicMove, perceivesLineOf, pinAllowsClaim, recordAsked, recordClaimDelivery, recordTopicDiscussed, renderSilence, selectMannerBeat } from '@sharpee/character';
 import { type IRCondition, type IREntity, type IRExchange, type IRGreetingRow, type IRStatement, normalizeTopic } from '@sharpee/chord';
 import type { ISemanticEvent } from '@sharpee/core';
 import { hasTraversableExit } from '@sharpee/stdlib';
@@ -182,6 +182,71 @@ export class DialogueSection {
     return text !== '' ? text : undefined;
   }
 
+  /**
+   * The row of the owner's own topic table a `deflect to` names.
+   *
+   * @param owner - Whose table
+   * @param stmt - The deflection
+   * @returns The row's index
+   * @throws LoadError when the table has no such row, which the compiler refuses
+   */
+  deflectedRow(owner: IREntity, { target, span }: DeflectStatement): number {
+    const index = (owner.topics ?? []).findIndex(({ filter }) => {
+      if (target.kind === 'entity') return filter.kind === 'entity' && filter.id === target.id;
+      return filter.kind === 'text' && this.topicCandidates(filter).includes(normalizeTopic(target.primary));
+    });
+    if (index < 0) throw new LoadError(`\`deflect to\` names no row of \`${owner.id}\`'s own table.`, span);
+    return index;
+  }
+
+  /**
+   * The bodies a line passed through on its way to the topic row that says it:
+   * the row or beat that ran, and each topic row its `deflect to` led to. The
+   * last one holds the line.
+   *
+   * @param owner - Whose rows they are
+   * @param body - The body that ran
+   * @param topic - The canonical key of the topic row that has the line
+   * @returns The bodies in order, or undefined when no deflection leads there
+   */
+  bodiesToward(owner: IREntity, body: IRStatement[], topic: string, seen: ReadonlySet<number> = new Set()): IRStatement[][] | undefined {
+    for (const stmt of body) {
+      if (stmt.kind !== 'deflect') continue;
+      const index = this.deflectedRow(owner, stmt);
+      if (seen.has(index)) continue;
+      const row = owner.topics[index];
+      if (this.canonicalTopic(row.filter) === topic) return [body, row.body];
+      const rest = this.bodiesToward(owner, row.body, topic, new Set([...seen, index]));
+      if (rest) return [body, ...rest];
+    }
+    return undefined;
+  }
+
+  /** Whether two people's conversation is already on a topic, so there is nothing to steer it to. */
+  private isOnTopic(world: WorldModel, ownerId: string, partnerId: string, topic: string): boolean {
+    const scene = sceneWith(world, ownerId);
+    return scene !== undefined && scene.participantIds.includes(partnerId) && scene.currentTopic === topic;
+  }
+
+  /** Whom someone is talking with: the player when they are in the conversation. */
+  private partnerInScene(world: WorldModel, ownerId: string): string | undefined {
+    const others = sceneWith(world, ownerId)?.participantIds.filter((id) => id !== ownerId) ?? [];
+    return others.find((id) => world.hasPlayerCharacter && id === world.playerCharacter.id) ?? others[0];
+  }
+
+  /** Whether running a body would give a line: a phrase of its own, or one of a topic row it steers to. */
+  private wouldSpeak(world: WorldModel, owner: IREntity, body: IRStatement[], partnerId: string | undefined, seen: ReadonlySet<number> = new Set()): boolean {
+    if (this.core.threads.collectPhraseStatements(body).length > 0) return true;
+    return partnerId !== undefined && body.some((stmt) => {
+      if (stmt.kind !== 'deflect') return false;
+      const index = this.deflectedRow(owner, stmt);
+      const row = owner.topics[index];
+      return !seen.has(index)
+        && !this.isOnTopic(world, owner.id, partnerId, this.canonicalTopic(row.filter))
+        && this.wouldSpeak(world, owner, row.body, partnerId, new Set([...seen, index]));
+    });
+  }
+
   /** Record a served topic as discussed on both modeled sides (history — post-delivery). */
   recordDiscussedPair(
     memory: ConversationMemoryAccess,
@@ -320,20 +385,8 @@ export class DialogueSection {
           authorEvents.push(this.core.rawEvent('character.exchange.opened', { exchangeId, word: stmt.word }));
           openedAnother = true;
         } else if (stmt.kind === 'deflect') {
-          const target = stmt.target;
           const rows = owner.topics ?? [];
-          const index =
-            target.kind === 'entity'
-              ? rows.findIndex((r) => r.filter.kind === 'entity' && r.filter.id === target.id)
-              : rows.findIndex(
-                  (r) =>
-                    r.filter.kind === 'text' &&
-                    (normalizeTopic(r.filter.primary) === normalizeTopic(target.primary) ||
-                      r.filter.aliases.some((a) => normalizeTopic(a) === normalizeTopic(target.primary))),
-                );
-          if (index < 0) {
-            throw new LoadError(`\`deflect to\` names no row of \`${owner.id}\`'s own table.`, stmt.span);
-          }
+          const index = this.deflectedRow(owner, stmt);
           // The deflection response serves the target row under ITS
           // occurrence key, so `first time` ordinals agree across paths.
           processBody(
@@ -603,7 +656,8 @@ export class DialogueSection {
       if (!answer || answer.authored !== 'forces') return undefined;
 
       const { id, body, priority } = answer.row;
-      const ran = this.runSpokenBody(world, owner, body, `${CHORD_OCCURRENCE_PREFIX}row.${id}`, audienceId);
+      const ran = this.runSpokenBody(world, owner, body, `${CHORD_OCCURRENCE_PREFIX}row.${id}`, audienceId,
+        audienceId ?? this.partnerInScene(world, owner.id));
       return this.seizureOf(world, owner, ran, { kind: 'reaction', rowId: id }, id, priority);
     };
   }
@@ -617,8 +671,8 @@ export class DialogueSection {
    */
   buildReactionReady(
     world: WorldModel,
-  ): (participantId: string, occasion: SceneOccasion, witnessedAction?: string) => PendingLine['priority'] | undefined {
-    return (participantId, occasion, witnessedAction) => {
+  ): (participantId: string, occasion: SceneOccasion, witnessedAction?: string, audienceId?: string) => PendingLine['priority'] | undefined {
+    return (participantId, occasion, witnessedAction, audienceId) => {
       const owner = this.irOwnerOf(participantId);
       if (!owner) return undefined;
       const answer = authoredInitiativeFor(
@@ -627,7 +681,8 @@ export class DialogueSection {
         (row) => this.core.evaluator.evalCondition(row.condition!, { world, it: owner.id }),
         witnessedAction,
       );
-      return answer?.authored === 'forces' && this.core.threads.collectPhraseStatements(answer.row.body).length > 0
+      return answer?.authored === 'forces'
+        && this.wouldSpeak(world, owner, answer.row.body, audienceId ?? this.partnerInScene(world, owner.id))
         ? priorityOf(answer.row.priority)
         : undefined;
     };
@@ -641,10 +696,15 @@ export class DialogueSection {
    * @returns The chooser the binding calls
    */
   buildChooseLine(world: WorldModel): (speakerId: string, line: PendingLine, asked?: boolean) => LineChoice | undefined {
-    return (speakerId, line, asked) =>
-      line.source.kind === 'thread' && !this.core.threads.canGoOn(world, speakerId, line)
-        ? undefined
-        : this.choosePhrase(world, speakerId, line, asked);
+    return (speakerId, line, asked) => {
+      if (line.source.kind === 'thread' && !this.core.threads.canGoOn(world, speakerId, line)) return undefined;
+      // The talk came to the subject while the line waited. A beat's line is
+      // said all the same, because its thread moves on with it.
+      const { deflection } = line;
+      if (line.source.kind === 'reaction' && deflection && !deflection.wordless
+        && this.isOnTopic(world, speakerId, deflection.partnerId, deflection.topic)) return 'hold-tongue';
+      return this.choosePhrase(world, speakerId, line, asked);
+    };
   }
 
   /**
@@ -672,7 +732,7 @@ export class DialogueSection {
    * @returns The phrase, or undefined when none applies
    */
   choosePhrase(world: WorldModel, speakerId: string, line: PendingLine, asked = false): ChosenPhrase | undefined {
-    const body = this.bodyOfLine(world, speakerId, line) ?? [];
+    const body = this.bodiesOfLine(world, speakerId, line)?.at(line.deflection?.wordless ? 0 : -1) ?? [];
     const frame: ExecContext = { ...this.lineFrame(world, speakerId, line), ...(asked ? { asked } : {}) };
     const { say } = line;
     const statements = say.kind === 'phrase'
@@ -703,21 +763,38 @@ export class DialogueSection {
     return (speakerId, line, { messageId, params }) => {
       const said = { messageId, params: params ?? lineParams(speakerId, messageId) };
       const frame = this.lineFrame(world, speakerId, line);
-      const events = this.recordClaimsOf(world, speakerId, frame.conversationPartnerId, messageId);
+      const { deflection } = line;
+      const steered = deflection && !deflection.wordless ? deflection : undefined;
+      // A deflected line is to whoever he is talking with, who may have gone while it waited.
+      const partner = frame.conversationPartnerId === undefined ? undefined : world.getEntity(frame.conversationPartnerId);
+      const hearerId = !steered || (partner && perceivesLineOf(world, speakerId, partner)) ? partner?.id : undefined;
+      const events = this.recordClaimsOf(world, speakerId, hearerId, messageId);
       const owner = this.irOwnerOf(speakerId);
-      const body = this.bodyOfLine(world, speakerId, line);
-      if (!owner || !body) return { ...said, events }; // a goal's line: nothing follows it
+      const bodies = this.bodiesOfLine(world, speakerId, line);
+      if (!owner || !bodies) return { ...said, events }; // a goal's line: nothing follows it
 
+      const row = steered && owner.topics.find(({ filter }) => this.canonicalTopic(filter) === steered.topic);
       const opening = line.question !== undefined
-        ? body.find((s): s is Extract<IRStatement, { kind: 'then-open' }> => s.kind === 'then-open' && s.exchange === line.question)
+        ? bodies.flat().find((s): s is Extract<IRStatement, { kind: 'then-open' }> => s.kind === 'then-open' && s.exchange === line.question)
         : undefined;
       return {
         ...said,
         events,
         ...(opening ? { openExchange: this.exchangeStateOf(world, owner, speakerId, opening), openWord: opening.word } : {}),
-        ...(this.leavesAfter(body, frame) ? { leaves: true } : {}),
+        ...(bodies.some((body) => this.leavesAfter(body, frame)) ? { leaves: true } : {}),
+        ...(row && hearerId !== undefined
+          ? { steersTo: { topics: this.topicCandidates(row.filter), partnerId: hearerId } }
+          : {}),
       };
     };
+  }
+
+  /** The bodies a line came through, from the one that ran to the topic row it steered to; undefined for a goal's line. */
+  private bodiesOfLine(world: WorldModel, speakerId: string, line: PendingLine): IRStatement[][] | undefined {
+    const body = this.bodyOfLine(world, speakerId, line);
+    const owner = this.irOwnerOf(speakerId);
+    if (!body || !owner || !line.deflection) return body && [body];
+    return this.bodiesToward(owner, body, line.deflection.topic);
   }
 
   /** The row or thread part a line came from; undefined for a goal's line. */
@@ -728,12 +805,19 @@ export class DialogueSection {
   }
 
   /** The conversation frame a line's conditions and values are read in. */
-  private lineFrame(world: WorldModel, speakerId: string, { addressee }: PendingLine): ExecContext {
+  private lineFrame(world: WorldModel, speakerId: string, line: PendingLine): ExecContext {
+    const { addressee } = line;
+    const deflection = line.deflection?.wordless ? undefined : line.deflection;
     const audienceId =
       addressee.kind === 'entity' ? addressee.id
         : addressee.kind === 'player' ? world.playerCharacter.id
-          : undefined;
-    return { world, it: speakerId, ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}) };
+          : deflection?.partnerId;
+    return {
+      world,
+      it: speakerId,
+      ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}),
+      ...(deflection ? { conversationTopic: deflection.topic } : {}),
+    };
   }
 
   /** Record the claims a delivered phrase makes to its audience, for the author channel. */
@@ -788,15 +872,30 @@ export class DialogueSection {
    * @param body - The statements
    * @param occurrenceKey - The world-state key its runs are counted under
    * @param audienceId - Who it is said to, when known
+   * @param partnerId - Whom a `deflect to` steers: who it is said to, or whom the owner is talking with
+   * @param deflected - The topic row being run for a `deflect to`, and how many led to it
    * @returns The events, the pick, and what the body asks of the conversation
+   * @throws LoadError when deflections lead round in a circle
    */
-  runSpokenBody(world: WorldModel, owner: IREntity, body: IRStatement[], occurrenceKey: string, audienceId?: string): RanBody {
+  runSpokenBody(
+    world: WorldModel,
+    owner: IREntity,
+    body: IRStatement[],
+    occurrenceKey: string,
+    audienceId?: string,
+    partnerId: string | undefined = audienceId,
+    deflected?: { topic: string; depth: number },
+  ): RanBody {
+    if (deflected && deflected.depth > 8) {
+      throw new LoadError(`Deflect chain on \`${owner.id}\` exceeds depth 8 — a deflect cycle in rogue IR.`);
+    }
     const occurrence = ((world.getStateValue(occurrenceKey) as number | undefined) ?? 0) + 1;
     world.setStateValue(occurrenceKey, occurrence);
     const frame: ExecContext = {
       world, it: owner.id, occurrence, ...(audienceId !== undefined ? { conversationPartnerId: audienceId } : {}),
+      ...(deflected ? { conversationTopic: deflected.topic } : {}),
     };
-    const leaves = this.leavesAfter(body, frame);
+    let leaves = this.leavesAfter(body, frame);
 
     const trait = world.getEntity(owner.id)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
     const allowed = (messageId: string): boolean =>
@@ -804,8 +903,25 @@ export class DialogueSection {
 
     const events: ISemanticEvent[] = [];
     let pick: RanBody['pick'];
+    let openingAfter: RanBody['opening'];
+    let wordless: RanBody['wordless'];
     for (const stmt of body) {
       if (stmt.kind === 'hold-tongue' || stmt.kind === 'then-open' || stmt.kind === 'leave') continue;
+      if (stmt.kind === 'deflect') {
+        const ran = this.runDeflection(world, owner, stmt, partnerId, deflected?.depth ?? 0);
+        if (!ran) continue;
+        events.push(...ran.events);
+        if (pick && ran.pick) {
+          events.push(this.surplusPhrase(ran.pick));
+          continue;
+        }
+        // What follows the topic row's line comes with it, or, when it has none, with the body's own.
+        pick ??= ran.pick;
+        openingAfter ??= ran.opening;
+        leaves ||= ran.leaves;
+        wordless ??= ran.wordless;
+        continue;
+      }
       for (const event of this.core.statements.execStatements([stmt], frame, 'all')) {
         if (event.type !== 'chord.phrase') {
           events.push(event);
@@ -817,14 +933,7 @@ export class DialogueSection {
           pick = { ...phrase, inBlock: stmt.kind !== 'phrase' };
           continue;
         }
-        // Re-typed, with the id carried as `surplusMessageId`: a top-level
-        // `data.messageId` would re-enter prose through the ADR-097
-        // domain-message handler, which renders by that field whatever the type.
-        events.push({
-          ...event,
-          type: 'character.author.phrase_surplus',
-          data: { surplusMessageId: phrase.messageId, params: phrase.params ?? {} },
-        });
+        events.push({ ...event, ...this.surplusPhrase(phrase), id: event.id, entities: event.entities });
       }
     }
 
@@ -834,7 +943,46 @@ export class DialogueSection {
       const when = (s as IRStatement & { stmtWhen?: IRCondition | null }).stmtWhen;
       return !when || this.core.evaluator.evalCondition(when, frame);
     });
-    return { events, ...(pick ? { pick } : {}), ...(opening ? { opening } : {}), leaves };
+    const opens = opening ?? openingAfter;
+    if (pick && !pick.deflection && wordless) pick.deflection = wordless;
+    return { events, ...(pick ? { pick } : {}), ...(opens ? { opening: opens } : {}), leaves, ...(wordless ? { wordless } : {}) };
+  }
+
+  /**
+   * Run the topic row a `deflect to` names, as part of the body that has it
+   * (GH #1039). The row is counted under its own key, as when it is asked for.
+   *
+   * @returns What it produced; undefined when they are already on that subject, or the owner is talking with nobody
+   */
+  private runDeflection(
+    world: WorldModel,
+    owner: IREntity,
+    stmt: DeflectStatement,
+    partnerId: string | undefined,
+    depth: number,
+  ): RanBody | undefined {
+    const index = this.deflectedRow(owner, stmt);
+    const row = owner.topics[index];
+    const topic = this.canonicalTopic(row.filter);
+    if (partnerId === undefined || this.isOnTopic(world, owner.id, partnerId, topic)) return undefined;
+
+    const ran = this.runSpokenBody(
+      world, owner, row.body, `${CHORD_OCCURRENCE_PREFIX}topic.${owner.id}.${index}`, partnerId, partnerId, { topic, depth: depth + 1 });
+    if (!ran.pick) {
+      return ran.opening || ran.leaves ? { ...ran, wordless: ran.wordless ?? { topic, partnerId, wordless: true } } : ran;
+    }
+    const { deflection } = ran.pick;
+    return { ...ran, pick: { ...ran.pick, deflection: deflection && !deflection.wordless ? deflection : { topic, partnerId } } };
+  }
+
+  /**
+   * A phrase a body reached after its line was picked, for the author channel.
+   * The id is carried as `surplusMessageId`: a top-level `data.messageId`
+   * would re-enter prose through the ADR-097 domain-message handler, which
+   * renders by that field whatever the type.
+   */
+  private surplusPhrase({ messageId, params }: ChosenPhrase): ISemanticEvent {
+    return this.core.rawEvent('character.author.phrase_surplus', { surplusMessageId: messageId, params: params ?? {} });
   }
 
   /**
@@ -867,7 +1015,7 @@ export class DialogueSection {
         ...(leaves ? { leaves: true } : {}),
       };
     }
-    const { messageId, params } = pick;
+    const { messageId, params, deflection } = pick;
     return {
       source,
       events,
@@ -878,6 +1026,7 @@ export class DialogueSection {
         choice: { messageId, ...(params ? { params } : {}) },
         priority: priorityOf(priority),
         ...(opening ? { question: opening.exchange } : {}),
+        ...(deflection ? { deflection } : {}),
       },
     };
   }
@@ -886,14 +1035,17 @@ export class DialogueSection {
 /** What running a row's or a beat's body produced. */
 export interface RanBody {
   events: ISemanticEvent[];
-  /** The phrase it picked as it ran, and whether a block inside the body reached it. */
-  pick?: ChosenPhrase & { inBlock: boolean };
+  /** The phrase it picked as it ran, whether a block inside the body reached it, and the deflection that gave it. */
+  pick?: ChosenPhrase & { inBlock: boolean; deflection?: PendingLine['deflection'] };
   /** The `then asks`/`then invites` that applies. */
   opening?: Extract<IRStatement, { kind: 'then-open' }>;
   leaves: boolean;
+  /** A topic row it steered to that has no line, and still asks or leaves. */
+  wordless?: PendingLine['deflection'];
 }
 
 type PhraseStatement = Extract<IRStatement, { kind: 'phrase' }>;
+type DeflectStatement = Extract<IRStatement, { kind: 'deflect' }>;
 
 /** The phrase a `chord.phrase` event names, with its values. */
 function chosenPhraseOf(event: ISemanticEvent): ChosenPhrase {

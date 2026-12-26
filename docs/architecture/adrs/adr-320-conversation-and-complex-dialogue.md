@@ -210,6 +210,8 @@ Settled ground this ADR builds on and does not re-open:
     temperament that must answer) is always the author's grant through the interior
     model.
 
+  > **Note, 2026-12-25 (GH #1039).** `deflect to` also works where a character speaks on their own turn, in an `initiative` row and in a thread's beat. It compiled there before and stopped the turn with an error. The topic row runs as part of the row or beat, and its line waits and can be interrupted like any other (ADR-421). Once said, its topic is discussed and is the subject of the conversation. That is not a change of subject, so it does not set off `when the subject changes:`. When the two are already on that topic, the deflection does nothing (David, "approved as written, build it", 2026-12-25). In a thread the subject stays the thread's own, because going back to it would count as a change nobody made. The topic is discussed, and the claims of its line are recorded, only when the other person perceives the line (David, "yes, approved, including both rules", 2026-12-25). Inside a block such as `first time` these statements still fail (GH #1041).
+
 - **D9 — Threading is two words: discussed-ness and subject-change.** (Resolved from
   Open Question 5, interview of 2026-08-16.) Tight sequencing is already the exchange
   point (`then asks`, D4). The rest of thread structure ships as two platform-tracked,

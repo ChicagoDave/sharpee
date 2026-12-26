@@ -30,7 +30,7 @@ import { createAuthorEvent } from './author-events.js';
 import { chooseLineNow } from './choose-line.js';
 import { noteSaidDuringCommand } from './conversation-marker.js';
 import { isInterrupted, listenerOf, roomOf } from './ready-lines.js';
-import { letLineGo, lineNote, moveGoalOn, takeLine, wordsOfLine } from './say-line.js';
+import { letLineGo, lineNote, moveGoalOn, noteSteering, takeLine, wordsOfLine } from './say-line.js';
 import { sceneWith } from './scene-store.js';
 import { inOwnOrder } from './who-speaks.js';
 
@@ -59,8 +59,13 @@ const needsConversation = (line: PendingLine): boolean => line.question !== unde
 /**
  * Whether somebody perceives a line this speaker says now: they see who says
  * it, or hear it with its words (ADR-421 D5, ADR-401 D6).
+ *
+ * @param world - The live world
+ * @param speakerId - Who says it
+ * @param listener - Who may perceive it
+ * @returns True when the words reach them
  */
-function perceivesLineOf(world: WorldModel, speakerId: string, listener: IFEntity): boolean {
+export function perceivesLineOf(world: WorldModel, speakerId: string, listener: IFEntity): boolean {
   if (world.canSee(listener.id, speakerId)) return true;
   const roomId = roomOf(world, speakerId);
   if (roomId === undefined) return false;
@@ -128,6 +133,7 @@ export function giveChosenLine(
     if (source.kind === 'goal') goalIds.push(source.goalId);
   }
   noteSaidDuringCommand(trait, goalIds);
+  noteSteering(world, npc.id, line, said);
   authorEvents.push(...said.events);
 
   const beat = options.mannerBeatOf?.(npc.id, askerId);

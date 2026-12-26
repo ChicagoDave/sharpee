@@ -824,14 +824,20 @@ describe('CharacterModelTrait', () => {
     });
 
     it('copies the line it is given', () => {
-      const line: PendingLine = { ...goalLine('warn'), held: { by: ['william'], sinceTurn: 1, cutInSaid: false } };
+      const line: PendingLine = {
+        ...goalLine('warn'),
+        deflection: { topic: 'offer', partnerId: 'cara' },
+        held: { by: ['william'], sinceTurn: 1, cutInSaid: false },
+      };
       const trait = new CharacterModelTrait();
       trait.putPendingLine(line);
       const fromData = new CharacterModelTrait({ pendingLines: [line] });
       line.held!.by.push('cara');
+      line.deflection!.topic = 'weather';
       line.addressee = { kind: 'nobody' };
       for (const kept of [trait, fromData]) {
         expect(kept.pendingLines[0].held?.by).toEqual(['william']);
+        expect(kept.pendingLines[0].deflection).toEqual({ topic: 'offer', partnerId: 'cara' });
         expect(kept.pendingLines[0].addressee).toEqual({ kind: 'player' });
       }
     });

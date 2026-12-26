@@ -4,11 +4,12 @@
 - Phase 10 of ADR-421's plan: have the plan's user-facing text read by the `language-verification` agent, and rewrite what it reports in the plan's own lines.
 - Open the pull request for the branch, and deal with its failed quality gate.
 - After the merge: check whether `on an open floor:` ever runs, and correct the guide's Initiative page.
+- Fix issue 1039, so that `deflect to` works in an `initiative` row and in a thread's beat.
 
 ## Phase Context
 - **Plan**: `docs/work/archive/who-speaks-first/plan.md`, "Build ADR-421, who speaks first, and who is interrupted"
 - **Phase executed**: Phase 10, "Language phase for the guide pages, the core concepts and the new Chord messages" (Medium)
-- **Tool calls used**: 173 / 250 at this write, for the whole session
+- **Tool calls used**: 257 / 250 when the state file was read for this write, for the whole session. The plan's last phase ended well before that; the rest is the merge, the Initiative page and issue 1039.
 - **Phase outcome**: Completed under budget
 - **Out-of-scope changes** (the first two follow from the changed message; the last three are generated from the changed page):
   - out of scope: docs/work/archive/who-speaks-first/messages-phase4.md
@@ -36,10 +37,22 @@
 
 ### The Initiative page
 - `on an open floor:` was checked on the real engine and never fires. Four stories were played for 37 turns each; in the two that also had `on silence:`, `when the subject changes:` and `on harm:` rows, those rows fired. Nothing in `packages/character/src/conversation/reactions-sub-step.ts` offers that occasion. The result is in a comment on issue 778.
-- The page now says not to use `on an open floor:`, or `deflect to` in an initiative row, yet.
+- The page now says not to use `on an open floor:` yet. It said the same of `deflect to` in an initiative row until issue 1039 was fixed (below).
 - The sentence that said disposition affects who speaks is replaced: only the rows and their conditions decide.
 - The example uses only rows that were seen to fire. It was played from the page file in a temporary test, which has since been removed; the last run passed 5 of 5.
 - The website's search index and the IDE's Docs tab were rebuilt from the changed page.
+- Committed as `b71280296`.
+
+### Issue 1039: `deflect to` when a character speaks on their own turn
+- `deflect to` now works in an `initiative` row and in a thread's beat. Before, it compiled and then stopped the turn with an error.
+- The topic row it names runs at once and is counted under its own key. Its line waits like any other: it can be interrupted, and the player can ask for it.
+- Once the line is said, its topic is discussed and becomes the subject. That does not count as a change of subject, so `when the subject changes:` does not fire. When the two are already on that topic, nothing happens.
+- In a thread, the subject stays the thread's own.
+- The topic is recorded as discussed, and the line's claims are recorded, only when the partner perceives the line.
+- The compiler now accepts a priority word on a row whose only line comes from `deflect to`.
+- A waiting line (`PendingLine`) has a new optional field, `deflection`, which names the topic row the line came from.
+- The Initiative page teaches the form again, and says that `deflect to`, `then asks` and `leave` do not work inside a block yet. ADR-320 has a dated note under D8, and `chord-grammar-changes.md` has a row.
+- `mutation-verification` ran and reported four defects and six gaps in the tests. Three defects were fixed and all six gaps closed [counts reported by session, unverified]. The fourth defect is issue 1041.
 
 ## Key Decisions
 
@@ -49,27 +62,33 @@
 - "yes, rerun the IDE suite with stage-adr421 and don't skip anything - full clean run".
 - "open the pr".
 - "yes": add `docs/work/**` to `sonar.exclusions` in `.sonarcloud.properties` and `sonar-project.properties`. The cost is that Sonar no longer checks scripts under `docs/work/`.
+- "a": option A for issue 1039, which is to make the form work.
+- "approved as written, build it": the proposal for that fix.
+- "yes, approved, including both rules": the fixes after the review. The two rules are that a thread keeps its own subject, and that the topic and the claims are recorded only when the partner perceives the line.
+- "this will be a bump to 5.8.4/4.5.0": the next release is platform 5.8.4 with Chord 4.5.0.
 
 ## Problems Found
 - The first PaneHost.Tests run failed 2 of 1,352, both in `PhraseRenameTests.a_rename_reaches_a_say_list_and_a_cut_in`. The session had pointed it at the toolchain of 2026-12-18, which has no `interrupts`. With David's approval the whole suite ran again on `~/Library/Caches/net.sharpee.panehost/stage-adr421/toolchain`, and all 1,352 passed.
-- The `stage-adr421` toolchain was staged before message 17 was reworded, so the IDE suite did not run against the new wording. The chord test did.
+- The `stage-adr421` toolchain was staged before message 17 was reworded, so the IDE suite did not run against the new wording in Phase 10. It has since: the toolchain was staged again at 21:34 CST for issue 1039, and all 1,352 passed.
 - SonarCloud's gate failed on three conditions: duplicated new code 6.2% (limit 3%), Reliability C and Security B (A is required for both). Read from SonarCloud's public API for this summary, the findings behind them are in `docs/work/lang-en-us-review/`: both bugs, the one vulnerability, and 362 of the 363 duplicated lines (the other is in `website/src/lib/nav.ts`). That folder came in with the branch's first commit, `a56e3758b`, and is not part of ADR-421.
 - Sonar also lists maintainability findings in the package sources this branch changed. They do not fail the gate: Maintainability is A.
 - The exclusion is in the two Sonar files, committed as `cacf8b339`. The gate passed on that commit.
-- `deflect to` in an initiative row compiles, and then the turn stops with a LoadError when the row runs. Filed as issue 1039. The defect is older than ADR-421, but it is easier to reach since the issue 275 fix, because `when the subject changes:` now fires.
+- `deflect to` in an initiative row compiled, and then the turn stopped with a LoadError when the row ran. Filed as issue 1039, and since fixed. The defect is older than ADR-421, but it is easier to reach since the issue 275 fix, because `when the subject changes:` now fires.
+- `deflect to`, `then asks` and `leave` inside a block such as `first time` compile, and fail when the row runs. This is older than the fix for 1039. Filed as issue 1041; still to decide is whether they should work there or be refused by the compiler.
 - A conversation opened by a question misses the first change of subject. A comparison run confirmed it. Filed as issue 1040.
 - Three earlier runs of the temporary test for the Initiative page failed, and each was reported to David before the next run [the count is reported by session, unverified: the event log has two failed runs, at 20:57:58 and 21:00:23 CST]. The causes were a missing `define mood stung` in the test's story, the `deflect to` error, and the opening question gap.
 
 ## Next Phase
 Plan complete: all ten phases are DONE and Plan Status is DONE. The plan is in `docs/work/archive/who-speaks-first/`. The work is merged.
 
-The next step recommended to David is a proposal for fixing issue 1039. The fix changes `packages/`, so it needs discussion first. Nothing from this session is deployed to sharpee.net or published to npm.
+The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. `packages/chord/src/version.ts` still says 4.4.0. After that comes ADR-422. Issue 1039 is to be closed after the push. Nothing from this session is deployed to sharpee.net or published to npm.
 
 ## Open Items
 
 ### Short Term
-- 1039: Chord: `deflect to` in an initiative row compiles, and the turn fails with an error when the row runs
+- 1039: Chord: `deflect to` in an initiative row compiles, and the turn fails with an error when the row runs (fixed in this write's changes; the issue stays open until the push)
 - 1040: Chord: a conversation opened by a question misses the first change of subject
+- 1041: Chord: `deflect to`, `then asks` and `leave` inside a block compile, and fail when the row runs
 
 ### Long Term
 - 1015: after hearing <phrase-key> stays silent for lines said outside a modeled conversation
@@ -77,13 +96,39 @@ The next step recommended to David is a proposal for fixing issue 1039. The fix 
 
 ## Files Modified
 
-**Chord** (2 files):
-- `packages/chord/src/analyzer.ts` - the wording of message 17
-- `packages/chord/tests/adr-421-who-speaks.test.ts` - the expected wording
+**Chord** (3 files):
+- `packages/chord/src/analyzer.ts` - the wording of message 17; a `deflect to` counts as a row's line
+- `packages/chord/src/version.ts` - a note on the pending change; the number has not moved
+- `packages/chord/tests/adr-421-who-speaks.test.ts` - the expected wording, and one new test
+
+**Story loader** (3 files):
+- `packages/story-loader/src/runtime/dialogue.ts` - runs a `deflect to`, and finds the topic row again when the line is said
+- `packages/story-loader/src/runtime/conversation-threads.ts` - uses the same lookup, and recognises an `on resuming` line that deflects
+- `packages/story-loader/tests/gh-1039-deflect-in-a-row.test.ts` - new, 26 tests
+
+**Character** (11 files, in `packages/character/src/`):
+- `conversation/say-line.ts` - `noteSteering`, which records the topic as discussed and as the subject
+- `conversation/scene-runtime.ts` - `steerToTopic`
+- `conversation/conversation-memory.ts` and `scene-binding.ts` - `createTraitMemoryAccess` moved from the second to the first
+- `conversation/give-line.ts`, `speech-sub-step.ts`, `reactions-sub-step.ts`, `tellers-sub-step.ts` - carry the deflection and call `noteSteering`
+- `conversation/scene-talk.ts` - one import; `conversation/index.ts` and `index.ts` export `perceivesLineOf`
+
+**World model** (4 files, in `packages/world-model/`):
+- `src/traits/character-model/character-vocabulary.ts` and `characterModelTrait.ts` - `PendingLine.deflection`, and its copy
+- `src/capabilities/scene-runtime-binding.ts` - the matching fields
+- `tests/unit/traits/character-model.test.ts` - the copy is tested
+
+**Architecture records** (2 files):
+- `docs/architecture/adrs/adr-320-conversation-and-complex-dialogue.md` - the dated note
+- `docs/architecture/chord-grammar-changes.md` - one row
+
+**Generated by the build** (4 files):
+- `packages/sharpee/docs/genai-api/character.md`, `index.md` and `world-model.md`
+- `stories/dungeo/src/version.ts` - its build date only
 
 **Website** (3 files):
 - `website/src/app/chord/guide/characters-and-conversation/conversation-threads/content.mdx` - one sentence
-- `website/src/app/chord/guide/characters-and-conversation/initiative/content.mdx` - the corrections and the new example
+- `website/src/app/chord/guide/characters-and-conversation/initiative/content.mdx` - the corrections, the new example, and `deflect to` taught again
 - `website/public/search-index.json` - generated
 
 **IDE Docs tab, generated** (3 files):
@@ -102,11 +147,13 @@ The next step recommended to David is a proposal for fixing issue 1039. The fix 
 
 ## Notes
 
-**Session duration**: about 55 minutes
+**Session duration**: about 1 hour 30 minutes
 
 **Approach**: The agent was given only the list of files, and `git blame` from `c2c744701` decided which lines were the plan's own.
 
-**Not run this session**: Dungeo's transcripts, the repository scripts suite, the testing surface suite, and a `./repokit` build. The first three last ran at `d3ebd0444` in Phase 8 and matched the baseline, which includes 10 failures in Dungeo's unit transcripts. The only package source change since then is the wording of message 17.
+**Changed after the last full run**: only the Initiative page, with the files generated from it, and the ADR-320 note, at 21:37:56 CST. The documentation tests and the website build ran again after that. The Dungeo transcripts, the PaneHost suite, the testing surface suite and the scripts suite did not.
+
+**Release note**: a draft for 5.8.4 is in the session's scratch folder, not in the repository.
 
 ---
 
@@ -118,25 +165,27 @@ The next step recommended to David is a proposal for fixing issue 1039. The fix 
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: merged to main
-- **Commits**: `cd185821c` (Phase 10), `cacf8b339` (the Sonar exclusion) and `aea931427` (the merge of PR 1038) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261225-2012-who-speaks-first.md`
+- **Commits**: `cd185821c` (Phase 10), `cacf8b339` (the Sonar exclusion), `aea931427` (the merge of PR 1038) and `b71280296` (the Initiative page) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261225-2012-who-speaks-first.md`
 
 ## Dependency/Prerequisite Check
 
 - **Prerequisites met**: Phases 1 to 9 DONE
-- **Prerequisites discovered**: PaneHost.Tests needs a toolchain that knows ADR-421's forms; `stage-adr421` is the one that does
+- **Prerequisites discovered**: PaneHost.Tests needs a toolchain that knows ADR-421's forms; `stage-adr421` is the one that does, and it was staged again at 21:34 CST with the fix for 1039
 
 ## Architectural Decisions
 
-None this session. The Sonar exclusion is a settings change, with no ADR.
+- ADR-320 (D8): `deflect to` also works where a character speaks on their own turn. It has a dated note; no new ADR was written.
+- ADR-421: a deflected line waits, and can be interrupted or asked for, like any other line.
+- The Sonar exclusion is a settings change, with no ADR.
 
 ## Mutation Audit
 
-- Files with state-changing logic modified: none. `analyzer.ts` changed only in the text of one message.
-- Tests verify actual state mutations (not just events): N/A
+- Files with state-changing logic modified: `say-line.ts` (`noteSteering`), `scene-runtime.ts` (`steerToTopic`), `dialogue.ts` (`runSpokenBody`, `runDeflection`), `characterModelTrait.ts` (the copy of a waiting line)
+- Tests verify actual state mutations (not just events): YES (evidence: `gh-1039-deflect-in-a-row.test.ts`, 26 of 26, rerun for this summary at 21:39:56 CST; its tests cover the discussed topic, the current subject and the row's own count)
 
 ## Test Coverage Delta
 
-- Tests added: 0. One expectation changed with message 17.
+- Tests added: 27, all for issue 1039 (26 in the new story-loader file, 1 in chord). One world-model test was extended, and one expectation changed with message 17.
 - Phase 10 results, all after that phase's last source and test edit at 20:18:34 CST:
   - "adr-421-who-speaks" (chord): 67 of 67 (evidence: rerun for this summary, 20:35:04 CST)
   - `pnpm exec turbo run test:ci --continue`: 74 of 74 tasks, 44 from the cache (evidence: `logs/who-speaks-first/phase10-test-ci.log`, 20:22:21 CST)
@@ -144,17 +193,30 @@ None this session. The Sonar exclusion is a settings change, with no ADR.
   - Website build: finished with its page list printed (evidence: `logs/who-speaks-first/phase10-website.log`, 20:21:09 CST)
   - PaneHost.Tests: 1,350 of 1,352 on the old toolchain, 20:30 CST, then 1,352 of 1,352 on `stage-adr421` (evidence: the eleven `logs/who-speaks-first/p10/panehost-*.txt` files, 20:34:07 CST)
 - PR 1038 at `cacf8b339`: SonarCloud and the build both passed (evidence: `gh pr checks 1038`, read 2026-12-25 21:06 CST)
-- Initiative page results, all after the page's last edit at 21:00:19 CST:
+- Initiative page results for `b71280296`, all after that version's last edit at 21:00:19 CST:
   - The page's example, played by the temporary test: 5 of 5 (evidence: event log, 21:02:15 CST)
   - Website build: exit 0 [exit code reported by session]; the log ends with its page list (evidence: `logs/who-speaks-first/initiative-website.log`, 21:02:38 CST)
   - story-loader "docs-" tests: 363 of 363 (evidence: `logs/who-speaks-first/initiative-docs.log`, 21:02:42 CST)
   - Docs tab tests: 58 of 58 (evidence: `logs/who-speaks-first/initiative-docs-tab.log`, 21:02:40 CST)
   - PaneHost.Tests: 1,352 of 1,352 on `stage-adr421` (evidence: the eleven `logs/who-speaks-first/initiative-panehost/panehost-*.txt` files, 21:04:19 CST)
   - `pnpm exec turbo run test:ci`: 74 of 74 tasks, 73 from the cache, exit 0 [reported by session, unverified; the event log has a passing test run at 21:06:31 CST without the task count]
-- Known untested areas: the exchange rows named in issue 778, and the IDE with the new wording of message 17
+- Issue 1039 results, all after the last source edit at 21:33:17 CST; the logs are in `logs/deflect-1039/final/`:
+  - `gh-1039-deflect-in-a-row.test.ts`: 26 of 26 (evidence: rerun for this summary, 21:39:56 CST)
+  - `turbo run test:ci`: 74 of 74 tasks, 13 from the cache (evidence: `turbo.txt`, 21:35:54 CST)
+  - PaneHost.Tests: 1,352 of 1,352 on the newly staged `stage-adr421` (evidence: the eleven `floors/panehost/panehost-*.txt` files, 21:37:40 CST)
+  - Story outputs: 18 compared with Phase 8's accepted ones, 0 lines moved. That includes the same 10 failures in Dungeo's unit transcripts. (evidence: `logs/who-speaks-first/compare.py` rerun for this summary, 21:40:16 CST)
+  - Scripts suite: 195 of 195 (evidence: `floors/scripts.txt`, 21:36:02 CST)
+  - Testing surface suite: 386 of 386 (evidence: `floors/surface.txt`, 21:36:02 CST)
+- After the page's last edit at 21:37:56 CST:
+  - Website build: the log ends with its page list (evidence: `website.log`, 21:38:00 CST)
+  - Docs tab tests: 58 of 58 (evidence: `docs-tab.txt`, 21:38:02 CST)
+  - story-loader "docs-" tests: 363 of 363 (evidence: `docs.txt`, 21:38:04 CST)
+  - `turbo run test:ci` before the commit: 74 of 74 tasks, 73 from the cache, exit 0 [reported by session, unverified; the event log has a passing test run at 21:39:22 CST without the task count]
+- Known untested areas: the exchange rows named in issue 778, and `deflect to`, `then asks` and `leave` inside a block (issue 1041)
 
 ---
 
 **Progressive update**: checkpoint 2026-12-25 20:35 — Phase 10 and the plan are DONE, with their evidence; the commit and the merge wait for David's word.
 **Progressive update**: checkpoint 2026-12-25 20:48 — Phase 10 is pushed and PR 1038 is open; its Sonar gate failed on `docs/work/lang-en-us-review/`, and `docs/work/**` is now excluded from Sonar.
 **Progressive update**: checkpoint 2026-12-25 21:06 — PR 1038 is merged; the Initiative page is corrected, and issues 1039 and 1040 are filed.
+**Progressive update**: checkpoint 2026-12-25 21:39 — issue 1039 is fixed and tested, issue 1041 is filed, and the next release is set as 5.8.4 with Chord 4.5.0.

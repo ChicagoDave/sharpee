@@ -211,6 +211,23 @@ export function noteTopicMove(world: WorldModel, sceneId: string, topic: string)
 }
 
 /**
+ * Bring a scene back to a subject as its speaker steers it there (`deflect
+ * to`, GH #1039). It is not a change of subject, so it does not set off the
+ * rows that wait for one.
+ *
+ * @param world - The live world
+ * @param sceneId - The scene the line was said in
+ * @param topic - The normalized topic steered to
+ */
+export function steerToTopic(world: WorldModel, sceneId: string, topic: string): void {
+  const store = readSceneStore(world);
+  const scene = store.scenes[sceneId];
+  if (!scene) return;
+  scene.currentTopic = topic;
+  writeSceneStore(world, store);
+}
+
+/**
  * Stamp — or clear — a scene's active-thread continuability snapshot
  * (ADR-320 D14; the D12 affordance surface). Written HERE because the
  * scene runtime is the store's single writer; callers (the thread

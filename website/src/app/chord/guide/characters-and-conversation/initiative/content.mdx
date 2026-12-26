@@ -33,9 +33,16 @@ Bodies use the conversation statements. `hold their tongue` is the
 explicit choice to say nothing, which is how you stop a normally talkative
 character from filling every silence. `phrase <key>` speaks a
 line, and `then asks <exchange>` opens an
-[exchange](/chord/guide/characters-and-conversation/exchanges). Do not use
-`deflect to` in an initiative row yet. It compiles, but the story stops with
-an error when the row runs.
+[exchange](/chord/guide/characters-and-conversation/exchanges).
+
+`deflect to "<topic>"` brings the talk back to one of the person's own
+topics. They say the line of that topic row, and the topic becomes the
+subject again. It counts as discussed, but not as asked. When the two are
+already on that topic, the person says nothing. To have them speak about it
+again, for example on a silence, write a `phrase` line.
+
+Write `deflect to`, `then asks` and `leave` as lines of the row itself. They
+do not work yet inside a block such as `first time` or `select`.
 
 A row's line does not always come on the turn the row runs. The person may
 have a more urgent line of their own, or have just answered the player, or
@@ -59,7 +66,7 @@ define initiative for Will Kemp
   on silence, when Will Kemp is stung:
     hold their tongue
   when the subject changes:
-    phrase kemp-goes-back-to-the-offer
+    deflect to "the offer"
   on harm, high:
     phrase kemp-on-violence
 end initiative

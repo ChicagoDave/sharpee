@@ -4,7 +4,7 @@
  * D5): it is made ready, taken off the speaker, and its goal, reaction or
  * thread moves on.
  *
- * Public interface: wordsOfLine, takeLine, moveGoalOn, letLineGo, lineNote.
+ * Public interface: wordsOfLine, takeLine, noteSteering, moveGoalOn, letLineGo, lineNote.
  * Owner context: @sharpee/character — conversation.
  */
 
@@ -15,12 +15,15 @@ import {
   type IFEntity,
   type PendingLine,
   type SaidPendingLine,
+  sceneWith,
   type WorldModel,
 } from '@sharpee/world-model';
 import { finishGoalStep } from '../goals/goal-sub-step.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
 import { createAuthorEvent } from './author-events.js';
+import { createTraitMemoryAccess, recordTopicDiscussed } from './conversation-memory.js';
 import { paramsOfLine } from './raise-line.js';
+import { steerToTopic } from './scene-runtime.js';
 
 /** Say on the author channel what became of a line that was not said at once. */
 export function lineNote(what: 'held' | 'waiting' | 'released' | 'dropped', npcId: string, line: PendingLine): ISemanticEvent {
@@ -77,6 +80,30 @@ export function takeLine(
     events.push(...(world.getSceneRuntime()?.advanceThread?.(source, npcId, sceneId) ?? []));
   }
   return events;
+}
+
+/**
+ * Record what a deflected line did to the talk (GH #1039): its topic is
+ * discussed between the two, and is the subject of their conversation. A
+ * thread keeps its own subject, because going back to it would count as a
+ * change that nobody made.
+ *
+ * @param world - The live world
+ * @param npcId - The speaker
+ * @param line - The line
+ * @param said - What was said; a line that steers nowhere records nothing
+ */
+export function noteSteering(world: WorldModel, npcId: string, { source }: PendingLine, { steersTo }: SaidPendingLine): void {
+  if (!steersTo) return;
+  const { topics, partnerId } = steersTo;
+  const memory = createTraitMemoryAccess(world);
+  for (const topic of topics) {
+    recordTopicDiscussed(memory, npcId, partnerId, topic);
+    recordTopicDiscussed(memory, partnerId, npcId, topic);
+  }
+  if (source.kind === 'thread') return;
+  const scene = sceneWith(world, npcId);
+  if (scene?.participantIds.includes(partnerId)) steerToTopic(world, scene.id, topics[0]);
 }
 
 /**

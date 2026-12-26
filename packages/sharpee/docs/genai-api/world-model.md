@@ -7336,6 +7336,17 @@ export interface PendingLine {
     priority: 'critical' | 'high' | 'medium' | 'low';
     /** The exchange a `then asks` opens after the line. */
     question?: string;
+    /**
+     * Set when a `deflect to` gave the line: the topic row that says it, by its
+     * canonical key, and whom the speaker is steering. `say` is read in that row.
+     * With `wordless` the row has no line, and `say` is the body's own: the row
+     * only opens a question or ends the conversation after it.
+     */
+    deflection?: {
+        topic: string;
+        partnerId: string;
+        wordless?: true;
+    };
     held?: {
         /** Entity ids of everyone who holds the line back; never empty. */
         by: string[];
@@ -12589,6 +12600,8 @@ export interface InitiativeSeizure {
         choice: ChosenPhrase;
         question?: string;
         priority: PendingLine['priority'];
+        /** The topic row a `deflect to` in the body took the line from. */
+        deflection?: PendingLine['deflection'];
     };
     /**
      * The exchange a `then asks`/`then invites` opens when the body has no line
@@ -12627,6 +12640,11 @@ export interface SaidPendingLine {
     openWord?: string;
     /** The speaker leaves the conversation after it. */
     leaves?: boolean;
+    /** The topic row the line came from, by every key it has, the canonical one first; present when the partner perceives the line. */
+    steersTo?: {
+        topics: string[];
+        partnerId: EntityId;
+    };
 }
 /**
  * The world's scene runtime (ADR-320 D4 — implemented by the character
@@ -12732,9 +12750,10 @@ export interface SceneRuntimeBinding {
      * @param participantId - The character whose rows answer
      * @param occasion - The live occasion
      * @param witnessedAction - For witnessed-event occasions, the committed action id
-     * @returns The row's priority when a matching row has a phrase in it; otherwise undefined
+     * @param audienceId - The occasion's principal, whom a `deflect to` would steer
+     * @returns The row's priority when a matching row would say a phrase; otherwise undefined
      */
-    reactionReady?(participantId: EntityId, occasion: SceneOccasion, witnessedAction?: string): PendingLine['priority'] | undefined;
+    reactionReady?(participantId: EntityId, occasion: SceneOccasion, witnessedAction?: string, audienceId?: EntityId): PendingLine['priority'] | undefined;
     /**
      * Choose again what a reaction's or a beat's line says (ADR-421 D4), for a
      * line that was not said on the turn its body ran. Changes nothing but the

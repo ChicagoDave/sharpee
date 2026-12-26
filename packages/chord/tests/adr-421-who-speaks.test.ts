@@ -440,6 +440,12 @@ describe('priority words', () => {
       ]);
     }
   });
+  it('is kept on a row that deflects, because the topic row says its line (GH #1039)', () => {
+    const topics = 'define topics for William\n  about "manners":\n    phrase one\nend topics\n';
+    const source = { after: topics + row('when the subject changes, high:', 'deflect to "manners"') };
+    expect(errors(source)).toEqual([]);
+    expect(person(source, 'william').initiative![0].priority).toBe('high');
+  });
   it('is kept on a row whose `phrase` line stands inside a block', () => {
     for (const body of ['first time\n      phrase one', 'select cycling\n      phrase one\n    or\n      phrase two\n    end select']) {
       expect(person({ after: row('on taking, critical:', body) }, 'william').initiative![0].priority).toBe('critical');

@@ -9585,6 +9585,7 @@ function holdsPhraseLine(body: readonly Statement[]): boolean {
   return body.some((stmt) => {
     switch (stmt.kind) {
       case 'phrase':
+      case 'deflect': // the topic row it names says its line (GH #1039)
         return true;
       case 'select-on':
         return stmt.arms.some((arm) => holdsPhraseLine(arm.body));

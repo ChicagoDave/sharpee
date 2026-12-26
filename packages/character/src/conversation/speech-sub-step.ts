@@ -33,7 +33,7 @@ import { answeredDuringCommand, clearAnsweredDuringCommand } from './conversatio
 import { recordTopicDiscussed } from './conversation-memory.js';
 import { loudnessOf, paramsOfLine, raiseLine, volumeFromColoring } from './raise-line.js';
 import { type ReadyLine, canAskNow, fileOrder, lineStanding, listenerOf, readyLinesOf, roomOf } from './ready-lines.js';
-import { letLineGo, lineNote, moveGoalOn, takeLine, wordsOfLine } from './say-line.js';
+import { letLineGo, lineNote, moveGoalOn, noteSteering, takeLine, wordsOfLine } from './say-line.js';
 import { applySceneDirectives, noteTopicMove } from './scene-runtime.js';
 import { createSceneTalk } from './scene-talk.js';
 import { readSceneStore, sceneWith } from './scene-store.js';
@@ -198,6 +198,7 @@ export function runSpeechSubStep(
     say: line.say,
     priority: line.priority,
     ...(line.question !== undefined ? { question: line.question } : {}),
+    ...(line.deflection ? { deflection: line.deflection } : {}),
   });
 
   /** Move a thread past a part that had no words, and do what else it asks. */
@@ -302,6 +303,7 @@ export function runSpeechSubStep(
     if (scene) talk.speak(scene.id, words, loudnessOf(registry, npc.id));
     else events.push(...raiseLine(ctx, words, loudnessOf(registry, npc.id)));
     events.push(...moveGoalOn(registry, npc.id, trait, line));
+    noteSteering(world, npc.id, line, said);
     if (scene) talk.applyAfterLine(scene, said);
   };
 

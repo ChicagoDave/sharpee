@@ -120,7 +120,7 @@ function linesBeforeFacts(
   const runtime = world.getSceneRuntime();
   for (const act of surface.acts) {
     if (act.actorId === npc.id || !act.perceiverIds.includes(npc.id) || !world.canSee(npc.id, act.actorId)) continue;
-    const priority = runtime?.reactionReady?.(npc.id, { kind: 'witnessed-event', eventId: act.eventId }, act.action);
+    const priority = runtime?.reactionReady?.(npc.id, { kind: 'witnessed-event', eventId: act.eventId }, act.action, act.actorId);
     if (priority) lines.push({ source: { kind: 'reaction' }, priority });
   }
   return lines;

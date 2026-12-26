@@ -202,7 +202,7 @@ export {
 // Whether someone's line is held, and what a `say` list comes to (ADR-421 D4, D6)
 export { isInterrupted } from './ready-lines.js';
 export { chooseEntry } from './choose-line.js';
-export { giveChosenLine } from './give-line.js';
+export { giveChosenLine, perceivesLineOf } from './give-line.js';
 
 // How loudly a character says a line (ADR-401 D6)
 export { loudnessOf } from './raise-line.js';

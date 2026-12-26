@@ -31,7 +31,7 @@ import type { CharacterPhaseRegistry } from '../tick-phases.js';
 import type { ConversationMemoryAccess } from './conversation-memory.js';
 import { markConversationTurn } from './conversation-marker.js';
 import { loudnessOf, raiseLine } from './raise-line.js';
-import { createTraitMemoryAccess } from './scene-binding.js';
+import { createTraitMemoryAccess } from './conversation-memory.js';
 import { applySceneDirectives, openScene, recordSceneMove } from './scene-runtime.js';
 import { readSceneStore, sceneWith } from './scene-store.js';
 

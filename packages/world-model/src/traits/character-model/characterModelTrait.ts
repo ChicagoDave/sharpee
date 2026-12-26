@@ -246,6 +246,7 @@ function copyPendingLine(line: PendingLine): PendingLine {
     source: { ...line.source },
     addressee: { ...line.addressee },
     say: { ...line.say },
+    ...(line.deflection ? { deflection: { ...line.deflection } } : {}),
     ...(line.held ? { held: { ...line.held, by: [...line.held.by] } } : {}),
   };
 }

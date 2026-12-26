@@ -166,6 +166,7 @@ export {
   isInterrupted,
   chooseEntry,
   giveChosenLine,
+  perceivesLineOf,
   // Whom a character interrupts (ADR-421) — the builder's and the loader's authored shape
   type InterruptsRule,
 } from './conversation/index.js';

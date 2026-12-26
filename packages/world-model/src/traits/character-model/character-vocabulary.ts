@@ -480,6 +480,13 @@ export interface PendingLine {
   priority: 'critical' | 'high' | 'medium' | 'low';
   /** The exchange a `then asks` opens after the line. */
   question?: string;
+  /**
+   * Set when a `deflect to` gave the line: the topic row that says it, by its
+   * canonical key, and whom the speaker is steering. `say` is read in that row.
+   * With `wordless` the row has no line, and `say` is the body's own: the row
+   * only opens a question or ends the conversation after it.
+   */
+  deflection?: { topic: string; partnerId: string; wordless?: true };
   held?: {
     /** Entity ids of everyone who holds the line back; never empty. */
     by: string[];

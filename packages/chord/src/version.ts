@@ -526,5 +526,9 @@
  * stops compiling. `IR_FORMAT` → `story language 9`: a `say` step holds a
  * list, and every initiative row has an id. The owner sets the number when
  * the next version is cut, not here. The EBNF hash is re-recorded.
+ *
+ * **Pending publish — GH #1039, 2026-12-25 (session 75ca21).** A priority
+ * word is allowed on an `initiative` row whose line comes from `deflect to`.
+ * Additive; neither `IR_FORMAT` nor the EBNF moves.
  */
 export const CHORD_LANGUAGE_VERSION = '4.4.0';
