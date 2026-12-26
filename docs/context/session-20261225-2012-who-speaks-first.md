@@ -1,13 +1,14 @@
-# Session Summary: 2026-12-25 - who-speaks-first (started 20:12 CST)
+# Session Summary: 2026-12-25 - who-speaks-first, then main (started 20:12 CST)
 
 ## Goals
 - Phase 10 of ADR-421's plan: have the plan's user-facing text read by the `language-verification` agent, and rewrite what it reports in the plan's own lines.
 - Open the pull request for the branch, and deal with its failed quality gate.
+- After the merge: check whether `on an open floor:` ever runs, and correct the guide's Initiative page.
 
 ## Phase Context
 - **Plan**: `docs/work/archive/who-speaks-first/plan.md`, "Build ADR-421, who speaks first, and who is interrupted"
 - **Phase executed**: Phase 10, "Language phase for the guide pages, the core concepts and the new Chord messages" (Medium)
-- **Tool calls used**: 132 / 250 at this write
+- **Tool calls used**: 173 / 250 at this write, for the whole session
 - **Phase outcome**: Completed under budget
 - **Out-of-scope changes** (the first two follow from the changed message; the last three are generated from the changed page):
   - out of scope: docs/work/archive/who-speaks-first/messages-phase4.md
@@ -28,9 +29,17 @@
 - Phase 10 was committed and pushed as `cd185821c`, and the plan was moved to `docs/work/archive/who-speaks-first/` in the same commit.
 
 ### Pull request 1038
-- PR #1038, from `who-speaks-first` to `main`, is open and not merged. Merging it closes 1026, 1028, 1031 and 275.
-- Its build check passed in 5m5s.
-- SonarCloud's quality gate failed on the PR at `cd185821c`. The cause and the change made for it are under Problems Found.
+- David merged PR #1038 into `main` on 2026-12-25 at 20:53 CST. The merge commit is `aea931427`.
+- Before the merge, SonarCloud's quality gate and the build both passed on `cacf8b339`. The gate had failed at `cd185821c`; the cause and the change made for it are under Problems Found.
+- Issues 1026, 1028, 1031 and 275 closed with the merge. Issues 1015 and 778 stay open.
+- This checkout moved to `main`, and the local branch `who-speaks-first` was deleted.
+
+### The Initiative page
+- `on an open floor:` was checked on the real engine and never fires. Four stories were played for 37 turns each; in the two that also had `on silence:`, `when the subject changes:` and `on harm:` rows, those rows fired. Nothing in `packages/character/src/conversation/reactions-sub-step.ts` offers that occasion. The result is in a comment on issue 778.
+- The page now says not to use `on an open floor:`, or `deflect to` in an initiative row, yet.
+- The sentence that said disposition affects who speaks is replaced: only the rows and their conditions decide.
+- The example uses only rows that were seen to fire. It was played from the page file in a temporary test, which has since been removed; the last run passed 5 of 5.
+- The website's search index and the IDE's Docs tab were rebuilt from the changed page.
 
 ## Key Decisions
 
@@ -46,22 +55,25 @@
 - The `stage-adr421` toolchain was staged before message 17 was reworded, so the IDE suite did not run against the new wording. The chord test did.
 - SonarCloud's gate failed on three conditions: duplicated new code 6.2% (limit 3%), Reliability C and Security B (A is required for both). Read from SonarCloud's public API for this summary, the findings behind them are in `docs/work/lang-en-us-review/`: both bugs, the one vulnerability, and 362 of the 363 duplicated lines (the other is in `website/src/lib/nav.ts`). That folder came in with the branch's first commit, `a56e3758b`, and is not part of ADR-421.
 - Sonar also lists maintainability findings in the package sources this branch changed. They do not fail the gate: Maintainability is A.
-- The exclusion is in the two Sonar files. Whether the gate now passes is not known until Sonar analyses the pushed commit.
+- The exclusion is in the two Sonar files, committed as `cacf8b339`. The gate passed on that commit.
+- `deflect to` in an initiative row compiles, and then the turn stops with a LoadError when the row runs. Filed as issue 1039. The defect is older than ADR-421, but it is easier to reach since the issue 275 fix, because `when the subject changes:` now fires.
+- A conversation opened by a question misses the first change of subject. A comparison run confirmed it. Filed as issue 1040.
+- Three earlier runs of the temporary test for the Initiative page failed, and each was reported to David before the next run [the count is reported by session, unverified: the event log has two failed runs, at 20:57:58 and 21:00:23 CST]. The causes were a missing `define mood stung` in the test's story, the `deflect to` error, and the opening question gap.
 
 ## Next Phase
-Plan complete: all ten phases are DONE and Plan Status is DONE. The plan is in `docs/work/archive/who-speaks-first/`. The next step is to confirm that SonarCloud's gate passes on the commit with the exclusion, then merge PR 1038 on David's word.
+Plan complete: all ten phases are DONE and Plan Status is DONE. The plan is in `docs/work/archive/who-speaks-first/`. The work is merged.
+
+The next step recommended to David is a proposal for fixing issue 1039. The fix changes `packages/`, so it needs discussion first. Nothing from this session is deployed to sharpee.net or published to npm.
 
 ## Open Items
 
 ### Short Term
-- 1026: character: a goal's say is lost, and the goal still advances, when something else seats either person earlier in the turn (fixed on this branch; merging PR 1038 closes it)
-- 1028: character: a goal's say has its speaker param only when it is said outside a conversation (fixed on this branch; merging PR 1038 closes it)
-- 1031: character: a goal's say prints "variantses" when its phrase has variants (fixed on this branch; merging PR 1038 closes it)
-- 275: Subject-change initiative occasions never fire for player-dialogue scenes (clock-mirror off-by-one) (fixed on this branch; merging PR 1038 closes it)
+- 1039: Chord: `deflect to` in an initiative row compiles, and the turn fails with an error when the row runs
+- 1040: Chord: a conversation opened by a question misses the first change of subject
 
 ### Long Term
-- 1015: after hearing <phrase-key> stays silent for lines said outside a modeled conversation (stays open after the merge)
-- 778: Chord conversations: eleven forms that compile and do not do what they say (manual chapters 27 and 28) (stays open; the Initiative page still teaches `on an open floor:`, which has not been checked)
+- 1015: after hearing <phrase-key> stays silent for lines said outside a modeled conversation
+- 778: Chord conversations: eleven forms that compile and do not do what they say (manual chapters 27 and 28) (still to decide: build the open-floor occasion, or have the compiler refuse the row; the exchange rows are still not checked)
 
 ## Files Modified
 
@@ -69,13 +81,15 @@ Plan complete: all ten phases are DONE and Plan Status is DONE. The plan is in `
 - `packages/chord/src/analyzer.ts` - the wording of message 17
 - `packages/chord/tests/adr-421-who-speaks.test.ts` - the expected wording
 
-**Website** (2 files):
+**Website** (3 files):
 - `website/src/app/chord/guide/characters-and-conversation/conversation-threads/content.mdx` - one sentence
+- `website/src/app/chord/guide/characters-and-conversation/initiative/content.mdx` - the corrections and the new example
 - `website/public/search-index.json` - generated
 
-**IDE Docs tab, generated** (2 files):
+**IDE Docs tab, generated** (3 files):
 - `tools/ide/PaneHost/Resources/docs-tab/docs-index.json`
 - `tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__conversation-threads.html`
+- `tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__initiative.html`
 
 **Sonar settings** (2 files):
 - `.sonarcloud.properties` - `docs/work/**` added to `sonar.exclusions`
@@ -88,7 +102,7 @@ Plan complete: all ten phases are DONE and Plan Status is DONE. The plan is in `
 
 ## Notes
 
-**Session duration**: about 35 minutes
+**Session duration**: about 55 minutes
 
 **Approach**: The agent was given only the list of files, and `git blame` from `c2c744701` decided which lines were the plan's own.
 
@@ -103,8 +117,8 @@ Plan complete: all ten phases are DONE and Plan Status is DONE. The plan is in `
 - **Blocker**: N/A
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
-- **Rollback Safety**: safe to revert
-- **Commits**: `cd185821c` (Phase 10, pushed) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261225-2012-who-speaks-first.md`
+- **Rollback Safety**: merged to main
+- **Commits**: `cd185821c` (Phase 10), `cacf8b339` (the Sonar exclusion) and `aea931427` (the merge of PR 1038) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261225-2012-who-speaks-first.md`
 
 ## Dependency/Prerequisite Check
 
@@ -123,16 +137,24 @@ None this session. The Sonar exclusion is a settings change, with no ADR.
 ## Test Coverage Delta
 
 - Tests added: 0. One expectation changed with message 17.
-- Results, all after the last source and test edit at 20:18:34 CST:
+- Phase 10 results, all after that phase's last source and test edit at 20:18:34 CST:
   - "adr-421-who-speaks" (chord): 67 of 67 (evidence: rerun for this summary, 20:35:04 CST)
   - `pnpm exec turbo run test:ci --continue`: 74 of 74 tasks, 44 from the cache (evidence: `logs/who-speaks-first/phase10-test-ci.log`, 20:22:21 CST)
   - Docs tab tests: 58 of 58 (evidence: `logs/who-speaks-first/phase10-docs-tab.log`, 20:22:32 CST)
   - Website build: finished with its page list printed (evidence: `logs/who-speaks-first/phase10-website.log`, 20:21:09 CST)
   - PaneHost.Tests: 1,350 of 1,352 on the old toolchain, 20:30 CST, then 1,352 of 1,352 on `stage-adr421` (evidence: the eleven `logs/who-speaks-first/p10/panehost-*.txt` files, 20:34:07 CST)
-- PR 1038 at `cd185821c`: the build check passed (evidence: `gh pr checks 1038`, read 2026-12-25 20:48 CST)
-- Known untested areas: `on an open floor:`, and the IDE with the new wording of message 17
+- PR 1038 at `cacf8b339`: SonarCloud and the build both passed (evidence: `gh pr checks 1038`, read 2026-12-25 21:06 CST)
+- Initiative page results, all after the page's last edit at 21:00:19 CST:
+  - The page's example, played by the temporary test: 5 of 5 (evidence: event log, 21:02:15 CST)
+  - Website build: exit 0 [exit code reported by session]; the log ends with its page list (evidence: `logs/who-speaks-first/initiative-website.log`, 21:02:38 CST)
+  - story-loader "docs-" tests: 363 of 363 (evidence: `logs/who-speaks-first/initiative-docs.log`, 21:02:42 CST)
+  - Docs tab tests: 58 of 58 (evidence: `logs/who-speaks-first/initiative-docs-tab.log`, 21:02:40 CST)
+  - PaneHost.Tests: 1,352 of 1,352 on `stage-adr421` (evidence: the eleven `logs/who-speaks-first/initiative-panehost/panehost-*.txt` files, 21:04:19 CST)
+  - `pnpm exec turbo run test:ci`: 74 of 74 tasks, 73 from the cache, exit 0 [reported by session, unverified; the event log has a passing test run at 21:06:31 CST without the task count]
+- Known untested areas: the exchange rows named in issue 778, and the IDE with the new wording of message 17
 
 ---
 
 **Progressive update**: checkpoint 2026-12-25 20:35 — Phase 10 and the plan are DONE, with their evidence; the commit and the merge wait for David's word.
 **Progressive update**: checkpoint 2026-12-25 20:48 — Phase 10 is pushed and PR 1038 is open; its Sonar gate failed on `docs/work/lang-en-us-review/`, and `docs/work/**` is now excluded from Sonar.
+**Progressive update**: checkpoint 2026-12-25 21:06 — PR 1038 is merged; the Initiative page is corrected, and issues 1039 and 1040 are filed.

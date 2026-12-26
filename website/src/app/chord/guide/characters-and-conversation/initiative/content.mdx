@@ -1,11 +1,11 @@
 **Initiative** is a person speaking without being spoken to. `define
 initiative for <person>` lists occasions, and each occasion says when the
-character might take the floor: `on an open floor:` when nobody is
-saying anything in particular, `on silence:` when the player declines to
-speak, `when the subject changes:` when the talk turns, and `on <act>:`
+character might speak: `on silence:` when a conversation has gone quiet,
+`when the subject changes:` when the talk turns, and `on <act>:`
 for a witnessed act. The act to use is `on harm:`, when somebody attacks
 somebody else. Other act words, such as `on taking:`, compile but the row
-never runs. The person needs at least one line
+never runs. The same is true of `on an open floor:`, so do not use it yet.
+The person needs at least one line
 of character, such as `mood calm` or a personality word. Without one the
 story does not load.
 
@@ -24,17 +24,18 @@ person has several rows that match, the first one in the file runs.
 in the conversation.
 
 Every occasion takes an optional refinement, `, when <condition>` — so
-`on an open floor, when Will Kemp is cheerful:` fires only in that mood. Whether
-a character actually seizes an occasion also reads their disposition, so
-two people with identical rows behave differently in the same room, and
-the same person behaves differently once their mood has moved.
+`on silence, when Will Kemp is cheerful:` fires only in that mood. Only the
+rows and their conditions decide whether a person speaks. To make two people
+behave differently, or one person behave differently as their mood changes,
+write that in the conditions.
 
 Bodies use the conversation statements. `hold their tongue` is the
 explicit choice to say nothing, which is how you stop a normally talkative
-character from filling every silence. `deflect to "<topic>"` changes the
-subject to one of the owner's own topic rows. `phrase <key>` speaks a
+character from filling every silence. `phrase <key>` speaks a
 line, and `then asks <exchange>` opens an
-[exchange](/chord/guide/characters-and-conversation/exchanges).
+[exchange](/chord/guide/characters-and-conversation/exchanges). Do not use
+`deflect to` in an initiative row yet. It compiles, but the story stops with
+an error when the row runs.
 
 A row's line does not always come on the turn the row runs. The person may
 have a more urgent line of their own, or have just answered the player, or
@@ -44,18 +45,21 @@ waits, with the question of a `then asks` after it. So do not write a
 statement that depends on the line having been heard, even below the
 `phrase` line.
 
-Use initiative sparingly. A character who takes every open floor becomes
+Use initiative sparingly. A character who speaks at every chance becomes
 the scene, and an authored `on silence` row in particular keeps a
 conversation alive that would otherwise have ended.
 
+In this example `stung` is the story's own mood, made with
+`define mood stung like sad, but darker`.
+
 ```chord
 define initiative for Will Kemp
-  on an open floor, when Will Kemp is cheerful:
+  on silence, when Will Kemp is cheerful:
     phrase kemp-interjects
-  on an open floor, when Will Kemp is stung:
+  on silence, when Will Kemp is stung:
     hold their tongue
   when the subject changes:
-    deflect to "the offer"
+    phrase kemp-goes-back-to-the-offer
   on harm, high:
     phrase kemp-on-violence
 end initiative
