@@ -2,6 +2,8 @@
 
 **Status**: APPROVED by David, 2026-12-25, session 8bec5d ("a": the 27 messages and the four extra checks).
 
+**Changed in Phase 10**: message 17 read "so the story cannot tell which one to say". It was rewritten after the first language reading, and David accepted the new wording on 2026-12-25, session 75ca21 ("accepted, keep the new message wording").
+
 The names in the messages are examples. The compiler puts in the author's own.
 
 ## The entry check
@@ -37,7 +39,7 @@ None of the 253 Chord sources under `stories/`, `branch-stories/` and `test-stor
 | 14 | Any other line in the list | A `say` list holds `phrase <key>` and `hold their tongue` lines, each with `when <condition>` after it if it is for one case. This line is neither: `change Alice to frightened`. |
 | 15 | Two entries with no `when` | This list already has an entry with no `when`: `alice-speaks`, at line 65. Give `alice-shrugs` a `when`, or remove one of them. |
 | 16 | An entry after the one with no `when` | `alice-speaks` has no `when`, so it must be the last entry. Move it below `alice-tries-again`. |
-| 17 | Two conditions that can both hold | `alice-answers` (line 63) and `alice-tries-again` can apply at the same time, so the story cannot tell which one to say. Change one `when` so that only one of them can be true, for example with `not`. |
+| 17 | Two conditions that can both hold | `alice-answers` (line 63) and `alice-tries-again` can apply at the same time, but only one of them can be said. Change one `when` so that only one of them can be true, for example with `not`. |
 
 In 15 to 17, a `hold their tongue` entry is named by those words. All three use the code topic rows already use, `analysis.phrase-overlap`; the messages topic rows print do not change.
 

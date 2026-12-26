@@ -3032,7 +3032,7 @@ export class Analyzer {
           `This list already has an entry with no \`when\`: ${first.name}, at line ${first.span.line}. Give ${second.name} a \`when\`, or remove one of them.`,
         defaultNotLast: (choice, _next, last) => `${choice.name} has no \`when\`, so it must be the last entry. Move it below ${last.name}.`,
         bothHold: (first, second) =>
-          `${first.name} (line ${first.span.line}) and ${second.name} can apply at the same time, so the story cannot tell which one to say. Change one \`when\` so that only one of them can be true, for example with \`not\`.`,
+          `${first.name} (line ${first.span.line}) and ${second.name} can apply at the same time, but only one of them can be said. Change one \`when\` so that only one of them can be true, for example with \`not\`.`,
       },
     );
   }

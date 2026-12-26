@@ -125,3 +125,45 @@ The session recorded ADR-421 as built and made no new design decision.
 ---
 
 **Progressive update**: session completed 2026-12-25 20:10 — Phases 8 and 9 are recorded with their evidence, and Phase 10 is left for the next session.
+
+## Activity Log (auto-captured)
+```
+[01:38:05] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20; sed -n 293,304p docs/work/who-speaks-first/pla
+[01:38:13] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[01:38:24] EDIT: File changed via Bash — docs/context/session-20261225-1937-who-speaks-first.md
+[01:42:22] TEST: Tests passed — 1352 passed 195 passed 386 passed
+[01:43:13] EDIT: File changed via Bash — docs/work/who-speaks-first/census-floor.md
+[01:52:55] EDIT: File changed via Bash — docs/work/who-speaks-first/plan.md
+[01:58:14] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/interruptions/content.mdx
+[01:58:14] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/interruptions/page.tsx
+[01:59:04] EDIT: File changed via Bash — docs/core-concepts/README.md
+[01:59:04] EDIT: File changed via Bash — packages/story-loader/tests/tmp-docs-interruptions.test.ts
+[01:59:04] EDIT: File changed via Bash — website/src/app/chord/guide/behavior/conditions/content.mdx
+[01:59:04] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/content.mdx
+[01:59:04] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/continuation-prompts/content.mdx
+[01:59:04] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/conversation-threads/content.mdx
+[01:59:04] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/goals/content.mdx
+[01:59:04] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/initiative/content.mdx
+[01:59:04] EDIT: File changed via Bash — website/src/app/chord/reference/grammar/content.mdx
+[01:59:04] EDIT: File changed via Bash — website/src/lib/nav.ts
+[02:05:30] BUILD: Build passed — mv packages/story-loader/tests/tmp-docs-interruptions.test.ts /private/tmp/claud
+[02:05:30] EDIT: File changed via Bash — docs/architecture/adrs/INDEX.md
+[02:05:30] EDIT: File changed via Bash — docs/architecture/adrs/adr-339-character-tick-sub-steps.md
+[02:05:30] EDIT: File changed via Bash — docs/architecture/adrs/adr-421-who-speaks-and-who-is-interrupted.md
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/docs-index.json
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__behavior__conditions.html
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation.html
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__continuation-prompts.html
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__conversation-threads.html
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__goals.html
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__initiative.html
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__interruptions.html
+[02:05:30] EDIT: File changed via Bash — tools/ide/PaneHost/Resources/docs-tab/pages/chord__reference__grammar.html
+[02:05:30] EDIT: File changed via Bash — website/public/chord.ebnf
+[02:05:30] EDIT: File changed via Bash — website/public/search-index.json
+[02:09:37] EDIT: File changed via Bash — docs/context/session-20261225-1936-who-speaks-first.md
+[02:11:36] TEST: Tests passed — 14 passed 156 passed
+[02:11:48] EDIT: File written — .commit-files
+[02:11:48] EDIT: File written — .commit-msg
+[02:11:53] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

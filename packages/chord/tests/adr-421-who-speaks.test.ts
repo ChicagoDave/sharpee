@@ -5,7 +5,7 @@
  *
  * Each form is asserted on the compiled story, and each mistake on its whole
  * message, because David approved the wording (2026-12-25,
- * docs/work/who-speaks-first/messages-phase4.md; the numbers in the test
+ * docs/work/archive/who-speaks-first/messages-phase4.md; the numbers in the test
  * names are that file's). Criteria 9 and 24 of ADR-421 are here whole, and
  * the compile halves of 3, 11, 15 and 21.
  */
@@ -323,7 +323,7 @@ describe('a list of phrases under `say`', () => {
   it('17: two that can both apply (criterion 15)', () => {
     const [message] = errors({ alice: 'say to the player:\n  phrase one when met\n  phrase two when Alice is interrupted' });
     expect(message).toMatch(
-      /^\[analysis\.phrase-overlap\] `one` \(line \d+\) and `two` can apply at the same time, so the story cannot tell which one to say\. Change one `when` so that only one of them can be true, for example with `not`\.$/,
+      /^\[analysis\.phrase-overlap\] `one` \(line \d+\) and `two` can apply at the same time, but only one of them can be said\. Change one `when` so that only one of them can be true, for example with `not`\.$/,
     );
   });
   it('17: whoever is interrupted need not be asked, and one person asked says nothing of another', () => {

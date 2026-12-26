@@ -4,7 +4,7 @@
 
 **Summary**: When several characters in one room have something to say on their own turns, the platform works out who speaks before any line is printed: `interrupts <person>` on a person's block holds the other's line back, everyone left speaks in the same turn by priority and then file order, one person says one line a turn, everyone with a matching row reacts to an act, a held line is said when the player asks for it or on the first turn nobody interrupts it, with a phrase of its own for each case, and `<person> is interrupted` is true while it is held.
 
-**Status**: **ACCEPTED** (David, 2026-12-25, session 85bd59: "yes", to "Do you accept ADR-421 as it stands?"). Drafted 2026-12-24, session 69ba9d. Built 2026-12-25 on the branch `who-speaks-first` (`docs/work/who-speaks-first/plan.md`). No question is open: Q-1 to Q-7 were answered by David in an interview that day, and his answers are quoted in the decisions they settle. A paper test then found nine points the draft did not settle, and David accepted its recommendations on 2026-12-25 (session 85bd59). David gave the need, the scenario and the condition's wording, quoted below. The Chord spellings and the shapes are Claude's drafting, shown to David in that session. Each decision says which is which.
+**Status**: **ACCEPTED** (David, 2026-12-25, session 85bd59: "yes", to "Do you accept ADR-421 as it stands?"). Drafted 2026-12-24, session 69ba9d. Built 2026-12-25 on the branch `who-speaks-first` (`docs/work/archive/who-speaks-first/plan.md`). No question is open: Q-1 to Q-7 were answered by David in an interview that day, and his answers are quoted in the decisions they settle. A paper test then found nine points the draft did not settle, and David accepted its recommendations on 2026-12-25 (session 85bd59). David gave the need, the scenario and the condition's wording, quoted below. The Chord spellings and the shapes are Claude's drafting, shown to David in that session. Each decision says which is which.
 
 **Date**: 2026-12-24
 
@@ -49,7 +49,7 @@
 
 ## Decision
 
-David's words are quoted where he gave them. Rulings marked "2026-12-25" are his acceptance of the nine recommendations of the paper test (`docs/work/who-speaks-first/paper-test-20261224.md`), given with the word "proceed". The wording of those is Claude's.
+David's words are quoted where he gave them. Rulings marked "2026-12-25" are his acceptance of the nine recommendations of the paper test (`docs/work/archive/who-speaks-first/paper-test-20261224.md`), given with the word "proceed". The wording of those is Claude's.
 
 **D1. Who speaks is settled before anyone speaks.** (Claude's drafting.) A character's turn runs in this order:
 
