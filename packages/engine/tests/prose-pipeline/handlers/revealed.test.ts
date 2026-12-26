@@ -59,48 +59,14 @@ describe('handleRevealed', () => {
     expect(blocks[0].content[0]).toContain('the wooden chest');
   });
 
-  it('should fall back to built-in formatting when provider echoes key', () => {
-    const provider = makeProvider({});
+  it('prints nothing when no text is given for it, and never a sentence of its own', () => {
     const event = makeEvent('if.event.revealed', {
       containerName: 'wooden chest',
-      items: [
-        { entityId: 'sword', name: 'a gleaming sword' },
-        { entityId: 'key', name: 'a rusty key' },
-      ],
+      items: [{ entityId: 'sword', name: 'a gleaming sword' }],
     });
 
-    const blocks = handleRevealed(event, makeContext(provider));
-
-    expect(blocks).toHaveLength(1);
-    const text = blocks[0].content[0] as string;
-    expect(text).toContain('wooden chest');
-    expect(text).toContain('a gleaming sword');
-    expect(text).toContain('a rusty key');
-  });
-
-  it('should use entityId as fallback name when item name is missing', () => {
-    const event = makeEvent('if.event.revealed', {
-      containerName: 'box',
-      items: [{ entityId: 'mystery-item' }],
-    });
-
-    const blocks = handleRevealed(event, makeContext());
-
-    expect(blocks).toHaveLength(1);
-    const text = blocks[0].content[0] as string;
-    expect(text).toContain('mystery-item');
-  });
-
-  it('should use "it" when containerName is missing', () => {
-    const event = makeEvent('if.event.revealed', {
-      items: [{ entityId: 'coin', name: 'a gold coin' }],
-    });
-
-    const blocks = handleRevealed(event, makeContext());
-
-    expect(blocks).toHaveLength(1);
-    const text = blocks[0].content[0] as string;
-    expect(text).toContain('Inside the it');
+    expect(handleRevealed(event, makeContext(makeProvider({})))).toEqual([]);
+    expect(handleRevealed(event, makeContext())).toEqual([]);
   });
 
   it('should return empty when no message, no provider match, and no items', () => {

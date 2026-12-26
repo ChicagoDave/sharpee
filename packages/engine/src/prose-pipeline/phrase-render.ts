@@ -90,7 +90,9 @@ export interface PhrasebookResolution {
  *   — unless the emitter bound one already — so the provider renders the
  *   `{You}` family in the actor's own person. Absent for actorless events.
  * @returns the realized blocks re-keyed to `blockKey`, or `null` when the message
- *   id is not registered (the caller applies its inline-text fallback)
+ *   id is not registered or its own text cannot be printed (the caller applies
+ *   its inline-text fallback). An override that cannot be printed gives way to
+ *   the registered text, with a warning (ADR-422 D7).
  */
 /**
  * The event data fields a block's `source.facts` carries (ADR-333 D1 as
@@ -130,6 +132,7 @@ export function renderViaPhrase(
   // some book covers and the story does not define (story-beats-book is
   // decided at load), so a hit here can never shadow story text.
   let bookHit: PhrasebookResolution | null = null;
+  const ownParams = params;
   if (typeof context.world?.evaluate === 'function' && typeof lp.renderTemplate === 'function') {
     const resolved = context.world.evaluate(phrasebookTemplateKey(messageId)) as PhrasebookResolution | undefined;
     if (resolved && typeof resolved.template === 'string') {
@@ -139,16 +142,19 @@ export function renderViaPhrase(
   }
   // Unregistered id: events carry a messageId for semantic association even when
   // no template exists; let the caller fall back to inline data.message/text.
-  if (!bookHit && lp.getTemplate!(messageId) === undefined) {
+  const registered = lp.getTemplate!(messageId) !== undefined;
+  if (!bookHit && !registered) {
     return null;
   }
   // ADR-328 D4: bind the acting entity under the reserved actor key. The
   // entity→phrase bridge is the render world's (ADR-194 seam); a world-less
   // context has no bridge and the message renders in the player's voice.
+  let actorBinding: Record<string, unknown> = {};
   if (actorId !== undefined && params[ACTOR_PARAM_KEY] === undefined) {
     const actor = context.makeRenderContext!({}).world.nounPhraseFor?.(actorId);
-    if (actor) params = { ...params, [ACTOR_PARAM_KEY]: actor };
+    if (actor) actorBinding = { [ACTOR_PARAM_KEY]: actor };
   }
+  params = { ...params, ...actorBinding };
   const ctx = context.makeRenderContext!(params);
 
   // ADR-195 S2: stage any pre-built slot contributions the emitter attached to
@@ -168,18 +174,32 @@ export function renderViaPhrase(
       }
     }
   }
-  let blocks;
-  try {
-    blocks = bookHit
-      ? lp.renderTemplate!(bookHit.template, params, ctx)
-      : lp.renderMessage!(messageId, params, ctx);
-  } catch (e) {
-    // A template that fails to parse at render time (unbound param, bad syntax)
-    // is an authoring error — warn and degrade to the caller's inline fallback
-    // rather than letting it abort the whole turn's prose.
-    // eslint-disable-next-line no-console
-    console.warn(`[phrase] renderMessage("${messageId}") failed: ${(e as Error).message}`);
-    return null;
+  let blocks: ITextBlock[] | undefined;
+  if (bookHit) {
+    try {
+      blocks = lp.renderTemplate!(bookHit.template, params, ctx);
+    } catch (e) {
+      // The story's own text for this message cannot be printed. The player
+      // reads the registered text, and never a blank turn (ADR-422 D7).
+      // eslint-disable-next-line no-console
+      console.warn(`[phrase] the ${bookHit.book} text of "${messageId}" cannot be printed: ${(e as Error).message}`);
+      if (!registered) return null;
+    }
+  }
+  if (!blocks) {
+    try {
+      // Without a book hit `params` and `ctx` are the message's own; after a
+      // failed one its extra bindings are left out.
+      const own = bookHit ? { ...ownParams, ...actorBinding } : params;
+      blocks = lp.renderMessage!(messageId, own, bookHit ? context.makeRenderContext!(own) : ctx);
+    } catch (e) {
+      // A template that fails to parse at render time (unbound param, bad syntax)
+      // is an authoring error — warn and degrade to the caller's inline fallback
+      // rather than letting it abort the whole turn's prose.
+      // eslint-disable-next-line no-console
+      console.warn(`[phrase] renderMessage("${messageId}") failed: ${(e as Error).message}`);
+      return null;
+    }
   }
   // ADR-333 D1: every realized block names the message it was rendered
   // from — the id the caller asked for, whether the registry or a

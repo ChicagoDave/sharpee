@@ -100,8 +100,8 @@
 - **Files**: `packages/story-loader/src/message-alias-map.ts`, `packages/story-loader/tests/message-alias-map.test.ts`, `packages/story-loader/tests/override-reach.test.ts` (new), `packages/chord/src/message-alias-catalog.ts`, `packages/chord/src/message-contract-table.ts`, `packages/chord/src/analyzer.ts`, `tools/repokit/src/commands/aliases.ts`, `packages/engine/src/prose-pipeline/`, `packages/engine/src/turn/render-prose.ts`, `packages/engine/tests/`, `packages/devkit/src/commands/play.ts`, `packages/lang-en-us/CLAUDE.md`, `test-stories/typesetter/` (new), `test-stories/typesetter/typesetter.test-set.md` (new), `test-stories/README.md`
 - **Exit state**: AC-12 and AC-13 pass. `./repokit aliases --check` is clean. The engine, story-loader, chord and devkit suites pass. The Dungeo walkthrough chain passes with the same count as before the phase; a line that moves stops the phase for a ruling.
 - **Demonstration**: The story-loader suite (pnpm --filter '@sharpee/story-loader' test) passes, with override-reach and message-alias-map run against the real engine and the real package. `./repokit aliases --check` exits 0. After `./repokit build dungeo`, `node dist/cli/sharpee.js --test --chain stories/dungeo/walkthroughs/wt-*.transcript` passes with the count recorded before the phase. The Demonstrated line names both counts.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-26)
+- **Demonstrated**: 2026-12-26, session 5d5d84. The story-loader suite passes (2,015), with `override-reach` (AC-13) playing the typesetter story on the real engine with and without its overrides, and `message-alias-map` (AC-12) reading the real package: every message has a name but the 34 of R-3, which are listed by id. `./repokit aliases --check` exits 0, with 1,065 names. After `./repokit build dungeo`, Dungeo's walkthrough chain passes at 949, the count recorded before the phase (949, session e29bed). Engine 969, devkit 284, chord 2,294, lang-en-us 603, stdlib 2,067, `pnpm test:scripts` 195. Four names were added to the 176, because the engine held more English than R-8 lists: `banner-story-version`, `banner-story-version-built`, `banner-author` and `implicit-take`; David approved them ("a", 2026-12-26). `scripts/generate-chord-appendices.cjs` now takes a message that is no action's, brought forward from Phase 5. Issue 1050 is filed: golden recordings find the build-date line by its English words. [verified: `turbo run test:ci` 2026-12-26 06:30 to 06:32, after the last code or test edit at 06:26: 74 of 74 tasks (29 cached), story-loader 2,015, engine 969, devkit 284, chord 2,294, lang-en-us 603, stdlib 2,067; `./repokit aliases --check` exit 0, run again by the summary writer at 06:32, 1,065 names counted in the map; Dungeo chain 949 passed, log of 06:25, and test:scripts 195, log of 06:25, both after the last source edit at 06:24]
+- **Status**: DONE
 
 ### Phase 4: The contract held to the platform: the recording test (D11, last bullet)
 - **Tier**: Medium
@@ -116,7 +116,7 @@
 - **Exit state**: AC-29 passes. Its list of never-printed messages matches the census of Phase 1, or each difference is explained in the phase's work summary.
 - **Demonstration**: The story-loader suite passes with contract-recording. Run once with a fixture contract entry that states a variable no action gives, it fails and names that message. The Demonstrated line records the number of messages printed and never printed.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-26)
 
 ### Phase 5: The sharpee tool's side: the catalog, the preview and the override check
 - **Tier**: Large

@@ -101,8 +101,9 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
       // The parser's seat questions and failure sentences (ADR-387 D3): the
       // parse error carries the id and its params (verb, noun, slot); the
       // `.noVerb` and `.noNoun` ids are the same failure with nothing to name.
-      // The clarification query renders missingObject and missingIndirect;
-      // the command-failed path renders the rest by its own core ids today.
+      // The clarification query renders missingObject and missingIndirect, and
+      // the command-failed path the scope violations. The rest never print: the
+      // command executor drops the parser's id, and a core id prints instead.
       'parser.error.noInput': "I beg your pardon?",
       'parser.error.unknownVerb': 'I don\'t know the verb "{verbatim:verb}".',
       'parser.error.unknownVerb.noVerb': "I don't understand that sentence.",
@@ -139,6 +140,12 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
       'if.room.description_body': '{verbatim:description}{slot:detail}{slot:here}',
       // Game lifecycle messages
       'game.started.banner': "{verbatim:title}\nBy {verbatim:author}\n\nType HELP for instructions.",
+      // The banner's lines that are not the story's own words
+      'game.banner.story_version': "Story v{verbatim:version}",
+      'game.banner.story_version_built': "Story v{verbatim:version} (built {verbatim:buildDate})",
+      'game.banner.author': "By {verbatim:author}",
+      // Ahead of a command that had to pick the thing up first
+      'if.implicit_take': "(first taking {the item})",
       // Platform prompt (ADR-137)
       'if.platform.prompt': '> ',
       // The prompt once the story has ended (ADR-347 D3a). The engine

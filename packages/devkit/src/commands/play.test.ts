@@ -128,10 +128,10 @@ describe('sharpee play: the opening and the ending (GH #704)', () => {
   afterAll(() => rmSync(openingDir, { recursive: true, force: true }));
 
   /** Play the story with the given piped lines; returns everything console.log printed. */
-  async function play(lines: string[]): Promise<string> {
+  async function play(lines: string[], dir = openingDir): Promise<string> {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     try {
-      const code = await runPlayCommand([openingDir], {
+      const code = await runPlayCommand([dir], {
         input: Readable.from(lines),
         output: new PassThrough(),
         isTTY: false,
@@ -192,6 +192,53 @@ describe('sharpee play: the opening and the ending (GH #704)', () => {
     expect(afterLook).toContain('The story has ended');
     expect(out).not.toContain('executeTurn');
     expect(out).not.toContain("'stopped'");
+  }, 60_000);
+
+  it("says it in the story's own words when the story overrides the line (ADR-422 D7)", async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'devkit-play-ended-'));
+    try {
+      writeFileSync(join(dir, 'short-night.story'), `${OPENING_STORY}\noverride message prompt-ended\n  The night is over.\nend override\n`);
+      const out = await play(['read note\n', 'look\n'], dir);
+
+      expect(out.split('The night is over.').length - 1).toBe(2);
+      expect(out.slice(out.indexOf('> look'))).toContain('The night is over.');
+      expect(out).not.toContain('The story has ended');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60_000);
+
+  /** Play in a terminal, and give what it showed, without its cursor codes. */
+  async function playInTerminal(overrides: string): Promise<string> {
+    const dir = mkdtempSync(join(tmpdir(), 'devkit-play-terminal-'));
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      writeFileSync(join(dir, 'short-night.story'), `${OPENING_STORY}${overrides}`);
+      const input = new PassThrough();
+      const output = new PassThrough();
+      let shown = '';
+      output.on('data', (chunk: Buffer) => { shown += chunk.toString(); });
+      for (const line of ['wait', 'read note', 'look', '/quit']) input.write(`${line}\n`);
+      expect(await runPlayCommand([dir], { input, output, isTTY: true })).toBe(0);
+      return shown.replace(/\x1b\[[0-9;]*[A-Za-z]/g, '');
+    } finally {
+      log.mockRestore();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  it('shows the platform\'s prompts in a terminal', async () => {
+    const shown = await playInTerminal('');
+    expect(shown.split('\n> ').length - 1).toBe(2);
+    expect(shown.split('\n[The story has ended. RESTART, RESTORE or UNDO] ').length - 1).toBe(2);
+  }, 60_000);
+
+  it('shows the story\'s prompts in a terminal, each text in its turn, and keeps the ended line for a refused command', async () => {
+    const shown = await playInTerminal(
+      '\noverride message prompt, cycling\n  One?\nor\n  Two?\nend override\n\noverride message prompt-ended, cycling\n  Over one.\nor\n  Over two.\nend override\n',
+    );
+    expect(shown.match(/One\? |Two\? |Over one\. |Over two\. /g)).toEqual(['One? ', 'Two? ', 'Over one. ', 'Over one. ']);
+    expect(shown).not.toContain('\n> ');
   }, 60_000);
 });
 

@@ -4834,7 +4834,7 @@ export class Analyzer {
     if (!MESSAGE_OVERRIDE_ALIASES.has(alias)) {
       this.diagnostics.error(
         'analysis.unknown-message-alias',
-        `\`${alias}\` is not a standard-action message alias${this.suggestText(alias, [...MESSAGE_OVERRIDE_ALIASES])}.`,
+        `\`${alias}\` is not the name of a message a story can override${this.suggestText(alias, [...MESSAGE_OVERRIDE_ALIASES])}.`,
         span,
       );
       return;

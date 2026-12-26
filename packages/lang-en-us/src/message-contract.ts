@@ -80,6 +80,14 @@ export const ENGLISH_MESSAGE_CONTRACT: Readonly<Record<string, MessageContractEn
   // game.started
   'game.started.banner': { title: 'text optional', author: 'text optional' },
 
+  // game.banner
+  'game.banner.story_version': { version: 'text required' },
+  'game.banner.story_version_built': { version: 'text required', buildDate: 'text optional' },
+  'game.banner.author': { author: 'text required' },
+
+  // if.implicit_take
+  'if.implicit_take': { item: 'optional' },
+
   // if.platform
   'if.platform.prompt': {},
   'if.platform.prompt.ended': {},

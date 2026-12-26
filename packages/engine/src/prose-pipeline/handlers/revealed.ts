@@ -2,9 +2,11 @@
  * Revealed event handler.
  *
  * Handles `if.event.revealed` — fired when items become visible inside
- * a container. Pulls a direct message/text payload first, then tries
- * the language provider keyed on event type, then falls back to a
- * built-in "Inside the {container} you see {items}." formatter.
+ * a container. The event the opened-revealed chain makes carries looking's
+ * container line as its message id (GH #245), so the pipeline prints it on
+ * the domain-message path before it gets here. What is left for this handler
+ * is an event with its own text, or a story that gives a text for the event
+ * type itself. It holds no sentence of its own.
  *
  * Public interface: `handleRevealed`. Used by the pipeline's
  * event-type dispatch.
@@ -20,6 +22,7 @@ import { BLOCK_KEYS } from '@sharpee/text-blocks';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { HandlerContext, ChainableEventData } from './types.js';
 import { createBlocks } from '../assemble.js';
+import { renderLine } from '../phrase-render.js';
 
 interface RevealedEventData extends ChainableEventData {
   containerId?: string;
@@ -49,38 +52,15 @@ export function handleRevealed(
     }
   }
 
-  // A message id with phrase params renders through the language layer
-  // (GH #245: the opened-revealed chain sends looking's container line).
-  const keyed = data as RevealedEventData & { messageId?: string; params?: Record<string, unknown> };
-  if (keyed.messageId && context.languageProvider) {
-    const message = context.languageProvider.getMessage(keyed.messageId, keyed.params ?? {});
-    if (message && message !== keyed.messageId) {
-      return createBlocks(BLOCK_KEYS.ACTION_RESULT, message);
-    }
-  }
-
-  if (context.languageProvider) {
-    const message = context.languageProvider.getMessage(event.type, {
+  return renderLine(
+    context,
+    event.type,
+    {
       containerId: data.containerId,
       containerName: data.containerName,
       container: data.containerName,
       items: data.items,
-    });
-
-    if (message && message !== event.type) {
-      return createBlocks(BLOCK_KEYS.ACTION_RESULT, message);
-    }
-  }
-
-  if (data.items && data.items.length > 0) {
-    const itemNames = data.items
-      .map((item) => item.name ?? item.messageId ?? item.entityId)
-      .join(', ');
-
-    const container = data.containerName ?? 'it';
-    const text = `Inside the ${container} you see ${itemNames}.`;
-    return createBlocks(BLOCK_KEYS.ACTION_RESULT, text);
-  }
-
-  return [];
+    },
+    BLOCK_KEYS.ACTION_RESULT,
+  );
 }

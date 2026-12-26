@@ -3,7 +3,8 @@
  *
  * Produces the "(first taking the X)" line that prefaces an action
  * the parser auto-promoted (e.g. "READ BOOK" when the player isn't
- * holding the book yet).
+ * holding the book yet). The sentence is the language package's
+ * `if.implicit_take`; the handler names the thing.
  *
  * Public interface: `handleImplicitTake`. Used by the pipeline's
  * event-type dispatch.
@@ -17,8 +18,9 @@
 import type { ITextBlock } from '@sharpee/text-blocks';
 import { BLOCK_KEYS } from '@sharpee/text-blocks';
 import type { ISemanticEvent } from '@sharpee/core';
+import type { NounPhrase } from '@sharpee/if-domain';
 import type { HandlerContext } from './types.js';
-import { createBlock } from '../assemble.js';
+import { renderLine } from '../phrase-render.js';
 
 interface ImplicitTakeData {
   itemName?: string;
@@ -26,9 +28,10 @@ interface ImplicitTakeData {
 
 export function handleImplicitTake(
   event: ISemanticEvent,
-  _context: HandlerContext,
+  context: HandlerContext,
 ): ITextBlock[] {
   const data = event.data as ImplicitTakeData;
-  const itemName = data?.itemName || 'something';
-  return [createBlock(BLOCK_KEYS.ACTION_RESULT, `(first taking the ${itemName})`)];
+  if (!data?.itemName) return [];
+  const item: NounPhrase = { kind: 'noun', name: data.itemName, number: 'singular', articleType: 'definite' };
+  return renderLine(context, 'if.implicit_take', { item }, BLOCK_KEYS.ACTION_RESULT);
 }

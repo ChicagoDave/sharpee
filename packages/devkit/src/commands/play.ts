@@ -13,8 +13,8 @@
  * await and lost every queued line to the close event.
  *
  * The opening (GH #704, ADR-404): the engine runs it, and the REPL prints its
- * packets in the order they arrive, which is the story's order. Once the
- * story has an ending the prompt is the language layer's ended line, and a
+ * packets in the order they arrive, which is the story's order. The prompt is
+ * the engine's, so once the story has an ending it is the ended line, and a
  * command the stopped engine refuses prints that line, not the engine's error.
  *
  * Public interface: runPlayCommand(rest, io?) → process exit code (resolves
@@ -31,9 +31,8 @@ import { loadAuthorGame } from '../standalone/author-game.js';
 import { lookupStory } from '../registry.js';
 
 const USAGE = 'usage: sharpee play [name|path]';
-const PLAYING_PROMPT = '\n> ';
-/** The language layer's prompt for a story that has ended (ADR-347 D3a). */
-const ENDED_PROMPT_MESSAGE = 'if.platform.prompt.ended';
+/** The prompt until the engine has given one. */
+const FIRST_PROMPT = '> ';
 
 /** Whether a captured `banner` channel value is the banner record. */
 function isBannerData(value: LoadedGame['lastChannelValues'][string][number]): value is BannerData {
@@ -73,9 +72,22 @@ function openingText(game: LoadedGame): string {
   return parts.join('\n\n');
 }
 
-/** The ended-story line, as the language layer words it, without its trailing space. */
-function endedLine(game: LoadedGame): string {
-  return game.engine.getLanguageProvider().getMessage(ENDED_PROMPT_MESSAGE).trimEnd();
+/**
+ * The prompt the engine gave with these channel values: the story's own when
+ * it overrides it (ADR-422 D7), and the ended line on the turn the story ends
+ * (ADR-347 D3a).
+ *
+ * @param values a command's channel values, or an opening packet's
+ * @returns the prompt with its trailing space, or undefined when none was given
+ */
+function promptIn(values: LoadedGame['lastChannelValues']): string | undefined {
+  const prompt = (values['prompt'] ?? []).at(-1);
+  return typeof prompt === 'string' ? prompt : undefined;
+}
+
+/** The prompt the story's opening left the player at. */
+function openingPrompt(game: LoadedGame): string | undefined {
+  return game.openingPackets.map((packet) => promptIn(packet.channelValues)).filter((prompt) => prompt !== undefined).at(-1);
 }
 
 /**
@@ -121,7 +133,7 @@ export async function runPlayCommand(
   console.log(`Loading story from: ${dir}`);
   let game;
   try {
-    game = await loadAuthorGame(dir);
+    game = await loadAuthorGame(dir, { channels: ['prompt'] });
   } catch (error) {
     console.error(`Error loading story: ${error instanceof Error ? error.message : error}`);
     return 3;
@@ -136,20 +148,23 @@ export async function runPlayCommand(
   if (opening) console.log(opening);
   let openingShown = game.openingPackets;
 
+  // The engine's prompt, kept: a command the stopped engine refuses gives none.
+  let prompt = openingPrompt(game) ?? FIRST_PROMPT;
+
   // A TTY gets the prompt echoed by readline; a pipe gets the command echoed
   // (`> north`) so the transcript reads as a play session.
   const rl = readline.createInterface({
     input: io.input,
     output: io.isTTY ? io.output : undefined,
     terminal: io.isTTY === true,
-    prompt: PLAYING_PROMPT,
+    prompt: `\n${prompt}`,
   });
   // Whether the last turn left the story ended. A TTY reads it off the
   // prompt; a pipe has no prompt, so it is told once, on the turn it ends.
   let ended = false;
   const showPrompt = (): void => {
     if (!io.isTTY) return;
-    rl.setPrompt(ended ? `\n${endedLine(game)} ` : PLAYING_PROMPT);
+    rl.setPrompt(`\n${prompt}`);
     rl.prompt();
   };
   showPrompt();
@@ -164,18 +179,20 @@ export async function runPlayCommand(
       try {
         const output = await game.executeCommand(trimmed);
         const endedNow = game.world.getEnding() !== undefined;
+        prompt = promptIn(game.lastChannelValues) ?? prompt;
         if (endedNow && game.lastError !== undefined) {
           // The stopped engine refused the command; its error names engine
           // internals, so the player reads the ended line in its place.
-          console.log(endedLine(game));
+          console.log(prompt.trimEnd());
         } else {
           console.log(output);
-          if (endedNow && !ended && !io.isTTY) console.log(`\n${endedLine(game)}`);
+          if (endedNow && !ended && !io.isTTY) console.log(`\n${prompt.trimEnd()}`);
         }
         // A RESTART rebooted the game, and the new game's opening follows.
         if (game.openingPackets !== openingShown) {
           openingShown = game.openingPackets;
           console.log(`\n${openingText(game)}`);
+          prompt = openingPrompt(game) ?? prompt;
         }
         ended = endedNow;
       } catch (error) {

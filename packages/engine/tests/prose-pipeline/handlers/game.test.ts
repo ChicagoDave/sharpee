@@ -5,6 +5,9 @@
  * `buildBannerBlocks`. One block per semantically-classed piece; no
  * single multi-line template resolution.
  *
+ * The version line and the byline are the English package's, printed through
+ * the function that applies a story's override (ADR-422 D7).
+ *
  * @see ADR-097 IGameEvent Deprecation
  * @see ADR-174 §Engine-internal prose pipeline
  * @see packages/engine/src/prose-pipeline/handlers/banner.ts
@@ -12,7 +15,26 @@
 
 import { describe, it, expect } from 'vitest';
 import { handleGameStarted } from '../../../src/prose-pipeline/handlers/game';
-import { makeEvent, makeProvider, makeContext } from '../test-helpers';
+import { EnglishLanguageProvider } from '@sharpee/lang-en-us';
+import { createRenderContextFactory, createRenderWorld, type WorldModelLike } from '../../../src/prose-pipeline/render-context';
+import { phrasebookTemplateKey } from '../../../src/prose-pipeline/phrase-render';
+import type { HandlerContext } from '../../../src/prose-pipeline/handlers/types';
+import { makeEvent, makeProvider } from '../test-helpers';
+
+/** The English package, and a world that answers for the overrides given. */
+function makeContext(languageProvider: HandlerContext['languageProvider'] = new EnglishLanguageProvider(), overrides: Record<string, string> = {}): HandlerContext {
+  const world = {
+    getEntity: () => undefined,
+    getContents: () => [],
+    getContainingRoom: () => undefined,
+    hasPlayerCharacter: false,
+    evaluate: (key: string) => {
+      const id = Object.keys(overrides).find((known) => key === phrasebookTemplateKey(known));
+      return id === undefined ? undefined : { book: 'message-override', key: id, template: overrides[id] };
+    },
+  } as unknown as WorldModelLike;
+  return { languageProvider, world, makeRenderContext: createRenderContextFactory(createRenderWorld(world), {}, { person: 'second' }) };
+}
 
 describe('handleGameStarted', () => {
   it('emits structured banner pieces with semantic classNames', () => {
@@ -59,6 +81,34 @@ describe('handleGameStarted', () => {
     const blocks = handleGameStarted(event, makeContext());
     const versionBlock = blocks.find((b) => b.className === 'story-version');
     expect(versionBlock?.content[0]).toBe('Story v1.0 (built 2026-04-11)');
+  });
+
+  it('prints a story\'s own version line and byline, in their places', () => {
+    const story = { title: 'Dungeon', author: 'Dave', version: '1.0', id: 'test', buildDate: '2026-04-11T12:00:00Z' };
+    const overrides = {
+      'game.banner.story_version': 'Edition {verbatim:version}',
+      'game.banner.story_version_built': 'Edition {verbatim:version}, {verbatim:buildDate}',
+      'game.banner.author': 'Written by {verbatim:author}',
+    };
+    const lines = (data: Record<string, unknown>) =>
+      handleGameStarted(makeEvent('game.started', { story: data }), makeContext(undefined, overrides))
+        .filter((b) => b.className === 'story-version' || b.className === 'author-list')
+        .map((b) => [b.key, b.className, b.content.join('')]);
+
+    expect(lines(story)).toEqual([
+      ['game.banner', 'story-version', 'Edition 1.0, 2026-04-11'],
+      ['game.banner', 'author-list', 'Written by Dave'],
+    ]);
+    expect(lines({ ...story, buildDate: undefined })[0]).toEqual(['game.banner', 'story-version', 'Edition 1.0']);
+  });
+
+  it('keeps every paragraph of an overridden line in its one block', () => {
+    const blocks = handleGameStarted(
+      makeEvent('game.started', { story: { title: 'Dungeon', version: '1.0', id: 'test' } }),
+      makeContext(undefined, { 'game.banner.story_version': 'Edition {verbatim:version}.\n\nSecond printing.' }),
+    ).filter((b) => b.className === 'story-version');
+
+    expect(blocks.map((b) => b.content.join(''))).toEqual(['Edition 1.0. Second printing.']);
   });
 
   it('emits one author-list block per credits[] entry', () => {

@@ -41,14 +41,17 @@ export interface BootedTurns {
  * @param source - Chord source
  * @param seed - The story's and the engine's session seed
  * @param importResolver - resolves the source's imports, when it has any
+ * @param beforeStart - what to do to the story before the engine installs and starts it
  * @returns The engine, the story, its world and player, and a per-turn driver
  */
 export async function bootTurns(
   source: string,
   seed = 7,
   importResolver?: (path: string) => string | null,
+  beforeStart?: (story: ChordStory) => void,
 ): Promise<BootedTurns> {
   const story = createStory(compileSource(source, importResolver), { seed });
+  beforeStart?.(story);
   const world = new WorldModel();
   const language = new EnglishLanguageProvider();
   const parser = new EnglishParser(language, { world });

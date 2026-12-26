@@ -2,7 +2,7 @@
  * aliases.test.ts — the alias-catalog derivation's contracts.
  *
  * Covers: row extraction from the curated map's source (real file and a
- * fabricated one), the derived module's shape (table order kept, one action
+ * fabricated one), the derived module's shape (table order kept, one group
  * comment per run of rows, names only), the freshness gate against the real
  * committed catalog, and the gate's failure when a row is added to the map
  * without regenerating.
@@ -69,6 +69,20 @@ describe('readAliasMap — rows from the curated map source', () => {
     expect(rows.slice(0, 3).map((r) => r.alias)).toEqual(['taking-taken', 'taking-no-target', 'going-went']);
   });
 
+  it('reads a message that is no action\'s, and groups it by the first words of its id', () => {
+    const root = fabricatedRoot([
+      ['sound-taking-presence-only', 'sound.heard.if.action.taking.presence-only'],
+      ['parser-missing-object-no-verb', 'parser.error.missingObject.noVerb'],
+      ['save-completed', 'platform.save_completed'],
+    ]);
+    expect(readAliasMap(root).slice(0, 3).map((r) => r.id)).toEqual([
+      'sound.heard.if.action.taking.presence-only', 'parser.error.missingObject.noVerb', 'platform.save_completed',
+    ]);
+    const { source, groups } = generateAliasCatalogModule(root);
+    expect(source).toContain("  // sound.heard\n  'sound-taking-presence-only',\n  // parser.error\n  'parser-missing-object-no-verb',\n  // platform\n  'save-completed',\n");
+    expect(groups).toBe(4);
+  });
+
   it('refuses an alias listed twice', () => {
     const root = fabricatedRoot([
       ['taking-taken', 'if.action.taking.taken'],
@@ -79,13 +93,13 @@ describe('readAliasMap — rows from the curated map source', () => {
 });
 
 describe('generateAliasCatalogModule — the names-only set', () => {
-  it('emits one action comment per run of rows and no dotted ids', () => {
+  it('emits one group comment per run of rows and no dotted ids', () => {
     const root = fabricatedRoot([
       ['taking-taken', 'if.action.taking.taken'],
       ['taking-no-target', 'if.action.taking.no_target'],
       ['going-went', 'if.action.going.went'],
     ]);
-    const { source, aliases, actions } = generateAliasCatalogModule(root);
+    const { source, aliases, groups } = generateAliasCatalogModule(root);
     const lines = source.split('\n');
     const start = lines.indexOf('export const MESSAGE_OVERRIDE_ALIASES: ReadonlySet<string> = new Set([');
     expect(start).toBeGreaterThan(0);
@@ -99,8 +113,8 @@ describe('generateAliasCatalogModule — the names-only set', () => {
     ]);
     expect(source).not.toContain('if.action.taking.taken');
     expect(aliases).toBe(503);
-    expect(actions).toBe(3);
-    expect(source).toContain('503 aliases across 3 actions');
+    expect(groups).toBe(3);
+    expect(source).toContain('503 aliases in 3 groups');
   });
 });
 

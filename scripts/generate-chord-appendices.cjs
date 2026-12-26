@@ -532,12 +532,12 @@ ${table(['Preset', ...dimensions.map(([name]) => code(name))], presetRows)}`;
   return { md, count, sourceCount, unit: 'rows', source: 'CHARACTER_MANIFEST lists, dimensions and presets' };
 }
 
-/** Appendix F: every overridable message, grouped by action, alias beside default text. */
+/** Appendix F: every overridable message, grouped by action or by the start of its id, alias beside default text. */
 function buildAppendixF(catalog, chord, pin) {
   const groups = new Map();
   for (const message of catalog.messages) {
-    const match = /^if\.action\.([a-z_]+)\./.exec(message.id);
-    invariant(match, `a message id outside if.action.*: ${message.id}`);
+    const match = /^(?:if\.action\.|if\.)?([a-z_]+)(?:\.|$)/.exec(message.id);
+    invariant(match, `a message id with no group: ${message.id}`);
     if (!groups.has(match[1])) groups.set(match[1], []);
     groups.get(match[1]).push(message);
   }
@@ -547,7 +547,8 @@ function buildAppendixF(catalog, chord, pin) {
   let md = `# Appendix F. Message aliases {.unnumbered}
 
 Every standard message a story can replace with \`override message\`: ${catalog.messages.length} aliases in ${groups.size} groups,
-one group per action, each alias beside the text the platform prints by default. A \`\\n\` marks a
+one group per action and one for each other kind of message, each alias beside the text the
+platform prints by default. A \`\\n\` marks a
 line break in the text. Generated from the output of \`sharpee messages\` (${pin}, locale ${catalog.locale}) by
 \`${SELF}\`.
 `;

@@ -39,7 +39,7 @@ import type { ISemanticEvent } from '@sharpee/core';
 import { SPEECH_SOUND_KIND, type IAudibilityEvent } from '@sharpee/if-domain';
 import type { HandlerContext } from './types.js';
 import { createBlocks } from '../assemble.js';
-import { phraseAvailable, renderViaPhrase, flattenBlocks } from '../phrase-render.js';
+import { phraseAvailable, renderLine, renderViaPhrase, flattenBlocks } from '../phrase-render.js';
 
 const AUDIBILITY_TEMPLATE_PREFIX = 'sound.heard';
 
@@ -81,31 +81,34 @@ export function handleAudibilityHeard(
     kind: data.kind,
   };
 
-  // Speech whose words the sound does not carry is heard as voices: the lines
-  // for the clearer tiers quote the words.
-  const tier = data.kind === SPEECH_SOUND_KIND && !data.content ? 'presence-only' : data.audibilityTier;
   const place = data.sourceRoomId === data.targetRoomId ? 'own-room' : 'another-room';
   const placeId = `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${place}`;
-  const kindId = provider.getTemplate?.(placeId) !== undefined
-    ? placeId
-    : `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${tier}`;
-  const fallbackId = `${AUDIBILITY_TEMPLATE_PREFIX}.default.${tier}`;
+  const lineAt = (tier: string): string =>
+    provider.getTemplate?.(placeId) !== undefined ? placeId : `${AUDIBILITY_TEMPLATE_PREFIX}.${data.kind}.${tier}`;
+  // Speech whose words the sound does not carry is heard as voices: the lines
+  // for the clearer tiers quote the words.
+  const tierWith = (words: boolean): string =>
+    data.kind === SPEECH_SOUND_KIND && !words ? 'presence-only' : data.audibilityTier;
 
   // A kind whose own line is registered empty is silent in prose: the sound
   // was heard, and its author wrote nothing for it. It gets no block, and it
-  // does not fall back to the default line, which would print the kind.
-  if (provider.getTemplate?.(kindId) === '') return [];
+  // does not fall back to the default line, which would print the kind. Its
+  // words are not rendered either, so a line with several texts does not move on.
+  if (provider.getTemplate?.(lineAt(tierWith(!!data.content?.messageId))) === '') return [];
 
-  // Phrase path (ADR-192): render the inner content message to text, embed it as
-  // the `content` scalar, then realize the `sound.heard.*` template.
+  // The words are the line as the story tells it, an override included
+  // (ADR-422 D7). A line that cannot be printed carries no words.
+  const words = data.content?.messageId
+    ? flattenBlocks(renderLine(context, data.content.messageId, (data.content.params as Record<string, unknown>) ?? {}, BLOCK_KEYS.ACTION_RESULT))
+    : '';
+  if (words) params.content = words;
+  const tier = tierWith(words !== '');
+  const kindId = lineAt(tier);
+  const fallbackId = `${AUDIBILITY_TEMPLATE_PREFIX}.default.${tier}`;
+
+  // Phrase path (ADR-192): the words are bound as the `content` scalar of the
+  // `sound.heard.*` template.
   if (phraseAvailable(context)) {
-    if (data.content?.messageId) {
-      const innerParams = (data.content.params as Record<string, unknown>) ?? {};
-      const innerCtx = context.makeRenderContext!(innerParams);
-      params.content = flattenBlocks(
-        provider.renderMessage!(data.content.messageId, innerParams, innerCtx),
-      );
-    }
     const blocks =
       renderViaPhrase(context, kindId, params, BLOCK_KEYS.ACTION_RESULT) ??
       renderViaPhrase(context, fallbackId, params, BLOCK_KEYS.ACTION_RESULT);
@@ -113,10 +116,6 @@ export function handleAudibilityHeard(
   }
 
   // Legacy string path — only when the pipeline has no world (some unit tests).
-  if (data.content?.messageId) {
-    const innerParams = data.content.params as Record<string, unknown> | undefined;
-    params.content = provider.getMessage(data.content.messageId, innerParams);
-  }
   let message = provider.getMessage(kindId, params);
   if (!message || message === kindId) {
     message = provider.getMessage(fallbackId, params);

@@ -2627,7 +2627,9 @@ export interface PhrasebookResolution {
  *   — unless the emitter bound one already — so the provider renders the
  *   `{You}` family in the actor's own person. Absent for actorless events.
  * @returns the realized blocks re-keyed to `blockKey`, or `null` when the message
- *   id is not registered (the caller applies its inline-text fallback)
+ *   id is not registered or its own text cannot be printed (the caller applies
+ *   its inline-text fallback). An override that cannot be printed gives way to
+ *   the registered text, with a warning (ADR-422 D7).
  */
 /**
  * The event data fields a block's `source.facts` carries (ADR-333 D1 as

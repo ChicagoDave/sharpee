@@ -181,6 +181,23 @@ describe('handleAudibilityHeard', () => {
     expect(handleAudibilityHeard(heard('catch'), makeContext(provider))).toEqual([]);
   });
 
+  it('a silent kind does not render the words it carries, so nothing moves on unseen', () => {
+    const rendered: string[] = [];
+    const templates: Record<string, string> = { 'sound.heard.catch.full': '' };
+    const provider = {
+      ...makeProvider({ 'some.line': () => { rendered.push('some.line'); return 'Words.'; } }),
+      getTemplate: (id: string) => templates[id],
+    };
+    const event = (kind: string) => makeEvent('sound.audibility.heard', {
+      sourceRoomId: 'r1', targetRoomId: 'r1', sourceEntityId: 'e1', kind, volumeTier: 'normal', audibilityTier: 'full', content: { messageId: 'some.line' }, timestamp: 7,
+    });
+
+    expect(handleAudibilityHeard(event('catch'), makeContext(provider))).toEqual([]);
+    expect(rendered).toEqual([]);
+    handleAudibilityHeard(event('speech'), makeContext(provider));
+    expect(rendered).toEqual(['some.line']);
+  });
+
   it('a kind with a line for each place is told by where it was heard, at any tier', () => {
     const templates: Record<string, string> = {
       'sound.heard.bell.own-room': 'The bell tolls over you.',

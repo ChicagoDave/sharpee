@@ -1,10 +1,12 @@
 /**
  * line-overrides.test.ts: a story's override reaches the lines that are no
- * action's: the replies to a command that is not understood, and the two
- * questions (ADR-422 D7). The real English package, and a world that answers
+ * action's: the replies to a command that is not understood, the two
+ * questions, the thing picked up first, and the words of a line heard from
+ * another room (ADR-422 D7). An override that cannot be printed gives way to
+ * the package's text. The real English package, and a world that answers
  * for one overridden message as the story loader's does.
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { LanguageProvider } from '@sharpee/if-domain';
 import { EnglishLanguageProvider } from '@sharpee/lang-en-us';
 import { ProsePipeline } from '../../src/prose-pipeline/pipeline';
@@ -26,6 +28,18 @@ function print(event: ReturnType<typeof makeEvent>, override?: { id: string; tex
 }
 const failed = (data: Record<string, unknown>) => makeEvent('command.failed', data);
 const lamp = { kind: 'noun', name: 'lamp', number: 'singular', articleType: 'definite' };
+/** A line said next door, as it reaches the player. */
+const heard = (messageId: string, params: Record<string, unknown> = {}) => makeEvent('sound.audibility.heard', {
+  sourceRoomId: 'store', targetRoomId: 'shop', sourceEntityId: 'vey', kind: 'speech', volumeTier: 'normal', audibilityTier: 'full', content: { messageId, params }, timestamp: 1,
+});
+
+/** The English package without some of its messages. */
+function without(...ids: string[]): LanguageProvider {
+  const provider = new EnglishLanguageProvider();
+  const getTemplate = provider.getTemplate.bind(provider);
+  provider.getTemplate = (id) => (ids.includes(id) ? undefined : getTemplate(id));
+  return provider;
+}
 
 describe('an override of a line that is no action\'s is what the player reads', () => {
   it.each([
@@ -38,11 +52,14 @@ describe('an override of a line that is no action\'s is what the player reads', 
     ['parser.error.missingObject', makeEvent('client.query', { source: 'clarification', messageId: 'parser.error.missingObject', params: { verb: 'take' } }), '{capitalize bare verb} what?', 'What do you want to take?', 'Take what?'],
     ['parser.error.missingIndirect', makeEvent('client.query', { source: 'clarification', messageId: 'parser.error.missingIndirect', params: { verb: 'put' } }), 'Where to {bare verb} it?', 'Put it where?', 'Where to put it?'],
     ['core.disambiguation_prompt', makeEvent('client.query', { source: 'disambiguation', candidates: [{ id: 'a', name: 'red ball' }, { id: 'b', name: 'blue ball' }] }), '{options}, then?', 'Which do you mean: the red ball or the blue ball?', 'the red ball or the blue ball, then?'],
+    ['if.implicit_take', makeEvent('if.event.implicit_take', { itemName: 'brass lamp' }), '(picking up {the item})', '(first taking the brass lamp)', '(picking up the brass lamp)'],
+    ['platform.save_completed', { ...makeEvent('platform.save_completed'), payload: {} }, 'Kept.', 'Saved.', 'Kept.'],
+    ['npc.guard.blocks', heard('npc.guard.blocks', { speaker: lamp }), '{capitalize the speaker} will not move.', 'You hear: "The lamp blocks your way!"', 'You hear: "The lamp will not move."'],
   ])('%s', (id, event, text, before, after) => {
     expect(print(event).text).toBe(before);
     expect(print(event, { id, text }).text).toBe(after);
-    // A failure that carries its own message prints on the result channel; the rest are errors.
-    expect(print(event).blocks[0].key).toBe(id.startsWith('parser.error.scopeViolation') ? 'action.result' : 'error');
+    // A failure that carries its own message prints on the result channel, as what is no failure does; the rest are errors.
+    expect(print(event).blocks[0].key).toBe(/scopeViolation|^(if|npc|platform)\./.test(id) ? 'action.result' : 'error');
   });
 
   it('says which message and what about, on a scope refusal', () => {
@@ -51,15 +68,39 @@ describe('an override of a line that is no action\'s is what the player reads', 
   });
 });
 
-describe('a line the language has no text for', () => {
-  /** The English package without some of its messages. */
-  function without(...ids: string[]): LanguageProvider {
-    const provider = new EnglishLanguageProvider();
-    const getTemplate = provider.getTemplate.bind(provider);
-    provider.getTemplate = (id) => (ids.includes(id) ? undefined : getTemplate(id));
-    return provider;
-  }
+describe('an override that cannot be printed', () => {
+  afterEach(() => vi.restoreAllMocks());
 
+  it('gives way to the package\'s text, with a warning, when it uses a value the message is not given', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const event = makeEvent('if.event.dropped', { messageId: 'if.action.dropping.dropped_on', params: { item: lamp, supporter: { ...lamp, name: 'shelf' } } });
+
+    const { text: printed, blocks } = print(event, { id: 'if.action.dropping.dropped_on', text: 'Got {the zork}.' });
+
+    expect(printed).toBe('You put the lamp on the shelf.');
+    expect(blocks[0].source?.messageId).toBe('if.action.dropping.dropped_on');
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0][0]).toContain('the message-override text of "if.action.dropping.dropped_on" cannot be printed');
+  });
+
+  it('gives way in the acting character\'s person', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const event = { ...makeEvent('if.event.dropped', { messageId: 'if.action.dropping.dropped_on', params: { item: lamp, supporter: lamp } }), entities: { actor: 'thief' } };
+    expect(print(event, { id: 'if.action.dropping.dropped_on', text: '{the zork}' }).text).toBe(print(event).text);
+  });
+
+  it('prints nothing when there is no package text to give way to', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    expect(print(failed({ reason: 'OTHER' }), { id: 'core.command_failed', text: '{the zork}' }, without('core.command_failed')).blocks).toEqual([]);
+    expect(warn).toHaveBeenCalledTimes(1);
+  });
+
+  it('is heard as voices when the words themselves have no text', () => {
+    expect(print(heard('no.such.line')).text).toBe('You hear voices nearby.');
+  });
+});
+
+describe('a line the language has no text for', () => {
   it('prints nothing', () => {
     expect(print(failed({ reason: 'OTHER' }), undefined, without('core.command_failed')).blocks).toEqual([]);
   });

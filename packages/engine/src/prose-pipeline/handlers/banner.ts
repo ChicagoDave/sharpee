@@ -9,11 +9,13 @@
  * Pieces (in order):
  *
  *  1. `game-title`         — title
- *  2. `story-version`      — `Story v{version}` + optional build date
+ *  2. `story-version`      — the language package's version line, with the
+ *                            build date when there is one
  *  3. `sub-title`          — description (if provided)
  *  4. `author-list[]`      — `credits` if provided, else single
- *                            `By {author}` line if `author` is set;
- *                            plain text, no bracket read (ADR-414 D1)
+ *                            line of the language package's if `author`
+ *                            is set; a name or a credit is plain text, no
+ *                            bracket read (ADR-414 D1)
  *  5. `banner-spacer`      — empty `<p>` for visual separation
  *  6. story-tail           — appended via `createBlocks` from
  *                            `game.banner.story-tail` if the language
@@ -30,6 +32,7 @@
 import type { ITextBlock } from '@sharpee/text-blocks';
 import { createBlock, createBlocks } from '../assemble.js';
 import type { HandlerContext } from './types.js';
+import { renderLine } from '../phrase-render.js';
 
 const STORY_TAIL_MESSAGE_ID = 'game.banner.story-tail';
 
@@ -58,6 +61,14 @@ export function buildBannerBlocks(
   if (!story) return [];
 
   const blocks: ITextBlock[] = [];
+  // One line of the banner is one block, because a client keeps one value for
+  // it: an override written as several paragraphs is run together.
+  const line = (messageId: string, params: Record<string, string>, className: string): void => {
+    const printed = renderLine(context, messageId, params, key);
+    if (printed.length === 0) return;
+    const content = printed.flatMap((block, index) => (index > 0 ? [' ', ...block.content] : block.content));
+    blocks.push({ ...printed[0], content, className });
+  };
 
   if (story.title) {
     blocks.push(createBlock(key, story.title, { className: 'game-title' }));
@@ -65,10 +76,8 @@ export function buildBannerBlocks(
 
   if (story.version) {
     const buildDate = formatBuildDate(story.buildDate);
-    const versionText = buildDate
-      ? `Story v${story.version} (built ${buildDate})`
-      : `Story v${story.version}`;
-    blocks.push(createBlock(key, versionText, { className: 'story-version' }));
+    if (buildDate) line('game.banner.story_version_built', { version: story.version, buildDate }, 'story-version');
+    else line('game.banner.story_version', { version: story.version }, 'story-version');
   }
 
   if (story.description) {
@@ -77,16 +86,14 @@ export function buildBannerBlocks(
     );
   }
 
-  const creditLines: string[] =
-    story.credits && story.credits.length > 0
-      ? story.credits
-      : story.author
-        ? [`By ${story.author}`]
-        : [];
   // A credit line is plain text, not prose (David, 2026-12-16: "plain text -
   // no brackets in authors: and testers:"), so it is printed as typed.
-  for (const line of creditLines) {
-    blocks.push(createBlock(key, line, { className: 'author-list', asTyped: true }));
+  if (story.credits && story.credits.length > 0) {
+    for (const credit of story.credits) {
+      blocks.push(createBlock(key, credit, { className: 'author-list', asTyped: true }));
+    }
+  } else if (story.author) {
+    line('game.banner.author', { author: story.author }, 'author-list');
   }
 
   if (blocks.length > 0) {

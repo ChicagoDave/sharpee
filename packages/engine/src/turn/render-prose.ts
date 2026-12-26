@@ -16,13 +16,18 @@
 
 import { BLOCK_KEYS, type ITextBlock } from '@sharpee/text-blocks';
 import { EndGamePrompt } from '@sharpee/if-domain';
+import { flattenBlocks } from '../prose-pipeline/phrase-render.js';
 import type { TurnStage, TurnEngine } from './context.js';
 
 /**
  * Append the prompt block to a turn's rendered blocks: the world's
- * current prompt resolved through the language provider. Nothing is
- * appended when the message does not resolve (the provider echoes the
- * id back) or before a language provider is set.
+ * current prompt, a story's override of it included (ADR-422 D7). Nothing
+ * is appended when the message has no text, or before a text service is set.
+ *
+ * A message is printed without the space at its end, and the prompt's
+ * space is what stands between it and what the player types. So the space
+ * the package's text ends with is put back, and an override gets it too: an
+ * author has no way to write one.
  *
  * A world that carries an Ending gets the end-game prompt instead of its
  * own (ADR-347 D3a) — derived, not stored, because a story's last prompt
@@ -34,19 +39,15 @@ import type { TurnStage, TurnEngine } from './context.js';
  * @param blocks the rendered blocks, extended in place
  */
 export function appendPromptBlock(engine: TurnEngine, blocks: ITextBlock[]): void {
-  const { languageProvider, world } = engine;
-  if (!languageProvider || !world) return;
+  const { languageProvider, textService, world } = engine;
+  if (!languageProvider || !textService || !world) return;
 
   const prompt = world.getEnding() ? EndGamePrompt : world.getPrompt();
-  const resolved = languageProvider.getMessage(
-    prompt.messageId,
-    prompt.params as Record<string, any>
-  );
+  const printed = textService.renderStandalone?.({ messageId: prompt.messageId, params: prompt.params }, BLOCK_KEYS.PROMPT);
+  if (!printed) return;
 
-  // Only append if the message resolved (not echoed back as the ID)
-  if (resolved && resolved !== prompt.messageId) {
-    blocks.push({ key: BLOCK_KEYS.PROMPT, content: [resolved] });
-  }
+  const space = /\s*$/.exec(languageProvider.getTemplate?.(prompt.messageId) ?? '')![0];
+  blocks.push({ key: BLOCK_KEYS.PROMPT, content: [flattenBlocks(printed).trimEnd() + space] });
 }
 
 export const renderProseStage: TurnStage = {

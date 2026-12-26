@@ -45,7 +45,7 @@ function isDecoration(item: TextContent): item is IDecoration {
  * new ProsePipeline(provider);` repeats in every test. Collapse it into
  * one call so the test body is just events + assertions.
  */
-function makePipeline(messages: Record<string, string> = {}): ProsePipeline {
+function makePipeline(messages: Parameters<typeof makeProvider>[0] = {}): ProsePipeline {
   return new ProsePipeline(makeProvider(messages));
 }
 
@@ -272,8 +272,8 @@ describe('ProsePipeline.processTurn — tryProcessDomainEventMessage', () => {
 });
 
 describe('ProsePipeline — handleImplicitTake (extracted)', () => {
-  it('should format item name in parenthetical message', () => {
-    const blocks = makePipeline().processTurn([
+  it('names the thing in the language package\'s line', () => {
+    const blocks = makePipeline({ 'if.implicit_take': (params) => `(first taking the ${(params?.item as { name: string }).name})` }).processTurn([
       makeEvent('if.event.implicit_take', { itemName: 'rusty key' }),
     ]);
 
@@ -282,12 +282,12 @@ describe('ProsePipeline — handleImplicitTake (extracted)', () => {
     expect(blocks[0].content).toEqual(['(first taking the rusty key)']);
   });
 
-  it('should use "something" when itemName is missing', () => {
-    const blocks = makePipeline().processTurn([
+  it('prints nothing when the event names no thing', () => {
+    const blocks = makePipeline({ 'if.implicit_take': '(first taking it)' }).processTurn([
       makeEvent('if.event.implicit_take', {}),
     ]);
 
-    expect(blocks[0].content).toEqual(['(first taking the something)']);
+    expect(blocks).toEqual([]);
   });
 });
 

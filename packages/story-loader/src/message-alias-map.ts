@@ -5,15 +5,17 @@
  * replaces (`taking-fixed-in-place` -> `if.action.taking.fixed_in_place`). The
  * loader resolves an `override message <alias>` to this dotted id when applying
  * the story-wide default (ADR-255 D6). The dotted ids live here, never in a
- * `.story` or in `@sharpee/chord` (Interface Contract 3). Kept a total bijection
- * with the live `lang-en-us` message-id set by `message-alias-map.test.ts` (D5):
- * a new stdlib message without an alias fails the build.
+ * `.story` or in `@sharpee/chord` (Interface Contract 3). It covers every
+ * message `lang-en-us` registers, an action's or not (ADR-422 D7), and
+ * `message-alias-map.test.ts` keeps it so (D5): a new message without an alias
+ * fails the build. The messages that never print have no name, and that test
+ * lists them.
  *
  * Public interface: MESSAGE_ALIAS_TO_ACTION_ID, aliasToActionMessageId.
  * Owner context: @sharpee/story-loader (Chord-IR -> platform bindings).
  *
- * Generated alongside `@sharpee/chord`'s MESSAGE_OVERRIDE_ALIASES from the same
- * `lang-en-us` enumeration. 748 entries across 56 actions.
+ * The rows are written by hand. `repokit aliases` derives `@sharpee/chord`'s
+ * MESSAGE_OVERRIDE_ALIASES from them, and counts them there.
  */
 
 export const MESSAGE_ALIAS_TO_ACTION_ID: Readonly<Record<string, string>> = {
@@ -980,10 +982,204 @@ export const MESSAGE_ALIAS_TO_ACTION_ID: Readonly<Record<string, string>> = {
   'wearing-not-wearable': 'if.action.wearing.not_wearable',
   'wearing-worn': 'if.action.wearing.worn',
   'wearing-worn-under': 'if.action.wearing.worn_under',
+
+  // The messages that are no action's (ADR-422 D7). A name is a word for the
+  // family, then the message's own words.
+  // core
+  'parser-entity-not-found': 'core.entity_not_found',
+  'parser-entity-not-found-named': 'core.entity_not_found_named',
+  'parser-disambiguation-prompt': 'core.disambiguation_prompt',
+  'parser-command-not-understood': 'core.command_not_understood',
+  'parser-command-failed': 'core.command_failed',
+  'story-rule-failed': 'core.story_rule_failed',
+  'save-reconciled': 'core.save_reconciled',
+  // parser.error
+  'parser-scope-violation-carried': 'parser.error.scopeViolation.carried',
+  'parser-scope-violation-touchable': 'parser.error.scopeViolation.touchable',
+  'parser-scope-violation-visible': 'parser.error.scopeViolation.visible',
+  'parser-missing-object': 'parser.error.missingObject',
+  'parser-missing-object-no-verb': 'parser.error.missingObject.noVerb',
+  'parser-missing-indirect': 'parser.error.missingIndirect',
+  'parser-missing-indirect-no-verb': 'parser.error.missingIndirect.noVerb',
+  // scope
+  'scope-not-known': 'scope.not_known',
+  'scope-not-visible': 'scope.not_visible',
+  'scope-not-reachable': 'scope.not_reachable',
+  'scope-not-carried': 'scope.not_carried',
+  'scope-out-of-scope': 'scope.out_of_scope',
+  // if.room
+  'room-description-body': 'if.room.description_body',
+  // game.banner
+  'banner-story-version': 'game.banner.story_version',
+  'banner-story-version-built': 'game.banner.story_version_built',
+  'banner-author': 'game.banner.author',
+  // if.implicit_take
+  'implicit-take': 'if.implicit_take',
+  // if.platform
+  'prompt': 'if.platform.prompt',
+  'prompt-ended': 'if.platform.prompt.ended',
+  // npc
+  'npc-notices-player': 'npc.notices_player',
+  'npc-follows': 'npc.follows',
+  'npc-guard-blocks': 'npc.guard.blocks',
+  // character.propagation
+  'propagation-witnessed-neutral': 'character.propagation.witnessed.neutral',
+  'propagation-witnessed-dramatic': 'character.propagation.witnessed.dramatic',
+  'propagation-witnessed-vague': 'character.propagation.witnessed.vague',
+  'propagation-witnessed-fearful': 'character.propagation.witnessed.fearful',
+  'propagation-witnessed-conspiratorial': 'character.propagation.witnessed.conspiratorial',
+  // sound.heard
+  'sound-default-full': 'sound.heard.default.full',
+  'sound-default-muffled': 'sound.heard.default.muffled',
+  'sound-default-fragments': 'sound.heard.default.fragments',
+  'sound-default-presence-only': 'sound.heard.default.presence-only',
+  'sound-speech-full': 'sound.heard.speech.full',
+  'sound-speech-muffled': 'sound.heard.speech.muffled',
+  'sound-speech-fragments': 'sound.heard.speech.fragments',
+  'sound-speech-presence-only': 'sound.heard.speech.presence-only',
+  'sound-ambient-full': 'sound.heard.ambient.full',
+  'sound-ambient-muffled': 'sound.heard.ambient.muffled',
+  'sound-ambient-fragments': 'sound.heard.ambient.fragments',
+  'sound-ambient-presence-only': 'sound.heard.ambient.presence-only',
+  'sound-taking-full': 'sound.heard.if.action.taking.full',
+  'sound-taking-muffled': 'sound.heard.if.action.taking.muffled',
+  'sound-taking-fragments': 'sound.heard.if.action.taking.fragments',
+  'sound-taking-presence-only': 'sound.heard.if.action.taking.presence-only',
+  'sound-dropping-full': 'sound.heard.if.action.dropping.full',
+  'sound-dropping-muffled': 'sound.heard.if.action.dropping.muffled',
+  'sound-dropping-fragments': 'sound.heard.if.action.dropping.fragments',
+  'sound-dropping-presence-only': 'sound.heard.if.action.dropping.presence-only',
+  'sound-putting-full': 'sound.heard.if.action.putting.full',
+  'sound-putting-muffled': 'sound.heard.if.action.putting.muffled',
+  'sound-putting-fragments': 'sound.heard.if.action.putting.fragments',
+  'sound-putting-presence-only': 'sound.heard.if.action.putting.presence-only',
+  'sound-inserting-full': 'sound.heard.if.action.inserting.full',
+  'sound-inserting-muffled': 'sound.heard.if.action.inserting.muffled',
+  'sound-inserting-fragments': 'sound.heard.if.action.inserting.fragments',
+  'sound-inserting-presence-only': 'sound.heard.if.action.inserting.presence-only',
+  'sound-removing-full': 'sound.heard.if.action.removing.full',
+  'sound-removing-muffled': 'sound.heard.if.action.removing.muffled',
+  'sound-removing-fragments': 'sound.heard.if.action.removing.fragments',
+  'sound-removing-presence-only': 'sound.heard.if.action.removing.presence-only',
+  'sound-giving-full': 'sound.heard.if.action.giving.full',
+  'sound-giving-muffled': 'sound.heard.if.action.giving.muffled',
+  'sound-giving-fragments': 'sound.heard.if.action.giving.fragments',
+  'sound-giving-presence-only': 'sound.heard.if.action.giving.presence-only',
+  'sound-wearing-full': 'sound.heard.if.action.wearing.full',
+  'sound-wearing-muffled': 'sound.heard.if.action.wearing.muffled',
+  'sound-wearing-fragments': 'sound.heard.if.action.wearing.fragments',
+  'sound-wearing-presence-only': 'sound.heard.if.action.wearing.presence-only',
+  'sound-taking-off-full': 'sound.heard.if.action.taking_off.full',
+  'sound-taking-off-muffled': 'sound.heard.if.action.taking_off.muffled',
+  'sound-taking-off-fragments': 'sound.heard.if.action.taking_off.fragments',
+  'sound-taking-off-presence-only': 'sound.heard.if.action.taking_off.presence-only',
+  'sound-eating-full': 'sound.heard.if.action.eating.full',
+  'sound-eating-muffled': 'sound.heard.if.action.eating.muffled',
+  'sound-eating-fragments': 'sound.heard.if.action.eating.fragments',
+  'sound-eating-presence-only': 'sound.heard.if.action.eating.presence-only',
+  'sound-drinking-full': 'sound.heard.if.action.drinking.full',
+  'sound-drinking-muffled': 'sound.heard.if.action.drinking.muffled',
+  'sound-drinking-fragments': 'sound.heard.if.action.drinking.fragments',
+  'sound-drinking-presence-only': 'sound.heard.if.action.drinking.presence-only',
+  'sound-tying-full': 'sound.heard.if.action.tying.full',
+  'sound-tying-muffled': 'sound.heard.if.action.tying.muffled',
+  'sound-tying-fragments': 'sound.heard.if.action.tying.fragments',
+  'sound-tying-presence-only': 'sound.heard.if.action.tying.presence-only',
+  'sound-untying-full': 'sound.heard.if.action.untying.full',
+  'sound-untying-muffled': 'sound.heard.if.action.untying.muffled',
+  'sound-untying-fragments': 'sound.heard.if.action.untying.fragments',
+  'sound-untying-presence-only': 'sound.heard.if.action.untying.presence-only',
+  'sound-lighting-full': 'sound.heard.if.action.lighting.full',
+  'sound-lighting-muffled': 'sound.heard.if.action.lighting.muffled',
+  'sound-lighting-fragments': 'sound.heard.if.action.lighting.fragments',
+  'sound-lighting-presence-only': 'sound.heard.if.action.lighting.presence-only',
+  'sound-extinguishing-full': 'sound.heard.if.action.extinguishing.full',
+  'sound-extinguishing-muffled': 'sound.heard.if.action.extinguishing.muffled',
+  'sound-extinguishing-fragments': 'sound.heard.if.action.extinguishing.fragments',
+  'sound-extinguishing-presence-only': 'sound.heard.if.action.extinguishing.presence-only',
+  'sound-switching-on-full': 'sound.heard.if.action.switching_on.full',
+  'sound-switching-on-muffled': 'sound.heard.if.action.switching_on.muffled',
+  'sound-switching-on-fragments': 'sound.heard.if.action.switching_on.fragments',
+  'sound-switching-on-presence-only': 'sound.heard.if.action.switching_on.presence-only',
+  'sound-switching-off-full': 'sound.heard.if.action.switching_off.full',
+  'sound-switching-off-muffled': 'sound.heard.if.action.switching_off.muffled',
+  'sound-switching-off-fragments': 'sound.heard.if.action.switching_off.fragments',
+  'sound-switching-off-presence-only': 'sound.heard.if.action.switching_off.presence-only',
+  'sound-locking-full': 'sound.heard.if.action.locking.full',
+  'sound-locking-muffled': 'sound.heard.if.action.locking.muffled',
+  'sound-locking-fragments': 'sound.heard.if.action.locking.fragments',
+  'sound-locking-presence-only': 'sound.heard.if.action.locking.presence-only',
+  'sound-unlocking-full': 'sound.heard.if.action.unlocking.full',
+  'sound-unlocking-muffled': 'sound.heard.if.action.unlocking.muffled',
+  'sound-unlocking-fragments': 'sound.heard.if.action.unlocking.fragments',
+  'sound-unlocking-presence-only': 'sound.heard.if.action.unlocking.presence-only',
+  'sound-buying-full': 'sound.heard.if.action.buying.full',
+  'sound-buying-muffled': 'sound.heard.if.action.buying.muffled',
+  'sound-buying-fragments': 'sound.heard.if.action.buying.fragments',
+  'sound-buying-presence-only': 'sound.heard.if.action.buying.presence-only',
+  'sound-emptying-full': 'sound.heard.if.action.emptying.full',
+  'sound-emptying-muffled': 'sound.heard.if.action.emptying.muffled',
+  'sound-emptying-fragments': 'sound.heard.if.action.emptying.fragments',
+  'sound-emptying-presence-only': 'sound.heard.if.action.emptying.presence-only',
+  'sound-going-full': 'sound.heard.if.action.going.full',
+  'sound-going-muffled': 'sound.heard.if.action.going.muffled',
+  'sound-going-fragments': 'sound.heard.if.action.going.fragments',
+  'sound-going-presence-only': 'sound.heard.if.action.going.presence-only',
+  'sound-entering-full': 'sound.heard.if.action.entering.full',
+  'sound-entering-muffled': 'sound.heard.if.action.entering.muffled',
+  'sound-entering-fragments': 'sound.heard.if.action.entering.fragments',
+  'sound-entering-presence-only': 'sound.heard.if.action.entering.presence-only',
+  'sound-exiting-full': 'sound.heard.if.action.exiting.full',
+  'sound-exiting-muffled': 'sound.heard.if.action.exiting.muffled',
+  'sound-exiting-fragments': 'sound.heard.if.action.exiting.fragments',
+  'sound-exiting-presence-only': 'sound.heard.if.action.exiting.presence-only',
+  'sound-climbing-full': 'sound.heard.if.action.climbing.full',
+  'sound-climbing-muffled': 'sound.heard.if.action.climbing.muffled',
+  'sound-climbing-fragments': 'sound.heard.if.action.climbing.fragments',
+  'sound-climbing-presence-only': 'sound.heard.if.action.climbing.presence-only',
+  'sound-opening-full': 'sound.heard.if.action.opening.full',
+  'sound-opening-muffled': 'sound.heard.if.action.opening.muffled',
+  'sound-opening-fragments': 'sound.heard.if.action.opening.fragments',
+  'sound-opening-presence-only': 'sound.heard.if.action.opening.presence-only',
+  'sound-closing-full': 'sound.heard.if.action.closing.full',
+  'sound-closing-muffled': 'sound.heard.if.action.closing.muffled',
+  'sound-closing-fragments': 'sound.heard.if.action.closing.fragments',
+  'sound-closing-presence-only': 'sound.heard.if.action.closing.presence-only',
+  'sound-pushing-full': 'sound.heard.if.action.pushing.full',
+  'sound-pushing-muffled': 'sound.heard.if.action.pushing.muffled',
+  'sound-pushing-fragments': 'sound.heard.if.action.pushing.fragments',
+  'sound-pushing-presence-only': 'sound.heard.if.action.pushing.presence-only',
+  'sound-pulling-full': 'sound.heard.if.action.pulling.full',
+  'sound-pulling-muffled': 'sound.heard.if.action.pulling.muffled',
+  'sound-pulling-fragments': 'sound.heard.if.action.pulling.fragments',
+  'sound-pulling-presence-only': 'sound.heard.if.action.pulling.presence-only',
+  'sound-throwing-full': 'sound.heard.if.action.throwing.full',
+  'sound-throwing-muffled': 'sound.heard.if.action.throwing.muffled',
+  'sound-throwing-fragments': 'sound.heard.if.action.throwing.fragments',
+  'sound-throwing-presence-only': 'sound.heard.if.action.throwing.presence-only',
+  'sound-attacking-full': 'sound.heard.if.action.attacking.full',
+  'sound-attacking-muffled': 'sound.heard.if.action.attacking.muffled',
+  'sound-attacking-fragments': 'sound.heard.if.action.attacking.fragments',
+  'sound-attacking-presence-only': 'sound.heard.if.action.attacking.presence-only',
+  'sound-breaking-full': 'sound.heard.if.action.breaking.full',
+  'sound-breaking-muffled': 'sound.heard.if.action.breaking.muffled',
+  'sound-breaking-fragments': 'sound.heard.if.action.breaking.fragments',
+  'sound-breaking-presence-only': 'sound.heard.if.action.breaking.presence-only',
+  'sound-jumping-full': 'sound.heard.if.action.jumping.full',
+  'sound-jumping-muffled': 'sound.heard.if.action.jumping.muffled',
+  'sound-jumping-fragments': 'sound.heard.if.action.jumping.fragments',
+  'sound-jumping-presence-only': 'sound.heard.if.action.jumping.presence-only',
+  // platform
+  'save-completed': 'platform.save_completed',
+  'save-failed': 'platform.save_failed',
+  'restore-completed': 'platform.restore_completed',
+  'restore-failed': 'platform.restore_failed',
+  'undo-completed': 'platform.undo_completed',
+  'undo-failed': 'platform.undo_failed',
 };
 
 /**
- * Resolve an override alias to its platform `if.action.*` message id, or
+ * Resolve an override alias to its platform message id, or
  * `undefined` if the alias is not in the catalog (the analyzer rejects such
  * aliases at compile time, so a loaded story never reaches here with one).
  */
