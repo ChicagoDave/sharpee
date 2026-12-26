@@ -1,0 +1,61 @@
+# 5.8.4 - characters perceive what happens, sound goes where the story says, and people can interrupt each other
+
+**Status**: DRAFT, not published. It moves to `docs/releases/release-5.8.4.md` once 5.8.4 is on npm.
+**Published**: (the date the publish lands)
+**Chord language**: 4.5.0
+**Traces to**: ADR-400 · ADR-401 · ADR-421 · [#747](https://github.com/ChicagoDave/sharpee/issues/747) · [#1026](https://github.com/ChicagoDave/sharpee/issues/1026) · [#1028](https://github.com/ChicagoDave/sharpee/issues/1028) · [#1031](https://github.com/ChicagoDave/sharpee/issues/1031) · [#275](https://github.com/ChicagoDave/sharpee/issues/275) · [#1039](https://github.com/ChicagoDave/sharpee/issues/1039)
+
+## What shipped
+
+Characters now perceive what happens around them by the same rules as the player, sound is heard
+in another room only where the story says so, and one character can interrupt another. Chord moves
+to 4.5.0 with new forms for all three. Two things can change in a story you already have: a sound
+heard from another room now needs `audible` on the way between, and a row that could say either of
+two lines no longer compiles.
+
+## Details
+
+- **Sound carries where you say it does.** A sound leaves its room only by an exit marked
+  `audible`, as in `west to the Cloister, audible`. A person with `acute-hearing` hears through
+  every exit. `can hear` asks in a condition whether someone would hear a thing. (ADR-401)
+- **Actions can be heard.** With `use action-sounds` in the header, the player hears what somebody
+  does out of sight, such as something being picked up in the next room. It is off unless a story
+  asks for it. (ADR-401)
+- **Characters react to each other.** A character notices what it can see or hear, whoever did it,
+  so moods and threat can now change because of what another character did. A character reacts to
+  the player on the same turn, and to another character on its next turn. (ADR-400)
+- **The player reads only what they perceive.** What another character does where the player cannot
+  see it is no longer printed. (ADR-400)
+- **A bystander can learn from a line.** `after hearing <phrase-key>` reacts to a line said in a
+  conversation with the player, and `make <character> know <topic>` gives a character knowledge
+  during play. (ADR-400)
+- **People can interrupt each other.** `interrupts <person>` in someone's block holds that
+  person's line back, and the line is said on a later turn or when the player asks for it. `is
+  interrupted` and `is asked` can be used in conditions. (ADR-421)
+- **You decide who speaks first.** An `initiative` row and a `define conversation` can have a
+  priority, `critical`, `high`, `medium` or `low`, as goals already could. A goal's `say` can hold
+  a list of phrases, each with its own `when`. (ADR-421)
+- **A goal's line is no longer lost.** A goal could move on although its line was never said. It
+  now waits until the line is said. A goal's line whose phrase has variants prints correctly.
+  (#1026, #1031)
+- **`when the subject changes:` works when the player changes the subject.** Before, the row did
+  not run then. (#275)
+- **`deflect to` works in an `initiative` row and in a thread's beat.** It compiled there before,
+  and the turn stopped with an error when the row ran. (#1039)
+- **Three standard lines about characters are reworded**: someone who leaves something out,
+  someone who cannot speak clearly, and one character influencing another.
+- **The compiled story format moved** to `story language 9`.
+
+## Upgrading
+
+- Build the story again with 5.8.4, because the compiled format moved.
+- If a sound is meant to be heard from another room, add `, audible` to the exit between them.
+  Without it the sound stays in its own room, and nothing warns you.
+- A quiet sound is now quiet in its own room too: a whisper there is only a faint noise.
+- If the compiler reports that two `phrase` lines of an `initiative` row or of a thread's
+  `conclusion:` can both apply, change one `when` so that only one of them can. A check of 217
+  stories found none.
+- In a story with several characters, play the scenes where they are together. They can now react
+  to each other, several can speak on one turn, and their lines can come in another order.
+- A story that uses `one chance in` or phrases chosen at random can give different results from the
+  same seed than it did before.

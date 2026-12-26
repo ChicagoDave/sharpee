@@ -115,7 +115,7 @@ enum ChordVersionCheck {
     /// given to `define browser classes`. Only the number moves here, to keep
     /// it level with Chord Ava's pin; this head is retired and its suite was
     /// not run.
-    static let supportedLanguageVersion = "4.4.0"
+    static let supportedLanguageVersion = "4.5.0"
 
     /// Extracts the Chord version from `sharpee --version` output
     /// ("Sharpee 4.1.1 · Chord 2.1.0" → "2.1.0"). Nil when the shape is foreign.

@@ -530,5 +530,15 @@
  * **Pending publish — GH #1039, 2026-12-25 (session 75ca21).** A priority
  * word is allowed on an `initiative` row whose line comes from `deflect to`.
  * Additive; neither `IR_FORMAT` nor the EBNF moves.
+ *
+ * **4.5.0 — cut 2026-12-25 (session 75ca21; David: "this will be a bump to
+ * 5.8.4/4.5.0").** It carries the four pending entries above: a character
+ * learns from a line it perceives (ADR-400 D12), a story says where sound
+ * carries (ADR-401), who speaks first and who is interrupted (ADR-421), and
+ * a priority on a row that deflects (GH #1039). The EBNF pin hash is
+ * unchanged by the bump: the surface as re-pinned on 2026-12-25 is the 4.5.0
+ * surface. One story-visible rule can stop a story compiling (ADR-421's, on
+ * phrases that can both apply); the owner set a minor. Ships with Sharpee
+ * 5.8.4.
  */
-export const CHORD_LANGUAGE_VERSION = '4.4.0';
+export const CHORD_LANGUAGE_VERSION = '4.5.0';

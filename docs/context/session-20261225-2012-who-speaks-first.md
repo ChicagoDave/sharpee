@@ -5,11 +5,12 @@
 - Open the pull request for the branch, and deal with its failed quality gate.
 - After the merge: check whether `on an open floor:` ever runs, and correct the guide's Initiative page.
 - Fix issue 1039, so that `deflect to` works in an `initiative` row and in a thread's beat.
+- Move the versions to platform 5.8.4 and Chord 4.5.0, ready to push.
 
 ## Phase Context
 - **Plan**: `docs/work/archive/who-speaks-first/plan.md`, "Build ADR-421, who speaks first, and who is interrupted"
 - **Phase executed**: Phase 10, "Language phase for the guide pages, the core concepts and the new Chord messages" (Medium)
-- **Tool calls used**: 257 / 250 when the state file was read for this write, for the whole session. The plan's last phase ended well before that; the rest is the merge, the Initiative page and issue 1039.
+- **Tool calls used**: 301 / 250 when the state file was read for this write, for the whole session. The plan's last phase ended well before that; the rest is the merge, the Initiative page, issue 1039 and the version cut.
 - **Phase outcome**: Completed under budget
 - **Out-of-scope changes** (the first two follow from the changed message; the last three are generated from the changed page):
   - out of scope: docs/work/archive/who-speaks-first/messages-phase4.md
@@ -53,6 +54,15 @@
 - A waiting line (`PendingLine`) has a new optional field, `deflection`, which names the topic row the line came from.
 - The Initiative page teaches the form again, and says that `deflect to`, `then asks` and `leave` do not work inside a block yet. ADR-320 has a dated note under D8, and `chord-grammar-changes.md` has a row.
 - `mutation-verification` ran and reported four defects and six gaps in the tests. Three defects were fixed and all six gaps closed [counts reported by session, unverified]. The fourth defect is issue 1041.
+- Committed as `6276acbad`. It is to be pushed with the version cut.
+
+### The version cut: 5.8.4 and Chord 4.5.0
+- All 35 packages that share a version moved from 5.8.3 to 5.8.4: 34 under `packages/`, and `stories/dungeo`.
+- Chord's language version moved from 4.4.0 to 4.5.0. The test that pins it, and four snapshots that contain it, moved too. The grammar's hash did not change.
+- Chord Ava's supported Chord version is now 4.5.0. The matching constant in the retired Swift app moved with it, because a PaneHost test compares the two.
+- The engine and Dungeo version files, the Chord change log, the website's `versions.json`, the Docs tab and the API index carry the new numbers.
+- The 5.8.4 release note is a draft at `docs/work/release-5.8.4/release-note-draft.md`. It is not in `docs/releases/`, because that folder holds published versions only.
+- 5.8.4 is not published to npm, and sharpee.net is not deployed.
 
 ## Key Decisions
 
@@ -66,6 +76,7 @@
 - "approved as written, build it": the proposal for that fix.
 - "yes, approved, including both rules": the fixes after the review. The two rules are that a thread keeps its own subject, and that the topic and the claims are recorded only when the partner perceives the line.
 - "this will be a bump to 5.8.4/4.5.0": the next release is platform 5.8.4 with Chord 4.5.0.
+- "yes, commit the fix, make the version cut, and push, then we're hitting 422".
 
 ## Problems Found
 - The first PaneHost.Tests run failed 2 of 1,352, both in `PhraseRenameTests.a_rename_reaches_a_say_list_and_a_cut_in`. The session had pointed it at the toolchain of 2026-12-18, which has no `interrupts`. With David's approval the whole suite ran again on `~/Library/Caches/net.sharpee.panehost/stage-adr421/toolchain`, and all 1,352 passed.
@@ -81,12 +92,14 @@
 ## Next Phase
 Plan complete: all ten phases are DONE and Plan Status is DONE. The plan is in `docs/work/archive/who-speaks-first/`. The work is merged.
 
-The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. `packages/chord/src/version.ts` still says 4.4.0. After that comes ADR-422. Issue 1039 is to be closed after the push. Nothing from this session is deployed to sharpee.net or published to npm.
+The version cut is made, and the next commit holds it. After the push comes ADR-422, `docs/architecture/adrs/adr-422-chord-ava-shows-a-language-packages-phrases.md`. It is a DRAFT with five open questions, and its interview has not started. Its Status line still says "On hold", from David's earlier word; his latest is "then we're hitting 422".
+
+Issue 1039 stays open for now. Publishing 5.8.4 to npm and deploying sharpee.net are still to be done.
 
 ## Open Items
 
 ### Short Term
-- 1039: Chord: `deflect to` in an initiative row compiles, and the turn fails with an error when the row runs (fixed in this write's changes; the issue stays open until the push)
+- 1039: Chord: `deflect to` in an initiative row compiles, and the turn fails with an error when the row runs (fixed in `6276acbad`; the issue is still open)
 - 1040: Chord: a conversation opened by a question misses the first change of subject
 - 1041: Chord: `deflect to`, `then asks` and `leave` inside a block compile, and fail when the row runs
 
@@ -98,7 +111,7 @@ The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. 
 
 **Chord** (3 files):
 - `packages/chord/src/analyzer.ts` - the wording of message 17; a `deflect to` counts as a row's line
-- `packages/chord/src/version.ts` - a note on the pending change; the number has not moved
+- `packages/chord/src/version.ts` - a note on the change, then the number, now 4.5.0
 - `packages/chord/tests/adr-421-who-speaks.test.ts` - the expected wording, and one new test
 
 **Story loader** (3 files):
@@ -120,11 +133,19 @@ The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. 
 
 **Architecture records** (2 files):
 - `docs/architecture/adrs/adr-320-conversation-and-complex-dialogue.md` - the dated note
-- `docs/architecture/chord-grammar-changes.md` - one row
+- `docs/architecture/chord-grammar-changes.md` - one row for issue 1039, and one for the version cut
 
 **Generated by the build** (4 files):
 - `packages/sharpee/docs/genai-api/character.md`, `index.md` and `world-model.md`
-- `stories/dungeo/src/version.ts` - its build date only
+- `stories/dungeo/src/version.ts` - its build date, then the version cut's number
+
+**Version cut** (49 changed files, some also listed elsewhere, and 1 new):
+- 34 `package.json` files under `packages/`, and `stories/dungeo/package.json` - 5.8.4
+- `packages/chord/tests/language-version.test.ts` and four files in `packages/chord/tests/__snapshots__/` - 4.5.0
+- `packages/stdlib/src/actions/standard/version/engine-version.ts` - 5.8.4
+- `tools/ide/PaneHost/Shell/ChordVersionCheck.cs` and `tools/ide/SharpeeIDE/Compose/ChordVersionCheck.swift` - 4.5.0
+- `website/src/lib/versions.json` - both numbers
+- `docs/work/release-5.8.4/release-note-draft.md` - new
 
 **Website** (3 files):
 - `website/src/app/chord/guide/characters-and-conversation/conversation-threads/content.mdx` - one sentence
@@ -147,13 +168,11 @@ The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. 
 
 ## Notes
 
-**Session duration**: about 1 hour 30 minutes
+**Session duration**: about 1 hour 40 minutes
 
 **Approach**: The agent was given only the list of files, and `git blame` from `c2c744701` decided which lines were the plan's own.
 
-**Changed after the last full run**: only the Initiative page, with the files generated from it, and the ADR-320 note, at 21:37:56 CST. The documentation tests and the website build ran again after that. The Dungeo transcripts, the PaneHost suite, the testing surface suite and the scripts suite did not.
-
-**Release note**: a draft for 5.8.4 is in the session's scratch folder, not in the repository.
+**Full run**: every suite ran again on the new version numbers, after the version cut's last edit. The results are under Test Coverage Delta.
 
 ---
 
@@ -165,7 +184,7 @@ The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. 
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: merged to main
-- **Commits**: `cd185821c` (Phase 10), `cacf8b339` (the Sonar exclusion), `aea931427` (the merge of PR 1038) and `b71280296` (the Initiative page) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261225-2012-who-speaks-first.md`
+- **Commits**: `cd185821c` (Phase 10), `cacf8b339` (the Sonar exclusion), `aea931427` (the merge of PR 1038), `b71280296` (the Initiative page) and `6276acbad` (issue 1039) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261225-2012-who-speaks-first.md`
 
 ## Dependency/Prerequisite Check
 
@@ -177,6 +196,7 @@ The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. 
 - ADR-320 (D8): `deflect to` also works where a character speaks on their own turn. It has a dated note; no new ADR was written.
 - ADR-421: a deflected line waits, and can be interrupted or asked for, like any other line.
 - The Sonar exclusion is a settings change, with no ADR.
+- The version cut has no ADR. David set the numbers.
 
 ## Mutation Audit
 
@@ -212,6 +232,16 @@ The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. 
   - Docs tab tests: 58 of 58 (evidence: `docs-tab.txt`, 21:38:02 CST)
   - story-loader "docs-" tests: 363 of 363 (evidence: `docs.txt`, 21:38:04 CST)
   - `turbo run test:ci` before the commit: 74 of 74 tasks, 73 from the cache, exit 0 [reported by session, unverified; the event log has a passing test run at 21:39:22 CST without the task count]
+- Version cut results, all after its last code edit at 21:44:48 CST; the logs are in `logs/release-5.8.4/`:
+  - `turbo run test:ci`: 74 of 74 tasks, 1 from the cache (evidence: `turbo.txt`, 21:46:31 CST)
+  - `turbo run test:ci` again before the commit: 74 of 74 tasks, all from the cache, exit 0 [reported by session, unverified; the event log has a passing test run at 21:48:41 CST without the task count]
+  - PaneHost.Tests: 1,352 of 1,352 (evidence: the eleven `floors/panehost/panehost-*.txt` files, 21:48:20 CST)
+  - Docs tab tests: 58 of 58 (evidence: `docs-tab-tests.txt`, 21:46:32 CST)
+  - Testing surface suite: 386 of 386, and scripts suite: 195 of 195 (evidence: `floors/surface.txt` and `floors/scripts.txt`, 21:46:41 CST)
+  - Dungeo chain: 949 passed, none failed (evidence: `floors/dungeo-chain.txt`, 21:46:52 CST)
+  - Dungeo unit transcripts: 1,715 passed and 10 failed, the accepted number (evidence: `floors/dungeo-unit.txt`, 21:47:04 CST). The second run of them, with its output in `floors/dungeo-unit-omni.txt`, has 11 failures, the same as before the cut.
+  - Story outputs: 18 compared with those from issue 1039's run. Only the two Dungeo unit outputs moved, and only in the printed version number. (evidence: `logs/who-speaks-first/compare.py` rerun for this summary, 21:49:21 CST)
+- Known gap: the lexer-golden corpus (`packages/chord/tests/fixtures/lexer-golden/`) has no story with the new Chord forms.
 - Known untested areas: the exchange rows named in issue 778, and `deflect to`, `then asks` and `leave` inside a block (issue 1041)
 
 ---
@@ -220,3 +250,4 @@ The next step is the version cut: platform 5.8.4 and Chord 4.5.0, as David set. 
 **Progressive update**: checkpoint 2026-12-25 20:48 — Phase 10 is pushed and PR 1038 is open; its Sonar gate failed on `docs/work/lang-en-us-review/`, and `docs/work/**` is now excluded from Sonar.
 **Progressive update**: checkpoint 2026-12-25 21:06 — PR 1038 is merged; the Initiative page is corrected, and issues 1039 and 1040 are filed.
 **Progressive update**: checkpoint 2026-12-25 21:39 — issue 1039 is fixed and tested, issue 1041 is filed, and the next release is set as 5.8.4 with Chord 4.5.0.
+**Progressive update**: checkpoint 2026-12-25 21:49 — issue 1039's fix is committed, the versions are 5.8.4 and Chord 4.5.0 with every suite run again, and ADR-422 is next.

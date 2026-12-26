@@ -33,9 +33,12 @@ public static partial class ChordVersionCheck
     /// (2026-12-18, the cut alongside Sharpee 5.8.2) is the minor given to `define browser
     /// classes`. No corpus or lexer change came with the bump: the lexer-golden corpus has
     /// carried that block since 2026-12-16 (`browser-classes-surface.story`). Chord Ava
-    /// 3.1.0 was released before this cut and is pinned at 4.3.0.
+    /// 3.1.0 was released before this cut and is pinned at 4.3.0. 4.5.0 (2026-12-25, the
+    /// cut alongside Sharpee 5.8.4) carries ADR-400's `after hearing` and `make … know`,
+    /// ADR-401's sound forms and ADR-421's `interrupts`, `say` lists and priorities.
+    /// The lexer-golden corpus has no story that uses these forms yet.
     /// </summary>
-    public const string SupportedLanguageVersion = "4.4.0";
+    public const string SupportedLanguageVersion = "4.5.0";
 
     /// <summary>The pair `sharpee --version` reports; either is null when absent or foreign.</summary>
     /// <param name="Sharpee">The platform version, e.g. `5.8.0`.</param>

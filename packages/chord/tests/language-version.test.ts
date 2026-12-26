@@ -117,7 +117,12 @@ const PINNED = {
   // browser classes`. The hash is unchanged by the bump: the surface as
   // re-pinned on 2026-12-16 (below) is the 4.4.0 surface. Cut alongside
   // Sharpee 5.8.2.
-  languageVersion: '4.4.0',
+  // 4.5.0 — 2026-12-25 (session 75ca21): MINOR by owner ruling ("this will be
+  // a bump to 5.8.4/4.5.0"), for the forms of ADR-400 D12, ADR-401 and
+  // ADR-421 and the priority of GH #1039. The hash is unchanged by the bump:
+  // the surface as re-pinned on 2026-12-25 (below) is the 4.5.0 surface. Cut
+  // alongside Sharpee 5.8.4.
+  languageVersion: '4.5.0',
   // Re-pinned 2026-08-29 (ADR-330 Phase 1): `define chapters` under `use
   // chapters` — the first additive grammar of the chapters extension,
   // folded into the unpublished 3.5.0 set per ADR-257 D2 as amended.
@@ -336,7 +341,8 @@ const PINNED = {
   // gains `interrupts-line`, `goal-line` gains the `say` list with
   // `say-entry`, and `priority-word` stands on `initiative-row` and
   // `define-conversation`. `interrupted` and `asked` are vocabulary after
-  // `is`. All additive; the 4.4.0 pin re-recorded.
+  // `is`. All additive; the 4.4.0 pin re-recorded. The next cut was 4.5.0 on
+  // 2026-12-25, with this hash unchanged.
   ebnfSha256: '56fd4f9da2d74603166839c3a6443ac22078026252bde354511ff01b069de14b',
 };
 

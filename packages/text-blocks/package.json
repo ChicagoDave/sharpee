@@ -1,6 +1,6 @@
 {
   "name": "@sharpee/text-blocks",
-  "version": "5.8.3",
+  "version": "5.8.4",
   "description": "Structured text output (ITextBlock, IDecoration), the bracket reader and the plain-text rule",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
