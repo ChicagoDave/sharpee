@@ -44,9 +44,9 @@ export const drinkingLanguage = {
     'healing': "{You} {drink} {the item}. {You} {feel} better!",
 
     // Success messages - container
-    'from_container': "{You} {drink} the {liquidType} from {the item}.",
-    'empty_now': "{You} {drink} the last of the {liquidType}.",
-    'some_remains': "{You} {drink} some {liquidType}. Some remains.",
+    'from_container': "{You} {drink} the {verbatim:liquidType} from {the item}.",
+    'empty_now': "{You} {drink} the last of the {verbatim:liquidType}.",
+    'some_remains': "{You} {drink} some {verbatim:liquidType}. Some remains.",
 
     // Success messages - special
     'sipped': "{You} {take} a sip of {the item}.",

@@ -5,10 +5,11 @@
  */
 import { describe, it, expect } from 'vitest';
 import { EnglishLanguageProvider } from '../src/language-provider';
+import { renderedText } from './test-utils/rendered-text';
 
 describe('ADR-387 D3: the parse-failure sentences are lang-en-us templates', () => {
   const provider = new EnglishLanguageProvider();
-  const text = (id: string, params?: Record<string, string>) => provider.getMessage(id, params);
+  const text = (id: string, params: Record<string, string> = {}) => renderedText(provider, id, params);
 
   it('words every seat question and failure as the parser did', () => {
     expect(text('parser.error.noInput')).toBe('I beg your pardon?');
@@ -26,8 +27,9 @@ describe('ADR-387 D3: the parse-failure sentences are lang-en-us templates', () 
 
   it('capitalises a value whose placeholder is written capitalised, as {You} is', () => {
     provider.addMessage('test.capitalised', '{Item} fell; the {item} fell.');
-    expect(text('test.capitalised', { item: 'lamp' })).toBe('Lamp fell; the lamp fell.');
+    // The plain string path only: a rendered text writes `{capitalize bare item}`
+    expect(provider.getMessage('test.capitalised', { item: 'lamp' })).toBe('Lamp fell; the lamp fell.');
     // No param of either case: the placeholder stays literal, as every unbound placeholder does
-    expect(text('test.capitalised', { other: 'lamp' })).toBe('{Item} fell; the {item} fell.');
+    expect(provider.getMessage('test.capitalised', { other: 'lamp' })).toBe('{Item} fell; the {item} fell.');
   });
 });

@@ -34,6 +34,10 @@ export { sha256Hex } from './sha256.js';
 export { COMPASS_BEARINGS } from './analyzer/sailing.js';
 export { KIND_NOUNS, TRAIT_ADJECTIVES, STATE_ADJECTIVES, PLATFORM_STATE_PAIRS, STARTS_STATE_PAIRINGS, CHANGE_STATE_PAIRINGS, EVENT_VERBS, CLIENT_CAPABILITY_FLAGS, capabilityKeyOf, PRONOUN_WORDS, PRONOUN_CASES, MESSAGE_OVERRIDE_ALIASES, SCOPE_REQUIREMENT_PREDICATES } from './catalog.js';
 export type { ScopeRequirementWord } from './catalog.js';
+// Whether an override's text keeps its message's contract (ADR-422 D11)
+export { checkMessageText } from './message-contract.js';
+export type { MessageTextProblem, MessageTextProblemCode, MessageContractTables } from './message-contract.js';
+export { MESSAGE_CONTRACTS, PACKAGE_VERBS, NEVER_VERBS } from './message-contract-table.js';
 export { STDLIB_MANIFEST } from './stdlib-manifest.js';
 export type { StdlibManifest, StdlibLocaleFacts, FormRules, FormRewrite, ActSlotType } from './stdlib-manifest.js';
 export { otherFormOfWord, otherFormOfPhrase, workOutAkaForms } from './forms.js';

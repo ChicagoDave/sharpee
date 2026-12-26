@@ -23,7 +23,9 @@ import { englishVerbs } from './data/verbs.js';
 import { englishWords, englishFormRules, parseCardinal, ordinalNumbers } from './data/words.js';
 import type { FormRules } from './data/words.js';
 import { pluralize as pluralizeNoun } from './pluralize.js';
+import { messageVariables, type MessageVariable } from '@sharpee/if-domain';
 import { standardActionLanguage } from './actions/index.js';
+import { ENGLISH_MESSAGE_CONTRACT } from './message-contract.js';
 import { npcLanguage, conversationLanguage, propagationLanguage, influenceLanguage } from './npc/index.js';
 import { platformLanguage } from './platform-messages.js';
 import { actionSoundMessages } from './action-sound-messages.js';
@@ -36,6 +38,13 @@ import {
 } from './perspective/index.js';
 import { ACTOR_PARAM_KEY, isTemplateChoice, type Choice, type Phrase } from '@sharpee/if-domain';
 // Types are now imported from @sharpee/if-domain
+
+/** The package's own texts, before any story touches them; built once, when a contract is first asked for. */
+let ownTexts: ReadonlyMap<string, string> | undefined;
+function packageTexts(): ReadonlyMap<string, string> {
+  ownTexts ??= new EnglishLanguageProvider().getAllMessages();
+  return ownTexts;
+}
 
 /**
  * English language data and rules
@@ -83,7 +92,7 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
     const coreMessages: Record<string, string> = {
       'core.entity_not_found': "You can't see any such thing.",
       // A list item that names nothing is named back (ADR-385 D5)
-      'core.entity_not_found_named': "You can't see any {phrase} here.",
+      'core.entity_not_found_named': "You can't see any {verbatim:phrase} here.",
       // A parse-time scope violation (ADR-385 D8): the slot's base refused an
       // entity the matcher found in view; worded by the base, naming the entity
       'parser.error.scopeViolation.carried': "{You} aren't holding {the entity}.",
@@ -95,13 +104,13 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
       // The clarification query renders missingObject and missingIndirect;
       // the command-failed path renders the rest by its own core ids today.
       'parser.error.noInput': "I beg your pardon?",
-      'parser.error.unknownVerb': 'I don\'t know the verb "{verb}".',
+      'parser.error.unknownVerb': 'I don\'t know the verb "{verbatim:verb}".',
       'parser.error.unknownVerb.noVerb': "I don't understand that sentence.",
-      'parser.error.missingObject': "What do you want to {verb}?",
+      'parser.error.missingObject': "What do you want to {verbatim:verb}?",
       'parser.error.missingObject.noVerb': "What do you want to do that to?",
-      'parser.error.missingIndirect': "{Verb} it where?",
+      'parser.error.missingIndirect': "{capitalize bare verb} it where?",
       'parser.error.missingIndirect.noVerb': "Where do you want to do that?",
-      'parser.error.entityNotFound': 'I don\'t see any "{noun}" here.',
+      'parser.error.entityNotFound': 'I don\'t see any "{verbatim:noun}" here.',
       'parser.error.entityNotFound.noNoun': "I don't see that here.",
       'parser.error.notUnderstood': "I don't understand that.",
       'core.ambiguous_reference': "Which do you mean?",
@@ -129,7 +138,7 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
       // separate structural block emitted by the room handler.
       'if.room.description_body': '{verbatim:description}{slot:detail}{slot:here}',
       // Game lifecycle messages
-      'game.started.banner': "{title}\nBy {author}\n\nType HELP for instructions.",
+      'game.started.banner': "{verbatim:title}\nBy {verbatim:author}\n\nType HELP for instructions.",
       // Platform prompt (ADR-137)
       'if.platform.prompt': '> ',
       // The prompt once the story has ended (ADR-347 D3a). The engine
@@ -537,6 +546,21 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
    */
   getAllMessages(): Map<string, string> {
     return new Map(this.messages);
+  }
+
+  /**
+   * A message's contract (ADR-422 D11): the variables the platform gives it,
+   * worked out from the package's own text and its line in the contract table.
+   * A text a story added or replaced with `addMessage` does not change it.
+   *
+   * @param id The message identifier
+   * @returns the variables; empty for a message that has none
+   * @throws when the package has no such message
+   */
+  getMessageVariables(id: string): readonly MessageVariable[] {
+    const text = packageTexts().get(id);
+    if (text === undefined) throw new Error(`lang-en-us has no message \`${id}\``);
+    return messageVariables(id, text, ENGLISH_MESSAGE_CONTRACT[id]);
   }
 
   /**

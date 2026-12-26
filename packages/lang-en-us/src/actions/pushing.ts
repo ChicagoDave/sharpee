@@ -20,7 +20,7 @@ export const pushingLanguage = {
     'no_target': "Push what?",
     'not_visible': "{You} {can't} see {the target}.",
     'not_reachable': "{You} {can't} reach {the target}.",
-    'too_heavy': "{capitalize the target} {verb:is target} far too heavy to push (weighs {weight}kg).",
+    'too_heavy': "{capitalize the target} {verb:is target} far too heavy to push (weighs {verbatim:weight}kg).",
     'wearing_it': "{You} {can't} push {the target} while wearing it.",
     'carrying_it': "{You} {can't} push {the target} while carrying it.",
     // ADR-378 D6: the way does not admit a pushed thing (or the target is
@@ -30,7 +30,7 @@ export const pushingLanguage = {
     // Success messages - buttons/switches
     'button_pushed': "{You} {push} {the target}.",
     'button_clicks': "{You} {press} {the target}. Click!",
-    'switch_toggled': "{You} {push} {the target}, toggling it {newState}.",
+    'switch_toggled': "{You} {push} {the target}, toggling it {verbatim:newState}.",
 
     // Success messages - a push between rooms (ADR-378 D6); going's
     // arrival narration follows this line.

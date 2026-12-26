@@ -30,8 +30,8 @@ export const sleepingLanguage = {
     'slept_fitfully': "{You} {sleep} fitfully.",
 
     // Failure messages
-    'cant_sleep_here': "{You} {can't} sleep in {location}.",
-    'too_dangerous_to_sleep': "It's too dangerous to sleep in {location}.",
+    'cant_sleep_here': "{You} {can't} sleep in {verbatim:location}.",
+    'too_dangerous_to_sleep': "It's too dangerous to sleep in {verbatim:location}.",
     'already_well_rested': "{You're} already well-rested and don't feel tired.",
 
     // Quality of sleep

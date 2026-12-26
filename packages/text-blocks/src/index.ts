@@ -10,6 +10,8 @@
  *  - the bracket reader (`readBrackets`), the platform's default list of
  *    bracket names, and the check of a story's own list
  *    (`checkBrowserClassNames`) — ADR-414 D8;
+ *  - the reader of a message's `{…}` markers (`readMarkers`, `kindTakes`) —
+ *    ADR-422 D11;
  *  - `extractPlainText`, the one rule for prose read as plain text (ADR-414 D7).
  *
  * Owner context: a contract package. INVARIANT: no dependencies and nothing
@@ -68,3 +70,6 @@ export const BLOCK_KEY_PREFIXES = {
   ROOM: 'room.',
   ACTION: 'action.',
 } as const;
+
+// The reader of a message's `{…}` markers (ADR-422 D11)
+export { readMarkers, kindTakes, type ReadMarker, type MarkerForm, type MessageVariableKind } from './markers/reader.js';

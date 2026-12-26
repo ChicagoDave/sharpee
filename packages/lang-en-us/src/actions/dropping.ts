@@ -23,7 +23,7 @@ export const droppingLanguage = {
     'dropped': "Dropped.",
     'still_worn': "{You}'ll need to take off {the item} first.",
     'dropped_in': "{You} {put} {the item} in {the container}.",
-    'dropped_on': "{You} {put} {the item} on {the surface}.",
+    'dropped_on': "{You} {put} {the item} on {the supporter}.",
     // Multi-drop label format: rendered without article per IF convention
     'dropped_multi': "{item}: Dropped.",
     'dropped_breaks': "{capitalize the item} {verb:hits item} the floor and {verb:breaks item}.",

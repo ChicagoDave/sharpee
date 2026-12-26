@@ -28,8 +28,8 @@ describe('handleClientQuery', () => {
     expect(handleClientQuery(event, makeContext(provider))).toEqual([]);
   });
 
-  it('echoes the id when there is no provider to word it', () => {
+  it('renders nothing when there is no provider to word it', () => {
     const event = makeEvent('client.query', { source: 'clarification', messageId: 'parser.error.missingObject', params: { verb: 'take' } });
-    expect(textOf(handleClientQuery(event, { languageProvider: undefined }))).toBe('parser.error.missingObject');
+    expect(handleClientQuery(event, { languageProvider: undefined })).toEqual([]);
   });
 });

@@ -1556,7 +1556,7 @@ export interface IRPhraseVariant {
    * built-in hard line break; prose paragraphs arrive as `\n\n` in `text`.
    */
   markers: string[];
-  /** The span of this text where it is written. Present whenever the phrase has `written`. */
+  /** The span of this text where it is written. Present whenever the phrase has `written`, and on every text of an override. */
   span?: Span;
 }
 

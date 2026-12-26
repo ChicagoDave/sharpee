@@ -33,12 +33,12 @@ export const scoringLanguage = {
     // Score display messages. `{rank}` is the AUTHOR's rank name.
     'score_simple': "{Your} score is {score} points.",
     'score_display': "{You} {have} scored {score} out of a possible {maxScore}.",
-    'score_with_rank': "{You} {have} scored {score} out of {maxScore}, earning {you} the rank of {rank}.",
+    'score_with_rank': "{You} {have} scored {score} out of {maxScore}, earning {you} the rank of {verbatim:rank}.",
     'perfect_score': "{You} {have} achieved a perfect score of {maxScore} points!",
 
     // ADR-262 D3 fallback: spoken on a promotion when the rung has no author
     // `says` phrase. `{rank}` is the author's rank name. Overridable.
-    'promotion': "{You} {have} risen to the rank of {rank}."
+    'promotion': "{You} {have} risen to the rank of {verbatim:rank}."
   },
 
   help: {

@@ -30,7 +30,7 @@ export const switchingOffLanguage = {
     'light_off_still_lit': "{You} {switch} off {the target}.",
     'device_stops': "{capitalize the target} powers down with a soft whir.",
     'silence_falls': "{You} {switch} off {the target}. Silence falls.",
-    'with_sound': "{You} {switch} off {the target}. {sound}",
+    'with_sound': "{You} {switch} off {the target}. {verbatim:sound}",
     'door_closes': "{capitalize the target} switches off and closes.",
     'was_temporary': "{capitalize the target} switches off (it had {remainingTime} seconds left)."
   },

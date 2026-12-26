@@ -438,6 +438,7 @@ export type WorldChangeType = 'move' | 'create' | 'delete' | 'modify' | 'relate'
  * - Localization and customization
  */
 import type { ITextBlock } from '@sharpee/text-blocks';
+import type { MessageVariable, PreviewVoice } from './message-contract.js';
 import type { LocaleSettings, RenderContext } from './phrase.js';
 import type { LanguageWords } from './vocabulary-contracts/vocabulary-types.js';
 /**
@@ -571,6 +572,38 @@ export interface LanguageProvider {
      * @returns Map of message ID to text, or undefined if not supported
      */
     getAllMessages?(): Map<string, string>;
+    /** The language's own name, for people: "English". */
+    readonly languageName?: string;
+    /**
+     * Where a message belongs in a list of all of them.
+     * @param id The message identifier
+     */
+    describeMessage?(id: string): {
+        group: string;
+        section: string;
+    };
+    /** The voices a preview can be shown in; the first is the one to begin with. */
+    getPreviewVoices?(): PreviewVoice[];
+    /**
+     * The message's contract: the variables the platform gives it, and which of
+     * them every text of the message must use.
+     * @param id The message identifier
+     * @returns the variables; empty for a message that has none
+     * @throws when the package has no such message
+     */
+    getMessageVariables?(id: string): readonly MessageVariable[];
+    /**
+     * Render a text as the message would print, with the package's own sample values.
+     * @param id The message identifier, whose contract says which values exist
+     * @param template The text to render
+     * @param voiceId One of {@link getPreviewVoices}
+     * @returns the text, or why it cannot be rendered
+     */
+    previewTemplate?(id: string, template: string, voiceId: string): {
+        text: string;
+    } | {
+        problem: string;
+    };
 }
 /**
  * Language provider registry interface
@@ -604,6 +637,61 @@ export interface LanguageProviderRegistry {
      */
     getAvailableLanguages(): string[];
 }
+```
+
+### message-contract
+
+```typescript
+/**
+ * message-contract.ts: what a language package promises about each of its
+ * messages (ADR-422 D11).
+ *
+ * A message's contract is the variables the platform gives it, each with a
+ * kind and a mark that says whether every text of the message must use it.
+ * The markers themselves are read by `@sharpee/text-blocks`, whose reader the
+ * Chord compiler calls too, so the package and the compiler cannot disagree
+ * about what a marker names.
+ *
+ * Public interface: MessageVariable, MessageVariableKind, MessageVariableMark,
+ * MessageContractEntry, PreviewVoice, `messageVariables`.
+ * Owner context: @sharpee/if-domain, the contracts the engine and the
+ * language packages share.
+ */
+import { type MessageVariableKind } from '@sharpee/text-blocks';
+export type { MessageVariableKind };
+/** One variable of a message's contract. */
+export interface MessageVariable {
+    /** The name a text writes in braces: `item`. */
+    name: string;
+    kind: MessageVariableKind;
+    /** True when every text of the message must use it. */
+    required: boolean;
+}
+/** One voice a preview can be shown in: "you", "I", or another character. */
+export interface PreviewVoice {
+    id: string;
+    label: string;
+}
+/** The mark a language package gives a variable. There is no default. */
+export type MessageVariableMark = 'required' | 'optional';
+/**
+ * A message's line in a package's contract table: each variable with its mark,
+ * and its kind in front when the text's own form does not show it, or when the
+ * platform gives the variable and the text does not use it.
+ */
+export type MessageContractEntry = Readonly<Record<string, MessageVariableMark | `${MessageVariableKind} ${MessageVariableMark}`>>;
+/**
+ * A message's variables, from its text and its line in the package's table.
+ *
+ * @param id the message id, for the errors
+ * @param text the package's own text
+ * @param entry the message's line in the contract table
+ * @returns the variables, in the entry's order
+ * @throws when the message has no line; when the text uses a variable the line
+ *   does not mark; when neither the text nor the line gives a kind; or when the
+ *   text writes a variable in a form its kind does not take
+ */
+export declare function messageVariables(id: string, text: string, entry: MessageContractEntry | undefined): MessageVariable[];
 ```
 
 ### parser-language-provider

@@ -30,7 +30,7 @@ export const switchingOnLanguage = {
     'light_on': "{You} {switch} on {the target}.",
     'device_humming': "{capitalize the target} hums to life.",
     'temporary_activation': "{capitalize the target} switches on temporarily.",
-    'with_sound': "{You} {switch} on {the target}. {sound}",
+    'with_sound': "{You} {switch} on {the target}. {verbatim:sound}",
     'door_opens': "{capitalize the target} switches on and opens.",
     'illuminates_darkness': "{capitalize the target} switches on, banishing the darkness."
   },

@@ -2561,7 +2561,8 @@ export declare class ActorTurnPlugin implements TurnPlugin {
  * fallback for world-less construction (some unit tests); it is removed in W7
  * once nothing constructs the pipeline without a world.
  *
- * Public interface: `phraseAvailable`, `renderViaPhrase`.
+ * Public interface: `phraseAvailable`, `renderViaPhrase`, `renderLine`,
+ * `phrasebookTemplateKey`, `primitiveFacts`, `flattenBlocks`.
  *
  * Owner context: `@sharpee/engine` — internal prose pipeline.
  *
@@ -2640,6 +2641,20 @@ export interface PhrasebookResolution {
  */
 export declare function primitiveFacts(data: unknown): Record<string, string | number | boolean> | undefined;
 export declare function renderViaPhrase(context: HandlerContext, messageId: string, params: Record<string, unknown>, blockKey: string, actorId?: EntityId, facts?: Record<string, string | number | boolean>): ITextBlock[] | null;
+/**
+ * Print one of the language package's own lines: the story's override of it
+ * when there is one, else the package's text. The one call for a line that is
+ * no action's, such as a reply to a command that is not understood, so an
+ * override reaches it as it reaches an action's (ADR-422 D7).
+ *
+ * @param context the handler context
+ * @param messageId the message to print
+ * @param params the values it is given
+ * @param blockKey the channel key to stamp on the blocks
+ * @param facts what the block's source says of the event, when there is one
+ * @returns the blocks; empty when the package has no such message
+ */
+export declare function renderLine(context: HandlerContext, messageId: string, params: Record<string, unknown>, blockKey: string, facts?: Record<string, string | number | boolean>): ITextBlock[];
 /**
  * Flatten realized blocks to a single plain string (newlines between blocks).
  * Used when a rendered message must be embedded into another message as a

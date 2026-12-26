@@ -139,13 +139,16 @@ function determineMessage(
       eventData.liquidAmount = containerTrait.liquidAmount;
       eventData.liquidRemaining = Math.max(0, containerTrait.liquidAmount - 1);
 
+      // Both of these texts name the liquid, so a container that does not say
+      // what it holds gets one that names only itself.
+      const named = containerTrait.liquidType !== undefined && containerTrait.liquidType !== '';
       if (eventData.liquidRemaining === 0) {
-        messageId = 'empty_now';
+        messageId = named ? 'empty_now' : 'drunk_from';
       } else if (messageId === 'drunk') {
-        messageId = 'from_container';
-        if (containerTrait.liquidType) {
-          params.liquidType = containerTrait.liquidType;
-        }
+        messageId = named ? 'from_container' : 'drunk_from';
+      }
+      if (named && (messageId === 'empty_now' || messageId === 'from_container')) {
+        params.liquidType = containerTrait.liquidType;
       }
     } else {
       messageId = 'drunk_from';

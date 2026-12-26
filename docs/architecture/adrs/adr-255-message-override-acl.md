@@ -139,6 +139,8 @@ full kebabbing yields **zero collisions** across the whole catalog (D7).
 
 > **Amendment (2026-09-09, session 4e5843, ADR-335 D4).** The loader's `message-alias-map.ts` is the one hand-maintained table; the Chord-side names-only set (`packages/chord/src/message-alias-catalog.ts`) is derived from that table's keys by `./repokit aliases`, and `./repokit aliases --check` runs under `./repokit verify`. Nothing is generated from the language pack; ownership and the naming convention above are unchanged.
 
+> **Note (2026-12-26, session e29bed, ADR-422 D11).** `./repokit aliases` now also writes `packages/chord/src/message-contract-table.ts`, each alias with its message's variables, which is generated from the English package's texts and contract table. The alias names are still written by hand and generated from nothing.
+
 ### D3 — Every standard-action message is overridable (ruled by David)
 
 The ACL exposes an alias for **every** `if.action.<action>.<key>` in lang-en-us.

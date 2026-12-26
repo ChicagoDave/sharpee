@@ -23,7 +23,7 @@ export const puttingLanguage = {
     'not_container': "{You} {can't} put things in {the destination}.",
     'not_surface': "{You} {can't} put things on {the destination}.",
     'container_closed': "{capitalize the container} {verb:is container} closed.",
-    'already_there': "{capitalize the item} {verb:is item} already {relation} {the destination}.",
+    'already_there': "{capitalize the item} {verb:is item} already {verbatim:relation} {the destination}.",
     'put_in': "{You} {put} {the item} in {the container}.",
     'put_on': "{You} {put} {the item} on {the surface}.",
     'cant_put_in_itself': "{You} {can't} put {the item} inside itself.",

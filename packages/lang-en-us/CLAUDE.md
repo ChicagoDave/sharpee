@@ -26,4 +26,14 @@ Patterns in `lang-en-us` action files are for **documentation/help**, not parsin
 
 **The rules that work out a singular or a plural for matching live there too** (`englishFormRules`, ADR-409 D2). The Chord compiler applies them once, when a story compiles, and refuses an ending they do not cover. They are not `pluralize` and `singularize`, which rendering and the lens use.
 
-**The parser's seat questions and failure sentences are templates here too** (`language-provider.ts`, core messages): `parser.error.noInput`, `unknownVerb` (+ `.noVerb`), `missingObject` (+ `.noVerb`), `missingIndirect` (+ `.noVerb`), `entityNotFound` (+ `.noNoun`), `notUnderstood`, and the three `scopeViolation.*` ids. The parser hands the engine an id and its bindings (`verb`, `noun`, `slot`); a capitalised placeholder (`{Verb}`) takes the capitalised value, as `{You}` does beside `{you}`. `tests/parser-error-templates.test.ts` pins the wording.
+**The parser's seat questions and failure sentences are templates here too** (`language-provider.ts`, core messages): `parser.error.noInput`, `unknownVerb` (+ `.noVerb`), `missingObject` (+ `.noVerb`), `missingIndirect` (+ `.noVerb`), `entityNotFound` (+ `.noNoun`), `notUnderstood`, and the three `scopeViolation.*` ids. The parser hands the engine an id and its bindings (`verb`, `noun`, `slot`); `{capitalize bare verb}` gives a capitalised word. They print through the phrase path, as an action's texts do. `tests/parser-error-templates.test.ts` pins the wording.
+
+## The Message Contract (ADR-422 D11)
+
+**Every message has a line in `src/message-contract.ts`**: the variables the platform gives it, each marked `required` or `optional`. An author's override is tested against it when a story compiles, so a wrong line refuses a good override or passes one that prints a blank turn.
+
+- A new message needs its line. `tests/message-contract.test.ts` fails without one, and when a text uses a variable its line does not mark.
+- A variable the text does not use may be added only after reading the code that gives it: it must be given on every path.
+- Plain words are written `{verbatim:reason}` or `{bare reason}`. A lone `{reason}` is read as a thing and prints with an article ("Because an it is stuck.").
+- After a change to a text or a line, run `./repokit aliases`: the Chord compiler holds a copy, and `./repokit verify` fails when it is behind.
+- Taking a variable out, or marking one required, can stop a story compiling. Say so in the release note.

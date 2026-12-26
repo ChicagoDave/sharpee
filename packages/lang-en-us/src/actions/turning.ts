@@ -21,13 +21,13 @@ export const turningLanguage = {
 
     // Success messages - dials
     'dial_turned': "{You} {turn} {the target}.",
-    'dial_set': "{You} {turn} {the target} to {setting}.",
+    'dial_set': "{You} {turn} {the target} to {verbatim:setting}.",
     'dial_adjusted': "{You} {adjust} {the target} {verbatim:direction}.",
 
     // Success messages - knobs
     'knob_turned': "{You} {turn} {the target}.",
     'knob_clicks': "{You} {turn} {the target} with a click.",
-    'knob_toggled': "{You} {turn} {the target}, switching it {newState}.",
+    'knob_toggled': "{You} {turn} {the target}, switching it {verbatim:newState}.",
 
     // Success messages - wheels/cranks
     'wheel_turned': "{You} {turn} {the target}.",

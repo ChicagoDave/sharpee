@@ -26,6 +26,7 @@ import { type ParserLanguageProvider, type ActionHelp, type VerbVocabulary, type
 import type { ITextBlock } from '@sharpee/text-blocks';
 import type { PronounSetForms } from './assembler/index.js';
 import type { FormRules } from './data/words.js';
+import { type MessageVariable } from '@sharpee/if-domain';
 import { NarrativeContext } from './perspective/index.js';
 /**
  * English language data and rules
@@ -224,6 +225,16 @@ export declare class EnglishLanguageProvider implements ParserLanguageProvider {
      * @returns Copy of the internal message map
      */
     getAllMessages(): Map<string, string>;
+    /**
+     * A message's contract (ADR-422 D11): the variables the platform gives it,
+     * worked out from the package's own text and its line in the contract table.
+     * A text a story added or replaced with `addMessage` does not change it.
+     *
+     * @param id The message identifier
+     * @returns the variables; empty for a message that has none
+     * @throws when the package has no such message
+     */
+    getMessageVariables(id: string): readonly MessageVariable[];
     /**
      * Get entity name/description
      * @param entity Entity object or ID

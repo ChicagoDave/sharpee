@@ -8,7 +8,8 @@
  * fallback for world-less construction (some unit tests); it is removed in W7
  * once nothing constructs the pipeline without a world.
  *
- * Public interface: `phraseAvailable`, `renderViaPhrase`.
+ * Public interface: `phraseAvailable`, `renderViaPhrase`, `renderLine`,
+ * `phrasebookTemplateKey`, `primitiveFacts`, `flattenBlocks`.
  *
  * Owner context: `@sharpee/engine` — internal prose pipeline.
  *
@@ -19,6 +20,7 @@ import type { EntityId } from '@sharpee/core';
 import { ACTOR_PARAM_KEY, prosePhrase, type Phrase } from '@sharpee/if-domain';
 import type { ITextBlock, TextContent } from '@sharpee/text-blocks';
 import type { HandlerContext } from './handlers/types.js';
+import { createBlocks } from './assemble.js';
 
 /**
  * Whether the phrase path is wired for this turn: a render-context factory (the
@@ -187,6 +189,32 @@ export function renderViaPhrase(
   // event to take them from.
   const source = facts ? { messageId, facts } : { messageId };
   return blocks.map((b) => ({ ...b, key: blockKey, source }));
+}
+
+/**
+ * Print one of the language package's own lines: the story's override of it
+ * when there is one, else the package's text. The one call for a line that is
+ * no action's, such as a reply to a command that is not understood, so an
+ * override reaches it as it reaches an action's (ADR-422 D7).
+ *
+ * @param context the handler context
+ * @param messageId the message to print
+ * @param params the values it is given
+ * @param blockKey the channel key to stamp on the blocks
+ * @param facts what the block's source says of the event, when there is one
+ * @returns the blocks; empty when the package has no such message
+ */
+export function renderLine(
+  context: HandlerContext,
+  messageId: string,
+  params: Record<string, unknown>,
+  blockKey: string,
+  facts?: Record<string, string | number | boolean>,
+): ITextBlock[] {
+  if (phraseAvailable(context)) return renderViaPhrase(context, messageId, params, blockKey, undefined, facts) ?? [];
+  // Only a pipeline built with no world comes here (some unit tests).
+  const message = context.languageProvider?.getMessage(messageId, params);
+  return message && message !== messageId ? createBlocks(blockKey, message) : [];
 }
 
 /** Flatten one content node to its plain text (recursing through decorations). */

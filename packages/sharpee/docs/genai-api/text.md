@@ -582,6 +582,55 @@ import type { TextContent } from '../types.js';
 export declare function extractPlainText(content: ReadonlyArray<TextContent>): string;
 ```
 
+### markers/reader
+
+```typescript
+/**
+ * reader.ts: the one reader of the `{…}` markers a message's text is written
+ * with, and which markers each kind of value may be written in (ADR-422 D11).
+ *
+ * The language packages' contracts and the Chord compiler's check of an
+ * override both read a text through it. It gives no meaning to a marker and
+ * prints nothing: the language package's own parser does that.
+ *
+ * Public interface: readMarkers, ReadMarker, MarkerForm, kindTakes,
+ * MessageVariableKind.
+ * Owner context: @sharpee/text-blocks, beside the one bracket reader. No
+ * dependencies.
+ */
+/** What sort of value a variable holds, which decides how a text may write it. */
+export type MessageVariableKind = 'noun' | 'list' | 'text' | 'number' | 'direction' | 'slot';
+/** How a marker is written. `word` is a single word, which may be a verb. */
+export type MarkerForm = 'word' | 'article' | 'bare' | 'capitalize' | 'verb' | 'verbatim' | 'quote' | 'number' | 'direction' | 'slot' | 'contents' | 'free' | 'unknown' | 'unclosed';
+/** One `{…}` in a text, with where it stands. */
+export interface ReadMarker {
+    /** The marker as written, braces included. */
+    raw: string;
+    /** Offset of the opening brace in the text. */
+    start: number;
+    /** Offset just past the closing brace; the text's end for an unclosed one. */
+    end: number;
+    form: MarkerForm;
+    /** The variable, or the single word, it names. Absent for `free`, `unknown` and `unclosed`. */
+    name?: string;
+}
+/**
+ * Read every marker of a text, in order. It gives no meaning to a single
+ * word: whether `{take}` is a verb or a variable depends on the message.
+ *
+ * @param text a message's template, or an override's text
+ * @returns the markers, with their places
+ */
+export declare function readMarkers(text: string): ReadMarker[];
+/**
+ * Whether a variable of this kind may be written in this form.
+ *
+ * @param kind the variable's kind
+ * @param form the marker's form
+ */
+export declare function kindTakes(kind: MessageVariableKind, form: MarkerForm): boolean;
+```
+
 ### index
 
 ```typescript
@@ -597,6 +646,8 @@ export declare function extractPlainText(content: ReadonlyArray<TextContent>): s
  *  - the bracket reader (`readBrackets`), the platform's default list of
  *    bracket names, and the check of a story's own list
  *    (`checkBrowserClassNames`) — ADR-414 D8;
+ *  - the reader of a message's `{…}` markers (`readMarkers`, `kindTakes`) —
+ *    ADR-422 D11;
  *  - `extractPlainText`, the one rule for prose read as plain text (ADR-414 D7).
  *
  * Owner context: a contract package. INVARIANT: no dependencies and nothing
@@ -622,4 +673,5 @@ export declare const BLOCK_KEY_PREFIXES: {
     readonly ROOM: 'room.';
     readonly ACTION: 'action.';
 };
+export { readMarkers, kindTakes, type ReadMarker, type MarkerForm, type MessageVariableKind } from './markers/reader.js';
 ```

@@ -127,6 +127,7 @@ import { collectStoryEvents } from './story-events.js';
 import { validateIR } from './validate-ir.js';
 import { CHORD_LANGUAGE_VERSION } from './version.js';
 import { checkBrowserClassNames, PLATFORM_VOCABULARY_NAMES } from '@sharpee/text-blocks';
+import { checkMessageText } from './message-contract.js';
 import { proseRunsOf, recordProseRuns, unregisteredBrackets } from './prose-brackets.js';
 import {
   exitRoomId,
@@ -4777,19 +4778,48 @@ export class Analyzer {
     this.registerMessageOverride(DEFAULT_LOCALE, decl.alias, decl.span, {
       strategy: (decl.strategy as IRPhrase['strategy']) ?? null,
       ...(decl.verbatim ? { verbatim: true } : {}),
-      variants: decl.variants.map((v) => this.variantOf(v)),
+      variants: decl.variants.map((v) => this.variantOf(v, true)),
       span: decl.span,
     });
+    for (const text of decl.variants) this.checkOverrideText(decl.alias, text, decl.verbatim);
+  }
+
+  /**
+   * ADR-422 D11: an override's text keeps its message's contract. Each problem
+   * is reported on the marker at fault, or on the text when no marker is.
+   */
+  private checkOverrideText(alias: string, text: TextValue, verbatim: boolean): void {
+    // The parser's markers carry the places in the source; the check's carry
+    // places in the joined text. The nth writing of a marker is the same in both.
+    for (const problem of checkMessageText(alias, text.text, { verbatim })) {
+      let span = text.span;
+      if (problem.marker) {
+        const { raw, start } = problem.marker;
+        const nth = text.text.slice(0, start).split(raw).length - 1;
+        span = text.markers.filter((m) => `{${m.content}}` === raw)[nth]?.span ?? text.span;
+      }
+      const code = `analysis.message-${problem.code}`;
+      if (problem.severity === 'error') this.diagnostics.error(code, problem.message, span);
+      else this.diagnostics.warning(code, problem.message, span);
+    }
   }
 
   /** ADR-255: `override messages <locale>` — flat `alias: text` entries. */
   private collectOverrideMessages(decl: OverrideMessages): void {
+    if (decl.locale !== DEFAULT_LOCALE) {
+      this.diagnostics.warning(
+        'analysis.message-locale-unused',
+        `This story plays in \`${DEFAULT_LOCALE}\`, so these overrides for \`${decl.locale}\` are never used.`,
+        decl.span,
+      );
+    }
     for (const entry of decl.entries) {
       this.registerMessageOverride(decl.locale, entry.key, entry.span, {
         strategy: null,
-        variants: [this.variantOf(entry.value)],
+        variants: [this.variantOf(entry.value, true)],
         span: entry.span,
       });
+      this.checkOverrideText(entry.key, entry.value, false);
     }
   }
 
@@ -4828,7 +4858,7 @@ export class Analyzer {
    */
   private readonly variantMarkers = new WeakMap<object, TextMarker[]>();
 
-  /** @param named true for a text of a phrase the author named, which carries its span (ADR-415 D1) */
+  /** @param named true for a text of a phrase the author named (ADR-415 D1) or of an override (ADR-422 D4), which carries its span */
   private variantOf(value: TextValue, named = false): { text: string; markers: string[]; span?: Span } {
     const variant = {
       text: value.text,

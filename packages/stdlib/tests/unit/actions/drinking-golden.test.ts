@@ -522,6 +522,20 @@ describe('drinkingAction (Golden Pattern)', () => {
       // Should use empty_now message
       expectEvent(events, 'if.event.drunk', {
         messageId: expect.stringContaining('empty_now'),
+        params: { item: { name: 'small cup' }, liquidType: 'tea' }
+      });
+    });
+
+    test.each([[1], [5]])('names only the container when it does not say what it holds (%i left)', (liquidAmount) => {
+      const { world, item } = TestData.withInventoryItem('small cup', {
+        [TraitType.CONTAINER]: { type: TraitType.CONTAINER, containsLiquid: true, liquidAmount }
+      });
+      const context = createRealTestContext(drinkingAction, world, createCommand(IFActions.DRINKING, { entity: item }));
+
+      const events = executeWithValidation(drinkingAction, context);
+
+      expectEvent(events, 'if.event.drunk', {
+        messageId: 'if.action.drinking.drunk_from',
         params: { item: { name: 'small cup' } }
       });
     });

@@ -11,7 +11,7 @@ import { runTool } from '../proc';
 import { findRepoRoot, tsfBin } from '../repo';
 import { Command } from './command';
 import { findControlBytes, formatControlByteFailure } from './control-bytes';
-import { checkAliasCatalogModule } from './aliases';
+import { checkAliasCatalogModule, checkContractTableModule } from './aliases';
 import { checkDocsBlocksModule, checkGrammarModule } from './grammar';
 import { checkManifestModule } from './manifest';
 import { analyzeEbnf, ebnfDefects, EBNF_PATH } from './ebnf';
@@ -67,6 +67,15 @@ export class VerifyCommand implements Command {
     if (!checkAliasCatalogModule(root)) {
       console.error(
         'verify: chord/src/message-alias-catalog.ts is STALE against story-loader/src/message-alias-map.ts — run `repokit aliases` and commit.',
+      );
+      return 1;
+    }
+
+    // ADR-422 D11: the compiler's copy of what each message is given. A stale
+    // one would pass an override the package cannot print.
+    if (!checkContractTableModule(root)) {
+      console.error(
+        'verify: chord/src/message-contract-table.ts is STALE against the English package — run `repokit aliases` and commit.',
       );
       return 1;
     }

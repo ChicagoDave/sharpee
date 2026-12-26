@@ -206,6 +206,16 @@ export interface MessageVariable {
 - **Testing what is saved.** The author can run the test by itself, over the overrides as they are on disk: `sharpee overrides` lists every override with its file and line and says whether it keeps the contract, exits with 1 if any does not, and prints JSON with `--json`. The Language tab has a **Check Overrides** button that runs it and lists the breaks, each opening its override. When a file with overrides has unsaved changes, the tab says that they were not tested. It lists them on a story that has other errors too. Its main use is after an update of Sharpee, when a contract may have changed under overrides that kept the old one.
 - **The contract is held to the platform too.** A package can promise a variable that no action gives. A test records the variables the engine is given for each message while the test stories and Dungeo's chain play, and fails when a message is printed without a variable its contract states. It also lists each value a message was given that its contract does not state, which is how the ones no package text uses are found. The engine gives internal values too: `taking-taken` was given `item`, `itemId`, `actor`, `actorId`, `previousLocation`, `container` and the engine's own actor key (recorded 2026-12-26). David sees the list with the marks, and says which join the contract. A message those runs never print is listed and not passed over in silence.
 
+**Corrections, 2026-12-26** (David, session e29bed: "all as proposed, plus the engine English", to the page `docs/work/language-tab/review/gate-a.html`; the rulings are in `docs/work/language-tab/rulings.md`). They change the text above as follows.
+
+- **D11, kinds.** There is a sixth kind, `list`, for a variable such as `{items}` or `{options}`. Its forms are `{items}`, `{bare items}`, `{verbatim:items}` and `{verb:is items}`; it takes no article.
+- **D11, forms of a `text`.** They are `{verbatim:reason}`, `{bare reason}` and `{quote:reason}`. A bare `{reason}` is an error that offers them, because the renderer puts an article before it ("Because an it is stuck."). The package's own texts are rewritten to match.
+- **D11, a capital letter.** For a `text`, the error offers `{capitalize bare verb}`. `{capitalize verb}` prints "A put it where?".
+- **D11, the engine's values.** One joins the contract only when the code that gives it has been read and gives it on every path. A recording is not enough.
+- **D11, marks.** A message that never prints has no required variable.
+- **D7.** Of the 210 messages, 176 get a name. No code was found that prints the other 34, so they get none. The tab says so at each message that never prints, and lists the phrases that print and have the same words.
+- **D7, printing.** An override that cannot be printed gives way to the package's own text, with a warning in the log. The engine's own English sentences are removed.
+
 ## Alternatives not taken
 
 - **Require every variable the package's text uses, or require none.** David: the contract marks each one (D11).

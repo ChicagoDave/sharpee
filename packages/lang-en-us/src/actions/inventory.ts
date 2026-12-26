@@ -25,7 +25,7 @@ export const inventoryLanguage = {
     // ADR-158 exception: inventory list-line pattern. Each {item} is a
     // list entry under the carrying/wearing header, not an in-sentence
     // reference. Articling ("  the sword") would look wrong in a list.
-    'item_list': "  {item}",
+    'item_list': "  {verbatim:item}",
     'holding_list': "  {items}",
     'worn_list': "  {items} (worn)",
     'inventory_header': "{You} {be} carrying:",

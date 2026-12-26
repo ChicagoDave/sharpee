@@ -35,7 +35,7 @@ export const enteringLanguage = {
     'too_full': "{capitalize the place} {verb:is place} full (maximum {max} occupants).",
     'entered': "{You} {get} into {the place}.",
     'entered_on': "{You} {get} onto {the place}.",
-    'cant_enter': "{You} {can't} enter {the place}: {reason}.",
+    'cant_enter': "{You} {can't} enter {the place}: {verbatim:reason}.",
     'not_here': "{You} {don't} see {the place} here.",
     'too_small': "{capitalize the place} {verb:is place} too small for {you} to enter.",
     'occupied': "{capitalize the place} {verb:is place} already occupied.",

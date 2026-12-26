@@ -1,0 +1,23 @@
+[
+ {"file":"packages/engine/src/turn/render-prose.ts","code":"getMessage","sort":"change","note":"both prompts"},
+ {"file":"packages/engine/src/prose-pipeline/pipeline.ts","code":"renderTemplate(template","sort":"story","note":"the story's own text, not a message"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/platform.ts","code":"getMessage(event.type","sort":"no world","note":"used only when there is no world, in unit tests; a real game goes through the override"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/audibility.ts","code":"getTemplate?.(placeId)","sort":"look","note":"asks whether a text exists"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/audibility.ts","code":"getTemplate?.(kindId)","sort":"look","note":"asks whether a text is empty"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/audibility.ts","code":"renderMessage!(data.content.messageId","sort":"change","note":"the words of a line heard from another room"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/audibility.ts","code":"getMessage","sort":"no world","note":"used only when there is no world, in unit tests"},
+ {"file":"packages/engine/src/prose-pipeline/phrase-render.ts","code":"lp.","sort":"through","note":"the one function that applies an override"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/generic.ts","code":"getMessage","sort":"no world","note":"used only when there is no world, in unit tests"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/client-query.ts","code":"getMessage(data.messageId","sort":"change","note":"What do you want to take?"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/client-query.ts","code":"getMessage('core.disambiguation_prompt'","sort":"change","note":"Which do you mean"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/room.ts","code":"getMessage","sort":"story","note":"a room's own name or description, by the story's id"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/banner.ts","code":"getMessage(STORY_TAIL_MESSAGE_ID","sort":"story","note":"the story's own closing lines; the package has no such text"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/command-failed.ts","code":"getMessage","sort":"change","note":"the replies to a command that is not understood, and the lead of a failed story rule"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/revealed.ts","code":"getMessage(keyed.messageId","sort":"change","note":"what is inside a container that has just been opened; ADR-422 does not name this place"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/revealed.ts","code":"getMessage(event.type","sort":"story","note":"an id the package does not have"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/description-id.ts","code":"get","sort":"story","note":"a thing's own description, by the story's id"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/examined.ts","code":"getMessage","sort":"story","note":"a thing's own description, by the story's id"},
+ {"file":"packages/engine/src/prose-pipeline/handlers/domain-message.ts","code":"getMessage","sort":"no world","note":"used only when there is no world, in unit tests"},
+ {"file":"packages/devkit/src/commands/messages.ts","code":"getTemplate","sort":"look","note":"sharpee messages, which lists the texts"},
+ {"file":"packages/devkit/src/commands/play.ts","code":"getMessage(ENDED_PROMPT_MESSAGE)","sort":"change","note":"the prompt after the story ends, in sharpee play"}
+]

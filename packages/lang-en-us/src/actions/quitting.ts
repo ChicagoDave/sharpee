@@ -30,7 +30,7 @@ export const quittingLanguage = {
 
     // Closing statistics a story may render beside the confirmation
     'final_score': "{Your} final score was {finalScore} out of {maxScore}.",
-    'final_stats': "Final Statistics:\nScore: {finalScore}/{maxScore}\nMoves: {moves}\nTime played: {playTime}",
+    'final_stats': "Final Statistics:\nScore: {finalScore}/{maxScore}\nMoves: {moves}\nTime played: {verbatim:playTime}",
     'achievements_earned': "{You} earned {count} achievements during {your} play!"
   },
   

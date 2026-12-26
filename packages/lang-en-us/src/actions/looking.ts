@@ -16,13 +16,13 @@ export const lookingLanguage = {
   
   messages: {
     // Room description - rendered via action.success (if.event.room.description is suppressed)
-    'room_description': "{name}\n{verbatim:description}",
+    'room_description': "{verbatim:name}\n{verbatim:description}",
     // GH #108: keys the action emits that had no English. The container/
     // supporter forms are the look from inside or atop something that hides
     // the room; an objectless `examine` reads as a look.
     'in_container': "{You} {be} in {the container}.",
     'on_supporter': "{You} {be} on {the supporter}.",
-    'examine_surroundings': "{name}\n{verbatim:description}",
+    'examine_surroundings': "{verbatim:name}\n{verbatim:description}",
     'hidden_at': "({You're} hiding {verbatim:position} {the spot}.)",
     'room_dark': "It's pitch dark, and {you} {can't} see a thing.",
     'you_see': "{You} can {see} {items} here.",

@@ -11,6 +11,7 @@
  */
 
 import type { ITextBlock } from '@sharpee/text-blocks';
+import type { MessageVariable, PreviewVoice } from './message-contract.js';
 import type { LocaleSettings, RenderContext } from './phrase.js';
 import type { LanguageWords } from './vocabulary-contracts/vocabulary-types.js';
 
@@ -169,6 +170,39 @@ export interface LanguageProvider {
    * @returns Map of message ID to text, or undefined if not supported
    */
   getAllMessages?(): Map<string, string>;
+
+  // What a language package needs before Chord Ava's Language tab can show it
+  // (ADR-422 D10). The English package has all of them.
+
+  /** The language's own name, for people: "English". */
+  readonly languageName?: string;
+
+  /**
+   * Where a message belongs in a list of all of them.
+   * @param id The message identifier
+   */
+  describeMessage?(id: string): { group: string; section: string };
+
+  /** The voices a preview can be shown in; the first is the one to begin with. */
+  getPreviewVoices?(): PreviewVoice[];
+
+  /**
+   * The message's contract: the variables the platform gives it, and which of
+   * them every text of the message must use.
+   * @param id The message identifier
+   * @returns the variables; empty for a message that has none
+   * @throws when the package has no such message
+   */
+  getMessageVariables?(id: string): readonly MessageVariable[];
+
+  /**
+   * Render a text as the message would print, with the package's own sample values.
+   * @param id The message identifier, whose contract says which values exist
+   * @param template The text to render
+   * @param voiceId One of {@link getPreviewVoices}
+   * @returns the text, or why it cannot be rendered
+   */
+  previewTemplate?(id: string, template: string, voiceId: string): { text: string } | { problem: string };
 }
 
 /**

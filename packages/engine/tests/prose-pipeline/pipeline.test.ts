@@ -12,6 +12,7 @@
 
 import { describe, it, expect } from 'vitest';
 import type { LanguageProvider } from '@sharpee/if-domain';
+import { EnglishLanguageProvider } from '@sharpee/lang-en-us';
 import {
   ProsePipeline,
   createProsePipeline,
@@ -332,14 +333,12 @@ describe('ProsePipeline — handleCommandFailed (extracted)', () => {
     if (expectedContent) expect(blocks[0].content).toEqual(expectedContent);
   });
 
-  it('should use hardcoded fallback when no language provider messages', () => {
+  it('prints nothing of its own when the language has no text for it', () => {
     const blocks = makePipeline().processTurn([
       makeEvent('command.failed', { reason: 'ENTITY_NOT_FOUND' }),
     ]);
 
-    expect(blocks).toHaveLength(1);
-    expect(blocks[0].key).toBe('error');
-    expect(blocks[0].content[0]).toBeTruthy();
+    expect(blocks).toEqual([]);
   });
 });
 
@@ -380,18 +379,19 @@ describe('ProsePipeline — handleClientQuery (extracted)', () => {
       expectedSubstring: 'the sword, the axe, or the knife',
     },
   ])('$name', ({ candidates, expectedSubstring }) => {
-    const pipeline = makePipeline({
-      'core.disambiguation_prompt': 'Which do you mean: {options}?',
-    });
+    // The real package: the engine gives a list, and the language words it.
+    const pipeline = new ProsePipeline(new EnglishLanguageProvider(), stubWorld());
 
     const blocks = pipeline.processTurn([
       makeEvent('client.query', { source: 'disambiguation', candidates }),
     ]);
 
-    expect(blocks[0].content[0] as string).toContain(expectedSubstring);
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0].key).toBe('error');
+    expect(blocks[0].content.join('')).toBe(`Which do you mean: ${expectedSubstring}?`);
   });
 
-  it('should use hardcoded fallback when language provider returns undefined', () => {
+  it('prints nothing of its own when the language has no text for it', () => {
     const bareProvider = {
       languageCode: 'en-us',
       getMessage(): string | undefined {
@@ -410,19 +410,19 @@ describe('ProsePipeline — handleClientQuery (extracted)', () => {
       }),
     ]);
 
-    const text = blocks[0].content[0] as string;
-    expect(text).toContain('Which do you mean');
-    expect(text).toContain('the thing A or the thing B');
+    expect(blocks).toEqual([]);
   });
 
   it('should handle empty candidates list', () => {
-    const pipeline = makePipeline({ 'core.disambiguation_prompt': 'Which: {options}?' });
+    const pipeline = new ProsePipeline(new EnglishLanguageProvider(), stubWorld());
 
     const blocks = pipeline.processTurn([
       makeEvent('client.query', { source: 'disambiguation', candidates: [] }),
     ]);
 
+    // It still asks; there is nothing to name.
     expect(blocks).toHaveLength(1);
+    expect(blocks[0].content.join('')).toMatch(/^Which do you mean: .*\?$/);
   });
 });
 

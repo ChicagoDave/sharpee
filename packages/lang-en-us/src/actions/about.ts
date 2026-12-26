@@ -24,37 +24,37 @@ export const aboutLanguage = {
     'about_header': "About {verbatim:title}",
     
     // Basic info
-    'game_info': "{verbatim:title}\nVersion {verbatim:version}\nBy {verbatim:author}\nReleased: {releaseDate}",
+    'game_info': "{verbatim:title}\nVersion {verbatim:version}\nBy {verbatim:author}\nReleased: {verbatim:releaseDate}",
     'game_info_simple': "{verbatim:title} by {verbatim:author}",
     
     // Extended info
     'description': "Description: {verbatim:description}",
-    'copyright': "Copyright {copyright}",
-    'license': "License: {license}",
-    'website': "Website: {website}",
-    'contact': "Contact: {contact}",
+    'copyright': "Copyright {verbatim:copyright}",
+    'license': "License: {verbatim:license}",
+    'website': "Website: {verbatim:website}",
+    'contact': "Contact: {verbatim:contact}",
     
     // Credits
     'credits_header': "Credits:",
-    'credits_list': "{credits}",
-    'special_thanks': "Special Thanks: {specialThanks}",
-    'dedication': "Dedication: {dedication}",
-    'acknowledgments': "Acknowledgments: {acknowledgments}",
+    'credits_list': "{verbatim:credits}",
+    'special_thanks': "Special Thanks: {verbatim:specialThanks}",
+    'dedication': "Dedication: {verbatim:dedication}",
+    'acknowledgments': "Acknowledgments: {verbatim:acknowledgments}",
     
     // Technical info
-    'engine_info': "Powered by {engine} version {verbatim:engineVersion}",
-    'technical_info': "Technical Information:\nEngine: {engine} v{verbatim:engineVersion}\nPlatform: Interactive Fiction",
+    'engine_info': "Powered by {verbatim:engine} version {verbatim:engineVersion}",
+    'technical_info': "Technical Information:\nEngine: {verbatim:engine} v{verbatim:engineVersion}\nPlatform: Interactive Fiction",
     
     // Play statistics
-    'play_stats': "Current Session:\nTime played: {playTime}\nMoves made: {sessionMoves}",
-    'session_info': "You've been playing for {playTime} and made {sessionMoves} moves.",
+    'play_stats': "Current Session:\nTime played: {verbatim:playTime}\nMoves made: {sessionMoves}",
+    'session_info': "You've been playing for {verbatim:playTime} and made {sessionMoves} moves.",
     
     // Footer
     'about_footer': "Thank you for playing!",
     'enjoy_game': "We hope you enjoy playing {verbatim:title}!",
     
     // Compact version
-    'about_compact': "{verbatim:title} v{version} by {verbatim:author}"
+    'about_compact': "{verbatim:title} v{verbatim:version} by {verbatim:author}"
   },
   
   help: {

@@ -11,7 +11,7 @@ export const versionLanguage = {
 
   messages: {
     // Full version display
-    'version_full': "{verbatim:storyTitle} v{verbatim:storyVersion}\nSharpee Engine v{verbatim:engineVersion}\nBuilt: {buildDate}",
+    'version_full': "{verbatim:storyTitle} v{verbatim:storyVersion}\nSharpee Engine v{verbatim:engineVersion}\nBuilt: {verbatim:buildDate}",
 
     // Without build date
     'version_no_date': "{verbatim:storyTitle} v{verbatim:storyVersion}\nSharpee Engine v{verbatim:engineVersion}",

@@ -15,7 +15,7 @@ export const goingLanguage = {
   ],
   
   messages: {
-    'room_description': "{name}\n{verbatim:description}",
+    'room_description': "{verbatim:name}\n{verbatim:description}",
     'contents_list': "{You} can {see} {items} here.",
     'no_exit': "{You} {can't} go that way.",
     'no_exit_that_way': "{You} {can't} go that way.",
@@ -23,7 +23,7 @@ export const goingLanguage = {
     'door_locked': "{capitalize the door} {verb:is door} locked.",
     'too_dark': "It is pitch dark. {You} {be} likely to be eaten by a grue.",
     'moved': "{You} {go} {direction:direction}.",
-    'cant_go_through': "{You} {can't} go through {obstacle}.",
+    'cant_go_through': "{You} {can't} go through {verbatim:obstacle}.",
     'already_there': "{You're} already there.",
     'nowhere_to_go': "{You}'ll have to say which compass direction to go in.",
     'no_direction': "{You}'ll have to say which direction to go.",

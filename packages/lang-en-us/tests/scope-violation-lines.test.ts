@@ -6,6 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { EnglishLanguageProvider } from '../src/language-provider';
+import { renderedText } from './test-utils/rendered-text';
 
 describe('parser scope-violation lines (ADR-385 D8)', () => {
   const provider = new EnglishLanguageProvider();
@@ -19,6 +20,6 @@ describe('parser scope-violation lines (ADR-385 D8)', () => {
   });
 
   it('the named not-found line takes the phrase', () => {
-    expect(provider.getMessage('core.entity_not_found_named', { phrase: 'widget' })).toBe("You can't see any widget here.");
+    expect(renderedText(provider, 'core.entity_not_found_named', { phrase: 'widget' })).toBe("You can't see any widget here.");
   });
 });

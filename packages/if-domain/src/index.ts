@@ -16,6 +16,7 @@ export * from './changes.js';
 
 // Language provider interfaces
 export * from './language-provider.js';
+export * from './message-contract.js';
 export * from './parser-language-provider.js';
 
 // Noun-extractor contract (ADR-407 D3): types only. The lookup helper is
