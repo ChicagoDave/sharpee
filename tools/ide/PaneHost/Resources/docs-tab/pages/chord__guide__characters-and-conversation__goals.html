@@ -1,6 +1,7 @@
-<p>A <strong>goal</strong> is a short authored plan a person pursues on their own turns, written as <code>goal &lt;name&gt;, &lt;priority&gt;</code> … <code>end goal</code>. Priorities are <code>critical</code>, <code>high</code>, <code>medium</code>, and <code>low</code>, and they only decide which goal wins when more than one is live at once.</p>
+<p>A <strong>goal</strong> is a short authored plan a person pursues on their own turns, written as <code>goal &lt;name&gt;, &lt;priority&gt;</code> … <code>end goal</code>. Priorities are <code>critical</code>, <code>high</code>, <code>medium</code>, and <code>low</code>. When a person has more than one goal live at once, the priority decides which one goes first. It also decides who speaks first when several people have a line to say on the same turn. Between equal priorities, the person created earlier in the file goes first.</p>
 <p><code>active when &lt;condition&gt;</code> gates the goal. The condition reads character or story state — <code>it is breaking</code> (a <a href="/chord/guide/characters-and-conversation/conscience">conscience</a> band), <code>it is not calm</code> (a mood), a story state such as <code>second-day</code>, or a compound joined with <code>and</code>. It does not read a fact's value: writing <code>active when the ledger is forged</code> fails with <code>analysis.unknown-entity</code>, because <code>the ledger</code> resolves as an entity there. Gate on state, and let a <code>thinks</code> line carry what the person believes.</p>
 <p>The body is a short list of steps, one per turn. Four of them carry a plan: <code>seek &lt;person or room&gt;</code> walks toward something one room at a time, <code>move to &lt;room&gt;</code> walks to a place, <code>acquire &lt;thing&gt;</code> waits until the thing is in the room and then takes it, and <code>give &lt;thing&gt; to &lt;person&gt;</code> waits until the recipient is in the room and then hands it over (the person must already hold it). The rest act on the spot: <code>drop &lt;thing&gt;</code>, <code>say &lt;phrase&gt; to &lt;target&gt;</code> delivers an authored line, <code>act &lt;phrase&gt;</code> narrates one, and <code>wait for &lt;condition&gt;</code> holds the goal until something is true. Steps are authored behavior, not a planner — nothing is searched or invented, and a goal that cannot make its next step simply does not act this turn. A conversation in progress suspends pursuit, so a person will not walk out mid-sentence to run an errand.</p>
+<p>One person says one line a turn. When a goal's <code>say</code> step cannot be said yet, the goal stays on that step and tries again on a later turn. The person's other goals still run while it waits.</p>
 <p>A step can also be <strong>an action's own words</strong>, with the goal's owner as the one acting: <code>open the door</code>, <code>go east</code>, <code>conjure the key into the Vault</code>. The line is matched against the standard grammar and the story's own <code>define action</code> grammar exactly as an <a href="/chord/guide/behavior/the-statements">acting statement</a> is, and it runs the real action through the same pipeline as a typed command — it can be refused by an <code>on</code> clause, witnessed by anyone there who can see the person doing it, and reacted to with <code>after</code>. The person carries out such a step <em>now</em>, without waiting for anything. If it is refused, they try again next turn, and the refusal is narrated each time the player is there to see it. The standard verbs keep their plan: <code>take the key</code>, <code>pick up the key</code>, or <code>get the key</code> are the same step as <code>acquire the key</code>, <code>hand the key to the player</code> is <code>give</code>, and <code>discard the key</code> is <code>drop</code>. There is no <code>when</code> on a step — a step that should not run yet waits, with <code>wait for</code>.</p>
 <pre><code class="language-chord">define action conjuring
   grammar
@@ -30,6 +31,32 @@ create the wizard
     conjure the key into the Vault
     say wizard-gloats
   end goal</code></pre>
+<h2 id="a-list-of-phrases-under-say">A list of phrases under <code>say</code></h2>
+<p>A <code>say</code> step can hold a list. Each entry is a <code>phrase &lt;key&gt;</code>, with a <code>when</code> if it is for one case, and the last entry can go without one to cover every other case. The phrase is chosen when the line is said. If two entries could apply at the same time, the story does not compile.</p>
+<pre><code class="language-chord">create Mina
+  a person, proper
+  in the Study
+
+  goal warn-the-guest, medium
+    active when arrived
+    say to the player:
+      phrase mina-hints when Mina is anxious
+      phrase mina-warns
+  end goal</code></pre>
+<p>With nobody named, the step is <code>say:</code> with the list under it.</p>
+<p>Two things can stop a line from being said:</p>
+<ul><li><strong><code>hold their tongue</code></strong> can stand in the list like a phrase. When it is the entry chosen, the person says nothing and the goal moves on to its next step.</li><li><strong>A list in which every entry has a <code>when</code></strong> may have none that applies. Then nothing is said, and the goal stays on the step until one does.</li></ul>
+<p>The second is how a person keeps something back. Here the butler confesses once the story reaches <code>act-two</code>. Until then he says nothing on his own.</p>
+<pre><code class="language-chord">create the butler
+  a person
+  in the Study
+
+  goal confess, high
+    active when arrived
+    say to the player:
+      phrase butler-confesses when act-two
+  end goal</code></pre>
+<p>A list is most useful when somebody can interrupt the line, because the person can then say it differently later. See <a href="/chord/guide/characters-and-conversation/interruptions">Interruptions</a>.</p>
 <p>A person's own <code>states:</code> list is the ordinary <a href="/chord/guide/world/states">World &gt; States</a> construct, driven with <code>change &lt;the person&gt; to &lt;state&gt;</code>, and is often what a goal is gated on.</p>
 <pre><code class="language-chord">create Jonas Reed
   a person, proper

@@ -671,6 +671,8 @@ When no hearer is in reach, the sound stage works nothing out and makes no heard
 
 **A spoken line has a sound side.** Every line raises a wire event (`character.scene.utterance` or `character.scene.thread-parting`) and a prose event (`character.line.spoken`), and makes a `speech` sound that names the wire event. Someone who sees the speaker perceives the line. A hearer who cannot see the speaker gets the sound, with the words when it arrives at `full` or `muffled`.
 
+**A character's own lines go through one step (ADR-421).** On a character's own turn, a line can come from a goal, a reaction, a conversation thread or a passed fact. The speech sub-step (`/packages/character/src/conversation/speech-sub-step.ts`) decides who speaks before any of them is said. A line somebody interrupts, or one that waits for a later turn, is kept on `CharacterModelTrait.pendingLines`. It has not been spoken, so it raises no event and makes no sound until it is said. Do not say a character's line from another sub-step.
+
 ### What the player is told
 
 The engine makes the player's percept visible in three ways:

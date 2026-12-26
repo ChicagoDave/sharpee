@@ -1,10 +1,10 @@
 # ADR-421: Who speaks first, and who is interrupted
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: When several characters in one room have something to say on their own turns, the platform works out who speaks before any line is printed: `interrupts <person>` on a person's block holds the other's line back, everyone left speaks in the same turn by priority and then file order, one person says one line a turn, everyone with a matching row reacts to an act, a held line is said when the player asks for it or on the first turn nobody interrupts it, with a phrase of its own for each case, and `<person> is interrupted` is true while it is held.
 
-**Status**: **ACCEPTED** (David, 2026-12-25, session 85bd59: "yes", to "Do you accept ADR-421 as it stands?"). Drafted 2026-12-24, session 69ba9d. Not built. No question is open: Q-1 to Q-7 were answered by David in an interview that day, and his answers are quoted in the decisions they settle. A paper test then found nine points the draft did not settle, and David accepted its recommendations on 2026-12-25 (session 85bd59). David gave the need, the scenario and the condition's wording, quoted below. The Chord spellings and the shapes are Claude's drafting, shown to David in that session. Each decision says which is which.
+**Status**: **ACCEPTED** (David, 2026-12-25, session 85bd59: "yes", to "Do you accept ADR-421 as it stands?"). Drafted 2026-12-24, session 69ba9d. Built 2026-12-25 on the branch `who-speaks-first` (`docs/work/who-speaks-first/plan.md`). No question is open: Q-1 to Q-7 were answered by David in an interview that day, and his answers are quoted in the decisions they settle. A paper test then found nine points the draft did not settle, and David accepted its recommendations on 2026-12-25 (session 85bd59). David gave the need, the scenario and the condition's wording, quoted below. The Chord spellings and the shapes are Claude's drafting, shown to David in that session. Each decision says which is which.
 
 **Date**: 2026-12-24
 
@@ -64,11 +64,15 @@ Someone is ready when they have a line that can be said this turn. A thread is r
 
 An answer to a player's command is given during the command and is not part of this. Someone who has just said a line to the player during the command says nothing more on their own turn until the next turn, and still interrupts others on this one. (2026-12-25, ruling 3.) So `ask alice about the kitchen` is not followed by her held line in the same turn, and talking to William does not free Alice while he is answering.
 
+(2026-12-25, session 85bd59; David approved the plan's recommendations, Q7 among them.) Holding a line, a line that waits, releasing one and dropping one each raise an event on the author channel: `character.author.line_held`, `line_waiting`, `line_released` and `line_dropped`. They print nothing for the player.
+
 **D2. Everyone who is not interrupted speaks in that turn, by priority.** (David: the author needs a way to prioritize. Claude's drafting: the way.) D3 decides who speaks. D2 only puts them in order. The goal's own word decides, `critical`, then `high`, `medium` and `low`, now compared between characters as well as within one. Between equal words, the person created earlier in the file goes first. The first line takes the conversation, when there is one to take. A later line that cannot join a conversation is said outside one, as a line to someone who was already busy is today, with two exceptions: a thread's beat waits a turn, and a line followed by `then asks` waits until its question can open, because both need a conversation. No line is lost unless an author wrote that it should be (D4), or the person it is for is dead or gone from the story.
 
 A reaction and a conversation thread take the same four words, and count as `medium` without one. (David, 2026-12-24, on Q-1: "both can take the priority word, medium without it". Claude's drafting: where the word stands.) On an `initiative` row it follows the occasion, before any `when`: `on harm, critical:` or `on harm, critical, when William is angry:`. On a thread it follows the strength word, if there is one: `define conversation the-defection for Will Kemp, blocking, high`. A story that writes neither compiles as it does now.
 
 **Everyone with a matching row reacts to an act.** (2026-12-25, ruling 1.) Today the first person by entity id reacts and nobody else does (`packages/character/src/conversation/scene-sub-step.ts:223-246`). When one person has several rows for the same act, the first that matches in the file is still the one that runs, whatever its priority. The occasions of silence and of a changed subject still go to one person, as they do now.
+
+(2026-12-25, session 85bd59; David approved the plan's recommendation on Q3.) Those two occasions run with the other reactions, before any line is said, and their line goes through the same step. A silence line is dropped, not held, when another line is said in that conversation on the same turn.
 
 **One person says one line a turn.** (2026-12-25, ruling 4.) It is their highest-priority line that can be said. Between their own equal words, a reaction goes first, then a thread, then a goal, then file order. Their other lines wait: a goal stays on its step, and a reaction's line is kept. At most one line waits for each goal, each reaction row and each thread, and when a row fires again its new line replaces the one waiting. A line that waits behind the person's own line is not interrupted, and `is interrupted` is not true because of it. Facts are not limited to one a turn.
 
@@ -155,6 +159,8 @@ A held line given on asking always raises its two events and its sound, also whe
 **D7. An interruption stops a fact from being passed.** (David, 2026-12-24, on Q-3: "b".) When the interrupted person was about to tell another character a fact, nothing prints, the listener does not learn it, and the teller tries again on a later turn, as a character who spreads what they know does now. (Claude's drafting: such a telling is not a held line. There is no phrase to ask for, so `talk to alice` does not give it and `is interrupted` is not true because of it.)
 
 Facts are still passed before goals run, because goals read what people know, so a goal that starts on hearing a fact starts on the same turn, as it does today. A teller is stopped only by someone who was already ready to speak before facts were passed. (2026-12-25, ruling 6.) The platform settles D3 once at that point, for this purpose only, and again at step 6 of D1 for the lines themselves. No row has run at that point, so a reaction counts as ready when a matching row has a phrase in it. The two can differ when a fact starts a goal on that turn; the teller who was stopped tries again later. The line that tells of a fact prints after the lines authors gave a priority. A teller stops nobody.
+
+(2026-12-25, session 85bd59; David approved the plan's recommendation on Q2.) The check before facts reads the `interrupts` conditions it needs itself, and only in a room where someone would pass a fact on that turn. D1's one reading, after goals act, still decides the lines. A random condition can therefore be drawn twice on such a turn. The check puts Chord's random stream back afterwards, so later draws do not move.
 
 ### On paper
 

@@ -1014,6 +1014,9 @@ create-line  = "pronouns" WORD NL                        (* ADR-242 D5 (ratchet 
                                                               person-only) *)
              | spreads-line
              | resists-line
+             | interrupts-line                             (* ADR-421 D3; person blocks
+                                                              only (analysis.interrupts-
+                                                              host) *)
              | influence-block
              | goal-block                                  (* ADR-310 D8; person blocks
                                                               with a character model *)
@@ -1264,7 +1267,13 @@ goal-line    = "active" "when" condition NL                (* at most one; absen
              | "wait" "for" condition NL
              | "move" "to" name NL                         (* walk to a room *)
              | "act" phrase-key NL
-             | "say" phrase-key [ "to" name ] NL
+             | "say" phrase-key [ "to" name ] NL           (* no `when` on this form
+                                                              (parse.say-when) *)
+             | "say" [ "to" name ] ":" NL
+               >>> { say-entry }                           (* ADR-421 D4: the entry whose
+                                                              `when` holds as the line is
+                                                              said; at least one
+                                                              (parse.say-list-empty) *)
              | "give" name "to" name NL                    (* blocked unless held; waits
                                                               for the recipient *)
              | "drop" name [ "in" name ] NL
@@ -1288,6 +1297,30 @@ goal-line    = "active" "when" condition NL                (* at most one; absen
                                                               `when` suffix on a step —
                                                               `wait for` is the guard
                                                               (parse.goal-step) *)
+
+say-entry    = ( "phrase" phrase-key
+               | "hold" "their" "tongue" )                 (* says nothing, and the line
+                                                              is dropped *)
+               [ stmt-when ] NL ;                          (* at most one entry with no
+                                                              `when`, the last; no two
+                                                              that can both apply
+                                                              (analysis.phrase-overlap).
+                                                              With none that applies the
+                                                              line waits *)
+
+(* Who speaks first (ADR-421). When both people are in one room and ready to
+   speak on one turn, `interrupts` holds the other's line back. The phrase is
+   what the interrupter says to cut in. The person is not the block's owner
+   (analysis.interrupts-self), the player or the only playable character
+   (-player), or a thing (-not-person); one line for each person
+   (-duplicate), one person to a line (-one-person). The only playable
+   character may not have the line (-by-player). *)
+interrupts-line = "interrupts" name [ "while" condition ]
+                  ( NL
+                  | ":" NL >>> "phrase" phrase-key NL ) ;  (* parse.interrupts-cut-in *)
+priority-word = "critical" | "high" | "medium" | "low" ;   (* the order lines of one turn
+                                                              are said in, between
+                                                              characters and within one *)
 
 (* ---- browser classes (ADR-414) — a story's own bracket names ------------ *)
 
@@ -2128,10 +2161,19 @@ define-initiative = "define" "initiative" "for" name NL    (* ADR-320 D7 (frozen
                                                               empty). Rows need not be
                                                               mutually exclusive —
                                                               most-specific-wins is the
-                                                              scene runtime's *)
+                                                              scene runtime's; the
+                                                              `phrase` lines of one row
+                                                              must be (analysis.phrase-
+                                                              overlap) *)
                     >>> { initiative-row }
                     "end" "initiative" NL ;
-initiative-row = occasion-head [ "," "when" condition ]    (* refinement composes like
+initiative-row = occasion-head [ "," priority-word ]       (* ADR-421 D2: `medium` when
+                                                              unwritten (parse.initiative-
+                                                              priority); refused on a row
+                                                              with no `phrase` line
+                                                              (analysis.initiative-
+                                                              priority-silent) *)
+                 [ "," "when" condition ]                  (* refinement composes like
                                                               `on return, after days` *)
                  ":" ( statement | NL >>> { statement } ) ;
 occasion-head  = "on" "an" "open" "floor"                  (* the author-addressable
@@ -2163,10 +2205,15 @@ define-conversation = "define" "conversation" WORD "for" name (* ADR-320 D14 (fr
                                                               conversation-no-conclusion /
                                                               parse.conversation-
                                                               duplicate-row) *)
-                      [ "," strength-word ] NL             (* governs off-thread
+                      [ "," strength-word ]
+                      [ "," priority-word ] NL             (* governs off-thread
                                                               transitions: blocking =
                                                               single-topic completion;
-                                                              unset = intent derives *)
+                                                              unset = intent derives. The
+                                                              priority is ADR-421 D2, and
+                                                              the two the other way round
+                                                              are parse.conversation-
+                                                              order *)
                       >>> { conversation-row }
                       "end" "conversation" NL ;
 conversation-row = "about" topic-key NL                    (* the thread's topic filter —
@@ -2422,8 +2469,10 @@ statement    = "refuse" phrase-key { param } NL            (* not in `after` bod
                                                               only *)
              | "hold" "their" "tongue" NL                  (* ADR-320 D7: suppress the
                                                               seizure — initiative rows
-                                                              only (parse.hold-tongue-
-                                                              context), and the row's
+                                                              only as a statement (parse.
+                                                              hold-tongue-context; a `say`
+                                                              list has it as an entry),
+                                                              and the row's
                                                               only statement (analysis.
                                                               hold-tongue-alone) *)
              | select-on | select-strategy | ordinal-block | each-block ;
@@ -2649,8 +2698,14 @@ predicate    = "is" [ "not" ] ( ( "a" | "an" ) WORD { WORD }   (* is-a: the clas
                                                                   state adjective (read live),
                                                                   a trait adjective (read from
                                                                   the composition: `the sword
-                                                                  is scenery`), or a mood,
-                                                                  threat or pressure word; each
+                                                                  is scenery`), a mood,
+                                                                  threat or pressure word, or
+                                                                  `interrupted` or `asked`
+                                                                  about a person's held line
+                                                                  (ADR-421; `asked` only
+                                                                  where a line is chosen,
+                                                                  analysis.asked-outside-
+                                                                  line); each
                                                                   has a reader, so none is a
                                                                   silent false. On `the match`
                                                                   the word is held to the

@@ -20,9 +20,24 @@ steering back. Omit `on refusing:` on a blocking thread and it simply
 re-serves its current beat — the character says it again, word for word,
 which reads as someone who will not be deflected.
 
+A thread can have a priority as well, after the strength if there is one:
+`define conversation the-defection for Will Kemp, blocking, high`. It
+decides who speaks first when several people have a line on the same turn.
+A thread without one counts as `medium`.
+
+A character makes one move a turn. Someone who has just answered the
+player says nothing more until the next turn, so a beat that asks a
+question is followed by the next beat, or the conclusion, a turn after the
+player's answer. A beat's line can also be
+[interrupted](/chord/guide/characters-and-conversation/interruptions). Its
+other statements run at once, and the thread stays on that beat until the
+line is said.
+
 `<key> is concluded` is a condition any row can read, false before the
 conclusion fires and true after, and it persists across save and restore
-— so the rest of the story can know the matter was settled.
+— so the rest of the story can know the matter was settled. Do not read it
+about a thread inside that thread's own `conclusion:`. It can be true or
+false there, depending on whether the player asked for the line.
 
 ```chord
 define conversation the-defection for Will Kemp, blocking

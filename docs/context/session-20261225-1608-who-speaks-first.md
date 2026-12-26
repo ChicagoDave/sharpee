@@ -188,3 +188,121 @@ Not part of this plan.
 **Progressive update**: checkpoint 2026-12-25 17:02 — Phase 6 done with its evidence checked, Phase 7 added and current  
 **Progressive update**: checkpoint 2026-12-25 17:55 — Phase 7 done with its evidence checked, Phase 8 current  
 **Progressive update**: session completed 2026-12-25 19:33 — final write: counts checked again against the saved outputs, issue 1015 added to the open items, Phase 8 left for the next session
+
+## Activity Log (auto-captured)
+```
+[22:09:27] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20; echo tsc-done
+[22:12:07] EDIT: File written — docs/context/session-20261225-1608-who-speaks-first.md
+[22:16:31] EDIT: File changed via Bash — docs/context/session-20261225-1608-who-speaks-first.md
+[22:18:18] EDIT: File changed via Bash — docs/work/who-speaks-first/plan.md
+[22:20:39] EDIT: File changed via Bash — packages/character/src/conversation/choose-line.ts
+[22:20:39] EDIT: File changed via Bash — packages/character/src/conversation/conversation-marker.ts
+[22:20:39] EDIT: File changed via Bash — packages/character/src/conversation/say-line.ts
+[22:20:39] EDIT: File changed via Bash — packages/character/src/conversation/speech-sub-step.ts
+[22:20:39] EDIT: File changed via Bash — packages/character/src/conversation/who-speaks.ts
+[22:20:39] EDIT: File changed via Bash — packages/character/src/goals/goal-sub-step.ts
+[22:20:39] EDIT: File changed via Bash — packages/character/src/story-oracle.ts
+[22:20:39] EDIT: File changed via Bash — packages/world-model/src/capabilities/scene-runtime-binding.ts
+[22:20:39] EDIT: File changed via Bash — packages/world-model/src/capabilities/spoken-line.ts
+[22:20:39] EDIT: File changed via Bash — packages/world-model/src/traits/character-model/characterModelTrait.ts
+[22:21:59] EDIT: File changed via Bash — packages/character/src/conversation/give-line.ts
+[22:21:59] EDIT: File changed via Bash — packages/character/src/conversation/index.ts
+[22:21:59] EDIT: File changed via Bash — packages/character/src/conversation/scene-binding.ts
+[22:21:59] EDIT: File changed via Bash — packages/character/src/index.ts
+[22:21:59] EDIT: File changed via Bash — packages/stdlib/src/actions/helpers/dialogue-selector.ts
+[22:21:59] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/talking/talking.ts
+[22:21:59] EDIT: File changed via Bash — packages/world-model/src/capabilities/index.ts
+[22:21:59] EDIT: File changed via Bash — packages/world-model/src/traits/character-model/index.ts
+[22:22:39] EDIT: File changed via Bash — packages/story-loader/src/build/characters.ts
+[22:22:39] EDIT: File changed via Bash — packages/story-loader/src/event-contract.ts
+[22:22:39] EDIT: File changed via Bash — packages/story-loader/src/runtime.ts
+[22:22:39] EDIT: File changed via Bash — packages/story-loader/src/runtime/conversation-threads.ts
+[22:22:39] EDIT: File changed via Bash — packages/story-loader/src/runtime/dialogue.ts
+[22:22:47] BUILD: Build passed — cd /Users/david/repos/sharpee; python3 -I - <<'EOF'
+p='/Users/david/repos/sharpe
+[22:23:23] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/character.md
+[22:23:23] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[22:23:23] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[22:23:23] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[22:24:59] EDIT: File changed via Bash — packages/character/tests/conversation/selector.test.ts
+[22:24:59] EDIT: File changed via Bash — packages/stdlib/tests/unit/actions/talking-held-line.test.ts
+[22:24:59] EDIT: File changed via Bash — packages/story-loader/tests/adr-421-who-speaks.test.ts
+[22:24:59] EDIT: File changed via Bash — packages/story-loader/tests/character-dialogue.test.ts
+[22:27:52] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.claims.chord
+[22:27:52] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.story
+[22:27:52] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.test-set.md
+[22:27:52] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.tests/drwasks1.json
+[22:27:52] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.tests/drwlook1.json
+[22:27:52] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.tests/drwmain1.json
+[22:27:52] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.tests/manifest.json
+[22:28:23] BUILD: Build passed — cd /Users/david/repos/sharpee; mv test-stories/drawing-room/drawing-room.claims.
+[22:28:23] EDIT: File changed via Bash — test-stories/README.md
+[22:30:00] TEST: Tests failed — 1 failed 4 failed 3 passed
+[22:30:08] TEST: Tests ran (status unverified) — cd /private/tmp/claude-501/s/578922392359/scratchpad/mv; python3 - <<'E'
+p='test
+[22:30:19] TEST: Tests passed — 1 passed 4 passed
+[22:30:28] TEST: Tests passed — 1 passed 1 passed
+[22:30:36] TEST: Tests failed — 1 failed
+[22:30:44] TEST: Tests passed — 1 passed 1 passed
+[22:33:01] EDIT: File changed via Bash — packages/world-model/tests/unit/traits/character-model.test.ts
+[22:55:14] TEST: Tests passed — 1352 passed 34 passed 386 passed 26 passed 195 passed
+[22:55:35] EDIT: File changed via Bash — docs/architecture/adrs/adr-421-who-speaks-and-who-is-interrupted.md
+[22:55:35] EDIT: File changed via Bash — docs/work/who-speaks-first/census-speech.md
+[23:01:30] EDIT: File written — docs/context/session-20261225-1608-who-speaks-first.md
+[23:01:56] TEST: Tests passed — 14 passed 156 passed
+[23:02:11] EDIT: File written — .commit-files
+[23:02:11] EDIT: File written — .commit-msg
+[23:02:13] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[23:02:37] EDIT: File changed via Bash — docs/work/who-speaks-first/messages-phase7.md
+[23:10:01] EDIT: File changed via Bash — docs/context/.session-state-9daf73.json.mSREJA
+[23:10:10] EDIT: File changed via Bash — docs/context/.session-state-9daf73.json.tTBlYl
+[23:11:08] EDIT: File changed via Bash — docs/context/.session-state-9daf73.json.STOhF9
+[23:13:38] EDIT: File changed via Bash — docs/work/who-speaks-first/paper-test-phase7-20261225.md
+[23:21:34] EDIT: File changed via Bash — docs/work/who-speaks-first/plan.md
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/claims/claim-floor.ts
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/claims/claim-lock.ts
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/claims/claim-predicates.ts
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/claims/claim-set.ts
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/claims/claims-walk.ts
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/derived-runner.ts
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/index.ts
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/runner.ts
+[23:22:50] EDIT: File changed via Bash — packages/branch-tester/src/story-words.ts
+[23:22:50] EDIT: File changed via Bash — packages/chord/src/claims-cone.ts
+[23:22:50] EDIT: File changed via Bash — packages/chord/src/claims.ts
+[23:22:50] EDIT: File changed via Bash — packages/story-loader/src/evaluator.ts
+[23:22:50] EDIT: File changed via Bash — packages/story-loader/src/loader.ts
+[23:22:50] EDIT: File changed via Bash — packages/story-loader/src/pin-grammar.ts
+[23:22:50] EDIT: File changed via Bash — packages/transcript-tester/src/assertion-core.ts
+[23:22:50] EDIT: File changed via Bash — packages/transcript-tester/src/types.ts
+[23:23:19] EDIT: File changed via Bash — packages/branch-tester/tests/chord-state-claim.test.ts
+[23:23:19] EDIT: File changed via Bash — packages/branch-tester/tests/claim-predicates.test.ts
+[23:23:19] EDIT: File changed via Bash — packages/branch-tester/tests/lock-failed-card.test.ts
+[23:23:19] EDIT: File changed via Bash — packages/branch-tester/tests/story-state-claim.test.ts
+[23:23:19] EDIT: File changed via Bash — packages/chord/src/analyzer.ts
+[23:23:19] EDIT: File changed via Bash — packages/chord/src/who-speaks-words.ts
+[23:23:19] EDIT: File changed via Bash — packages/story-loader/src/index.ts
+[23:24:32] EDIT: File changed via Bash — packages/branch-tester/tests/character-words.test.ts
+[23:24:32] EDIT: File changed via Bash — packages/chord/tests/claims.test.ts
+[23:24:32] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[23:24:32] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/tooling.md
+[23:24:32] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[23:49:21] EDIT: File changed via Bash — packages/branch-tester/tests/claim-set.test.ts
+[23:49:21] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.claims.chord
+[23:49:21] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.test-set.md
+[23:49:21] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.tests/drwasks1.json
+[23:49:21] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.tests/drwlook1.json
+[23:49:21] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.tests/drwmain1.json
+[23:49:21] EDIT: File changed via Bash — test-stories/drawing-room/drawing-room.tests/manifest.json
+[23:49:33] EDIT: File changed via Bash — test-stories/README.md
+[23:50:55] TEST: Tests passed — 11 passed
+[23:53:02] TEST: Tests passed — 1352 passed 386 passed 195 passed
+[23:53:23] EDIT: File changed via Bash — docs/architecture/adrs/adr-421-who-speaks-and-who-is-interrupted.md
+[23:53:23] EDIT: File changed via Bash — docs/work/who-speaks-first/census-speech.md
+[23:55:17] EDIT: File changed via Bash — docs/context/session-20261225-1608-who-speaks-first.md
+[01:32:41] TEST: Tests passed — 11 passed 1352 passed 386 passed 195 passed
+[01:34:02] TEST: Tests passed — 14 passed 156 passed
+[01:34:12] EDIT: File written — .commit-files
+[01:34:12] EDIT: File written — .commit-msg
+[01:34:18] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

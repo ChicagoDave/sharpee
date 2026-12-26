@@ -3,7 +3,25 @@ initiative for <person>` lists occasions, and each occasion says when the
 character might take the floor: `on an open floor:` when nobody is
 saying anything in particular, `on silence:` when the player declines to
 speak, `when the subject changes:` when the talk turns, and `on <act>:`
-for a witnessed act such as `on harm:`.
+for a witnessed act. The act to use is `on harm:`, when somebody attacks
+somebody else. Other act words, such as `on taking:`, compile but the row
+never runs. The person needs at least one line
+of character, such as `mood calm` or a personality word. Without one the
+story does not load.
+
+A row can also have a priority, `critical`, `high`, `medium` or `low`, right
+after the occasion: `on harm, critical:`. With a condition as well, the
+priority comes first: `on harm, critical, when Will Kemp is stung:`. A row
+without one counts as `medium`. The priority decides who speaks first when
+several people have a line on the same turn, and it is compared with their
+[goals](/chord/guide/characters-and-conversation/goals) and
+[threads](/chord/guide/characters-and-conversation/conversation-threads)
+too.
+
+Everyone who perceives an act and has a row for it reacts to it. When one
+person has several rows that match, the first one in the file runs.
+`on silence:` and `when the subject changes:` are answered by one person
+in the conversation.
 
 Every occasion takes an optional refinement, `, when <condition>` — so
 `on an open floor, when Will Kemp is cheerful:` fires only in that mood. Whether
@@ -18,6 +36,14 @@ subject to one of the owner's own topic rows. `phrase <key>` speaks a
 line, and `then asks <exchange>` opens an
 [exchange](/chord/guide/characters-and-conversation/exchanges).
 
+A row's line does not always come on the turn the row runs. The person may
+have a more urgent line of their own, or have just answered the player, or
+be [interrupted](/chord/guide/characters-and-conversation/interruptions).
+The row's other statements still run at once, and only once. The line
+waits, with the question of a `then asks` after it. So do not write a
+statement that depends on the line having been heard, even below the
+`phrase` line.
+
 Use initiative sparingly. A character who takes every open floor becomes
 the scene, and an authored `on silence` row in particular keeps a
 conversation alive that would otherwise have ended.
@@ -30,7 +56,7 @@ define initiative for Will Kemp
     hold their tongue
   when the subject changes:
     deflect to "the offer"
-  on harm:
+  on harm, high:
     phrase kemp-on-violence
 end initiative
 ```

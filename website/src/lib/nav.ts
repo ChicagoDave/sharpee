@@ -135,6 +135,7 @@ export const NAV: NavSection[] = [
           { title: 'Topic recency', href: '/chord/guide/characters-and-conversation/topic-recency' },
           { title: 'Exchanges', href: '/chord/guide/characters-and-conversation/exchanges' },
           { title: 'Initiative', href: '/chord/guide/characters-and-conversation/initiative' },
+          { title: 'Interruptions', href: '/chord/guide/characters-and-conversation/interruptions' },
           { title: 'Conversation threads', href: '/chord/guide/characters-and-conversation/conversation-threads' },
           { title: 'Continuation prompts', href: '/chord/guide/characters-and-conversation/continuation-prompts' },
         ],
