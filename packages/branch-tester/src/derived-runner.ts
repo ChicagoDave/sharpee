@@ -94,7 +94,8 @@ import { arrange, CHORD_GONE_PREFIX, CHORD_IR_ID_ATTRIBUTE, CHORD_STATE_PREFIX, 
 import { evaluateStateExpression, runCommand, type AssertionResult, type TestEventInfo, type TranscriptCommand } from '@sharpee/transcript-tester';
 import { lifecycleDescriptorFor, SOUND_EVENT_TYPES } from '@sharpee/stdlib';
 import type { ToolRequirement } from '@sharpee/world-model';
-import { CHORD_STORY_STATE_KEYS } from './runner.js';
+import { storyStateKeysOf } from './story-words.js';
+import type { StoryStateKeys } from './types.js';
 
 // ---------------------------------------------------------------------------
 // Plans
@@ -1398,6 +1399,7 @@ export async function runDerivedBranch(
     return { ...base, status: 'error', detail: `boot failed: ${error instanceof Error ? error.message : String(error)}` };
   }
   const world = game.world;
+  const keys = storyStateKeysOf(game);
 
   // ── Arrange, pass one: every write ─────────────────────────────────────
   // Terms resolve in order because a later one reads what an earlier one
@@ -1450,7 +1452,7 @@ export async function runDerivedBranch(
   // a negation the floor does not arrange.
   for (const check of checks) {
     if (check.kind === 'some-fails') {
-      let held = termHolds(check, world);
+      let held = termHolds(check, world, keys);
       if ('shape' in held) return { ...base, status: 'skipped', shape: held.shape, detail: held.detail, arranged };
       if (!held.holds) {
         // Every operand holds. A failed `and` is still never chosen among
@@ -1469,7 +1471,7 @@ export async function runDerivedBranch(
           const result = arrange(world as never, witness, { turn: game.engine?.getContext?.().currentTurn });
           if (!result.arranged) return { ...base, status: 'skipped', shape: result.shape, detail: result.detail ?? witness, arranged };
           arranged.push(witness);
-          held = termHolds(check, world);
+          held = termHolds(check, world, keys);
           if ('shape' in held) return { ...base, status: 'skipped', shape: held.shape, detail: held.detail, arranged };
         }
       }
@@ -1482,7 +1484,7 @@ export async function runDerivedBranch(
     const resolved = resolveTerm(check, world);
     if ('shape' in resolved) return { ...base, status: 'skipped', shape: resolved.shape, detail: resolved.detail, arranged };
     for (const expression of resolved.expressions) {
-      const read = readPin(expression, world);
+      const read = readPin(expression, world, keys);
       if ('shape' in read) return { ...base, status: 'skipped', shape: read.shape, detail: read.detail, arranged };
       if (read.matches) {
         return { ...base, status: 'skipped', shape: 'negation', detail: `\`${expression}\` already holds in the arranged world`, arranged };
@@ -1572,7 +1574,7 @@ export async function runDerivedBranch(
     const transcriptCommand: TranscriptCommand = { lineNumber: 0, input: command, expectedOutput: [], assertions: pinAssertions };
     let result: Awaited<ReturnType<typeof runCommand>>;
     try {
-      result = await runCommand(transcriptCommand, game, { storyStateKeys: CHORD_STORY_STATE_KEYS });
+      result = await runCommand(transcriptCommand, game, { storyStateKeys: keys });
     } catch (error) {
       return { ...base, status: 'error', detail: error instanceof Error ? error.message : String(error), command, arranged, rooms };
     }
@@ -1600,7 +1602,7 @@ export async function runDerivedBranch(
   } else {
     // A boot branch: the world after boot is the state under test.
     for (const assertion of pinAssertions) {
-      const read = evaluateStateExpression(assertion.stateExpression, world as never, CHORD_STORY_STATE_KEYS);
+      const read = evaluateStateExpression(assertion.stateExpression, world as never, keys);
       claims.push({ claim: assertion.stateExpression, passed: read.matches, ...(read.matches ? {} : { message: read.details }) });
     }
   }
@@ -1665,12 +1667,12 @@ export async function runDerivedBranch(
  *
  * @returns whether it matches, or the shape of a pin no read is defined for
  */
-function readPin(expression: string, world: DerivedWorld): { matches: boolean } | { shape: string; detail: string } {
+function readPin(expression: string, world: DerivedWorld, keys: StoryStateKeys): { matches: boolean } | { shape: string; detail: string } {
   const pin = parsePin(expression);
   if (pin.kind === 'unrecognized' || pin.kind === 'occurrence' || pin.kind === 'topic-history' || pin.kind === 'timer-position') {
     return { shape: pin.kind === 'unrecognized' ? 'negation' : pin.kind, detail: `cannot read \`${expression}\` to prove it fails` };
   }
-  return { matches: evaluateStateExpression(expression, world as never, CHORD_STORY_STATE_KEYS).matches };
+  return { matches: evaluateStateExpression(expression, world as never, keys).matches };
 }
 
 /**
@@ -1678,12 +1680,12 @@ function readPin(expression: string, world: DerivedWorld): { matches: boolean } 
  * A `some-fails` term holds when at least one of its operands does not;
  * an operand holds when every one of its terms does.
  */
-function termHolds(term: ArrangeTerm, world: DerivedWorld): { holds: boolean } | { shape: string; detail: string } {
+function termHolds(term: ArrangeTerm, world: DerivedWorld, keys: StoryStateKeys): { holds: boolean } | { shape: string; detail: string } {
   if (term.kind === 'some-fails') {
     for (const operand of term.operands) {
       let operandHolds = true;
       for (const inner of operand) {
-        const held = termHolds(inner, world);
+        const held = termHolds(inner, world, keys);
         if ('shape' in held) return held;
         if (!held.holds) {
           operandHolds = false;
@@ -1697,7 +1699,7 @@ function termHolds(term: ArrangeTerm, world: DerivedWorld): { holds: boolean } |
   const resolved = resolveTerm(term, world);
   if ('shape' in resolved) return resolved;
   for (const expression of resolved.expressions) {
-    const read = readPin(expression, world);
+    const read = readPin(expression, world, keys);
     if ('shape' in read) return read;
     if (read.matches !== resolved.mustHold) return { holds: false };
   }

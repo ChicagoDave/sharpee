@@ -1,0 +1,13 @@
+## The drawing room's claims. The tree reaches both.
+
+claims
+  needs rooms: the Hall, the Drawing Room
+  needs things: William, Alice
+  needs verbs: talk to
+
+  claim Alice has a line held back
+    Alice is interrupted
+
+  claim Alice keeps her temper
+    Alice is calm
+end claims

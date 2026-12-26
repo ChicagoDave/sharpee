@@ -6,12 +6,12 @@
  * compiles the story as usual, parses the fragment, resolves every name in
  * it against the story's entities, and emits a claim set in the shape the
  * branch-tester runner takes: ids for rooms and things, verbs as written,
- * and one of seven predicate keys per claim. The story's IR is the same IR
+ * and one of eight predicate keys per claim. The story's IR is the same IR
  * `compile()` emits — a claim never reaches it, by construction.
  *
  * A predicate is lowered from the Chord condition the author wrote where one
- * exists: `X is <state>` reads X's declared states first and the platform's
- * flag words second; `X is in Y` and `X is not in Y` are placement, or the
+ * exists: `X is <state>` reads X's declared states first, the platform's
+ * flag words second, and a character's words (a mood, `interrupted`) third; `X is in Y` and `X is not in Y` are placement, or the
  * player's room when X is the player; `the player has X` is carriage. Three
  * forms are claim-only: the story's ending, a person asked about a topic,
  * and a thing answering an action it declares an `on` clause for.
@@ -35,12 +35,14 @@
  */
 
 import type { ClaimDecl, ClaimNeedsLine, ClaimPredicateNode, ClaimsDecl, ConditionNode, NameRef, StoryFile, ValueExpr } from './ast.js';
+import { CHARACTER_MANIFEST } from './character-manifest.js';
 import { claimCone } from './claims-cone.js';
 import { Diagnostic, DiagnosticBag } from './diagnostics.js';
 import type { IREntity, StoryIR } from './ir.js';
 import { parseStory } from './parser.js';
 import type { Span } from './span.js';
 import { compile, type CompileOptions } from './index.js';
+import { HELD_LINE_WORDS } from './who-speaks-words.js';
 
 /** A claim's own needs: a key present replaces the block's key of that name. */
 export interface IRClaimNeeds {
@@ -49,7 +51,7 @@ export interface IRClaimNeeds {
   verbs?: string[];
 }
 
-/** One claim, with exactly one of the seven predicate keys. */
+/** One claim, with exactly one of the eight predicate keys. */
 export interface IRClaim {
   name: string;
   needs?: IRClaimNeeds;
@@ -58,6 +60,8 @@ export interface IRClaim {
   placement?: { thing: string; in?: string; notIn?: string };
   state?: { entity: string; value: string };
   flag?: { thing: string; trait: string; field: string; value?: boolean };
+  /** A character's word that holds of a person: a mood, a threat, a pressure band, or `interrupted`. */
+  character?: { person: string; word: string };
   fired?: string;
   event?: { type: string; target?: string; topic?: string };
 }
@@ -99,6 +103,8 @@ const FLAG_WORDS: Readonly<Record<string, { trait: string; field: string; value:
   read: { trait: 'readable', field: 'hasBeenRead', value: true },
   unread: { trait: 'readable', field: 'hasBeenRead', value: false },
 };
+
+const isPerson = (entity: IREntity): boolean => entity.kinds.some((kind) => kind.name === 'person');
 
 const ENDING_KINDS = new Set(['victory', 'defeat']);
 const PLAYER_WORDS = new Set(['player', 'you', 'yourself']);
@@ -302,6 +308,32 @@ class ClaimsLowering {
     }
   }
 
+  /** Whether a word is one a character's state is read by, the story's own moods among them. */
+  private isCharacterWord(word: string): boolean {
+    const { moods, threats, pressureBands } = CHARACTER_MANIFEST;
+    return HELD_LINE_WORDS.has(word)
+      || [moods, threats, pressureBands].some((words) => words.includes(word))
+      || (this.ir.customMoods ?? []).some((mood) => mood.name === word);
+  }
+
+  /** Lower `<person> is <word>` for a character's word, or report why it can never be proven. */
+  private lowerCharacterWord(subject: { id: string; entity: IREntity }, ref: NameRef, word: string, claim: ClaimDecl, span: Span): Partial<IRClaim> {
+    const name = ref.article ? `${ref.article} ${ref.words.join(' ')}` : ref.words.join(' ');
+    const playable = this.ir.entities.filter((entity) => entity.isPlayable);
+    const never = word === 'asked'
+      ? '`is asked` is true only while a character\'s line is being chosen, and never at the end of a turn, so a claim cannot state it.'
+      : !isPerson(subject.entity)
+        ? `\`${name}\` is not a person, so it is never \`${word}\`.`
+        : word === 'interrupted' && playable.length === 1 && playable[0].id === subject.id
+          ? 'The player is never interrupted, so this is never true.'
+          : subject.entity.character === undefined
+            ? `\`${name}\` has no lines that give a person a character, such as \`mood\` or \`goal\`, so this is never true.`
+            : undefined;
+    if (never === undefined) return { character: { person: subject.id, word } };
+    this.error('claims.state-unknown', `\`${claim.name}\`: ${never}`, span);
+    return {};
+  }
+
   private lowerCondition(condition: ConditionNode, claim: ClaimDecl): Partial<IRClaim> {
     if (condition.kind !== 'predicate' || condition.subject.kind !== 'ref') {
       this.error('claims.predicate-unsupported', `\`${claim.name}\`: a claim states one of ${SUPPORTED_FORMS}.`, condition.span);
@@ -331,8 +363,9 @@ class ClaimsLowering {
       if (subject.entity.states.includes(value)) return { state: { entity: subject.id, value } };
       const flag = FLAG_WORDS[value];
       if (flag) return { flag: { thing: subject.id, trait: flag.trait, field: flag.field, value: flag.value } };
+      if (this.isCharacterWord(value)) return this.lowerCharacterWord(subject, subjectRef, value, claim, predicate.span);
       const states = subject.entity.states.length ? ` Its states are ${subject.entity.states.map((s) => `\`${s}\``).join(', ')}.` : ' It declares no states.';
-      this.error('claims.state-unknown', `\`${claim.name}\`: \`${subjectRef.words.join(' ')}\` is never \`${value}\`.${states} The platform's words are ${Object.keys(FLAG_WORDS).map((w) => `\`${w}\``).join(', ')}.`, predicate.span);
+      this.error('claims.state-unknown', `\`${claim.name}\`: \`${subjectRef.words.join(' ')}\` is never \`${value}\`.${states} The platform's words are ${Object.keys(FLAG_WORDS).map((w) => `\`${w}\``).join(', ')}.${isPerson(subject.entity) ? ' A person can also be `interrupted`, or have a mood, a threat or a pressure word, such as `angry`, `wary` or `burdened`.' : ''}`, predicate.span);
       return {};
     }
 

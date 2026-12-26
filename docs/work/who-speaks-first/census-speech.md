@@ -87,3 +87,27 @@ No story line moved, so there is nothing to rule on.
 | Test | Before | Now | Rule | Ruling |
 |---|---|---|---|---|
 | `character-dialogue`, `selector`, the conversation marker | `duringCommand` on the marker | `saidDuringCommand` beside it | Phase 6 interface 2 | approved: David, "approve the revised interfaces and build Phase 6", 2026-12-25 |
+
+## Phase 7, 2026-12-25, session 9daf73
+
+Built on `231e91a0f`, with Phase 7 uncommitted. Outputs are in `logs/who-speaks-first/p7/`
+(`floors-1`, `turbo.txt`), compared with Phase 6's (`p6/floors-1`).
+
+| Floor | Result | Against Phase 6's outputs |
+|---|---|---|
+| Package suites | 74 of 74 tasks | 74 of 74 |
+| Repository scripts | 195 passed | 195 |
+| Testing surface | 386 passed | 386 |
+| PaneHost.Tests, on this branch's toolchain, staged again | 1,352 of 1,352 | 1,352 |
+| Dungeo chain and units, each also with every actor shown | the known unit failures | no line moved |
+| Test stories: ferry, lodge, orchard, quay, scullery, stationer | exit 0 each | no line moved |
+| Test story `drawing-room` | 6 of 6 cards, 2 of 2 claims | gains four state lines and its claims |
+| The Alderman, Character Acceptance, Ides of March (for information) | `b3-seek-out-recycle` fails, as before (issue 1034) | no line moved |
+
+No story line moved, so there is nothing to rule on. No existing claim or card changed its verdict.
+
+### Tests changed to follow a rule
+
+| Test | Before | Now | Rule | Ruling |
+|---|---|---|---|---|
+| `claim-set`, a claim with no predicate | The message lists seven kinds | It lists eight, `character` among them | Phase 7's claim | approved with the interfaces; the change named to David, "proceed", 2026-12-25 |

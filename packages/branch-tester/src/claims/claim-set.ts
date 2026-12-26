@@ -19,8 +19,8 @@
  * Owner context: @sharpee/branch-tester — the claims runner (ADR-365 D10).
  */
 
-/** The seven things a claim can be about, in the order the gate names them. */
-export const CLAIM_KINDS = ['ending', 'room', 'placement', 'state', 'flag', 'fired', 'event'] as const;
+/** The eight things a claim can be about, in the order the gate names them. */
+export const CLAIM_KINDS = ['ending', 'room', 'placement', 'state', 'flag', 'character', 'fired', 'event'] as const;
 export type ClaimKind = (typeof CLAIM_KINDS)[number];
 
 /** `ending` — the story has ended, optionally so: by kind, message or cause. */
@@ -47,6 +47,11 @@ export interface FlagClaim {
   field: string;
   value?: unknown;
 }
+/** `character` — a character's word that holds of a person: a mood, a threat, a pressure band, or `interrupted`. */
+export interface CharacterClaim {
+  person: string;
+  word: string;
+}
 /** `event` — the turn that reached the state emitted the event; `target` an entity id, `topic` a case-insensitive substring. */
 export interface EventClaim {
   type: string;
@@ -61,6 +66,7 @@ export interface ClaimPredicates {
   placement?: PlacementClaim;
   state?: StateClaim;
   flag?: FlagClaim;
+  character?: CharacterClaim;
   fired?: string;
   event?: EventClaim;
 }
@@ -103,6 +109,7 @@ export type ClaimPredicate =
   | { readonly kind: 'placement'; readonly placement: PlacementClaim }
   | { readonly kind: 'state'; readonly state: StateClaim }
   | { readonly kind: 'flag'; readonly flag: FlagClaim }
+  | { readonly kind: 'character'; readonly character: CharacterClaim }
   | { readonly kind: 'fired'; readonly fired: string }
   | { readonly kind: 'event'; readonly event: EventClaim };
 
@@ -195,6 +202,10 @@ function predicateOf(kind: ClaimKind, raw: unknown, where: string): ClaimPredica
           ...(raw.value !== undefined ? { value: raw.value } : {}),
         },
       };
+    }
+    case 'character': {
+      if (!isRecord(raw)) throw new Error(`${where} character must be an object`);
+      return { kind, character: { person: requireString(raw, 'person', `${where} character`), word: requireString(raw, 'word', `${where} character`) } };
     }
     case 'fired': {
       if (typeof raw !== 'string' || raw.length === 0) throw new Error(`${where} fired must be a non-empty string`);

@@ -4,6 +4,9 @@
       "assertions": {
         "contains": [
           "\"He's wrong, Detective. I heard the kitchen door, just before the scream.\""
+        ],
+        "states": [
+          "Alice is not interrupted"
         ]
       },
       "command": "talk to alice",

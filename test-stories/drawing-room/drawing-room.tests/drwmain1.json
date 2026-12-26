@@ -14,6 +14,10 @@
         "contains": [
           "\"I'm sorry, Alice, I must speak first.\"",
           "\"Detective, I can assure you no one was in the kitchen at the time of the murder.\""
+        ],
+        "states": [
+          "Alice is interrupted",
+          "William is not interrupted"
         ]
       },
       "command": "north",

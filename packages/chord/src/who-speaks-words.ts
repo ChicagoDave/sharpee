@@ -6,7 +6,7 @@
  * Purpose: a mistake in one of these lines may be found by either half, and
  * the author should read the same sentence from both.
  *
- * Public interface: isPriorityWord, quotedList, PRIORITIES_SENTENCE,
+ * Public interface: HELD_LINE_WORDS, isPriorityWord, quotedList, PRIORITIES_SENTENCE,
  * isEveryoneWord, interruptsOnePersonMessage.
  * Owner context: @sharpee/chord (language frontend; browser-safe).
  *
@@ -14,6 +14,9 @@
  * - ADR-421 D2 (the priority words), D3 (`interrupts` names one person).
  */
 import { CHARACTER_MANIFEST } from './character-manifest.js';
+
+/** The words after `is` about a character's held line (ADR-421 D4, D6). */
+export const HELD_LINE_WORDS: ReadonlySet<string> = new Set(['interrupted', 'asked']);
 
 /** Words an author may write for "all of them", which `interrupts` does not take. */
 const EVERYONE_WORDS: ReadonlySet<string> = new Set(['everyone', 'everybody', 'anyone', 'anybody', 'all']);

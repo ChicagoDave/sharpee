@@ -69,6 +69,7 @@ function context(shape: Shape): ClaimContext {
     entityIdByIr: new Map(Object.values(ENTITIES).map((e) => [e.name, e.id])),
     // The stopcock's `on the player turning` and its `after the player turning`, by their compiler ids (ADR-388 D2).
     clauseKeysByFired: new Map([['stopcock.turning', [clauseOccurrenceKey('stopcock.on-turning-by-player'), clauseOccurrenceKey('stopcock.after-turning-by-player')]]]),
+    characterWord: (id, word) => (id !== 't1' ? undefined : word === 'calm' ? { kind: 'holds' } : word === 'interrupted' ? { kind: 'not-interrupted' } : { kind: 'other', word: 'calm' }),
   };
 }
 
@@ -76,7 +77,13 @@ function claim(predicate: Record<string, unknown>): Claim {
   return normalizeClaimSet({ rooms: [], things: [], verbs: [], claims: [{ name: 'c', ...predicate }] }, 'test').claims[0];
 }
 
-describe('claimHolds — the seven predicates', () => {
+describe('claimHolds — the eight predicates', () => {
+  it('character: the story says the word holds of that person; a missing person is false', () => {
+    expect(claimHolds(claim({ character: { person: 'note', word: 'calm' } }), context({}))).toBe(true);
+    expect(claimHolds(claim({ character: { person: 'note', word: 'angry' } }), context({}))).toBe(false);
+    expect(claimHolds(claim({ character: { person: 'nobody-here', word: 'calm' } }), context({}))).toBe(false);
+  });
+
   it('ending: the story has ended, narrowed by kind, message and cause when given', () => {
     const won = context({ ending: { kind: 'victory', messageId: 'the-deed', cause: undefined } });
     expect(claimHolds(claim({ ending: {} }), won)).toBe(true);

@@ -23,6 +23,7 @@ import type { ClientCapabilities } from '@sharpee/if-domain';
 import { exitBlockedKey } from '@sharpee/stdlib';
 import { classifiesAs, composesAdjective } from './kind-classification.js';
 import { HELD_LINE_READS, isWordReader, STATE_ADJECTIVE_READS } from './is-word-readers.js';
+import type { CharacterWordRead } from './pin-grammar.js';
 import { PLATFORM_STATE_READS, platformStateHolds, type PlatformStateFields } from './platform-state-reads.js';
 import {
   AttachedBehavior,
@@ -546,12 +547,9 @@ export class Evaluator {
             // and pressure-band words read the character-model trait, the
             // same pure-read pattern as the state adjectives above.
             // A person who declares a state of the same name keeps the word.
-            if (HELD_LINE_READS.has(symbol)) {
-              if (this.irEntityById.get(subject)?.states.includes(symbol)) return false;
-              return symbol === 'interrupted' ? isInterrupted(ctx.world, subject) : ctx.asked === true && ctx.it === subject;
-            }
-            const character = entity.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
-            return character ? this.characterWordHolds(character, symbol) ?? false : false;
+            const read = this.readCharacterWord(ctx.world, subject, symbol);
+            if (read?.kind === 'only-while-choosing') return ctx.asked === true && ctx.it === subject;
+            return read?.kind === 'holds';
           }
           case null:
             return false;
@@ -562,22 +560,29 @@ export class Evaluator {
   }
 
   /**
-   * Interior `is`-value reads (ADR-310 D16, ADR-318 D8): mood words
-   * (platform + story customs) classify by nearest coordinates over the
-   * extended table; threat words read the threat curve's word; band
-   * words read the conscience band. Null when `symbol` is none of these.
+   * Whether a character's word holds of someone now, and what holds instead
+   * (ADR-310 D16, ADR-318 D8, ADR-421 D6). Mood words, the story's own among
+   * them, classify by nearest coordinates; threat words read the threat
+   * curve's word; band words read the conscience band. The story's `is` test,
+   * a test card and a claim all read it here. It changes nothing.
+   *
+   * @param world the live world
+   * @param entityId who is asked about
+   * @param word the word after `is`
+   * @returns the reading, or undefined when `word` is no character word, or is
+   *   a state this entity declares, which keeps the word
    */
-  private characterWordHolds(trait: CharacterModelTrait, symbol: string): boolean | null {
-    if (symbol in this.moodWordAxes) {
-      return this.nearestMoodWord(trait.moodValence, trait.moodArousal) === symbol;
-    }
-    if ((THREAT_LEVELS as readonly string[]).includes(symbol)) {
-      return trait.getThreat() === symbol;
-    }
-    if ((PRESSURE_BANDS as readonly string[]).includes(symbol)) {
-      return trait.pressure.band === symbol;
-    }
-    return null;
+  readCharacterWord(world: WorldModel, entityId: string, word: string): CharacterWordRead | undefined {
+    if (isWordReader(word, this.moodWords) !== 'character-model') return undefined;
+    if (this.irEntityById.get(entityId)?.states.includes(word)) return undefined;
+    if (word === 'asked') return { kind: 'only-while-choosing' };
+    const trait = world.getEntity(entityId)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    if (!trait) return { kind: 'no-character' };
+    if (word === 'interrupted') return { kind: isInterrupted(world, entityId) ? 'holds' : 'not-interrupted' };
+    const now = this.moodWords.has(word) ? this.nearestMoodWord(trait.moodValence, trait.moodArousal)
+      : (THREAT_LEVELS as readonly string[]).includes(word) ? trait.getThreat()
+        : trait.pressure.band;
+    return now === word ? { kind: 'holds' } : { kind: 'other', word: now };
   }
 
   /** Nearest mood word over the extended (platform + custom) coordinate table — world-model's `nearestMood` metric. */

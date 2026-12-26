@@ -1,7 +1,7 @@
 /**
  * claim-predicates.ts — does a claim hold in the state just reached? (ADR-365 D1)
  *
- * Purpose: the seven predicates, each read off something the engine already
+ * Purpose: the eight predicates, each read off something the engine already
  * records — the ending, the player's room, a thing's containment, a Chord
  * state, a trait field, an occurrence counter, the turn's events — so a
  * claim needs no instrumentation of its own.
@@ -23,6 +23,7 @@
 
 import type { StoryIR } from '@sharpee/chord';
 import { CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, clauseOccurrenceKey } from '@sharpee/story-loader';
+import type { CharacterWordOf } from '../story-words.js';
 import type { Claim } from './claim-set.js';
 import type { ClaimsEntity, ClaimsTurnEvent, ClaimsWorld, WorldSnapshot } from './claims-game.js';
 import { irIdOf } from './claims-game.js';
@@ -81,6 +82,8 @@ export interface ClaimContext {
    * matched by substring.
    */
   readonly clauseKeysByFired: ReadonlyMap<string, readonly string[]>;
+  /** Whether a character's word holds of someone, asked of the running story. */
+  readonly characterWord: CharacterWordOf;
 }
 
 function entityByIr(ctx: ClaimContext, irId: string): ClaimsEntity | undefined {
@@ -144,6 +147,10 @@ export function claimHolds(claim: Claim, ctx: ClaimContext): boolean {
       if (typeof trait !== 'object' || trait === null) return false;
       const actual = (trait as Record<string, unknown>)[want.field];
       return actual === (want.value === undefined ? true : want.value);
+    }
+    case 'character': {
+      const person = entityByIr(ctx, predicate.character.person);
+      return person !== undefined && ctx.characterWord(person.id, predicate.character.word)?.kind === 'holds';
     }
     case 'fired': {
       const state = snapshot.state ?? {};
@@ -241,6 +248,13 @@ export function describeClaimMiss(claim: Claim, ctx: ClaimContext, names: ClaimN
       const sentence = FLAG_SENTENCES.find((flag) => flag.trait === want.trait && flag.field === want.field);
       if (sentence && typeof actual === 'boolean') return `${name} is ${actual ? sentence.whenTrue : sentence.whenFalse}`;
       return actual === undefined ? `${name} has no ${want.trait} ${want.field}` : `${name}'s ${want.field} is ${JSON.stringify(actual)}`;
+    }
+    case 'character': {
+      const { person: personId, word } = predicate.character;
+      const name = thingName(personId);
+      const person = entityByIr(ctx, personId);
+      const read = person && ctx.characterWord(person.id, word);
+      return read?.kind === 'other' ? `${name} is ${read.word}` : `${name} is not ${word}`;
     }
     case 'fired': {
       const dot = predicate.fired.lastIndexOf('.');

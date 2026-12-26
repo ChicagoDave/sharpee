@@ -102,6 +102,7 @@ import { STDLIB_MANIFEST } from './stdlib-manifest.js';
 import { expandReadings, lowerParts, renderPattern, samePatternShape, seatTable, type LowerableAction, type SeatProblem, type SeatTable } from './patterns.js';
 import type { PatternElement } from '@sharpee/if-domain';
 import { CHARACTER_MANIFEST } from './character-manifest.js';
+import { HELD_LINE_WORDS } from './who-speaks-words.js';
 import { nearest } from './edit-distance.js';
 import { removedFormMessage } from './removed-forms.js';
 import { assignClauseIds, assignRowIds } from './clause-ids.js';
@@ -9561,9 +9562,6 @@ export class Analyzer {
  * the passes it reads from; `analysisPassOrderViolations` checks the order.
  */
 export const ANALYSIS_PASSES: ReadonlyArray<AnalysisPass> = Analyzer.PASSES;
-
-/** The words after `is` that read a held line (ADR-421): a declared state of the same name comes first. */
-const HELD_LINE_WORDS: ReadonlySet<string> = new Set(['interrupted', 'asked']);
 
 /** One of the things a character may say, for the check that only one can apply. */
 interface LineChoice {

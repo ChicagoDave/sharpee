@@ -46,7 +46,7 @@ import { checkChannelAssertion, proseTextOf } from './channel-assert.js';
 // loader's `arrange()` writes one, and neither carries a regex of its own.
 // The subpath is pure and dependency-free, so the browser bundle stays
 // runtime-free (the barrel would drag the whole loader in).
-import { parsePin, translateEventId } from '@sharpee/story-loader/pin-grammar';
+import { type CharacterWordRead, parsePin, translateEventId } from '@sharpee/story-loader/pin-grammar';
 // The platform state words as trait fields, by the loader's one table of
 // them and its pure subpath, for the same reason.
 import { spelledPlatformState, type PlatformStateFields } from '@sharpee/story-loader/platform-state-reads';
@@ -687,6 +687,10 @@ function evaluateChordStateClaim(
     // word. The actual then names the field's word.
     const adjective = actual === expected ? undefined : stateAdjective(entity, expected);
     if (adjective !== undefined) actual = adjective;
+    // A character's word is the story's to answer, unless the entity's own
+    // state is that word.
+    const read = actual === expected || adjective !== undefined ? undefined : keys.characterWord?.(irId, expected);
+    if (read) return characterWordClaim(label, negated, expected, read);
     if (actual === undefined) {
       return { matches: false, details: `${label}: declares no states` };
     }
@@ -696,6 +700,35 @@ function evaluateChordStateClaim(
     return { matches: isEqual, details: isEqual ? undefined : `${label} is "${actual}", expected "${expected}"` };
   }
   return { matches: !isEqual, details: !isEqual ? undefined : `${label} should not be "${expected}"` };
+}
+
+/**
+ * A `<person> is <word>` claim about a character's word, from what the story
+ * answers. The negated claim holds whenever the word does not, as `is not`
+ * does in the story; `asked` can be claimed neither way, because no card is
+ * read while a line is being chosen.
+ */
+function characterWordClaim(
+  label: string,
+  negated: boolean,
+  expected: string,
+  read: CharacterWordRead
+): { matches: boolean; details?: string } {
+  if (read.kind === 'only-while-choosing') {
+    return { matches: false, details: `${label}: "${expected}" is true only while a line is being chosen, never at the end of a turn` };
+  }
+  if (read.kind === 'holds') {
+    return negated ? { matches: false, details: `${label} should not be "${expected}"` } : { matches: true };
+  }
+  if (negated) return { matches: true };
+  switch (read.kind) {
+    case 'other':
+      return { matches: false, details: `${label} is "${read.word}", expected "${expected}"` };
+    case 'not-interrupted':
+      return { matches: false, details: `${label} is not interrupted` };
+    case 'no-character':
+      return { matches: false, details: `${label}: has no character, so it is never "${expected}"` };
+  }
 }
 
 /**

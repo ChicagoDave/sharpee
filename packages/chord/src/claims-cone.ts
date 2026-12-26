@@ -477,7 +477,9 @@ function overlap(a: ReadonlySet<string>, b: ReadonlySet<string>): Truth {
 /**
  * The facts a claim's predicate reads. Every claim also reads `ending`: an
  * ending cuts a run short, so whatever brings one on or holds one off shapes
- * which states any claim can reach. A claim with no predicate reads everything.
+ * which states any claim can reach. A claim with no predicate reads everything,
+ * and so does one about a character's word: what moves a threat, a pressure
+ * band or a held line is not among the writes the cone tracks.
  */
 function predicateReads(claim: IRClaim): Fact[] {
   if (claim.room !== undefined) return ['place:player', 'ending'];

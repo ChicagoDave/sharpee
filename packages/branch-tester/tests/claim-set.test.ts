@@ -23,7 +23,7 @@ describe('AC-4a — a malformed claim is refused by name before any walk', () =>
 
   it('a claim with no predicate', () => {
     expect(() => normalizeClaimSet(declare([{ name: 'says nothing' }]), 'fixture'))
-      .toThrow(/claim "says nothing" needs exactly one of ending, room, placement, state, flag, fired, event/);
+      .toThrow(/claim "says nothing" needs exactly one of ending, room, placement, state, flag, character, fired, event/);
   });
 
   it('a claim with two predicates', () => {

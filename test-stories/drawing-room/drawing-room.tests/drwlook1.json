@@ -5,6 +5,9 @@
         "contains": [
           "Alice clearly has something to say. She's staring at you intensely.",
           "\"Detective, please. I heard the kitchen door.\""
+        ],
+        "states": [
+          "Alice is not interrupted"
         ]
       },
       "command": "look at alice",

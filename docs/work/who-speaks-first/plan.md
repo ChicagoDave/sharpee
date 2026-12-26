@@ -163,20 +163,22 @@ The author-channel events (Q7) are `character.author.line_held`, `line_waiting`,
 
 `talk to` tries the refusal, the held line, the thread's beat, then the usual reply. `go on` with nobody named tries a running thread's beat before a held line, as D5 says. When `hold their tongue` is the entry chosen as the player asks, the line is dropped and she gives her usual reply. A line that needs a conversation with the player (a question, or a thread's beat) stays held while the player is in one that will not yield (D2). A held beat of a thread that was set aside waits for the thread's `opens when` (D4).
 
-**Phase 7's interfaces, approved 2026-12-25, session 9daf73** (David: "proceed", to the interfaces and to committing Phase 6 first).
+**Phase 7's interfaces, approved 2026-12-25, session 9daf73, and revised the same day** (David: "proceed", to the revision below, after a paper test he asked for: `paper-test-phase7-20261225.md`). A card or a claim asks the loaded story, whose evaluator stays the one reader of a character's words.
 
 ```ts
-// packages/world-model, beside `nearestMood`: the one reader, called by the evaluator, the assertion core and the claims runner
-//   the word that holds now, of the same kind as `word`: `calm` when asked about `angry`;
-//   undefined when `word` is no character word or the person has no character model
-spelledCharacterWord(world, personId, word, moodAxes): string | undefined
-
-// packages/chord: claims.ts, an eighth predicate
-//   IRClaim.character?: { person: string; word: string }
-
-// packages/transcript-tester: types.ts, so a card knows the story's own moods
-//   StoryStateKeys.customMoods?: Record<string, { valence: number; arousal: number }>
+// story-loader: the evaluator's own reading, which its `is` test uses too
+type CharacterWordRead =
+  | { kind: 'holds' } | { kind: 'other'; word: string } | { kind: 'not-interrupted' }
+  | { kind: 'no-character' } | { kind: 'only-while-choosing' };
+ChordStory.readCharacterWord(world, entityId, word): CharacterWordRead | undefined
+//   undefined: not a character word, or a state the entity declares
+// transcript-tester
+StoryStateKeys.characterWord?: (entityId, word) => CharacterWordRead | undefined   // approved with `world`; it reads the game's own, which a restart replaces
+// chord
+IRClaim.character?: { person: string; word: string }
 ```
+
+Four changes of behaviour, approved with them: a declared state wins its word for moods, threats and pressure bands, as it already does for `interrupted`; `the lamp is not angry` holds on a card; a claim on any character word reads everything in the cone; a derived rule guarded by `not angry` is skipped while she is angry.
 
 ## Readings the plan takes (confirm at approval; no phase waits on them unless David objects)
 
@@ -281,12 +283,12 @@ As Q1 settles. Approving this plan approves the interfaces above, and each phase
 - **Budget**: 250
 - **Domain focus**: One reader for the words a character's state is read by, used by the story, a test card and a claim. Added 2026-12-25 by David's ruling ("b", to adding it to this plan), because Q8's claim on `Alice is interrupted` could not be written: neither a card nor a claim knows any character-model word.
 - **Entry state**: Phase 6 is DONE, and David has approved the interfaces under "Phase 7's interfaces".
-- **Deliverable**: The evaluator's reading of a mood, a threat, a pressure band and `interrupted` (`characterWordHolds` in `packages/story-loader/src/evaluator.ts`, and `isInterrupted` in `packages/character/src/conversation/ready-lines.ts`) moves to one shared reader in `packages/world-model`, which the evaluator then calls. A card's `<person> is <word>` and `<person> is not <word>` read it in `packages/transcript-tester/src/assertion-core.ts`, after the person's own declared state, and a miss says which word holds instead. A claim's `<person> is <word>` compiles in `packages/chord/src/claims.ts` to a new predicate, and `packages/branch-tester/src/claims/` settles it with the same reader. A declared state of the same name keeps the word, as in the story. `is asked` in a card or a claim is an error with its own message, because it is never true between turns. The claims' cone (`packages/chord/src/claims-cone.ts`) treats a mood, threat or band as reading the person, and `interrupted` as reading anything, so that no needed thing is reported as unneeded. The words come from `packages/chord/src/character-manifest.ts` and the story's own moods, and a conformance test pins that every such word has a reader on each side. `test-stories/drawing-room/` gains cards that state `Alice is interrupted` and `Alice is not interrupted`, a claim on it, and the obligation for both. The wording of each new message is shown to David before it is built. PaneHost.Tests and the testing-surface suite run, because the Testing pane bundles the same assertion core. Each floor runs once, and any moved line goes in `docs/work/who-speaks-first/census-speech.md` for David's ruling.
-- **Files**: `packages/chord/src/claims.ts`, `packages/chord/src/claims-cone.ts`, `packages/chord/tests/`, `packages/world-model/src/`, `packages/world-model/tests/`, `packages/character/src/`, `packages/character/tests/`, `packages/story-loader/src/`, `packages/story-loader/tests/`, `packages/transcript-tester/src/`, `packages/transcript-tester/tests/`, `packages/branch-tester/src/`, `packages/branch-tester/tests/`, `test-stories/drawing-room/`, `test-stories/README.md`, `docs/work/who-speaks-first/census-speech.md`
+- **Deliverable**: `packages/story-loader/src/evaluator.ts` gains `readCharacterWord`, which its own `is` test uses, and `ChordStory` in `packages/story-loader/src/loader.ts` hands it out. A declared state wins its word for every character word. `packages/branch-tester/src/runner.ts` makes the state keys for each game, with `characterWord` asking the game's story, and every place that used the constant uses them, the derived runner's reads included. `packages/transcript-tester/src/assertion-core.ts` reads a card's `<person> is <word>` and `is not <word>` through it. `packages/chord/src/claims.ts` compiles a claim's `<person> is <word>` to the new predicate with messages 1 to 5 of `messages-phase7.md`, and `packages/branch-tester/src/claims/` settles it by asking the story. The cone reads everything for it. A conformance test pins that every character word the compiler knows is read by the story. `test-stories/drawing-room/` gains cards that state `Alice is interrupted` and `Alice is not interrupted`, a claim on it, and the obligation for both. The testing surface is rebuilt, because it bundles the assertion core. Each floor runs once, and any moved line goes in `docs/work/who-speaks-first/census-speech.md` for David's ruling.
+- **Files**: `packages/chord/src/claims.ts`, `packages/chord/src/claims-cone.ts`, `packages/chord/tests/`, `packages/story-loader/src/`, `packages/story-loader/tests/`, `packages/transcript-tester/src/`, `packages/transcript-tester/tests/`, `packages/branch-tester/src/`, `packages/branch-tester/tests/`, `test-stories/drawing-room/`, `test-stories/README.md`, `tools/ide/PaneHost/Resources/testing-surface/`, `docs/work/who-speaks-first/census-speech.md`
 - **Exit state**: `Alice is interrupted` holds on a card and is proven as a claim in `test-stories/drawing-room/`. The story, a card and a claim give one answer for each word, from one reader. No existing claim or card changes its verdict.
 - **Demonstration**: `./sharpee test test-stories/drawing-room/drawing-room.story` exits 0 with the claim proven, and `pnpm exec turbo run test:ci --continue` is run once. The Demonstrated line names the words tested on each side and David's approval of the messages.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-25)
+- **Demonstrated**: 2026-12-25, session 9daf73. `./sharpee test test-stories/drawing-room/drawing-room.story` exits 0: 6 cards with 12 assertions, `Alice is interrupted`, `William is not interrupted` and `Alice is not interrupted` among them, and 2 of 2 claims held by the tree. "character-words" (branch-tester) passes, 11 of 11, on a real game: every mood, threat and pressure band the compiler knows, a story's own mood and `interrupted`, asked of five entities, gets one answer from the story, a card and a claim; a declared state keeps its word on all three; a walk with no tree proves that Alice is interrupted, one move in; and a derived rule guarded by `not calm` is skipped while she is calm. "claims" (chord) passes with messages 1 to 5. David approved the twelve messages ("proceed"), then the revised interfaces and four changes of behaviour ("proceed"), after a paper test he asked for. `pnpm exec turbo run test:ci --continue`: 74 of 74. Scripts 195, testing surface 386, PaneHost.Tests 1,352 of 1,352. No line moved in 18 outputs against Phase 6. The four `--check` runs exit 0. The testing surface's bundle was built again and did not change. Two tests failed on their first run, one a new test's own call and one an existing list of claim kinds; both were reported before they were changed. Outputs in `logs/who-speaks-first/p7/`. [verified: `t-branch-3.txt` 11 of 11, started 17:49:45 CST; `turbo.txt` 74 of 74, written 17:50:55 CST, with "character-words" 11 of 11 and "claims" 37 of 37; `drawing-room-2.txt` 6 cards, 12 assertions, 2 of 2 claims, 17:51 CST; event log "Tests passed: 1352 passed 386 passed 195 passed" 2026-12-25T23:53:02Z; all after the last source edit at 17:23:19 CST and the last test edit at 17:49:45 CST; `compare.py` rerun by the summary writer: 0 lines moved in 18 outputs; both first-run failures read in `t-branch-tester-character-words-1.txt` and `t-branch-tester-claim-1.txt`. David's rulings are reported by the session]
+- **Status**: DONE
 
 ### Phase 8: The regression floor, compared line by line with the baseline
 - **Tier**: Medium
@@ -298,7 +300,7 @@ As Q1 settles. Approving this plan approves the interfaces above, and each phase
 - **Exit state**: Every floor is at or above its baseline, or each difference is in the census with David's ruling beside it. No line was re-recorded before his review.
 - **Demonstration**: `pnpm exec turbo run test:ci --continue`, `pnpm test:scripts`, `node dist/cli/sharpee.js --test --chain stories/dungeo/walkthroughs/wt-*.transcript` and `node dist/cli/sharpee.js --test --seed 42 stories/dungeo/tests/transcripts/*.transcript` are each run once, with the testing-surface, PaneHost and test-story runs and the line-by-line comparison. The Demonstrated line gives each result against its baseline and David's ruling on the census.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-25)
 
 ### Phase 9: The documentation and the records move with the landing
 - **Tier**: Medium

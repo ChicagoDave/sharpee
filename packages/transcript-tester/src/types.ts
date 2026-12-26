@@ -14,6 +14,7 @@
  * (testing tooling).
  */
 
+import type { CharacterWordRead } from '@sharpee/story-loader/pin-grammar';
 import type { RandomForceSpec } from '@sharpee/core';
 import type { CommandCause } from '@sharpee/ide-protocol';
 import type { CoverageTracker } from './coverage.js';
@@ -587,6 +588,14 @@ export interface StoryStateKeys {
    * recognized.
    */
   clauseOccurrencePrefix?: string;
+  /**
+   * Whether a character's word (`angry`, `interrupted`) holds of an entity,
+   * asked of the story that is running, by the entity's runtime id. The one
+   * reader here and not a key: only the story knows its own moods and which
+   * states an entity declares. Undefined for any other word. Absent → no
+   * character word is recognized.
+   */
+  characterWord?: (entityId: string, word: string) => CharacterWordRead | undefined;
 }
 
 /**
