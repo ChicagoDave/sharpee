@@ -2,11 +2,12 @@
 
 ## Goals
 - Phase 10 of ADR-421's plan: have the plan's user-facing text read by the `language-verification` agent, and rewrite what it reports in the plan's own lines.
+- Open the pull request for the branch, and deal with its failed quality gate.
 
 ## Phase Context
 - **Plan**: `docs/work/archive/who-speaks-first/plan.md`, "Build ADR-421, who speaks first, and who is interrupted"
 - **Phase executed**: Phase 10, "Language phase for the guide pages, the core concepts and the new Chord messages" (Medium)
-- **Tool calls used**: about 100 / 250 at this write
+- **Tool calls used**: 132 / 250 at this write
 - **Phase outcome**: Completed under budget
 - **Out-of-scope changes** (the first two follow from the changed message; the last three are generated from the changed page):
   - out of scope: docs/work/archive/who-speaks-first/messages-phase4.md
@@ -24,6 +25,12 @@
 - Chord message 17, for two entries of a `say` list that can both apply: "so the story cannot tell which one to say" is now "but only one of them can be said". Its test and its record in `messages-phase4.md` changed with it.
 - The two readings together named 53 places in text the plan did not write. They are unchanged, as the phase requires.
 - The website's search index and the IDE's Docs tab were rebuilt from the changed page.
+- Phase 10 was committed and pushed as `cd185821c`, and the plan was moved to `docs/work/archive/who-speaks-first/` in the same commit.
+
+### Pull request 1038
+- PR #1038, from `who-speaks-first` to `main`, is open and not merged. Merging it closes 1026, 1028, 1031 and 275.
+- Its build check passed in 5m5s.
+- SonarCloud's quality gate failed on the PR at `cd185821c`. The cause and the change made for it are under Problems Found.
 
 ## Key Decisions
 
@@ -31,21 +38,26 @@
 - "yes, start Phase 10".
 - "accepted, keep the new message wording": the new message 17.
 - "yes, rerun the IDE suite with stage-adr421 and don't skip anything - full clean run".
+- "open the pr".
+- "yes": add `docs/work/**` to `sonar.exclusions` in `.sonarcloud.properties` and `sonar-project.properties`. The cost is that Sonar no longer checks scripts under `docs/work/`.
 
 ## Problems Found
 - The first PaneHost.Tests run failed 2 of 1,352, both in `PhraseRenameTests.a_rename_reaches_a_say_list_and_a_cut_in`. The session had pointed it at the toolchain of 2026-12-18, which has no `interrupts`. With David's approval the whole suite ran again on `~/Library/Caches/net.sharpee.panehost/stage-adr421/toolchain`, and all 1,352 passed.
 - The `stage-adr421` toolchain was staged before message 17 was reworded, so the IDE suite did not run against the new wording. The chord test did.
+- SonarCloud's gate failed on three conditions: duplicated new code 6.2% (limit 3%), Reliability C and Security B (A is required for both). Read from SonarCloud's public API for this summary, the findings behind them are in `docs/work/lang-en-us-review/`: both bugs, the one vulnerability, and 362 of the 363 duplicated lines (the other is in `website/src/lib/nav.ts`). That folder came in with the branch's first commit, `a56e3758b`, and is not part of ADR-421.
+- Sonar also lists maintainability findings in the package sources this branch changed. They do not fail the gate: Maintainability is A.
+- The exclusion is in the two Sonar files. Whether the gate now passes is not known until Sonar analyses the pushed commit.
 
 ## Next Phase
-Plan complete: all ten phases are DONE and Plan Status is DONE. The main session moves the plan to `docs/work/archive/who-speaks-first/` after this write. The next step is to commit and then merge the branch, each on David's word.
+Plan complete: all ten phases are DONE and Plan Status is DONE. The plan is in `docs/work/archive/who-speaks-first/`. The next step is to confirm that SonarCloud's gate passes on the commit with the exclusion, then merge PR 1038 on David's word.
 
 ## Open Items
 
 ### Short Term
-- 1026: character: a goal's say is lost, and the goal still advances, when something else seats either person earlier in the turn (fixed on this branch; close it when the branch merges)
-- 1028: character: a goal's say has its speaker param only when it is said outside a conversation (fixed on this branch; close it when the branch merges)
-- 1031: character: a goal's say prints "variantses" when its phrase has variants (fixed on this branch; close it when the branch merges)
-- 275: Subject-change initiative occasions never fire for player-dialogue scenes (clock-mirror off-by-one) (fixed on this branch; close it when the branch merges)
+- 1026: character: a goal's say is lost, and the goal still advances, when something else seats either person earlier in the turn (fixed on this branch; merging PR 1038 closes it)
+- 1028: character: a goal's say has its speaker param only when it is said outside a conversation (fixed on this branch; merging PR 1038 closes it)
+- 1031: character: a goal's say prints "variantses" when its phrase has variants (fixed on this branch; merging PR 1038 closes it)
+- 275: Subject-change initiative occasions never fire for player-dialogue scenes (clock-mirror off-by-one) (fixed on this branch; merging PR 1038 closes it)
 
 ### Long Term
 - 1015: after hearing <phrase-key> stays silent for lines said outside a modeled conversation (stays open after the merge)
@@ -65,6 +77,10 @@ Plan complete: all ten phases are DONE and Plan Status is DONE. The main session
 - `tools/ide/PaneHost/Resources/docs-tab/docs-index.json`
 - `tools/ide/PaneHost/Resources/docs-tab/pages/chord__guide__characters-and-conversation__conversation-threads.html`
 
+**Sonar settings** (2 files):
+- `.sonarcloud.properties` - `docs/work/**` added to `sonar.exclusions`
+- `sonar-project.properties` - the same change
+
 **Records** (3 files):
 - `docs/work/archive/who-speaks-first/plan.md` - Phase 10 and the plan DONE
 - `docs/work/archive/who-speaks-first/messages-phase4.md` - message 17 and a note on the change
@@ -72,7 +88,7 @@ Plan complete: all ten phases are DONE and Plan Status is DONE. The main session
 
 ## Notes
 
-**Session duration**: about 25 minutes
+**Session duration**: about 35 minutes
 
 **Approach**: The agent was given only the list of files, and `git blame` from `c2c744701` decided which lines were the plan's own.
 
@@ -88,7 +104,7 @@ Plan complete: all ten phases are DONE and Plan Status is DONE. The main session
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: none before this write — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261225-2012-who-speaks-first.md`
+- **Commits**: `cd185821c` (Phase 10, pushed) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261225-2012-who-speaks-first.md`
 
 ## Dependency/Prerequisite Check
 
@@ -97,7 +113,7 @@ Plan complete: all ten phases are DONE and Plan Status is DONE. The main session
 
 ## Architectural Decisions
 
-None this session.
+None this session. The Sonar exclusion is a settings change, with no ADR.
 
 ## Mutation Audit
 
@@ -113,8 +129,10 @@ None this session.
   - Docs tab tests: 58 of 58 (evidence: `logs/who-speaks-first/phase10-docs-tab.log`, 20:22:32 CST)
   - Website build: finished with its page list printed (evidence: `logs/who-speaks-first/phase10-website.log`, 20:21:09 CST)
   - PaneHost.Tests: 1,350 of 1,352 on the old toolchain, 20:30 CST, then 1,352 of 1,352 on `stage-adr421` (evidence: the eleven `logs/who-speaks-first/p10/panehost-*.txt` files, 20:34:07 CST)
+- PR 1038 at `cd185821c`: the build check passed (evidence: `gh pr checks 1038`, read 2026-12-25 20:48 CST)
 - Known untested areas: `on an open floor:`, and the IDE with the new wording of message 17
 
 ---
 
 **Progressive update**: checkpoint 2026-12-25 20:35 — Phase 10 and the plan are DONE, with their evidence; the commit and the merge wait for David's word.
+**Progressive update**: checkpoint 2026-12-25 20:48 — Phase 10 is pushed and PR 1038 is open; its Sonar gate failed on `docs/work/lang-en-us-review/`, and `docs/work/**` is now excluded from Sonar.
