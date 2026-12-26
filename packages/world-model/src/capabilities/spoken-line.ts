@@ -8,7 +8,7 @@
  * for whoever cannot see the speaker.
  *
  * Public interface: spokenLineEntities, spokenLineOf, spokenLineSound,
- * SPOKEN_LINE_EVENTS, SpokenLine.
+ * SPOKEN_LINE_EVENTS, TIERS_WITH_WORDS, SpokenLine.
  * Owner context: world-model (per-world wiring surface).
  *
  * References: ADR-400 D12 as amended 2026-12-24; ADR-320 D12 (the wire);
@@ -16,7 +16,7 @@
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
-import { SPEECH_SOUND_KIND, type ISound, type VolumeTier } from '@sharpee/if-domain';
+import { type AudibilityTier, SPEECH_SOUND_KIND, type ISound, type VolumeTier } from '@sharpee/if-domain';
 import { readSceneStore } from '../traits/character-model/conversation-scene-store.js';
 import type { WorldModel } from '../world/WorldModel.js';
 import type { SceneWireEvent } from './scene-wire.js';
@@ -26,6 +26,9 @@ export const SPOKEN_LINE_EVENTS: readonly string[] = [
   'character.scene.utterance',
   'character.scene.thread-parting',
 ];
+
+/** The clearness at which the words of a line arrive (ADR-401 D6). */
+export const TIERS_WITH_WORDS: readonly AudibilityTier[] = ['full', 'muffled'];
 
 /** A line said in a conversation, read from its event. */
 export interface SpokenLine {

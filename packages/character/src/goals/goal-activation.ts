@@ -17,10 +17,18 @@ import {
   GoalDef,
   ActiveGoal,
   GOAL_PRIORITY_VALUES,
+  SayStep,
 } from './goal-types.js';
 
 /** Pre-bound compiled-condition evaluator (the story oracle, closed over one NPC). */
 export type CompiledConditionEval = (cond: IRCondition) => boolean;
+
+/** A goal's step at an index, when it is a `say` in the leg that runs steps. */
+function sayStepAt(def: GoalDef, index: number, prepared: boolean | undefined): SayStep | undefined {
+  if (def.mode === 'opportunistic' || (def.mode === 'prepared' && prepared)) return undefined;
+  const step = def.steps?.[index];
+  return step?.type === 'say' ? step : undefined;
+}
 
 // ---------------------------------------------------------------------------
 // Goal manager
@@ -163,6 +171,73 @@ export class GoalManager {
       }
     }
     return active;
+  }
+
+  /**
+   * The line an active goal is on: its current step, when that step is a
+   * `say` and nothing has paused or interrupted the goal.
+   *
+   * @param trait - The NPC's CharacterModelTrait
+   * @param goalId - The goal ID
+   * @returns The goal with its say step; `suspended` when the goal is on one
+   *   but may not act; undefined when the goal is not on one
+   */
+  sayStepOf(trait: CharacterModelTrait, goalId: string): { def: GoalDef; step: SayStep } | 'suspended' | undefined {
+    const def = this.defs.find(d => d.id === goalId);
+    const state = trait.goalState[goalId];
+    if (!def || !state?.active) return undefined;
+    const step = sayStepAt(def, state.currentStep, state.prepared);
+    if (!step) return undefined;
+    return state.paused || state.interrupted ? 'suspended' : { def, step };
+  }
+
+  /**
+   * The lines this NPC's goals would come to this turn, worked out without
+   * activating, interrupting or resuming anything. It follows the goal
+   * sub-step's order: the goals below one that has a step to perform have no
+   * line this turn, unless a goal above it has just come to a line.
+   *
+   * @param trait - The NPC's CharacterModelTrait
+   * @param evalCompiled - Compiled-condition evaluator, as for `evaluate`
+   * @returns Each goal with its say step, highest priority first
+   */
+  previewSays(trait: CharacterModelTrait, evalCompiled?: CompiledConditionEval): Array<{ def: GoalDef; step: SayStep }> {
+    const pursued = this.defs
+      .filter(def => this.wouldPursue(def, trait, evalCompiled))
+      .sort((a, b) => GOAL_PRIORITY_VALUES[b.priority] - GOAL_PRIORITY_VALUES[a.priority]);
+    const says: Array<{ def: GoalDef; step: SayStep }> = [];
+    let turnUsed = false;
+    for (const def of pursued) {
+      const state = trait.goalState[def.id];
+      const step = sayStepAt(def, state?.active ? state.currentStep : 0, state?.active ? state.prepared : false);
+      if (step) {
+        says.push({ def, step });
+        if (!trait.pendingLineFrom({ kind: 'goal', goalId: def.id })) turnUsed = true;
+      } else if (!turnUsed) {
+        break;
+      }
+    }
+    return says;
+  }
+
+  /** Whether a goal is, or is about to be, active with nothing suspending it. */
+  private wouldPursue(def: GoalDef, trait: CharacterModelTrait, evalCompiled?: CompiledConditionEval): boolean {
+    const state = trait.goalState[def.id];
+    if (def.interruptedBy?.some(pred => trait.evaluate(pred))) return false;
+    if (state?.active) return !state.paused && (!state.interrupted || def.resumeOnClear === true);
+    return state?.conditionHeld !== true
+      && def.activatesWhen.every(pred => trait.evaluate(pred))
+      && (def.activeWhenCompiled === undefined || (evalCompiled?.(def.activeWhenCompiled) ?? false));
+  }
+
+  /**
+   * A goal's place among this NPC's goals, in file order.
+   *
+   * @param goalId - The goal ID
+   * @returns The index, or -1 when there is no such goal
+   */
+  indexOf(goalId: string): number {
+    return this.defs.findIndex(d => d.id === goalId);
   }
 
   /**

@@ -193,12 +193,14 @@ describe('the mint rule and the pin (ADR-318 D9) through the real ask path', () 
     // A row hit stamps it (mirror unset → the player acts in turn 1).
     ask(l, 'the killer');
     expect(trait.activeConversation).toEqual({ partnerId: l.player.id, lastTurn: 1 });
+    expect(trait.saidDuringCommand).toEqual({ goalIds: [] });
 
     // A row MISS still stamps: the exchange is a conversation in
     // progress even when the default not-interested reply stands.
     trait.activeConversation = undefined;
     ask(l, 'the weather in patagonia');
     expect(trait.activeConversation).toEqual({ partnerId: l.player.id, lastTurn: 1 });
+    expect(trait.saidDuringCommand).toEqual({ goalIds: [] });
   });
 
   it('re-delivering the pinned lie maintains it: no duplicate mint, another pressure deposit', () => {

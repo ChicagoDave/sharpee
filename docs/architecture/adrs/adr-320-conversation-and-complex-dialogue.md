@@ -186,6 +186,8 @@ Settled ground this ADR builds on and does not re-open:
   disposition-under-circumstance scoring is the natural input to Q6's floor selection
   (who answers an open remark) — carried there, not resolved here.
 
+  > **Note, 2026-12-25 (ADR-421, accepted that day, not built).** Everyone with a matching row will react to an act, where one person does today, and a row can take a priority word (ADR-421 D2).
+
 - **D8 — Conversational agency is world-bounded; silence is the inalienable move.**
   (Resolved from Open Question 4, interview of 2026-08-16: "NPCs have as much agency
   as the author can give them … if an NPC is handcuffed to a chair, they have no
@@ -336,6 +338,8 @@ Settled ground this ADR builds on and does not re-open:
   - Deliberately not in v1: branching beat trees (conditions, exchanges, and deflects
     are the branching surface) and NPC↔NPC threads (D10's one-machinery discipline
     stands).
+
+  > **Note, 2026-12-25 (ADR-421, accepted that day, not built).** A thread can take a priority word (ADR-421 D2). A beat that is interrupted is held, and the thread stays on it until its line is said (D4).
 
 ## Implementation
 
@@ -510,6 +514,8 @@ record in `docs/work/adr-320-conversation/conversation-threads-design.md`.
 **D10a — three rulings.**
 
 1. **An authored `opens when` is an interjection.** When an NPC's thread is ready to open toward the co-located player and the player is in another scene, the thread challenges that scene through the existing `resolveIntrusion` call (`scene-binding.ts`), `worldAct: false`, exactly as the player-address path already does. `passive` yields, `assertive` protests then yields, `blocking` holds — no new scoring.
+
+   > **Note, 2026-12-25 (ADR-421, accepted that day, not built).** Interruptions are settled before a thread breaks into another conversation, so only a person who will speak closes one. A `blocking` conversation still holds (ADR-421 D3).
 2. **The grip is thread-aware.** The strength the challenge meets is the stronger of the scene's grip (`sceneGrip`: an open exchange's or the scene's authored strength) and the outgoing pair's ACTIVE thread strength — so a `blocking` thread holds, as D14's "single-topic completion" requires. Today `sceneGrip` ignores the thread; the same hole exists on the player-address path and closes with it. (Found by `plan-review`, 2026-09-02.)
 3. **`on parting` renders on every park.** Every path that parks an ACTIVE thread renders its authored `on parting` — the new interruption close, world-act intrusion, player-address intrusion, movement exit, silence decay — through one shared step on the park-on-close path; the dispatch path's inline render (`runtime.ts`, the same-pair topic switch) is refactored onto it. David: "if we need to fix on parting, then we fix it." Before this, `on parting` rendered only on the same-pair switch; every other close parked silently.
 

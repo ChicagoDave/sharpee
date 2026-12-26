@@ -16,10 +16,11 @@
  * References:
  * - ADR-310 D3/D14 — `mood`, `feels`, `knows`, `thinks`; the one-level-of-belief rule.
  * - ADR-310 D8 — goal blocks; D9 — influence blocks and `resists`; D10 — `spreads`.
+ * - ADR-421 D4 — a `say` step's list of phrases, chosen when the line is said.
  * - ADR-329 D10 — the `perform` goal step lowers through the acting grammar.
  */
 import { CHARACTER_MANIFEST } from '../../character-manifest.js';
-import type { IRGoalStep, IRResistsEntry, IRSpreads } from '../../ir.js';
+import type { IRGoalStep, IRResistsEntry, IRSayEntry, IRSpreads } from '../../ir.js';
 import { factIdOf } from '../declared.js';
 import { normalizeTopic } from '../topic.js';
 import type { EntityLineBuilder } from './context.js';
@@ -204,10 +205,19 @@ export const characterLinesBuilder: EntityLineBuilder = {
             steps.push({ kind: 'act', phraseKey: step.phraseKey, span: step.span });
             break;
           case 'say': {
-            context.requirePhrase(step.phraseKey, step.nameSpan, entity.sym);
+            // An entry's `when` is read as the line is said, so it may ask
+            // whether the speaker was asked for it.
+            const lineScope = { ...scope, heldLineSpeaker: entity.sym };
+            const phrases = step.entries.map((entry): IRSayEntry => {
+              const condition = entry.condition ? context.resolveCondition(entry.condition, lineScope) : null;
+              if (entry.kind === 'hold-tongue') return { kind: 'hold-tongue', condition, span: entry.span };
+              context.requirePhrase(entry.phraseKey, entry.nameSpan, entity.sym);
+              return { kind: 'phrase', phraseKey: entry.phraseKey, condition, span: entry.span };
+            });
+            if (entity.sym) context.checkSayList(phrases, entity.sym);
             const target = step.target ? context.resolveEntityId(step.target) : null;
             if (step.target && target === null) break;
-            steps.push({ kind: 'say', phraseKey: step.phraseKey, ...(target !== null ? { target } : {}), span: step.span });
+            steps.push({ kind: 'say', ...(target !== null ? { target } : {}), phrases, span: step.span });
             break;
           }
           case 'give': {

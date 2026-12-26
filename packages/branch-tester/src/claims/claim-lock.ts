@@ -23,6 +23,7 @@
  * Owner context: @sharpee/branch-tester — the claims runner (ADR-365 D10).
  */
 
+import { characterWordOf } from '../story-words.js';
 import { claimCone, renderClaimBlock, type ClaimsCompileResult, type IREntity, type StoryIR } from '@sharpee/chord';
 import { CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY } from '@sharpee/story-loader';
 import { normalizeClaimSet, type Claim } from './claim-set.js';
@@ -324,6 +325,7 @@ export async function proposeLock(request: LockRequest): Promise<LockProposal> {
     events: atCard.events,
     entityIdByIr: entityIdByIrOf(world),
     clauseKeysByFired: clauseKeysByFiredOf(ir),
+    characterWord: characterWordOf(game),
   });
   if (!holds) throw new Error(`"${request.fact}" does not hold at turn ${turn} of line ${line.id}; nothing written`);
 

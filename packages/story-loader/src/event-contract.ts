@@ -15,7 +15,7 @@
 import type { ActorMovedEventData } from '@sharpee/stdlib';
 import type { ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, SPEECH_SOUND_KIND, type IAudibilityEvent } from '@sharpee/if-domain';
-import { VEHICLE_EVENT_TYPES } from '@sharpee/world-model';
+import { TIERS_WITH_WORDS, VEHICLE_EVENT_TYPES } from '@sharpee/world-model';
 
 /**
  * Chord event verb → stdlib event type it binds to. Gerund register since
@@ -141,9 +141,6 @@ export function heardSound(event: ISemanticEvent): { listenerId: string; kind: I
   return typeof kind === 'string' ? { listenerId, kind } : undefined;
 }
 
-/** The clearness at which the words of a line arrive (ADR-401 D6). */
-const TIERS_WITH_WORDS: readonly unknown[] = ['full', 'muffled'];
-
 /**
  * Type-guarded read of a line somebody heard and did not see said (ADR-401
  * D6): a speech sound that arrived with its words.
@@ -157,6 +154,6 @@ export function heardLine(event: ISemanticEvent): { listenerId: string; speakerI
   const heard = heardSound(event);
   if (!heard || heard.kind !== SPEECH_SOUND_KIND) return undefined;
   const { audibilityTier, content } = event.data as Partial<IAudibilityEvent>;
-  if (!TIERS_WITH_WORDS.includes(audibilityTier) || content === undefined) return undefined;
+  if (audibilityTier === undefined || !TIERS_WITH_WORDS.includes(audibilityTier) || content === undefined) return undefined;
   return { listenerId: heard.listenerId, speakerId: event.entities.actor, phraseKey: content.messageId };
 }

@@ -10,6 +10,7 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import type { EntityId, IEntity } from '@sharpee/core';
+import type { TemplateChoice, TextStateStore } from '@sharpee/if-domain';
 import {
   createRenderWorld,
   createRenderContextFactory,
@@ -166,5 +167,46 @@ describe('slot contribution channel (ADR-195)', () => {
     const ctx = createRenderContextFactory(createRenderWorld(stubWorld()), {}, THIRD)({});
     ctx.contribute('here', lit('Sam is here.'));
     expect(ctx.slotContributions?.('nobody-contributes-this')).toEqual([]);
+  });
+});
+
+describe('one saying rendered twice in a turn (GH #1031)', () => {
+  const variantsOf = (): TemplateChoice => ({
+    templates: ['one', 'two'],
+    selector: 'cycling',
+    entityId: 'chord',
+    messageKey: 'b-one',
+  });
+
+  /** A store that keeps its counters, and the factory over it. */
+  function counted() {
+    const counters = new Map<string, number>();
+    const store: TextStateStore = {
+      get: (entityId, key) => counters.get(`${entityId}/${key}`),
+      set: (entityId, key, value) => void counters.set(`${entityId}/${key}`, value),
+    };
+    return { counters, make: createRenderContextFactory(createRenderWorld(stubWorld()), {}, THIRD, store) };
+  }
+
+  /** Read and move the counter, as a `cycling` choice does; what it read. */
+  function render(ctx: { textState: TextStateStore }): number {
+    const n = ctx.textState.get('chord', 'b-one') ?? 0;
+    ctx.textState.set('chord', 'b-one', n + 1);
+    return n;
+  }
+
+  it('reads the same count both times and moves it once', () => {
+    const { counters, make } = counted();
+    const variants = variantsOf();
+    expect(render(make({ variants, speaker: 'Bram' }))).toBe(0);
+    expect(render(make({ variants }))).toBe(0);
+    expect(counters.get('chord/b-one')).toBe(1);
+  });
+
+  it('moves the count again when the phrase is said again', () => {
+    const { counters, make } = counted();
+    expect(render(make({ variants: variantsOf() }))).toBe(0);
+    expect(render(make({ variants: variantsOf() }))).toBe(1);
+    expect(counters.get('chord/b-one')).toBe(2);
   });
 });

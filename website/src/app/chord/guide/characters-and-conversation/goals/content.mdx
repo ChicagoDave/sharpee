@@ -1,7 +1,10 @@
 A **goal** is a short authored plan a person pursues on their own turns,
 written as `goal <name>, <priority>` … `end goal`. Priorities are
-`critical`, `high`, `medium`, and `low`, and they only decide which goal
-wins when more than one is live at once.
+`critical`, `high`, `medium`, and `low`. When a person has more than one
+goal live at once, the priority decides which one goes first. It also
+decides who speaks first when several people have a line to say on the
+same turn. Between equal priorities, the person created earlier in the
+file goes first.
 
 `active when <condition>` gates the goal. The condition reads character
 or story state — `it is breaking` (a
@@ -24,6 +27,10 @@ Steps are authored behavior, not a planner — nothing is searched or
 invented, and a goal that cannot make its next step simply does not act
 this turn. A conversation in progress suspends pursuit, so a person will
 not walk out mid-sentence to run an errand.
+
+One person says one line a turn. When a goal's `say` step cannot be said
+yet, the goal stays on that step and tries again on a later turn. The
+person's other goals still run while it waits.
 
 A step can also be **an action's own words**, with the goal's owner as
 the one acting: `open the door`, `go east`, `conjure the key into the
@@ -71,6 +78,55 @@ create the wizard
     say wizard-gloats
   end goal
 ```
+
+## A list of phrases under `say`
+
+A `say` step can hold a list. Each entry is a `phrase <key>`, with a `when`
+if it is for one case, and the last entry can go without one to cover
+every other case. The phrase is chosen when the line is said. If two
+entries could apply at the same time, the story does not compile.
+
+```chord
+create Mina
+  a person, proper
+  in the Study
+
+  goal warn-the-guest, medium
+    active when arrived
+    say to the player:
+      phrase mina-hints when Mina is anxious
+      phrase mina-warns
+  end goal
+```
+
+With nobody named, the step is `say:` with the list under it.
+
+Two things can stop a line from being said:
+
+- **`hold their tongue`** can stand in the list like a phrase. When it is
+  the entry chosen, the person says nothing and the goal moves on to its
+  next step.
+- **A list in which every entry has a `when`** may have none that applies.
+  Then nothing is said, and the goal stays on the step until one does.
+
+The second is how a person keeps something back. Here the butler confesses
+once the story reaches `act-two`. Until then he says nothing on his own.
+
+```chord
+create the butler
+  a person
+  in the Study
+
+  goal confess, high
+    active when arrived
+    say to the player:
+      phrase butler-confesses when act-two
+  end goal
+```
+
+A list is most useful when somebody can interrupt the line, because the
+person can then say it differently later. See
+[Interruptions](/chord/guide/characters-and-conversation/interruptions).
 
 A person's own `states:` list is the ordinary [World >
 States](/chord/guide/world/states) construct, driven with `change <the person>

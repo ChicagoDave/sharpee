@@ -466,14 +466,19 @@ describe("AC14 — the owner's own floor turns (the tick path)", () => {
     expect(messageId(ask(l, 'the weather'))).toBe('weather-line');
     expect(threadState(l)).toMatchObject({ status: 'parked', beatCursor: 1 });
 
-    // The owner's own turn resumes it — `on resuming:` is the turn's
-    // line, cursor held; the beat follows on the next turn.
+    // He has just answered, so he says nothing more this turn (ADR-421 D1).
     tick(l, 2);
+    expect(threadState(l)).toMatchObject({ status: 'parked', beatCursor: 1 });
+    expect(l.spoken.includes('resuming-line')).toBe(false);
+
+    // The owner's next turn resumes it — `on resuming:` is the turn's
+    // line, cursor held; the beat follows on the turn after.
+    tick(l, 3);
     expect(threadState(l)).toMatchObject({ status: 'active', beatCursor: 1 });
     expect(l.spoken.includes('resuming-line')).toBe(true);
     expect(l.world.getStateValue('chord.occurrence.thread.kemp.the-defection.resuming')).toBe(1);
 
-    tick(l, 3);
+    tick(l, 4);
     expect(threadState(l)).toMatchObject({ status: 'active', beatCursor: 2 });
     expect(l.spoken.includes('beat-two')).toBe(true);
   });

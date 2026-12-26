@@ -1,5 +1,5 @@
 /**
- * ir.ts — the Story IR wire types (`story language 8`).
+ * ir.ts — the Story IR wire types (`story language 9`).
  *
  * Purpose: the versioned, JSON-serializable product of Chord compilation
  * (ADR-210: the IR is the product). Everything is resolved — entity
@@ -35,8 +35,12 @@ import type { Span } from './span.js';
  * `story language 8` (ADR-415, 2026-12-17): the phrase table records every
  * use of a phrase name in `phrases.uses`; a loader splices a description's
  * markers from it and refuses IR without it.
+ * `story language 9` (ADR-421, 2026-12-25): a goal's `say` step holds a list
+ * of entries in `phrases` where it held one `phraseKey`, and every
+ * initiative row has an `id`; a loader reading the older step would say
+ * nothing.
  */
-export const IR_FORMAT = 'story language 8';
+export const IR_FORMAT = 'story language 9';
 
 /**
  * The key prefix a passage exit carries in `IRExit.direction` (ADR-378 D1):
@@ -778,6 +782,8 @@ export interface IRConversation {
    * runtime derives strength from intent.
    */
   strength?: 'passive' | 'assertive' | 'blocking';
+  /** The header priority word (ADR-421 D2): critical / high / medium / low; absent counts as `medium`. */
+  priority?: string;
   /**
    * The `about` topic filter (topic-key tiers, the exchange-answer
    * shape); absent when the thread engages only via `opens when`.
@@ -817,11 +823,19 @@ export interface IRConversationBeat {
  * `SceneOccasion` (goal-step deliberately unsurfaced).
  */
 export interface IRInitiativeRow {
+  /**
+   * The row's name in a save (ADR-388 D2, ADR-421): its owner and its head as
+   * written, the occasion and its `when`, with `#1`, `#2` among identical
+   * heads. Never its position in the block.
+   */
+  id: string;
   occasion:
     | { kind: 'open-floor' }
     | { kind: 'silence' }
     | { kind: 'subject-change' }
     | { kind: 'act'; action: string };
+  /** The priority word after the occasion (ADR-421 D2): critical / high / medium / low; absent counts as `medium`. */
+  priority?: string;
   /** The `, when <condition>` refinement; null = the occasion alone. */
   condition: IRCondition | null;
   body: IRStatement[];
@@ -862,6 +876,8 @@ export interface IRCharacter {
   influences: IRInfluenceDef[];
   /** `resists` lines (D9) — resistance on the target, joined to an influence by name. */
   resists: IRResistsEntry[];
+  /** `interrupts` lines (ADR-421 D3), in declaration order: at most one for each person. */
+  interrupts: IRInterrupts[];
   /** `temperament` bindings (ADR-318 D3/D7), in declaration order — at most one live per state (compile-checked). */
   temperaments: IRTemperamentBinding[];
   /** `never …` principle lines (ADR-318 D4) — `code` bundles flattened in, categories in infinitive form. */
@@ -978,10 +994,34 @@ export type IRGoalStep =
   | { kind: 'wait-for'; condition: IRCondition; span: Span }
   | { kind: 'move-to'; target: string; span: Span }
   | { kind: 'act'; phraseKey: string; span: Span }
-  | { kind: 'say'; phraseKey: string; target?: string; span: Span }
+  | { kind: 'say'; target?: string; phrases: IRSayEntry[]; span: Span }
   | { kind: 'give'; item: string; target: string; span: Span }
   | { kind: 'drop'; item: string; in?: string; span: Span }
   | { kind: 'perform'; action: string; shape: string; slots: IRPerformSlots; span: Span };
+
+/**
+ * One entry of a `say` step (ADR-421 D4). The one whose condition holds when
+ * the line is said is chosen; a null condition is every other case, and at
+ * most one entry has it, the last. `hold-tongue` chosen says nothing and
+ * drops the line.
+ */
+export type IRSayEntry =
+  | { kind: 'phrase'; phraseKey: string; condition: IRCondition | null; span: Span }
+  | { kind: 'hold-tongue'; condition: IRCondition | null; span: Span };
+
+/**
+ * One `interrupts` line (ADR-421 D3): when both are ready to speak in one
+ * room, the target's line is held back.
+ */
+export interface IRInterrupts {
+  /** The entity id of the person interrupted. */
+  target: string;
+  /** `while <condition>`; null = always. */
+  condition: IRCondition | null;
+  /** The phrase the interrupter cuts in with, said to the person interrupted; absent when none is written. */
+  phrase?: string;
+  span: Span;
+}
 
 /**
  * The roles of a `perform` step's slots (ADR-329 D10), as the execution entry

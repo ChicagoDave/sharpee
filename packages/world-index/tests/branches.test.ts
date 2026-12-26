@@ -491,6 +491,52 @@ describe('clause identity — root and compiler id (ADR-356 D2, occurrence ordin
   });
 });
 
+describe('a goal\'s `say` step (ADR-421 D4)', () => {
+  it('adds no rule path, on one line or as a list', () => {
+    const story = (say: string) => `story
+  title: Says
+  authors:
+    T
+  id: says
+  story-version: 0.0.1
+
+before the game starts
+  change the player to Alex
+end before
+
+create the Hall
+  a room
+
+  A hall.
+
+create Alex
+  a person, playable
+  in the Hall
+
+  You.
+
+create Bram
+  a person, proper
+  in the Hall
+
+  Bram.
+${say}
+define phrase one
+  "One."
+end phrase
+
+define phrase two
+  "Two."
+end phrase
+`;
+    const paths = (say: string) => collectClauseBranches(compileSource(story(say))).map((branch) => branch.clause);
+    const without = paths('');
+    expect(without.length).toBeGreaterThan(0);
+    expect(paths('\n  goal speak, medium\n    say one to the player\n  end goal\n')).toEqual(without);
+    expect(paths('\n  goal speak, medium\n    say to the player:\n      phrase one when Bram is interrupted\n      hold their tongue\n  end goal\n')).toEqual(without);
+  });
+});
+
 describe('a clause on a spoken line (ADR-400 D12)', () => {
   it('names the line, and offers no command that would say it', () => {
     const ir = compileSource(`story

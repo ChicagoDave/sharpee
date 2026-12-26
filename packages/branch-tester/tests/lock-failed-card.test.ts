@@ -233,7 +233,7 @@ describe('what a miss is called, per predicate kind (D6)', () => {
   it('names the state reached in the lock\'s vocabulary, at boot of the fixture', async () => {
     const game = await loadGame();
     const world = game.world as ClaimsWorld;
-    const ctx = { world, snapshot: readWorldSnapshot(world), events: [], entityIdByIr: entityIdByIrOf(world), clauseKeysByFired: clauseKeysByFiredOf(IR) };
+    const ctx = { world, snapshot: readWorldSnapshot(world), events: [], entityIdByIr: entityIdByIrOf(world), clauseKeysByFired: clauseKeysByFiredOf(IR), characterWord: () => undefined };
     const names = claimNamesOf(IR);
     const set = normalizeClaimSet(
       {

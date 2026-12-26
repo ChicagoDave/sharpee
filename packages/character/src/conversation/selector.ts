@@ -51,7 +51,7 @@ export function createCharacterDialogueSelector(
     // A handled delivery is a conversation in progress (ADR-310 D16):
     // stamp the marker so goal pursuit is suppressed while it is fresh.
     const trait = npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
-    if (trait) markConversationTurn(trait, ctx.speakerId, dialogueTurn(ctx.world));
+    if (trait) markConversationTurn(trait, ctx.speakerId, dialogueTurn(ctx.world), 'during-command');
 
     return {
       handled: true,

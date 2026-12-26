@@ -115,7 +115,10 @@ export type {
   FloorBid,
   FloorDecision,
   InterruptionOutcome,
-  InitiativeSeizure
+  InitiativeSeizure,
+  ChosenPhrase,
+  LineChoice,
+  SaidPendingLine
 } from './scene-runtime-binding.js';
 
 // Scene wire schema (ADR-320 D12; adr-320 contracts.md §3) — the
@@ -136,6 +139,7 @@ export {
   spokenLineOf,
   spokenLineSound,
   SPOKEN_LINE_EVENTS,
+  TIERS_WITH_WORDS,
   type SpokenLine
 } from './spoken-line.js';
 

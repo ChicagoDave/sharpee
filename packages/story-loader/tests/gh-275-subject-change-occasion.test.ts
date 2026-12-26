@@ -2,8 +2,7 @@
  * gh-275-subject-change-occasion.test.ts — GH #275 on the REAL path: a
  * subject change the PLAYER makes (asking a different topic) seizes an
  * authored `when the subject changes:` initiative row on the same turn's
- * tick. The action-side stamp and the tick's clock read are on one scale
- * (`character.turn` is written as the tick completes, not as it starts).
+ * tick; what she says about it waits a turn, because she has just answered.
  *
  * Harness: the adr-320-phase8 shape — compiled Chord through the real
  * loader, the real stdlib asking action over the live world, the engine's
@@ -115,13 +114,11 @@ function load() {
 }
 
 describe('GH #275: a player-made subject change seizes `when the subject changes:`', () => {
-  // Skipped at the feat/secret-letter-port merge (2026-09-27): the port branch's
-  // fix — the character clock mirror written AFTER the tick and the thread
-  // cycle compare without its `- 1` — makes this pass but regresses seven
-  // Ides of March thread-beat cards on main (`tell me more` / `no` replies
-  // go silent), which no unit suite catches. GH #275 is reopened with that
-  // finding; the clock stays on main's scale until the two are reconciled.
-  it.skip('the action-side stamp and the tick’s clock agree, so the row fires on that turn’s tick', () => {
+  // The tick reads the change by the turn that has just been played, so the
+  // clock's mirror stays as it was: moving it once silenced seven Ides of
+  // March thread cards. She has just answered the player, so her remark is
+  // her next turn's (ADR-421 D1).
+  it('the row runs on that turn’s tick, and its line is said on the next', () => {
     const l = load();
     const aemilia = l.entity('aemilia');
 
@@ -137,12 +134,14 @@ describe('GH #275: a player-made subject change seizes `when the subject changes
     // The stamp is turn 3 — the turn the player acted in.
     expect(scene!.subjectChangedTurn).toBe(3);
 
-    const events = l.tick(3); // the same turn's tick reads 3 too
+    const isRemark = (e: ISemanticEvent) =>
+      e.type === 'character.scene.utterance' && (e.data as { messageId?: string }).messageId === 'aemilia-marks-the-turn';
+    expect(l.tick(3).some(isRemark)).toBe(false);
+    expect(l.world.getStateValue('chord.occurrence.row.aemilia.initiative.when-the-subject-changes')).toBe(1);
+    const events = l.tick(4);
+    expect(l.world.getStateValue('chord.occurrence.row.aemilia.initiative.when-the-subject-changes')).toBe(1);
 
-    const utterance = events.find(
-      (e) => e.type === 'character.scene.utterance' && (e.data as { messageId?: string }).messageId === 'aemilia-marks-the-turn',
-    );
-    expect(utterance).toBeDefined();
+    expect(events.filter(isRemark)).toHaveLength(1);
     expect(l.sounds.some((s) => s.content?.messageId === 'aemilia-marks-the-turn')).toBe(true);
   });
 

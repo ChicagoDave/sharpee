@@ -91,7 +91,8 @@ export {
 
 // Runner — the tree runner's loop the walker drives; the per-command core
 // and the run aggregation are the assertion core's (ADR-340 D1)
-export { runTranscript, CHORD_STORY_STATE_KEYS } from './runner.js';
+export { runTranscript } from './runner.js';
+export { CHORD_STORY_STATE_KEYS } from './story-words.js';
 // What a runner tells its loader about the game it is about to boot.
 export { typesUndo, type GameLoadRequest } from './game-load-request.js';
 // The derived rule-test runner (ADR-356 D3): the story's own clause

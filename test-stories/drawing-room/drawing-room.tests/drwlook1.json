@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Alice clearly has something to say. She's staring at you intensely.",
+          "\"Detective, please. I heard the kitchen door.\""
+        ],
+        "states": [
+          "Alice is not interrupted"
+        ]
+      },
+      "command": "look at alice",
+      "id": "drwturn4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Alice doesn't respond."
+        ]
+      },
+      "command": "talk to alice",
+      "id": "drwturn5",
+      "type": "turn"
+    }
+  ],
+  "id": "drwlook1",
+  "ordinal": 1,
+  "parent": "drwmain1"
+}

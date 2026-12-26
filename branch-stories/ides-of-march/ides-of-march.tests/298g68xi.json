@@ -3,12 +3,21 @@
     {
       "assertions": {
         "contains": [
-          "\"Yes, he says. Plain as a bell.\" Kemp leans in, and the yard drops out of his voice entirely. \"You are no more a Norwich man than I am a Roman, and only Henslowe's own would carry this errand. GOOD. A lie in the offer would have insulted me; a liar bearing it means the silver is real.\" He puts out his hand. \"Tell Philip the clown is his. Sworn.\"",
-          "\"Done, then, and done plainly.\" He claps his hands once, the sound of a house letting go its breath. \"Tell Philip: the clown comes to the Rose, jigs and all, and the Globe may bury its Caesar with full honours. This talk is finished, friend — and finished WELL.\""
+          "\"Yes, he says. Plain as a bell.\" Kemp leans in, and the yard drops out of his voice entirely. \"You are no more a Norwich man than I am a Roman, and only Henslowe's own would carry this errand. GOOD. A lie in the offer would have insulted me; a liar bearing it means the silver is real.\" He puts out his hand. \"Tell Philip the clown is his. Sworn.\""
         ]
       },
       "command": "yes",
       "id": "5pas8h6l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Done, then, and done plainly.\" He claps his hands once, the sound of a house letting go its breath. \"Tell Philip: the clown comes to the Rose, jigs and all, and the Globe may bury its Caesar with full honours. This talk is finished, friend — and finished WELL.\""
+        ]
+      },
+      "command": "wait",
+      "id": "k3w8yq2d",
       "type": "turn"
     },
     {

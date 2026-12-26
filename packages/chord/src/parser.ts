@@ -142,6 +142,9 @@ import {
   InfluenceDecl,
   KnowsDecl,
   ResistsDecl,
+  InterruptsDecl,
+  PriorityWord,
+  SayEntryDecl,
   SpreadsDecl,
   ThinksDecl,
   Placement,
@@ -202,6 +205,7 @@ import { OPENING_ROUTINE_NAMES, isOpeningRoutineName } from './ast.js';
 import { PRONOUN_CASES, STARTS_STATE_PAIRINGS, TAILED_EVENT_VERBS } from './catalog.js';
 import { DiagnosticBag } from './diagnostics.js';
 import { removedFormMessage } from './removed-forms.js';
+import { PRIORITIES_SENTENCE, interruptsOnePersonMessage, isEveryoneWord, isPriorityWord } from './who-speaks-words.js';
 import { levenshtein } from './edit-distance.js';
 import { lex, Line, Token } from './lexer.js';
 import { proseLine, recordProseRuns, type ProseLine, type ProseRun } from './prose-brackets.js';
@@ -385,6 +389,28 @@ function nearOneWay(text: string): boolean {
   return levenshtein(letters, 'oneway') <= 2;
 }
 
+/** A name as the author wrote it, article first (`the Grocery Stall`). */
+function nameText(ref: NameRef): string {
+  return ref.article === null ? ref.words.join(' ') : [ref.article, ...ref.words].join(' ');
+}
+
+/** The source text of a run of tokens on one line, as written; '' for no tokens. */
+function tokensText(tokens: readonly Token[], line: Line): string {
+  if (tokens.length === 0) return '';
+  return line.raw.slice(tokens[0].span.column - 1, tokens[tokens.length - 1].span.endColumn - 1).trim();
+}
+
+/** The token as a priority word, or null when it is not one. */
+function priorityOf(token: Token | null): PriorityWord | null {
+  return token && token.kind === 'word' && isPriorityWord(token.text) ? { word: token.text.toLowerCase(), span: token.span } : null;
+}
+
+/** The token as a strength word, or null when it is not one. */
+function strengthOf(token: Token | null): StrengthWord | null {
+  if (!token || token.kind !== 'word') return null;
+  return token.text === 'passive' || token.text === 'assertive' || token.text === 'blocking' ? token.text : null;
+}
+
 function lineSpan(line: Line): Span {
   if (line.tokens.length === 0) return spanOf(line.lineNo, line.indent + 1, Math.max(1, line.raw.trim().length));
   return mergeSpans(line.tokens[0].span, line.tokens[line.tokens.length - 1].span);
@@ -540,6 +566,7 @@ function newCreateDecl(name: NameRef, span: Span): CreateDecl {
     goals: [],
     influences: [],
     resists: [],
+    interrupts: [],
     temperaments: [],
     nevers: [],
     obligations: [],
@@ -2774,6 +2801,12 @@ class Parser {
         cur.matchWord('resists');
         const r = this.parseResistsTail(cur, line);
         if (r) decl.resists.push(r);
+      } else if (word === 'interrupts') {
+        // ADR-421 D3: `interrupts <person> [while <condition>][:]`, with the
+        // cut-in phrase on the line under the colon.
+        this.pos++;
+        const i = this.parseInterruptsLine(line, nameText(decl.name));
+        if (i) decl.interrupts.push(i);
       } else if (word === 'temperament') {
         // ADR-318 D3/D7: `temperament <name> [with <pairs>] [while <state>]`
         // or an inline anonymous ordering `temperament <force> over <force>`.
@@ -4011,15 +4044,32 @@ class Parser {
     }
     if (word === 'say') {
       lc.next();
+      // ADR-421 D4: with no phrase on the line it is the head of a list.
+      if (lc.isWord('to') || lc.peek()?.kind === 'colon') {
+        this.parseSayList(lc, line, decl);
+        return;
+      }
       const key = lc.next();
       if (!key || key.kind !== 'word') return stepError('Expected a phrase key after `say`.');
       let target: NameRef | null = null;
       if (lc.matchWord('to')) {
-        target = this.parseNameRef(lc, () => false);
+        target = this.parseNameRef(lc, (t) => t.kind === 'word' && t.text === 'when');
         if (target.words.length === 0) return stepError('Expected an entity after `to`.');
       }
-      if (!lc.atEnd()) return stepError(`Unexpected trailing text in the \`say\` step: \`${lc.peek()!.text}\`.`);
-      decl.steps.push({ kind: 'say', phraseKey: key.text, nameSpan: key.span, target, span: lineSpan(line) });
+      if (lc.isWord('when')) {
+        this.diagnostics.error(
+          'parse.say-when',
+          `A \`say\` step on one line takes no \`when\`. Write a list: \`say${target ? ` to ${nameText(target)}` : ''}:\`, and under it \`phrase ${key.text} ${restText(lc)}\`.`,
+          lc.restSpan(),
+        );
+        return;
+      }
+      if (!lc.atEnd()) {
+        this.skipIndentedUnder(line);
+        return stepError(`Unexpected trailing text in the \`say\` step: \`${lc.peek()!.text}\`.`);
+      }
+      const span = lineSpan(line);
+      decl.steps.push({ kind: 'say', target, entries: [{ kind: 'phrase', phraseKey: key.text, nameSpan: key.span, condition: null, span }], span });
       return;
     }
     if (word === 'give') {
@@ -4052,6 +4102,197 @@ class Parser {
     stepError(
       `Unrecognized goal line: \`${line.raw.trim()}\` — expected \`active when\`, seek, acquire, wait for, move to, act, say, give, drop, or an action's own words (\`open the door\`, \`go east\`).`,
     );
+  }
+
+  /**
+   * `say [to <person>]:` and the list under it (ADR-421 D4): `phrase <key>`
+   * and `hold their tongue` entries, each with an optional `when`. The lines
+   * under the head are read whatever is wrong with the head, so one mistake
+   * is one error.
+   *
+   * @param c the cursor, after `say`
+   * @param line the head line, already consumed
+   * @param decl the goal the step joins
+   */
+  private parseSayList(c: Cursor, line: Line, decl: GoalDecl): void {
+    let target: NameRef | null = null;
+    if (c.matchWord('to')) {
+      target = this.parseNameRef(c, () => false);
+      if (target.words.length === 0) {
+        this.diagnostics.error('parse.goal-step', 'Expected an entity after `to`.', lineSpan(line));
+        this.skipIndentedUnder(line);
+        return;
+      }
+    }
+    const to = target ? ` to ${nameText(target)}` : '';
+    const wellFormed = c.peek()?.kind === 'colon' && c.peek(1) === null;
+    if (!wellFormed) {
+      this.diagnostics.error(
+        'parse.say-list-head',
+        `Expected \`say <phrase>${to}\`, or \`say${to}:\` with a list of phrases under it.`,
+        lineSpan(line),
+      );
+    }
+    const entries: SayEntryDecl[] = [];
+    let span = lineSpan(line);
+    let lines = 0;
+    while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) {
+      const entryLine = this.lines[this.pos];
+      if (looksLikeComment(entryLine)) {
+        this.skipCommentInsideBlock(entryLine);
+        continue;
+      }
+      this.pos++;
+      lines++;
+      span = mergeSpans(span, lineSpan(entryLine));
+      const entry = this.parseSayEntry(entryLine);
+      if (entry) entries.push(entry);
+    }
+    if (wellFormed && lines === 0) {
+      this.diagnostics.error(
+        'parse.say-list-empty',
+        'This `say` has no phrases. Add at least one line under it: `phrase <key>`, with `when <condition>` after it if it is for one case.',
+        lineSpan(line),
+      );
+    }
+    if (entries.length > 0) decl.steps.push({ kind: 'say', target, entries, span });
+  }
+
+  /** One line of a `say` list, or null when it is not one (reported). */
+  private parseSayEntry(line: Line): SayEntryDecl | null {
+    const c = new Cursor(line.tokens, line);
+    let entry: SayEntryDecl | null = null;
+    if (c.matchWord('phrase')) {
+      const name = this.readLabelName(c);
+      if (name) entry = { kind: 'phrase', phraseKey: name.key, nameSpan: name.span, condition: null, span: lineSpan(line) };
+    } else if (c.matchWord('hold') && c.matchWord('their') && c.matchWord('tongue')) {
+      entry = { kind: 'hold-tongue', condition: null, span: lineSpan(line) };
+    }
+    if (entry && (c.atEnd() || c.isWord('when'))) {
+      entry.condition = this.parseStatementWhen(c, line);
+      if (c.atEnd()) return entry;
+    }
+    this.diagnostics.error(
+      'parse.say-list-entry',
+      `A \`say\` list holds \`phrase <key>\` and \`hold their tongue\` lines, each with \`when <condition>\` after it if it is for one case. This line is neither: \`${line.raw.trim()}\`.`,
+      lineSpan(line),
+    );
+    return null;
+  }
+
+  /** Pass over every line indented under a line whose own mistake is reported. */
+  private skipIndentedUnder(line: Line): void {
+    while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) this.pos++;
+  }
+
+  /**
+   * One `interrupts <person> [while <condition>][:]` line of a person's
+   * block (ADR-421 D3), and the one `phrase <key>` line under its colon.
+   * Who may be named is the analyzer's.
+   *
+   * @param line the line, already consumed
+   * @param owner the block's name as written, for the messages
+   * @returns the declaration, or null when the line names nobody it can use (reported)
+   */
+  private parseInterruptsLine(line: Line, owner: string): InterruptsDecl | null {
+    const colonAt = line.tokens.findIndex((t) => t.kind === 'colon');
+    const c = new Cursor(colonAt < 0 ? line.tokens : line.tokens.slice(0, colonAt), line);
+    c.matchWord('interrupts');
+    const nameStart = c.i;
+    const target = this.parseNameRef(c, (t) => t.kind === 'word' && (t.text === 'while' || t.text === 'when'));
+    const person = target.words.length > 0 ? nameText(target) : '<person>';
+    const cutIn = this.parseCutInPhrase(line, colonAt, person, owner);
+
+    if (c.peek()?.kind === 'comma' && target.words.length > 0) {
+      let end = c.i;
+      while (c.tokens[end] && !(c.tokens[end].kind === 'word' && (c.tokens[end].text === 'while' || c.tokens[end].text === 'when'))) end++;
+      this.diagnostics.error('parse.interrupts-one-person', interruptsOnePersonMessage(this.splitNames(c.tokens.slice(nameStart, end), line)), target.span);
+      return null;
+    }
+    if (target.article === null && target.words.length === 1 && isEveryoneWord(target.words[0])) {
+      this.diagnostics.error(
+        'parse.interrupts-everyone',
+        `\`interrupts\` takes the name of one person, not \`${target.words[0]}\`. Write a line for each person \`${owner}\` interrupts.`,
+        target.span,
+      );
+      return null;
+    }
+    let condition: ConditionNode | null = null;
+    if (target.words.length > 0 && (c.isWord('while') || c.isWord('when'))) {
+      const word = c.next()!;
+      if (word.text === 'when') {
+        this.diagnostics.error('parse.interrupts-when', `\`interrupts\` takes \`while\`, not \`when\`: \`interrupts ${person} while ${restText(c)}\`.`, word.span);
+      }
+      condition = this.parseCondition(c, line);
+    }
+    if (target.words.length === 0 || !c.atEnd()) {
+      this.diagnostics.error(
+        'parse.interrupts',
+        'Expected `interrupts <person>`, with `while <condition>` after it if it applies only some of the time.',
+        c.atEnd() ? lineSpan(line) : c.restSpan(),
+      );
+      return null;
+    }
+    return { target, condition, cutIn, span: lineSpan(line) };
+  }
+
+  /**
+   * The `phrase <key>` line under an `interrupts …:` line. Every line under
+   * it is consumed, right or wrong.
+   *
+   * @param line the `interrupts` line
+   * @param colonAt the index of its colon, or -1
+   * @param person the person interrupted, as written
+   * @param owner the interrupter, as written
+   * @returns the phrase, or null when there is none or it is not one line (reported)
+   */
+  private parseCutInPhrase(line: Line, colonAt: number, person: string, owner: string): InterruptsDecl['cutIn'] {
+    const body: Line[] = [];
+    while (this.pos < this.lines.length && this.lines[this.pos].indent > line.indent) {
+      const under = this.lines[this.pos];
+      // After a blank line prose may begin, but a `phrase` line there is
+      // still this line's, and read as prose it would be printed.
+      if (under.afterBlank && firstWord(under) !== 'phrase') break;
+      if (looksLikeComment(under)) {
+        this.skipCommentInsideBlock(under);
+        continue;
+      }
+      this.pos++;
+      body.push(under);
+    }
+    if (colonAt < 0) {
+      if (body.length > 0) {
+        this.diagnostics.error('parse.interrupts-cut-in', `Expected \`:\` at the end of this line, because there is a line under it: \`${line.raw.trim()}:\`.`, lineSpan(line));
+      }
+      return null;
+    }
+    if (body.length === 1 && colonAt === line.tokens.length - 1) {
+      const c = new Cursor(body[0].tokens, body[0]);
+      const name = c.matchWord('phrase') ? this.readLabelName(c) : null;
+      if (name && c.atEnd()) return { phraseKey: name.key, nameSpan: name.span };
+    }
+    this.diagnostics.error(
+      'parse.interrupts-cut-in',
+      `Expected one line under \`interrupts ${person}:\`, \`phrase <key>\`, which is what \`${owner}\` says to cut in. To cut in with no words, leave off the \`:\`.`,
+      body.length > 0 ? lineSpan(body[0]) : lineSpan(line),
+    );
+    return null;
+  }
+
+  /** The names in a run of tokens, split at commas and `and`, each as written. */
+  private splitNames(tokens: readonly Token[], line: Line): string[] {
+    const names: string[] = [];
+    let current: Token[] = [];
+    const close = (): void => {
+      if (current.length > 0) names.push(tokensText(current, line));
+      current = [];
+    };
+    for (const t of tokens) {
+      if (t.kind === 'comma' || (t.kind === 'word' && t.text === 'and')) close();
+      else current.push(t);
+    }
+    close();
+    return names;
   }
 
   /**
@@ -7511,8 +7752,9 @@ class Parser {
   /**
    * One initiative row. Frozen occasion heads: `on an open floor`,
    * `on silence`, `when the subject changes`, `on <act/event>` — each
-   * optionally refined by `, when <condition>` before the colon (the
-   * greetings-row composition shape).
+   * optionally followed by `, <priority>` (ADR-421 D2) and refined by
+   * `, when <condition>` before the colon (the greetings-row composition
+   * shape).
    */
   private parseInitiativeRow(headLine: Line): InitiativeRow | null {
     // The optional `, when <condition>` runs to the `:` — slice at the
@@ -7560,25 +7802,59 @@ class Parser {
       return null;
     }
 
+    const occasionTokens = c.tokens.slice(0, c.i);
+    let whenTokens: Token[] = [];
+    let priority: PriorityWord | null = null;
+    let afterComma = c.peek()?.kind === 'comma';
+    if (afterComma) {
+      c.next();
+      const word = c.peek();
+      if (word?.kind === 'word' && word.text !== 'when') {
+        // ADR-421 D2: the priority word, before any `when`.
+        c.next();
+        priority = priorityOf(word);
+        if (!priority) {
+          this.diagnostics.error('parse.initiative-priority', `\`${word.text}\` is not a priority. ${PRIORITIES_SENTENCE} A condition here starts with \`when\`.`, word.span);
+          while (!c.atEnd() && c.peek()!.kind !== 'comma') c.next();
+        }
+        afterComma = c.peek()?.kind === 'comma';
+        if (afterComma) c.next();
+      }
+    }
+
+    // A mistake from here on leaves the occasion known, so the body is still
+    // read as this row's and one mistake is one error.
     // `, when <condition>` refinement (composes like `on return, after days`).
     let condition: ConditionNode | null = null;
-    if (c.peek()?.kind === 'comma') {
-      c.next();
+    if (afterComma) {
+      const whenAt = c.i;
       if (!c.matchWord('when')) {
         this.diagnostics.error('parse.initiative-when', 'Expected `when <condition>` after the comma — the refinement composes like `on an open floor, when morale is low:`.', c.restSpan());
-        this.pos++;
-        return null;
+        c.i = c.tokens.length;
+      } else {
+        condition = this.parseCondition(c, headLine);
       }
-      condition = this.parseCondition(c, headLine);
+      whenTokens = c.tokens.slice(whenAt, c.i);
+      const lateToken = priority === null && c.peek()?.kind === 'comma' && c.peek(2) === null ? c.peek(1) : null;
+      const late = priorityOf(lateToken);
+      if (lateToken?.kind === 'word' && !late) {
+        this.diagnostics.error('parse.initiative-priority', `\`${lateToken.text}\` is not a priority. ${PRIORITIES_SENTENCE}`, lateToken.span);
+        c.i = c.tokens.length;
+      } else if (late) {
+        this.diagnostics.error(
+          'parse.initiative-priority',
+          `The priority goes before \`when\`: \`${tokensText(occasionTokens, headLine)}, ${late.word}, ${tokensText(whenTokens, headLine)}:\`.`,
+          late.span,
+        );
+        priority = late;
+        c.next();
+        c.next();
+      }
       if (!c.atEnd()) {
         this.diagnostics.error('parse.initiative-when', 'Expected the condition to run to the `:`.', c.restSpan());
-        this.pos++;
-        return null;
       }
     } else if (!c.atEnd()) {
       this.diagnostics.error('parse.initiative-row', 'Unexpected words after the occasion head — refine with `, when <condition>` or end the head at the `:`.', c.restSpan());
-      this.pos++;
-      return null;
     }
 
     let body: Statement[];
@@ -7597,12 +7873,51 @@ class Parser {
       this.diagnostics.error('parse.initiative-response', 'Expected a row body — a one-line statement after the `:`, or an indented statement body.', lineSpan(headLine));
       return null;
     }
-    return { kind: 'initiative-row', head, condition, body, span };
+    const headWords = [...occasionTokens, ...whenTokens].map((t) => t.text);
+    return { kind: 'initiative-row', head, headWords, priority, condition, body, span };
   }
 
   /**
-   * `define conversation <key> for <entity>[, <strength>] … end conversation`
-   * (ADR-320 D14) — a conversation thread: `about` filter, optional
+   * The `[, <strength>][, <priority>]` of a conversation header. A word that
+   * is neither, or the two in the wrong order, is reported once.
+   *
+   * @param c the cursor, after the owner's name
+   * @returns the two words, null for one not written
+   */
+  private parseConversationMarks(c: Cursor): { strength: StrengthWord | null; priority: PriorityWord | null } {
+    if (c.peek()?.kind !== 'comma') return { strength: null, priority: null };
+    c.next();
+    const first = c.next();
+    const strength = strengthOf(first);
+    if (strength) {
+      if (c.peek()?.kind !== 'comma') return { strength, priority: null };
+      c.next();
+      const second = c.next();
+      const priority = priorityOf(second);
+      if (!priority) {
+        const lead = second ? `\`${second.text}\` is not a priority.` : 'Expected a priority after the comma.';
+        this.diagnostics.error('parse.conversation-priority', `${lead} ${PRIORITIES_SENTENCE}`, second?.span ?? c.restSpan());
+      }
+      return { strength, priority };
+    }
+    const priority = priorityOf(first);
+    if (priority) {
+      const late = c.peek()?.kind === 'comma' ? strengthOf(c.peek(1)) : null;
+      if (!late) return { strength: null, priority };
+      c.next();
+      const lateToken = c.next()!;
+      this.diagnostics.error('parse.conversation-order', `The strength goes before the priority: \`${late}, ${priority.word}\`.`, mergeSpans(priority.span, lateToken.span));
+      return { strength: late, priority };
+    }
+    const lead = first ? `\`${first.text}\` is not a strength or a priority.` : 'Expected a strength or a priority after the comma.';
+    this.diagnostics.error('parse.conversation-strength', `${lead} The strengths are \`passive\`, \`assertive\` and \`blocking\`. ${PRIORITIES_SENTENCE}`, first?.span ?? c.restSpan());
+    while (!c.atEnd()) c.next();
+    return { strength: null, priority: null };
+  }
+
+  /**
+   * `define conversation <key> for <entity>[, <strength>][, <priority>] … end
+   * conversation` (ADR-320 D14; the priority is ADR-421 D2) — a conversation thread: `about` filter, optional
    * `opens when`, ordered `beat:` rows, the transition rows (`on parting:`,
    * `on resuming:`, `on refusing:`), and exactly one `conclusion:`.
    */
@@ -7627,18 +7942,9 @@ class Parser {
     }
     // The header strength comma-modifier (the exchange idiom, D10/D14) —
     // governs off-thread transitions. Unset = intent derives it.
-    let strength: StrengthWord | null = null;
-    if (c.peek()?.kind === 'comma') {
-      c.next();
-      const w = c.next();
-      if (w && w.kind === 'word' && (w.text === 'passive' || w.text === 'assertive' || w.text === 'blocking')) {
-        strength = w.text as StrengthWord;
-      } else {
-        this.diagnostics.error('parse.conversation-strength', 'Expected a strength word after the comma — the vocabulary: `passive`, `assertive`, `blocking`.', w?.span ?? c.restSpan());
-      }
-    }
+    const { strength, priority } = this.parseConversationMarks(c);
     if (!c.atEnd()) {
-      this.diagnostics.error('parse.conversation-header', 'Unexpected words after the conversation header — the form is `define conversation <key> for <entity>[, <strength>]`.', c.restSpan());
+      this.diagnostics.error('parse.conversation-header', 'Unexpected words after the conversation header — the form is `define conversation <key> for <entity>[, <strength>][, <priority>]`.', c.restSpan());
     }
 
     const decl: DefineConversation = {
@@ -7646,6 +7952,7 @@ class Parser {
       name: name ?? '',
       owner,
       strength,
+      priority,
       about: null,
       opensWhen: null,
       beats: [],
@@ -9934,7 +10241,7 @@ class Parser {
         this.pos++;
         c.next();
         if (blockKeyword !== 'initiative') {
-          this.diagnostics.error('parse.hold-tongue-context', '`hold their tongue` belongs to initiative rows only — it suppresses the seizure an initiative row would otherwise force.', lineSpan(line));
+          this.diagnostics.error('parse.hold-tongue-context', '`hold their tongue` can be used only in a `define initiative` row or in a list under `say`.', lineSpan(line));
           return null;
         }
         if (!c.matchWord('their') || !c.matchWord('tongue') || !c.atEnd()) {

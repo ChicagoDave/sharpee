@@ -134,9 +134,9 @@ function selectIds(ir: StoryIR): string[] {
 }
 
 describe('ADR-289 D2 / ADR-388 D2 — compiler-assigned select ids', () => {
-  it('IR_FORMAT is `story language 8`', () => {
-    expect(IR_FORMAT).toBe('story language 8');
-    expect(compiled().format).toBe('story language 8');
+  it('IR_FORMAT is `story language 9`', () => {
+    expect(IR_FORMAT).toBe('story language 9');
+    expect(compiled().format).toBe('story language 9');
   });
 
   it('names the clause by its head and the select by its index among the body\'s selects', () => {

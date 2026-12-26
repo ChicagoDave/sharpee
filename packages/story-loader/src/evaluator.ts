@@ -22,7 +22,8 @@ import { createSeededRandom, type RandomService, type SeededRandom } from '@shar
 import type { ClientCapabilities } from '@sharpee/if-domain';
 import { exitBlockedKey } from '@sharpee/stdlib';
 import { classifiesAs, composesAdjective } from './kind-classification.js';
-import { isWordReader, STATE_ADJECTIVE_READS } from './is-word-readers.js';
+import { HELD_LINE_READS, isWordReader, STATE_ADJECTIVE_READS } from './is-word-readers.js';
+import type { CharacterWordRead } from './pin-grammar.js';
 import { PLATFORM_STATE_READS, platformStateHolds, type PlatformStateFields } from './platform-state-reads.js';
 import {
   AttachedBehavior,
@@ -47,7 +48,7 @@ import {
 import { sceneWith } from '@sharpee/world-model';
 import { bearingOf, distance, type IFEntity, inSight, isUnderWay, landmarkCellOf, lookoutOf, placeOf, sightingOf, VehicleTrait } from '@sharpee/world-model';
 import { directionOfWord } from './direction-words.js';
-import { askedWordFor, dialogueTurn, recencyWordFor } from '@sharpee/character';
+import { askedWordFor, dialogueTurn, isInterrupted, recencyWordFor } from '@sharpee/character';
 import { CHAPTER_CURRENT_KEY } from '@sharpee/ext-chapters';
 import { LoadError } from './errors.js';
 import { worldIdOf } from './identity.js';
@@ -80,6 +81,11 @@ export interface EvalContext {
    * text rows: the normalized primary), for `asked`'s per-topic count.
    */
   conversationTopic?: string;
+  /**
+   * The player has asked `it` for the line now being chosen (ADR-421 D4, D5):
+   * what `is asked` reads. Set only while a line is chosen in answer to them.
+   */
+  asked?: boolean;
 }
 
 export class Evaluator {
@@ -536,11 +542,14 @@ export class Evaluator {
             return irEntity !== undefined && composesAdjective(irEntity, symbol);
           }
           case 'character-model': {
+            // ADR-421 D6: whether a line of theirs is held, and asked for.
             // ADR-310 D16 / ADR-318: interior classification — mood, threat,
             // and pressure-band words read the character-model trait, the
             // same pure-read pattern as the state adjectives above.
-            const character = entity.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
-            return character ? this.characterWordHolds(character, symbol) ?? false : false;
+            // A person who declares a state of the same name keeps the word.
+            const read = this.readCharacterWord(ctx.world, subject, symbol);
+            if (read?.kind === 'only-while-choosing') return ctx.asked === true && ctx.it === subject;
+            return read?.kind === 'holds';
           }
           case null:
             return false;
@@ -551,22 +560,29 @@ export class Evaluator {
   }
 
   /**
-   * Interior `is`-value reads (ADR-310 D16, ADR-318 D8): mood words
-   * (platform + story customs) classify by nearest coordinates over the
-   * extended table; threat words read the threat curve's word; band
-   * words read the conscience band. Null when `symbol` is none of these.
+   * Whether a character's word holds of someone now, and what holds instead
+   * (ADR-310 D16, ADR-318 D8, ADR-421 D6). Mood words, the story's own among
+   * them, classify by nearest coordinates; threat words read the threat
+   * curve's word; band words read the conscience band. The story's `is` test,
+   * a test card and a claim all read it here. It changes nothing.
+   *
+   * @param world the live world
+   * @param entityId who is asked about
+   * @param word the word after `is`
+   * @returns the reading, or undefined when `word` is no character word, or is
+   *   a state this entity declares, which keeps the word
    */
-  private characterWordHolds(trait: CharacterModelTrait, symbol: string): boolean | null {
-    if (symbol in this.moodWordAxes) {
-      return this.nearestMoodWord(trait.moodValence, trait.moodArousal) === symbol;
-    }
-    if ((THREAT_LEVELS as readonly string[]).includes(symbol)) {
-      return trait.getThreat() === symbol;
-    }
-    if ((PRESSURE_BANDS as readonly string[]).includes(symbol)) {
-      return trait.pressure.band === symbol;
-    }
-    return null;
+  readCharacterWord(world: WorldModel, entityId: string, word: string): CharacterWordRead | undefined {
+    if (isWordReader(word, this.moodWords) !== 'character-model') return undefined;
+    if (this.irEntityById.get(entityId)?.states.includes(word)) return undefined;
+    if (word === 'asked') return { kind: 'only-while-choosing' };
+    const trait = world.getEntity(entityId)?.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
+    if (!trait) return { kind: 'no-character' };
+    if (word === 'interrupted') return { kind: isInterrupted(world, entityId) ? 'holds' : 'not-interrupted' };
+    const now = this.moodWords.has(word) ? this.nearestMoodWord(trait.moodValence, trait.moodArousal)
+      : (THREAT_LEVELS as readonly string[]).includes(word) ? trait.getThreat()
+        : trait.pressure.band;
+    return now === word ? { kind: 'holds' } : { kind: 'other', word: now };
   }
 
   /** Nearest mood word over the extended (platform + custom) coordinate table — world-model's `nearestMood` metric. */
@@ -1040,6 +1056,23 @@ export class Evaluator {
     const pick = this.rng.int(1, n) - 1;
     world.setStateValue(CHORD_RNG_KEY, this.rng.getSeed());
     return pick;
+  }
+
+  /**
+   * Run a reading and put the random stream back where it was, so that what
+   * it drew moves no later draw.
+   *
+   * @param world the live world
+   * @param read the reading
+   * @returns what `read` returned
+   */
+  withDrawsPutBack<Answer>(world: WorldModel, read: () => Answer): Answer {
+    const cursor = this.cursorOf(world);
+    try {
+      return read();
+    } finally {
+      if (this.cursorOf(world) !== cursor) world.setStateValue(CHORD_RNG_KEY, cursor);
+    }
   }
 
   /**

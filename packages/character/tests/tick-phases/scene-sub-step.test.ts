@@ -18,6 +18,7 @@ import {
   ActorTrait,
   TraitType,
   Direction,
+  type PendingLine,
   type SceneOccasion,
 } from '@sharpee/world-model';
 import { IFActions, nounPhraseFor } from '@sharpee/stdlib';
@@ -63,6 +64,14 @@ function actorIn(
 function traitOf(e: IFEntity): CharacterModelTrait {
   return e.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
 }
+
+/** A reaction row's line, as the loader hands it back unsaid (ADR-421 D4). */
+const reactionLine = (messageId: string) => ({
+  say: { kind: 'phrase' as const, messageId },
+  choice: { messageId },
+  priority: 'medium' as const,
+});
+const ROW = { kind: 'reaction' as const, rowId: '0' };
 
 describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () => {
   let world: WorldModel;
@@ -207,7 +216,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
           activatesWhen: [],
           priority: 'high',
           mode: 'sequential',
-          steps: [{ type: 'say', messageId: 'alice-greets-bert', target: bert.id }],
+          steps: [{ type: 'say', messageId: 'alice-greets-bert', to: { kind: 'entity', id: bert.id } }],
         }],
       });
 
@@ -224,7 +233,10 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       expect(utterance).toBeDefined();
       expect((utterance!.data as { messageId?: string }).messageId).toBe('alice-greets-bert');
       expect(sounds).toHaveLength(1);
-      expect(sounds[0].content?.messageId).toBe('alice-greets-bert');
+      // No story binds a reader here, so the line has its speaker and nothing else (GH #1028).
+      const words = { messageId: 'alice-greets-bert', params: { speaker: nounPhraseFor(alice) } };
+      expect(sounds[0].content).toEqual(words);
+      expect(events.find((e) => e.type === 'character.line.spoken')!.data).toMatchObject(words);
       expect(sounds[0].volumeTier).toBe('normal');
       expect(sounds[0].ofEvent).toBe(utterance!.id);
       expect(events.filter((e) => e.type === 'character.scene.utterance')).toHaveLength(1);
@@ -241,7 +253,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
           activatesWhen: [],
           priority: 'high',
           mode: 'sequential',
-          steps: [{ type: 'say', messageId: 'alice-speaks', ...(target !== undefined ? { target } : {}) }],
+          steps: [{ type: 'say', messageId: 'alice-speaks', ...(target !== undefined ? { to: { kind: 'entity' as const, id: target } } : {}) }],
         }],
       });
     }
@@ -302,12 +314,18 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       expectLineOutsideAScene(events);
     });
 
-    it('a say to someone in another room is a line outside any scene', () => {
+    it('a say to someone in another room waits, and is said when they are together (ADR-421 D4)', () => {
       world.moveEntity(bert.id, hall.id);
       aliceSays(bert.id);
-      const events = tick(1);
-      expect(Object.values(readSceneStore(world).scenes)).toHaveLength(0);
-      expectLineOutsideAScene(events, bert.id);
+      const apart = tick(1);
+      expect(apart.some((e) => e.type === 'character.line.spoken')).toBe(false);
+      expect(sounds).toEqual([]);
+      expect(traitOf(alice).goalState['speak-up']).toMatchObject({ active: true, currentStep: 0 });
+
+      world.moveEntity(bert.id, parlor.id);
+      const together = tick(2);
+      expect(together.filter((e) => e.type === 'character.line.spoken')).toHaveLength(1);
+      expect(traitOf(alice).goalState['speak-up'].active).toBe(false);
     });
 
     it('a say to someone in another conversation is a line outside it, and leaves it alone', () => {
@@ -458,17 +476,14 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
         seizeInitiative: (pid, occasion, witnessedAction, audienceId) => {
           calls.push({ pid, occasion, action: witnessedAction, audience: audienceId });
           if (occasion.kind !== 'witnessed-event') return undefined;
-          return {
-            events: [],
-            spokenMessageId: 'alice-condemns',
-          };
+          return { source: ROW, events: [], line: reactionLine(`${pid}-condemns`) };
         },
       });
 
       const events = tick(1, { npcs: [bert, alice], happened: [attackEvent()] });
 
-      // The first candidate in id order seized; the call carried the
-      // committed action id and the act's actor as audience.
+      // Everyone who saw it answers (ADR-421 D2), in file order; the call
+      // carried the committed action id and the act's actor as audience.
       const seizureCall = calls.find((c) => c.occasion.kind === 'witnessed-event');
       expect(seizureCall).toBeDefined();
       expect(seizureCall!.action).toBe('harm');
@@ -477,20 +492,22 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       const scenes = Object.values(readSceneStore(world).scenes);
       expect(scenes).toHaveLength(1);
       expect(scenes[0].participantIds).toContain(player.id);
-      // Both saw it; the first by id answers, and the moment is taken.
-      const [first] = [alice.id, bert.id].sort();
-      expect(scenes[0].openedBy).toEqual({ kind: 'initiative', openerId: first });
-      expect(calls.filter((c) => c.occasion.kind === 'witnessed-event').map((c) => c.pid)).toEqual([first]);
-      const utterance = events.find((e) => e.type === 'character.scene.utterance');
-      expect((utterance!.data as { messageId?: string }).messageId).toBe('alice-condemns');
+      expect(scenes[0].openedBy).toEqual({ kind: 'initiative', openerId: alice.id });
+      expect(calls.filter((c) => c.occasion.kind === 'witnessed-event').map((c) => c.pid)).toEqual([alice.id, bert.id]);
+      const said = events.filter((e) => e.type === 'character.scene.utterance');
+      // The first takes the conversation; the second is said outside it.
+      expect(said.map((e) => e.data)).toMatchObject([
+        { messageId: `${alice.id}-condemns`, sceneId: scenes[0].id },
+        { messageId: `${bert.id}-condemns` },
+      ]);
+      expect(said[1].data).not.toHaveProperty('sceneId');
       // It prints as the phrase (GH #711), with a sound for whoever cannot see her say it (ADR-401 D6).
       expect(
-        events.some(
-          (e) => e.type === 'character.line.spoken' && (e.data as { messageId?: string }).messageId === 'alice-condemns',
-        ),
-      ).toBe(true);
+        events.filter((e) => e.type === 'character.line.spoken').map((e) => (e.data as { messageId?: string }).messageId),
+      ).toEqual([`${alice.id}-condemns`, `${bert.id}-condemns`]);
       expect(sounds.filter((s) => s.kind === 'speech').map((s) => [s.content?.messageId, s.ofEvent])).toEqual([
-        ['alice-condemns', utterance!.id],
+        [`${alice.id}-condemns`, said[0].id],
+        [`${bert.id}-condemns`, said[1].id],
       ]);
     });
 
@@ -539,7 +556,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
         seizeInitiative: (pid, occasion) => {
           if (occasion.kind !== 'witnessed-event') return undefined;
           asked.push(pid);
-          return { events: [], spokenMessageId: 'condemns' };
+          return { source: ROW, events: [], line: reactionLine('condemns') };
         },
       });
       const seen = perceivedIn(world, [attackEvent()]);
@@ -559,7 +576,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
         seizeInitiative: (pid, occasion) => {
           if (occasion.kind !== 'witnessed-event') return undefined;
           seized.push(pid);
-          return { events: [], spokenMessageId: 'alice-condemns' };
+          return { source: ROW, events: [], line: reactionLine('alice-condemns') };
         },
       });
       const seen = perceivedIn(world, [attackEvent()]);
@@ -584,7 +601,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       expect(sounds).toHaveLength(0);
     });
 
-    it('a subject change this turn offers the occasion with the abandoned topic', () => {
+    it('a subject the facts of one turn change is answered on the next, with the abandoned topic', () => {
       traitOf(alice).addFact('the-fire', 'witnessed', 'knows', 0);
       traitOf(alice).addFact('the-will', 'witnessed', 'knows', 0);
       registry.register(alice.id, { propagationProfile: chattyProfile() });
@@ -599,11 +616,16 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       });
 
       tick(1); // eager pace shares both facts — second move abandons the first thread
+      expect(occasions.filter((o) => o.kind === 'subject-change')).toEqual([]);
+      tick(2);
 
       const change = occasions.find((o) => o.kind === 'subject-change');
       expect(change).toBeDefined();
       expect((change as Extract<SceneOccasion, { kind: 'subject-change' }>).abandonedTopicId)
         .toBe('the-fire');
+      const asked = occasions.filter((o) => o.kind === 'subject-change').length;
+      tick(3);
+      expect(occasions.filter((o) => o.kind === 'subject-change')).toHaveLength(asked);
     });
 
     it('a silence occasion one turn before decay can keep the scene alive', () => {
@@ -614,7 +636,7 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       registerCharacterScenes(world, createTraitMemoryAccess(world), {
         seizeInitiative: (pid, occasion) =>
           occasion.kind === 'silence'
-            ? { events: [], spokenMessageId: 'alice-fills-the-silence' }
+            ? { source: ROW, events: [], line: reactionLine('alice-fills-the-silence') }
             : undefined,
       });
 
@@ -683,18 +705,22 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       openedTurn: 1,
       responses: [],
     });
+    /** The loader's half: what the waiting line says, and the exchange its question opens. */
+    const sayWithQuestion = (_speakerId: string, line: PendingLine) => ({
+      messageId: line.say.kind === 'phrase' ? line.say.messageId : '',
+      params: {},
+      events: [],
+      openExchange: seizedExchange(),
+      openWord: 'asks',
+    });
 
     it('an NPC-opened ask-beat opens its exchange against a player scene — no throw', () => {
       registerCharacterScenes(world, createTraitMemoryAccess(world), {
         seizeInitiative: (pid, occasion) =>
-          occasion.kind === 'witnessed-event'
-            ? {
-                events: [],
-                spokenMessageId: 'alice-demands',
-                openExchange: seizedExchange(),
-                openWord: 'asks',
-              }
+          occasion.kind === 'witnessed-event' && pid === alice.id
+            ? { source: ROW, events: [], line: { ...reactionLine('alice-demands'), question: 'the-question' } }
             : undefined,
+        sayPendingLine: sayWithQuestion,
       });
 
       const events = tick(1, { happened: [attackEvent()] });
@@ -718,13 +744,9 @@ describe('Phase 8 — the scenes sub-step (D10: propagation made visible)', () =
       registerCharacterScenes(world, createTraitMemoryAccess(world), {
         seizeInitiative: (pid, occasion) =>
           occasion.kind === 'silence'
-            ? {
-                events: [],
-                spokenMessageId: 'alice-fills-the-silence',
-                openExchange: seizedExchange(),
-                openWord: 'asks',
-              }
+            ? { source: ROW, events: [], line: { ...reactionLine('alice-fills-the-silence'), question: 'the-question' } }
             : undefined,
+        sayPendingLine: sayWithQuestion,
       });
 
       tick(1);

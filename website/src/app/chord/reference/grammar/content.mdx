@@ -79,6 +79,8 @@ is not run, and each may appear once. `show-prologue` needs a
 | First-visit prose (rooms) | `first time` + indented paragraph |
 | Behavior clauses | `on the player giving … end on` · `after the player entering … end after` |
 | Goals (people) | `goal secure-the-key, high … end goal` — steps are `seek`, `acquire`, `wait for`, `move to`, `act`, `say`, `give`, `drop`, or an action's own words (`open the door`, `go east`, `conjure the key into the Vault`); see [Goals](/chord/guide/characters-and-conversation/goals) |
+| A list under `say` (goals) | `say to the player:` + one entry per line: `phrase <key>` or `hold their tongue`, each with an optional `when <condition>` |
+| Interruptions (people) | `interrupts Alice` · `interrupts Alice while William is angry` · `interrupts Alice:` + `phrase <key>`, said to cut in; see [Interruptions](/chord/guide/characters-and-conversation/interruptions) |
 | Description | any bare paragraph after a blank line |
 
 Composition reads naturally: an article starts a kind noun (`a room`),
@@ -137,6 +139,7 @@ the player can see the oil lamp
 it is here
 any lit-lamp
 one chance in 6
+Alice is interrupted
 not (the fuse is lit) and the study door is open
 ```
 
@@ -164,6 +167,8 @@ stand alone as the suffix: `on the player talking during commerce` is
 | `define condition <name>: <condition>` | a named condition |
 | `define pronouns <name> … end pronouns` | a five-row pronoun set |
 | `define topics for <person> … end topics` | a conversation table |
+| `define initiative for <person> … end initiative` | what a person says unasked: a row for each occasion, with an optional priority and `when`, as in `on harm, critical, when William is angry:` |
+| `define conversation <name> for <person> … end conversation` | a conversation carried over several turns, with an optional strength and priority after the name: `, blocking, high` |
 | `define trait <name> … end trait` | an authored trait: data fields, states, phrases, clauses |
 | `define action <name>` | an authored action: grammar, requirements, refusals, body |
 | `define sequence <name> … end sequence` | a timeline: `at turn N`, `N turns later`, `when <entity> becomes <state>` |

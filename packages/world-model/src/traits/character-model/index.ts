@@ -1,4 +1,4 @@
-export { CharacterModelTrait, ICharacterModelData, CharacterPredicate, ActiveConversation } from './characterModelTrait.js';
+export { CharacterModelTrait, ICharacterModelData, CharacterPredicate, ActiveConversation, SaidDuringCommand } from './characterModelTrait.js';
 export * from './character-vocabulary.js';
 export type {
   ConversationSceneState,

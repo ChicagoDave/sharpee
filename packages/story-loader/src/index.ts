@@ -24,7 +24,7 @@ export { LoadError } from './errors.js';
 export { arrange } from './arrange.js';
 export type { ArrangeContext, ArrangeResult, ArrangeShape } from './arrange.js';
 export { parsePin } from './pin-grammar.js';
-export type { ParsedPin, PinOperator, PinShape } from './pin-grammar.js';
+export type { CharacterWordRead, ParsedPin, PinOperator, PinShape } from './pin-grammar.js';
 export { PLATFORM_STATE_READS, platformStateHolds, spelledPlatformState } from './platform-state-reads.js';
 export type { PlatformStateFields, PlatformStateRead } from './platform-state-reads.js';
 export { HIDING_POSITIONS, SETTING_SCHEMA } from './setting-schema.js';

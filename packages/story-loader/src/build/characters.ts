@@ -118,6 +118,7 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
         ...(applied.movementProfile ? { movementProfile: applied.movementProfile } : {}),
         ...(applied.influenceDefs ? { influenceDefs: applied.influenceDefs } : {}),
         ...(applied.resistanceDefs ? { resistanceDefs: applied.resistanceDefs } : {}),
+        ...(applied.interrupts ? { interrupts: applied.interrupts } : {}),
         baselineMood: applied.baselineMood,
       });
     }
@@ -172,14 +173,26 @@ export function applyCharacterBlocks(story: BuildContext, world: WorldModel): vo
     const hasThreads = story.ir.entities.some((e) => (e.conversations ?? []).length > 0);
     registerCharacterScenes(world, createTraitMemoryAccess(world), {
       authoredFor: story.runtime.buildAuthoredInitiative(world),
+      // ADR-421 D5: the player can ask for a held line, and it is given with a
+      // manner beat like any other answer.
+      ...(story.characterRegistry ? { registry: story.characterRegistry } : {}),
+      mannerBeatOf: story.runtime.buildMannerBeatOf(world),
       // ADR-401 D6: an answer is said as loudly as any other line of its speaker's.
       loudnessOf: (speakerId) => (story.characterRegistry ? loudnessOf(story.characterRegistry, speakerId) : 'normal'),
+      // GH #1031, #1028: a goal's line is printed with what its phrase needs, and the speaker.
+      lineParams: story.runtime.buildLineParams(world),
       // Phase 8: the initiative RUNNER — forcing row bodies execute
       // through the loader (occurrence keys, pins, claims).
       seizeInitiative: story.runtime.buildInitiativeSeizure(world),
+      // ADR-421: a row's or a beat's line waits to be said. One that waited is
+      // chosen again, and it is made ready when it is said.
+      reactionReady: story.runtime.buildReactionReady(world),
+      chooseLine: story.runtime.buildChooseLine(world),
+      sayPendingLine: story.runtime.buildSayPendingLine(world),
       ...(hasThreads
         ? {
-            threadTurn: story.runtime.buildThreadTurn(world),
+            runBeat: story.runtime.buildRunBeat(world),
+            advanceThread: story.runtime.buildAdvanceThread(world),
             threadTurnReady: story.runtime.buildThreadTurnReady(world),
             // ADR-320 D10a (2026-09-02): the thread-aware grip and the
             // parting deliverer every park-on-close path consults.
@@ -206,11 +219,13 @@ export function storyOracle(story: BuildContext): CompiledStoryOracle {
   return {
     // `it` is bound only for a story entity; a platform-made actor has no
     // clauses of its own, and an `it`-scoped predicate on it stays an error.
-    evalCondition: (cond, { self, world }) =>
-      story.evaluator.evalCondition(cond, { world, ...(story.ir.entities.some((e) => e.id === self) ? { it: self } : {}) }),
+    evalCondition: (cond, { self, world, asked }) =>
+      story.evaluator.evalCondition(cond, { world, ...(asked ? { asked } : {}), ...(story.ir.entities.some((e) => e.id === self) ? { it: self } : {}) }),
     isKindMember: (entityId, kind) => {
       const irEntity = story.ir.entities.find((e) => e.id === entityId);
       return irEntity !== undefined && classifiesAs(irEntity, kind, storyTraits);
     },
+    isGone: (entityId, world) => story.runtime.isGone(entityId, world),
+    lookAhead: (world, read) => story.evaluator.withDrawsPutBack(world, read),
   };
 }

@@ -4,7 +4,7 @@
  *
  * A claims fragment compiles against its story into the claim set the
  * branch-tester runner takes: ids for rooms and things, verbs as written,
- * one of seven predicate keys per claim. The story's own IR is untouched by
+ * one of eight predicate keys per claim. The story's own IR is untouched by
  * the fragment — `compileClaims` returns the IR `compile` returns, and a
  * `claims` block met inside a story or an imported fragment is refused by
  * name. Every malformed line is a diagnostic with a code and the fragment's
@@ -318,6 +318,44 @@ describe('resolution errors, each by code and naming the claim', () => {
     expect(d.message).toContain('`the case`');
     expect(d.message).toContain('`cold`, `hot`');
     expect(d.message).toContain('`open`');
+  });
+
+  describe("a character's word", () => {
+    const PEOPLE = STORY.replace('create the kettle\n', `create Alice
+  a person, proper
+  mood calm
+  in the Hall
+
+  Alice.
+
+create the kettle
+`);
+    const say = (predicate: string) =>
+      compileClaims(PEOPLE, `claims\n  needs rooms: the Hall\n  needs things: Alice, Mo, the kettle\n  needs verbs: read\n\n  claim the case\n    ${predicate}\nend claims\n`);
+    const messageOf = (predicate: string): string => {
+      const { diagnostics } = say(predicate);
+      expect(codesOf(diagnostics)).toEqual(['claims.state-unknown']);
+      return diagnostics[0].message;
+    };
+
+    it.each(['calm', 'wary', 'burdened', 'interrupted'])('`Alice is %s` is a claim about her, and every need stands', (word) => {
+      const { claims, diagnostics } = say(`Alice is ${word}`);
+      expect(diagnostics).toEqual([]);
+      expect(claims!.claims[0]).toEqual({ name: 'the case', character: { person: 'alice', word } });
+    });
+
+    it('is refused where it can never be true, each with its reason', () => {
+      expect(messageOf('the kettle is angry')).toBe('`the case`: `the kettle` is not a person, so it is never `angry`.');
+      expect(messageOf('Mo is angry')).toBe('`the case`: `Mo` has no lines that give a person a character, such as `mood` or `goal`, so this is never true.');
+      expect(messageOf('Alice is asked')).toBe('`the case`: `is asked` is true only while a character\'s line is being chosen, and never at the end of a turn, so a claim cannot state it.');
+      expect(messageOf('Alex is interrupted')).toBe('`the case`: The player is never interrupted, so this is never true.');
+    });
+
+    it('a word nothing knows names the character words for a person, and not for a thing', () => {
+      const more = ' A person can also be `interrupted`, or have a mood, a threat or a pressure word, such as `angry`, `wary` or `burdened`.';
+      expect(messageOf('Alice is hungry').endsWith(more)).toBe(true);
+      expect(messageOf('the kettle is warm')).not.toContain('A person can also');
+    });
   });
 
   it('a place that must be a room', () => {

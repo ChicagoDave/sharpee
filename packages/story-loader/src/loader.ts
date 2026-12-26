@@ -43,6 +43,7 @@ import type { IRestoreIdentity, IRestoreReconciliation, ISemanticEvent } from '@
 import type { LanguageProvider, StoryEndingKind } from '@sharpee/if-domain';
 import type { Story, StoryConfig, StoryEngine } from '@sharpee/engine';
 import { IFEntity, type TemperamentDef, WorldModel } from '@sharpee/world-model';
+import type { CharacterWordRead } from './pin-grammar.js';
 import { LoadError } from './errors.js';
 import { ChordDataTrait } from './chord-data-trait.js';
 import { BuildContext } from './build/context.js';
@@ -194,6 +195,21 @@ export class ChordStory implements Story {
    */
   vehiclePositionAnswer(vehicleWorldId: string, world: WorldModel): string | undefined {
     return vehiclePositionAnswer(this.build, vehicleWorldId, world);
+  }
+
+  /**
+   * Whether a character's word (`angry`, `interrupted`) holds of someone now,
+   * by the reading the story's own `is` test uses. A test card and a claim
+   * ask it, so they and the story give one answer.
+   *
+   * @param world the live world
+   * @param entityId who is asked about
+   * @param word the word after `is`
+   * @returns the reading, or undefined when `word` is no character word or is
+   *   a state the entity declares
+   */
+  readCharacterWord(world: WorldModel, entityId: string, word: string): CharacterWordRead | undefined {
+    return this.evaluator.readCharacterWord(world, entityId, word);
   }
 
   private world: WorldModel | null = null;

@@ -123,6 +123,28 @@ public sealed class ChordCompletionServiceRealPathTests
         Assert.Null(service.LastRefusal);
     }
 
+    // The two places ADR-421 adds: a list under `say`, and the line under `interrupts …:`.
+    [Fact]
+    public async Task a_name_is_offered_in_a_say_list_and_under_an_interrupts_line()
+    {
+        using var service = await StartedAsync();
+        const string say = "    say pell-hum\n";
+        Assert.Contains(say, Story, StringComparison.Ordinal);
+        var list = After("    say:\n", "      phrase ti", Story.Replace(say, "    say:\n", StringComparison.Ordinal));
+        var cutIn = After("  interrupts Mr Pell:\n", "    phrase ti",
+            Story + "\ncreate Ada Finch\n  a person, proper\n  in the Shop\n  interrupts Mr Pell:\n\n  A customer.\n");
+
+        foreach (var (caret, column) in new[] { (list, 14), (cutIn, 12) })
+        {
+            var answer = await service.CompleteAsync(caret);
+
+            Assert.NotNull(answer);
+            Assert.False(answer.Quiet);
+            Assert.Equal(new CompletionReplace(caret.Line, column, column + 2), answer.Replace);
+            Assert.Contains(answer.Entries, e => e.Insert == "till-bell");
+        }
+    }
+
     [Fact]
     public async Task a_caret_in_an_imported_file_is_answered()
     {

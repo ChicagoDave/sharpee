@@ -6,7 +6,7 @@
  * line's scope (a kind or a story trait), a `define action` that tests its
  * slot for identity with a named thing, composition and trait adjectives with their
  * settings, the opening's routine list, the story-event vocabulary, exits on a non-room, worn items, tool-gated gerunds, listeners,
- * who a `make … know` statement teaches, conditional deadly exits, every door's connection, and the flag entity
+ * who a `make … know` statement teaches, whom an `interrupts` line names, that every `initiative` row has an id of its own, conditional deadly exits, every door's connection, and the flag entity
  * that only holds a state for something else (a warning). Each is a fact of
  * the IR alone — no AST, no analyzer state —
  * so the compile reports it as its last analysis pass and the loader asks
@@ -26,6 +26,7 @@
  * - ADR-394 D7 — a flag entity draws a warning.
  * - ADR-394 D9 — a story action runs no thing's own `on` clause and no bare head.
  * - ADR-400 D12 — only a character with a model can be made to know a topic.
+ * - ADR-421 — an `interrupts` line names another person; a row's id is what a save keeps.
  * - ADR-405 — the story-event vocabulary matches the story's `emit` statements.
  */
 import { KIND_NOUNS, TRAIT_ADJECTIVES } from './catalog.js';
@@ -865,6 +866,24 @@ export function validateIR(ir: StoryIR): Diagnostic[] {
         `\`${entity.name}\` reacts to a sound but cannot hear one — add \`listener\` to it.`,
         clause.span,
       );
+    }
+  }
+
+  // ADR-421 D3 and ADR-388 D2: the author's own mistakes are reported where
+  // the lines are read; these hold for any IR, however it was made.
+  const personIds = new Set(ir.entities.filter((e) => e.kinds.some((k) => k.name === 'person')).map((e) => e.id));
+  for (const entity of ir.entities) {
+    for (const line of entity.character?.interrupts ?? []) {
+      if (line.target !== entity.id && personIds.has(line.target)) continue;
+      diagnostics.error('analysis.interrupts-target', `\`${entity.name}\`: an \`interrupts\` line names \`${line.target}\`, which is not another person in the story.`, line.span);
+    }
+    const rowIds = new Set<string>();
+    for (const row of entity.initiative ?? []) {
+      if (row.id && !rowIds.has(row.id)) {
+        rowIds.add(row.id);
+        continue;
+      }
+      diagnostics.error('analysis.initiative-row-id', `\`${entity.name}\`: an \`initiative\` row has ${row.id ? `the same id as another, \`${row.id}\`` : 'no id'}, so a save could not keep its place.`, row.span);
     }
   }
 

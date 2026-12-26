@@ -31,6 +31,8 @@ import {
   OBLIGATION_WORDS,
   FACE_ACTS,
   PRESSURE_BANDS,
+  type PendingLine,
+  type PendingLineSource,
 } from '../../../src/traits/character-model/character-vocabulary';
 import { TraitType } from '../../../src/traits/trait-types';
 
@@ -783,6 +785,165 @@ describe('CharacterModelTrait', () => {
     });
   });
 
+  // =========================================================================
+  // Pending lines (ADR-421)
+  // =========================================================================
+
+  describe('pending lines (ADR-421)', () => {
+    const goalLine = (goalId: string, messageId = `${goalId}-line`): PendingLine => ({
+      source: { kind: 'goal', goalId },
+      addressee: { kind: 'player' },
+      say: { kind: 'phrase', messageId },
+      priority: 'medium',
+    });
+
+    it('starts with none, and reads data without the field as none', () => {
+      expect(new CharacterModelTrait().pendingLines).toEqual([]);
+      const old = JSON.parse(JSON.stringify(new CharacterModelTrait()));
+      delete old.pendingLines;
+      expect(new CharacterModelTrait(old).pendingLines).toEqual([]);
+    });
+
+    it('keeps one line for each source, and a new line replaces the old one in place', () => {
+      const trait = new CharacterModelTrait();
+      const sources: PendingLineSource[] = [
+        { kind: 'goal', goalId: 'x' },
+        { kind: 'reaction', rowId: 'x' },
+        { kind: 'thread', threadKey: 'x', partnerId: 'cara' },
+        { kind: 'thread', threadKey: 'x', partnerId: 'player' },
+        { kind: 'thread', threadKey: 'y', partnerId: 'cara' },
+      ];
+      for (const source of sources) trait.putPendingLine({ ...goalLine('x', 'first'), source });
+      expect(trait.pendingLines.map((line) => line.source)).toEqual(sources);
+
+      for (const source of sources) trait.putPendingLine({ ...goalLine('x', 'second'), source });
+      expect(trait.pendingLines.map((line) => line.source)).toEqual(sources);
+      expect(trait.pendingLines.map((line) => line.say)).toEqual(
+        sources.map(() => ({ kind: 'phrase', messageId: 'second' })),
+      );
+    });
+
+    it('copies the line it is given', () => {
+      const line: PendingLine = { ...goalLine('warn'), held: { by: ['william'], sinceTurn: 1, cutInSaid: false } };
+      const trait = new CharacterModelTrait();
+      trait.putPendingLine(line);
+      const fromData = new CharacterModelTrait({ pendingLines: [line] });
+      line.held!.by.push('cara');
+      line.addressee = { kind: 'nobody' };
+      for (const kept of [trait, fromData]) {
+        expect(kept.pendingLines[0].held?.by).toEqual(['william']);
+        expect(kept.pendingLines[0].addressee).toEqual({ kind: 'player' });
+      }
+    });
+
+    it('holds a line, and holding it again keeps the first turn and the cut-in record', () => {
+      const trait = new CharacterModelTrait();
+      trait.putPendingLine(goalLine('warn'));
+      trait.putPendingLine(goalLine('greet'));
+      expect(trait.heldLines()).toEqual([]);
+
+      trait.holdLine({ kind: 'goal', goalId: 'warn' }, { by: ['william'], turn: 4, cutInSaid: true });
+      expect(trait.heldLines().map((line) => line.source)).toEqual([{ kind: 'goal', goalId: 'warn' }]);
+      expect(trait.heldLines()[0].held).toEqual({ by: ['william'], sinceTurn: 4, cutInSaid: true });
+
+      trait.holdLine({ kind: 'goal', goalId: 'warn' }, { by: ['cara'], turn: 5, cutInSaid: false });
+      expect(trait.heldLines()[0].held).toEqual({ by: ['cara'], sinceTurn: 4, cutInSaid: true });
+    });
+
+    it('a line that replaces a held one is held in its place', () => {
+      const trait = new CharacterModelTrait();
+      trait.putPendingLine(goalLine('warn', 'first'));
+      trait.holdLine({ kind: 'goal', goalId: 'warn' }, { by: ['william'], turn: 4, cutInSaid: true });
+      trait.putPendingLine(goalLine('warn', 'second'));
+      expect(trait.pendingLines).toEqual([
+        { ...goalLine('warn', 'second'), held: { by: ['william'], sinceTurn: 4, cutInSaid: true } },
+      ]);
+      // A replacement that carries its own hold keeps that one.
+      const own = { by: ['cara'], sinceTurn: 6, cutInSaid: false };
+      trait.putPendingLine({ ...goalLine('warn', 'third'), held: own });
+      expect(trait.pendingLines).toEqual([{ ...goalLine('warn', 'third'), held: own }]);
+    });
+
+    it('releases a held line, which stays pending', () => {
+      const trait = new CharacterModelTrait();
+      trait.putPendingLine(goalLine('warn'));
+      expect(trait.releaseLine({ kind: 'goal', goalId: 'warn' })).toBe(false);
+      trait.holdLine({ kind: 'goal', goalId: 'warn' }, { by: ['william'], turn: 4, cutInSaid: false });
+      expect(trait.releaseLine({ kind: 'goal', goalId: 'warn' })).toBe(true);
+      expect(trait.heldLines()).toEqual([]);
+      expect(trait.pendingLines).toEqual([goalLine('warn')]);
+    });
+
+    it('drops only the line from the source it is given', () => {
+      const trait = new CharacterModelTrait();
+      trait.putPendingLine(goalLine('warn'));
+      trait.putPendingLine(goalLine('greet'));
+      expect(trait.dropLine({ kind: 'goal', goalId: 'warn' })).toBe(true);
+      expect(trait.pendingLines).toEqual([goalLine('greet')]);
+      expect(trait.dropLine({ kind: 'goal', goalId: 'warn' })).toBe(false);
+      expect(trait.pendingLines).toEqual([goalLine('greet')]);
+    });
+
+    it('refuses to hold a line that is not pending, or without an interrupter, and changes nothing', () => {
+      const trait = new CharacterModelTrait();
+      trait.putPendingLine(goalLine('warn'));
+      expect(() => trait.holdLine({ kind: 'reaction', rowId: 'warn' }, { by: ['william'], turn: 1, cutInSaid: false }))
+        .toThrow(/no line is pending/);
+      expect(() => trait.holdLine({ kind: 'goal', goalId: 'warn' }, { by: [], turn: 1, cutInSaid: false }))
+        .toThrow(/needs someone who interrupted/);
+      expect(trait.pendingLines).toEqual([goalLine('warn')]);
+    });
+
+    it('a save and a restore carry pending lines, and a save without the field works as none', async () => {
+      // The engine's path: no constructor runs on the way back.
+      const { IFEntity } = await import('../../../src/entities/if-entity');
+      await import('../../../src/index');
+      const throughSave = (entity: InstanceType<typeof IFEntity>, edit: (text: string) => string = (t) => t) =>
+        IFEntity.fromJSON(JSON.parse(edit(JSON.stringify(entity.toJSON()))))
+          .get(TraitType.CHARACTER_MODEL) as CharacterModelTrait;
+
+      const alice = new IFEntity('alice', 'actor');
+      const trait = new CharacterModelTrait();
+      trait.putPendingLine({
+        source: { kind: 'reaction', rowId: 'on-harm' },
+        addressee: { kind: 'entity', id: 'cara' },
+        say: { kind: 'list', listId: 'warnings' },
+        priority: 'critical',
+        question: 'did-you-see',
+      });
+      trait.putPendingLine(goalLine('greet'));
+      trait.holdLine({ kind: 'reaction', rowId: 'on-harm' }, { by: ['william'], turn: 7, cutInSaid: true });
+      alice.add(trait);
+
+      const restored = throughSave(alice);
+      expect(restored.pendingLines).toEqual([
+        {
+          source: { kind: 'reaction', rowId: 'on-harm' },
+          addressee: { kind: 'entity', id: 'cara' },
+          say: { kind: 'list', listId: 'warnings' },
+          priority: 'critical',
+          question: 'did-you-see',
+          held: { by: ['william'], sinceTurn: 7, cutInSaid: true },
+        },
+        goalLine('greet'),
+      ]);
+      expect(restored.releaseLine({ kind: 'reaction', rowId: 'on-harm' })).toBe(true);
+      expect(restored.heldLines()).toEqual([]);
+
+      const bram = new IFEntity('bram', 'actor');
+      bram.add(new CharacterModelTrait());
+      const older = throughSave(bram, (text) => {
+        expect(text).toContain('"pendingLines":[]');
+        return text.replace('"pendingLines":[],', '');
+      });
+      expect(older.pendingLines).toBeUndefined();
+      expect(older.heldLines()).toEqual([]);
+      expect(older.dropLine({ kind: 'goal', goalId: 'greet' })).toBe(false);
+      older.putPendingLine(goalLine('greet'));
+      expect(older.pendingLines).toEqual([goalLine('greet')]);
+    });
+  });
+
   describe('serialization round-trip', () => {
     it('should carry all mutable state through JSON and back', () => {
       const trait = new CharacterModelTrait({
@@ -1156,6 +1317,7 @@ describe('CharacterModelTrait', () => {
         ledger: [{ kind: 'claim', audience: 'player', factId: 'weapon.location', claimedValue: 'attic', turnMinted: 4, pinned: true }],
         told: { maid: ['murder'] },
         activeConversation: { partnerId: 'player', lastTurn: 5 },
+        saidDuringCommand: { goalIds: ['speak-up'] },
       });
       trait.registerPredicate('story-custom', () => true);
       entity.add(trait);
@@ -1174,6 +1336,7 @@ describe('CharacterModelTrait', () => {
       expect(rt.ledger).toEqual(trait.ledger);
       expect(rt.told).toEqual({ maid: ['murder'] });
       expect(rt.activeConversation).toEqual({ partnerId: 'player', lastTurn: 5 });
+      expect(rt.saidDuringCommand).toEqual({ goalIds: ['speak-up'] });
 
       // Platform predicates rebuild lazily on the rehydrated instance —
       // the old own-field Map came back as a plain object and threw here.

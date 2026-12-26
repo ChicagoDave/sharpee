@@ -26,14 +26,14 @@ export const conversationLanguage = {
     'character.conversation.response.confabulate':
       '{capitalize the speaker} {verb:seems speaker} to be filling in the gaps from memory.',
     'character.conversation.response.omit':
-      '{capitalize the speaker} {verb:says speaker} nothing about that.',
+      '{capitalize the speaker} {verb:remains speaker} silent.',
 
     // -----------------------------------------------------------------------
     // Cognitive speech patterns
     // -----------------------------------------------------------------------
 
     'character.conversation.cognitive.fragmented':
-      '{capitalize the speaker} {verb:speaks speaker} in broken fragments, losing the thread mid-sentence.',
+      '{capitalize the speaker} {verb:mutters speaker} incoherently.',
     'character.conversation.cognitive.drifting':
       '{capitalize the speaker} {verb:trails speaker} off, attention wandering to something only they can see.',
     'character.conversation.cognitive.detached':

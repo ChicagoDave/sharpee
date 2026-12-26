@@ -191,7 +191,7 @@ describe('CharacterBuilder.goal() — fluent API', () => {
           { type: 'moveTo', target: 'study' },
           { type: 'acquire', target: 'knife' },
           { type: 'waitFor', conditions: ['alone with target'] },
-          { type: 'say', messageId: 'colonel-threatens', target: 'gardener' },
+          { type: 'say', messageId: 'colonel-threatens', to: { kind: 'entity', id: 'gardener' } },
           { type: 'give', item: 'bribe', target: 'gardener' },
           { type: 'drop', item: 'evidence', location: 'garden' },
           { type: 'act', messageId: 'colonel-strikes' },

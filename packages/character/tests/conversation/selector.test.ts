@@ -327,6 +327,7 @@ describe('createCharacterDialogueSelector — the world socket (ADR-310 D15)', (
       partnerId: world.playerCharacter.id,
       lastTurn: 1,
     });
+    expect(trait.saidDuringCommand).toEqual({ goalIds: [] });
   });
 
   it('returns undefined for unregistered NPCs (falls through to the default)', () => {

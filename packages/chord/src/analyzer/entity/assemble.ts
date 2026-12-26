@@ -44,6 +44,7 @@ export function assembleEntity(draft: EntityDraft): IREntity {
     draft.goals.length > 0 ||
     draft.influences.length > 0 ||
     draft.resists.length > 0 ||
+    draft.interrupts.length > 0 ||
     draft.temperaments.length > 0 ||
     draft.principles.length > 0 ||
     draft.obligations.length > 0 ||
@@ -61,6 +62,7 @@ export function assembleEntity(draft: EntityDraft): IREntity {
             goals: draft.goals,
             influences: draft.influences,
             resists: draft.resists,
+            interrupts: draft.interrupts,
             temperaments: draft.temperaments,
             principles: draft.principles,
             obligations: draft.obligations,

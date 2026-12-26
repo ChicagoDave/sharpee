@@ -27,10 +27,11 @@ export interface CompiledStoryOracle {
    * @param cond - The compiled condition (refs in IR terms — the oracle
    *   owns the translation, mirroring the loader's evaluator)
    * @param opts - self: the asking NPC's WORLD entity id (bound to `it`);
-   *   world: the live world model
+   *   world: the live world model; asked: the player has asked `self` for
+   *   the line being chosen, which `is asked` reads (ADR-421 D4)
    * @returns Whether the condition holds this turn
    */
-  evalCondition(cond: IRCondition, opts: { self: string; world: WorldModel }): boolean;
+  evalCondition(cond: IRCondition, opts: { self: string; world: WorldModel; asked?: boolean }): boolean;
 
   /**
    * Reserved for the Phase 6 arbitration seam: does the entity belong to
@@ -41,4 +42,27 @@ export interface CompiledStoryOracle {
    * @returns Whether the entity is one of the story's `<kind>`s
    */
   isKindMember(entityId: string, kind: string): boolean;
+
+  /**
+   * Whether the story has taken someone out of play (Chord's `remove`), so a
+   * line for them will never be said (ADR-421 D4). Absent when the story has
+   * no such thing.
+   *
+   * @param entityId - WORLD entity id
+   * @param world - The live world
+   * @returns True while they are out of play
+   */
+  isGone?(entityId: string, world: WorldModel): boolean;
+
+  /**
+   * Read conditions ahead of the readings that count (ADR-421 D7): whatever
+   * `read` evaluates, the story's random stream ends where it began, so a
+   * `one chance in n` read here moves no later draw. Absent when the story
+   * has no stream of its own.
+   *
+   * @param world - The live world, which holds the stream's cursor
+   * @param read - The reading; it changes nothing else
+   * @returns What `read` returned
+   */
+  lookAhead?<Answer>(world: WorldModel, read: () => Answer): Answer;
 }

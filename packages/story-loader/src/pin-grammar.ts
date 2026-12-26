@@ -59,7 +59,7 @@
  * as this file — for the assertion core to read an `emitted` claim with
  * (GH #714). It is the one relative import here.
  *
- * Public interface: parsePin(), ParsedPin, PinClauseHead, PinOperator,
+ * Public interface: parsePin(), ParsedPin, CharacterWordRead, PinClauseHead, PinOperator,
  * PinShape; translateEventId() (re-exported).
  * Owner context: @sharpee/story-loader — the loader owns the state this
  * grammar addresses, so it owns the grammar.
@@ -71,6 +71,21 @@
  */
 
 export { translateEventId } from './event-id-map.js';
+
+/**
+ * What the story answers when asked whether a character's word holds of
+ * someone (`Alice is angry`): a mood, a threat, a pressure band,
+ * `interrupted` or `asked`. A `<name> is <state>` pin is read through it.
+ */
+export type CharacterWordRead =
+  | { kind: 'holds' }
+  /** Another word of the same sort holds: `calm`, asked about `angry`. */
+  | { kind: 'other'; word: string }
+  | { kind: 'not-interrupted' }
+  /** A thing, or a person with none of the lines that give one a character. */
+  | { kind: 'no-character' }
+  /** `asked`, which holds only while a character's line is being chosen. */
+  | { kind: 'only-while-choosing' };
 
 /** The equality operators the dotted forms take. */
 export type PinOperator = '=' | '!=';

@@ -25,17 +25,21 @@
  *
  * - Continuation prompts (D14, Phase 10.5): a targetless talking firing
  *   ("tell me more" / "continue" / "go on" / "and?") resolves its
- *   conversation partner implicitly through the same pure thread probe —
- *   `resolveImplicitThreadPartner` names the co-located NPC whose thread
- *   claims a `talk-to` intent; none claiming leaves the action's default
- *   no-target path standing.
+ *   conversation partner implicitly — `resolveImplicitPartner` names the
+ *   person whose thread claims a `talk-to` intent, or else the one who holds
+ *   the line to be given first (ADR-421 D5); with neither, the action's
+ *   default no-target path stands.
+ *
+ * - Held lines (ADR-421 D5): `talk to` asks the scene runtime whether the
+ *   person holds a line for the player, and gives it.
  *
  * Public interface: consultDialogueSelector, exchangeGrips, threadGrips,
- *   resolveImplicitThreadPartner, resolveOpenExchangeSpeaker,
+ *   heldLineReady, giveHeldLine, resolveImplicitPartner,
+ *   resolveOpenExchangeSpeaker, roomOf,
  *   runConversationScene, placeMannerBeats, MANNER_BEAT_EVENT,
  *   closeConversationScene, resolveSceneIntrusion,
  *   isExchangeGripped, markExchangeGripped, isThreadGripped,
- *   markThreadGripped.
+ *   markThreadGripped, isHeldLineGripped, markHeldLineGripped.
  * Owner context: stdlib / actions / helpers
  */
 
@@ -47,9 +51,11 @@ import {
   type ConversationIntent,
   type DialogueSelectionContext,
   type DialogueSelectionResult,
+  type PendingLine,
   type SceneDirective,
   spokenLineEntities,
   type SceneWireEvent,
+  type WorldModel,
 } from '@sharpee/world-model';
 import { ActionContext } from '../enhanced-types.js';
 import { canActorLeave } from './exit-legality.js';
@@ -58,6 +64,7 @@ import { canActorLeave } from './exit-legality.js';
 interface GripSharedData {
   exchangeGripped?: boolean;
   threadGripped?: boolean;
+  heldLineGripped?: boolean;
 }
 
 /** Whether this firing was marked exchange-gripped during validation. */
@@ -78,6 +85,21 @@ export function isThreadGripped(context: ActionContext): boolean {
 /** Mark this firing thread-gripped (validation-time, probe-confirmed). */
 export function markThreadGripped(context: ActionContext): void {
   (context.sharedData as GripSharedData).threadGripped = true;
+}
+
+/** Whether this firing gives a held line (ADR-421 D5). */
+export function isHeldLineGripped(context: ActionContext): boolean {
+  return (context.sharedData as GripSharedData).heldLineGripped === true;
+}
+
+/** Mark this firing as one that gives a held line. */
+export function markHeldLineGripped(context: ActionContext): void {
+  (context.sharedData as GripSharedData).heldLineGripped = true;
+}
+
+/** The room someone is in, through whatever holds them. */
+export function roomOf(world: WorldModel, entityId: string): string | undefined {
+  return world.getContainingRoom(entityId)?.id ?? world.getLocation(entityId);
 }
 
 /**
@@ -152,31 +174,60 @@ export function threadGrips(
   return registration.threadClaims(target, intent, ctx);
 }
 
+/** The priority words, highest first. */
+const PRIORITIES: readonly PendingLine['priority'][] = ['critical', 'high', 'medium', 'low'];
+
+/**
+ * Whether the person addressed holds a line the actor would be given by
+ * asking now (ADR-421 D5). Pure; consulted during validation.
+ *
+ * @param context - The action context
+ * @param target - The person addressed
+ * @returns The line's priority, or undefined when there is none to give
+ */
+export function heldLineReady(context: ActionContext, target: IFEntity): PendingLine['priority'] | undefined {
+  return context.world.getSceneRuntime()?.heldLineReady?.(target.id, context.actor.id);
+}
+
+/**
+ * Give the actor the held line they asked for (ADR-421 D5).
+ *
+ * @param context - The action context
+ * @param target - The person addressed
+ * @returns What is said; `handled: false` when lines were let go and none
+ *   given; undefined when there was nothing to give
+ */
+export function giveHeldLine(context: ActionContext, target: IFEntity): DialogueSelectionResult | undefined {
+  return context.world.getSceneRuntime()?.giveLine?.(target.id, context.actor.id);
+}
+
 /**
  * Resolve the implicit conversation partner for a targetless continuation
  * prompt (ADR-320 D14 frozen list: "tell me more" / "continue" / "go on" /
- * "and?"). The partner is the co-located actor whose conversation thread
- * claims a `talk-to` intent through the PURE thread probe — true exactly
- * when the pair's active thread has a ready beat, so a held beat or an
- * absent thread resolves nothing and the caller's default no-target path
- * stands. The scan is deterministic (containment order, first claimant
- * wins) — in practice at most one NPC can claim: a player holds at most
- * one live scene, and a second pair's activation is refused while the
- * player is seated in another pair's scene, so two simultaneous
- * claimants would require a multi-party scene with two active
- * player-pair threads, which no current path produces.
+ * "and?"). It goes to someone whose thread with the actor is running and has a
+ * beat to give, and otherwise to whoever holds the line with the highest
+ * priority, the earlier in the file between equals (ADR-421 D5). In practice
+ * at most one thread can claim it, because a player is in one conversation.
  *
  * @param context - The action context (provides world and player)
- * @returns The implicit partner, or `undefined` when no thread claims one
+ * @param canTalkTo - Whether `talk to` would reach a person; the rest are passed over
+ * @returns The implicit partner, or `undefined` when nobody has more to say
  */
-export function resolveImplicitThreadPartner(context: ActionContext): IFEntity | undefined {
-  const location = context.world.getLocation(context.actor.id);
-  if (!location) return undefined;
-  for (const entity of context.world.getContents(location)) {
-    if (entity.id === context.actor.id || !entity.has(TraitType.ACTOR)) continue;
-    if (threadGrips(context, entity, { type: 'talk-to' })) return entity;
+export function resolveImplicitPartner(
+  context: ActionContext,
+  canTalkTo: (person: IFEntity) => boolean,
+): IFEntity | undefined {
+  const people = context.world.getAllEntities().filter((entity) => entity.has(TraitType.CHARACTER_MODEL) && canTalkTo(entity));
+  const continuing = people.find((person) => threadGrips(context, person, { type: 'talk-to' }));
+  if (continuing) return continuing;
+  let first: { person: IFEntity; rank: number } | undefined;
+  for (const person of people) {
+    const priority = heldLineReady(context, person);
+    if (priority === undefined) continue;
+    const rank = PRIORITIES.indexOf(priority);
+    if (!first || rank < first.rank) first = { person, rank };
   }
-  return undefined;
+  return first?.person;
 }
 
 /**
@@ -232,10 +283,8 @@ export function closeConversationScene(
 export function closeSceneLeftBehind(context: ActionContext, leaverId: string): ISemanticEvent[] {
   const scene = sceneWith(context.world, leaverId);
   if (!scene) return [];
-  const roomOf = (id: string): string | undefined =>
-    context.world.getContainingRoom(id)?.id ?? context.world.getLocation(id);
-  const leaverRoom = roomOf(leaverId);
-  if (scene.participantIds.every((p) => roomOf(p) === leaverRoom)) return [];
+  const leaverRoom = roomOf(context.world, leaverId);
+  if (scene.participantIds.every((p) => roomOf(context.world, p) === leaverRoom)) return [];
   return closeConversationScene(context, scene.id, leaverId);
 }
 
@@ -418,7 +467,8 @@ export function runConversationScene(
     // side is already seated (a participant is in at most one live scene;
     // intruding on a foreign scene resolved via `resolveSceneIntrusion`
     // before this runs).
-    if (sceneWith(context.world, context.actor.id)) return [];
+    // A held line given now is said outside any conversation (ADR-421 D5).
+    if (sceneWith(context.world, context.actor.id)) return toSceneEvents(context, selection?.wireEvents ?? []);
     const opened = runtime.openScene(
       [context.actor.id, target.id],
       { kind: 'address', openerId: context.actor.id },
@@ -444,9 +494,7 @@ export function runConversationScene(
     );
   }
 
-  for (const wire of selection?.wireEvents ?? []) {
-    events.push(toSceneEvent(context, wire));
-  }
+  events.push(...toSceneEvents(context, selection?.wireEvents ?? []));
 
   const directives = selection?.sceneDirectives ?? [];
   if (directives.length > 0) {

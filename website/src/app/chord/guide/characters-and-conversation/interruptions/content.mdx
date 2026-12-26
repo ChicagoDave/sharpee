@@ -1,0 +1,295 @@
+When several people in a room have something to say on the same turn, they
+all say it, one after another. `interrupts` changes that: it lets one
+person speak and holds the other person's line back. The line is not lost.
+The player can ask for it, and if nobody asks, the person says it on a
+later turn when nobody interrupts them.
+
+`interrupts <person>` is a line in the block of the person who interrupts.
+With a `:` and a `phrase` line under it, the interrupter also says
+something to cut in.
+
+```chord
+create William
+  a person, proper
+  in the Drawing Room
+  interrupts Alice:
+    phrase william-cuts-in
+
+  A broad man.
+
+  goal give-his-alibi, medium
+    active when met
+    say william-alibi to the player
+  end goal
+
+create Alice
+  a person, proper
+  in the Drawing Room
+
+  A slight woman in grey, close to the window.
+
+  phrase detail while Alice is interrupted:
+    Alice clearly has something to say. She's staring at you intensely.
+
+  goal tell-what-she-saw, medium
+    active when met
+    say to the player:
+      phrase alice-answers when Alice is interrupted and Alice is asked
+      phrase alice-tries-again when Alice is interrupted and Alice is not asked
+      phrase alice-saw-someone
+  end goal
+```
+
+The story state `met` begins when the player walks in, so both have a line
+ready on that turn. William speaks and Alice's line is held:
+
+```
+> north
+Drawing Room
+A drawing room.
+
+You can see William and Alice here.
+
+"I'm sorry, Alice, I must speak first."
+
+"Detective, I can assure you no one was in the kitchen at the time of the murder."
+
+> talk to alice
+"He's wrong, Detective. I heard the kitchen door, just before the scream."
+```
+
+## When it applies
+
+Both people must be in the same room, and both must have something to say
+on that turn. It does not matter who each of them is talking to. If Alice
+has nothing to say, William just says his line, without the phrase that
+cuts in.
+
+- Add `while <condition>` for an interruption that applies only some of
+  the time: `interrupts Alice while William is angry`.
+- Write one `interrupts` line for each person interrupted.
+- An interruption is settled before
+  [priority](/chord/guide/characters-and-conversation/goals), so a `low`
+  line can interrupt a `critical` one.
+- Personality words do not interrupt anybody. `strong-willed` and `timid`
+  have no effect here.
+- The player is never interrupted and never interrupts. A person who
+  cannot break into a `blocking` conversation interrupts nobody.
+
+The phrase that cuts in is said once, on the turn the other person's line
+is first held. It is not said again while the line stays held. When one
+person holds back several others on the same turn, only the phrase for the
+one with the highest priority is said.
+
+## Telling the player
+
+The platform prints nothing to show that somebody is waiting to speak, so
+the story has to. There are two good places for it.
+
+- **The phrase that cuts in.** Name the person interrupted, as William
+  does. The other sign may last only one turn.
+- **A `phrase detail` line** with `while <person> is interrupted`, as in
+  Alice's block. It prints when the player looks at her. Do not use
+  `phrase present` for this, because it prints before the line it is
+  about.
+
+`<person> is interrupted` is true while a line of theirs is held because
+somebody interrupted them. It works wherever a
+[condition](/chord/guide/behavior/conditions) does.
+
+## How a held line is said
+
+A held line is said in one of two ways, whichever comes first.
+
+**The player asks.** `talk to alice` gives her held line. `go on` and the
+other [continuation prompts](/chord/guide/characters-and-conversation/continuation-prompts)
+can give it too. `ask alice about the kitchen` is answered from her topics,
+and her line stays held.
+
+**It goes on by itself**, on the first later turn when the person it is for
+is in the room and nobody interrupts her. Here the player looks at Alice
+first. William has nothing more to say, so she speaks at the end of that
+turn:
+
+```
+> look at alice
+A slight woman in grey, close to the window. Alice clearly has something to say. She's staring at you intensely.
+
+"Detective, please. I heard the kitchen door."
+```
+
+The words can be different each time. A `say` step takes a
+[list of phrases](/chord/guide/characters-and-conversation/goals), and the
+phrase is chosen when the line is said. `<person> is asked` is true while
+she answers the player's asking for her held line. It can be used only
+about the person speaking, on a `phrase` or `hold their tongue` line that
+chooses what she says.
+
+Only her speech is held back. Her other goals still run, so she may walk
+out of the room with the line unsaid. If the person it is for dies or is
+removed from the story, the line is dropped.
+
+`after hearing` names one phrase. If a character should learn something
+from Alice's line, write an `after hearing` clause for each phrase she
+might use to say it.
+
+## A couple who take turns
+
+Each of these two interrupts the other, unless the other one was already
+interrupted. So they speak on alternate turns, whoever has more to say.
+
+```chord
+create Ada
+  a person, proper
+  in the Parlour
+  interrupts Ned while Ned is not interrupted
+
+  A woman with a teapot.
+
+  goal tell-it-her-way, medium
+    active when seated
+    say ada-begins to the player
+    say ada-goes-on to the player
+  end goal
+
+create Ned
+  a person, proper
+  in the Parlour
+  interrupts Ada while Ada is not interrupted
+
+  A man with a newspaper.
+
+  goal tell-it-his-way, medium
+    active when seated
+    say ned-corrects-her to the player
+    say ned-finishes to the player
+  end goal
+```
+
+```
+> sit
+"It was a Tuesday," says Ada.
+
+> wait
+Time passes...
+
+"Wednesday," says Ned.
+
+> wait
+Time passes...
+
+"It was raining, whichever it was," says Ada.
+
+> wait
+Time passes...
+
+"It was not," says Ned.
+```
+
+## Someone who keeps order
+
+One person can hold back a whole room. While Lady Marsh has something to
+say, nobody else is heard. When she has finished, the others speak in
+order of priority.
+
+```chord
+create Lady Marsh
+  a person, proper
+  in the Committee Room
+  interrupts Pell:
+    phrase marsh-stops-pell
+  interrupts Rudge:
+    phrase marsh-stops-rudge
+
+  She has a small brass bell.
+
+  goal open-the-meeting, high
+    active when called
+    say marsh-welcomes to the player
+    say marsh-reads-the-minutes to the player
+  end goal
+
+create Pell
+  a person, proper
+  in the Committee Room
+
+  A thin man.
+
+  goal object, medium
+    active when called
+    say pell-objects to the player
+  end goal
+
+create Rudge
+  a person, proper
+  in the Committee Room
+
+  A stout man.
+
+  goal complain, high
+    active when called
+    say rudge-complains to the player
+  end goal
+```
+
+```
+> ring bell
+"In a moment, Mr Rudge," says Lady Marsh.
+
+"Welcome, everyone," says Lady Marsh.
+
+> wait
+Time passes...
+
+"The minutes of the last meeting," says Lady Marsh, and reads them.
+
+> wait
+Time passes...
+
+"The roof still leaks," says Rudge.
+
+"I object to the minutes," says Pell.
+```
+
+## A reaction that comes late
+
+An [initiative](/chord/guide/characters-and-conversation/initiative) row
+can be interrupted too. Its other statements run at once, and only the line
+waits. The row can give a line that suits a late reaction:
+
+```chord
+define initiative for Nell
+  on harm:
+    change Nell to frightened
+    phrase nell-explains when Nell is interrupted
+    phrase nell-cries-out
+end initiative
+```
+
+Voss interrupts Nell, and has a row for the same act:
+
+```
+> attack voss
+Your attack has no effect on Voss.
+
+"In my own house!" says Voss.
+
+> look at nell
+She is trembling.
+
+"When you struck him," says Nell, "I thought I would faint."
+```
+
+End such a row with a phrase that has no `when`. If the row itself changes
+what its conditions read, it can happen that none of them is ever true
+again, and then the line is held for good.
+
+## Two outcomes to expect
+
+- A person can be held back by somebody who then says nothing, because the
+  conversation that person needed was taken first.
+- A person can end the conversation the player is in, and then be
+  interrupted before saying why.
+
+If one of these would spoil a scene, put a `when` or a `while` on the lines
+involved so that it cannot come up.

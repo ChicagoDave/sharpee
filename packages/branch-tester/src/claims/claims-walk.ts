@@ -42,6 +42,7 @@
  */
 
 import { claimCone, type IRClaim, type StoryIR } from '@sharpee/chord';
+import { characterWordOf } from '../story-words.js';
 import type { Claim, ClaimGroup } from './claim-set.js';
 import { claimHolds, clauseKeysByFiredOf, entityIdByIrOf } from './claim-predicates.js';
 import type { ClaimVerdict, ClaimsWalkReport, WalkStopReason } from './claim-results.js';
@@ -72,6 +73,9 @@ function irClaimOf(claim: Claim): IRClaim {
       break;
     case 'flag':
       out.flag = { thing: predicate.flag.thing, trait: predicate.flag.trait, field: predicate.flag.field, ...(typeof predicate.flag.value === 'boolean' ? { value: predicate.flag.value } : {}) };
+      break;
+    case 'character':
+      out.character = { ...predicate.character };
       break;
     case 'fired':
       out.fired = predicate.fired;
@@ -113,6 +117,7 @@ export async function walkClaims(game: ClaimsGame, ir: StoryIR, group: ClaimGrou
   if (game.openingPending) await game.runOpening();
   const entityIdByIr = entityIdByIrOf(world);
   const clauseKeysByFired = clauseKeysByFiredOf(ir);
+  const characterWord = characterWordOf(game);
 
   /** Claim index to the first path that satisfied it. */
   const witnesses = new Map<number, readonly string[]>();
@@ -127,7 +132,7 @@ export async function walkClaims(game: ClaimsGame, ir: StoryIR, group: ClaimGrou
         bits.add(claim.index);
         continue;
       }
-      if (!claimHolds(claim, { world, snapshot, events, entityIdByIr, clauseKeysByFired })) continue;
+      if (!claimHolds(claim, { world, snapshot, events, entityIdByIr, clauseKeysByFired, characterWord })) continue;
       witnesses.set(claim.index, path);
       bits.add(claim.index);
     }

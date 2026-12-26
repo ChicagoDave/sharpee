@@ -13,15 +13,13 @@
  * fails the transcript unconditionally (ADR-294 D5) — `--stop-on-failure`
  * only ever controls whether the RUN continues to other transcripts.
  *
- * Public interface: `runTranscript`, `TreeRunnerOptions`,
- * `CHORD_STORY_STATE_KEYS`. Owner
- * context: branch-tester (testing tooling).
+ * Public interface: `runTranscript`, `TreeRunnerOptions`.
+ * Owner context: branch-tester (testing tooling).
  *
  * References: ADR-307 (the tree model), ADR-340 D1/D3 (one assertion core),
  * ADR-294 D2/D5, GH #355 (the Chord-spelled state claim).
  */
 
-import { CHORD_CLAUSE_OCCURRENCE_PREFIX, CHORD_GONE_PREFIX, CHORD_IR_ID_ATTRIBUTE, CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, CHORD_TIMER_PREFIX } from '@sharpee/story-loader';
 import {
   checkAssertion,
   configureRandomInstruments,
@@ -42,16 +40,10 @@ import type {
   CommandResult,
   TranscriptResult,
   RunnerOptions,
-  StoryStateKeys,
 } from './types.js';
 import { synthesizeOpeningAssertions } from './auto-assertion.js';
+import { storyStateKeysOf } from './story-words.js';
 
-/**
- * How Chord's loader keys declared states in world state — what the state
- * evaluator needs to read `story.state = x`, `[the] name is state`
- * (GH #355), `is gone` and `<timer> has started|expired` claims. The
- * loader's own constants, never respelled.
- */
 /**
  * Runner options plus the one seam the tree walker needs and the observer
  * cannot give it: a step the loop WAITS for. `afterCommand` is called once
@@ -62,15 +54,6 @@ import { synthesizeOpeningAssertions } from './auto-assertion.js';
  */
 export type TreeRunnerOptions = RunnerOptions & {
   afterCommand?: (result: CommandResult) => Promise<void>;
-};
-
-export const CHORD_STORY_STATE_KEYS: StoryStateKeys = {
-  storyState: CHORD_STORY_STATE_KEY,
-  entityStatePrefix: CHORD_STATE_PREFIX,
-  entityIdAttribute: CHORD_IR_ID_ATTRIBUTE,
-  entityGonePrefix: CHORD_GONE_PREFIX,
-  timerPrefix: CHORD_TIMER_PREFIX,
-  clauseOccurrencePrefix: CHORD_CLAUSE_OCCURRENCE_PREFIX,
 };
 
 /**
@@ -125,7 +108,7 @@ export async function runTranscript(
 
   // The tree world's claims may be spelled the way Chord spells them
   // (GH #355); the evaluator reads them through the loader's keys.
-  return runAssertion(transcript, engine, { ...options, storyStateKeys: CHORD_STORY_STATE_KEYS }, startTime);
+  return runAssertion(transcript, engine, { ...options, storyStateKeys: storyStateKeysOf(engine) }, startTime);
 }
 
 /**
@@ -194,7 +177,7 @@ function openingResult(
   // may have none.
   const openingEvents = (engine.openingEvents ?? []).map((event) => ({ type: event.type, data: event.data ?? {} }));
   const assertionResults = opening.map((assertion) =>
-    checkAssertion(assertion, openingOutput, '', openingEvents, engine.world, openingChannels, CHORD_STORY_STATE_KEYS)
+    checkAssertion(assertion, openingOutput, '', openingEvents, engine.world, openingChannels, storyStateKeysOf(engine))
   );
   const passed = assertionResults.every((r) => r.passed);
   const firstFailure = assertionResults.find((r) => !r.passed && r.message)?.message;

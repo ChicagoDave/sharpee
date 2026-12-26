@@ -18,6 +18,7 @@ export {
   type WaitForStep,
   type MoveToStep,
   type ActStep,
+  type SayEntry,
   type SayStep,
   type GiveStep,
   type DropStep,

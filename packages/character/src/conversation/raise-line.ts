@@ -3,8 +3,8 @@
  * the events a watcher perceives and reads, and the speech sound for a hearer
  * who cannot see the speaker.
  *
- * Public interface: raiseLine, SCENE_LINE_SPOKEN_EVENT, volumeFromColoring,
- *   loudnessOf, SaidLine.
+ * Public interface: raiseLine, paramsOfLine, SCENE_LINE_SPOKEN_EVENT,
+ *   volumeFromColoring, loudnessOf, SaidLine.
  * Owner context: @sharpee/character — conversation.
  *
  * References:
@@ -15,7 +15,8 @@
 
 import type { ISemanticEvent } from '@sharpee/core';
 import type { VolumeTier } from '@sharpee/if-domain';
-import { spokenLineEntities, spokenLineSound, type SceneWireEvent } from '@sharpee/world-model';
+import { nounPhraseFor } from '@sharpee/stdlib';
+import { type IFEntity, spokenLineEntities, spokenLineSound, type SceneWireEvent, type WorldModel } from '@sharpee/world-model';
 import type { PropagationColoring } from '../propagation/propagation-types.js';
 import { createEvent, type TickContext } from '../tick-support.js';
 import type { CharacterPhaseRegistry } from '../tick-phases.js';
@@ -37,6 +38,21 @@ export function volumeFromColoring(coloring?: PropagationColoring): VolumeTier {
 /** How loudly a character speaks, from the authored coloring of its profile. */
 export function loudnessOf(registry: CharacterPhaseRegistry, npcId: string): VolumeTier {
   return volumeFromColoring(registry.getConfig(npcId)?.propagationProfile?.coloring);
+}
+
+/**
+ * The params one of a character's own lines is printed with, the same whether
+ * or not it is said in a conversation (GH #1028). A story's phrases supply what
+ * their templates need through the scene runtime (GH #1031); a builder story
+ * binds no reader, and its lines get the speaker alone.
+ *
+ * @param world - The world, whose scene runtime holds the reader
+ * @param speaker - Who says it
+ * @param messageId - The phrase's key
+ * @returns The params, `speaker` among them
+ */
+export function paramsOfLine(world: WorldModel, speaker: IFEntity, messageId: string): Record<string, unknown> {
+  return world.getSceneRuntime()?.lineParams?.(speaker.id, messageId) ?? { speaker: nounPhraseFor(speaker) };
 }
 
 /** One line, as it is said. */

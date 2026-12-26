@@ -478,7 +478,6 @@ describe('a spoken line is an event with a sound side (Acceptance 7)', () => {
   it.each([
     ['someone with no character model', 'Dora'],
     ['nobody in particular', undefined],
-    ['someone in another room', 'Brannoc'],
   ])('a line to %s is a line like any other', async (_whom, to) => {
     const { turnText, knowsPrice } = await speaking({ goal: says(to) });
     const { events, text } = await turnText('wait');
@@ -486,6 +485,16 @@ describe('a spoken line is an event with a sound side (Acceptance 7)', () => {
     expect(timesIn(text, PRICE)).toBe(1);
     expect(reached(events)).toEqual({ brannoc: 'full' });
     expect(knowsPrice()).toBe(true);
+  });
+
+  it('a line to someone in another room waits until the two are together (ADR-421 D4)', async () => {
+    const { world, id, turnText } = await speaking({ goal: says('Brannoc') });
+    const apart = await turnText('wait');
+    expect(eventsOfType(apart.events, 'character.line.spoken')).toEqual([]);
+    expect(reached(apart.events)).toEqual({});
+    world.moveEntity(id('brannoc'), id('refectory'));
+    expect(timesIn((await turnText('wait')).text, PRICE)).toBe(1);
+    expect(timesIn((await turnText('wait')).text, PRICE)).toBe(0);
   });
 
   it('a normal voice behind a closed door is heard without its words, and the clause does not run', async () => {

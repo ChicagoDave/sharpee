@@ -766,6 +766,10 @@ function classify(
   }
 
   for (const key of Object.keys(n)) {
+    // A goal's `say` step holds the phrases it chooses between (ADR-421 D4).
+    // They have a statement's kinds and are no body: nothing runs them as a
+    // rule, and no command of the player's reaches one.
+    if (n.kind === 'say' && key === 'phrases') continue;
     const value = n[key];
     if (isStatementList(value)) {
       const surface = `${path}.${key}`;

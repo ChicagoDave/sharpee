@@ -514,5 +514,17 @@
  * `IR_FORMAT` does not move, because IR without them reads as before. An
  * additive construct is a minor (ADR-257 D2); the owner sets the number when
  * the next version is cut, not here. The EBNF hash is re-recorded.
+ *
+ * **Pending publish — ADR-421, 2026-12-25 (session 8bec5d): who speaks
+ * first, and who is interrupted.** Five additive forms: `interrupts
+ * <person>` with an optional `while` and cut-in phrase, a list of phrases
+ * under a goal's `say`, a priority word on an `initiative` row and on
+ * `define conversation`, and the conditions `<person> is interrupted` and
+ * `<person> is asked`. The phrases of an `initiative` row and of a
+ * conversation's `conclusion:` are now held to the rule that only one can
+ * apply, as topic rows and beats are, so a story whose row left two open
+ * stops compiling. `IR_FORMAT` → `story language 9`: a `say` step holds a
+ * list, and every initiative row has an id. The owner sets the number when
+ * the next version is cut, not here. The EBNF hash is re-recorded.
  */
 export const CHORD_LANGUAGE_VERSION = '4.4.0';

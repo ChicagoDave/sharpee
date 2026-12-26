@@ -312,6 +312,35 @@ public sealed class PhraseRenameTests : IDisposable
             Assert.Contains(window.PhrasesPane.Lines, row => row.Row.Key == to);
         }, tree: false);
 
+    // The two places ADR-421 adds: an entry of a list under `say`, and the phrase an
+    // `interrupts` line cuts in with. The story has neither, so the copy is given both.
+    [Theory]
+    [InlineData("pell-hum", "pell-tune", "      phrase pell-tune when Mr Pell is not interrupted\n")]
+    [InlineData("pell-sorts", "pell-tidies", "  interrupts Mr Pell:\n    phrase pell-tidies\n")]
+    public Task a_rename_reaches_a_say_list_and_a_cut_in(string from, string to, string line) =>
+        WithStory(async (window, project, _) =>
+        {
+            var before = Text(window, project.StoryFile);
+            Assert.Empty(Errors(window));
+
+            Assert.True(await Rename(window, from, to));
+
+            var after = Text(window, project.StoryFile);
+            Assert.Contains(line, after, StringComparison.Ordinal);
+            Assert.Equal(before.Replace(from, to, StringComparison.Ordinal), after);
+            // Composed by the real compiler, which finds the new name in every place.
+            Assert.Empty(Errors(window));
+            Assert.Contains(window.PhrasesPane.Lines, row => row.Row.Key == to);
+        }, tree: false, prepare: project =>
+        {
+            const string say = "    say pell-hum\n";
+            var text = File.ReadAllText(project.StoryFile);
+            Assert.Contains(say, text, StringComparison.Ordinal);
+            File.WriteAllText(project.StoryFile, text.Replace(say,
+                "    say:\n      phrase pell-hum when Mr Pell is not interrupted\n      hold their tongue\n", StringComparison.Ordinal)
+                + "\ncreate Ada Finch\n  a person, proper\n  in the Shop\n  interrupts Mr Pell:\n    phrase pell-sorts\n\n  A customer.\n");
+        });
+
     [Fact]
     public Task a_rename_carries_a_things_own_text_and_a_phrasebook_entry() => WithStory(async (window, project, _) =>
     {

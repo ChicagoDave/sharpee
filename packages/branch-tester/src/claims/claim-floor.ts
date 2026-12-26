@@ -22,6 +22,7 @@
  * Owner context: @sharpee/branch-tester — the claims runner (ADR-365 D10).
  */
 
+import { characterWordOf } from '../story-words.js';
 import type { StoryIR } from '@sharpee/chord';
 import type { Claim, ClaimSet } from './claim-set.js';
 import type { ClaimLockResult } from './claim-results.js';
@@ -84,7 +85,7 @@ export function createClaimFloor(ir: StoryIR, claimSet: ClaimSet): ClaimFloor {
       entityIdByIr = entityIdByIrOf(world);
       idMaps.set(game, entityIdByIr);
     }
-    return { world, snapshot: readWorldSnapshot(world), events: game.lastEvents ?? [], entityIdByIr, clauseKeysByFired };
+    return { world, snapshot: readWorldSnapshot(world), events: game.lastEvents ?? [], entityIdByIr, clauseKeysByFired, characterWord: characterWordOf(game) };
   };
 
   const onCard = (info: { line: TreeLine; label: string; card: TreeCard; turn: number; game: TreeWalkerGame }): CardLockVerdict[] => {

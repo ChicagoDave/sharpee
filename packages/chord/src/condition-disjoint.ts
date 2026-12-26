@@ -12,6 +12,8 @@
  *   disposition scale reads as exactly one word);
  * - two different story phases (the story is in one phase at a time);
  * - an atom against its own negation (structural equality);
+ * - someone who is asked against the same person not interrupted (ADR-421
+ *   D4: whoever is asked for a held line is also interrupted);
  * - numeric comparisons over the same value with disjoint ranges;
  * - compositions: a conjunction is disjoint from X when ANY conjunct is,
  *   a disjunction when EVERY disjunct is.
@@ -28,6 +30,8 @@ import type { IRCondition, IRValue } from './ir.js';
 /** Word → axis id for every word of every single-valued state axis. */
 export interface SingleValuedAxes {
   readonly axisOf: ReadonlyMap<string, string>;
+  /** Word → a word that is also true of the same subject whenever it is (`asked` → `interrupted`). */
+  readonly implies?: ReadonlyMap<string, string>;
 }
 
 /**
@@ -95,10 +99,21 @@ export function provablyDisjoint(
   if (b.kind === 'or') return b.operands.every((x) => provablyDisjoint(a, x, axes));
 
   // `not X` vs `Y`: provable only when Y IS X (structurally).
-  if (a.kind === 'not') return canon(a.operand) === canon(b);
-  if (b.kind === 'not') return canon(b.operand) === canon(a);
+  if (a.kind === 'not') return canon(a.operand) === canon(b) || impliesWord(b, a.operand, axes);
+  if (b.kind === 'not') return canon(b.operand) === canon(a) || impliesWord(a, b.operand, axes);
 
   return atomsDisjoint(a, b, axes);
+}
+
+/** Whether `a`, a positive `is <word>`, makes `b`, one about the same subject, true as well. */
+function impliesWord(a: IRCondition, b: IRCondition, axes: SingleValuedAxes): boolean {
+  return (
+    a.kind === 'predicate' && b.kind === 'predicate' &&
+    a.pred === 'is' && b.pred === 'is' && !a.negated && !b.negated &&
+    a.object.kind === 'symbol' && b.object.kind === 'symbol' &&
+    axes.implies?.get(a.object.name) === b.object.name &&
+    valueEquals(a.subject, b.subject)
+  );
 }
 
 /** Witness table over atom pairs (see module header for the axes). */
@@ -111,6 +126,9 @@ function atomsDisjoint(a: IRCondition, b: IRCondition, axes: SingleValuedAxes): 
     ) {
       return true;
     }
+    // One word against the denial of a word it implies.
+    if (a.negated && !b.negated && impliesWord(b, { ...a, negated: false }, axes)) return true;
+    if (b.negated && !a.negated && impliesWord(a, { ...b, negated: false }, axes)) return true;
     // Two different words of one single-valued axis on the same subject.
     if (
       a.pred === 'is' && b.pred === 'is' && !a.negated && !b.negated &&

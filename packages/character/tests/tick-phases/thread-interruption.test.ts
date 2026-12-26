@@ -88,14 +88,22 @@ describe('step 4a — an opens-when thread interrupts the player\'s scene (D10a)
       // thread only when its `opens when` holds again; here "dancing" is
       // the `ready` set, and a partner parked this tick has lost the hand.
       threadTurnReady: (ownerId, partnerId) =>
-        ready.has(ownerId) && threadStateFor(world, ownerId, partnerId, `${ownerId}-hand`)?.status !== 'parked',
-      threadTurn: (ownerId, partnerId, sceneId) => {
+        ready.has(ownerId) && threadStateFor(world, ownerId, partnerId, `${ownerId}-hand`)?.status !== 'parked' ? 'medium' : undefined,
+      runBeat: (ownerId, partnerId) => {
         served.push(ownerId);
-        const key = `${ownerId}-hand`;
-        if (threadStateFor(world, ownerId, partnerId, key) === undefined) {
-          openThread(world, sceneId, ownerId, partnerId, key);
+        const threadKey = `${ownerId}-hand`;
+        const choice = { messageId: `beat.${threadKey}` };
+        return {
+          source: { kind: 'thread', threadKey, partnerId },
+          events: [],
+          line: { say: { kind: 'phrase', ...choice }, choice, priority: 'medium' },
+        };
+      },
+      advanceThread: ({ threadKey, partnerId }, ownerId, sceneId) => {
+        if (threadStateFor(world, ownerId, partnerId, threadKey) === undefined) {
+          openThread(world, sceneId, ownerId, partnerId, threadKey);
         }
-        return { events: [], spokenMessageId: `beat.${key}` };
+        return [];
       },
       activeThreadStrength: (_o, _p, key) => strengths[key],
       partingLine: (ownerId, partnerId, key) => ({ messageId: `parting.${key}`, params: { owner: ownerId, to: partnerId } }),

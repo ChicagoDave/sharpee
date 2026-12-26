@@ -37,6 +37,8 @@ import { openScene, recordSceneMove, applySceneDirectives, closeScene, type Part
 import { activeThreadFor } from './thread-runtime.js';
 import { scoreFloor, sceneGrip, resolveInterruption, strongerStrength } from './scene-scoring.js';
 import type { ConversationMemoryAccess } from './conversation-memory.js';
+import type { CharacterPhaseRegistry } from '../tick-phases.js';
+import { createAsking } from './give-line.js';
 
 /**
  * The production memory home (ADR-320 Phase 7; contracts §2): per-pair
@@ -76,8 +78,26 @@ export interface SceneBindingOptions {
     witnessedAction?: string,
   ) => 'forces' | 'suppresses' | undefined;
 
+  /**
+   * The characters' phase registry: with it, the player can ask for a held
+   * line (ADR-421 D5). Absent = a held line is only said on its speaker's turn.
+   */
+  registry?: CharacterPhaseRegistry;
+
+  /**
+   * The manner beat a character's answer is given with (ADR-320 D5), advanced
+   * by one for each answer. Absent = none.
+   */
+  mannerBeatOf?: (speakerId: string, askerId: string) => string | undefined;
+
   /** How loudly a character says a line (ADR-401 D6). Absent = `normal`. */
   loudnessOf?: (speakerId: string) => VolumeTier;
+
+  /**
+   * The params a character's own line is printed with (GH #1031, #1028); the
+   * loader reads them from the phrase. Absent = the speaker alone.
+   */
+  lineParams?: (speakerId: string, messageId: string) => Record<string, unknown>;
 
   /**
    * Run an authored initiative seizure (ADR-320 D7; Phase 8) — the loader
@@ -93,25 +113,33 @@ export interface SceneBindingOptions {
     audienceId?: string,
   ) => InitiativeSeizure | undefined;
 
-  /**
-   * Take one thread floor turn (ADR-320 D14; Phase 10.4) — the loader
-   * binds compiled `define conversation` blocks here: the owner's ready
-   * thread move executes against the pair's live scene and the spoken
-   * line comes back for the observability surface. Absent = no threads
-   * declared (the tick's thread step no-ops, the D2 cost leg).
-   */
-  threadTurn?: (
-    ownerId: string,
-    partnerId: string,
-    sceneId: string,
-  ) => InitiativeSeizure | undefined;
+  /** Pure probe for `seizeInitiative` (ADR-421 D7): the priority of a row that would answer with a line. */
+  reactionReady?: SceneRuntimeBinding['reactionReady'];
+
+  /** Choose again what a row's or a beat's waiting line says (ADR-421 D4). Absent = its own phrase. */
+  chooseLine?: SceneRuntimeBinding['chooseLine'];
 
   /**
-   * Pure probe for `threadTurn`: would the owner take a thread floor
-   * turn toward this partner right now? Consulted before opening a scene
-   * for an `opens when` thread — must not mutate.
+   * What a line says at the moment it is said (ADR-421 D4). Absent = the
+   * chosen phrase, with the speaker alone (builder-authored stories).
    */
-  threadTurnReady?: (ownerId: string, partnerId: string) => boolean;
+  sayPendingLine?: SceneRuntimeBinding['sayPendingLine'];
+
+  /**
+   * Run a thread's next part (ADR-320 D14, ADR-421 D4) — the loader binds
+   * compiled `define conversation` blocks here. Absent = no threads
+   * declared (the tick's thread step no-ops, the D2 cost leg).
+   */
+  runBeat?: SceneRuntimeBinding['runBeat'];
+
+  /** Move a thread past the part that has run. Present with `runBeat`. */
+  advanceThread?: SceneRuntimeBinding['advanceThread'];
+
+  /**
+   * Pure probe for `runBeat`: the thread's priority when its owner has a
+   * part to run toward this partner now — must not mutate.
+   */
+  threadTurnReady?: SceneRuntimeBinding['threadTurnReady'];
 
   /**
    * The declared strength of one thread (ADR-320 D10a, 2026-09-02): the
@@ -194,6 +222,43 @@ export function createSceneRuntimeBinding(
   memory: ConversationMemoryAccess,
   options: SceneBindingOptions = {},
 ): SceneRuntimeBinding {
+  /** What a conversation answers someone who would break into it. Changes nothing. */
+  const outcomeOf = (sceneId: string, interrupterId: string, worldAct = false): InterruptionOutcome => {
+    const scene = sceneOf(world, sceneId);
+    if (!scene) return 'yields';
+
+    // Grip: innermost authored strength wins; nothing authored derives
+    // `passive` (blocking is never derived — Phase 5's rule). ADR-320
+    // D10a (2026-09-02): the grip is thread-aware — every ACTIVE thread
+    // between the participants raises it to its declared strength, so
+    // a `blocking` thread holds against an interjection (D14).
+    let grip = sceneGrip(scene);
+    for (const holderId of scene.participantIds) {
+      for (const partnerId of scene.participantIds) {
+        if (holderId === partnerId) continue;
+        const active = activeThreadFor(world, holderId, partnerId);
+        if (!active) continue;
+        grip = strongerStrength(
+          grip,
+          options.activeThreadStrength?.(holderId, partnerId, active.threadKey) ?? 'passive',
+        );
+      }
+    }
+    return resolveInterruption(
+      {
+        sceneId,
+        interrupterId,
+        bid: {
+          participantId: interrupterId,
+          occasion: { kind: 'open-floor', sceneId },
+          readings: [],
+        },
+        worldAct,
+      },
+      grip,
+    );
+  };
+
   return {
     openScene: (participantIds, openedBy) => openScene(world, { participantIds, openedBy }),
 
@@ -233,39 +298,8 @@ export function createSceneRuntimeBinding(
       interrupterId,
       worldAct,
     ): { outcome: InterruptionOutcome; wireEvents: SceneWireEvent[] } => {
-      const scene = sceneOf(world, sceneId);
-      if (!scene) return { outcome: 'yields', wireEvents: [] };
-
-      // Grip: innermost authored strength wins; nothing authored derives
-      // `passive` (blocking is never derived — Phase 5's rule). ADR-320
-      // D10a (2026-09-02): the grip is thread-aware — every ACTIVE thread
-      // between the participants raises it to its declared strength, so
-      // a `blocking` thread holds against an interjection (D14).
-      let grip = sceneGrip(scene);
-      for (const holderId of scene.participantIds) {
-        for (const partnerId of scene.participantIds) {
-          if (holderId === partnerId) continue;
-          const active = activeThreadFor(world, holderId, partnerId);
-          if (!active) continue;
-          grip = strongerStrength(
-            grip,
-            options.activeThreadStrength?.(holderId, partnerId, active.threadKey) ?? 'passive',
-          );
-        }
-      }
-      const outcome = resolveInterruption(
-        {
-          sceneId,
-          interrupterId,
-          bid: {
-            participantId: interrupterId,
-            occasion: { kind: 'open-floor', sceneId },
-            readings: [],
-          },
-          worldAct,
-        },
-        grip,
-      );
+      if (!sceneOf(world, sceneId)) return { outcome: 'yields', wireEvents: [] };
+      const outcome = outcomeOf(sceneId, interrupterId, worldAct);
 
       const wireEvents: SceneWireEvent[] = [
         { kind: 'interruption', sceneId, interrupterId, outcome },
@@ -280,7 +314,17 @@ export function createSceneRuntimeBinding(
       return { outcome, wireEvents };
     },
 
+    ...(options.registry
+      ? createAsking(world, { registry: options.registry, outcomeOf, ...(options.mannerBeatOf ? { mannerBeatOf: options.mannerBeatOf } : {}) })
+      : {}),
     ...(options.loudnessOf ? { loudnessOf: options.loudnessOf } : {}),
+    ...(options.lineParams ? { lineParams: options.lineParams } : {}),
+    ...(options.reactionReady ? { reactionReady: options.reactionReady } : {}),
+    ...(options.chooseLine ? { chooseLine: options.chooseLine } : {}),
+    ...(options.sayPendingLine ? { sayPendingLine: options.sayPendingLine } : {}),
+    ...(options.runBeat ? { runBeat: options.runBeat } : {}),
+    ...(options.advanceThread ? { advanceThread: options.advanceThread } : {}),
+    ...(options.threadTurnReady ? { threadTurnReady: options.threadTurnReady } : {}),
 
     ...(options.seizeInitiative
       ? {
@@ -290,20 +334,6 @@ export function createSceneRuntimeBinding(
             witnessedAction?: string,
             audienceId?: string,
           ) => options.seizeInitiative!(participantId, occasion, witnessedAction, audienceId),
-        }
-      : {}),
-
-    ...(options.threadTurn
-      ? {
-          threadTurn: (ownerId: string, partnerId: string, sceneId: string) =>
-            options.threadTurn!(ownerId, partnerId, sceneId),
-        }
-      : {}),
-
-    ...(options.threadTurnReady
-      ? {
-          threadTurnReady: (ownerId: string, partnerId: string) =>
-            options.threadTurnReady!(ownerId, partnerId),
         }
       : {}),
 
