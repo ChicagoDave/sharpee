@@ -1,10 +1,10 @@
 # ADR-422: Chord Ava shows a language package's phrases in a tab
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: Chord Ava gets a second phrase tab, called Language, beside Phrases; it lists every phrase of the language package the open story plays in (English, until another record adds a way to choose), together with the story's own phrases, each with an editable text; an edit to a package phrase is written as an override in an imported file of the story, `en-us-lang.chord` for English, and the phrase is marked "overridden", and the package is never changed; package phrases have a preview made by the package's own renderer, and their list comes from `sharpee messages`, which grows to cover every message; the whole list can be exported to a CSV or JSON file, edited elsewhere and imported, which writes and undoes overrides to match the file. A language package is a contract: it states each message's variables and marks each one required or not, and the compiler refuses an override that breaks it.
 
-**Status**: **ACCEPTED** (2026-12-26, session a6e6a0, at David's "yes, mark it accepted and commit"). Drafted 2026-12-25, session 85bd59; interview in sessions 71e15d and a6e6a0; reviewed three times in a6e6a0. All seven questions are answered and none is open. Not built. David gave the need and the answers, recorded below. Everything else is Claude's drafting.
+**Status**: **ACCEPTED** (2026-12-26, session a6e6a0, at David's "yes, mark it accepted and commit"). Drafted 2026-12-25, session 85bd59; interview in sessions 71e15d and a6e6a0; reviewed three times in a6e6a0. All seven questions are answered and none is open. Built 2026-12-26 and 2026-12-27, and not yet published (issue 1043). David gave the need and the answers, recorded below. Everything else is Claude's drafting.
 
 **Date**: 2026-12-25
 
@@ -206,7 +206,7 @@ export interface MessageVariable {
 - **Testing what is saved.** The author can run the test by itself, over the overrides as they are on disk: `sharpee overrides` lists every override with its file and line and says whether it keeps the contract, exits with 1 if any does not, and prints JSON with `--json`. The Language tab has a **Check Overrides** button that runs it and lists the breaks, each opening its override. When a file with overrides has unsaved changes, the tab says that they were not tested. It lists them on a story that has other errors too. Its main use is after an update of Sharpee, when a contract may have changed under overrides that kept the old one.
 - **The contract is held to the platform too.** A package can promise a variable that no action gives. A test records the variables the engine is given for each message while the test stories and Dungeo's chain play, and fails when a message is printed without a variable its contract states. It also lists each value a message was given that its contract does not state, which is how the ones no package text uses are found. The engine gives internal values too: `taking-taken` was given `item`, `itemId`, `actor`, `actorId`, `previousLocation`, `container` and the engine's own actor key (recorded 2026-12-26). David sees the list with the marks, and says which join the contract. A message those runs never print is listed and not passed over in silence.
 
-**Corrections, 2026-12-26** (David, session e29bed: "all as proposed, plus the engine English", to the page `docs/work/language-tab/review/gate-a.html`; the rulings are in `docs/work/language-tab/rulings.md`). They change the text above as follows.
+**Corrections, 2026-12-26** (David, session e29bed: "all as proposed, plus the engine English", to the page `docs/work/archive/language-tab/review/gate-a.html`; the rulings are in `docs/work/archive/language-tab/rulings.md`). They change the text above as follows.
 
 - **D11, kinds.** There is a sixth kind, `list`, for a variable such as `{items}` or `{options}`. Its forms are `{items}`, `{bare items}`, `{verbatim:items}` and `{verb:is items}`; it takes no article.
 - **D11, forms of a `text`.** They are `{verbatim:reason}`, `{bare reason}` and `{quote:reason}`. A bare `{reason}` is an error that offers them, because the renderer puts an article before it ("Because an it is stuck."). The package's own texts are rewritten to match.

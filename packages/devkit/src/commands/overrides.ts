@@ -87,7 +87,7 @@ export function listOverrides(file: string, messageContracts?: MessageContractTa
 function linesOf({ overrides }: OverrideList): string[] {
   if (overrides.length === 0) return ['This story overrides no messages.'];
   const lines = overrides.flatMap(({ name, file, line, contract, breaks, warnings }) => [
-    `${file}:${line} ${name}: ${contract === 'kept' ? 'keeps its contract' : 'breaks its contract'}`,
+    `${file}:${line} ${name}: ${contract === 'kept' ? 'no errors' : 'broken'}`,
     ...breaks.map((problem) => `  ${file}:${problem.start.line}:${problem.start.column} error: ${problem.message}`),
     ...warnings.map((problem) => `  ${file}:${problem.start.line}:${problem.start.column} warning: ${problem.message}`),
   ]);

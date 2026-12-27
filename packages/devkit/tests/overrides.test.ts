@@ -62,8 +62,8 @@ describe('sharpee overrides', () => {
     });
     const text = sharpee(folder, 'overrides', 'typesetter.story');
     expect(text.status).toBe(1);
-    expect(text.stdout).toContain(`typesetter.story:${LENGTH} taking-taken: keeps its contract`);
-    expect(text.stdout).toContain(`typesetter.story:${LENGTH + 3} scoring-promotion: breaks its contract`);
+    expect(text.stdout).toContain(`typesetter.story:${LENGTH} taking-taken: no errors`);
+    expect(text.stdout).toContain(`typesetter.story:${LENGTH + 3} scoring-promotion: broken`);
     expect(text.stdout).toContain(`  typesetter.story:${LENGTH + 4}:3 error: \`scoring-promotion\` must use {verbatim:rank}`);
     expect(text.stdout).toContain('Overrides: 2. Broken: 1.');
     // A break is not counted as one of the story's other errors.

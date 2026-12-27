@@ -633,7 +633,7 @@ public sealed class LanguageTabRealPathTests : IDisposable
     public Task with_no_sharpee_the_tab_says_so_and_still_lists_nothing_of_a_package() => WithTab(new NativeHostServices(null), (_, tab) =>
     {
         Assert.Null(tab.Package);
-        Assert.StartsWith("Chord Ava found no Sharpee on this computer", Of<LanguageRow.Words>(tab).Last().Text);
+        Assert.StartsWith("Chord Ava could not find Sharpee on this computer", Of<LanguageRow.Words>(tab).Last().Text);
         Assert.Empty(Of<LanguageRow.Group>(tab));
         return Task.CompletedTask;
     });

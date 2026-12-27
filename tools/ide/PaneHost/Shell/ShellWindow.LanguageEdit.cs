@@ -349,8 +349,8 @@ public partial class ShellWindow
         var lines = new List<LanguageReportLine>
         {
             new(list.Overrides.Count == 0 ? "Your saved story overrides no phrases."
-                : broken.Length == 0 ? $"All {list.Overrides.Count} overrides in your saved story keep their contracts."
-                : $"{broken.Length} of the {list.Overrides.Count} overrides in your saved story break their contracts."),
+                : broken.Length == 0 ? $"Overrides in your saved story: {list.Overrides.Count}. None of them is broken."
+                : $"Overrides in your saved story: {list.Overrides.Count}. Broken: {broken.Length}."),
         };
         // What the overrides of the open text are in counts too: a new one is on no disk yet.
         var holding = list.Overrides.Select(o => Path.GetFullPath(o.File))

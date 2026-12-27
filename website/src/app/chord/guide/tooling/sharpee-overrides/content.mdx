@@ -18,16 +18,15 @@ and an override that was right before may no longer be.
 This is what it prints for a story with three overrides:
 
 ```text
-shop.story:29 taking-taken: breaks its contract
+shop.story:29 taking-taken: broken
   shop.story:30:16 error: `itme` is not something this message is given. Did you mean {the item}? This message has {the item}.
-shop.story:33 dropping-dropped: keeps its contract
+shop.story:33 dropping-dropped: no errors
   shop.story:34:28 warning: {itme} is read as a verb and prints "itme". Did you mean {the item}?
-shop.story:37 inventory-inventory-empty: keeps its contract
+shop.story:37 inventory-inventory-empty: no errors
 Overrides: 3. Broken: 1.
 ```
 
-A message's contract is the list of its variables, each marked required or
-not. An override with only warnings keeps its contract.
+An override with only warnings is not broken, and the story still builds.
 
 The command works on a story that has other errors. Such a story can hide
 an override from the list, so the command says how many other errors there
@@ -35,12 +34,13 @@ are. `sharpee compose --check` shows them.
 
 `--json` prints the list as one line of JSON, for a program to read. Each
 override has its name, locale, file and line, and its errors and warnings
-with their places.
+with their places. Its `contract` is `broken` when it has an error, and
+`kept` when it has none.
 
 | Code | Meaning |
 |---|---|
-| `0` | every override keeps its contract, or the story has none |
-| `1` | at least one override breaks its contract |
+| `0` | no override is broken, or the story has none |
+| `1` | at least one override is broken |
 | `2` | a usage error, or there is no story to read |
 
 ## Finding a message to override

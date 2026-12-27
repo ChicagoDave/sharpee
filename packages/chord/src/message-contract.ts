@@ -136,7 +136,7 @@ function strangerProblem(
   if (marker.form === 'free') return undefined;
   if (marker.form === 'unclosed') return { code: 'unclosed-brace', severity: 'warning', message: 'This `{` has no `}` after it, so it prints as typed.' };
   if (marker.form === 'unknown' || marker.name === undefined) {
-    return { code: 'unknown-form', severity: 'error', message: `${marker.raw} is not something a message can read. ${has}` };
+    return { code: 'unknown-form', severity: 'error', message: `${marker.raw} is not a form a message can use. ${has}` };
   }
   const name = marker.name;
   const cased = variables.find((v) => v.name.toLowerCase() === name.toLowerCase());

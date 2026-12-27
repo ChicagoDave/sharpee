@@ -20,4 +20,4 @@ A story can now change every line the platform prints, and Chord Ava has a tab f
 - Run `sharpee overrides` on your story after you update. If it lists a broken override, the message says what to write instead.
 - A variable that holds words, and not a thing, is written `{verbatim:reason}` or `{bare reason}`. A plain `{reason}` used to print a stray "a" or "an" and is now an error.
 - A program that reads `sharpee messages` needs to read schema version 2.
-- From this release on, taking a variable out of a message, or marking one required, can stop a story compiling. A release that does either will say so in its note.
+- From this release on, taking a variable out of a message, or marking one required, can stop a story compiling. If a later release does either, its release note will tell you.

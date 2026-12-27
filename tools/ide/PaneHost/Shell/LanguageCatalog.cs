@@ -33,7 +33,7 @@ internal sealed record LanguageCatalog(MessageCatalog? Messages, string? Why)
     public static async Task<LanguageCatalog> ReadAsync(IHostServices host, CancellationToken cancellation)
     {
         if (host.ToolchainShim is not { } shim)
-            return None("Chord Ava found no Sharpee on this computer, so it can’t list the phrases your story’s language gives it.");
+            return None("Chord Ava could not find Sharpee on this computer, so it can’t list Sharpee’s phrases.");
 
         var printed = new StringBuilder();
         string? lastError = null;
