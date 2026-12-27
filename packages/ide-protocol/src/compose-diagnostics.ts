@@ -14,6 +14,7 @@
  *   the contract lives on the Mac, version-gated, not compiled together).
  */
 import type { DiagnosticSeverity, Span, StoryIR } from '@sharpee/chord';
+import { isComposeOverride, type ComposeOverride } from './message-overrides.js';
 
 /**
  * Version of the `compose --json` payload shape. Distinct from the ADR-184
@@ -73,6 +74,12 @@ export interface ComposeJsonPayload {
   schemaVersion: typeof COMPOSE_JSON_SCHEMA_VERSION;
   /** The one diagnostics stream: the story-config record first, then compile diagnostics. */
   diagnostics: ComposeDiagnosticRecord[];
+  /**
+   * Every message the story overrides, in source order (ADR-422 D4, D5).
+   * Present on a failed compile too, so that an editor can mend an override
+   * that breaks its contract. Absent from a `sharpee` older than this field.
+   */
+  overrides?: ComposeOverride[];
   /**
    * The Story IR the project tree is sourced from (ADR-258 D6). Present iff
    * the compile succeeded AND the mode emits IR (`--json` without `--check`);
@@ -138,6 +145,7 @@ export function isComposeJsonPayload(value: unknown): value is ComposeJsonPayloa
   if (value.schemaVersion !== COMPOSE_JSON_SCHEMA_VERSION) return false;
   if (!Array.isArray(value.diagnostics)) return false;
   if (!value.diagnostics.every(isComposeDiagnosticRecord)) return false;
+  if (value.overrides !== undefined && !(Array.isArray(value.overrides) && value.overrides.every(isComposeOverride))) return false;
   if ('ir' in value && !isObject(value.ir)) return false;
   return true;
 }

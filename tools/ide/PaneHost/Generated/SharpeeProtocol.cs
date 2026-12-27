@@ -278,6 +278,14 @@ public sealed record ComposeJsonPayload
     public required IReadOnlyList<ComposeDiagnosticRecord> Diagnostics { get; init; }
 
     /// <summary>
+    /// Every message the story overrides, in source order (ADR-422 D4, D5). Present on a failed
+    /// compile too, so that an editor can mend an override that breaks its contract. Absent
+    /// from a `sharpee` older than this field.
+    /// </summary>
+    [JsonPropertyName("overrides")]
+    public IReadOnlyList<ComposeOverride>? Overrides { get; init; }
+
+    /// <summary>
     /// The Story IR the project tree is sourced from (ADR-258 D6). Present iff the compile
     /// succeeded AND the mode emits IR (`--json` without `--check`); absent under `--json
     /// --check` and whenever the compile failed — the payload never carries a non-`ok` IR
@@ -285,6 +293,365 @@ public sealed record ComposeJsonPayload
     /// </summary>
     [JsonPropertyName("ir")]
     public ComposeStoryIR? Ir { get; init; }
+}
+
+/// <summary>One override as compose reports it: the report, and what an editor needs to change it.</summary>
+public sealed record ComposeOverride
+{
+    /// <summary>The message's name, as the story writes it.</summary>
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+
+    [JsonPropertyName("locale")]
+    public required string Locale { get; init; }
+
+    /// <summary>The file it is written in, as a path from where the command was run.</summary>
+    [JsonPropertyName("file")]
+    public required string File { get; init; }
+
+    [JsonPropertyName("line")]
+    public required int Line { get; init; }
+
+    [JsonPropertyName("contract")]
+    public required ContractVerdict Contract { get; init; }
+
+    /// <summary>What stops the story compiling.</summary>
+    [JsonPropertyName("breaks")]
+    public required IReadOnlyList<OverrideProblem> Breaks { get; init; }
+
+    /// <summary>What does not.</summary>
+    [JsonPropertyName("warnings")]
+    public required IReadOnlyList<OverrideProblem> Warnings { get; init; }
+
+    [JsonPropertyName("written")]
+    public required OverrideWritten Written { get; init; }
+
+    /// <summary>The strategy word of an override with several texts, or null.</summary>
+    [JsonPropertyName("strategy")]
+    public string? Strategy { get; init; }
+
+    /// <summary>True when its braces print as typed.</summary>
+    [JsonPropertyName("verbatim")]
+    public required bool Verbatim { get; init; }
+
+    /// <summary>True when a `while` says when it applies.</summary>
+    [JsonPropertyName("conditional")]
+    public required bool Conditional { get; init; }
+
+    /// <summary>Its texts, in the order written.</summary>
+    [JsonPropertyName("texts")]
+    public required IReadOnlyList<ComposeOverrideText> Texts { get; init; }
+
+    /// <summary>The whole block, or the whole line.</summary>
+    [JsonPropertyName("span")]
+    public required DiagnosticSpan Span { get; init; }
+}
+
+/// <summary>One text of an override, and where it is written.</summary>
+public sealed record ComposeOverrideText
+{
+    [JsonPropertyName("text")]
+    public required string Text { get; init; }
+
+    [JsonPropertyName("span")]
+    public required DiagnosticSpan Span { get; init; }
+}
+
+/// <summary>
+/// How an override is written: its own `override message` block, or a line of an `override
+/// messages` block.
+/// </summary>
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum OverrideWritten
+{
+    [JsonStringEnumMemberName("block")]
+    Block,
+
+    [JsonStringEnumMemberName("entry")]
+    Entry,
+}
+
+/// <summary>The `sharpee overrides --json` payload.</summary>
+public sealed record OverrideList
+{
+    [JsonPropertyName("schemaVersion")]
+    public required int SchemaVersion { get; init; }
+
+    /// <summary>The value the wire's `schemaVersion` always carries.</summary>
+    public const int SchemaVersionValue = 1;
+
+    /// <summary>`broken` when any override is.</summary>
+    [JsonPropertyName("contract")]
+    public required ContractVerdict Contract { get; init; }
+
+    /// <summary>In source order.</summary>
+    [JsonPropertyName("overrides")]
+    public required IReadOnlyList<OverrideReport> Overrides { get; init; }
+}
+
+/// <summary>One override of a message, and whether it keeps the message's contract.</summary>
+public sealed record OverrideReport
+{
+    /// <summary>The message's name, as the story writes it.</summary>
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+
+    [JsonPropertyName("locale")]
+    public required string Locale { get; init; }
+
+    /// <summary>The file it is written in, as a path from where the command was run.</summary>
+    [JsonPropertyName("file")]
+    public required string File { get; init; }
+
+    [JsonPropertyName("line")]
+    public required int Line { get; init; }
+
+    [JsonPropertyName("contract")]
+    public required ContractVerdict Contract { get; init; }
+
+    /// <summary>What stops the story compiling.</summary>
+    [JsonPropertyName("breaks")]
+    public required IReadOnlyList<OverrideProblem> Breaks { get; init; }
+
+    /// <summary>What does not.</summary>
+    [JsonPropertyName("warnings")]
+    public required IReadOnlyList<OverrideProblem> Warnings { get; init; }
+}
+
+/// <summary>One thing wrong with an override, and where.</summary>
+public sealed record OverrideProblem
+{
+    /// <summary>What is wrong, as a word a program can act on (`unknown-variable`).</summary>
+    [JsonPropertyName("code")]
+    public required string Code { get; init; }
+
+    /// <summary>The variable it is about, when it is about one.</summary>
+    [JsonPropertyName("variable")]
+    public string? Variable { get; init; }
+
+    [JsonPropertyName("start")]
+    public required SourcePlace Start { get; init; }
+
+    /// <summary>The place just past the last character.</summary>
+    [JsonPropertyName("end")]
+    public required SourcePlace End { get; init; }
+
+    /// <summary>What could be written instead.</summary>
+    [JsonPropertyName("offer")]
+    public string? Offer { get; init; }
+
+    /// <summary>The compiler's own words.</summary>
+    [JsonPropertyName("message")]
+    public required string Message { get; init; }
+}
+
+/// <summary>A place in a source file; lines and columns count from 1.</summary>
+public sealed record SourcePlace
+{
+    [JsonPropertyName("line")]
+    public required int Line { get; init; }
+
+    [JsonPropertyName("column")]
+    public required int Column { get; init; }
+}
+
+/// <summary>Whether an override keeps its message's contract.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum ContractVerdict
+{
+    [JsonStringEnumMemberName("kept")]
+    Kept,
+
+    [JsonStringEnumMemberName("broken")]
+    Broken,
+}
+
+/// <summary>Every message of a language package.</summary>
+public sealed record MessageCatalog
+{
+    [JsonPropertyName("schemaVersion")]
+    public required int SchemaVersion { get; init; }
+
+    /// <summary>The value the wire's `schemaVersion` always carries.</summary>
+    public const int SchemaVersionValue = 2;
+
+    /// <summary>The package's locale (`en-US`).</summary>
+    [JsonPropertyName("locale")]
+    public required string Locale { get; init; }
+
+    /// <summary>The language's name, for people.</summary>
+    [JsonPropertyName("languageName")]
+    public required string LanguageName { get; init; }
+
+    /// <summary>The voices a preview can be shown in; the first is the one shown to begin with.</summary>
+    [JsonPropertyName("voices")]
+    public required IReadOnlyList<PreviewVoice> Voices { get; init; }
+
+    /// <summary>
+    /// In the order a tool shows them: each group together, and each section together in its
+    /// group.
+    /// </summary>
+    [JsonPropertyName("messages")]
+    public required IReadOnlyList<MessageCatalogEntry> Messages { get; init; }
+}
+
+/// <summary>One message of the language package.</summary>
+public sealed record MessageCatalogEntry
+{
+    /// <summary>The message's id in the platform (`if.action.taking.taken`).</summary>
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+
+    /// <summary>
+    /// The name a story overrides it by (`taking-taken`). Absent when it has none, because it
+    /// never prints.
+    /// </summary>
+    [JsonPropertyName("alias")]
+    public string? Alias { get; init; }
+
+    /// <summary>The group it is listed under (`Actions`).</summary>
+    [JsonPropertyName("group")]
+    public required string Group { get; init; }
+
+    /// <summary>The section of the group (`Taking`).</summary>
+    [JsonPropertyName("section")]
+    public required string Section { get; init; }
+
+    /// <summary>The package's text, as registered.</summary>
+    [JsonPropertyName("template")]
+    public required string Template { get; init; }
+
+    /// <summary>The message's contract: what it is given, and what every text of it must use.</summary>
+    [JsonPropertyName("variables")]
+    public required IReadOnlyList<MessageVariable> Variables { get; init; }
+
+    /// <summary>
+    /// True when Sharpee does not print it, so that an override would do nothing. Present only
+    /// when true.
+    /// </summary>
+    [JsonPropertyName("neverPrints")]
+    public bool? NeverPrints { get; init; }
+}
+
+/// <summary>One variable of a message's contract.</summary>
+public sealed record MessageVariable
+{
+    /// <summary>The name a text writes in braces: `item`.</summary>
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+
+    [JsonPropertyName("kind")]
+    public required MessageVariableKind Kind { get; init; }
+
+    /// <summary>True when every text of the message must use it.</summary>
+    [JsonPropertyName("required")]
+    public required bool Required { get; init; }
+}
+
+/// <summary>What sort of value a variable holds, which decides how a text may write it.</summary>
+[JsonConverter(typeof(JsonStringEnumConverter))]
+public enum MessageVariableKind
+{
+    [JsonStringEnumMemberName("noun")]
+    Noun,
+
+    [JsonStringEnumMemberName("list")]
+    List,
+
+    [JsonStringEnumMemberName("text")]
+    Text,
+
+    [JsonStringEnumMemberName("number")]
+    Number,
+
+    [JsonStringEnumMemberName("direction")]
+    Direction,
+
+    [JsonStringEnumMemberName("slot")]
+    Slot,
+}
+
+/// <summary>One voice a preview can be shown in: "you", "I", or another character.</summary>
+public sealed record PreviewVoice
+{
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+
+    [JsonPropertyName("label")]
+    public required string Label { get; init; }
+}
+
+/// <summary>One line `sharpee preview` reads: a text to render as the message would print.</summary>
+public sealed record PreviewRequest
+{
+    /// <summary>Given back with the answer.</summary>
+    [JsonPropertyName("id")]
+    public required int Id { get; init; }
+
+    [JsonPropertyName("op")]
+    public required string Op { get; init; }
+
+    /// <summary>The value the wire's `op` always carries.</summary>
+    public const string OpValue = "preview";
+
+    [JsonPropertyName("messageId")]
+    public required string MessageId { get; init; }
+
+    [JsonPropertyName("template")]
+    public required string Template { get; init; }
+
+    /// <summary>The id of one of the catalog's voices.</summary>
+    [JsonPropertyName("voice")]
+    public required string Voice { get; init; }
+}
+
+/// <summary>The answer for a text that keeps the message's contract.</summary>
+public sealed record PreviewRendered
+{
+    [JsonPropertyName("id")]
+    public required int Id { get; init; }
+
+    [JsonPropertyName("op")]
+    public required string Op { get; init; }
+
+    /// <summary>The value the wire's `op` always carries.</summary>
+    public const string OpValue = "preview";
+
+    /// <summary>What a player would read, with the package's sample values.</summary>
+    [JsonPropertyName("text")]
+    public required string Text { get; init; }
+
+    /// <summary>What the compiler would warn of.</summary>
+    [JsonPropertyName("warnings")]
+    public required IReadOnlyList<string> Warnings { get; init; }
+}
+
+/// <summary>The answer for a text that breaks the contract or cannot be rendered.</summary>
+public sealed record PreviewRefused
+{
+    [JsonPropertyName("id")]
+    public required int Id { get; init; }
+
+    [JsonPropertyName("op")]
+    public required string Op { get; init; }
+
+    /// <summary>The value the wire's `op` always carries.</summary>
+    public const string OpValue = "preview";
+
+    /// <summary>Why: the compiler's own words for a broken contract, one break to a line.</summary>
+    [JsonPropertyName("problem")]
+    public required string Problem { get; init; }
+}
+
+/// <summary>The answer for a line that is no preview request.</summary>
+public sealed record PreviewUnread
+{
+    /// <summary>The line's id, or -1 when it has none.</summary>
+    [JsonPropertyName("id")]
+    public required int Id { get; init; }
+
+    [JsonPropertyName("error")]
+    public required string Error { get; init; }
 }
 
 /// <summary>

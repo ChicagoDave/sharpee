@@ -5,7 +5,7 @@
  * suites. The story-loader suite plays the test stories.
  *
  * A message printed without a variable its contract states fails, and so does a
- * message that prints and has no name. The lists of messages never printed, and
+ * message that prints and has no name, or that the package says never prints. The lists of messages never printed, and
  * of values given that the contract does not state, are written to
  * `logs/contract-recording.txt`.
  *
@@ -18,7 +18,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { MessageVariable } from '../../packages/if-domain/src/message-contract';
+import type { MessagePlace, MessageVariable } from '../../packages/if-domain/src/message-contract';
 import { judge, mergeRecording, reportOf, type Recording } from '../../packages/story-loader/tests/helpers/contract-recorder';
 
 const REPO_ROOT = resolve(__dirname, '..', '..');
@@ -29,6 +29,7 @@ interface EnglishPackage {
   EnglishLanguageProvider: new () => {
     getAllMessages(): Map<string, string>;
     getMessageVariables(id: string): readonly MessageVariable[];
+    describeMessage(id: string): MessagePlace;
   };
 }
 interface LoaderPackage {
@@ -81,6 +82,10 @@ describe('the contract, held to what the engine gives', () => {
     // Every message is on one list or the other: none is passed over.
     expect(verdict.printed.length + verdict.neverPrinted.length).toBe(registered.length);
     expect(verdict.printed.length).toBeGreaterThan(300);
+  });
+
+  it('a message the package says never prints is not printed', () => {
+    expect(registered.filter((id) => recording[id] && provider.describeMessage(id).neverPrints)).toEqual([]);
   });
 
   it('a message that prints has a name', () => {

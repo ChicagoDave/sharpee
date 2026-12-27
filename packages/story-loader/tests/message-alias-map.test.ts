@@ -2,8 +2,8 @@
  * message-alias-map.test.ts — ADR-255 D5 completeness pinning, widened by
  * ADR-422 D7 (AC-12). The override alias catalog must be a TOTAL BIJECTION with
  * the messages lang-en-us registers: every one has exactly one alias, and every
- * alias maps to a real id. The messages that never print have no alias, and are
- * listed here by id (R-3); a new message without an alias fails the build.
+ * alias maps to a real id. Only a message the package says never prints may go
+ * without one (R-3); any other new message without an alias fails the build.
  * Also pins the chord names-side set (MESSAGE_OVERRIDE_ALIASES) equal to the
  * loader map's keys (Interface Contract 3: the two sides never drift).
  */
@@ -12,59 +12,20 @@ import { MESSAGE_OVERRIDE_ALIASES } from '@sharpee/chord';
 import { EnglishLanguageProvider } from '@sharpee/lang-en-us';
 import { MESSAGE_ALIAS_TO_ACTION_ID, aliasToActionMessageId } from '../src/message-alias-map';
 
-/**
- * The messages no code was found to print (ADR-422 D7, David's ruling of
- * 2026-12-26 on R-3). One that starts to print leaves this list and gets a name.
- */
-const NEVER_PRINTED: readonly string[] = [
-  'parser.error.noInput',
-  'parser.error.unknownVerb',
-  'parser.error.unknownVerb.noVerb',
-  'parser.error.entityNotFound',
-  'parser.error.entityNotFound.noNoun',
-  'parser.error.notUnderstood',
-  'core.ambiguous_reference',
-  'game.started.banner',
-  'character.conversation.response.deflect',
-  'character.conversation.response.refuse',
-  'character.conversation.response.confabulate',
-  'character.conversation.response.omit',
-  'character.conversation.cognitive.fragmented',
-  'character.conversation.cognitive.drifting',
-  'character.conversation.cognitive.detached',
-  'character.conversation.between.eager.1',
-  'character.conversation.between.eager.3',
-  'character.conversation.between.reluctant.1',
-  'character.conversation.between.hostile.1',
-  'character.conversation.between.confessing.1',
-  'character.conversation.between.confessing.3',
-  'character.conversation.between.neutral.3',
-  'character.conversation.attention.yields',
-  'character.conversation.attention.protests',
-  'character.conversation.attention.blocks',
-  'character.conversation.ends',
-  'character.conversation.initiates',
-  'character.propagation.eavesdropped',
-  'character.influence.witnessed.default',
-  'character.influence.resisted.default',
-  'character.influence.pc.focus_clouded',
-  'character.influence.pc.action_intercepted',
-  'character.influence.effect.expired',
-  'character.influence.effect.departed',
-];
+const language = new EnglishLanguageProvider();
 
-/** What is wrong between a package's messages and the names: the ids with no name, and the names with no message. */
-function faults(registered: Iterable<string>): { unnamed: string[]; stale: string[] } {
+/** What is wrong between a package's messages and the names: the ids that print and have no name, and the names with no message. */
+function faults(registered: Iterable<string>, neverPrints = (id: string) => language.describeMessage(id).neverPrints === true): { unnamed: string[]; stale: string[] } {
   const live = new Set(registered);
   const named = new Set(Object.values(MESSAGE_ALIAS_TO_ACTION_ID));
   return {
-    unnamed: [...live].filter((id) => !named.has(id) && !NEVER_PRINTED.includes(id)),
+    unnamed: [...live].filter((id) => !named.has(id) && !neverPrints(id)),
     stale: [...named].filter((id) => !live.has(id)),
   };
 }
 
 describe('every message lang-en-us registers has exactly one alias (ADR-255 D5, ADR-422 D7)', () => {
-  const liveIds = [...new EnglishLanguageProvider().getAllMessages().keys()];
+  const liveIds = [...language.getAllMessages().keys()];
   const mapIds = Object.values(MESSAGE_ALIAS_TO_ACTION_ID);
 
   it('names every message but the ones that never print, and no message that is not there', () => {
@@ -77,9 +38,8 @@ describe('every message lang-en-us registers has exactly one alias (ADR-255 D5, 
     expect(faults(liveIds.filter((id) => id !== 'platform.save_completed')).stale).toEqual(['platform.save_completed']);
   });
 
-  it('gives no name to a message that never prints, and lists none that is gone', () => {
-    expect(NEVER_PRINTED.filter((id) => mapIds.includes(id))).toEqual([]);
-    expect(NEVER_PRINTED.filter((id) => !liveIds.includes(id))).toEqual([]);
+  it('is told of a message with no name that starts to print', () => {
+    expect(faults(liveIds, (id) => id !== 'core.ambiguous_reference' && language.describeMessage(id).neverPrints === true).unnamed).toEqual(['core.ambiguous_reference']);
   });
 
   it('the mapping is injective — no two aliases share a platform id', () => {

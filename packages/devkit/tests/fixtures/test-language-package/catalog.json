@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "locale": "xx-TT",
+  "languageName": "Provese",
+  "voices": [
+    {
+      "id": "tu",
+      "label": "Tu"
+    },
+    {
+      "id": "loro",
+      "label": "Loro"
+    }
+  ],
+  "messages": [
+    {
+      "id": "faro.prendi.preso",
+      "alias": "prendi-preso",
+      "group": "Fari",
+      "section": "Prendi",
+      "template": "Preso: {verbatim:coso}.",
+      "variables": [
+        {
+          "name": "coso",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "faro.prendi.lista",
+      "alias": "prendi-lista",
+      "group": "Fari",
+      "section": "Prendi",
+      "template": "Ecco: {cosi}.",
+      "variables": [
+        {
+          "name": "cosi",
+          "kind": "list",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "faro.apri.aperto",
+      "alias": "apri-aperto",
+      "group": "Fari",
+      "section": "Apri",
+      "template": "Aperto.",
+      "variables": [
+        {
+          "name": "coso",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "suoni.passo",
+      "alias": "suoni-passo",
+      "group": "Suoni",
+      "section": "Passi",
+      "template": "Tap, tap.",
+      "variables": []
+    },
+    {
+      "id": "suoni.muto",
+      "group": "Suoni",
+      "section": "Passi",
+      "template": "Sss.",
+      "variables": [],
+      "neverPrints": true
+    }
+  ]
+}

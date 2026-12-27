@@ -16,6 +16,8 @@ import { analyze } from './analyzer.js';
 import type { Declaration, StoryFile } from './ast.js';
 import { Diagnostic, DiagnosticBag } from './diagnostics.js';
 import type { StoryIR } from './ir.js';
+import type { MessageContractTables } from './message-contract.js';
+import type { MessageOverride } from './message-overrides.js';
 import { parseStory } from './parser.js';
 import { proseRunsOf, recordProseRuns, type ProseRun } from './prose-brackets.js';
 
@@ -38,6 +40,7 @@ export type { ScopeRequirementWord } from './catalog.js';
 export { checkMessageText } from './message-contract.js';
 export type { MessageTextProblem, MessageTextProblemCode, MessageContractTables } from './message-contract.js';
 export { MESSAGE_CONTRACTS, PACKAGE_VERBS, NEVER_VERBS } from './message-contract-table.js';
+export type { MessageOverride, MessageOverrideText, MessageOverrideProblem, MessageOverrideProblemCode } from './message-overrides.js';
 export { STDLIB_MANIFEST } from './stdlib-manifest.js';
 export type { StdlibManifest, StdlibLocaleFacts, FormRules, FormRewrite, ActSlotType } from './stdlib-manifest.js';
 export { otherFormOfWord, otherFormOfPhrase, workOutAkaForms } from './forms.js';
@@ -93,6 +96,11 @@ export interface CompileResult {
   /** The Story IR — meaningful only when `ok` (atomic load, ADR-210). */
   ir: StoryIR;
   diagnostics: readonly Diagnostic[];
+  /**
+   * Every message the story overrides, in source order, each with what breaks
+   * its contract (ADR-422 D11). It is filled when the story has errors too.
+   */
+  overrides: readonly MessageOverride[];
   ok: boolean;
 }
 
@@ -108,6 +116,8 @@ export interface CompileOptions {
    * an fs-backed resolver, the browser client a bundle-map resolver.
    */
   importResolver?: (path: string) => string | null;
+  /** The contract message overrides are tested against. The English package's when left out. */
+  messageContracts?: MessageContractTables;
 }
 
 /**
@@ -121,8 +131,9 @@ export function compile(source: string, options?: CompileOptions): CompileResult
   const ast = parseStory(source, bag);
   resolveImports(ast, options, bag);
   rejectClaims(ast, bag);
-  const ir = analyze(ast, bag);
-  return { ast, ir, diagnostics: bag.all(), ok: !bag.hasErrors() };
+  const overrides: MessageOverride[] = [];
+  const ir = analyze(ast, bag, { contracts: options?.messageContracts, overrides });
+  return { ast, ir, diagnostics: bag.all(), overrides, ok: !bag.hasErrors() };
 }
 
 /**

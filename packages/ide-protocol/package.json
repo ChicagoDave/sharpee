@@ -21,7 +21,8 @@
     "test:ci": "vitest run"
   },
   "dependencies": {
-    "@sharpee/chord": "workspace:*"
+    "@sharpee/chord": "workspace:*",
+    "@sharpee/if-domain": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^20.8.0",

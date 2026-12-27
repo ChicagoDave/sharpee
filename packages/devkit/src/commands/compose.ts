@@ -31,6 +31,7 @@ import { makeFsImportResolver } from '../standalone/author-game.js';
 import { configPathFor, readStoryConfig } from '../standalone/story-config.js';
 import { resolveNounExtractor, type NounExtractorResolution, type NounsModule } from '@sharpee/if-domain/nouns';
 import { fillFix } from './compose-fix.js';
+import { composeOverrides } from './overrides.js';
 
 const USAGE = 'usage: sharpee compose <file.story> [--check] [--json] [-o <ir.json>]';
 
@@ -178,13 +179,14 @@ export async function runCompose(rest: string[]): Promise<number> {
 
   if (json) {
     // ADR-258 D5: gates + IR, no load-proof. The payload is the whole stdout; nothing else
-    // is printed. `--json --check` omits the `ir` key entirely; a failed
+    // is printed. The overrides are there on a failed compile too (ADR-422 D4). `--json --check` omits the `ir` key entirely; a failed
     // compile never carries an IR (atomic load, ADR-210).
     const { COMPOSE_JSON_SCHEMA_VERSION } =
       require('@sharpee/ide-protocol') as typeof import('@sharpee/ide-protocol');
     const payload: ComposeJsonPayload = {
       schemaVersion: COMPOSE_JSON_SCHEMA_VERSION,
       diagnostics: gates.diagnostics,
+      overrides: composeOverrides(file, result),
       ...(!check && result.ok ? { ir: result.ir } : {}),
     };
     process.stdout.write(JSON.stringify(payload) + '\n');

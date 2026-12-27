@@ -71,6 +71,9 @@ export const PROTOCOL_SPEC: ProtocolSpec = {
   sources: [
     'packages/ide-protocol/src/types.ts',
     'packages/ide-protocol/src/compose-diagnostics.ts',
+    // ADR-422 — a language package's messages, their previews, and a story's overrides.
+    'packages/ide-protocol/src/messages.ts',
+    'packages/ide-protocol/src/message-overrides.ts',
     'tools/repokit/src/commands/protocol-projection.ts',
     // ADR-321 — the document `sharpee world-index` writes. Read from the package
     // that produces it: `document.ts` is that package's wire contract, and no
@@ -93,6 +96,28 @@ export const PROTOCOL_SPEC: ProtocolSpec = {
     { ts: 'ComposeFix' },
     { ts: 'ComposeFixEdit' },
     { ts: 'ComposeJsonPayload' },
+    // ADR-422 D4, D11 — the story's overrides, in compose's payload and in the
+    // list `sharpee overrides --json` prints.
+    { ts: 'ComposeOverride' },
+    { ts: 'ComposeOverrideText' },
+    { ts: 'OverrideWritten' },
+    { ts: 'OverrideList' },
+    { ts: 'OverrideReport' },
+    { ts: 'OverrideProblem' },
+    { ts: 'SourcePlace' },
+    { ts: 'ContractVerdict' },
+    // ADR-422 D10 — `sharpee messages`, and the lines of `sharpee preview`.
+    // `PreviewResponse`, the union of the three answers, is not a root: a union
+    // of records has no native form, and a reader looks at which field is there.
+    { ts: 'MessageCatalog' },
+    { ts: 'MessageCatalogEntry' },
+    { ts: 'MessageVariable' },
+    { ts: 'MessageVariableKind' },
+    { ts: 'PreviewVoice' },
+    { ts: 'PreviewRequest' },
+    { ts: 'PreviewRendered' },
+    { ts: 'PreviewRefused' },
+    { ts: 'PreviewUnread' },
     // ADR-258 D6 — the IR projection the shells decode, nested under the
     // payload's IR type exactly as the shipping Swift nests it.
     { ts: 'IdeStoryIR', as: 'ComposeStoryIR' },

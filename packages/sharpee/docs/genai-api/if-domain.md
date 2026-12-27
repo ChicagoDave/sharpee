@@ -438,7 +438,7 @@ export type WorldChangeType = 'move' | 'create' | 'delete' | 'modify' | 'relate'
  * - Localization and customization
  */
 import type { ITextBlock } from '@sharpee/text-blocks';
-import type { MessageVariable, PreviewVoice } from './message-contract.js';
+import type { MessagePlace, MessageVariable, PreviewVoice } from './message-contract.js';
 import type { LocaleSettings, RenderContext } from './phrase.js';
 import type { LanguageWords } from './vocabulary-contracts/vocabulary-types.js';
 /**
@@ -568,7 +568,8 @@ export interface LanguageProvider {
     getSupportedActions?(): string[];
     /**
      * Get all registered message IDs and their text.
-     * Used by tooling (VS Code extension) for language introspection.
+     * Used by tooling for language introspection. Their order is the order a
+     * tool lists them in.
      * @returns Map of message ID to text, or undefined if not supported
      */
     getAllMessages?(): Map<string, string>;
@@ -577,11 +578,9 @@ export interface LanguageProvider {
     /**
      * Where a message belongs in a list of all of them.
      * @param id The message identifier
+     * @returns its group and section, and whether it never prints
      */
-    describeMessage?(id: string): {
-        group: string;
-        section: string;
-    };
+    describeMessage?(id: string): MessagePlace;
     /** The voices a preview can be shown in; the first is the one to begin with. */
     getPreviewVoices?(): PreviewVoice[];
     /**
@@ -653,7 +652,7 @@ export interface LanguageProviderRegistry {
  * about what a marker names.
  *
  * Public interface: MessageVariable, MessageVariableKind, MessageVariableMark,
- * MessageContractEntry, PreviewVoice, `messageVariables`.
+ * MessageContractEntry, MessagePlace, PreviewVoice, `messageVariables`.
  * Owner context: @sharpee/if-domain, the contracts the engine and the
  * language packages share.
  */
@@ -671,6 +670,13 @@ export interface MessageVariable {
 export interface PreviewVoice {
     id: string;
     label: string;
+}
+/** Where a message belongs in a list of a package's messages. */
+export interface MessagePlace {
+    group: string;
+    section: string;
+    /** True for a message Sharpee does not print, so that an override of it would do nothing. */
+    neverPrints?: boolean;
 }
 /** The mark a language package gives a variable. There is no default. */
 export type MessageVariableMark = 'required' | 'optional';

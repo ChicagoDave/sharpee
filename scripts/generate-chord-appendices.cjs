@@ -534,19 +534,22 @@ ${table(['Preset', ...dimensions.map(([name]) => code(name))], presetRows)}`;
 
 /** Appendix F: every overridable message, grouped by action or by the start of its id, alias beside default text. */
 function buildAppendixF(catalog, chord, pin) {
+  invariant(catalog.schemaVersion === 2, `\`sharpee messages\` printed schema ${catalog.schemaVersion}, and this script reads 2`);
+  // The command lists every message. One with no alias never prints, so a story cannot replace it.
+  const messages = catalog.messages.filter((m) => m.alias !== undefined);
   const groups = new Map();
-  for (const message of catalog.messages) {
+  for (const message of messages) {
     const match = /^(?:if\.action\.|if\.)?([a-z_]+)(?:\.|$)/.exec(message.id);
     invariant(match, `a message id with no group: ${message.id}`);
     if (!groups.has(match[1])) groups.set(match[1], []);
     groups.get(match[1]).push(message);
   }
-  const aliases = catalog.messages.map((m) => m.alias);
+  const aliases = messages.map((m) => m.alias);
   invariant(new Set(aliases).size === aliases.length, 'a message alias is emitted twice');
 
   let md = `# Appendix F. Message aliases {.unnumbered}
 
-Every standard message a story can replace with \`override message\`: ${catalog.messages.length} aliases in ${groups.size} groups,
+Every standard message a story can replace with \`override message\`: ${messages.length} aliases in ${groups.size} groups,
 one group per action and one for each other kind of message, each alias beside the text the
 platform prints by default. A \`\\n\` marks a
 line break in the text. Generated from the output of \`sharpee messages\` (${pin}, locale ${catalog.locale}) by
@@ -559,7 +562,7 @@ line break in the text. Generated from the output of \`sharpee messages\` (${pin
     md += `\n## ${code(group)} {.unnumbered .unlisted}\n\n${table(['Alias', 'Default text'], rows)}`;
   }
   return {
-    md, count: catalog.messages.length, sourceCount: chord.MESSAGE_OVERRIDE_ALIASES.size,
+    md, count: messages.length, sourceCount: chord.MESSAGE_OVERRIDE_ALIASES.size,
     unit: 'aliases', source: 'MESSAGE_OVERRIDE_ALIASES in @sharpee/chord',
   };
 }

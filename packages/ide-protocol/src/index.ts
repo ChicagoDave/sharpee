@@ -40,10 +40,34 @@ export {
   isComposeJsonPayload,
 } from './compose-diagnostics.js';
 
-// `sharpee messages` wire contract (ADR-333 D4a): the overridable platform
-// messages with their ADR-255 aliases and the pack's templates.
-export type { MessageCatalog, MessageCatalogEntry } from './messages.js';
-export { MESSAGE_CATALOG_SCHEMA_VERSION, isMessageCatalog } from './messages.js';
+// `sharpee messages` and `sharpee preview` (ADR-422 D10): the language
+// package's messages, and a text rendered as one of them would print.
+export type {
+  MessageCatalog,
+  MessageCatalogEntry,
+  MessageVariable,
+  MessageVariableKind,
+  PreviewVoice,
+  PreviewRequest,
+  PreviewRendered,
+  PreviewRefused,
+  PreviewUnread,
+  PreviewResponse,
+} from './messages.js';
+export { MESSAGE_CATALOG_SCHEMA_VERSION, PREVIEW_OP, isMessageCatalog, isPreviewRequest } from './messages.js';
+
+// `sharpee overrides --json`, and the overrides compose carries (ADR-422 D11).
+export type {
+  ComposeOverride,
+  ComposeOverrideText,
+  ContractVerdict,
+  OverrideList,
+  OverrideProblem,
+  OverrideReport,
+  OverrideWritten,
+  SourcePlace,
+} from './message-overrides.js';
+export { OVERRIDE_LIST_SCHEMA_VERSION, isComposeOverride, isOverrideList } from './message-overrides.js';
 
 // The run-event stream: events emitted AS a run happens, so the IDE's Testing
 // tab fills live. Supersedes the `test-results.js` records below.

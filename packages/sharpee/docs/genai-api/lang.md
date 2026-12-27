@@ -26,7 +26,7 @@ import { type ParserLanguageProvider, type ActionHelp, type VerbVocabulary, type
 import type { ITextBlock } from '@sharpee/text-blocks';
 import type { PronounSetForms } from './assembler/index.js';
 import type { FormRules } from './data/words.js';
-import { type MessageVariable } from '@sharpee/if-domain';
+import { type MessagePlace, type MessageVariable, type PreviewVoice } from '@sharpee/if-domain';
 import { NarrativeContext } from './perspective/index.js';
 /**
  * English language data and rules
@@ -235,6 +235,36 @@ export declare class EnglishLanguageProvider implements ParserLanguageProvider {
      * @throws when the package has no such message
      */
     getMessageVariables(id: string): readonly MessageVariable[];
+    /**
+     * Where a message belongs in a list of all of them (ADR-422 D1).
+     *
+     * @param id The message identifier
+     * @returns its group and section, and whether Sharpee never prints it
+     * @throws when no group takes the id
+     */
+    describeMessage(id: string): MessagePlace;
+    /**
+     * The voices a preview can be shown in; the first is the one to begin with.
+     *
+     * @returns a fresh copy of the voices
+     */
+    getPreviewVoices(): PreviewVoice[];
+    /**
+     * Render a text as the message would print, with the package's own sample
+     * values (ADR-422 D3). It does not test the text against the contract, and
+     * it changes nothing in this provider.
+     *
+     * @param id The message identifier, whose contract says which values exist
+     * @param template The text to render
+     * @param voiceId One of {@link getPreviewVoices}
+     * @returns the text, or why it cannot be rendered
+     * @throws when the package has no such message
+     */
+    previewTemplate(id: string, template: string, voiceId: string): {
+        text: string;
+    } | {
+        problem: string;
+    };
     /**
      * Get entity name/description
      * @param entity Entity object or ID

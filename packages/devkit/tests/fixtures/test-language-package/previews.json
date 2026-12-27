@@ -1,0 +1,166 @@
+[
+  {
+    "request": {
+      "id": 1,
+      "op": "preview",
+      "messageId": "faro.prendi.preso",
+      "template": "Preso: {verbatim:coso}.",
+      "voice": "tu"
+    },
+    "response": {
+      "id": 1,
+      "op": "preview",
+      "text": "Preso: lanterna.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 2,
+      "op": "preview",
+      "messageId": "faro.prendi.preso",
+      "template": "Preso: {verbatim:coso}.",
+      "voice": "loro"
+    },
+    "response": {
+      "id": 2,
+      "op": "preview",
+      "text": "Loro: Preso: lanterna.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 3,
+      "op": "preview",
+      "messageId": "faro.prendi.lista",
+      "template": "Ecco: {cosi}.",
+      "voice": "tu"
+    },
+    "response": {
+      "id": 3,
+      "op": "preview",
+      "text": "Ecco: lanterna e zufolo.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 4,
+      "op": "preview",
+      "messageId": "faro.prendi.lista",
+      "template": "Ecco: {cosi}.",
+      "voice": "loro"
+    },
+    "response": {
+      "id": 4,
+      "op": "preview",
+      "text": "Loro: Ecco: lanterna e zufolo.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 5,
+      "op": "preview",
+      "messageId": "faro.apri.aperto",
+      "template": "Aperto.",
+      "voice": "tu"
+    },
+    "response": {
+      "id": 5,
+      "op": "preview",
+      "text": "Aperto.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 6,
+      "op": "preview",
+      "messageId": "faro.apri.aperto",
+      "template": "Aperto.",
+      "voice": "loro"
+    },
+    "response": {
+      "id": 6,
+      "op": "preview",
+      "text": "Loro: Aperto.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 7,
+      "op": "preview",
+      "messageId": "suoni.passo",
+      "template": "Tap, tap.",
+      "voice": "tu"
+    },
+    "response": {
+      "id": 7,
+      "op": "preview",
+      "text": "Tap, tap.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 8,
+      "op": "preview",
+      "messageId": "suoni.passo",
+      "template": "Tap, tap.",
+      "voice": "loro"
+    },
+    "response": {
+      "id": 8,
+      "op": "preview",
+      "text": "Loro: Tap, tap.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 9,
+      "op": "preview",
+      "messageId": "suoni.muto",
+      "template": "Sss.",
+      "voice": "tu"
+    },
+    "response": {
+      "id": 9,
+      "op": "preview",
+      "text": "Sss.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 10,
+      "op": "preview",
+      "messageId": "suoni.muto",
+      "template": "Sss.",
+      "voice": "loro"
+    },
+    "response": {
+      "id": 10,
+      "op": "preview",
+      "text": "Loro: Sss.",
+      "warnings": []
+    }
+  },
+  {
+    "request": {
+      "id": 11,
+      "op": "preview",
+      "messageId": "faro.prendi.preso",
+      "template": "Preso: {verbatim:zork}.",
+      "voice": "tu"
+    },
+    "response": {
+      "id": 11,
+      "op": "preview",
+      "problem": "Nessun zork."
+    }
+  }
+]

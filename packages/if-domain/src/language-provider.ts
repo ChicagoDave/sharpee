@@ -11,7 +11,7 @@
  */
 
 import type { ITextBlock } from '@sharpee/text-blocks';
-import type { MessageVariable, PreviewVoice } from './message-contract.js';
+import type { MessagePlace, MessageVariable, PreviewVoice } from './message-contract.js';
 import type { LocaleSettings, RenderContext } from './phrase.js';
 import type { LanguageWords } from './vocabulary-contracts/vocabulary-types.js';
 
@@ -166,7 +166,8 @@ export interface LanguageProvider {
 
   /**
    * Get all registered message IDs and their text.
-   * Used by tooling (VS Code extension) for language introspection.
+   * Used by tooling for language introspection. Their order is the order a
+   * tool lists them in.
    * @returns Map of message ID to text, or undefined if not supported
    */
   getAllMessages?(): Map<string, string>;
@@ -180,8 +181,9 @@ export interface LanguageProvider {
   /**
    * Where a message belongs in a list of all of them.
    * @param id The message identifier
+   * @returns its group and section, and whether it never prints
    */
-  describeMessage?(id: string): { group: string; section: string };
+  describeMessage?(id: string): MessagePlace;
 
   /** The voices a preview can be shown in; the first is the one to begin with. */
   getPreviewVoices?(): PreviewVoice[];

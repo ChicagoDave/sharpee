@@ -23,9 +23,10 @@ import { englishVerbs } from './data/verbs.js';
 import { englishWords, englishFormRules, parseCardinal, ordinalNumbers } from './data/words.js';
 import type { FormRules } from './data/words.js';
 import { pluralize as pluralizeNoun } from './pluralize.js';
-import { messageVariables, type MessageVariable } from '@sharpee/if-domain';
+import { messageVariables, type MessagePlace, type MessageVariable, type PreviewVoice } from '@sharpee/if-domain';
 import { standardActionLanguage } from './actions/index.js';
 import { ENGLISH_MESSAGE_CONTRACT } from './message-contract.js';
+import { PREVIEW_VOICES, placeOfMessage, samplePreview } from './message-preview.js';
 import { npcLanguage, conversationLanguage, propagationLanguage, influenceLanguage } from './npc/index.js';
 import { platformLanguage } from './platform-messages.js';
 import { actionSoundMessages } from './action-sound-messages.js';
@@ -45,6 +46,9 @@ function packageTexts(): ReadonlyMap<string, string> {
   ownTexts ??= new EnglishLanguageProvider().getAllMessages();
   return ownTexts;
 }
+
+/** The provider previews are rendered with. A story's own is never used, because a preview changes its person. */
+let previewer: EnglishLanguageProvider | undefined;
 
 /**
  * English language data and rules
@@ -69,8 +73,7 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
   private readonly assembler = new EnglishAssembler();
 
   constructor() {
-    // Load core system messages
-    this.loadCoreMessages();
+    // The order below is the order a tool lists the messages in (ADR-422 D1).
     // Load all action messages
     this.loadActionMessages();
     // Load NPC messages (ADR-070)
@@ -79,6 +82,8 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
     this.loadCharacterMessages();
     // Load spatial sound prose defaults (ADR-172 Phase 5)
     this.loadSoundMessages();
+    // Load core system messages
+    this.loadCoreMessages();
     // Load platform-event prose defaults (save/restore/undo outcomes)
     this.loadPlatformMessages();
   }
@@ -568,6 +573,42 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
     const text = packageTexts().get(id);
     if (text === undefined) throw new Error(`lang-en-us has no message \`${id}\``);
     return messageVariables(id, text, ENGLISH_MESSAGE_CONTRACT[id]);
+  }
+
+  /**
+   * Where a message belongs in a list of all of them (ADR-422 D1).
+   *
+   * @param id The message identifier
+   * @returns its group and section, and whether Sharpee never prints it
+   * @throws when no group takes the id
+   */
+  describeMessage(id: string): MessagePlace {
+    return placeOfMessage(id);
+  }
+
+  /**
+   * The voices a preview can be shown in; the first is the one to begin with.
+   *
+   * @returns a fresh copy of the voices
+   */
+  getPreviewVoices(): PreviewVoice[] {
+    return PREVIEW_VOICES.map((voice) => ({ ...voice }));
+  }
+
+  /**
+   * Render a text as the message would print, with the package's own sample
+   * values (ADR-422 D3). It does not test the text against the contract, and
+   * it changes nothing in this provider.
+   *
+   * @param id The message identifier, whose contract says which values exist
+   * @param template The text to render
+   * @param voiceId One of {@link getPreviewVoices}
+   * @returns the text, or why it cannot be rendered
+   * @throws when the package has no such message
+   */
+  previewTemplate(id: string, template: string, voiceId: string): { text: string } | { problem: string } {
+    previewer ??= new EnglishLanguageProvider();
+    return samplePreview(previewer, this.getMessageVariables(id), template, voiceId);
   }
 
   /**

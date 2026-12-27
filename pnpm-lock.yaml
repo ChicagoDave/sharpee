@@ -569,6 +569,9 @@ importers:
       '@sharpee/chord':
         specifier: workspace:*
         version: link:../chord
+      '@sharpee/if-domain':
+        specifier: workspace:*
+        version: link:../if-domain
     devDependencies:
       '@types/node':
         specifier: ^20.8.0

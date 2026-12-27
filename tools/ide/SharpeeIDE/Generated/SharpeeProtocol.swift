@@ -163,11 +163,210 @@ struct ComposeJsonPayload: Codable, Equatable, Sendable {
     static let schemaVersionValue = 2
     /// The one diagnostics stream: the story-config record first, then compile diagnostics.
     let diagnostics: [ComposeDiagnosticRecord]
+    /// Every message the story overrides, in source order (ADR-422 D4, D5). Present on a
+    /// failed compile too, so that an editor can mend an override that breaks its contract.
+    /// Absent from a `sharpee` older than this field.
+    let overrides: [ComposeOverride]?
     /// The Story IR the project tree is sourced from (ADR-258 D6). Present iff the compile
     /// succeeded AND the mode emits IR (`--json` without `--check`); absent under `--json
     /// --check` and whenever the compile failed — the payload never carries a non-`ok` IR
     /// (atomic load, ADR-210).
     let ir: ComposeStoryIR?
+}
+
+/// One override as compose reports it: the report, and what an editor needs to change it.
+struct ComposeOverride: Codable, Equatable, Sendable {
+    /// The message's name, as the story writes it.
+    let name: String
+    let locale: String
+    /// The file it is written in, as a path from where the command was run.
+    let file: String
+    let line: Int
+    let contract: ContractVerdict
+    /// What stops the story compiling.
+    let breaks: [OverrideProblem]
+    /// What does not.
+    let warnings: [OverrideProblem]
+    let written: OverrideWritten
+    /// The strategy word of an override with several texts, or null.
+    let strategy: String?
+    /// True when its braces print as typed.
+    let verbatim: Bool
+    /// True when a `while` says when it applies.
+    let conditional: Bool
+    /// Its texts, in the order written.
+    let texts: [ComposeOverrideText]
+    /// The whole block, or the whole line.
+    let span: DiagnosticSpan
+}
+
+/// One text of an override, and where it is written.
+struct ComposeOverrideText: Codable, Equatable, Sendable {
+    let text: String
+    let span: DiagnosticSpan
+}
+
+/// How an override is written: its own `override message` block, or a line of an `override
+/// messages` block.
+enum OverrideWritten: String, Codable, Equatable, Sendable {
+    case block
+    case entry
+}
+
+/// The `sharpee overrides --json` payload.
+struct OverrideList: Codable, Equatable, Sendable {
+    let schemaVersion: Int
+    /// The value the wire's `schemaVersion` always carries.
+    static let schemaVersionValue = 1
+    /// `broken` when any override is.
+    let contract: ContractVerdict
+    /// In source order.
+    let overrides: [OverrideReport]
+}
+
+/// One override of a message, and whether it keeps the message's contract.
+struct OverrideReport: Codable, Equatable, Sendable {
+    /// The message's name, as the story writes it.
+    let name: String
+    let locale: String
+    /// The file it is written in, as a path from where the command was run.
+    let file: String
+    let line: Int
+    let contract: ContractVerdict
+    /// What stops the story compiling.
+    let breaks: [OverrideProblem]
+    /// What does not.
+    let warnings: [OverrideProblem]
+}
+
+/// One thing wrong with an override, and where.
+struct OverrideProblem: Codable, Equatable, Sendable {
+    /// What is wrong, as a word a program can act on (`unknown-variable`).
+    let code: String
+    /// The variable it is about, when it is about one.
+    let variable: String?
+    let start: SourcePlace
+    /// The place just past the last character.
+    let end: SourcePlace
+    /// What could be written instead.
+    let offer: String?
+    /// The compiler's own words.
+    let message: String
+}
+
+/// A place in a source file; lines and columns count from 1.
+struct SourcePlace: Codable, Equatable, Sendable {
+    let line: Int
+    let column: Int
+}
+
+/// Whether an override keeps its message's contract.
+enum ContractVerdict: String, Codable, Equatable, Sendable {
+    case kept
+    case broken
+}
+
+/// Every message of a language package.
+struct MessageCatalog: Codable, Equatable, Sendable {
+    let schemaVersion: Int
+    /// The value the wire's `schemaVersion` always carries.
+    static let schemaVersionValue = 2
+    /// The package's locale (`en-US`).
+    let locale: String
+    /// The language's name, for people.
+    let languageName: String
+    /// The voices a preview can be shown in; the first is the one shown to begin with.
+    let voices: [PreviewVoice]
+    /// In the order a tool shows them: each group together, and each section together in
+    /// its group.
+    let messages: [MessageCatalogEntry]
+}
+
+/// One message of the language package.
+struct MessageCatalogEntry: Codable, Equatable, Sendable {
+    /// The message's id in the platform (`if.action.taking.taken`).
+    let id: String
+    /// The name a story overrides it by (`taking-taken`). Absent when it has none, because
+    /// it never prints.
+    let alias: String?
+    /// The group it is listed under (`Actions`).
+    let group: String
+    /// The section of the group (`Taking`).
+    let section: String
+    /// The package's text, as registered.
+    let template: String
+    /// The message's contract: what it is given, and what every text of it must use.
+    let variables: [MessageVariable]
+    /// True when Sharpee does not print it, so that an override would do nothing. Present
+    /// only when true.
+    let neverPrints: Bool?
+}
+
+/// One variable of a message's contract.
+struct MessageVariable: Codable, Equatable, Sendable {
+    /// The name a text writes in braces: `item`.
+    let name: String
+    let kind: MessageVariableKind
+    /// True when every text of the message must use it.
+    let required: Bool
+}
+
+/// What sort of value a variable holds, which decides how a text may write it.
+enum MessageVariableKind: String, Codable, Equatable, Sendable {
+    case noun
+    case list
+    case text
+    case number
+    case direction
+    case slot
+}
+
+/// One voice a preview can be shown in: "you", "I", or another character.
+struct PreviewVoice: Codable, Equatable, Sendable {
+    let id: String
+    let label: String
+}
+
+/// One line `sharpee preview` reads: a text to render as the message would print.
+struct PreviewRequest: Codable, Equatable, Sendable {
+    /// Given back with the answer.
+    let id: Int
+    let op: String
+    /// The value the wire's `op` always carries.
+    static let opValue = "preview"
+    let messageId: String
+    let template: String
+    /// The id of one of the catalog's voices.
+    let voice: String
+}
+
+/// The answer for a text that keeps the message's contract.
+struct PreviewRendered: Codable, Equatable, Sendable {
+    let id: Int
+    let op: String
+    /// The value the wire's `op` always carries.
+    static let opValue = "preview"
+    /// What a player would read, with the package's sample values.
+    let text: String
+    /// What the compiler would warn of.
+    let warnings: [String]
+}
+
+/// The answer for a text that breaks the contract or cannot be rendered.
+struct PreviewRefused: Codable, Equatable, Sendable {
+    let id: Int
+    let op: String
+    /// The value the wire's `op` always carries.
+    static let opValue = "preview"
+    /// Why: the compiler's own words for a broken contract, one break to a line.
+    let problem: String
+}
+
+/// The answer for a line that is no preview request.
+struct PreviewUnread: Codable, Equatable, Sendable {
+    /// The line's id, or -1 when it has none.
+    let id: Int
+    let error: String
 }
 
 /// The subset of the Story IR the native shells decode (ADR-258 D6). A member is required

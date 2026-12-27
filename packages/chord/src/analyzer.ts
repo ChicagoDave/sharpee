@@ -127,7 +127,8 @@ import { collectStoryEvents } from './story-events.js';
 import { validateIR } from './validate-ir.js';
 import { CHORD_LANGUAGE_VERSION } from './version.js';
 import { checkBrowserClassNames, PLATFORM_VOCABULARY_NAMES } from '@sharpee/text-blocks';
-import { checkMessageText } from './message-contract.js';
+import type { MessageContractTables } from './message-contract.js';
+import { checkOverrides, unknownMessageText, unusedLocaleText, type MessageOverride } from './message-overrides.js';
 import { proseRunsOf, recordProseRuns, unregisteredBrackets } from './prose-brackets.js';
 import {
   exitRoomId,
@@ -661,13 +662,23 @@ function conditionReferencesIt(cond: ConditionNode): boolean {
   }
 }
 
+/** How a story's message overrides are tested, and where they are listed (ADR-422 D11). */
+export interface OverrideCheck {
+  /** The contract to test against; the package's when left out. */
+  contracts?: MessageContractTables;
+  /** Every override found is added here, on a story with errors too. */
+  overrides?: MessageOverride[];
+}
+
 /**
  * Analyze a parsed story and build its IR.
  * @param ast parser output (may be partial when parse errors occurred)
  * @param diagnostics receives load-time gate errors
+ * @param overrideCheck the contract the story's message overrides are tested
+ *   against, and where to list them
  * @returns the IR — meaningful only when diagnostics has no errors (atomic load)
  */
-export function analyze(ast: StoryFile, diagnostics: DiagnosticBag): StoryIR {
+export function analyze(ast: StoryFile, diagnostics: DiagnosticBag, overrideCheck: OverrideCheck = {}): StoryIR {
   // ADR-360 D1: `rooms` groups become ordinary room blocks before any pass
   // runs, so every pass sees a created room exactly as a written one.
   const expansion = expandRoomGroups(ast, diagnostics);
@@ -676,7 +687,7 @@ export function analyze(ast: StoryFile, diagnostics: DiagnosticBag): StoryIR {
   // analyzer is given; without this a story with a `rooms` group would have
   // no prose to check.
   if (expansion.ast !== ast) recordProseRuns(expansion.ast, proseRunsOf(ast));
-  return new Analyzer(expansion.ast, diagnostics, expansion.origins).run();
+  return new Analyzer(expansion.ast, diagnostics, expansion.origins, overrideCheck).run();
 }
 
 
@@ -1012,6 +1023,7 @@ export class Analyzer {
     private readonly diagnostics: DiagnosticBag,
     /** The `rooms` group each created room came from (ADR-360 D1). */
     private readonly groupOrigins: ReadonlyMap<CreateDecl, RoomGroupOrigin> = new Map(),
+    private readonly overrideCheck: OverrideCheck = {},
   ) {}
 
   /** Extensions admitted by validated `use` lines (ADR-215). */
@@ -4781,26 +4793,21 @@ export class Analyzer {
       variants: decl.variants.map((v) => this.variantOf(v, true)),
       span: decl.span,
     });
-    for (const text of decl.variants) this.checkOverrideText(decl.alias, text, decl.verbatim);
+    this.checkOverrideTexts(decl);
   }
 
   /**
    * ADR-422 D11: an override's text keeps its message's contract. Each problem
-   * is reported on the marker at fault, or on the text when no marker is.
+   * is reported on the marker at fault, or on the text when no marker is. A
+   * name no message has and an unused locale are reported where they are read.
    */
-  private checkOverrideText(alias: string, text: TextValue, verbatim: boolean): void {
-    // The parser's markers carry the places in the source; the check's carry
-    // places in the joined text. The nth writing of a marker is the same in both.
-    for (const problem of checkMessageText(alias, text.text, { verbatim })) {
-      let span = text.span;
-      if (problem.marker) {
-        const { raw, start } = problem.marker;
-        const nth = text.text.slice(0, start).split(raw).length - 1;
-        span = text.markers.filter((m) => `{${m.content}}` === raw)[nth]?.span ?? text.span;
-      }
-      const code = `analysis.message-${problem.code}`;
-      if (problem.severity === 'error') this.diagnostics.error(code, problem.message, span);
-      else this.diagnostics.warning(code, problem.message, span);
+  private checkOverrideTexts(decl: OverrideMessage | OverrideMessages): void {
+    const found = checkOverrides(decl, DEFAULT_LOCALE, this.overrideCheck.contracts);
+    this.overrideCheck.overrides?.push(...found);
+    for (const { code, severity, message, span } of found.flatMap((override) => override.problems)) {
+      if (code === 'unknown-message' || code === 'locale-unused') continue;
+      if (severity === 'error') this.diagnostics.error(`analysis.message-${code}`, message, span);
+      else this.diagnostics.warning(`analysis.message-${code}`, message, span);
     }
   }
 
@@ -4809,7 +4816,7 @@ export class Analyzer {
     if (decl.locale !== DEFAULT_LOCALE) {
       this.diagnostics.warning(
         'analysis.message-locale-unused',
-        `This story plays in \`${DEFAULT_LOCALE}\`, so these overrides for \`${decl.locale}\` are never used.`,
+        unusedLocaleText(DEFAULT_LOCALE, decl.locale),
         decl.span,
       );
     }
@@ -4819,8 +4826,8 @@ export class Analyzer {
         variants: [this.variantOf(entry.value, true)],
         span: entry.span,
       });
-      this.checkOverrideText(entry.key, entry.value, false);
     }
+    this.checkOverrideTexts(decl);
   }
 
   /**
@@ -4834,7 +4841,7 @@ export class Analyzer {
     if (!MESSAGE_OVERRIDE_ALIASES.has(alias)) {
       this.diagnostics.error(
         'analysis.unknown-message-alias',
-        `\`${alias}\` is not the name of a message a story can override${this.suggestText(alias, [...MESSAGE_OVERRIDE_ALIASES])}.`,
+        unknownMessageText(alias),
         span,
       );
       return;

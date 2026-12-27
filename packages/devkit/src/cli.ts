@@ -16,6 +16,8 @@ import { CHORD_LANGUAGE_VERSION } from '@sharpee/chord';
 import { runCompose } from './commands/compose.js';
 import { runIntrospect } from './commands/introspect.js';
 import { runMessages } from './commands/messages.js';
+import { runOverrides } from './commands/overrides.js';
+import { runPreview } from './commands/preview.js';
 import { findStoryFile } from './standalone/author-game.js';
 import { platformVersion } from './standalone/init.js';
 import { resolveStory, findMonorepoRoot } from './repo.js';
@@ -51,7 +53,14 @@ Usage:
   sharpee publish [<file>.story | dir]   Build + zip a distributable browser app
   sharpee compose <file.story> [opts]    Compile a Chord story to Story IR
   sharpee introspect [dir]               Emit the IDE project manifest as JSON
-  sharpee messages                       Emit the overridable platform messages (alias + template) as JSON
+  sharpee messages                       List every message the platform prints, as JSON: its name, its text
+                                         and its variables
+  sharpee preview                        Render texts as messages would print: one JSON request to a line in,
+                                         one JSON answer to a line out
+  sharpee overrides [<file>.story | dir] [--json]
+                                         List the messages a story overrides, and check that each
+                                         override uses the variables its message has; exits 1 when
+                                         one does not
   sharpee world-index <file>.ir.json | <file>.story
                                          Derive the story's map, reach, and vocabulary gaps as JSON
   sharpee lens examinable [name|path] [--seed N] [--max-seconds N] [--all] [--json]
@@ -179,9 +188,13 @@ async function main(argv: string[]): Promise<number> {
       return 0;
     }
     case 'messages':
-      // Catalog → stdout, status → stderr (ADR-333 D4a).
+      // Catalog → stdout, status → stderr (ADR-422 D2).
       await runMessages();
       return 0;
+    case 'preview':
+      return runPreview();
+    case 'overrides':
+      return runOverrides(rest);
     case 'init-browser':
       await runInitBrowserCommand(rest);
       return 0;

@@ -9,7 +9,7 @@
  * about what a marker names.
  *
  * Public interface: MessageVariable, MessageVariableKind, MessageVariableMark,
- * MessageContractEntry, PreviewVoice, `messageVariables`.
+ * MessageContractEntry, MessagePlace, PreviewVoice, `messageVariables`.
  * Owner context: @sharpee/if-domain, the contracts the engine and the
  * language packages share.
  */
@@ -31,6 +31,14 @@ export interface MessageVariable {
 export interface PreviewVoice {
   id: string;
   label: string;
+}
+
+/** Where a message belongs in a list of a package's messages. */
+export interface MessagePlace {
+  group: string;
+  section: string;
+  /** True for a message Sharpee does not print, so that an override of it would do nothing. */
+  neverPrints?: boolean;
 }
 
 /** The mark a language package gives a variable. There is no default. */

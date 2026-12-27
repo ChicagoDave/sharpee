@@ -4,7 +4,7 @@
  * table made from the English package.
  */
 import { describe, expect, it } from 'vitest';
-import { checkMessageText, compile } from '../src';
+import { MESSAGE_CONTRACTS, NEVER_VERBS, PACKAGE_VERBS, checkMessageText, compile } from '../src';
 
 const HEADER = 'story\n  title: T\n  authors:\n    N\n  id: t\n  story-version: 0.0.1\n\ncreate Alex\n  a person\n  playable\n\nbefore the game starts\n  change the player to Alex\nend before\n\ncreate the Hall\n  a room\n\n  A hall.\n\n';
 const FIRST = HEADER.split('\n').length;
@@ -129,5 +129,49 @@ describe('checkMessageText', () => {
     const tables = { contracts: { 'taking-taken': {} }, verbs: new Set(['take']), neverVerbs: new Set(['item']) };
     expect(checkMessageText('taking-taken', '{You} {take} {the item}.')).toEqual([]);
     expect(checkMessageText('taking-taken', '{You} {take} {the item}.', { tables })).toMatchObject([{ code: 'unknown-variable', variable: 'item', marker: { raw: '{the item}', start: 13, end: 23 } }]);
+  });
+});
+
+describe('compile lists every override with what breaks it', () => {
+  const good = override('taking-taken', 'Got it.');
+  const broken = 'override message scoring-promotion, cycling\n  You are {bare rank}.\nor\n  Got {bare rnak}.\nend override\n';
+
+  it('gives each one its texts, its places and its problems', () => {
+    const { overrides, ok } = compile(HEADER + good + broken);
+    expect(ok).toBe(false);
+    expect(overrides.map((o) => [o.name, o.locale, o.written, o.strategy, o.span.line - FIRST])).toEqual([
+      ['taking-taken', 'en-US', 'block', null, 0],
+      ['scoring-promotion', 'en-US', 'block', 'cycling', 3],
+    ]);
+    expect(overrides[0].problems).toEqual([]);
+    expect(overrides[1].texts.map((t) => [t.text, t.span.line - FIRST])).toEqual([['You are {bare rank}.', 4], ['Got {bare rnak}.', 6]]);
+    expect(overrides[1].problems).toMatchObject([
+      { code: 'unknown-variable', severity: 'error', variable: 'rnak', offer: '{verbatim:rank}', span: { line: FIRST + 6, column: 7 } },
+      { code: 'missing-variable', severity: 'error', variable: 'rank' },
+    ]);
+  });
+
+  it('lists them on a story with an error of its own, and from an imported file', () => {
+    const { overrides, ok } = compile(`${HEADER}import "en-us-lang"\n\n${good}\ncreate the lamp\n  a zork\n`, {
+      importResolver: () => 'override messages en-US\n  dropping-dropped: Down it goes.\n',
+    });
+    expect(ok).toBe(false);
+    expect(overrides.map((o) => [o.name, o.written, o.span.file])).toEqual([['dropping-dropped', 'entry', 'en-us-lang.chord'], ['taking-taken', 'block', undefined]]);
+  });
+
+  it('lists a name no message has, and a line for a locale the story does not use', () => {
+    const { overrides } = compile(`${HEADER}override message taking-takn\n  Got it.\nend override\noverride messages fr-FR\n  taking-taken: Pris.\n`);
+    expect(overrides.map((o) => o.problems.map((p) => [p.severity, p.code]))).toEqual([[['error', 'unknown-message']], [['warning', 'locale-unused']]]);
+    expect(overrides[0].problems[0].message).toContain('`taking-taken`');
+  });
+
+  it('tests against another contract when it is given one', () => {
+    const source = HEADER + override('taking-taken', '{You} {take} {the item}.');
+    expect(compile(source).ok).toBe(true);
+    const messageContracts = { contracts: { ...MESSAGE_CONTRACTS, 'taking-taken': {} }, verbs: PACKAGE_VERBS, neverVerbs: NEVER_VERBS };
+    const { ok, overrides, diagnostics } = compile(source, { messageContracts });
+    expect(ok).toBe(false);
+    expect(overrides[0].problems).toMatchObject([{ code: 'unknown-variable', variable: 'item' }]);
+    expect(diagnostics.map((d) => d.code)).toEqual(['analysis.message-unknown-variable']);
   });
 });

@@ -84,11 +84,12 @@ describe('generate, on the shipped sources', () => {
     expect(actionHeadings).toEqual([...defined].sort());
     expect(written('C')).toContain('    take the item off');
 
-    const catalog: { messages: { alias: string }[] } = JSON.parse(
+    const catalog: { messages: { alias?: string }[] } = JSON.parse(
       execFileSync('node', [cli, 'messages'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }),
     );
     const aliasRows = [...written('F').matchAll(/^\| `([a-z0-9-]+)` \| /gm)].map((m) => m[1]);
-    expect(aliasRows.sort()).toEqual(catalog.messages.map((m) => m.alias).sort());
+    expect(aliasRows.sort()).toEqual(catalog.messages.flatMap((m) => m.alias ?? []).sort());
+    expect(aliasRows.length).toBeLessThan(catalog.messages.length);
 
     const registry: ChordBuild = createRequire(import.meta.url)(join(chordDist, 'index.js'));
 
@@ -154,6 +155,13 @@ describe('generate, on the shipped sources', () => {
     const counts = /Appendix F has (\d+) aliases, its source has (\d+)/.exec(refusal);
     expect(counts, refusal).not.toBeNull();
     expect(Number(counts![1]) - Number(counts![2])).toBe(1);
+    expect(readdirSync(out)).toEqual([]);
+  });
+
+  it('refuses, and writes nothing, when the CLI prints another version of the message list', () => {
+    const old = join(scratch, 'cli.js');
+    writeFileSync(old, "console.log(process.argv[2] === 'messages' ? JSON.stringify({ schemaVersion: 1, locale: 'en-US', messages: [] }) : 'old');\n");
+    expect(() => generator.generate({ chord: chordDist, cli: old, out })).toThrow(/printed schema 1, and this script reads 2/);
     expect(readdirSync(out)).toEqual([]);
   });
 

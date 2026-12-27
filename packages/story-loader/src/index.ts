@@ -33,6 +33,8 @@ export { EVENT_TRIGGERS, EVENT_PAYLOAD_FIELDS, REGION_EVENT_TRIGGERS, LISTENER_E
 export { ChordDataTrait, ChordDetailTrait, ChordStory, createStory, StoryLoaderOptions } from './loader.js';
 export { Evaluator, EvalContext } from './evaluator.js';
 export { ChordRuntime, ChordBehaviorTrait } from './runtime.js';
+/** `{br}` as a line break, for a tool that shows a text as it prints (`sharpee preview`). */
+export { withLineBreaks } from './text.js';
 export { PHRASEBOOK_DATA } from './phrasebook-data.js';
 export type { PhrasebookData } from './phrasebook-data.js';
 export {

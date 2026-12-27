@@ -268,3 +268,28 @@ describe('the world-index document (ADR-321)', () => {
     expect(csharp.source).toContain('IReadOnlyDictionary<string, EntityDeclaration> Declarations');
   });
 });
+
+describe('the messages of a language package, and a story\u2019s overrides (ADR-422)', () => {
+  const model = buildProtocolModel(root, PROTOCOL_SPEC);
+  const fieldsOf = (name: string): string[] => {
+    const decl = model.decls.find((d) => d.name === name && !d.nestUnder);
+    if (!decl || decl.kind !== 'struct') throw new Error(`no struct ${name} in the model`);
+    return decl.fields.map((f) => f.name);
+  };
+
+  it('carries each message with its place and its contract', () => {
+    expect(fieldsOf('MessageCatalogEntry')).toEqual(['id', 'alias', 'group', 'section', 'template', 'variables', 'neverPrints']);
+    expect(fieldsOf('MessageVariable')).toEqual(['name', 'kind', 'required']);
+  });
+
+  it('gives compose\u2019s override everything the list\u2019s has, and what an editor needs', () => {
+    expect(fieldsOf('ComposeOverride')).toEqual([...fieldsOf('OverrideReport'), 'written', 'strategy', 'verbatim', 'conditional', 'texts', 'span']);
+    expect(fieldsOf('ComposeJsonPayload')).toContain('overrides');
+  });
+
+  it('emits the versions and the preview\u2019s fixed word as constants', () => {
+    const [, csharp] = generateProtocolSources(root);
+    expect(csharp.source).toContain('public const string OpValue = "preview";');
+    expect(csharp.source).toMatch(/record MessageCatalog\n[\s\S]*?SchemaVersionValue = 2;/);
+  });
+});
