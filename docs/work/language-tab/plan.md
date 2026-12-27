@@ -204,8 +204,8 @@
 - **Files**: `tools/ide/PaneHost/Shell/PhraseListFile.cs` (new), `tools/ide/PaneHost/Shell/PhraseImportSummary.cs` (new), `tools/ide/PaneHost.Tests/PhraseListFileRealPathTests.cs` (new), `tools/ide/PaneHost/Shell/`, `tools/ide/PaneHost.Tests/`, `test-stories/typesetter/`
 - **Exit state**: Every criterion listed passes under `dotnet test`. An import of an unedited export makes no transaction. One undo restores every file after an import. No previously passing PaneHost test fails.
 - **Demonstration**: `dotnet test tools/ide/PaneHost.Tests --filter PhraseListFile` passes with the real-path variables set. In AC-16 the imported story compiles, a real play prints all three texts, and one undo restores every file. The full PaneHost suite's count is recorded on the Demonstrated line.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-26)
+- **Demonstrated**: 2026-12-26, session 0f0f65. The full PaneHost suite passed 1,439 of 1,439 with the three real-path variables set, in 15 parallel parts that ended at 23:54:12; it was 1,416 before the phase. The 23 new tests are `PhraseListFileRealPathTests`, which cover AC-14, AC-15, AC-16, AC-20, AC-21, AC-22 and the export half of AC-23. In the AC-16 test the imported story checks clean, a real play prints all three texts, and one undo restores both files. The import plan is in a file of its own, `PhraseImport.cs`, and the window's part is in `ShellWindow.LanguageList.cs`. Not shown: the Export and Import buttons' system file dialogs, which cannot be worked headless. [verified: saved `dotnet test` output of 2026-12-26 read by the summary writer: 15 parts, 1,439 passed and none failed, the first ending 23:51:29 and the last 23:54:12, after the last code or test edit at 23:51:18]
+- **Status**: DONE
 
 ### Phase 9: Documentation: the guide, Chord Ava's pages, the book as ruled, and the release note
 - **Tier**: Medium
@@ -225,7 +225,7 @@
 - **Exit state**: Every Chord example on the changed pages compiles with the real compiler. The website builds clean. The book builds clean if R-7 changed it. Every statement about the contract on these pages matches what the compiler and `sharpee overrides` do.
 - **Demonstration**: `pnpm test:scripts` passes, including the check that compiles the guide's and the book's Chord snippets. The website's production build completes with no error. If R-7 changed the book, `./scripts/build-book.sh chord-v4.4.0 html` (or the edition R-7 names) completes clean. The Demonstrated line names each build run.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-26)
 
 ### Phase 10: Language phase for the tab's text, the compiler's and the tool's messages, and the documentation
 - **Tier**: Medium

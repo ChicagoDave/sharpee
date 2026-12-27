@@ -18,6 +18,8 @@
 // RunToolchainAsync, which saves every open file first. It names the files that hold overrides
 // and are not saved, because those were not tested as the editor has them.
 //
+// Exporting and importing the whole list is in ShellWindow.LanguageList.cs.
+//
 // Public interface (internal, the route tests' seam): Overrides, KeepOverrideAsync,
 // UndoOverrideAsync, AddOverridesImportAsync, CheckOverridesAsync, LanguageEditsSettledAsync.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
@@ -57,6 +59,8 @@ public partial class ShellWindow
         pane.UndoRequested += row => Begin(UndoOverrideAsync(row, SayInReport));
         pane.AddImport.Click += (_, _) => Begin(AddOverridesImportAsync(SayInReport));
         pane.Check.Click += (_, _) => Begin(CheckOverridesAsync());
+        pane.Export.Click += (_, _) => Begin(ExportPhrasesAsync());
+        pane.Import.Click += (_, _) => Begin(ImportPhrasesAsync());
 
         void Begin(Task asked) => _languageEdits = Task.WhenAll(_languageEdits, asked);
     }

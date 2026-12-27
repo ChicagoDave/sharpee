@@ -1,7 +1,7 @@
 # Test set: typesetter
 
 **Carries**: OB-112 to OB-126
-**Read by**: `packages/story-loader/tests/override-reach.test.ts`; `packages/devkit/tests/overrides.test.ts`; `tools/ide/PaneHost.Tests/LanguageTabEditRealPathTests.cs` (with the copies under `seeded/`)
+**Read by**: `packages/story-loader/tests/override-reach.test.ts`; `packages/devkit/tests/overrides.test.ts`; `tools/ide/PaneHost.Tests/LanguageTabEditRealPathTests.cs` and `PhraseListFileRealPathTests.cs` (with the copies under `seeded/`)
 **Seed**: 7
 
 ## Obligations

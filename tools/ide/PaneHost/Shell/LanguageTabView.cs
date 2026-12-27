@@ -25,7 +25,7 @@
 // Public interface: LanguageTabView (LoadStory, LoadPackage, LoadOverrides, ShowNoPackage,
 // ShowPreviews, ShowNoPreviews, ShowOverridePreviews, ShowTyped, Say, Kept, ShowReport, ForgetStory,
 // Refill, Redraw, JumpTo, Package, Voice, Rows, Search, Filter, Jump, Voices, Summary, Check,
-// Notice, AddImport, Report, and the events the window answers); LanguageFilter; LanguageText;
+// Export, Import, Notice, AddImport, Report, and the events the window answers); LanguageFilter; LanguageText;
 // LanguageReportLine; LanguageRow and its kinds.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
@@ -284,6 +284,12 @@ internal sealed class LanguageTabView : DockPanel
 
         Check = Pushable("Check Overrides");
         ToolTip.SetTip(Check, "Test the overrides in your saved files");
+        Export = Pushable("Export…");
+        ToolTip.SetTip(Export, "Write every phrase to a CSV or JSON file");
+        AutomationProperties.SetName(Export, "Export the list of phrases");
+        Import = Pushable("Import…");
+        ToolTip.SetTip(Import, "Change your story’s overrides to match a file you exported and edited");
+        AutomationProperties.SetName(Import, "Import a list of phrases");
         AddImport = Pushable("Add the Import Line");
         _notice = new Border
         {
@@ -308,7 +314,7 @@ internal sealed class LanguageTabView : DockPanel
         _summary.Margin = new Thickness(10, 0, 0, 0);
         top.Children.Add(_summary);
         top.Children.Add(Search);
-        var pickers = new WrapPanel { Margin = new Thickness(8, 2, 8, 6), Children = { Filter, Jump, Voices, Check } };
+        var pickers = new WrapPanel { Margin = new Thickness(8, 2, 8, 6), Children = { Filter, Jump, Voices, Check, Export, Import } };
 
         _list = new ItemsControl
         {
@@ -344,6 +350,12 @@ internal sealed class LanguageTabView : DockPanel
 
     /// <summary>The button that tests the saved overrides.</summary>
     public Button Check { get; }
+
+    /// <summary>The button that writes the whole list to a file.</summary>
+    public Button Export { get; }
+
+    /// <summary>The button that makes the story's overrides match a file.</summary>
+    public Button Import { get; }
 
     /// <summary>The button that adds the import line; it shows with <see cref="Notice"/>.</summary>
     public Button AddImport { get; }
@@ -575,7 +587,7 @@ internal sealed class LanguageTabView : DockPanel
     public void Refill()
     {
         var size = FontPreference.PanelSize;
-        foreach (var control in new TemplatedControl[] { Search, Filter, Jump, Voices, Check, AddImport })
+        foreach (var control in new TemplatedControl[] { Search, Filter, Jump, Voices, Check, Export, Import, AddImport })
         {
             control.FontSize = size;
             control.FontFamily = FontPreference.PanelFamily;
@@ -585,7 +597,7 @@ internal sealed class LanguageTabView : DockPanel
         _summary.Foreground = ThemeTokens.ForegroundDim;
         _summary.Text = Package is { } package ? $"{package.LanguageName}, {package.Messages.Count:N0} phrases" : "";
         Voices.IsVisible = Package?.Voices.Count > 0;
-        Check.IsVisible = Package is not null;
+        Check.IsVisible = Export.IsVisible = Import.IsVisible = Package is not null;
         _noticeText.FontSize = size;
         _noticeText.FontFamily = FontPreference.PanelFamily;
         _noticeText.Foreground = ThemeTokens.Foreground;

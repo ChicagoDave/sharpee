@@ -13,7 +13,7 @@
 // are not kept: Chord drops them.
 //
 // Public interface: OverrideText (ForEditing, ToSourceLines, AsSource, Kept), OverrideSourceEdit
-// (Write, ChangeText, Remove, AddImport).
+// (Write, ChangeText, Remove, RemoveAll, AddImport). PhraseImport.cs shares Block and Gap.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text.RegularExpressions;
@@ -138,29 +138,66 @@ internal static class OverrideSourceEdit
     public static PhraseEdit Remove(ComposeOverride of, IReadOnlyList<ComposeOverride> all, Func<string?, PhraseSource?> source)
     {
         if (source(of.Span.File) is not { } file) return PhraseEdit.Refused(Outside(of));
-        var map = new PhraseSourceEdit.LineMap(file.Text);
-        var (first, last) = (of.Span.Line, of.Span.EndLine);
-        if (first < 1 || last > map.Count) return PhraseEdit.Refused(JustChanged(file));
+        return RemoveAll(new[] { of }, all, source) is [var removal]
+            ? new PhraseEdit(removal with { Name = $"undo the override of {of.Name}" }, null)
+            : PhraseEdit.Refused(JustChanged(file));
+    }
 
-        if (of.Written == OverrideWritten.Entry)
+    /// <summary>
+    /// Takes several overrides out together. A block of `override messages` goes when every one
+    /// of its lines does. An override in a file that cannot be changed here, or whose place is
+    /// not in the file's text, is left where it is.
+    /// </summary>
+    /// <param name="leaving">The overrides, from the last check.</param>
+    /// <param name="all">Every override of that check, whatever its locale.</param>
+    /// <param name="source">The file a span names with the text the check read; null when it cannot be changed here.</param>
+    /// <returns>One transaction for each file that changes.</returns>
+    public static IReadOnlyList<SourceTransaction> RemoveAll(IReadOnlyList<ComposeOverride> leaving, IReadOnlyList<ComposeOverride> all,
+        Func<string?, PhraseSource?> source)
+    {
+        var made = new List<SourceTransaction>();
+        foreach (var its in leaving.GroupBy(o => o.Span.File))
         {
-            var header = PhraseSourceEdit.HeaderLine(map, first);
-            if (header < 1) return PhraseEdit.Refused(JustChanged(file));
-            var alone = !all.Any(o => !ReferenceEquals(o, of) && o.Written == OverrideWritten.Entry && o.Span.File == of.Span.File
-                                      && PhraseSourceEdit.HeaderLine(map, o.Span.Line) == header);
-            if (alone) first = header;
-        }
+            if (source(its.Key) is not { } file) continue;
+            var map = new PhraseSourceEdit.LineMap(file.Text);
+            var going = its.ToHashSet(ReferenceEqualityComparer.Instance);
+            bool Blank(int line) => map.Line(line).Trim().Length == 0;
 
-        // It goes with the blank lines on one side of it, so one gap is left where there were two.
-        bool Blank(int line) => map.Line(line).Trim().Length == 0;
-        var (above, below) = (first - 1, last + 1);
-        while (above >= 1 && Blank(above)) above--;
-        while (below <= map.Count && Blank(below)) below++;
-        var from = below > map.Count && above >= 1 ? map.Start(above + 1) : map.Start(first);
-        var to = below > map.Count ? file.Text.Length
-            : above == 0 || above < first - 1 ? map.Start(below)
-            : map.Start(last + 1);
-        return One($"undo the override of {of.Name}", file, from, to - from, "");
+            // The lines that go. Two overrides with only blank lines between them go as one.
+            var runs = new List<(int First, int Last)>();
+            foreach (var of in its.OrderBy(o => o.Span.Line))
+            {
+                var (first, last) = (of.Span.Line, of.Span.EndLine);
+                if (first < 1 || last > map.Count) continue;
+                if (of.Written == OverrideWritten.Entry)
+                {
+                    var header = PhraseSourceEdit.HeaderLine(map, first);
+                    if (header < 1) continue;
+                    var stays = all.Any(o => !going.Contains(o) && o.Written == OverrideWritten.Entry && o.Span.File == its.Key
+                                             && PhraseSourceEdit.HeaderLine(map, o.Span.Line) == header);
+                    if (!stays) first = header;
+                }
+                if (runs.Count > 0 && Enumerable.Range(runs[^1].Last + 1, Math.Max(0, first - runs[^1].Last - 1)).All(Blank))
+                    runs[^1] = (Math.Min(runs[^1].First, first), last);
+                else runs.Add((first, last));
+            }
+            if (runs.Count == 0) continue;
+
+            // Each goes with the blank lines on one side of it, so one gap is left where there were two.
+            var changes = runs.Select(run =>
+            {
+                var (above, below) = (run.First - 1, run.Last + 1);
+                while (above >= 1 && Blank(above)) above--;
+                while (below <= map.Count && Blank(below)) below++;
+                var from = below > map.Count && above >= 1 ? map.Start(above + 1) : map.Start(run.First);
+                var to = below > map.Count ? file.Text.Length
+                    : above == 0 || above < run.First - 1 ? map.Start(below)
+                    : map.Start(run.Last + 1);
+                return new SourceChange(file.Path, from, to - from, "");
+            }).ToArray();
+            made.Add(new SourceTransaction("undo overrides", changes, new Dictionary<string, string> { [file.Path] = file.Text }));
+        }
+        return made;
     }
 
     /// <summary>Adds the line that imports the file at the end of the story file.</summary>
@@ -182,10 +219,11 @@ internal static class OverrideSourceEdit
         return One(what, story, story.Text.Length, 0, line).Transaction!;
     }
 
-    private static string Block(string name, string text, string nl) => $"override message {name}{nl}  {text}{nl}end override{nl}";
+    /// <summary>An `override message` block of one text.</summary>
+    internal static string Block(string name, string text, string nl) => $"override message {name}{nl}  {text}{nl}end override{nl}";
 
     /// <summary>What goes between a file's last line and a declaration written after it: one blank line.</summary>
-    private static string Gap(string text, string nl) =>
+    internal static string Gap(string text, string nl) =>
         text.Length == 0 || text.EndsWith("\n\n", StringComparison.Ordinal) || text.EndsWith("\n\r\n", StringComparison.Ordinal) ? ""
         : text.EndsWith('\n') ? nl
         : nl + nl;
