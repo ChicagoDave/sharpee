@@ -54,7 +54,7 @@ public partial class ShellWindow
         if (picked.FirstOrDefault()?.TryGetLocalPath() is { } path) await ImportPhrasesFromAsync(path);
     }
 
-    /// <summary>Writes every phrase of the package, with the text the story uses, as the editor holds it.</summary>
+    /// <summary>Writes every phrase of the package that a story can override, with the text the story uses, as the editor holds it.</summary>
     /// <param name="path">Where the file goes; `.json` makes it JSON, and any other name CSV.</param>
     /// <returns>True when the file was written.</returns>
     internal async Task<bool> ExportPhrasesToAsync(string path)

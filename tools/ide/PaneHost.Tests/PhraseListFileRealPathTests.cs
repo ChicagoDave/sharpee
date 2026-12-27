@@ -94,7 +94,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
     // ── Exporting ───────────────────────────────────────────────────────────
 
     [Fact] // AC-14
-    public Task an_export_has_every_message_with_the_text_the_story_uses_and_changes_no_source() => WithScene("typed-in-story", async scene =>
+    public Task an_export_has_every_message_that_can_be_overridden_with_the_text_the_story_uses_and_changes_no_source() => WithScene("typed-in-story", async scene =>
     {
         // An unsaved edit is in it.
         await scene.Keep("closing-closed", "Shut.");
@@ -107,14 +107,20 @@ public sealed class PhraseListFileRealPathTests : IDisposable
             ["taking-taken"] = "Yours now.", ["waiting-time-passes"] = "Tick.", ["dropping-dropped"] = "Down it goes.",
             ["opening-opened"] = "Open.", ["closing-closed"] = "Shut.",
         };
-        var expected = messages.RootElement.GetProperty("messages").EnumerateArray().Select(m =>
+        var expected = messages.RootElement.GetProperty("messages").EnumerateArray().Where(m => m.TryGetProperty("alias", out _)).Select(m =>
         {
-            var name = (m.TryGetProperty("alias", out var alias) ? alias : m.GetProperty("id")).GetString()!;
+            var name = m.GetProperty("alias").GetString()!;
             var original = m.GetProperty("template").GetString()!;
             return new PhraseListEntry(name, m.GetProperty("group").GetString()!, m.GetProperty("section").GetString()!, original, theirs.GetValueOrDefault(name, original));
         }).ToArray();
 
+        // The package has messages with no name, and none of them is in the list.
+        var nameless = messages.RootElement.GetProperty("messages").EnumerateArray()
+            .Where(m => !m.TryGetProperty("alias", out _)).Select(m => m.GetProperty("id").GetString()!).ToHashSet();
+        Assert.NotEmpty(nameless);
+
         var list = await Exported(scene);
+        Assert.DoesNotContain(list["phrases"]!.AsArray(), p => nameless.Contains((string)p!["name"]!));
         Assert.Equal(("sharpee-phrases", 1, "en-US"), ((string)list["format"]!, (int)list["version"]!, (string)list["language"]!));
         Assert.Equal(expected, list["phrases"]!.AsArray().Select(p => new PhraseListEntry(
             (string)p!["name"]!, (string)p["group"]!, (string)p["section"]!, (string)p["original"]!, (string)p["text"]!)));
@@ -494,7 +500,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
     });
 
     [Fact]
-    public Task every_phrase_of_the_package_can_be_changed_in_one_import() => WithScene(null, async scene =>
+    public Task every_phrase_in_an_export_can_be_changed_in_one_import() => WithScene(null, async scene =>
     {
         var story = scene.StoryText;
         var list = await Exported(scene);
@@ -504,8 +510,7 @@ public sealed class PhraseListFileRealPathTests : IDisposable
         var (lines, _, changed) = await Import(scene, Saved(list));
 
         Assert.True(changed, Said(scene));
-        // The ones with no name are skipped, and nothing else is.
-        Assert.Contains($"{scene.Tab.Package.Messages.Count - named} phrases in the file will be skipped:", lines);
+        Assert.DoesNotContain(lines, line => line.Contains("will be skipped"));
         Assert.Equal(named, scene.Window.Overrides!.All.Count);
         await scene.Undo();
         Assert.Equal(story, scene.StoryText);

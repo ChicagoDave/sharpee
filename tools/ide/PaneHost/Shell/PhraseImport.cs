@@ -73,14 +73,14 @@ internal sealed record PhraseImportDraft(
 /// <summary>Works an import out.</summary>
 internal static class PhraseImport
 {
-    /// <summary>The list an export writes: every message, with the text the story uses.</summary>
+    /// <summary>The list an export writes: every message a story can override, with the text the story uses. One with no name cannot be overridden, so it is left out.</summary>
     /// <param name="package">The package.</param>
     /// <param name="overrides">What the story overrides.</param>
     public static IReadOnlyList<PhraseListEntry> Export(MessageCatalog package, StoryOverrides overrides)
     {
         var by = ByName(package, overrides);
-        return package.Messages.Select(m => new PhraseListEntry(
-            m.Alias ?? m.Id, m.Group, m.Section, m.Template, TextNow(m, by.GetValueOrDefault(m.Alias ?? "")))).ToArray();
+        return package.Messages.Where(m => m.Alias is not null).Select(m => new PhraseListEntry(
+            m.Alias!, m.Group, m.Section, m.Template, TextNow(m, by.GetValueOrDefault(m.Alias!)))).ToArray();
     }
 
     /// <summary>Works out what a file's entries ask for, before the compiler has seen any of it.</summary>

@@ -285,7 +285,7 @@ internal sealed class LanguageTabView : DockPanel
         Check = Pushable("Check Overrides");
         ToolTip.SetTip(Check, "Test the overrides in your saved files");
         Export = Pushable("Export…");
-        ToolTip.SetTip(Export, "Write every phrase to a CSV or JSON file");
+        ToolTip.SetTip(Export, "Write every phrase you can override to a CSV or JSON file");
         AutomationProperties.SetName(Export, "Export the list of phrases");
         Import = Pushable("Import…");
         ToolTip.SetTip(Import, "Change your story’s overrides to match a file you exported and edited");
