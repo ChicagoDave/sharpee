@@ -6,6 +6,7 @@
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 
 namespace PaneHost.Hosting;
@@ -28,6 +29,9 @@ public sealed class BrowserHostServices : IHostServices
     public Task<int> RunAsync(string executable, IReadOnlyList<string> arguments, string? workingDirectory,
         Action<string> onStdoutLine, Action<string> onStderrLine, CancellationToken cancellation)
         => throw new PlatformNotSupportedException($"RunAsync: {Reason}");
+
+    public ProcessStartInfo StartInfo(string executable, IReadOnlyList<string> arguments)
+        => throw new PlatformNotSupportedException($"StartInfo: {Reason}");
 
     public string ReadAllText(string path)
         => throw new PlatformNotSupportedException($"ReadAllText: {Reason}");

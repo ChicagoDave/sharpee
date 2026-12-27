@@ -156,8 +156,8 @@
 - **Files**: `tools/ide/PaneHost/Shell/ShellWindow.axaml.cs`, `tools/ide/PaneHost/Shell/LanguageCatalog.cs` (new), `tools/ide/PaneHost/Hosting/PhrasePreviewService.cs` (new), `tools/ide/PaneHost/Shell/LanguageTabView.cs` (new), `tools/ide/PaneHost/Shell/ShellWindow.Language.cs` (new), `tools/ide/PaneHost.Tests/LanguageTabRealPathTests.cs` (new), `tools/ide/PaneHost/Shell/`, `tools/ide/PaneHost/Hosting/`, `tools/ide/PaneHost.Tests/`
 - **Exit state**: AC-3, AC-6, AC-7, AC-19 and AC-31 pass under `dotnet test` with the real toolchain. No previously passing PaneHost test fails.
 - **Demonstration**: `dotnet test tools/ide/PaneHost.Tests --filter LanguageTab` passes, with the real-path variables set and the toolchain restaged from this plan's packages. The full PaneHost suite then runs, and its pass count is recorded on the Demonstrated line beside the count before the phase.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-26)
+- **Demonstrated**: 2026-12-26, session 08c82b. With the toolchain restaged from this plan's packages and the three real-path variables set, `dotnet test tools/ide/PaneHost.Tests --filter LanguageTab` passed 31 of 31, AC-3, AC-6, AC-7, AC-19 and AC-31 among them. The full suite, run in parts that together name every test, passed 1,383 of 1,383; before the phase it passed 1,352 of 1,352. Four existing test files changed to match: three for the eight work tabs, and one whose recording host that gained `StartInfo`. The tab's texts are read-only until Phase 7. [verified: saved `dotnet test` output, 2026-12-26: filter LanguageTab 31 of 31 at 20:42; six parts 139, 151, 811, 102, 88 and 92 passed, 1,383 in all with none failed, 20:44 to 20:46, after the last code edit at 20:42:02; before the phase 1,352 of 1,352 at 20:08]
+- **Status**: DONE
 
 ### Phase 7: Editing in the Language tab: overrides in the imported file, Undo Override, Check Overrides
 - **Tier**: Large
@@ -182,7 +182,7 @@
 - **Exit state**: Every criterion listed passes under `dotnet test` with the real toolchain. Every edit kind has a test that composes the edited story with the real compiler and reads the result back. One undo restores every file after each transaction. No previously passing PaneHost test fails.
 - **Demonstration**: `dotnet test tools/ide/PaneHost.Tests --filter LanguageTabEdit` passes with the real-path variables set. In AC-8 the edited story compiles and a real play prints the new text, and one undo removes the file, the import line and the mark. The full PaneHost suite's count is recorded on the Demonstrated line.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-26)
 
 ### Phase 8: Exporting and importing the whole phrase list (D9, D10)
 - **Tier**: Large

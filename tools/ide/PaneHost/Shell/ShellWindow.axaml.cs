@@ -14,8 +14,8 @@
 //
 // ITS PARTS: chrome band, the editor over its tab bar, one right-hand column, and a status
 // bar (ADR-411 D1, D2). The column is three groups (ShellWindow.RightColumn.cs): Project
-// and Index (ShellWindow.TopGroup.cs); the work tabs Play, Tests, World, Phrases, Build, Docs and
-// Publish, the real web panes and the World map among them; and the report group
+// and Index (ShellWindow.TopGroup.cs); the work tabs Play, Tests, World, Phrases, Language, Build,
+// Docs and Publish, the real web panes and the World map among them; and the report group
 // (ShellWindow.ReportGroup.cs). It began as a mirror of MainWindow.swift; the rail, the
 // left pane and the bottom panel that mirror had are gone.
 //
@@ -281,6 +281,7 @@ public partial class ShellWindow : Window
         Editor.TextArea.Caret.PositionChanged += (_, _) => RefreshBracketMatch();
         WireReveal();
         WirePhrases();
+        WireLanguage();
         WirePhraseTypeAhead();
         WireEditCheck();
 
@@ -642,6 +643,7 @@ public partial class ShellWindow : Window
         _lexer?.Dispose();
         _lexer = null;
         StopCompletion();
+        StopLanguage();
         base.OnClosed(e);
     }
 
@@ -2852,7 +2854,7 @@ public partial class ShellWindow : Window
     /// (<see cref="TopTab"/>). A game error is explained in the report group's Game errors
     /// tab (ADR-411 D6).
     /// </summary>
-    internal enum RightTab { Play, Tests, World, Phrases, Build, Docs, Publish }
+    internal enum RightTab { Play, Tests, World, Phrases, Language, Build, Docs, Publish }
 
     /// <summary>Total page→host messages received this run, across all handlers.</summary>
     private int PaneMessageCount => _paneMessages.Values.Sum();
@@ -2875,6 +2877,8 @@ public partial class ShellWindow : Window
         DocsWeb.IsVisible = tab == RightTab.Docs;
         WorldPane.IsVisible = tab == RightTab.World;
         PhrasesHost.IsVisible = tab == RightTab.Phrases;
+        LanguageHost.IsVisible = tab == RightTab.Language;
+        if (tab == RightTab.Language) StartLanguage();
         _rightTab = tab;
         PersistLayout();
         return Task.CompletedTask;

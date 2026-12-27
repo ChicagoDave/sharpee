@@ -94,9 +94,48 @@ public sealed class NativeHostServices : IHostServices
         Action<string> onStderrLine,
         CancellationToken cancellation)
     {
+        var start = StartInfoFor(executable, arguments);
+        start.WorkingDirectory = workingDirectory ?? string.Empty;
+
+        using var process = new Process { StartInfo = start, EnableRaisingEvents = true };
+        process.OutputDataReceived += (_, e) => { if (e.Data is not null) onStdoutLine(e.Data); };
+        process.ErrorDataReceived += (_, e) => { if (e.Data is not null) onStderrLine(e.Data); };
+
+        if (!process.Start())
+            throw new InvalidOperationException($"Process.Start returned false for {executable}");
+
+        process.BeginOutputReadLine();
+        process.BeginErrorReadLine();
+
+        using var registration = cancellation.Register(() =>
+        {
+            try { if (!process.HasExited) process.Kill(entireProcessTree: true); } catch { /* already gone */ }
+        });
+
+        await process.WaitForExitAsync(cancellation).ConfigureAwait(false);
+        // A token that fired while the process was still starting kills it in the
+        // registration above, and WaitForExitAsync does not look at the token for a
+        // process that has already exited. A killed process's exit code is not a result.
+        cancellation.ThrowIfCancellationRequested();
+        return process.ExitCode;
+    }
+
+    /// <inheritdoc />
+    /// <exception cref="ArgumentException">A Windows batch invocation carried an argument the command processor cannot receive intact.</exception>
+    public ProcessStartInfo StartInfo(string executable, IReadOnlyList<string> arguments)
+    {
+        var start = StartInfoFor(executable, arguments);
+        start.RedirectStandardInput = true;
+        // No byte order mark: the first line written must be the reader's first line.
+        start.StandardInputEncoding = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+        return start;
+    }
+
+    /// <summary>The spawn rules every process this host starts shares.</summary>
+    private ProcessStartInfo StartInfoFor(string executable, IReadOnlyList<string> arguments)
+    {
         var start = new ProcessStartInfo
         {
-            WorkingDirectory = workingDirectory ?? string.Empty,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             // The toolchain writes UTF-8. Left unset, Windows decodes the pipes in the
@@ -122,28 +161,7 @@ public sealed class NativeHostServices : IHostServices
             start.FileName = executable;
             foreach (var argument in arguments) start.ArgumentList.Add(argument);
         }
-
-        using var process = new Process { StartInfo = start, EnableRaisingEvents = true };
-        process.OutputDataReceived += (_, e) => { if (e.Data is not null) onStdoutLine(e.Data); };
-        process.ErrorDataReceived += (_, e) => { if (e.Data is not null) onStderrLine(e.Data); };
-
-        if (!process.Start())
-            throw new InvalidOperationException($"Process.Start returned false for {executable}");
-
-        process.BeginOutputReadLine();
-        process.BeginErrorReadLine();
-
-        using var registration = cancellation.Register(() =>
-        {
-            try { if (!process.HasExited) process.Kill(entireProcessTree: true); } catch { /* already gone */ }
-        });
-
-        await process.WaitForExitAsync(cancellation).ConfigureAwait(false);
-        // A token that fired while the process was still starting kills it in the
-        // registration above, and WaitForExitAsync does not look at the token for a
-        // process that has already exited. A killed process's exit code is not a result.
-        cancellation.ThrowIfCancellationRequested();
-        return process.ExitCode;
+        return start;
     }
 
     public string ReadAllText(string path) => File.ReadAllText(path);

@@ -1,6 +1,6 @@
 // The window as the editor and one right-hand column (ADR-411 D1, D2; AC-1 and AC-2),
 // driven on the real ShellWindow under headless Avalonia: no rail, no left pane and no
-// bottom panel; three groups top to bottom; the six work tabs in order; the top group's
+// bottom panel; three groups top to bottom; the eight work tabs in order; the top group's
 // two tabs and its fold; and the editor in view whichever tab is selected.
 //
 // AC-1's "every report tab" covers Problems, Test run, and Game errors once there is one.
@@ -132,7 +132,7 @@ public sealed class RightColumnRouteTests : IDisposable
                 Assert.True(window.Editor.Bounds.Height > 0, $"the editor has no height with {when}");
             }
 
-            var panes = new Control[] { window.PlayWeb, window.TestingWeb, window.WorldPane, window.PhrasesHost, window.BuildLog, window.DocsWeb, window.PublishPane };
+            var panes = new Control[] { window.PlayWeb, window.TestingWeb, window.WorldPane, window.PhrasesHost, window.LanguageHost, window.BuildLog, window.DocsWeb, window.PublishPane };
             foreach (var tab in Enum.GetValues<ShellWindow.RightTab>())
             {
                 window.RightTabs.ActiveIndex = (int)tab;
@@ -166,7 +166,7 @@ public sealed class RightColumnRouteTests : IDisposable
     // ── AC-2: three groups, the work tabs in order, the folds, the half split ──
 
     [Fact]
-    public Task the_column_holds_three_groups_top_to_bottom_with_the_seven_work_tabs_in_order() =>
+    public Task the_column_holds_three_groups_top_to_bottom_with_the_eight_work_tabs_in_order() =>
         HeadlessShell.RunAsync(() =>
         {
             var window = Window();
@@ -194,7 +194,7 @@ public sealed class RightColumnRouteTests : IDisposable
             Assert.Same(window.ReportGroup, window.ReportTabs.Parent);
 
             Assert.Equal(new[] { "Project", "Index" }, window.TopTabs.Tabs);
-            Assert.Equal(new[] { "Play", "Tests", "World", "Phrases", "Build", "Docs", "Publish" }, window.RightTabs.Tabs);
+            Assert.Equal(new[] { "Play", "Tests", "World", "Phrases", "Language", "Build", "Docs", "Publish" }, window.RightTabs.Tabs);
             Assert.Equal(new[] { "Problems", "Test run" }, window.ReportTabs.Tabs);
             Assert.DoesNotContain("Diagnosis", window.RightTabs.Tabs);
             Assert.DoesNotContain("Index", window.RightTabs.Tabs);

@@ -11,6 +11,8 @@
 // Owner context: tools/ide — the Avalonia desktop head. Ported from the O6
 // evaluation spike 2026-09-16; the evidence for its shape is that evaluation's record.
 
+using System.Diagnostics;
+
 namespace PaneHost.Hosting;
 
 /// <summary>Host capabilities the app consumes without knowing which host it is in.</summary>
@@ -55,6 +57,16 @@ public interface IHostServices
         Action<string> onStdoutLine,
         Action<string> onStderrLine,
         CancellationToken cancellation);
+
+    /// <summary>
+    /// How this host starts a process, for a caller that keeps one running and speaks to it
+    /// (PhrasePreviewService): the same PATH and the same batch-file rule as
+    /// <see cref="RunAsync"/>, with every pipe redirected as UTF-8. Nothing is started here.
+    /// Throws PlatformNotSupportedException in the browser.
+    /// </summary>
+    /// <param name="executable">The program, usually <see cref="ToolchainShim"/>.</param>
+    /// <param name="arguments">Its arguments.</param>
+    ProcessStartInfo StartInfo(string executable, IReadOnlyList<string> arguments);
 
     /// <summary>Reads a UTF-8 text file. Throws PlatformNotSupportedException in the browser.</summary>
     string ReadAllText(string path);

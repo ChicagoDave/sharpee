@@ -124,7 +124,8 @@
                 <GridSplitter x:Name="TopSplitter" Grid.Row="1" Classes="horizontal" />
 
                 <!--
-                  THE WORK TABS: Play, Tests, World, Phrases, Build, Docs, Publish (ADR-411 D2).
+                  THE WORK TABS: Play, Tests, World, Phrases, Language, Build, Docs, Publish
+                  (ADR-411 D2; ADR-422 D1).
 
                   ONE VIEW PER PANE, not one view re-navigated. Switching tabs used to
                   navigate a single web view, so coming back to Tests reloaded the page
@@ -151,6 +152,8 @@
                       the grid is internal, and the same control is hosted in the Phrases window.
                     -->
                     <Panel x:Name="PhrasesHost" IsVisible="False" />
+                    <!-- The Language tab (LanguageTabView.cs), added by the window's code as the grid is. -->
+                    <Panel x:Name="LanguageHost" IsVisible="False" />
                     <!--
                       The World tab's two sub-panes (ADR-411 D7): Map, and Research — the
                       questions an author asks of the story, with the list behind each

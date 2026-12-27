@@ -51,6 +51,8 @@ public sealed class SaveBeforeCommandRouteTests : IDisposable
         public string? ToolchainShim => inner.ToolchainShim;
         public string ToolchainTier => inner.ToolchainTier;
         public string? ToolchainNode => inner.ToolchainNode;
+        public System.Diagnostics.ProcessStartInfo StartInfo(string executable, IReadOnlyList<string> arguments) =>
+            inner.StartInfo(executable, arguments);
         public string ReadAllText(string path) => inner.ReadAllText(path);
         public void WriteAllText(string path, string contents) => inner.WriteAllText(path, contents);
 

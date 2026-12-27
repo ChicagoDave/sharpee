@@ -110,6 +110,10 @@ bash tools/ide/vendor-toolchain.sh ~/Library/Caches/net.sharpee.panehost/stage
 export SHARPEE_IDE_TOOLCHAIN=~/Library/Caches/net.sharpee.panehost/stage/toolchain
 ```
 
+`LanguageTabRealPathTests` also needs a Sharpee too old for the Language tab. The first run
+installs the published `@sharpee/devkit@5.8.3` from npm (52 MB) into `older-sharpee-5.8.3/`
+beside the staging root, and later runs use it from there, so only the first needs the network.
+
 The fixture is a story you write once, in a Documents folder of its own. Make it trivial and
 make it obviously not a sample — the tests write files beside it. Two forms that appear in
 older stories no longer compile, and both fail the compose assertion rather than the parse:

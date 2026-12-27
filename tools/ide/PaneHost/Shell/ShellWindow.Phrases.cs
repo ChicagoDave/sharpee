@@ -96,6 +96,7 @@ public partial class ShellWindow
     {
         PhrasesPane.Load(Phrases, HeadingFor);
         _phrasesWindow?.Phrases.Load(Phrases, HeadingFor);
+        LanguagePane.LoadStory(Phrases);
     }
 
     private const string FixErrorsFirst = "Fix the errors in your story first.";
