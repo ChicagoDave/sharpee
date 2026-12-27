@@ -17,9 +17,30 @@ Each entry is `key:` on its own line followed by an indented prose
 block. The block is dedent-terminated; there is no `end phrases`. A key
 here is a plain phrase with no strategy; for variants or a strategy, use
 `define phrase` instead. A key here is a single kebab-case word (dots
-are illegal, ADR-254). To override a standard-action message, use the
-parallel `override messages <locale>` block, whose keys are message
-aliases (`taking-fixed-in-place:`) rather than story phrase keys
-(ADR-255). Throughout this reference the small
+are illegal, ADR-254). Throughout this reference the small
 supporting texts live in exactly this kind of block at the foot of each
 fixture.
+
+## Several overrides in one block
+
+`override messages <locale>` changes several of the platform's own
+messages in one block. Its keys are the messages' names rather than story
+phrase keys (ADR-255):
+
+```chord
+override messages en-US
+  taking-fixed-in-place:
+    It will not budge.
+  taking-taken:
+    {You} {take} {the item}, for now.
+```
+
+Each entry is held to the same rules as an `override message` block: it
+may use only the variables its message has, and must use the required
+ones. [What an override may use](/chord/guide/vocabulary/define-phrase#what-an-override-may-use)
+gives them.
+
+A story plays in `en-US`. A block for any other locale is still checked,
+and is never used, so the compiler warns about it
+(`analysis.message-locale-unused`). The locale's capital letters count:
+`en-us` is not `en-US`.

@@ -92,13 +92,16 @@ whole point is preserved line structure, which a mid-sentence splice
 would break.
 
 A phrase key is a single kebab-case word; dots are illegal (ADR-254).
-To override the platform's own text for a standard action, a story uses
-an `override message <alias>` block (ADR-255), where the alias is the
-action name and message name in kebab-case, joined by a hyphen
-(`taking-fixed-in-place`). Every standard-action message has such an
-alias (the stdlib reference catalogs them entry by entry); an `override
-message` block replaces the platform default story-wide, for every
-entity, every time that moment renders:
+That holds everywhere a key appears: `refuse` and `refuse when`,
+`must … otherwise refuse`, per-entity `phrase` headers, `define
+phrases` entries, and the blocked and deadly exit keys. The platform's own
+messages are never named at any of these sites. They are changed with
+`override message`.
+
+## Changing the platform's text
+
+`override message <name>` replaces a line the platform prints, for the
+whole story and every time it prints (ADR-255):
 
 ```chord
 override message taking-fixed-in-place
@@ -107,15 +110,79 @@ end override
 ```
 
 Now every fixed-in-place refusal in the story speaks this line instead
-of the standard one. The per-entity routes still sit on top: an `on`
-clause's own refusal or a per-entity
-override speaks for
-its one entity, and the story-wide `override message` sets the default
-underneath them.
+of the standard one. An `on` clause's own refusal, or a per-entity
+override, still speaks for its one thing. The story-wide override is what
+prints when neither of those applies.
 
-Everywhere a phrase key appears — `refuse` and `refuse when`,
-`must … otherwise refuse`, per-entity `phrase` headers, `define
-phrases` entries, and the blocked and deadly exit keys — the key is a
-single kebab-case word (dots are illegal, ADR-254). Overriding a
-standard-action message is done only through `override message`
-(ADR-255), never by naming a dotted id at one of these sites.
+Every message the platform prints has a name. A standard action's message
+is named for the action and the message (`taking-fixed-in-place`), and the
+[stdlib reference](/chord/stdlib/reference) lists them action by action.
+Sounds, lines about characters, the parser's replies, save and undo, and
+the prompts have names too. The reply to a noun the parser cannot find is
+`parser-entity-not-found`. `sharpee messages` prints every message with its
+name, its text and its variables, and Chord Ava lists them in its
+[Language tab](/chord-writer/language).
+
+An override can have several texts under a strategy, or a `while`
+condition, written as a phrase's are.
+
+## What an override may use
+
+The platform gives each message certain variables, and marks each one
+required or not required. An override may use any of its message's
+variables, and must use the required ones. `taking-taken` is given `item`,
+which is not required, so both "Got it." and this are good overrides of it:
+
+```chord
+override message taking-taken
+  {You} {take} {the item}, and it is heavier than it looks.
+end override
+```
+
+`examining-examined` is given `description` and `detail`, and both are
+required, because without them the player would not see the description
+they asked for:
+
+```chord
+override message examining-examined
+  You look closely. {verbatim:description}{slot:detail}
+end override
+```
+
+How a variable is written depends on what it holds:
+
+| It holds | Write it as |
+|---|---|
+| a thing | `{item}`, `{the item}`, `{capitalize the item}`, `{verb:is item}`, `{contents:item}` |
+| a list | `{items}`, `{bare items}`, `{verb:is items}` |
+| words | `{verbatim:reason}`, `{bare reason}`, `{quote:reason}` |
+| a number | `{count}`, `{number:count}` |
+| a direction | `{direction:way}` |
+| a place where the platform adds more text | `{slot:detail}` |
+
+`{You}` and the words like it, verbs such as `{take}`, `{pronoun:…}`,
+`{br}` and [brackets](/chord/guide/world/brackets-in-prose) are not
+variables, and any override may use them. A phrase of your own story is not
+one of the message's variables, so an override cannot name one.
+
+An override that breaks these rules is a compile error, and the story does
+not build. Each error lists the variables the message has:
+
+| Error | What is wrong |
+|---|---|
+| `analysis.message-unknown-variable` | The message has no such variable: `{the itme}` |
+| `analysis.message-wrong-case` | Capital letters count: `{Item}` is not `item`. Write `{capitalize the item}`. |
+| `analysis.message-wrong-form` | The variable does not hold what the marker needs: `{number:item}` |
+| `analysis.message-unknown-form` | No marker is written that way: `{zork:item}` |
+| `analysis.message-missing-variable` | A required variable is not used. In an override with several texts, each text must use it. |
+
+These are warnings, and the story still builds:
+
+| Warning | What it means |
+|---|---|
+| `analysis.message-unknown-word` | A single word in braces is read as a verb, and the platform's own messages use no such verb. `{itme}` prints "itme". |
+| `analysis.message-unclosed-brace` | A `{` has no `}` after it, so it prints as typed. |
+| `analysis.message-verbatim-braces` | A `verbatim` override prints its braces as typed. |
+
+[`sharpee overrides`](/chord/guide/tooling/sharpee-overrides) lists every
+override in a story and says which ones break these rules.

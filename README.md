@@ -78,7 +78,9 @@ sharpee play      # play in the terminal
 | `sharpee claim` | Lock a fact reached in a played line as a claim the tests keep proving |
 | `sharpee compose <file>.story` | Compile a Chord story to Story IR; `--check` runs only the load-time gates |
 | `sharpee publish` | Build and zip a distributable browser app |
-| `sharpee messages` | List every overridable platform message |
+| `sharpee messages` | List every message the platform prints, as JSON, with its name, text and variables |
+| `sharpee overrides` | List the messages a story overrides, and check the variables each override uses |
+| `sharpee preview` | Show how texts would read as platform messages, one JSON request per line; Chord Ava uses it |
 | `sharpee ifid` | Generate or validate an IFID |
 | `sharpee --version` | Print the platform and Chord language versions |
 

@@ -1,0 +1,142 @@
+Sharpee answers most commands with words of its own: "Taken.", "You can't go
+that way." The **Language** tab, in the work tabs, lists all of them, shows how
+each one reads to a player, and lets you change any that a player can see. A
+change goes into your story. Sharpee itself is never changed.
+
+## What is in the list
+
+**Your story** comes first. It holds the phrases your story defines, which are
+also in the [Phrases tab](/chord-writer/phrases). You can change their texts in
+either place.
+
+After it come Sharpee's own phrases, in groups: actions, characters, sounds,
+the parser and the system. Each group is divided into sections, such as Taking
+or Going. Click a section to open or close it.
+
+Each phrase shows its name and its text in a box, with notes under it:
+
+- **Reads:** how the text reads to a player, with sample things in place of
+  its variables. It is left out when that is the same as the text.
+- **Every text must use:** the variables a new text has to have.
+- **A text can use:** the variables it may have.
+
+A variable is a word in braces that stands for something in the game, such as
+`{the item}`.
+
+Some phrases carry the note that Sharpee never prints them. They cannot be
+changed. The note names the phrases that do print and have the same words, when
+there are any.
+
+## Finding a phrase
+
+Type in **Find a phrase** to search. It looks in each phrase's name, its text,
+and how it reads to a player, so you can type words you saw while playing.
+Every section with a match opens.
+
+Beside it are three menus:
+
+- which phrases to list: all of them, those that print, those that never print,
+  or those your story overrides;
+- a group to go to;
+- who is acting in the previews: **You**, **I**, or **Another character**.
+
+## Changing one of Sharpee's phrases
+
+Type in the phrase's box. As you type, the note under the box shows how your
+text reads, or says why it can't be used. Then press Enter or **Keep**.
+Shift+Enter starts a new line in the text.
+
+The new text is written into your story as an `override message`. The first
+time, Chord Ava makes a file named `en-us-lang.chord` beside your story and adds
+the line `import "en-us-lang"` at the end of your story file. After that, your
+changes are added to the same file. If your story already overrides the phrase
+somewhere else, Chord Ava changes that override where it is.
+
+The phrase is then marked **overridden**. Its box shows your text, with
+Sharpee's text under it.
+
+An override that has several texts shows each in its own box. One that has a
+`while` says so, and gives the file and line.
+
+Nothing is saved until you save your files, and one undo takes back a whole
+change, including the new file.
+
+### When a change is refused
+
+- A text that uses a variable the phrase does not have, or leaves out one it
+  must use, is not written. The note under the box says what is wrong.
+  [What an override may use](/chord/guide/vocabulary/define-phrase#what-an-override-may-use)
+  has the rules.
+- Your story must have no errors. The one exception is an override that breaks
+  those rules: you can still change and undo overrides, so you can mend it here.
+- After a change the story is checked again. If the change causes an error, it
+  is taken back and the tab says why.
+
+If your story has a file named `en-us-lang.chord` and does not import it, the
+tab says so and offers **Add the Import Line**. Sharpee's phrases can't be
+changed until that line is there.
+
+## Undo Override
+
+**Undo Override**, on an overridden phrase, takes the override out of your
+story, and Sharpee's text is used again. It works on an override you typed
+yourself too. The file `en-us-lang.chord` stays, even when it has no overrides
+left.
+
+## Check Overrides
+
+A new version of Sharpee can change which variables a phrase has. **Check
+Overrides** tests every override in your saved files and lists the ones that no
+longer fit. Click one to go to it in the editor.
+
+It reads the files as they were last saved. If a file with overrides has changes
+you have not saved, the tab names it, because those changes were not tested.
+
+It is the same test as
+[`sharpee overrides`](/chord/guide/tooling/sharpee-overrides), and building your
+story makes it too.
+
+## Editing the whole list somewhere else
+
+**Export…** writes all of Sharpee's phrases to a file, in the CSV format for a
+spreadsheet or in JSON. Each phrase has five columns:
+
+| Column | What it holds |
+| --- | --- |
+| name | The phrase's name |
+| group, section | Where it is in the tab |
+| original | Sharpee's text |
+| text | The text your story uses now |
+
+Change the `text` column and leave `name` and `original` as they are. You can
+delete the rows you don't need. If you save from Excel, choose **CSV UTF-8**.
+
+**Import…** reads the file and makes your story's overrides match it:
+
+- A changed text is written as an override, or changes the one you have.
+- A text that is the same as `original` undoes the override, if there is one.
+- A phrase that is not in the file is left alone.
+
+Before anything changes, a window says how many overrides will be written,
+changed and undone. It also lists any phrases that will be skipped, with the
+reason for each: a name Sharpee does not have, for example, or a text that
+breaks the rules. Choose **Import** or **Cancel**. One undo takes back the whole
+import.
+
+An override with several texts is exported with its first text only. Changing
+that text in the file has no effect, because the import skips it. Change it in
+the tab instead.
+
+Both buttons need a story with no errors, apart from overrides that break the
+rules.
+
+## If the tab says it needs a newer Sharpee
+
+Chord Ava uses a Sharpee you have installed yourself before the one it comes
+with. If yours is too old for this tab, the tab gives its version and where it
+is, and lists only your story's phrases. Update that Sharpee, then open the tab
+again.
+
+## Next
+
+[Publishing](/chord-writer/publishing) covers packaging a story for release.
