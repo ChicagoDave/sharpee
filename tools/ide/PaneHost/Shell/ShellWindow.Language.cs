@@ -2,6 +2,8 @@
 // from the toolchain the first time the tab is shown, asks the package for their previews,
 // and hands the tab the story's phrases after every check.
 //
+// Its edits are in ShellWindow.LanguageEdit.cs.
+//
 // READ ONCE. A window's toolchain does not change, so a list that was read is kept. One that
 // could not be read is asked for again the next time the tab is shown, so an author who
 // updates Sharpee does not have to open the app again.
@@ -36,7 +38,12 @@ public partial class ShellWindow
     private void WireLanguage()
     {
         LanguageHost.Children.Add(LanguagePane);
-        LanguagePane.VoicePicked += () => _languageWork = After(_languageWork, ShowPreviewsAsync);
+        LanguagePane.VoicePicked += () => _languageWork = After(_languageWork, async () =>
+        {
+            await ShowPreviewsAsync();
+            await ShowOverridePreviewsAsync();
+        });
+        WireLanguageEdits();
         FontPreference.Changed += LanguagePane.Redraw;
         Closed += (_, _) => FontPreference.Changed -= LanguagePane.Redraw;
     }
@@ -77,10 +84,12 @@ public partial class ShellWindow
         _languageRead = true;
         _log.Line($"language tab: {messages.Messages.Count} message(s) of {messages.LanguageName} ({messages.Locale})");
         LanguagePane.LoadPackage(messages);
+        LoadOverrides();
         // The list came from this shim, so it is there.
         var shim = host.ToolchainShim!;
         PhrasePreviews = new PhrasePreviewService(() => host.StartInfo(shim, new[] { "preview" }));
         await ShowPreviewsAsync();
+        await ShowOverridePreviewsAsync();
     }
 
     /// <summary>Asks for every phrase's preview in the voice picked, and shows them.</summary>

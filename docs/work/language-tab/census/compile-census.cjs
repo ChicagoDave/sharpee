@@ -5,6 +5,9 @@
  *
  *   node docs/work/language-tab/census/compile-census.cjs
  *
+ * test-stories/typesetter/seeded is left out: overrides in it break their
+ * contracts on purpose, for the Language tab's tests.
+ *
  * Exit 1 when the contract gives an error. Reads the built compiler.
  * Owner context: docs/work/language-tab/census (ADR-422 Phase 2; not shipped).
  */
@@ -15,6 +18,7 @@ const stories = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
+    if (full.endsWith(path.join('typesetter', 'seeded'))) continue;
     if (entry.isDirectory()) { if (!/^(node_modules|dist|_archive)$/.test(entry.name)) walk(full); }
     else if (entry.name.endsWith('.story')) stories.push(full);
   }

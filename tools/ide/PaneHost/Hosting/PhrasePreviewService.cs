@@ -6,14 +6,14 @@
 //   - The process starts with the first ask. It is the toolchain the story is compiled with,
 //     started by the host's own rules (IHostServices.StartInfo).
 //   - Only the latest ask is answered. One that a newer ask of its kind has overtaken returns
-//     null, and is not sent if it was still waiting its turn. A list and a single phrase are
-//     two kinds, so typing in a box does not lose the list's previews.
+//     null, and is not sent if it was still waiting its turn. What an ask is for is its kind
+//     (PreviewFor), so typing in a box does not lose the list's previews.
 //   - If the process goes, or writes nothing for the time allowed, it is started again once
 //     and asked again. If that happens a second time, previews are off and Off says why.
 //   - Nothing here throws for a process that has gone, been closed, or answered badly.
 //
 // Public interface: PhrasePreviewService (PreviewAllAsync, PreviewAsync, Off, LastError),
-// PhrasePreview.
+// PhrasePreview, PreviewFor.
 // Owner context: tools/ide — the Avalonia desktop head's host layer.
 
 using System.ComponentModel;
@@ -30,6 +30,22 @@ namespace PaneHost.Hosting;
 /// <param name="Problem">Why it cannot be shown, in the compiler's or the package's words; otherwise null.</param>
 public sealed record PhrasePreview(string? Text, IReadOnlyList<string> Warnings, string? Problem);
 
+/// <summary>What an ask is for. A newer ask overtakes only one that is for the same thing.</summary>
+public enum PreviewFor
+{
+    /// <summary>The package's own texts, as the tab lists them.</summary>
+    Package,
+
+    /// <summary>The texts the story overrides them with.</summary>
+    Overrides,
+
+    /// <summary>A text being typed.</summary>
+    Typing,
+
+    /// <summary>A text about to be written.</summary>
+    Writing,
+}
+
 /// <summary>A long-running <c>sharpee preview</c>, speaking one JSON object per line.</summary>
 public sealed class PhrasePreviewService : IDisposable
 {
@@ -40,8 +56,7 @@ public sealed class PhrasePreviewService : IDisposable
     // Never disposed: an ask waiting its turn when the service is closed still gets it, and returns null.
     private readonly SemaphoreSlim _turn = new(1, 1);
     private Process? _process;
-    private int _latestList;
-    private int _latestPhrase;
+    private readonly int[] _latest = new int[Enum.GetValues<PreviewFor>().Length];
     private int _lastId;
     private bool _restarted;
     private volatile bool _disposed;
@@ -74,27 +89,25 @@ public sealed class PhrasePreviewService : IDisposable
     /// <summary>Asks how each of a list of phrases reads.</summary>
     /// <param name="phrases">Each phrase's message id and text.</param>
     /// <param name="voice">The id of one of the package's voices.</param>
-    /// <returns>One preview for each phrase, in the same order; null when previews are off, the service was closed, or a newer list was asked for.</returns>
-    public Task<IReadOnlyList<PhrasePreview>?> PreviewAllAsync(IReadOnlyList<(string MessageId, string Text)> phrases, string voice)
+    /// <param name="purpose">What the ask is for.</param>
+    /// <returns>One preview for each phrase, in the same order; null when previews are off, the service was closed, or a newer ask for the same thing was made.</returns>
+    public Task<IReadOnlyList<PhrasePreview>?> PreviewAllAsync(IReadOnlyList<(string MessageId, string Text)> phrases, string voice,
+        PreviewFor purpose = PreviewFor.Package)
     {
-        var ask = Interlocked.Increment(ref _latestList);
+        var ask = Interlocked.Increment(ref _latest[(int)purpose]);
         // Off the caller's thread, which is the window's: starting the process and writing a
         // thousand lines must not hold it.
-        return Task.Run(() => AskAsync(phrases, voice, () => ask == Volatile.Read(ref _latestList)));
+        return Task.Run(() => AskAsync(phrases, voice, () => ask == Volatile.Read(ref _latest[(int)purpose])));
     }
 
     /// <summary>Asks how one phrase reads.</summary>
     /// <param name="messageId">The message's id.</param>
     /// <param name="text">The text to show as that message.</param>
     /// <param name="voice">The id of one of the package's voices.</param>
-    /// <returns>The preview; null when previews are off, the service was closed, or a newer phrase was asked about.</returns>
-    public async Task<PhrasePreview?> PreviewAsync(string messageId, string text, string voice)
-    {
-        var ask = Interlocked.Increment(ref _latestPhrase);
-        var answers = await Task.Run(() => AskAsync(new[] { (messageId, text) }, voice,
-            () => ask == Volatile.Read(ref _latestPhrase))).ConfigureAwait(false);
-        return answers?[0];
-    }
+    /// <param name="purpose">What the ask is for.</param>
+    /// <returns>The preview; null when previews are off, the service was closed, or a newer ask for the same thing was made.</returns>
+    public async Task<PhrasePreview?> PreviewAsync(string messageId, string text, string voice, PreviewFor purpose = PreviewFor.Typing) =>
+        (await PreviewAllAsync(new[] { (messageId, text) }, voice, purpose).ConfigureAwait(false))?[0];
 
     /// <summary>Stops the process. An ask in flight returns null, and the process is not started again.</summary>
     public void Dispose()

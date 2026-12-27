@@ -93,7 +93,10 @@ public static class ComposeCheck
         var records = payload.Diagnostics
             .Select(r => copy is null ? r : r with { File = RealPath(r.File, copy, folder) })
             .ToList();
-        return new Result(exit, new ComposeRun(storyFile, composed, records), payload.Ir);
+        return new Result(exit, new ComposeRun(storyFile, composed, records)
+        {
+            Overrides = payload.Overrides ?? Array.Empty<PaneHost.Protocol.ComposeOverride>(),
+        }, payload.Ir);
     }
 
     /// <summary>The real file a record's path in the copy stands for; a path outside the copy is itself.</summary>

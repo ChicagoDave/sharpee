@@ -25,7 +25,7 @@
 //
 // Public interface: PhraseSourceEdit (ChangeText, AddText, RemoveText, ChangeStrategy, Add,
 // AddWhereUsed, Moved, Rename, RenameSites, ThingsWithOwnText, TakenNames), PhraseEdit,
-// PhraseSource.
+// PhraseSource. OverrideSourceEdit.cs shares its LineMap, HeaderLine and OrFirst.
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 namespace PaneHost.Shell;
@@ -415,7 +415,7 @@ internal static class PhraseSourceEdit
             : Transaction($"change {name} to {word}", file, head.Word, head.End - head.Word, word);
     }
 
-    private const string OrFirst =
+    internal const string OrFirst =
         "A text cannot start with a line that says only “or”, because Chord reads that as the start of the next text.";
 
     /// <summary>Whether a text of this phrase follows an `or` line or a block's head, where a first line of `or` would be read as Chord's.</summary>
@@ -673,7 +673,7 @@ internal static class PhraseSourceEdit
         && string.Equals(map.Line(header).TrimEnd(), $"define phrases {locale}", StringComparison.Ordinal);
 
     /// <summary>The line that opens the block holding a line: the nearest line over it that is not indented. 0 when there is none.</summary>
-    private static int HeaderLine(LineMap map, int line)
+    internal static int HeaderLine(LineMap map, int line)
     {
         for (var n = Math.Min(line, map.Count) - 1; n >= 1; n--)
         {
@@ -685,7 +685,7 @@ internal static class PhraseSourceEdit
     }
 
     /// <summary>The lines of a text and where each starts and ends, counted from 1.</summary>
-    private sealed class LineMap
+    internal sealed class LineMap
     {
         private readonly string _text;
         private readonly List<int> _starts = new() { 0 };

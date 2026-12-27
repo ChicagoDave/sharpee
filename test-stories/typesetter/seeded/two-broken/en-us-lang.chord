@@ -1,0 +1,7 @@
+override message taking-taken
+  You take {the itme}.
+end override
+
+override message dropping-dropped
+  You drop {number:item}.
+end override

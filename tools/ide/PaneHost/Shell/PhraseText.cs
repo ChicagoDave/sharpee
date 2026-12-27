@@ -10,7 +10,7 @@
 // with it: the words are kept on the line before, and a paragraph that would start with it
 // is refused.
 //
-// Public interface: PhraseText (ForEditing, ToSourceLines, Wrap).
+// Public interface: PhraseText (ForEditing, ToSourceLines, Wrap, StartsWithEnd).
 // Owner context: tools/ide — the Avalonia desktop head's shell.
 
 using System.Text;
@@ -110,7 +110,7 @@ internal static class PhraseText
     }
 
     /// <summary>Whether a line's first word is `end`.</summary>
-    private static bool StartsWithEnd(string line) =>
+    internal static bool StartsWithEnd(string line) =>
         line.StartsWith("end", StringComparison.Ordinal)
         && (line.Length == 3 || !(char.IsLetterOrDigit(line[3]) || line[3] == '-' || line[3] == '_'));
 }

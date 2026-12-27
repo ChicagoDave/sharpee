@@ -1110,6 +1110,7 @@ public partial class ShellWindow : Window
     {
         RenderIndex();
         ShowPhrases();
+        ShowOverrides();
         // A failed compile keeps the last good IR, so the title stays with it (GH #188).
         ApplyWindowTitle(WindowTitle.For(_irTree.Display.Ir));
     }

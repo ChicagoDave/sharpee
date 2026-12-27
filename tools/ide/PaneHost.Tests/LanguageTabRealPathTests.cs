@@ -342,7 +342,7 @@ public sealed class LanguageTabRealPathTests : IDisposable
 
         var taking = tab.Package!.Messages.Where(m => m.Section == "Taking").Select(m => m.Id);
         Assert.Equal(taking, Of<LanguageRow.PackagePhrase>(tab).Select(row => row.Message.Id));
-        Assert.Contains(tab.GetVisualDescendants().OfType<TextBox>(), box => box.Text == "Take what?" && box.IsReadOnly);
+        Assert.Contains(tab.GetVisualDescendants().OfType<TextBox>(), box => box.Text == "Take what?" && !box.IsReadOnly);
 
         Fold().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Assert.Empty(Of<LanguageRow.PackagePhrase>(tab));
@@ -372,7 +372,7 @@ public sealed class LanguageTabRealPathTests : IDisposable
             window.UpdateLayout();
             Assert.Equal(before, Place(), 1.0);
             var first = tab.Package!.Messages.First(m => m.Section == title);
-            Assert.Contains(tab.GetVisualDescendants().OfType<TextBox>(), box => box.IsReadOnly && box.Text == first.Template);
+            Assert.Contains(tab.GetVisualDescendants().OfType<TextBox>(), box => box.Text == first.Template);
 
             tab.Voices.SelectedIndex = 1;
             await window.LanguageSettledAsync();

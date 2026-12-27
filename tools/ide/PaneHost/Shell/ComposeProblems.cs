@@ -30,6 +30,9 @@ public sealed record ComposeRun(
 {
     /// <summary>The story file's composed text.</summary>
     public string ComposedContent => Composed[StoryFile];
+
+    /// <summary>Every message the story overrides (ADR-422 D5); there on a check that found errors too.</summary>
+    public IReadOnlyList<ComposeOverride> Overrides { get; init; } = Array.Empty<ComposeOverride>();
 }
 
 /// <summary>One Problems row: the record, its site as the list prints it, and its fix's label if it has one.</summary>
