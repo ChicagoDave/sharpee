@@ -38,6 +38,7 @@ import { buyingAction } from '../../../src/actions/standard/buying';
 import { interceptorConsultingActionIds } from '../../../src/actions/lifecycle/registry';
 import { IFActions } from '../../../src/actions/constants';
 import type { Action } from '../../../src/actions/enhanced-types';
+import { nounPhraseFor } from '../../../src/utils';
 import { runValidatePhase, runExecutePhase, runReportPhase, runBlockedPhase } from '../../../src/actions/lifecycle/phase-runner';
 import { createRealTestContext, createCommand, setupBasicWorld, expectEvent } from '../../test-utils';
 
@@ -183,7 +184,7 @@ describe('buyingAction (ADR-372 D5)', () => {
         w.setStateValue(PURSE, (w.getStateValue(PURSE) as number) - (shared.price as number));
         w.moveEntity(e.id, actorId);
       },
-      report: () => [{ type: 'if.event.bought', payload: { messageId: 'if.action.buying.bought' } }],
+      report: (e: IFEntity) => [{ type: 'if.event.bought', payload: { messageId: 'if.action.buying.bought', params: { target: nounPhraseFor(e) } } }],
       blocked: (_e: IFEntity, _w: WorldModel, _a: string, error: string) => [{ type: 'if.event.buy_blocked', payload: { messageId: error } }],
     } as any);
     return { world, player, room, bar };

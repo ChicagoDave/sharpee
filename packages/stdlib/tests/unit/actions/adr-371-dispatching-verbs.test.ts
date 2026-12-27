@@ -26,6 +26,7 @@ import { burningAction, burningLifecycle } from '../../../src/actions/standard/b
 import { interceptorConsultingActionIds } from '../../../src/actions/lifecycle/registry';
 import { IFActions } from '../../../src/actions/constants';
 import type { Action } from '../../../src/actions/enhanced-types';
+import { nounPhraseFor } from '../../../src/utils';
 import { runValidatePhase, runExecutePhase, runReportPhase, runBlockedPhase } from '../../../src/actions/lifecycle/phase-runner';
 import {
   createRealTestContext,
@@ -233,9 +234,9 @@ describe('settingAction (ADR-371 D3)', () => {
     dial.add(new DialTrait() as any);
     world.moveEntity(dial.id, room.id);
     world.registerCapabilityBehavior(DialTrait.type, IFActions.SETTING, {
-      validate: (_e, _w, _a, shared) => (['low', 'high'].includes(String(shared.value)) ? { valid: true } : { valid: false, error: 'if.action.setting.not_a_setting' }),
+      validate: (_e, _w, _a, shared) => (['low', 'high'].includes(String(shared.value)) ? { valid: true } : { valid: false, error: 'if.action.setting.not_a_setting', params: { values: { kind: 'list', conj: 'or', items: [{ kind: 'literal', text: 'low' }, { kind: 'literal', text: 'high' }] } } }),
       execute: (entity, _w, _a, shared) => { (entity.get(DialTrait.type) as any).value = shared.value; },
-      report: (_e, _w, _a, shared) => [{ type: 'if.event.set', payload: { messageId: 'if.action.setting.set', value: shared.value } }],
+      report: (entity, _w, _a, shared) => [{ type: 'if.event.set', payload: { messageId: 'if.action.setting.set', params: { target: nounPhraseFor(entity), value: shared.value }, value: shared.value } }],
       blocked: (_e, _w, _a, error) => [{ type: 'if.event.set_blocked', payload: { messageId: error } }],
     });
 

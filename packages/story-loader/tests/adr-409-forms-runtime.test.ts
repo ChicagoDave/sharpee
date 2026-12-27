@@ -153,6 +153,7 @@ describe('ADR-409 AC-5 in-process: a player names a thing by a form', () => {
       perceptionService: new PerceptionService(),
       config: { seed: 42 },
     });
+    story.extendLanguage(language);
     engine.installStory(story);
     await engine.start();
     const targets: Array<string | undefined> = [];

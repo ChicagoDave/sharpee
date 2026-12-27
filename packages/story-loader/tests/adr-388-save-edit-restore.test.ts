@@ -99,6 +99,7 @@ async function boot(source: string) {
     perceptionService: new PerceptionService(),
     config: { seed: 3, onEvent: (e) => stream.push(e) },
   });
+  story.extendLanguage(language);
   engine.installStory(story);
   await engine.start();
   /** The message ids a turn emitted — a clause's phrase rides the action's own event (`if.event.examined`), a plugin's the stream. */

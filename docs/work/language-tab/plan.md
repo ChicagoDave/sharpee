@@ -112,11 +112,11 @@
   - The recording seam R-5d rules, built where it rules.
   - `packages/story-loader/tests/contract-recording.test.ts` (new): plays every test story's tree and Dungeo's chain by R-5d's route. It fails when a message is printed without a variable its contract states. It lists the messages no run printed, and each value a message was given that its contract does not state. A fixture message printed without a stated variable makes it fail (AC-29).
   - A finding this phase makes that the Phase 1 census did not show stops the phase for a ruling, and is not marked away.
-- **Files**: `packages/story-loader/tests/contract-recording.test.ts` (new), `packages/story-loader/tests/`
+- **Files**: `packages/story-loader/tests/contract-recording.test.ts` (new), `packages/story-loader/tests/`, `scripts/__tests__/contract-recording.test.ts` (new), `scripts/__tests__/support/contract-recording/` (new), `packages/stdlib/tests/unit/actions/`
 - **Exit state**: AC-29 passes. Its list of never-printed messages matches the census of Phase 1, or each difference is explained in the phase's work summary.
 - **Demonstration**: The story-loader suite passes with contract-recording. Run once with a fixture contract entry that states a variable no action gives, it fails and names that message. The Demonstrated line records the number of messages printed and never printed.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-26)
+- **Demonstrated**: 2026-12-26, session edf71e. The story-loader suite passes (2,033) with `contract-recording`, which plays the 11 test stories on the real engine: 36 messages printed, none without a variable its contract states. With `giver` added by hand to the contract of `if.action.taking.taken`, the test failed with "if.action.taking.taken: {giver} was given in 0 of 21 prints"; the edit was reverted. `scripts/__tests__/contract-recording.test.ts` records Dungeo's chain and the stdlib and story-loader suites (R-5d): 509 messages printed, 590 never printed, 0 without a stated variable, and every message that printed has a name. Against the Phase 1 census (513 of 1,095 recorded): 9 are no longer reached (7 were printed only by Dungeo's unit transcripts or the engine suite, 1 by the engine suite, and `sound.heard.default.full` printed only because a test had not registered its story's lines), and 5 are new (Phase 3's 4 messages, and `platform.restore_failed`). The recording found 30 prints of `examining.examined` with no description, all from 4 test files that started the engine without `extendLanguage`; the call was added at David's word. `turbo run test:ci`: 74 of 74 tasks; `pnpm test:scripts`: 200. [verified: `turbo run test:ci` log of 18:46:04: 74 of 74 tasks (41 cached), story-loader 2,033; `pnpm test:scripts` log of 18:46:31: 200 passed, `contract-recording` among them, and the list it wrote reads 509 printed, 590 never printed, 0 without a stated variable. `contract-recording.test.ts` in story-loader was edited after those runs, at 18:46:47, and run again by the summary writer at 18:47: 18 passed, exit 0. The 9 and `platform.restore_failed` were compared with `census.json` by the summary writer. The event log has a failed run at 18:44:47 (2 failed, 16 passed) that fits the `giver` edit but does not hold its message; that message, and the 30 prints of `examining.examined` with their cause: reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 5: The sharpee tool's side: the catalog, the preview and the override check
 - **Tier**: Large
@@ -139,7 +139,7 @@
 - **Exit state**: AC-1, AC-2, AC-4, AC-27 and AC-32 pass. `./repokit protocol --check` and `./repokit aliases --check` are clean. `pnpm test:scripts` passes. `pnpm exec turbo run test:ci --continue` reports no failed task.
 - **Demonstration**: `./sharpee messages` prints schema 2 JSON with one entry for each message the package registers (1,095 today), each with a group, a section and its variables. `./sharpee overrides` on a seeded copy of the typesetter story, with one good and one broken override, lists both with file and line and exits 1; with the broken one mended, it exits 0. The devkit suite passes with AC-4 and AC-32 against the real package and the real compiler. The Demonstrated line names the turbo summary and the test:scripts count.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-26)
 
 ### Phase 6: The Language tab lists, searches and previews the package's phrases
 - **Tier**: Medium

@@ -60,6 +60,8 @@ export function bootEngine(source: string, seed: number): Booted {
   // construction, and `installStory` adopts the one `createPlayer` returns
   // (ADR-344 D6).
   const engine = new GameEngine({ world, parser, language, config: { seed } });
+  // As a real host does before the install, so the story's own texts are registered.
+  story.extendLanguage(language);
   engine.installStory(story);
 
   const player = world.playerCharacter;
