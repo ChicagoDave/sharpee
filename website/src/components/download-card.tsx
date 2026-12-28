@@ -54,10 +54,10 @@ type Download = {
 // From 3.0.1 there is a Windows file too, which tools/ide/package-avalonia-
 // windows.sh names ChordAva-<version>-x86_64-Setup.exe on the Windows PC and
 // tools/ide/release-avalonia-windows.sh collects on the Mac.
-// Measured from the 3.1.4 release folder of 2026-12-21: 114,618,065 bytes
-// (arm64), 119,251,192 (Intel), 118,538,448 (Windows) and 113,752,568 (Linux).
+// Measured from the 3.2.0 release folder of 2026-12-28: 115,544,623 bytes
+// (arm64), 120,135,992 (Intel), 119,338,640 (Windows) and 114,362,872 (Linux).
 // macOS 12 is the minimum the packaged .NET runtime declares (minos 12.0,
-// read again from both 3.1.4 apps, which carry runtime 10.0.16).
+// read again from both 3.2.0 apps, which carry runtime 10.0.16).
 
 /**
  * The Linux download. Unsigned, so its SHA-256 is published on the page beside
@@ -68,8 +68,8 @@ type Download = {
  * Fedora 45 joined at 3.1.3 (named on David's ruling, 2026-12-21; #983): it
  * ships only OpenSSL 4, which the .NET runtime of earlier releases could not
  * load, and 3.1.3 carries runtime 10.0.16, which can. It is named without a
- * "+" because 45 is the only Fedora release the app was launched on. For 3.1.4
- * the basis is the release run's survey of 2026-12-21, which launched the
+ * "+" because 45 is the only Fedora release the app was launched on. For 3.2.0
+ * the basis is the release run's survey of 2026-12-28, which launched the
  * file's unpacked contents in a container of each of the six, each with only
  * its one package installed. The survey never starts the AppImage file itself
  * (tools/ide/linux/run-in-container.sh says why), and #887 still asks for that
@@ -84,7 +84,7 @@ const LINUX: Download & { sha256: string; packageName: string; fedoraPackageName
   requirement: "x86_64 · Ubuntu 22.04+ · Debian 12+ · Fedora 45",
   format: ".AppImage",
   size: "114 MB",
-  sha256: "ff7ee2efc80b9c783980a70bb8400a994bb303de907ce245a6e7df9cae127484",
+  sha256: "18db68471b0fcd5c2a10fc9946d378ad09d3592de50ea8055e48bb06fb33e985",
   /** For `apt`, on Ubuntu and Debian. */
   packageName: "libwebkit2gtk-4.1-0",
   /** For `dnf`, on Fedora. */
@@ -95,7 +95,7 @@ const LINUX: Download & { sha256: string; packageName: string; fedoraPackageName
  * The Windows download. Signed (Azure Trusted Signing; ADR-412), so the page
  * publishes no checksum for it, as it publishes none for the notarized disk
  * images. The requirement line names only the Windows the installed file ran
- * on: 64-bit Windows 11 (build 26100, in Windows Sandbox, on 2026-12-21). It
+ * on: 64-bit Windows 11 (build 26100, in Windows Sandbox, on 2026-12-28). It
  * has not been run on Windows 10 or on Windows on ARM, so neither is named.
  */
 const WINDOWS: Download = {
@@ -117,14 +117,14 @@ const DOWNLOADS: Download[] = [
     label: "Apple silicon",
     requirement: "M1 or later · macOS 12+",
     format: ".dmg",
-    size: "115 MB",
+    size: "116 MB",
   },
   {
     file: `ChordAva-${versions.chordWriter}-x86_64.dmg`,
     label: "Intel",
     requirement: "Intel Mac · macOS 12+",
     format: ".dmg",
-    size: "119 MB",
+    size: "120 MB",
   },
   WINDOWS,
   LINUX,

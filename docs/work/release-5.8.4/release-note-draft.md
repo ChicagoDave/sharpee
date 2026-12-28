@@ -64,9 +64,10 @@ compiling.**
   variables. The shape of its JSON changed: `schemaVersion` is 2.
 - **`sharpee preview`** shows how a text would read as one of the platform's messages. It reads and
   writes one line of JSON at a time, and Chord Ava uses it.
-- **Chord Ava has a Language tab.** It lists everything Sharpee says to a player, shows how each
-  line reads, and writes a change into the story as an override. Every line a story can override
-  can be exported to a CSV or JSON file, edited elsewhere and imported again. (ADR-422)
+- **Chord Ava 3.2.0 has a Language tab.** It lists every default phrase contained in the
+  English-United States language package. It shows how each one reads, and writes a change into the
+  story as an override. Every line a story can override can be exported to a CSV or JSON file,
+  edited elsewhere and imported again. (ADR-422)
 - **The compiled story format moved** to `story language 9`.
 
 ## Upgrading
