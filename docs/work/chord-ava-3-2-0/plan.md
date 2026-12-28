@@ -116,8 +116,8 @@
 - **Files**: `website/src/images/chord-writer/language.png` (new), `website/src/components/screenshot.tsx`, `website/src/app/chord-writer/language/content.mdx`, `tools/ide/PaneHost/Resources/docs-tab/`
 - **Exit state**: The Language page shows the screenshot in the site's build and in the Docs tab bundle, which still reads Chord 4.5.0 with 173 pages. The build commit is pushed and recorded, and it differs from `898568e66` only under `website/`, the Docs tab bundle and `docs/`.
 - **Demonstration**: `bash tools/ide/build-docs-tab.sh` prints "173 pages", "12 images" and "(Chord 4.5.0)". The bundle's page `tools/ide/PaneHost/Resources/docs-tab/pages/chord-writer__language.html` holds one img tag, naming the new image with its alt text. `npx vitest run --root tools/ide/web/docs-tab` reports 58 passed. `npm --prefix website run build` exits 0. After the push, `git log -1 --format=%H -- tools/ide/project.yml tools/ide/PaneHost/Resources/docs-tab` prints the recorded hash, `git diff --stat 898568e66 HEAD -- packages tools/ide/PaneHost.Tests tools/ide/project.yml` prints nothing, and `git status -sb` shows no "ahead".
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-28)
+- **Demonstrated**: 2026-12-28, session ec4d0b, on the Mac. **The build commit is `ee037520be94e92a426fb01332c412f793a7e0b8`**, pushed to `origin/main`. David took the screenshot (786 x 839, Fernhill's Taking section open, no folder path) from the app built on 2026-12-27, before the version number changed; that app reports 3.1.4. `bash tools/ide/build-docs-tab.sh` printed "173 pages", "12 images" and "(Chord 4.5.0)", and changed only the Language page and added its image. That page holds one img tag, naming the new image with its alt text. The Docs tab's tests reported 58 passed, and the website build exited 0. After the push, `git log` on `project.yml` and the Docs tab bundle printed the build commit, `git diff --stat 898568e66 HEAD` on the three paths printed nothing, and `git status -sb` showed no "ahead". The new page was not looked at in a browser or in the app.
+- **Status**: DONE
 
 ### Phase 3: Chord Ava 3.2.0 for Windows, built on David's PC and collected on the Mac
 - **Tier**: Small
@@ -141,7 +141,7 @@
 - **Exit state**: The 3.2.0 Windows installer was packed and proved at the build commit, carries runtime 10.0.16 and the toolchain "Sharpee 5.8.4 · Chord 4.5.0", and is collected into `tools/ide/release-avalonia/3.2.0/downloads` (new) on the Mac.
 - **Demonstration**: On the PC, as reported from it: the Node version, the build's "=== build complete ===", the test script's "0 failures", the packager's runtime and toolchain lines, the clean-machine run's exit 0, and nine OK lines on the transfers share. On the Mac: `bash tools/ide/release-avalonia-windows.sh`, given the hand-off folder, exits 0 and prints nine lines ending ": OK", nine "check-real-pages: passed" lines, "runtime: .NET 10.0.16, the pinned one", "installed toolchain: Sharpee 5.8.4 · Chord 4.5.0", "packed at commit:" with the build commit, and "=== Done — Chord Ava 3.2.0 for Windows".
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-28)
 
 ### Phase 4: Chord Ava 3.2.0 for macOS and Linux on the Mac, the download card set from the four files, and the release note's Chord Ava line
 - **Tier**: Medium
