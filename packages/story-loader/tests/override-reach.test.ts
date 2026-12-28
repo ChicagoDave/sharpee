@@ -10,7 +10,7 @@
  * an override, each with its reason, and fails when another starts to.
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ISemanticEvent } from '@sharpee/core';
 import type { ITextBlock } from '@sharpee/text-blocks';
@@ -176,7 +176,7 @@ describeWithStories('no other place prints a message without looking for the ove
   it('is so in the engine and the sharpee tool', () => {
     const found = ['engine/src', 'devkit/src']
       .flatMap((dir) => filesUnder(join(PACKAGES, dir)))
-      .map((file) => [relative(PACKAGES, file), asks(readFileSync(file, 'utf8'))] as const)
+      .map((file) => [relative(PACKAGES, file).split(sep).join('/'), asks(readFileSync(file, 'utf8'))] as const)
       .filter(([, count]) => count > 0);
     expect(Object.fromEntries(found)).toEqual(Object.fromEntries(Object.entries(MAY_ASK).map(([file, [count]]) => [file, count])));
   });
