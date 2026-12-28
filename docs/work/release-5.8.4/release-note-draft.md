@@ -21,10 +21,10 @@ compiling.**
 
 - **Sound carries where you say it does.** A sound leaves its room only by an exit marked
   `audible`, as in `west to the Cloister, audible`. A person with `acute-hearing` hears through
-  every exit. `can hear` asks in a condition whether someone would hear a thing. (ADR-401)
+  every exit. Use `can hear` in a condition to check whether someone would hear a thing. (ADR-401)
 - **Actions can be heard.** With `use action-sounds` in the header, the player hears what somebody
-  does out of sight, such as something being picked up in the next room. It is off unless a story
-  asks for it. (ADR-401)
+  does out of sight, such as something being picked up in the next room. It is off unless your
+  story has that line. (ADR-401)
 - **Characters react to each other.** A character notices what it can see or hear, whoever did it,
   so moods and threat can now change because of what another character did. A character reacts to
   the player on the same turn, and to another character on its next turn. (ADR-400)
