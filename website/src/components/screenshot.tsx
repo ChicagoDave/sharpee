@@ -20,6 +20,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 
+import language from "@/images/chord-writer/language.png";
 import phraseCard from "@/images/chord-writer/phrase-card.png";
 import phraseList from "@/images/chord-writer/phrase-list.png";
 import phrases from "@/images/chord-writer/phrases.png";
@@ -30,7 +31,7 @@ import worldMap from "@/images/chord-writer/world-map.png";
 
 type Shot = { src: StaticImageData; alt: string; kind: "window" | "detail" };
 
-/** Every screenshot the content pages can reference, by name. All are of Chord Ava 3.1.1. */
+/** Every screenshot the content pages can reference, by name. All are of Chord Ava 3.1.1, except language, which is of 3.2.0. */
 const SHOTS = {
   "chord-writer/play": {
     src: play,
@@ -61,6 +62,11 @@ const SHOTS = {
     src: phraseList,
     kind: "detail",
     alt: "The editor with a list open under the caret after the letters phrase f: eight phrase names that start with f, each with the start of its text beside it, and Write new text as the last row.",
+  },
+  "chord-writer/language": {
+    src: language,
+    kind: "detail",
+    alt: "The Language tab: a Find a phrase box, three menus, and the buttons Check Overrides, Export and Import. Under them the Taking section is open in the Actions group, with one row to a phrase: its name, its text in a box, and for most of them a note of how the text reads to a player, such as You already have the brass lamp.",
   },
   "chord-writer/publish": {
     src: publish,
