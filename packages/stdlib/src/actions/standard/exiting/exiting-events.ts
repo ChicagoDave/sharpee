@@ -22,7 +22,7 @@ export interface ExitedEventData {
  * Error data for exiting failures
  */
 export interface ExitingErrorData {
-  reason: 'already_outside' | 'container_closed' | 'cant_exit' | 'nowhere_to_go';
+  reason: 'already_outside' | 'container_closed' | 'nowhere_to_go';
   container?: string;
   place?: string;
 }

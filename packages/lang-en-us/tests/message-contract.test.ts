@@ -25,7 +25,7 @@ function faults(messages: ReadonlyMap<string, string>): string[] {
 
 describe('the English package keeps its own contract', () => {
   it('has a line for every message, marks every variable, and every text keeps its line', () => {
-    expect(texts.size).toBeGreaterThan(1000);
+    expect(texts.size).toBeGreaterThan(750);
     expect(faults(texts)).toEqual([]);
   });
 

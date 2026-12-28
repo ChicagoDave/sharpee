@@ -33,8 +33,6 @@ describe('pullingAction (Golden Pattern)', () => {
         'cant_pull_that',
         'detached',
         'no_target',
-        'not_reachable',
-        'not_visible',
         'pulled',
         'wont_budge',
         'worn'

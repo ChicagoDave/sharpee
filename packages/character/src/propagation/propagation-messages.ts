@@ -27,13 +27,6 @@ export const PropagationMessages = {
   WITNESSED_FEARFUL: 'character.propagation.witnessed.fearful',
   /** Conspiratorial telling: "{speaker} leans close to {listener}, muttering about {topic}." */
   WITNESSED_CONSPIRATORIAL: 'character.propagation.witnessed.conspiratorial',
-
-  // -------------------------------------------------------------------------
-  // Eavesdropped — player overhears a full exchange
-  // -------------------------------------------------------------------------
-
-  /** Player overhears NPC-to-NPC exchange. */
-  EAVESDROPPED: 'character.propagation.eavesdropped',
 } as const;
 
 /** Type for propagation message IDs. */

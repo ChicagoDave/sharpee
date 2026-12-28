@@ -1323,12 +1323,6 @@ export interface InitiativeTrigger {
     /** Message ID when the NPC initiates. */
     messageId: string;
 }
-/**
- * Platform default between-turn commentary message IDs.
- * Keyed by `${intent}.${turnBucket}` where turnBucket is '1', '3+', or 'decay'.
- * Authors override per conversation context for character-specific flavor.
- */
-export declare const BETWEEN_TURN_DEFAULTS: Record<string, string>;
 /** The persistent state of an active conversation. */
 export interface ConversationContext {
     /** Entity ID of the NPC in this conversation. */
@@ -1403,10 +1397,10 @@ export declare class ConversationLifecycle {
      */
     recordNonConversationTurn(): boolean;
     /**
-     * Get the between-turn commentary message ID for the current state.
-     * Returns author override if set, otherwise the platform default.
+     * Get the author's between-turn message ID for the current state.
      *
-     * @returns Message ID for between-turn commentary, or undefined if no conversation
+     * @returns The message ID the author set for this turn, or undefined when
+     *   they set none or no conversation is active
      */
     getBetweenTurnMessage(): string | undefined;
     /**
@@ -2864,66 +2858,6 @@ export declare function createCharacterDialogueSelector(dialogue: CharacterModel
 export declare function registerCharacterDialogue(world: WorldModel, dialogue: CharacterModelDialogue): void;
 ```
 
-### conversation/conversation-messages
-
-```typescript
-/**
- * Conversation message IDs (ADR-142)
- *
- * Semantic message IDs for conversation system events.
- * Actual text is provided by the language layer (lang-en-us).
- *
- * Public interface: ConversationMessages.
- * Owner context: @sharpee/character / conversation
- */
-/**
- * Platform default message IDs for the conversation system.
- * Authors override these per-NPC; these serve as fallbacks.
- */
-export declare const ConversationMessages: {
-    /** Framing for deflect responses. */
-    readonly RESPONSE_DEFLECT: 'character.conversation.response.deflect';
-    /** Framing for refuse responses. */
-    readonly RESPONSE_REFUSE: 'character.conversation.response.refuse';
-    /** Framing for confabulate responses (NPC fills in gaps). */
-    readonly RESPONSE_CONFABULATE: 'character.conversation.response.confabulate';
-    /** Framing for omit responses (NPC knows but stays silent). */
-    readonly RESPONSE_OMIT: 'character.conversation.response.omit';
-    /** Fragmented speech (low coherence). */
-    readonly COGNITIVE_FRAGMENTED: 'character.conversation.cognitive.fragmented';
-    /** Drifting speech (mid coherence, tangential). */
-    readonly COGNITIVE_DRIFTING: 'character.conversation.cognitive.drifting';
-    /** Detached speech (low selfModel, flat affect). */
-    readonly COGNITIVE_DETACHED: 'character.conversation.cognitive.detached';
-    /** Eager NPC, first non-conversation turn. */
-    readonly BETWEEN_TURN_EAGER_1: 'character.conversation.between.eager.1';
-    /** Eager NPC, third+ non-conversation turn. */
-    readonly BETWEEN_TURN_EAGER_3: 'character.conversation.between.eager.3';
-    /** Reluctant NPC, first non-conversation turn. */
-    readonly BETWEEN_TURN_RELUCTANT_1: 'character.conversation.between.reluctant.1';
-    /** Hostile NPC, first non-conversation turn. */
-    readonly BETWEEN_TURN_HOSTILE_1: 'character.conversation.between.hostile.1';
-    /** Confessing NPC, first non-conversation turn. */
-    readonly BETWEEN_TURN_CONFESSING_1: 'character.conversation.between.confessing.1';
-    /** Confessing NPC, third non-conversation turn. */
-    readonly BETWEEN_TURN_CONFESSING_3: 'character.conversation.between.confessing.3';
-    /** Neutral NPC, third+ non-conversation turn (default decay). */
-    readonly BETWEEN_TURN_NEUTRAL_3: 'character.conversation.between.neutral.3';
-    /** NPC yields attention when player redirects to another NPC. */
-    readonly ATTENTION_YIELDS: 'character.conversation.attention.yields';
-    /** NPC protests when player redirects but doesn't block. */
-    readonly ATTENTION_PROTESTS: 'character.conversation.attention.protests';
-    /** NPC blocks player from redirecting (strong attention hold). */
-    readonly ATTENTION_BLOCKS: 'character.conversation.attention.blocks';
-    /** Conversation ends naturally (goodbye). */
-    readonly CONVERSATION_ENDS: 'character.conversation.ends';
-    /** NPC initiates conversation. */
-    readonly CONVERSATION_INITIATES: 'character.conversation.initiates';
-};
-/** Type for conversation message IDs. */
-export type ConversationMessageId = (typeof ConversationMessages)[keyof typeof ConversationMessages];
-```
-
 ### conversation/who-speaks
 
 ```typescript
@@ -3681,8 +3615,6 @@ export declare const PropagationMessages: {
     readonly WITNESSED_FEARFUL: 'character.propagation.witnessed.fearful';
     /** Conspiratorial telling: "{speaker} leans close to {listener}, muttering about {topic}." */
     readonly WITNESSED_CONSPIRATORIAL: 'character.propagation.witnessed.conspiratorial';
-    /** Player overhears NPC-to-NPC exchange. */
-    readonly EAVESDROPPED: 'character.propagation.eavesdropped';
 };
 /** Type for propagation message IDs. */
 export type PropagationMessageId = (typeof PropagationMessages)[keyof typeof PropagationMessages];
@@ -4836,40 +4768,6 @@ export declare class InfluenceBuilder<TParent extends {
     /** @internal Build the InfluenceDef without finalizing. */
     _buildDef(): InfluenceDef;
 }
-```
-
-### influence/influence-messages
-
-```typescript
-/**
- * Influence message IDs (ADR-146)
- *
- * Semantic message IDs for influence system events.
- * Actual text is provided by the language layer (lang-en-us).
- *
- * Public interface: InfluenceMessages.
- * Owner context: @sharpee/character / influence
- */
-/**
- * Platform default message IDs for influence events.
- * Authors override per-influence via InfluenceDef.witnessed / .resisted.
- */
-export declare const InfluenceMessages: {
-    /** Default witnessed message when target is affected. */
-    readonly WITNESSED_DEFAULT: 'character.influence.witnessed.default';
-    /** Default resisted message when target resists. */
-    readonly RESISTED_DEFAULT: 'character.influence.resisted.default';
-    /** Player's focus is clouded (conversation context cleared). */
-    readonly PC_FOCUS_CLOUDED: 'character.influence.pc.focus_clouded';
-    /** Player's action is intercepted by influence. */
-    readonly PC_ACTION_INTERCEPTED: 'character.influence.pc.action_intercepted';
-    /** Influence effect wears off (momentary or lingering expired). */
-    readonly EFFECT_EXPIRED: 'character.influence.effect.expired';
-    /** Influence effect cleared because influencer departed. */
-    readonly EFFECT_DEPARTED: 'character.influence.effect.departed';
-};
-/** Type for influence message IDs. */
-export type InfluenceMessageId = (typeof InfluenceMessages)[keyof typeof InfluenceMessages];
 ```
 
 ### tick-phases

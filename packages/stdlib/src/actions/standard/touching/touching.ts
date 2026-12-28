@@ -68,8 +68,6 @@ export const touchingAction: Action & { metadata: ActionMetadata } = {
 
   requiredMessages: [
     'no_target',
-    'not_visible',
-    'not_reachable',
     'feels_normal',
     'feels_warm',
     'feels_hot',

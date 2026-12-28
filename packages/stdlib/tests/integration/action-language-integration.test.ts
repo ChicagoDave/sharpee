@@ -31,8 +31,6 @@ class MockLanguageProvider implements Partial<LanguageProvider> {
     ['waited_briefly', 'You wait for a moment.'],
     ['nothing_happens', 'Nothing happens.'],
     ['if.action.waiting.time_passes', 'You wait for a while.'],
-    ['if.action.waiting.nothing_happens', 'You wait, but nothing happens.'],
-    ['if.action.waiting.grows_restless', 'You grow restless from waiting.'],
     ['if.action.taking.taken', 'You take the {item}.'],
     ['if.action.taking.already_have', 'You already have the {item}.'],
     ['if.action.looking.looked', 'You look around.']

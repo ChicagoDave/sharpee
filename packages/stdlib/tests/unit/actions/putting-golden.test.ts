@@ -59,7 +59,6 @@ describe('puttingAction (Golden Pattern)', () => {
     test('should declare required messages', () => {
       expect(puttingAction.requiredMessages).toContain('no_target');
       expect(puttingAction.requiredMessages).toContain('no_destination');
-      expect(puttingAction.requiredMessages).toContain('not_held');
       expect(puttingAction.requiredMessages).toContain('not_container');
       expect(puttingAction.requiredMessages).toContain('not_surface');
       expect(puttingAction.requiredMessages).toContain('container_closed');
@@ -108,8 +107,6 @@ describe('puttingAction (Golden Pattern)', () => {
         params: { item: { name: 'ball' } }
       });
     });
-
-    // Test removed - 'not_held' validation moved to CommandValidator
 
     test('should fail when trying to put something in itself', () => {
       const { world, player } = setupBasicWorld();

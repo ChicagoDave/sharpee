@@ -40,7 +40,7 @@ export interface TouchedEventData {
  * Error data for touching failures
  */
 export interface TouchingErrorData {
-  reason: 'no_target' | 'not_visible' | 'not_reachable';
+  reason: 'no_target';
   target?: string;
 }
 

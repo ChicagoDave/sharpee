@@ -32,8 +32,7 @@ export interface AttackedEventData {
  * These map to required message IDs
  */
 export interface AttackingErrorData {
-  reason: 'no_target' | 'not_visible' | 'not_reachable' | 'self' | 
-          'not_holding_weapon' | 'peaceful_solution';
+  reason: 'no_target' | 'not_visible' | 'not_reachable' | 'self';
   target?: string;
   weapon?: string;
 }

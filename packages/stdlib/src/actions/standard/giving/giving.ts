@@ -140,17 +140,12 @@ export const givingAction: Action & { metadata: ActionMetadata } = {
   requiredMessages: [
     'no_item',
     'no_recipient',
-    'not_holding',
-    'recipient_not_visible',
-    'recipient_not_reachable',
     'not_actor',
     'self',
     'inventory_full',
     'too_heavy',
     'not_interested',
-    'refuses',
     'given',
-    'accepts',
     'gratefully_accepts',
     'reluctantly_accepts'
   ],

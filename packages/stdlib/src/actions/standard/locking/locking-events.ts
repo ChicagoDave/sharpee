@@ -45,8 +45,7 @@ export interface LockingErrorData {
     | 'wrong_key'        // Wrong key for this lock
     | 'already_locked'   // Object is already locked
     | 'not_closed'       // Can't lock something that's open
-    | 'key_not_held'     // Don't have the specified key
-    | 'cant_reach';      // Object is out of reach
+    | 'key_not_held';    // Don't have the specified key
   
   /** Name of the target (when applicable) */
   item?: string;

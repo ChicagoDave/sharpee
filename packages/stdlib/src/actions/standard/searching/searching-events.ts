@@ -28,7 +28,7 @@ export interface SearchedEventData {
  * Error data for searching failures
  */
 export interface SearchingErrorData {
-  reason: 'not_visible' | 'not_reachable' | 'container_closed';
+  reason: 'container_closed';
   target?: string;
 }
 

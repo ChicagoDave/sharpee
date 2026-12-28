@@ -31,11 +31,9 @@ describe('wearingAction (Golden Pattern)', () => {
     test('should declare required messages', () => {
       expect(wearingAction.requiredMessages).toContain('no_target');
       expect(wearingAction.requiredMessages).toContain('not_wearable');
-      expect(wearingAction.requiredMessages).toContain('not_held');
       expect(wearingAction.requiredMessages).toContain('already_wearing');
       expect(wearingAction.requiredMessages).toContain('worn');
       expect(wearingAction.requiredMessages).toContain('cant_wear_that');
-      expect(wearingAction.requiredMessages).toContain('hands_full');
     });
 
     test('should belong to wearable_manipulation group', () => {

@@ -82,9 +82,7 @@ describe('goingAction (Golden Pattern)', () => {
       expect(goingAction.requiredMessages).toContain('door_closed');
       expect(goingAction.requiredMessages).toContain('door_locked');
       expect(goingAction.requiredMessages).toContain('destination_not_found');
-      expect(goingAction.requiredMessages).toContain('moved');
       expect(goingAction.requiredMessages).toContain('too_dark');
-      expect(goingAction.requiredMessages).toContain('need_light');
     });
 
     test('should belong to movement group', () => {

@@ -33,7 +33,6 @@ describe('exitingAction (Golden Pattern)', () => {
     test('should declare required messages', () => {
       expect(exitingAction.requiredMessages).toContain('already_outside');
       expect(exitingAction.requiredMessages).toContain('container_closed');
-      expect(exitingAction.requiredMessages).toContain('cant_exit');
       expect(exitingAction.requiredMessages).toContain('exited');
       expect(exitingAction.requiredMessages).toContain('exited_from');
       expect(exitingAction.requiredMessages).toContain('nowhere_to_go');

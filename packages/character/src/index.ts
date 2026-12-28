@@ -62,7 +62,6 @@ export {
   type InitiativeTrigger,
   type ConversationLifecycleState,
   DEFAULT_DECAY_THRESHOLDS,
-  BETWEEN_TURN_DEFAULTS,
   ConversationLifecycle,
   // Floor/interruption scoring (ADR-320 D7/D10; adr-320 contracts.md §5)
   type SceneOccasion,
@@ -146,9 +145,6 @@ export {
   ResponseChainBuilder,
   // DialogueExtension implementation
   CharacterModelDialogue,
-  // Conversation message IDs
-  ConversationMessages,
-  type ConversationMessageId,
   // The dialogue-selector socket adapter (ADR-310 D15)
   createCharacterDialogueSelector,
   registerCharacterDialogue,
@@ -248,9 +244,6 @@ export {
   type PcInfluenceResult,
   evaluatePcInfluence,
   InfluenceBuilder,
-  // Influence message IDs
-  InfluenceMessages,
-  type InfluenceMessageId,
 } from './influence/index.js';
 
 // The character-model NPC tick phase (ADR-310 D15 — one registration,

@@ -111,9 +111,7 @@ export const unlockingAction: Action & { metadata: ActionMetadata } = {
     'unlocked_with',
     'unlocked_and_opened',
     'unlocked_with_and_opened',
-    'cant_reach',
     'key_not_held',
-    'still_locked'
   ],
   group: 'lock_manipulation',
 

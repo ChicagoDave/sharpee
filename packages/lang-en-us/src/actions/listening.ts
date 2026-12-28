@@ -12,12 +12,8 @@ export const listeningLanguage = {
   ],
   
   messages: {
-    // Error messages
-    'not_visible': "{You} {can't} see {the target} well enough to focus on its sounds.",
-
     // Success messages - environment
     'silence': "{You} {hear} nothing out of the ordinary.",
-    'ambient_sounds': "{You} {hear} the usual ambient sounds.",
     'active_devices': "{You} can {hear} {devices} operating nearby.",
     'sounds_nearby': "{You} {hear} {sources}.",
 
@@ -31,7 +27,6 @@ export const listeningLanguage = {
 
     // Generic listening
     'listened_to': "{You} {listen} carefully to {the target}.",
-    'listened_environment': "{You} {listen} carefully."
   },
   
   help: {

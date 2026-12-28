@@ -17,8 +17,6 @@ export const showingLanguage = {
     // Error messages
     'no_item': "Show what?",
     'no_viewer': "Show it to whom?",
-    'not_carrying': "{You} aren't carrying {the item}.",
-    'viewer_not_visible': "{You} {can't} see {the viewer}.",
     'viewer_too_far': "{capitalize the viewer} {verb:is viewer} too far away to see clearly.",
     'not_actor': "{You} can only show things to people.",
     'self': "{You} {examine} {the item} closely.",

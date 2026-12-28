@@ -34,12 +34,9 @@ describe('switchingOnAction (Golden Pattern)', () => {
 
     test('should declare required messages', () => {
       expect(switchingOnAction.requiredMessages).toContain('no_target');
-      expect(switchingOnAction.requiredMessages).toContain('not_visible');
-      expect(switchingOnAction.requiredMessages).toContain('not_reachable');
       expect(switchingOnAction.requiredMessages).toContain('not_switchable');
       expect(switchingOnAction.requiredMessages).toContain('already_on');
       expect(switchingOnAction.requiredMessages).toContain('no_power');
-      expect(switchingOnAction.requiredMessages).toContain('switched_on');
       expect(switchingOnAction.requiredMessages).toContain('light_on');
       expect(switchingOnAction.requiredMessages).toContain('device_humming');
       expect(switchingOnAction.requiredMessages).toContain('temporary_activation');

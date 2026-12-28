@@ -37,9 +37,7 @@ describe('unlockingAction (Golden Pattern)', () => {
       expect(unlockingAction.requiredMessages).toContain('already_unlocked');
       expect(unlockingAction.requiredMessages).toContain('unlocked');
       expect(unlockingAction.requiredMessages).toContain('unlocked_with');
-      expect(unlockingAction.requiredMessages).toContain('cant_reach');
       expect(unlockingAction.requiredMessages).toContain('key_not_held');
-      expect(unlockingAction.requiredMessages).toContain('still_locked');
     });
 
     test('should belong to lock_manipulation group', () => {

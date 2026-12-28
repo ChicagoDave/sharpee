@@ -69,8 +69,7 @@ export interface OpeningErrorData {
     | 'no_target'      // No object specified
     | 'not_openable'   // Object can't be opened
     | 'already_open'   // Object is already open
-    | 'locked'         // Object is locked
-    | 'cant_reach';    // Object is out of reach
+    | 'locked';        // Object is locked
   
   /** Name of the target (when applicable) */
   item?: string;

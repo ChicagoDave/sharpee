@@ -22,8 +22,6 @@ export const throwingLanguage = {
   messages: {
     // Error messages
     'no_item': "Throw what?",
-    'not_holding': "{You} aren't holding {the item}.",
-    'target_not_visible': "{You} {can't} see {the target}.",
     'target_not_here': "{capitalize the target} isn't here.",
     'no_exit': "There's no exit {direction:direction}.",
     'cant_throw_that_way': "{You} {can't} throw {the item} that way.",
@@ -35,7 +33,6 @@ export const throwingLanguage = {
     'thrown_down': "{You} {toss} {the item} to the ground.",
 
     // Success messages - at target
-    'thrown_at': "{You} {throw} {the item} at {the target}.",
     'hits_target': "{You} {throw} {the item} at {the target}. It hits!",
     'misses_target': "{You} {throw} {the item} at {the target}, but miss.",
     'bounces_off': "{capitalize the item} bounces off {the target}.",

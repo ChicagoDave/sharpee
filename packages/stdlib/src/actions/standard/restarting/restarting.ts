@@ -90,11 +90,8 @@ export const restartingAction: Action & { metadata: ActionMetadata } = {
     // Confirmation messages
     'restart_confirm',
     'restart_unsaved',
-    'restart_requested',
     // Status messages
     'game_restarting',
-    'starting_over',
-    'new_game'
   ],
 
   validate(context: ActionContext): ValidationResult {

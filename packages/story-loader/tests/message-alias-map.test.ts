@@ -29,7 +29,7 @@ describe('every message lang-en-us registers has exactly one alias (ADR-255 D5, 
   const mapIds = Object.values(MESSAGE_ALIAS_TO_ACTION_ID);
 
   it('names every message but the ones that never print, and no message that is not there', () => {
-    expect(liveIds.length).toBeGreaterThan(1000);
+    expect(liveIds.length).toBeGreaterThan(750);
     expect(faults(liveIds)).toEqual({ unnamed: [], stale: [] });
   });
 
@@ -39,7 +39,7 @@ describe('every message lang-en-us registers has exactly one alias (ADR-255 D5, 
   });
 
   it('is told of a message with no name that starts to print', () => {
-    expect(faults(liveIds, (id) => id !== 'core.ambiguous_reference' && language.describeMessage(id).neverPrints === true).unnamed).toEqual(['core.ambiguous_reference']);
+    expect(faults(liveIds, (id) => id !== 'parser.error.unknownVerb' && language.describeMessage(id).neverPrints === true).unnamed).toEqual(['parser.error.unknownVerb']);
   });
 
   it('the mapping is injective — no two aliases share a platform id', () => {

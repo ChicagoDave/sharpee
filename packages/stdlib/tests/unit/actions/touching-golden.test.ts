@@ -31,8 +31,6 @@ describe('touchingAction (Golden Pattern)', () => {
 
     test('should declare required messages', () => {
       expect(touchingAction.requiredMessages).toContain('no_target');
-      expect(touchingAction.requiredMessages).toContain('not_visible');
-      expect(touchingAction.requiredMessages).toContain('not_reachable');
       expect(touchingAction.requiredMessages).toContain('feels_normal');
       expect(touchingAction.requiredMessages).toContain('feels_warm');
       expect(touchingAction.requiredMessages).toContain('feels_hot');
@@ -553,4 +551,3 @@ describe('touchingAction (Golden Pattern)', () => {
     });
   });
 });
-

@@ -11,7 +11,6 @@ export const MESSAGES = {
   ALREADY_OFF: 'already_off',
 
   // Success messages (used by determineSwitchingMessage)
-  SWITCHED_OFF: 'switched_off',
   LIGHT_OFF: 'light_off',
   LIGHT_OFF_STILL_LIT: 'light_off_still_lit',
   DEVICE_STOPS: 'device_stops',

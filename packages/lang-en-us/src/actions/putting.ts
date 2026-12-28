@@ -19,7 +19,6 @@ export const puttingLanguage = {
   messages: {
     'no_target': "Put what?",
     'no_destination': "Where do {you} want to put {the item}?",
-    'not_held': "{You} {need} to be holding {the item} first.",
     'not_container': "{You} {can't} put things in {the destination}.",
     'not_surface': "{You} {can't} put things on {the destination}.",
     'container_closed': "{capitalize the container} {verb:is container} closed.",

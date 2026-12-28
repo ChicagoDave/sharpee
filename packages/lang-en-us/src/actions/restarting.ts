@@ -15,12 +15,9 @@ export const restartingLanguage = {
     // Confirmation messages
     'restart_confirm': "Are you sure you want to restart? All unsaved progress will be lost.",
     'restart_unsaved': "You have unsaved progress. Restart anyway?",
-    'restart_requested': "Restarting the story...",
 
     // Status messages
     'game_restarting': "The story restarts.",
-    'starting_over': "Starting over from the beginning.",
-    'new_game': "A new story begins."
   },
 
   help: {

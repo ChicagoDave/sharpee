@@ -214,7 +214,7 @@ describe('waitingAction (Golden Pattern)', () => {
  *   waitCount++;
  *   if (waitCount > 5) {
  *     // Emit event with custom messageId - report service renders it
- *     context.emit('action.info', { messageId: 'grows_restless' });
+ *     context.emit('action.info', { messageId: 'my-story.restless' });
  *   }
  * });
  *
@@ -223,7 +223,7 @@ describe('waitingAction (Golden Pattern)', () => {
  * story.on('if.event.waited', (event, context) => {
  *   if (context.currentLocation.has('vehicle')) {
  *     // Override the default message via event data
- *     event.data.messageOverride = 'waited_in_vehicle';
+ *     event.data.messageOverride = 'my-story.waited-aboard';
  *   }
  * });
  */

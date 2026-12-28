@@ -79,42 +79,6 @@ export interface InitiativeTrigger {
 }
 
 // ---------------------------------------------------------------------------
-// Between-turn defaults
-// ---------------------------------------------------------------------------
-
-/**
- * Platform default between-turn commentary message IDs.
- * Keyed by `${intent}.${turnBucket}` where turnBucket is '1', '3+', or 'decay'.
- * Authors override per conversation context for character-specific flavor.
- */
-export const BETWEEN_TURN_DEFAULTS: Record<string, string> = {
-  // Eager
-  'eager.1':     'character.conversation.eager.watches',
-  'eager.3+':    'character.conversation.eager.tugs',
-  'eager.decay': 'character.conversation.eager.sighs',
-
-  // Reluctant
-  'reluctant.1':     'character.conversation.reluctant.silence',
-  'reluctant.3+':    'character.conversation.reluctant.ends',
-  'reluctant.decay': 'character.conversation.reluctant.relief',
-
-  // Hostile
-  'hostile.1':     'character.conversation.hostile.glares',
-  'hostile.3+':    'character.conversation.hostile.turns-away',
-  'hostile.decay': 'character.conversation.hostile.dismisses',
-
-  // Confessing
-  'confessing.1':     'character.conversation.confessing.pauses',
-  'confessing.3+':    'character.conversation.confessing.whispers',
-  'confessing.decay': 'character.conversation.confessing.trails-off',
-
-  // Neutral
-  'neutral.1':     'character.conversation.neutral.silence',
-  'neutral.3+':    'character.conversation.neutral.waits',
-  'neutral.decay': 'character.conversation.neutral.drifts',
-};
-
-// ---------------------------------------------------------------------------
 // Conversation context (the active state)
 // ---------------------------------------------------------------------------
 
@@ -284,24 +248,13 @@ export class ConversationLifecycle {
   }
 
   /**
-   * Get the between-turn commentary message ID for the current state.
-   * Returns author override if set, otherwise the platform default.
+   * Get the author's between-turn message ID for the current state.
    *
-   * @returns Message ID for between-turn commentary, or undefined if no conversation
+   * @returns The message ID the author set for this turn, or undefined when
+   *   they set none or no conversation is active
    */
   getBetweenTurnMessage(): string | undefined {
-    if (!this.context) return undefined;
-
-    const turns = this.context.nonConversationTurns;
-
-    // Check author overrides first
-    const override = this.context.betweenTurnOverrides.get(turns);
-    if (override) return override;
-
-    // Platform defaults — bucket into '1', '3+', or 'decay'
-    const bucket = turns >= 3 ? '3+' : String(turns);
-    const key = `${this.context.intent}.${bucket}`;
-    return BETWEEN_TURN_DEFAULTS[key];
+    return this.context?.betweenTurnOverrides.get(this.context.nonConversationTurns);
   }
 
   /**

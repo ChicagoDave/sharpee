@@ -7,7 +7,6 @@
 export const ExaminingMessages = {
   // Error messages
   NO_TARGET: 'no_target',
-  NOT_VISIBLE: 'not_visible',
 
   // Success messages
   EXAMINED: 'examined',
@@ -20,8 +19,6 @@ export const ExaminingMessages = {
   EXAMINED_DOOR: 'examined_door',
   EXAMINED_WALL: 'examined_wall',
   NOTHING_SPECIAL: 'nothing_special',
-  DESCRIPTION: 'description',
-  BRIEF_DESCRIPTION: 'brief_description',
 } as const;
 
 export type ExaminingMessageId = typeof ExaminingMessages[keyof typeof ExaminingMessages];

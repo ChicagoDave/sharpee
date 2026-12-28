@@ -30,7 +30,6 @@ describe('examiningAction (Golden Pattern)', () => {
 
     test('should declare required messages', () => {
       expect(examiningAction.requiredMessages).toContain('no_target');
-      expect(examiningAction.requiredMessages).toContain('not_visible');
       expect(examiningAction.requiredMessages).toContain('examined');
       expect(examiningAction.requiredMessages).toContain('examined_self');
       expect(examiningAction.requiredMessages).toContain('examined_container');
@@ -40,8 +39,6 @@ describe('examiningAction (Golden Pattern)', () => {
       expect(examiningAction.requiredMessages).toContain('examined_wearable');
       expect(examiningAction.requiredMessages).toContain('examined_door');
       expect(examiningAction.requiredMessages).toContain('nothing_special');
-      expect(examiningAction.requiredMessages).toContain('description');
-      expect(examiningAction.requiredMessages).toContain('brief_description');
     });
 
     test('should belong to observation group', () => {

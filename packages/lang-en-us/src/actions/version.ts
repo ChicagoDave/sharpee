@@ -15,9 +15,6 @@ export const versionLanguage = {
 
     // Without build date
     'version_no_date': "{verbatim:storyTitle} v{verbatim:storyVersion}\nSharpee Engine v{verbatim:engineVersion}",
-
-    // Compact version
-    'version_compact': "{verbatim:storyTitle} v{verbatim:storyVersion} (Sharpee v{verbatim:engineVersion})"
   },
 
   help: {

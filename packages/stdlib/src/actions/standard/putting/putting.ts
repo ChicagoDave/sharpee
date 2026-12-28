@@ -360,7 +360,6 @@ export const puttingAction: Action & { metadata: ActionMetadata } = {
   requiredMessages: [
     'no_target',
     'no_destination',
-    'not_held',
     'not_container',
     'not_surface',
     'container_closed',

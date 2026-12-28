@@ -46,7 +46,7 @@ export interface SwitchedOnEventData {
  * Error data for switching on failures
  */
 export interface SwitchingOnErrorData {
-  reason: 'no_target' | 'not_visible' | 'not_reachable' | 
+  reason: 'no_target' | 
           'not_switchable' | 'already_on' | 'no_power';
   target?: string;
 }

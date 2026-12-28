@@ -21,7 +21,6 @@ export const lockingLanguage = {
     'not_closed': "{You} {need} to close {the item} first.",
     'locked': "{You} {lock} {the item}.",
     'locked_with': "{You} {lock} {the item} with {the key}.",
-    'cant_reach': "{You} {can't} reach {the item}.",
     'key_not_held': "{You} {need} to be holding {the key}."
   },
   

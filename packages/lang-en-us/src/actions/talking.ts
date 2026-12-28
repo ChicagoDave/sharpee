@@ -25,11 +25,9 @@ export const talkingLanguage = {
     // Success messages - general
     'talked': "{You} {greet} {the target}.",
     'no_response': "{capitalize the target} doesn't respond.",
-    'acknowledges': "{capitalize the target} acknowledges {you}.",
 
     // Success messages - first meeting
     'first_meeting': "{You} {introduce} {yourself} to {the target}.",
-    'greets_back': "{capitalize the target} {verb:says target}, \"Hello there!\"",
     'formal_greeting': "{capitalize the target} {verb:says target}, \"Good day to you.\"",
     'casual_greeting': "{capitalize the target} {verb:says target}, \"Hey!\"",
 

@@ -10,7 +10,6 @@ export const OpeningMessages = {
   NOT_OPENABLE: 'not_openable',
   ALREADY_OPEN: 'already_open',
   LOCKED: 'locked',
-  CANT_REACH: 'cant_reach',
   CANNOT_OPEN: 'cannot_open',
   // ADR-230 D3b tool requirement (shared ids from tool-shared.ts)
   NO_TOOL: 'no_tool',
@@ -19,7 +18,6 @@ export const OpeningMessages = {
 
   // Success messages
   OPENED: 'opened',
-  REVEALING: 'revealing',
   ITS_EMPTY: 'its_empty',
 } as const;
 

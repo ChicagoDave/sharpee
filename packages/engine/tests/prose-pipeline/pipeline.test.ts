@@ -135,7 +135,7 @@ describe('ProsePipeline.processTurn (full pipeline)', () => {
   });
 
   it('PP4: should sort lifecycle events before domain events', () => {
-    const pipeline = makePipeline({ 'game.started.banner': '{title}' });
+    const pipeline = makePipeline();
 
     const events = [
       makeEvent('if.event.room.description', {

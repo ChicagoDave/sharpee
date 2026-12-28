@@ -39,8 +39,6 @@ describe('throwingAction (Golden Pattern)', () => {
     test('should declare required messages', () => {
       // Error messages
       expect(throwingAction.requiredMessages).toContain('no_item');
-      expect(throwingAction.requiredMessages).toContain('not_holding');
-      expect(throwingAction.requiredMessages).toContain('target_not_visible');
       expect(throwingAction.requiredMessages).toContain('target_not_here');
       expect(throwingAction.requiredMessages).toContain('no_exit');
       expect(throwingAction.requiredMessages).toContain('too_heavy');
@@ -53,7 +51,6 @@ describe('throwingAction (Golden Pattern)', () => {
       expect(throwingAction.requiredMessages).not.toContain('thrown_gently');
       
       // Success messages - targeted
-      expect(throwingAction.requiredMessages).toContain('thrown_at');
       expect(throwingAction.requiredMessages).toContain('hits_target');
       expect(throwingAction.requiredMessages).toContain('misses_target');
       expect(throwingAction.requiredMessages).toContain('bounces_off');
@@ -92,8 +89,6 @@ describe('throwingAction (Golden Pattern)', () => {
         messageId: expect.stringContaining('no_item')
       });
     });
-
-
 
     test('should prevent throwing at self', () => {
       const { world, player, item: stone } = TestData.withInventoryItem('heavy stone');
@@ -344,7 +339,6 @@ describe('throwingAction (Golden Pattern)', () => {
       // Force two rolls: hit (chance(0.7): 0.5 < 0.7), catch (chance(0.3): 0.2 < 0.3)
       forceRandom(context, [0.5, 0.2]);
 
-
       const events = executeWithValidation(throwingAction, context);
       
       // Should emit THROWN event with target_catches message
@@ -455,7 +449,6 @@ describe('throwingAction (Golden Pattern)', () => {
       // that hits always breaks (ADR-373 D4)
       forceRandom(context, [0.5]);
 
-
       const events = executeWithValidation(throwingAction, context);
       
       // Should emit THROWN event with breaks_against message
@@ -499,7 +492,6 @@ describe('throwingAction (Golden Pattern)', () => {
       // Second should be target_angry
       expect(dataOf<{ messageId?: string }>(thrownEvents[1])?.messageId).toContain('target_angry');    });
   });
-
 
   describe('Weight Considerations', () => {
     test('should allow throwing light objects far', () => {

@@ -81,7 +81,6 @@ export const closingAction: Action & { metadata: ActionMetadata } = {
     'not_closable',
     'already_closed',
     'closed',
-    'cant_reach',
     'prevents_closing'
   ],
   metadata: {

@@ -57,12 +57,9 @@ describe('insertingAction (Golden Pattern)', () => {
     test('should declare required messages', () => {
       expect(insertingAction.requiredMessages).toContain('no_target');
       expect(insertingAction.requiredMessages).toContain('no_destination');
-      expect(insertingAction.requiredMessages).toContain('not_held');
-      expect(insertingAction.requiredMessages).toContain('not_insertable');
       expect(insertingAction.requiredMessages).toContain('not_container');
       expect(insertingAction.requiredMessages).toContain('already_there');
       expect(insertingAction.requiredMessages).toContain('inserted');
-      expect(insertingAction.requiredMessages).toContain('wont_fit');
       expect(insertingAction.requiredMessages).toContain('container_closed');
     });
 

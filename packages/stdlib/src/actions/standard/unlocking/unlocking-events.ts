@@ -55,9 +55,7 @@ export interface UnlockingErrorData {
     | 'no_key'             // Key required but not specified
     | 'wrong_key'          // Wrong key for this lock
     | 'already_unlocked'   // Object is already unlocked
-    | 'key_not_held'       // Don't have the specified key
-    | 'still_locked'       // Failed to unlock (generic)
-    | 'cant_reach';        // Object is out of reach
+    | 'key_not_held';      // Don't have the specified key
   
   /** Name of the target (when applicable) */
   item?: string;

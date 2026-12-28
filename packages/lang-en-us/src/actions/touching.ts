@@ -17,8 +17,6 @@ export const touchingLanguage = {
   messages: {
     // Error messages
     'no_target': "Touch what?",
-    'not_visible': "{You} {can't} see {the target} to touch it.",
-    'not_reachable': "{You} {can't} reach {the target}.",
 
     // Success messages - textures
     'feels_normal': "{capitalize the target} feels as {you}'d expect.",

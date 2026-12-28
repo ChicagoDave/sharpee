@@ -34,11 +34,8 @@ describe('searchingAction (Golden Pattern)', () => {
     });
 
     test('should declare required messages', () => {
-      expect(searchingAction.requiredMessages).toContain('not_visible');
-      expect(searchingAction.requiredMessages).toContain('not_reachable');
       expect(searchingAction.requiredMessages).toContain('container_closed');
       expect(searchingAction.requiredMessages).toContain('nothing_special');
-      expect(searchingAction.requiredMessages).toContain('found_items');
       expect(searchingAction.requiredMessages).toContain('empty_container');
       expect(searchingAction.requiredMessages).toContain('container_contents');
       expect(searchingAction.requiredMessages).toContain('supporter_contents');
@@ -590,4 +587,3 @@ describe('searchingAction (Golden Pattern)', () => {
     });
   });
 });
-

@@ -11,18 +11,13 @@ describe('ADR-387 D3: the parse-failure sentences are lang-en-us templates', () 
   const provider = new EnglishLanguageProvider();
   const text = (id: string, params: Record<string, string> = {}) => renderedText(provider, id, params);
 
-  it('words every seat question and failure as the parser did', () => {
-    expect(text('parser.error.noInput')).toBe('I beg your pardon?');
+  it('words every seat question and the unknown verb as the parser did', () => {
     expect(text('parser.error.unknownVerb', { verb: 'frobnicate' })).toBe('I don\'t know the verb "frobnicate".');
-    expect(text('parser.error.unknownVerb.noVerb')).toBe("I don't understand that sentence.");
     expect(text('parser.error.missingObject', { verb: 'take' })).toBe('What do you want to take?');
     expect(text('parser.error.missingObject.noVerb')).toBe('What do you want to do that to?');
     expect(text('parser.error.missingIndirect', { verb: 'unlock', slot: 'key' })).toBe('Unlock it where?');
     expect(text('parser.error.missingIndirect', { verb: 'put down', slot: 'surface' })).toBe('Put down it where?');
     expect(text('parser.error.missingIndirect.noVerb')).toBe('Where do you want to do that?');
-    expect(text('parser.error.entityNotFound', { verb: 'take', noun: 'widget' })).toBe('I don\'t see any "widget" here.');
-    expect(text('parser.error.entityNotFound.noNoun', { verb: 'take' })).toBe("I don't see that here.");
-    expect(text('parser.error.notUnderstood')).toBe("I don't understand that.");
   });
 
   it('capitalises a value whose placeholder is written capitalised, as {You} is', () => {

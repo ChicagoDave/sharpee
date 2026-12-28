@@ -30,9 +30,7 @@ describe('listeningAction (Golden Pattern)', () => {
     });
 
     test('should declare required messages', () => {
-      expect(listeningAction.requiredMessages).toContain('not_visible');
       expect(listeningAction.requiredMessages).toContain('silence');
-      expect(listeningAction.requiredMessages).toContain('ambient_sounds');
       expect(listeningAction.requiredMessages).toContain('active_devices');
       expect(listeningAction.requiredMessages).toContain('no_sound');
       expect(listeningAction.requiredMessages).toContain('device_running');
@@ -40,14 +38,12 @@ describe('listeningAction (Golden Pattern)', () => {
       expect(listeningAction.requiredMessages).toContain('container_sounds');
       expect(listeningAction.requiredMessages).toContain('liquid_sounds');
       expect(listeningAction.requiredMessages).toContain('listened_to');
-      expect(listeningAction.requiredMessages).toContain('listened_environment');
     });
 
     test('should belong to sensory group', () => {
       expect(listeningAction.group).toBe('sensory');
     });
   });
-
 
   describe('Listening to Specific Objects', () => {
     test('should detect sound from active device', () => {
@@ -648,4 +644,3 @@ describe('listeningAction (Golden Pattern)', () => {
     });
   });
 });
-

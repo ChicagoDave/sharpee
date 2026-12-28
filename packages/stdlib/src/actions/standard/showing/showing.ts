@@ -178,8 +178,6 @@ export const showingAction: Action & { metadata: ActionMetadata } = {
   requiredMessages: [
     'no_item',
     'no_viewer',
-    'not_carrying',
-    'viewer_not_visible',
     'viewer_too_far',
     'not_actor',
     'self',

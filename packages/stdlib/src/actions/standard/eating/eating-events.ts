@@ -48,7 +48,7 @@ export interface ImplicitTakenEventData {
  * Error data for eating failures
  */
 export interface EatingErrorData {
-  reason: 'no_item' | 'not_visible' | 'not_reachable' | 'not_edible' | 
+  reason: 'no_item' | 'not_edible' | 
           'is_drink' | 'already_consumed';
   item?: string;
 }

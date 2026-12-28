@@ -13,7 +13,6 @@ export const GoingMessages = {
   DOOR_LOCKED: 'door_locked',
   DESTINATION_NOT_FOUND: 'destination_not_found',
   TOO_DARK: 'too_dark',
-  NEED_LIGHT: 'need_light',
   // Vehicle refusals (ADR-366 D5, D7a)
   VEHICLE_RIDE: 'vehicle_ride',
   VEHICLE_CANNOT_WALK: 'vehicle_cannot_walk',
@@ -25,7 +24,5 @@ export const GoingMessages = {
   VEHICLE_ARRIVED: 'vehicle_arrived',
   VEHICLE_STOPPED: 'vehicle_stopped',
   // Success messages
-  WENT: 'went',
-  ARRIVED: 'arrived',
   CANT_GO: 'cant_go',
 } as const;

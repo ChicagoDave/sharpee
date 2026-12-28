@@ -27,7 +27,7 @@ export interface ClimbedEventData {
  */
 export interface ClimbingErrorData {
   reason: 'no_target' | 'not_climbable' | 'cant_go_that_way' | 
-          'already_there' | 'too_high' | 'too_dangerous';
+          'already_there';
   object?: string;
   direction?: string;
   place?: string;

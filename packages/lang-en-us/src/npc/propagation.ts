@@ -23,12 +23,5 @@ export const propagationLanguage = {
       '{verbatim:speakerName} nervously whispers something to {verbatim:listenerName}.',
     'character.propagation.witnessed.conspiratorial':
       '{verbatim:speakerName} leans close to {verbatim:listenerName}, muttering under their breath.',
-
-    // -----------------------------------------------------------------------
-    // Eavesdropped — player overhears a full exchange
-    // -----------------------------------------------------------------------
-
-    'character.propagation.eavesdropped':
-      'You overhear {verbatim:speakerName} speaking to {verbatim:listenerName}.',
   },
 };

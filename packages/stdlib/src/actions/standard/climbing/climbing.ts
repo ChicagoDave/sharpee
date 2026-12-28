@@ -99,8 +99,6 @@ export const climbingAction: Action & { metadata: ActionMetadata } = {
     'climbed_down',
     'climbed_onto',
     'already_there',
-    'too_high',
-    'too_dangerous'
   ],
   group: 'movement',
 

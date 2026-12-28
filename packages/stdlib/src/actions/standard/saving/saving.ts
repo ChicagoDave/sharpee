@@ -83,24 +83,9 @@ function analyzeSaveContext(context: ActionContext, saveName: string): SavingSha
 export const savingAction: Action & { metadata: ActionMetadata } = {
   id: IFActions.SAVING,
   requiredMessages: [
-    'game_saved',
-    'game_saved_as',
-    'save_successful',
-    'save_slot',
-    'overwrite_save',
-    'save_details',
-    'quick_save',
-    'auto_save',
-    'save_failed',
-    'no_save_slots',
     'invalid_save_name',
     'save_not_allowed',
     'save_in_progress',
-    'confirm_overwrite',
-    'save_reminder',
-    'saved_locally',
-    'saved_to_cloud',
-    'save_exported'
   ],
 
   validate(context: ActionContext): ValidationResult {

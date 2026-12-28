@@ -5,7 +5,6 @@
 export const PuttingMessages = {
   NO_TARGET: 'no_target',
   NO_DESTINATION: 'no_destination',
-  NOT_HELD: 'not_held',
   NOT_CONTAINER: 'not_container',
   NOT_SURFACE: 'not_surface',
   CONTAINER_CLOSED: 'container_closed',

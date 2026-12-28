@@ -38,14 +38,6 @@ export interface ListenedEventData {
 }
 
 /**
- * Error data for listening failures
- */
-export interface ListeningErrorData {
-  reason: 'not_visible';
-  target?: string;
-}
-
-/**
  * Complete event map for listening action
  */
 export interface ListeningEventMap {

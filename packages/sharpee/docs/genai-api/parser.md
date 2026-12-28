@@ -422,7 +422,7 @@ export declare function failureOutranking(failures: readonly PartialMatchFailure
  */
 export declare function analyzeBestFailure(failures: PartialMatchFailure[], input: string, hasVerb: boolean): {
     code: ParseErrorCode;
-    messageId: string;
+    messageId?: string;
     context: Record<string, any>;
 };
 ```

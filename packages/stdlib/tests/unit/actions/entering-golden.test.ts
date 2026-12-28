@@ -32,10 +32,8 @@ describe('enteringAction (Golden Pattern)', () => {
       expect(enteringAction.requiredMessages).toContain('not_enterable');
       expect(enteringAction.requiredMessages).toContain('already_inside');
       expect(enteringAction.requiredMessages).toContain('container_closed');
-      expect(enteringAction.requiredMessages).toContain('too_full');
       expect(enteringAction.requiredMessages).toContain('entered');
       expect(enteringAction.requiredMessages).toContain('entered_on');
-      expect(enteringAction.requiredMessages).toContain('cant_enter');
     });
 
     test('should belong to movement group', () => {

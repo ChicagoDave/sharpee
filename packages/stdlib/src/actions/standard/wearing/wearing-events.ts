@@ -33,8 +33,8 @@ export interface ImplicitTakenEventData {
  * Error data for wearing failures
  */
 export interface WearingErrorData {
-  reason: 'no_target' | 'not_wearable' | 'not_held' | 'already_wearing' | 
-          'cant_wear_that' | 'hands_full';
+  reason: 'no_target' | 'not_wearable' | 'already_wearing' | 
+          'cant_wear_that';
   item?: string;
 }
 

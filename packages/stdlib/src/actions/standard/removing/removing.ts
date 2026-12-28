@@ -366,7 +366,6 @@ export const removingAction: Action & { metadata: ActionMetadata } = {
     'container_closed',
     'removed_from',
     'removed_from_surface',
-    'cant_reach',
     'already_have',
     'attached'
   ],

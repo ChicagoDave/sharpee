@@ -35,30 +35,11 @@ describe('attackingAction (Golden Pattern)', () => {
       expect(attackingAction.requiredMessages).toContain('not_visible');
       expect(attackingAction.requiredMessages).toContain('not_reachable');
       expect(attackingAction.requiredMessages).toContain('self');
-      expect(attackingAction.requiredMessages).toContain('not_holding_weapon');
-      // 'indestructible' message removed with FRAGILE trait
-      // expect(attackingAction.requiredMessages).toContain('indestructible');
       expect(attackingAction.requiredMessages).toContain('attacked');
-      expect(attackingAction.requiredMessages).toContain('attacked_with');
       expect(attackingAction.requiredMessages).toContain('hit_with');
-      expect(attackingAction.requiredMessages).toContain('struck');
-      expect(attackingAction.requiredMessages).toContain('struck_with');
-      expect(attackingAction.requiredMessages).toContain('punched');
-      expect(attackingAction.requiredMessages).toContain('kicked');
-      expect(attackingAction.requiredMessages).toContain('unarmed_attack');
       // 'broke' message removed with FRAGILE trait
       // expect(attackingAction.requiredMessages).toContain('broke');
-      expect(attackingAction.requiredMessages).toContain('smashed');
       expect(attackingAction.requiredMessages).toContain('destroyed');
-      expect(attackingAction.requiredMessages).toContain('shattered');
-      expect(attackingAction.requiredMessages).toContain('defends');
-      expect(attackingAction.requiredMessages).toContain('dodges');
-      expect(attackingAction.requiredMessages).toContain('retaliates');
-      expect(attackingAction.requiredMessages).toContain('flees');
-      expect(attackingAction.requiredMessages).toContain('peaceful_solution');
-      // 'no_fighting' message removed in simplification
-      // expect(attackingAction.requiredMessages).toContain('no_fighting');
-      expect(attackingAction.requiredMessages).toContain('unnecessary_violence');
       // 'needs_tool' message removed with BREAKABLE trait
       // expect(attackingAction.requiredMessages).toContain('needs_tool');
       // 'not_strong_enough' message removed with BREAKABLE trait
@@ -211,4 +192,3 @@ describe('attackingAction (Golden Pattern)', () => {
     });
   });
 });
-

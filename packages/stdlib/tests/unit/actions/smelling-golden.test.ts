@@ -31,10 +31,8 @@ describe('smellingAction (Golden Pattern)', () => {
     });
 
     test('should declare required messages', () => {
-      expect(smellingAction.requiredMessages).toContain('not_visible');
       expect(smellingAction.requiredMessages).toContain('too_far');
       expect(smellingAction.requiredMessages).toContain('no_scent');
-      expect(smellingAction.requiredMessages).toContain('room_scents');
       expect(smellingAction.requiredMessages).toContain('food_nearby');
       expect(smellingAction.requiredMessages).toContain('smoke_detected');
       expect(smellingAction.requiredMessages).toContain('no_particular_scent');
@@ -42,7 +40,6 @@ describe('smellingAction (Golden Pattern)', () => {
       expect(smellingAction.requiredMessages).toContain('drink_scent');
       expect(smellingAction.requiredMessages).toContain('burning_scent');
       expect(smellingAction.requiredMessages).toContain('container_food_scent');
-      expect(smellingAction.requiredMessages).toContain('smelled');
     });
 
     test('should belong to sensory group', () => {
@@ -584,4 +581,3 @@ describe('smellingAction (Golden Pattern)', () => {
     });
   });
 });
-

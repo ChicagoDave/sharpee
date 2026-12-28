@@ -89,8 +89,6 @@ export const pullingAction: Action & { metadata: ActionMetadata } = {
 
   requiredMessages: [
     'no_target',
-    'not_visible',
-    'not_reachable',
     'cant_pull_that',
     'worn',
     'pulled',

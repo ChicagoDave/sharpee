@@ -182,9 +182,7 @@ function analyzeListening(context: ActionContext): ListeningAnalysis {
 export const listeningAction: Action & { metadata: ActionMetadata } = {
   id: IFActions.LISTENING,
   requiredMessages: [
-    'not_visible',
     'silence',
-    'ambient_sounds',
     'active_devices',
     'no_sound',
     'device_running',
@@ -194,7 +192,6 @@ export const listeningAction: Action & { metadata: ActionMetadata } = {
     'sounds_from_target',
     'sounds_nearby',
     'listened_to',
-    'listened_environment'
   ],
   
   group: "sensory",

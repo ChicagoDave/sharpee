@@ -49,9 +49,6 @@ interface InventoryAnalysis {
   params: Record<string, any>;
   holdingList?: string;
   wornList?: string;
-  burdenMessage?: string;
-  totalWeight: number;
-  weightLimit: number;
 }
 
 /**
@@ -145,7 +142,6 @@ function analyzeInventory(context: ActionContext): InventoryAnalysis {
   // Prepare lists for display
   const holdingList = holding.length > 0 ? holding.map(e => e.name).join(', ') : undefined;
   const wornList = worn.length > 0 ? worn.map(e => e.name).join(', ') : undefined;
-  const burdenMessage = eventData.burden && totalItems > 0 ? `burden_${eventData.burden}` : undefined;
 
   return {
     holding,
@@ -155,10 +151,7 @@ function analyzeInventory(context: ActionContext): InventoryAnalysis {
     messageId,
     params,
     holdingList,
-    wornList,
-    burdenMessage,
-    totalWeight,
-    weightLimit
+    wornList
   };
 }
 
@@ -188,15 +181,9 @@ export const inventoryAction: Action & { metadata: ActionMetadata } = {
     'carrying_and_wearing',
     'holding_list',
     'worn_list',
-    'inventory_header',
     'nothing_at_all',
     'hands_empty',
     'pockets_empty',
-    'carrying_count',
-    'wearing_count',
-    'burden_light',
-    'burden_heavy',
-    'burden_overloaded'
   ],
   
   validate(context: ActionContext): ValidationResult {
@@ -253,15 +240,6 @@ export const inventoryAction: Action & { metadata: ActionMetadata } = {
         messageId: `${context.action.id}.${InventoryMessages.WORN_LIST}`,
         params: { items: listPhrase(analysis.worn) },
         isWornList: true
-      }));
-    }
-
-    // Add burden status if relevant
-    if (analysis.burdenMessage) {
-      events.push(context.event('if.event.inventory', {
-        messageId: `${context.action.id}.${analysis.burdenMessage}`,
-        params: { weight: analysis.totalWeight, limit: analysis.weightLimit },
-        isBurdenMessage: true
       }));
     }
 

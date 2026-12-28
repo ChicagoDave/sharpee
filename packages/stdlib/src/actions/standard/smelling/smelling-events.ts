@@ -35,7 +35,7 @@ export interface SmelledEventData {
  * Error data for smelling failures
  */
 export interface SmellingErrorData {
-  reason: 'not_visible' | 'too_far';
+  reason: 'too_far';
   target?: string;
 }
 

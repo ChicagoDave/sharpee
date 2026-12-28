@@ -9,15 +9,7 @@ export const undoingLanguage = {
     'undo'
   ],
 
-  messages: {
-    // Success messages
-    'undo_success': "Previous turn undone.",
-    'undo_to_turn': "Undone. (Now at turn {turn})",
-
-    // Error messages
-    'undo_failed': "Undo failed.",
-    'nothing_to_undo': "Nothing to undo."
-  },
+  messages: {},
 
   help: {
     description: 'Undo the previous turn.',

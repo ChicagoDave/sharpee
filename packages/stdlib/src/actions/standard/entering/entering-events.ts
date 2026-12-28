@@ -23,7 +23,7 @@ export interface EnteredEventData {
  */
 export interface EnteringErrorData {
   reason: 'no_target' | 'not_enterable' | 'already_inside' | 
-          'container_closed' | 'too_full' | 'cant_enter';
+          'container_closed';
   place?: string;
   container?: string;
   occupants?: number;

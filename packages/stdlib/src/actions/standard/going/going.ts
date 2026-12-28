@@ -310,9 +310,7 @@ export const goingAction: Action & { metadata: ActionMetadata } = {
     'door_closed',
     'door_locked',
     'destination_not_found',
-    'moved',
     'too_dark',
-    'need_light'
   ],
   
   validate(context: ActionContext): ValidationResult {

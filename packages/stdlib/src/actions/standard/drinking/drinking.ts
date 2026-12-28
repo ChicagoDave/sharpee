@@ -188,8 +188,6 @@ export const drinkingAction: Action & { metadata: ActionMetadata } = {
 
   requiredMessages: [
     'no_item',
-    'not_visible',
-    'not_reachable',
     'not_drinkable',
     'already_consumed',
     'container_closed',
@@ -208,7 +206,6 @@ export const drinkingAction: Action & { metadata: ActionMetadata } = {
     'healing',
     'from_container',
     'empty_now',
-    'some_remains',
     'sipped',
     'quaffed',
     'gulped'

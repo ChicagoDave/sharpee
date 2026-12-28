@@ -12,7 +12,6 @@ export const MESSAGES = {
   NO_POWER: 'no_power',
 
   // Success messages (used by determineSwitchingMessage)
-  SWITCHED_ON: 'switched_on',
   LIGHT_ON: 'light_on',
   DEVICE_HUMMING: 'device_humming',
   TEMPORARY_ACTIVATION: 'temporary_activation',

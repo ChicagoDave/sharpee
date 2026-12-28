@@ -362,14 +362,14 @@ describe('ParsedCommand types', () => {
       const error: ParseError = {
         type: 'PARSE_ERROR',
         code: 'UNKNOWN_COMMAND',
-        messageId: 'parser.error.notUnderstood',
+        messageId: 'parser.error.unknownVerb',
         params: {},
         input: 'xyzzy'
       };
 
       expect(error.type).toBe('PARSE_ERROR');
       expect(error.code).toBe('UNKNOWN_COMMAND');
-      expect(error.messageId).toBe('parser.error.notUnderstood');
+      expect(error.messageId).toBe('parser.error.unknownVerb');
       expect(error.input).toBe('xyzzy');
     });
 
@@ -377,7 +377,6 @@ describe('ParsedCommand types', () => {
       const error: ParseError = {
         type: 'PARSE_ERROR',
         code: 'INVALID_SYNTAX',
-        messageId: 'parser.error.notUnderstood',
         params: { verb: 'take' },
         input: 'take in box',
         position: 5
@@ -391,7 +390,6 @@ describe('ParsedCommand types', () => {
       const error: ParseError = {
         type: 'PARSE_ERROR',
         code: 'AMBIGUOUS_INPUT',
-        messageId: 'core.ambiguous_reference',
         params: { noun: 'box' },
         input: 'take box'
       };

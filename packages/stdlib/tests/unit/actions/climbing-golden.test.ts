@@ -40,8 +40,6 @@ describe('climbingAction (Golden Pattern)', () => {
       expect(climbingAction.requiredMessages).toContain('climbed_down');
       expect(climbingAction.requiredMessages).toContain('climbed_onto');
       expect(climbingAction.requiredMessages).toContain('already_there');
-      expect(climbingAction.requiredMessages).toContain('too_high');
-      expect(climbingAction.requiredMessages).toContain('too_dangerous');
     });
 
     test('should belong to movement group', () => {

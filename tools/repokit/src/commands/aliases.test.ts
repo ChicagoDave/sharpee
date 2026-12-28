@@ -63,10 +63,10 @@ describe('readAliasMap — rows from the curated map source', () => {
     const root = fabricatedRoot([
       ['taking-taken', 'if.action.taking.taken'],
       ['taking-no-target', 'if.action.taking.no_target'],
-      ['going-went', 'if.action.going.went'],
+      ['going-departs', 'if.action.going.departs'],
     ]);
     const rows = readAliasMap(root);
-    expect(rows.slice(0, 3).map((r) => r.alias)).toEqual(['taking-taken', 'taking-no-target', 'going-went']);
+    expect(rows.slice(0, 3).map((r) => r.alias)).toEqual(['taking-taken', 'taking-no-target', 'going-departs']);
   });
 
   it('reads a message that is no action\'s, and groups it by the first words of its id', () => {
@@ -97,7 +97,7 @@ describe('generateAliasCatalogModule — the names-only set', () => {
     const root = fabricatedRoot([
       ['taking-taken', 'if.action.taking.taken'],
       ['taking-no-target', 'if.action.taking.no_target'],
-      ['going-went', 'if.action.going.went'],
+      ['going-departs', 'if.action.going.departs'],
     ]);
     const { source, aliases, groups } = generateAliasCatalogModule(root);
     const lines = source.split('\n');
@@ -108,7 +108,7 @@ describe('generateAliasCatalogModule — the names-only set', () => {
       "  'taking-taken',",
       "  'taking-no-target',",
       '  // if.action.going',
-      "  'going-went',",
+      "  'going-departs',",
       '  // if.action.filler',
     ]);
     expect(source).not.toContain('if.action.taking.taken');

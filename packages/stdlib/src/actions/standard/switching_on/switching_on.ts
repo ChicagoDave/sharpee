@@ -102,12 +102,9 @@ export const switchingOnAction: Action & { metadata: ActionMetadata } = {
 
   requiredMessages: [
     'no_target',
-    'not_visible',
-    'not_reachable',
     'not_switchable',
     'already_on',
     'no_power',
-    'switched_on',
     'light_on',
     'device_humming',
     'temporary_activation',

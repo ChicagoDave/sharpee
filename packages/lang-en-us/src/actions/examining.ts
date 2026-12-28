@@ -17,8 +17,6 @@ export const examiningLanguage = {
   messages: {
     // Error messages
     'no_target': "Examine what?",
-    'not_visible': "{You} {can't} see {the item} here.",
-    'cant_see': "{You} {can't} see {the item} here.",
 
     // Success messages - these match stdlib's ExaminingMessages.
     // The trailing `{slot:detail}` is the ADR-195 S2 object-detail channel: the
@@ -47,18 +45,10 @@ export const examiningLanguage = {
     // does not fit the "just a" phrasing, so descriptionless EXAMINE ME gets
     // the classic line instead. No {slot:detail} — parity with examined_self.
     'default_description_self': "As good-looking as ever.",
-    'description': "{verbatim:description}{slot:detail}",
-    'brief_description': "{verbatim:description}",
-    'no_description': "{You} {see} nothing special about {the item}.",
 
     // Legacy messages for compatibility
-    'container_open': "{capitalize the item} {verb:is item} open.",
-    'container_closed': "{capitalize the item} {verb:is item} closed.",
-    'container_empty': "{capitalize the item} {verb:is item} empty.",
     'container_contents': "In {the container} {you} {see} {items}.",
     'surface_contents': "On {the surface} {you} {see} {items}.",
-    'worn_by_you': "{You} {are} wearing {the item}.",
-    'worn_by_other': "{actor} {verb:is actor} wearing {the item}.",
     // ADR-376 D6: a thing in sight across an expanse but out of reach shows its `seen from afar:` line.
     'seen_from_afar': "{verbatim:description}"
   },

@@ -114,8 +114,7 @@ export interface GoingErrorData {
     | 'door_closed'          // Door is closed
     | 'door_locked'          // Door is locked
     | 'destination_not_found' // Destination doesn't exist
-    | 'too_dark'             // Too dark to move
-    | 'need_light';          // Need a light source
+    | 'too_dark';            // Too dark to move
   
   /** The attempted direction */
   direction?: string;

@@ -33,7 +33,7 @@ export interface DetachedEventData {
  * Error data for pulling failures
  */
 export interface PullingErrorData {
-  reason: 'no_target' | 'not_visible' | 'not_reachable' |
+  reason: 'no_target' |
           'cant_pull_that' | 'worn' | 'wont_budge';
   target?: string;
 }

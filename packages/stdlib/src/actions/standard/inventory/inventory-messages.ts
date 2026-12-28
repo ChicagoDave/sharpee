@@ -14,15 +14,9 @@ export const InventoryMessages = {
   WORN_LIST: 'worn_list',
   CHECKING_POCKETS: 'checking_pockets',
   RIFLING_THROUGH_BAG: 'rifling_through_bag',
-  INVENTORY_HEADER: 'inventory_header',
   NOTHING_AT_ALL: 'nothing_at_all',
   HANDS_EMPTY: 'hands_empty',
   POCKETS_EMPTY: 'pockets_empty',
-  CARRYING_COUNT: 'carrying_count',
-  WEARING_COUNT: 'wearing_count',
-  BURDEN_LIGHT: 'burden_light',
-  BURDEN_HEAVY: 'burden_heavy',
-  BURDEN_OVERLOADED: 'burden_overloaded',
 } as const;
 
 export type InventoryMessageId = typeof InventoryMessages[keyof typeof InventoryMessages];

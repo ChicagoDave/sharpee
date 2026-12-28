@@ -81,8 +81,7 @@ export interface ExaminedEventData {
 export interface ExaminingErrorData {
   /** The specific error reason */
   reason: 
-    | 'no_target'     // No object specified
-    | 'not_visible';  // Can't see the target
+    | 'no_target';    // No object specified
   
   /** Name of the target (when applicable) */
   target?: string;

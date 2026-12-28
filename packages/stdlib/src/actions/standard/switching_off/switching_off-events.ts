@@ -43,7 +43,7 @@ export interface SwitchedOffEventData {
  * Error data for switching off failures
  */
 export interface SwitchingOffErrorData {
-  reason: 'no_target' | 'not_visible' | 'not_reachable' | 
+  reason: 'no_target' | 
           'not_switchable' | 'already_off';
   target?: string;
 }

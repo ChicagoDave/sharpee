@@ -18,8 +18,6 @@ export const drinkingLanguage = {
   messages: {
     // Error messages
     'no_item': "Drink what?",
-    'not_visible': "{You} {can't} see {the item}.",
-    'not_reachable': "{You} {can't} reach {the item}.",
     'not_drinkable': "That's not something {you} can drink.",
     'already_consumed': "There's nothing left to drink.",
     'container_closed': "{You} {need} to open {the item} first.",
@@ -46,7 +44,6 @@ export const drinkingLanguage = {
     // Success messages - container
     'from_container': "{You} {drink} the {verbatim:liquidType} from {the item}.",
     'empty_now': "{You} {drink} the last of the {verbatim:liquidType}.",
-    'some_remains': "{You} {drink} some {verbatim:liquidType}. Some remains.",
 
     // Success messages - special
     'sipped': "{You} {take} a sip of {the item}.",

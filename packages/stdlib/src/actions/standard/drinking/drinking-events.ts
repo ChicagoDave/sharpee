@@ -60,7 +60,7 @@ export interface ImplicitTakenEventData {
  * Error data for drinking failures
  */
 export interface DrinkingErrorData {
-  reason: 'no_item' | 'not_visible' | 'not_reachable' | 'not_drinkable' | 
+  reason: 'no_item' | 'not_drinkable' | 
           'already_consumed' | 'container_closed';
   item?: string;
 }

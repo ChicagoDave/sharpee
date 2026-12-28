@@ -37,7 +37,6 @@ describe('lockingAction (Golden Pattern)', () => {
       expect(lockingAction.requiredMessages).toContain('not_closed');
       expect(lockingAction.requiredMessages).toContain('locked');
       expect(lockingAction.requiredMessages).toContain('locked_with');
-      expect(lockingAction.requiredMessages).toContain('cant_reach');
       expect(lockingAction.requiredMessages).toContain('key_not_held');
     });
 

@@ -15,17 +15,11 @@ export const goingLanguage = {
   ],
   
   messages: {
-    'room_description': "{verbatim:name}\n{verbatim:description}",
-    'contents_list': "{You} can {see} {items} here.",
     'no_exit': "{You} {can't} go that way.",
     'no_exit_that_way': "{You} {can't} go that way.",
     'door_closed': "{capitalize the door} {verb:is door} closed.",
     'door_locked': "{capitalize the door} {verb:is door} locked.",
     'too_dark': "It is pitch dark. {You} {be} likely to be eaten by a grue.",
-    'moved': "{You} {go} {direction:direction}.",
-    'cant_go_through': "{You} {can't} go through {verbatim:obstacle}.",
-    'already_there': "{You're} already there.",
-    'nowhere_to_go': "{You}'ll have to say which compass direction to go in.",
     'no_direction': "{You}'ll have to say which direction to go.",
     'not_in_room': "{You're} not in a place where {you} can go anywhere.",
     // Vehicle refusals (ADR-366 D7a): name nothing the author did not, and
@@ -56,9 +50,6 @@ export const goingLanguage = {
     'no_exits': "There are no obvious exits.",
     'movement_blocked': "{verbatim:message}",
     'destination_not_found': "{You} {can't} go that way.",
-    'need_light': "It's too dark to go that way safely.",
-    'went': "{You} {go} {direction:direction}.",
-    'arrived': "{You} {arrive}.",
     // A witnessed mover (ADR-328 D3/D4): emitted only for a non-player
     // actor, so `{You}` always renders as the mover's name.
     'departs': "{You} {leave} to the {direction:direction}.",

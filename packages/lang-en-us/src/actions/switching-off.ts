@@ -19,13 +19,10 @@ export const switchingOffLanguage = {
   messages: {
     // Error messages
     'no_target': "Switch off what?",
-    'not_visible': "{You} {can't} see {the target}.",
-    'not_reachable': "{You} {can't} reach {the target}.",
     'not_switchable': "{capitalize the target} isn't something {you} can switch off.",
     'already_off': "{capitalize the target} {verb:is target} already off.",
 
     // Success messages
-    'switched_off': "{You} {switch} off {the target}.",
     'light_off': "{You} {switch} off {the target}, plunging the area into darkness.",
     'light_off_still_lit': "{You} {switch} off {the target}.",
     'device_stops': "{capitalize the target} powers down with a soft whir.",

@@ -26,12 +26,6 @@ export const quittingLanguage = {
     // Response messages, rendered once the player has answered the query
     'quit_confirmed': "Thanks for playing!\n\nFinal score: {finalScore} out of {maxScore}\nMoves: {moves}",
     'quit_cancelled': "Quit cancelled.",
-    'quit_and_saved': "Game saved.\n\nThanks for playing!\n\nFinal score: {finalScore} out of {maxScore}\nMoves: {moves}",
-
-    // Closing statistics a story may render beside the confirmation
-    'final_score': "{Your} final score was {finalScore} out of {maxScore}.",
-    'final_stats': "Final Statistics:\nScore: {finalScore}/{maxScore}\nMoves: {moves}\nTime played: {verbatim:playTime}",
-    'achievements_earned': "{You} earned {count} achievements during {your} play!"
   },
   
   // Query option labels (for client UI)

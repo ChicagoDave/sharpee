@@ -57,7 +57,6 @@ export const examiningAction: Action & { metadata: ActionMetadata } = {
 
   requiredMessages: [
     'no_target',
-    'not_visible',
     'examined',
     'examined_self',
     'examined_container',
@@ -71,8 +70,6 @@ export const examiningAction: Action & { metadata: ActionMetadata } = {
     'seen_from_afar',
     'default_description',
     'default_description_self',
-    'description',
-    'brief_description'
   ],
   
   validate(context: ActionContext): ValidationResult {

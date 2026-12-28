@@ -33,7 +33,7 @@ describe('pushingAction (Golden Pattern)', () => {
 
     test('should declare required messages', () => {
       for (const id of [
-        'no_target', 'not_visible', 'not_reachable', 'wearing_it', 'carrying_it',
+        'no_target', 'wearing_it', 'carrying_it',
         'button_pushed', 'button_clicks', 'switch_toggled',
         'pushed_direction', 'cannot_push_that_way',
         'pushing_does_nothing', 'fixed_in_place',

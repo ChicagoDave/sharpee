@@ -326,7 +326,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
     public Task a_phrase_with_a_space_at_its_end_says_what_an_override_loses() => WithScene(null, async scene =>
     {
         var spaced = scene.Tab.Package!.Messages.Where(m => m.Template != m.Template.Trim(' ')).ToArray();
-        Assert.Equal(5, spaced.Length);
+        Assert.Equal(4, spaced.Length);
         foreach (var message in spaced)
             Assert.Contains((await scene.Show(message.Alias!)).Notes, note => note.StartsWith("This phrase starts or ends with a space."));
         Assert.DoesNotContain((await scene.Show("taking-taken")).Notes, note => note.Contains("a space"));

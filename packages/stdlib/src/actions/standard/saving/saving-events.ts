@@ -27,8 +27,7 @@ export interface SaveRequestedEventData {
  * Error data for saving failures
  */
 export interface SavingErrorData {
-  reason: 'save_not_allowed' | 'save_in_progress' | 'invalid_save_name' | 
-          'no_save_slots';
+  reason: 'save_not_allowed' | 'save_in_progress' | 'invalid_save_name';
   saveName?: string;
 }
 

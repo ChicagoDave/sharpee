@@ -48,7 +48,6 @@ export {
   type InitiativeTrigger,
   type ConversationLifecycleState,
   DEFAULT_DECAY_THRESHOLDS,
-  BETWEEN_TURN_DEFAULTS,
   ConversationLifecycle,
 } from './lifecycle.js';
 
@@ -182,11 +181,6 @@ export {
   createCharacterDialogueSelector,
   registerCharacterDialogue,
 } from './selector.js';
-
-export {
-  ConversationMessages,
-  type ConversationMessageId,
-} from './conversation-messages.js';
 
 // Who speaks on a turn, and who is interrupted (ADR-421)
 export {

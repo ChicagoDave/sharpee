@@ -19,14 +19,11 @@ export const switchingOnLanguage = {
   messages: {
     // Error messages
     'no_target': "Switch on what?",
-    'not_visible': "{You} {can't} see {the target}.",
-    'not_reachable': "{You} {can't} reach {the target}.",
     'not_switchable': "{capitalize the target} isn't something {you} can switch on.",
     'already_on': "{capitalize the target} {verb:is target} already on.",
     'no_power': "{capitalize the target} {verb:has target} no power source.",
 
     // Success messages
-    'switched_on': "{You} {switch} on {the target}.",
     'light_on': "{You} {switch} on {the target}.",
     'device_humming': "{capitalize the target} hums to life.",
     'temporary_activation': "{capitalize the target} switches on temporarily.",

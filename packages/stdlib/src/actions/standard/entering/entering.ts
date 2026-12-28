@@ -126,10 +126,8 @@ export const enteringAction: Action & { metadata: ActionMetadata } = {
     'not_enterable',
     'already_inside',
     'container_closed',
-    'too_full',
     'entered',
     'entered_on',
-    'cant_enter',
     'boarded',
     'vehicle_not_boardable'
   ],

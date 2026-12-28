@@ -12,7 +12,6 @@ export const MESSAGES = {
   WRONG_KEY: 'wrong_key',
   ALREADY_LOCKED: 'already_locked',
   NOT_CLOSED: 'not_closed',
-  CANT_REACH: 'cant_reach',
   KEY_NOT_HELD: 'key_not_held',
 
   // Success messages

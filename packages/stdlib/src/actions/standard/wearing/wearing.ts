@@ -83,13 +83,11 @@ export const wearingAction: Action & { metadata: ActionMetadata } = {
   requiredMessages: [
     'no_target',
     'not_wearable',
-    'not_held',
     'already_wearing',
     'already_wearing_there',
     'worn_under',
     'worn',
     'cant_wear_that',
-    'hands_full'
   ],
   group: 'wearable_manipulation',
 

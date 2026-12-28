@@ -85,18 +85,20 @@ describe('ADR-387 D3: the parser builds no sentence', () => {
     const unknown = parser.parse('frobnicate the door');
     expect(!unknown.success && unknown.error.messageId).toBe('parser.error.unknownVerb');
     expect(!unknown.success && unknown.error.params).toEqual({ verb: 'frobnicate' });
-    // An empty line reaches the unknown-verb branch with nothing to name, as
-    // it did when the parser worded it ("I don't understand that sentence.")
+    // An empty line reaches the unknown-verb branch with nothing to name, so
+    // it has no message of its own
     const empty = parser.parse('');
-    expect(!empty.success && empty.error.messageId).toBe('parser.error.unknownVerb.noVerb');
+    expect(!empty.success && empty.error.code).toBe('UNKNOWN_VERB');
+    expect(!empty.success && empty.error.messageId).toBeUndefined();
     expect(!empty.success && empty.error.params).toEqual({});
   });
 
-  it('a phrase naming nothing at a constrained slot carries the id and the content words', () => {
+  it('a phrase naming nothing at a constrained slot carries the content words, and no message id', () => {
     const parser = parserOverDoor();
     parser.getStoryGrammar().define('wind :target').where('target', (s) => s.carried()).mapsTo('story.winding').build();
     const result = parser.parse('wind the widget');
-    expect(!result.success && result.error.messageId).toBe('parser.error.entityNotFound');
+    expect(!result.success && result.error.code).toBe('ENTITY_NOT_FOUND');
+    expect(!result.success && result.error.messageId).toBeUndefined();
     expect(!result.success && result.error.params).toMatchObject({ verb: 'wind', noun: 'widget' });
   });
 });

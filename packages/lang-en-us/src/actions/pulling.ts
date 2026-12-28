@@ -22,8 +22,6 @@ export const pullingLanguage = {
   messages: {
     // Error messages
     'no_target': "Pull what?",
-    'not_visible': "{You} {can't} see {the target}.",
-    'not_reachable': "{You} {can't} reach {the target}.",
     'cant_pull_that': "{capitalize the target} {verb:is target} not something {you} can pull.",
     'worn': "{You} {can't} pull {the target} while wearing it.",
     'wont_budge': "{capitalize the target} won't budge.",

@@ -15,7 +15,6 @@ export const closingLanguage = {
     'not_closable': "{capitalize the item} can't be closed.",
     'already_closed': "{capitalize the item} {verb:is item} already closed.",
     'closed': "{You} {close} {the item}.",
-    'cant_reach': "{You} {can't} reach {the item}.",
     'prevents_closing': "{You} {can't} close {the item} while {obstacle} {verb:is obstacle} in the way."
   },
   

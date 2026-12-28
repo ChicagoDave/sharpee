@@ -31,8 +31,6 @@ describe('showingAction (Golden Pattern)', () => {
     test('should declare required messages', () => {
       expect(showingAction.requiredMessages).toContain('no_item');
       expect(showingAction.requiredMessages).toContain('no_viewer');
-      expect(showingAction.requiredMessages).toContain('not_carrying');
-      expect(showingAction.requiredMessages).toContain('viewer_not_visible');
       expect(showingAction.requiredMessages).toContain('viewer_too_far');
       expect(showingAction.requiredMessages).toContain('not_actor');
       expect(showingAction.requiredMessages).toContain('self');

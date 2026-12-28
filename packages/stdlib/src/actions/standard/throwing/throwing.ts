@@ -151,8 +151,6 @@ export const throwingAction: Action & { metadata: ActionMetadata } = {
 
   requiredMessages: [
     'no_item',
-    'not_holding',
-    'target_not_visible',
     'target_not_here',
     'no_exit',
     'cant_throw_that_way',
@@ -160,7 +158,6 @@ export const throwingAction: Action & { metadata: ActionMetadata } = {
     'self',
     'thrown',
     'thrown_down',
-    'thrown_at',
     'hits_target',
     'misses_target',
     'bounces_off',

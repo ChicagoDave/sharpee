@@ -106,7 +106,6 @@ export const lockingAction: Action & { metadata: ActionMetadata } = {
     'not_closed',
     'locked',
     'locked_with',
-    'cant_reach',
     'key_not_held'
   ],
   group: 'lock_manipulation',

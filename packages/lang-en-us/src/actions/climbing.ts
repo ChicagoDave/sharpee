@@ -37,11 +37,6 @@ export const climbingLanguage = {
     // Note: success path passes `target` param, not `object`. Keep {target}.
     'climbed_onto': "{You} {climb} onto {the target}.",
     'already_there': "{You're} already on {the place}.",
-    'too_high': "That's too high to climb.",
-    'too_dangerous': "That looks too dangerous to climb.",
-    'need_equipment': "{You}'d need climbing equipment for that.",
-    'too_slippery': "It's too slippery to climb.",
-    'nothing_to_climb': "There's nothing to climb here."
   },
   
   help: {

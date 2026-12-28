@@ -27,7 +27,7 @@ import { messageVariables, type MessagePlace, type MessageVariable, type Preview
 import { standardActionLanguage } from './actions/index.js';
 import { ENGLISH_MESSAGE_CONTRACT } from './message-contract.js';
 import { PREVIEW_VOICES, placeOfMessage, samplePreview } from './message-preview.js';
-import { npcLanguage, conversationLanguage, propagationLanguage, influenceLanguage } from './npc/index.js';
+import { npcLanguage, propagationLanguage } from './npc/index.js';
 import { platformLanguage } from './platform-messages.js';
 import { actionSoundMessages } from './action-sound-messages.js';
 import { soundMessages } from './sound-messages.js';
@@ -103,23 +103,17 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
       'parser.error.scopeViolation.carried': "{You} aren't holding {the entity}.",
       'parser.error.scopeViolation.touchable': "{You} {can't} reach {the entity}.",
       'parser.error.scopeViolation.visible': "{You} {can't} see {the entity} from here.",
-      // The parser's seat questions and failure sentences (ADR-387 D3): the
-      // parse error carries the id and its params (verb, noun, slot); the
-      // `.noVerb` and `.noNoun` ids are the same failure with nothing to name.
-      // The clarification query renders missingObject and missingIndirect, and
-      // the command-failed path the scope violations. The rest never print: the
-      // command executor drops the parser's id, and a core id prints instead.
-      'parser.error.noInput': "I beg your pardon?",
+      // The parser's seat questions and its reply to an unknown verb (ADR-387
+      // D3): the parse error carries the id and its params (verb, noun, slot);
+      // a `.noVerb` id is the same question with nothing to name. The
+      // clarification query renders the questions, and the command-failed path
+      // the scope violations. unknownVerb does not print yet: the command
+      // executor drops it, and a core id prints instead.
       'parser.error.unknownVerb': 'I don\'t know the verb "{verbatim:verb}".',
-      'parser.error.unknownVerb.noVerb': "I don't understand that sentence.",
       'parser.error.missingObject': "What do you want to {verbatim:verb}?",
       'parser.error.missingObject.noVerb': "What do you want to do that to?",
       'parser.error.missingIndirect': "{capitalize bare verb} it where?",
       'parser.error.missingIndirect.noVerb': "Where do you want to do that?",
-      'parser.error.entityNotFound': 'I don\'t see any "{verbatim:noun}" here.',
-      'parser.error.entityNotFound.noNoun': "I don't see that here.",
-      'parser.error.notUnderstood': "I don't understand that.",
-      'core.ambiguous_reference': "Which do you mean?",
       'core.disambiguation_prompt': "Which do you mean: {options}?",
       'core.command_not_understood': "I don't understand that command.",
       'core.command_failed': "I don't understand that.",
@@ -143,8 +137,6 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
       // `{slot:here}` occupant clauses as description prose. The room name is a
       // separate structural block emitted by the room handler.
       'if.room.description_body': '{verbatim:description}{slot:detail}{slot:here}',
-      // Game lifecycle messages
-      'game.started.banner': "{verbatim:title}\nBy {verbatim:author}\n\nType HELP for instructions.",
       // The banner's lines that are not the story's own words
       'game.banner.story_version': "Story v{verbatim:version}",
       'game.banner.story_version_built': "Story v{verbatim:version} (built {verbatim:buildDate})",
@@ -189,7 +181,8 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
   private loadActionMessages(): void {
     for (const actionLang of standardActionLanguage) {
       if (actionLang.messages) {
-        Object.entries(actionLang.messages).forEach(([key, value]) => {
+        // An action whose lines the platform prints (undoing) has no message of its own
+        Object.entries<string>(actionLang.messages).forEach(([key, value]) => {
           // Store with full action ID prefix
           const fullKey = `${actionLang.actionId}.${key}`;
           this.messages.set(fullKey, value);
@@ -210,15 +203,11 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
   }
 
   /**
-   * Load character system messages (ADR-142 conversation, ADR-144 propagation, ADR-146 influence)
+   * Load the character system's messages: what a player sees of one character telling another something (ADR-144)
    */
   private loadCharacterMessages(): void {
-    for (const lang of [conversationLanguage, propagationLanguage, influenceLanguage]) {
-      if (lang.messages) {
-        for (const [key, value] of Object.entries(lang.messages)) {
-          this.messages.set(key, value);
-        }
-      }
+    for (const [key, value] of Object.entries(propagationLanguage.messages)) {
+      this.messages.set(key, value);
     }
   }
 
@@ -525,7 +514,6 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
         }
       });
     }
-    
     
     // Parse examples from help object
     let examples: string[] = [];

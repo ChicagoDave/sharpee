@@ -105,8 +105,6 @@ export const pushingAction: Action & { metadata: ActionMetadata } = {
 
   requiredMessages: [
     'no_target',
-    'not_visible',
-    'not_reachable',
     'wearing_it',
     'carrying_it',
     'button_pushed',

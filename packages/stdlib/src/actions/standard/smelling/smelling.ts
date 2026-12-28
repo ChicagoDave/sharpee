@@ -183,10 +183,8 @@ function analyzeSmellAction(context: ActionContext): SmellAnalysis {
 export const smellingAction: Action & { metadata: ActionMetadata } = {
   id: IFActions.SMELLING,
   requiredMessages: [
-    'not_visible',
     'too_far',
     'no_scent',
-    'room_scents',
     'food_nearby',
     'smoke_detected',
     'no_particular_scent',
@@ -196,10 +194,6 @@ export const smellingAction: Action & { metadata: ActionMetadata } = {
     'container_food_scent',
     'declared_scent',
     'scents_nearby',
-    'musty_scent',
-    'fresh_scent',
-    'smelled',
-    'smelled_environment'
   ],
   metadata: {
     requiresDirectObject: true,

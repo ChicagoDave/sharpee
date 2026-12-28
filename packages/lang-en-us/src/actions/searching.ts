@@ -18,13 +18,10 @@ export const searchingLanguage = {
   
   messages: {
     // Error messages
-    'not_visible': "{You} {can't} see {the target} to search it.",
-    'not_reachable': "{You} {can't} reach {the target} to search it.",
     'container_closed': "{capitalize the target} {verb:is target} closed.",
 
     // Success messages
     'nothing_special': "{You} {find} nothing of interest.",
-    'found_items': "{You} {discover}: {items}.",
     'empty_container': "{capitalize the target} {verb:is target} empty.",
     'container_contents': "In {the target} {you} {see}: {items}.",
     'supporter_contents': "On {the target} {you} {see}: {items}.",

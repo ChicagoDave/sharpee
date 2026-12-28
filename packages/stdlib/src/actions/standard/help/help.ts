@@ -96,13 +96,7 @@ export const helpAction: Action & { metadata: ActionMetadata } = {
   requiredMessages: [
     'general',
     'topic',
-    'unknown_topic',
-    'help_movement',
-    'help_objects',
-    'help_special',
     'first_time',
-    'stuck_help',
-    'help_footer'
   ],
   
   validate(context: ActionContext): ValidationResult {

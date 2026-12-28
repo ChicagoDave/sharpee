@@ -37,7 +37,7 @@ export interface PushedEventData {
  * Error data for pushing failures
  */
 export interface PushingErrorData {
-  reason: 'no_target' | 'not_visible' | 'not_reachable' |
+  reason: 'no_target' |
           'wearing_it' | 'carrying_it' | 'cannot_push_that_way' | 'pushing_does_nothing' | 'fixed_in_place';
   target?: string;
 }

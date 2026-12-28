@@ -492,11 +492,7 @@ describe('attackingAction - Three-Phase Implementation', () => {
     test('should declare all required messages', () => {
       const requiredMessages = [
         'no_target', 'not_visible', 'not_reachable', 'self',
-        'not_holding_weapon', 'attacked', 'attacked_with',
-        'hit_with', 'struck', 'struck_with',
-        'punched', 'kicked', 'unarmed_attack',
-        'defends', 'dodges', 'retaliates', 'flees',
-        'peaceful_solution', 'unnecessary_violence'
+        'attacked', 'hit_with'
       ];
       
       requiredMessages.forEach(msg => {

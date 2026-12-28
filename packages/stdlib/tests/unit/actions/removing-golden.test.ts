@@ -61,7 +61,6 @@ describe('removingAction (Golden Pattern)', () => {
       expect(removingAction.requiredMessages).toContain('container_closed');
       expect(removingAction.requiredMessages).toContain('removed_from');
       expect(removingAction.requiredMessages).toContain('removed_from_surface');
-      expect(removingAction.requiredMessages).toContain('cant_reach');
       expect(removingAction.requiredMessages).toContain('already_have');
     });
 

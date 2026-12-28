@@ -73,11 +73,8 @@ export const searchingAction: Action & { metadata: ActionMetadata } = {
   },
 
   requiredMessages: [
-    'not_visible',
-    'not_reachable',
     'container_closed',
     'nothing_special',
-    'found_items',
     'empty_container',
     'container_contents',
     'supporter_contents',

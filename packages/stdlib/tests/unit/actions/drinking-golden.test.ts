@@ -31,8 +31,6 @@ describe('drinkingAction (Golden Pattern)', () => {
 
     test('should declare required messages', () => {
       expect(drinkingAction.requiredMessages).toContain('no_item');
-      expect(drinkingAction.requiredMessages).toContain('not_visible');
-      expect(drinkingAction.requiredMessages).toContain('not_reachable');
       expect(drinkingAction.requiredMessages).toContain('not_drinkable');
       expect(drinkingAction.requiredMessages).toContain('already_consumed');
       expect(drinkingAction.requiredMessages).toContain('container_closed');

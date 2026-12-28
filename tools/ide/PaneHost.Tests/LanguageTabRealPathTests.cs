@@ -110,7 +110,7 @@ public sealed class LanguageTabRealPathTests : IDisposable
         var phrases = check.RootElement.GetProperty("ir").GetProperty("phrases");
         var defined = phrases.GetProperty("locales").GetProperty(phrases.GetProperty("defaultLocale").GetString()!)
             .EnumerateObject().Select(p => p.Name).Where(name => !name.Contains('.')).ToArray();
-        Assert.True(printed.Length > 1000, $"the command printed {printed.Length} messages");
+        Assert.True(printed.Length > 750, $"the command printed {printed.Length} messages");
         Assert.Contains("till-bell", defined);
 
         OpenEverySection(tab);
@@ -317,9 +317,8 @@ public sealed class LanguageTabRealPathTests : IDisposable
         OpenEverySection(tab);
         Assert.Equal(never, Of<LanguageRow.PackagePhrase>(tab).Select(row => row.Message.Id));
         Assert.Empty(Of<LanguageRow.StoryPhrase>(tab));
-        var header = Of<LanguageRow.PackagePhrase>(tab).Single(row => row.Message.Id == "if.action.inventory.inventory_header");
-        Assert.Equal("Sharpee never prints this phrase, so changing it would do nothing. Printed with the same words: inventory-carrying.",
-            header.Notes[^1]);
+        var nibbled = Of<LanguageRow.PackagePhrase>(tab).Single(row => row.Message.Id == "if.action.eating.nibbled");
+        Assert.Equal("Sharpee never prints this phrase, so changing it would do nothing.", nibbled.Notes[^1]);
 
         tab.Filter.SelectedIndex = (int)LanguageFilter.Prints;
         OpenEverySection(tab);
@@ -356,7 +355,7 @@ public sealed class LanguageTabRealPathTests : IDisposable
 
     [Theory]
     [InlineData("Actions", "Taking")]
-    [InlineData("Characters", "Conversation")]
+    [InlineData("Characters", "Passing things on")]
     [InlineData("System", "Banner")]
     public Task a_section_opened_or_a_voice_picked_leaves_the_authors_place_on_the_screen(string group, string title) =>
         WithTab(RealHost(), async (window, tab) =>

@@ -22,8 +22,7 @@ export interface RestoreRequestedEventData {
  * Error data for restoring failures
  */
 export interface RestoringErrorData {
-  reason: 'restore_not_allowed' | 'no_saves' | 'save_not_found' | 
-          'corrupt_save' | 'incompatible_save';
+  reason: 'restore_not_allowed' | 'no_saves';
   saveName?: string;
 }
 

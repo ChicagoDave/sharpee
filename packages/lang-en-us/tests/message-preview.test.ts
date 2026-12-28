@@ -21,7 +21,7 @@ describe('where each message belongs', () => {
   it('names an action\'s section, and says which messages never print', () => {
     expect(provider.describeMessage('if.action.taking_off.no_target')).toMatchObject({ group: 'Actions', section: 'Taking off' });
     expect(provider.describeMessage('if.action.taking.taken')).toEqual({ group: 'Actions', section: 'Taking' });
-    expect(provider.describeMessage('core.ambiguous_reference').neverPrints).toBe(true);
+    expect(provider.describeMessage('parser.error.unknownVerb').neverPrints).toBe(true);
     const registered = new Set(messages.map(([id]) => id));
     expect([...NEVER_PRINTED].filter((id) => !registered.has(id))).toEqual([]);
   });

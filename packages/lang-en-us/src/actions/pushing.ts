@@ -18,9 +18,6 @@ export const pushingLanguage = {
   messages: {
     // Error messages
     'no_target': "Push what?",
-    'not_visible': "{You} {can't} see {the target}.",
-    'not_reachable': "{You} {can't} reach {the target}.",
-    'too_heavy': "{capitalize the target} {verb:is target} far too heavy to push (weighs {verbatim:weight}kg).",
     'wearing_it': "{You} {can't} push {the target} while wearing it.",
     'carrying_it': "{You} {can't} push {the target} while carrying it.",
     // ADR-378 D6: the way does not admit a pushed thing (or the target is
@@ -35,10 +32,8 @@ export const pushingLanguage = {
     // Success messages - a push between rooms (ADR-378 D6); going's
     // arrival narration follows this line.
     'pushed_direction': "{You} {push} {the target} {direction:direction}.",
-    'pushed_nudged': "{You} {give} {the target} a push, but it doesn't move far.",
 
     // Success messages - fixed objects
-    'wont_budge': "{capitalize the target} won't budge.",
     'pushing_does_nothing': "Pushing {the target} has no effect.",
     'fixed_in_place': "{capitalize the target} {verb:is target} fixed in place."
   },

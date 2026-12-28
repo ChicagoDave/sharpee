@@ -43,8 +43,3 @@ export {
 } from './pc-influence.js';
 
 export { InfluenceBuilder } from './builder.js';
-
-export {
-  InfluenceMessages,
-  type InfluenceMessageId,
-} from './influence-messages.js';

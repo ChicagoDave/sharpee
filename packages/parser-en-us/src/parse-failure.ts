@@ -167,21 +167,20 @@ export function analyzeBestFailure(
   failures: PartialMatchFailure[],
   input: string,
   hasVerb: boolean
-): { code: ParseErrorCode; messageId: string; context: Record<string, any> } {
+): { code: ParseErrorCode; messageId?: string; context: Record<string, any> } {
   const best = bestFailure(failures);
   if (!best) {
     // No patterns even tried
     if (!input.trim()) {
       return {
         code: 'NO_VERB',
-        messageId: 'parser.error.noInput',
         context: {}
       };
     }
     const verb = input.trim().split(/\s+/)[0];
     return {
       code: 'UNKNOWN_VERB',
-      messageId: withOrWithout('parser.error.unknownVerb', verb, 'noVerb'),
+      messageId: verb ? 'parser.error.unknownVerb' : undefined,
       context: { verb }
     };
   }
@@ -194,7 +193,6 @@ export function analyzeBestFailure(
       const noun = sf.unknownWord || sf.attemptedText;
       return {
         code: 'ENTITY_NOT_FOUND',
-        messageId: withOrWithout('parser.error.entityNotFound', noun, 'noNoun'),
         context: {
           verb: best.matchedVerb,
           noun,
@@ -278,7 +276,6 @@ export function analyzeBestFailure(
   if (best.matchedVerb && best.reason === 'LEFTOVER_TOKENS') {
     return {
       code: 'INVALID_SYNTAX',
-      messageId: 'parser.error.notUnderstood',
       context: {
         verb: best.matchedVerb,
         extraWords: best.failedAtToken
@@ -291,7 +288,7 @@ export function analyzeBestFailure(
     const verb = input.trim().split(/\s+/)[0];
     return {
       code: 'UNKNOWN_VERB',
-      messageId: withOrWithout('parser.error.unknownVerb', verb, 'noVerb'),
+      messageId: verb ? 'parser.error.unknownVerb' : undefined,
       context: { verb }
     };
   }
@@ -299,20 +296,6 @@ export function analyzeBestFailure(
   // Fallback
   return {
     code: 'INVALID_SYNTAX',
-    messageId: 'parser.error.notUnderstood',
     context: {}
   };
-}
-
-/**
- * The template id for a failure that may have nothing to name: the base id
- * when the binding is present, the `.<suffix>` variant when it is empty
- * (ADR-387 D3), so the language never renders an empty quotation.
- * @param base The template id that names the binding
- * @param binding The verb or noun, possibly empty
- * @param suffix The variant that names nothing: `noVerb` or `noNoun`
- * @returns The id the language renders
- */
-function withOrWithout(base: string, binding: string | undefined, suffix: 'noVerb' | 'noNoun'): string {
-  return binding ? base : `${base}.${suffix}`;
 }

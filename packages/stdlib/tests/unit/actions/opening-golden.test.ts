@@ -64,9 +64,7 @@ describe('openingAction (Golden Pattern)', () => {
       expect(openingAction.requiredMessages).toContain('already_open');
       expect(openingAction.requiredMessages).toContain('locked');
       expect(openingAction.requiredMessages).toContain('opened');
-      expect(openingAction.requiredMessages).toContain('revealing');
       expect(openingAction.requiredMessages).toContain('its_empty');
-      expect(openingAction.requiredMessages).toContain('cant_reach');
     });
 
     test('should belong to container_manipulation group', () => {

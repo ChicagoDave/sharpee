@@ -1166,7 +1166,7 @@ export class EnglishParser implements Parser {
       // Other parsing errors
       const error: ParseError = {
         type: ParseErrorType.PATTERN_MISMATCH,
-        message: result.error.messageId,
+        message: result.error.messageId ?? result.error.code,
         position: result.error.position
       };
       
@@ -1328,7 +1328,7 @@ export class EnglishParser implements Parser {
    */
   private buildParseError(
     input: string,
-    analysis: { code: ParseErrorCode; messageId: string; context: Record<string, any> }
+    analysis: { code: ParseErrorCode; messageId?: string; context: Record<string, any> }
   ): CoreParseError {
     const { code, messageId, context } = analysis;
     const params: ParseErrorParams = {
@@ -1340,7 +1340,7 @@ export class EnglishParser implements Parser {
     return {
       type: 'PARSE_ERROR',
       code,
-      messageId,
+      ...(messageId ? { messageId } : {}),
       params,
       input,
       verb: context.verb,

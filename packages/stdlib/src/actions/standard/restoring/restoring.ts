@@ -107,26 +107,8 @@ function analyzeRestoreContext(context: ActionContext, saveName: string): Restor
 export const restoringAction: Action & { metadata: ActionMetadata } = {
   id: IFActions.RESTORING,
   requiredMessages: [
-    'game_restored',
-    'game_loaded',
-    'restore_successful',
-    'welcome_back',
-    'restore_details',
-    'quick_restore',
-    'resuming_game',
-    'restore_failed',
-    'save_not_found',
     'no_saves',
-    'corrupt_save',
-    'incompatible_save',
     'restore_not_allowed',
-    'confirm_restore',
-    'unsaved_progress',
-    'available_saves',
-    'no_saves_available',
-    'choose_save',
-    'import_save',
-    'save_imported'
   ],
 
   validate(context: ActionContext): ValidationResult {

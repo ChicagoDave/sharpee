@@ -81,8 +81,6 @@ export const eatingAction: Action & { metadata: ActionMetadata } = {
 
   requiredMessages: [
     'no_item',
-    'not_visible',
-    'not_reachable',
     'not_edible',
     'is_drink',
     'already_consumed',

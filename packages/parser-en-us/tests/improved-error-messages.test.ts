@@ -14,7 +14,7 @@ describe('Improved Error Messages', () => {
     it('should return NO_VERB for empty input', () => {
       const result = analyzeBestFailure([], '', false);
       expect(result.code).toBe('NO_VERB');
-      expect(result.messageId).toBe('parser.error.noInput');
+      expect(result.messageId).toBeUndefined();
     });
 
     it('should return UNKNOWN_VERB when no patterns matched first token', () => {
@@ -60,7 +60,7 @@ describe('Improved Error Messages', () => {
 
       const result = analyzeBestFailure(failures, 'take grue', true);
       expect(result.code).toBe('ENTITY_NOT_FOUND');
-      expect(result.messageId).toBe('parser.error.entityNotFound');
+      expect(result.messageId).toBeUndefined();
       expect(result.context.noun).toBe('grue');
     });
 

@@ -11,7 +11,6 @@ import { describe, it, expect } from 'vitest';
 import {
   ConversationLifecycle,
   DEFAULT_DECAY_THRESHOLDS,
-  BETWEEN_TURN_DEFAULTS,
 } from '../../src/conversation/lifecycle';
 
 // ===========================================================================
@@ -246,40 +245,17 @@ describe('ConversationLifecycle — isBlocking', () => {
 // ===========================================================================
 
 describe('ConversationLifecycle — between-turn messages', () => {
-  it('should return platform default for turn 1', () => {
-    const lifecycle = new ConversationLifecycle();
-    lifecycle.begin('margaret', 'eager', 'passive');
-
-    lifecycle.recordNonConversationTurn();
-    const msg = lifecycle.getBetweenTurnMessage();
-    expect(msg).toBe(BETWEEN_TURN_DEFAULTS['eager.1']);
-  });
-
-  it('should use 3+ bucket for turn 3 and beyond', () => {
-    const lifecycle = new ConversationLifecycle();
-    lifecycle.begin('margaret', 'hostile', 'passive');
-
-    lifecycle.recordNonConversationTurn(); // 1
-    lifecycle.recordNonConversationTurn(); // 2
-    lifecycle.recordNonConversationTurn(); // 3 — still active (threshold is 3, not reached yet)
-
-    // Wait — hostile threshold is 3, so turn 3 should trigger decay.
-    // Let me check: threshold 3 means at turn 3 it decays.
-    // Actually recordNonConversationTurn increments THEN checks >= threshold.
-    // So at turn 3: nonConversationTurns becomes 3 >= 3, conversation ends.
-    // We need to check before that happens.
-  });
-
-  it('should return platform default for turn 3+ when still active', () => {
+  it('should return nothing on a turn the author wrote no message for', () => {
     const lifecycle = new ConversationLifecycle();
     lifecycle.begin('margaret', 'confessing', 'passive'); // threshold 6
+    lifecycle.setBetweenTurnOverride(2, 'margaret-wrings-hands');
 
     lifecycle.recordNonConversationTurn(); // 1
+    expect(lifecycle.getBetweenTurnMessage()).toBeUndefined();
     lifecycle.recordNonConversationTurn(); // 2
+    expect(lifecycle.getBetweenTurnMessage()).toBe('margaret-wrings-hands');
     lifecycle.recordNonConversationTurn(); // 3
-
-    const msg = lifecycle.getBetweenTurnMessage();
-    expect(msg).toBe(BETWEEN_TURN_DEFAULTS['confessing.3+']);
+    expect(lifecycle.getBetweenTurnMessage()).toBeUndefined();
   });
 
   it('should use author override when set', () => {

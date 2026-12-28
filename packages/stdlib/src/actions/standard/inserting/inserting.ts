@@ -118,12 +118,9 @@ export const insertingAction: Action & { metadata: ActionMetadata } = {
   requiredMessages: [
     'no_target',
     'no_destination',
-    'not_held',
-    'not_insertable',
     'not_container',
     'already_there',
     'inserted',
-    'wont_fit',
     'container_closed',
     'no_room'
   ],

@@ -105,7 +105,6 @@ export const exitingAction: Action & { metadata: ActionMetadata } = {
   requiredMessages: [
     'already_outside',
     'container_closed',
-    'cant_exit',
     'exited',
     'exited_from',
     'nowhere_to_go',

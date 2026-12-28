@@ -1908,8 +1908,11 @@ export interface ParseErrorParams {
 export interface IParseError {
     type: 'PARSE_ERROR';
     code: ParseErrorCode;
-    /** The language template that words this failure (e.g., 'parser.error.unknownVerb') */
-    messageId: string;
+    /**
+     * The language template that words this failure (e.g., 'parser.error.unknownVerb').
+     * Absent when the failure has none of its own; the engine then words it by `code`.
+     */
+    messageId?: string;
     /** The template's bindings */
     params: ParseErrorParams;
     /** Original input */

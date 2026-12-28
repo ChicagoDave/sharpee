@@ -15,9 +15,6 @@ export const undoingAction: Action & { metadata: ActionMetadata } = {
   id: IFActions.UNDOING,
 
   requiredMessages: [
-    'undo_success',
-    'undo_failed',
-    'nothing_to_undo'
   ],
 
   validate(_context: ActionContext): ValidationResult {

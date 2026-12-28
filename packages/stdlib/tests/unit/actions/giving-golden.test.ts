@@ -31,17 +31,12 @@ describe('givingAction (Golden Pattern)', () => {
     test('should declare required messages', () => {
       expect(givingAction.requiredMessages).toContain('no_item');
       expect(givingAction.requiredMessages).toContain('no_recipient');
-      expect(givingAction.requiredMessages).toContain('not_holding');
-      expect(givingAction.requiredMessages).toContain('recipient_not_visible');
-      expect(givingAction.requiredMessages).toContain('recipient_not_reachable');
       expect(givingAction.requiredMessages).toContain('not_actor');
       expect(givingAction.requiredMessages).toContain('self');
       expect(givingAction.requiredMessages).toContain('inventory_full');
       expect(givingAction.requiredMessages).toContain('too_heavy');
       expect(givingAction.requiredMessages).toContain('not_interested');
-      expect(givingAction.requiredMessages).toContain('refuses');
       expect(givingAction.requiredMessages).toContain('given');
-      expect(givingAction.requiredMessages).toContain('accepts');
       expect(givingAction.requiredMessages).toContain('gratefully_accepts');
       expect(givingAction.requiredMessages).toContain('reluctantly_accepts');
     });
@@ -84,9 +79,6 @@ describe('givingAction (Golden Pattern)', () => {
         reason: 'no_recipient'
       });
     });
-
-
-
 
     test('should fail when recipient is not an actor', () => {
       const { world, player, room, item } = TestData.withInventoryItem('coin');

@@ -2,6 +2,7 @@
 
 **Created**: 2026-12-28
 **Plan Status**: ACTIVE
+**Superseded by**: docs/work/never-printed-messages/plan.md (2026-12-28, session ea0a61: David, "pause 1053 and plan 1049 now". Still live: no phase is changed, Phase 1 stays CURRENT and has not started. The plan is not yet approved. Ruling 1 has nothing left to decide if the 1049 plan empties the list of messages that never print. Before Phase 1 starts, add ADR-187 to the References consulted and count the messages again.)
 **Overall scope**: The message tables on the stdlib reference page are written by hand, and they no longer match the messages Sharpee has. A new `./repokit message-tables` command writes them into a generated module from what `sharpee messages` prints, the website and Chord Ava's Documentation tab both show that module, and `./repokit verify` fails when the module is out of date, as it already does for the grammar blocks on the same page. Nothing under `packages/` changes.
 **Bounded contexts touched**: N/A — documentation and build tooling
 **Key domain language**: N/A
