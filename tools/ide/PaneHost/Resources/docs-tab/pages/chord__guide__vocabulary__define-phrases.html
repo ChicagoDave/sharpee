@@ -5,4 +5,13 @@
   rack-back:
     Each back is pre-stamped, as if the zoo expects you to write home
     before you have even seen it.</code></pre>
-<p>Each entry is <code>key:</code> on its own line followed by an indented prose block. The block is dedent-terminated; there is no <code>end phrases</code>. A key here is a plain phrase with no strategy; for variants or a strategy, use <code>define phrase</code> instead. A key here is a single kebab-case word (dots are illegal, ADR-254). To override a standard-action message, use the parallel <code>override messages &lt;locale&gt;</code> block, whose keys are message aliases (<code>taking-fixed-in-place:</code>) rather than story phrase keys (ADR-255). Throughout this reference the small supporting texts live in exactly this kind of block at the foot of each fixture.</p>
+<p>Each entry is <code>key:</code> on its own line followed by an indented prose block. The block is dedent-terminated; there is no <code>end phrases</code>. A key here is a plain phrase with no strategy; for variants or a strategy, use <code>define phrase</code> instead. A key here is a single kebab-case word (dots are illegal, ADR-254). Throughout this reference the small supporting texts live in exactly this kind of block at the foot of each fixture.</p>
+<h2 id="several-overrides-in-one-block">Several overrides in one block</h2>
+<p><code>override messages &lt;locale&gt;</code> changes several of the platform's own messages in one block. Its keys are the messages' names rather than story phrase keys (ADR-255):</p>
+<pre><code class="language-chord">override messages en-US
+  taking-fixed-in-place:
+    It will not budge.
+  taking-taken:
+    {You} {take} {the item}, for now.</code></pre>
+<p>Each entry is held to the same rules as an <code>override message</code> block: it may use only the variables its message has, and must use the required ones. <a href="/chord/guide/vocabulary/define-phrase#what-an-override-may-use">What an override may use</a> gives them.</p>
+<p>A story plays in <code>en-US</code>. A block for any other locale is still checked, and is never used, so the compiler warns about it (<code>analysis.message-locale-unused</code>). The locale's capital letters count: <code>en-us</code> is not <code>en-US</code>.</p>

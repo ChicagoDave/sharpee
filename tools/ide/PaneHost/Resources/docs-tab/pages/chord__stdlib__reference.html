@@ -12,25 +12,25 @@
 <pre><code class="language-text">alias                             message id                              text
 about-success                     success                                 {verbatim:title} Version {verbatim:version} By {verbatim:author} {verbatim:description}
 about-about-header                about_header                            About {verbatim:title}
-about-game-info                   game_info                               {verbatim:title} Version {verbatim:version} By {verbatim:author} Released: {releaseDate}
+about-game-info                   game_info                               {verbatim:title} Version {verbatim:version} By {verbatim:author} Released: {verbatim:releaseDate}
 about-game-info-simple            game_info_simple                        {verbatim:title} by {verbatim:author}
 about-description                 description                             Description: {verbatim:description}
-about-copyright                   copyright                               Copyright {copyright}
-about-license                     license                                 License: {license}
-about-website                     website                                 Website: {website}
-about-contact                     contact                                 Contact: {contact}
+about-copyright                   copyright                               Copyright {verbatim:copyright}
+about-license                     license                                 License: {verbatim:license}
+about-website                     website                                 Website: {verbatim:website}
+about-contact                     contact                                 Contact: {verbatim:contact}
 about-credits-header              credits_header                          Credits:
-about-credits-list                credits_list                            {credits}
-about-special-thanks              special_thanks                          Special Thanks: {specialThanks}
-about-dedication                  dedication                              Dedication: {dedication}
-about-acknowledgments             acknowledgments                         Acknowledgments: {acknowledgments}
-about-engine-info                 engine_info                             Powered by {engine} version {verbatim:engineVersion}
-about-technical-info              technical_info                          Technical Information: Engine: {engine} v{verbatim:engineVersion} Platform: Interactive Fiction
-about-play-stats                  play_stats                              Current Session: Time played: {playTime} Moves made: {sessionMoves}
-about-session-info                session_info                            You've been playing for {playTime} and made {sessionMoves} moves.
+about-credits-list                credits_list                            {verbatim:credits}
+about-special-thanks              special_thanks                          Special Thanks: {verbatim:specialThanks}
+about-dedication                  dedication                              Dedication: {verbatim:dedication}
+about-acknowledgments             acknowledgments                         Acknowledgments: {verbatim:acknowledgments}
+about-engine-info                 engine_info                             Powered by {verbatim:engine} version {verbatim:engineVersion}
+about-technical-info              technical_info                          Technical Information: Engine: {verbatim:engine} v{verbatim:engineVersion} Platform: Interactive Fiction
+about-play-stats                  play_stats                              Current Session: Time played: {verbatim:playTime} Moves made: {sessionMoves}
+about-session-info                session_info                            You've been playing for {verbatim:playTime} and made {sessionMoves} moves.
 about-about-footer                about_footer                            Thank you for playing!
 about-enjoy-game                  enjoy_game                              We hope you enjoy playing {verbatim:title}!
-about-about-compact               about_compact                           {verbatim:title} v{version} by {verbatim:author}</code></pre>
+about-about-compact               about_compact                           {verbatim:title} v{verbatim:version} by {verbatim:author}</code></pre>
 <p><strong>Change it:</strong> <code>override message</code> (above) · an action interceptor on the action id (ADR-090/228) · an event handler on <code>if.event.about_displayed</code> (ADR-052).</p>
 <h2 id="again-g-if-action-again">again, g — <code>if.action.again</code></h2>
 <p><strong>Group</strong> <code>meta</code> · <strong>Emits</strong> <code>if.event.again_blocked</code></p>
@@ -81,7 +81,7 @@ asking-unknown-topic              unknown_topic                           {capit
 asking-shrugs                     shrugs                                  {capitalize the target} shrugs.
 asking-no-idea                    no_idea                                 {capitalize the target} {verb:says target}, &quot;No idea what you're talking about.&quot;
 asking-confused                   confused                                {capitalize the target} looks confused.
-asking-responds                   responds                                {capitalize the target} {verb:tells target} you about {verbatim:topic}.
+asking-responds                   responds                                {capitalize the target} {verb:tells target} {you} about {verbatim:topic}.
 asking-explains                   explains                                {capitalize the target} {verb:explains target} about {verbatim:topic}.
 asking-already-told               already_told                            {capitalize the target} {verb:says target}, &quot;I already told you about that.&quot;
 asking-remembers                  remembers                               {capitalize the target} {verb:says target}, &quot;Ah yes, about {verbatim:topic}...&quot;
@@ -145,7 +145,7 @@ attacking-already-dead            already_dead                            {capit
 attacking-violence-not-the-answer violence_not_the_answer                 Violence is not the answer.
 attacking-combat-cannot-attack    combat.cannot_attack                    {You} {can't} attack {the target}.
 attacking-combat-already-dead     combat.already_dead                     {capitalize the target} {verb:is target} already dead.
-attacking-combat-not-hostile      combat.not_hostile                      {capitalize the target} isn't hostile.
+attacking-combat-not-hostile      combat.not_hostile                      {capitalize the target} {verb:isn't target} hostile.
 attacking-combat-no-target        combat.no_target                        Attack what?
 attacking-combat-target-unconscioucombat.target_unconscious               {capitalize the target} {verb:is target} already unconscious.
 attacking-combat-need-weapon      combat.need_weapon                      {You} {need} a weapon to attack effectively.
@@ -255,7 +255,7 @@ buying-bought                     bought                                  {You} 
 climbing-no-target                no_target                               What do {you} want to climb?
 climbing-not-climbable            not_climbable                           {You} {can't} climb {the object}.
 climbing-climb-nowhere            climb_nowhere                           Climbing {the object} would get {you} nowhere.
-climbing-cant-go-that-way         cant_go_that_way                        {You} {can't} climb {verbatim:direction} from here.
+climbing-cant-go-that-way         cant_go_that_way                        {You} {can't} climb {direction:direction} from here.
 climbing-climbed-up               climbed_up                              {You} {climb} up.
 climbing-climbed-down             climbed_down                            {You} {climb} down.
 climbing-climbed-onto             climbed_onto                            {You} {climb} onto {the target}.
@@ -378,9 +378,9 @@ drinking-thirst-quenched          thirst_quenched                         {You} 
 drinking-still-thirsty            still_thirsty                           {You} {drink} {the item}, but {you're} still thirsty.
 drinking-magical-effects          magical_effects                         {You} {drink} {the item}. {You} {feel} strange...
 drinking-healing                  healing                                 {You} {drink} {the item}. {You} {feel} better!
-drinking-from-container           from_container                          {You} {drink} the {liquidType} from {the item}.
-drinking-empty-now                empty_now                               {You} {drink} the last of the {liquidType}.
-drinking-some-remains             some_remains                            {You} {drink} some {liquidType}. Some remains.
+drinking-from-container           from_container                          {You} {drink} the {verbatim:liquidType} from {the item}.
+drinking-empty-now                empty_now                               {You} {drink} the last of the {verbatim:liquidType}.
+drinking-some-remains             some_remains                            {You} {drink} some {verbatim:liquidType}. Some remains.
 drinking-sipped                   sipped                                  {You} {take} a sip of {the item}.
 drinking-quaffed                  quaffed                                 {You} {quaff} {the item} heartily.
 drinking-gulped                   gulped                                  {You} {gulp} down {the item}.</code></pre>
@@ -404,7 +404,7 @@ dropping-nothing-to-drop          nothing_to_drop                         {You} 
 dropping-dropped                  dropped                                 Dropped.
 dropping-still-worn               still_worn                              {You}'ll need to take off {the item} first.
 dropping-dropped-in               dropped_in                              {You} {put} {the item} in {the container}.
-dropping-dropped-on               dropped_on                              {You} {put} {the item} on {the surface}.
+dropping-dropped-on               dropped_on                              {You} {put} {the item} on {the supporter}.
 dropping-dropped-multi            dropped_multi                           {item}: Dropped.
 dropping-dropped-breaks           dropped_breaks                          {capitalize the item} {verb:hits item} the floor and {verb:breaks item}.
 dropping-dropped-afloat           dropped_afloat                          {capitalize the item} {verb:floats item} where {verb:it item} {verb:falls item}.
@@ -492,7 +492,7 @@ entering-container-closed         container_closed                        {capit
 entering-too-full                 too_full                                {capitalize the place} {verb:is place} full (maximum {max} occupants).
 entering-entered                  entered                                 {You} {get} into {the place}.
 entering-entered-on               entered_on                              {You} {get} onto {the place}.
-entering-cant-enter               cant_enter                              {You} {can't} enter {the place}: {reason}.
+entering-cant-enter               cant_enter                              {You} {can't} enter {the place}: {verbatim:reason}.
 entering-not-here                 not_here                                {You} {don't} see {the place} here.
 entering-too-small                too_small                               {capitalize the place} {verb:is place} too small for {you} to enter.
 entering-occupied                 occupied                                {capitalize the place} {verb:is place} already occupied.
@@ -518,7 +518,7 @@ examining-no-target               no_target                               Examin
 examining-not-visible             not_visible                             {You} {can't} see {the item} here.
 examining-cant-see                cant_see                                {You} {can't} see {the item} here.
 examining-examined                examined                                {verbatim:description}{slot:detail}
-examining-examined-self           examined_self                           {verbatim:description}
+examining-examined-self           examined_self                           {verbatim:description}{slot:detail}
 examining-examined-container      examined_container                      {verbatim:description}{slot:detail}
 examining-examined-supporter      examined_supporter                      {verbatim:description}{slot:detail}
 examining-examined-readable       examined_readable                       {verbatim:description}{slot:detail}
@@ -564,7 +564,7 @@ exiting-already-outside           already_outside                         {You'r
 exiting-container-closed          container_closed                        {capitalize the container} {verb:is container} closed.
 exiting-cant-exit                 cant_exit                               {You} {can't} exit {the place}.
 exiting-exited                    exited                                  {You} {get} out of {the place}.
-exiting-exited-from               exited_from                             {You} {get} {preposition} {the place}.
+exiting-exited-from               exited_from                             {You} {get} {verbatim:preposition} {the place}.
 exiting-nowhere-to-go             nowhere_to_go                           There's nowhere to go from here.
 exiting-not-in-that               not_in_that                             But {you} {aren't} in {the container}.
 exiting-not-on-that               not_on_that                             But {you} {aren't} on {the container}.
@@ -615,7 +615,7 @@ giving-not-actor                  not_actor                               {You} 
 giving-self                       self                                    {You} already {have} {the item}!
 giving-inventory-full             inventory_full                          {capitalize the recipient} says, &quot;I can't carry any more.&quot;
 giving-too-heavy                  too_heavy                               {capitalize the recipient} says, &quot;That's too heavy for me.&quot;
-giving-not-interested             not_interested                          {capitalize the recipient} doesn't seem interested in {the item}.
+giving-not-interested             not_interested                          {capitalize the recipient} {verb:doesn't recipient} seem interested in {the item}.
 giving-refuses                    refuses                                 {capitalize the recipient} politely declines.
 giving-given                      given                                   {You} {give} {the item} to {the recipient}.
 giving-accepts                    accepts                                 {capitalize the recipient} accepts {the item}.
@@ -648,15 +648,15 @@ giving-reluctantly-accepts        reluctantly_accepts                     {capit
 <p>GO/N/S/E/W - Move in compass directions or to connected locations. Example: GO NORTH or N</p>
 <p>Messages — override any with <code>override message &lt;alias&gt;</code>:</p>
 <pre><code class="language-text">alias                             message id                              text
-going-room-description            room_description                        {name} {verbatim:description}
+going-room-description            room_description                        {verbatim:name} {verbatim:description}
 going-contents-list               contents_list                           {You} can {see} {items} here.
 going-no-exit                     no_exit                                 {You} {can't} go that way.
 going-no-exit-that-way            no_exit_that_way                        {You} {can't} go that way.
 going-door-closed                 door_closed                             {capitalize the door} {verb:is door} closed.
 going-door-locked                 door_locked                             {capitalize the door} {verb:is door} locked.
-going-too-dark                    too_dark                                It is pitch dark. You are likely to be eaten by a grue.
-going-moved                       moved                                   {You} {go} {verbatim:direction}.
-going-cant-go-through             cant_go_through                         {You} {can't} go through {obstacle}.
+going-too-dark                    too_dark                                It is pitch dark. {You} {be} likely to be eaten by a grue.
+going-moved                       moved                                   {You} {go} {direction:direction}.
+going-cant-go-through             cant_go_through                         {You} {can't} go through {verbatim:obstacle}.
 going-already-there               already_there                           {You're} already there.
 going-nowhere-to-go               nowhere_to_go                           {You}'ll have to say which compass direction to go in.
 going-no-direction                no_direction                            {You}'ll have to say which direction to go.
@@ -665,7 +665,7 @@ going-no-exits                    no_exits                                There 
 going-movement-blocked            movement_blocked                        {verbatim:message}
 going-destination-not-found       destination_not_found                   {You} {can't} go that way.
 going-need-light                  need_light                              It's too dark to go that way safely.
-going-went                        went                                    {You} {go} {verbatim:direction}.
+going-went                        went                                    {You} {go} {direction:direction}.
 going-vehicle-at-end              vehicle_at_end                          {capitalize the vehicle} is at the end of its line.
 going-expanse-edge                expanse_edge                            {You} can go no farther that way.
 going-vehicle-alongside           vehicle_alongside                       {capitalize the vehicle} comes alongside {the thing}.
@@ -769,7 +769,7 @@ inventory-pockets-empty           pockets_empty                           {Your}
 inventory-carrying                carrying                                {You} {be} carrying:
 inventory-wearing                 wearing                                 {You} {be} wearing:
 inventory-carrying-and-wearing    carrying_and_wearing                    {You} {be} carrying and wearing:
-inventory-item-list               item_list                               {item}
+inventory-item-list               item_list                               {verbatim:item}
 inventory-holding-list            holding_list                            {items}
 inventory-worn-list               worn_list                               {items} (worn)
 inventory-inventory-header        inventory_header                        {You} {be} carrying:
@@ -843,7 +843,7 @@ listening-not-visible             not_visible                             {You} 
 listening-silence                 silence                                 {You} {hear} nothing out of the ordinary.
 listening-ambient-sounds          ambient_sounds                          {You} {hear} the usual ambient sounds.
 listening-active-devices          active_devices                          {You} can {hear} {devices} operating nearby.
-listening-no-sound                no_sound                                {capitalize the target} isn't making any sound.
+listening-no-sound                no_sound                                {capitalize the target} {verb:isn't target} making any sound.
 listening-device-running          device_running                          {capitalize the target} {verb:is target} making a soft humming sound.
 listening-device-off              device_off                              {capitalize the target} {verb:is target} silent.
 listening-container-sounds        container_sounds                        {You} {hear} faint sounds from inside {the target}.
@@ -883,7 +883,7 @@ locking-key-not-held              key_not_held                            {You} 
 <p>LOOK/L - Look around the current location to see what is there. Example: LOOK</p>
 <p>Messages — override any with <code>override message &lt;alias&gt;</code>:</p>
 <pre><code class="language-text">alias                             message id                              text
-looking-room-description          room_description                        {name} {verbatim:description}
+looking-room-description          room_description                        {verbatim:name} {verbatim:description}
 looking-room-dark                 room_dark                               It's pitch dark, and {you} {can't} see a thing.
 looking-exits                     exits                                   Exits: {exits}
 looking-you-see                   you_see                                 {You} can {see} {items} here.
@@ -891,9 +891,9 @@ looking-contents-list             contents_list                           {You} 
 looking-nothing-special           nothing_special                         {You} {see} nothing special.
 looking-container-contents        container_contents                      In {the container} {you} {see} {items}.
 looking-surface-contents          surface_contents                        On {the surface} {you} {see} {items}.
-looking-sighting-close-by         sighting_close_by                       {capitalize the thing}, close by, to the {verbatim:direction}.
-looking-sighting-in-the-distance  sighting_in_the_distance                {capitalize the thing}, in the distance, to the {verbatim:direction}.
-looking-sighting-on-the-horizon   sighting_on_the_horizon                 {capitalize the thing}, on the horizon, to the {verbatim:direction}.
+looking-sighting-close-by         sighting_close_by                       {capitalize the thing}, close by, to the {direction:direction}.
+looking-sighting-in-the-distance  sighting_in_the_distance                {capitalize the thing}, in the distance, to the {direction:direction}.
+looking-sighting-on-the-horizon   sighting_on_the_horizon                 {capitalize the thing}, on the horizon, to the {direction:direction}.
 looking-sighting-here             sighting_here                           {capitalize the thing}, right here.
 looking-hidden-at                 hidden_at                               ({You're} hiding {verbatim:position} {the spot}.)</code></pre>
 <p><strong>Change it:</strong> <code>override message</code> (above) · an action interceptor on the action id (ADR-090/228) · an event handler on <code>if.event.looked</code> (ADR-052).</p>
@@ -1002,12 +1002,12 @@ pulling-detached                  detached                                {You} 
 pushing-no-target                 no_target                               Push what?
 pushing-not-visible               not_visible                             {You} {can't} see {the target}.
 pushing-not-reachable             not_reachable                           {You} {can't} reach {the target}.
-pushing-too-heavy                 too_heavy                               {capitalize the target} {verb:is target} far too heavy to push (weighs {weight}kg).
+pushing-too-heavy                 too_heavy                               {capitalize the target} {verb:is target} far too heavy to push (weighs {verbatim:weight}kg).
 pushing-wearing-it                wearing_it                              {You} {can't} push {the target} while wearing it.
 pushing-button-pushed             button_pushed                           {You} {push} {the target}.
 pushing-button-clicks             button_clicks                           {You} {press} {the target}. Click!
-pushing-switch-toggled            switch_toggled                          {You} {push} {the target}, toggling it {newState}.
-pushing-pushed-direction          pushed_direction                        {You} {push} {the target} {verbatim:direction}.
+pushing-switch-toggled            switch_toggled                          {You} {push} {the target}, toggling it {verbatim:newState}.
+pushing-pushed-direction          pushed_direction                        {You} {push} {the target} {direction:direction}.
 pushing-pushed-nudged             pushed_nudged                           {You} {give} {the target} a push, but it doesn't move far.
 pushing-pushed-with-effort        pushed_with_effort                      With considerable effort, {you} {push} {the target} {verbatim:direction}.
 pushing-reveals-passage           reveals_passage                         As {you} {push} {the target} {verbatim:direction}, it slides aside, revealing a hidden passage!
@@ -1033,7 +1033,7 @@ putting-not-held                  not_held                                {You} 
 putting-not-container             not_container                           {You} {can't} put things in {the destination}.
 putting-not-surface               not_surface                             {You} {can't} put things on {the destination}.
 putting-container-closed          container_closed                        {capitalize the container} {verb:is container} closed.
-putting-already-there             already_there                           {capitalize the item} {verb:is item} already {relation} {the destination}.
+putting-already-there             already_there                           {capitalize the item} {verb:is item} already {verbatim:relation} {the destination}.
 putting-put-in                    put_in                                  {You} {put} {the item} in {the container}.
 putting-put-on                    put_on                                  {You} {put} {the item} on {the surface}.
 putting-cant-put-in-itself        cant_put_in_itself                      {You} {can't} put {the item} inside itself.
@@ -1058,7 +1058,7 @@ quitting-quit-confirmed           quit_confirmed                          Thanks
 quitting-quit-cancelled           quit_cancelled                          Quit cancelled.
 quitting-quit-and-saved           quit_and_saved                          Game saved. Thanks for playing! Final score: {finalScore} out of {maxScore} Moves: {moves}
 quitting-final-score              final_score                             {Your} final score was {finalScore} out of {maxScore}.
-quitting-final-stats              final_stats                             Final Statistics: Score: {finalScore}/{maxScore} Moves: {moves} Time played: {playTime}
+quitting-final-stats              final_stats                             Final Statistics: Score: {finalScore}/{maxScore} Moves: {moves} Time played: {verbatim:playTime}
 quitting-achievements-earned      achievements_earned                     {You} earned {count} achievements during {your} play!</code></pre>
 <p><strong>Change it:</strong> <code>override message</code> (above) · an action interceptor on the action id (ADR-090/228) · an event handler on <code>if.event.quit_blocked</code> (ADR-052).</p>
 <h2 id="raise-lift-if-action-raising">raise, lift — <code>if.action.raising</code></h2>
@@ -1272,9 +1272,9 @@ saying-yes-nobody-asked           nobody_asked                            Nobody
 scoring-no-scoring                no_scoring                              This isn't that kind of game.
 scoring-score-simple              score_simple                            {Your} score is {score} points.
 scoring-score-display             score_display                           {You} {have} scored {score} out of a possible {maxScore}.
-scoring-score-with-rank           score_with_rank                         {You} {have} scored {score} out of {maxScore}, earning {you} the rank of {rank}.
+scoring-score-with-rank           score_with_rank                         {You} {have} scored {score} out of {maxScore}, earning {you} the rank of {verbatim:rank}.
 scoring-perfect-score             perfect_score                           {You} {have} achieved a perfect score of {maxScore} points!
-scoring-promotion                 promotion                               {You} {have} risen to the rank of {rank}.</code></pre>
+scoring-promotion                 promotion                               {You} {have} risen to the rank of {verbatim:rank}.</code></pre>
 <p><strong>Change it:</strong> <code>override message</code> (above) · an action interceptor on the action id (ADR-090/228) · an event handler on <code>if.event.score_displayed</code> (ADR-052).</p>
 <h2 id="search-carefully-search-look-in-look-inside-if-action-searching">search carefully, search, look in, look inside — <code>if.action.searching</code></h2>
 <p><strong>Group</strong> <code>sensory</code> · direct object required · <strong>Slots</strong> <code>target</code> · <strong>Emits</strong> <code>if.event.searched</code></p>
@@ -1395,8 +1395,8 @@ sleeping-fell-asleep              fell_asleep                             {You} 
 sleeping-brief-nap                brief_nap                               {You} {take} a brief nap.
 sleeping-deep-sleep               deep_sleep                              {You} {fall} into a deep, restful sleep.
 sleeping-slept-fitfully           slept_fitfully                          {You} {sleep} fitfully.
-sleeping-cant-sleep-here          cant_sleep_here                         {You} {can't} sleep in {location}.
-sleeping-too-dangerous-to-sleep   too_dangerous_to_sleep                  It's too dangerous to sleep in {location}.
+sleeping-cant-sleep-here          cant_sleep_here                         {You} {can't} sleep in {verbatim:location}.
+sleeping-too-dangerous-to-sleep   too_dangerous_to_sleep                  It's too dangerous to sleep in {verbatim:location}.
 sleeping-already-well-rested      already_well_rested                     {You're} already well-rested and don't feel tired.
 sleeping-woke-refreshed           woke_refreshed                          {You} {wake} feeling refreshed.
 sleeping-disturbed-sleep          disturbed_sleep                         {Your} sleep is disturbed.
@@ -1454,7 +1454,7 @@ steering-not-in-vehicle                   not_in_vehicle               {You're} 
 steering-vehicle-no-such-command          vehicle_no_such_command      {You} {can't} steer {the vehicle}.
 steering-cannot-steer                     cannot_steer                 {You} {can't} steer {the vehicle} that way.
 steering-not-under-way                    not_under_way                {capitalize the vehicle} {verb:is vehicle} not under way.
-steering-steered                          steered                      {You} {steer} {the vehicle} {verbatim:direction}.
+steering-steered                          steered                      {You} {steer} {the vehicle} {direction:direction}.
 steering-hove-to                          hove_to                      {You} {heave} to, and {the vehicle} loses way.
 steering-expanse-edge                     expanse_edge                 {You} can go no farther that way.
 steering-edge-blocked                     edge_blocked                 {verbatim:message}
@@ -1521,7 +1521,7 @@ switching-off-light-off           light_off                               {You} 
 switching-off-light-off-still-lit light_off_still_lit                     {You} {switch} off {the target}.
 switching-off-device-stops        device_stops                            {capitalize the target} powers down with a soft whir.
 switching-off-silence-falls       silence_falls                           {You} {switch} off {the target}. Silence falls.
-switching-off-with-sound          with_sound                              {You} {switch} off {the target}. {sound}
+switching-off-with-sound          with_sound                              {You} {switch} off {the target}. {verbatim:sound}
 switching-off-door-closes         door_closes                             {capitalize the target} switches off and closes.
 switching-off-was-temporary       was_temporary                           {capitalize the target} switches off (it had {remainingTime} seconds left).</code></pre>
 <p><strong>Change it:</strong> <code>override message</code> (above) · an action interceptor on the action id (ADR-090/228) · an event handler (ADR-052).</p>
@@ -1546,10 +1546,10 @@ switching-on-not-switchable       not_switchable                          {capit
 switching-on-already-on           already_on                              {capitalize the target} {verb:is target} already on.
 switching-on-no-power             no_power                                {capitalize the target} {verb:has target} no power source.
 switching-on-switched-on          switched_on                             {You} {switch} on {the target}.
-switching-on-light-on             light_on                                {You} {switch} on {the target}, illuminating the area.
+switching-on-light-on             light_on                                {You} {switch} on {the target}.
 switching-on-device-humming       device_humming                          {capitalize the target} hums to life.
 switching-on-temporary-activation temporary_activation                    {capitalize the target} switches on temporarily.
-switching-on-with-sound           with_sound                              {You} {switch} on {the target}. {sound}
+switching-on-with-sound           with_sound                              {You} {switch} on {the target}. {verbatim:sound}
 switching-on-door-opens           door_opens                              {capitalize the target} switches on and opens.
 switching-on-illuminates-darkness illuminates_darkness                    {capitalize the target} switches on, banishing the darkness.</code></pre>
 <p><strong>Change it:</strong> <code>override message</code> (above) · an action interceptor on the action id (ADR-090/228) · an event handler (ADR-052).</p>
@@ -1575,10 +1575,10 @@ taking-cant-take-room             cant_take_room                          {You} 
 taking-fixed-in-place             fixed_in_place                          {capitalize the item} {verb:is item} fixed in place.
 taking-attached                   attached                                {capitalize the item} {verb:is item} fixed to {the anchor}.
 taking-container-full             container_full                          {You're} carrying too much already.
-taking-too-heavy                  too_heavy                               Your load is too heavy. You will have to leave something behind.
+taking-too-heavy                  too_heavy                               {Your} load is too heavy. {You} will have to leave something behind.
 taking-cannot-take                cannot_take                             {You} {can't} take {the item}.
 taking-taken                      taken                                   Taken.
-taking-nothing-to-take            nothing_to_take                         You take in everything you see and enjoy the moment.
+taking-nothing-to-take            nothing_to_take                         {You} {take} in everything {you} {see} and {enjoy} the moment.
 taking-taken-from                 taken_from                              {You} {take} {the item} from {the container}.
 taking-taken-multi                taken_multi                             {item}: Taken.
 taking-retrieved                  retrieved                               {You} {haul} {the item} aboard.</code></pre>
@@ -1680,7 +1680,7 @@ throwing-no-item                  no_item                                 Throw 
 throwing-not-holding              not_holding                             {You} aren't holding {the item}.
 throwing-target-not-visible       target_not_visible                      {You} {can't} see {the target}.
 throwing-target-not-here          target_not_here                         {capitalize the target} isn't here.
-throwing-no-exit                  no_exit                                 There's no exit {verbatim:direction}.
+throwing-no-exit                  no_exit                                 There's no exit {direction:direction}.
 throwing-too-heavy                too_heavy                               {capitalize the item} {verb:is item} too heavy to throw far (weighs {weight}kg).
 throwing-self                     self                                    {You} {can't} throw things at {yourself}.
 throwing-thrown                   thrown                                  {You} {throw} {the item}.
@@ -1691,8 +1691,8 @@ throwing-misses-target            misses_target                           {You} 
 throwing-bounces-off              bounces_off                             {capitalize the item} bounces off {the target}.
 throwing-lands-on                 lands_on                                {capitalize the item} lands on {the target}.
 throwing-lands-in                 lands_in                                {capitalize the item} lands in {the target}.
-throwing-thrown-direction         thrown_direction                        {You} {throw} {the item} {verbatim:direction}.
-throwing-sails-through            sails_through                           {capitalize the item} sails through the exit to the {verbatim:direction}.
+throwing-thrown-direction         thrown_direction                        {You} {throw} {the item} {direction:direction}.
+throwing-sails-through            sails_through                           {capitalize the item} sails through the exit to the {direction:direction}.
 throwing-breaks-on-impact         breaks_on_impact                        {capitalize the item} shatters on impact!
 throwing-breaks-against           breaks_against                          {capitalize the item} smashes against {the target}!
 throwing-fragile-breaks           fragile_breaks                          The fragile {item} breaks into pieces.
@@ -1769,11 +1769,11 @@ turning-not-reachable             not_reachable                           {You} 
 turning-wearing-it                wearing_it                              {You} {can't} turn {the target} while wearing it.
 turning-cant-turn-that            cant_turn_that                          {capitalize the target} isn't something {you} can turn.
 turning-dial-turned               dial_turned                             {You} {turn} {the target}.
-turning-dial-set                  dial_set                                {You} {turn} {the target} to {setting}.
+turning-dial-set                  dial_set                                {You} {turn} {the target} to {verbatim:setting}.
 turning-dial-adjusted             dial_adjusted                           {You} {adjust} {the target} {verbatim:direction}.
 turning-knob-turned               knob_turned                             {You} {turn} {the target}.
 turning-knob-clicks               knob_clicks                             {You} {turn} {the target} with a click.
-turning-knob-toggled              knob_toggled                            {You} {turn} {the target}, switching it {newState}.
+turning-knob-toggled              knob_toggled                            {You} {turn} {the target}, switching it {verbatim:newState}.
 turning-wheel-turned              wheel_turned                            {You} {turn} {the target}.
 turning-crank-turned              crank_turned                            {You} {crank} {the target}.
 turning-mechanism-grinds          mechanism_grinds                        {You} {turn} {the target}. Gears grind and machinery moves.
@@ -1846,7 +1846,7 @@ untying-untied                    untied                                  {You} 
 <p>VERSION - Display version information about the game and engine. Example: VERSION</p>
 <p>Messages — override any with <code>override message &lt;alias&gt;</code>:</p>
 <pre><code class="language-text">alias                             message id                              text
-version-version-full              version_full                            {verbatim:storyTitle} v{verbatim:storyVersion} Sharpee Engine v{verbatim:engineVersion} Built: {buildDate}
+version-version-full              version_full                            {verbatim:storyTitle} v{verbatim:storyVersion} Sharpee Engine v{verbatim:engineVersion} Built: {verbatim:buildDate}
 version-version-no-date           version_no_date                         {verbatim:storyTitle} v{verbatim:storyVersion} Sharpee Engine v{verbatim:engineVersion}
 version-version-compact           version_compact                         {verbatim:storyTitle} v{verbatim:storyVersion} (Sharpee v{verbatim:engineVersion})</code></pre>
 <p><strong>Change it:</strong> <code>override message</code> (above) · an action interceptor on the action id (ADR-090/228) · an event handler on <code>if.event.version_displayed</code> (ADR-052).</p>

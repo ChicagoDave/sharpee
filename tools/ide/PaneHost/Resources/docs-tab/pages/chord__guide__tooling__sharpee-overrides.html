@@ -1,0 +1,18 @@
+<p><code>sharpee overrides</code> lists every platform message a story overrides, and says whether each override keeps to the variables its message has. The rules are in <a href="/chord/guide/vocabulary/define-phrase#what-an-override-may-use">What an override may use</a>.</p>
+<pre><code class="language-text">sharpee overrides [&lt;file&gt;.story | dir] [--json]</code></pre>
+<p>With no file or folder, it reads the story in the current folder. It reads the saved files, follows the story's imports, and changes nothing.</p>
+<p>The compiler makes the same check every time a story is built. The command is for looking at the overrides by themselves. The time to run it is after you update Sharpee, because a new version can change a message's variables, and an override that was right before may no longer be.</p>
+<p>This is what it prints for a story with three overrides:</p>
+<pre><code class="language-text">shop.story:29 taking-taken: broken
+  shop.story:30:16 error: `itme` is not something this message is given. Did you mean {the item}? This message has {the item}.
+shop.story:33 dropping-dropped: no errors
+  shop.story:34:28 warning: {itme} is read as a verb and prints &quot;itme&quot;. Did you mean {the item}?
+shop.story:37 inventory-inventory-empty: no errors
+Overrides: 3. Broken: 1.</code></pre>
+<p>An override with only warnings is not broken, and the story still builds.</p>
+<p>The command works on a story that has other errors. Such a story can hide an override from the list, so the command says how many other errors there are. <code>sharpee compose --check</code> shows them.</p>
+<p><code>--json</code> prints the list as one line of JSON, for a program to read. Each override has its name, locale, file and line, and its errors and warnings with their places. Its <code>contract</code> is <code>broken</code> when it has an error, and <code>kept</code> when it has none.</p>
+<table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>0</code></td><td>no override is broken, or the story has none</td></tr><tr><td><code>1</code></td><td>at least one override is broken</td></tr><tr><td><code>2</code></td><td>a usage error, or there is no story to read</td></tr></tbody></table>
+<h2 id="finding-a-message-to-override">Finding a message to override</h2>
+<p><code>sharpee messages</code> prints every message the platform has, as JSON. Each one has its <code>alias</code> (the name an override uses), its text, and its variables, with <code>required</code> true or false on each. A message with no <code>alias</code> never prints and cannot be overridden.</p>
+<p>Chord Ava shows the same list in its <a href="/chord-writer/language">Language tab</a>, where you can search it, see how each message reads, and write an override.</p>
