@@ -1,7 +1,7 @@
 # 5.8.4 - characters perceive what happens, sound goes where the story says, and people can interrupt each other
 
-**Status**: DRAFT, not published. It moves to `docs/releases/release-5.8.4.md` once 5.8.4 is on npm.
-**Published**: (the date the publish lands)
+**Status**: PUBLISHED
+**Published**: 2026-12-28
 **Chord language**: 4.5.0
 **Traces to**: ADR-400 · ADR-401 · ADR-421 · ADR-422 · [#747](https://github.com/ChicagoDave/sharpee/issues/747) · [#1026](https://github.com/ChicagoDave/sharpee/issues/1026) · [#1028](https://github.com/ChicagoDave/sharpee/issues/1028) · [#1031](https://github.com/ChicagoDave/sharpee/issues/1031) · [#275](https://github.com/ChicagoDave/sharpee/issues/275) · [#1039](https://github.com/ChicagoDave/sharpee/issues/1039) · [#1046](https://github.com/ChicagoDave/sharpee/issues/1046)
 
