@@ -118,3 +118,28 @@ The tools passing does not close it, because its Exit state includes his look at
 ---
 
 **Progressive update**: session completed 2026-12-29 09:36 — first write; Phase 6 built, waiting for David to look at the ledger
+
+## Activity Log (auto-captured)
+```
+[15:23:51] BUILD: Build passed — ls tsconfig*.json 2>/dev/null; ls apps/*/tsconfig.json 2>/dev/null; npx tsc --no
+[15:25:17] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[15:26:43] EDIT: File changed via Bash — docs/work/chord-elegance/tools/ebnf.mjs
+[15:27:41] EDIT: File changed via Bash — docs/work/chord-elegance/tools/ebnf.test.mjs
+[15:27:41] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/broken.ebnf
+[15:27:41] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/log.md
+[15:27:41] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/sound-ledger.md
+[15:27:41] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/walk.md
+[15:27:41] EDIT: File changed via Bash — docs/work/chord-elegance/tools/ledger.mjs
+[15:27:42] EDIT: File changed via Bash — docs/work/chord-elegance/tools/ledger.test.mjs
+[15:31:22] BUILD: Build passed — cd /private/tmp/claude-501/s/015708607782/scratchpad/ledger
+cat > b.txt <<'E'
+##
+[15:31:22] EDIT: File changed via Bash — docs/work/chord-elegance/examination/feature-ledger.md
+[15:33:14] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[15:33:14] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[15:34:02] EDIT: File changed via Bash — docs/work/chord-elegance/README.md
+[15:36:13] EDIT: File changed via Bash — docs/context/session-20261229-0923-every-actor-remembers.md
+[15:36:59] EDIT: File written — .commit-files
+[15:36:59] EDIT: File written — .commit-msg
+[15:37:02] GIT: Git operation — bash $HOME/.claude/scripts/git-commit.sh --push
+```

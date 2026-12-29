@@ -8,7 +8,7 @@
  * Usage: node ebnf.mjs [<grammar file>]   (packages/chord/chord.ebnf if absent)
  * Exit: 0 with no problem, 1 with problems, 2 when the file cannot be read.
  * Public interface: CHORD_GRAMMAR, ROOTS, readGrammar, checkGrammar,
- * countForms.
+ * alternatives, partsOf, countForms.
  * Owner context: docs/work/chord-elegance.
  */
 import { readFileSync } from 'node:fs';
@@ -94,8 +94,12 @@ export function checkGrammar(productions) {
   return problems;
 }
 
-/** Split a body at the `|` marks that stand outside every bracket. */
-function alternatives(body) {
+/**
+ * Split a body at the `|` marks that stand outside every bracket.
+ * @param {{kind: string, word: string}[]} body
+ * @returns {{kind: string, word: string}[][]}
+ */
+export function alternatives(body) {
   const parts = [[]];
   let depth = 0;
   for (const one of body) {
@@ -105,6 +109,42 @@ function alternatives(body) {
     else parts[parts.length - 1].push(one);
   }
   return parts;
+}
+
+/** A body without what is optional: every `[ ]` and `{ }` group, `>>>` and `NL`. */
+function required(body) {
+  const kept = [];
+  let depth = 0;
+  for (const one of body) {
+    if (one.kind === 'mark' && '[{'.includes(one.word)) depth++;
+    else if (one.kind === 'mark' && ']}'.includes(one.word)) depth--;
+    else if (depth === 0 && one.word !== '>>>' && one.word !== 'NL') kept.push(one);
+  }
+  return kept;
+}
+
+/**
+ * The parts of a production that holds many forms: one for each alternative,
+ * and one for each choice of a round bracket that stands first or second in
+ * it (`has` seen or examined is two). An alternative that is only another
+ * production's name is not a part, since that production is mapped itself.
+ * @param {{body: {kind: string, word: string}[]}} production
+ * @returns {string[]} each part's words, without quotes and without what is optional
+ */
+export function partsOf(production) {
+  return alternatives(production.body).flatMap((alternative) => {
+    const words = required(alternative);
+    if (words.length === 1 && words[0].kind === 'name') return [];
+    const open = words.findIndex((one) => one.kind === 'mark' && one.word === '(');
+    if (open !== 0 && open !== 1) return [words];
+    let depth = 0;
+    const close = words.findIndex((one, index) => {
+      if (index < open || one.kind !== 'mark') return false;
+      if (one.word === '(') depth++;
+      return one.word === ')' && --depth === 0;
+    });
+    return alternatives(words.slice(open + 1, close)).map((choice) => [...words.slice(0, open), ...choice, ...words.slice(close + 1)]);
+  }).map((words) => words.map((one) => one.word.replace(/^["'](.+)["']$/, '$1')).join(' '));
 }
 
 /** The most choices any round bracket of an alternative offers, or one. */

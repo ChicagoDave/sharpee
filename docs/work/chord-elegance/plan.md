@@ -466,8 +466,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/` (new), `docs/work/chord-elegance/examination/README.md` (new), `docs/work/chord-elegance/examination/rulings.md` (new), `docs/work/chord-elegance/examination/feature-ledger.md` (new), `docs/work/chord-elegance/tools/ebnf.mjs` (new), `docs/work/chord-elegance/tools/ebnf.test.mjs` (new), `docs/work/chord-elegance/tools/ledger.mjs` (new), `docs/work/chord-elegance/tools/ledger.test.mjs` (new), `docs/work/chord-elegance/tools/fixtures/examination/` (new), `docs/work/chord-elegance/plan.md`
 - **Exit state**: The ledger accounts for every dated row of `docs/architecture/chord-grammar-changes.md`, and every in-force row names a production that exists in `packages/chord/chord.ebnf`. Both suites pass, each fixture reported by the rule it breaks. David has seen the ledger.
 - **Demonstration**: `node docs/work/chord-elegance/tools/ledger.mjs` prints that every log row is accounted for, with the number of features in force, changed and removed, and no problem. `node --test docs/work/chord-elegance/tools/ebnf.test.mjs docs/work/chord-elegance/tools/ledger.test.mjs` passes, with each planted defect reported by its own rule.
-- **Demonstrated**: 2026-12-29, session 1a5054: `node docs/work/chord-elegance/tools/ledger.mjs` gave "every log row accounted for (185)" and "225 features: 126 in force as first built, 73 in force and changed since, 26 removed. 0 problems". `node --test` on `ebnf.test.mjs` and `ledger.test.mjs` passed 21 of 21, each planted defect reported by its own rule. The phase stays CURRENT until David has seen the ledger. [verified: `ledger.mjs` rerun by the summary writer, 185 rows accounted for, 225 features, 0 problems; `ebnf.test.mjs` and `ledger.test.mjs` 21 pass, 0 fail, 2026-12-29 09:35]
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session 1a5054: `node docs/work/chord-elegance/tools/ledger.mjs` gave "every log row accounted for (185)" and "225 features: 126 in force as first built, 73 in force and changed since, 26 removed. 0 problems". `node --test` on `ebnf.test.mjs` and `ledger.test.mjs` passed 21 of 21, each planted defect reported by its own rule. David saw the ledger on 2026-12-29, session ca71f5: "the ledger is fine, close Phase 6 and start Phase 7". [verified: `ledger.mjs` rerun by the summary writer, 185 rows accounted for, 225 features, 0 problems; `ebnf.test.mjs` and `ledger.test.mjs` 21 pass, 0 fail, 2026-12-29 09:35]
+- **Status**: DONE
 
 ### Phase 7: The map of forms and the index of evidence — every production in one area, every form counted, every friction entry sorted
 - **Tier**: Large
@@ -507,8 +507,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/forms.json` (new), `docs/work/chord-elegance/examination/census.md` (new), `docs/work/chord-elegance/examination/README.md`, `docs/work/chord-elegance/tools/forms.mjs` (new), `docs/work/chord-elegance/tools/forms.test.mjs` (new), `docs/work/chord-elegance/tools/evidence.mjs` (new), `docs/work/chord-elegance/tools/evidence.test.mjs` (new), `docs/work/chord-elegance/tools/fixtures/examination/`
 - **Exit state**: The map places every production of `packages/chord/chord.ebnf` and sorts every friction entry, with nothing left over. `docs/work/chord-elegance/examination/census.md` is written, with its list of hardly tried forms. Both suites pass, each fixture reported by the rule it breaks.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --check` prints the number of productions, forms and friction entries, every one placed, and no problem. `node --test docs/work/chord-elegance/tools/forms.test.mjs docs/work/chord-elegance/tools/evidence.test.mjs` passes, with each planted defect reported by its own rule.
-- **Demonstrated**: 
-- **Status**: PENDING
+- **Demonstrated**: 2026-12-29, session ca71f5: `node docs/work/chord-elegance/tools/forms.mjs --check` gave "222 productions, 8 of them plumbing; 212 forms in 10 areas; 1955 friction entries, 130 placed by hand. 0 problems". `node --test` on `forms.test.mjs` and `evidence.test.mjs` passed 32 of 32, each planted defect reported by its own rule, with the probe played by the real `./sharpee`. The first run failed 4 of the 32 on two wrong line numbers in the new fixture document; David approved correcting them. `census.md` lists 29 forms as hardly tried. [verified: `forms.mjs --check` rerun by the summary writer, the same counts, 0 problems, 2026-12-29 10:02; `forms.test.mjs` and `evidence.test.mjs` 32 pass, 0 fail, 2026-12-29 10:03; the first run's 4 failures and David's approval are reported by session]
+- **Status**: DONE
 
 ### Phase 8: The rules that cut across areas, part one — which statement works in which body, and how every block ends
 - **Tier**: Large
@@ -529,7 +529,7 @@ From Phase 6 on (D20):
 - **Exit state**: Every pair of body and statement has an outcome in `docs/work/chord-elegance/examination/rules/statements-by-body.md`, and every silent, partial or failing cell is matched or marked new. `docs/work/chord-elegance/examination/rules/block-endings.md` covers every block form in the map. The suite passes, each fixture recorded as it was built to be.
 - **Demonstration**: `node docs/work/chord-elegance/tools/matrix.mjs --set statements` prints the number of bodies, statements and pairs, with the outcomes counted and no pair left unrecorded. `node --test docs/work/chord-elegance/tools/matrix.test.mjs` passes, with each fixture recorded as it was built to be.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 9: The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed
 - **Tier**: Large

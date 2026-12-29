@@ -65,6 +65,17 @@ story "Cloak of Darkness" by "Roger Firth"
 - Guide: `world/the-story-header`
 - State: in force
 
+### L226 — What a new test claims
+- An author can: say in the header what a test claims by itself the first time a command is played.
+- Source: no log row; the guide page and ADR-306. The compiler reads it (`packages/chord/src/parser.ts:1165`) and the grammar file does not list it
+- Form: `meta-field`
+- Example:
+```chord
+  auto-assertion: room-description
+```
+- Guide: `tooling/sharpee-test`
+- State: in force
+
 ### L5 — The prologue
 - An author can: write the text shown before play begins, in the header or as a named phrase.
 - Source: ADR-298; 2026-12-15 "A header prologue"
@@ -2824,13 +2835,14 @@ Seen while it was made, on 2026-12-29. Each is evidence for the area it falls in
 **The grammar file does not describe the whole language.** These are in Chord and in no production:
 
 - `publish-source:` in the story header, which the compiler reads (`packages/chord/src/parser.ts:1149`).
+- `auto-assertion:` in the story header, which the compiler reads (`packages/chord/src/parser.ts:1165`). Found while the forms were mapped, and added as L226.
 - `deadly: <phrase>` on a room, which the guide teaches (`flow/death`).
 - `cognitive-profile <name>`, and the words before a word of character (`very honest`), which are described only in a comment.
 - A person's `never` and `protects` lines. They were written into `create-line`, but a comment opened on the line above swallows them (`packages/chord/chord.ebnf:1027`).
 
 Four names are used in it and never defined: `prose`, `alias`, `field-words` and `token`. `MARKER` is defined and nothing uses it.
 
-**Twenty-six features in force were never put in the grammar log or the first design.** They are the rows whose source says "no log row" and names no log row beside it. Most came with whole packages: the character model, principles, conversation, scoring, hunger and counters.
+**Twenty-seven features in force were never put in the grammar log or the first design.** They are the rows whose source says "no log row" and names no log row beside it. Most came with whole packages: the character model, principles, conversation, scoring, hunger and counters.
 
 **Six features in force have no guide page that was found**: L11, L30, L44, L56, L205 and L207.
 

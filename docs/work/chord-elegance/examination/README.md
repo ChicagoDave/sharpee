@@ -34,6 +34,25 @@ These are the plan's decisions D20 to D28, in short. The plan has them in full.
 - **Batches C, D and E (D27).** Held until David rules.
 - **Agents (D28).** None, unless David says so for Phase 20 or Phase 25.
 
+## How evidence is written
+
+`evidence.mjs` checks every document here. Paths are from the repository root, and a probe is named by its directory under `probes/`.
+
+| To say | Write |
+|---|---|
+| where something is | the path and line in code marks: `` `packages/chord/chord.ebnf:12` ``, or a range, `:12-15` |
+| that a line says something | the same, then `reads` and the words in code marks |
+| that a block of source says something | a code block whose first line is ```` ```chord <path>:<line> ````, holding the source from that line. Its indentation may differ |
+| that a probe was played | `` `probes/<id>` `` |
+| that a probe prints something | the same, then `prints` and the words in code marks |
+| what happened turn by turn | a code block whose first line is ```` ```play <id> ````. Each `> command` is one the script types, and what is under it is what was answered to it. A line of `...` stands for what is left out |
+
+A story the compiler refuses is quoted by what the compiler printed. A friction entry is cited by its story's number and its own: `e001-F3`.
+
+## How an area's report is written
+
+One entry for each form, under a `###` heading that opens with the form's id in code marks. `forms.mjs --coverage <area>` checks that each has these fields: What it is for, What the guide promises, What it does in play, Where it is used, Friction, What else says the same, Verdict, Ledger rows. The verdict opens with `keep`, `reword`, ``merge into `<form>` `` or `cut`.
+
 ## Tools
 
 Run from the repository root.
@@ -43,4 +62,10 @@ Run from the repository root.
 | `node docs/work/chord-elegance/tools/ledger.mjs` | check the ledger against the grammar log and the grammar |
 | `node docs/work/chord-elegance/tools/ledger.mjs --walk <file> --grammar <file>` | check that a walk of the ledger leaves no feature behind |
 | `node docs/work/chord-elegance/tools/ebnf.mjs [<file>]` | read a grammar file, count its forms, and report names never defined or never used |
+| `node docs/work/chord-elegance/tools/forms.mjs --check` | check that every production, guide page and friction entry has its one place in the map |
+| `node docs/work/chord-elegance/tools/forms.mjs --census` | count how much each form is used, and write the tables of `census.md` |
+| `node docs/work/chord-elegance/tools/forms.mjs --entries <area>` | list an area's friction entries by the form they name |
+| `node docs/work/chord-elegance/tools/forms.mjs --coverage <area>` | check that an area's report leaves out no form and no entry |
+| `node docs/work/chord-elegance/tools/forms.mjs --cited <kind> <document>` | check that a document cites every friction entry of one kind |
+| `node docs/work/chord-elegance/tools/evidence.mjs <document or directory>` | play every cited probe again and check every quote |
 | `node --test docs/work/chord-elegance/tools/*.test.mjs` | test the tools |
