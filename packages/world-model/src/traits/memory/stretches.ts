@@ -9,11 +9,11 @@
  * `RecallBehavior` use it; it is not exported from the package.
  */
 
-/** A run of turns, both ends included. */
-export interface Stretch {
-  fromTurn: number;
-  toTurn: number;
-}
+/**
+ * A run of turns: its first and its last. A pair of numbers, because every
+ * actor keeps many of them and all are saved each turn.
+ */
+export type Stretch = readonly [fromTurn: number, toTurn: number];
 
 /** The end of a stretch that has none. A number, so that a save keeps it. */
 export const FOREVER = Number.MAX_SAFE_INTEGER;
@@ -26,10 +26,10 @@ export const FOREVER = Number.MAX_SAFE_INTEGER;
  */
 export function joined(stretches: readonly Stretch[]): Stretch[] {
   const result: Stretch[] = [];
-  for (const { fromTurn, toTurn } of [...stretches].sort((a, b) => a.fromTurn - b.fromTurn)) {
+  for (const [from, to] of [...stretches].sort((a, b) => a[0] - b[0])) {
     const last = result.at(-1);
-    if (last && fromTurn <= last.toTurn + 1) last.toTurn = Math.max(last.toTurn, toTurn);
-    else result.push({ fromTurn, toTurn });
+    if (last && from <= last[1] + 1) result[result.length - 1] = [last[0], Math.max(last[1], to)];
+    else result.push([from, to]);
   }
   return result;
 }
@@ -39,13 +39,13 @@ export function joined(stretches: readonly Stretch[]): Stretch[] {
  *
  * @param stretches the stretches
  * @param taken the turns to take out
- * @returns what is left, in the order given, each with its other fields
+ * @returns what is left, in the order given
  */
-export function without<T extends Stretch>(stretches: readonly T[], taken: readonly Stretch[]): T[] {
-  return taken.reduce<T[]>((left, out) => left.flatMap((stretch) => [
-    { ...stretch, toTurn: Math.min(stretch.toTurn, out.fromTurn - 1) },
-    { ...stretch, fromTurn: Math.max(stretch.fromTurn, out.toTurn + 1) },
-  ].filter((part) => part.fromTurn <= part.toTurn)), [...stretches]);
+export function without(stretches: readonly Stretch[], taken: readonly Stretch[] = []): Stretch[] {
+  return taken.reduce<Stretch[]>((left, [outFrom, outTo]) => left.flatMap(([from, to]) => {
+    const parts: Stretch[] = [[from, Math.min(to, outFrom - 1)], [Math.max(from, outTo + 1), to]];
+    return parts.filter(([first, last]) => first <= last);
+  }), [...stretches]);
 }
 
 /**
@@ -55,5 +55,5 @@ export function without<T extends Stretch>(stretches: readonly T[], taken: reado
  * @param span the turns looked for
  */
 export function covers(stretches: readonly Stretch[], span: Stretch): boolean {
-  return stretches.some((stretch) => stretch.fromTurn <= span.toTurn && stretch.toTurn >= span.fromTurn);
+  return stretches.some(([from, to]) => from <= span[1] && to >= span[0]);
 }

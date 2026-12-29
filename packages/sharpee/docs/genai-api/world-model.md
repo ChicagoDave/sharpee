@@ -3835,9 +3835,7 @@ export declare class BackdropTrait implements ITrait, IBackdropData {
  * actor) or none at all; that fallback is the scope layer's, not this
  * trait's.
  *
- * The scale is the one the witness events already used for scent
- * (`WitnessScentEvent.intensity`), exported from here so both read one
- * type. `descriptionId` is reserved for the per-sense prose line the
+ * `descriptionId` is reserved for the per-sense prose line the
  * senses round adds (what the thing smells of); nothing reads it yet.
  *
  * Pure data (ADR-346 D1): a default, no policing.
@@ -8828,10 +8826,8 @@ export type MemoryMark = 'seen' | 'heard' | 'smelled' | 'touched'
  | 'arrived'
 /** Stated by the author, by a line or a statement. */
  | 'given';
-/** Where the subject was, and the turns in which it was perceived there. */
-export interface MemoryPlace extends Stretch {
-    place: EntityId | null;
-}
+/** Where the subject was, and the first and last of the turns in which it was perceived there. */
+export type MemoryPlace = readonly [place: EntityId | null, fromTurn: number, toTurn: number];
 /** One actor's record of one subject. */
 export interface Memory {
     subject: MemorySubject;
@@ -8843,10 +8839,10 @@ export interface Memory {
     feeling?: string;
     /** The phrase key of the author's text for REMEMBER (D8). */
     detail?: string;
-    /** True for a memory written `lasting`, which never fades (D15). */
-    pinned: boolean;
-    /** The turns a statement blocked (D4, D9). A block on the whole memory has no end. */
-    blocked: Stretch[];
+    /** Set for a memory written `lasting`, which never fades (D15). */
+    pinned?: true;
+    /** The turns a statement blocked (D4, D9). A block on the whole memory has no end. Absent when none are. */
+    blocked?: Stretch[];
 }
 /** A turn that a block or an erase already covers, so that it covers what is perceived at the end of the turn too. */
 export interface SealedTurn {
@@ -8908,7 +8904,7 @@ import type { IFEntity } from '../../entities/if-entity.js';
 import type { WorldModel } from '../../world/WorldModel.js';
 import { type LimitedMemoryQuality } from '../../world/RecallBehavior.js';
 import type { MemoryQuality } from '../character-model/character-vocabulary.js';
-import { type MemoryMark, type MemorySubject, type Stretch } from './memoryTrait.js';
+import { type MemoryMark, type MemorySubject } from './memoryTrait.js';
 /** The events an author's statements raise. None carries a message. */
 export declare const MemoryEvents: {
     readonly GIVEN: 'if.event.memory_given';
@@ -8939,7 +8935,10 @@ export type MemorySpan = {
 /** Up to the turn before the moment. */
  | {
     before: string;
-} | Stretch;
+} | {
+    fromTurn: number;
+    toTurn: number;
+};
 /** What a block, unblock or erase covers: one subject, a stretch of turns, or everything. */
 export type MemoryScope = {
     subject: MemorySubject;
@@ -9091,6 +9090,8 @@ export declare class MemoryBehavior extends Behavior {
      * What the author gives is kept, and so is what is perceived of it.
      */
     private static gain;
+    /** Set the turns a memory is blocked for, leaving nothing written when there are none. */
+    private static keepBlocked;
     /** The turns a span covers now; undefined when its first moment has not been marked, and it covers nothing (D20). */
     private static turnsOf;
     /** Apply a change to each memory in a scope, and raise the event when it changed anything. */
@@ -11199,6 +11200,18 @@ export declare class HearingBehavior {
      * @returns false when the hearer hears nothing at all, or the thing is nowhere
      */
     static canHear(hearer: IFEntity, thing: IFEntity, world: WorldModel): boolean;
+    /**
+     * Whether a thing's sound reaches someone fully, so that they know what
+     * makes it.
+     *
+     * @param hearer - Who might hear it
+     * @param thing - What they might hear
+     * @param world - The live world
+     * @returns false when it does not reach them, or arrives fainter
+     */
+    static hearsFully(hearer: IFEntity, thing: IFEntity, world: WorldModel): boolean;
+    /** How a thing's sound reaches a hearer from each room the thing is present in. */
+    private static hearingsOf;
     /**
      * How clearly a sound arrives where an entity is, over the given ways,
      * without asking whether the entity is a hearer. Use `hear` for what

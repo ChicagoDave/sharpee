@@ -68,7 +68,7 @@ import { SoundDispatcher } from './sound/index.js';
 import { runTurnStages, TURN_STAGES, META_STAGES, wasRefused, splitChainedInput, runOpeningRoutines } from './turn/index.js';
 import { resolveRoute } from './turn/parse.js';
 import { ActWitnesses } from './events/act-witnesses.js';
-import type { Impression } from './turn/form-memories.js';
+import type { Impression } from './events/impressions.js';
 import type { TurnEngine, TurnStageContext } from './turn/context.js';
 import { adaptParser, type EngineParser } from './ports/parser-interface.js';
 import { hasNarrativeSettings } from './ports/language-provider-interface.js';

@@ -67,7 +67,7 @@ export interface RecalledMemory {
 
 /** Every turn in which something of the subject was perceived, or the author gave it. */
 function turnsOf(memory: Memory): Stretch[] {
-  return joined([...Object.values(memory.marks).flat(), ...memory.places]);
+  return joined([...Object.values(memory.marks).flat(), ...memory.places.map(([, from, to]): Stretch => [from, to])]);
 }
 
 export class RecallBehavior {
@@ -158,7 +158,7 @@ export class RecallBehavior {
    */
   static heldBy(actor: IFEntity, world: WorldModel): readonly RecalledMemory[] {
     return Object.values(actor.getTrait(MemoryTrait)?.memories ?? {})
-      .sort((a, b) => turnsOf(a)[0].fromTurn - turnsOf(b)[0].fromTurn)
+      .sort((a, b) => turnsOf(a)[0][0] - turnsOf(b)[0][0])
       .flatMap((memory) => this.partsOf(memory, actor, world) ?? []);
   }
 
@@ -183,14 +183,14 @@ export class RecallBehavior {
     const quality = this.qualityOf(actor);
     if (open.length === 0) return undefined;
     const now = this.currentTurn(world);
-    if (memory.pinned || quality === 'lasting') return { fromTurn: open[0].fromTurn, toTurn: now };
+    if (memory.pinned || quality === 'lasting') return [open[0][0], now];
     const length = this.lengthOf(quality, actor, world);
-    let fromTurn = now;
-    for (const stretch of open.reverse()) {
-      if (fromTurn - stretch.toTurn > length) break;
-      fromTurn = stretch.fromTurn;
+    let back = now;
+    for (const [from, to] of open.reverse()) {
+      if (back - to > length) break;
+      back = from;
     }
-    return covers(open, { fromTurn, toTurn: now }) ? { fromTurn, toTurn: now } : undefined;
+    return covers(open, [back, now]) ? [back, now] : undefined;
   }
 
   private static lengthOf(quality: LimitedMemoryQuality, actor: IFEntity, world: WorldModel): number {
@@ -207,7 +207,7 @@ export class RecallBehavior {
     const reach = this.reachOf(memory, actor, world);
     if (!reach) return undefined;
     const counts = (stretches: readonly Stretch[]): boolean => covers(without(stretches, memory.blocked), reach);
-    const place = memory.places.filter((stay) => counts([stay])).at(-1)?.place ?? null;
+    const place = memory.places.filter(([, from, to]) => counts([[from, to]])).at(-1)?.[0] ?? null;
     return {
       subject: memory.subject,
       marks: new Set((Object.entries(memory.marks) as [MemoryMark, Stretch[]][]).filter(([, stretches]) => counts(stretches)).map(([mark]) => mark)),

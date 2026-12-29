@@ -154,11 +154,29 @@ export class HearingBehavior {
    * @returns false when the hearer hears nothing at all, or the thing is nowhere
    */
   static canHear(hearer: IFEntity, thing: IFEntity, world: WorldModel): boolean {
+    return this.hearingsOf(hearer, thing, world).length > 0;
+  }
+
+  /**
+   * Whether a thing's sound reaches someone fully, so that they know what
+   * makes it.
+   *
+   * @param hearer - Who might hear it
+   * @param thing - What they might hear
+   * @param world - The live world
+   * @returns false when it does not reach them, or arrives fainter
+   */
+  static hearsFully(hearer: IFEntity, thing: IFEntity, world: WorldModel): boolean {
+    return this.hearingsOf(hearer, thing, world).some((hearing) => hearing.tier === 'full');
+  }
+
+  /** How a thing's sound reaches a hearer from each room the thing is present in. */
+  private static hearingsOf(hearer: IFEntity, thing: IFEntity, world: WorldModel): Hearing[] {
     const tier = thing.get<SoundingTrait>(TraitType.SOUNDING)?.tier ?? 'normal';
     const homeId = thing.has(TraitType.ROOM) ? thing.id : world.getContainingRoom(thing.id)?.id;
     const roomIds = new Set(PresenceBehavior.roomsBeyondHome(thing));
     if (homeId !== undefined) roomIds.add(homeId);
-    return [...roomIds].some((roomId) => this.hear({ roomId, tier, thingId: thing.id }, hearer, world) !== null);
+    return [...roomIds].flatMap((roomId) => this.hear({ roomId, tier, thingId: thing.id }, hearer, world) ?? []);
   }
 
   /**

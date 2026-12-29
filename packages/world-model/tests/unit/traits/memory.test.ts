@@ -45,7 +45,7 @@ describe('forming a memory (Acceptance 1)', () => {
     playTo(7);
     sees(ann, key);
     expect(ann.getTrait(MemoryTrait)!.memories[`entity:${key.id}`]).toEqual({
-      subject: theKey, marks: { seen: [{ fromTurn: 7, toTurn: 7 }] }, places: [{ place: cellar.id, fromTurn: 7, toTurn: 7 }], pinned: false, blocked: [],
+      subject: theKey, marks: { seen: [[7, 7]] }, places: [[cellar.id, 7, 7]],
     });
     expect(recall()).toBe('held');
     expect(recall(ann, about(yard))).toBe('none');
@@ -57,10 +57,8 @@ describe('forming a memory (Acceptance 1)', () => {
       sees(ann, key, place);
     }
     expect(ann.getTrait(MemoryTrait)!.memories[`entity:${key.id}`]).toMatchObject({
-      marks: { seen: [{ fromTurn: 1, toTurn: 3 }, { fromTurn: 7, toTurn: 7 }] },
-      places: [
-        { place: cellar.id, fromTurn: 1, toTurn: 2 }, { place: yard.id, fromTurn: 3, toTurn: 3 }, { place: yard.id, fromTurn: 7, toTurn: 7 },
-      ],
+      marks: { seen: [[1, 3], [7, 7]] },
+      places: [[cellar.id, 1, 2], [yard.id, 3, 3], [yard.id, 7, 7]],
     });
     expect(RecallBehavior.lastPlace(ann, theKey, world)).toBe(yard.id);
   });

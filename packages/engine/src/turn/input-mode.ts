@@ -17,6 +17,7 @@
 import { INPUT_MODE_STATE_KEY } from '../types.js';
 import { appendPromptBlock } from './render-prose.js';
 import { emitChannelPacket } from './channel-packet.js';
+import { MemoryBehavior } from '@sharpee/world-model';
 import type { TurnStage } from './context.js';
 
 export const inputModeStage: TurnStage = {
@@ -46,6 +47,8 @@ export const inputModeStage: TurnStage = {
 
     if (handler.advancesTurn) {
       engine.context.currentTurn++;
+      // Nothing is remembered of it, and memory counts it (ADR-418 D19).
+      MemoryBehavior.finishTurn(turn, engine.world);
     }
 
     context.result = {

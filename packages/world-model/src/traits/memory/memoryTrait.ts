@@ -42,10 +42,8 @@ export type MemoryMark =
   /** Stated by the author, by a line or a statement. */
   | 'given';
 
-/** Where the subject was, and the turns in which it was perceived there. */
-export interface MemoryPlace extends Stretch {
-  place: EntityId | null;
-}
+/** Where the subject was, and the first and last of the turns in which it was perceived there. */
+export type MemoryPlace = readonly [place: EntityId | null, fromTurn: number, toTurn: number];
 
 /** One actor's record of one subject. */
 export interface Memory {
@@ -58,10 +56,10 @@ export interface Memory {
   feeling?: string;
   /** The phrase key of the author's text for REMEMBER (D8). */
   detail?: string;
-  /** True for a memory written `lasting`, which never fades (D15). */
-  pinned: boolean;
-  /** The turns a statement blocked (D4, D9). A block on the whole memory has no end. */
-  blocked: Stretch[];
+  /** Set for a memory written `lasting`, which never fades (D15). */
+  pinned?: true;
+  /** The turns a statement blocked (D4, D9). A block on the whole memory has no end. Absent when none are. */
+  blocked?: Stretch[];
 }
 
 /** A turn that a block or an erase already covers, so that it covers what is perceived at the end of the turn too. */

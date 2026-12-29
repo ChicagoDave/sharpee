@@ -19,6 +19,7 @@ import {
   IFEntity,
   NpcTrait,
   CharacterModelTrait,
+  MemoryBehavior,
   IdentityTrait,
   RoomTrait,
   ContainerTrait,
@@ -118,6 +119,28 @@ describe('the observe sub-step over what each NPC perceived', () => {
     // reaches knowledge only as act detection's derived topic.
     expect(trait.knowledge['if.event.attacked']).toBeUndefined();
     expect(trait.knows('the player harmed')).toBe(true);
+  });
+
+  it('an NPC who is not witnessing is moved by an act and learns no topic from it, until they witness again (ADR-418 D10)', () => {
+    const cook = npcIn(world, 'Cook', kitchen, true);
+    const maid = npcIn(world, 'Maid', kitchen, true);
+    const [cooks, maids] = [cook, maid].map((npc) => npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait);
+    const told: ISemanticEvent = {
+      id: 'e6', type: 'if.event.told', timestamp: 0,
+      entities: { actor: player.id, target: maid.id, location: kitchen.id }, data: { topic: 'the cellar key' },
+    };
+    MemoryBehavior.setWitnessing(cook, false);
+
+    runPhase([cook, maid], [ATTACK_EVENT, told]);
+
+    expect(cooks.threatValue).toBeGreaterThan(0);
+    expect(cooks.knowledge).toEqual({});
+    expect(maids.knows('the player harmed')).toBe(true);
+    expect(Object.values(maids.knowledge).map((fact) => fact.source).sort()).toEqual(['told', 'witnessed']);
+
+    MemoryBehavior.setWitnessing(cook, true);
+    runPhase([cook, maid], [ATTACK_EVENT, told]);
+    expect(Object.values(cooks.knowledge).map((fact) => fact.source).sort()).toEqual(['told', 'witnessed']);
   });
 
   it('an NPC in another room observes nothing', () => {

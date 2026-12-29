@@ -24,17 +24,18 @@
 
 import { createHash } from 'node:crypto';
 import { CHORD_IR_ID_ATTRIBUTE, CHORD_OCCURRENCE_PREFIX, CHORD_RNG_KEY } from '@sharpee/story-loader';
+import { MEMORY_TURN_KEY, MemoryTrait } from '@sharpee/world-model';
 import type { NecessarySet } from './claim-set.js';
-import type { SnapshotValue, WorldSnapshot } from './claims-game.js';
+import type { SnapshotEntityRow, SnapshotValue, WorldSnapshot } from './claims-game.js';
 
 /** One part of the world's snapshot the identity leaves out, and why. */
 export interface IdentityIgnore {
   /**
    * Where the part sits: an entity row, a top-level key of the snapshot, a
-   * key of its spatial index, a capability by name, a field of every
-   * capability, one world-state key, or every world-state key with a prefix.
+   * key of its spatial index, a trait of every entity, a capability by name,
+   * a field of every capability, one world-state key, or every world-state key with a prefix.
    */
-  readonly part: 'entity' | 'snapshot' | 'spatial-index' | 'capability' | 'capability-field' | 'state-key' | 'state-prefix';
+  readonly part: 'entity' | 'trait' | 'snapshot' | 'spatial-index' | 'capability' | 'capability-field' | 'state-key' | 'state-prefix';
   readonly name: string;
   readonly why: string;
 }
@@ -81,17 +82,35 @@ export const IDENTITY_IGNORES: readonly IdentityIgnore[] = [
     name: CHORD_OCCURRENCE_PREFIX,
     why: 'How many times each clause and select has fired. An every-turn clause moves its counter every turn. Left out so a walk can exhaust; a walk can therefore merge two worlds a rule tells apart by ordinal (the third time).',
   },
+  {
+    part: 'trait',
+    name: MemoryTrait.type,
+    why: 'What each actor remembers, with the turns it was perceived in. It changes on every turn (ADR-418). Left out so a walk can exhaust. No rule reads it yet; the condition that does has to bring back what it asks about.',
+  },
+  {
+    part: 'state-key',
+    name: MEMORY_TURN_KEY,
+    why: 'The last turn memory was formed in. It moves on every turn, as the engine\'s own turn number does, which is not in the snapshot.',
+  },
 ];
 
 function ignored(part: IdentityIgnore['part']): ReadonlySet<string> {
   return new Set(IDENTITY_IGNORES.filter((entry) => entry.part === part).map((entry) => entry.name));
 }
 
+const IGNORED_TRAITS = ignored('trait');
 const IGNORED_SNAPSHOT_KEYS = ignored('snapshot');
 const IGNORED_CAPABILITIES = ignored('capability');
 const IGNORED_CAPABILITY_FIELDS = ignored('capability-field');
 const IGNORED_STATE_KEYS = ignored('state-key');
 const IGNORED_STATE_PREFIXES = [...ignored('state-prefix')];
+
+/** An entity's row without the traits the list leaves out. */
+function withoutIgnoredTraits(row: SnapshotEntityRow): SnapshotEntityRow {
+  const traits = row.entity?.traits;
+  if (!traits?.some((trait) => IGNORED_TRAITS.has(String(trait.type)))) return row;
+  return { ...row, entity: { ...row.entity, traits: traits.filter((trait) => !IGNORED_TRAITS.has(String(trait.type))) } };
+}
 
 /** A snapshot value as text that does not depend on the order its keys were written in. */
 function canonical(value: SnapshotValue | undefined): string {
@@ -134,7 +153,7 @@ export function necessaryIdentity(snapshot: WorldSnapshot, set: NecessarySet | n
     if (IGNORED_SNAPSHOT_KEYS.has(part)) continue;
     switch (part) {
       case 'entities':
-        hashed[part] = [...entities].sort((a, b) => (a.id < b.id ? -1 : 1));
+        hashed[part] = [...entities].sort((a, b) => (a.id < b.id ? -1 : 1)).map(withoutIgnoredTraits);
         break;
       case 'spatialIndex': {
         const pairs: string[] = [];

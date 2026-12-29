@@ -220,6 +220,8 @@ export declare class GameEngine implements StoryEngine {
     private soundBuffer;
     /** Who perceived this turn's acts that make a sound; emptied with the buffer (ADR-401 D4). */
     private readonly actWitnesses;
+    /** What happened this turn and is to be remembered at its end (ADR-418 D14). */
+    private readonly impressions;
     /**
      * Per-turn sound dispatcher (ADR-172 Phase 6). Stateless — owns no
      * per-turn data; the buffer is passed in. Held as a field to leave
@@ -1854,7 +1856,8 @@ export interface EngineSharedData {
  *
  * Both lists open with the same routing stages through `parse`, where
  * they part: the regular list executes the command, enriches and emits
- * its events, ticks the plugins, dispatches sound, advances the turn,
+ * its events, ticks the plugins, dispatches sound, has everyone remember
+ * the turn, advances the turn,
  * lands a player switch, drains platform requests, renders, detects a
  * death, clears the turn's events, announces completion, and ends the
  * story if the turn did. The meta list runs the command outside the
@@ -1886,7 +1889,8 @@ export declare const META_STAGES: readonly TurnStage[];
  * `command-history` (nothing for AGAIN to repeat). The routing stages are
  * absent because there is no typed input to route, `undo-snapshot` among
  * them, so no snapshot is taken. `turn-complete` is absent because no turn
- * completed: a listener counting turns must not count this.
+ * completed: a listener counting turns must not count this. Memory is
+ * formed once at the end of the whole opening, not by this list.
  *
  * Kept, each checked against its module: the plugins' `onOpening` hook
  * and the look replace the routing and the typed execution; the events
@@ -1945,6 +1949,7 @@ import type { SoundDispatcher } from '../sound/index.js';
 import type { Story } from '../install/story.js';
 import type { Player } from '../player.js';
 import type { ActWitnesses } from '../events/act-witnesses.js';
+import type { Impression } from '../events/impressions.js';
 import type { PlatformOperationHost } from './platform-dispatcher.js';
 import type { EngineParser } from '../ports/parser-interface.js';
 import type { SaveRestoreService } from '../session/save-restore-service.js';
@@ -2034,6 +2039,10 @@ export interface TurnEngine {
     readonly soundBuffer: ISound[];
     /** Who perceived this turn's acts that make a sound: the funnel fills it, the sound stage reads it. */
     readonly actWitnesses: ActWitnesses;
+    /** What happened this turn and is to be remembered: the funnel fills it, the memory step empties it. */
+    readonly impressions: Impression[];
+    /** Whether the story declares an event type as one it raises itself (ADR-405). */
+    isStoryEvent(type: string): boolean;
     readonly soundDispatcher: SoundDispatcher;
     readonly inputModeHandlers: ReadonlyMap<string, InputModeHandler>;
     /** The events stored for a turn — the live list, created empty on first ask; append through `storeTurnEvents`. */

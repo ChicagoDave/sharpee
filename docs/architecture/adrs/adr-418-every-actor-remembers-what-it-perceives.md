@@ -66,6 +66,8 @@
 
 **D2 — A memory forms from what the actor perceives, and only the perception service says what that is.** At the end of each turn, each actor is asked what it perceives now, and a memory is formed or refreshed for each thing and place in the answer. The question is put to ADR-400's one perception service, which gains it; this record writes no co-location or sense rule (ADR-400 D1, D8). So what blocks a sense blocks the memory: darkness, a closed container, concealment, a filtered perception, and for hearing the rules of ADR-400 D6 and ADR-401. Touch forms a memory when the actor touches or takes the thing. The played character is asked like every other actor, so this step does not run inside the NPC tick's filtered list. What is remembered is things and places. An actor learns a topic only where an authored clause says so, as ADR-400 D12 decided, and nothing here changes that.
 
+*Note on D2, 2026-12-29, session f2fa54.* Two readings of what counts as hearing and smelling, for memory. (David, "yes to all three", to a message that put both as questions.) A thing is remembered as heard or smelled only when the story gives it a sound or a scent of its own (`SoundingTrait`, `ScentTrait`). The rules a scope check uses ask whether something could be heard or smelled, and that is true of nearly everything near. And a passing sound is remembered as its source only when it was heard fully, so that a faint noise does not put a name in `remember people`. Four more followed the same day, after a review of the memory step. (David: "1 no, 2 no unless the author enforces it, 3 visited yes, seen no, 4 yes".) A thing picked up and gone again by the end of the turn has not been touched, unless it was touched as such. A constant sound that arrives faintly puts nothing in memory; the author can give the memory. Someone who has only been in a room in the dark has visited it (D16's `been-in`) and has not seen it. A hidden thing that is heard or smelled is remembered.
+
 **D3 — A remembered thing is at a new level, `REMEMBERED`, below `AWARE`.** (David, 2026-12-22, option A when the review of this record found the six actions in Context.) The ladder becomes `UNAWARE`, `REMEMBERED`, `AWARE`, `VISIBLE`, `REACHABLE`, `CARRIED`. The scope resolver answers `REMEMBERED` for a thing the actor remembers and cannot perceive now, which discharges the note at `scope-resolver.ts:90-92`. A slot that asks for `REMEMBERED` gets everything from memory upward, by the comparison the validator already makes, with one more case in its two switches (`command-validator.ts:812-829`, `:1128-1157`). The six actions that ask for `AWARE` are untouched, and `AWARE` keeps meaning heard or smelled now. The fallback `|| ScopeLevel.VISIBLE` is left as it is: `REMEMBERED` is not zero, so it is not swallowed. Chord gains the fourth requirement word, `remembered`, beside `reachable`, `visible` and `held`.
 
 Nothing else about naming changes. A standard action that needs sight still does not find a remembered thing that is elsewhere, and the player is told what they are told today (Context). David ruled that this stays (2026-12-22, option A of three): a refusal does not differ for a thing the character remembers. Resolving a remembered thing that is named exactly, so that the action can refuse it by scope as GH #206 does in one narrow case, would change what players read in every story; it is not part of this record and would be a decision of its own.
@@ -310,23 +312,23 @@ Forming a memory emits no event. It happens for every actor on every turn and is
 *Note on D17, D9 and D4, 2026-12-28, session f2fa54.* The memory above keeps one turn for each mark and one for the last perception, and that is not enough to do what D9 asks: once a stretch of turns is blocked or erased, the record cannot say whether the thing was also perceived in the others. David approved another shape that day ("2 yes"), and it is the one built:
 
 ```typescript
-/** A run of turns, both ends included. */
-export interface Stretch { fromTurn: number; toTurn: number; }
+/** A run of turns: its first and its last. */
+export type Stretch = readonly [fromTurn: number, toTurn: number];
 
 export interface Memory {
   subject: MemorySubject;
   /** For each mark, the turns in which it was gained. */
   marks: Partial<Record<MemoryMark, Stretch[]>>;
-  places: (Stretch & { place: EntityId | null })[];
+  places: (readonly [place: EntityId | null, fromTurn: number, toTurn: number])[];
   feeling?: string;
   detail?: string;
-  pinned: boolean;
+  pinned?: true;
   /** The turns a statement blocked. A block on the whole memory has no end. */
-  blocked: Stretch[];
+  blocked?: Stretch[];
 }
 ```
 
-The turn a memory was formed and the turn its subject was last perceived are worked out from the stretches. A block or an erase over a stretch that includes the current turn also covers what is perceived at the end of that turn. What an actor has forgotten stays forgotten when it perceives the thing again: someone who examined a key, forgot it, and sees it again has not examined it, as far as the game can tell, until their memory improves. (David, same day, "A", to a question with two options, the other being that seeing the thing again brings everything back.) The end of D16 already says this of a room.
+(On 2026-12-29 the stretches became pairs of numbers and the defaults stopped being written, with David's "yes": Dungeo's walkthrough had gone from 9 to 16 seconds, nearly all of it in writing memories out each turn.) The turn a memory was formed and the turn its subject was last perceived are worked out from the stretches. A block or an erase over a stretch that includes the current turn also covers what is perceived at the end of that turn. What an actor has forgotten stays forgotten when it perceives the thing again: someone who examined a key, forgot it, and sees it again has not examined it, as far as the game can tell, until their memory improves. (David, same day, "A", to a question with two options, the other being that seeing the thing again brings everything back.) The end of D16 already says this of a room.
 
 **D18 — One home for "does this actor remember this now?".** The scope resolver, the `remembering` action and Chord's `remembers` and `has seen` conditions all ask it, so it is a system under ADR-379 D2 and has one home: a module of static functions over the world in `packages/world-model/src/world/`, beside visibility and reach (ADR-379 D3). It answers `held`, `faded`, `blocked` or `none` for an actor and a subject, from the memory, the actor's memory value and lengths, and the current turn. A memory that is both blocked and faded answers `blocked`, so that unblocking it is what shows it has also faded. No other code compares a memory's turns to a length or reads its blocks. Changes to a memory are the memory trait's own behavior's, in `packages/world-model/src/traits/memory/`, registered in both barrels and in the trait table the save reads. A structural test in the pattern of `traversal-readers.test.ts` lists the allowed readers of the raw record and fails on any other.
 

@@ -14,7 +14,7 @@
  */
 
 import { type ISemanticEvent, type Presence } from '@sharpee/core';
-import { IFEntity, type IWorldModel, TraitType, HearingBehavior, SmellBehavior, VisibilityBehavior, WorldModel } from '@sharpee/world-model';
+import { IFEntity, type IWorldModel, TraitType, HearingBehavior, LightSourceBehavior, SmellBehavior, VisibilityBehavior, WorldModel } from '@sharpee/world-model';
 import { SOUND_EVENT_TYPES } from '@sharpee/if-domain';
 import { SENSE_PRECEDENCE } from '@sharpee/if-services';
 
@@ -114,8 +114,11 @@ export class PerceptionService implements IPerceptionService {
         else sensed.set(entity, new Set([sense]));
       }
     };
-    by('sight', live.getVisible(actor.id));
-    by('hearing', live.findByTrait(TraitType.SOUNDING).filter((thing) => HearingBehavior.canHear(actor, thing, live)));
+    // In the dark only a light is seen: the room is known, and what is carried is felt.
+    const room = this.getActorRoom(actor, world);
+    const dark = room !== null && !this.canSeeVisually(actor, room, world);
+    by('sight', live.getVisible(actor.id).filter((thing) => !dark || (thing.has(TraitType.LIGHT_SOURCE) && LightSourceBehavior.givesLight(thing, live))));
+    by('hearing', live.findByTrait(TraitType.SOUNDING).filter((thing) => HearingBehavior.hearsFully(actor, thing, live)));
     by('smell', live.findByTrait(TraitType.SCENT).filter((thing) => SmellBehavior.canSmell(actor, thing, live)));
     by('touch', live.getContents(actor.id));
     return [...sensed].map(([entity, senses]) => ({ entity, senses: [...senses] }));

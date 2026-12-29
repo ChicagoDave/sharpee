@@ -18,6 +18,7 @@ const ALLOWED: Readonly<Record<string, string>> = {
   'world-model/src/traits/trait-types.ts': 'registers the type',
   'world-model/src/traits/implementations.ts': 'registers the class a save is read into',
   'world-model/src/traits/all-traits.ts': 'lists the class',
+  'branch-tester/src/claims/claim-identity.ts': 'names it, to leave it out of what makes two worlds one state',
 };
 const RAW = /\bMemoryTrait\b|\bTraitType\.MEMORY\b|['"]if\.trait\.memory['"]|\bMEMORY\s*:\s*'/;
 

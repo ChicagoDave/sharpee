@@ -124,7 +124,8 @@ export interface IPerceptionService {
    * What one actor senses where it stands, with nothing happening: what it
    * would remember of this turn (ADR-418 D2). Touch is what it carries or
    * wears. Only a thing with a sound or a scent of its own counts as heard or
-   * smelled: that everyone near could be heard or smelled is not a memory.
+   * smelled, and a sound only when it arrives fully. In the dark a room is not
+   * seen. A hidden thing counts by the senses that find it.
    * The actor does not sense itself. Changes nothing.
    *
    * @param actor - The one sensing, the player or anyone else

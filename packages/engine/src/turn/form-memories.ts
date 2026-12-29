@@ -6,16 +6,15 @@
  * turn has settled, so a memory has the place a thing ended up in. What
  * happened cannot be asked for afterwards, so the enrichment funnel notes it
  * as each event passes: a story event someone perceived, a sound whose source
- * was heard clearly, and a thing someone touched. Those notes last for one
- * turn and are never saved.
+ * was heard clearly, and a thing someone touched. Each is noted with the
+ * place it happened in, for those who were taking things in at the time.
  *
  * Runs after the sounds are heard and before the turn advances, so that the
  * turn's undo and any save asked for in it carry the turn's memories. A meta
  * command takes no turn and forms none. The opening runs it once at its end,
  * so the first room is remembered before the first command.
  *
- * Public interface: `formMemoriesStage`, `formMemories`, `noteImpressions`,
- * `Impression`.
+ * Public interface: `formMemoriesStage`, `formMemories`, `noteImpressions`.
  * Owner context: `@sharpee/engine` — the turn cycle.
  *
  * References: ADR-418 D2 (only the perception service says what is sensed),
@@ -25,16 +24,9 @@
 import type { EntityId, ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, type IAudibilityEvent } from '@sharpee/if-domain';
 import type { Sense } from '@sharpee/if-services';
-import { MemoryBehavior, PresenceBehavior, TraitType, type IFEntity, type MemoryMark, type MemorySubject, type WorldModel } from '@sharpee/world-model';
+import { MemoryBehavior, PresenceBehavior, TraitType, type IFEntity, type MemoryMark, type WorldModel } from '@sharpee/world-model';
+import type { Impression } from '../events/impressions.js';
 import type { TurnEngine, TurnStage } from './context.js';
-
-/** Something that happened and reached someone, to be remembered at the turn's end. */
-export interface Impression {
-  readonly actorId: EntityId;
-  readonly subject: MemorySubject;
-  readonly marks: readonly MemoryMark[];
-  readonly place: EntityId | null;
-}
 
 const MARKS: Readonly<Record<Sense, MemoryMark>> = { sight: 'seen', hearing: 'heard', smell: 'smelled', touch: 'touched' };
 const TOUCHED = 'if.event.touched';
@@ -47,10 +39,11 @@ function placeFor(actor: IFEntity, thing: IFEntity, world: WorldModel): EntityId
   return world.getContainingRoom(thing.id)?.id ?? null;
 }
 
-/** Someone's memory of an entity that is still in the world; none of a thing they are themselves. */
-function ofEntity(actor: IFEntity, id: EntityId | undefined, mark: MemoryMark, world: WorldModel): Impression[] {
-  const thing = id === undefined || id === actor.id ? undefined : world.getEntity(id);
-  return thing ? [{ actorId: actor.id, subject: { kind: 'entity', id: thing.id }, marks: [mark], place: placeFor(actor, thing, world) }] : [];
+/** The room an event happened in, or null when it names no place. */
+function roomOf(event: ISemanticEvent, world: WorldModel): EntityId | null {
+  const place = event.entities.location;
+  if (place === undefined) return null;
+  return world.getEntity(place)?.has(TraitType.ROOM) ? place : (world.getContainingRoom(place)?.id ?? place);
 }
 
 /**
@@ -61,27 +54,28 @@ function ofEntity(actor: IFEntity, id: EntityId | undefined, mark: MemoryMark, w
  */
 export function noteImpressions(engine: TurnEngine, event: ISemanticEvent): void {
   const { world } = engine;
-  if (event.type === TOUCHED) {
-    const doer = world.getEntity(event.entities.actor ?? '');
-    if (doer) engine.impressions.push(...ofEntity(doer, event.entities.target, 'touched', world));
-  }
+  const place = roomOf(event, world);
+  /** Someone's memory of a thing in the world, other than themselves. */
+  const noteThing = (actorId: EntityId | undefined, thingId: EntityId | undefined, mark: MemoryMark): void => {
+    const [actor, thing] = [actorId, thingId].map((id) => (id === undefined ? undefined : world.getEntity(id)));
+    if (!actor || !thing || actor === thing || !MemoryBehavior.takesIn(actor)) return;
+    engine.impressions.push({ actorId: actor.id, subject: { kind: 'entity', id: thing.id }, marks: [mark], place: place ?? placeFor(actor, thing, world) });
+  };
+
+  if (event.type === TOUCHED) noteThing(event.entities.actor, event.entities.target, 'touched');
   if (event.type === SOUND_EVENT_TYPES.AUDIBILITY_HEARD) {
     // A sound heard less than fully is told without its source.
     const heard = event.data as IAudibilityEvent;
-    const hearer = world.getEntity(event.entities.target ?? '');
-    if (hearer && heard.audibilityTier === 'full') engine.impressions.push(...ofEntity(hearer, heard.sourceEntityId, 'heard', world));
+    if (heard.audibilityTier === 'full') noteThing(event.entities.target, heard.sourceEntityId, 'heard');
   }
-  if (engine.isStoryEvent(event.type)) {
-    for (const actor of world.findByTrait(TraitType.ACTOR)) {
-      const percept = engine.perceptionService.perceive(event, actor, world);
-      if (!percept.perceived) continue;
-      engine.impressions.push({
-        actorId: actor.id,
-        subject: { kind: 'story-event', name: event.type },
-        marks: [MARKS[percept.sense ?? 'sight']],
-        place: world.getContainingRoom(event.entities.location ?? '')?.id ?? event.entities.location ?? null,
-      });
-    }
+  if (!engine.isStoryEvent(event.type)) return;
+  for (const actor of world.findByTrait(TraitType.ACTOR)) {
+    // A producer that said the player was absent has answered already.
+    const saidAbsent = event.presence === 'absent' && actor.id === engine.player.viewpointId;
+    if (saidAbsent || !MemoryBehavior.takesIn(actor)) continue;
+    const percept = engine.perceptionService.perceive(event, actor, world);
+    if (!percept.perceived) continue;
+    engine.impressions.push({ actorId: actor.id, subject: { kind: 'story-event', name: event.type }, marks: percept.sense ? [MARKS[percept.sense]] : [], place });
   }
 }
 
@@ -94,15 +88,16 @@ export function noteImpressions(engine: TurnEngine, event: ISemanticEvent): void
 export function formMemories(engine: TurnEngine, turn: number): void {
   const { world, perceptionService } = engine;
   MemoryBehavior.finishTurn(turn - 1, world);
+  // What happened comes first: where a thing is at the end of the turn is the later news.
+  for (const { actorId, subject, marks, place } of engine.impressions.splice(0)) {
+    const actor = world.getEntity(actorId);
+    if (actor) MemoryBehavior.perceive(actor, subject, marks, place, world);
+  }
   for (const actor of world.findByTrait(TraitType.ACTOR)) {
     if (!MemoryBehavior.takesIn(actor)) continue;
     for (const { entity, senses } of perceptionService.sensedBy(actor, world)) {
       MemoryBehavior.perceive(actor, { kind: 'entity', id: entity.id }, senses.map((sense) => MARKS[sense]), placeFor(actor, entity, world), world);
     }
-  }
-  for (const { actorId, subject, marks, place } of engine.impressions.splice(0)) {
-    const actor = world.getEntity(actorId);
-    if (actor) MemoryBehavior.perceive(actor, subject, marks, place, world);
   }
 }
 

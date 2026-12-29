@@ -25,7 +25,7 @@ import type { MemoryQuality } from '../character-model/character-vocabulary.js';
 import { HealthBehavior } from '../health/healthBehavior.js';
 import { HealthTrait } from '../health/healthTrait.js';
 import { TraitType } from '../trait-types.js';
-import { MemoryTrait, memoryKey, type Memory, type MemoryMark, type MemorySubject, type Stretch } from './memoryTrait.js';
+import { MemoryTrait, memoryKey, type Memory, type MemoryMark, type MemoryPlace, type MemorySubject, type Stretch } from './memoryTrait.js';
 import { FOREVER, covers, joined, without } from './stretches.js';
 
 /** The events an author's statements raise. None carries a message. */
@@ -56,21 +56,21 @@ export type MemorySpan =
   | { since: string }
   /** Up to the turn before the moment. */
   | { before: string }
-  | Stretch;
+  | { fromTurn: number; toTurn: number };
 
 /** What a block, unblock or erase covers: one subject, a stretch of turns, or everything. */
 export type MemoryScope = { subject: MemorySubject } | { span: MemorySpan } | 'everything';
 
 /** A memory's every turn: what a block on the whole of it covers, now and later. */
-const ALWAYS: Stretch = { fromTurn: 0, toTurn: FOREVER };
+const ALWAYS: Stretch = [0, FOREVER];
 
 /** The stretches with one turn more. */
 function withTurn(stretches: readonly Stretch[] | undefined, turn: number): Stretch[] {
-  return joined([...(stretches ?? []), { fromTurn: turn, toTurn: turn }]);
+  return joined([...(stretches ?? []), [turn, turn]]);
 }
 
 function gainedIn(memory: Memory, span: Stretch): boolean {
-  return covers([...Object.values(memory.marks).flat(), ...memory.places], span);
+  return covers([...Object.values(memory.marks).flat(), ...memory.places.map(([, from, to]): Stretch => [from, to])], span);
 }
 
 function wholeTurns(turns: number): number {
@@ -109,8 +109,8 @@ export class MemoryBehavior extends Behavior {
     if (!memory) return;
     const now = RecallBehavior.currentTurn(world);
     const last = memory.places.at(-1);
-    if (last && last.place === place && last.toTurn >= now - 1) last.toTurn = now;
-    else memory.places.push({ place, fromTurn: now, toTurn: now });
+    if (last && last[0] === place && last[2] >= now - 1) memory.places[memory.places.length - 1] = [place, last[1], now];
+    else memory.places.push([place, now, now]);
   }
 
   /**
@@ -184,7 +184,7 @@ export class MemoryBehavior extends Behavior {
     return this.change(MemoryEvents.BLOCKED, actor, scope, world, (memory, span) => {
       if (span !== ALWAYS && !gainedIn(memory, span)) return false;
       if (without([span], memory.blocked).length === 0) return false;
-      memory.blocked = joined([...memory.blocked, span]);
+      memory.blocked = joined([...(memory.blocked ?? []), span]);
       return true;
     });
   }
@@ -199,8 +199,8 @@ export class MemoryBehavior extends Behavior {
    */
   static unblock(actor: IFEntity, scope: MemoryScope, world: WorldModel): ISemanticEvent[] {
     return this.change(MemoryEvents.UNBLOCKED, actor, scope, world, (memory, span) => {
-      if (!covers(memory.blocked, span)) return false;
-      memory.blocked = without(memory.blocked, [span]);
+      if (!covers(memory.blocked ?? [], span)) return false;
+      this.keepBlocked(memory, without(memory.blocked!, [span]));
       return true;
     });
   }
@@ -219,7 +219,7 @@ export class MemoryBehavior extends Behavior {
       if (!gainedIn(memory, span)) return false;
       const marks = Object.entries(memory.marks).map(([mark, stretches]) => [mark, without(stretches, [span])] as const).filter(([, left]) => left.length > 0);
       memory.marks = Object.fromEntries(marks);
-      memory.places = without(memory.places, [span]);
+      memory.places = memory.places.flatMap(([place, from, to]) => without([[from, to]], [span]).map(([first, last]): MemoryPlace => [place, first, last]));
       if (marks.length === 0 && memory.places.length === 0) delete this.traitOf(actor).memories[memoryKey(memory.subject)];
       return true;
     });
@@ -327,32 +327,38 @@ export class MemoryBehavior extends Behavior {
   private static gain(actor: IFEntity, subject: MemorySubject, marks: readonly MemoryMark[], world: WorldModel): Memory | undefined {
     const trait = this.traitOf(actor);
     const now = RecallBehavior.currentTurn(world);
-    const thisTurn: Stretch = { fromTurn: now, toTurn: now };
+    const thisTurn: Stretch = [now, now];
     const known = trait.memories[memoryKey(subject)];
     const given = marks.includes('given');
     const sealed = trait.sealed?.turn === now && !given && !covers(known?.marks.given ?? [], thisTurn) ? trait.sealed.by : undefined;
     if (sealed === 'erase') return undefined;
 
-    const memory = known ?? { subject, marks: {}, places: [], pinned: false, blocked: [] };
+    const memory = known ?? { subject, marks: {}, places: [] };
     trait.memories[memoryKey(subject)] = memory;
     for (const mark of marks) memory.marks[mark] = withTurn(memory.marks[mark], now);
     if (sealed === 'block') memory.blocked = withTurn(memory.blocked, now);
     // A block over a stretch that ends in this turn came first; one on the whole memory stands.
-    if (given && trait.sealed?.turn === now && !covers(memory.blocked, { fromTurn: FOREVER, toTurn: FOREVER })) memory.blocked = without(memory.blocked, [thisTurn]);
+    if (given && trait.sealed?.turn === now && !covers(memory.blocked ?? [], [FOREVER, FOREVER])) this.keepBlocked(memory, without(memory.blocked ?? [], [thisTurn]));
     return memory;
+  }
+
+  /** Set the turns a memory is blocked for, leaving nothing written when there are none. */
+  private static keepBlocked(memory: Memory, blocked: Stretch[]): void {
+    if (blocked.length > 0) memory.blocked = blocked;
+    else delete memory.blocked;
   }
 
   /** The turns a span covers now; undefined when its first moment has not been marked, and it covers nothing (D20). */
   private static turnsOf(span: MemorySpan, world: WorldModel): Stretch | undefined {
-    if ('fromTurn' in span) return span.fromTurn <= span.toTurn ? { fromTurn: span.fromTurn, toTurn: span.toTurn } : undefined;
+    if ('fromTurn' in span) return span.fromTurn <= span.toTurn ? [span.fromTurn, span.toTurn] : undefined;
     const now = RecallBehavior.currentTurn(world);
     if ('before' in span) {
       const end = RecallBehavior.momentTurn(span.before, world);
-      return end === undefined || end <= 1 ? undefined : { fromTurn: 1, toTurn: end - 1 };
+      return end === undefined || end <= 1 ? undefined : [1, end - 1];
     }
     const from = RecallBehavior.momentTurn('since' in span ? span.since : span.from, world);
     const to = 'since' in span ? now : RecallBehavior.momentTurn(span.to, world) ?? now;
-    return from === undefined || from > to ? undefined : { fromTurn: from, toTurn: to };
+    return from === undefined || from > to ? undefined : [from, to];
   }
 
   /** Apply a change to each memory in a scope, and raise the event when it changed anything. */
@@ -368,7 +374,7 @@ export class MemoryBehavior extends Behavior {
     if (!span) return [];
     const changed = Object.values(memories).filter((memory) => over(memory, span)).length > 0;
     const sealed = this.seal(type, actor, scope === 'everything', span, world);
-    return changed || sealed ? this.stated(type, actor, span === ALWAYS ? {} : { ...span }) : [];
+    return changed || sealed ? this.stated(type, actor, span === ALWAYS ? {} : { fromTurn: span[0], toTurn: span[1] }) : [];
   }
 
   /**
@@ -380,7 +386,7 @@ export class MemoryBehavior extends Behavior {
    */
   private static seal(type: string, actor: IFEntity, everything: boolean, span: Stretch, world: WorldModel): boolean {
     const turn = RecallBehavior.currentTurn(world);
-    if (!covers([span], { fromTurn: turn, toTurn: turn })) return false;
+    if (!covers([span], [turn, turn])) return false;
     const now = actor.getTrait(MemoryTrait)?.sealed;
     if (type === MemoryEvents.UNBLOCKED) {
       if (now?.turn !== turn || now.by !== 'block') return false;
