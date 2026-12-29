@@ -1,0 +1,80 @@
+# Census for ADR-418: what stands before the change
+
+Made 2026-12-28, session f2fa54, on branch `every-actor-remembers` at `b0104bbd4`. Nothing under `packages/`, `stories/`, `test-stories/` or `tools/` had changed, and the only change since is three expected lines in one Dungeo transcript (section 3).
+
+## 1. Scope levels (D3), before
+
+`REMEMBERED` goes in at 1, so `AWARE`, `VISIBLE`, `REACHABLE` and `CARRIED` become 2, 3, 4 and 5. Counted: 190 lines of source that name a level (180 in stdlib, 10 in engine), 80 lines in 8 test files, and the numbers below.
+
+### Places that have to change
+
+| Place | Today | Why it changes |
+|---|---|---|
+| `stdlib/src/scope/scope-resolver.ts:90-92` | answers `UNAWARE` for anything not perceived | it answers `REMEMBERED` for a held memory |
+| `stdlib/src/validation/command-validator.ts:438` | searches the whole world only when the slot asks for `AWARE` | a `REMEMBERED` slot needs the same search, or a thing in another room is never a candidate |
+| the same, `:813-830` (first switch) | no case for the new level; the default compares numbers | the default gives the right answer; a case is added so that it is written down |
+| the same, `:1152-1153` (second switch) | an `AWARE` slot refuses only `UNAWARE` | **a remembered thing would pass.** It becomes "`AWARE` or higher" |
+| the same, second switch | no default, so an unknown level passes | needs a `REMEMBERED` case, or anything passes |
+| `engine/src/command/action-context-factory.ts:46` and `stdlib/src/actions/enhanced-context.ts:296` (two copies of `getScopeError`) | `actual === UNAWARE` gives "You can't see any such thing." | **a remembered thing would get "You can't see the brass key." instead.** D3 says a refusal does not differ for a remembered thing. It becomes "below `AWARE`". The plan and ADR-418 had missed this one |
+| `world-model/src/world/wall-creation.ts:88` | `setMinimumScope(2, …)` | would mean `AWARE`; writes the named level |
+| `stories/dungeo/src/regions/volcano.ts:521`, `:553` | `setMinimumScope(3, …)` | would mean `VISIBLE`; writes the named level |
+| `devkit/fixtures/basic-story/src/index.ts:120` | `setMinimumScope(2)` | would mean `AWARE`; writes the named level |
+| `stdlib/tests/unit/actions/listening-golden.test.ts:596` | `setMinimumScope(1)` | would mean `REMEMBERED`; writes the named level |
+| comments with numbers: `world-model/src/entities/if-entity.ts:83-85`, `:259-268`; `scope-resolver.ts:38`; `scope/types.ts:35`; the fixture's transcript 39 | show the old numbers | say the names |
+
+### Places read and left as they are
+
+- `>= AWARE` in `action-context-factory.ts:183`, `:195`, `enhanced-context.ts:85` and `scope-resolver.ts:218`, `:249`: a remembered thing stays out of scope for them, as D3 says.
+- Every comparison with `VISIBLE`, `REACHABLE` or `CARRIED`, in both `getScopeError` copies, `requireCarriedOrImplicitTake` and the resolver's lists: they compare with a named level, so the numbers may move under them.
+- `|| ScopeLevel.VISIBLE` in `command-validator.ts:204`, `:219`, `:233`: `REMEMBERED` is not zero, so it is not swallowed.
+- The seven actions that ask for `AWARE`: asking, asking for, listening, saying goodbye, smelling, talking, telling.
+- `requireScope(…, required)` and `requireSlotScope`: they compare whatever they are given.
+- The string-valued `ScopeLevel` in `if-domain/src/contracts.ts:328`: another type with the same name (R8).
+- Saved games hold the number an author set (`if-entity.ts:489`, `:554`). Old saves are not read (ADR-418, Consequences).
+
+## 2. "Visited" (D16), before
+
+### Writers and readers in source
+
+| Place | What it does | Becomes |
+|---|---|---|
+| `world-model/src/traits/room/roomTrait.ts:58`, `:160`, `:192` | the field, and the option to set it | removed |
+| `world-model/src/traits/room/roomBehavior.ts:164-192` | `markVisited`, `hasBeenVisited` | removed |
+| `stdlib/…/going/going.ts:491`, `:512` | decides a first visit, then marks it | the arriving actor's `been-in` |
+| `stdlib/…/looking/looking.ts:145`, `:152` | the same for a look | the looking actor's `been-in` |
+| `stdlib/src/actions/base/snapshot-utils.ts:203-204` | `isVisited` in a room snapshot | the player's `been-in` |
+| `transcript-tester/src/trait-formatter.ts:123` | prints `unvisited` | the player's `been-in` |
+| `story-loader/src/state-keys.ts:94` | the `chord.visited.` prefix | removed |
+| `story-loader/src/runtime/event-clauses.ts:55`, `:59` | sets the key on arrival | `arrived`, for whoever moved |
+| `story-loader/src/runtime/statements.ts:649` | sets the key on an authored move | the same |
+| `story-loader/src/extensions/chapters.ts:58` | names the key for the trigger | names the room |
+| `extensions/chapters/src/chapters-plugin.ts:73`, `:106` | reads the key each turn | reads the player's `arrived`. **The plan had missed this package** |
+| `stories/dungeo/src/actions/gdt/commands/do.ts:150`, `dr.ts:54`, `room-info/room-action.ts:53` | debug commands that print it | the player's `been-in` (R12) |
+
+The word also names local lists in graph searches (`WorldModel.ts`, `SpatialIndex.ts`, `pathfinding.ts`, `evaluator.ts`). Those are not this.
+
+### Tests that name it
+
+`stdlib`: `going-first-visit-description`, `going-golden` (sets `visited: true` or `false` on rooms), `going-region-crossings`, `looking-golden`, `visited-guard`. `world-model`: `room.test.ts`. `engine`: `opening-routine`. `story-loader`: `opening-block`, `authored-move-order`, `reconcile`. `extensions/chapters`: `chapters.test.ts`. `branch-tester`: `claim-identity` (a hand-written snapshot). An NPC's visit does not spend the player's first visit today (`visited-guard`), and that stays true.
+
+## 3. The baselines
+
+| Floor | Result | When, and on what |
+|---|---|---|
+| `pnpm exec turbo run test:ci` | 74 of 74 tasks | 22:05, `logs/test-ci-1049-p4.log`; passed again from the cache at the commit |
+| `pnpm test:scripts` | 201 of 201 | 22:06, `logs/test-scripts-1049-p4.log` |
+| PaneHost.Tests, with the three toolchain variables | 1,439 of 1,439 | 22:06 to 22:09, `logs/panehost-1049-p4-part*.log` |
+| Testing surface (`vitest run`) | 386 of 386 | 23:22 |
+| Dungeo walkthrough chain, `--chain -v` | 949 passed, 5,626 lines | 23:22 |
+| Dungeo unit transcripts, `--seed 42 -v` | 1,715 passed, 10 failed, 10 expected failures, 2 skipped, 2 transcript errors | after the three lines below were updated |
+| Test stories: drawing-room, ferry, guardroom, lodge, orchard, quay, scullery, stationer | exit 0 each | 23:22 |
+| `aliases`, `protocol`, `grammar` checks | pass | 22:04 |
+| `manifest` check | pass | this write |
+
+The first three were run before the branch was made, on the same source: `git diff ecfb6413a b0104bbd4 -- packages stories test-stories tools scripts website` prints nothing, and only documents changed between those runs and `ecfb6413a`. They were not run again. The rest are in `logs/every-actor-remembers/baseline/`, made by `logs/every-actor-remembers/run-floors.sh`. Neither is committed.
+
+**The 10 failures** are the ones the baseline of 2026-12-25 had (issue 818). The first run had 13. The other three were in `rank-survives-ceiling-change.transcript`, which expected "the rank of an Adventurer". SCORE has said "the rank of Adventurer" since 012238083 (2026-12-26), which fixed that on purpose (issue 1048). The three lines were updated with David's "yes" (2026-12-28), and the run was made again.
+
+## 4. Time per turn
+
+Dungeo's chain, run alone three times: 9.05 s, 8.58 s and 8.66 s, for 949 checked commands. The middle run is 9.1 ms a command, with starting up included. This is the figure Phase 3 is compared with.
