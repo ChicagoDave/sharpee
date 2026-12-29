@@ -1,0 +1,17 @@
+# The bodies for the tests of matrix.mjs.
+
+== after-pulling — a thing's `after` clause
+score: none
+play: pull lever
+@lever
+  after the player pulling
+    %body%
+  end after
+
+== on-pulling — a thing's `on` clause
+score: none
+play: pull lever
+@lever
+  on the player pulling
+    %body%
+  end on

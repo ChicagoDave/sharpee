@@ -1,0 +1,496 @@
+# One entry for each kind of body that holds statements. `play` is what is
+# typed to make the body run. Lines under `@place` go to that place in
+# base.story, and `%body%` is where the statement stands, between a phrase
+# before it and a phrase after it. A talking row takes one phrase only, so a
+# body with `marks: one` has it after the statement. `score` is a score the owner holds.
+
+== thing-on — a thing's `on` clause
+form: on-clause
+score: lever-point
+play: pull lever
+@lever
+  on the player pulling
+    %body%
+  end on
+
+== thing-after — a thing's `after` clause
+form: after-clause
+score: lever-point
+play: pull lever
+@lever
+  after the player pulling
+    %body%
+  end after
+
+== trait-on — a trait's `on` clause
+form: on-clause
+score: trait-point
+play: pull lever
+@trait
+  on the player pulling
+    %body%
+  end on
+
+== trait-after — a trait's `after` clause
+form: after-clause
+score: trait-point
+play: pull lever
+@trait
+  after the player pulling
+    %body%
+  end after
+
+== person-on — a person's `on` clause
+form: on-clause
+score: rook-point
+play: touch rook
+@after rook
+  on the player touching
+    %body%
+  end on
+
+== person-after — a person's `after` clause
+form: after-clause
+score: rook-point
+play: touch rook
+@after rook
+  after the player touching
+    %body%
+  end after
+
+== room-after — a room's `after the player entering`
+form: after-clause
+score: barn-point
+play: north
+@barn
+  after the player entering
+    %body%
+  end after
+
+== region-after — a region's `after the player entering`
+form: region-crossing
+score: deep-point
+play: north / east
+@deep
+  after the player entering
+    %body%
+  end after
+
+== story-every-turn — the story header's `on every turn`
+form: story-every-turn
+score: story-point
+play: wait
+@story
+  on every turn
+    %body%
+  end on
+
+== thing-every-turn — a thing's `on every turn`
+form: every-turn
+score: lever-point
+play: wait
+@lever
+  on every turn
+    %body%
+  end on
+
+== person-every-turn — a person's `on every turn`
+form: every-turn
+score: rook-point
+play: wait
+@after rook
+  on every turn
+    %body%
+  end on
+
+== trait-every-turn — a trait's `on every turn`
+form: every-turn
+score: trait-point
+play: wait
+@trait
+  on every turn
+    %body%
+  end on
+
+== region-every-turn — a region's `on every turn`
+form: every-turn
+score: deep-point
+play: north / east / wait
+@deep
+  on every turn
+    %body%
+  end on
+
+== hearing-sound — `after hearing <a sound>`
+form: world-sounds
+score: rook-point
+play: pull lever / wait
+@rook
+  listener
+@lever
+  after the player pulling
+    play sound bell-sound
+  end after
+@after rook
+  after hearing the bell-sound
+    %body%
+  end after
+
+== hearing-line — `after hearing <a line>`
+form: hearing-line
+score: nell-point
+play: ask rook about harvest / wait
+@topics
+  about "harvest":
+    phrase opened
+@nell
+  after hearing opened
+    %body%
+  end after
+
+== sequence-step — a sequence step
+form: sequence
+score: story-point
+play: wait / wait / wait
+@top
+define sequence body-steps
+  at turn 2
+    %body%
+end sequence
+
+== timer-meanwhile — a timer's `meanwhile`
+form: timer
+score: story-point
+play: wait / wait
+@top
+define timer body-timer
+  first-step
+  second-step
+  third-step
+  fourth-step
+  meanwhile
+    %body%
+end timer
+@start
+  start body-timer
+
+== timer-expires — `when <timer> expires`
+form: timer-expires
+score: story-point
+play: wait / wait / wait
+@top
+define timer body-timer
+  first-step
+end timer
+@story
+  when body-timer expires
+    %body%
+  end when
+@start
+  start body-timer
+
+== when-moves — `when <thing> moves`
+form: when-moves
+score: lever-point
+play: pull lever
+@lever
+  after the player pulling
+    move the crate to the Barn
+  end after
+
+  when the crate moves
+    %body%
+  end when
+
+== machine-enter — a machine state's `on enter`
+form: machine
+score: story-point
+play: pull lever
+@top
+define machine body-machine
+  starts idle
+  state idle
+    when pulling the lever: busy
+  state busy
+    on enter
+      %body%
+    end on
+end machine
+
+== machine-exit — a machine state's `on exit`
+form: machine
+score: story-point
+play: pull lever
+@top
+define machine body-machine
+  starts idle
+  state idle
+    on exit
+      %body%
+    end on
+    when pulling the lever: busy
+  state busy
+end machine
+
+== topic-row — a topic row
+form: topics
+score: rook-point
+marks: one
+play: ask rook about harvest
+@topics
+  about "harvest":
+    %body%
+
+== greeting-first — a greeting's `first time`
+form: greetings
+score: rook-point
+marks: one
+play: talk to rook
+@greetings
+define greetings for Rook
+  first time:
+    %body%
+  on leaving:
+    phrase rook-leaves
+end greetings
+
+== greeting-return — a greeting's `on return`
+form: greetings
+score: rook-point
+marks: one
+play: talk to rook / north / south / wait / wait / talk to rook
+@greetings
+define greetings for Rook
+  first time:
+    phrase opened
+  on return:
+    %body%
+  on leaving:
+    phrase rook-leaves
+end greetings
+
+== greeting-leaving — a greeting's `on leaving`
+form: greetings
+score: rook-point
+marks: one
+play: ask rook about harvest / wait
+@topics
+  about "harvest":
+    phrase opened
+    leave
+@greetings
+define greetings for Rook
+  first time:
+    phrase opened
+  on leaving:
+    %body%
+end greetings
+
+== exchange-answer — an exchange's `answer`
+form: exchange
+score: rook-point
+marks: one
+play: ask rook about harvest / yes
+@topics
+  about "harvest":
+    phrase opened
+    then asks body-question
+@top
+define exchange body-question for Rook
+  answer "yes":
+    %body%
+end exchange
+
+== exchange-silence — an exchange's `on silence`
+form: exchange
+score: rook-point
+marks: one
+play: ask rook about harvest / wait
+@topics
+  about "harvest":
+    phrase opened
+    then asks body-question
+@top
+define exchange body-question for Rook
+  answer "yes":
+    phrase opened
+  on silence:
+    %body%
+end exchange
+
+== initiative-silence — an initiative's `on silence`
+form: initiative
+score: rook-point
+marks: one
+play: talk to rook / wait / wait
+@top
+define initiative for Rook
+  on silence:
+    %body%
+end initiative
+
+== conversation-beat — a conversation's beat
+form: conversation
+score: rook-point
+marks: one
+play: ask rook about harvest
+@top
+define conversation body-thread for Rook
+  about "harvest"
+  beat:
+    %body%
+  conclusion:
+    phrase opened
+end conversation
+
+== conversation-parting — a conversation's `on parting`
+form: conversation
+score: rook-point
+marks: one
+play: ask rook about harvest / ask rook about gossip
+@top
+define conversation body-thread for Rook
+  about "harvest"
+  beat:
+    phrase opened
+  beat:
+    phrase opened
+  on parting:
+    %body%
+  conclusion:
+    phrase opened
+end conversation
+
+== conversation-resuming — a conversation's `on resuming`
+form: conversation
+score: rook-point
+marks: one
+play: ask rook about harvest / ask rook about gossip / ask rook about harvest
+@top
+define conversation body-thread for Rook
+  about "harvest"
+  beat:
+    phrase opened
+  beat:
+    phrase opened
+  on resuming:
+    %body%
+  conclusion:
+    phrase opened
+end conversation
+
+== conversation-conclusion — a conversation's `conclusion`
+form: conversation
+score: rook-point
+marks: one
+play: ask rook about harvest / go on
+@top
+define conversation body-thread for Rook
+  about "harvest"
+  beat:
+    phrase opened
+  conclusion:
+    %body%
+end conversation
+
+== goal-step — a goal's steps
+form: goal
+score: rook-point
+marks: say
+play: wait / wait / wait / wait
+@after rook
+  goal busy-work, high
+    %body%
+  end goal
+
+== action-body — a story action's body
+form: define-action
+score: story-point
+play: hum
+@top
+define action humming
+  grammar
+    hum
+  %body%
+
+== action-topic — a story action's topic row
+form: action-topics
+score: story-point
+play: chant harvest
+@top
+define action chanting
+  grammar
+    chant the subject
+  the subject is a topic
+  otherwise refuse opened
+  about "harvest":
+    %body%
+
+== start-block — `before the game starts`
+form: start-block
+score: story-point
+marks: none
+play: wait
+@start
+  %body%
+
+== opening-block — `when the game starts`
+form: opening-block
+score: story-point
+marks: none
+play: wait
+@top
+when the game starts
+  %body%
+  do-first-look
+end when
+
+== inside-each — inside `each`
+form: each
+score: lever-point
+play: pull lever
+@top
+define condition the-lever-itself: it is raw
+@lever
+  after the player pulling
+    each the-lever-itself
+      %body%
+    end each
+  end after
+
+== select-arm — an arm of `select on`
+form: select-on
+score: lever-point
+play: pull lever
+@lever
+  after the player pulling
+    select on the lever's state
+      when raw
+        %body%
+      when cooked
+        phrase opened
+    end select
+  end after
+
+== strategy-arm — an arm of `select cycling`
+form: select-strategy
+score: lever-point
+play: pull lever
+@lever
+  after the player pulling
+    select cycling
+      %body%
+    or
+      phrase opened
+    end select
+  end after
+
+== first-time-body — inside `first time`
+form: ordinal
+score: lever-point
+play: pull lever
+@lever
+  after the player pulling
+    first time
+      %body%
+  end after

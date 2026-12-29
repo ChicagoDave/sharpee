@@ -1,0 +1,26 @@
+# Statements built to come out one way each, for the tests of matrix.mjs.
+
+== brighten — a statement whose effect shows
+seen: the coin is bright
+  change the coin to bright
+
+== unseen — a statement whose effect does not show in play
+seen: the coin is dull and the coin is bright
+  change the coin to bright
+
+== refused — a statement the compiler refuses in an `after` clause
+says: STOPPED
+ends: yes
+  refuse stopped
+
+== broken — a statement that is accepted and fails in play
+says: NEVER
+  change mood to panicked
+
+== shown-already — a statement whose evidence is there without it
+says: A yard
+  change the coin to bright
+
+== rung — a statement whose effect is an event
+event: bell-rung
+  emit bell-rung

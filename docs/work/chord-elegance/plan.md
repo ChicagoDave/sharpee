@@ -528,8 +528,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/tools/matrix.mjs` (new), `docs/work/chord-elegance/tools/matrix.test.mjs` (new), `docs/work/chord-elegance/examination/matrix/` (new), `docs/work/chord-elegance/examination/rules/` (new), `docs/work/chord-elegance/examination/rules/statements-by-body.md` (new), `docs/work/chord-elegance/examination/rules/block-endings.md` (new), `docs/work/chord-elegance/examination/probes/` (new), `docs/work/chord-elegance/examination/rulings.md`, `docs/work/chord-elegance/tools/fixtures/examination/`
 - **Exit state**: Every pair of body and statement has an outcome in `docs/work/chord-elegance/examination/rules/statements-by-body.md`, and every silent, partial or failing cell is matched or marked new. `docs/work/chord-elegance/examination/rules/block-endings.md` covers every block form in the map. The suite passes, each fixture recorded as it was built to be.
 - **Demonstration**: `node docs/work/chord-elegance/tools/matrix.mjs --set statements` prints the number of bodies, statements and pairs, with the outcomes counted and no pair left unrecorded. `node --test docs/work/chord-elegance/tools/matrix.test.mjs` passes, with each fixture recorded as it was built to be.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session ca71f5: `node docs/work/chord-elegance/tools/matrix.mjs --set statements` gave "41 bodies, 59 statements, 2419 pairs: 320 refused, 1835 ran, 10 in part, 208 silent, 46 failed. 0 with no outcome. 0 lost with no cause given". `node --test docs/work/chord-elegance/tools/matrix.test.mjs` passed 15 of 15, each fixture recorded as it was built to be. `rules/block-endings.md` covers 77 blocks, made by `matrix.mjs --set endings`, with the claims block compiled by hand. [verified: by the summary writer, the table redrawn from the run's saved results of 10:19 with the same counts and an identical file, 2026-12-29 10:22; `matrix.test.mjs` 15 pass, 0 fail, 2026-12-29 10:21; `matrix.mjs --set endings` rerun, 77 blocks, an identical file, 2026-12-29 10:22; the claims block's compile by hand is reported by session]
+- **Status**: DONE
 
 ### Phase 9: The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed
 - **Tier**: Large
@@ -547,7 +547,7 @@ From Phase 6 on (D20):
 - **Exit state**: Every pair in the three sets has an outcome recorded, and every surprising cell is matched or marked new. `docs/work/chord-elegance/tools/matrix.test.mjs` passes.
 - **Demonstration**: `node docs/work/chord-elegance/tools/matrix.mjs --set conditions`, `node docs/work/chord-elegance/tools/matrix.mjs --set names` and `node docs/work/chord-elegance/tools/matrix.mjs --set values` each print their counts, with no pair left unrecorded. `node --test docs/work/chord-elegance/tools/matrix.test.mjs` passes.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 10: Things and names — creating things, naming them, and putting them somewhere
 - **Tier**: Large

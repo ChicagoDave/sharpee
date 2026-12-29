@@ -1,0 +1,18 @@
+# Blocks for the tests of matrix.mjs.
+
+== clause — a clause, which has an end line
+production: on-clause
+ends: after
+@lever
+  after the player pulling
+    change the coin to bright
+  end after
+
+== phrases — a block with no end line
+production: define-phrases
+ends: none
+word: phrases
+@top
+define phrases en-US
+  murmur:
+    A murmur.
