@@ -140,3 +140,49 @@ He has been told of the Phase 7 census and the Phase 8 tables, and has not comme
 
 **Progressive update**: checkpoint 2026-12-29 10:04 — first write; Phases 6 and 7 closed, `auto-assertion:` added to the ledger, Phase 8 not yet started
 **Progressive update**: session completed 2026-12-29 10:23 — Phase 8 added: the statement table, the block endings and their rules; 26e916f4d recorded
+
+## Activity Log (auto-captured)
+```
+[15:37:51] BUILD: Build passed — cd /Users/david/repos/sharpee; grep -nE "^## |Status\*\*|CURRENT|Plan Status|Dem
+[15:44:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[15:44:07] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[15:46:04] EDIT: File changed via Bash — docs/work/chord-elegance/tools/ebnf.mjs
+[15:48:48] EDIT: File changed via Bash — docs/work/chord-elegance/examination/forms.json
+[15:50:06] EDIT: File changed via Bash — docs/work/chord-elegance/examination/census.md
+[15:50:06] EDIT: File changed via Bash — docs/work/chord-elegance/tools/forms.mjs
+[15:50:06] EDIT: File changed via Bash — docs/work/chord-elegance/tools/story-lines.mjs
+[15:53:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/evidence.mjs
+[15:54:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/evidence.test.mjs
+[15:54:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/area-report.md
+[15:54:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/evidence.md
+[15:54:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/friction.md
+[15:54:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/lines.story
+[15:54:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/map.ebnf
+[15:54:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/sound-map.json
+[15:54:11] EDIT: File changed via Bash — docs/work/chord-elegance/tools/forms.test.mjs
+[16:00:56] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[16:02:39] EDIT: File changed via Bash — docs/work/chord-elegance/examination/feature-ledger.md
+[16:04:02] EDIT: File changed via Bash — docs/context/session-20261229-0937-every-actor-remembers.md
+[16:04:39] EDIT: File written — .commit-files
+[16:04:39] EDIT: File written — .commit-msg
+[16:04:41] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[16:06:56] BUILD: Build passed — grep -B2 -A22 '^create the ferry' docs/work/chord-elegance/corpus/e015*/e015*.st
+[16:07:51] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/base.story
+[16:07:51] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/bodies.txt
+[16:07:51] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/statements.txt
+[16:07:51] EDIT: File changed via Bash — docs/work/chord-elegance/tools/matrix.mjs
+[16:09:56] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/endings.txt
+[16:11:25] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rules/block-endings.md
+[16:12:01] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/matrix-base.story
+[16:12:01] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/matrix-bodies.txt
+[16:12:01] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/matrix-endings.txt
+[16:12:01] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/matrix-statements.txt
+[16:12:01] EDIT: File changed via Bash — docs/work/chord-elegance/tools/matrix.test.mjs
+[16:12:08] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rules/statements-by-body.md
+[16:17:15] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/causes.json
+[16:19:09] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[16:19:09] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/results.json
+[16:20:14] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[16:23:28] EDIT: File changed via Bash — docs/context/session-20261229-0937-every-actor-remembers.md
+[16:24:12] GIT: Git operation — bash $HOME/.claude/scripts/git-commit.sh --push
+```

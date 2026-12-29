@@ -1,0 +1,55 @@
+# Ways for the tests of matrix-values.mjs, each built to come out one way.
+
+== sound — a way that passes a value as it is
+keys: first second
+sign: =
+marker: verbatim
+takes: text
+play: pull lever
+@lever
+  after the player pulling
+    phrase shown with %given%
+  end after
+
+== mute — a way whose value never shows
+keys: first second
+sign: =
+marker: verbatim
+takes: text
+play: pull lever
+@lever
+  after the player pulling
+    phrase empty with %given%
+  end after
+
+== untyped — a field that takes what it says it does not
+keys: amount extra
+marker: verbatim
+typed: yes
+takes: number
+play: pull lever
+@lever words
+, touchy with %given%
+@top
+define trait touchy
+  data
+    amount: number
+    extra: optional number
+  after the player pulling
+    phrase shown with first = its amount with second = its extra
+  end after
+end trait
+
+== greedy — a way that takes one value and drops the next
+keys: value
+marker: number
+takes: number
+added: 1
+play: pull lever
+@lever
+  after the player pulling
+    raise total by %given%
+    phrase shown with first = total
+  end after
+@top
+define counter total starts 1

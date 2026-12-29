@@ -17,7 +17,10 @@ Chord's syntax, examined form by form, ending in a proposed reduced syntax that 
 | `forms.json`, `census.md` | the map of forms, and how much each is used | Phase 7 |
 | [`rules/statements-by-body.md`](rules/statements-by-body.md) | every statement in every kind of body, and what became of it | Phase 8 |
 | [`rules/block-endings.md`](rules/block-endings.md) | every block, how it ends, and what the compiler does when it does not | Phase 8 |
-| `matrix/` | the templates those two tables are made from, the last run's results, and what each loss is put down to | Phase 8 |
+| [`rules/conditions.md`](rules/conditions.md) | every place a condition is written, and when it is read | Phase 9 |
+| [`rules/names.md`](rules/names.md) | every place a name is written, in every shape, and whether it finds its thing | Phase 9 |
+| [`rules/values.md`](rules/values.md) | every way a value is passed, and what arrives | Phase 9 |
+| `matrix/` | the templates those five tables are made from, the last run's results, and what each loss is put down to | Phases 8 and 9 |
 | one report for each area | the examination of that area's forms | Phases 10 to 19 |
 | `probes/<id>/` | small stories written to see what a form does in play | as needed |
 
@@ -75,4 +78,6 @@ Run from the repository root.
 | `node docs/work/chord-elegance/tools/matrix.mjs --set statements --redraw` | write the table again from the last run, after a change to `matrix/causes.json` |
 | `node docs/work/chord-elegance/tools/matrix.mjs --set statements --body <id> --statement <id> --show` | play one pair, and show its story and answers |
 | `node docs/work/chord-elegance/tools/matrix.mjs --set endings` | compile every block with its ending changed, and write that table |
+| `node docs/work/chord-elegance/tools/matrix.mjs --set conditions` | change what each condition asks about at four moments, and write that table (about 10 seconds; `names` and `values` are the same) |
+| `node docs/work/chord-elegance/tools/matrix.mjs --set conditions --place <id> --column <id> --show` | play one pair, and show its stories and answers; `--redraw` writes the table again from the last run |
 | `node --test docs/work/chord-elegance/tools/*.test.mjs` | test the tools |

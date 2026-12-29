@@ -1,0 +1,13 @@
+[
+  {"id": "plain-marker", "rows": ["phrase-with"], "columns": ["*"], "met": "e003-F28, e010-F9, e018-F7, e021-F2, e025-F4, e029-F40, e031-F16, e032-F12, e038-F7, e039-F4, e041-F15, e042-F8", "why": "`{first}` with no word before it is taken for the name of a phrase, though the guide says it may name a passed value."},
+  {"id": "refuse-silent", "rows": ["refuse-with", "refuse-action"], "columns": ["*"], "met": "new", "why": "The act is stopped and nothing is printed, once the text uses the value."},
+  {"id": "and-loses", "rows": ["phrase-article", "phrase-number", "phrase-bare", "phrase-verbatim"], "columns": ["and"], "met": "K40, e012-F8, e018-F28, e022-F13, e024-F1, e030-F3, e031-F15, e034-F27, e042-F9", "why": "`and` does not start a second value here, and the whole line is lost."},
+  {"id": "read-late", "rows": ["*"], "columns": ["late"], "met": "no story; issue 771, item 4", "why": "A counter that is passed is read after the body has run, so a later line of the body changes what arrives."},
+  {"id": "number-only", "rows": ["phrase-number"], "columns": ["*"], "met": "new", "why": "`{number:…}` prints nothing for a value that is no number, and nothing says so."},
+  {"id": "field-text", "rows": ["field-entity"], "columns": ["proper"], "met": "K57, e034-F18, e035-F2", "why": "A capitalised name with no article is kept as words."},
+  {"id": "with-fields", "rows": ["field-number", "field-name", "field-entity", "field-one-of", "emit-with"], "columns": ["withs"], "met": "no story; issue 771, item 3", "why": "Here two values are joined by `and`. A second `with` is not taken, and in two of the five places it is found only in play."},
+  {"id": "one-value", "rows": ["raise", "change-to"], "columns": ["and", "withs"], "met": "new", "why": "What follows the first value is dropped without a word."},
+  {"id": "type-unchecked", "rows": ["field-number", "field-name", "field-entity", "field-one-of", "field-starts", "set-number", "set-name", "set-entity"], "columns": ["*"], "met": "new", "why": "A field takes a value of any type, whatever type it declares.", "outcomes": ["the type is not checked"]},
+  {"id": "set-word", "rows": ["set-name"], "columns": ["word"], "met": "e015-F4", "why": "A word that a trait line takes as it is has to be in quotes on a `set` line."},
+  {"id": "written-number", "rows": ["set-counter", "raise"], "columns": ["counter", "owned"], "met": "e003-F1, e017-F3, e021-F1, e039-F5, e042-F1, e044-F3", "why": "A counter moves only by a number written on the line."}
+]

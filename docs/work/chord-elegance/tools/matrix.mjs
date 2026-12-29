@@ -35,6 +35,10 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CHORD_GRAMMAR, readGrammar } from './ebnf.mjs';
 import { REPO, treeId } from './lib.mjs';
+import { MOMENTS, runConditions } from './matrix-conditions.mjs';
+import { SHAPES, runNames } from './matrix-names.mjs';
+import { VALUES, runValues } from './matrix-values.mjs';
+import { looseCells, summaryOf as sheetSummary, writeSheet } from './matrix-sheet.mjs';
 
 const EXAMINATION = path.join(REPO, 'docs/work/chord-elegance/examination');
 const TEMPLATES = path.join(EXAMINATION, 'matrix');
@@ -431,8 +435,58 @@ async function mainEndings(only) {
   return bad.length ? 1 : 0;
 }
 
+/** The sets whose pairs are a place and what is tried in it: how each is run and written. */
+const SETS = {
+  conditions: {
+    columns: MOMENTS, run: runConditions, rowWord: 'Where the condition is', words: ['places', 'moments'], title: 'When a condition is read',
+    intro: 'A condition was put in every place one may be written, and what it asks about was changed at four moments: by the act the place answers, by a line above or below it in the same body, and on another turn. Each was played at seed 42 with the condition and with its opposite. The templates are in [`../matrix/conditions.txt`](../matrix/conditions.txt).',
+  },
+  names: {
+    columns: SHAPES, run: runNames, rowWord: 'Where the name is', words: ['places', 'shapes of name'], title: 'How a name is matched',
+    intro: 'A name was written in every place one may be written, in eleven shapes, and played at seed 42 to see whether it found its thing. Where another thing could stand in its place, that was played too. The head of each column shows the shape for a thing; a room, a person and a door have names of the same shapes. The templates are in [`../matrix/names.txt`](../matrix/names.txt), and the names are in `tools/matrix-names.mjs`.',
+  },
+  values: {
+    columns: VALUES, run: runValues, rowWord: 'How the value is passed', words: ['ways', 'values'], title: 'What arrives when a value is passed',
+    intro: 'A value was passed by every way Chord has, and what arrived was printed, or read from a channel. Each was played at seed 42. The templates are in [`../matrix/values.txt`](../matrix/values.txt), and the values are in `tools/matrix-values.mjs`.',
+  },
+};
+
+/** Run one of SETS, or write its document again from its last whole run. */
+async function mainSheet(name, argv, option) {
+  const set = SETS[name];
+  const file = (kind) => path.join(TEMPLATES, `${name}${kind}`);
+  const every = readTemplates(readFileSync(file('.txt'), 'utf8'));
+  const rows = option('--place') ? every.filter((one) => option('--place').split(',').includes(one.id)) : every;
+  if (!rows.length) { console.error('there is no such place'); return 2; }
+  const draw = (cells) => {
+    const sheet = { rows: every, columns: set.columns, cells };
+    const causes = existsSync(file('-causes.json')) ? JSON.parse(readFileSync(file('-causes.json'), 'utf8')) : [];
+    const loose = looseCells(sheet, causes);
+    const summary = sheetSummary(sheet, set.words);
+    writeSheet(path.join(EXAMINATION, `rules/${name}.md`), { ...set, command: `node docs/work/chord-elegance/tools/matrix.mjs --set ${name}`, sheet, causes, summary });
+    loose.forEach((one) => console.log(`NO CAUSE: ${one}`));
+    console.log(`${summary} ${loose.length} of those with no cause given.`);
+    return loose.length || !summary.endsWith(' 0 with no outcome.') ? 1 : 0;
+  };
+  if (argv.includes('--redraw')) return draw(JSON.parse(readFileSync(file('-results.json'), 'utf8')));
+  const results = await set.run(readFileSync(file('-base.story'), 'utf8'), rows, playStory, sideBySide);
+  const cells = {};
+  for (const one of results) if (one.cell) (cells[one.row] ??= {})[one.column] = one.cell;
+  if (rows.length === every.length) {
+    writeFileSync(file('-results.json'), `{\n${Object.entries(cells).map(([row, all]) => `${JSON.stringify(row)}: {\n${Object.entries(all).map(([id, one]) => `  ${JSON.stringify(id)}: ${JSON.stringify(one)}`).join(',\n')}\n}`).join(',\n')}\n}\n`);
+    return draw(cells);
+  }
+  const only = option('--column');
+  for (const one of results.filter((each) => !only || only.split(',').includes(each.column))) {
+    if (argv.includes('--show')) for (const { story, played } of one.runs) console.log(`\n${story}\n${played.message}${played.turns.map((turn) => `\n> ${turn.command}\n${turn.output}`).join('\n')}`);
+    console.log(`${one.row} × ${one.column}: ${one.cell?.outcome ?? 'NO OUTCOME'}${one.cell?.odd ? ' (ODD)' : ''} ${one.cell?.detail ?? ''}`);
+  }
+  return results.every((one) => one.cell) ? 0 : 1;
+}
+
 async function main(argv) {
   const option = (name) => { const at = argv.indexOf(name); return at < 0 ? null : argv[at + 1]; };
+  if (SETS[option('--set')]) return mainSheet(option('--set'), argv, option);
   if (option('--set') === 'endings') return mainEndings(option('--block'));
   if (option('--set') !== 'statements') { console.error('usage: node matrix.mjs --set endings [--block <id>] | --set statements [--body <id>] [--statement <id>] [--show]'); return 2; }
   const read = (name) => readFileSync(path.join(TEMPLATES, name), 'utf8');

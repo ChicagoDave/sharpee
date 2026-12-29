@@ -1,0 +1,356 @@
+{
+"on-phrase": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":true},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"on-change": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":true},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"after-phrase": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"after-change": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"trait-on-phrase": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":true},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"trait-after-phrase": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"each-phrase": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"after that line","detail":"read as true","odd":true},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"every-turn-phrase": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"action-phrase": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"action-change": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"topic-phrase": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"named-on": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":true},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"named-after": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"select-arm-on": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"select-arm-after": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"refuse-when-on": {
+  "act": {"outcome":"before the act","detail":"read as false","odd":false},
+  "above": {"outcome":"refused","detail":"analysis.refusal-after-mutation","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"must-on": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"refused","detail":"analysis.refusal-after-mutation","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"must-on-act": {
+  "act": {"outcome":"before the act","detail":"read as false","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"—","detail":"","odd":false}
+},
+"refuse-when-action": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"must-action": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"while-on": {
+  "act": {"outcome":"before the act","detail":"read as false","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"while-after": {
+  "act": {"outcome":"before the act","detail":"read as false","odd":true},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"while-trait-after": {
+  "act": {"outcome":"before the act","detail":"read as false","odd":true},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"while-every-turn": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"while-story-every-turn": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"while-room-after": {
+  "act": {"outcome":"after the act","detail":"read as false","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"when-room-after": {
+  "act": {"outcome":"after the act","detail":"read as false","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"before that line","detail":"read as false","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"exit-while": {
+  "act": {"outcome":"before the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"blocked-while": {
+  "act": {"outcome":"before the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"passage-while": {
+  "act": {"outcome":"before the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"passage-blocked": {
+  "act": {"outcome":"before the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"dark-while": {
+  "act": {"outcome":"after the act","detail":"read as false","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"trait-while": {
+  "act": {"outcome":"refused","detail":"analysis.conditional-composition-unsupported","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"refused","detail":"analysis.conditional-composition-unsupported","odd":false}
+},
+"own-trait-while": {
+  "act": {"outcome":"refused","detail":"analysis.conditional-composition-unsupported","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"refused","detail":"analysis.conditional-composition-unsupported","odd":false}
+},
+"own-trait-daemon": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"detail-while": {
+  "act": {"outcome":"after the act","detail":"read as false","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"detail-thing": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"room-name-while": {
+  "act": {"outcome":"after the act","detail":"read as false","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"define-phrase-while": {
+  "act": {"outcome":"not read: as if true","detail":"read as as if true","odd":true},
+  "above": {"outcome":"not read: as if true","detail":"read as as if true","odd":true},
+  "below": {"outcome":"not read: as if true","detail":"read as as if true","odd":true},
+  "later": {"outcome":"not read: as if true","detail":"read as as if true, as if true, as if true","odd":true}
+},
+"define-phrase-while-marker": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"phrasebook-while": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"after that line","detail":"read as true","odd":false},
+  "below": {"outcome":"after that line","detail":"read as true","odd":true},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"action-while": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"expires-while": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"moves-while": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"machine-condition": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as false, true","odd":false}
+},
+"machine-not": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"refused","detail":"analysis.unknown-entity","odd":false}
+},
+"machine-while": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"position-when": {
+  "act": {"outcome":"after the act","detail":"read as true","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"manner-when": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"each time","detail":"read as false, true, false","odd":false}
+},
+"initiative-when": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as false, true","odd":false}
+},
+"opens-when": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as false, true","odd":false}
+},
+"opens-when-about": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"not read: as if true","detail":"read as as if true, as if true","odd":true}
+},
+"beat-when": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as false, true","odd":false}
+},
+"goal-active": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"until it holds, then not again","detail":"read as false, as if true, as if true","odd":true}
+},
+"goal-wait": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as false, true","odd":false}
+},
+"goal-say": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as false, true","odd":false}
+},
+"interrupts-while": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as false, true","odd":false}
+},
+"sequence-becomes": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as false, true","odd":false}
+},
+"chapter-becomes": {
+  "act": {"outcome":"—","detail":"","odd":false},
+  "above": {"outcome":"—","detail":"","odd":false},
+  "below": {"outcome":"—","detail":"","odd":false},
+  "later": {"outcome":"when it is reached","detail":"read as as if false, true","odd":false}
+}
+}

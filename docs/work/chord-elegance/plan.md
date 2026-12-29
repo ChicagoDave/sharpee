@@ -543,11 +543,11 @@ From Phase 6 on (D20):
   - `docs/work/chord-elegance/examination/rules/conditions.md` (new), `docs/work/chord-elegance/examination/rules/names.md` (new) and `docs/work/chord-elegance/examination/rules/values.md` (new). Each holds its full table; the rules it shows, in plain sentences; each surprising cell matched to its K-numbers and friction entries, or marked new; and, wherever the guide promises something different, the guide's own words beside the table's, as with K49, where the guide says an `on` clause runs before the action commits.
   - `docs/work/chord-elegance/tools/matrix.test.mjs` gains a fixture for each new set, known to fail in the same way as Phase 8's.
   - The three tables are put in front of David, with the rules they show.
-- **Files**: `docs/work/chord-elegance/tools/matrix.mjs`, `docs/work/chord-elegance/tools/matrix.test.mjs`, `docs/work/chord-elegance/examination/matrix/`, `docs/work/chord-elegance/examination/rules/conditions.md` (new), `docs/work/chord-elegance/examination/rules/names.md` (new), `docs/work/chord-elegance/examination/rules/values.md` (new), `docs/work/chord-elegance/examination/rulings.md`, `docs/work/chord-elegance/tools/fixtures/examination/`
+- **Files**: `docs/work/chord-elegance/tools/matrix.mjs`, `docs/work/chord-elegance/tools/matrix.test.mjs`, `docs/work/chord-elegance/tools/matrix-sheet.mjs` (new), `docs/work/chord-elegance/tools/matrix-conditions.mjs` (new), `docs/work/chord-elegance/tools/matrix-names.mjs` (new), `docs/work/chord-elegance/tools/matrix-values.mjs` (new), `docs/work/chord-elegance/tools/matrix-sets.test.mjs` (new), `docs/work/chord-elegance/examination/README.md`, `docs/work/chord-elegance/examination/matrix/`, `docs/work/chord-elegance/examination/rules/conditions.md` (new), `docs/work/chord-elegance/examination/rules/names.md` (new), `docs/work/chord-elegance/examination/rules/values.md` (new), `docs/work/chord-elegance/examination/rulings.md`, `docs/work/chord-elegance/tools/fixtures/examination/`
 - **Exit state**: Every pair in the three sets has an outcome recorded, and every surprising cell is matched or marked new. `docs/work/chord-elegance/tools/matrix.test.mjs` passes.
 - **Demonstration**: `node docs/work/chord-elegance/tools/matrix.mjs --set conditions`, `node docs/work/chord-elegance/tools/matrix.mjs --set names` and `node docs/work/chord-elegance/tools/matrix.mjs --set values` each print their counts, with no pair left unrecorded. `node --test docs/work/chord-elegance/tools/matrix.test.mjs` passes.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `matrix.mjs --set conditions` gave 59 places, 4 moments, 142 pairs tried, 14 not what the words say; `--set names` gave 37 places, 11 shapes, 406 pairs tried, 47 not what the words say; `--set values` gave 20 ways, 11 values, 206 pairs tried, 97 not what the words say. Each printed "0 with no outcome. 0 of those with no cause given". `node --test docs/work/chord-elegance/tools/*.test.mjs` passed 118 of 118, `matrix.test.mjs` among them. The fixtures for the three sets are tested in `matrix-sets.test.mjs`, beside `matrix.test.mjs` and not in it. `evidence.mjs` found 0 problems in the three documents. [verified: by the summary writer, each `--set` run again with the same counts, exit 0 and identical files, 2026-12-29 10:42; `node --test docs/work/chord-elegance/tools/*.test.mjs` 118 pass, 0 fail, 2026-12-29 10:42; `evidence.mjs` on `examination/rules` 5 documents, 95 citations, 0 problems, 2026-12-29 10:42]
+- **Status**: DONE
 
 ### Phase 10: Things and names — creating things, naming them, and putting them somewhere
 - **Tier**: Large
@@ -566,7 +566,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `things-and-names`. The report is in `docs/work/chord-elegance/examination/areas/things-and-names.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage things-and-names` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/things-and-names.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 11: Clauses and statements — how a story reacts to what happens
 - **Tier**: Large

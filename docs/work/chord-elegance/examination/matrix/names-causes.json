@@ -1,0 +1,13 @@
+[
+  {"id": "placement-article", "rows": ["place-in"], "columns": ["proper"], "met": "e001-F19, e002-F26, e004-F15, e005-F19, e006-F15, e008-F15, e009-F18, e010-F5, e015-F28, e016-F9, e018-F34, e019-F9, e020-F13, e024-F33, e025-F25, e028-F7, e029-F24, e031-F17, e033-F17, e034-F14, e037-F8, e041-F1, e044-F22", "why": "`in Exchange Street` is read as a trait. A placement is known only by its article."},
+  {"id": "on-article", "rows": ["place-on"], "columns": ["proper"], "met": "e010-F5, e012-F20", "why": "`on Excalibur` is read as the head of a clause. A placement is known only by its article."},
+  {"id": "other-noun-article", "rows": ["other-thing", "other-thing-trait"], "columns": ["proper"], "met": "e006-F39, e033-F25, e034-F15", "why": "A name with no article after the verb of a clause head is read as part of the verb."},
+  {"id": "trait-ignores-noun", "rows": ["other-thing-trait"], "columns": ["*"], "met": "K5, e005-F44, e008-F23, e021-F4, e022-F11, e025-F18, e027-F4, e032-F39, e034-F31, e039-F17", "why": "In a trait the other noun is read and not used, so the clause answers for any thing."},
+  {"id": "topic-away", "rows": ["topic-away"], "columns": ["*"], "met": "K4, issue 242, e001-F27, e002-F50, e007-F3, e008-F42, e009-F47, e011-F21, e012-F45, e013-F19, e023-F21, e027-F48", "why": "A topic row that names a thing answers only while the thing is in sight."},
+  {"id": "topic-room", "rows": ["topic-room"], "columns": ["*"], "met": "no story; issue 242 is about things", "why": "A topic row that names a room never answers."},
+  {"id": "arm-key", "rows": ["arm-room"], "columns": ["*"], "met": "K27, e003-F6, e010-F3, e015-F42, e042-F7", "why": "An arm that names a room as every other line names it never matches. Only the lower-case, hyphenated key does."},
+  {"id": "field-text", "rows": ["field-thing", "field-person"], "columns": ["proper"], "met": "K57, e034-F18, e035-F2", "why": "A capitalised name with no article is kept as words, and using it breaks the rule."},
+  {"id": "must-capital", "rows": ["must-thing", "must-person"], "columns": ["proper"], "met": "e002-F4, e006-F14, e008-F4, e010-F11, e011-F14, e014-F7, e015-F16, e016-F8, e017-F21, e019-F39, e020-F11, e021-F8, e022-F46, e024-F18, e033-F27, e034-F16, e038-F15, e042-F21, e044-F21", "why": "A `must` line that opens with a capital letter is not known as one."},
+  {"id": "machine-article", "rows": ["machine"], "columns": ["proper"], "met": "new", "why": "After a verb, a name with no article is read as a condition."},
+  {"id": "hyphen-kept", "rows": ["create"], "columns": ["key"], "met": "new", "why": "The hyphen stays in the name, and the player has to type it."}
+]

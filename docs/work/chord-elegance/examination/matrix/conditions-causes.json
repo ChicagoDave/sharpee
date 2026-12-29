@@ -1,0 +1,9 @@
+[
+  {"id": "on-body-late", "rows": ["on-phrase", "on-change", "trait-on-phrase", "named-on"], "columns": ["act"], "met": "K49, e041-F12", "why": "A `when` in the body of an `on` clause is asked after the act, though the clause is said to run before it."},
+  {"id": "after-head-early", "rows": ["while-after", "while-trait-after"], "columns": ["act"], "met": "K33, e005-F1, e012-F35, e021-F3", "why": "A `while` on a thing's `after` head is asked before the act, though the clause runs after it."},
+  {"id": "each-late", "rows": ["each-phrase"], "columns": ["below"], "met": "K52, e026-F11, e040-F2", "why": "Inside `each`, a phrase's `when` is asked after every change the loop makes."},
+  {"id": "gate-ignored", "rows": ["define-phrase-while"], "columns": ["*"], "met": "K31, e005-F32, e008-F33, e020-F10", "why": "A `while` on `define phrase` is not read when a statement speaks the phrase. It is read when a description holds the phrase as a marker."},
+  {"id": "book-late", "rows": ["phrasebook-while"], "columns": ["below"], "met": "e004-F2", "why": "The book is chosen when the turn is printed, so a change made after the phrase picks its words."},
+  {"id": "about-opens", "rows": ["opens-when-about"], "columns": ["later"], "met": "K22, e008-F6, e011-F33, e014-F5, e019-F2", "why": "Asking about the conversation's topic opens it, whatever `opens when` says."},
+  {"id": "goal-runs-on", "rows": ["goal-active"], "columns": ["later"], "met": "K15, e023-F46, e039-F36", "why": "Once a goal has begun, its `active when` is not asked again."}
+]

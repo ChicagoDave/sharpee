@@ -1,0 +1,509 @@
+# One entry for each place a name may be written.
+#   kind    what is named: thing, room, person, door, or new (a name being made)
+#   play    what is typed to see whether the name found its thing
+#   decoy   what is typed, in a new game, with another thing in its place:
+#           YESTEXT there means that the name was not looked at
+#   yes     what is seen when the name found its thing, if not YESTEXT
+# `%name%` is the name as it is tried, `%true%` the name as it was made,
+# `%typed%` what a player types for it, and `%made%` how a door is made.
+
+== create — the head of a `create` block
+form: create
+kind: new
+play: take %typed%
+yes: Taken
+@top
+create %name%
+  a thing, %number%
+  in the Hall
+
+  A new thing.
+
+== place-in — `in <room>`, on a thing
+form: placement
+kind: room
+play: check
+@top
+create the gadget
+  a thing, singular
+  in %name%
+
+  A gadget.
+
+define action checking
+  grammar
+    check
+  phrase yes-text when the gadget is in %true%
+
+== place-on — `on <thing>`, on a thing
+form: placement
+kind: thing
+play: check
+@top
+create the gadget
+  a thing, singular
+  on %name%
+
+  A gadget.
+
+define action checking
+  grammar
+    check
+  phrase yes-text when the gadget is in %true%
+
+== starts-in — `starts in <room>`
+form: starts-in
+kind: room
+play: check
+@top
+create Quill
+  a person, proper
+  starts in %name%
+
+  Quill.
+
+define action checking
+  grammar
+    check
+  phrase yes-text when Quill is in %true%
+
+== exit-to — `north to <room>`
+form: exit
+kind: room
+play: north / check
+@hall
+  north to %name%
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when the player is in %true%
+
+== exits-line — `exits: north to <room>`
+form: exits-line
+kind: room
+play: north / check
+@hall
+  exits: north to %name%
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when the player is in %true%
+
+== through — `through <door>`
+form: door
+kind: door
+play: examine %typed%
+yes: DOORTEXT
+@hall
+  north to the Yard through %name%
+@top
+create %made%
+  a door, %number%
+
+  DOORTEXT.
+
+== other-thing — the other noun on a clause head, a thing
+form: counterpart
+kind: thing
+play: take %typed% / give %typed% to nell
+decoy: take pebble / give pebble to nell
+@nell
+  after the player giving %name%
+    phrase yes-text
+  end after
+
+== other-thing-trait — the same, in a trait
+form: counterpart
+kind: thing
+play: take %typed% / give %typed% to nell
+decoy: take pebble / give pebble to nell
+@nell words
+, touchy
+@top
+define trait touchy
+  after the player giving %name%
+    phrase yes-text
+  end after
+end trait
+
+== other-person — the other noun on a clause head, a person
+form: counterpart
+kind: person
+play: take widget / give widget to %typed%
+decoy: take widget / give widget to nell
+@widget
+  after the player giving to %name%
+    phrase yes-text
+  end after
+
+== actor — who acts, on a clause head
+form: clause-actor
+kind: person
+play: pull lever
+decoy: touch lever
+@widget
+  after %name% taking
+    phrase yes-text
+  end after
+@lever
+  after the player pulling
+    %true% takes the widget
+  end after
+
+  after the player touching
+    Nell takes the widget
+  end after
+
+== topic-thing — `about <thing>`, on a topic row
+form: topics
+kind: thing
+play: ask nell about %typed%
+decoy: ask nell about pebble
+@top
+define topics for Nell
+  about %name%:
+    phrase yes-text
+end topics
+
+== topic-person — `about <person>`, on a topic row
+form: topics
+kind: person
+play: ask nell about %typed%
+decoy: ask nell about pebble
+@top
+define topics for Nell
+  about %name%:
+    phrase yes-text
+end topics
+
+== topic-room — `about <room>`, on a topic row
+form: topics
+kind: room
+play: ask nell about %typed%
+decoy: ask nell about pebble
+@top
+define topics for Nell
+  about %name%:
+    phrase yes-text
+end topics
+
+== topic-away — `about <thing>`, with the thing in another room
+form: topics
+kind: thing
+play: pull lever / ask nell about %typed%
+decoy: ask nell about pebble
+@lever
+  after the player pulling
+    move %true% to the Loft
+  end after
+@top
+define topics for Nell
+  about %name%:
+    phrase yes-text
+end topics
+
+== topics-for — `define topics for <person>`
+form: topics
+kind: person
+play: ask %typed% about weather
+decoy: ask nell about weather
+@top
+define topics for %name%
+  about "weather":
+    phrase yes-text
+end topics
+
+== arm-room — an arm of `select on the player's location`
+form: select-on
+kind: room
+play: visit / where
+decoy: stray / where
+@top
+define action locating
+  grammar
+    where
+  select on the player's location
+    when %name%
+      phrase yes-text
+  end select
+
+== field-thing — a trait's `entity` field, given a thing
+form: settings
+kind: thing
+play: pull lever / check
+@lever words
+, touchy with meant %name%
+@top
+define trait touchy
+  data
+    meant: entity
+  after the player pulling
+    move its meant to the Loft
+  end after
+end trait
+
+define action checking
+  grammar
+    check
+  phrase yes-text when %true% is in the Loft
+
+== field-person — a trait's `entity` field, given a person
+form: settings
+kind: person
+play: pull lever / check
+@lever words
+, touchy with meant %name%
+@top
+define trait touchy
+  data
+    meant: entity
+  after the player pulling
+    move its meant to the Loft
+  end after
+end trait
+
+define action checking
+  grammar
+    check
+  phrase yes-text when %true% is in the Loft
+
+== move-thing — `move <thing> to …`
+form: move
+kind: thing
+play: pull lever / check
+@lever
+  after the player pulling
+    move %name% to the Loft
+  end after
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when %true% is in the Loft
+
+== move-to — `move … to <room>`
+form: move
+kind: room
+play: pull lever / check
+@lever
+  after the player pulling
+    move the widget to %name%
+  end after
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when the widget is in %true%
+
+== change — `change <thing> to …`
+form: change-state
+kind: thing
+play: pull lever / check
+@lever
+  after the player pulling
+    change %name% to bright
+  end after
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when %true% is bright
+
+== change-player — `change the player to <person>`
+form: change-player
+kind: person
+play: pull lever / visit / check
+@lever
+  after the player pulling
+    change the player to %name%
+  end after
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when %true% is in the Yard
+
+== acting-object — `<person> takes <thing>`
+form: acting
+kind: thing
+play: pull lever / check
+@lever
+  after the player pulling
+    Nell takes %name%
+  end after
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when Nell has %true%
+
+== acting-actor — `<person> takes …`
+form: acting
+kind: person
+play: pull lever / check
+@lever
+  after the player pulling
+    %name% takes the widget
+  end after
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when %true% has the widget
+
+== possessive — `<person>'s location`
+form: possession
+kind: person
+play: pull lever / check
+@lever
+  after the player pulling
+    move %true% to the Loft
+    move the widget to %name%'s location
+  end after
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when the widget is in the Loft
+
+== subject-thing — a thing, as what a condition is about
+form: is-in
+kind: thing
+play: pull lever
+@lever
+  after the player pulling
+    phrase yes-text when %name% is in the Hall
+  end after
+
+== subject-person — a person, as what a condition is about
+form: is-in
+kind: person
+play: pull lever
+@lever
+  after the player pulling
+    phrase yes-text when %name% is in the Hall
+  end after
+
+== has — `the player has <thing>`
+form: has-holds-wears
+kind: thing
+play: take %typed% / pull lever
+decoy: take pebble / pull lever
+@lever
+  after the player pulling
+    phrase yes-text when the player has %name%
+  end after
+
+== is-in — `the player is in <room>`
+form: is-in
+kind: room
+play: visit / where
+decoy: stray / where
+@top
+define action locating
+  grammar
+    where
+  phrase yes-text when the player is in %name%
+
+== is-name — `it is <thing>`, in a named condition
+form: define-condition
+kind: thing
+play: pull lever / check
+@lever
+  after the player pulling
+    each chosen
+      move the match to the Loft
+    end each
+  end after
+@top
+define condition chosen: it is %name%
+
+define action checking
+  grammar
+    check
+  phrase yes-text when %true% is in the Loft
+
+== must-thing — `<thing> must be …`
+form: must
+kind: thing
+play: where
+@top
+define action locating
+  grammar
+    where
+  %name% must be in the Hall: no-text
+  phrase yes-text
+
+== must-person — `<person> must be …`
+form: must
+kind: person
+play: where
+@top
+define action locating
+  grammar
+    where
+  %name% must be in the Hall: no-text
+  phrase yes-text
+
+== must-have — `the player must have <thing>`
+form: must
+kind: thing
+play: take %typed% / where
+decoy: take pebble / where
+@top
+define action locating
+  grammar
+    where
+  the player must have %name%: no-text
+  phrase yes-text
+
+== becomes — `when <thing> becomes …`, in a sequence
+form: sequence
+kind: thing
+play: pull lever / wait
+decoy: touch lever / wait
+@lever
+  after the player pulling
+    change %true% to bright
+  end after
+
+  after the player touching
+    change the pebble to bright
+  end after
+@top
+define sequence body-steps
+  when %name% becomes bright
+    phrase yes-text
+end sequence
+
+== machine — `when touching <thing>`, in a machine
+form: machine
+kind: thing
+play: touch %typed%
+decoy: touch pebble
+@top
+define machine watcher
+  starts idle
+  state idle
+    when touching %name%: busy
+  state busy
+    on enter
+      phrase yes-text
+    end on
+end machine
+
+== acquire — a goal's `acquire <thing>`
+form: goal
+kind: thing
+play: wait / wait / check
+@nell
+  goal collecting, high
+    acquire %name%
+  end goal
+@top
+define action checking
+  grammar
+    check
+  phrase yes-text when Nell has %true%
