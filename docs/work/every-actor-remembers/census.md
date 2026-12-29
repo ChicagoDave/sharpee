@@ -86,7 +86,7 @@ Measured 2026-12-29, session f2fa54, the walkthrough run alone three times: 15.0
 - Forming memories is 0.12 s of it, over the whole walkthrough.
 - Most of the rest is the test runner, which saves and compresses the world after each command (10.3 s of 14.2 s in a profile). A player's turn does not do that. It writes the world once, for undo (1.8 s over the walkthrough, 1.9 ms a turn).
 - The world at the end is 394 KB as data, and 119 KB of it is memory. It is written as indented text (`JSON.stringify(data, null, 2)`, `packages/world-model/src/world/WorldSerializer.ts:71`), which makes it 1,292 KB, because each pair of numbers takes several deeply indented lines.
-- Written without the indentation, the walkthrough takes 8.16 s and 7.89 s, and passes 949 of 949. That was tried with a patch from outside and is not built. It waits for David.
+- Written without the indentation, the walkthrough takes 8.16 s and 7.89 s, and passes 949 of 949. That was tried with a patch from outside. It was then built, with David's "yes, make the change and run the full suite" (2026-12-29): 8.13 s, 8.24 s and 8.12 s, or 8.6 ms a command, against 9.1 ms in Phase 1. Every check passes and no line moved. This is the figure Phase 9 is compared with.
 - An earlier trial, which pointed to 10 s for the compact record alone, was wrong: it also emptied everyone's memory whenever the runner loaded a save.
 
 **Lines that moved.** None in the walkthrough or the eight test stories. In Dungeo's unit transcripts, four of the debugging tool's room screens list the player's traits, and `if.trait.memory` is now among them (David, 2026-12-29: "the debug screens are fine"). A transcript also prints its date.

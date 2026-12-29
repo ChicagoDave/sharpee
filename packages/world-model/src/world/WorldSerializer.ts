@@ -68,7 +68,8 @@ export class WorldSerializer {
         schema: cap.schema
       }))
     };
-    return JSON.stringify(data, null, 2);
+    // Not indented: this is written every turn, for undo, and only read back by a program.
+    return JSON.stringify(data);
   }
 
   /**
