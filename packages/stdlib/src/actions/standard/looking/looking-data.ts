@@ -97,8 +97,8 @@ export const buildRoomDescriptionData: ActionDataBuilder<Record<string, unknown>
   const roomSnapshot = captureRoomSnapshot(location, context.world, false);
   const visibleSnapshots = captureEntitySnapshots(visible, context.world);
 
-  // First-visit state is captured in looking.ts execute() BEFORE the room is
-  // marked visited, and handed forward via sharedData (mirrors going.ts).
+  // First-visit state is captured in looking.ts execute() BEFORE the actor
+  // is marked as having been in the room, and handed forward via sharedData (mirrors going.ts).
   const firstVisit = context.sharedData?.isFirstVisit === true;
 
   // Get identity trait for ID fields (ADR-107 dual-mode)
@@ -318,7 +318,7 @@ export function determineLookingMessage(
   // Include name and description for room_description template.
   // On first visit, prefer the room's initial description (mirrors
   // buildRoomDescriptionData); first-visit state is staged in sharedData by
-  // looking.ts execute() before the room is marked visited.
+  // looking.ts execute() before the actor is marked as having been there.
   const firstVisit = context.sharedData?.isFirstVisit === true;
   const roomTrait = location.getTrait(RoomTrait);
   params.name = location.name;

@@ -8,7 +8,7 @@
 import {
   IFEntity, WorldModel, IdentityTrait, OpenableTrait, LockableTrait,
   ContainerTrait, SupporterTrait, WearableTrait, EdibleTrait,
-  PushableTrait, SceneryTrait, RoomTrait, TraitType
+  PushableTrait, SceneryTrait, RoomTrait, RecallBehavior, TraitType
 } from '@sharpee/world-model';
 
 /**
@@ -199,9 +199,9 @@ export function captureRoomSnapshot(
     snapshot.isDark = roomTrait.requiresLight === true;
   }
 
-  // Add visited state
-  if (roomTrait?.visited !== undefined) {
-    snapshot.isVisited = roomTrait.visited === true;
+  // Whether the player remembers having been here
+  if (roomTrait && world.hasPlayerCharacter) {
+    snapshot.isVisited = RecallBehavior.hasMark(world.playerCharacter, room.id, 'been-in', world);
   }
 
   // Capture exits from room trait

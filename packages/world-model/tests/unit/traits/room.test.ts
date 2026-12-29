@@ -17,7 +17,6 @@ describe('RoomTrait', () => {
       const trait = new RoomTrait();
       
       expect(trait.type).toBe(TraitType.ROOM);
-      expect(trait.visited).toBe(false);
       expect(trait.exits).toEqual({});
       expect(trait.blockedExits).toBeUndefined();
       expect(trait.outdoor).toBe(false);
@@ -33,7 +32,6 @@ describe('RoomTrait', () => {
 
     it('should create trait with provided data', () => {
       const trait = new RoomTrait({
-        visited: true,
         exits: {
           north: { destination: 'hallway' },
           east: { destination: 'garden', via: 'glass-door' }
@@ -49,7 +47,6 @@ describe('RoomTrait', () => {
         tags: ['outdoor', 'courtyard', 'peaceful']
       });
       
-      expect(trait.visited).toBe(true);
       expect(trait.exits.north).toEqual({ destination: 'hallway' });
       expect(trait.exits.east).toEqual({ destination: 'garden', via: 'glass-door' });
       expect(trait.blockedExits?.south).toBe('The way south is blocked by rubble.');
@@ -168,23 +165,7 @@ describe('RoomTrait', () => {
     });
   });
 
-  describe('visit tracking', () => {
-    it('should start unvisited', () => {
-      const room = createTestRoom(world, 'Secret Chamber');
-      const trait = room.get(TraitType.ROOM) as RoomTrait;
-      
-      expect(trait.visited).toBe(false);
-    });
-
-    it('should track visited state', () => {
-      const room = createTestRoom(world, 'Throne Room');
-      const trait = room.get(TraitType.ROOM) as RoomTrait;
-      
-      trait.visited = true;
-      
-      expect(trait.visited).toBe(true);
-    });
-
+  describe('initial description', () => {
     it('should handle initial description', () => {
       const room = createTestRoom(world, 'Ancient Library');
       const trait = room.get(TraitType.ROOM) as RoomTrait;

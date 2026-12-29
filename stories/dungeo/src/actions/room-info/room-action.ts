@@ -7,7 +7,7 @@
 
 import { type Action, type ActionContext, type ValidationResult } from '@sharpee/stdlib';
 import { type ISemanticEvent } from '@sharpee/core';
-import { TraitType, RoomTrait } from '@sharpee/world-model';
+import { RecallBehavior } from '@sharpee/world-model';
 import { ROOM_ACTION_ID } from './types';
 
 export const roomAction: Action = {
@@ -38,7 +38,6 @@ export const roomAction: Action = {
       return events;
     }
 
-    const roomTrait = room.get<RoomTrait>(TraitType.ROOM);
     const description = room.description || 'You see nothing special.';
 
     // Emit room description event (same as looking action).
@@ -50,7 +49,7 @@ export const roomAction: Action = {
       roomName: room.name,
       roomDescription: description,
       verbose: true,
-      isVisited: roomTrait?.visited || false,
+      isVisited: RecallBehavior.hasMark(player, room.id, 'been-in', world),
     }));
 
     return events;

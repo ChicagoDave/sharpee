@@ -7,7 +7,7 @@
  * `look` parsing to the looking action in the story's grammar or language.
  * From there it is the one four-phase path a typed `look` takes: the
  * pre-action hook, capability dispatch, validate, execute, report, and the
- * entity handlers' reactions. The room is marked visited and a story's
+ * entity handlers' reactions. The player remembers having been in the room, and a story's
  * clauses on looking fire, as they do for a typed look.
  *
  * The per-turn sound buffer is reset first, as the execute stage resets it.

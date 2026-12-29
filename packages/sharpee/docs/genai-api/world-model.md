@@ -3046,8 +3046,6 @@ export interface IExitInfo {
     audible?: boolean;
 }
 export interface IRoomData {
-    /** Whether this room has been visited by the player */
-    visited?: boolean;
     /** Exits from this room, by compass direction or passage key (ADR-378 D1a) */
     exits?: Partial<Record<ExitKey, IExitInfo>>;
     /** Custom messages for blocked exits */
@@ -3125,7 +3123,6 @@ export interface IRoomData {
 export declare class RoomTrait implements ITrait, IRoomData {
     static readonly type: "room";
     readonly type: "room";
-    visited: boolean;
     exits: Partial<Record<ExitKey, IExitInfo>>;
     blockedExits?: Partial<Record<ExitKey, string>>;
     outdoor: boolean;
@@ -3211,14 +3208,6 @@ export declare class RoomBehavior extends Behavior {
      * Remove an exit from this room
      */
     static removeExit(room: IFEntity, direction: ExitKey): void;
-    /**
-     * Mark room as visited
-     */
-    static markVisited(room: IFEntity, actor: IFEntity): ISemanticEvent[];
-    /**
-     * Check if room has been visited
-     */
-    static hasBeenVisited(room: IFEntity): boolean;
     /**
      * Get all exits from the room
      */

@@ -5,6 +5,7 @@
  * Usage: DO <object-id>
  */
 
+import { RecallBehavior, RoomTrait } from '@sharpee/world-model';
 import { GDTCommandHandler, GDTContext, GDTCommandResult } from '../types';
 
 export const doHandler: GDTCommandHandler = {
@@ -88,7 +89,9 @@ export const doHandler: GDTCommandHandler = {
         if (!trait) continue;
 
         // Show key properties for each trait type
-        const props = getTraitProperties(traitName, trait);
+        const props = traitName === 'room'
+          ? `visited=${RecallBehavior.hasMark(context.player, entity.id, 'been-in', context.world)}, dark=${entity.get(RoomTrait)?.requiresLight}`
+          : getTraitProperties(traitName, trait);
         if (props) {
           output.push(`  ${traitName}: ${props}`);
         } else {
@@ -146,8 +149,6 @@ function getTraitProperties(traitName: string, trait: any): string | null {
       return `connects=${trait.room1 ?? '?'}<->${trait.room2 ?? '?'}`;
     case 'scenery':
       return 'fixed';
-    case 'room':
-      return `visited=${trait.visited}, dark=${trait.requiresLight}`;
     default:
       return null;
   }

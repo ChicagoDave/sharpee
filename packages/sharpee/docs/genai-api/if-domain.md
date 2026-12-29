@@ -62,7 +62,6 @@ export declare const IFEvents: {
     readonly ROOM_ENTERED: 'room_entered';
     readonly ROOM_EXITED: 'room_exited';
     readonly ROOM_DESCRIBED: 'room_described';
-    readonly ROOM_FIRST_ENTERED: 'room_first_entered';
     readonly ROOM_ILLUMINATED: 'room_illuminated';
     readonly ROOM_DARKENED: 'room_darkened';
     readonly NEW_EXIT_REVEALED: 'new_exit_revealed';

@@ -47,7 +47,7 @@ function world(): TestWorld {
   return {
     playerId: 'a01',
     entities: [
-      { id: 'r01', entity: { type: 'room', attributes: { chordIrId: 'hall' }, traits: [{ type: 'room', visited: true }] } },
+      { id: 'r01', entity: { type: 'room', attributes: { chordIrId: 'hall' }, traits: [{ type: 'room', requiresLight: true }] } },
       { id: 'a01', entity: { type: 'actor', attributes: { chordIrId: 'nobody' }, traits: [{ type: 'actor' }] } },
       { id: 'i01', entity: { type: 'item', attributes: { chordIrId: 'lamp' }, traits: [{ type: 'readable', hasBeenRead: false }] } },
       { id: 'i02', entity: { type: 'item', attributes: { chordIrId: 'vase' }, traits: [{ type: 'openable', isOpen: false }] } },
@@ -87,8 +87,8 @@ describe('the identity counts every part of the snapshot nobody listed', () => {
     expect(identityAfter((snapshot) => { snapshot.entities[2].entity.traits[0].hasBeenRead = true; })).not.toBe(BASE);
   });
 
-  it('so does a room of the set being visited, and a thing of the set changing state', () => {
-    expect(identityAfter((snapshot) => { snapshot.entities[0].entity.traits[0].visited = false; })).not.toBe(BASE);
+  it('so does a room of the set being lit, and a thing of the set changing state', () => {
+    expect(identityAfter((snapshot) => { snapshot.entities[0].entity.traits[0].requiresLight = false; })).not.toBe(BASE);
     expect(identityAfter((snapshot) => { snapshot.state['chord.state.lamp'] = 'lit'; })).not.toBe(BASE);
   });
 

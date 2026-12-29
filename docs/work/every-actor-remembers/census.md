@@ -104,3 +104,15 @@ No line moved in Dungeo's walkthrough, its unit transcripts or the eight test st
 ## 7. After Phase 5, the smaller record
 
 Dungeo's chain, run alone three times: 7.03 s, 7.05 s and 7.00 s for 949 checked commands, or 7.4 ms a command. It was 8.07 s after Phase 4 and 8.66 s before memory. Phase 9 compares its time with this figure. No line moved in the chain, the unit transcripts or the eight test stories.
+
+## 8. "Visited" (D16), after Phase 6
+
+Every line of section 2 that read or set `RoomTrait.visited` now asks for or sets `been-in`, for the actor who acts, or for the player in the room snapshot, the transcript tester and Dungeo's three debug commands. The rows for `chord.visited.` and the chapters extension did not change (Amendment 1, A7).
+
+| Output | Moved | Why |
+|---|---|---|
+| Dungeo's chain | none | |
+| Dungeo's unit transcripts, `--seed 42 -v` | 122 entries of `if.event.actor_moved` in the event log, all in `firstVisit`: 120 of the thief from true to false, one of the thief and one of the Dungeon Master from false to true | The field said whether the player had been in the room. It now says whether the one who moved has. |
+| The eight test stories | none | |
+
+No text the player reads moved, and no code reads the field from the event. David accepted the moved entries on 2026-12-29 ("yes, accept the moved entries").

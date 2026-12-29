@@ -12,7 +12,7 @@
 import { describe, test, expect, vi } from 'vitest';
 import { lookingAction } from '../../../src/actions/standard/looking';
 import { IFActions } from '../../../src/actions/constants';
-import { TraitType, RoomTrait, RoomBehavior, ActorTrait, ContainerTrait, SupporterTrait, SceneryTrait, IdentityTrait, LightSourceTrait, SwitchableTrait, OpenableTrait } from '@sharpee/world-model';
+import { TraitType, RoomTrait, MemoryBehavior, RecallBehavior, ActorTrait, ContainerTrait, SupporterTrait, SceneryTrait, IdentityTrait, LightSourceTrait, SwitchableTrait, OpenableTrait } from '@sharpee/world-model';
 import {
   createRealTestContext,
   setupBasicWorld,
@@ -348,7 +348,7 @@ describe('lookingAction (Golden Pattern)', () => {
     // in full exactly as an unvisited one is.
     test('describes a visited room in full', () => {
       const { world, player, room } = setupBasicWorld();
-      RoomBehavior.markVisited(room, player);
+      MemoryBehavior.mark(player, room.id, 'been-in', world);
 
       const command = createCommand(IFActions.LOOKING);
       const context = createRealTestContext(lookingAction, world, command);
@@ -364,15 +364,15 @@ describe('lookingAction (Golden Pattern)', () => {
   });
 
   describe('First Visit / Initial Description (ADR-196 Phase 4, AC-12)', () => {
-    test('should show the initial description on first visit, then mark the room visited', () => {
+    test('should show the initial description on first visit, then remember having been in the room', () => {
       const { world, player, room } = setupBasicWorld();
       // Standard (identity) description + a distinct first-visit description.
       room.add(new IdentityTrait({ name: 'Test Room', description: 'A plain test room.' }));
       const roomTrait = room.getTrait(RoomTrait) as RoomTrait;
       roomTrait.initialDescription = 'You step into the room for the very first time.';
 
-      // PRECONDITION: room is unvisited (visited defaults to undefined).
-      expect(RoomBehavior.hasBeenVisited(room)).toBeFalsy();
+      // PRECONDITION: the player has not been in the room.
+      expect(RecallBehavior.hasMark(player, room.id, 'been-in', world)).toBeFalsy();
 
       const command = createCommand(IFActions.LOOKING);
       const context = createRealTestContext(lookingAction, world, command);
@@ -388,8 +388,8 @@ describe('lookingAction (Golden Pattern)', () => {
       const desc = events.find(e => e.type === 'if.event.room.description');
       expect((desc?.data as any)?.room?.description).toBe('You step into the room for the very first time.');
 
-      // POSTCONDITION: the room is now marked visited (the only mutation).
-      expect(RoomBehavior.hasBeenVisited(room)).toBe(true);
+      // POSTCONDITION: the player remembers having been in the room.
+      expect(RecallBehavior.hasMark(player, room.id, 'been-in', world)).toBe(true);
     });
 
     test('should show the standard description on a subsequent visit', () => {
@@ -397,8 +397,8 @@ describe('lookingAction (Golden Pattern)', () => {
       room.add(new IdentityTrait({ name: 'Test Room', description: 'A plain test room.' }));
       const roomTrait = room.getTrait(RoomTrait) as RoomTrait;
       roomTrait.initialDescription = 'You step into the room for the very first time.';
-      // Pre-mark the room visited so this look is NOT the first.
-      roomTrait.visited = true;
+      // The player has been in the room, so this look is NOT the first.
+      MemoryBehavior.mark(player, room.id, 'been-in', world);
 
       const command = createCommand(IFActions.LOOKING);
       const context = createRealTestContext(lookingAction, world, command);
@@ -418,7 +418,7 @@ describe('lookingAction (Golden Pattern)', () => {
       room.add(new IdentityTrait({ name: 'Test Room', description: 'A plain test room.' }));
 
       // PRECONDITION: unvisited, but no initial description configured.
-      expect(RoomBehavior.hasBeenVisited(room)).toBeFalsy();
+      expect(RecallBehavior.hasMark(player, room.id, 'been-in', world)).toBeFalsy();
 
       const command = createCommand(IFActions.LOOKING);
       const context = createRealTestContext(lookingAction, world, command);

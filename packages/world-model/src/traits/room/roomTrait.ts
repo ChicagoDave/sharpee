@@ -54,9 +54,6 @@ export interface IExitInfo {
 }
 
 export interface IRoomData {
-  /** Whether this room has been visited by the player */
-  visited?: boolean;
-  
   /** Exits from this room, by compass direction or passage key (ADR-378 D1a) */
   exits?: Partial<Record<ExitKey, IExitInfo>>;
 
@@ -157,7 +154,6 @@ export class RoomTrait implements ITrait, IRoomData {
   readonly type = TraitType.ROOM;
   
   // RoomData properties
-  visited: boolean;
   exits: Partial<Record<ExitKey, IExitInfo>>;
   blockedExits?: Partial<Record<ExitKey, string>>;
   outdoor: boolean;
@@ -189,7 +185,6 @@ export class RoomTrait implements ITrait, IRoomData {
   
   constructor(data: IRoomData = {}) {
     // Set defaults and merge with provided data
-    this.visited = data.visited ?? false;
     this.exits = data.exits ?? {} as Partial<Record<ExitKey, IExitInfo>>;
     this.blockedExits = data.blockedExits;
     this.outdoor = data.outdoor ?? false;

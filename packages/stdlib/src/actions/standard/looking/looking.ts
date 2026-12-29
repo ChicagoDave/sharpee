@@ -3,7 +3,7 @@
  *
  * Uses four-phase pattern:
  * 1. validate: Always valid (basic sensory action)
- * 2. execute: Mark room as visited (only mutation)
+ * 2. execute: The actor remembers having been in the room (only mutation)
  * 3. report: Generate success events with complete state snapshots
  * 4. blocked: Generate error events (never called since looking always valid)
  */
@@ -11,7 +11,7 @@
 import { Action, ActionContext, ValidationResult } from '../../enhanced-types.js';
 import { blockedMessageId } from '../../lifecycle/index.js';
 import { type ISemanticEvent } from '@sharpee/core';
-import { TraitType, RoomBehavior, ConcealedStateTrait, getVehicleAboard, lookoutOf, sightings, type IFEntity, type Sighting } from '@sharpee/world-model';
+import { TraitType, MemoryBehavior, RecallBehavior, ConcealedStateTrait, getVehicleAboard, lookoutOf, sightings, type IFEntity, type Sighting } from '@sharpee/world-model';
 import { IFActions } from '../../constants.js';
 import { ActionMetadata } from '../../../validation/index.js';
 import { captureRoomSnapshot } from '../../base/snapshot-utils.js';
@@ -136,21 +136,17 @@ export const lookingAction: Action & { metadata: ActionMetadata } = {
   },
   
   execute(context: ActionContext): void {
-    // Only mutation: mark room as visited.
+    // Only mutation: the actor remembers having been in the room.
     // Capture first-visit state BEFORE marking, so report() can distinguish the
-    // initial description from the standard one (mirrors going.ts:350–368).
+    // initial description from the standard one (mirrors going.ts).
     const room = context.world.getContainingRoom(context.actor.id);
 
     if (room && room.hasTrait(TraitType.ROOM)) {
-      const isFirstVisit = !RoomBehavior.hasBeenVisited(room);
+      const isFirstVisit = !RecallBehavior.hasMark(context.actor, room.id, 'been-in', context.world);
       context.sharedData.isFirstVisit = isFirstVisit;
-      // `visited` is the reader's first look (Chord's `first time` prose
-      // lowers to RoomTrait.initialDescription), so only the player's own
-      // look marks it — an NPC looking here must not spend the player's
-      // first-visit description. NPC-visited semantics are open (ADR-328).
-      if (isFirstVisit && context.actor.id === context.player.id) {
-        RoomBehavior.markVisited(room, context.actor);
-      }
+      // Each actor's first look is their own (ADR-418 D16), so someone else's
+      // does not spend the player's first-visit description.
+      MemoryBehavior.mark(context.actor, room.id, 'been-in', context.world);
     }
 
     // No events returned - they're generated in report()

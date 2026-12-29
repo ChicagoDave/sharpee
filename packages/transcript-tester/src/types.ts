@@ -433,6 +433,8 @@ export interface Transcript {
 export interface EntityTraitSnapshot {
   entityId: string;
   traits: Record<string, Record<string, any>>;
+  /** Set for a room the player does not remember having been in. The formatter has no world to ask. */
+  unvisited?: true;
 }
 
 /**

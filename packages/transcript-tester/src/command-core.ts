@@ -33,6 +33,7 @@ import {
   type RandomForceStatus,
   RandomForceLoadError
 } from '@sharpee/core';
+import { RecallBehavior, type WorldModel as LiveWorld } from '@sharpee/world-model';
 import type {
   Transcript,
   TranscriptCommand,
@@ -40,6 +41,7 @@ import type {
   AutoAssertionPolicy,
   CommandResult,
   AssertionResult,
+  EntityTraitSnapshot,
   TranscriptResult,
   RunnerOptions,
   TestEventInfo,
@@ -53,6 +55,12 @@ import {
   synthesizePolicyAssertions,
   type WorldModel,
 } from './assertion-core.js';
+
+/** Say of a room whether the player remembers having been in it: the trait printer has no world to ask. */
+function withVisit(snapshot: EntityTraitSnapshot, world: LiveWorld): EntityTraitSnapshot {
+  if (!snapshot.traits.room || !world.hasPlayerCharacter) return snapshot;
+  return RecallBehavior.hasMark(world.playerCharacter, snapshot.entityId, 'been-in', world) ? snapshot : { ...snapshot, unvisited: true };
+}
 
 /**
  * Run a new game's opening before its first command (ADR-404 decision 4:
@@ -598,7 +606,7 @@ export async function runCommand(
           if (options.emitTraits && engine.world) {
             const snapshots = captureEntityTraits(e.data || {}, engine.world);
             if (snapshots.length > 0) {
-              eventInfo.entityTraits = snapshots;
+              eventInfo.entityTraits = snapshots.map((snapshot) => withVisit(snapshot, engine.world as LiveWorld));
             }
           }
           return eventInfo;

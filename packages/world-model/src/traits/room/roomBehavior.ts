@@ -159,41 +159,6 @@ export class RoomBehavior extends Behavior {
   }
   
   /**
-   * Mark room as visited
-   */
-  static markVisited(room: IFEntity, actor: IFEntity): ISemanticEvent[] {
-    const roomTrait = RoomBehavior.require<RoomTrait>(room, TraitType.ROOM);
-    
-    if (roomTrait.visited) {
-      return [];
-    }
-    
-    roomTrait.visited = true;
-    
-    return [{
-      id: `${Date.now()}-${Math.random()}`,
-      timestamp: Date.now(),
-      type: IFEvents.ROOM_FIRST_ENTERED,
-      entities: {
-        location: room.id,
-        actor: actor.id
-      },
-      data: {
-        hasInitialDescription: !!roomTrait.initialDescription
-      }
-    }];
-  }
-  
-  /**
-   * Check if room has been visited
-   */
-  static hasBeenVisited(room: IFEntity): boolean {
-    const roomTrait = RoomBehavior.require<RoomTrait>(room, TraitType.ROOM);
-    return roomTrait.visited;
-  }
-
-  
-  /**
    * Get all exits from the room
    */
   static getAllExits(room: IFEntity): Map<ExitKey, IExitInfo> {

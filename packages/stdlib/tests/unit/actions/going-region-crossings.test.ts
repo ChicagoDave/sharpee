@@ -31,7 +31,7 @@ function twoRooms(fromRegion?: string, toRegion?: string) {
   const from = world.createEntity('Clearing', EntityType.ROOM);
   const to = world.createEntity('Cellar', EntityType.ROOM);
   from.add(new RoomTrait({ exits: { [Direction.NORTH]: { destination: to.id } } }));
-  to.add(new RoomTrait({ exits: { [Direction.SOUTH]: { destination: from.id } }, visited: true }));
+  to.add(new RoomTrait({ exits: { [Direction.SOUTH]: { destination: from.id } } }));
   if (fromRegion) world.assignRoom(from.id, fromRegion);
   if (toRegion) world.assignRoom(to.id, toRegion);
   world.moveEntity(player.id, from.id);

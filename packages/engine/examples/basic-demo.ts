@@ -26,9 +26,7 @@ const world = engine.getWorld();
 const kitchen = world.createEntity({
   id: 'kitchen',
   traits: {
-    ROOM: {
-      visited: false
-    },
+    ROOM: {},
     IDENTITY: {
       name: 'Kitchen',
       nouns: ['kitchen', 'room'],

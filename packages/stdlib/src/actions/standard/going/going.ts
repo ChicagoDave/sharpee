@@ -24,6 +24,8 @@ import {
   IdentityTrait,
   RoomTrait,
   RoomBehavior,
+  RecallBehavior,
+  MemoryBehavior,
   OpenableBehavior,
   VisibilityBehavior,
   TraversalBehavior,
@@ -487,8 +489,8 @@ export const goingAction: Action & { metadata: ActionMetadata } = {
       : exitConfig!.destination;
     const destination = context.world.getEntity(destinationId)!;
 
-    // Check if this is the first time entering the destination
-    const isFirstVisit = !RoomBehavior.hasBeenVisited(destination);
+    // Whether the actor has been here before, as far as they remember (ADR-418 D16)
+    const isFirstVisit = !RecallBehavior.hasMark(actor, destination.id, 'been-in', context.world);
 
     // Store locations and state for report phase
     sharedData.isFirstVisit = isFirstVisit;
@@ -501,16 +503,9 @@ export const goingAction: Action & { metadata: ActionMetadata } = {
       context.world.moveEntity(actor.id, destination.id);
     }
 
-    // Mark the destination room as visited. `visited` is the reader's first
-    // look (Chord's `first time` prose lowers to RoomTrait.initialDescription),
-    // so only the player's own arrival marks it — an NPC walking through must
-    // not spend the player's first-visit description. NPC-visited semantics
-    // are open (ADR-328); `after <actor> entering` binds to actor_moved, not
-    // to the first_entered event this emits, so nothing on the Chord side
-    // depends on it firing for NPCs.
-    if (isFirstVisit && actor.id === context.player.id) {
-      RoomBehavior.markVisited(destination, actor);
-    }
+    // Each actor's visit is their own, so someone else walking through does not
+    // spend the player's first-visit description (`RoomTrait.initialDescription`).
+    MemoryBehavior.mark(actor, destination.id, 'been-in', context.world);
 
     // Compute region boundary crossings (ADR-149)
     sharedData.regionCrossings = context.world.getRegionCrossings(sourceRoom.id, destination.id);

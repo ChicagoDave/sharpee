@@ -1,9 +1,8 @@
 /**
- * visited-guard.test.ts — `RoomTrait.visited` is the reader's first look
- * (Chord's `first time` prose lowers to `initialDescription`), so only the
- * player's own arrival or look marks it (ADR-328 Phase 4). A non-player actor
- * walking into or looking at a room moves and reports as itself but leaves
- * the flag untouched, so the player's first-visit description is not spent.
+ * visited-guard.test.ts: each actor's first visit is their own (ADR-418 D16).
+ * A non-player actor walking into or looking at a room remembers having been
+ * there, and the player's first-visit description (Chord's `first time` prose,
+ * `RoomTrait.initialDescription`) is not spent.
  *
  * REAL-PATH: real WorldModel, the real context factory with a non-player
  * actor, the real going/looking actions. Assertions are on world state.
@@ -15,9 +14,12 @@ import {
   ActorTrait,
   ContainerTrait,
   RoomTrait,
-  RoomBehavior,
+  MemoryBehavior,
+  RecallBehavior,
   Direction,
+  type IFEntity,
 } from '@sharpee/world-model';
+import { captureRoomSnapshot } from '../../../src/actions/base/snapshot-utils';
 import { goingAction } from '../../../src/actions/standard/going';
 import { lookingAction } from '../../../src/actions/standard/looking';
 import { IFActions } from '../../../src/actions/constants';
@@ -50,8 +52,10 @@ function buildWorld() {
   return { world, hall, cellar, player, npc };
 }
 
-describe('`visited` is marked only by the player (ADR-328 Phase 4)', () => {
-  it('an NPC walking into a room arrives but does not mark it visited; the player then does', () => {
+describe('each actor has a first visit of their own (ADR-418 D16)', () => {
+  const beenIn = (world: WorldModel, actor: IFEntity, room: IFEntity) => RecallBehavior.hasMark(actor, room.id, 'been-in', world);
+
+  it('an NPC walking into a room has been there and the player has not; the player then does', () => {
     const { world, cellar, player, npc } = buildWorld();
     const random = createFixtureRandomService(1);
 
@@ -62,7 +66,8 @@ describe('`visited` is marked only by the player (ADR-328 Phase 4)', () => {
     goingAction.execute(npcContext);
 
     expect(world.getLocation(npc.id)).toBe(cellar.id);
-    expect(RoomBehavior.hasBeenVisited(cellar)).toBe(false);
+    expect(beenIn(world, npc, cellar)).toBe(true);
+    expect(beenIn(world, player, cellar)).toBe(false);
 
     const asPlayer = createCommand(IFActions.GOING);
     asPlayer.parsed.extras = { direction: Direction.NORTH };
@@ -71,10 +76,19 @@ describe('`visited` is marked only by the player (ADR-328 Phase 4)', () => {
     goingAction.execute(playerContext);
 
     expect(world.getLocation(player.id)).toBe(cellar.id);
-    expect(RoomBehavior.hasBeenVisited(cellar)).toBe(true);
+    expect(playerContext.sharedData.isFirstVisit).toBe(true);
+    expect(beenIn(world, player, cellar)).toBe(true);
   });
 
-  it('an NPC looking at its room does not mark it visited; the player looking at theirs does', () => {
+  it('a room snapshot says whether the player has been there, whoever it is taken for', () => {
+    const { world, cellar, player, npc } = buildWorld();
+    MemoryBehavior.mark(npc, cellar.id, 'been-in', world);
+    expect(captureRoomSnapshot(cellar, world).isVisited).toBe(false);
+    MemoryBehavior.mark(player, cellar.id, 'been-in', world);
+    expect(captureRoomSnapshot(cellar, world).isVisited).toBe(true);
+  });
+
+  it('a look is the looker\'s own', () => {
     const { world, hall, cellar, player, npc } = buildWorld();
     const random = createFixtureRandomService(1);
     world.moveEntity(npc.id, cellar.id);
@@ -82,12 +96,13 @@ describe('`visited` is marked only by the player (ADR-328 Phase 4)', () => {
     const npcContext = createActionContext(world, player, lookingAction, createCommand(IFActions.LOOKING), random, undefined, npc);
     expect(lookingAction.validate(npcContext).valid).toBe(true);
     lookingAction.execute(npcContext);
-    expect(RoomBehavior.hasBeenVisited(cellar)).toBe(false);
+    expect(beenIn(world, npc, cellar)).toBe(true);
+    expect(beenIn(world, player, cellar)).toBe(false);
 
     const playerContext = createActionContext(world, player, lookingAction, createCommand(IFActions.LOOKING), random);
     expect(lookingAction.validate(playerContext).valid).toBe(true);
     lookingAction.execute(playerContext);
-    expect(RoomBehavior.hasBeenVisited(hall)).toBe(true);
-    expect(RoomBehavior.hasBeenVisited(cellar)).toBe(false);
+    expect(beenIn(world, player, hall)).toBe(true);
+    expect(beenIn(world, player, cellar)).toBe(false);
   });
 });
