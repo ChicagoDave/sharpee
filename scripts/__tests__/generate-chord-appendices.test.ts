@@ -89,7 +89,8 @@ describe('generate, on the shipped sources', () => {
     );
     const aliasRows = [...written('F').matchAll(/^\| `([a-z0-9-]+)` \| /gm)].map((m) => m[1]);
     expect(aliasRows.sort()).toEqual(catalog.messages.flatMap((m) => m.alias ?? []).sort());
-    expect(aliasRows.length).toBeLessThan(catalog.messages.length);
+    // Every message prints, so every one has an alias and a row.
+    expect(aliasRows.length).toBe(catalog.messages.length);
 
     const registry: ChordBuild = createRequire(import.meta.url)(join(chordDist, 'index.js'));
 

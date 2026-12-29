@@ -8,7 +8,8 @@
  *     `core.story_rule_failed` followed by the reason, never the parser's
  *     refusal: the command parsed; a rule blew up.
  *   - a `messageId` with `params` (a parse-time scope violation, ADR-385
- *     D8) → that message through the phrase path, naming the entity
+ *     D8, or an unknown verb) → that message through the phrase path, naming
+ *     the entity or the verb
  *   - `ENTITY_NOT_FOUND` / `modifiers_not_matched` →
  *     `core.entity_not_found`; with a
  *     `phrase` (a list item that named nothing, ADR-385 D5) →
@@ -42,7 +43,7 @@ interface CommandFailedData {
   storyRule?: boolean;
   /** The content words of a phrase that named nothing (ADR-385 D5, D8). */
   phrase?: string;
-  /** A language message to render with `params` (a parse-time scope violation, ADR-385 D8). */
+  /** A language message to render with `params` (a parse-time scope violation, ADR-385 D8, or an unknown verb). */
   messageId?: string;
   params?: Record<string, NounPhrase | string>;
 }

@@ -58,6 +58,13 @@ interface EatingSharedData {
   eventData: EatenEventData;
 }
 
+/** The line for each verb that says how the food was eaten. */
+const VERB_LINES: ReadonlyMap<string, string> = new Map([
+  ['nibble', 'nibbled'],
+  ['devour', 'devoured'],
+  ['munch', 'munched']
+]);
+
 function getEatingSharedData(context: ActionContext): EatingSharedData {
   return context.sharedData as EatingSharedData;
 }
@@ -87,6 +94,9 @@ export const eatingAction: Action & { metadata: ActionMetadata } = {
     'eaten',
     'eaten_all',
     'eaten_some',
+    'nibbled',
+    'devoured',
+    'munched',
     'delicious',
     'tasty',
     'bland',
@@ -213,7 +223,7 @@ export const eatingAction: Action & { metadata: ActionMetadata } = {
     // Determine message based on properties
     let messageId = 'eaten';
 
-    // Message priority: effects > taste > servings > hunger > default
+    // Message priority: effects > taste > servings > hunger > the typed verb > default
     if (effects && effects.includes('poison')) {
       messageId = 'poisonous';
     } else if (taste) {
@@ -244,6 +254,9 @@ export const eatingAction: Action & { metadata: ActionMetadata } = {
       messageId = 'filling';
     } else if (satisfiesHunger === false) {
       messageId = 'still_hungry';
+    }
+    if (messageId === 'eaten') {
+      messageId = VERB_LINES.get(context.command.parsed.structure.verb?.head ?? '') ?? messageId;
     }
 
     // Store in sharedData for report phase

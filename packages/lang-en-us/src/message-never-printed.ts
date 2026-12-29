@@ -14,14 +14,4 @@
  */
 
 /** The ids of the messages no code was found to print. */
-export const NEVER_PRINTED: ReadonlySet<string> = new Set([
-  'parser.error.unknownVerb',
-  'if.action.inserting.already_there',
-  'if.action.inserting.inserted',
-  'if.action.exiting.exited_from',
-  'if.action.eating.nibbled',
-  'if.action.eating.devoured',
-  'if.action.eating.munched',
-  'if.action.attacking.combat.special.blessed_weapon',
-  'if.action.attacking.items_spilled',
-]);
+export const NEVER_PRINTED: ReadonlySet<string> = new Set<string>();

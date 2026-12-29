@@ -109,8 +109,8 @@ describe('ADR-387 D3: the seat questions and failures print as at HEAD', () => {
     expect((await t.turnText('look at sky')).text).toContain("You can't see any such thing.");
   });
 
-  it('an unknown verb prints "I don\'t understand that." as at HEAD', async () => {
+  it('an unknown verb is named in the reply', async () => {
     const t = await bootTurns(STORY);
-    expect((await t.turnText('frobnicate the sword')).text).toContain("I don't understand that.");
+    expect((await t.turnText('frobnicate the sword')).text).toContain('I don\'t know the verb "frobnicate".');
   });
 });

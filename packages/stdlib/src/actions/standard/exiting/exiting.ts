@@ -267,9 +267,12 @@ export const exitingAction: Action & { metadata: ActionMetadata } = {
     // params carry EntityInfo for the formatter chain (ADR-158);
     // re-derive from the entity since it's available via context.world.
     const fromEntity = context.world.getEntity(state.fromLocation);
+    const place = fromEntity ? nounPhraseFor(fromEntity) : { name: state.fromLocationName };
+    // "Out of" is a container's word: the actor gets off a supporter.
+    const gotOff = state.preposition === 'off';
     const events: ISemanticEvent[] = [context.event('if.event.exited', {
-      messageId: `${context.action.id}.exited`,
-      params: { place: fromEntity ? nounPhraseFor(fromEntity) : { name: state.fromLocationName } },
+      messageId: `${context.action.id}.${gotOff ? ExitingMessages.EXITED_FROM : ExitingMessages.EXITED}`,
+      params: gotOff ? { place, preposition: state.preposition } : { place },
       fromLocation: state.fromLocation,
       fromLocationName: state.fromLocationName,
       toLocation: state.toLocation,

@@ -153,9 +153,9 @@ interface CommandFailedEventData {
   input: string;
   /** The content words of a phrase that named nothing, named back */
   phrase?: string;
-  /** A language message to render, with the found entity as its parameter */
+  /** A language message to render: a scope violation with the found entity, or an unknown verb with the word typed */
   messageId?: string;
-  params?: { entity: NounPhrase };
+  params?: { entity: NounPhrase } | { verb: string };
 }
 
 /** Wrap an already-resolved entity as a validated slot reference. */
@@ -363,8 +363,8 @@ export class CommandExecutor {
         // ADR-385 D8: a failure at a constrained slot says what was found and
         // why it was refused, through the language — a scope violation names
         // the entity by its message id and params; a phrase naming nothing is
-        // named back
-        if (parseError?.code === 'SCOPE_VIOLATION' || parseError?.code === 'ENTITY_NOT_FOUND') {
+        // named back, and so is a word that is no verb
+        if (parseError?.code === 'SCOPE_VIOLATION' || parseError?.code === 'ENTITY_NOT_FOUND' || parseError?.code === 'UNKNOWN_VERB') {
           return this.parseRefusalResult(turn, input, parseError, world, config, timing);
         }
         throw new Error(`Parse failed: ${parseError?.code || 'UNKNOWN'}`);
@@ -728,13 +728,16 @@ export class CommandExecutor {
    * Build the failure result both entries return instead of throwing.
    */
   /**
-   * The turn result for a parse failure at a constrained slot (ADR-385 D8).
+   * The turn result for a parse failure that names what failed: at a
+   * constrained slot (ADR-385 D8), or at the verb.
    *
    * A SCOPE_VIOLATION carries the language's message id for the base the slot
    * required and the found entity as `params.entity`, a noun phrase the
    * formatter chain names ("You aren't holding the brass lantern."). An
    * ENTITY_NOT_FOUND carries the phrase's content words, named back as a
-   * list item's are ("You can't see any widget here.").
+   * list item's are ("You can't see any widget here."). An UNKNOWN_VERB
+   * carries the parser's message id and the word that is no verb ("I don't
+   * know the verb "xyzzy"."); empty input has neither.
    */
   private parseRefusalResult(
     turn: number,
@@ -752,6 +755,9 @@ export class CommandExecutor {
       data.params = { entity: nounPhraseFor(entity) };
     } else if (parseError.code === 'ENTITY_NOT_FOUND' && parseError.failedWord) {
       data.phrase = parseError.failedWord;
+    } else if (parseError.code === 'UNKNOWN_VERB' && parseError.messageId && parseError.params.verb) {
+      data.messageId = parseError.messageId;
+      data.params = { verb: parseError.params.verb };
     }
     const result: TurnResult = {
       turn,

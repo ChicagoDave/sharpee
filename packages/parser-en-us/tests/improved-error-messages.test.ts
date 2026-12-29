@@ -24,6 +24,28 @@ describe('Improved Error Messages', () => {
       expect(result.context.verb).toBe('xyzzy');
     });
 
+    it.each([['XYZZY', 'xyzzy'], ['  Frotz! ', 'frotz'], ['frotz, lamp', 'frotz'], ['"plugh"', 'plugh'], ["o'clock", "o'clock"], ['ÉTÉ?', 'été']])(
+      'names the unknown verb of %j in small letters, without its punctuation', (input, verb) => {
+        expect(analyzeBestFailure([], input, false).context.verb).toBe(verb);
+      });
+
+    it('does not call a verb unknown when a rule matched it and a later word did not', () => {
+      const switchOn: PartialMatchFailure = {
+        pattern: 'switch on :device', action: 'if.action.switching_on', progress: 0.33, tokensConsumed: 1, literalSpecificity: 1,
+        tier: 'base', definitionIndex: 0, nounRank: { unnamed: 0, named: 0, exact: 0 }, reason: 'LITERAL_MISMATCH',
+        matchedVerb: 'switch', expected: { kind: 'word', word: 'on' }
+      };
+      const known = analyzeBestFailure([switchOn], 'switch bench', false);
+      expect(known.code).toBe('INVALID_SYNTAX');
+      expect(known.messageId).toBeUndefined();
+      expect(analyzeBestFailure([{ ...switchOn, matchedVerb: undefined, reason: 'VERB_MISMATCH' }], 'frotz bench', false))
+        .toMatchObject({ code: 'UNKNOWN_VERB', context: { verb: 'frotz' } });
+    });
+
+    it('has no message for a line of punctuation, which names no verb', () => {
+      expect(analyzeBestFailure([], '?!', false)).toMatchObject({ code: 'UNKNOWN_VERB', messageId: undefined });
+    });
+
     it('should return MISSING_OBJECT when verb matched but slot failed due to not enough tokens', () => {
       const failures: PartialMatchFailure[] = [{
         pattern: 'take :target',

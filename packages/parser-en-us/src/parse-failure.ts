@@ -161,6 +161,15 @@ export function failureOutranking(failures: readonly PartialMatchFailure[], read
 }
 
 /**
+ * The first word of the input as it is named back to the player: in small
+ * letters, without the punctuation around it. Empty when there is no word.
+ */
+function firstWord(input: string): string {
+  const [word = ''] = input.trim().toLowerCase().split(/[\s,]+/);
+  return word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+}
+
+/**
  * Analyze partial match failures to determine the best error to report
  */
 export function analyzeBestFailure(
@@ -177,7 +186,7 @@ export function analyzeBestFailure(
         context: {}
       };
     }
-    const verb = input.trim().split(/\s+/)[0];
+    const verb = firstWord(input);
     return {
       code: 'UNKNOWN_VERB',
       messageId: verb ? 'parser.error.unknownVerb' : undefined,
@@ -283,9 +292,11 @@ export function analyzeBestFailure(
     };
   }
 
-  // No verb matched at all - unknown verb
-  if (!hasVerb) {
-    const verb = input.trim().split(/\s+/)[0];
+  // No verb matched at all - unknown verb. A rule whose first word matched
+  // knows the verb, whatever part of speech the vocabulary gives the word
+  // (`switch bench`, against `switch on :item`; a story's own verb).
+  if (!hasVerb && !best.matchedVerb) {
+    const verb = firstWord(input);
     return {
       code: 'UNKNOWN_VERB',
       messageId: verb ? 'parser.error.unknownVerb' : undefined,

@@ -24,6 +24,7 @@ import {
   HealthTrait,
   RoomTrait,
   EntityType,
+  WeaponTrait,
 } from '@sharpee/world-model';
 import {
   attackingAction,
@@ -136,6 +137,63 @@ describe('an NPC attacks through the real attacking action (ADR-328 D5; ADR-227 
     expect(types).toContain('if.event.death');
     expect(types).not.toContain(PLAYER_DIED_EVENT);
     expect((victim.get(TraitType.HEALTH) as HealthTrait).dead).toBe(true);
+  });
+
+  it('a blessed weapon in an NPC\'s hands burns an undead player, in the NPC\'s name', () => {
+    const mace = world.createEntity('mace', EntityType.OBJECT);
+    mace.add(new WeaponTrait({ damage: 9, isBlessed: true }));
+    world.moveEntity(mace.id, npc.id);
+    (player.get(TraitType.COMBATANT) as CombatantTrait).isUndead = true;
+
+    const events = attackUntilKilled(player);
+    const burned = events.filter((e) => e.type === 'if.event.blessed_weapon_burned');
+    expect(burned.map((e) => e.entities.actor)).toEqual([npc.id]);
+    expect((player.get(TraitType.HEALTH) as HealthTrait).dead).toBe(true);
+  });
+
+  it('what a killed player carried falls to the floor, and no line tells it as someone else\'s', () => {
+    const lamp = world.createEntity('lamp', EntityType.OBJECT);
+    world.moveEntity(lamp.id, player.id);
+
+    const types = attackUntilKilled(player).map((e) => e.type);
+    expect(world.getLocation(lamp.id)).toBe(room.id);
+    expect(types).toContain('if.event.dropped');
+    expect(types).not.toContain('if.event.items_spilled');
+  });
+
+  it.each([
+    ['a blessed weapon, an undead target', true, true, true, 15],
+    ['a blessed weapon, a living target', true, false, false, 10],
+    ['a plain weapon, an undead target', false, true, false, 10],
+  ])('%s: a hit that does extra damage says so, once', (_what, isBlessed, isUndead, burns, damage) => {
+    const mace = world.createEntity('mace', EntityType.OBJECT);
+    mace.add(new WeaponTrait({ damage: 9, skillBonus: 90, isBlessed }));
+    world.moveEntity(mace.id, player.id);
+    const target = world.createEntity('ghoul', EntityType.ACTOR);
+    target.add(new ActorTrait());
+    target.add(new ContainerTrait());
+    target.add(new CombatantTrait({ skill: 5, baseDamage: 1, isUndead }));
+    target.add(new HealthTrait({ health: 1000, maxHealth: 1000 }));
+    world.moveEntity(target.id, room.id);
+
+    const random = createFixtureRandomService(12345);
+    const health = target.get(TraitType.HEALTH) as HealthTrait;
+    let hits = 0;
+    let misses = 0;
+    for (let blow = 0; blow < 60; blow++) {
+      const before = health.health;
+      const { events } = attackOnce(player, target, random);
+      const lines = events.filter((e) => e.type === 'if.event.blessed_weapon_burned').map((e) => e.data);
+      const hit = health.health < before;
+      if (hit) expect(before - health.health).toBe(damage);
+      expect(lines).toEqual(hit && burns
+        ? [expect.objectContaining({ messageId: 'if.action.attacking.combat.special.blessed_weapon', target: target.id })]
+        : []);
+      if (hit) hits++; else misses++;
+    }
+    // Both kinds of blow were seen, so neither assertion passed for want of one.
+    expect(hits).toBeGreaterThan(0);
+    expect(misses).toBeGreaterThan(0);
   });
 
   it('an unarmed NPC blow at a combatant with no interceptor is refused by attacking, never resolved by hand', () => {

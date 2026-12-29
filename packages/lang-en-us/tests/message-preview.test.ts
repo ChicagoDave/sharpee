@@ -18,12 +18,11 @@ describe('where each message belongs', () => {
     expect(groups).toEqual(['Actions', 'Characters', 'Sounds', 'Parser', 'System']);
   });
 
-  it('names an action\'s section, and says which messages never print', () => {
+  it('names an action\'s section, and has no message that never prints', () => {
     expect(provider.describeMessage('if.action.taking_off.no_target')).toMatchObject({ group: 'Actions', section: 'Taking off' });
     expect(provider.describeMessage('if.action.taking.taken')).toEqual({ group: 'Actions', section: 'Taking' });
-    expect(provider.describeMessage('parser.error.unknownVerb').neverPrints).toBe(true);
-    const registered = new Set(messages.map(([id]) => id));
-    expect([...NEVER_PRINTED].filter((id) => !registered.has(id))).toEqual([]);
+    expect(messages.filter(([id]) => provider.describeMessage(id).neverPrints).map(([id]) => id)).toEqual([]);
+    expect([...NEVER_PRINTED]).toEqual([]);
   });
 
   it('refuses a message of a family it does not know', () => {

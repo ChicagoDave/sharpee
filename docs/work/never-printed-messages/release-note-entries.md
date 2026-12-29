@@ -49,3 +49,12 @@ Sharpee never printed these phrases, so an override of one did nothing. The name
 - **Version** (1): `version-version-compact`
 - **Waiting** (11): `waiting-waited`, `waiting-waited-patiently`, `waiting-nothing-happens`, `waiting-waited-in-vehicle`, `waiting-waited-for-event`, `waiting-waited-anxiously`, `waiting-waited-briefly`, `waiting-something-approaches`, `waiting-time-runs-out`, `waiting-patience-rewarded`, `waiting-grows-restless`
 - **Wearing** (2): `wearing-not-held`, `wearing-hands-full`
+
+## Some replies say more exactly what happened
+
+- A verb Sharpee does not know is named: `I don't know the verb "xyzzy".` instead of `I don't understand that.` Its phrase is `parser-unknown-verb`. A story that overrides `parser-command-failed` to change this reply should override the new one too; `parser-command-failed` still prints for other lines that are not understood.
+- INSERT COIN IN BOX prints `You insert the coin into the box.` (`inserting-inserted`). PUT COIN IN BOX still prints `putting-put-in`.
+- Getting off a supporter prints `You get off the bench.` (`exiting-exited-from`) instead of `You get out of the bench.`
+- NIBBLE, DEVOUR and MUNCH print a line of their own (`eating-nibbled`, `eating-devoured`, `eating-munched`) when no line about taste, servings or hunger applies.
+- In a story that uses combat, a blessed weapon that hits the undead says so after the blow (`attacking-combat-special-blessed-weapon`).
+- When someone other than the player is killed and drops what they carried, a line says so (`attacking-items-spilled`).

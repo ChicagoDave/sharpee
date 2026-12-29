@@ -172,7 +172,7 @@ export class CombatService implements ICombatService {
     let totalDamage = baseDamage + weaponDamage;
 
     // Blessed weapon bonus against undead (if applicable)
-    if (weaponTrait?.isBlessed && targetCombat?.isUndead) {
+    if (isBlessedAgainstUndead(weaponTrait, targetCombat)) {
       totalDamage = Math.floor(totalDamage * 1.5);
     }
 
@@ -300,7 +300,7 @@ export class CombatService implements ICombatService {
     const baseDamage = attackerCombat?.baseDamage ?? 1;
     const weaponDamage = weaponTrait?.damage ?? 0;
     let totalDamage = baseDamage + weaponDamage;
-    if (weaponTrait?.isBlessed && targetCombat?.isUndead) {
+    if (isBlessedAgainstUndead(weaponTrait, targetCombat)) {
       totalDamage = Math.floor(totalDamage * 1.5);
     }
     const armor = targetCombat?.armor ?? 0;
@@ -380,6 +380,18 @@ export class CombatService implements ICombatService {
       return 'healthy';
     }
   }
+}
+
+/**
+ * Whether a blow with this weapon does extra damage to this target: a blessed
+ * weapon against the undead.
+ *
+ * @param weapon - The weapon's trait, or undefined for bare hands
+ * @param target - The target's combatant trait
+ * @returns true when the weapon is blessed and the target is undead
+ */
+export function isBlessedAgainstUndead(weapon: WeaponTrait | undefined, target: CombatantTrait | undefined): boolean {
+  return weapon?.isBlessed === true && target?.isUndead === true;
 }
 
 /**

@@ -15,7 +15,7 @@ Basic combat extension — attack/defend mechanics.
  * calling registerBasicCombat().
  */
 import { type EntityId, type SeededRandom } from '@sharpee/core';
-import { IFEntity, WorldModel } from '@sharpee/world-model';
+import { IFEntity, WorldModel, CombatantTrait, WeaponTrait } from '@sharpee/world-model';
 import { HealthStatus } from './combat-messages.js';
 /**
  * Context for combat resolution
@@ -117,6 +117,15 @@ export declare class CombatService implements ICombatService {
     getHealthStatus(entity: IFEntity): HealthStatus;
 }
 /**
+ * Whether a blow with this weapon does extra damage to this target: a blessed
+ * weapon against the undead.
+ *
+ * @param weapon - The weapon's trait, or undefined for bare hands
+ * @param target - The target's combatant trait
+ * @returns true when the weapon is blessed and the target is undead
+ */
+export declare function isBlessedAgainstUndead(weapon: WeaponTrait | undefined, target: CombatantTrait | undefined): boolean;
+/**
  * Create a new Combat Service instance
  */
 export declare function createCombatService(): ICombatService;
@@ -202,6 +211,9 @@ export declare function combatResultClass(result: CombatResult): 'missed' | 'hit
  *   - attackResult: AttackResult-shaped object
  *   - combatResult: CombatResult from CombatService
  *   - usedCombatService: true
+ *   - blessedWeaponBurned: whether a blessed weapon hit an undead target
+ *
+ * postReport adds the blessed weapon's line after the blow's own.
  */
 export declare const BasicCombatInterceptor: ActionInterceptor;
 ```

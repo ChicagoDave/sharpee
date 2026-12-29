@@ -114,13 +114,10 @@ public sealed class PhraseListFileRealPathTests : IDisposable
             return new PhraseListEntry(name, m.GetProperty("group").GetString()!, m.GetProperty("section").GetString()!, original, theirs.GetValueOrDefault(name, original));
         }).ToArray();
 
-        // The package has messages with no name, and none of them is in the list.
-        var nameless = messages.RootElement.GetProperty("messages").EnumerateArray()
-            .Where(m => !m.TryGetProperty("alias", out _)).Select(m => m.GetProperty("id").GetString()!).ToHashSet();
-        Assert.NotEmpty(nameless);
+        // Every message of the package has a name, so every one is in the list.
+        Assert.Equal(messages.RootElement.GetProperty("messages").GetArrayLength(), expected.Length);
 
         var list = await Exported(scene);
-        Assert.DoesNotContain(list["phrases"]!.AsArray(), p => nameless.Contains((string)p!["name"]!));
         Assert.Equal(("sharpee-phrases", 1, "en-US"), ((string)list["format"]!, (int)list["version"]!, (string)list["language"]!));
         Assert.Equal(expected, list["phrases"]!.AsArray().Select(p => new PhraseListEntry(
             (string)p!["name"]!, (string)p["group"]!, (string)p["section"]!, (string)p["original"]!, (string)p["text"]!)));
@@ -285,19 +282,16 @@ public sealed class PhraseListFileRealPathTests : IDisposable
     [Fact]
     public Task texts_chord_cannot_hold_are_skipped_and_a_warning_is_shown_and_written() => WithScene("typed-in-story", async scene =>
     {
-        var nameless = scene.Tab.Package!.Messages.First(m => m.Alias is null);
         var (lines, _, changed) = await Import(scene, ListOf(
             ("closing-closed", "Closed.", "end override"),
             ("wearing-worn", "Worn.", "or"),
             // In an `override messages` block this looks like a message's name, and Chord reads it as text.
             ("opening-opened", "Opened.", "taking-taken:"),
-            (nameless.Id, nameless.Template, "Never."),
             ("eating-eaten", "Eaten.", "Got {itme}.")));
 
         Assert.True(changed, Said(scene));
         Assert.Contains(lines, line => line.StartsWith("closing-closed: ") && line.Contains("“end”"));
         Assert.Contains(lines, line => line.StartsWith("wearing-worn: ") && line.Contains("only “or”"));
-        Assert.Contains(lines, line => line.StartsWith($"{nameless.Id}: ") && line.Contains("never prints"));
         Assert.Contains("Warnings:", lines);
         Assert.Contains(lines, line => line.StartsWith("eating-eaten: ") && line.Contains("read as a verb"));
         Assert.Contains("  opening-opened:\n    taking-taken:\n", scene.StoryText);

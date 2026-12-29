@@ -107,8 +107,7 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
       // D3): the parse error carries the id and its params (verb, noun, slot);
       // a `.noVerb` id is the same question with nothing to name. The
       // clarification query renders the questions, and the command-failed path
-      // the scope violations. unknownVerb does not print yet: the command
-      // executor drops it, and a core id prints instead.
+      // the scope violations and the unknown verb.
       'parser.error.unknownVerb': 'I don\'t know the verb "{verbatim:verb}".',
       'parser.error.missingObject': "What do you want to {verbatim:verb}?",
       'parser.error.missingObject.noVerb': "What do you want to do that to?",

@@ -307,22 +307,20 @@ public sealed class LanguageTabRealPathTests : IDisposable
     // ── The filter, the sections and the jump ───────────────────────────────
 
     [Fact]
-    public Task the_filter_parts_phrases_that_print_from_those_that_never_do_and_says_what_prints_instead() => WithTab(RealHost(), (_, tab) =>
+    public Task the_filter_shows_every_phrase_as_one_that_prints_and_none_that_never_does() => WithTab(RealHost(), (_, tab) =>
     {
         var all = tab.Package!.Messages;
         var never = all.Where(m => m.NeverPrints == true).Select(m => m.Id).ToArray();
-        Assert.NotEmpty(never);
+        Assert.Empty(never);
 
         tab.Filter.SelectedIndex = (int)LanguageFilter.NeverPrints;
         OpenEverySection(tab);
-        Assert.Equal(never, Of<LanguageRow.PackagePhrase>(tab).Select(row => row.Message.Id));
+        Assert.Empty(Of<LanguageRow.PackagePhrase>(tab));
         Assert.Empty(Of<LanguageRow.StoryPhrase>(tab));
-        var nibbled = Of<LanguageRow.PackagePhrase>(tab).Single(row => row.Message.Id == "if.action.eating.nibbled");
-        Assert.Equal("Sharpee never prints this phrase, so changing it would do nothing.", nibbled.Notes[^1]);
 
         tab.Filter.SelectedIndex = (int)LanguageFilter.Prints;
         OpenEverySection(tab);
-        Assert.Equal(all.Select(m => m.Id).Except(never), Of<LanguageRow.PackagePhrase>(tab).Select(row => row.Message.Id));
+        Assert.Equal(all.Select(m => m.Id), Of<LanguageRow.PackagePhrase>(tab).Select(row => row.Message.Id));
         Assert.DoesNotContain(Of<LanguageRow.PackagePhrase>(tab), row => row.Notes.Any(note => note.Contains("never prints")));
         return Task.CompletedTask;
     });

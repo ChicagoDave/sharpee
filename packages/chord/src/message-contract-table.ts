@@ -635,6 +635,7 @@ export const MESSAGE_CONTRACTS: Readonly<Record<string, MessageContractEntry>> =
   'parser-scope-violation-carried': { entity: 'noun optional' },
   'parser-scope-violation-touchable': { entity: 'noun optional' },
   'parser-scope-violation-visible': { entity: 'noun optional' },
+  'parser-unknown-verb': { verb: 'text optional' },
   'parser-missing-object': { verb: 'text optional' },
   'parser-missing-object-no-verb': {},
   'parser-missing-indirect': { verb: 'text optional' },

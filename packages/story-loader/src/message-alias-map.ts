@@ -721,6 +721,7 @@ export const MESSAGE_ALIAS_TO_ACTION_ID: Readonly<Record<string, string>> = {
   'parser-scope-violation-carried': 'parser.error.scopeViolation.carried',
   'parser-scope-violation-touchable': 'parser.error.scopeViolation.touchable',
   'parser-scope-violation-visible': 'parser.error.scopeViolation.visible',
+  'parser-unknown-verb': 'parser.error.unknownVerb',
   'parser-missing-object': 'parser.error.missingObject',
   'parser-missing-object-no-verb': 'parser.error.missingObject.noVerb',
   'parser-missing-indirect': 'parser.error.missingIndirect',

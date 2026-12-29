@@ -48,6 +48,12 @@ export interface AttackingEventMap {
     dropper: EntityId;
     dropperName: string;
   };
+  /** What a killed person carried fell to the ground: one event for all of it. */
+  'if.event.items_spilled': {
+    target: EntityId;
+    targetName: string;
+    items: EntityId[];
+  };
   'if.event.exit_revealed': {
     direction: string;
     room: EntityId | null;

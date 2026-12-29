@@ -1768,13 +1768,16 @@ export declare class CommandExecutor {
      * Build the failure result both entries return instead of throwing.
      */
     /**
-     * The turn result for a parse failure at a constrained slot (ADR-385 D8).
+     * The turn result for a parse failure that names what failed: at a
+     * constrained slot (ADR-385 D8), or at the verb.
      *
      * A SCOPE_VIOLATION carries the language's message id for the base the slot
      * required and the found entity as `params.entity`, a noun phrase the
      * formatter chain names ("You aren't holding the brass lantern."). An
      * ENTITY_NOT_FOUND carries the phrase's content words, named back as a
-     * list item's are ("You can't see any widget here.").
+     * list item's are ("You can't see any widget here."). An UNKNOWN_VERB
+     * carries the parser's message id and the word that is no verb ("I don't
+     * know the verb "xyzzy"."); empty input has neither.
      */
     private parseRefusalResult;
     private failedResult;

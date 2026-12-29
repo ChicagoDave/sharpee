@@ -2,7 +2,7 @@
  * direction-table-from-language.test.ts — one direction table per language
  * (ADR-387 D5), through the REAL compiler, loader and engine. Every compass
  * word, abbreviation and `inside`/`outside` moves or refuses as at HEAD;
- * `upward` keeps HEAD's "I don't understand that."; a Chord `directions`
+ * `upward` is no verb and no direction; a Chord `directions`
  * block still lowers and parses.
  */
 import { describe, expect, it } from 'vitest';
@@ -66,7 +66,7 @@ describe('ADR-387 D5: directions through the real engine', () => {
   it('outside with no exit refuses as at HEAD, and upward is not understood', async () => {
     const t = await bootTurns(STORY);
     expect((await t.turnText('outside')).text).toContain("You can't go that way.");
-    expect((await t.turnText('upward')).text).toContain("I don't understand that.");
+    expect((await t.turnText('upward')).text).toContain('I don\'t know the verb "upward".');
     expect((await t.turnText('go upward')).text).toContain("I don't understand that.");
     expect(t.world.getLocation(t.player.id)).toBe(t.id('hub'));
   });

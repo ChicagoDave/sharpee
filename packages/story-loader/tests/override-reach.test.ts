@@ -40,7 +40,8 @@ describeWithStories('what the player reads is the story\'s text (AC-13)', () => 
   };
 
   it.each<[what: string, alias: string, override: string, commands: string[], own: string, replaced: string]>([
-    ['an unknown verb', 'parser-command-failed', 'Pardon?', ['frotz'], "I don't understand that.", 'Pardon?'],
+    ['an unknown verb', 'parser-unknown-verb', 'What is {verbatim:verb}?', ['frotz'], 'I don\'t know the verb "frotz".', 'What is frotz?'],
+    ['a line that is not understood', 'parser-command-failed', 'Pardon?', ['go frotz'], "I don't understand that.", 'Pardon?'],
     ['a missing noun', 'parser-missing-object', '{capitalize bare verb} what?', ['take'], 'What do you want to take?', 'Take what?'],
     ['an unknown noun', 'parser-entity-not-found', 'Nothing like that.', ['take widget'], "You can't see any such thing.", 'Nothing like that.'],
     ['a choice between two things', 'parser-disambiguation-prompt', '{options}, then?', ['examine case'], 'Which do you mean: the red case or the blue case?', 'the red case or the blue case, then?'],

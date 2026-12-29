@@ -42,10 +42,8 @@ describe('the English package\'s catalog', () => {
     });
   });
 
-  it('says of every message with no name that it never prints', () => {
-    const nameless = catalog.messages.filter((m) => m.alias === undefined);
-    expect(nameless.length).toBeGreaterThan(0);
-    expect(nameless.filter((m) => !m.neverPrints)).toEqual([]);
+  it('has a name for every message, and none that never prints', () => {
+    expect(catalog.messages.filter((m) => m.alias === undefined || m.neverPrints).map((m) => m.id)).toEqual([]);
   });
 });
 

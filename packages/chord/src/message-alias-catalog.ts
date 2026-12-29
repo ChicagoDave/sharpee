@@ -15,7 +15,7 @@
  * Public interface: MESSAGE_OVERRIDE_ALIASES.
  * Owner context: @sharpee/chord (language frontend; browser-safe; generated artifact).
  *
- * 790 aliases in 89 groups.
+ * 791 aliases in 89 groups.
  *
  * References:
  * - ADR-255 D2 — one hand-maintained table; Interface Contract 3 — names
@@ -723,6 +723,7 @@ export const MESSAGE_OVERRIDE_ALIASES: ReadonlySet<string> = new Set([
   'parser-scope-violation-carried',
   'parser-scope-violation-touchable',
   'parser-scope-violation-visible',
+  'parser-unknown-verb',
   'parser-missing-object',
   'parser-missing-object-no-verb',
   'parser-missing-indirect',

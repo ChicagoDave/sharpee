@@ -8,7 +8,7 @@
 
 Each line below is the platform's own, and the story can replace it with an `override message`. The test plays the story as it is, reads the platform's words, then plays it with the override and reads the story's.
 
-- OB-112: `frotz`, `take` and `take widget` print the replies to an unknown verb, a missing noun and an unknown noun.
+- OB-112: `frotz`, `go frotz`, `take` and `take widget` print the replies to an unknown verb, a line that is not understood, a missing noun and an unknown noun.
 - OB-113: `examine case` asks which of two things is meant, and names both.
 - OB-114: `touch lever` runs a rule that fails, so the line for a failed rule prints with the reason after it.
 - OB-115: on `wait`, Cara passes something on to Dora in the player's room.

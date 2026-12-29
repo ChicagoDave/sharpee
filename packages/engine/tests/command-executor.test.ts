@@ -132,6 +132,18 @@ describe('CommandExecutor', () => {
       expect(result.events.length).toBeGreaterThan(0);
     });
 
+    it('gives command.failed the message and the word for an unknown verb, and neither when there is no word', async () => {
+      const failure = async (input: string) => {
+        const { success, events } = await executor.execute(input, world, gameContext);
+        expect(success).toBe(false);
+        return events.filter((event) => event.type === 'command.failed').map((event) => event.data);
+      };
+      expect(await failure('XYZZY')).toEqual([
+        { reason: 'Parse failed: UNKNOWN_VERB', input: 'XYZZY', messageId: 'parser.error.unknownVerb', params: { verb: 'xyzzy' } },
+      ]);
+      expect(await failure('?!')).toEqual([{ reason: 'Parse failed: UNKNOWN_VERB', input: '?!' }]);
+    });
+
     it('should handle empty input', async () => {
       const result = await executor.execute('', world, gameContext);
       

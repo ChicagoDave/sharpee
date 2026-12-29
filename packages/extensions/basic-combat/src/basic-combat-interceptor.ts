@@ -13,11 +13,15 @@ import {
   type InterceptorSharedData,
   IFEntity,
   WorldModel,
-  type CapabilityEffect,
+  type CombatantTrait,
+  type InterceptorReportResult,
+  type WeaponTrait,
+  TraitType,
   createEffect,
 } from '@sharpee/world-model';
 import { findWieldedWeapon } from '@sharpee/stdlib';
-import { CombatService, CombatResult, applyCombatResult } from './combat-service.js';
+import { CombatService, CombatResult, applyCombatResult, isBlessedAgainstUndead } from './combat-service.js';
+import { CombatMessages } from './combat-messages.js';
 
 /**
  * PC→NPC blow point (ADR-293 D2/D10). Split from the villain point because
@@ -52,6 +56,9 @@ export function combatResultClass(result: CombatResult): 'missed' | 'hit' | 'kno
  *   - attackResult: AttackResult-shaped object
  *   - combatResult: CombatResult from CombatService
  *   - usedCombatService: true
+ *   - blessedWeaponBurned: whether a blessed weapon hit an undead target
+ *
+ * postReport adds the blessed weapon's line after the blow's own.
  */
 export const BasicCombatInterceptor: ActionInterceptor = {
   postExecute(
@@ -114,5 +121,26 @@ export const BasicCombatInterceptor: ActionInterceptor = {
     };
     sharedData.combatResult = combatResult;
     sharedData.usedCombatService = true;
+    sharedData.blessedWeaponBurned = combatResult.hit && isBlessedAgainstUndead(
+      weapon?.get(TraitType.WEAPON) as WeaponTrait | undefined,
+      target.get(TraitType.COMBATANT) as CombatantTrait | undefined
+    );
+  },
+
+  postReport(
+    target: IFEntity,
+    _world: WorldModel,
+    _actorId: string,
+    sharedData: InterceptorSharedData
+  ): InterceptorReportResult {
+    if (sharedData.blessedWeaponBurned !== true) return {};
+    return {
+      emit: [createEffect('if.event.blessed_weapon_burned', {
+        messageId: `if.action.attacking.${CombatMessages.BLESSED_WEAPON_EFFECT}`,
+        params: {},
+        target: target.id,
+        targetName: target.name,
+      })],
+    };
   },
 };

@@ -189,8 +189,8 @@ describe('exitingAction (Golden Pattern)', () => {
       const events = executeWithValidation(exitingAction, context);
       
       expectEvent(events, 'if.event.exited', {
-        messageId: 'if.action.exiting.exited',
-        params: { place: { name: 'raised platform' } },
+        messageId: 'if.action.exiting.exited_from',
+        params: { place: { name: 'raised platform' }, preposition: 'off' },
         fromLocation: platform.id,
         toLocation: room.id,
         preposition: 'off'

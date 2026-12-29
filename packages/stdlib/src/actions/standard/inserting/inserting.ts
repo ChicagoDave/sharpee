@@ -23,6 +23,7 @@ import { ScopeLevel } from '../../../scope/types.js';
 import { type ISemanticEvent } from '@sharpee/core';
 import { IFActions } from '../../constants.js';
 import { puttingAction, puttingLifecycle } from '../putting/index.js';
+import { PuttingMessages } from '../putting/putting-messages.js';
 import { Delegation, delegateValidate, delegateExecute, delegateReport } from '../delegation-shared.js';
 import { InsertingMessages } from './inserting-messages.js';
 import { nounPhraseFor } from '../../../utils/index.js';
@@ -104,6 +105,23 @@ function createModifiedCommand(context: ActionContext) {
       preposition: 'in'
     }
   };
+}
+
+/** The line putting prints for a thing put in a container. */
+const PUT_IN_LINE = `${IFActions.PUTTING}.${PuttingMessages.PUT_IN}`;
+
+/**
+ * Putting's events in the words of the command. PUT X IN Y runs this action
+ * too, so only a typed INSERT gets inserting's own line; a line a hook put in
+ * place of putting's is kept.
+ */
+function inTypedWords(context: ActionContext, events: ISemanticEvent[]): ISemanticEvent[] {
+  if (context.command.parsed.structure.verb?.head !== 'insert') return events;
+  return events.map((event) => {
+    const data = event.data as { messageId?: string } | undefined;
+    if (event.type !== 'if.event.put_in' || data?.messageId !== PUT_IN_LINE) return event;
+    return { ...event, data: { ...data, messageId: `${context.action.id}.${InsertingMessages.INSERTED}` } };
+  });
 }
 
 export const insertingAction: Action & { metadata: ActionMetadata } = {
@@ -200,7 +218,7 @@ export const insertingAction: Action & { metadata: ActionMetadata } = {
 
     // Putting's report and its postReport hooks; inserting is always `in`,
     // so putting's primary event is put_in. The executor runs inserting's.
-    return delegateReport(delegation);
+    return inTypedWords(context, delegateReport(delegation));
   },
 
   /**

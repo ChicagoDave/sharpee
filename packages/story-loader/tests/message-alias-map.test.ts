@@ -39,7 +39,9 @@ describe('every message lang-en-us registers has exactly one alias (ADR-255 D5, 
   });
 
   it('is told of a message with no name that starts to print', () => {
-    expect(faults(liveIds, (id) => id !== 'parser.error.unknownVerb' && language.describeMessage(id).neverPrints === true).unnamed).toEqual(['parser.error.unknownVerb']);
+    const waves = [...liveIds, 'npc.waves'];
+    expect(faults(waves, (id) => id === 'npc.waves').unnamed).toEqual([]);
+    expect(faults(waves, () => false).unnamed).toEqual(['npc.waves']);
   });
 
   it('the mapping is injective — no two aliases share a platform id', () => {

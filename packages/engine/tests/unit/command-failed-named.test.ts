@@ -15,6 +15,8 @@ const MESSAGES: Record<string, string> = {
   'core.entity_not_found': "You can't see any such thing.",
   'core.entity_not_found_named': "You can't see any {phrase} here.",
   'parser.error.scopeViolation.carried': "You aren't holding {entity}.",
+  'parser.error.unknownVerb': 'I don\'t know the verb "{verb}".',
+  'core.command_failed': "I don't understand that.",
 };
 
 const context = {
@@ -41,6 +43,12 @@ describe('command.failed names a list item that names nothing (ADR-385 D5)', () 
       context
     );
     expect(textOf(blocks)).toBe("You aren't holding the brass lantern.");
+  });
+
+  it('names an unknown verb, and keeps the general line for one with no name', () => {
+    const reason = 'Parse failed: UNKNOWN_VERB';
+    expect(textOf(handleCommandFailed(failed({ reason, messageId: 'parser.error.unknownVerb', params: { verb: 'frotz' } }), context))).toBe('I don\'t know the verb "frotz".');
+    expect(textOf(handleCommandFailed(failed({ reason }), context))).toBe("I don't understand that.");
   });
 
   it('keeps the standing refusal when no phrase is carried', () => {

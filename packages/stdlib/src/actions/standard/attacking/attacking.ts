@@ -547,6 +547,19 @@ export const attackingAction: Action & { metadata: ActionMetadata } = {
     // emit additional narration events (ISSUE-074 / ADR-228).
     if (state) runPostReport(context, state, events, 'if.event.attacked');
 
+    // What a killed person carried is on the ground, and the player is told
+    // after the blow's own lines. The line names someone else, so it is not
+    // for the player's own death.
+    if (result.targetKilled && result.itemsDropped?.length && target.id !== context.player.id) {
+      events.push(context.event('if.event.items_spilled', {
+        messageId: `${context.action.id}.items_spilled`,
+        params: { target: nounPhraseFor(target) },
+        target: target.id,
+        targetName: target.name,
+        items: result.itemsDropped
+      }));
+    }
+
     // The blow broke a breakable thing: fire the breaking id after the
     // attack's own line (ADR-373 D3)
     if (result.type === 'broke') {

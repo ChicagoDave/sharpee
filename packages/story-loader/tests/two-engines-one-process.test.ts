@@ -63,7 +63,7 @@ describe('ADR-387 D4: two engines in one process', () => {
     const a = await bootTurns(story('story-a', 'lamp', 'frob'));
     const b = await bootTurns(story('story-b', 'sword'));
     expect((await a.turnText('frob lamp')).text).toContain('You frob the lamp.');
-    expect((await b.turnText('frob sword')).text).toContain("I don't understand that.");
+    expect((await b.turnText('frob sword')).text).toContain('I don\'t know the verb "frob".');
     // The two parsers hold different registries and different pronoun contexts
     const parserA = a.engine.getParser() as EnglishParser;
     const parserB = b.engine.getParser() as EnglishParser;

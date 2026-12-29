@@ -1,0 +1,208 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A bare stone room."
+        ]
+      },
+      "id": "grdopen1",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You get into the bench."
+        ]
+      },
+      "command": "enter bench",
+      "id": "grdtrn01",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You get off the bench."
+        ]
+      },
+      "command": "get off bench",
+      "id": "grdtrn02",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You get into the crate."
+        ]
+      },
+      "command": "enter crate",
+      "id": "grdtrn03",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You get out of the crate."
+        ]
+      },
+      "command": "exit",
+      "id": "grdtrn04",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You insert the copper coin into the coin box."
+        ]
+      },
+      "command": "insert copper coin in coin box",
+      "id": "grdtrn05",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You put the silver coin in the coin box."
+        ]
+      },
+      "command": "put silver coin in coin box",
+      "id": "grdtrn06",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You nibble on the apple."
+        ]
+      },
+      "command": "nibble apple",
+      "id": "grdtrn07",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You devour the pear hungrily."
+        ]
+      },
+      "command": "devour pear",
+      "id": "grdtrn08",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You munch on the plum."
+        ]
+      },
+      "command": "munch on plum",
+      "id": "grdtrn09",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You nibble on the fig."
+        ]
+      },
+      "command": "nibble on fig",
+      "id": "grdtrn10",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You eat some of the loaf."
+        ]
+      },
+      "command": "munch loaf",
+      "id": "grdtrn11",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken."
+        ]
+      },
+      "command": "take mace",
+      "id": "grdtrn12",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You land a solid blow on the skeleton, dealing 46 damage!",
+          "Your blessed weapon burns the undead!"
+        ]
+      },
+      "command": "attack skeleton with mace",
+      "id": "grdtrn13",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have slain the skeleton!",
+          "Your blessed weapon burns the undead!",
+          "The skeleton's possessions spill onto the ground."
+        ]
+      },
+      "command": "attack skeleton with mace",
+      "id": "grdtrn14",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have slain the sentry!",
+          "The sentry's possessions spill onto the ground."
+        ]
+      },
+      "command": "attack sentry with mace",
+      "id": "grdtrn15",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have slain the page!"
+        ]
+      },
+      "command": "attack page with mace",
+      "id": "grdtrn16",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't know the verb \"xyzzy\"."
+        ]
+      },
+      "command": "XYZZY",
+      "id": "grdtrn17",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't understand that."
+        ]
+      },
+      "command": "switch bench",
+      "id": "grdtrn18",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't understand that."
+        ]
+      },
+      "command": "stand frotz",
+      "id": "grdtrn19",
+      "type": "turn"
+    }
+  ],
+  "id": "grdmain1"
+}
