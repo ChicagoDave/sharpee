@@ -25,6 +25,10 @@ describe('ScopeBuilder', () => {
       expect(constraint.base).toBe('touchable');
     });
 
+    it('should set base scope to remembered', () => {
+      expect(scope().remembered().build().base).toBe('remembered');
+    });
+
     it('should create a scope builder with carried base', () => {
       const constraint = scope().carried().build();
 

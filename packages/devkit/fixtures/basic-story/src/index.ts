@@ -36,7 +36,7 @@
  */
 
 import { type Story, type StoryConfig, type StoryEngine, type CustomVocabulary } from '@sharpee/engine';
-import { WorldModel, IFEntity, EntityType, type IWorldModel } from '@sharpee/world-model';
+import { WorldModel, IFEntity, EntityType, ScopeLevel, type IWorldModel } from '@sharpee/world-model';
 import { IdentityTrait, ActorTrait, ContainerTrait } from '@sharpee/world-model';
 import { type ISemanticEvent } from '@sharpee/core';
 import { registerScoring } from '@sharpee/ext-scoring';
@@ -111,13 +111,13 @@ class RegressionStory implements Story {
     world.setStateValue('facility.alert', 'green');
 
     // --- Scope override (for 39-scope-override test) ---
-    // Make the antenna visible from any room (level 2 = VISIBLE)
+    // Make the antenna visible from any room
     const rooftopId = getRoomIds().rooftop;
     const rooftopContents = world.getContents(rooftopId);
     for (const entity of rooftopContents) {
       const identity = entity.get(IdentityTrait);
       if (identity?.name === 'antenna array') {
-        entity.setMinimumScope(2);
+        entity.setMinimumScope(ScopeLevel.VISIBLE);
         break;
       }
     }

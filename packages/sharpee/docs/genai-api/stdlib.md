@@ -2543,6 +2543,13 @@ export declare class CommandValidator implements CommandValidator {
      * "examine me", "x yourself", etc. (ISSUE #154).
      */
     private findCandidates;
+    /**
+     * Find candidates for a slot that asks only to be remembered (ADR-418 D3).
+     * Nothing outside what the player remembers or senses is a candidate, so
+     * the exact-name rule below can never pick one: an action that asks for so
+     * little has no closer level to refuse it by.
+     */
+    private findRemembered;
     /** A landmark room of an expanse the player is positioned in, seen from outside it (ADR-376 D6). */
     private isLandmarkInSight;
     /**
@@ -2806,29 +2813,9 @@ export declare function createRestartQueryHandler(): RestartQueryHandler;
 /**
  * Core types for the scope system
  */
-import { IFEntity } from '@sharpee/world-model';
-/**
- * Levels of scope indicating how an entity can be perceived.
- *
- * Ordered from least accessible (UNAWARE=0) to most accessible (CARRIED=4).
- * Higher values imply all lower levels are also satisfied.
- * Use numeric comparisons: if (entityScope >= requiredScope) { ... }
- *
- * For actions that check scope, use ActionContext.requireScope() which
- * returns appropriate error messages for scope failures.
- */
-export declare enum ScopeLevel {
-    /** Entity not known to player at all */
-    UNAWARE = 0,
-    /** Player knows entity exists (can think about, ask about, remember) */
-    AWARE = 1,
-    /** Can see with eyes (examine, look at, read) */
-    VISIBLE = 2,
-    /** Can physically touch/manipulate (take, push, open, touch) */
-    REACHABLE = 3,
-    /** In actor's inventory - always accessible (drop, eat, wear, insert) */
-    CARRIED = 4
-}
+import { IFEntity, ScopeLevel } from '@sharpee/world-model';
+/** How close something is to an actor. It lives with the entity that keeps a minimum of it (ADR-418 D3). */
+export { ScopeLevel };
 /**
  * Types of sensory perception
  */
@@ -2916,7 +2903,7 @@ export declare class StandardScopeResolver implements ScopeResolver {
      * Get the highest level of scope for a target entity.
      *
      * Returns numeric ScopeLevel values for easy comparison:
-     * - CARRIED (4) > REACHABLE (3) > VISIBLE (2) > AWARE (1) > UNAWARE (0)
+     * - CARRIED > REACHABLE > VISIBLE > AWARE > REMEMBERED > UNAWARE
      *
      * Note: AUDIBLE and DETECTABLE (smell) map to AWARE for the numeric hierarchy,
      * since being able to hear or smell something means you're aware of it but

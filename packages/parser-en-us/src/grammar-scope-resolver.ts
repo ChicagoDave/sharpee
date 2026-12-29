@@ -9,6 +9,7 @@
  *   touchable → world.getReachable(actorId)      (ReachabilityBehavior — sight
  *               precondition, closed containers block, OpenInventoryTrait)
  *   carried   → world.getCarriedAndWorn(actorId), carried ∪ worn
+ *   remembered → world.getRemembered(actorId)    (RecallBehavior, ADR-418)
  *   all       → world.getAllEntities()
  *   nearby    → visible (no distinct nearby notion exists yet)
  * A missing world or missing surface fails closed (zero candidates — a
@@ -78,6 +79,9 @@ export class GrammarScopeResolver {
         break;
       case 'nearby':
         entities = this.getNearbyEntities(context);
+        break;
+      case 'remembered':
+        entities = this.getRememberedEntities(context);
         break;
       default:
         entities = [];
@@ -205,6 +209,18 @@ export class GrammarScopeResolver {
    */
   private static getNearbyEntities(context: GrammarContext): IEntity[] {
     return this.getVisibleEntities(context);
+  }
+
+  /**
+   * Get entities the actor remembers or senses now (world.getRemembered →
+   * RecallBehavior, ADR-418 D3), plus the actor themself.
+   */
+  private static getRememberedEntities(context: GrammarContext): IEntity[] {
+    if (typeof context.world?.getRemembered !== 'function') {
+      this.warnDegraded('remembered', 'world.getRemembered unavailable');
+      return [];
+    }
+    return this.withActor(context.world.getRemembered(context.actorId), context);
   }
 
   /**

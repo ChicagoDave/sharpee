@@ -88,7 +88,7 @@ function getMinimumScope(e, roomId) {
   return 0;
 }
 
-const SCOPE_NAMES = { 0: 'UNAWARE', 1: 'AWARE', 2: 'VISIBLE', 3: 'REACHABLE', 4: 'CARRIED' };
+const SCOPE_NAMES = { 0: 'UNAWARE', 1: 'REMEMBERED', 2: 'AWARE', 3: 'VISIBLE', 4: 'REACHABLE', 5: 'CARRIED' };
 function scopeName(level) { return SCOPE_NAMES[level] || String(level); }
 
 // ── Find entities by name/alias ─────────────────────────────────
@@ -118,12 +118,12 @@ function simulateScope(actorId, targetId) {
   // Check carried (target's parent is actor)
   const targetLoc = getLocation(targetId);
   if (targetLoc === actorId) {
-    physical = 4; // CARRIED
+    physical = 5; // CARRIED
   } else {
     const actorRoom = getContainingRoom(actorId);
     const targetRoom = getContainingRoom(targetId);
     if (actorRoom && targetRoom && actorRoom.id === targetRoom.id) {
-      physical = 3; // REACHABLE (simplified)
+      physical = 4; // REACHABLE (simplified)
     }
   }
 

@@ -443,6 +443,8 @@ export class CommandValidator implements CommandValidator {
         e.id !== this.world.playerCharacter.id &&
         this.nameMatch(e, ref) !== null
       );
+    } else if (requiredScope === ScopeLevel.REMEMBERED) {
+      candidates = this.findRemembered(ref);
     } else {
       candidates = this.findCandidates(ref);
     }
@@ -743,6 +745,16 @@ export class CommandValidator implements CommandValidator {
     });
   }
 
+  /**
+   * Find candidates for a slot that asks only to be remembered (ADR-418 D3).
+   * Nothing outside what the player remembers or senses is a candidate, so
+   * the exact-name rule below can never pick one: an action that asks for so
+   * little has no closer level to refuse it by.
+   */
+  private findRemembered(ref: INounPhrase): IFEntity[] {
+    return this.world.getRemembered(this.world.playerCharacter.id).filter((entity) => this.nameMatch(entity, ref) !== null);
+  }
+
   /** A landmark room of an expanse the player is positioned in, seen from outside it (ADR-376 D6). */
   private isLandmarkInSight(room: IFEntity): boolean {
     const player = this.world.playerCharacter;
@@ -824,6 +836,8 @@ export class CommandValidator implements CommandValidator {
           const canHear = this.scopeResolver.canHear && this.scopeResolver.canHear(player, entity);
           const canSmell = this.scopeResolver.canSmell && this.scopeResolver.canSmell(player, entity);
           return canHear || canSmell || entityScope >= ScopeLevel.AWARE;
+        case ScopeLevel.REMEMBERED:
+          return entityScope >= ScopeLevel.REMEMBERED;
         default:
           // Use numeric comparison for other scope levels
           return entityScope >= scope;
@@ -1150,7 +1164,8 @@ export class CommandValidator implements CommandValidator {
         break;
 
       case ScopeLevel.AWARE:
-        if (entityScope === ScopeLevel.UNAWARE) {
+      case ScopeLevel.REMEMBERED:
+        if (entityScope < requiredScope) {
           return {
             success: false,
             code: 'NOT_AWARE'

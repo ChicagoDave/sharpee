@@ -15,6 +15,7 @@ import { WorldModel } from '../../../src/world/WorldModel';
 import { IFEntity } from '../../../src/entities/if-entity';
 import { WallEntity, IWallSideData } from '../../../src/entities/wall-entity';
 import { EntityType } from '../../../src/entities/entity-types';
+import { ScopeLevel } from '../../../src/entities/scope-level';
 import { TraitType } from '../../../src/traits/trait-types';
 import { RoomTrait } from '../../../src/traits/room/roomTrait';
 import { ITrait } from '../../../src/traits/trait';
@@ -377,11 +378,11 @@ describe('WorldModel.createWall — AC-4 reciprocal room references', () => {
   });
 
   // ADR-173 Phase 3: walls have no spatial containment, so createWall sets
-  // a per-room minimum scope of VISIBLE (numeric 2) on each connecting room
+  // a per-room minimum scope of VISIBLE on each connecting room
   // so the validator's scope filter accepts the wall when the actor is in
   // either room. See packages/stdlib/tests/unit/validation/wall-resolution.test.ts
   // for the integration-level coverage of this scope contract.
-  it('sets per-room minimum scope of VISIBLE (2) for both connecting rooms', () => {
+  it('sets per-room minimum scope of VISIBLE for both connecting rooms', () => {
     const wall = world.createWall({
       between: [parlor, library],
       sides: {
@@ -390,8 +391,8 @@ describe('WorldModel.createWall — AC-4 reciprocal room references', () => {
       },
     });
 
-    expect(wall.getMinimumScope(parlor.id)).toBe(2);
-    expect(wall.getMinimumScope(library.id)).toBe(2);
+    expect(wall.getMinimumScope(parlor.id)).toBe(ScopeLevel.VISIBLE);
+    expect(wall.getMinimumScope(library.id)).toBe(ScopeLevel.VISIBLE);
   });
 
   it('does not raise minimum scope for unrelated rooms', () => {
@@ -406,7 +407,7 @@ describe('WorldModel.createWall — AC-4 reciprocal room references', () => {
 
     // The wall borders parlor and library only — its visibility is not
     // raised in any third room.
-    expect(wall.getMinimumScope(study.id)).toBe(0);
+    expect(wall.getMinimumScope(study.id)).toBe(ScopeLevel.UNAWARE);
   });
 
   it('records the wall as exactly two distinct room ids in `between`', () => {

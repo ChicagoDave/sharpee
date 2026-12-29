@@ -1731,6 +1731,8 @@ export interface ScopeBuilder {
     touchable(): ScopeBuilder;
     carried(): ScopeBuilder;
     nearby(): ScopeBuilder;
+    /** Remembered, or sensed at all now, wherever it is (ADR-418 D3). */
+    remembered(): ScopeBuilder;
     matching(constraint: PropertyConstraint | FunctionConstraint): ScopeBuilder;
     orExplicitly(entityIds: string[]): ScopeBuilder;
     /**
@@ -1744,7 +1746,7 @@ export interface ScopeBuilder {
  * Internal scope constraint representation
  */
 export interface ScopeConstraint {
-    base: 'visible' | 'touchable' | 'carried' | 'nearby' | 'all';
+    base: 'visible' | 'touchable' | 'carried' | 'nearby' | 'remembered' | 'all';
     filters: Array<PropertyConstraint | FunctionConstraint>;
     /** Required trait types the entity must have */
     traitFilters: string[];
@@ -2386,7 +2388,7 @@ export declare function compareGrammarRank(a: GrammarRank, b: GrammarRank): numb
 /**
  * @file Scope Builder Implementation
  * @description Concrete implementation of the scope builder interface. A
- *   constraint is a base (visible, touchable, carried, nearby, all), property
+ *   constraint is a base (visible, touchable, carried, nearby, remembered, all), property
  *   or function filters, required traits, and explicit entity ids — exactly
  *   what the scope resolver reads, and nothing it does not.
  *
@@ -2406,6 +2408,7 @@ export declare class ScopeBuilderImpl implements ScopeBuilder {
     touchable(): ScopeBuilder;
     carried(): ScopeBuilder;
     nearby(): ScopeBuilder;
+    remembered(): ScopeBuilder;
     matching(constraint: PropertyConstraint | FunctionConstraint): ScopeBuilder;
     orExplicitly(entityIds: string[]): ScopeBuilder;
     hasTrait(traitType: string): ScopeBuilder;

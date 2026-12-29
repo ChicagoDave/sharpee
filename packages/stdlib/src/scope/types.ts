@@ -2,34 +2,10 @@
  * Core types for the scope system
  */
 
-import { IFEntity } from '@sharpee/world-model';
+import { IFEntity, ScopeLevel } from '@sharpee/world-model';
 
-/**
- * Levels of scope indicating how an entity can be perceived.
- *
- * Ordered from least accessible (UNAWARE=0) to most accessible (CARRIED=4).
- * Higher values imply all lower levels are also satisfied.
- * Use numeric comparisons: if (entityScope >= requiredScope) { ... }
- *
- * For actions that check scope, use ActionContext.requireScope() which
- * returns appropriate error messages for scope failures.
- */
-export enum ScopeLevel {
-  /** Entity not known to player at all */
-  UNAWARE = 0,
-
-  /** Player knows entity exists (can think about, ask about, remember) */
-  AWARE = 1,
-
-  /** Can see with eyes (examine, look at, read) */
-  VISIBLE = 2,
-
-  /** Can physically touch/manipulate (take, push, open, touch) */
-  REACHABLE = 3,
-
-  /** In actor's inventory - always accessible (drop, eat, wear, insert) */
-  CARRIED = 4
-}
+/** How close something is to an actor. It lives with the entity that keeps a minimum of it (ADR-418 D3). */
+export { ScopeLevel };
 
 /**
  * Types of sensory perception

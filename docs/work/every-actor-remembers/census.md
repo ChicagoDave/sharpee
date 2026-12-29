@@ -20,6 +20,8 @@ Made 2026-12-28, session f2fa54, on branch `every-actor-remembers` at `b0104bbd4
 | `stories/dungeo/src/regions/volcano.ts:521`, `:553` | `setMinimumScope(3, …)` | would mean `VISIBLE`; writes the named level |
 | `devkit/fixtures/basic-story/src/index.ts:120` | `setMinimumScope(2)` | would mean `AWARE`; writes the named level |
 | `stdlib/tests/unit/actions/listening-golden.test.ts:596` | `setMinimumScope(1)` | would mean `REMEMBERED`; writes the named level |
+| `world-model/tests/unit/world/wall.test.ts:393-409` | expects 2 and 0 from `getMinimumScope` | writes the named levels. **This census had missed it**, and the first full run failed on it |
+| `scripts/debug-scope.js`, `scripts/debug-scope-13a.js` | keep their own list of names by number | the lists gain the new level. Missed here too, and found by the review |
 | comments with numbers: `world-model/src/entities/if-entity.ts:83-85`, `:259-268`; `scope-resolver.ts:38`; `scope/types.ts:35`; the fixture's transcript 39 | show the old numbers | say the names |
 
 ### Places read and left as they are
@@ -90,3 +92,11 @@ Measured 2026-12-29, session f2fa54, the walkthrough run alone three times: 15.0
 - An earlier trial, which pointed to 10 s for the compact record alone, was wrong: it also emptied everyone's memory whenever the runner loaded a save.
 
 **Lines that moved.** None in the walkthrough or the eight test stories. In Dungeo's unit transcripts, four of the debugging tool's room screens list the player's traits, and `if.trait.memory` is now among them (David, 2026-12-29: "the debug screens are fine"). A transcript also prints its date.
+
+## 6. Scope levels (D3), after
+
+Phase 4, 2026-12-29. Every place in section 1 that had to change has changed, with the three it had missed, and no source or test sets a level by number. The places section 1 leaves as they are were read again and are as it says. `getRemembered` on the world is new: the parser's `remembered` base and the validator both read it, so they agree on what such a slot takes.
+
+A save made before this has the old numbers for a minimum scope, and it loads: the numbers then mean one level less. ADR-418 says old saves are not read, by which it means that no reader converts them.
+
+No line moved in Dungeo's walkthrough, its unit transcripts or the eight test stories.

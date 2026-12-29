@@ -292,8 +292,8 @@ class InternalActionContext implements ActionContext {
     // action's blocked() may prefix them into its own namespace.
     const params = { item: nounPhraseFor(entity) };
 
-    // If they don't know about it at all
-    if (actual === ScopeLevel.UNAWARE) {
+    // If they don't perceive it at all. A remembered thing is told no differently (ADR-418 D3)
+    if (actual < ScopeLevel.AWARE) {
       return { valid: false, error: ScopeErrors.NOT_KNOWN, errorQualified: true, params };
     }
 

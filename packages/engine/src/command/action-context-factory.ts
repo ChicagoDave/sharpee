@@ -43,7 +43,8 @@ function getScopeError(
   // rides as a noun phrase (ADR-158), exactly as stdlib's own copy sends it.
   const params = { item: nounPhraseFor(entity) };
 
-  if (actual === ScopeLevel.UNAWARE) {
+  // Not perceived at all. A remembered thing is told no differently (ADR-418 D3)
+  if (actual < ScopeLevel.AWARE) {
     return { valid: false, error: ScopeErrors.NOT_KNOWN, errorQualified: true, params };
   }
   if (required >= ScopeLevel.VISIBLE && actual < ScopeLevel.VISIBLE) {

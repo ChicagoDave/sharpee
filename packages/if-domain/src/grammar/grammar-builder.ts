@@ -82,6 +82,8 @@ export interface ScopeBuilder {
   touchable(): ScopeBuilder;
   carried(): ScopeBuilder;
   nearby(): ScopeBuilder;
+  /** Remembered, or sensed at all now, wherever it is (ADR-418 D3). */
+  remembered(): ScopeBuilder;
   matching(constraint: PropertyConstraint | FunctionConstraint): ScopeBuilder;
   orExplicitly(entityIds: string[]): ScopeBuilder;
   /**
@@ -96,7 +98,7 @@ export interface ScopeBuilder {
  * Internal scope constraint representation
  */
 export interface ScopeConstraint {
-  base: 'visible' | 'touchable' | 'carried' | 'nearby' | 'all';
+  base: 'visible' | 'touchable' | 'carried' | 'nearby' | 'remembered' | 'all';
   filters: Array<PropertyConstraint | FunctionConstraint>;
   /** Required trait types the entity must have */
   traitFilters: string[];

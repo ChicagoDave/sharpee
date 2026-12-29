@@ -11,6 +11,7 @@ import { type IEntity, type EntityId, type IEntityCreationParams } from '@sharpe
 import { ITrait, ITraitConstructor } from '../traits/trait.js';
 import { TraitType } from '../traits/trait-types.js';
 import { Annotation, AnnotationCondition } from '../annotations/types.js';
+import { ScopeLevel } from './scope-level.js';
 /**
  * The current trait-membership epoch.
  *
@@ -40,12 +41,12 @@ export declare class IFEntity implements IEntity {
      * Author-controlled minimum scope levels
      * Allows entities to be "in scope" regardless of spatial location.
      * Key is room ID (or '*' for all rooms)
-     * Value is minimum scope level (0=UNAWARE, 1=AWARE, 2=VISIBLE, 3=REACHABLE, 4=CARRIED)
+     * Value is a ScopeLevel
      *
      * Example uses:
-     * - sky.setMinimumScope(2) - always visible everywhere
-     * - mountain.setMinimumScope(2, ['overlook']) - visible from specific room
-     * - butterfly.setMinimumScope(3, ['garden']) - reachable in garden
+     * - sky.setMinimumScope(ScopeLevel.VISIBLE) - always visible everywhere
+     * - mountain.setMinimumScope(ScopeLevel.VISIBLE, ['overlook']) - visible from specific room
+     * - butterfly.setMinimumScope(ScopeLevel.REACHABLE, ['garden']) - reachable in garden
      */
     private minimumScopes;
     /**
@@ -139,37 +140,33 @@ export declare class IFEntity implements IEntity {
      * The scope resolver will return the maximum of the physical scope
      * and the minimum scope (additive only - can raise scope, not lower it).
      *
-     * Scope levels (numeric values match ScopeLevel enum in stdlib):
-     * - 0: UNAWARE - not in scope
-     * - 1: AWARE - can hear/smell but not see
-     * - 2: VISIBLE - can see but not reach
-     * - 3: REACHABLE - can physically interact
-     * - 4: CARRIED - in inventory (rarely used for minimum)
+     * Of the levels, AWARE is heard or smelled and not seen, VISIBLE is seen and
+     * not reached, and REACHABLE can be touched.
      *
-     * @param level The minimum scope level (0-4)
+     * @param level The minimum scope level, by name
      * @param rooms Optional array of room IDs where this applies. If omitted, applies everywhere.
      *
      * @example
      * // Sky is always visible everywhere
-     * sky.setMinimumScope(2);
+     * sky.setMinimumScope(ScopeLevel.VISIBLE);
      *
      * // Mountain visible only from overlook and trail
-     * mountain.setMinimumScope(2, ['overlook', 'mountain_trail']);
+     * mountain.setMinimumScope(ScopeLevel.VISIBLE, ['overlook', 'mountain_trail']);
      *
      * // Butterfly reachable (but may escape) in garden areas
-     * butterfly.setMinimumScope(3, ['garden', 'meadow', 'pond']);
+     * butterfly.setMinimumScope(ScopeLevel.REACHABLE, ['garden', 'meadow', 'pond']);
      *
      * // Ticking clock audible from adjacent rooms
-     * clock.setMinimumScope(1, ['hallway', 'study']);
+     * clock.setMinimumScope(ScopeLevel.AWARE, ['hallway', 'study']);
      */
-    setMinimumScope(level: number, rooms?: string[]): this;
+    setMinimumScope(level: ScopeLevel, rooms?: string[]): this;
     /**
      * Get the minimum scope level for this entity in a specific room.
      *
      * @param roomId The room to check (or null to get global minimum)
-     * @returns The minimum scope level, or 0 (UNAWARE) if not set
+     * @returns The minimum scope level, or UNAWARE if not set
      */
-    getMinimumScope(roomId: string | null): number;
+    getMinimumScope(roomId: string | null): ScopeLevel;
     /**
      * Clear minimum scope for specific rooms or all rooms.
      *
@@ -179,7 +176,7 @@ export declare class IFEntity implements IEntity {
     /**
      * Get all minimum scopes for serialization
      */
-    getMinimumScopes(): Record<string, number>;
+    getMinimumScopes(): Record<string, ScopeLevel>;
     /**
      * Add a presentation annotation to this entity.
      *
@@ -331,6 +328,39 @@ export declare class IFEntity implements IEntity {
      * Alias for has() method - for backwards compatibility
      */
     hasTrait(type: TraitType | string): boolean;
+}
+```
+
+### entities/scope-level
+
+```typescript
+/**
+ * scope-level.ts: how close something is to an actor (ADR-418 D3).
+ *
+ * Here and not in stdlib, because a minimum scope is kept on an entity and
+ * some of the world's own code sets one.
+ *
+ * Public interface: ScopeLevel.
+ * Owner context: `@sharpee/world-model`, entities. `@sharpee/stdlib` exports
+ * it again for the actions and the scope resolver.
+ */
+/**
+ * Ordered from the farthest to the closest. Each level includes the ones
+ * below it, so compare with `>=`. Write the name and never the number.
+ */
+export declare enum ScopeLevel {
+    /** Not known to the actor at all */
+    UNAWARE = 0,
+    /** Remembered, and not perceived now: it can be named where a slot asks for no more */
+    REMEMBERED = 1,
+    /** Heard or smelled now (talk to, listen to, smell) */
+    AWARE = 2,
+    /** Can be seen (examine, look at, read) */
+    VISIBLE = 3,
+    /** Can be touched (take, push, open) */
+    REACHABLE = 4,
+    /** In the actor's hands or worn (drop, eat, insert) */
+    CARRIED = 5
 }
 ```
 
@@ -9578,6 +9608,8 @@ export interface IWorldModel {
     canReach(observerId: string, targetId: string): boolean;
     /** ADR-273 D4: all physically reachable entities — subset of getVisible(). */
     getReachable(observerId: string): IFEntity[];
+    /** ADR-418 D3: everything someone remembers or can sense now, places among them, and nothing hidden. */
+    getRemembered(actorId: string): IFEntity[];
     getRelated(entityId: string, relationshipType: string): string[];
     areRelated(entity1Id: string, entity2Id: string, relationshipType: string): boolean;
     addRelationship(entity1Id: string, entity2Id: string, relationshipType: string): void;
@@ -10036,6 +10068,18 @@ export declare class WorldModel implements IWorldModel {
      * @returns Array of entities that are physically reachable
      */
     getReachable(observerId: string): IFEntity[];
+    /**
+     * Everything someone remembers, or can sense at all now: what can be named
+     * where being remembered is enough (ADR-418 D3). A thing the author has put
+     * in scope counts as well. The places are those remembered and the one they
+     * are in. A thing that is hidden now is left out, though its memory stands.
+     * The parser's `.where()` remembered scope base and the command validator
+     * both read this.
+     *
+     * @param actorId - The one remembering
+     * @returns each entity once, themselves among them; empty for an unknown id
+     */
+    getRemembered(actorId: string): IFEntity[];
     /**
      * Create a bidirectional connection between two rooms.
      * Sets exits in both directions (e.g. NORTH on room1, SOUTH on room2).

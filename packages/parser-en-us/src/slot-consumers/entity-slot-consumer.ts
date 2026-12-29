@@ -211,7 +211,10 @@ export class EntitySlotConsumer implements SlotConsumer {
           if (gate) {
             const outside = referents.find((ref) => !this.admitsEntity(ref.entityId, gate));
             if (outside) {
-              return this.refuse(gate, outside.entityId);
+              // Something forgotten is not named back to the player (ADR-418 D3).
+              return this.scopesOf(gate)[0]?.base === 'remembered'
+                ? { refused: true, failure: { reason: 'NO_MATCH' } }
+                : this.refuse(gate, outside.entityId);
             }
           }
           return referents.map((ref) => ({
