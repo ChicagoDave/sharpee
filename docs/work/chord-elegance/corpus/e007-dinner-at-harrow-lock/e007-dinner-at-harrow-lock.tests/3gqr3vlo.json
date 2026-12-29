@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The boy does not come"
+        ]
+      },
+      "command": "sound gong",
+      "id": "id3oc5oh",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "12i381b0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is a piece missing"
+        ]
+      },
+      "command": "accuse doctor",
+      "id": "2z7u3spq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a person who did nothing"
+        ]
+      },
+      "command": "accuse hester",
+      "ending": "wrong-launch",
+      "id": "2qo7gv67",
+      "type": "turn"
+    }
+  ],
+  "id": "3gqr3vlo",
+  "ordinal": 1,
+  "parent": "62f7z874"
+}

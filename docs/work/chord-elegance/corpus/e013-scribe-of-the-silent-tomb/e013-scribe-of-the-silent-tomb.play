@@ -1,0 +1,306 @@
+opening
+  + They bury him at dusk
+> east
+  + Low huts of piled stone
+branch merneb asked about grain
+  > ask merneb about the grain #p-grain
+    + his face is shut
+    = Merneb is insulted
+  > praise merneb #p-thaw
+    + he is listening
+    = Merneb is guarding
+  > praise merneb #p-soft
+    + draws in his legs
+    = Merneb is softened
+  > ask merneb about salt
+    + Tell them who gave it to you
+  > ask merneb about huy
+    + Too many children
+  > give firepot to merneb
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+end branch
+branch pressing meryet
+  > west
+  > north
+  > north
+  > north
+  > north
+  > north
+  > north
+  > ask meryet about signs
+    + too quickly
+  > examine ceiling
+    + five arms
+  > give firepot to meryet
+    + left in my hand
+  > put firepot in potsherd
+    + signs stay on it
+end branch
+branch merneb refuses
+  > north #p-legs
+    + does not move them
+    = Merneb is guarding
+  > talk to merneb
+    + Do you know who you are talking to
+  > ask merneb about salt
+    + Everybody wants something
+  > insult merneb
+    + To ME?
+end branch
+> praise merneb #merneb-softened
+  + draws in his legs
+  = Merneb is softened
+> open mat
+> north
+  + smells of barley
+> take salt
+> south
+> up
+  + the whole valley lies open
+> read tally
+  + five children: Huy
+> down
+> west
+> north
+> west
+> search heap
+  + pattern ostracon
+> take pattern
+> east
+> north
+> north
+> take lamp
+> west
+> take strip
+> rub salt into strip #strip-salted
+  + until the cloth
+  = the linen strip is salted
+> east
+> east
+> read offering text #offering-unread
+  + it stops me each time
+  = the offering text is forged
+> west
+> north
+> east
+> talk to khaemwaset
+  + Begin with my jar
+branch jar empty
+  > take jar
+  > give jar to khaemwaset #jar-empty
+    + nothing come out
+end branch
+> take jar
+> west
+> south
+> south
+> south
+> south
+> west
+> fill jar
+  = the water jar is full
+> east
+> north
+> north
+> north
+> north
+> east
+> give jar to khaemwaset
+  + Among boats, or among gates
+branch leaf answered wrongly
+  > say boats #leaf-wrong
+    + Do boats open and shut
+  > wait
+  > say nothing
+  > say gates
+    + it is
+end branch
+branch leaf walked away
+  > west #leaf-walk
+  > east
+  > talk to khaemwaset
+  > ask khaemwaset about the leaf sign
+    + He taps the door leaf
+  > say gates
+    + I draw the door leaf
+end branch
+> say gates #leaf-learned
+  + it is
+  = leaf-sign.location = potsherd
+> wait
+  + Look where things are
+> give pattern to khaemwaset
+> wait
+> say refuse #arms-learned
+  + They refuse
+  = arms-sign.location = potsherd
+> wait
+> accuse huy #accuse-early
+  + I will not hear one
+> west
+> north
+> read well text
+  + the dead man shall pass
+> north
+  + painted night
+> wait
+> wait
+  + painting them out
+> talk to meryet
+> ask meryet about signs
+> west
+> talk to huy
+> ask huy about signs
+  + nobody can find the pattern
+> take nicked chisel
+> show nicked chisel to huy
+  + I only cut them
+  = Huy is confessed
+> ask huy about signs
+> east
+branch no light
+  > down #stair-dark
+    + cannot find the second step
+end branch
+branch smoky lamp
+  > light lamp
+    + rope of black smoke
+  > down #soot
+    + turn from
+    = the Descending Stair is smudged
+  > wait
+  > talk to meryet
+  > ask meryet about stars
+  > down
+end branch
+> take dirty wick
+> put strip in lamp
+> light lamp #lamp-clear
+  + nothing rises
+  = the lamp is lit
+> south
+> south
+> east
+> say level
+  + When they are level
+> wait
+> west
+> south
+> east
+> read offering text #offering-read
+  + a thin ridge runs down
+  = the offering text is exposed
+> west
+> north
+> east
+branch wrong man
+  > accuse qen #wrong-man
+    + Look at the mark again
+  > accuse merneb
+    + He is no carver
+  > tell khaemwaset about huy
+    + accuse him
+  > empty potsherd
+    + signs stay on it
+  > give nicked chisel to khaemwaset
+    + I still have a use
+  > give lamp to khaemwaset
+end branch
+> accuse huy #huy-named
+  + lower the slab
+  = Huy is named
+> west
+> south
+> east
+> wait
+> wait
+> wait
+> read offering text
+> west
+> north
+> north
+> north
+> down #stair-lit
+  + Steep steps
+> down
+> read gate text #gate-read
+  + At the first door
+> west
+> examine grain sack
+  + Three rings
+  = the grain sack is known
+> east
+> north
+> wait
+branch ungreeted
+  > name the knife bearer
+    + he has
+  > open gate
+    + without a greeting
+end branch
+> talk to nebnefer
+  + I am Nebnefer
+> wait
+branch wrong order
+  > name knife bearer #wrong-order
+    + They do not stand in that order
+    = Nebnefer is asking
+  > name wakeful one
+  > name shadows
+    + They do not stand in that order
+  > name shadows
+    + They do not stand in that order
+  > north
+    + Name them first
+end branch
+branch walking off
+  > south #walk-off
+  > north #walk-back
+end branch
+branch taking leave
+  > goodbye
+    + Go in peace
+end branch
+> name the wakeful one
+> name the knife bearer
+> name shadows #gate-open
+  + draws the
+  = the cedar gate is open
+> wait
+> talk to nebnefer
+> north
+  + sides of my feet
+> west
+> east
+> east
+> west
+> north
+> up
+> read sand text
+  + turn about
+> tap east bed
+branch bind the slab
+  > tap east bed #slab-bound
+    + It has bound
+    = the east bed is spent
+  > tap west bed
+    + low side is built up
+  > shovel sand into east bed
+    + no
+  > take basket
+  > shovel sand into east bed
+    + basket and pack it in
+    = the east bed is half
+end branch
+> tap west bed
+> tap east bed
+> tap west bed #slab-lowered
+  + the torches
+  + since noon
+  = the west bed is spent
+  ! tomb-finished

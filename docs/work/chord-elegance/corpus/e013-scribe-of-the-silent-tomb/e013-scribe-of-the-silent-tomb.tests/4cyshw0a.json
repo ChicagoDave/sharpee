@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Go in peace"
+        ]
+      },
+      "command": "goodbye",
+      "id": "lcqnp9qh",
+      "type": "turn"
+    }
+  ],
+  "id": "4cyshw0a",
+  "ordinal": 3,
+  "parent": "1x3r5ium"
+}

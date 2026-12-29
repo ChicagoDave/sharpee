@@ -1,0 +1,134 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "This is a staff line"
+        ]
+      },
+      "command": "use telephone",
+      "id": "43x3sghs",
+      "type": "turn"
+    },
+    {
+      "command": "talk to dispatcher",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It will stand at Mill Road"
+        ],
+        "states": [
+          "Dispatcher Oyelaran is persuaded"
+        ]
+      },
+      "command": "ask dispatcher about moss",
+      "id": "4u487hum",
+      "type": "turn"
+    },
+    {
+      "command": "hang up",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take sand",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x sand",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brass pole"
+        ]
+      },
+      "command": "board twelve",
+      "id": "3yfpo4rm",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to moss",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A trombone comes round"
+        ]
+      },
+      "command": "east",
+      "id": "2guo7ksr",
+      "type": "turn"
+    }
+  ],
+  "id": "31y6d8ht",
+  "ordinal": 0,
+  "parent": "isejck49"
+}

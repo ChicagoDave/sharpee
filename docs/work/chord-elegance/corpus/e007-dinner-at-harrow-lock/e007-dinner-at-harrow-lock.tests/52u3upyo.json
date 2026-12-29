@@ -1,0 +1,124 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I shall not faint"
+        ]
+      },
+      "command": "talk to hester",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I did not see, so I shall not say"
+        ]
+      },
+      "command": "ask hester about the captain",
+      "id": "49anjo45",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "at the table with everyone there"
+        ]
+      },
+      "command": "accuse hester",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ten minutes past eight"
+        ],
+        "states": [
+          "Hester Vane is heard"
+        ]
+      },
+      "command": "ask hester about the evening",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It has not changed"
+        ]
+      },
+      "command": "ask hester about the evening",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stays with me"
+        ]
+      },
+      "command": "ask hester about the key",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Never stirred"
+        ]
+      },
+      "command": "ask amory about the evening",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Poor fellow"
+        ]
+      },
+      "command": "ask amory about edmund",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He went down so easily"
+        ]
+      },
+      "command": "ask amory about edmund",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5r1qun5m",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "52u3upyo",
+  "ordinal": 0,
+  "parent": "62f7z874"
+}

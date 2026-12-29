@@ -1,0 +1,89 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "4450y7tm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1gxqqyup",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "61hz5mej",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "56el1r9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3o7zpeg8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1r3jje3x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "68cmotq8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "too quickly"
+        ]
+      },
+      "command": "ask meryet about signs",
+      "id": "4klk8dh3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "five arms"
+        ]
+      },
+      "command": "examine ceiling",
+      "id": "65bjkutj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "left in my hand"
+        ]
+      },
+      "command": "give firepot to meryet",
+      "id": "4xuyq6xa",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "signs stay on it"
+        ]
+      },
+      "command": "put firepot in potsherd",
+      "id": "1gvx2p67",
+      "type": "turn"
+    }
+  ],
+  "id": "1ff2cv4f",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

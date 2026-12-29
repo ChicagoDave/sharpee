@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "2odm67c0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2rhivbjj",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "31z4q8g9",
+  "ordinal": 2,
+  "parent": "1x3r5ium"
+}

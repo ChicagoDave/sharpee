@@ -1,0 +1,13 @@
+{
+  "cards": [
+    {
+      "command": "take handbill",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1s4tu2kp",
+  "ordinal": 0,
+  "parent": "5kx6hjru"
+}

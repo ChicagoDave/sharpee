@@ -1,0 +1,95 @@
+{
+  "cards": [
+    {
+      "command": "fore",
+      "id": "y4iaj2g8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "takes nine days of salt with it"
+        ],
+        "states": [
+          "the breaker is brackish"
+        ]
+      },
+      "command": "put hose in breaker",
+      "id": "6do5tld1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tip the salt water out"
+        ]
+      },
+      "command": "tip out breaker",
+      "id": "53yuc1vh",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5jqfbw35",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "opvvli85",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1p4fegnx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5l6cnj1t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2799w1sq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1hml8j2x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4gbmyead",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "rmurian4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "through the scuppers into the sea"
+        ]
+      },
+      "command": "z",
+      "ending": "squall-gone",
+      "id": "24nabwhf",
+      "type": "turn"
+    }
+  ],
+  "id": "ncij72mp",
+  "ordinal": 1,
+  "parent": "3lukissu"
+}

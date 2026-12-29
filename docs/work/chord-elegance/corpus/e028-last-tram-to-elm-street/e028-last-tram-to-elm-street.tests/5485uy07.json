@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Four minutes"
+        ]
+      },
+      "command": "show clock to crabbe",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Can you put it right"
+        ]
+      },
+      "command": "ask crabbe about the watch",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in Harrow's palm"
+        ]
+      },
+      "command": "say yes",
+      "id": "2qz58swt",
+      "type": "turn"
+    }
+  ],
+  "id": "5485uy07",
+  "ordinal": 0,
+  "parent": "2ou7ayyf"
+}

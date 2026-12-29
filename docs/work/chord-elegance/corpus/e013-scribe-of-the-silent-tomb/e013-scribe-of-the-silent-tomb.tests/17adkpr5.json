@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "212cx1uq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1ikz0rsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to khaemwaset",
+      "id": "1r2vu4wy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He taps the door leaf"
+        ]
+      },
+      "command": "ask khaemwaset about the leaf sign",
+      "id": "25pfot6b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I draw the door leaf"
+        ]
+      },
+      "command": "say gates",
+      "id": "691v3cwr",
+      "type": "turn"
+    }
+  ],
+  "id": "17adkpr5",
+  "ordinal": 2,
+  "parent": "53oxx7o0"
+}

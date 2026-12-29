@@ -1,0 +1,166 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "2g1xxlqt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2qowfjyg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fill mug",
+      "id": "viokxlmv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "17ri566r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1i8yd78h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "lupsrmhv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1br2qdj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3tyjbmqa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "emyomm6h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1sx7b8k8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1ge44nn4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "just warm"
+        ]
+      },
+      "command": "x mug",
+      "id": "2g0vxb96",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4a8fvcnp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4zfmz2qi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "18rs33jn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2f7oclpr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "20ww1wgi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1mjncg7t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "vx59vzvu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gone cold"
+        ]
+      },
+      "command": "x mug",
+      "id": "5g37zu19",
+      "type": "turn"
+    },
+    {
+      "command": "ask nan about jory",
+      "id": "3635i004",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3j2e2q9w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1sxs48vt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stone cold"
+        ],
+        "states": [
+          "Jory is frightened"
+        ]
+      },
+      "command": "give mug to jory",
+      "id": "27tuo5fs",
+      "type": "turn"
+    }
+  ],
+  "id": "69m07y4v",
+  "ordinal": 3,
+  "parent": "4n3ste3z"
+}

@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "go up",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop lamp",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "yellow light"
+        ],
+        "states": [
+          "the lamp is lit"
+        ]
+      },
+      "command": "light lamp",
+      "ending": "loft-lit",
+      "id": "42yczdvt",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

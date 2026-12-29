@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "That is a guess"
+        ],
+        "states": [
+          "Mr Dace is counting"
+        ]
+      },
+      "command": "five",
+      "id": "1bf1t0jr",
+      "type": "turn"
+    }
+  ],
+  "id": "54mu5bbc",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

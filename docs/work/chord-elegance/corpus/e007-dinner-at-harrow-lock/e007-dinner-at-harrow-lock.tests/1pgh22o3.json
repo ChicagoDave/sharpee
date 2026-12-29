@@ -1,0 +1,63 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "1myxrpmn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1paq8elh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1f1f1cz5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3lgmlvdp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4p0b6z3j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3otmo9an",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Westward there is only fog"
+        ]
+      },
+      "command": "southwest",
+      "id": "10xysn9m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the ring is your own"
+        ]
+      },
+      "command": "west",
+      "id": "5o85yfqv",
+      "type": "turn"
+    }
+  ],
+  "id": "1pgh22o3",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

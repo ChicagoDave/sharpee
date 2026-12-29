@@ -1,0 +1,219 @@
+{
+  "cards": [
+    {
+      "command": "thank bertie",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank bertie",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "whistling"
+        ]
+      },
+      "command": "examine bertie",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take flask",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give flask to bertie",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It shines"
+        ]
+      },
+      "command": "wait",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "command": "take flask",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take file",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock door with key",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "small bright heap"
+        ]
+      },
+      "command": "file bar",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "command": "drop file",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop key",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pipes tick"
+        ]
+      },
+      "command": "turn on gas",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put filings on left pan",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "low on the left"
+        ]
+      },
+      "command": "put fifty on right pan",
+      "id": "2xjv65ph",
+      "type": "turn"
+    },
+    {
+      "command": "put twenty on right pan",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "54rctspp",
+  "ordinal": 0,
+  "parent": "3cj0pimw"
+}

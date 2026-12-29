@@ -1,0 +1,50 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "does not move them"
+        ],
+        "states": [
+          "Merneb is guarding"
+        ]
+      },
+      "command": "north",
+      "id": "5jx0n443",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do you know who you are talking to"
+        ]
+      },
+      "command": "talk to merneb",
+      "id": "66hyh0ez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Everybody wants something"
+        ]
+      },
+      "command": "ask merneb about salt",
+      "id": "324d7d80",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "To ME?"
+        ]
+      },
+      "command": "insult merneb",
+      "id": "4bpxwqr9",
+      "type": "turn"
+    }
+  ],
+  "id": "621tvex6",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

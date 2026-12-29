@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "put vitriol label on tall bottle",
+      "id": "eyo6s8fv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Wrong, in 2 places"
+        ]
+      },
+      "command": "put nitre label on square bottle",
+      "id": "4wbt4gvd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "vitriol label"
+        ]
+      },
+      "command": "examine tall bottle",
+      "id": "2tqddvnb",
+      "type": "turn"
+    },
+    {
+      "command": "take vitriol label",
+      "id": "4a3lv8nv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take nitre label",
+      "id": "2zyjp3a9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put nitre label on tall bottle",
+      "id": "27ivcjwl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Correct, all five"
+        ]
+      },
+      "command": "put vitriol label on square bottle",
+      "id": "8hcd1wp7",
+      "type": "turn"
+    }
+  ],
+  "id": "1avszyym",
+  "ordinal": 1,
+  "parent": "33asl2mn"
+}

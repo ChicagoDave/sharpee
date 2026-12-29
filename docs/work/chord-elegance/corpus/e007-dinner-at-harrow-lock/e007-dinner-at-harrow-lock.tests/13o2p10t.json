@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "command": "ask jory about the evening",
+      "id": "2a9g08f3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2sn0q0o3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2ifyqy5t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "10u5vij8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "527wmt1w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "21ilfraf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Last I saw"
+        ]
+      },
+      "command": "ask nan about jory",
+      "id": "wg3cv1e8",
+      "type": "turn"
+    }
+  ],
+  "id": "13o2p10t",
+  "ordinal": 5,
+  "parent": "4n3ste3z"
+}

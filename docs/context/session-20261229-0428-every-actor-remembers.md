@@ -148,3 +148,87 @@ The session stopped at each failure and waited. David approved both: "yes, fix t
 ---
 
 **Progressive update**: session completed 2026-12-29 05:01 — Phases 8, 9 and 10 done; Phase 11 waits for David's go
+
+## Activity Log (auto-captured)
+```
+[10:29:45] BUILD: Build passed — if [ -f tsconfig.json ]; then npx tsc --noEmit 2>&1 | tail -20; else for d in pa
+[10:30:02] BUILD: Build passed — for d in packages/*/ packages/extensions/*/; do if [ -f "${d}tsconfig.json" ]; t
+[10:30:56] EDIT: File changed via Bash — docs/context/.session-state-85b560.json.T7D2aW
+[10:33:52] EDIT: File changed via Bash — packages/chord/src/analyzer/room-groups.ts
+[10:33:52] EDIT: File changed via Bash — packages/chord/src/ast.ts
+[10:33:52] EDIT: File changed via Bash — packages/chord/src/catalog.ts
+[10:33:52] EDIT: File changed via Bash — packages/chord/src/ir.ts
+[10:33:52] EDIT: File changed via Bash — packages/chord/src/memory-words.ts
+[10:33:52] EDIT: File changed via Bash — packages/chord/src/parser.ts
+[10:34:33] BUILD: Build passed — cat > /private/tmp/claude-501/s/002459738344/scratchpad/chord2.py <<'E'
+import s
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/analyzer.ts
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/assemble.ts
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/context.ts
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/index.ts
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/analyzer/entity/memory-lines.ts
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/claims-cone-rules.ts
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/claims-cone.ts
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/index.ts
+[10:34:33] EDIT: File changed via Bash — packages/chord/src/memory-questions.ts
+[10:35:11] EDIT: File changed via Bash — packages/branch-tester/src/claims/claim-identity.ts
+[10:35:11] EDIT: File changed via Bash — packages/branch-tester/src/walk/story-walk.ts
+[10:35:11] EDIT: File changed via Bash — packages/character/tests/tick-phases/observe-substep.test.ts
+[10:35:11] EDIT: File changed via Bash — packages/story-loader/src/build/grammar.ts
+[10:35:11] EDIT: File changed via Bash — packages/story-loader/src/build/memory.ts
+[10:35:11] EDIT: File changed via Bash — packages/story-loader/src/build/start.ts
+[10:35:11] EDIT: File changed via Bash — packages/story-loader/src/evaluator.ts
+[10:35:11] EDIT: File changed via Bash — packages/story-loader/src/runtime/dispatch-verbs.ts
+[10:35:11] EDIT: File changed via Bash — packages/story-loader/src/runtime/statements.ts
+[10:35:11] EDIT: File changed via Bash — packages/story-loader/src/select-ids.ts
+[10:35:21] EDIT: File changed via Bash — packages/story-loader/src/build/wiring.ts
+[10:35:55] EDIT: File changed via Bash — packages/story-loader/src/runtime/timers.ts
+[10:35:55] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[10:36:22] BUILD: Build passed — S=/private/tmp/claude-501/s/002459738344/scratchpad; cat > $S/fix1.py <<'E'
+impo
+[10:36:57] TEST: Tests failed — 1 failed 1 failed 42 passed
+[10:36:57] EDIT: File changed via Bash — packages/chord/tests/adr-418-memory-lines.test.ts
+[10:36:57] EDIT: File changed via Bash — packages/chord/tests/entity-line-builders.test.ts
+[10:36:57] EDIT: File changed via Bash — packages/chord/tests/scope-requirements.test.ts
+[10:40:03] BUILD: Build failed — cd /Users/david/repos/sharpee/packages; cat >> story-loader/tests/adr-418-every-
+[10:40:03] EDIT: File changed via Bash — packages/branch-tester/tests/adr-418-memory-in-walks.test.ts
+[10:40:03] EDIT: File changed via Bash — packages/story-loader/tests/adr-418-every-actor-remembers.test.ts
+[10:40:21] TEST: Tests passed — 1 passed 1 passed
+[10:41:06] TEST: Tests passed — 3 passed 70 passed 136 passed 2341 passed 1 passed 14 passed 1 passed 5 passed
+[10:41:06] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser-each-package.test.ts.snap
+[10:41:06] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser-phase-b.test.ts.snap
+[10:41:06] EDIT: File changed via Bash — packages/chord/tests/__snapshots__/parser.test.ts.snap
+[10:41:36] EDIT: File changed via Bash — docs/architecture/chord-grammar-changes.md
+[10:41:36] EDIT: File changed via Bash — docs/work/every-actor-remembers/release-note-entries.md
+[10:41:36] EDIT: File changed via Bash — packages/chord/chord.ebnf
+[10:41:36] EDIT: File changed via Bash — packages/chord/src/version.ts
+[10:41:36] EDIT: File changed via Bash — packages/chord/tests/language-version.test.ts
+[10:42:33] EDIT: File changed via Bash — docs/work/every-actor-remembers/plan.md
+[10:45:23] BUILD: Build passed — cat > /private/tmp/claude-501/s/002459738344/scratchpad/fix2.py <<'E'
+import sys
+[10:49:11] TEST: Tests failed — 283 failed 1035 passed 734 failed 12080 passed
+[10:49:27] TEST: Tests failed — 34 passed 386 passed (exit 1)
+[10:51:02] EDIT: File changed via Bash — docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md
+[10:52:04] BUILD: Build failed — cd /Users/david/repos/sharpee; (bash tools/ide/vendor-toolchain.sh ~/Library/Cac
+[10:56:26] EDIT: File changed via Bash — docs/work/every-actor-remembers/census.md
+[10:57:04] BUILD: Build passed — cd /Users/david/repos/sharpee; mkdir -p website/src/app/chord/guide/characters-a
+[10:57:04] EDIT: File changed via Bash — website/src/app/chord/guide/behavior/conditions/content.mdx
+[10:57:04] EDIT: File changed via Bash — website/src/app/chord/guide/behavior/the-statements/content.mdx
+[10:57:04] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/memory/content.mdx
+[10:57:04] EDIT: File changed via Bash — website/src/app/chord/guide/characters-and-conversation/memory/page.tsx
+[10:57:04] EDIT: File changed via Bash — website/src/app/chord/guide/vocabulary/define-action/content.mdx
+[10:57:04] EDIT: File changed via Bash — website/src/app/chord/guide/world/the-first-visit-description/content.mdx
+[10:57:04] EDIT: File changed via Bash — website/src/app/chord/stdlib/senses/looking-and-examining/content.mdx
+[10:57:04] EDIT: File changed via Bash — website/src/lib/nav.ts
+[10:57:25] EDIT: File changed via Bash — docs/core-concepts/README.md
+[10:57:55] BUILD: Build passed — cat > /private/tmp/claude-501/s/002459738344/scratchpad/adr.py <<'E'
+import sys;
+[10:57:55] EDIT: File changed via Bash — docs/architecture/adrs/INDEX.md
+[10:57:55] EDIT: File changed via Bash — docs/architecture/adrs/adr-379-systems-are-domain-services.md
+[10:57:55] EDIT: File changed via Bash — docs/architecture/adrs/adr-419-portals-are-a-bundled-extension.md
+[10:57:55] EDIT: File changed via Bash — website/public/chord.ebnf
+[10:57:55] EDIT: File changed via Bash — website/public/search-index.json
+[11:00:19] TEST: Tests passed — 3 passed 58 passed
+[11:01:20] EDIT: File changed via Bash — docs/context/session-20261229-0428-every-actor-remembers.md
+[11:02:49] GIT: Git operation — git status --short --untracked-files=all | cut -c4- > .commit-files && cat > .co
+```

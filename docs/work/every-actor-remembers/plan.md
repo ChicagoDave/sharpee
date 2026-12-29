@@ -2,6 +2,7 @@
 
 **Created**: 2026-12-28
 **Plan Status**: ACTIVE
+**Superseded by**: docs/work/chord-elegance/plan.md (2026-12-29, still live — kept resumable; David, session f393d2: "pause that". Phase 11 stays CURRENT, and the elegance plan's last phase hands the pointer back.)
 **Approved**: 2026-12-28, session f2fa54: David, "proceed", to the plan as presented, with the recommended answer to each of the three rulings and the technical readings R1 to R15. His ruling that dead and unconscious actors form no memories was folded into R5 and Phase 3 before that. Each phase that changes `packages/` still needs his go before it starts.
 **Reviewed**: 2026-12-28, session f2fa54, by `plan-review`: no contradiction. It added six decisions to the references, Ruling 4, and coverage in Phases 4, 6, 7, 8 and 10.
 **Reworked**: 2026-12-29, session c44aec, for ADR-418's Amendment 1 (David: "yes, approve Amendment 1 and the listing"). Phases 1 to 4 are DONE and unchanged below. Phases 5 to 8 are new and replace the old Phases 5 to 8. Phases 9 to 11 are corrected to match. "What Amendment 1 changes in this plan" says which rulings and readings no longer apply. David approved the rework the same day: "yes to all, commit the docs and start Phase 5", which also covers deleting `packages/world-model/src/traits/memory/stretches.ts`.

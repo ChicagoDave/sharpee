@@ -1,0 +1,54 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "rope of black smoke"
+        ]
+      },
+      "command": "light lamp",
+      "id": "5cn6oyxt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turn from"
+        ],
+        "states": [
+          "the Descending Stair is smudged"
+        ]
+      },
+      "command": "down",
+      "id": "2ntwujp8",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2zqq1r1y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to meryet",
+      "id": "12tjng75",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask meryet about stars",
+      "id": "1brh6ykx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5axsjnw2",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2amwb5ch",
+  "ordinal": 2,
+  "parent": "4tyis6tm"
+}

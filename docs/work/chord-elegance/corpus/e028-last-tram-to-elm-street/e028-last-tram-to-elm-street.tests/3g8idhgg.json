@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "watch it go"
+        ]
+      },
+      "command": "say the last car",
+      "id": "i31t542x",
+      "type": "turn"
+    }
+  ],
+  "id": "3g8idhgg",
+  "ordinal": 1,
+  "parent": "4w5x0xxj"
+}

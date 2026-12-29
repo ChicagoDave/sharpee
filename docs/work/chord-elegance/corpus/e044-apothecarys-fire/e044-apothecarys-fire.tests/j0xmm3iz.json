@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You may use the Fume Room"
+        ]
+      },
+      "command": "say salt",
+      "id": "5y3vla09",
+      "type": "turn"
+    },
+    {
+      "command": "drop litmus",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop dropper",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop wire",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop splint",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ready cut from the bar"
+        ]
+      },
+      "command": "south",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "some hours in hand"
+        ]
+      },
+      "command": "examine clock",
+      "id": "2qz58swt",
+      "type": "turn"
+    }
+  ],
+  "id": "j0xmm3iz",
+  "ordinal": 0,
+  "parent": "3r6t1j37"
+}

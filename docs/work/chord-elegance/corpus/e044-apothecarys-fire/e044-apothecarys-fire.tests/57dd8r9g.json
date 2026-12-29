@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "low on the right"
+        ]
+      },
+      "command": "put ten on right pan",
+      "id": "8ugd809l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "low on the left"
+        ]
+      },
+      "command": "take ten",
+      "id": "2h1qg25d",
+      "type": "turn"
+    }
+  ],
+  "id": "57dd8r9g",
+  "ordinal": 1,
+  "parent": "54rctspp"
+}

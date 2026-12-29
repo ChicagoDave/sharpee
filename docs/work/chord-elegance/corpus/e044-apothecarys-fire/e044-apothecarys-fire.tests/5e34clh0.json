@@ -1,0 +1,144 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "roaring"
+        ]
+      },
+      "command": "turn up burner",
+      "id": "6d19qczk",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6uhgzyl3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The flask boils over"
+        ]
+      },
+      "command": "wait",
+      "id": "57aslvp2",
+      "type": "turn"
+    },
+    {
+      "command": "turn down burner",
+      "id": "63kdt1mt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn down burner",
+      "id": "94z81cwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The flame goes out"
+        ]
+      },
+      "command": "turn down burner",
+      "id": "4d6qb7wb",
+      "type": "turn"
+    },
+    {
+      "command": "take flask",
+      "id": "554k7po4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop copperas",
+      "id": "1i1wvent",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop ribbed bottle",
+      "id": "5u3sow1n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "46zfu9cr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3pawlhzt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4rsxe43o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4zjh1yds",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tap running"
+        ]
+      },
+      "command": "empty flask",
+      "id": "14oelw2c",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1l39kdxa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3ymrr4pi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "lbgdjjnc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take file",
+      "id": "n7ez3sv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "small bright heap"
+        ],
+        "states": [
+          "the brass filings is loose"
+        ]
+      },
+      "command": "file bar",
+      "id": "52iq14tw",
+      "type": "turn"
+    }
+  ],
+  "id": "5e34clh0",
+  "ordinal": 1,
+  "parent": "2culwtv2"
+}

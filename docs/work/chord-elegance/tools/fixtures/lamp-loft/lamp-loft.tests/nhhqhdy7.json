@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The wind takes the flame"
+        ]
+      },
+      "command": "light lamp",
+      "id": "3dds393d",
+      "type": "turn"
+    }
+  ],
+  "id": "nhhqhdy7",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

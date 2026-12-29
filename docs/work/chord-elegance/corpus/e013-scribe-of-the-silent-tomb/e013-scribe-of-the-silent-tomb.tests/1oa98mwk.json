@@ -1,0 +1,210 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "draws in his legs"
+        ],
+        "states": [
+          "Merneb is softened"
+        ]
+      },
+      "command": "praise merneb",
+      "id": "2ggci9pf",
+      "type": "turn"
+    },
+    {
+      "command": "open mat",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "smells of barley"
+        ]
+      },
+      "command": "north",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "command": "take salt",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the whole valley lies open"
+        ]
+      },
+      "command": "up",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "five children: Huy"
+        ]
+      },
+      "command": "read tally",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pattern ostracon"
+        ]
+      },
+      "command": "search heap",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "command": "take pattern",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lamp",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take strip",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "until the cloth"
+        ],
+        "states": [
+          "the linen strip is salted"
+        ]
+      },
+      "command": "rub salt into strip",
+      "id": "20eaog9n",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it stops me each time"
+        ],
+        "states": [
+          "the offering text is forged"
+        ]
+      },
+      "command": "read offering text",
+      "id": "10lccsha",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Begin with my jar"
+        ]
+      },
+      "command": "talk to khaemwaset",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

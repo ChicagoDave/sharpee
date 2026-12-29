@@ -1,0 +1,10 @@
+{
+  "ending": "midnight-on-elm-street",
+  "puzzles": [
+    { "id": "p1", "title": "Catch the number four", "mechanism": "vehicle", "solve": "four-ridden", "wrong": ["walked", "no-clock", "no-tools"] },
+    { "id": "p2", "title": "Change lines to beat the bridge", "mechanism": "finding-the-way", "solve": "mill-road", "wrong": ["wrong-stop"] },
+    { "id": "p3", "title": "Get the transfer stamped", "mechanism": "trade", "solve": "stamped", "wrong": ["barred-from-nine", "bribe"] },
+    { "id": "p4", "title": "Get the dispatcher to hold the twelve", "mechanism": "persuasion", "solve": "held", "wrong": ["refused", "clock-refused"] },
+    { "id": "p5", "title": "Carry the clock level through the crowd", "mechanism": "weight-and-balance", "solve": "level-case", "wrong": ["jolted", "crooked-light", "crooked-heavy"] }
+  ]
+}

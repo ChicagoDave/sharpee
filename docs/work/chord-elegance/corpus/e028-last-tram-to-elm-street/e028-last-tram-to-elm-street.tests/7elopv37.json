@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "jki6k3tt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "158od0ib",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The clock is not under his arm"
+        ]
+      },
+      "command": "board tram",
+      "id": "40p20urp",
+      "type": "turn"
+    }
+  ],
+  "id": "7elopv37",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

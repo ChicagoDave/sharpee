@@ -1,0 +1,66 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Forty thousand bricks"
+        ]
+      },
+      "command": "go on",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "go on",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "under a railway arch"
+        ],
+        "states": [
+          "player.location = mill-road"
+        ]
+      },
+      "command": "out",
+      "id": "34hfh6j6",
+      "type": "turn"
+    }
+  ],
+  "id": "isejck49",
+  "ordinal": 0,
+  "parent": "32858hoy"
+}

@@ -1,0 +1,103 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A knee cracks"
+        ]
+      },
+      "command": "knock on cabin door",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "command": "open cabin door",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You knock. It is a thing I notice"
+        ]
+      },
+      "command": "aft",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there will be rain in it"
+        ]
+      },
+      "command": "ask captain about the calm",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "would have it to hand"
+        ]
+      },
+      "command": "take cup",
+      "id": "65fxsutn",
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "flat over his mouth"
+        ]
+      },
+      "command": "ask tolly about whistling",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "along one side and then along the other"
+        ]
+      },
+      "command": "ask tolly about the wind",
+      "id": "3ltxnbie",
+      "type": "turn"
+    }
+  ],
+  "id": "216phe2y",
+  "ordinal": 0,
+  "parent": "5kx6hjru"
+}

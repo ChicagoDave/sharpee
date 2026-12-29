@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Those are mine"
+        ],
+        "states": [
+          "Mother Okoro is stiff"
+        ]
+      },
+      "command": "take jars",
+      "id": "4qcy5yxj",
+      "type": "turn"
+    }
+  ],
+  "id": "42si2bp5",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

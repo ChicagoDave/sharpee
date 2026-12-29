@@ -1,0 +1,89 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "shaking with cold"
+        ],
+        "states": [
+          "Jory is heartened"
+        ]
+      },
+      "command": "comfort jory",
+      "id": "3peyh2lh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something"
+        ]
+      },
+      "command": "comfort jory",
+      "id": "5aroqw17",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "empty mug"
+        ]
+      },
+      "command": "give mug to jory",
+      "id": "4nypcl33",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "26nn67wt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "9yxzesmd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fill mug",
+      "id": "5acqdnzw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1id5dfjk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "30v3q9m8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shoulders come down"
+        ],
+        "states": [
+          "Jory is calm"
+        ]
+      },
+      "command": "give mug to jory",
+      "id": "10zv7btp",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5ourso7b",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1ykdjt7u",
+  "ordinal": 2,
+  "parent": "4n3ste3z"
+}

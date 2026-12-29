@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "he has"
+        ]
+      },
+      "command": "name the knife bearer",
+      "id": "1e0fvldu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "without a greeting"
+        ]
+      },
+      "command": "open gate",
+      "id": "42cvttdc",
+      "type": "turn"
+    }
+  ],
+  "id": "30xwixs6",
+  "ordinal": 1,
+  "parent": "3k4xcet9"
+}

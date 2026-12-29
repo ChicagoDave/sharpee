@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "3qvwqsef",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "57l6icjp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "62xvw7oq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He would stand on that step"
+        ],
+        "states": [
+          "the wedding photograph is shared"
+        ]
+      },
+      "command": "show photograph to hester",
+      "id": "3dzzia22",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I keep hearing it"
+        ]
+      },
+      "command": "ask hester about the evening",
+      "id": "5ixdxats",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never find anything again"
+        ]
+      },
+      "command": "ask hester about edmund",
+      "id": "5pt1rw8k",
+      "type": "turn"
+    }
+  ],
+  "id": "65xepmzk",
+  "ordinal": 1,
+  "parent": "2tps4x3c"
+}

@@ -1,0 +1,260 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A curse does not pull a bung"
+        ]
+      },
+      "command": "show tally book to pratt",
+      "id": "6dceogh0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have seen that"
+        ]
+      },
+      "command": "show tally book to pratt",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Pratt opens his hand"
+        ],
+        "states": [
+          "the story is searching"
+        ]
+      },
+      "command": "show log to pratt",
+      "id": "1cy0dyvv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a shipmate's water"
+        ]
+      },
+      "command": "accuse pratt",
+      "id": "jblzzrvh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Look at my corks"
+        ]
+      },
+      "command": "accuse okoro",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "say anything else on an open deck"
+        ]
+      },
+      "command": "accuse captain",
+      "id": "4xz0ac53",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "knock on cabin door",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You knock"
+        ]
+      },
+      "command": "aft",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She was four"
+        ],
+        "states": [
+          "the story is confessed"
+        ]
+      },
+      "command": "accuse captain",
+      "id": "4ciqmvxx",
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock locker door with brass key",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open locker door",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take awning",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "from rail to rail"
+        ]
+      },
+      "command": "spread awning",
+      "id": "27bm8twh",
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take breaker",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop breaker",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "water talking along the hull"
+        ],
+        "states": [
+          "the story is blowing"
+        ]
+      },
+      "command": "ask tolly to whistle",
+      "id": "f2p2xxjl",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "oyqd4tgj",
+  "ordinal": 0,
+  "parent": "137pkmc0"
+}

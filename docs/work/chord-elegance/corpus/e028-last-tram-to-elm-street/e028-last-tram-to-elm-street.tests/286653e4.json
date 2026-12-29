@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It hangs crooked"
+        ]
+      },
+      "command": "east",
+      "id": "8rohgove",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "runs to the right"
+        ]
+      },
+      "command": "x level",
+      "id": "1d20dox4",
+      "type": "turn"
+    },
+    {
+      "command": "put iron in case",
+      "id": "58m2uvtg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "runs to the left"
+        ]
+      },
+      "command": "x level",
+      "id": "1ivxmxvd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It hangs crooked"
+        ]
+      },
+      "command": "east",
+      "id": "46xu7v3r",
+      "type": "turn"
+    }
+  ],
+  "id": "286653e4",
+  "ordinal": 1,
+  "parent": "5tk5so0u"
+}

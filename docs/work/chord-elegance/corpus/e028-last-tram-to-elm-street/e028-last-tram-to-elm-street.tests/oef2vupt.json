@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "everybody has a ticket"
+        ]
+      },
+      "command": "board tram",
+      "id": "1zi5c1ut",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mind the step"
+        ]
+      },
+      "command": "talk to moss",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "finish on it"
+        ]
+      },
+      "command": "ask moss about his last shift",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goose"
+        ]
+      },
+      "command": "ask moss about the trams",
+      "id": "1y79amhr",
+      "type": "turn"
+    }
+  ],
+  "id": "oef2vupt",
+  "ordinal": 0,
+  "parent": "1s4tu2kp"
+}

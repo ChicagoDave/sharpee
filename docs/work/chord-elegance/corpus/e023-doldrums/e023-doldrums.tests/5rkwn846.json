@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "hard to port",
+      "id": "5dr6r7z9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port 45",
+      "id": "46e6w38w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She must bear away"
+        ]
+      },
+      "command": "ahead",
+      "id": "3tj6ri3w",
+      "type": "turn"
+    }
+  ],
+  "id": "5rkwn846",
+  "ordinal": 1,
+  "parent": "oyqd4tgj"
+}

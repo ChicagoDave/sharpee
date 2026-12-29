@@ -1,0 +1,97 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "under a very nice stone"
+        ]
+      },
+      "command": "taste square bottle",
+      "id": "4jquf56q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We do not taste reagents"
+        ]
+      },
+      "command": "smell tall bottle",
+      "id": "5g0vxkhv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "until they have names"
+        ]
+      },
+      "command": "take square bottle",
+      "id": "4t4g6zmz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing without a label"
+        ]
+      },
+      "command": "ask roth about unlabelled bottles",
+      "id": "1ytv3nv9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Five bottles, five labels"
+        ]
+      },
+      "command": "ask roth about bottles",
+      "id": "2mt82p4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have had my rule"
+        ]
+      },
+      "command": "ask roth about bottles",
+      "id": "25rjtfv6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Never the tongue"
+        ]
+      },
+      "command": "ask roth about tests",
+      "id": "5m4vlyxt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "arrived with help"
+        ]
+      },
+      "command": "ask roth about quarles",
+      "id": "zzc3ix6h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not yet"
+        ]
+      },
+      "command": "north",
+      "id": "46p7j9rc",
+      "type": "turn"
+    }
+  ],
+  "id": "30r18qjs",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

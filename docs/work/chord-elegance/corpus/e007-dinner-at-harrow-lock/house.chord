@@ -1,0 +1,312 @@
+## The house: ground floor, landing and attic.
+
+create the House
+  a region
+
+create the front door
+  a door, singular, openable, starts open
+
+  Green paint and a brass letter plate. It has stood open since they found
+  him, as if somebody else might come.
+
+create the Hall
+  a room
+  in the House
+  west to the Parlour
+  east to the Dining Room
+  northwest to the Office
+  north to the Kitchen
+  up to the Landing
+
+  A narrow hall with a tall clock and a brass gong. The parlour is west,
+  the dining room east, the keeper's office northwest and the kitchen
+  north. The stairs go up.
+
+create the tall clock aka clock
+  a thing, singular, scenery
+  in the Hall
+
+  It keeps railway time. Mrs Vane sees to it herself, and it has not lost a
+  minute in eleven years.
+
+create the brass gong aka gong
+  a thing, singular, scenery, soundable
+  in the Hall
+
+  It calls the house to table. Whoever hears it comes.
+
+create the stairs
+  a thing, plural, scenery
+  in the Hall and the Landing
+
+  Thirteen of them, with brass rods.
+
+create the Parlour
+  a room
+  in the House
+
+  A good fire, two wing chairs and a small table between them. The room
+  faces the water, and the curtains are drawn. The hall is east.
+
+create the wing chairs aka chairs, chair
+  a thing, plural, scenery
+  in the Parlour
+
+  One is dented by the doctor. The other has a cushion that nobody has
+  disturbed.
+
+create the curtains
+  a thing, plural, scenery
+  in the Parlour
+
+  Drawn close. Anyone in here could say what the evening looked like, and
+  nobody could say they were wrong.
+
+create the small table aka table
+  a supporter, singular, scenery
+  in the Parlour
+
+  Just the height for a cup.
+
+create the coffee cup aka cup, coffee
+  a thing, singular
+  on the small table
+
+  Full to the brim, stone cold, with a skin on it. Nobody has taken so much
+  as a sip.
+
+create the Dining Room
+  a room
+  in the House
+
+  The table is still laid for six. The candles have burned down an inch
+  since the cheese, and nobody has thought to snuff them. The hall is west.
+
+create the long table aka table, napkin, places
+  a supporter, singular, scenery
+  in the Dining Room
+
+  Six places. The one at the head has its napkin folded.
+
+create the candles
+  a thing, plural, scenery
+  in the Dining Room
+
+  Good wax ones. It was meant to be an occasion.
+
+create the Office
+  a room
+  in the House
+
+  The keeper's office is a desk, a stool and a wall. On the wall is the
+  passage board, five brass pegs in a column, where he hung a card for each
+  boat in the order it came through. The hall is southeast.
+
+create the passage board aka board, pegs, column
+  a supporter, singular, scenery
+  in the Office
+  states: jumbled, settled
+
+  Five brass pegs, one under another, and a painted line at the top:
+  FIRST THINGS FIRST.
+
+create the first peg
+  a supporter, singular, scenery
+  in the Office
+  holds 1
+
+  A brass peg, the first from the top.
+
+create the second peg
+  a supporter, singular, scenery
+  in the Office
+  holds 1
+
+  A brass peg, the second from the top.
+
+create the third peg
+  a supporter, singular, scenery
+  in the Office
+  holds 1
+
+  A brass peg, the third from the top.
+
+create the fourth peg
+  a supporter, singular, scenery
+  in the Office
+  holds 1
+
+  A brass peg, the fourth from the top.
+
+create the fifth peg
+  a supporter, singular, scenery
+  in the Office
+  holds 1
+
+  A brass peg, the fifth from the top.
+
+create the keepers desk aka desk, stool
+  a thing, singular, scenery
+  in the Office
+
+  A plain desk with a book chained to it.
+
+create the lock book aka book
+  a thing, singular, scenery, readable with text "Nov. 9. Dr A., one crate, marked LINEN. It clinks. The third since September. I shall write to the Company on Friday, and I shall tell him so to his face first, which is only fair."
+  in the Office
+
+  The keeper's record of every boat and every parcel. The last entry is in
+  the same round hand as the rest.
+
+create the Kitchen
+  a room
+  in the House
+  east to the Scullery
+  north to the Yard
+
+  A long scrubbed kitchen with a range at one end and a window at the
+  other. The window looks on the yard. The scullery is east, the yard door
+  north and the hall south.
+
+create the range
+  a thing, singular, scenery
+  in the Kitchen
+
+  Banked for the night. A pan of cocoa keeps hot at the back of it.
+
+create the tin mug aka mug
+  a thing, singular, fillable
+  in the Kitchen
+  states, reversible: empty, filled
+  counter heat between 0 and 16
+
+  A big enamelled mug.
+
+  phrase detail while the tin mug is filled and the tin mug's heat is at least 9:
+    The cocoa in it is steaming.
+  phrase detail while the tin mug is filled and the tin mug's heat is at least 1 and the tin mug's heat is less than 9:
+    The cocoa in it is just warm.
+  phrase detail while the tin mug is filled and the tin mug's heat is 0:
+    The cocoa in it has gone cold.
+
+  on every turn while the tin mug is filled and the tin mug's heat is at least 1
+    lower the tin mug's heat by 1
+  end on
+
+create the pan of cocoa aka pan, cocoa
+  a thing, singular of pans of cocoa, scenery
+  in the Kitchen
+
+  Nan made enough for an army and nobody wanted any. There is a mug's worth
+  in it whenever you like.
+
+create the kitchen window aka window
+  a thing, singular, scenery
+  in the Kitchen
+
+  Through it you can see the yard lamp, a yellow smear, and whatever
+  happens to walk under it.
+
+create the Scullery
+  a room
+  in the House
+
+  A stone sink, a row of boots and a row of key hooks, each with its
+  label. The kitchen is west.
+
+create the row of hooks aka hooks, hook, labels, label
+  a thing, singular of rows of hooks, scenery
+  in the Scullery
+
+  PANTRY. OFFICE. COAL. WASH HOUSE. STABLE. The hook marked COAL is empty.
+
+  phrase detail while the coal shed key is in the Scullery:
+    There is a key on the one marked STABLE, and the stable has no lock.
+
+create the coal shed key aka coal key
+  a thing, singular
+  in the Scullery
+  states: ordinary, proven
+
+  A plain iron key stamped with the Company's number. The same number is
+  stamped on half the locks on this canal. It is wet, and there is coal dust
+  in the wards.
+
+create the stone sink aka sink, boots
+  a thing, singular, scenery
+  in the Scullery
+
+  Everything has been washed up. Nan does not let a death keep her from the
+  plates.
+
+create the Landing
+  a room
+  in the House
+  west to the Widows Room
+  east to the Guest Room
+  up to the Attic
+
+  A square of carpet and a night light. Mrs Vane's room is west, the guest
+  room is east, and a stair like a ladder goes up to the attic.
+
+create the night light
+  a thing, singular, scenery
+  in the Landing
+
+  A wick floating in a saucer of oil.
+
+create the Widows Room
+  a room
+  in the House
+  room name:
+    Widow's Room
+
+  Two beds pushed together, one of them turned down. A photograph stands on
+  the chest of drawers. The landing is east.
+
+create the pair of beds aka beds, bed
+  a thing, singular of pairs of beds, scenery
+  in the Widows Room
+
+  Nan turned one of them down at half past eight, for him.
+
+create the chest of drawers aka drawers, chest
+  a supporter, singular of chests of drawers, scenery
+  in the Widows Room
+
+  Everything on it is square with the edge.
+
+create the wedding photograph aka photograph, photo, picture
+  a thing, singular
+  on the chest of drawers
+  states: kept, shared
+
+  Hester and Edmund Vane on the chapel steps, 1911. He is standing on the
+  step above hers, in a tall hat, and he still does not come up to her
+  shoulder.
+
+create the Guest Room
+  a room
+  in the House
+
+  The doctor's bag stands on the bed, strapped. He has not unpacked, or he
+  has packed again. The landing is west.
+
+create the doctors bag aka bag, doctor's bag
+  a thing, singular, scenery
+  in the Guest Room
+
+  Strapped and locked. It smells of violets.
+
+create the Attic
+  a room
+  in the House
+
+  Nan's room, under the slates: a bed, a candle and a very good view of
+  nothing. The landing is down.
+
+create the narrow bed aka bed, candle
+  a thing, singular, scenery
+  in the Attic
+
+  Made so tightly that a coin would bounce on it.

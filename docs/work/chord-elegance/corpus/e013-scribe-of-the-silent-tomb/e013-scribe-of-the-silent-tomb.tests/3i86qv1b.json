@@ -1,0 +1,106 @@
+{
+  "cards": [
+    {
+      "command": "name the wakeful one",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "name the knife bearer",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "draws the"
+        ],
+        "states": [
+          "the cedar gate is open"
+        ]
+      },
+      "command": "name shadows",
+      "id": "2kqga9qh",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to nebnefer",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sides of my feet"
+        ]
+      },
+      "command": "north",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turn about"
+        ]
+      },
+      "command": "read sand text",
+      "id": "5bdw37ik",
+      "type": "turn"
+    },
+    {
+      "command": "tap east bed",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3i86qv1b",
+  "ordinal": 0,
+  "parent": "1x3r5ium"
+}

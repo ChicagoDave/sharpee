@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "4bizcwli",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2l4r89tp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say goodbye to wilf",
+      "id": "6dnq8bd3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to wilf",
+      "id": "3srleb9n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "pfye08z3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "25ztcvjv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "55hhc0fc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4fave9de",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "xj5yl9z8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to wilf",
+      "id": "51jqub15",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4ysbqfmo",
+  "ordinal": 2,
+  "parent": "32858hoy"
+}

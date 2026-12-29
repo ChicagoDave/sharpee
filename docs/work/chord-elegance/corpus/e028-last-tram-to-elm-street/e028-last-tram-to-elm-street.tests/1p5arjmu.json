@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "drop tool roll",
+      "id": "4cd6u90p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tool roll since he was an apprentice"
+        ]
+      },
+      "command": "board tram",
+      "id": "4t1y2qkd",
+      "type": "turn"
+    }
+  ],
+  "id": "1p5arjmu",
+  "ordinal": 2,
+  "parent": "5kx6hjru"
+}

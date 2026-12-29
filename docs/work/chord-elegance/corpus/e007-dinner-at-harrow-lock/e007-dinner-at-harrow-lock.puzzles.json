@@ -1,0 +1,10 @@
+{
+  "ending": "the-fog-lifts",
+  "puzzles": [
+    { "id": "p1", "title": "Find out who saw whom", "mechanism": "a-persons-memory", "solve": "all-heard", "wrong": ["hester-unseen"] },
+    { "id": "p2", "title": "Show the coat was worn by someone else", "mechanism": "evidence", "solve": "coat-solved", "wrong": ["photo-alone", "coat-alone"] },
+    { "id": "p3", "title": "Work out how the wash house was locked", "mechanism": "key-and-lock", "solve": "door-solved", "wrong": ["wrong-key"] },
+    { "id": "p4", "title": "Calm the lock boy", "mechanism": "persuasion", "solve": "jory-solved", "wrong": ["jory-bolted", "comfort-first", "cold-mug"] },
+    { "id": "p5", "title": "Put the evening in order", "mechanism": "ordering", "solve": "board-solved", "wrong": ["board-wrong"] }
+  ]
+}
