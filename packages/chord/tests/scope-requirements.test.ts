@@ -24,6 +24,7 @@ describe('scope-constraint requirement words (ADR-271 D1)', () => {
       reachable: 'touchable',
       visible: 'visible',
       held: 'carried',
+      remembered: 'remembered',
     });
   });
 

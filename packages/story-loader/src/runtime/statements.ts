@@ -20,7 +20,8 @@ import type { ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, type Choice, type ISound } from '@sharpee/if-domain';
 import { killPlayer } from '@sharpee/stdlib';
 import { directionOfWord } from '../direction-words.js';
-import { type CharacterModelTrait, type ConfidenceWord, type FactSource, type IFEntity, isAboardVehicle, sendVehicle, setExpanseVisibility, setExpanseWind, setSails, startVehicle, stopVehicle, TraitType, VEHICLE_EVENT_TYPES, VEHICLE_REPORT_MESSAGES, VehicleTrait, WearableBehavior, type WearableTrait, WorldModel } from '@sharpee/world-model';
+import { type CharacterModelTrait, type ConfidenceWord, type FactSource, type IFEntity, isAboardVehicle, MemoryBehavior, sendVehicle, setExpanseVisibility, setExpanseWind, setSails, startVehicle, stopVehicle, TraitType, VEHICLE_EVENT_TYPES, VEHICLE_REPORT_MESSAGES, VehicleTrait, WearableBehavior, type WearableTrait, WorldModel } from '@sharpee/world-model';
+import { wireMemoryOfPlayer } from '../build/memory.js';
 import { DecisionLedger } from '../decisions.js';
 import { LoadError } from '../errors.js';
 import { EVENT_TRIGGERS } from '../event-contract.js';
@@ -28,6 +29,12 @@ import { translateEventId } from '../event-id-map.js';
 import { PLATFORM_STATE_WRITES, type PlatformStateWrite } from '../platform-state-writes.js';
 import { CHORD_GONE_PREFIX, CHORD_STATE_PREFIX, CHORD_STORY_STATE_KEY, CHORD_VISITED_PREFIX, counterKey, selectOccurrenceKey } from '../state-keys.js';
 import { ExecContext, RefusalVeto, MOVE_ARRIVAL_DEPTH_CAP, type RuntimeCore } from './core.js';
+
+/** Whether a statement, or one inside it, is `change the player to`. */
+function saysWhoThePlayerIs(node: object): boolean {
+  if ('kind' in node && node.kind === 'change-player') return true;
+  return Object.values(node).some((child) => typeof child === 'object' && child !== null && saysWhoThePlayerIs(child));
+}
 
 export class StatementsSection {
   constructor(private readonly core: RuntimeCore) {}
@@ -53,10 +60,36 @@ export class StatementsSection {
     try {
       // A story-owned context: no owner entity, so `it` is unbound — the same
       // shape a story-owned daemon body runs in.
-      return this.execStatements(block.body, { world });
+      // The last line that says who the player is comes first, with all
+      // before it, so that a memory of the player (ADR-418) is of whoever
+      // begins as the player and the rest of the block finds it given.
+      const settled = block.body.map(saysWhoThePlayerIs).lastIndexOf(true) + 1;
+      const events = this.execStatements(block.body.slice(0, settled), { world });
+      if (world.hasPlayerCharacter) wireMemoryOfPlayer(this.core.ir, world);
+      return [...events, ...this.execStatements(block.body.slice(settled), { world })];
     } finally {
       this.core.inStartBlock = false;
     }
+  }
+
+  /**
+   * One memory statement (ADR-418 A2 to A4), through the memory behavior.
+   *
+   * @returns the event of the change, which has no message; none when nothing changed
+   * @throws LoadError when the one named is not a person
+   */
+  private changeMemory(stmt: Extract<IRStatement, { kind: 'remember' | 'forget' | 'set-remembering' }>, ctx: ExecContext): ISemanticEvent[] {
+    const { world } = ctx;
+    const person = world.getEntity(this.core.evaluator.entityValue(stmt.person, ctx));
+    if (!person?.has(TraitType.ACTOR)) throw new LoadError(`\`${person?.name}\` is not a person, and only a person remembers.`, stmt.span);
+    if (stmt.kind === 'set-remembering') {
+      if (stmt.to === 'stopped') return MemoryBehavior.stopRemembering(person);
+      if (stmt.to === 'as-usual') return MemoryBehavior.startRemembering(person);
+      return MemoryBehavior.rememberFor(person, stmt.to);
+    }
+    if (stmt.subject === null) return stmt.kind === 'remember' ? MemoryBehavior.rememberEverything(person, world) : MemoryBehavior.forgetEverything(person);
+    const subject = this.core.evaluator.entityValue(stmt.subject, ctx);
+    return stmt.kind === 'remember' ? MemoryBehavior.remember(person, subject, world) : MemoryBehavior.forget(person, subject);
   }
 
   execStatements(
@@ -275,6 +308,18 @@ export class StatementsSection {
             if (!model.knows(stmt.topic)) {
               model.addFact(stmt.topic, stmt.source as FactSource, stmt.confidence as ConfidenceWord, this.core.dialogueTurn(ctx.world));
             }
+          }
+          break;
+        }
+        case 'remember':
+        case 'forget':
+        case 'set-remembering': {
+          // The events wait in the act buffer, because a mutations pass drops
+          // what it returns. The start block runs before any turn, so its
+          // change is how the person is when the story begins.
+          if (phase !== 'reports' && holds) {
+            const changed = this.changeMemory(stmt, ctx);
+            if (!this.core.inStartBlock) this.core.pendingActEvents.push(...changed);
           }
           break;
         }

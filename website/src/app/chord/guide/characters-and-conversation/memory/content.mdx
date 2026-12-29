@@ -1,0 +1,220 @@
+Everyone in a story remembers the things, people and rooms they come
+across. You write nothing for this: at the end of each turn, each person
+who is alive and awake remembers what they can see, hear or smell, and what
+they have touched. A memory lasts for good unless you say otherwise.
+
+This page covers what you can do with those memories: ask about them in a
+condition, give them, take them away, and make someone forgetful.
+
+## Asking what someone remembers
+
+```chord
+create the gate
+  a thing, singular, scenery
+  in the Yard
+
+  An iron gate.
+
+  on the player examining
+    phrase gate-plain when not the player has seen the brass key
+    phrase gate-keyhole when the player has seen the brass key
+    phrase hobb-winks when Hobb remembers the brass key
+  end on
+```
+
+- **`<person> remembers <subject>`** is true while the person has the
+  memory, however they came by it.
+- **`<person> has seen <subject>`** is true when they remember it and have
+  seen it. A thing they only heard, or only know because you gave them the
+  memory, does not count.
+- **`<person> has examined <subject>`** is true when they remember it and
+  have examined it.
+
+The subject is a thing, a person or a room. To ask the opposite, put `not`
+in front of the whole condition, as the first line of the clause does. `the
+player has not seen the brass key` is an error (`parse.has-not-seen`).
+
+A memory forms at the end of the turn. So in the turn the player first walks
+into a room, `has seen` is still false for the things in it.
+
+`has seen` asks about the past. For what someone can see at this moment, use
+[`can see`](/chord/guide/behavior/conditions).
+
+## A memory from before the story
+
+A `remembers` line in a person's block gives them a memory they already have
+when the story begins:
+
+```chord
+create Ann
+  a person, proper
+  playable
+  pronouns she
+  starts in the Yard
+  remembers the brass key
+
+  You.
+```
+
+Ann remembers the key, and she has not seen it. Write one line for each
+thing, person or room. Any person can have these lines. They need no
+`mood`, `knows` or other character line.
+
+## Making someone forgetful
+
+`remembers for <n> turns` says how long a person's memories last, counted
+from the last turn they perceived the thing:
+
+```chord
+create Hobb
+  a person, proper
+  pronouns he
+  in the Yard
+  remembers for 12 turns
+
+  The cooper.
+```
+
+Once more than twelve turns have passed since Hobb last saw the key, he no
+longer remembers it. Seeing
+it again starts a new memory. A memory you gave him, by a `remembers` line
+or a statement, never fades.
+
+There is no setting for the whole story. If everyone is forgetful, each
+person has the line.
+
+When the forgetful person is the player's character, tell the player. The
+platform prints nothing when a memory fades, so say it in the character's
+description or in an `on every turn` clause. And take care that a memory the
+player needs does not fade. Sharpee's author puts it this way: "we'd strongly
+recommend no fading memory blocks game completion, but that's the author's
+call".
+
+## Changing a memory during play
+
+Five statements change what a person remembers. None of them prints
+anything.
+
+- **`make <person> remember <subject>`** gives them a memory. If they had
+  forgotten the thing, it brings the old memory back with everything in it,
+  so `has seen` is true again.
+- **`make <person> forget <subject>`** takes a memory away.
+- **`make <person> stop remembering`** lets nothing new in. They keep what
+  they have. While it lasts, they also learn nothing from what they
+  witness.
+- **`make <person> remember for <n> turns`** makes each of their memories
+  last that long. It also starts them again if they had stopped.
+- **`make <person> start remembering`** puts them back to normal: the length
+  on their own `remembers for` line, or for good without one.
+
+`remember` and `forget` also take `everything`. `make Ann remember
+everything` brings back all she has forgotten and all that has faded.
+
+A knock on the head uses two of them:
+
+```chord
+create the loose slate
+  a thing, singular
+  in the Yard
+
+  A slate that has slipped from the roof.
+
+  after the player taking
+    make Ann stop remembering
+    start Ann's recovering
+    phrase struck
+  end after
+
+define timer recovering for Ann
+  ache
+    Your head is clearing.
+end timer
+```
+
+Ann's block then ends it:
+
+```chord
+  when recovering expires
+    make Ann start remembering
+    phrase cleared
+  end when
+```
+
+What Ann saw in between was never remembered, so nothing brings it back.
+
+Someone who forgets a thing that is still in front of them remembers it
+again at the end of the turn. To make it stay forgotten, move it out of
+sight or have them stop remembering first.
+
+A statement does what it says, and Chord does not check whether the player
+can still finish. That is for you to test.
+
+## A command that takes something out of sight
+
+In a [`define action`](/chord/guide/vocabulary/define-action), `must be
+remembered` lets the player name a thing their character remembers, wherever
+it is now:
+
+```chord
+define action fetching
+  grammar
+    fetch the subject
+  the subject must be remembered
+  phrase sent-for
+```
+
+`fetch key` works in the Yard while the key is in the Cellar. For something
+the character does not remember, the player gets the usual refusal, such as
+"You can't see any bucket here."
+
+## The REMEMBER command
+
+Players have a `remember` command. It reads the memory of the character they
+are playing, and it takes a turn.
+
+| The player types | The reply |
+|---|---|
+| `remember` | "What do you want to remember: places, things, or people?" It names only the lists that have something in them. With none, "Nothing comes to mind." |
+| `remember places`, `remember things`, `remember people` | A list, such as "You remember a brass key and a loose slate." With nothing to list, "Nothing like that comes to mind." |
+| `remember the brass key` | "You remember the brass key." |
+| `remember` and something the character does not remember | "You don't remember any such thing." |
+
+Scenery is left out of `remember things` until the character has examined
+it.
+
+To give a thing its own text, write a clause on it. The clause's text takes
+the place of "You remember the brass key."
+
+```chord
+create the brass key
+  a thing, singular
+  in the Cellar
+
+  A brass key with a worn bow.
+
+  on the player remembering
+    phrase key-unseen when not the player has seen the brass key
+    phrase key-seen when the player has seen the brass key
+  end on
+```
+
+`on Ann remembering` gives text for one character only. A person or a room
+can have the clause as well. Every line in the table can be reworded with
+`override message`; their names are in the
+[standard library reference](/chord/stdlib/reference).
+
+## Memory and knowledge
+
+Memory is of things, people and rooms. That something *happened* is
+[knowledge](/chord/guide/characters-and-conversation/feelings-and-knowledge),
+which is about topics. An event you raise with `emit` is not remembered by
+anyone. If Hobb should be able to talk about the accident, write `make Hobb
+know the accident`.
+
+## First visits
+
+A room's [first-visit
+description](/chord/guide/world/the-first-visit-description) goes by the
+memory of whoever is playing. When the player changes to a character who has
+not been in a room, they see its `first time` text, and so does a character
+who has forgotten the room.

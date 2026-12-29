@@ -56,6 +56,7 @@ import { requireEntity } from '../identity.js';
 import { CHORD_STATE_PREFIX, counterKey } from '../state-keys.js';
 import { wireAdmits } from './admittance.js';
 import type { BuildContext, DeadlyExitRecord } from './context.js';
+import { wireMemory } from './memory.js';
 import { compileDescriptionSnippets } from './snippets.js';
 import { wireExpanse, wireOutsideExits, wireVehicle } from './vehicles.js';
 
@@ -118,6 +119,7 @@ export function wireEntity(story: BuildContext, world: WorldModel, author: Autho
   for (const carriedIrId of irEntity.carries ?? []) {
     author.moveEntity(requireEntity(world, carriedIrId, irEntity).id, entity.id);
   }
+  wireMemory(world, irEntity, entity);
   for (const wornIrId of irEntity.wears ?? []) {
     const worn = requireEntity(world, wornIrId, irEntity);
     author.moveEntity(worn.id, entity.id);

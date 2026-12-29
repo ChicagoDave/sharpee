@@ -121,7 +121,7 @@ describe('the observe sub-step over what each NPC perceived', () => {
     expect(trait.knows('the player harmed')).toBe(true);
   });
 
-  it('an NPC who is not witnessing is moved by an act and learns no topic from it, until they witness again (ADR-418 D10)', () => {
+  it('an NPC who has stopped remembering is moved by an act and learns no topic from it, until they start again (ADR-418 A3)', () => {
     const cook = npcIn(world, 'Cook', kitchen, true);
     const maid = npcIn(world, 'Maid', kitchen, true);
     const [cooks, maids] = [cook, maid].map((npc) => npc.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait);

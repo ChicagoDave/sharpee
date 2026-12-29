@@ -108,6 +108,8 @@ import {
   MoveStmt,
   WearStmt,
   KnowStmt,
+  RememberStmt,
+  SetRememberingStmt,
   SlotTypeDecl,
   RemoveStmt,
   MustRequirement,
@@ -205,6 +207,7 @@ import { OPENING_ROUTINE_NAMES, isOpeningRoutineName } from './ast.js';
 import { PRONOUN_CASES, STARTS_STATE_PAIRINGS, TAILED_EVENT_VERBS } from './catalog.js';
 import { DiagnosticBag } from './diagnostics.js';
 import { removedFormMessage } from './removed-forms.js';
+import type { Remembering } from './memory-words.js';
 import { PRIORITIES_SENTENCE, interruptsOnePersonMessage, isEveryoneWord, isPriorityWord } from './who-speaks-words.js';
 import { levenshtein } from './edit-distance.js';
 import { lex, Line, Token } from './lexer.js';
@@ -291,8 +294,9 @@ const ORDINALS: Record<string, number> = {
 /** Words that terminate a noun phrase in condition/statement positions. */
 // `feels`/`knows` joined for the ADR-310 D13 interior-state predicates;
 // `was` joined for the ADR-320 D9 `was discussed` predicate (frozen 2026-08-17).
+// `remembers` joined for ADR-418's memory condition.
 // `are` joins the stops for ADR-375 D7's `<vehicle>'s sails are <setting>`: a name read as a condition's subject ends at it.
-const PHRASE_STOPS = new Set(['is', 'are', 'has', 'holds', 'wears', 'can', 'feels', 'knows', 'was', 'and', 'or', 'then', 'to', 'while', 'with']);
+const PHRASE_STOPS = new Set(['is', 'are', 'has', 'holds', 'wears', 'can', 'feels', 'knows', 'remembers', 'was', 'and', 'or', 'then', 'to', 'while', 'with']);
 /** Stop words ending an emit-payload value expression (ADR-216). */
 const EMIT_VALUE_STOPS = new Set(['and', 'when']);
 /**
@@ -566,6 +570,8 @@ function newCreateDecl(name: NameRef, span: Span): CreateDecl {
     goals: [],
     influences: [],
     resists: [],
+    remembersFor: [],
+    remembers: [],
     interrupts: [],
     temperaments: [],
     nevers: [],
@@ -2774,6 +2780,12 @@ class Parser {
         cur.matchWord('knows');
         const k = this.parseKnowsTail(cur, line);
         if (k) decl.knows.push(k);
+      } else if (word === 'remembers') {
+        // ADR-418 A2: `remembers for <n> turns`, or `remembers <subject>`.
+        // `for` is read before a name.
+        this.pos++;
+        cur.matchWord('remembers');
+        this.parseRemembersTail(cur, line, decl);
       } else if (word === 'thinks') {
         // ADR-310 D14: `thinks <fact> is <value>[, <slot>]…`.
         this.pos++;
@@ -3822,6 +3834,57 @@ class Parser {
       this.diagnostics.error('parse.knows-trailing', `Unexpected trailing text in the \`knows\` line: \`${c.peek()!.text}\`.`, c.restSpan());
     }
     return { topic, slots, span: lineSpan(line) };
+  }
+
+  /**
+   * Tail of a `remembers` line (ADR-418 A2), written into `decl`: the length
+   * a person's memories last, or one memory from before the story. Whether
+   * the block is a person's, and what the name means, are the analyzer's.
+   */
+  private parseRemembersTail(c: Cursor, line: Line, decl: CreateDecl): void {
+    if (c.isWord('for')) {
+      const turns = this.parseMemoryLength(c, 'remembers');
+      if (turns === null) return;
+      decl.remembersFor.push({ turns, span: lineSpan(line) });
+    } else {
+      const subject = this.parseNameRef(c, () => false);
+      if (subject.words.length === 0) {
+        this.reportMemorySubject('remembers', c);
+        return;
+      }
+      decl.remembers.push({ subject, span: lineSpan(line) });
+    }
+    if (!c.atEnd()) {
+      this.diagnostics.error('parse.remembers-trailing', `Unexpected words at the end of the \`remembers\` line: \`${restText(c)}\`.`, c.restSpan());
+    }
+  }
+
+  /**
+   * `for <n> turns` (ADR-418 A2), with the cursor on `for`.
+   * @param c the cursor, moved past the length when there is one
+   * @param verb the word before `for`, for the message
+   * @returns the number of turns, or null after reporting
+   */
+  private parseMemoryLength(c: Cursor, verb: 'remembers' | 'remember'): number | null {
+    c.next();
+    const count = c.peek();
+    const turns = count?.kind === 'number' ? Number(count.text) : NaN;
+    if (!Number.isInteger(turns) || turns < 1 || !(c.isWord('turns', 1) || c.isWord('turn', 1))) {
+      this.diagnostics.error(
+        'parse.memory-length',
+        `Expected a whole number of turns, 1 or more, after \`${verb} for\`, as in \`${verb} for 12 turns\`.`,
+        c.restSpan(),
+      );
+      return null;
+    }
+    c.next();
+    c.next();
+    return turns;
+  }
+
+  /** Reports a memory form that names nothing to remember. */
+  private reportMemorySubject(after: string, c: Cursor): void {
+    this.diagnostics.error('parse.memory-subject', `Expected a thing, a person or a room after \`${after}\`.`, c.restSpan());
   }
 
   /**
@@ -10036,11 +10099,16 @@ class Parser {
         // The actor's name runs up to the verb (`wear`, or `take` followed by
         // `off`); the item's name runs to `when` or the end of the line.
         // ADR-400 D12: `make <character> know <topic>[, <slot>]…`.
+        // ADR-418 A2: `remember`, `forget`, `stop remembering`, `start remembering`.
         this.pos++;
         c.next();
         const actor = this.parseNameRef(
           c,
-          (t) => t.kind === 'word' && (t.text === 'wear' || t.text === 'know' || (t.text === 'take' && c.isWord('off', 1))),
+          (t) =>
+            t.kind === 'word' &&
+            (['wear', 'know', 'remember', 'forget'].includes(t.text) ||
+              (t.text === 'take' && c.isWord('off', 1)) ||
+              ((t.text === 'stop' || t.text === 'start') && c.isWord('remembering', 1))),
         );
         if (actor.words.length === 0) {
           this.diagnostics.error('parse.make-actor', 'Expected an actor after `make` — `make <actor> wear <item>`, `make <actor> take off <item>` or `make <character> know <topic>`.', c.restSpan());
@@ -10058,6 +10126,7 @@ class Parser {
           const known: KnowStmt = { kind: 'know', character: actor, topic, slots, stmtWhen, span: lineSpan(line) };
           return known;
         }
+        if (['remember', 'forget', 'stop', 'start'].some((verb) => c.isWord(verb))) return this.parseMemoryStatement(c, line, actor);
         let verb: 'wear' | 'take-off';
         if (c.matchWord('wear')) {
           verb = 'wear';
@@ -10066,7 +10135,7 @@ class Parser {
           c.next();
           verb = 'take-off';
         } else {
-          this.diagnostics.error('parse.make-verb', `Expected \`wear\`, \`take off\` or \`know\` after the actor in the \`make\` statement.${this.misparseHint(line)}`, c.restSpan());
+          this.diagnostics.error('parse.make-verb', `Expected \`wear\`, \`take off\`, \`know\`, \`remember\`, \`forget\`, \`stop remembering\` or \`start remembering\` after the actor in the \`make\` statement.${this.misparseHint(line)}`, c.restSpan());
           return null;
         }
         const item = this.parseNameRef(c, (t) => t.kind === 'word' && t.text === 'when');
@@ -10359,6 +10428,45 @@ class Parser {
   private parseStatementWhen(c: Cursor, line: Line): ConditionNode | null {
     if (!c.matchWord('when')) return null;
     return this.parseCondition(c, line);
+  }
+
+  /**
+   * The five memory statements (ADR-418 A2), with the cursor on the verb
+   * after the person. `for` and `everything` are read before a name.
+   */
+  private parseMemoryStatement(c: Cursor, line: Line, person: NameRef): RememberStmt | SetRememberingStmt | null {
+    const verb = c.next()!.text as 'remember' | 'forget' | 'stop' | 'start';
+    let to: Remembering;
+    if (verb === 'stop' || verb === 'start') {
+      c.next();
+      to = verb === 'stop' ? 'stopped' : 'as-usual';
+    } else if (verb === 'remember' && c.isWord('for')) {
+      const turns = this.parseMemoryLength(c, 'remember');
+      if (turns === null) return null;
+      to = turns;
+    } else {
+      let subject: NameRef | null = null;
+      if (c.isWord('everything') && (c.peek(1) === null || c.isWord('when', 1))) {
+        c.next();
+      } else {
+        subject = this.parseNameRef(c, (t) => t.kind === 'word' && t.text === 'when');
+        if (subject.words.length === 0) {
+          this.reportMemorySubject(verb, c);
+          return null;
+        }
+      }
+      return { kind: verb, person, subject, stmtWhen: this.parseMemoryWhen(c, line), span: lineSpan(line) };
+    }
+    return { kind: 'set-remembering', person, to, stmtWhen: this.parseMemoryWhen(c, line), span: lineSpan(line) };
+  }
+
+  /** The `when` tail of a memory statement; any other word left on the line is reported. */
+  private parseMemoryWhen(c: Cursor, line: Line): ConditionNode | null {
+    if (!c.atEnd() && !c.isWord('when')) {
+      this.diagnostics.error('parse.memory-trailing', `Unexpected words at the end of this \`make\` statement: \`${restText(c)}\`.`, c.restSpan());
+      return null;
+    }
+    return this.parseStatementWhen(c, line);
   }
 
   /** `refuse when <condition>: <key>` as a body statement (prohibition, D6). */
@@ -11270,6 +11378,27 @@ class Parser {
       };
     }
 
+    // ADR-418 A2: `<person> remembers <subject>`, `has seen` and `has
+    // examined`, tried before `has <name>`.
+    if (t.text === 'has' && c.isWord('not', 1) && (c.isWord('seen', 2) || c.isWord('examined', 2))) {
+      const seen = c.peek(2)!;
+      this.diagnostics.error(
+        'parse.has-not-seen',
+        `Put \`not\` in front of the whole condition: \`not <person> has ${seen.text} <subject>\`.`,
+        mergeSpans(t.span, seen.span),
+      );
+      c.next(); // read on as the condition without its `not`
+    }
+    const mark = t.text === 'has' && c.isWord('seen', 1) ? 'has-seen' : t.text === 'has' && c.isWord('examined', 1) ? 'has-examined' : null;
+    if (mark !== null || t.text === 'remembers') {
+      c.next();
+      const last = mark === null ? t : c.next()!;
+      const written = mark === null ? 'remembers' : `has ${last.text}`;
+      const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
+      if (thing.words.length === 0) this.reportMemorySubject(written, c);
+      const span = mergeSpans(t.span, thing.words.length === 0 ? last.span : thing.span);
+      return { kind: 'predicate', subject, predicate: { kind: mark ?? 'remembers', thing, span }, span: mergeSpans(subject.span, span) };
+    }
     if (t.text === 'has' || t.text === 'holds' || t.text === 'wears') {
       c.next();
       const thing = this.parseNameRef(c, (tok) => tok.kind === 'word' && PHRASE_STOPS.has(tok.text));
@@ -11369,7 +11498,7 @@ class Parser {
       };
     }
 
-    this.diagnostics.error('parse.predicate', `Unknown predicate \`${t.text}\` — expected is, is a, is in, has, holds, wears, feels, knows, or can see/reach/hear.`, t.span);
+    this.diagnostics.error('parse.predicate', `Unknown predicate \`${t.text}\` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.`, t.span);
     c.next();
     return { kind: 'condition-ref', name: t.text, span: t.span };
   }

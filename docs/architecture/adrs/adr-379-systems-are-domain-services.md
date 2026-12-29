@@ -70,6 +70,7 @@ A vehicle on a heading drives through a blocked exit. An NPC walks through a clo
 | Time | what fires this turn? | scheduler service, state-machine plugin, vehicle tick | one home per clock; whether they are one system is open |
 | Sound | does this sound reach this hearer, and how clearly? | `HearingBehavior` (`packages/world-model/src/world/HearingBehavior.ts`) | one home — moved out of `engine/src/sound/propagation.ts` on 2026-12-24 by ADR-401 (Q2 of its plan); the delivery, `canPerceive`, the scope resolver, LISTEN and Chord's `can hear` ask it; it asks traversal's home which exits exist, and keeps its own cost for a door (D7) |
 | Smell | can this actor smell that? | `SmellBehavior` (`packages/world-model/src/world/SmellBehavior.ts`) | one home — row added 2026-12-24, ADR-401's plan, Q9 |
+| Memory | does this actor remember that, and how did they come to? | `RecallBehavior` (`packages/world-model/src/world/RecallBehavior.ts`) | one home — row added 2026-12-29 by ADR-418 D18; `MemoryBehavior` makes every change, and `memory-readers.test.ts` lists who may read the record |
 | NPC decision | what does this NPC do? | `npc-service.ts` | one home; its movement reads traversal's copy, not traversal (Context) |
 | Scoring, chapters, combat, hunger, expanses, sailing | each `use` extension's rule set | one platform home each, packaged by its manifest (ADR-215) | one home; the shipped shape an author-defined system would take (D9) |
 

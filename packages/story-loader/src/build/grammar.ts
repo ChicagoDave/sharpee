@@ -233,6 +233,8 @@ function applyScopePredicate(
       return scope.visible();
     case 'carried':
       return scope.carried();
+    case 'remembered':
+      return scope.remembered();
     default: {
       const exhaustive: never = predicate;
       throw new LoadError(`Unmapped scope predicate \`${String(exhaustive)}\`.`);

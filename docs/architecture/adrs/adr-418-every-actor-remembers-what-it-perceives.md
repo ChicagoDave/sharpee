@@ -1,6 +1,6 @@
 # ADR-418: Every actor remembers what it perceives
 
-**Planning**: OPEN
+**Planning**: IMPLEMENTED
 
 **Summary**: Every actor keeps a memory of the things, people and places it has perceived, formed automatically from the one perception service's answers (ADR-400) and saved with the world. A remembered thing is at a new scope level, `REMEMBERED`, one rung below `AWARE`, so a slot that asks for it can name the thing when it is out of sight and no existing action changes. Memory is lasting unless a person `remembers for <n> turns`. As amended 2026-12-29, Chord gains the lines `remembers for` and `remembers <thing>`, five `make` statements (remember, forget, stop remembering, remember for, start remembering), the conditions `remembers`, `has seen` and `has examined`, and the requirement word `remembered`. REMEMBER is a standard command, and its text is a clause on the thing. A room's shared visited flag becomes each actor's `been-in` mark; the chapters' arrival key stays. Amendment 1 replaces D4 to D10, D13 to D17 and parts of D20: there is no memory dimension, span, moment, feeling or remembered story event.
 
@@ -13,6 +13,8 @@
 **Scope**: packages/world-model, packages/if-services, packages/stdlib, packages/engine, packages/character, packages/chord, packages/story-loader, packages/parser-en-us, packages/lang-en-us, packages/transcript-tester, packages/devkit/fixtures, stories/dungeo/src/regions, docs/book, docs/core-concepts/README.md
 
 ## Parent
+
+(Note, 2026-12-29: this section and the Context were written before ADR-400 and ADR-401 were built. Both are built now, so where the text says "not built", or cites a line of code, it is out of date. `docs/work/every-actor-remembers/plan.md` lists what differed under "What has moved since ADR-418's Context".)
 
 - **ADR-400** (perception runs for every actor; ACCEPTED 2026-11-15, not built). Memory is formed from what that record's one perception service says an actor perceived. D1 and D8 there make a sense rule written anywhere else a defect, so this record adds no sense rule of its own. D6 there says who hears. D12 there says a perceived line teaches only what an authored clause says, and adds `make <character> know <topic>`; this record keeps that boundary (D2 here).
 - **ADR-401** (hearing is authored; ACCEPTED 2026-11-15, not built). What an actor hears, and so what it remembers by hearing, is that record's.
@@ -356,9 +358,9 @@ export interface Memory {
 - **Saves grow.** Each actor carries a memory for each thing it has perceived. Save-format versioning is dormant, so no version moves.
 - **Each turn costs a perception question per actor.** The plan measures it on Dungeo before it lands.
 - **A concussion is reversible unless the author says otherwise.** Moving a character to `fleeting` puts older memories out of reach at once, and moving back returns them, including what was perceived in between. Losing that span for good is a `block` or an `erase` over it, as D7's example does.
-- **The character word lists grow by one dimension and three values.** The generated manifest (`packages/chord/src/character-manifest.ts`) is regenerated from its world-model source, and `chord.ebnf` and the language version move.
+- **The character word lists grow by one dimension and three values.** The generated manifest (`packages/chord/src/character-manifest.ts`) is regenerated from its world-model source, and `chord.ebnf` and the language version move. (Note, 2026-12-29: `chord.ebnf` moved with this landing. The language version moves at the next publish, by ADR-257's amendment of 2026-08-29. Under Amendment 1 the word lists do not grow.)
 - **The Story IR grows,** so the protocol types generated from it are regenerated. What Chord Ava shows for the new lines and statements is not designed here and was not looked at.
-- **The Chord manual gains a chapter section on memory,** with D15's guidance: tell the player when a character's memory is volatile, and do not let a fading memory block the story's completion.
+- **The Chord manual gains a chapter section on memory,** with D15's guidance: tell the player when a character's memory is volatile, and do not let a fading memory block the story's completion. (Note, 2026-12-29: the section is a page of the website's Chord guide, `website/src/app/chord/guide/characters-and-conversation/memory/content.mdx`, by David's ruling of 2026-12-28. The manual's editions are each tied to the version they were written for, and none covers this one.)
 - **`docs/core-concepts/README.md` gains memory** in its Perception and Scope sections, and its list of scope levels is replaced by the six of D3.
 - **Two earlier records get a dated line at landing, and neither is replaced.** ADR-310 D4 and D5 say the cognitive dimensions are five; the session that lands D5 here adds a line under each saying `memory` is the sixth. ADR-330 D2's `visits <room> for the first time` reads the key D16 removes; the session that lands D16 adds a line there. Neither record's `**Planning**` line changes.
 - **Issue 996's second part closes at this record's landing.** Its first part stays open for ADR-419. (Note, 2026-12-24: it stays open, and ADR-419 does not answer it.)
@@ -409,6 +411,8 @@ David asked for this review ("I'm a little concerned we've overcooked it") after
 | `<person> remembers <subject>` | condition | The memory is held now. |
 | `<person> has seen <subject>`, `<person> has examined <subject>` | condition | The memory is held and came about that way. |
 | `the <slot> must be remembered` | slot requirement | As D3. |
+
+`must` takes none of the three conditions (David, 2026-12-29, session 85b560: asked whether to add `the actor must remember <subject>`, he chose to leave it out). An author puts the condition on a clause or on a phrase line.
 
 The two `has` conditions share a row. The language has no word for lasting memory, because it is what a person has when nothing else is said.
 

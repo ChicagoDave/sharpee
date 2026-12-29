@@ -271,3 +271,156 @@ Also `packages/story-loader/src/message-alias-map.ts` and the website's `chord/s
 **Progressive update**: checkpoint 2026-12-29 02:51 — Phase 5 committed; Phase 6 built, tested and DONE, with 122 moved event-log values accepted by David; Phase 7 is CURRENT and waits for his go on its grammar
 **Progressive update**: checkpoint 2026-12-29 03:42 — Phase 6 committed; the REMEMBER command built with a shorter grammar at David's word, fixed after its first run and review, tested and DONE; Phase 8 is CURRENT and waits for his go
 **Progressive update**: session completed 2026-12-29 04:26 — closed at David's word with Phases 1 to 7 of 11 DONE; the plan's Phase 7, 10 and 11 lines corrected, the checkpoint's leftovers recorded, and the eight test stories run again; Phase 8 is next and waits for his go
+
+## Activity Log (auto-captured)
+```
+[08:01:45] BUILD: Build passed — cd /Users/david/repos/sharpee; ls packages/*/tsconfig.json apps/*/tsconfig.json 
+[08:01:55] BUILD: Build passed — cd /Users/david/repos/sharpee; find packages -maxdepth 2 -name tsconfig.json | w
+[08:10:28] BUILD: Build passed — cd /private/tmp/claude-501/s/068124069889/scratchpad/probe && cat > full.story <
+[08:10:57] EDIT: File changed via Bash — docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md
+[08:10:57] EDIT: File changed via Bash — docs/work/every-actor-remembers/listing.md
+[08:16:04] EDIT: File changed via Bash — docs/architecture/adrs/INDEX.md
+[08:17:03] EDIT: File changed via Bash — docs/work/every-actor-remembers/plan.md
+[08:20:27] TEST: Tests failed — 715 passed 10 failed
+[08:21:12] EDIT: File changed via Bash — docs/context/session-20261229-0156-every-actor-remembers.md
+[08:21:57] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[08:22:22] EDIT: File changed via Bash — packages/character/src/apply-compiled.ts
+[08:22:22] EDIT: File changed via Bash — packages/character/src/cognitive-presets.ts
+[08:22:22] EDIT: File changed via Bash — packages/character/tests/roundtrip/compiled-roundtrip.test.ts
+[08:22:22] EDIT: File changed via Bash — packages/chord/src/character-manifest.ts
+[08:22:22] EDIT: File changed via Bash — packages/chord/tests/character-declarations.test.ts
+[08:22:22] EDIT: File changed via Bash — packages/engine/src/events/impressions.ts
+[08:22:22] EDIT: File changed via Bash — packages/engine/src/game-engine.ts
+[08:22:22] EDIT: File changed via Bash — packages/engine/src/turn/context.ts
+[08:22:22] EDIT: File changed via Bash — packages/engine/src/turn/form-memories.ts
+[08:22:22] EDIT: File changed via Bash — packages/stdlib/src/scope/scope-resolver.ts
+[08:22:22] EDIT: File changed via Bash — packages/world-model/src/traits/character-model/character-vocabulary.ts
+[08:22:22] EDIT: File changed via Bash — packages/world-model/src/traits/memory/memoryBehavior.ts
+[08:22:22] EDIT: File changed via Bash — packages/world-model/src/traits/memory/memoryTrait.ts
+[08:22:22] EDIT: File changed via Bash — packages/world-model/src/traits/memory/stretches.ts
+[08:22:22] EDIT: File changed via Bash — packages/world-model/src/world/RecallBehavior.ts
+[08:22:22] EDIT: File changed via Bash — packages/world-model/src/world/WorldModel.ts
+[08:22:22] EDIT: File changed via Bash — packages/world-model/tests/unit/traits/character-model.test.ts
+[08:22:22] EDIT: File changed via Bash — tools/repokit/src/commands/manifest.ts
+[08:23:09] EDIT: File changed via Bash — packages/world-model/tests/unit/traits/memory.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/branch-tester/tests/claim-identity.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/character/src/act-detection/act-detection.ts
+[08:23:48] EDIT: File changed via Bash — packages/character/tests/tick-phases/observe-substep.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/engine/tests/unit/memory-forming.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/engine/tests/unit/remembered-refusals.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/engine/tests/unit/remembered-slot.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/parser-en-us/tests/grammar-scope-resolver-bases.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/stdlib/tests/unit/validation/remembered-scope.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/story-loader/tests/adr-418-every-actor-remembers.test.ts
+[08:23:48] EDIT: File changed via Bash — packages/world-model/tests/unit/world/memory-readers.test.ts
+[08:24:23] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/character.md
+[08:24:23] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/engine.md
+[08:24:23] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[08:24:23] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[08:24:23] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[08:26:26] EDIT: File changed via Bash — docs/context/.session-state-c44aec.json.rlaoAZ
+[08:27:27] TEST: Tests passed — 34 passed 386 passed
+[08:32:53] EDIT: File changed via Bash — docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md
+[08:32:53] EDIT: File changed via Bash — packages/engine/src/turn/enrich-events.ts
+[08:32:53] EDIT: File changed via Bash — packages/engine/src/turn/execute-command.ts
+[08:32:53] EDIT: File changed via Bash — packages/engine/src/turn/opening.ts
+[08:35:32] TEST: Tests failed — 386 passed 1715 passed 10 failed
+[08:35:44] EDIT: File changed via Bash — docs/work/every-actor-remembers/census.md
+[08:35:44] EDIT: File changed via Bash — docs/work/every-actor-remembers/plan.md
+[08:36:58] TEST: Tests failed — 715 passed 10 failed 34 passed 386 passed 386 passed 1715 passed 10 failed
+[08:37:58] EDIT: File changed via Bash — docs/context/session-20261229-0156-every-actor-remembers.md
+[08:38:41] GIT: Git operation — git status --porcelain --untracked-files=all | cut -c4- > .commit-files && cat >
+[08:39:04] EDIT: File changed via Bash — packages/if-domain/src/events.ts
+[08:39:04] EDIT: File changed via Bash — packages/stdlib/src/actions/base/snapshot-utils.ts
+[08:39:04] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/going/going.ts
+[08:39:04] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/looking/looking.ts
+[08:39:04] EDIT: File changed via Bash — packages/transcript-tester/src/assertion-core.ts
+[08:39:04] EDIT: File changed via Bash — packages/transcript-tester/src/trait-formatter.ts
+[08:39:04] EDIT: File changed via Bash — packages/transcript-tester/src/types.ts
+[08:39:04] EDIT: File changed via Bash — packages/world-model/src/traits/room/roomBehavior.ts
+[08:39:04] EDIT: File changed via Bash — packages/world-model/src/traits/room/roomTrait.ts
+[08:39:48] EDIT: File changed via Bash — packages/branch-tester/tests/claim-identity.test.ts
+[08:39:48] EDIT: File changed via Bash — packages/engine/examples/basic-demo.ts
+[08:39:48] EDIT: File changed via Bash — packages/engine/tests/unit/opening-routine.test.ts
+[08:39:48] EDIT: File changed via Bash — packages/stdlib/tests/unit/actions/going-first-visit-description.test.ts
+[08:39:48] EDIT: File changed via Bash — packages/stdlib/tests/unit/actions/going-golden.test.ts
+[08:39:48] EDIT: File changed via Bash — packages/stdlib/tests/unit/actions/going-region-crossings.test.ts
+[08:39:48] EDIT: File changed via Bash — packages/stdlib/tests/unit/actions/looking-golden.test.ts
+[08:39:48] EDIT: File changed via Bash — packages/stdlib/tests/unit/actions/visited-guard.test.ts
+[08:39:48] EDIT: File changed via Bash — packages/story-loader/tests/opening-block.test.ts
+[08:39:48] EDIT: File changed via Bash — packages/transcript-tester/src/command-core.ts
+[08:39:48] EDIT: File changed via Bash — packages/world-model/tests/fixtures/test-entities.ts
+[08:39:48] EDIT: File changed via Bash — packages/world-model/tests/unit/traits/room.test.ts
+[08:39:48] EDIT: File changed via Bash — stories/dungeo/src/actions/gdt/commands/do.ts
+[08:39:48] EDIT: File changed via Bash — stories/dungeo/src/actions/gdt/commands/dr.ts
+[08:39:48] EDIT: File changed via Bash — stories/dungeo/src/actions/room-info/room-action.ts
+[08:40:10] EDIT: File changed via Bash — packages/story-loader/tests/adr-418-every-actor-remembers.test.ts
+[08:40:47] EDIT: File changed via Bash — packages/branch-tester/tests/claims-inert-line.test.ts
+[08:40:47] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/if-domain.md
+[08:40:47] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[08:40:47] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/tooling.md
+[08:40:47] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[08:40:47] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[08:44:36] TEST: Tests failed — 386 passed 1715 passed 10 failed 949 passed
+[08:47:58] EDIT: File changed via Bash — docs/work/every-actor-remembers/plan.md
+[08:47:58] EDIT: File changed via Bash — packages/engine/src/turn/opening-look.ts
+[08:47:58] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/looking/looking-data.ts
+[08:47:58] EDIT: File changed via Bash — packages/transcript-tester/tests/unvisited-room.test.ts
+[08:50:18] TEST: Tests failed — 386 passed 1715 passed 10 failed 949 passed
+[08:50:31] EDIT: File changed via Bash — docs/work/every-actor-remembers/census.md
+[08:50:50] TEST: Tests passed — 14 passed 166 passed 27 passed 201 passed
+[08:51:51] EDIT: File changed via Bash — docs/context/session-20261229-0156-every-actor-remembers.md
+[08:52:52] GIT: Git operation — cat > .commit-files <<'EOF'
+docs/context/session-20261229-0156-every-actor-remem
+[08:56:46] EDIT: File changed via Bash — docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md
+[08:56:46] EDIT: File changed via Bash — docs/work/every-actor-remembers/plan.md
+[08:58:41] EDIT: File changed via Bash — packages/lang-en-us/src/actions/remembering.ts
+[08:58:41] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/remembering/index.ts
+[08:58:41] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/remembering/remembering-events.ts
+[08:58:41] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/remembering/remembering.ts
+[08:59:19] EDIT: File changed via Bash — docs/work/every-actor-remembers/release-note-entries.md
+[08:59:19] EDIT: File changed via Bash — packages/engine/src/command/command-executor.ts
+[08:59:19] EDIT: File changed via Bash — packages/engine/src/prose-pipeline/handlers/command-failed.ts
+[08:59:19] EDIT: File changed via Bash — packages/if-domain/src/vocabulary-contracts/vocabulary-types.ts
+[08:59:19] EDIT: File changed via Bash — packages/lang-en-us/src/actions/index.ts
+[08:59:19] EDIT: File changed via Bash — packages/lang-en-us/src/data/verbs.ts
+[08:59:19] EDIT: File changed via Bash — packages/lang-en-us/src/data/words.ts
+[08:59:19] EDIT: File changed via Bash — packages/lang-en-us/src/language-provider.ts
+[08:59:20] EDIT: File changed via Bash — packages/lang-en-us/src/message-contract.ts
+[08:59:20] EDIT: File changed via Bash — packages/parser-en-us/grammar/standard-en-us.story
+[08:59:20] EDIT: File changed via Bash — packages/stdlib/src/actions/constants.ts
+[08:59:20] EDIT: File changed via Bash — packages/stdlib/src/actions/lifecycle/registry.ts
+[08:59:20] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/examining/examining.ts
+[08:59:20] EDIT: File changed via Bash — packages/stdlib/src/actions/standard/index.ts
+[08:59:20] EDIT: File changed via Bash — packages/stdlib/src/validation/command-validator.ts
+[08:59:20] EDIT: File changed via Bash — packages/stdlib/tests/unit/actions/lifecycle-registry.test.ts
+[08:59:20] EDIT: File changed via Bash — packages/story-loader/src/message-alias-map.ts
+[08:59:20] EDIT: File changed via Bash — website/src/app/chord/stdlib/reference/content.mdx
+[08:59:56] EDIT: File changed via Bash — packages/chord/src/message-alias-catalog.ts
+[08:59:56] EDIT: File changed via Bash — packages/chord/src/message-contract-table.ts
+[08:59:56] EDIT: File changed via Bash — packages/engine/tests/unit/remembering.test.ts
+[08:59:56] EDIT: File changed via Bash — packages/story-loader/tests/adr-418-every-actor-remembers.test.ts
+[08:59:56] EDIT: File changed via Bash — packages/world-model/src/traits/identity/noun-match.ts
+[09:00:39] EDIT: File changed via Bash — packages/chord/src/stdlib-manifest.ts
+[09:00:39] EDIT: File changed via Bash — packages/parser-en-us/src/grammar.ts
+[09:00:39] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/if-domain.md
+[09:00:39] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/index.md
+[09:00:39] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/lang.md
+[09:00:39] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/stdlib.md
+[09:00:39] EDIT: File changed via Bash — packages/sharpee/docs/genai-api/world-model.md
+[09:00:39] EDIT: File changed via Bash — stories/dungeo/src/version.ts
+[09:00:39] EDIT: File changed via Bash — website/src/app/chord/stdlib/reference/grammar-blocks.ts
+[09:03:31] TEST: Tests failed — 386 passed 1715 passed 10 failed 949 passed
+[09:04:42] TEST: Tests ran (status unverified) — cd /private/tmp/claude-501/s/068124069889/scratchpad && mkdir -p probe && cd pro
+[09:04:47] TEST: Tests failed — 1 failed 1 failed 4 passed
+[09:04:59] TEST: Tests passed — 1 passed 3 passed
+[09:05:16] TEST: Tests passed — 1 passed 4 passed
+[09:05:29] TEST: Tests passed — 1 passed 5 passed
+[09:05:42] TEST: Tests ran (status unverified) — cd /private/tmp/claude-501/s/068124069889/scratchpad/probe && python3 - <<'E'
+s=
+[09:37:17] EDIT: File changed via Bash — packages/lang-en-us/src/message-preview.ts
+[09:39:45] TEST: Tests failed — 386 passed 1715 passed 10 failed 949 passed
+[09:40:18] TEST: Tests failed — 1 passed 3 passed 1 passed 4 passed 1 passed 5 passed 386 passed 1715 passed 10 failed 949 passed
+[09:40:50] TEST: Tests failed — 386 passed 5 passed 1715 passed 10 failed
+[09:41:45] EDIT: File changed via Bash — docs/context/session-20261229-0156-every-actor-remembers.md
+```

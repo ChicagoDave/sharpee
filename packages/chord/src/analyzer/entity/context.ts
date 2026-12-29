@@ -57,6 +57,7 @@ import type {
   IRHonorDecl,
   IRInfluenceDef,
   IRKnowsEntry,
+  IRMemory,
   IRLanding,
   IRMoveClause,
   IROnClause,
@@ -128,6 +129,8 @@ export interface EntityDraft {
   honor?: IRHonorDecl;
   burdenedBy: string[];
   startsStates: string[];
+  /** The `remembers` lines (ADR-418); undefined when the block has none. */
+  memory?: IRMemory;
   placement: IRPlacement | null;
   wears: string[];
   carries: string[];

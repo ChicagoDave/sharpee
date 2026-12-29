@@ -343,7 +343,12 @@ const PINNED = {
   // `define-conversation`. `interrupted` and `asked` are vocabulary after
   // `is`. All additive; the 4.4.0 pin re-recorded. The next cut was 4.5.0 on
   // 2026-12-25, with this hash unchanged.
-  ebnfSha256: '56fd4f9da2d74603166839c3a6443ac22078026252bde354511ff01b069de14b',
+  // Re-pinned 2026-12-29 (session 85b560, ADR-418 Amendment 1, A2):
+  // `create-line` gains `remembers-line`, `statement` gains the memory forms
+  // of `make`, and `predicate` gains `remembers`, `has seen` and `has
+  // examined`. `remembered` is vocabulary after `must be`. All additive; the
+  // 4.5.0 pin re-recorded.
+  ebnfSha256: '21d4981518fbf67b558b33f9e710ec516a49f5085c1ea66e5e2e4083464c61da',
 };
 
 // Colocated with the version pin it gates (2026-08-14). It previously lived at

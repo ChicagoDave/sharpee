@@ -70,6 +70,8 @@ export {
 export { Span, spanOf, mergeSpans } from './span.js';
 export { lex, Line, Token, TokenKind } from './lexer.js';
 export { parseStory } from './parser.js';
+export { memoryQuestions, type MemoryQuestion } from './memory-questions.js';
+export type { Remembering } from './memory-words.js';
 
 /** Result of parsing one `.story` source. */
 export interface ParseResult {

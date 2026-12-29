@@ -17,12 +17,20 @@ import { type IRActionDef, type IROnClause, type IRTopicRow, type IRTraitDef, ty
 import type { ISemanticEvent } from '@sharpee/core';
 import type { Action } from '@sharpee/stdlib';
 import type { Choice } from '@sharpee/if-domain';
-import { type ActionInterceptor, type CapabilityBehavior, type CapabilityEffect, type CapabilitySharedData, type CapabilityValidationResult, Direction, IFEntity, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, WorldModel } from '@sharpee/world-model';
+import { type ActionInterceptor, type CapabilityBehavior, type CapabilityEffect, type CapabilitySharedData, type CapabilityValidationResult, Direction, IFEntity, type InterceptorReportResult, type InterceptorResult, type InterceptorSharedData, ScopeLevel, WorldModel } from '@sharpee/world-model';
 import { LoadError } from '../errors.js';
 import { ChordDataTrait } from '../chord-data-trait.js';
 import { assertOrderingTrait, refuseUnplacedOrdering, traitClausePriority } from '../clause-order.js';
 import { CHORD_TRAIT_PREFIX, clauseOccurrenceKey } from '../state-keys.js';
 import { ExecContext, toEffect, type RuntimeCore } from './core.js';
+
+/** What the command validator reads off an action's metadata. */
+interface ActionSlotScopes {
+  requiresDirectObject: boolean;
+  requiresIndirectObject: boolean;
+  directObjectScope: ScopeLevel;
+  indirectObjectScope: ScopeLevel;
+}
 
 /** One trait's clause answering a story action on a thing: the behavior, and the data its own phases share. */
 interface ClaimingBehavior {
@@ -318,6 +326,25 @@ export class DispatchVerbsSection {
     return word;
   }
 
+  /**
+   * The validator's scope levels for an action that asks for a `remembered`
+   * slot (ADR-418 D3): `REMEMBERED` for the seat the slot takes, and the
+   * validator's own default for the other. The parser's gate holds each
+   * slot to its own requirement word.
+   *
+   * @returns undefined for an action with no such slot, which keeps the default for both
+   */
+  private rememberedSlotScopes(def: IRActionDef): ActionSlotScopes | undefined {
+    const { seats } = this.core.actionRoles(def.name);
+    const extensions = (this.core.ir.grammarExtensions ?? []).filter((extension) => extension.action === def.name);
+    const remembered = new Set(
+      [def, ...extensions].flatMap((from) => from.constraints).filter((constraint) => constraint.requirement === 'remembered').map((constraint) => seats[constraint.slot]),
+    );
+    if (remembered.size === 0) return undefined;
+    const scopeOf = (seat: 'direct' | 'indirect') => (remembered.has(seat) ? ScopeLevel.REMEMBERED : ScopeLevel.VISIBLE);
+    return { requiresDirectObject: false, requiresIndirectObject: false, directObjectScope: scopeOf('direct'), indirectObjectScope: scopeOf('indirect') };
+  }
+
   private buildDispatchAction(def: IRActionDef) {
     const runtime = this;
     const actionId = `chord.action.${def.name}`;
@@ -448,9 +475,11 @@ export class DispatchVerbsSection {
       return slots;
     };
 
+    const slotScopes = this.rememberedSlotScopes(def);
     return {
       id: actionId,
       group: 'interaction',
+      ...(slotScopes ? { metadata: slotScopes } : {}),
       validate(context: DispatchContext): { valid: boolean; error?: string } {
         const entity = context.command.directObject?.entity;
         const slots = bindings(entity, context);

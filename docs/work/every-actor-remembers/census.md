@@ -116,3 +116,34 @@ Every line of section 2 that read or set `RoomTrait.visited` now asks for or set
 | The eight test stories | none | |
 
 No text the player reads moved, and no code reads the field from the event. David accepted the moved entries on 2026-12-29 ("yes, accept the moved entries").
+
+## 9. The whole landing against Phase 1
+
+Phase 9, 2026-12-29, session 85b560, on the build that closed Phase 8. Outputs are in `logs/every-actor-remembers/p9/`, made by the same script as the baseline and compared by `logs/every-actor-remembers/compare.py`.
+
+| Floor | Phase 1 | Now |
+|---|---|---|
+| `pnpm exec turbo run test:ci` | 74 of 74 tasks | 74 of 74 tasks (`logs/test-ci-memory-p8b.log`) |
+| `pnpm test:scripts` | 201 of 201 | 201 of 201 (`logs/test-scripts-memory-p8.log`) |
+| PaneHost.Tests | 1,439 of 1,439 | 1,439 of 1,439, against a toolchain staged from this build (`logs/panehost-memory-p9-part0.log` to `part9.log`) |
+| Testing surface | 386 of 386 | 386 of 386 |
+| Dungeo walkthrough chain | 949 passed | 949 passed |
+| Dungeo unit transcripts | 1,715 passed, 10 failed | 1,715 passed, 10 failed, the same ones (issue 818) |
+| The eight test stories | exit 0 each | exit 0 each |
+| The four repository checks | pass | pass |
+
+`test:ci`, `test:scripts` and the repository checks were run at the end of Phase 8 on this build, and no source file has changed since.
+
+**Every line that moved**, clocks and ids aside:
+
+| Output | Moved | The decision that moved it |
+|---|---|---|
+| Dungeo's chain | none | |
+| Dungeo's unit transcripts | 122 entries of `if.event.actor_moved` in the event log. Each is the same as before but for `firstVisit`. | D16. Accepted by David, 2026-12-29 (section 8). |
+| | four of the debugging tool's room screens list `if.trait.memory` among the player's traits, on the screen and in the event that carries it | D1. Accepted by David, 2026-12-29 (section 5). |
+| | the date a transcript was made, once | none; it is the clock |
+| The eight test stories | none | |
+
+No line moved because REMEMBER now answers a word that used to be refused, and none because of the new scope level (D3). Nothing moved between Phase 7 and now. No move is on an input that no decision touches. No line needs to be recorded again: the event log and the debug screens are not checked by any transcript.
+
+**Time per turn.** Dungeo's chain, run alone three times: 6.61 s, 6.86 s and 6.71 s for 949 checked commands. The middle run is 7.1 ms a command. It was 9.1 ms in Phase 1 and 7.4 ms after Phase 5. It is faster than before memory because the saved world is written without indentation (section 5).

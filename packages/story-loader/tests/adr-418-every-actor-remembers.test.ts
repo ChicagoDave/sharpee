@@ -256,3 +256,296 @@ describe('REMEMBER in a story (Acceptance 10)', () => {
     expect(RecallBehavior.hasMark(player, slate.id, 'examined', world)).toBe(false);
   });
 });
+
+/** The approved listing's story (docs/work/every-actor-remembers/listing.md, section 4), with things to touch that run each statement. */
+const FORMS = `story
+  title: The Cooper's Yard
+  authors:
+    T
+  id: coopers-yard
+  story-version: 0.0.1
+
+create the Yard
+  a room
+  down to the Cellar
+
+  A cobbled yard.
+
+create the Cellar
+  a room
+  up to the Yard
+
+  Barrels.
+
+create the brass key
+  a thing, singular
+  in the Cellar
+
+  A brass key with a worn bow.
+
+  on the player remembering
+    phrase key-unseen when not the player has seen the brass key
+    phrase key-seen when the player has seen the brass key
+  end on
+
+create the loose slate
+  a thing, singular
+  in the Yard
+
+  A slate that has slipped from the roof.
+
+  after the player taking
+    make Ann stop remembering
+    start Ann's recovering
+    phrase struck
+  end after
+
+create the bell
+  a thing, singular
+  in the Yard
+
+  A bell.
+
+  after the player touching
+    make Ann forget the brass key
+    make Hobb remember for 40 turns
+  end after
+
+create the horn
+  a thing, singular
+  in the Yard
+
+  A horn.
+
+  after the player touching
+    make Ann remember everything
+    make Hobb start remembering
+  end after
+
+create the drum
+  a thing, singular
+  in the Yard
+
+  A drum.
+
+  after the player touching
+    make Ann forget everything
+    make Ann stop remembering
+    make Ann remember the Cellar
+  end after
+
+create the gauge
+  a thing, singular
+  in the Yard
+
+  A gauge.
+
+  after the player touching
+    phrase ann-remembers when Ann remembers the brass key
+    phrase ann-examined when Ann has examined the brass key
+    phrase hobb-remembers when Hobb remembers Ann
+    phrase bereft when any bereft
+  end after
+
+create Hobb
+  a person, proper
+  pronouns he
+  in the Yard
+  remembers for 3 turns
+  remembers the player
+  remembers the brass key
+
+  The cooper.
+
+create Ann
+  a person, proper
+  playable
+  pronouns she
+  starts in the Yard
+  remembers the brass key
+
+  You.
+
+  when recovering expires
+    make Ann start remembering
+    phrase cleared
+  end when
+
+define condition bereft: it is a person and not it remembers the brass key
+
+define timer recovering for Ann
+  ache
+    Your head is clearing.
+end timer
+
+define action fetching
+  grammar
+    fetch the subject
+  the subject must be remembered
+  phrase sent-for
+
+define phrases en-US
+  struck:
+    The slate catches you on the brow.
+  sent-for:
+    You send for {the subject}.
+  cleared:
+    Your head clears.
+  key-unseen:
+    There is a brass key somewhere below.
+  key-seen:
+    A brass key with a worn bow, down in the cellar.
+  ann-remembers:
+    ANN REMEMBERS
+  ann-examined:
+    ANN EXAMINED
+  hobb-remembers:
+    HOBB REMEMBERS
+  bereft:
+    SOMEONE BEREFT
+
+before the game starts
+  change the player to Ann
+end before
+`;
+
+describe('what a Chord story says of memory', () => {
+  const boot = async (source = FORMS) => {
+    const booted = bootEngine(source, 1);
+    const { engine, world } = booted;
+    // As a real host does, so the story's own commands are in the grammar.
+    booted.story.extendParser(engine.getParser()!);
+    // The restore command wants a save a client has listed.
+    world.registerCapability('sharedData', { initialData: { saves: { test: { timestamp: 1 } } } });
+    const named = (name: string) => world.getAllEntities().find((entity) => entity.name === name)!;
+    const printed: string[] = [];
+    const changes: string[] = [];
+    engine.on('text:output', (blocks) => { printed.push(JSON.stringify(blocks)); });
+    engine.on('event', (event) => { if (event.type.startsWith('if.event.memory_')) changes.push(event.type.slice('if.event.memory_'.length)); });
+    await engine.start();
+    await engine.runOpening();
+    const play = async (input: string) => {
+      printed.length = 0;
+      changes.length = 0;
+      await engine.executeTurn(input);
+      return printed.join('');
+    };
+    const recall = (who: string, what: string) => RecallBehavior.recall(named(who), named(what).id, world);
+    return { ...booted, named, play, recall, changes };
+  };
+  const UNSEEN = 'There is a brass key somewhere below.';
+  const SEEN = 'A brass key with a worn bow, down in the cellar.';
+
+  it('plays the approved listing: a given memory, a `remembered` slot, a gap while stopped, and the other text once seen', async () => {
+    const { play, recall } = await boot();
+    expect(await play('remember key')).toContain(UNSEEN);
+    expect(await play('fetch key')).toContain('You send for the brass key.');
+    expect(await play('take slate')).toContain('catches you on the brow');
+    await play('down');
+    expect(recall('Ann', 'Cellar')).toBe('none');
+    expect(await play('remember key')).toContain('Your head clears.');
+    await play('up');
+    expect(await play('remember key')).toContain(SEEN);
+    expect(recall('Ann', 'Cellar')).toBe('held');
+  });
+
+  it('refuses a `remembered` slot for a thing never perceived (Acceptance 3)', async () => {
+    const { play } = await boot(FORMS.replace('  starts in the Yard\n  remembers the brass key\n', '  starts in the Yard\n'));
+    expect(await play('fetch key')).not.toContain('You send for');
+    await play('down');
+    await play('up');
+    expect(await play('fetch key')).toContain('You send for the brass key.');
+  });
+
+  it('holds a memory for the turns a `remembers for` line gives, longer while a statement says so, and a given one for good (Acceptance 4)', async () => {
+    const { named, play, recall, player, world } = await boot();
+    MemoryBehavior.perceive(named('Hobb'), named('Cellar').id, true, null, world);
+    for (let turn = 1; turn <= 3; turn++) {
+      await play('wait');
+      expect(recall('Hobb', 'Cellar'), `turn ${turn}`).toBe('held');
+    }
+    await play('wait');
+    expect(recall('Hobb', 'Cellar')).toBe('faded');
+    expect(recall('Hobb', 'brass key')).toBe('held');
+    expect(RecallBehavior.hasMark(named('Hobb'), player.id, 'given', world)).toBe(true);
+    await play('touch bell');
+    expect(recall('Hobb', 'Cellar')).toBe('held');
+    await play('touch horn');
+    expect(recall('Hobb', 'Cellar')).toBe('faded');
+  });
+
+  it('forgets and remembers across a save (Acceptance 6)', async () => {
+    const { engine, play, recall, changes } = await boot();
+    const saves: Array<Parameters<NonNullable<Parameters<typeof engine.registerSaveRestoreHooks>[0]['onSaveRequested']>>[0]> = [];
+    engine.registerSaveRestoreHooks({ onSaveRequested: async (data) => { saves.push(data); }, onRestoreRequested: async () => saves[0] });
+    await play('down');
+    await play('examine key');
+    await play('up');
+    expect(await play('touch gauge')).toMatch(/ANN REMEMBERS.*ANN EXAMINED/);
+    await play('touch bell');
+    expect(changes.sort()).toEqual(['changed', 'forgotten']);
+    expect(await play('touch gauge')).not.toMatch(/ANN/);
+    expect(await play('fetch key')).not.toContain('You send for');
+    await play('save');
+    expect(saves).toHaveLength(1);
+    await play('touch horn');
+    expect(recall('Ann', 'brass key')).toBe('held');
+    await play('restore');
+    expect(recall('Ann', 'brass key')).toBe('forgotten');
+    await play('touch horn');
+    expect(changes.sort()).toEqual(['changed', 'given']);
+    expect(await play('touch gauge')).toMatch(/ANN REMEMBERS.*ANN EXAMINED/);
+  });
+
+  it('gives a memory to someone who has stopped remembering, and nothing else goes in (Acceptance 17)', async () => {
+    const { play, recall } = await boot();
+    await play('touch drum');
+    expect(recall('Ann', 'Cellar')).toBe('held');
+    expect(recall('Ann', 'Hobb')).toBe('forgotten');
+    await play('wait');
+    expect(recall('Ann', 'Hobb')).toBe('forgotten');
+  });
+
+  it('asks an open condition of each person', async () => {
+    const { play } = await boot();
+    expect(await play('touch gauge')).not.toContain('SOMEONE BEREFT');
+    await play('touch bell');
+    expect(await play('touch gauge')).toContain('SOMEONE BEREFT');
+  });
+
+  it('lets the start block take a memory away, with no event for it', async () => {
+    const { play, recall, changes } = await boot(FORMS.replace('  change the player to Ann\n', '  change the player to Ann\n  make Ann forget the brass key\n  make Hobb stop remembering\n'));
+    expect(recall('Ann', 'brass key')).toBe('forgotten');
+    expect(recall('Hobb', 'Yard')).toBe('none');
+    await play('wait');
+    expect(changes).toEqual([]);
+  });
+
+  it('lets the start block take away a memory of the player, once it has said who that is', async () => {
+    const kept = await boot();
+    expect(kept.recall('Hobb', 'Ann')).toBe('held');
+    const { named, player, world } = await boot(FORMS.replace('  change the player to Ann\n', '  change the player to Ann\n  make Hobb forget the player\n  make Hobb stop remembering\n'));
+    expect(RecallBehavior.recall(named('Hobb'), player.id, world)).toBe('forgotten');
+  });
+
+  it('leaves memory alone when a statement\'s `when` does not hold', async () => {
+    const { play, recall, changes } = await boot(FORMS.replace('    make Ann forget the brass key\n', '    make Ann forget the brass key when Ann has examined the brass key\n'));
+    await play('touch bell');
+    expect(recall('Ann', 'brass key')).toBe('held');
+    expect(changes).toEqual(['changed']);
+    await play('down');
+    await play('examine key');
+    await play('up');
+    await play('touch bell');
+    expect(recall('Ann', 'brass key')).toBe('forgotten');
+  });
+
+  it('takes `remembered` for the slot that asks for it and no other, on the action or a line that extends it', async () => {
+    const SWAP = 'define action swapping\n  grammar\n    swap the offer for the want\n  the want must be remembered\n  phrase sent-for\n\nextend action fetching\n  grammar\n    summon the absentee\n  the absentee must be remembered\n\n';
+    const source = FORMS.replace('define phrases en-US', `${SWAP}define phrases en-US`).replace('You send for {the subject}.', 'You send away.');
+    const { play } = await boot(source);
+    expect(await play('swap bell for key')).toContain('You send away.');
+    expect(await play('swap key for bell')).not.toContain('You send away.');
+    expect(await play('summon key')).toContain('You send away.');
+  });
+});

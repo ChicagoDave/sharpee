@@ -10,6 +10,7 @@
  * Public interface: every exported node type; StoryFile is the root.
  * Owner context: @sharpee/chord (language frontend; browser-safe).
  */
+import type { Remembering } from './memory-words.js';
 import type { IRVehicleMovement } from './ir.js';
 import type { Span } from './span.js';
 
@@ -1107,6 +1108,10 @@ export interface CreateDecl {
   influences: InfluenceDecl[];
   /** `resists <influence>[, except from <ref>]` lines (ADR-310 D9). */
   resists: ResistsDecl[];
+  /** `remembers for <n> turns` lines (ADR-418); one is legal (analyzer gate). */
+  remembersFor: Array<{ turns: number; span: Span }>;
+  /** `remembers <thing, person or place>` lines (ADR-418): memories from before the story. */
+  remembers: Array<{ subject: NameRef; span: Span }>;
   /** `interrupts <person>` lines (ADR-421 D3), one for each person interrupted. */
   interrupts: InterruptsDecl[];
   /** `temperament …` binding lines (ADR-318 D3/D7). */
@@ -2363,6 +2368,8 @@ export type Statement =
   | MoveStmt
   | WearStmt
   | KnowStmt
+  | RememberStmt
+  | SetRememberingStmt
   | ActStmt
   | RemoveStmt
   | AwardStmt
@@ -2682,6 +2689,30 @@ export interface KnowStmt {
 }
 
 /**
+ * `make <person> remember|forget <subject> [when <cond>]` (ADR-418 A2). A
+ * null subject is `everything`.
+ */
+export interface RememberStmt {
+  kind: 'remember' | 'forget';
+  person: NameRef;
+  subject: NameRef | null;
+  stmtWhen: ConditionNode | null;
+  span: Span;
+}
+
+/**
+ * `make <person> stop remembering`, `start remembering` and `remember for
+ * <n> turns`, each with `[when <cond>]` (ADR-418 A3).
+ */
+export interface SetRememberingStmt {
+  kind: 'set-remembering';
+  person: NameRef;
+  to: Remembering;
+  stmtWhen: ConditionNode | null;
+  span: Span;
+}
+
+/**
  * `remove <entity> [when <cond>]` (Z6, ADR-213 Q3) — takes the entity out of
  * play entirely (`world.removeEntity`; pre-removal observers fire; a
  * witnessed `phrase disappeared:` narrates). Permanent — nothing restores a
@@ -2989,6 +3020,8 @@ export type Predicate =
   | { kind: 'feels'; disposition: string; target: NameRef; span: Span }
   /** `<subject> knows <topic>` (ADR-310 D13) — held-topic predicate. */
   | { kind: 'knows'; topic: NameRef; span: Span }
+  /** `<person> remembers|has seen|has examined <subject>` (ADR-418 A2): the memory is held now, and came about that way. */
+  | { kind: 'remembers' | 'has-seen' | 'has-examined'; thing: NameRef; span: Span }
   /**
    * `<topic> is fresh|recent|stale` (ADR-320 D6, frozen 2026-08-17) — the
    * recency words over the ledger's turn stamps. The subject is the TOPIC;

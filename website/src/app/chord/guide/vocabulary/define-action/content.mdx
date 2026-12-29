@@ -102,6 +102,11 @@ define action flourishing
   the item must be held
 ```
 
+`must be remembered` is the widest of them. It takes anything the player's
+character remembers, even in another room, so `fetch key` can name a key
+the player saw earlier. See
+[Memory](/chord/guide/characters-and-conversation/memory).
+
 A slot can carry a type. `is an instrument` marks the tool something is
 done *with*; `is a topic` marks free text the player refers to rather
 than an object in the world:
@@ -217,8 +222,8 @@ What do you want to give?
 Unlock it where?
 ```
 
-A slot's `must be held`, `must be reachable` or `must be visible` is
-checked while the command is read, by the same noun matcher the rest of
+A slot's `must be held`, `must be reachable`, `must be visible` or
+`must be remembered` is checked while the command is read, by the same noun matcher the rest of
 the engine uses to decide which thing a phrase names. When the words name
 something the player can see but the slot's requirement excludes it, the
 refusal names the thing and the reason:
