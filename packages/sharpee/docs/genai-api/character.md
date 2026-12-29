@@ -477,9 +477,9 @@ export type CognitivePresetName = 'clear-headed' | 'fixated' | 'elsewhere' | 'lo
 /**
  * Named cognitive profile presets.
  *
- * Each maps to the five-dimensional profile from ADR-141's table, under the
+ * Each maps to ADR-141's table with the memory of ADR-418 D5, under the
  * ADR-310 D5 behavioral names. A preset says what the character *does* —
- * never implies the five dimensions model a real condition.
+ * never implies the dimensions model a real condition.
  */
 export declare const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile>;
 /**

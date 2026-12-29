@@ -22,6 +22,7 @@ import { WearableBehavior } from '../traits/wearable/wearableBehavior.js';
 import type { WearableTrait } from '../traits/wearable/wearableTrait.js';
 import { DirectionType, ExitKey, getOppositeDirection, isDirection } from '../constants/directions.js';
 import { type ISemanticEvent, type ISemanticEventSource } from '@sharpee/core';
+import { MemoryBehavior } from '../traits/memory/memoryBehavior.js';
 import { SpatialIndex } from './SpatialIndex.js';
 import { VisibilityBehavior } from './VisibilityBehavior.js';
 import { ReachabilityBehavior } from './ReachabilityBehavior.js';
@@ -745,6 +746,9 @@ export class WorldModel implements IWorldModel {
 
     // Register default scope rules
     this.registerDefaultScopeRules();
+
+    // A deleted entity is forgotten by everyone (ADR-418 D20)
+    this.onEntityRemoved((entity) => MemoryBehavior.forgetEntity(entity.id, this));
   }
 
   /**

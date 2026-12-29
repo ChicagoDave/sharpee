@@ -30,9 +30,9 @@ export type CognitivePresetName =
 /**
  * Named cognitive profile presets.
  *
- * Each maps to the five-dimensional profile from ADR-141's table, under the
+ * Each maps to ADR-141's table with the memory of ADR-418 D5, under the
  * ADR-310 D5 behavioral names. A preset says what the character *does* —
- * never implies the five dimensions model a real condition.
+ * never implies the dimensions model a real condition.
  */
 export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = {
   'clear-headed': {
@@ -41,6 +41,7 @@ export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = 
     coherence: 'focused',
     lucidity: 'stable',
     selfModel: 'intact',
+    memory: 'lasting',
   },
   'fixated': {
     perception: 'accurate',
@@ -48,6 +49,7 @@ export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = 
     coherence: 'focused',
     lucidity: 'stable',
     selfModel: 'intact',
+    memory: 'lasting',
   },
   'elsewhere': {
     perception: 'accurate',
@@ -55,6 +57,7 @@ export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = 
     coherence: 'focused',
     lucidity: 'episodic',
     selfModel: 'fractured',
+    memory: 'lasting',
   },
   'loosened': {
     perception: 'filtered',
@@ -62,6 +65,7 @@ export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = 
     coherence: 'drifting',
     lucidity: 'fluctuating',
     selfModel: 'intact',
+    memory: 'lasting',
   },
   'fogged': {
     perception: 'filtered',
@@ -69,6 +73,7 @@ export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = 
     coherence: 'drifting',
     lucidity: 'fluctuating',
     selfModel: 'uncertain',
+    memory: 'lasting',
   },
   'braced': {
     perception: 'filtered',
@@ -76,6 +81,7 @@ export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = 
     coherence: 'drifting',
     lucidity: 'episodic',
     selfModel: 'uncertain',
+    memory: 'lasting',
   },
   'unmoored': {
     perception: 'filtered',
@@ -83,6 +89,7 @@ export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = 
     coherence: 'fragmented',
     lucidity: 'fluctuating',
     selfModel: 'fractured',
+    memory: 'lasting',
   },
   'unquiet': {
     perception: 'augmented',
@@ -90,6 +97,7 @@ export const COGNITIVE_PRESETS: Record<CognitivePresetName, CognitiveProfile> = 
     coherence: 'fragmented',
     lucidity: 'episodic',
     selfModel: 'uncertain',
+    memory: 'lasting',
   },
 };
 

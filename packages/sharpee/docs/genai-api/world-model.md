@@ -2172,6 +2172,7 @@ export declare const TraitType: {
     readonly COMBATANT: 'combatant';
     readonly EQUIPPED: 'equipped';
     readonly HEALTH: 'health';
+    readonly MEMORY: 'if.trait.memory';
     readonly DEADLY_ROOM: 'deadlyRoom';
     readonly NPC: 'npc';
     readonly OPEN_INVENTORY: 'openInventory';
@@ -2274,6 +2275,7 @@ import { DestructibleTrait } from './destructible/destructibleTrait.js';
 import { CombatantTrait } from './combatant/combatantTrait.js';
 import { EquippedTrait } from './equipped/equippedTrait.js';
 import { HealthTrait } from './health/healthTrait.js';
+import { MemoryTrait } from './memory/memoryTrait.js';
 import { DeadlyRoomTrait } from './deadly-room/deadlyRoomTrait.js';
 import { NpcTrait } from './npc/npcTrait.js';
 import { OpenInventoryTrait } from './open-inventory/openInventoryTrait.js';
@@ -2322,7 +2324,7 @@ export declare function createTrait(type: TraitType, data?: any): InstanceType<I
 export declare function rehydrateTrait(traitData: {
     type: string;
 } & Record<string, unknown>): ITrait;
-export { IdentityTrait, ContainerTrait, SupporterTrait, RoomTrait, WearableTrait, EdibleTrait, SceneryTrait, OpenableTrait, LockableTrait, CuttableTrait, DiggableTrait, FlammableTrait, PurchasableTrait, SwitchableTrait, ReadableTrait, LightSourceTrait, DoorTrait, RegionTrait, SceneTrait, ActorTrait, ClimbableTrait, PullableTrait, AttachedTrait, PushableTrait, ButtonTrait, MoveableSceneryTrait, WeaponTrait, BreakableTrait, DestructibleTrait, CombatantTrait, EquippedTrait, HealthTrait, DeadlyRoomTrait, NpcTrait, OpenInventoryTrait, CharacterModelTrait, VehicleTrait, AboardTrait, EnterableTrait, ExpanseTrait, FloatingTrait, SightTrait, LandmarkTrait, StoryInfoTrait };
+export { IdentityTrait, ContainerTrait, SupporterTrait, RoomTrait, WearableTrait, EdibleTrait, SceneryTrait, OpenableTrait, LockableTrait, CuttableTrait, DiggableTrait, FlammableTrait, PurchasableTrait, SwitchableTrait, ReadableTrait, LightSourceTrait, DoorTrait, RegionTrait, SceneTrait, ActorTrait, ClimbableTrait, PullableTrait, AttachedTrait, PushableTrait, ButtonTrait, MoveableSceneryTrait, WeaponTrait, BreakableTrait, DestructibleTrait, CombatantTrait, EquippedTrait, HealthTrait, MemoryTrait, DeadlyRoomTrait, NpcTrait, OpenInventoryTrait, CharacterModelTrait, VehicleTrait, AboardTrait, EnterableTrait, ExpanseTrait, FloatingTrait, SightTrait, LandmarkTrait, StoryInfoTrait };
 ```
 
 ### state-adjectives
@@ -7195,16 +7197,19 @@ export type Coherence = 'focused' | 'drifting' | 'fragmented';
 export type Lucidity = 'stable' | 'fluctuating' | 'episodic';
 /** How intact the NPC's sense of identity is. */
 export type SelfModel = 'intact' | 'uncertain' | 'fractured';
-/** The five-dimensional cognitive profile. */
+/** How long the character remembers what it perceives (ADR-418 D5). The author says how many turns the last two reach. */
+export type MemoryQuality = 'lasting' | 'fading' | 'fleeting';
+/** The six-dimensional cognitive profile. */
 export interface CognitiveProfile {
     perception: PerceptionMode;
     beliefFormation: BeliefFormation;
     coherence: Coherence;
     lucidity: Lucidity;
     selfModel: SelfModel;
+    memory: MemoryQuality;
 }
 /**
- * The five cognitive dimensions and their closed value sets, keyed by the
+ * The six cognitive dimensions and their closed value sets, keyed by the
  * Chord (kebab-case) dimension spelling (ADR-310 D4). Data mirror of the
  * dimension types above, for vocabulary export and iteration; the TS-side
  * camelCase field names live on CognitiveProfile.
@@ -8778,6 +8783,327 @@ export declare class HealthTrait implements ITrait, IHealthData {
     asleep: boolean;
     unconsciousThreshold: number;
     constructor(data?: IHealthData);
+}
+```
+
+### traits/memory/memoryTrait
+
+```typescript
+/**
+ * MemoryTrait: what one actor remembers (ADR-418 D1, D17).
+ *
+ * A memory is one actor's record of one thing, person, room or story event.
+ * It is not the character model's knowledge, which holds topics. The trait is
+ * data only: `MemoryBehavior` makes every change to it, and `RecallBehavior`
+ * answers every question about it. `memory-readers.test.ts` fails when any
+ * other file reads it.
+ *
+ * The record keeps the turns in which each thing about a subject was perceived,
+ * as stretches. So when some turns are blocked or erased, what is left is what
+ * the actor had in the others.
+ *
+ * Public interface: MemoryTrait, IMemoryData, Memory, MemorySubject, MemoryMark,
+ * MemoryPlace, SealedTurn, Stretch, memoryKey.
+ * Owner context: `@sharpee/world-model`, memory.
+ */
+import type { EntityId } from '@sharpee/core';
+import type { ITrait } from '../trait.js';
+import type { Stretch } from './stretches.js';
+export type { Stretch };
+/** What a memory is of: a thing, person or room, or a story event by its `emit` name. */
+export type MemorySubject = {
+    kind: 'entity';
+    id: EntityId;
+} | {
+    kind: 'story-event';
+    name: string;
+};
+/** How a memory came about. The first four are senses; the rest are not. */
+export type MemoryMark = 'seen' | 'heard' | 'smelled' | 'touched'
+/** Set by the examining action (D8). */
+ | 'examined'
+/** A room the actor has stood in (D16). */
+ | 'been-in'
+/** A room the actor has arrived in by moving (D16). */
+ | 'arrived'
+/** Stated by the author, by a line or a statement. */
+ | 'given';
+/** Where the subject was, and the turns in which it was perceived there. */
+export interface MemoryPlace extends Stretch {
+    place: EntityId | null;
+}
+/** One actor's record of one subject. */
+export interface Memory {
+    subject: MemorySubject;
+    /** For each mark, the turns in which it was gained. */
+    marks: Partial<Record<MemoryMark, Stretch[]>>;
+    /** Oldest first. */
+    places: MemoryPlace[];
+    /** A mood word the author attached (D13). */
+    feeling?: string;
+    /** The phrase key of the author's text for REMEMBER (D8). */
+    detail?: string;
+    /** True for a memory written `lasting`, which never fades (D15). */
+    pinned: boolean;
+    /** The turns a statement blocked (D4, D9). A block on the whole memory has no end. */
+    blocked: Stretch[];
+}
+/** A turn that a block or an erase already covers, so that it covers what is perceived at the end of the turn too. */
+export interface SealedTurn {
+    turn: number;
+    by: 'block' | 'erase';
+}
+/** Constructor and save data for {@link MemoryTrait}. */
+export interface IMemoryData {
+    memories?: Record<string, Memory>;
+    witnessing?: boolean;
+    fadingLength?: number;
+    fleetingLength?: number;
+    sealed?: SealedTurn;
+}
+/**
+ * One actor's memories, and whether it is taking anything in (D10). An actor
+ * gets the trait when it first forms or is given a memory.
+ */
+export declare class MemoryTrait implements ITrait, IMemoryData {
+    static readonly type: 'if.trait.memory';
+    readonly type: 'if.trait.memory';
+    /** By {@link memoryKey}. */
+    memories: Record<string, Memory>;
+    witnessing: boolean;
+    /** The actor's own lengths in turns (D6). Absent, the story's apply. */
+    fadingLength?: number;
+    fleetingLength?: number;
+    sealed?: SealedTurn;
+    constructor(data?: IMemoryData);
+}
+/**
+ * The key a subject's memory is kept under.
+ *
+ * @param subject the thing, person, room or story event
+ * @returns a key no other subject has
+ */
+export declare function memoryKey(subject: MemorySubject): string;
+```
+
+### traits/memory/memoryBehavior
+
+```typescript
+/**
+ * MemoryBehavior: every change to what an actor remembers (ADR-418 D1, D4,
+ * D6, D9, D10, D13, D15, D20).
+ *
+ * Forming a memory raises no event (D17): it happens for every actor on every
+ * turn. A change an author states returns one event with no message, so it
+ * prints nothing, and returns none when it changes nothing.
+ *
+ * Public interface: MemoryBehavior, MemoryOptions, MemorySpan, MemoryScope,
+ * MemoryEvents.
+ * Owner context: `@sharpee/world-model`, memory. `RecallBehavior` answers the
+ * questions.
+ */
+import { type EntityId, type ISemanticEvent } from '@sharpee/core';
+import { Behavior } from '../../behaviors/behavior.js';
+import type { IFEntity } from '../../entities/if-entity.js';
+import type { WorldModel } from '../../world/WorldModel.js';
+import { type LimitedMemoryQuality } from '../../world/RecallBehavior.js';
+import type { MemoryQuality } from '../character-model/character-vocabulary.js';
+import { type MemoryMark, type MemorySubject, type Stretch } from './memoryTrait.js';
+/** The events an author's statements raise. None carries a message. */
+export declare const MemoryEvents: {
+    readonly GIVEN: 'if.event.memory_given';
+    readonly BLOCKED: 'if.event.memory_blocked';
+    readonly UNBLOCKED: 'if.event.memory_unblocked';
+    readonly ERASED: 'if.event.memory_erased';
+    readonly CHANGED: 'if.event.memory_changed';
+    readonly WITNESSING_CHANGED: 'if.event.witnessing_changed';
+    readonly MOMENT_MARKED: 'if.event.moment_marked';
+};
+/** What an author can say of a memory they give. */
+export interface MemoryOptions {
+    /** How it came about, so that `has seen` can be true from the start (D20). */
+    marks?: readonly Extract<MemoryMark, 'seen' | 'heard' | 'smelled' | 'touched' | 'examined'>[];
+    feeling?: string;
+    /** The phrase key of the text REMEMBER prints. */
+    detail?: string;
+    /** Written `lasting`: it never fades. */
+    pinned?: boolean;
+}
+/** A stretch of turns: between moments, or between turns the caller knows (a chapter's). Both ends are in it. */
+export type MemorySpan = {
+    from: string;
+    to: string;
+} | {
+    since: string;
+}
+/** Up to the turn before the moment. */
+ | {
+    before: string;
+} | Stretch;
+/** What a block, unblock or erase covers: one subject, a stretch of turns, or everything. */
+export type MemoryScope = {
+    subject: MemorySubject;
+} | {
+    span: MemorySpan;
+} | 'everything';
+export declare class MemoryBehavior extends Behavior {
+    static requiredTraits: "if.trait.memory"[];
+    /**
+     * Whether an actor takes anything in: alive, awake (D20), and witnessing (D10).
+     *
+     * @param actor who is asked about
+     * @returns false when no memory forms for them
+     */
+    static takesIn(actor: IFEntity): boolean;
+    /**
+     * Form or refresh an actor's memory of something they perceive now.
+     * Nothing changes when the actor takes nothing in.
+     *
+     * @param actor who perceives it
+     * @param subject what they perceive
+     * @param senses the marks of the senses it comes by
+     * @param place where it is, or null when it is in no place
+     * @param world the world
+     */
+    static perceive(actor: IFEntity, subject: MemorySubject, senses: readonly MemoryMark[], place: EntityId | null, world: WorldModel): void;
+    /**
+     * Set a mark that no sense gives: examined, been in, arrived. Nothing
+     * changes when the actor takes nothing in.
+     *
+     * @param actor whose memory it is
+     * @param subject what they examined or entered
+     * @param mark the mark
+     * @param world the world
+     */
+    static mark(actor: IFEntity, subject: MemorySubject, mark: Extract<MemoryMark, 'examined' | 'been-in' | 'arrived'>, world: WorldModel): void;
+    /**
+     * Say that a turn's memory step has run. The next turn is "now" from here on.
+     *
+     * @param turn the turn that ran
+     * @param world the world
+     */
+    static finishTurn(turn: number, world: WorldModel): void;
+    /**
+     * Give an actor a memory, or add to the one they have. It works while they
+     * are not witnessing (D20), and after a block or an erase that covers this
+     * turn. It does not lift a block on the whole memory.
+     *
+     * @param actor who is to remember
+     * @param subject what they remember
+     * @param options what the author says of it
+     * @param world the world
+     * @returns the `memory_given` event
+     */
+    static give(actor: IFEntity, subject: MemorySubject, options: MemoryOptions, world: WorldModel): ISemanticEvent[];
+    /**
+     * Attach a feeling to a memory, or change it (D13).
+     *
+     * @param actor whose memory it is
+     * @param subject what they remember
+     * @param feeling a mood word
+     * @returns the `memory_changed` event; none when there is no memory or it had that feeling
+     */
+    static setFeeling(actor: IFEntity, subject: MemorySubject, feeling: string): ISemanticEvent[];
+    /**
+     * Put memories out of reach (D4). They are kept.
+     *
+     * @param actor whose memories they are
+     * @param scope one subject, a stretch of turns, or everything
+     * @param world the world
+     * @returns the `memory_blocked` event; none when nothing changed
+     */
+    static block(actor: IFEntity, scope: MemoryScope, world: WorldModel): ISemanticEvent[];
+    /**
+     * Bring blocked memories back.
+     *
+     * @param actor whose memories they are
+     * @param scope one subject, a stretch of turns, or everything
+     * @param world the world
+     * @returns the `memory_unblocked` event; none when nothing changed
+     */
+    static unblock(actor: IFEntity, scope: MemoryScope, world: WorldModel): ISemanticEvent[];
+    /**
+     * Remove memories for good (D4). Over a stretch of turns, a memory that
+     * began earlier loses what it gained there and keeps its feeling and text.
+     *
+     * @param actor whose memories they are
+     * @param scope one subject, a stretch of turns, or everything
+     * @param world the world
+     * @returns the `memory_erased` event; none when nothing changed
+     */
+    static erase(actor: IFEntity, scope: MemoryScope, world: WorldModel): ISemanticEvent[];
+    /**
+     * Turn an actor's witnessing off or on (D10).
+     *
+     * @param actor the actor
+     * @param on false to let nothing in
+     * @returns the `witnessing_changed` event; none when it was so already
+     */
+    static setWitnessing(actor: IFEntity, on: boolean): ISemanticEvent[];
+    /**
+     * Change how good an actor's memory is (D6).
+     *
+     * @param actor the actor, who has a character model
+     * @param quality `lasting`, `fading` or `fleeting`
+     * @returns the `memory_changed` event; none when it was so already
+     * @throws when the actor has no character model, where the value is kept
+     */
+    static setQuality(actor: IFEntity, quality: MemoryQuality): ISemanticEvent[];
+    /**
+     * Set how many turns an actor's own `fading` or `fleeting` memory lasts (D6).
+     *
+     * @param actor the actor
+     * @param quality which of the two
+     * @param turns a whole number, 1 or more
+     * @returns the `memory_changed` event; none when it was so already
+     * @throws when `turns` is not a whole number of 1 or more
+     */
+    static setLength(actor: IFEntity, quality: LimitedMemoryQuality, turns: number): ISemanticEvent[];
+    /**
+     * Set how many turns `fading` or `fleeting` lasts for everyone with no length of their own (D6).
+     *
+     * @param quality which of the two
+     * @param turns a whole number, 1 or more
+     * @param world the world
+     * @throws when `turns` is not a whole number of 1 or more
+     */
+    static setStoryLength(quality: LimitedMemoryQuality, turns: number, world: WorldModel): void;
+    /**
+     * Name the turn being played (D9). Naming one again moves it here.
+     *
+     * @param name the moment's name
+     * @param world the world
+     * @returns the `moment_marked` event
+     */
+    static markMoment(name: string, world: WorldModel): ISemanticEvent[];
+    /**
+     * Make everyone forget an entity that is being deleted (D20). One that is
+     * only moved offstage is still remembered.
+     *
+     * @param id the entity's id
+     * @param world the world
+     */
+    static forgetEntity(id: EntityId, world: WorldModel): void;
+    private static traitOf;
+    /**
+     * The memory with this turn's marks, made if there is none. Undefined when
+     * an erase already covers this turn, so nothing perceived in it is kept.
+     * What the author gives is kept, and so is what is perceived of it.
+     */
+    private static gain;
+    /** The turns a span covers now; undefined when its first moment has not been marked, and it covers nothing (D20). */
+    private static turnsOf;
+    /** Apply a change to each memory in a scope, and raise the event when it changed anything. */
+    private static change;
+    /**
+     * Have a block or an erase over a stretch that includes this turn cover the
+     * end of the turn too, or lift that when the turn is unblocked. A change to
+     * everything is to what the actor has, and leaves the turn's end alone.
+     *
+     * @returns true when that changed
+     */
+    private static seal;
+    private static stated;
 }
 ```
 
@@ -10373,6 +10699,146 @@ export declare class PresenceBehavior {
      * @returns The entities, doors first
      */
     static presentAt(roomId: string, world: WorldModel): IFEntity[];
+}
+```
+
+### world/RecallBehavior
+
+```typescript
+/**
+ * RecallBehavior: does this actor remember this now? (ADR-418 D18)
+ *
+ * The one home for that question, a system under ADR-379. The scope resolver,
+ * the remembering action and Chord's conditions all ask it, and nothing else
+ * compares a memory's turns to a length or reads its blocks. It changes
+ * nothing; `MemoryBehavior` makes the changes.
+ *
+ * "Now" is the turn being played: one more than the last turn whose memory
+ * step has run.
+ *
+ * Only the turns that are not blocked count. A memory with none left is
+ * blocked. For an actor whose memory fades, turns are followed back from now
+ * for as long as no gap between them is longer than the memory lasts. What is
+ * older than such a gap is forgotten: perceiving the thing again does not
+ * bring it back, and a better memory does.
+ *
+ * Public interface: RecallBehavior, RecallState, RecalledMemory, MemoryQuality,
+ * and the world-state keys memory owns (MEMORY_TURN_KEY, MEMORY_MOMENTS_KEY,
+ * memoryLengthKey).
+ * Owner context: `@sharpee/world-model`, memory.
+ */
+import type { EntityId } from '@sharpee/core';
+import type { IFEntity } from '../entities/if-entity.js';
+import type { MemoryQuality } from '../traits/character-model/character-vocabulary.js';
+import { type MemoryMark, type MemorySubject } from '../traits/memory/memoryTrait.js';
+import type { WorldModel } from './WorldModel.js';
+/** World state: the last turn whose memory step has run. */
+export declare const MEMORY_TURN_KEY = "memory.turn";
+/** World state: each named moment with the turn it was marked in (D9). */
+export declare const MEMORY_MOMENTS_KEY = "memory.moments";
+/** A memory value that has a length. `lasting` has none. */
+export type LimitedMemoryQuality = Exclude<MemoryQuality, 'lasting'>;
+/**
+ * World state: the story's own length for a memory value (D6).
+ *
+ * @param quality `fading` or `fleeting`
+ * @returns the key
+ */
+export declare function memoryLengthKey(quality: LimitedMemoryQuality): string;
+/**
+ * Whether an actor remembers a subject. A memory both blocked and faded is
+ * `blocked`, so that unblocking it is what shows it has faded too.
+ */
+export type RecallState = 'held' | 'faded' | 'blocked' | 'none';
+/** What an actor can recall of a memory it holds: the parts that are neither blocked nor forgotten. */
+export interface RecalledMemory {
+    readonly subject: MemorySubject;
+    readonly marks: ReadonlySet<MemoryMark>;
+    /** Where the subject was last perceived; null when that is not known, or the place is gone. */
+    readonly lastPlace: EntityId | null;
+    readonly feeling?: string;
+    /** The phrase key of the author's text. */
+    readonly detail?: string;
+}
+export declare class RecallBehavior {
+    /**
+     * The turn being played.
+     *
+     * @param world the world
+     * @returns one more than the last finished turn, or 1 before any has finished
+     */
+    static currentTurn(world: WorldModel): number;
+    /**
+     * The turn a moment was marked in.
+     *
+     * @param name the moment's name
+     * @param world the world
+     * @returns the turn, or undefined when it has not been marked
+     */
+    static momentTurn(name: string, world: WorldModel): number | undefined;
+    /**
+     * Whether an actor remembers a subject now.
+     *
+     * @param actor who is asked about
+     * @param subject what they may remember
+     * @param world the world
+     * @returns `held`, `faded`, `blocked` or `none`
+     * @throws when the actor's memory is `fading` or `fleeting` and neither they nor the story say how long that lasts
+     */
+    static recall(actor: IFEntity, subject: MemorySubject, world: WorldModel): RecallState;
+    /**
+     * What an actor can recall of a subject.
+     *
+     * @param actor who is asked about
+     * @param subject what they may remember
+     * @param world the world
+     * @returns the parts of the memory that count, or undefined when it is not held
+     * @throws as {@link recall} does
+     */
+    static recalled(actor: IFEntity, subject: MemorySubject, world: WorldModel): RecalledMemory | undefined;
+    /**
+     * Whether a memory an actor holds has a mark: they have seen it, examined
+     * it, been in it.
+     *
+     * @param actor who is asked about
+     * @param subject what they may remember
+     * @param mark the mark
+     * @param world the world
+     * @returns false when the memory is not held, or the mark was gained only in turns that are blocked or forgotten
+     * @throws as {@link recall} does
+     */
+    static hasMark(actor: IFEntity, subject: MemorySubject, mark: MemoryMark, world: WorldModel): boolean;
+    /**
+     * Where an actor last perceived a subject.
+     *
+     * @param actor who is asked about
+     * @param subject what they may remember
+     * @param world the world
+     * @returns the place, or null when the memory is not held or gives none
+     * @throws as {@link recall} does
+     */
+    static lastPlace(actor: IFEntity, subject: MemorySubject, world: WorldModel): EntityId | null;
+    /**
+     * Everything an actor remembers now.
+     *
+     * @param actor who is asked about
+     * @param world the world
+     * @returns each held memory, oldest first
+     * @throws as {@link recall} does
+     */
+    static heldBy(actor: IFEntity, world: WorldModel): readonly RecalledMemory[];
+    /**
+     * How good an actor's memory is.
+     *
+     * @param actor who is asked about
+     * @returns the character model's value; `lasting` for an actor without one (D5)
+     */
+    static qualityOf(actor: IFEntity): MemoryQuality;
+    private static stateOf;
+    /** The turns an actor's memory of a subject reaches back over; undefined when it reaches none of them. */
+    private static reachOf;
+    private static lengthOf;
+    private static partsOf;
 }
 ```
 

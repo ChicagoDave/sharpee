@@ -306,17 +306,24 @@ export type SelfModel =
   | 'uncertain'    // questions own memories and perceptions
   | 'fractured';   // may not recognize self or maintain continuity
 
-/** The five-dimensional cognitive profile. */
+/** How long the character remembers what it perceives (ADR-418 D5). The author says how many turns the last two reach. */
+export type MemoryQuality =
+  | 'lasting'      // never fades
+  | 'fading'       // fades after a while
+  | 'fleeting';    // fades soon
+
+/** The six-dimensional cognitive profile. */
 export interface CognitiveProfile {
   perception: PerceptionMode;
   beliefFormation: BeliefFormation;
   coherence: Coherence;
   lucidity: Lucidity;
   selfModel: SelfModel;
+  memory: MemoryQuality;
 }
 
 /**
- * The five cognitive dimensions and their closed value sets, keyed by the
+ * The six cognitive dimensions and their closed value sets, keyed by the
  * Chord (kebab-case) dimension spelling (ADR-310 D4). Data mirror of the
  * dimension types above, for vocabulary export and iteration; the TS-side
  * camelCase field names live on CognitiveProfile.
@@ -327,6 +334,7 @@ export const COGNITIVE_DIMENSIONS: Readonly<Record<string, readonly string[]>> =
   'coherence': ['focused', 'drifting', 'fragmented'],
   'lucidity': ['stable', 'fluctuating', 'episodic'],
   'self-model': ['intact', 'uncertain', 'fractured'],
+  'memory': ['lasting', 'fading', 'fleeting'],
 };
 
 /** Default stable cognitive profile. */
@@ -336,6 +344,7 @@ export const STABLE_COGNITIVE_PROFILE: Readonly<CognitiveProfile> = {
   coherence: 'focused',
   lucidity: 'stable',
   selfModel: 'intact',
+  memory: 'lasting',
 };
 
 // ---------------------------------------------------------------------------

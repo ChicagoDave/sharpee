@@ -224,6 +224,7 @@ export function applyCompiledCharacter(
       coherence: data.profile['coherence'],
       lucidity: data.profile['lucidity'],
       selfModel: data.profile['self-model'],
+      memory: data.profile['memory'],
     } as CognitiveProfile);
   }
   if (data.spreads !== undefined) {

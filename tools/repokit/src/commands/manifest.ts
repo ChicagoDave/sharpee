@@ -74,6 +74,7 @@ const DIMENSION_FIELDS: ReadonlyArray<[string, string]> = [
   ['coherence', 'coherence'],
   ['lucidity', 'lucidity'],
   ['self-model', 'selfModel'],
+  ['memory', 'memory'],
 ];
 
 /** Produce the generated module's TS text from the stdlib sources of truth. */
@@ -398,7 +399,7 @@ export function generateCharacterManifestModule(root: string): { source: string;
     lines.push(`  /** ${doc} */`);
     lines.push(`  ${key}: readonly string[];`);
   }
-  lines.push('  /** The five cognitive dimensions (kebab spelling) and their closed value sets (ADR-310 D4). */');
+  lines.push('  /** The six cognitive dimensions (kebab spelling) and their closed value sets (ADR-310 D4, ADR-418 D5). */');
   lines.push('  cognitiveDimensions: Readonly<Record<string, readonly string[]>>;');
   lines.push('  /** Profile presets (ADR-310 D5 behavioral names) — preset name → dimension (kebab) → value. */');
   lines.push('  profilePresets: Readonly<Record<string, Readonly<Record<string, string>>>>;');

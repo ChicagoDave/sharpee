@@ -141,9 +141,9 @@ describe('character-vocabulary', () => {
       expect([...CONFIDENCE_WORDS].sort()).toEqual(Object.keys(CONFIDENCE_VALUES).sort());
     });
 
-    it('COGNITIVE_DIMENSIONS covers the five profile dimensions with three values each', () => {
+    it('COGNITIVE_DIMENSIONS covers the six profile dimensions with three values each', () => {
       expect(Object.keys(COGNITIVE_DIMENSIONS).sort()).toEqual(
-        ['belief-formation', 'coherence', 'lucidity', 'perception', 'self-model'],
+        ['belief-formation', 'coherence', 'lucidity', 'memory', 'perception', 'self-model'],
       );
       for (const values of Object.values(COGNITIVE_DIMENSIONS)) {
         expect(values).toHaveLength(3);

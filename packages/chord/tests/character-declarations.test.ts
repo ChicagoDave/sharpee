@@ -435,6 +435,7 @@ describe('D4/D5 — cognitive profiles', () => {
       'coherence': 'drifting',
       'lucidity': 'stable',
       'self-model': 'intact',
+      'memory': 'lasting',
     });
   });
 

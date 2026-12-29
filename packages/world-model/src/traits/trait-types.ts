@@ -66,6 +66,9 @@ export const TraitType = {
   // Health / life-state (ADR-226, ADR-223 child A)
   HEALTH: 'health',
 
+  // What an actor remembers (ADR-418)
+  MEMORY: 'if.trait.memory',
+
   // Deadly-room trigger shape (ADR-224)
   DEADLY_ROOM: 'deadlyRoom',
 
@@ -175,6 +178,9 @@ export const TRAIT_CATEGORIES: Record<TraitType, TraitCategory> = {
 
   // Health / life-state (ADR-226)
   [TraitType.HEALTH]: TraitCategory.STANDARD,
+
+  // What an actor remembers (ADR-418)
+  [TraitType.MEMORY]: TraitCategory.STANDARD,
 
   // Deadly-room trigger shape (ADR-224)
   [TraitType.DEADLY_ROOM]: TraitCategory.STANDARD,

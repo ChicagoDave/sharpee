@@ -53,6 +53,8 @@ export { ReachabilityBehavior } from './ReachabilityBehavior.js';
 export * from './SightBehavior.js';
 export * from './ExpansePlaceBehavior.js';
 export { PresenceBehavior } from './PresenceBehavior.js';
+// Does this actor remember this now? (ADR-418 D18)
+export * from './RecallBehavior.js';
 export {
   TraversalBehavior,
   exitHiddenKey,
