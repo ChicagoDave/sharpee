@@ -2,9 +2,9 @@
 
 **Planning**: OPEN
 
-**Summary**: Every actor keeps a memory of the things and places it has perceived, formed automatically from the one perception service's answers (ADR-400) and saved with the world. A remembered thing is at a new scope level, `REMEMBERED`, one rung below `AWARE`, so a slot that asks for it can name the thing when it is out of sight and no existing action changes. Memory quality is a sixth cognitive dimension, `memory`, with the values `lasting`, `fading` and `fleeting`; the author sets how many turns the last two reach, for the story and per character, and can change either during play. A memory can also be blocked, erased, or never formed (witnessing off). A memory can carry a feeling the author attaches, can be of a story event, and holds whether the actor has examined a thing or been in a room, which replaces the shared visited flag. Chord gains `remembers`, `has seen`, the REMEMBER command with its slices, named moments, and the statements for all of this.
+**Summary**: Every actor keeps a memory of the things, people and places it has perceived, formed automatically from the one perception service's answers (ADR-400) and saved with the world. A remembered thing is at a new scope level, `REMEMBERED`, one rung below `AWARE`, so a slot that asks for it can name the thing when it is out of sight and no existing action changes. Memory is lasting unless a person `remembers for <n> turns`. As amended 2026-12-29, Chord gains the lines `remembers for` and `remembers <thing>`, five `make` statements (remember, forget, stop remembering, remember for, start remembering), the conditions `remembers`, `has seen` and `has examined`, and the requirement word `remembered`. REMEMBER is a standard command, and its text is a clause on the thing. A room's shared visited flag becomes each actor's `been-in` mark; the chapters' arrival key stays. Amendment 1 replaces D4 to D10, D13 to D17 and parts of D20: there is no memory dimension, span, moment, feeling or remembered story event.
 
-**Status**: **ACCEPTED** (David, 2026-12-22, session 07fcef: "yes" to "mark ADR-418 ACCEPTED?", after the open-questions interview and an `adr-review`). The direction and every ruling quoted below are David's, given in that session. The shapes, the field names and the Chord wording not quoted from him are Claude's drafting. Q-1 to Q-7 were resolved in the open-questions interview of 2026-12-22 and folded into D8, D13 and D14, D1, D15, D9, D7, and D16. An `adr-review` the same day scored 12 of 22; D3 was then rewritten on David's ruling, D16 corrected, and D17 to D20 added to answer it. The one question the review raised, Q-8, was resolved the same day and folded into D3. No question is open. The second pass of the review scored 22 of 22; it was made by Claude on its own fixes and is not an independent read. D17's types and event names, D20's edges, the `people` slice in D8 and the reading in D13 that a feeling needs no character model are Claude's drafting and were accepted with the record, not ruled one by one. Nothing is built.
+**Status**: **ACCEPTED** (David, 2026-12-22, session 07fcef: "yes" to "mark ADR-418 ACCEPTED?", after the open-questions interview and an `adr-review`). The direction and every ruling quoted below are David's, given in that session. The shapes, the field names and the Chord wording not quoted from him are Claude's drafting. Q-1 to Q-7 were resolved in the open-questions interview of 2026-12-22 and folded into D8, D13 and D14, D1, D15, D9, D7, and D16. An `adr-review` the same day scored 12 of 22; D3 was then rewritten on David's ruling, D16 corrected, and D17 to D20 added to answer it. The one question the review raised, Q-8, was resolved the same day and folded into D3. No question is open. The second pass of the review scored 22 of 22; it was made by Claude on its own fixes and is not an independent read. D17's types and event names, D20's edges, the `people` slice in D8 and the reading in D13 that a feeling needs no character model are Claude's drafting and were accepted with the record, not ruled one by one. Nothing was built when it was accepted; the plan at `docs/work/every-actor-remembers/plan.md` says what is built now. **Amended 2026-12-29 by Amendment 1, near the end of this record, which wins where the two differ.**
 
 **Date**: 2026-12-22
 
@@ -386,6 +386,56 @@ Each names where it is discharged.
 17. `make <person> remember <thing>` gives a memory while that person's witnessing is off; a `remembers <thing>, seen` line makes `has seen` true on the first turn, and a line with no such word does not (story-loader).
 18. A thing moved offstage is still remembered, and a thing deleted with `removeEntity` is remembered by nobody afterwards (world-model).
 19. The structural test of D18 fails when a second reader of the raw memory record is added (world-model).
+
+## Amendment 1: a smaller design (ACCEPTED 2026-12-29, session c44aec: David, "yes, approve Amendment 1 and the listing")
+
+David asked for this review ("I'm a little concerned we've overcooked it") after Phases 1 to 4 were built. He chose the wording of the statements in A2 the same day: he set aside `set <person>'s memory to off`, asked for the length to be part of a `make` statement, and picked `make Ann remember for 5 turns`. He also set aside a `memory: 12 turns` line for `remembers for 12 turns`, with no default for the whole story. Everything else here is Claude's drafting. Where it differs from D1 to D20, this amendment wins.
+
+**Why.** The approved listing adds 27 forms to Chord. Memory quality is said twice, by a word (`fading`) and by the number of turns the word stands for. Most of the record's complexity serves one statement, a block over a span of turns. Text for REMEMBER has a syntax of its own, though a clause on a thing already replaces what a standard action prints (run 2026-12-29 with `on the player smelling`, with `on Ann smelling`, and with `while` on `examining`).
+
+**A1. What stays.** D1 to D3 as built: every actor, the one perception service, the `REMEMBERED` level and the `remembered` requirement word. D11, D12, D18 and D19. In D20: a dead or unconscious actor forms no memories, a thing offstage is still remembered, a deleted one is not, and a memory form that names something other than a person is a compile error.
+
+**A2. What an author writes.** This replaces D7's table. It has ten rows.
+
+| Form | Kind | Meaning |
+|---|---|---|
+| `remembers for <n> turns` | person line | How long a memory lasts after the thing was last perceived. Without the line, memory is lasting. |
+| `remembers <thing, person or place>` | person line | A memory from before the story. |
+| `make <person> remember <subject>`, or `everything` | statement | Gives one memory, or brings back what was forgotten. |
+| `make <person> forget <subject>`, or `everything` | statement | Puts memories out of reach. |
+| `make <person> stop remembering` | statement | Nothing new goes in. What the person has is kept. |
+| `make <person> remember for <n> turns` | statement | Each memory lasts that many turns. |
+| `make <person> start remembering` | statement | Back to normal: the person's own `remembers for` line, or lasting without one. |
+| `<person> remembers <subject>` | condition | The memory is held now. |
+| `<person> has seen <subject>`, `<person> has examined <subject>` | condition | The memory is held and came about that way. |
+| `the <slot> must be remembered` | slot requirement | As D3. |
+
+The two `has` conditions share a row. The language has no word for lasting memory, because it is what a person has when nothing else is said.
+
+**A3. How a person's memory is set.** It is in one of three settings: normal, a length given by a statement, or stopped. Each of the last three `make` statements in A2 puts it in one of them, so a length given while the person is stopped starts them again. While stopped, the memories they have last as long as they normally would. Stopping also keeps witnessed acts from becoming topics, as D10 says. This needs no character block, so a person without one can have a short memory. It replaces D5, D6 and D10's wording.
+
+**A4. What forgetting does.**
+- A memory older than its length is out of reach. It comes back if the length grows, unless the thing was perceived again first. In that case the memory starts afresh from then, and what came before is gone.
+- `forget` sets a memory aside. `remember` brings it back with everything it held.
+- A forgotten thing that is perceived again is remembered from then on. So a thing still in front of the person at the end of the turn is remembered again at once.
+- A memory the author gave, by the line or the statement, never fades. It can be forgotten. This reverses D15's default and removes the pin.
+
+**A5. The record.** For each subject: whether it was seen, examined, been in, or given; where it was last perceived; and the last turn it was perceived. Beside the memories, the trait holds those set aside by `forget`, the person's own length, and the setting of A3. Stretches of turns, blocked turns, sealed turns and moments go. The events are `if.event.memory_given`, `if.event.memory_forgotten` and `if.event.memory_changed`. This replaces D4, D9, D17 and the notes on D17.
+
+**A6. REMEMBER.** As D8, with these changes. A thing's text is a clause on the thing, `on the player remembering`, or `on Ann remembering` for one character. With no clause the default line prints. There is no `events` slice. The how-words are `seen` and `examined`. It still takes a turn.
+
+**A7. First visits, and chapters.** `RoomTrait.visited` becomes the `been-in` mark, as D16 says. The `chord.visited.` key stays, and there is no `arrived` mark: that a chapter's moment has come is a fact about the story and does not depend on what anyone remembers. ADR-419 D6 sets `arrived` for a person who comes through a portal; when portals are built, that arrival sets the key for the player instead.
+
+**A8. What is given up.** Each of these was in the accepted record, most of them at David's word, and can be added when a story needs it:
+- memory as a sixth cognitive dimension, with `fading` and `fleeting` (D5, D6);
+- a length for the whole story that each person can override (D6). A story in which everyone is forgetful says so on each person;
+- blocking, unblocking or erasing a span of past turns, and named moments (D9). The concussion scene is written with `stop remembering` and `start remembering`; what happened in between cannot be brought back later;
+- a feeling on a memory (D13);
+- memories of story events, and `remember events` (D14, D8). `make <person> know <topic>` says that someone knows of a happening;
+- `has heard`, `has smelled` and `has touched`, and `heard`, `smelled` and `touched` in REMEMBER;
+- "what is forgotten stays forgotten until the memory improves" (the note after D17), for a thing perceived again after it faded.
+
+**A9. Acceptance.** Criteria 1 to 3, 8, 11, 12, 18 and 19 stand. Criteria 5, 13 and 14 go. The others are read with the forms above: 4 with `remembers for 3 turns` and a `remembers` line that does not fade; 6 as `forget`, `remember` and a save between them; 7 and 17 with `stop remembering`; 9 with forgotten memories and a length; 10 with the clause of A6 and no events; 15 without the key's removal; 16 with the check for a person only.
 
 ## Session
 
