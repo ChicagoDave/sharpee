@@ -39,7 +39,7 @@ function updateContext(engine: TurnEngine, result: TurnResult): void {
 
 export const advanceTurnStage: TurnStage = {
   name: 'advance-turn',
-  requires: ['sound-dispatch'],
+  requires: ['sound-dispatch', 'form-memories'],
   async run(context) {
     const result = context.result!;
     updateContext(context.engine, result);

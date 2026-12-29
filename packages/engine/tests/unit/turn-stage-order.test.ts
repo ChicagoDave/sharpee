@@ -34,6 +34,7 @@ const TURN_ORDER = [
   'emit-events',
   'plugin-tick',
   'sound-dispatch',
+  'form-memories',
   'advance-turn',
   'player-switch',
   'platform-operations',
@@ -89,6 +90,7 @@ const NOT_IN_THE_OPENING = [
   'execute-command',
   'command-history',
   'plugin-tick',
+  'form-memories',
   'advance-turn',
   'channel-packet',
   'turn-complete'

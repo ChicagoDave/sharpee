@@ -11,13 +11,15 @@
  *
  * References: ADR-334 D4 (the one funnel), ADR-400 D3 (each event is put
  * to every actor the actor phase runs, and to the player), ADR-401 D4 (an
- * act with a sound side is also put to every hearer).
+ * act with a sound side is also put to every hearer), ADR-418 D14 (what is
+ * to be remembered of an event is noted as it passes).
  */
 
 import { isPlatformRequestEvent, type IPlatformEvent, type ISemanticEvent } from '@sharpee/core';
 import { HearingBehavior, TraitType } from '@sharpee/world-model';
 import { queuePercept } from '../events/perception-queues.js';
 import { enrichTurnEvents, type TurnEventSource } from './turn-event-processor.js';
+import { noteImpressions } from './form-memories.js';
 import type { TurnStage, TurnEngine } from './context.js';
 
 /**
@@ -53,6 +55,7 @@ export function enrichWithEngineContext(
       world: engine.world,
       onPercept: (actorId, percept) => queuePercept(engine.world, actorId, percept)
     },
+    onFact: (event) => noteImpressions(engine, event),
     acts: {
       hasSound: (eventId) => soundedIds.has(eventId),
       hearers: soundedIds.size === 0

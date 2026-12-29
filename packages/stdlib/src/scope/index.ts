@@ -7,4 +7,3 @@
 
 export * from './types.js';
 export * from './scope-resolver.js';
-export * from './witness-system.js';

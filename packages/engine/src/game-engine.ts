@@ -68,6 +68,7 @@ import { SoundDispatcher } from './sound/index.js';
 import { runTurnStages, TURN_STAGES, META_STAGES, wasRefused, splitChainedInput, runOpeningRoutines } from './turn/index.js';
 import { resolveRoute } from './turn/parse.js';
 import { ActWitnesses } from './events/act-witnesses.js';
+import type { Impression } from './turn/form-memories.js';
 import type { TurnEngine, TurnStageContext } from './turn/context.js';
 import { adaptParser, type EngineParser } from './ports/parser-interface.js';
 import { hasNarrativeSettings } from './ports/language-provider-interface.js';
@@ -398,6 +399,8 @@ export class GameEngine implements StoryEngine {
 
   /** Who perceived this turn's acts that make a sound; emptied with the buffer (ADR-401 D4). */
   private readonly actWitnesses = new ActWitnesses();
+  /** What happened this turn and is to be remembered at its end (ADR-418 D14). */
+  private readonly impressions: Impression[] = [];
 
   /**
    * Per-turn sound dispatcher (ADR-172 Phase 6). Stateless — owns no
@@ -1138,6 +1141,8 @@ export class GameEngine implements StoryEngine {
       get pendingPlatformOps() { return engine.pendingPlatformOps; },
       get soundBuffer() { return engine.soundBuffer; },
       get actWitnesses() { return engine.actWitnesses; },
+      get impressions() { return engine.impressions; },
+      isStoryEvent: (type) => engine.storyEvents.some((declared) => declared.toLowerCase() === type),
       get soundDispatcher() { return engine.soundDispatcher; },
       get inputModeHandlers() { return engine.inputModeHandlers; },
       emit: (event, ...args) => this.emit(event, ...args),

@@ -37,6 +37,7 @@ import { emitChannelPacket } from './channel-packet.js';
 import { OPENING_PACKET_TURN } from './opening-packet.js';
 import { runTurnStages } from './runner.js';
 import { OPENING_STAGES } from './stages.js';
+import { formMemories } from './form-memories.js';
 
 /**
  * Run the routines of an opening, in order, and return the first look's
@@ -92,6 +93,9 @@ export async function runOpeningRoutines(
       }
     }
   }
+
+  // The first room is remembered before the first command (ADR-418 D19).
+  formMemories(engine, turn);
 
   return lookResult ?? { turn, input: '', success: true, events: [] };
 }

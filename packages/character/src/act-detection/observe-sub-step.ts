@@ -14,13 +14,14 @@
  *   ADR-320 D11 — the statement site: a TELL as a witnessed claim.
  *   ADR-339 D1 — this body moved here from tick-phases.ts.
  *   ADR-401 D3 — a TELL heard at a tier that carries its words teaches too.
+ *   ADR-418 D10 — no topic is learned while witnessing is off.
  *   ADR-400 D5 — who observed is who perceived, read from the drained queues.
  */
 
 import type { ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES, type IAudibilityEvent } from '@sharpee/if-domain';
 import type { Percept } from '@sharpee/stdlib';
-import { type IFEntity, type WorldModel, TraitType } from '@sharpee/world-model';
+import { type IFEntity, type WorldModel, MemoryBehavior, TraitType } from '@sharpee/world-model';
 import { observeEvent } from './character-observer.js';
 import { normalizeTopic } from '@sharpee/chord';
 import { detectActs, witnessActs, witnessStatement } from './index.js';
@@ -108,6 +109,8 @@ export function runObserveSubStep(
     for (const npc of observers) {
       events.push(...observeEvent(npc, event, world, turn));
     }
+    // One who is not witnessing is moved by what they see and keeps none of it (ADR-418 D10).
+    const learners = observers.filter((npc) => MemoryBehavior.takesIn(npc));
     // Act detection at the taking/combat sites (the reveal site rides
     // the dialogue path, where delivery is knowable).
     const acts = detectActs(event, world).map((act) => ({
@@ -119,7 +122,7 @@ export function runObserveSubStep(
       ),
     }));
     if (acts.length > 0) {
-      const learned = witnessActs(acts, observers, turn);
+      const learned = witnessActs(acts, learners, turn);
       if (Object.keys(learned).length > 0) {
         events.push(createEvent('character.author.act_witnessed', {
           acts: acts.map((a) => ({ act: a.category ?? a.faceAct, actorId: a.actorId, topic: a.derivedTopic })),
@@ -147,7 +150,7 @@ export function runObserveSubStep(
     if (stated) {
       const { speakerId, topicText } = stated;
       const topic = normalizeTopic(topicText);
-      const statement = witnessStatement(world, speakerId, topic, observers, turn);
+      const statement = witnessStatement(world, speakerId, topic, learners, turn);
       if (Object.keys(statement.learned).length > 0) {
         events.push(createEvent('character.author.statement_witnessed', {
           speakerId,
