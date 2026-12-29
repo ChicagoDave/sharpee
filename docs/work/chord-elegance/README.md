@@ -7,6 +7,7 @@ One hundred invented stories, each played to a win. They are the instrument. The
 - **Resuming:** read [`ledger.md`](ledger.md). It holds one row per story. A story left at WRITING by a session that ended is carried on by a new writer from what is on disk.
 - **Writing a story:** [`writer-brief.md`](writer-brief.md).
 - **Reading one after its writer:** [`reader-brief.md`](reader-brief.md).
+- **The examination of Chord's syntax,** Phases 6 to 28: [`examination/README.md`](examination/README.md).
 - **What each story is about:** [`catalogue.md`](catalogue.md), generated from `catalogue.json`.
 
 ## One story's directory: `corpus/<id>/`
