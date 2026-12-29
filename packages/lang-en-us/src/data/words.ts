@@ -104,6 +104,13 @@ export const englishWords = {
   nameStopwords: ['the', 'a', 'an', 'of'],
 
   /**
+   * What REMEMBER can list, as the player types it and as its question names
+   * it, which is by the first word (ADR-418 D8). The grammar's remembering
+   * lines take the same words.
+   */
+  memoryKinds: { places: ['places', 'locations'], things: ['things', 'objects'], people: ['people'] },
+
+  /**
    * The words that separate list items in typed input (ADR-386 D6): "and"
    * and the comma, which the tokenizer gives its own token.
    */

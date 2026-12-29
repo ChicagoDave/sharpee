@@ -1,12 +1,12 @@
 /**
  * Examining action - looks at objects in detail
  *
- * This is a read-only action that provides detailed information about objects.
- * It validates visibility but doesn't change state.
+ * It validates visibility and changes nothing but the actor's own memory,
+ * which keeps that they examined the thing (ADR-418 D8).
  *
  * Uses four-phase pattern:
  * 1. validate: Check target exists and is visible
- * 2. execute: No mutations (read-only action)
+ * 2. execute: The actor remembers having examined the target (only mutation)
  * 3. report: Generate success events with complete entity snapshot
  * 4. blocked: Generate error events when validation fails
  */
@@ -19,7 +19,7 @@ import { ScopeLevel } from '../../../scope/types.js';
 import { captureEntitySnapshot } from '../../base/snapshot-utils.js';
 import { emitIllustrations } from '../../helpers/emit-illustrations.js';
 import { buildEventData } from '../../data-builder-types.js';
-import { getStateClauses, seenFromAfar } from '@sharpee/world-model';
+import { MemoryBehavior, getStateClauses, seenFromAfar } from '@sharpee/world-model';
 import {
   ActionLifecycleDescriptor,
   blockedMessageId
@@ -97,8 +97,8 @@ export const examiningAction: Action & { metadata: ActionMetadata } = {
   },
 
   execute(context: ActionContext): void {
-    // No standard mutations - examining is a read-only action.
-    // Interceptor postExecute hooks may still mutate (ADR-228).
+    const noun = context.command.directObject!.entity!;
+    if (noun.id !== context.actor.id) MemoryBehavior.mark(context.actor, noun.id, 'examined', context.world);
   },
   
   report(context: ActionContext): ISemanticEvent[] {

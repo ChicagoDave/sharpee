@@ -423,7 +423,7 @@ The two `has` conditions share a row. The language has no word for lasting memor
 
 **A5. The record.** For each subject: whether it was seen, examined, been in, or given; where it was last perceived; and the last turn it was perceived. Beside the memories, the trait holds those set aside by `forget`, the person's own length, and the setting of A3. Stretches of turns, blocked turns, sealed turns and moments go. The events are `if.event.memory_given`, `if.event.memory_forgotten` and `if.event.memory_changed`. This replaces D4, D9, D17 and the notes on D17.
 
-**A6. REMEMBER.** As D8, with these changes. A thing's text is a clause on the thing, `on the player remembering`, or `on Ann remembering` for one character. With no clause the default line prints. There is no `events` slice. The how-words are `seen` and `examined`. It still takes a turn.
+**A6. REMEMBER.** As D8, with these changes. A thing's text is a clause on the thing, `on the player remembering`, or `on Ann remembering` for one character. With no clause the default line prints. There is no `events` slice. It still takes a turn. Three more things were settled when David saw the grammar (2026-12-29, "yes, approve the shorter grammar and build Phase 7"). There are no how-words: `remember seen things` and `remember examined things` bothered him, and an author has `has seen` and `has examined` for the difference. A plural that fits several remembered things asks "Which do you mean", as it does for every other command, and lists nothing. A name that fits nothing remembered gets a line of REMEMBER's own, "You don't remember any such thing." Scenery is left out of `remember things` unless the character has examined it. Things and people are listed as a room lists them ("a brass key and two coins"), and places with "the".
 
 **A7. First visits, and chapters.** `RoomTrait.visited` becomes the `been-in` mark, as D16 says. The `chord.visited.` key stays, and there is no `arrived` mark: that a chapter's moment has come is a fact about the story and does not depend on what anyone remembers. ADR-419 D6 sets `arrived` for a person who comes through a portal; when portals are built, that arrival sets the key for the player instead.
 
@@ -433,10 +433,10 @@ The two `has` conditions share a row. The language has no word for lasting memor
 - blocking, unblocking or erasing a span of past turns, and named moments (D9). The concussion scene is written with `stop remembering` and `start remembering`; what happened in between cannot be brought back later;
 - a feeling on a memory (D13);
 - memories of story events, and `remember events` (D14, D8). `make <person> know <topic>` says that someone knows of a happening;
-- `has heard`, `has smelled` and `has touched`, and `heard`, `smelled` and `touched` in REMEMBER;
+- `has heard`, `has smelled` and `has touched`, and every how-word in REMEMBER;
 - "what is forgotten stays forgotten until the memory improves" (the note after D17), for a thing perceived again after it faded.
 
-**A9. Acceptance.** Criteria 1 to 3, 8, 11, 12, 18 and 19 stand. Criteria 5, 13 and 14 go. The others are read with the forms above: 4 with `remembers for 3 turns` and a `remembers` line that does not fade; 6 as `forget`, `remember` and a save between them; 7 and 17 with `stop remembering`; 9 with forgotten memories and a length; 10 with the clause of A6 and no events; 15 without the key's removal; 16 with the check for a person only.
+**A9. Acceptance.** Criteria 1 to 3, 8, 11, 12, 18 and 19 stand. Criteria 5, 13 and 14 go. The others are read with the forms above: 4 with `remembers for 3 turns` and a `remembers` line that does not fade; 6 as `forget`, `remember` and a save between them; 7 and 17 with `stop remembering`; 9 with forgotten memories and a length; 10 with the clause of A6, no events, no how-words and no list for a plural; 15 without the key's removal; 16 with the check for a person only.
 
 ## Session
 

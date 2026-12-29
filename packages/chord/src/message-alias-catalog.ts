@@ -15,7 +15,7 @@
  * Public interface: MESSAGE_OVERRIDE_ALIASES.
  * Owner context: @sharpee/chord (language frontend; browser-safe; generated artifact).
  *
- * 791 aliases in 89 groups.
+ * 797 aliases in 90 groups.
  *
  * References:
  * - ADR-255 D2 — one hand-maintained table; Interface Contract 3 — names
@@ -319,6 +319,13 @@ export const MESSAGE_OVERRIDE_ALIASES: ReadonlySet<string> = new Set([
   'inventory-worn-list',
   // if.action.jumping
   'jumping-jumped',
+  // if.action.remembering
+  'remembering-listed',
+  'remembering-no-memory',
+  'remembering-none-of-those',
+  'remembering-nothing',
+  'remembering-remembered',
+  'remembering-what',
   // if.action.kissing
   'kissing-kissed-person',
   'kissing-kissed-thing',

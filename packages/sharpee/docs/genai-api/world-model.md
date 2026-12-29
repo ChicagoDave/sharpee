@@ -2826,7 +2826,7 @@ export interface NamingSurface {
     /** True when the self words name this entity. */
     readonly isObserver: boolean;
     /** The language's self words and name stopwords, from the world this surface was built from. */
-    readonly words: LanguageWords;
+    readonly words: Pick<LanguageWords, 'selfWords' | 'nameStopwords'>;
 }
 /**
  * A noun phrase as the matcher reads it. An `INounPhrase` is one. The

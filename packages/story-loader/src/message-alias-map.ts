@@ -312,6 +312,14 @@ export const MESSAGE_ALIAS_TO_ACTION_ID: Readonly<Record<string, string>> = {
   'inventory-worn-list': 'if.action.inventory.worn_list',
   // if.action.jumping (ADR-370)
   'jumping-jumped': 'if.action.jumping.jumped',
+  // if.action.remembering (ADR-418)
+  'remembering-listed': 'if.action.remembering.listed',
+  'remembering-no-memory': 'if.action.remembering.no_memory',
+  'remembering-none-of-those': 'if.action.remembering.none_of_those',
+  'remembering-nothing': 'if.action.remembering.nothing',
+  'remembering-remembered': 'if.action.remembering.remembered',
+  'remembering-what': 'if.action.remembering.what',
+
   // if.action.kissing (ADR-370)
   'kissing-kissed-person': 'if.action.kissing.kissed_person',
   'kissing-kissed-thing': 'if.action.kissing.kissed_thing',

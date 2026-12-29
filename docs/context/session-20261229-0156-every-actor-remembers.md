@@ -5,12 +5,13 @@
 - Record the smaller design in the ADR, the listing and the plan.
 - Build Phase 5, the smaller memory record.
 - Build Phase 6, which makes a first visit to a room each person's own.
+- Build Phase 7, the standard command REMEMBER.
 
 ## Phase Context
-- **Plan**: `docs/work/every-actor-remembers/plan.md`, build ADR-418 (11 phases). Phases 1 to 6 are DONE.
-- **Phases executed**: Phase 5, "The memory record becomes the smaller one" (Large), and Phase 6, ""Visited" becomes `been-in` on each actor's memory of a room" (Medium). The session flipped each to DONE and advanced the plan.
-- **Tool calls used**: 176 for the whole session, against budgets of 400 for Phase 5 and 250 for Phase 6
-- **Phase outcome**: Both completed under budget
+- **Plan**: `docs/work/every-actor-remembers/plan.md`, build ADR-418 (11 phases). Phases 1 to 7 are DONE.
+- **Phases executed**: Phase 5, "The memory record becomes the smaller one" (Large), Phase 6, ""Visited" becomes `been-in` on each actor's memory of a room" (Medium), and Phase 7, "REMEMBER, the standard command" (Large). The session flipped each to DONE and advanced the plan.
+- **Tool calls used**: about 290 for the whole session, against budgets of 400 for Phase 5, 250 for Phase 6 and 400 for Phase 7
+- **Phase outcome**: All three completed under budget
 - **Out-of-scope changes** (from the Phase 5 flip):
   - out of scope: docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md
   - out of scope: docs/architecture/adrs/INDEX.md
@@ -32,6 +33,15 @@
   - out of scope: packages/sharpee/docs/genai-api/world-model.md
   - out of scope: packages/stdlib/src/actions/standard/looking/looking-data.ts
   - out of scope: packages/transcript-tester/src/command-core.ts
+  - out of scope: stories/dungeo/src/version.ts
+- **Out-of-scope changes** (from the Phase 7 flip):
+  - out of scope: docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md
+  - out of scope: packages/if-domain/src/vocabulary-contracts/vocabulary-types.ts
+  - out of scope: packages/lang-en-us/src/data/words.ts
+  - out of scope: packages/lang-en-us/src/language-provider.ts
+  - out of scope: packages/lang-en-us/src/message-preview.ts
+  - out of scope: packages/sharpee/docs/genai-api/ (if-domain.md, index.md, lang.md, stdlib.md, world-model.md)
+  - out of scope: packages/world-model/src/traits/identity/noun-match.ts
   - out of scope: stories/dungeo/src/version.ts
 
 ## Completed
@@ -77,6 +87,26 @@
   - In the first full run, 72 of 74 tasks passed. The new two-person test still had Bea as the player where it expected Cal.
   - In the same run the claims walk found 16 states where the plan had predicted 4. The prediction was wrong, because the walk also counts the chapters' record of rooms arrived in. The test expects 16 again.
 - **`mutation-verification`** read the source before the test fixes. It found no failed mutation, two test gaps, some stale comments and a website page that needs a change. Both gaps have tests, the comments are fixed, and the page is in Phase 10 of the plan. The review was not run again. [reported by session, unverified]
+- Phase 6 was committed as `34c444095`.
+
+### Phase 7, REMEMBER
+- **The command** is a new standard action, `remembering`, in stdlib. `remember` alone asks what to remember and names only the lists that have something in them. `remember places` (or `locations`), `remember things` (or `objects`) and `remember people` list what the player remembers. `remember the brass key` calls one thing, person or place to mind, wherever the player is. Every form takes a turn.
+- **Scenery** is left out of `remember things` until the player has examined it. Examining now sets the `examined` mark on the examiner's memory. Examining oneself sets no mark.
+- **Two things that look alike** are counted together, as a room lists them: "a brass key and two coins".
+- **A name that fits nothing remembered** gets "You don't remember any such thing." An action can now name its own message for this (`notFoundMessage` in its metadata). Every other command keeps "You can't see any such thing."
+- **A story's own text** is an `on the player remembering` clause on the thing, person or room. It prints in place of the standard line.
+- **Six new messages** can be reworded: `remembering-what`, `remembering-nothing`, `remembering-listed`, `remembering-none-of-those`, `remembering-remembered` and `remembering-no-memory`. The words for the three lists belong to the language package (`memoryKinds`).
+- **The website's stdlib reference** has an entry for the command. `docs/work/every-actor-remembers/release-note-entries.md` is new and holds the release notes so far.
+- **The first full run failed** (03:02:33, 71 of 74 tasks). The log shows 16 failed tests: 12 in engine, 3 in devkit and 1 in lang-en-us. The message preview had no sample for the new list, which was a fault in the change. The new engine tests read the command prompt together with the reply, which was a fault in the tests.
+- **`mutation-verification`** read this first version. The session took two fixes from it, and both have tests: two alike things were listed one by one, and an unknown name in a list of names got the old "can't see" line. The review was not run again on the fixed code.
+
+### After Phase 7
+- **`session-checkpoint`** ran at 03:40. It found no scope drift and no technical blocker. [reported by session, unverified]
+- It named three leftovers, checked for this write:
+  - Old build output of the two deleted files, `stretches` and `impressions`, is still in the `dist` and `dist-esm` folders of world-model and engine. Git ignores it.
+  - The comment at `packages/branch-tester/src/claims/claim-identity.ts:88` says a memory holds "the turns it was perceived in". It now holds only the last turn.
+  - The test name at `packages/character/tests/tick-phases/observe-substep.test.ts:124` still cites ADR-418 D10, which Amendment 1 replaced.
+- **The plan** was corrected: Phase 7's Demonstrated line gives 16 failed tests for the first run, its Demonstration line names the engine and story-loader tests, and Phases 10 and 11 name two website pages, `looking-and-examining` and `the-first-visit-description`.
 
 ## Key Decisions
 
@@ -105,10 +135,18 @@ David, on the build: "yes, make the fix, rebuild and run every suite". On the tw
 ### 8. Two cases left as they are
 Both follow Key Decision 5. A person with a short memory who waits in a dark room can forget having entered it. A person who was only placed in a room has not been in it until they look or walk in.
 
+### 9. A shorter grammar for REMEMBER (ADR-418, Amendment 1, A6)
+The session's first grammar had `remember seen things` and `remember examined things`. David: "these two bother me". Both went, and he said "yes, approve the shorter grammar and build Phase 7". An author can still tell the two apart with `has seen` and `has examined`, which Phase 8 builds. A plural that fits several remembered things asks "Which do you mean", as every other command does.
+
+### 10. The Phase 7 fixes, and two behaviours left alone
+David: "yes, make all the fixes, rebuild and rerun every suite". This also approved listing things and people as a room lists them. Two behaviours stay as they are for every command: a thing at hand is chosen over one elsewhere without asking, and several names in one REMEMBER get the bare question.
+
 ## Next Phase
-- **Phase 7**: "REMEMBER, the standard command": a `remembering` action in stdlib, with its grammar, its texts and the `examined` mark that examining sets.
+- **Phase 8**: "Chord says what a person remembers": the ten rows of forms in Amendment 1 go into the Chord grammar, parser, analyzer and loader, with the claims and derived rule tests.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: not yet met. Phase 6 is DONE, but David has still to see the grammar and say go on stdlib, parser-en-us, lang-en-us and the alias map. No code yet.
+- **Entry state**: not yet met. Phase 7 is DONE, but David has still to say go on chord and story-loader. He was asked, and ran `/devarch:finalize` instead. No code yet.
+- **Also to do in Phase 8**: correct the outdated comment and the outdated test name listed under "After Phase 7". The plan does not name them.
+- **After it**: Phases 9 to 11, so four phases are left.
 
 ## Open Items
 
@@ -123,12 +161,13 @@ Both follow Key Decision 5. A person with a short memory who waits in a dark roo
 
 ## Files Modified
 
-**Documents** (5 files):
-- `docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md` - Amendment 1, then A4's two added rules
+**Documents** (6 files):
+- `docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md` - Amendment 1, then A4's two added rules, then A6, A8 and A9 for the shorter grammar
 - `docs/architecture/adrs/INDEX.md` - rebuilt
 - `docs/work/every-actor-remembers/listing.md` - section 4
-- `docs/work/every-actor-remembers/plan.md` - Phases 5 to 11 reworked, Phases 5 and 6 DONE, Phase 7 CURRENT, and a website page added to Phase 10
+- `docs/work/every-actor-remembers/plan.md` - Phases 5 to 11 reworked, Phases 5 to 7 DONE, Phase 8 CURRENT, and two website pages added to Phases 10 and 11
 - `docs/work/every-actor-remembers/census.md` - section 7, Dungeo's time after Phase 5, and section 8, first visits after Phase 6
+- `docs/work/every-actor-remembers/release-note-entries.md` - new
 
 **Source, Phase 5** (18 files):
 - `packages/world-model/src/` - `traits/memory/memoryTrait.ts`, `traits/memory/memoryBehavior.ts`, `traits/memory/stretches.ts` (deleted), `traits/character-model/character-vocabulary.ts`, `world/RecallBehavior.ts`, `world/WorldModel.ts`
@@ -147,19 +186,31 @@ Both follow Key Decision 5. A person with a short memory who waits in a dark roo
 
 `packages/engine/examples/basic-demo.ts` also lost the old flag.
 
+**Source, Phase 7** (20 files):
+- `packages/stdlib/src/` - `actions/standard/remembering/` (new, 3 files), `actions/standard/examining/examining.ts`, `actions/standard/index.ts`, `actions/lifecycle/registry.ts`, `actions/constants.ts`, `validation/command-validator.ts`
+- `packages/lang-en-us/src/` - `actions/remembering.ts` (new), `actions/index.ts`, `data/verbs.ts`, `data/words.ts`, `language-provider.ts`, `message-contract.ts`, `message-preview.ts`
+- `packages/engine/src/` - `command/command-executor.ts`, `prose-pipeline/handlers/command-failed.ts` (comment only)
+- `packages/parser-en-us/grammar/standard-en-us.story`, `packages/if-domain/src/vocabulary-contracts/vocabulary-types.ts`, `packages/world-model/src/traits/identity/noun-match.ts` (a type only)
+
+Also `packages/story-loader/src/message-alias-map.ts` and the website's `chord/stdlib/reference/content.mdx`.
+
 **Tests, Phase 5** (13 files): in world-model, engine, character, chord, stdlib, story-loader, parser-en-us and branch-tester. Most of the change is in `memory.test.ts` and `memory-forming.test.ts`.
 
 **Tests, Phase 6** (13 files): in world-model, engine, stdlib, story-loader, branch-tester and transcript-tester. The main ones are `adr-418-every-actor-remembers.test.ts`, `visited-guard.test.ts` and the new `packages/transcript-tester/tests/unvisited-room.test.ts`.
 
-**Generated**: `packages/chord/src/character-manifest.ts`, pages of `packages/sharpee/docs/genai-api/`, and `stories/dungeo/src/version.ts`
+**Tests, Phase 7** (3 files): `packages/engine/tests/unit/remembering.test.ts` (new), `packages/story-loader/tests/adr-418-every-actor-remembers.test.ts` and `packages/stdlib/tests/unit/actions/lifecycle-registry.test.ts`.
+
+**Generated**: `packages/chord/src/` (`character-manifest.ts`, `stdlib-manifest.ts`, `message-alias-catalog.ts`, `message-contract-table.ts`), `packages/parser-en-us/src/grammar.ts`, the website's `grammar-blocks.ts`, pages of `packages/sharpee/docs/genai-api/`, and `stories/dungeo/src/version.ts`
 
 ## Notes
 
-**Session duration**: about 55 minutes so far
+**Session duration**: 2 hours 30 minutes by the clock (01:56 to 04:26), of which about 1 hour 15 minutes has no recorded activity (03:06 to 03:36 and 03:42 to 04:26)
 
-**Approach**: review first, probe the existing language, settle the wording with David, then write the records and build Phases 5 and 6.
+**Approach**: review first, probe the existing language, settle the wording with David, then write the records and build Phases 5 to 7, one at a time on his word.
 
 **Known limit**: when one clause on a touch makes the toucher forget the thing and also takes it away, the touch is recorded after the clause and is remembered. It is on Phase 5's Demonstrated line and has no issue.
+
+**Phase 7's demonstration** named `pnpm --filter '@sharpee/stdlib' test remembering`. stdlib has no such test file, because the command's answers pass through the parser and the engine. The tests are in engine and story-loader, and the Demonstrated line says so.
 
 **Not run**: Chord Ava's tests, which Phase 9 runs.
 
@@ -168,12 +219,12 @@ Both follow Key Decision 5. A person with a short memory who waits in a dark roo
 ## Session Metadata
 
 - **Session**: c44aec
-- **Status**: IN-FLIGHT
+- **Status**: COMPLETE (unverified: what the Phase 6 review and the session checkpoint found)
 - **Blocker** (if any): N/A
 - **Blocker Category**: N/A
 - **Estimated Remaining** (if incomplete): N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: `9a6db0997`, `9d2bcd3b3` — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-0156-every-actor-remembers.md`
+- **Commits**: `9a6db0997`, `9d2bcd3b3`, `34c444095` (local, not pushed) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-0156-every-actor-remembers.md`
 
 ## Dependency/Prerequisite Check
 
@@ -185,29 +236,31 @@ Both follow Key Decision 5. A person with a short memory who waits in a dark roo
 - ADR-418, Amendment 1: a smaller memory record and ten rows of Chord forms, replacing D4 to D10, D13 to D17 and parts of D20
 - ADR-418, A4: a statement does what it says, and Chord does not guard against dead ends
 - ADR-418, D16 as Amendment 1's A7 leaves it: a first visit is each actor's own, and chapters keep their own record
+- ADR-418, A6: REMEMBER has no how-words, has its own line for a name that fits nothing, and lists things as a room does
 - Pattern applied: a clause on a thing replaces a standard action's text, so REMEMBER uses it too
 
 ## Mutation Audit
 
-- Files with state-changing logic modified: in Phase 5, `memoryBehavior.ts`, `form-memories.ts` and the engine's turn files that call it, and `WorldModel.ts`; in Phase 6, `going.ts`, `looking.ts` and `roomBehavior.ts`
-- Tests verify actual state mutations (not just events): YES. `memory.test.ts` asserts on the trait and on what `RecallBehavior` answers after each change. `visited-guard.test.ts` and `adr-418-every-actor-remembers.test.ts` assert on who has the `been-in` mark after a move or a look (evidence: `test:ci` 74 of 74 tasks, log finished 2026-12-29 02:49:18, after the last source and test edit at 02:47:31)
+- Files with state-changing logic modified: in Phase 5, `memoryBehavior.ts`, `form-memories.ts` and the engine's turn files that call it, and `WorldModel.ts`; in Phase 6, `going.ts`, `looking.ts` and `roomBehavior.ts`; in Phase 7, `examining.ts`. `remembering.ts` changes nothing.
+- Tests verify actual state mutations (not just events): YES. `memory.test.ts` asserts on the trait and on what `RecallBehavior` answers after each change. `visited-guard.test.ts` and `adr-418-every-actor-remembers.test.ts` assert on who has the `been-in` mark after a move or a look. `remembering.test.ts` asserts that examining marks the examiner's memory and nobody else's, and that REMEMBER leaves memory unchanged; the story-loader test asserts that a refused EXAMINE leaves no mark (evidence: `test:ci` 74 of 74 tasks, log finished 2026-12-29 03:38:48, after the last source and test edit at 03:36:49)
 - Dungeo's `do`, `dr` and room-info commands only read, and this write did not look for a test of their new lines.
 
 ## Test Coverage Delta
 
 - Phase 5: 35 test cases added or renamed and 44 taken out. The smaller design has fewer rules to test.
 - Phase 6: five new test cases, two taken out and six renamed.
-- Tests passing in `test:ci`: 14,229 after Phase 5, 14,232 after Phase 6. The count before Phase 5 was not taken.
-- Evidence for Phase 6, all from 2026-12-29 on the bundle built at 02:47:58, and read for this write:
-  - `test:ci`: 74 of 74 tasks, 02:49:18. World-model 1,776, engine 1,015, stdlib 2,082, story-loader 2,042, branch-tester 579 and transcript-tester 400.
-  - `pnpm test:scripts`: 201 of 201, 02:49:45.
-  - Testing surface: 386 of 386, 02:50:12.
-  - Dungeo's chain: 949 passed, 02:50:07. The three timed runs took 6.94, 7.13 and 6.95 seconds.
-  - Dungeo's unit transcripts: 1,715 passed and 10 failed, 02:50:15. The event log shows this run as "Tests failed". The 10 are the known failures (issue 818).
-  - `compare.py` on the Phase 5 and Phase 6 outputs, run again for this write: no line moved in the chain or the eight test stories. In the unit transcripts 122 lines changed, and all 122 have `firstVisit` in them.
-  - The eight test stories exit 0. [reported by session, unverified: the exit codes are not in the logs]
-  - `./repokit` `manifest`, `aliases`, `protocol`, `grammar` and `ebnf` with `--check`, run for this write at 02:51: exit 0 each.
-  - A search for `RoomTrait.visited`, `markVisited` and `hasBeenVisited` in the TypeScript of `packages/` and `stories/`, run for this write: nothing found.
+- Phase 7: 19 new tests, 16 in engine and 3 in story-loader.
+- Tests passing in `test:ci`: 14,229 after Phase 5, 14,232 after Phase 6, 14,251 after Phase 7. The count before Phase 5 was not taken.
+- Evidence for Phase 7, all from 2026-12-29 on the bundle built at 03:37:16, and read for this write:
+  - `test:ci`: 74 of 74 tasks, 03:38:48. World-model 1,776, engine 1,031, stdlib 2,082, story-loader 2,045, lang-en-us 609 and devkit 318.
+  - `pnpm test:scripts`: 201 of 201, 03:39:15. None of the six new messages is under "Never printed" in `logs/contract-recording.txt`.
+  - Testing surface: 386 of 386, 03:39:41.
+  - Dungeo's chain: 949 passed, 03:39:37. The three timed runs took 7.05, 6.89 and 7.01 seconds.
+  - Dungeo's unit transcripts: 1,715 passed and 10 failed, 03:39:44. The event log shows this run as "Tests failed". The 10 are the known failures (issue 818).
+  - `compare.py` on the Phase 6 and Phase 7 outputs, run for this write at 03:41: no line moved in any of the ten.
+  - The eight test stories that have tests: `./sharpee test` exits 0 on each, run on copies for this write at 04:26. No source file has changed since the build.
+  - `./repokit` `aliases`, `grammar`, `manifest`, `protocol` and `ebnf` with `--check`, run for this write at 03:40: exit 0 each.
+- Evidence for Phase 6, read for the write at 02:51: `test:ci` 74 of 74 tasks at 02:49:18, `test:scripts` 201, testing surface 386, Dungeo's chain 949. Only the 122 `firstVisit` lines moved against Phase 5.
 - Evidence for Phase 5, read for the write at 02:38: `test:ci` 74 of 74 tasks at 02:34:35, `test:scripts` 201, testing surface 386, Dungeo's chain all passed in about 7 seconds, and no line moved against Phase 4.
 - Known untested areas: Chord Ava, and the known limit above. The Chord forms of Amendment 1 are not built until Phase 8.
 
@@ -216,3 +269,5 @@ Both follow Key Decision 5. A person with a short memory who waits in a dark roo
 **Progressive update**: checkpoint 2026-12-29 02:21 — the memory design made smaller at David's word, ADR-418 amended, the listing and plan reworked, and Phase 5 about to start
 **Progressive update**: checkpoint 2026-12-29 02:38 — Phase 5 built, reviewed, fixed and DONE; David's rule on dead ends recorded; Phase 6 is CURRENT with no code
 **Progressive update**: checkpoint 2026-12-29 02:51 — Phase 5 committed; Phase 6 built, tested and DONE, with 122 moved event-log values accepted by David; Phase 7 is CURRENT and waits for his go on its grammar
+**Progressive update**: checkpoint 2026-12-29 03:42 — Phase 6 committed; the REMEMBER command built with a shorter grammar at David's word, fixed after its first run and review, tested and DONE; Phase 8 is CURRENT and waits for his go
+**Progressive update**: session completed 2026-12-29 04:26 — closed at David's word with Phases 1 to 7 of 11 DONE; the plan's Phase 7, 10 and 11 lines corrected, the checkpoint's leftovers recorded, and the eight test stories run again; Phase 8 is next and waits for his go

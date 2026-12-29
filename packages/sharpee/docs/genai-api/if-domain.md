@@ -1446,7 +1446,11 @@ export interface LanguageWords {
     readonly selfWords: readonly string[];
     /** Words dropped when a name's content words are derived ("the", "of"). */
     readonly nameStopwords: readonly string[];
+    /** The words for each kind of thing someone can list from memory, the one to print first ("things", "objects"). */
+    readonly memoryKinds: Readonly<Record<MemoryKind, readonly string[]>>;
 }
+/** What a memory can be listed as (ADR-418 D8). */
+export type MemoryKind = 'places' | 'things' | 'people';
 /** The grammatical person a possessive determiner refers to. */
 export type PossessivePerson = 'first' | 'second' | 'third';
 /**

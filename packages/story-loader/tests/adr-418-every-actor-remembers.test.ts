@@ -15,11 +15,25 @@ const SOURCE = `story
   id: coopers-yard
   story-version: 0.0.1
 
+define phrases en-US
+  slate-memory:
+    It came down past your ear.
+  yard-memory:
+    Wet cobbles.
+  bess-memory:
+    She never looks up.
+  not-now:
+    Not while it is swinging.
+
 create the Yard
   a room
   down to the Cellar
 
   A cobbled yard.
+
+  on the player remembering
+    phrase yard-memory
+  end on
 
 create the Cellar
   a room
@@ -37,6 +51,14 @@ create the loose slate
     emit slate-fell
   end after
 
+  on the player remembering
+    phrase slate-memory
+  end on
+
+  on the player examining
+    refuse not-now
+  end on
+
 create Hobb
   a person, proper
   pronouns he
@@ -50,6 +72,10 @@ create Bess
   in the Cellar
 
   The cellar-hand.
+
+  on the player remembering
+    phrase bess-memory
+  end on
 
 create Ann
   a person, proper
@@ -181,5 +207,52 @@ describe('a first visit (Acceptance 15)', () => {
     MemoryBehavior.stopRemembering(bea);
     await play('east');
     expect(chapter()).toBe('mill');
+  });
+});
+
+describe('REMEMBER in a story (Acceptance 10)', () => {
+  const boot = async () => {
+    const booted = bootEngine(SOURCE, 1);
+    const printed: string[] = [];
+    booted.engine.on('text:output', (blocks) => { printed.push(JSON.stringify(blocks)); });
+    await booted.engine.start();
+    await booted.engine.runOpening();
+    const play = async (input: string) => {
+      printed.length = 0;
+      await booted.engine.executeTurn(input);
+      return printed.join('');
+    };
+    return { ...booted, play };
+  };
+
+  it('gives a thing\'s, a person\'s or a place\'s own text in place of the standing line, wherever the player is', async () => {
+    const { player, world, play } = await boot();
+    await play('down');
+    expect(world.getContainingRoom(player.id)!.name).toBe('Cellar');
+    for (const [input, own] of [['remember slate', 'It came down past your ear.'], ['remember yard', 'Wet cobbles.'], ['remember bess', 'She never looks up.']]) {
+      const reply = await play(input);
+      expect(reply, input).toContain(own);
+      expect(reply, input).not.toContain('You remember');
+    }
+    expect(await play('remember hobb')).toContain('You remember Hobb.');
+  });
+
+  it('prints each of its other lines', async () => {
+    const { player, play } = await boot();
+    expect(await play('remember')).toContain('What do you want to remember: places, things, or people?');
+    expect(await play('remember people')).toContain('You remember Hobb.');
+    expect(await play('remember bess')).toContain("You don't remember any such thing.");
+    MemoryBehavior.stopRemembering(player);
+    MemoryBehavior.forgetEverything(player);
+    expect(await play('remember things')).toContain('Nothing like that comes to mind.');
+    expect(await play('remember')).toContain('Nothing comes to mind.');
+  });
+
+  it('EXAMINE leaves no mark when the story refuses it', async () => {
+    const { player, world, play } = await boot();
+    const slate = world.getAllEntities().find((entity) => entity.name === 'loose slate')!;
+    expect(await play('examine slate')).toContain('Not while it is swinging.');
+    expect(RecallBehavior.hasMark(player, slate.id, 'seen', world)).toBe(true);
+    expect(RecallBehavior.hasMark(player, slate.id, 'examined', world)).toBe(false);
   });
 });

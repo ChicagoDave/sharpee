@@ -1135,6 +1135,7 @@ export declare const IFActions: {
     readonly LOOKING_UNDER: 'if.action.looking_under';
     readonly LISTENING: 'if.action.listening';
     readonly SMELLING: 'if.action.smelling';
+    readonly REMEMBERING: 'if.action.remembering';
     readonly TOUCHING: 'if.action.touching';
     readonly TASTING: 'if.action.tasting';
     readonly TAKING: 'if.action.taking';
@@ -2063,6 +2064,7 @@ export * from './hiding/index.js';
 export { createImplementationDispatchingAction, hasInterceptorImplementation, type ImplementationDispatchSpec } from './dispatch-shared.js';
 export * from './jumping/index.js';
 export * from './kissing/index.js';
+export * from './remembering/index.js';
 export * from './waving/index.js';
 export * from './saying_yes/index.js';
 export * from './saying_no/index.js';
@@ -2472,6 +2474,11 @@ export interface ActionMetadata {
      */
     preferredScope?: ScopeLevel;
     /**
+     * The action's own message for a direct object that names nothing it can
+     * take, in place of the standing "You can't see any such thing."
+     */
+    notFoundMessage?: string;
+    /**
      * The entities this action's topic may name beyond what the actor sees
      * (alignment finding F5): setting-course's destinations and landmarks,
      * which are never in scope. The validator resolves the topic among them
@@ -2626,6 +2633,8 @@ export declare class CommandValidator implements CommandValidator {
      * Get entity description
      */
     private getEntityDescription;
+    /** The action's own message for a noun that names nothing it can take, as a detail of the error. */
+    private notFoundLine;
     /**
      * Get action metadata
      */

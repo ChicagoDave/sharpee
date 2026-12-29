@@ -694,13 +694,13 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
   }
 
   /**
-   * The words the world needs from English (ADR-387 D2): the self words and
-   * the name stopwords, from the one word table.
+   * The words the world needs from English (ADR-387 D2): the self words,
+   * the name stopwords and what REMEMBER can list, from the one word table.
    *
    * @returns the language words the engine assigns to the world at install
    */
   getLanguageWords(): LanguageWords {
-    return { selfWords: englishWords.selfWords, nameStopwords: englishWords.nameStopwords };
+    return { selfWords: englishWords.selfWords, nameStopwords: englishWords.nameStopwords, memoryKinds: englishWords.memoryKinds };
   }
 
   /**

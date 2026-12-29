@@ -23,6 +23,16 @@ define action examining
     look at the target
     look [carefully] at the target
 
+## The kinds are the language package's memoryKinds (lang-en-us data/words.ts).
+
+define action remembering
+  grammar
+    remember
+    remember places or locations
+    remember things or objects
+    remember people
+    remember the subject
+
 define action searching
   grammar
     search [carefully]

@@ -133,6 +133,7 @@ import { hidingLanguage, revealingLanguage } from './hiding.js';
 // ADR-370: stock verbs without an object side
 import { jumpingLanguage } from './jumping.js';
 import { kissingLanguage } from './kissing.js';
+import { rememberingLanguage } from './remembering.js';
 import { wavingLanguage } from './waving.js';
 import { sayingYesLanguage } from './saying-yes.js';
 import { sayingNoLanguage } from './saying-no.js';
@@ -157,6 +158,7 @@ import { steeringLanguage } from './steering.js';
 import { settingCourseLanguage } from './setting-course.js';
 export * from './jumping.js';
 export * from './kissing.js';
+export * from './remembering.js';
 export * from './waving.js';
 export * from './saying-yes.js';
 export * from './saying-no.js';
@@ -277,6 +279,7 @@ export const standardActionLanguage = [
   // ADR-370: stock verbs without an object side
   jumpingLanguage,
   kissingLanguage,
+  rememberingLanguage,
   wavingLanguage,
   sayingYesLanguage,
   sayingNoLanguage,
