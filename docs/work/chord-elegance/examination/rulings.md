@@ -94,16 +94,38 @@ Every question the examination put to David, and his answer in his own words. Ne
 
 ## R12 — Whether a name works in every place, with or without its article
 
-- **Asked**: 2026-12-29, session e84ed0. No answer yet.
+- **Asked**: 2026-12-29, session e84ed0, and explained again at his word, "explain first".
 - **What is trimmed**: an author no longer has to know which places need an article. No word is added, and every line that compiles today still means the same.
 - **Where it is needed today**: `in` and `on` in a `create` block; the other noun of a clause head, straight after the verb; the start of a `must` line; a machine's trigger. A capitalised name in a trait's `entity` field fails in play. The table is `rules/names.md`.
 - **Who decided it**: the first design took an article as the mark of a kind or a placement, which is what tells `on the bench` from `on the player taking`. ADR-369 D3 (accepted and built, October 2026) leans on it for `in the Shed` beside `in to the Shed`. The log's row for `must` (2026-07-11) has the line open with a small letter, so that prose is not read as a requirement. ADR-372 D1 has the rule for the other noun.
 - **What uses it**: every story. 30 of the 43 met the refusal, and write `in the Exchange Street`.
-- **How it would be told apart**: what follows `in` or `on` is a placement when it is a declared name to the end of the line. `in to` stays an exit. A clause head always has a verb after the name.
 - **Recommended**: yes.
+- **Answer**: 2026-12-29, "I would frame this as helping the author define both with the intended results - not trying to solve edge cases".
+- **Read as**: yes. An author names a thing with an article or without one, on any line, and gets what was meant. The draft says that and shows both. It sets out no rules for unusual names. He was told of this reading when it was recorded.
+- **For the trims after it**: each is put as what the author writes and what comes of it, without a list of edge cases.
+
+## R13 — Whether a person is placed with `in`, as a thing is
+
+- **Asked**: 2026-12-29, session e84ed0.
+- **What is trimmed**: `starts in`. The author places a person with `in`, as everything else is placed.
+- **Who decided it**: it is in the language's first design (2026-07-10, for the player's own block). ADR-327 (2026-08-26) kept it when the player became a role: it "stays on the character".
+  ADR-289 D4 settled that it is a second spelling and not a second idea: the emphatic one, for something expected to move. The loader treats the two alike (`packages/story-loader/src/build/wiring.ts:96`).
+- **What uses it**: 44 people in the corpus, every one of them playable, against 228 people placed with `in`; and most of the repository's stories.
+- **What the player sees**: the same. `tn-people` was played both ways on 2026-12-29, and every turn matched.
+- **Recommended**: yes.
+- **Answer**: 2026-12-29, "both are fine".
+- **Read as**: both wordings stay, and nothing is trimmed here. He was told of this reading when it was recorded.
+
+## R14 — How a long list of rooms is written
+
+- **Asked**: 2026-12-29, session e84ed0. It was brought to him as withdrawn, on the ground that no other spelling was shorter than `patrol with route [the Hall, the Porch] and wait-turns 2`.
+- **Answer**: "the inline routing is no good for long lists. I'd keep "with route" and then as an indented section route and an indented list of rooms".
+- **Read as**: `with route` stays on the trait's line. The rooms go in a section of their own in the block, headed `route`, one room to a line, indented under it. A form is judged by how it reads as well as by how much is written.
+- **Asked next**: whether the bracketed list stays for a short route (A, no; B, yes). `allowed-rooms` and `forbidden-rooms` take a list the same way, and were shown in the same form.
+- **Answer**: 2026-12-29, "a".
+- **Read as**: the section is the only way, for all three. The brackets go. Eight stories have a bracketed list today, Fernhill among them. The section ends where its indent does, as `grammar` does in an action.
+- **Who decided the brackets**: the grammar log's row of 2026-07-18 (ADR-215).
 
 ## Waiting
 
-- Whether a name works in every place, with or without its article (R12).
-- Then, one at a time: `starts in` merged into `in`, and lists of rooms written one way.
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).

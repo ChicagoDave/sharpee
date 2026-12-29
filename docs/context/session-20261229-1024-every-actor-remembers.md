@@ -4,11 +4,12 @@
 - Phase 9 of the Chord elegance plan: find out when a condition is read, how a name is matched, and what arrives when a value is passed.
 - Phase 10: examine the 41 forms for creating, naming and placing things, and put the report in front of David.
 - Change the plan to follow David's rulings on what "reduce" means.
+- Get David's answer to every question of the Phase 10 area.
 
 ## Phase Context
 - **Plan**: `docs/work/chord-elegance/plan.md`: examine Chord's syntax form by form and end in a proposed reduced syntax that keeps every feature.
 - **Phases executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large), and Phase 10, "Things and names — creating things, naming them, and putting them somewhere" (Large). Both DONE.
-- **Tool calls used**: 135 for the session when this was written, over both phases (each has a budget of 400)
+- **Tool calls used**: 160 for the session when this was written, over both phases (each has a budget of 400)
 - **Phase outcome**: Completed under budget
 
 ## Completed
@@ -39,9 +40,9 @@ Each document ends with its rules (10, 9 and 9), the guide's words where they di
 - Smaller ones: a machine's trigger reads a name with no article as a condition; a hyphen in a `create` line has to be typed by the player; `{number:…}` prints nothing for a value that is no number; a second `with` on `emit` or a trait's settings is not taken, and in two of the five places tried that shows only in play; `raise` and `change` drop what follows their first value.
 
 ### Phase 10: the first area report
-`examination/areas/things-and-names.md` covers 41 forms. The verdicts are 34 keep, 6 reword, 1 merge and 0 cut. They were 24, 14, 1 and 2 when the phase closed, and were checked again after R10.
+`examination/areas/things-and-names.md` covers 41 forms. The verdicts are 35 keep, 6 reword, 0 merge and 0 cut. They were 24, 14, 1 and 2 when the phase closed, and changed with rulings R6 to R14. Every question of the area is answered.
 - **Reword**: `names`, `list-setting`, `singular-plural`, `singular-plural-of`, `proper` and `placement`.
-- **Merge**: `starts in` into `in`.
+- **Merge**: nothing. `starts in` stays beside `in` (R13).
 - **Cut**: nothing. `attached to` is kept until the replacement that ADR-381 (accepted, not built) decided is built.
 - Six probe stories are in `examination/probes/`: `tn-names`, `tn-where`, `tn-rare`, `tn-common`, `tn-people` and `tn-doors`.
 
@@ -64,27 +65,28 @@ These are rulings on the draft. Nothing is built.
 - **R6**: `playable` says who may be the player, and the start block says who is. Both stay, as ADR-327 has it.
 - **R7 and R8**: both questions are withdrawn, and `unlisted`, `opens when unlocked` and `closes when switched off` stay as they are.
 
-### 3. Two of the session's own proposals were mistakes
+### 3. Rulings on names, placing people and lists of rooms (R12 to R14)
+These are also rulings on the draft, and nothing is built.
+- **R12**: a name works on any line, with or without its article. David: "I would frame this as helping the author define both with the intended results - not trying to solve edge cases". Later trims are put to him the same way: what the author writes and what comes of it, with no list of edge cases.
+- **R13**: `in` and `starts in` both stay. David: "both are fine".
+- **R14**: `with route` stays on the trait's line, and the rooms go in an indented `route` section, one to a line. This is the only way to write it: the bracketed list goes, and `allowed-rooms` and `forbidden-rooms` are written the same way. The session had withdrawn this trim because it found no shorter spelling. David designed the form instead: "the inline routing is no good for long lists. I'd keep "with route" and then as an indented section route and an indented list of rooms". So a form is judged by how it reads as well as by how much is written.
+
+### 4. Two of the session's own proposals were mistakes
 - It proposed cutting `opens when unlocked`, which ADR-392 D4 decided and which is built. David: "that question is very concerning - that was an older design decision fully implemented".
 - It asked what `unlisted` should mean without telling him that ADR-369 had settled it.
 
 Look up the decision behind a form before proposing to change it. D29 now requires that.
 
-### 4. The three sets have modules of their own
+### 5. The three sets have modules of their own
 They are in `matrix-conditions.mjs`, `matrix-names.mjs` and `matrix-values.mjs`, with the table writing they share in `matrix-sheet.mjs`. Their tests are in `matrix-sets.test.mjs`. The plan's deliverable put the fixtures in `matrix.test.mjs`; the phase's Files line was extended to name the new files, and its Demonstrated line says where the tests are.
 
 ## Next Phase
-- **Phase 11**: "Clauses and statements — how a story reacts to what happens". CURRENT, and not started.
+- **Phase 11**: "Clauses and statements — how a story reacts to what happens". CURRENT, and not started. David has agreed to it starting after the next commit.
 - **Tier**: Large (400 tool-call budget)
 - **Entry state**: met. Phases 6 to 9 are DONE, and David has been shown the Phase 10 report.
-- **Before it**: put R12 to David, as he asked ("then the first open trim").
 - **Take care with**: its line about "any block form proposed". Under D29 no new word is proposed as a trim.
 
-**Waiting on David**, one at a time:
-1. R12: should a name work in every place, with or without its article? Recommended: yes.
-2. Should `starts in` be merged into `in`?
-3. Should lists of rooms be written one way?
-4. Should Phase 11 of the paused plan, `docs/work/every-actor-remembers/plan.md`, be finished before the examination goes on (D20)?
+**Waiting on David**: only whether Phase 11 of the paused plan, `docs/work/every-actor-remembers/plan.md`, is finished before the examination goes on (D20).
 
 ## Open Items
 
@@ -105,11 +107,11 @@ All under `docs/work/chord-elegance/`:
 - `examination/rules/` - new: `conditions.md`, `names.md`, `values.md`
 - `examination/areas/things-and-names.md` - new, the Phase 10 report
 - `examination/probes/tn-*/` - new, six probe stories with their scripts and trees
-- `examination/rulings.md` - R4 to R12
+- `examination/rulings.md` - R4 to R14
 - `examination/README.md` - the new tables and commands, and D29
 - `plan.md` - Phases 9 and 10 DONE, Phase 11 CURRENT, D29, D27, Phases 20 to 22, 24 and 26
 
-The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change are in the next commit.
+The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change landed in 8c840f757. Since then only `rulings.md`, `things-and-names.md` and `plan.md` have changed.
 
 ## Notes
 
@@ -117,7 +119,7 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change ar
 
 **Limit of the search for "new"**: a fault is marked new when no friction entry was found that logs it. Another may describe it in other words.
 
-**Session duration**: about 40 minutes to this checkpoint
+**Session duration**: about 40 minutes to the second checkpoint at 11:03; this one was written at 17:53
 
 **Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables. Phase 10 used those tables, the census and six probes.
 
@@ -131,7 +133,7 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change ar
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: b0da2b65a (Phase 9) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
+- **Commits**: b0da2b65a (Phase 9), 8c840f757 (Phase 10 and the plan change) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
 
 ## Dependency/Prerequisite Check
 
@@ -141,7 +143,7 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change ar
 ## Architectural Decisions
 
 - No ADR was written or changed.
-- R4 and R5 would change ADR-242 and ADR-409, and R12 would change ADR-369 D3, but only in a later plan that builds them. All three stand until then.
+- R4 and R5 would change ADR-242 and ADR-409, R12 would change ADR-369 D3, and R14 would change the bracketed list that came with ADR-215, but only in a later plan that builds them. All four stand until then.
 - ADR-327 D10, ADR-369 (on `unlisted`) and ADR-392 D4 were confirmed.
 
 ## Mutation Audit
@@ -155,7 +157,7 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change ar
 - Tests added: 9 (counted in `matrix-sets.test.mjs`)
 - Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, run again 2026-12-29 11:02, after the last change to the tools at 10:39)
 - Citations: `evidence.mjs` on `examination/rules`, 5 documents, 95 citations, 0 problems, 2026-12-29 10:42
-- Phase 10 report: `forms.mjs --coverage things-and-names`, 41 forms, 0 problems; `evidence.mjs`, 33 source citations, 48 probe citations, 6 probes played, 0 problems; both exit 0, 2026-12-29 11:03
+- Phase 10 report: `forms.mjs --coverage things-and-names`, 41 forms, 0 problems; `evidence.mjs`, 33 source citations, 48 probe citations, 6 probes played, 0 problems; run again 2026-12-29 17:53 after R12 to R14 were folded in, with the same counts
 - Known untested areas: the writing of results files by the `--set` runs
 
 ---
@@ -163,3 +165,5 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change ar
 **Progressive update**: checkpoint 2026-12-29 10:43 — first write; Phase 9 done, Phase 10 not started
 
 **Progressive update**: checkpoint 2026-12-29 11:03 — Phase 10 done, R4 to R12 recorded, the plan changed by D29, Phase 11 not started
+
+**Progressive update**: checkpoint 2026-12-29 17:53 — R12 to R14 answered, the Phase 10 report now 35 keep and 6 reword, Phase 11 agreed and not started

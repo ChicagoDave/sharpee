@@ -4,7 +4,7 @@ How an author brings a thing into the story, names it and places it. Written in 
 
 ## In short
 
-The area has 41 forms. 34 are kept, 6 reworded and 1 merged. The rule is David's (R10): every feature stays, and only what an author has to write to use it is trimmed. What a form does wrongly is noted as left to mend, and is no reason to change its words. The trait words mostly work and read well. The trouble is in naming.
+The area has 41 forms. 35 are kept and 6 reworded. The rule is David's (R10): every feature stays, and only what an author has to write to use it is trimmed. What a form does wrongly is noted as left to mend, and is no reason to change its words. The trait words mostly work and read well. The trouble is in naming.
 
 **What works.**
 - `create`, `aka`, the kinds and the bare trait words. They are in every story, and hardly an entry is against them.
@@ -100,7 +100,7 @@ create a wall safe
 create Ives
   a person
   playable
-  in Exchange Street
+  starts in Exchange Street
 
   You.
 
@@ -138,7 +138,7 @@ end before
 - Where it is used: 43 corpus stories, 3987 lines; 34 repository stories, 1070 lines.
 - Friction: e001-F19 (diagnostic-misled), e001-F41 (wrong-silently), e002-F19 (platform-defect), e002-F26 (diagnostic-misled), e004-F14 (diagnostic-misled), e004-F15 (diagnostic-misled), e004-F42 (said-awkwardly), e005-F19 (diagnostic-misled), e005-F45 (platform-defect), e006-F15 (diagnostic-misled), e006-F19 (wrong-silently), e007-F41 (diagnostic-misled), e007-F42 (platform-defect), e008-F15 (diagnostic-misled), e009-F18 (diagnostic-misled), e009-F19 (said-awkwardly), e010-F4 (diagnostic-misled), e010-F5 (said-awkwardly), e010-F36 (wrong-silently), e010-F38 (said-awkwardly), e011-F6 (said-awkwardly), e011-F46 (said-awkwardly), e012-F20 (diagnostic-misled), e014-F21 (cannot-be-said), e015-F19 (platform-defect), e015-F28 (diagnostic-misled), e016-F1 (said-awkwardly), e016-F5 (said-awkwardly), e016-F9 (diagnostic-misled), e016-F21 (platform-defect), e016-F22 (platform-defect), e017-F40 (cannot-be-said), e017-F44 (platform-defect), e017-F52 (said-awkwardly), e017-F53 (said-awkwardly), e018-F34 (diagnostic-misled), e019-F9 (diagnostic-misled), e020-F13 (diagnostic-misled), e021-F18 (platform-defect), e022-F39 (cannot-be-said), e022-F48 (platform-defect), e023-F57 (said-awkwardly), e024-F33 (diagnostic-misled), e025-F25 (diagnostic-misled), e025-F39 (platform-defect), e026-F46 (cannot-be-said), e028-F7 (diagnostic-misled), e029-F24 (diagnostic-misled), e030-F17 (wrong-silently), e030-F18 (diagnostic-misled), e030-F19 (said-awkwardly), e030-F43 (said-awkwardly), e032-F24 (diagnostic-misled), e032-F36 (platform-defect), e032-F40 (platform-defect), e033-F15 (said-awkwardly), e033-F17 (diagnostic-misled), e034-F1 (said-awkwardly), e034-F14 (diagnostic-misled), e035-F1 (diagnostic-misled), e035-F3 (diagnostic-misled), e035-F45 (said-awkwardly), e036-F17 (diagnostic-misled), e037-F7 (said-awkwardly), e037-F8 (diagnostic-misled), e037-F10 (cannot-be-said), e039-F14 (said-awkwardly), e039-F17 (said-awkwardly), e040-F21 (diagnostic-misled), e040-F40 (said-awkwardly), e040-F43 (platform-defect), e041-F1 (diagnostic-misled), e041-F36 (platform-defect), e044-F22 (said-awkwardly) 30 of the 43 stories met the missing article.
 - What else says the same: each place reads a name by its own rule, so one name has two spellings: `Exchange Street`, and `the Exchange Street` where the line needs an article.
-- Verdict: reword. One rule for every place: a name is matched against the names the story declares, with or without its article. `in Exchange Street`, `on Excalibur`, `giving Excalibur` and `Rook must be here` then all work. `on` and `in` stay readable, because what follows is either a declared name to the end of the line or it is not. It changes the note in the grammar that the article decides (ADR-369 D3).
+- Verdict: reword. David ruled on 2026-12-29 (R12): an author writes a name with its article or without it, on any line, and gets what was meant. `in Exchange Street`, `on Excalibur`, `giving Excalibur` and `Rook must be here` then all work. `on` and `in` stay readable, because what follows is either a declared name to the end of the line or it is not. It changes the note in the grammar that the article decides (ADR-369 D3).
 - Ledger rows: L30.
 
 ### `kinds` — The kind of a thing
@@ -168,7 +168,7 @@ end before
 - Where it is used: 7 corpus stories, 7 lines; 1 repository stories, 1 lines.
 - Friction: e041-F10 (wrong-silently)
 - What else says the same: a list of rooms is written with commas and `and` for a backdrop, and after a colon for a vehicle's stops.
-- Verdict: reword. Write it as the other lists of names are written, without brackets.
+- Verdict: reword. David ruled on 2026-12-29 (R14): `with route` stays on the line, and the rooms go in an indented `route` section, one to a line, because a long route cannot be read inline. The bracketed list goes, and `allowed-rooms` and `forbidden-rooms` are written the same way. No guide page shows the form of today.
 - Ledger rows: L24.
 
 ### `platform-trait` — A trait word on a thing
@@ -258,8 +258,8 @@ end before
 - Where it is used: 43 corpus stories, 44 lines; 30 repository stories, 43 lines.
 - Friction: none that names it.
 - What else says the same: `in <room>`, which 228 corpus people use against 44 who `starts in`. All 44 are playable.
-- Verdict: merge into `placement`. A person is placed as a thing is. Its one gain today is that it takes a name with no article, which `placement` would then do.
-- Ledger rows: L32, carried by `placement`.
+- Verdict: keep. It and `in` do the same, and David ruled on 2026-12-29 that both are fine (R13).
+- Ledger rows: L32.
 
 ### `wears-carries` — What a person starts with
 - What it is for: to give a person what they start with.
@@ -556,3 +556,6 @@ Each is put to him alone, with its code, and his answer goes in [`../rulings.md`
 3. **Whether the one `playable` person is the player.** Answered: no, the two stay apart (R6).
 4. **What `unlisted` should mean.** Withdrawn. It keeps its meaning (R7, R10).
 5. **Whether `opens when unlocked` and `closes when switched off` can go.** Withdrawn (R8).
+6. **Whether a name works on any line, with or without its article.** Answered: yes (R12).
+7. **Whether `starts in` folds into `in`.** Answered: both stay (R13).
+8. **How a list of rooms is written on a person.** Answered: in an indented section of its own, and no longer in brackets (R14).
