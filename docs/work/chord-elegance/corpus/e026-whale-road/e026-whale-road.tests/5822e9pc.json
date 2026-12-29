@@ -1,0 +1,486 @@
+{
+  "cards": [
+    {
+      "command": "aft",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Go back and begin again"
+        ]
+      },
+      "command": "ask asa about ravens",
+      "id": "4quiotly",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Good day to you"
+        ],
+        "states": [
+          "Asa is greeted"
+        ]
+      },
+      "command": "talk to asa",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Old Mother, Hop and Glede"
+        ]
+      },
+      "command": "ask asa about ravens",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "command": "examine cage",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody lets the ladies out for fun"
+        ]
+      },
+      "command": "release hop",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nobody has taught it to you"
+        ]
+      },
+      "command": "touch planks",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody hurries when Ragnfrid is near"
+        ]
+      },
+      "command": "aft",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "command": "talk to ragnfrid",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I did not see them"
+        ]
+      },
+      "command": "ask ragnfrid about geese",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody goes further than their food"
+        ]
+      },
+      "command": "ask ragnfrid about her rules",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "command": "forward",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "forward",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see Skorri here"
+        ]
+      },
+      "command": "forward",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He seems to think that this is an answer"
+        ]
+      },
+      "command": "ask skorri about land",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Look at the beak"
+        ]
+      },
+      "command": "ask skorri about birds",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "small and quick"
+        ]
+      },
+      "command": "ask skorri about the swell",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody asked me"
+        ]
+      },
+      "command": "ask skorri about geese",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "flying toward the low bank"
+        ],
+        "states": [
+          "the birds is read"
+        ]
+      },
+      "command": "examine birds",
+      "id": "5dtan3ml",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the side where the low bank lies"
+        ],
+        "states": [
+          "the second swell is felt"
+        ]
+      },
+      "command": "touch planks",
+      "id": "n28terso",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The child is right"
+        ],
+        "states": [
+          "the story is sighted",
+          "Ketil is steady"
+        ]
+      },
+      "command": "point at low bank",
+      "id": "2y7fy70s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "arrives at the Shingle Landing"
+        ]
+      },
+      "command": "wait",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The keel grinds on stones"
+        ],
+        "states": [
+          "the story is ashore"
+        ]
+      },
+      "command": "wait",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "command": "forward",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She ticks as she dries"
+        ]
+      },
+      "command": "listen",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The ladies are going to be so pleased to see you"
+        ]
+      },
+      "command": "north",
+      "id": "35m6780m",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "all complaining"
+        ]
+      },
+      "command": "listen",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take hammer stone",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "clamps down"
+        ],
+        "states": [
+          "the limpets is clamped"
+        ]
+      },
+      "command": "take limpets",
+      "id": "5w0g5me2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looking surprised"
+        ],
+        "states": [
+          "the limpets is loose"
+        ]
+      },
+      "command": "knock off limpets",
+      "id": "5lrj5eqd",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take dulse",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take bladderwrack",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine seals",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There are no trees on this isle"
+        ]
+      },
+      "command": "take branch",
+      "id": "5k45b8jh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fat and green and just opening"
+        ]
+      },
+      "command": "examine branch",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "command": "take driftwood",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Blow the horn at the council stone"
+        ]
+      },
+      "command": "show branch to ragnfrid",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are going to want that yourself"
+        ]
+      },
+      "command": "give branch to ragnfrid",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It wants dry wood"
+        ]
+      },
+      "command": "put ember in hearth",
+      "id": "1aauxu4y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the hearth is laid"
+        ]
+      },
+      "command": "put driftwood in hearth",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "catches at once"
+        ],
+        "states": [
+          "the hearth is burning"
+        ]
+      },
+      "command": "put ember in hearth",
+      "id": "5t76r1ff",
+      "type": "turn"
+    }
+  ],
+  "id": "5822e9pc",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

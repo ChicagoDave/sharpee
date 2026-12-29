@@ -1,0 +1,147 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Forecastle"
+        ]
+      },
+      "command": "north",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You walk like someone in a hurry"
+        ]
+      },
+      "command": "talk to tama",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I say a thing twice to people who listen"
+        ]
+      },
+      "command": "ask tama about reef",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Put your hand on the deck"
+        ]
+      },
+      "command": "ask tama about swell",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one long slow heave"
+        ]
+      },
+      "command": "touch deck",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "flat water is coral"
+        ],
+        "states": [
+          "the deck planks is felt"
+        ]
+      },
+      "command": "ask tama about swell",
+      "id": "1s9le73r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "We are close"
+        ]
+      },
+      "command": "ask tama about reef",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "41 degrees 30: eleven"
+        ],
+        "states": [
+          "the assistant is taught"
+        ]
+      },
+      "command": "read almanac",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Astronomer's Cabin"
+        ]
+      },
+      "command": "east",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is mine"
+        ]
+      },
+      "command": "take pedometer",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "command": "talk to halloran",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Clocks stop"
+        ]
+      },
+      "command": "ask halloran about clock",
+      "id": "2azf2hv1",
+      "type": "turn"
+    }
+  ],
+  "id": "12wkn7re",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

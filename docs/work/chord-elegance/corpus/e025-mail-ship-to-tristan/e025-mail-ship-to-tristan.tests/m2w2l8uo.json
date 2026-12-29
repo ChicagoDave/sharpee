@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "aft",
+      "id": "1t6auenj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "have to be on deck"
+        ]
+      },
+      "command": "throw long envelope overboard",
+      "id": "2prgvrc4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cockpit"
+        ]
+      },
+      "command": "up",
+      "id": "140ts5ql",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You would have to mean it"
+        ]
+      },
+      "command": "throw long envelope overboard",
+      "id": "57y6xhpk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns over once in the wind"
+        ]
+      },
+      "command": "throw long envelope overboard",
+      "ending": "letter-drowned",
+      "id": "muczypp8",
+      "type": "turn"
+    }
+  ],
+  "id": "m2w2l8uo",
+  "ordinal": 1,
+  "parent": "54zye5e7"
+}

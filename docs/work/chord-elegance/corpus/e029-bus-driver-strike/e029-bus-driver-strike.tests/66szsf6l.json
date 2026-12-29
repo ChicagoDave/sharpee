@@ -1,0 +1,91 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A young man in a hired suit",
+          "does go to St Barnabas"
+        ]
+      },
+      "command": "open doors",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The whole bus is looking at the front seat"
+        ]
+      },
+      "command": "wait",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He says nothing at all"
+        ]
+      },
+      "command": "ask ollerton about seats",
+      "id": "519n2m5k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sit somewhere else"
+        ]
+      },
+      "command": "ask colin about seat",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is my seat, young man"
+        ]
+      },
+      "command": "tell colin to sit in the heater seat",
+      "id": "4majlj7q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "poorly"
+        ]
+      },
+      "command": "tell colin to sit in the side seat",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "quite happy where they are"
+        ]
+      },
+      "command": "tell kit to sit in the front seat",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the whole bus breathes out"
+        ],
+        "states": [
+          "the front seat is kept"
+        ]
+      },
+      "command": "tell colin to sit in the back seat",
+      "id": "41xnj401",
+      "type": "turn"
+    }
+  ],
+  "id": "66szsf6l",
+  "ordinal": 0,
+  "parent": "5e15xqni"
+}

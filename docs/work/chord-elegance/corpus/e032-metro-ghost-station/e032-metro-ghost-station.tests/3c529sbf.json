@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Tell me the place"
+        ]
+      },
+      "command": "ask controller about the crack",
+      "id": "v0fvdv31",
+      "type": "turn"
+    }
+  ],
+  "id": "3c529sbf",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

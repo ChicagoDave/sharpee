@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "this is the Cape"
+        ]
+      },
+      "command": "call the cape",
+      "id": "1rr8kt0s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "West, and rising"
+        ]
+      },
+      "command": "ask cape about the weather",
+      "id": "383mce7k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "since you were last there"
+        ]
+      },
+      "command": "ask cape about skerrow",
+      "id": "11f8cst2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is the half hour"
+        ]
+      },
+      "command": "wait",
+      "id": "4imianqw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "can't see any such thing"
+        ]
+      },
+      "command": "ask cape about the letter",
+      "id": "lp2mstbk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing comes back but static"
+        ]
+      },
+      "command": "call the cape",
+      "id": "1txjibkm",
+      "type": "turn"
+    }
+  ],
+  "id": "4z0nz835",
+  "ordinal": 1,
+  "parent": "2ny5w7td"
+}

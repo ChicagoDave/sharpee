@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"The Hotel Miramar,\""
+        ]
+      },
+      "command": "enter cab",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "5e1cx9a0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "40cng7ba",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3uuib51x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "without you"
+        ]
+      },
+      "command": "z",
+      "id": "11b2z8ua",
+      "type": "turn"
+    }
+  ],
+  "id": "3m1its5g",
+  "ordinal": 2,
+  "parent": "69bckuz5"
+}

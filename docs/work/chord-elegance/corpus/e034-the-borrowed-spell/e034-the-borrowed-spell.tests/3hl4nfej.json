@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "ask corvin about steady",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Every day of them"
+        ]
+      },
+      "command": "ask corvin about fine",
+      "id": "4vsefqmv",
+      "type": "turn"
+    },
+    {
+      "command": "inventory",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3hl4nfej",
+  "ordinal": 0,
+  "parent": "5ni7dfcv"
+}

@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the queen's oath"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "command": "look",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tell them we are not at home"
+        ]
+      },
+      "command": "listen",
+      "id": "52l8rnb8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Another"
+        ]
+      },
+      "command": "south",
+      "id": "182v759a",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

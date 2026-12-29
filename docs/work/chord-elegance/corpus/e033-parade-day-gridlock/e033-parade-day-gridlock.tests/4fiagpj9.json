@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I need wire"
+        ]
+      },
+      "command": "talk to bao",
+      "id": "5flx2fga",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "When the jaw's on"
+        ]
+      },
+      "command": "yes",
+      "id": "69dvvebr",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "28oxzijn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5qhj441a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1mckpaie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "adksbwd8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "40jlsv9j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wired up tight"
+        ]
+      },
+      "command": "x jaw",
+      "id": "2j6yhevu",
+      "type": "turn"
+    }
+  ],
+  "id": "4fiagpj9",
+  "ordinal": 1,
+  "parent": "3iwx547y"
+}

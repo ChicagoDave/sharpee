@@ -1,0 +1,137 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "zd3kbq2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull 7",
+      "id": "kl1bcfhz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the express is held"
+        ]
+      },
+      "command": "ring 4-5-5",
+      "id": "5xjnixci",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4t2tm5sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "2byfijhf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take pin",
+      "id": "4fumelh9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "break seal",
+      "id": "21keo2c2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the lever lock is open"
+        ]
+      },
+      "command": "take pin",
+      "id": "4h44i91w",
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "hiq6zuxa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1zjw8k4l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the drag lever is reversed"
+        ]
+      },
+      "command": "pull 7",
+      "id": "2sktm99c",
+      "type": "turn"
+    },
+    {
+      "command": "pull 1",
+      "id": "ov3sq2y0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "nkoz0qgi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4o94fjwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "22rpn7sl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the runaway wagon is sanded"
+        ]
+      },
+      "command": "z",
+      "id": "3bdbgvnz",
+      "type": "turn"
+    },
+    {
+      "command": "pull 1",
+      "id": "4wq1xw0f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring 2-1",
+      "id": "akspm9b9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull 1",
+      "ending": "the-road-is-clear",
+      "id": "105sbqtc",
+      "type": "turn"
+    }
+  ],
+  "id": "2say9wj5",
+  "ordinal": 0,
+  "parent": "4cq9ny4f"
+}

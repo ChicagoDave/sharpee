@@ -1,0 +1,120 @@
+{
+  "cards": [
+    {
+      "command": "close doors",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask abara about emmanuel",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask abara about emmanuel",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ding-ding"
+        ]
+      },
+      "command": "north",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Bed,\" says Miss Dunmore"
+        ],
+        "states": [
+          "Miss Dunmore is gone"
+        ]
+      },
+      "command": "open doors",
+      "id": "2hp20rjg",
+      "type": "turn"
+    },
+    {
+      "command": "close doors",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ding-ding"
+        ]
+      },
+      "command": "north",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is me"
+        ]
+      },
+      "command": "open doors",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "command": "close doors",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The terminus"
+        ]
+      },
+      "command": "north",
+      "id": "1aauxu4y",
+      "type": "turn"
+    }
+  ],
+  "id": "5n683zkh",
+  "ordinal": 0,
+  "parent": "3ce8rpzn"
+}

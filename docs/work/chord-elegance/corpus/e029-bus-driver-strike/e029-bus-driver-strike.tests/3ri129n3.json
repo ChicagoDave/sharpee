@@ -1,0 +1,30 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You have never driven the 41"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "row of green buses"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "command": "enter bus",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

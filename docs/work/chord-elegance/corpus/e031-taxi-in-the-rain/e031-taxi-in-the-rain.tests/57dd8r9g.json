@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "nobody who did would be fooled"
+        ]
+      },
+      "command": "put heavy case on trolley",
+      "id": "v971j85p",
+      "type": "turn"
+    }
+  ],
+  "id": "57dd8r9g",
+  "ordinal": 2,
+  "parent": "6rm819dc"
+}

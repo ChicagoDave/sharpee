@@ -1,0 +1,102 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "NOT TALKING TO YOU"
+        ],
+        "states": [
+          "the storm is sulky"
+        ]
+      },
+      "command": "scold storm",
+      "id": "5lds9a0w",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "NOT LISTENING"
+        ],
+        "states": [
+          "the storm is sulky"
+        ]
+      },
+      "command": "tell storm about long fallow",
+      "id": "5ke5v15b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "IT WENT BLOOP"
+        ],
+        "states": [
+          "the storm is gleeful"
+        ]
+      },
+      "command": "ask storm about party",
+      "id": "4rrrrse2",
+      "type": "turn"
+    },
+    {
+      "command": "tell me more",
+      "id": "5ffyvazf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "21ccf2x5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3a39ydk0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "230wy6w5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "60l85kj8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask storm about party",
+      "id": "2ftow2ya",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the storm is sulky"
+        ]
+      },
+      "command": "ask storm about the mess",
+      "id": "1a4yfkwd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the storm is gleeful"
+        ]
+      },
+      "command": "praise storm",
+      "id": "sux0v8nn",
+      "type": "turn"
+    }
+  ],
+  "id": "3c56cnm5",
+  "ordinal": 1,
+  "parent": "220nn2y9"
+}

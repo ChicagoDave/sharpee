@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The last vault"
+        ],
+        "states": [
+          "the bunting is parted"
+        ]
+      },
+      "command": "south",
+      "id": "5d9usl6e",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "26ielhjl",
+  "ordinal": 0,
+  "parent": "3xeqkuvz"
+}

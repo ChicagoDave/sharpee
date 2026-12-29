@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The harpist's my favourite"
+        ]
+      },
+      "command": "ask jem about the harpist",
+      "id": "5kwkygb7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Jem looks at his boots",
+          "I took them. Tell him I'm sorry"
+        ],
+        "states": [
+          "Jem is honest"
+        ]
+      },
+      "command": "ask jem about the cogs",
+      "id": "16peyoro",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "large cog"
+        ]
+      },
+      "command": "i",
+      "id": "13wklylk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Tell the harpist I'm sorry"
+        ]
+      },
+      "command": "ask jem about the players",
+      "id": "45i64ndc",
+      "type": "turn"
+    }
+  ],
+  "id": "1065l8f0",
+  "ordinal": 1,
+  "parent": "3fh8roe3"
+}

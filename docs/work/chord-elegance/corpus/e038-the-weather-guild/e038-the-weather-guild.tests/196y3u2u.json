@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "the rain jar is snowy"
+        ]
+      },
+      "command": "fill jar with snow",
+      "id": "222t9byb",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "196y3u2u",
+  "ordinal": 0,
+  "parent": "5485uy07"
+}

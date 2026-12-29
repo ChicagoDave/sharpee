@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "push bell",
+      "id": "34hm0tpq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tiles going by, not tunnel"
+        ]
+      },
+      "command": "wait",
+      "id": "rqk2ytvt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stops at Harbour Cross"
+        ]
+      },
+      "command": "wait",
+      "id": "601ugaqg",
+      "type": "turn"
+    }
+  ],
+  "id": "7nipf1fb",
+  "ordinal": 2,
+  "parent": "1epo29rv"
+}

@@ -1,0 +1,11 @@
+{
+  "ending": "oath-spoken",
+  "puzzles": [
+    { "id": "p1", "title": "Carry the queen's sentence to the listening door", "mechanism": "sound", "solve": "door-opens", "wrong": ["sentence-slips", "sentence-home"] },
+    { "id": "p2", "title": "Trade Lord Vesper a secret for a promise", "mechanism": "trade", "solve": "traded", "wrong": ["no-things", "no-secret"] },
+    { "id": "p3", "title": "Freeze the child's promise into glass", "mechanism": "transformation", "solve": "bead-made", "wrong": ["not-cold"] },
+    { "id": "p4", "title": "Join three beads into an oath, in order", "mechanism": "ordering", "solve": "oath-made", "wrong": ["grey-first", "green-first"] },
+    { "id": "p5", "title": "Find the room where nothing echoes", "mechanism": "hidden-thing", "solve": "still-found", "wrong": ["no-seam"] }
+  ],
+  "derivedFailures": [{ "label": "handbell · on ringing", "entry": "F31" }]
+}

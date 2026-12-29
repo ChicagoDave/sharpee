@@ -1,0 +1,9 @@
+.ledger {
+  font-family: "Snell Roundhand", "Segoe Script", cursive;
+  border-bottom: 1px solid #a33;
+}
+
+.chalk {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}

@@ -1,0 +1,128 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The engines have stopped"
+        ]
+      },
+      "command": "listen",
+      "id": "5k3d8wks",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I am holding her now"
+        ]
+      },
+      "command": "ask captain about splice",
+      "id": "c3jw9a3o",
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "5w0c9vkp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "40jlirib",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "10pjlubp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "strip ends",
+      "id": "5h07myla",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "677sg4sx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "157xsj3a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "qtx5h15w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The joint is lost"
+        ],
+        "states": [
+          "the Constant Anne is steaming"
+        ]
+      },
+      "command": "z",
+      "id": "2lpsa6z5",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "1h7vxwqg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "1wrm5hg9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "ea57698b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "38zooh54",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "swk61lcq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5vlwi6gz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ten minutes"
+        ]
+      },
+      "command": "ask captain about splice",
+      "id": "wttj8eko",
+      "type": "turn"
+    }
+  ],
+  "id": "64gxh4jx",
+  "ordinal": 1,
+  "parent": "3qf6m887"
+}

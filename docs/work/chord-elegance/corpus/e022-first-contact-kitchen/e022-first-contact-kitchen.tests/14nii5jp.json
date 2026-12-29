@@ -1,0 +1,55 @@
+{
+  "cards": [
+    {
+      "command": "d",
+      "id": "16sxy18j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "3b916v8t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "hsv822dr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask amber about dinner",
+      "id": "2ai2wf0v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1pidpg47",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "30fbwqhg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6816r76v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask amber about dinner",
+      "id": "653h800c",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "14nii5jp",
+  "ordinal": 1,
+  "parent": "2xkvwioy"
+}

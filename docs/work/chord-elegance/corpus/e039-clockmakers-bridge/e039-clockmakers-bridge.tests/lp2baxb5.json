@@ -1,0 +1,277 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "3o7944le",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4jg5iz8j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "want that yourself"
+        ]
+      },
+      "command": "give spanner to edie",
+      "id": "1zd9c1mc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not wanted here"
+        ]
+      },
+      "command": "give bottle to edie",
+      "id": "26d33gkv",
+      "type": "turn"
+    },
+    {
+      "command": "give telegram to edie",
+      "id": "1kxgxhjh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "58eeixvd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What ticket?"
+        ]
+      },
+      "command": "ask edie about ticket",
+      "id": "1whtmink",
+      "type": "turn"
+    },
+    {
+      "command": "ask edie about pit",
+      "id": "5ss2x5jd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6br8jmqi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pitch dark"
+        ]
+      },
+      "command": "down",
+      "id": "5l2ykkya",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4i693zi2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "60g8rtid",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1i48t4sz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3qtp30qm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5scy5xol",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1ur1n8xe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5oc8up7q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "slow drip"
+        ]
+      },
+      "command": "x roof",
+      "id": "53p7sy9t",
+      "type": "turn"
+    },
+    {
+      "command": "take iron block",
+      "id": "19snc9id",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "38lmz5tv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5ug98n0i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "attack sallow",
+      "id": "4p8iixw3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "572lekpm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give iron block to boy",
+      "id": "3mzc0kkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4cx7hffm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1s86sb0l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2mscaqfa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5s1ez1ko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4n00qqno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1jom09qx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "43xexmd8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "33eeeru5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2wtb24d6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "climb ladder",
+      "id": "28wosm3q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "13cntem9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "45i64ljh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3ojtu37j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3vwlruv3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3sd5rehe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6c0z10mf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "half of it salt"
+        ]
+      },
+      "command": "x river",
+      "id": "14a9sbpx",
+      "type": "turn"
+    }
+  ],
+  "id": "lp2baxb5",
+  "ordinal": 1,
+  "parent": "4h6oqlf9"
+}

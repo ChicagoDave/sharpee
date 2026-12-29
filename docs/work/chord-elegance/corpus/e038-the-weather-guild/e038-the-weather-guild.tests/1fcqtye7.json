@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "water before you reached the stairs"
+        ]
+      },
+      "command": "take snow",
+      "id": "5ff53ujo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pack the jar"
+        ],
+        "states": [
+          "the rain jar is snowy"
+        ]
+      },
+      "command": "put snow in jar",
+      "id": "2p2b9e9z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hug the jar"
+        ],
+        "states": [
+          "the rain jar is snowy"
+        ]
+      },
+      "command": "warm jar",
+      "id": "1gb8cvkd",
+      "type": "turn"
+    }
+  ],
+  "id": "1fcqtye7",
+  "ordinal": 1,
+  "parent": "5485uy07"
+}

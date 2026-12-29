@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "put middle weight in pan",
+      "id": "3jdheimp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Leave be"
+        ]
+      },
+      "command": "take small weight",
+      "id": "32mgedae",
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "2vuvx359",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give small weight to tull",
+      "id": "5y5xaznr",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1s8uop5t",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

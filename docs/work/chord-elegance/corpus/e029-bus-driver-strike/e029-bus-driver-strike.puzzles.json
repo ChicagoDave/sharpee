@@ -1,0 +1,67 @@
+{
+  "ending": "shift-over",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Stop where the bell asks",
+      "mechanism": "vehicle",
+      "solve": "infirmary-stop",
+      "wrong": [
+        "missed-the-bell"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Give Mr Ollerton his seat back",
+      "mechanism": "custom-and-manners",
+      "solve": "seat-right",
+      "wrong": [
+        "wrong-seat"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Get everybody's yes to the detour",
+      "mechanism": "persuasion",
+      "solve": "leave-given",
+      "wrong": [
+        "asked-too-soon",
+        "dunmore-says-no"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Find the way round the burst main",
+      "mechanism": "finding-the-way",
+      "solve": "through-the-cut",
+      "wrong": [
+        "tried-the-dip",
+        "hit-the-arch",
+        "guessed-the-cut"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Make the tin agree with the waybill",
+      "mechanism": "counting",
+      "solve": "paid-in",
+      "wrong": [
+        "five-short"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "radio · topic wedding",
+      "entry": "F28"
+    },
+    {
+      "label": "radio · topic way round",
+      "entry": "F28"
+    },
+    {
+      "label": "radio · topic strike",
+      "entry": "F28"
+    }
+  ]
+}

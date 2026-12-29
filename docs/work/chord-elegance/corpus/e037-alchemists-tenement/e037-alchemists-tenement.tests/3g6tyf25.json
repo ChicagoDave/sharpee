@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "pour bucket",
+      "id": "64pwyc4n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put soda in bucket",
+      "id": "1e7p8hg6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pour bucket",
+      "id": "18lwqaea",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The building is condemned"
+        ]
+      },
+      "command": "put soda in bucket",
+      "id": "4oojue04",
+      "type": "turn"
+    }
+  ],
+  "id": "3g6tyf25",
+  "ordinal": 2,
+  "parent": "2uwaf1t8"
+}

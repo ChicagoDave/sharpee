@@ -1,0 +1,109 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "r37krhqx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not stir"
+        ]
+      },
+      "command": "pull 7",
+      "id": "47y27bew",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the lock on lever 7 has not made a sound"
+        ]
+      },
+      "command": "ring 6",
+      "id": "4axnp4gf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "frowning"
+        ]
+      },
+      "command": "ring 2-5-5",
+      "id": "4e2rimnz",
+      "type": "turn"
+    },
+    {
+      "command": "pull 1",
+      "id": "1gd9i7hv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "53pmks34",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5u69oqcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "67nqa1wu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "32jgrqde",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2bgd4j2z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "17lx08qn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4s5dbgpx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4dctwif0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1zoaob7g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "ending": "wagon-through",
+      "id": "5cyfhxwe",
+      "type": "turn"
+    }
+  ],
+  "id": "3e0ylbpk",
+  "ordinal": 1,
+  "parent": "4cq9ny4f"
+}

@@ -1,0 +1,119 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Felix's Balcony"
+        ]
+      },
+      "command": "north",
+      "id": "6cqpfhgs",
+      "type": "turn"
+    },
+    {
+      "command": "examine railing",
+      "id": "2n0b46yx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5ljgf4lh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1jdxg3xv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5zw4sxgw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Slates, chimneys"
+        ]
+      },
+      "command": "up",
+      "id": "3yrtfduw",
+      "type": "turn"
+    },
+    {
+      "command": "examine chimneys",
+      "id": "2svna0zu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "great lead tank"
+        ]
+      },
+      "command": "north",
+      "id": "4wdt2agq",
+      "type": "turn"
+    },
+    {
+      "command": "examine tank",
+      "id": "1h3vohgx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "lu9jdr6m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "puwitb3w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "36yw18bo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask miss hasp about key",
+      "id": "m1p4qtgf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask miss hasp about achterberg",
+      "id": "3o7rq66b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to miss hasp",
+      "id": "2sapfsi9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Yes, dear?"
+        ]
+      },
+      "command": "talk to miss hasp",
+      "id": "4c5f8esm",
+      "type": "turn"
+    }
+  ],
+  "id": "3i65gl9n",
+  "ordinal": 1,
+  "parent": "d622czhq"
+}

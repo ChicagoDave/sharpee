@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You shall have your rail"
+        ],
+        "states": [
+          "Mr Royd is promised"
+        ]
+      },
+      "command": "show drawing to royd",
+      "id": "dcbkj7q9",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ties a knot in it"
+        ],
+        "states": [
+          "Old Tull is allowing"
+        ]
+      },
+      "command": "tell tull about the wheel",
+      "id": "1kdaumts",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Three turns"
+        ],
+        "states": [
+          "the sluice gate is low"
+        ]
+      },
+      "command": "take large weight",
+      "id": "1187pydd",
+      "type": "turn"
+    }
+  ],
+  "id": "3294wya3",
+  "ordinal": 0,
+  "parent": "2koigwwb"
+}

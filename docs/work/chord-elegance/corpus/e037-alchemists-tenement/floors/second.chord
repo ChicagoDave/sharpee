@@ -1,0 +1,131 @@
+## The second floor: Felix on the west, Ola and her mother on the east.
+
+create the Second Floor
+  a region
+
+create the Second Landing
+  a room
+  in the Second Floor
+  west to Felix's Room through the scratched door
+  east to Ola's Kitchen
+  up to the Top Landing
+
+  Felix's door is west, with a note pinned to it. East, the door of Flat 4 stands open on a smell of toast. Stairs go up and down.
+
+create the note
+  a thing, singular, scenery, readable with text "Sorry! In but not up to it. It isn't locked. Sorry. F."
+  in the Second Landing
+
+  A small note in small writing, pinned to the west door.
+
+create the scratched door aka west door, Felix's door
+  a door, singular
+
+  A plain door, a little scratched at the bottom, as if by claws.
+
+create Felix's Room
+  a room
+  in the Second Floor
+  north to Felix's Balcony
+
+  One bed, one chair, and books in piles on the floor. A tall wardrobe stands by the sink, and the windowsill is scattered with grey fluff. A glass door leads north to the balcony. The landing is east.
+
+  phrase detail while Felix is aloft and Felix is in Felix's Room:
+    On top of the wardrobe is a grey pigeon in a very small tie, trying to look like a hat.
+
+  phrase detail while Felix is startled and Felix is in Felix's Room:
+    A grey pigeon has got back on top of the wardrobe, and is breathing hard.
+
+  phrase detail while Felix is perched and Felix is in Felix's Room:
+    A grey pigeon in a very small tie is standing on the windowsill with his chest out.
+
+create the wardrobe
+  a thing, singular, scenery
+  in the Felix's Room
+
+  Very tall. There are small claw marks along the top.
+
+create the bed aka chair
+  a thing, singular, scenery
+  in the Felix's Room
+
+  Narrow, and neatly made. The one chair beside it has a perch-worn back.
+
+create the glass door
+  a thing, singular, scenery
+  in the Felix's Room and the Felix's Balcony
+
+  It is always on the latch, in case somebody has to leave by it suddenly.
+
+create the windowsill aka sill, fluff
+  a thing, singular, scenery
+  in the Felix's Room
+
+  A broad sill, with grey fluff on it.
+
+create Felix's sink aka basin, sink
+  a thing, singular of Felix's sinks, scenery
+  in the Felix's Room
+
+  A small enamel sink under the window.
+
+create the books aka piles, book
+  a thing, plural, scenery
+  in the Felix's Room
+
+  Mostly poetry. One is called How to Be in a Room.
+
+create Felix's Balcony
+  a room
+  in the Second Floor
+
+  Just big enough for one person, or a great many pigeons. The courtyard is a long way down. The room is south.
+
+create the railing
+  a thing, singular, scenery
+  in the Felix's Balcony
+
+  Iron, and well perched on.
+
+create Ola's Kitchen
+  a room
+  in the Second Floor
+  north to Ola's Bedroom
+
+  A small bright kitchen. A rota on the fridge shows that Ola's mother works nights at the hospital and sleeps in the day. A door covered in stickers leads north, and the landing is west.
+
+create the rota aka fridge
+  a thing, singular, scenery, readable with text "Nights, all week. Meetings: Ola has my vote. Be sensible. Mum x"
+  in the Ola's Kitchen
+
+  Nights, all week. At the bottom: "Meetings: Ola has my vote. Be sensible. Mum x"
+
+create the stickers aka sticker
+  a thing, plural, scenery
+  in the Ola's Kitchen
+
+  Stars, moons, and one that says TRESPASSERS WILL BE FROGS.
+
+create Ola's Bedroom
+  a room
+  in the Second Floor
+
+  Planets turn slowly under the ceiling, without strings. A desk is covered with very neat notes. The kitchen is south.
+
+create the planets aka planet
+  a thing, plural, scenery
+  in the Ola's Bedroom
+
+  Eight of them, going round at the proper speeds. She has put Pluto back.
+
+create the small desk aka desk
+  a supporter, singular, scenery
+  in the Ola's Bedroom
+
+  Covered in notes, in order of importance.
+
+create the notes
+  a thing, plural of notes page, scenery, readable with text "To make them go quiet: something to SCOUR, something to SWEETEN, something FREELY GIVEN. Any order. Bucket."
+  in the Ola's Bedroom
+
+  Four pages on the Dregs. One line is underlined twice: "To make them go quiet: something to SCOUR, something to SWEETEN, something FREELY GIVEN. Any order. Bucket."

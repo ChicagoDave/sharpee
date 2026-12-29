@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "command": "close red valve",
+      "id": "6awwbxke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "set wheel to lower",
+      "id": "4tbeqks5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4uqwgguj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3jidhcri",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4qgpsf88",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4of3fj7v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "27p98tee",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "back in my own sink"
+        ]
+      },
+      "command": "pull plug",
+      "id": "4tne7w90",
+      "type": "turn"
+    }
+  ],
+  "id": "29lwromf",
+  "ordinal": 3,
+  "parent": "wvwj7ia6"
+}

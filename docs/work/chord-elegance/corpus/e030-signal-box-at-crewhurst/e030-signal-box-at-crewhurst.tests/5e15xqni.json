@@ -1,0 +1,288 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "the story is answered"
+        ]
+      },
+      "command": "ring 1",
+      "id": "2m0io8un",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "six quick beats"
+        ]
+      },
+      "command": "ring 4",
+      "id": "3dgnsi9k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "six quick beats"
+        ]
+      },
+      "command": "ring 1-3",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "command": "ring 2-1",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lever 8 is holding it"
+        ]
+      },
+      "command": "pull 2",
+      "id": "32pj2ve4",
+      "type": "turn"
+    },
+    {
+      "command": "pull 8",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull 5",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull lever 2",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull 4",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull 5",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull lever 2",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x frame",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the story is goods-taken"
+        ]
+      },
+      "command": "ring 3",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the goods lever is reversed",
+          "the story is goods-coming"
+        ]
+      },
+      "command": "pull 2",
+      "id": "13hjgj56",
+      "type": "turn"
+    },
+    {
+      "command": "push 5",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "six quick beats"
+        ]
+      },
+      "command": "ring 1-3",
+      "id": "4s3s7rtx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the story is goods-clear"
+        ]
+      },
+      "command": "ring 2-1",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "command": "push 4",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push 5",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push 2",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push 5",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push 4",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring 1-3",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull 3",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "grates and sticks"
+        ]
+      },
+      "command": "pull 6",
+      "id": "6897uphn",
+      "type": "turn"
+    },
+    {
+      "command": "oil 6",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "locked"
+        ]
+      },
+      "command": "w",
+      "id": "27cwam89",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to eames",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5e15xqni",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

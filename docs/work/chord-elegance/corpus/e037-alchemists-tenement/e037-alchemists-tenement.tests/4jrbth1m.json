@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You do not feel like Mr Pell"
+        ]
+      },
+      "command": "take off coat",
+      "id": "5q2eqmbv",
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "wxqpm79r",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4jrbth1m",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

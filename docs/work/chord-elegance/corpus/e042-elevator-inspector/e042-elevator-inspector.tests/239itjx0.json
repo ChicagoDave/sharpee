@@ -1,0 +1,259 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "x3c5upa1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "avmenkjm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5l3ccric",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "tu0ff9ro",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "amsnpe2x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4gk85kz4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5ju15f64",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "xahjs2t8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3spg4qup",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "54m9d6v3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2z470v5u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "69do81sr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4gxe7r0z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1nw6bxzo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6doscswc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2mdhahk1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2hnsvq87",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "27usvh3o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "13qy6y5a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4nmxtafw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2odh2h98",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "37tn87r3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2ly03tta",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2hrbv6mv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "134zrl8o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "27jdcde6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "65ih937u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "49acq2gu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "hluw1ffs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3vovvcup",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4xc8z01b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56gqosrs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5xm998g2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3yhylwii",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "l9eyphgi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "37gdq37f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3m5h4pxi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3jkg8e3j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "45k1ht9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4kxh6yx2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2wqnrkud",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "yzqblogm",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "239itjx0",
+  "ordinal": 2,
+  "parent": "61dmo9le"
+}

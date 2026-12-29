@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "down",
+      "id": "5t55swan",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cockpit"
+        ]
+      },
+      "command": "up",
+      "id": "3stsmfs9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not to lighten the ship"
+        ]
+      },
+      "command": "throw pouch overboard",
+      "id": "2atiy8on",
+      "type": "turn"
+    }
+  ],
+  "id": "6q76don9",
+  "ordinal": 1,
+  "parent": "1sl83yo3"
+}

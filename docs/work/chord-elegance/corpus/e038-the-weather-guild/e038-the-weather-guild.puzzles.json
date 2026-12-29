@@ -1,0 +1,10 @@
+{
+  "ending": "storm-delivered-below",
+  "puzzles": [
+    { "id": "p1", "title": "The form that cancels a storm", "mechanism": "custom-and-manners", "solve": "form-stamped", "wrong": ["umber-blind", "umber-unsigned", "hale-guarded", "hale-hurt"] },
+    { "id": "p2", "title": "Three knots in the right order", "mechanism": "ordering", "solve": "road-open", "wrong": ["black-first", "black-second", "indoors"] },
+    { "id": "p3", "title": "The address on the sending dials", "mechanism": "combination", "solve": "home", "wrong": ["sent-astray"] },
+    { "id": "p4", "title": "Snow into rain, in a jar", "mechanism": "transformation", "solve": "jar-raining", "wrong": ["jar-boiled"] },
+    { "id": "p5", "title": "A light for the storm", "mechanism": "light-and-dark", "solve": "beacon-lit", "wrong": ["barked", "beacon-was-dry", "lit-too-soon"] }
+  ]
+}

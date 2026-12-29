@@ -1,0 +1,104 @@
+{
+  "cards": [
+    {
+      "command": "wind spring",
+      "id": "5k3d8wks",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "c3jw9a3o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5w0c9vkp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "they are only human"
+        ],
+        "states": [
+          "the story is preparing"
+        ]
+      },
+      "command": "wait",
+      "id": "2clpnf4f",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the curtain rises to a hush"
+        ]
+      },
+      "command": "pull lever",
+      "id": "40jlirib",
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "10pjlubp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5h07myla",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "677sg4sx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Down in the spring room the mainspring has gone slack"
+        ]
+      },
+      "command": "wait",
+      "id": "157xsj3a",
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "qtx5h15w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One turn"
+        ]
+      },
+      "command": "wind spring",
+      "id": "1h7vxwqg",
+      "type": "turn"
+    },
+    {
+      "command": "wind spring",
+      "id": "1wrm5hg9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wind spring",
+      "ending": "the-larkspur-plays",
+      "id": "ea57698b",
+      "type": "turn"
+    }
+  ],
+  "id": "64gxh4jx",
+  "ordinal": 1,
+  "parent": "1n1f7adl"
+}

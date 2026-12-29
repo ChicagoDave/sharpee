@@ -1,0 +1,321 @@
+## The compound, the ten minutes, and the splice.
+
+create the gum aka chest of gum, gum chest, chest, measure of gum
+  a thing, singular, scenery, measured
+  in the Galley
+
+  Brown gum in slabs, with an iron measure lying on top. There is always more of it.
+
+  after the player adding
+    raise the compound pot's gum by 1
+    phrase gum-in
+  end after
+
+create the tar aka barrel of tar, tar barrel, barrel, measure of tar
+  a thing, singular, scenery, measured
+  in the Galley
+
+  Black, thick, and slow, with an iron measure hooked on the rim. There is always more of it.
+
+  after the player adding
+    phrase tar-in
+  end after
+
+create the iron stove aka stove, fire
+  a thing, singular, scenery
+  in the Galley
+
+  The splicers' stove is always lit. There is just room on it for one pot.
+
+create the compound pot aka pot, compound, mixture
+  a thing, singular, meltable, needed
+  in the Galley
+  states, reversible: raw, molten, stiff, spoiled
+  counter gum
+  counter fill
+
+  An iron pot with a lip and a long handle. It takes four measures and no more.
+
+  phrase detail while the compound pot is molten:
+    The compound in it is brown, smooth and very hot.
+  phrase detail while the compound pot is stiff:
+    The compound in it is good, but it has gone stiff. It wants warming.
+  phrase detail while the compound pot is spoiled:
+    What is in it is no use to anybody. It wants tipping out.
+  phrase detail while part-filled:
+    There is something in the bottom, not melted yet.
+
+  when cooling expires
+    change the compound pot to stiff when the compound pot is molten
+    phrase pot-stiffens when the compound pot is stiff and pot-near
+  end when
+
+define condition nothing-in-pot: the compound pot's fill is 0
+define condition part-filled: the compound pot is raw and the compound pot's fill is at least 1
+define condition pot-near: the player can see the compound pot
+define condition good-mix: the compound pot's gum is 3
+define condition too-much-gum: the compound pot's gum is 4
+define condition too-much-tar: the compound pot's gum is less than 3
+
+define timer cooling for the compound pot
+  one
+  two
+  three
+  four
+  five
+  six
+  seven
+  eight
+  nine
+  ten
+  eleven
+  twelve
+  thirteen
+  fourteen
+  fifteen
+  sixteen
+end timer
+
+define trait measured
+  on the player adding
+    refuse when the compound pot's fill is 4: pot-full
+    raise the compound pot's fill by 1
+  end on
+end trait
+
+define action adding while the player is in the Galley
+  grammar
+    add the stuff
+    add the stuff to [the] pot or compound or mixture
+    put the stuff in or into [the] pot or compound or mixture
+  the stuff must be reachable
+  the player must reach the compound pot: pot-not-here
+  otherwise refuse not-in-the-pot
+
+define trait meltable
+  on the player heating
+    the player must be in the Galley: no-fire-here
+    refuse when nothing-in-pot: pot-empty
+    refuse when the compound pot is spoiled: pot-spoiled-already
+    the compound pot's fill must be 4: pot-not-full
+    change the compound pot to molten when good-mix
+    restart the compound pot's cooling when good-mix
+    change the compound pot to spoiled when not good-mix
+    phrase melt-good when good-mix
+    phrase melt-treacle when too-much-tar
+    phrase melt-cracks when too-much-gum
+  end on
+
+  on the player pouring
+    the player must see the cable ends: nothing-to-pour-on
+    refuse when the cable ends is raw-ended: strip-first
+    refuse when the cable ends is stripped: twist-first
+    the cable ends must be twisted: step-done
+    the player must have the compound pot: needs-compound
+    the compound pot must be molten: compound-not-ready
+    change the cable ends to sealed
+    change the compound pot to raw
+    set the compound pot's gum to 0
+    set the compound pot's fill to 0
+    phrase ends-sealed
+  end on
+end trait
+
+define action heating
+  grammar
+    heat or melt or warm or boil the target
+    put the target on [the] stove
+  the target must be reachable
+  otherwise refuse not-for-the-stove
+
+define action tipping
+  grammar
+    empty or tip or clean [out] [the] pot or compound
+    tip [the] pot out
+  the player must reach the compound pot: pot-not-here
+  refuse when nothing-in-pot: pot-empty
+  change the compound pot to raw
+  set the compound pot's gum to 0
+  set the compound pot's fill to 0
+  reset the compound pot's cooling
+  phrase pot-tipped
+
+define sound minute-bell
+
+define timer holding
+  meanwhile
+    play sound minute-bell
+  one
+    On deck a boy strikes the bell. One minute.
+  two
+    The bell. Two minutes.
+  three
+    The bell. Three.
+  four
+    Four.
+  five
+    Five. Half the time is gone.
+  six
+    Six.
+  seven
+    Seven. You can feel the ship begin to swing.
+  eight
+    Eight.
+  nine
+    Nine. "Now or not at all," somebody calls down the hatch.
+end timer
+
+define trait jointed
+  states, reversible: raw-ended, stripped, twisted, sealed, bound
+
+  on the player stripping
+    refuse when it is stripped: step-done
+    refuse when it is twisted: step-done
+    refuse when it is sealed: step-done
+    the player must have the jointer's knife: needs-knife
+    change it to stripped
+    phrase ends-stripped
+  end on
+
+  on the player turning
+    refuse when it is raw-ended: strip-first
+    it must be stripped: step-done
+    change it to twisted
+    phrase ends-twisted
+  end on
+
+  on the player binding
+    refuse when it is raw-ended: strip-first
+    refuse when it is stripped: twist-first
+    refuse when it is twisted: seal-first
+    the player must have the reel of yarn: needs-yarn
+    change it to bound
+    stop holding
+    change the Constant Anne to steaming
+    change the story to spliced
+    phrase ends-bound
+  end on
+end trait
+
+create the cable ends aka ends, joint, splice, copper
+  a thing, plural, scenery, jointed
+
+  The ship's end and the sea end, laid nose to nose in the clamps on the bench.
+
+define action stripping
+  grammar
+    strip or bare or clean the target
+  the target must be reachable
+  otherwise refuse no-use-here
+
+extend action turning
+  grammar
+    twist the target together
+    join the target
+
+define action pouring
+  grammar
+    pour the stuff
+    pour the stuff on or over or onto [the] ends or joint or splice or copper
+  the stuff must be reachable
+  otherwise refuse no-use-here
+
+define action binding
+  grammar
+    bind or wrap the target
+    bind or wrap the target with [the] yarn
+  the target must be reachable
+  otherwise refuse no-use-here
+
+create the splicing bench aka bench, clamps
+  a thing, singular, scenery
+  in the Joint Shop
+
+  Forty years of burns and knife cuts, with a pair of clamps in the middle. Splicer Doyle's card is tacked to the front of it.
+
+create the splicer's card aka card
+  a thing, singular, scenery, readable
+  in the Joint Shop
+
+  A square of card, printed in capitals, and meant to be read.
+
+  on the player reading
+    phrase splice-text
+  end on
+
+  phrase splice-text:
+    FOUR MEASURES TO THE POT: THREE OF GUM TO ONE OF TAR. MELT TOGETHER. USE HOT.{br}THE JOINT: STRIP THE ENDS. TWIST THE COPPER. POUR THE COMPOUND. BIND WITH YARN.
+
+create the jointer's knife aka knife
+  a thing, singular of jointer's knives, needed
+  in the Joint Shop
+
+  Short and hooked, and sharper than it looks.
+
+create the reel of yarn aka yarn, reel
+  a thing, singular of reels of yarn, needed
+  in the Joint Shop
+
+  Tarred yarn, wound tight. It holds the joint while the gum sets.
+
+define phrases en-US
+  not-in-the-pot:
+    Only gum and tar go into that pot.
+  pot-not-here:
+    The pot is not here.
+  nothing-to-pour-on:
+    There is no joint here to pour it over.
+  pot-full:
+    The pot has its four measures. It will not take a fifth.
+  gum-in:
+    You drop a measure of gum into the pot.
+  tar-in:
+    You let a measure of tar slide into the pot.
+  pot-empty:
+    There is nothing in the pot.
+  pot-tipped:
+    You tip the pot into the slop bucket and wipe it round. It is ready for another go.
+  pot-stiffens:
+    The compound in the pot has gone stiff. It will have to be warmed again on the stove.
+  no-fire-here:
+    You want the stove in the Galley for that.
+  pot-spoiled-already:
+    More heat will not mend it. Tip it out and begin again.
+  pot-not-full:
+    The splicers never melt less than four measures. A thin pot burns.
+  melt-good:
+    The gum slumps, and the tar runs in and is gone. What is left is brown and smooth and pulls into a thread. That is the compound.
+  melt-treacle:
+    It melts, and runs like treacle, and goes on running when you lift the spoon. There is too much tar in it.
+  melt-cracks:
+    It melts, but the drop you let fall on the stove rail sets hard and cracks across. There is not a drop of tar in it.
+  not-for-the-stove:
+    That is not a thing to put on the stove.
+  no-use-here:
+    That would do no good here.
+  step-done:
+    That part is done already.
+  needs-knife:
+    You need the jointer's knife in your hand.
+  needs-compound:
+    You need the pot of compound in your hand.
+  compound-not-ready:
+    The compound in the pot is not hot. It must be melted, and used hot.
+  needs-yarn:
+    You need the reel of yarn in your hand.
+  strip-first:
+    "Strip it first," says Doyle. "You can't join gum to gum."
+  twist-first:
+    "Twist the copper first," says Doyle. "The gum only keeps the sea out."
+  seal-first:
+    "Pour your compound first," says Doyle. "Yarn never kept out water."
+  ends-stripped:
+    You cut back the iron and then the gum, and the copper comes up bright as a new penny.
+  ends-twisted:
+    You lay the seven strands into the other seven and twist, and there is one wire where there were two.
+  ends-sealed:
+    You pour slowly, turning the pot. The compound closes over the copper without a bubble. "That's it," says Doyle, very low.
+  ends-bound:
+    You bind the joint from end to end, and tie it off, and your hands are shaking. Doyle runs his thumb along it. "I'd put my name to that," he says, and he shouts up the hatch.{br}{br}The engines take hold. The joint goes away up through the roof, over the drum and into the sea. There is only one way to find out whether it is good. The key is in the Testing Room.
+  time-gone:
+    Ten minutes. The engines start, and the whole ship leans into it. "Let go!" somebody shouts, and the ends jump out of the clamps and are gone up through the roof. The joint is lost. The sea end is made fast to its line again, and it will all have to be done over, from the captain's leave to the last turn of yarn.

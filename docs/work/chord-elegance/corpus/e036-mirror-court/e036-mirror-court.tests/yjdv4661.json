@@ -1,0 +1,87 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "5j3xpp75",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "58vnkwap",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4bwutf7d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take sentence",
+      "id": "ac0j3sva",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3zu8zevx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2r6y7ziy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "small bronze ear"
+        ]
+      },
+      "command": "say sentence",
+      "id": "3s0znn32",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "23h7j7on",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "40rrfqq5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2cibwvmp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask vesper about promises",
+      "id": "4mxeitfs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You don't know one"
+        ]
+      },
+      "command": "say secret",
+      "id": "3evd5z1l",
+      "type": "turn"
+    }
+  ],
+  "id": "yjdv4661",
+  "ordinal": 1,
+  "parent": "4iq3kyv4"
+}

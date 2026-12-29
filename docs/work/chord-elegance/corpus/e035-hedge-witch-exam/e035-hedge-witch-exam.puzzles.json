@@ -1,0 +1,59 @@
+{
+  "ending": "passed-clean",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Be polite to the right strangers",
+      "mechanism": "custom-and-manners",
+      "solve": "greet-magpie",
+      "wrong": [
+        "civil-to-him"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Turn milk to cheese at a word",
+      "mechanism": "transformation",
+      "solve": "cheese-made",
+      "wrong": [
+        "cough"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Brew a cure from three herbs that dislike each other",
+      "mechanism": "mixing",
+      "solve": "nobbin-cured",
+      "wrong": [
+        "boiled-over",
+        "unstirred-pot"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Find out the true name of the wind",
+      "mechanism": "learned-then-used",
+      "solve": "wind-in",
+      "wrong": [
+        "guess",
+        "nagged"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Find the examination paper",
+      "mechanism": "hidden-thing",
+      "solve": "small-print",
+      "wrong": [
+        "flaps",
+        "unwanted"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "vainglory · on taking · refused magpie-laughs",
+      "entry": "F30"
+    }
+  ]
+}

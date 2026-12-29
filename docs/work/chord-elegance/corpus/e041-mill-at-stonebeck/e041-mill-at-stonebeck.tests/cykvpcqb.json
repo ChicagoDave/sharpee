@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northeast",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes in after it"
+        ],
+        "states": [
+          "the story is gathered"
+        ]
+      },
+      "command": "east",
+      "id": "675djyz6",
+      "type": "turn"
+    }
+  ],
+  "id": "cykvpcqb",
+  "ordinal": 0,
+  "parent": "3iwthkhg"
+}

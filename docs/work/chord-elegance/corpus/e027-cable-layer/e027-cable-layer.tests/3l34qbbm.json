@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Put two things in front of me"
+        ]
+      },
+      "command": "accuse tolley",
+      "id": "48y68zqw",
+      "type": "turn"
+    }
+  ],
+  "id": "3l34qbbm",
+  "ordinal": 1,
+  "parent": "247lan12"
+}

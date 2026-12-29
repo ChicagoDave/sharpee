@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "washes a paw"
+        ]
+      },
+      "command": "say looking",
+      "id": "1c9nqjcj",
+      "type": "turn"
+    },
+    {
+      "command": "ask index about key",
+      "id": "51e172dm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say find",
+      "id": "2a6s3hkd",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4zrj2bdj",
+  "ordinal": 2,
+  "parent": "5kx6hjru"
+}

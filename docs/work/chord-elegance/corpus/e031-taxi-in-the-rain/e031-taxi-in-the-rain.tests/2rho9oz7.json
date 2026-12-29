@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It does not fit."
+        ]
+      },
+      "command": "let professor out",
+      "id": "3zgc4pvr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A dog explains the position."
+        ]
+      },
+      "command": "let professor out",
+      "id": "2yuyczzs",
+      "type": "turn"
+    }
+  ],
+  "id": "2rho9oz7",
+  "ordinal": 1,
+  "parent": "3f2r8ik5"
+}

@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "put vainglory in pot",
+      "id": "splm54a1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "everything that was in it is out on the floor"
+        ]
+      },
+      "command": "put grudgeroot in pot",
+      "id": "5i62vjiw",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "sozwerj9",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5gsmeacc",
+  "ordinal": 1,
+  "parent": "327u312c"
+}

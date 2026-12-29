@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "3slurjnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter train",
+      "id": "5ijppcj2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give tea to ferhat",
+      "id": "4y4eap14",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "5atclqv7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3m8e01p5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cup of tea"
+        ]
+      },
+      "command": "look",
+      "id": "51py1flo",
+      "type": "turn"
+    }
+  ],
+  "id": "2z6yasfa",
+  "ordinal": 1,
+  "parent": "3owj9ab8"
+}

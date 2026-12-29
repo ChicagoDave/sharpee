@@ -1,0 +1,96 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "you saw geese going west",
+          "Ketil said that you had dreamed it"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "command": "look",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a tall one, a white one and a low one"
+        ]
+      },
+      "command": "examine sea",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one word over and over"
+        ]
+      },
+      "command": "listen",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "command": "talk to ketil",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You were cold and it was dark"
+        ]
+      },
+      "command": "ask ketil about geese",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "command": "ask ketil about clouds",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a long way off"
+        ]
+      },
+      "command": "touch birds",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "How do you know?"
+        ],
+        "states": [
+          "the story is seeking"
+        ]
+      },
+      "command": "point at low bank",
+      "id": "67qcq02w",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Skorri watches them all day"
+        ]
+      },
+      "command": "examine birds",
+      "id": "5xu9q2wg",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

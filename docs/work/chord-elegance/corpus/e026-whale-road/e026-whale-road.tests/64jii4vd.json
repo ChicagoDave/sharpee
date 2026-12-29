@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "command": "put limpets in pot",
+      "id": "55drj9lg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put bladderwrack in pot",
+      "id": "4l3xj6bd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "turns the whole pot to slime"
+        ],
+        "states": [
+          "the soapstone pot is spoiled"
+        ]
+      },
+      "command": "cook pot",
+      "id": "3tk0d560",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "until it has been tipped out"
+        ]
+      },
+      "command": "cook pot",
+      "id": "356atq8z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is more where all of that came from"
+        ],
+        "states": [
+          "the soapstone pot is clean"
+        ]
+      },
+      "command": "empty pot",
+      "id": "1oogz3ik",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "607ivctd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can see limpets here"
+        ]
+      },
+      "command": "north",
+      "id": "8jr309qn",
+      "type": "turn"
+    }
+  ],
+  "id": "64jii4vd",
+  "ordinal": 1,
+  "parent": "5822e9pc"
+}

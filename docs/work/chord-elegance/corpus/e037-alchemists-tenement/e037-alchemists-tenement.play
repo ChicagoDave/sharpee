@@ -1,0 +1,440 @@
+opening
+  + Tansy Court has four floors
+> examine bell-plate
+> north
+branch watching the notice go up
+  > z
+  > look
+    + pins a notice to the board
+    - Dropped
+  > read notice
+    + TO ALL TENANTS
+  > examine noticeboard
+  > z
+  > up
+  > up
+  > z
+  > z
+  > z
+  > z
+  > examine petition
+  > z
+  > z
+  > z
+  > z
+  > z
+  > down
+  > east
+  > look
+end branch
+branch ringing too soon
+  > up
+  > up
+  > up
+  > east
+  > ring bell
+    + Nobody comes from Flat 3
+  > z
+  > z
+  > z
+  > look
+  > tell mr achterberg about pictures
+  > vote
+    + they all vote to sell
+  > z
+  > z
+  > look
+end branch
+> west
+> read letter
+> take key #key-went-home
+  + You do not feel like Mr Pell
+> sign book #signed-without
+  + WITH KEY
+> east
+> down
+> north
+> west
+> take bucket
+> pull cock
+> east
+> east
+> examine coat
+> take coat
+> look in coat
+  + twist of corn
+> wear coat
+> take corn
+> i
+> west
+> up
+> west
+> take key
+> look
+branch the coat comes off
+  > take off coat
+    + You do not feel like Mr Pell
+  > i
+end branch
+> sign book #book-signed-card
+  = the master key is yours
+> take off coat
+> i
+> east
+> look
+> up
+> look
+> west
+> talk to mrs dragomir
+> ask mrs dragomir about cordial
+branch the question left hanging
+  > me
+  > ask mrs dragomir about cordial
+  > east
+  > west
+  > ask mrs dragomir about cordial
+  > ola
+  > north
+  > pull plug
+  > south
+  > tell mrs dragomir about felix
+  > give bucket to mrs dragomir
+  > give corn to mrs dragomir
+end branch
+> felix
+> north
+> examine bath
+> south
+> ask mrs dragomir about honey
+> ask mrs dragomir about dregs
+> north
+branch the valves were never set
+  > pull plug #wrong-flat
+    + The return valve must be open
+    = the bath is brewing
+  > south
+  > ask mrs dragomir about cordial
+  > examine mrs dragomir
+  > thank mrs dragomir
+  > examine mrs dragomir
+  > z
+  > z
+  > z
+end branch
+> south
+> east
+> east
+> look
+> examine mr achterberg
+> talk to mr achterberg
+> ask mr achterberg about pictures
+> show coat to mr achterberg
+> north
+branch snooping
+  > unlock study door with key
+  > open study door
+  > north
+  > read offer
+  > south
+  > west
+  > up
+  > up
+  > west
+  > talk to miss hasp
+  > apologise to miss hasp
+  > ask miss hasp about study
+end branch
+> west
+> down
+> down
+> unlock valve room door with key
+> open valve room door
+> north
+> examine diagram
+> examine lever
+> pull lever
+  + set the lever to west
+> set lever to west
+  = the lever is west
+> set wheel to upper
+  = the wheel is upper
+branch singing next door
+  > close red valve
+  > set wheel to lower
+  > set lever to east
+  > south
+  > up
+  > up
+  > west
+  > north
+  > pull plug #sent-to-achterberg
+    + sea shanty
+  > pull plug
+    + still brewing
+  > z
+  > z
+  > z
+  > z
+  > examine bath
+  > pull plug
+end branch
+branch the child has plenty
+  > close red valve
+  > set lever to east
+  > south
+  > up
+  > up
+  > west
+  > north
+  > pull plug #sent-to-ola
+    + I've got plenty
+end branch
+branch back in her own sink
+  > close red valve
+  > set wheel to lower
+  > south
+  > up
+  > up
+  > west
+  > north
+  > pull plug #sent-to-herself
+    + back in my own sink
+end branch
+> close red valve
+> examine red valve
+> examine wheel
+> down
+> examine dregs
+branch touching
+  > touch dregs #first-touch
+    + twice would be a great mistake
+  > touch dregs
+    + damp patch
+end branch
+> up
+> south
+> up
+> up
+> west
+> north
+> pull plug #cordial-delivered
+  + Croo
+  = Felix is perched
+> south
+> east
+> up
+> open scratched door
+> west
+branch looking about upstairs
+  > north
+    + Felix's Balcony
+  > examine railing
+  > south
+  > east
+  > up
+  > up
+    + Slates, chimneys
+  > examine chimneys
+  > north
+    + great lead tank
+  > examine tank
+  > south
+  > down
+  > west
+  > ask miss hasp about key
+  > ask miss hasp about achterberg
+  > talk to miss hasp
+  > talk to miss hasp
+    + Yes, dear?
+end branch
+> examine felix
+> ask felix about feather
+branch grabbing
+  > take felix
+  > grab felix #grabbed
+    + One does not grab a neighbour
+    = Felix is startled
+  > look
+  > examine felix
+  > feed felix
+  > examine felix
+end branch
+> give corn to felix
+  = Felix is at-hand
+> examine felix
+> ask felix about feather
+> talk to felix #felix-is-back
+  = Felix is human
+> look
+> examine felix
+> ask felix about meeting
+> z
+> z
+> z
+> talk to felix
+> ask felix for feather
+> ask felix about feather
+> east
+> east
+> read rota
+> north
+> look
+> ask ola about dregs
+  + You have to say hello first
+> talk to ola
+  = Ola is met
+> ask ola about dregs
+> read notes
+> ask ola about packet
+branch ola cannot hold it
+  > ask ola about packet
+  > ask ola about packet
+  > ask ola about packet
+end branch
+> talk to ola
+> down
+> south
+> west
+> down
+> down
+> north
+> north
+> east
+> take packet
+> read packet
+> examine packet
+> west
+> south
+> east
+> put soda in bucket
+branch bleach
+  > put bleach in bucket
+  > examine bucket
+  > take smoke
+  > pour bucket
+  > look in bucket
+  > put bleach in bucket
+  > look in bucket
+  > west
+  > down
+  > north
+  > down
+  > look in bucket
+  > pour bucket #poured-bleach
+    + NOT WITH ANYTHING
+end branch
+> i
+> put honey in bucket
+> look in bucket
+> west
+> down
+> north
+> down
+branch short measure
+  > pour bucket into dregs #short-measure
+    + It was not the right mixture
+    = the Dregs is climbing
+  > up
+  > south
+  > west
+  > pull cock
+end branch
+branch feeding it to the tank
+  > pour bucket
+  > put soda in bucket
+  > pour bucket
+  > put soda in bucket
+    + The building is condemned
+end branch
+> put feather in bucket
+> examine bucket
+> pour bucket into dregs #dregs-cured
+  + You can see the bottom
+  = the Dregs is settled
+> examine dregs
+> touch dregs
+> look
+> up
+> south
+> up
+> up
+> up
+> up
+> east
+> ring bell
+branch voting early
+  > threaten mrs dragomir
+  > threaten felix
+  > look
+  > examine felix
+  > vote #vote-lost-card
+    + It is not enough
+  > look
+  > z
+  > look
+  > west
+  > west
+  > talk to miss hasp
+  > east
+  > down
+  > west
+  > examine felix
+  > give corn to felix
+  > talk to felix
+  > east
+  > down
+  > west
+  > examine mrs dragomir
+  > thank mrs dragomir
+  > ask mrs dragomir about felix
+  > east
+  > east
+  > look
+  > threaten mr achterberg
+    + Unpleasantness
+  > beg mr achterberg
+  > praise mr achterberg
+  > up
+  > west
+  > up
+  > up
+  > east
+  > ring bell
+  > look
+  > vote
+    ! vote-carried
+end branch
+branch accusing
+  > threaten mr achterberg #walked-out
+    + leave him some way to stay in the room
+    = the story is ordinary
+  > look
+  > z
+  > look
+  > west
+  > down
+  > look
+  > down
+  > look
+  > east
+  > look
+  > z
+  > look
+end branch
+> look
+> talk to ola
+> praise mr achterberg
+> tell mr achterberg about pictures
+> z
+> z
+> show packet to ola #packet-explained
+  + Mr Achterberg gave me a toffee
+  = the torn packet is explained
+branch carry the vote
+  > call vote
+    ! vote-carried
+end branch
+> tell mr achterberg about pictures #achterberg-withdraws
+  + Withdrawn
+  = the story is kept
+  ! house-kept

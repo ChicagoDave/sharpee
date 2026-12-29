@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Nothing comes back"
+        ]
+      },
+      "command": "ring 7",
+      "id": "3ttmojia",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ring 2-1"
+        ]
+      },
+      "command": "ring bell",
+      "id": "1dzfk98e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "louder"
+        ]
+      },
+      "command": "ring 3",
+      "id": "3isxgz5p",
+      "type": "turn"
+    }
+  ],
+  "id": "677uweh3",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,28 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "they run together like wet ink",
+          "Is it a break, or a leak?"
+        ]
+      },
+      "command": "listen to sounder",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "swung clean off"
+        ]
+      },
+      "command": "x needle",
+      "id": "47669kbt",
+      "type": "turn"
+    }
+  ],
+  "id": "66szsf6l",
+  "ordinal": 0,
+  "parent": "2n8kg0c6"
+}

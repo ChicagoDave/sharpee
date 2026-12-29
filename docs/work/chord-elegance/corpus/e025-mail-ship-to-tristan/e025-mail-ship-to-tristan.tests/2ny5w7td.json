@@ -1,0 +1,97 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "down",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Radio Nook"
+        ]
+      },
+      "command": "starboard",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "EVERY EVEN HOUR"
+        ]
+      },
+      "command": "x card",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "minutes past the hour of 15"
+        ]
+      },
+      "command": "x chronometer",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The set is off"
+        ]
+      },
+      "command": "call the cape",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "steady hiss"
+        ]
+      },
+      "command": "switch on radio",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing comes back but static"
+        ]
+      },
+      "command": "call the cape",
+      "id": "5ur7xn74",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "withdrawal form"
+        ]
+      },
+      "command": "open drawer",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "withdrawal form"
+        ]
+      },
+      "command": "take form",
+      "id": "1y79amhr",
+      "type": "turn"
+    }
+  ],
+  "id": "2ny5w7td",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

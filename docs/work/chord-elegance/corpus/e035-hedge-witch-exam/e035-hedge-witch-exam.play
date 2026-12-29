@@ -1,0 +1,334 @@
+opening
+  + Bring a bun
+  + Lane End
+> examine beggar
+  + very good boots
+branch eat the bun
+  > eat bun
+    + did not say to bring crumbs
+  > ask beggar about exam
+    + It's a wonder what they say in front of one
+  > ask beggar about strangers
+    + Beggar, bird and bush
+  > ask beggar about granny ashlock
+    + generally out when
+end branch
+branch guess the word
+  > say clabber #cough
+    + comes out like a cough
+  > say dorcas #guess
+    + I am only guessing
+end branch
+branch a question first
+  > south
+  > ask gentleman about exam
+  > goodbye
+  > greet gentleman
+    + Is it mine? How kind
+    = the gentleman is delighted
+  > goodbye
+  > greet gentleman
+    + Have you another
+  > north
+  > ask beggar about exam
+  > goodbye
+  > greet beggar
+    + You again
+  > score
+    + 5 out of
+end branch
+branch the gentleman
+  > south
+    + gentleman
+  > greet gentleman #civil-to-him
+    + Is it mine? How kind
+  > ask gentleman about exam
+    + I set one of my own
+end branch
+> greet beggar #greet-granny
+  + It speaks
+  + a pen scratches
+  = the beggar is greeted
+> curtsey to beggar
+  + say goodbye and begin again
+> give bun to beggar #share-bun
+  + wooden spoon, black with use
+> goodbye
+> greet beggar
+  + moves one shawl along
+> north
+  + There is one notice on the board
+> read notice #flaps
+  + the wind snatches the rest of it
+> take notice #unwanted
+  + no wish to own a notice about drains
+> read board
+  + only the one notice
+> east
+  + Goat and Bucket
+> greet nobbin
+  + HIC.
+  + Nine days
+> ask nobbin about herbs
+  + them three can't abide each other
+> ask nobbin about manners
+  + Beggar, bird and bush
+> west
+> northwest
+> take horseshoe
+  + Taken
+> southeast
+> west
+> greet thwaite
+  + You are not late
+> ask thwaite about exam
+  + a question a candidate might ask
+> ask thwaite about paper
+  + in the exact middle of the village
+> east
+> south
+> east
+  + it seems to lean in
+> examine bram
+  + the face looks shy
+branch bram first
+  > ask bram about wind
+    + a stranger started in without a good morning
+  > greet bram
+  > ask bram about wind
+    + I don't know you well enough
+end branch
+> greet bram #greet-bram
+  + voice like somebody turning over in bed
+  = Bram is greeted
+> tell bram about sukey
+  + You're good to tell me
+> ask bram about wind
+  + They call it the Nag
+branch walk off mid-story
+  > east
+    + It'll keep
+  > west
+  > greet bram
+  > ask bram about wind
+    + blew a hat off a bishop
+  > west
+  > east
+  > go on
+  > ask bram about nag
+    + the true name of the wind
+end branch
+> go on
+  + blew a hat off a bishop
+> go on #name-told
+  + Dorcas
+> ask bram about wind
+  + She'll not hear you from down here
+> z
+> z
+> z
+  + Sukey
+> z
+> greet sukey
+  + Do I frighten you
+branch liar
+  > no
+    + Liar
+  > goodbye
+  > greet sukey
+    + I asked you a civil question
+  > z
+  > z
+  > yes
+end branch
+> yes #sukey-laughs
+  + laughs until a plait comes down
+  = Sukey Marl is friendly
+> ask sukey about herbs
+  + Sulkwort first
+> z
+> ask sukey about exam
+> west
+> north
+> northeast
+  + pan of milk
+branch drink the milk
+  > drink milk
+    + failed for less
+end branch
+> say clabber #cheese-made
+  + It is a cheese
+  = cheese.location = Dairy
+> say clabber
+  + somebody's custard has a turn
+> take cheese
+> southwest
+> north
+> north
+  + stuck fast across the tor road
+> east #cart
+  + fills the road from bank to bank
+> west
+> take book
+> read book
+  + See also: crossroads
+> look up bird in book
+  + Never snatch
+> look up crossroads in book
+  + Show him iron
+> east
+> north
+> west
+> take vainglory #snatched
+  + laughs like a rattle
+branch ask the bird
+  > ask magpie about flower
+    + purple flower drops
+  > look
+    + a vainglory
+end branch
+> curtsey to magpie #greet-magpie
+  + purple flower drops
+  = the magpie is greeted
+> take vainglory
+  + Taken
+> east
+> north
+> curtsey to stones
+  + they are in tune
+> south
+> east
+> take sulkwort
+> examine sulkwort
+  + It would sooner be by itself
+> west
+> south
+> south
+> south
+> south
+> south
+> show horseshoe to gentleman #iron
+  + a green place in the trees
+> south
+> take bottle
+> north
+> east
+> east
+  + no bottom to it
+> look in pool
+> west
+> south
+> take grudgeroot #under-badger
+  + The root is under the badger
+> give cheese to badger #badger-fed
+  + important letter
+> take grudgeroot
+> examine grudgeroot
+  + left till last
+> north
+> north
+> east
+> in
+> put vainglory in pot #boiled-over
+  + everything that was in it is out on the floor
+  = the pot is empty
+> take vainglory
+> put sulkwort in pot
+  + nobody else in there
+branch unstirred
+  > put vainglory in pot
+  > put grudgeroot in pot #unstirred-pot
+    + everything that was in it is out on the floor
+  > look
+end branch
+> put vainglory in pot
+  + waits to be made a fuss of
+> stir pot
+  + what lovely petals
+> put grudgeroot in pot
+  + goes down like a brick
+> fill bottle
+  + a soup with opinions
+> stir pot with spoon #brewed
+  + something in common at last
+  = the pot is settled
+> fill bottle
+  + humming
+> out
+> west
+> west
+> give cure to beggar
+  + it is nobody here
+> north
+> east
+> give cure to nobbin #nobbin-cured
+  + I'll shift that cart
+  = Nobbin is cured
+> west
+> north
+> north
+  - stuck fast
+> greet nobbin
+  + there is nothing to hear
+> examine cart
+  + backed on to the verge
+> east
+> up
+  + The wind is all there is up here
+branch the nag
+  > call wind nag #nagged
+    + my apron over my head
+  > call wind nag
+  > call wind dorcas
+  > down
+  > west
+  > south
+  > south
+  > read notice
+  > read notice
+  > read notice
+  > take paper
+  > west
+  > give paper to thwaite
+    + One blot
+    ! passed-with-a-blot
+end branch
+> call wind dorcas #wind-in
+  + there is only air
+  = the story is becalmed
+> look
+  + somebody sawing at a fiddle
+> down
+> west
+> south
+> south
+> read notice
+  + the parish drain is a drain
+> read notice
+  + the opinions of the grating
+> read notice #small-print
+  + this is the examination paper
+  = examination paper.location = Green
+> take paper
+  + Taken
+> read board
+  + Four pinholes
+> read paper
+  + Share what you have
+> east
+> west
+> west
+branch bribes
+  > give book to thwaite
+    + I shall write down that you offered
+  > give spoon to thwaite
+    + I shall write down that you offered
+  > give paper to thwaite
+    + Blots
+    ! passed-by-a-whisker
+end branch
+> score
+> give paper to thwaite #passed
+  + not a blot on it
+  + The hat fits
+  ! passed-clean

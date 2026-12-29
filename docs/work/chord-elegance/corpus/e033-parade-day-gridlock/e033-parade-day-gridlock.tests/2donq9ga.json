@@ -1,0 +1,95 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Back to Linden Road"
+        ]
+      },
+      "command": "pull cord",
+      "id": "656qc68i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'm driving it"
+        ]
+      },
+      "command": "pull cord",
+      "id": "bkfiu0yx",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3etyfuz2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1gxlko77",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "ejualy08",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "glass shelter"
+        ]
+      },
+      "command": "look",
+      "id": "2pf7s25w",
+      "type": "turn"
+    },
+    {
+      "command": "enter bus",
+      "id": "52ek7tmw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5vhni45g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "34e5sybv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5rxxof6e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "5ry6iowt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "road barrier"
+        ]
+      },
+      "command": "look",
+      "id": "507fs97z",
+      "type": "turn"
+    }
+  ],
+  "id": "2donq9ga",
+  "ordinal": 1,
+  "parent": "32858hoy"
+}

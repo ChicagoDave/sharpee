@@ -1,0 +1,87 @@
+{
+  "ending": "the-road-is-clear",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Set the interlocked levers for the goods road",
+      "mechanism": "machine-with-states",
+      "solve": "goods-road",
+      "wrong": [
+        "goods-too-soon"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Answer Marl Cross in his own codes",
+      "mechanism": "sound",
+      "solve": "answered",
+      "wrong": [
+        "nonsense"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Take the three trains in the right order",
+      "mechanism": "ordering",
+      "solve": "express-taken",
+      "wrong": [
+        "express-first"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Find the missing code, and use it",
+      "mechanism": "learned-then-used",
+      "solve": "right-line",
+      "wrong": [
+        "wrong-line"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Hold the express and turn the runaway into the sand",
+      "mechanism": "timed",
+      "solve": "sanded",
+      "wrong": [
+        "six-only",
+        "early"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Get Eames on his feet, and the key out of him",
+      "mechanism": "learned-then-used",
+      "solve": "tea-given",
+      "wrong": [
+        "locked-out"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Free the junction lever",
+      "mechanism": "machine-with-states",
+      "solve": "slide-oiled",
+      "wrong": [
+        "junction-sticks"
+      ]
+    },
+    {
+      "id": "p8",
+      "title": "Win Lady Trask's label",
+      "mechanism": "persuasion",
+      "solve": "label-won",
+      "wrong": [
+        "trask-offended"
+      ]
+    },
+    {
+      "id": "p9",
+      "title": "Reach the hut over the viaduct",
+      "mechanism": "vehicle",
+      "solve": "code-learned",
+      "wrong": [
+        "viaduct-walk"
+      ]
+    }
+  ]
+}

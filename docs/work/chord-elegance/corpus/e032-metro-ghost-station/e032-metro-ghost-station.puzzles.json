@@ -1,0 +1,11 @@
+{
+  "ending": "back-on-the-map",
+  "puzzles": [
+    { "id": "p1", "title": "Ride a train that stops only for a signal", "mechanism": "vehicle", "solve": "got-down", "wrong": ["went-by", "no-stop"] },
+    { "id": "p2", "title": "Walk the unlit tunnel", "mechanism": "light-and-dark", "solve": "tunnel-lit", "wrong": ["shins"] },
+    { "id": "p3", "title": "Cross the live rail between trains", "mechanism": "timed", "solve": "crossed", "wrong": ["blown-back", "killed"] },
+    { "id": "p4", "title": "Match an old key to a new lock", "mechanism": "key-and-lock", "solve": "gate-unlocked", "wrong": ["wrong-in-lock", "one-at-a-time", "no-evidence"] },
+    { "id": "p5", "title": "Tell an approaching train from a passing one", "mechanism": "sound", "solve": "train-halted", "wrong": ["swung-at-wall", "swung-at-nothing", "too-late"] },
+    { "id": "p6", "title": "Win the controller over", "mechanism": "conversation", "solve": "won", "wrong": ["no-place", "place-not-a-fault"] }
+  ]
+}

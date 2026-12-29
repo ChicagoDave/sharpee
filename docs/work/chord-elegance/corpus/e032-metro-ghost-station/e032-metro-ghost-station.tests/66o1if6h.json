@@ -1,0 +1,173 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Dot goes to the cage"
+        ]
+      },
+      "command": "three",
+      "id": "37tsz3t9",
+      "type": "turn"
+    },
+    {
+      "command": "ask dot about keys",
+      "id": "3q6se3rj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One out, one in"
+        ]
+      },
+      "command": "seven",
+      "id": "3yg3vqjc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "its own hook"
+        ]
+      },
+      "command": "give three key to dot",
+      "id": "5okt8cl1",
+      "type": "turn"
+    },
+    {
+      "command": "ask dot about keys",
+      "id": "2wgn5w9w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "three",
+      "id": "199u9wzh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1hq6tb7k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1mrbyqii",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "25lwvh0x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1vbxu8b8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter train",
+      "id": "5p517uv6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push bell",
+      "id": "2m5nwj77",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "mryxcev5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1hwj9pxt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "3byolfgv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3ktt7w1u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5ly2k3f4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "49i17c12",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2ui00xy4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2g4kcltt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "f03zh0kj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4plzsm4b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3ebnxq9c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "key"
+        ]
+      },
+      "command": "unlock gate with three key",
+      "id": "57dmh65q",
+      "type": "turn"
+    },
+    {
+      "command": "open gate",
+      "id": "1sikckwq",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "66o1if6h",
+  "ordinal": 1,
+  "parent": "137pkmc0"
+}

@@ -1,0 +1,498 @@
+opening
+  + the eleventh day out from the Cape
+  + Cockpit
+> talk to hal
+  + through his teeth
+branch the insult and the biscuit
+  > ask hal about being sick
+    + It was the bacon
+    = Hal is bristling
+  > ask hal about sick
+    + I'm not sick
+  > send hal forward #hal-too-proud
+    + civil to him
+  > down
+    + Companionway
+  > port
+    + Galley
+  > open tin
+    + ginger biscuit
+  > take biscuit
+    + You take the ginger biscuit
+  > eat biscuit
+    + somebody aboard needs it more
+  > starboard
+    + Companionway
+  > up
+    + Hal
+  > give biscuit to hal #hal-mended
+    + I wasn't hungry
+    = Hal is steady
+  > send hal forward #jib-after-biscuit
+    + takes the jib sheet
+end branch
+> ask hal about the bow
+  + right aft in the lazarette
+> x tiller
+  + too much weight forward
+> come about #nose-heavy
+  + puts her heavy nose into a sea
+branch trying the wrong things about the boat
+  > x compass
+    + Southwest
+  > x hal
+    + candle wax
+  > fore
+    + Side Deck
+  > x dinghy
+    + lashings
+  > take dinghy
+    + until the ketch is anchored
+  > down
+    + no way through there
+  > fore
+    + Foredeck
+  > fore
+    + Bowsprit
+  > x bow
+    + third plank
+  > x net
+    + sixteen years
+end branch
+> down
+  + Companionway
+> starboard
+  + Radio Nook
+> x card
+  + EVERY EVEN HOUR
+> x chronometer
+  + minutes past the hour of 15
+> call the cape
+  + The set is off
+> switch on radio
+  + steady hiss
+> call the cape #too-early
+  + Nothing comes back but static
+> open drawer
+  + withdrawal form
+> take form
+  + withdrawal form
+branch the half hour runs out
+  > call the cape
+    + this is the Cape
+  > ask cape about the weather
+    + West, and rising
+  > ask cape about skerrow
+    + since you were last there
+  > wait #signed-off
+    + That is the half hour
+  > ask cape about the letter
+    + can't see any such thing
+  > call the cape #too-late
+    + Nothing comes back but static
+end branch
+> call the cape #cape-raised
+  + I have a message about your mail
+> ask cape about the letter #cape-told
+  + Weight, three ounces
+  = the Cape operator is heard
+> ask cape about the letter
+  + I have just told you that
+> ask cape about penhallow
+  + No Penhallow on any list
+> port
+  + Companionway
+> fore
+  + Saloon
+> talk to agnes
+  + You needn't be polite
+branch asking about ruth too soon
+  > ask agnes about ruth
+    + turns her shoulder to you
+    = Agnes Rook is offended
+  > ask agnes about the island
+    + I'd rather not talk
+  > wait
+    + salt off her cuff
+  > wait
+    + anything but you
+  > wait
+    + lets out a breath
+  > wait #agnes-cooled
+    + I spoke sharply
+    = Agnes Rook is guarded
+  > ask penhallow about the beach
+    + Could you?
+  > x pilot
+    + Inhabitants, 61
+  > ask penhallow about the beach #told-by-the-book
+    + I did not ask
+end branch
+> ask penhallow about his name #false-name
+  + Of Truro
+  - Tillick
+> port
+  + Passengers' Cabin
+> x valise
+  + A. T.
+> starboard
+  + Saloon
+> ask penhallow about the valise
+  + what the T was for
+> goodbye
+> ask agnes about the island #agnes-tells
+  + There's one beach
+  + stopped moving altogether
+  = Agnes Rook is softened
+branch the quarrel
+  > ask agnes about ruth
+    + It was Father's boat
+  > go on
+    + our cousin Peter
+  > fore
+    + It'll keep
+  > aft
+    + Saloon
+  > ask agnes about ruth
+    + I was telling you about Ruth
+  > go on
+    + there was still a bed
+  > go on #quarrel-told
+    + ask if there's still a bed
+end branch
+> fore
+  + Mail Hold
+> take pouch
+  + Taken
+> open pouch
+  + square letter
+> x long envelope
+  + The Headman, Skerrow
+> open long envelope
+  + never broken a seal
+> aft #cut-in
+  + surely we needn't trouble the skipper
+  + Is it quite usual
+  - That's a Dock Road mark
+> talk to agnes
+  + before I was talked over
+> starboard
+  + Skipper's Berth
+> take blue letter
+  + blue letter
+> weigh blue letter
+  + one ounce
+> put blue letter in rack #wrong-letter
+  + That is not what the Cape described
+> take blue letter
+  + blue letter
+> put blue letter in pouch
+  + blue letter
+branch the other letters
+  > weigh black-edged letter
+    + one ounce
+  > put black-edged letter in rack #right-mark-wrong-weight
+    + one ounce and not three
+  > take black-edged letter
+    + black-edged letter
+  > put brown packet in rack #right-weight-wrong-mark
+    + posted at Port Elizabeth
+  > take brown packet
+    + brown packet
+  > weigh square letter
+    + four ounces
+  > put square letter in rack
+    + in crayon
+end branch
+> weigh long envelope
+  + three ounces
+branch showing the letter without the reason
+  > port
+    + Saloon
+  > take long envelope
+    + long envelope
+  > show long envelope to penhallow #no-reason
+    + One letter is very like another
+  > show blue letter to penhallow #wrong-letter-shown
+    + a good deal too quickly
+  > give form to penhallow
+    + I have sent nothing to anybody
+  > give long envelope to penhallow
+    + You cannot simply hand it
+end branch
+> put long envelope in rack #letter-found
+  + This is the one the Cape was asked to stop
+  = the long envelope is singled-out
+branch the notice served
+  > put long envelope in pouch
+    + long envelope
+  > port
+  > fore
+  > fore
+  > take leather bag
+  > aft
+  > aft
+  > aft
+  > up
+  > send hal forward
+  > aft
+  > drop leather bag
+  > fore
+  > down
+  > fore
+  > fore
+  > fore
+  > take tarred bag
+  > aft
+  > aft
+  > aft
+  > up
+  > aft
+  > drop tarred bag
+  > fore
+  > come about
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > fore
+    + Side Deck
+  > down
+    + Anchorage
+  > row ashore
+    + Landing Beach
+  > north
+    + Cliff Path
+  > north
+    + Settlement
+  > east
+    + Post Room
+  > give pouch to ruth #ruth-warns
+    + there's no taking anything back
+  > give pouch to ruth #served
+    + reads it aloud
+    ! notice-served
+end branch
+> take long envelope
+  + long envelope
+> port
+  + Saloon
+> show long envelope to penhallow #letter-shown
+  + They do keep a record
+  = Mr Penhallow is shaken
+branch the letter drowned
+  > aft
+    + Companionway
+  > throw long envelope overboard
+    + have to be on deck
+  > up
+    + Cockpit
+  > throw long envelope overboard #second-thoughts
+    + You would have to mean it
+  > throw long envelope overboard #drowned
+    + turns over once in the wind
+    ! letter-drowned
+end branch
+branch the form before the name
+  > give form to penhallow #form-refused
+    + worth nothing in that name
+end branch
+> ask penhallow about his name #name-given
+  + Ambrose Tillick
+  = Mr Penhallow is owned-up
+> give form to penhallow #letter-withdrawn
+  + Withdrawn by the sender
+  = Mr Penhallow is relieved
+> read form
+  + It is signed, Ambrose Tillick
+> fore
+  + Mail Hold
+> fore
+  + Forepeak
+> take leather bag
+  + heave it up
+> take canvas bag
+  + One bag at a time
+> aft
+  + Mail Hold
+> aft
+  + Saloon
+> aft
+  + Companionway
+> up
+  + Cockpit
+> aft
+  + Lazarette
+> drop leather bag
+  + feel the bow lift
+> fore
+  + Cockpit
+> down
+  + Companionway
+> fore
+  + Saloon
+> fore
+  + Mail Hold
+> fore
+  + Forepeak
+> take tarred bag
+  + heave it up
+> aft
+  + Mail Hold
+> aft
+  + Saloon
+> aft
+  + Companionway
+> up
+  + Cockpit
+> aft
+  + Lazarette
+> drop tarred bag #trimmed
+  + One forward and two aft
+  = tarred bag.location = Lazarette
+> fore
+  + Cockpit
+> x tiller
+  + She is in trim
+branch too much aft
+  > down
+    + Companionway
+  > fore
+    + Saloon
+  > fore
+    + Mail Hold
+  > fore
+    + Forepeak
+  > take canvas bag
+    + heave it up
+  > aft
+    + Mail Hold
+  > aft
+    + Saloon
+  > aft
+    + Companionway
+  > up
+    + Cockpit
+  > come about #nose-light
+    + something forward to hold her nose down
+end branch
+> come about #no-hand-forward
+  + nobody forward to back it
+> send hal forward
+  + takes the jib sheet
+> come about #about
+  + starts north, for Skerrow
+  = the story is running
+branch over the rail
+  > down
+    + Companionway
+  > up
+    + Cockpit
+  > throw pouch overboard
+    + not to lighten the ship
+end branch
+> fore
+  + Side Deck
+> x sea
+  + the seas lift her along
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> down
+  + Anchorage
+> row ashore
+  + Landing Beach
+  + good shoes full of water
+> east
+  + Boat Shelter
+> x blue boat
+  + AGNES and RUTH
+> west
+  + Landing Beach
+> north
+  + Cliff Path
+> north
+  + Settlement
+branch the rest of the island
+  > northeast
+    + Headman's House
+  > talk to enoch
+    + Sit in the chair
+  > ask enoch about the beach
+    + All sixty-one
+  > ask enoch about the company
+    + never came up the cliff
+  > southwest
+    + Settlement
+  > west
+    + Rook House
+  > x bed
+    + aired this week
+  > west
+    + Potato Walls
+  > east
+    + Rook House
+  > east
+    + Settlement
+  > north
+    + Chapel
+  > x board
+    + PETER ROOK
+  > north
+    + Burial Ground
+  > x markers
+    + ships' planking
+  > x sand
+    + can't see any such thing
+end branch
+> east
+  + Post Room
+  + You've got thin
+> talk to ruth
+  + A day early
+> ask ruth about agnes
+  + I suppose it went astray
+> read notice
+  + CANNOT THEN BE RETURNED
+> put pouch on counter
+  + You've to GIVE it to me
+> take pouch
+  + registered pouch
+branch one short
+  > take blue letter
+    + blue letter
+  > give pouch to ruth #one-short
+    + I can't sign for what isn't in the pouch
+  > put blue letter in pouch
+    + blue letter
+  > drop form
+    + Dropped
+  > give pouch to ruth #no-form
+    + If one's been withdrawn
+end branch
+> give pouch to ruth #delivered
+  + Is there still a bed
+  ! mail-delivered

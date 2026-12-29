@@ -1,0 +1,63 @@
+{
+  "ending": "certified",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Ride on top of the car and pull the wedge",
+      "mechanism": "vehicle",
+      "solve": "wedge-out",
+      "wrong": [
+        "fell",
+        "dead-box",
+        "crushed"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Bypass the door relay without dropping the brake",
+      "mechanism": "machine-with-states",
+      "solve": "bypassed",
+      "wrong": [
+        "brake-down"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Press the buttons in the order of the tenant's day",
+      "mechanism": "combination",
+      "solve": "odd-floor",
+      "wrong": [
+        "just-nineteen",
+        "relay-refuses"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Hold the car at the odd floor by its load",
+      "mechanism": "weight-and-balance",
+      "solve": "held",
+      "wrong": [
+        "trolley-alone",
+        "trunk-alone"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Find the tenant's own way out",
+      "mechanism": "hidden-thing",
+      "solve": "way-out",
+      "wrong": [
+        "cabinet-fast"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Give Ozzie a card with a name in it",
+      "mechanism": "giving",
+      "solve": "card-given",
+      "wrong": [
+        "empty-card"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cards": [
+    {
+      "command": "call vote",
+      "ending": "vote-carried",
+      "id": "2bobtyo8",
+      "type": "turn"
+    }
+  ],
+  "id": "8e5c16me",
+  "ordinal": 1,
+  "parent": "26vxw6b3"
+}

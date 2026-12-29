@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "port",
+      "id": "5en2nc8n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "long envelope"
+        ]
+      },
+      "command": "take long envelope",
+      "id": "nh60mp28",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One letter is very like another"
+        ]
+      },
+      "command": "show long envelope to penhallow",
+      "id": "4qddg9rd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a good deal too quickly"
+        ]
+      },
+      "command": "show blue letter to penhallow",
+      "id": "30f04l3j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have sent nothing to anybody"
+        ]
+      },
+      "command": "give form to penhallow",
+      "id": "o78tpssg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You cannot simply hand it"
+        ]
+      },
+      "command": "give long envelope to penhallow",
+      "id": "3zwgqadn",
+      "type": "turn"
+    }
+  ],
+  "id": "20brslis",
+  "ordinal": 1,
+  "parent": "uaij8krs"
+}

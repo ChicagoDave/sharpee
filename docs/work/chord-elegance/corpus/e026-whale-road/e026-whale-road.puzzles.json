@@ -1,0 +1,75 @@
+{
+  "ending": "guests-of-the-land",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Tell land from cloud",
+      "mechanism": "learned-then-used",
+      "solve": "land-called",
+      "wrong": [
+        "low-guess",
+        "cloud-called"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Make food that will keep",
+      "mechanism": "mixing",
+      "solve": "cakes-cooked",
+      "wrong": [
+        "limpets-clamped",
+        "slime-cooked",
+        "supper-cooked"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Be heard at the council",
+      "mechanism": "persuasion",
+      "solve": "council-won",
+      "wrong": [
+        "nobody-stood",
+        "ragnfrid-shamed"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Loose the ravens in the right order",
+      "mechanism": "ordering",
+      "solve": "glede-loosed",
+      "wrong": [
+        "glede-too-soon",
+        "hop-too-soon"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Thread the skerries",
+      "mechanism": "finding-the-way",
+      "solve": "landed",
+      "wrong": [
+        "scraped",
+        "scraped-at-the-tooth"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "See that the land has hosts",
+      "mechanism": "persuasion",
+      "solve": "hosts-told",
+      "wrong": [
+        "basket-brought"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "flat stone · after putting",
+      "entry": "F30"
+    },
+    {
+      "label": "soapstone pot · after emptying",
+      "entry": "F30"
+    }
+  ]
+}

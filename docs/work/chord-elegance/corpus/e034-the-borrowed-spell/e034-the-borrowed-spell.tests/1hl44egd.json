@@ -1,0 +1,108 @@
+{
+  "cards": [
+    {
+      "command": "read card",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put fire on shelf",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put rain on shelf",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put sleep on shelf",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put moths on shelf",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hear it"
+        ],
+        "states": [
+          "the story is quiet"
+        ]
+      },
+      "command": "put loud noise on shelf",
+      "id": "12ug2upo",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take moths",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "inventory",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stone owl"
+        ]
+      },
+      "command": "south",
+      "id": "2xznlcpx",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1hl44egd",
+  "ordinal": 0,
+  "parent": "3xeqkuvz"
+}

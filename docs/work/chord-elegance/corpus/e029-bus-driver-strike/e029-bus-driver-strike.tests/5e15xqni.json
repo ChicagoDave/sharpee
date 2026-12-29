@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The front is Mr Ollerton's"
+        ]
+      },
+      "command": "ask abara about seats",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "command": "turn on heater",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Now it is a bus"
+        ]
+      },
+      "command": "ask abara about heater",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the first Nigerian conductor"
+        ]
+      },
+      "command": "ask abara about emmanuel",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "command": "close doors",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a clock that is four minutes slow"
+        ]
+      },
+      "command": "north",
+      "id": "2t8ydkko",
+      "type": "turn"
+    }
+  ],
+  "id": "5e15xqni",
+  "ordinal": 0,
+  "parent": "1qb4frgc"
+}

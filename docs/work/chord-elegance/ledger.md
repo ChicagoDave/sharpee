@@ -25,27 +25,27 @@ One row per story. Only the main session edits this file. Status: PENDING, WRITI
 | e019-the-long-sleepers | The Long Sleepers | a | DONE | passes | 9/5/4/5/12/4/8 | 11 | 62 / 306k / 15.5 | 34 / 230k / 4.7 | 1550 | 299 |
 | e020-salvage-rights | Salvage Rights | a | DONE | passes | 12/9/1/4/10/1/7 | 10 | 42 / 281k / 13.6 | 25 / 189k / 3.7 | 1488 | 452 |
 | e021-low-gravity-olympics | The Lunar Games | a | DONE | passes | 7/5/1/4/11/1/6 | 8 | 55 / 315k / 15.8 | 34 / 201k / 4.0 | 1440 | 477 |
-| e022-first-contact-kitchen | Dinner for the Visitors | b | PENDING | | | | | | | |
+| e022-first-contact-kitchen | Dinner for the Visitors | b | DONE | passes | 7/4/7/3/18/0/9 | 10 | 49 / 279k / 16.2 | 26 / 209k / 3.5 | 1805 | 327 |
 | e023-doldrums | The Doldrums | pilot | DONE | passes | 13/7/5/4/19/2/7 | 14 | 82 / 362k / 20.5 | 42 / 289k / 8.5 | 1412 | 161 |
-| e024-chronometer | The Chronometer | b | PENDING | | | | | | | |
-| e025-mail-ship-to-tristan | The Mail for the Far Island | b | PENDING | | | | | | | |
-| e026-whale-road | The Whale Road | b | PENDING | | | | | | | |
-| e027-cable-layer | The Cable Layers | b | PENDING | | | | | | | |
+| e024-chronometer | The Chronometer | b | DONE | passes | 10/5/1/8/15/3/7 | 14 | 62 / 327k / 17.3 | 25 / 181k / 4.3 | 1533 | 159 |
+| e025-mail-ship-to-tristan | The Mail for the Far Island | b | DONE | passes | 10/4/1/6/12/2/5 | 9 | 72 / 357k / 20.7 | 28 / 249k / 4.5 | 1576 | 252 |
+| e026-whale-road | The Whale Road | b | DONE | passes | 11/4/11/3/12/2/7 | 11 | 75 / 373k / 20.5 | 35 / 212k / 4.8 | 1799 | 223 |
+| e027-cable-layer | The Cable Layers | b | DONE | passes | 10/7/3/4/14/2/8 | 14 | 61 / 325k / 17.3 | 31 / 206k / 6.0 | 1810 | 203 |
 | e028-last-tram-to-elm-street | The Last Tram to Elm Street | pilot | DONE | passes | 9/10/4/4/12/1/7 | 14 | 52 / 284k / 14.4 | 38 / 205k / 6.3 | 1508 | 316 |
-| e029-bus-driver-strike | The Forty-One | b | PENDING | | | | | | | |
-| e030-signal-box-at-crewhurst | Crewhurst Junction | b | PENDING | | | | | | | |
-| e031-taxi-in-the-rain | Any More Fares | b | PENDING | | | | | | | |
-| e032-metro-ghost-station | The Closed Station | b | PENDING | | | | | | | |
-| e033-parade-day-gridlock | Gridlock | b | PENDING | | | | | | | |
-| e034-the-borrowed-spell | The Borrowed Spell | b | PENDING | | | | | | | |
-| e035-hedge-witch-exam | The Hedge Witch's Examination | b | PENDING | | | | | | | |
-| e036-mirror-court | The Court of Echoes | b | PENDING | | | | | | | |
-| e037-alchemists-tenement | The Tenement of Small Magics | b | PENDING | | | | | | | |
-| e038-the-weather-guild | The Weather Guild | b | PENDING | | | | | | | |
-| e039-clockmakers-bridge | The Drawbridge at Marl | b | PENDING | | | | | | | |
-| e040-automaton-orchestra | The Automaton Orchestra | b | PENDING | | | | | | | |
-| e041-mill-at-stonebeck | The Mill at Stonebeck | b | PENDING | | | | | | | |
-| e042-elevator-inspector | Going Up | b | PENDING | | | | | | | |
+| e029-bus-driver-strike | The Forty-One | b | DONE | passes | 14/3/2/3/12/2/7 | 9 | 56 / 331k / 15.8 | 34 / 204k / 4.2 | 1440 | 191 |
+| e030-signal-box-at-crewhurst | Crewhurst Junction | b | DONE | passes | 12/5/5/1/13/1/7 | 9 | 50 / 276k / 15.7 | 29 / 201k / 3.8 | 1943 | 289 |
+| e031-taxi-in-the-rain | Any More Fares | b | DONE | passes | 9/5/2/2/12/2/5 | 7 | 57 / 312k / 17.4 | 24 / 196k / 3.7 | 1671 | 255 |
+| e032-metro-ghost-station | The Closed Station | b | DONE | passes | 10/4/2/4/13/0/7 | 7 | 55 / 294k / 14.8 | 26 / 210k / 3.8 | 1222 | 247 |
+| e033-parade-day-gridlock | Gridlock | b | DONE | passes | 9/5/4/8/12/0/9 | 9 | 62 / 295k / 17.4 | 25 / 186k / 3.4 | 1483 | 179 |
+| e034-the-borrowed-spell | The Borrowed Spell | b | DONE | passes | 8/3/1/3/16/1/6 | 8 | 39 / 252k / 14.2 | 25 / 194k / 3.8 | 1739 | 260 |
+| e035-hedge-witch-exam | The Hedge Witch's Examination | b | DONE | passes | 10/3/5/5/14/1/7 | 11 | 55 / 282k / 15.3 | 29 / 195k / 4.5 | 1471 | 192 |
+| e036-mirror-court | The Court of Echoes | b | DONE | passes | 8/4/4/5/18/0/6 | 11 | 57 / 299k / 18.1 | 26 / 202k / 3.8 | 1529 | 208 |
+| e037-alchemists-tenement | The Tenement of Small Magics | b | DONE | passes | 8/4/4/3/15/2/5 | 10 | 46 / 309k / 15.5 | 28 / 220k / 4.4 | 2016 | 351 |
+| e038-the-weather-guild | The Weather Guild | b | DONE | passes | 10/4/2/5/10/3/7 | 9 | 49 / 295k / 16.0 | 29 / 207k / 3.6 | 1526 | 241 |
+| e039-clockmakers-bridge | The Drawbridge at Marl | b | DONE | passes | 7/3/4/3/19/4/7 | 15 | 54 / 312k / 18.2 | 37 / 250k / 6.9 | 1899 | 434 |
+| e040-automaton-orchestra | The Automaton Orchestra | b | DONE | passes | 8/5/8/2/13/3/5 | 17 | 68 / 335k / 20.1 | 28 / 213k / 6.4 | 1913 | 190 |
+| e041-mill-at-stonebeck | The Mill at Stonebeck | b | DONE | passes | 15/4/4/1/9/0/5 | 10 | 53 / 323k / 16.6 | 25 / 197k / 3.5 | 1441 | 189 |
+| e042-elevator-inspector | Going Up | b | DONE | passes | 12/4/3/6/12/0/6 | 8 | 48 / 302k / 16.8 | 25 / 196k / 4.4 | 1948 | 494 |
 | e043-tunnel-boring-machine | The Mole | c | PENDING | | | | | | | |
 | e044-apothecarys-fire | The Assay Office | pilot | DONE | passes | 12/6/4/3/17/4/7 | 12 | 55 / 317k / 17.1 | 38 / 258k / 5.9 | 1747 | 588 |
 | e045-perfume-of-memory | The Nose | c | PENDING | | | | | | | |

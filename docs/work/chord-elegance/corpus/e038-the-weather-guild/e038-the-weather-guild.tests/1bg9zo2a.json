@@ -1,0 +1,48 @@
+{
+  "cards": [
+    {
+      "command": "set parish dial to 2",
+      "id": "5sgh87e5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "did not order a storm"
+        ],
+        "states": [
+          "the parish dial is nine"
+        ]
+      },
+      "command": "turn parish dial to nine",
+      "id": "2f33nn0b",
+      "type": "turn"
+    },
+    {
+      "command": "x needle",
+      "id": "5c4eosrx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "undo",
+      "id": "2rfz6duf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the parish dial is two"
+        ]
+      },
+      "command": "set parish dial to two",
+      "id": "5qxm2u8m",
+      "type": "turn"
+    }
+  ],
+  "id": "1bg9zo2a",
+  "ordinal": 1,
+  "parent": "17l35hyp"
+}

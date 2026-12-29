@@ -1,0 +1,139 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'm a piecer"
+        ]
+      },
+      "command": "ask joss about work",
+      "id": "ehqdj3oi",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "behind the wool"
+        ]
+      },
+      "command": "z",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is the accident book"
+        ]
+      },
+      "command": "search bales",
+      "id": "4qgi8psm",
+      "type": "turn"
+    },
+    {
+      "command": "take accident book",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "E. Firth, two fingers"
+        ]
+      },
+      "command": "examine accident book",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not one of them agrees"
+        ]
+      },
+      "command": "compare belt book with meeting list",
+      "id": "68c1ku2x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "every one"
+        ]
+      },
+      "command": "compare belt book with tally stick",
+      "id": "21a1j7t5",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to hannah",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5e3wc2lf",
+  "ordinal": 0,
+  "parent": "oyqd4tgj"
+}

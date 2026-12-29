@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "stays where it is"
+        ]
+      },
+      "command": "take charged battery",
+      "id": "vuxvqfct",
+      "type": "turn"
+    },
+    {
+      "command": "empty handlamp",
+      "id": "1ydeb9ku",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn off handlamp",
+      "id": "9vpc0ixv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bark both shins"
+        ]
+      },
+      "command": "west",
+      "id": "603zfkly",
+      "type": "turn"
+    }
+  ],
+  "id": "1j53hx6x",
+  "ordinal": 1,
+  "parent": "3x5bgh0i"
+}

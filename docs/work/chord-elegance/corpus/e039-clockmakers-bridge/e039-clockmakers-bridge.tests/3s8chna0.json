@@ -1,0 +1,96 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Of course you must"
+        ]
+      },
+      "command": "the truth",
+      "id": "4a8etlwf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You had better see to"
+        ]
+      },
+      "command": "accuse sallow",
+      "id": "46fdzqvj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cuff button"
+        ]
+      },
+      "command": "x sallow",
+      "id": "3ggqnnx6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fallen in the river"
+        ]
+      },
+      "command": "ask sallow about wheel",
+      "id": "dtao9bsj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Clocks do"
+        ]
+      },
+      "command": "ask sallow about clock",
+      "id": "4xdzbeno",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "greasy thumbprint"
+        ]
+      },
+      "command": "x clock",
+      "id": "5dhm15gd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on a loop of string"
+        ]
+      },
+      "command": "open clock",
+      "id": "2y2xbgke",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "take the brass wheel"
+        ],
+        "states": [
+          "brass wheel.location = fitter"
+        ]
+      },
+      "command": "take brass wheel",
+      "id": "3i8f2pvf",
+      "type": "turn"
+    }
+  ],
+  "id": "3s8chna0",
+  "ordinal": 0,
+  "parent": "kxkitmtc"
+}

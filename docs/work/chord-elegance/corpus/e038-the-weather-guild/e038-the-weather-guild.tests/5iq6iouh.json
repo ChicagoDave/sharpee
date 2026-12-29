@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "in front of the cords"
+        ],
+        "states": [
+          "Tansy is doubtful"
+        ]
+      },
+      "command": "no",
+      "id": "1wlqjvc9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wouldn't like to say"
+        ]
+      },
+      "command": "ask tansy about hale",
+      "id": "e9rrl4un",
+      "type": "turn"
+    },
+    {
+      "command": "ask tansy about cord",
+      "id": "1mz12dec",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "softest first"
+        ],
+        "states": [
+          "Tansy is trusting"
+        ]
+      },
+      "command": "yes",
+      "id": "42z5et0c",
+      "type": "turn"
+    }
+  ],
+  "id": "5iq6iouh",
+  "ordinal": 1,
+  "parent": "5jkby0xv"
+}

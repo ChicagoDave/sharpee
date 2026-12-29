@@ -1,0 +1,110 @@
+## The trick at the drum brake. The sea changes every three turns. Each time it
+## changes, the brake is judged against the sea that has just gone by.
+
+create the drum brake aka brake, lever, iron lever
+  a thing, singular, scenery, settable
+  in the Drum Platform
+  states, reversible: easy, slack, hard
+
+  A long iron lever with three notches. They are marked SLACK, EASY and HARD. A card on it says: HARD FOR A CALM, EASY FOR A SWELL, SLACK FOR A HEAVY SEA. SET IT BEFORE THE SEA TURNS.
+
+  phrase detail while the drum brake is easy:
+    It stands at EASY.
+  phrase detail while the drum brake is slack:
+    It stands at SLACK.
+  phrase detail while the drum brake is hard:
+    It stands at HARD.
+
+  on the player setting
+    the story must be laying: brake-not-yours
+  end on
+
+  after the player setting
+    phrase brake-set
+  end after
+
+define condition brake-right: (the sea is calm and the drum brake is hard) or (the sea is swelling and the drum brake is easy) or (the sea is heavy and the drum brake is slack)
+
+define condition brake-left: not the player is in the Drum Platform
+
+define timer swell for the drum brake
+  running
+  running-on
+  turning
+    Far out, the look of the sea is changing.
+end timer
+
+define machine trick
+  role brake is the drum brake
+  starts waiting
+
+  state waiting
+    when the player is in the Drum Platform: calm-water
+
+  state calm-water
+    on enter
+      change the sea to calm
+      restart the drum brake's swell
+      phrase trick-calm
+    end on
+    when brake-left: walked-off
+    when the drum brake's swell has expired while brake-right: long-swell
+    when the drum brake's swell has expired: snatched
+
+  state long-swell
+    on enter
+      change the sea to swelling
+      restart the drum brake's swell
+      phrase trick-swell
+    end on
+    when brake-left: walked-off
+    when the drum brake's swell has expired while brake-right: heavy-sea
+    when the drum brake's swell has expired: snatched
+
+  state heavy-sea
+    on enter
+      change the sea to heavy
+      restart the drum brake's swell
+      phrase trick-heavy
+    end on
+    when brake-left: walked-off
+    when the drum brake's swell has expired while brake-right: relieved
+    when the drum brake's swell has expired: snatched
+
+  state snatched
+    on enter
+      phrase trick-snatched
+    end on
+    when the player is in the Drum Platform: calm-water
+
+  state walked-off
+    on enter
+      phrase trick-left
+    end on
+    when the player is in the Drum Platform: calm-water
+
+  state relieved, terminal
+    on enter
+      change the sea to swelling
+      change the story to silent
+      phrase trick-relieved
+    end on
+end machine
+
+define phrases en-US
+  brake-not-yours:
+    "We have her now, thank you," says the brakesman, and puts himself between you and the lever.
+  brake-set:
+    The lever drops into its notch, and the note of the drum changes.
+  trick-calm:
+    "You have the brake," says the brakesman. "Watch the sea, and set the brake to suit her: slack, easy or hard." The sea is calm, and the cable is running out too fast.
+  trick-swell:
+    The brakesman nods. The sea has begun to lift: a long swell is coming in under the stern.
+  trick-heavy:
+    "Good," says the brakesman. Now the swell has hardened into a heavy sea, and the pointer on the dynamometer jumps with every wave.
+  trick-snatched:
+    The cable groans on the drum. Three pairs of hands snatch the lever away from you, and slowly the pointer comes down. "Not parted," says the brakesman. "Once more, and look at the sea this time."
+  trick-left:
+    "Junior!" the brakesman shouts after you. "You have the brake! Come back here!"
+  trick-relieved:
+    The sea eases to a swell again. The brakesman takes the lever out of your hand. "That was a proper trick," he says. "Thank you."{br}{br}Then a boy comes running from the hatch. "The signal's gone!" he shouts. "Miss Farrow wants the junior in the Testing Room!"

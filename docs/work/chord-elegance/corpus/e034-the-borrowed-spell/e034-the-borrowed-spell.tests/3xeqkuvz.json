@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "thank pim",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take loud noise",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine loud noise",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3xeqkuvz",
+  "ordinal": 0,
+  "parent": "wvwj7ia6"
+}

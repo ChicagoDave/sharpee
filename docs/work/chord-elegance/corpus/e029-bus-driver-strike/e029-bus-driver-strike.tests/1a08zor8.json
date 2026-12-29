@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "talk to kit",
+      "id": "10scrbu3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to tranter",
+      "id": "kmo9wlqh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to ollerton",
+      "id": "b44wkfln",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tranter about basket",
+      "id": "wszboya6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tranter about seats",
+      "id": "1f6x3le3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kit about school",
+      "id": "1r8c2ew3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask abara about kit",
+      "id": "1209lbox",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look at ollerton",
+      "id": "1kateaz2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look at kit",
+      "id": "39np9n8o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look at tranter",
+      "id": "1vvpu2db",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1a08zor8",
+  "ordinal": 5,
+  "parent": "1qb4frgc"
+}

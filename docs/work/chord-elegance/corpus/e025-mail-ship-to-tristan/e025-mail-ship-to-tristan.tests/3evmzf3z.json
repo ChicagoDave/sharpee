@@ -1,0 +1,57 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "blue letter"
+        ]
+      },
+      "command": "take blue letter",
+      "id": "66rbzmdm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I can't sign for what isn't in the pouch"
+        ]
+      },
+      "command": "give pouch to ruth",
+      "id": "4haxceem",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "blue letter"
+        ]
+      },
+      "command": "put blue letter in pouch",
+      "id": "5p06j07j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dropped"
+        ]
+      },
+      "command": "drop form",
+      "id": "522hcuc1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "If one's been withdrawn"
+        ]
+      },
+      "command": "give pouch to ruth",
+      "id": "50lkwxdb",
+      "type": "turn"
+    }
+  ],
+  "id": "3evmzf3z",
+  "ordinal": 1,
+  "parent": "hada1ll3"
+}

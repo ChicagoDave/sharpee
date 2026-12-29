@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Is there still a bed"
+        ]
+      },
+      "command": "give pouch to ruth",
+      "ending": "mail-delivered",
+      "id": "1dkej51d",
+      "type": "turn"
+    }
+  ],
+  "id": "1x3r5ium",
+  "ordinal": 0,
+  "parent": "hada1ll3"
+}

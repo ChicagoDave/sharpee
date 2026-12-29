@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "ask berrin about steady",
+      "id": "5j1sbqxk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask berrin about corvin",
+      "id": "56v0ds2f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask berrin about library",
+      "id": "353pk6y1",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "gqucv2sf",
+  "ordinal": 1,
+  "parent": "4nh5uxgx"
+}

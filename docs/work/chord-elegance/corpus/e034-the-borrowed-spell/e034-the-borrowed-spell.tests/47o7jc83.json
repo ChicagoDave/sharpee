@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "only a word"
+        ]
+      },
+      "command": "cast returning on goose",
+      "id": "3t2a4tam",
+      "type": "turn"
+    }
+  ],
+  "id": "47o7jc83",
+  "ordinal": 1,
+  "parent": "3au8k2dy"
+}

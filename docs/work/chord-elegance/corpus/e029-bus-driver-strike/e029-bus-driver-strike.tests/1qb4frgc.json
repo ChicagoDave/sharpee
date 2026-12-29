@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "close doors",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a pole and a puddle"
+        ]
+      },
+      "command": "north",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mr Ollerton hauls himself up the step"
+        ]
+      },
+      "command": "open doors",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "command": "ask ollerton about strike",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close doors",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "packing up in the rain"
+        ]
+      },
+      "command": "north",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mrs Abara pays her five pence",
+          "A boy gets on",
+          "Visiting's at two"
+        ]
+      },
+      "command": "open doors",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    }
+  ],
+  "id": "1qb4frgc",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

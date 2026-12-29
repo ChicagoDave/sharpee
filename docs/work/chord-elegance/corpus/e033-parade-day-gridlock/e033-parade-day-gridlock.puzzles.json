@@ -1,0 +1,12 @@
+{
+  "ending": "heart-delivered",
+  "puzzles": [
+    { "id": "p1", "title": "Change between a bicycle, a bus and a float", "mechanism": "vehicle", "solve": "off-bus", "wrong": ["walk-viaduct", "bus-held"] },
+    { "id": "p2", "title": "Keep the box cold until it arrives", "mechanism": "timed", "solve": "iced-again", "wrong": ["lost"] },
+    { "id": "p3", "title": "Open the road barrier with the code on the clipboard", "mechanism": "combination", "solve": "opened", "wrong": ["wrong", "barrier-shut"] },
+    { "id": "p4", "title": "Ride in the parade in costume", "mechanism": "disguise", "solve": "square", "wrong": ["marshal", "packed"] },
+    { "id": "p5", "title": "Use the river steps when the bridge is shut", "mechanism": "finding-the-way", "solve": "under", "wrong": ["tape", "lobster", "drain"] },
+    { "id": "p6", "title": "Put Officer Dunne in a better mood", "mechanism": "persuasion", "solve": "thanked", "wrong": ["ordered"] },
+    { "id": "p7", "title": "Find the mayor a gift that is not a heart", "mechanism": "trade", "solve": "gift", "wrong": ["lid", "roped"] }
+  ]
+}

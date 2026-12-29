@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "This is afraid"
+        ],
+        "states": [
+          "the head of chicory is understood"
+        ]
+      },
+      "command": "give chicory to amber",
+      "id": "5lf1gerw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Course after course",
+          "Officer Hobart clears her throat"
+        ]
+      },
+      "command": "ask amber about the first dinner",
+      "id": "6c0ba53y",
+      "type": "turn"
+    }
+  ],
+  "id": "4z78towx",
+  "ordinal": 0,
+  "parent": "2ou7ayyf"
+}

@@ -1,0 +1,119 @@
+{
+  "cards": [
+    {
+      "command": "northeast",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on the ground"
+        ]
+      },
+      "command": "pour out bucket",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sweet rainwater"
+        ]
+      },
+      "command": "fill bucket from butt",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take slack",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take steam coal",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You'll be the fitter"
+        ]
+      },
+      "command": "talk to edie",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somebody who can light a fire"
+        ]
+      },
+      "command": "ask edie about clock",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "With what in it?"
+        ]
+      },
+      "command": "light firebox",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "command": "put slack in firebox",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not with a dry tank!"
+        ]
+      },
+      "command": "light firebox",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "rainwater into the feed tank"
+        ]
+      },
+      "command": "pour water into tank",
+      "id": "4olfmt9r",
+      "type": "turn"
+    }
+  ],
+  "id": "2g3sowa3",
+  "ordinal": 0,
+  "parent": "5e15xqni"
+}

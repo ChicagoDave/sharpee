@@ -1,0 +1,77 @@
+## The gig, and the water between the ship and the mark buoy. The wind is
+## from the south, so the gig can run east and west and cannot go south.
+
+create the Grey Water aka open water
+  an expanse
+  size: 7 by 5
+  wind: from south
+
+  The gig goes up one side of each wave and down the other. The ship lies to the west with the smoke lying flat from her funnel, and the red buoy is to the east.
+
+  landmarks
+    Alongside: 1, 2
+    the Mark Buoy: 5, 2
+  end landmarks
+
+create Alongside
+  a room, proper
+  seen from afar: the long black side of the Constant Anne
+
+  The foot of the side ladder, wet to the third rung. The ship goes up above you like a wall. The Boat Station is up the ladder, and the Mark Buoy is a red speck to the east.
+
+create the Mark Buoy
+  a room
+  seen from afar: a red buoy with a flag on it
+
+  The red buoy rolls and shows its weed. The sea end of the cable hangs under it. The ship is to the west.
+
+create the red buoy aka buoy, flag
+  a thing, singular, scenery
+  in the Mark Buoy
+
+  An iron barrel with a flag on a stick. The sea end of the cable is made fast to the chain below.
+
+create the messenger line aka line, rope
+  a thing, singular, needed
+  in the Mark Buoy
+
+  A light, strong line, and the other end of it is fast to the cable. Take this to the ship and the cable will follow.
+
+  after the player taking
+    phrase line-in-hand
+  end after
+
+create the gig
+  a vehicle, singular
+  in the Grey Water at 1, 2
+  movement: open
+  carries: in
+  drive: player
+  commands: compass, naval
+  stride: 1 unit
+  sight: 6
+  seen from afar: the gig, with her brown sail
+
+  A narrow boat with one brown sail and four oars. The boatswain's mate sits forward, and will do what you tell him: steer east, or steer west. When you are back at the ship, get out of the gig to climb the ladder.
+
+  sailing
+    0 to 44 degrees: stopped
+    45 to 180 degrees: 1 turn
+    calm: stopped
+  end sailing
+
+  on the player exiting
+    refuse when afloat: stay-in-gig
+  end on
+
+extend action entering
+  grammar
+    board the portal
+
+define condition afloat: the gig is in the Grey Water or the gig is in the Mark Buoy
+
+define phrases en-US
+  line-in-hand:
+    You take two turns of it round your fist. It goes down over the side of the gig, alive with the weight of the cable.
+  stay-in-gig:
+    There is nothing out there to stand on.

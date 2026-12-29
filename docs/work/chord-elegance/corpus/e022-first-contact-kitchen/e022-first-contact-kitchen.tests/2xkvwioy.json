@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Sorry, Amber. Security",
+          "What is in the soup?"
+        ]
+      },
+      "command": "wait",
+      "id": "38ttefed",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "holding a sentence that somebody walked through",
+          "Are you afraid of us?"
+        ]
+      },
+      "command": "x amber",
+      "id": "65fxsutn",
+      "type": "turn"
+    }
+  ],
+  "id": "2xkvwioy",
+  "ordinal": 0,
+  "parent": "4z78towx"
+}

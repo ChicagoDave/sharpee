@@ -1,0 +1,126 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The 10.14 from the coast is on time"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Iron pillars"
+        ]
+      },
+      "command": "look",
+      "id": "53verupl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as if that were a destination"
+        ]
+      },
+      "command": "x board",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stands in the blue"
+        ]
+      },
+      "command": "examine box",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody opens this lid but the surgeon"
+        ]
+      },
+      "command": "open box",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Zzz"
+        ]
+      },
+      "command": "sleep",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "kind thing for somebody"
+        ]
+      },
+      "command": "ask yvette about heart",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "half-moon of paving"
+        ]
+      },
+      "command": "south",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the ice will not wait for you"
+        ]
+      },
+      "command": "south",
+      "id": "5067vfs8",
+      "type": "turn"
+    },
+    {
+      "command": "get on bicycle",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forty arches"
+        ]
+      },
+      "command": "south",
+      "id": "5l8tgoes",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "painted herons"
+        ]
+      },
+      "command": "ask yvette about bridge",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

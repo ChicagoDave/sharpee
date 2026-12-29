@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "d",
+      "id": "37auyygb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "u",
+      "id": "56b5guns",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask amber about dinner",
+      "id": "2h6cxvth",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4mjcxzj2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "do27pfad",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "yes",
+      "id": "2lt5jg23",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4r6hzepu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "150jimuk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask amber about dinner",
+      "id": "lr3amdrm",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "27oyqu7v",
+  "ordinal": 1,
+  "parent": "4z78towx"
+}

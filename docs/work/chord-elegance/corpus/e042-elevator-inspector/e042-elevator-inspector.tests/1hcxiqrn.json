@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "1ewe8o03",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "in",
+      "id": "14m642r7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "press 4",
+      "id": "4ee6ixlz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "g8uu1nyg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4pdqixqc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x book",
+      "id": "53zgdc6m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x pigeonholes",
+      "id": "22kocwkr",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1hcxiqrn",
+  "ordinal": 5,
+  "parent": "3ri129n3"
+}

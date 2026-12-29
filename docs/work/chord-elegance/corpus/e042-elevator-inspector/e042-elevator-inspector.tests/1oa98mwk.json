@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "push the trolley north"
+        ]
+      },
+      "command": "push trolley north",
+      "id": "5osupyk5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "trolley.location = Lift Car"
+        ]
+      },
+      "command": "push trolley in",
+      "id": "1cevy14p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The needle stands at 480 kilos"
+        ]
+      },
+      "command": "x gauge",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "command": "press g",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take card",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

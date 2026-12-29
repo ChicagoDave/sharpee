@@ -1,0 +1,21 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "two beats and no rest at all"
+        ],
+        "states": [
+          "the story is delivered"
+        ]
+      },
+      "command": "south",
+      "ending": "heart-delivered",
+      "id": "1ck3hoqb",
+      "type": "turn"
+    }
+  ],
+  "id": "4nh5uxgx",
+  "ordinal": 0,
+  "parent": "26ielhjl"
+}

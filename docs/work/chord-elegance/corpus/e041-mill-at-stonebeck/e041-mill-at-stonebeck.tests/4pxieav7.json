@@ -1,0 +1,57 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The wheel has to stop"
+        ]
+      },
+      "command": "pull joss",
+      "id": "30pbkvaz",
+      "type": "turn"
+    },
+    {
+      "command": "take joss",
+      "id": "4a9m4kv9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "save joss",
+      "id": "5pi8fu7w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4dxrf196",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5og6v1kg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "as taut as an iron bar"
+        ]
+      },
+      "command": "shift spinning belt",
+      "id": "5xevsdiu",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "ending": "hannah-hurt",
+      "id": "5nve0xip",
+      "type": "turn"
+    }
+  ],
+  "id": "4pxieav7",
+  "ordinal": 1,
+  "parent": "cykvpcqb"
+}

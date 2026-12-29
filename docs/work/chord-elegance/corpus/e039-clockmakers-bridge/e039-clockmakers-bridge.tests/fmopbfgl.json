@@ -1,0 +1,274 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Not while the shaft is turning"
+        ]
+      },
+      "command": "put new brass in east bearing",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The flywheel slows"
+        ]
+      },
+      "command": "close valve",
+      "id": "2phu0qae",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There was nothing wrong with it"
+        ]
+      },
+      "command": "fit new brass to west bearing",
+      "id": "5cygfkoe",
+      "type": "turn"
+    },
+    {
+      "command": "listen to west bearing",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "burnt blue"
+        ],
+        "states": [
+          "new brass.location = east bearing"
+        ]
+      },
+      "command": "fit new brass to east bearing",
+      "id": "588odli4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is bolted in now"
+        ]
+      },
+      "command": "take new brass",
+      "id": "59egrqes",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open valve",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen to middle bearing",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "low and even as the day it was made"
+        ]
+      },
+      "command": "listen to east bearing",
+      "id": "5bdw37ik",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3ejlkdfv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5u3bhev6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1g2twkuq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1kdaumts",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "0 pounds loaded"
+        ]
+      },
+      "command": "x needle",
+      "id": "2t96wl5c",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close valve",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fills the gap in one"
+        ]
+      },
+      "command": "put big wheel on frame",
+      "id": "24vuys5o",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the same way as the engine's"
+        ]
+      },
+      "command": "turn crank",
+      "id": "5x8xx3te",
+      "type": "turn"
+    }
+  ],
+  "id": "fmopbfgl",
+  "ordinal": 0,
+  "parent": "2ebo8y42"
+}

@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "3e4dpbur",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "too low for a mast"
+        ]
+      },
+      "command": "x leaf",
+      "id": "1uq04qcs",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "69e7d7dm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no steam in the pipes"
+        ]
+      },
+      "command": "pull lever",
+      "id": "541dwcz8",
+      "type": "turn"
+    }
+  ],
+  "id": "40ch7h7e",
+  "ordinal": 2,
+  "parent": "4h6oqlf9"
+}

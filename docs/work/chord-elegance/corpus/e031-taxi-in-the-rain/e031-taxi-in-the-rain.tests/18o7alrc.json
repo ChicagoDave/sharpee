@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"Damp,\""
+        ]
+      },
+      "command": "ask pugh about rain",
+      "id": "27cqopwe",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6andrw3x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "very neatly, and today"
+        ]
+      },
+      "command": "x telephone",
+      "id": "17j2do6t",
+      "type": "turn"
+    }
+  ],
+  "id": "18o7alrc",
+  "ordinal": 1,
+  "parent": "3ta7m7sc"
+}

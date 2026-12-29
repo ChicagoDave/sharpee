@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "29psisk5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You look very smart"
+        ]
+      },
+      "command": "talk to colm",
+      "id": "5fpiwefi",
+      "type": "turn"
+    }
+  ],
+  "id": "6d4knix7",
+  "ordinal": 1,
+  "parent": "220nn2y9"
+}

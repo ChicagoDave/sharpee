@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "softest first"
+        ],
+        "states": [
+          "Tansy is trusting"
+        ]
+      },
+      "command": "yes",
+      "id": "4uykjvr1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "set the last dial himself"
+        ]
+      },
+      "command": "ask tansy about hale",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "command": "ask tansy about cord",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x cord",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x white knot",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "windows"
+        ],
+        "states": [
+          "the knotted cord is bound"
+        ]
+      },
+      "command": "untie white knot",
+      "id": "5uv8p6as",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "54rctspp",
+  "ordinal": 0,
+  "parent": "5jkby0xv"
+}

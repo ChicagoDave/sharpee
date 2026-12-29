@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Nine turns a minute"
+        ],
+        "states": [
+          "the sluice gate is level"
+        ]
+      },
+      "command": "put middle weight in pan",
+      "id": "481liw6z",
+      "type": "turn"
+    }
+  ],
+  "id": "3iwthkhg",
+  "ordinal": 0,
+  "parent": "3294wya3"
+}

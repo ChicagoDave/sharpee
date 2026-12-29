@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "16vsme2p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4jj2kjfd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "38al8xvo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's empty"
+        ]
+      },
+      "command": "give card to ozzie",
+      "id": "4twgpaj0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "My jumper lead? No."
+        ]
+      },
+      "command": "ask ozzie about lead",
+      "id": "5qdkntfz",
+      "type": "turn"
+    }
+  ],
+  "id": "5t3xusxp",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

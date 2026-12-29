@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Not the looms"
+        ],
+        "states": [
+          "the weaving belt is driving"
+        ]
+      },
+      "command": "shift weaving belt",
+      "id": "5dczg9wo",
+      "type": "turn"
+    }
+  ],
+  "id": "39csvdtb",
+  "ordinal": 2,
+  "parent": "uaij8krs"
+}

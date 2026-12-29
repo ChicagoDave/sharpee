@@ -1,0 +1,116 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "BRIDGE STUCK HALF UP"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ambulance wagon is drawn up"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cold as a doorstep"
+        ]
+      },
+      "command": "x stone bottle",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "take the stone bottle"
+        ]
+      },
+      "command": "take bottle",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brings that boy's bottle back hot"
+        ]
+      },
+      "command": "ask penrose about stethoscope",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is no use to him cold"
+        ]
+      },
+      "command": "give bottle to penrose",
+      "id": "22vlw633",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stuck at ten past six"
+        ]
+      },
+      "command": "east",
+      "id": "4anmphr1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It will be the old wheels"
+        ]
+      },
+      "command": "wait",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "very clean collar",
+          "Thirty years I have kept this bridge"
+        ]
+      },
+      "command": "x sallow",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no need for you to trouble with the pit"
+        ]
+      },
+      "command": "wait",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Never mind the wheels",
+          "I am Dr Penrose,"
+        ]
+      },
+      "command": "wait",
+      "id": "3pjmmdjs",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

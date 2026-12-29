@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "\"I can't,\" says Corvin"
+        ]
+      },
+      "command": "ask corvin about steady",
+      "id": "3a8rytl9",
+      "type": "turn"
+    },
+    {
+      "command": "take glove",
+      "id": "9uphnqyv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show notice to corvin",
+      "id": "5h4fbzrf",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3oqs9g4l",
+  "ordinal": 4,
+  "parent": "5xpf7qen"
+}

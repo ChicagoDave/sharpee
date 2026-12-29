@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "One turn"
+        ]
+      },
+      "command": "wind spring",
+      "id": "3722en5a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Two turns"
+        ]
+      },
+      "command": "wind spring",
+      "id": "18mll3c7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Madame Orsini takes the top note"
+        ],
+        "states": [
+          "the story is encore"
+        ]
+      },
+      "command": "wind spring",
+      "ending": "the-larkspur-plays",
+      "id": "6699c5vd",
+      "type": "turn"
+    }
+  ],
+  "id": "2jedx4ek",
+  "ordinal": 0,
+  "parent": "1n1f7adl"
+}

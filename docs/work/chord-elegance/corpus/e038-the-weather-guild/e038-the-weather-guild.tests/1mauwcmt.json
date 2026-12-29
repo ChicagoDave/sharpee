@@ -1,0 +1,103 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "He does not see it"
+        ],
+        "states": [
+          "the recall form is blank"
+        ]
+      },
+      "command": "give form to umber",
+      "id": "4oz6g8py",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "raises his eyes"
+        ]
+      },
+      "command": "ring bell",
+      "id": "r0jw5yoz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Once,\" says Umber"
+        ]
+      },
+      "command": "ring bell",
+      "id": "64uhxa9z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Unsigned,\""
+        ],
+        "states": [
+          "the recall form is blank"
+        ]
+      },
+      "command": "give form to umber",
+      "id": "3zwi7fd6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One rings. Once."
+        ]
+      },
+      "command": "ask umber about the bell",
+      "id": "60gphdrp",
+      "type": "turn"
+    },
+    {
+      "command": "ask umber about mistake",
+      "id": "2bdmgceh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask umber about hale",
+      "id": "4agn4qpx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask umber about key",
+      "id": "24oxd4i1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask umber about weather",
+      "id": "1liy5bhj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "praise umber",
+      "id": "66kprrie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You keep hold of it"
+        ]
+      },
+      "command": "give docket to umber",
+      "id": "2rgkwr2t",
+      "type": "turn"
+    }
+  ],
+  "id": "1mauwcmt",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

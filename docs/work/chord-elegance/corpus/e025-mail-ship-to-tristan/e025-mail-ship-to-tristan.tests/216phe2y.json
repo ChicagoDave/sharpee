@@ -1,0 +1,80 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Of Truro"
+        ],
+        "notContains": [
+          "Tillick"
+        ]
+      },
+      "command": "ask penhallow about his name",
+      "id": "1ts3lwd9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Passengers' Cabin"
+        ]
+      },
+      "command": "port",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A. T."
+        ]
+      },
+      "command": "x valise",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "starboard",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "what the T was for"
+        ]
+      },
+      "command": "ask penhallow about the valise",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "command": "goodbye",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There's one beach",
+          "stopped moving altogether"
+        ],
+        "states": [
+          "Agnes Rook is softened"
+        ]
+      },
+      "command": "ask agnes about the island",
+      "id": "u7b1m9ls",
+      "type": "turn"
+    }
+  ],
+  "id": "216phe2y",
+  "ordinal": 0,
+  "parent": "3mnbhhk0"
+}

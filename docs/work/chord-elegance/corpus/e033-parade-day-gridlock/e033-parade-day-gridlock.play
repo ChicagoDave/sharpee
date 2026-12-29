@@ -1,0 +1,313 @@
+opening
+  + The 10.14 from the coast is on time
+> look #start
+  + Iron pillars
+> x board
+  + as if that were a destination
+> examine box
+  + stands in the blue
+> open box
+  + Nobody opens this lid but the surgeon
+> sleep
+  - Zzz
+> ask yvette about heart
+  + kind thing for somebody
+> south
+  + half-moon of paving
+> south #walk-viaduct
+  + the ice will not wait for you
+> get on bicycle
+> south #ride
+  + Forty arches
+> ask yvette about bridge
+  + painted herons
+> south
+branch bike on the bus
+  > east #bike-stop
+end branch
+> get off bicycle
+> talk to dunne #dunne-first
+  + one kind word
+> ask dunne about bus
+  + I don't feel it
+branch order him about
+  > order dunne to move the bus #ordered
+    + folds his arms
+  > thank dunne
+    + one of the folded arms
+  > thank dunne
+    + once more would do it
+  > thank dunne
+    + out of spite
+  > thank dunne
+    + three roads start at once
+  > ask dunne about heart
+    + Then get on that bus
+  > insult dunne
+    + folds his arms
+end branch
+> east
+> enter bus #bus-held
+  + Nothing moves till he says it moves
+> pull cord
+  + it's him you want
+> out
+  + get off first
+> exit
+> west
+> west
+> ask odile about dunne
+  + Say it twice
+> take ice
+  + Then I give
+> ask odile for ice #iced
+  + tips in one scoop
+> thank odile
+> put phone in box
+> give phone to odile
+  + only voice in the city
+> east
+> thank dunne
+  + once more would do it
+> thank dunne #thanked
+  + out of spite
+  = Officer Dunne is radiant
+> ask dunne about bus
+  + It's yours
+> east
+branch without the box
+  > drop box
+  > enter bus #no-box
+    + You'll want to go back for that
+  > exit
+  > take box
+  > enter bus
+    + white glove sweeps
+end branch
+> enter bus #bus-go
+  + white glove sweeps
+> x tin
+  + bakery
+> take tin
+  + teapot
+  + arrives at the Barrier Lane
+branch back on the bus
+  > pull cord #bell
+    + Back to Linden Road
+  > pull cord
+    + I'm driving it
+  > wait
+  > wait
+  > exit
+  > look
+    + glass shelter
+  > enter bus
+  > wait
+  > wait
+  > wait
+  > exit
+  > look
+    + road barrier
+end branch
+> exit #off-bus
+  = city bus.location = Barrier Lane
+> talk to colm
+  + I like looking people up
+> x clipboard
+  + the back of it
+> ask colm about code
+  + I can't tell you the code
+> type 1234 #wrong
+  + long flat buzz
+> open barrier
+  + not your shoulder
+> south #barrier-shut
+  + the kind that means it
+> ask colm about my name
+  + see for yourself
+> x clipboard
+  + GATE CODE 4471
+> type 4471 on keypad #opened
+  + swings up to the vertical
+  = the road barrier is raised
+> call yvette
+> give box to colm
+  + handed very carefully back
+> south #yard
+  + drums, whistles
+> x dragon
+  + It is a dragon
+> x jaw
+  + told something
+> wait
+branch talk while he works
+  > talk to bao
+    + I need wire
+  > yes
+    + When the jaw's on
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > x jaw
+    + wired up tight
+end branch
+> wait
+> wait
+> wait
+> x jaw
+  + wired up tight
+> enter float #marshal
+  + not a taxi
+> south #packed
+  + something large has gone first
+> talk to bao
+  + yes or no
+branch no thanks
+  > no #no-thanks
+    + Bao shrugs
+  > ask bao about ride
+    + yes or no
+  > yes
+    + swinging himself up
+end branch
+branch no answer
+  > east
+  > wear lobster
+  > west
+  > enter float #not-offered
+    + I haven't asked you yet
+  > ask bao about ride
+  > yes
+    + swinging himself up
+end branch
+> yes
+  + swinging himself up
+> east
+> take wire
+> wear lobster
+  + You put on the lobster costume
+> west
+branch lobster meets steward
+  > north
+  > talk to colm
+    + You look very smart
+end branch
+> west
+> x programme
+  + NOBODY RIDES WITHOUT A COSTUME
+> x box
+> take ice #iced-again
+  + pack in clean ice
+  = Yvette is unworried
+> give lobster to yvette
+> east
+> enter float #aboard
+  + arrives at the Grand Parade
+> wait
+> wait #square
+  + Nobody leaves the square
+  = the Grand Parade is cleared
+> exit
+> talk to mayor
+  + A guest of honour
+> south #roped
+  + hooks it up again
+> ask mayor about box
+  + Is it a hat
+> wait
+> wait
+> x duchess
+branch wrong present
+  > give box to mayor #lid
+    + It's moving
+  > x box
+  > north
+  > north
+    + Yard
+  > west
+  > ice box
+    + pack in clean ice
+end branch
+branch red gauge
+  > give box to mayor
+  > give box to mayor
+    + You're in the red
+  > ask yvette about box #red
+    + Any clean ice
+  > ask yvette about ice
+end branch
+branch ice runs out
+  > give box to mayor
+  > give box to mayor
+  > give box to mayor
+  > give box to mayor
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #lost
+    + The ice ran out before the road did
+    ! heart-lost
+end branch
+> give tin to bao
+  + have second thoughts
+> give tin to mayor #gift
+  + A KITTEN
+  = the mayor is gifted
+> thank mayor
+> west
+  + bronze lions
+> east
+> east
+  + Clipped hedges
+> west
+> enter float
+  + arrives at the Bridge Approach
+> exit
+> south #tape
+  + Not with an elephant about
+> down #no-way
+> x bunting
+  + a flight of green steps
+> down #lobster
+  + The costume will have to come off
+> take off lobster
+> down #river
+  + Narrow green stairs
+> down
+> x heron
+  + facing south
+> south
+> south
+> x heron
+  + looks hard to the south
+branch follow the water
+  > east #drain
+    + There is no heron here
+  > out
+    + strip of brick
+end branch
+> south #under
+  + The last vault
+  = the bunting is parted
+> up
+> up
+> south
+> south
+branch empty handed
+  > drop box
+  > south #empty
+    + Go and get it
+  > north
+  > take box
+  > south
+    + You're late
+end branch
+> south #end
+  + two beats and no rest at all
+  = the story is delivered
+  ! heart-delivered

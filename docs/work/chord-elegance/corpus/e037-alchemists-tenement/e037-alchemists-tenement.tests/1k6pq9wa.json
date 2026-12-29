@@ -1,0 +1,99 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "1x9tgndq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5snw4xzk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1k5fouet",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "27urytt4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody comes from Flat 3"
+        ]
+      },
+      "command": "ring bell",
+      "id": "4s604rl1",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4ijj2vq3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "wq37ef60",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "40n6s8wm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "sdokparh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell mr achterberg about pictures",
+      "id": "4dnte9yw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "they all vote to sell"
+        ]
+      },
+      "command": "vote",
+      "id": "wxdxzo28",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3qk3uyis",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "68y4w6f7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3jvbrb5i",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1k6pq9wa",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

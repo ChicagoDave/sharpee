@@ -1,0 +1,72 @@
+{
+  "cards": [
+    {
+      "command": "open doors",
+      "id": "ll29l0lu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tin",
+      "id": "63qot9ll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "5af1itjx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "n6kzporp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You're five pence short"
+        ]
+      },
+      "command": "pay in",
+      "id": "4i0kakry",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "drop your own five pence"
+        ]
+      },
+      "command": "put coin in tin",
+      "id": "1hra7ejr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the Corporation's five pence now"
+        ]
+      },
+      "command": "take coin",
+      "id": "1xnsosxq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "signs you off"
+        ]
+      },
+      "command": "pay in",
+      "ending": "shift-over",
+      "id": "5pwytsgi",
+      "type": "turn"
+    }
+  ],
+  "id": "4zya4wpe",
+  "ordinal": 3,
+  "parent": "3s7kynps"
+}

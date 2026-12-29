@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You need the jointer's knife"
+        ]
+      },
+      "command": "strip ends",
+      "id": "3k8wxqi7",
+      "type": "turn"
+    }
+  ],
+  "id": "2f109cff",
+  "ordinal": 2,
+  "parent": "3lukissu"
+}

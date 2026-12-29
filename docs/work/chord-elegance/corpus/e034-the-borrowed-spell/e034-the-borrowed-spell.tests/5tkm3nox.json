@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "command": "take daybook",
+      "id": "563j42av",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank corvin",
+      "id": "36dgs0oj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask corvin about berrin",
+      "id": "et96zbvh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask corvin about maps",
+      "id": "wqk2kcqs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to corvin",
+      "id": "5arwen24",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5tkm3nox",
+  "ordinal": 3,
+  "parent": "5xpf7qen"
+}

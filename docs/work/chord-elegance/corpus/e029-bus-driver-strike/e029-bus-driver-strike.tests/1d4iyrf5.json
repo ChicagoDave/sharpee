@@ -1,0 +1,181 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Ta, love",
+          "A nurse gets on"
+        ],
+        "states": [
+          "Mrs Tranter is gone"
+        ]
+      },
+      "command": "open doors",
+      "id": "4y1j9v57",
+      "type": "turn"
+    },
+    {
+      "command": "close doors",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mrs Abara stops with her mouth open",
+          "There's a main gone in Cooper's Dip"
+        ]
+      },
+      "command": "north",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cooper's Dip is full of water"
+        ]
+      },
+      "command": "north",
+      "id": "4y1xooh9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "without leave from Control"
+        ]
+      },
+      "command": "west",
+      "id": "3xxot501",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What does Mr Ollerton say?"
+        ]
+      },
+      "command": "ask stan about detour",
+      "id": "4noxv229",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "an old way round"
+        ]
+      },
+      "command": "ask ollerton about detour",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Whatever she says"
+        ]
+      },
+      "command": "ask kit about detour",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Go round by the moon"
+        ]
+      },
+      "command": "ask abara about detour",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is there a bridge"
+        ]
+      },
+      "command": "ask kit about detour",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then yes. Yes!"
+        ]
+      },
+      "command": "ask colin about detour",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Give me one good reason"
+        ]
+      },
+      "command": "ask dunmore about detour",
+      "id": "50upzj6b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "opens both eyes"
+        ]
+      },
+      "command": "tell dunmore about wedding",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Let's have one that isn't"
+        ]
+      },
+      "command": "ask dunmore about detour",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Forty-One has leave"
+        ],
+        "states": [
+          "the story is cleared"
+        ]
+      },
+      "command": "ask stan about detour",
+      "id": "330f4ibp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cobbled lane"
+        ]
+      },
+      "command": "west",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You back out, slowly"
+        ]
+      },
+      "command": "north",
+      "id": "12zu1uml",
+      "type": "turn"
+    }
+  ],
+  "id": "1d4iyrf5",
+  "ordinal": 0,
+  "parent": "4o7ao60u"
+}

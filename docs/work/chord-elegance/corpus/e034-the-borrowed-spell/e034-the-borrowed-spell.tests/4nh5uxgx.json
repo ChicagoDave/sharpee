@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to berrin",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask berrin about hand",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gives the waiting slip"
+        ],
+        "states": [
+          "Berrin Oake is candid"
+        ]
+      },
+      "command": "ask berrin about steady",
+      "id": "p70y697n",
+      "type": "turn"
+    },
+    {
+      "command": "ask berrin about hand",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read slip",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "thank berrin",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4nh5uxgx",
+  "ordinal": 0,
+  "parent": "1hl44egd"
+}

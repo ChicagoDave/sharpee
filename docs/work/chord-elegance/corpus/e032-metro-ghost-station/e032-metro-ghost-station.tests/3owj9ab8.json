@@ -1,0 +1,234 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "VESPER STREET"
+        ],
+        "states": [
+          "ines-tollary.location = vesper-street-platform"
+        ]
+      },
+      "command": "north",
+      "id": "4glbbuka",
+      "type": "turn"
+    },
+    {
+      "command": "read sign",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take ticket",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Colette"
+        ]
+      },
+      "command": "west",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the bench between herself and you"
+        ]
+      },
+      "command": "x colette",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "orange coat"
+        ]
+      },
+      "command": "ask colette about crack",
+      "id": "5s15aq80",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"No,\" she says"
+        ]
+      },
+      "command": "take lantern",
+      "id": "28n606pi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You get it back"
+        ]
+      },
+      "command": "give ticket to colette",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no such place on it by morning"
+        ],
+        "states": [
+          "Colette is cold"
+        ]
+      },
+      "command": "tell colette about reporting",
+      "id": "2uk7ascy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You know the way out"
+        ]
+      },
+      "command": "ask colette about station",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "locked"
+        ]
+      },
+      "command": "open gate",
+      "id": "i79q8kvi",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter train",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nine years"
+        ],
+        "states": [
+          "Ferhat is owned-up"
+        ]
+      },
+      "command": "ask ferhat about the wave",
+      "id": "4ciqmvxx",
+      "type": "turn"
+    },
+    {
+      "command": "push bell",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tea",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You had yours at midnight"
+        ]
+      },
+      "command": "drink tea",
+      "id": "39606u5z",
+      "type": "turn"
+    }
+  ],
+  "id": "3owj9ab8",
+  "ordinal": 0,
+  "parent": "26po4v2n"
+}

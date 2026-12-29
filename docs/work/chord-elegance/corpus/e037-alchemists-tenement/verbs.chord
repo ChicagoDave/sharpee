@@ -1,0 +1,203 @@
+## What a caretaker can do that is not in the ordinary run of things.
+
+define action praising
+  grammar
+    praise or compliment or flatter or thank the listener
+  the listener must be reachable
+  the listener must be a person: only-people-hear
+  phrase you-praise
+
+define action threatening
+  grammar
+    threaten or accuse or blame the listener
+  the listener must be reachable
+  the listener must be a person: only-people-hear
+  phrase you-threaten
+
+define action begging
+  grammar
+    beg the listener
+    plead with the listener
+  the listener must be reachable
+  the listener must be a person: only-people-hear
+  phrase you-beg
+
+define action apologising
+  grammar
+    apologise or apologize to the listener
+    say sorry to the listener
+  the listener must be reachable
+  the listener must be a person: only-people-hear
+  phrase you-apologise
+
+define action feeding
+  grammar
+    feed the listener
+  the listener must be reachable
+  the player must have the twist of corn: nothing-to-feed-with
+  otherwise refuse not-hungry
+
+remove from action taking
+  grab the item
+
+define action grabbing
+  grammar
+    grab or catch or seize the target
+  the target must be reachable
+  otherwise refuse no-need-to-grab
+
+define action signing
+  grammar
+    sign the page
+  the page must be reachable
+  otherwise refuse nothing-to-sign
+
+define trait signable
+  on the player signing
+    the player must have the master key: sign-without-key
+    refuse when the master key is yours: signed-already
+    change the master key to yours
+    phrase book-signed
+  end on
+end trait
+
+## What the job depends on is not to be given away.
+
+define trait tools-of-the-trade
+  on the player giving
+    refuse keep-it-by-you
+  end on
+end trait
+
+define action ringing
+  grammar
+    ring the target
+  the target must be reachable
+  otherwise refuse does-not-ring
+
+define trait summoning
+  on the player ringing
+    refuse when meeting: meeting-already
+    the player must be in the Common Room: ring-it-there
+    change the story to meeting
+    move Mrs Dragomir to the Common Room
+    move Mr Achterberg to the Common Room
+    move Felix to the Common Room when Felix is human
+    move Ola to the Common Room
+    move Miss Hasp to the Common Room
+    phrase meeting-gathers
+    phrase felix-absent when Felix is not human
+    phrase motion-put
+  end on
+end trait
+
+## The vote. Three of the four neighbours are enough.
+
+define counter ayes
+
+define condition dragomir-votes-with-you: Mrs Dragomir is pleased
+
+define condition felix-votes-with-you: Felix is human and Felix is in the Common Room
+
+define condition ola-votes-with-you: the torn packet is explained
+
+define condition hasp-votes-with-you: Mr Achterberg's Study is not trespassed
+
+define condition pipes-foul: the Dregs is climbing
+
+define condition vote-carries: ayes is at least 3 and not pipes-foul
+
+define condition vote-fails: ayes is less than 3 and not pipes-foul
+
+define action voting
+  grammar
+    vote
+    call [the] vote
+    call for [a] vote
+  the story must be meeting: no-meeting
+  set ayes to 0
+  phrase vote-foul when pipes-foul
+  raise ayes by 1 when dragomir-votes-with-you
+  raise ayes by 1 when felix-votes-with-you
+  raise ayes by 1 when ola-votes-with-you
+  raise ayes by 1 when hasp-votes-with-you
+  phrase dragomir-aye when dragomir-votes-with-you and not pipes-foul
+  phrase dragomir-nay when not dragomir-votes-with-you and not pipes-foul
+  phrase felix-aye when felix-votes-with-you and not pipes-foul
+  phrase felix-nay when not felix-votes-with-you and not pipes-foul
+  phrase ola-aye when ola-votes-with-you and not pipes-foul
+  phrase ola-nay when not ola-votes-with-you and not pipes-foul
+  phrase hasp-aye when hasp-votes-with-you and not pipes-foul
+  phrase hasp-nay when not hasp-votes-with-you and not pipes-foul
+  phrase vote-lost when vote-fails
+  change the story to ordinary when not vote-carries
+  win vote-carried when vote-carries
+  change the story to kept when vote-carries
+
+define phrases en-US
+  you-praise:
+    You say something kind, and find that you mean it.
+  you-threaten:
+    You use a voice you did not know you had.
+  you-beg:
+    You go down on one knee.
+  you-apologise:
+    You say that you are sorry.
+  keep-it-by-you:
+    You think better of it. You are the caretaker, and that is part of the job.
+  only-people-hear:
+    It takes no notice. It has been in this building longer than you have.
+  nothing-to-feed-with:
+    You have nothing a bird would want.
+  not-hungry:
+    That is not looking for a meal.
+  no-need-to-grab:
+    There is no need to grab. You could simply take it.
+  nothing-to-sign:
+    Your signature would not improve it.
+  sign-without-key:
+    You pick up the pencil and stop. The line under "A. Pell" says "Caretaker, WITH KEY". You ought to be holding the master key.
+  signed-already:
+    Your name is there already, and the key knows it.
+  book-signed:
+    You write your name under Mr Pell's. In your hand the master key gives a small shiver, like a dog changing its mind, and settles. It is yours now, coat or no coat.
+  does-not-ring:
+    That does not ring.
+  meeting-already:
+    Everybody is already here, and looking at you.
+  ring-it-there:
+    It gives a dull clack. It seems to want to be rung in the common room.
+  meeting-gathers:
+    You ring, and for so small a bell it goes a long way down. Doors open. Mrs Dragomir comes in drying her elbows. Ola arrives sliding on her socks, Miss Hasp is suddenly in the corner chair, and Mr Achterberg has brought his own cushion.
+  felix-absent:
+    Nobody comes from Flat 3. Something flaps, two floors down.
+  motion-put:
+    "I move," says Mr Achterberg, "that Tansy Court be sold, and vacated by the quarter day." He looks round. "We shall want a vote. The caretaker calls it. That is in the rules." You may talk to people first, and call the vote when you are ready.
+  no-meeting:
+    There is no meeting to vote in. The handbell in the common room is what calls one.
+  vote-foul:
+    You call the vote. As if it had been waiting, every tap in the building coughs up something grey. One by one, not looking at you, they all vote to sell. "I can't brew in that," says Mrs Dragomir. "Not while that thing is in the pipes," says Miss Hasp. "But the sale is not signed today," she adds, "and the bell still rings." The meeting breaks up.
+  dragomir-aye:
+    "I stay," says Mrs Dragomir. "Who else has such a bath?"
+  dragomir-nay:
+    Mrs Dragomir folds her arms. "First I am put out, and then nobody says so much as a thank you. I vote to sell."
+  felix-aye:
+    Felix puts his hand up. It shakes, but it stays up, and it stays a hand.
+  felix-nay:
+    There is nobody in Felix's chair to put a hand up.
+  ola-aye:
+    "Mum says be sensible," says Ola. "So, stay."
+  ola-nay:
+    Ola looks at her socks. "I'm not voting. I'm not allowed to say why." There is something she is not telling.
+  hasp-aye:
+    "The locks would miss me," says Miss Hasp. "Stay."
+  hasp-nay:
+    "A caretaker who opens private doors," says Miss Hasp, "ought at least to say sorry for it. Sell."
+  vote-lost:
+    It is not enough. Mr Achterberg writes the number down in very neat figures, and the meeting breaks up. But the papers are not signed, and there is nothing in the rules against ringing that bell again.
+  vote-carried:
+    That is enough. Tansy Court is not for sale.{br}{br}Mr Achterberg closes his notebook, picks up his cushion and goes down to his flat without a word. For weeks afterwards, every picture in the building hangs very slightly crooked. But the taps run clear, and the caretaker's book has a name in it that nobody expects to change.
+
+override message asking-for-refused
+  {capitalize the recipient} does not say no. People here like to be asked about a thing before they are asked for it.
+end override

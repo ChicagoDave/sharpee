@@ -1,0 +1,21 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Withdrawn"
+        ],
+        "states": [
+          "the story is kept"
+        ]
+      },
+      "command": "tell mr achterberg about pictures",
+      "ending": "house-kept",
+      "id": "5dlkxs9s",
+      "type": "turn"
+    }
+  ],
+  "id": "27a4mbio",
+  "ordinal": 0,
+  "parent": "26vxw6b3"
+}

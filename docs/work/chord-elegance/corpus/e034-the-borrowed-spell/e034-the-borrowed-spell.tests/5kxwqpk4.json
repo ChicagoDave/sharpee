@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "take fire",
+      "id": "2omg7sp9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "19cq0wgs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "comes back across the desk"
+        ]
+      },
+      "command": "give fire to threlkeld",
+      "id": "3hvoo0r0",
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "40muwipt",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5kxwqpk4",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "s",
+      "id": "4ufqaawn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "with her pencil up"
+        ]
+      },
+      "command": "n",
+      "id": "4cq69hyg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is it a break, or a leak?"
+        ]
+      },
+      "command": "ask farrow about signal",
+      "id": "2ezvvl72",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the story is hauled"
+        ]
+      },
+      "command": "leak",
+      "id": "65py5gtv",
+      "type": "turn"
+    }
+  ],
+  "id": "663khxu0",
+  "ordinal": 2,
+  "parent": "66szsf6l"
+}

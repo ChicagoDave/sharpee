@@ -1,0 +1,300 @@
+opening
+  + running too fast
+> examine stone walls
+> east
+  + A good many of the stones are small
+> examine small stones
+> west
+> west
+> north
+> talk to ellen
+  + I don't get up for people
+> ask ellen about her hand
+  + Fourteenth of January
+> ask ellen about the water
+  + it's loud today
+> south
+> west
+> take meeting list
+> east
+> east
+> north
+> west
+> open chest
+> take drawing
+> read drawing
+  + NINE TURNS, NO MORE
+> take pole
+> take lantern
+> east
+> east
+> east
+> talk to royd
+  + the looms are not to stop
+> ask royd about the belts
+> ask royd about the rail #rail-asked-early
+  + A rail costs money
+> show drawing to royd #drawing-too-soon
+  + Come back when you know why they slip
+> west
+> west
+> north
+> north
+> talk to tull
+  + I mind the sluice
+branch weights refused
+  > put middle weight in pan
+  > take small weight #weight-refused
+    + Leave be
+  > i
+  > give small weight to tull
+end branch
+> ask tull about the flood
+  + Do you want the rest?
+branch no thanks
+  > no
+    + he will not know that he began
+  > ask tull about the flood
+    + Ninety-five
+  > tell me more
+  > ask tull for tally stick
+    + It won't
+end branch
+> yes
+  + At first light
+> yes
+  + Here, you hold it
+> examine tally stick
+  + Jan. 14
+> west
+  + one stool
+> east
+> north
+  + millpond
+> examine painted board
+  + above the red mark
+> z
+> z
+> z
+> z
+> south #tull-has-forgotten
+  + Now who might you be?
+> ask tull about his memory
+  + I tie a knot
+> south
+> east
+  + in a temper
+> west
+> south
+> northeast
+> west
+> examine wheel
+  + Fifteen turns
+> examine lever
+  + the wheel stops dead
+> use lantern
+  + the lantern takes it
+> down
+> read plate
+> up
+> east
+> east
+> talk to crale
+  + shows you the watch
+> ask crale about belt book
+  + I've not checked
+> examine belt book
+> west
+> up
+> west
+> examine spinning belt
+  + brown blur
+branch by hand
+  > touch spinning belt
+    + three hands between them
+  > drop pole
+  > shift spinning belt #no-pole
+    + you would lose the hand
+end branch
+branch looms
+  > shift weaving belt #looms-stopped
+    + Not the looms
+    = the weaving belt is driving
+end branch
+branch runaway
+  > shift spinning belt #shaft-ran-away
+    + Two floors!
+    = the spinning belt is driving
+end branch
+> use pole on carding belt
+  + takes up its load
+> use pole on spinning belt #spinning-stopped
+  + the mules sigh and stop
+  = the spinning belt is idling
+  = the weaving belt is driving
+> examine spinning belt
+  + rubbed tallow into it
+> take tallow
+> east
+> east
+> talk to joss
+  + behind the frame
+branch joss again
+  > west
+  > east
+  > talk to joss
+    + I'm eight
+  > goodbye
+  > z
+  > z
+  > z
+end branch
+> z
+> z
+> ask joss about work
+  + I'm a piecer
+> z
+> z
+> z
+> z
+  + behind the wool
+> west
+> up
+> west
+> search bales
+  + It is the accident book
+> take accident book
+> examine accident book
+  + E. Firth, two fingers
+> compare belt book with meeting list #meetings-blamed
+  + Not one of them agrees
+> compare belt book with tally stick
+  + every one
+> east
+> east
+> talk to hannah
+branch ellen first
+  > ask hannah about ellen
+  > tell me more
+  > go on
+  > ask hannah about ellen
+  > ask hannah about ellen
+  > ask hannah about ellen
+    + The rest is hers
+end branch
+> ask hannah about the paper
+> tell me more
+branch change the subject
+  > ask hannah about joss
+  > ask hannah about ellen
+  > ask hannah about the paper
+end branch
+> go on
+> ask hannah about the paper
+> ask hannah about the belts #hannah-will-not-say
+  + Come to me when you've got a why
+> compare tally stick with accident book #reason-understood
+  + save the children
+  = the story is understood
+> ask hannah about the belts
+  + It was me
+  = Hannah Sykes is open-hearted
+> ask hannah about the belts
+> west
+> down
+> down
+> southwest
+> east
+> east
+> ask royd about the rail
+  + Am I to say that he forgot
+> ask royd about the wheel
+branch accused
+  > accuse royd #royd-goes-stiff
+    + Are you charging me with it
+    = Mr Royd is stiff
+  > show drawing to royd
+    + I have nothing to say to you
+  > ask royd about his father
+    = Mr Royd is guarded
+  > show drawing to royd
+    + You shall have your rail
+end branch
+branch named
+  > tell royd about hannah
+    + Be sure
+  > no
+  > tell royd about hannah
+  > yes #hannah-dismissed
+    ! hannah-named
+end branch
+branch book shown
+  > show accident book to royd
+  > ask royd about the rail
+  > give drawing to royd
+  > ask royd about his father
+  > ask royd about crale
+end branch
+> show drawing to royd #rail-won
+  + You shall have your rail
+  = Mr Royd is promised
+> west
+> west
+> north
+> north
+> tell tull about the wheel
+  + ties a knot in it
+  = Old Tull is allowing
+> take large weight #too-low
+  + Three turns
+  = the sluice gate is low
+branch wrong weights
+  > put large weight in pan
+  > put middle weight in pan #too-high
+    + Twenty-one turns
+    = the sluice gate is high
+  > empty pan
+  > take all from pan
+  > drop all
+  > south
+  > south
+end branch
+> put middle weight in pan #wheel-right
+  + Nine turns a minute
+  = the sluice gate is level
+branch back again
+  > north
+  > z
+  > z
+  > z
+  > z
+  > south
+    + I've a knot here
+end branch
+> south
+> south
+> northeast
+> up
+> east #joss-goes-under
+  + goes in after it
+  = the story is gathered
+branch wrong ways
+  > pull joss #joss-pulled
+    + The wheel has to stop
+  > take joss
+  > save joss
+  > west
+  > west
+  > shift spinning belt #belt-jammed
+    + as taut as an iron bar
+  > z
+    ! hannah-hurt
+end branch
+> west
+> down
+> west
+> pull lever #wheel-stopped
+  + Nothing turns
+  - screaming, which is worse
+  = the story is stopped
+  ! joss-saved

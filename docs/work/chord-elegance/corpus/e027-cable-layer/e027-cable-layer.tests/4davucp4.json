@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "d",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "d",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You get into the gig"
+        ]
+      },
+      "command": "board gig",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "command": "steer east",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4davucp4",
+  "ordinal": 0,
+  "parent": "d622czhq"
+}

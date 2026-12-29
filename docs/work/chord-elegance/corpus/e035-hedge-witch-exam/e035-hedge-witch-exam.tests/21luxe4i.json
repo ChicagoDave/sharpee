@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "comes out like a cough"
+        ]
+      },
+      "command": "say clabber",
+      "id": "3clun40d",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I am only guessing"
+        ]
+      },
+      "command": "say dorcas",
+      "id": "60ubq5di",
+      "type": "turn"
+    }
+  ],
+  "id": "21luxe4i",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

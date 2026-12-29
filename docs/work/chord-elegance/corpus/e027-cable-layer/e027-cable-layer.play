@@ -1,0 +1,326 @@
+opening
+> x brake
+  + It stands at EASY
+  + You have the brake
+branch left it at easy
+  > z
+  > x sea
+    + It wants a hard brake
+  > z
+  > z #brake-snatched
+    + Three pairs of hands snatch the lever away
+  > z
+    + You have the brake
+end branch
+branch walked away
+  > w
+    + You have the brake! Come back here!
+  > n
+  > d
+    + Nobody wants a boat
+  > s
+  > d
+  > n
+  > ask farrow about signal
+    + they want you at the drum
+end branch
+> set brake to hard
+  = the drum brake is hard
+> z
+> z
+> z
+  + a long swell is coming in
+> set brake to easy
+> z
+> z
+> z
+  + heavy sea
+> set brake to slack
+> z
+> z
+> z #trick-done
+  + That was a proper trick
+  + The signal's gone
+  = the story is silent
+branch brake again
+  > set brake to hard
+    + We have her now, thank you
+  > listen
+    + the slow beat of the engines
+  > aft
+    + The end of the ship
+  > go forward
+    + The paying-out drum turns here
+end branch
+> w
+> d
+> n
+  + It went at ten past nine
+branch no listening
+  > ask farrow about signal
+    + Don't guess
+  > press key
+    + the current runs away into the sea
+  > listen
+    + that is the sounder
+  > ask whitlock about makers
+    + You cannot trust a thing you did not see made
+  > ask farrow about makers
+    + Mr Whitlock is quite certain
+  > read slate
+    + MONDAY, MIDDLE WATCH
+end branch
+> listen to sounder
+  + they run together like wet ink
+  + Is it a break, or a leak?
+> x needle
+  + swung clean off
+branch called it a break
+  > say break #said-break
+    + there would be nothing on the sounder at all
+  > n
+  > read card
+    + A LEAK: THE CLICKS ARE FAINT
+  > s
+  > ask farrow about signal
+    + Is it a break, or a leak?
+  > say leak
+    = the story is hauled
+end branch
+branch gave no answer
+  > s
+  > n
+    + with her pencil up
+  > ask farrow about signal
+    + Is it a break, or a leak?
+  > leak
+    = the story is hauled
+end branch
+> say leak #leak-read
+  + Eleven miles back
+  = the story is hauled
+> ask farrow about operator
+  + say so themself
+> x farrow
+  + put your name in the log
+> s
+> e
+> x length
+  + the head of an iron nail
+> take nail
+> show nail to doyle
+  + wipes his hands
+> show nail to whitlock
+  + He looks at who else is looking
+  = Chief Whitlock is stung
+> ask doyle about nail
+  + twist of rag
+> z
+> s
+> read book
+  + ONE POUND TO TOLLEY
+> n
+> e
+> read bill
+  + TODAY, MORNING WATCH
+> d
+> talk to tolley
+> ask tolley about october
+> u
+> w
+> w
+> s
+> show nail to whitlock
+  + well seen
+  = Chief Whitlock is convinced
+> ask whitlock about makers
+  + torn up the letter
+> n
+> u
+> w
+> d
+> w
+> search canvas
+  + somebody has muffled the head of it
+> take mallet
+> e
+> u
+> e
+> u
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> z
+> talk to captain
+branch blamed doyle
+  > accuse doyle #blamed-doyle
+    + On what proof?
+  > accuse tolley
+    + I have seen no harm done yet
+  > ask captain about stopping
+    + Tell me what is wrong with it first
+  > talk to captain
+end branch
+> show nail to captain
+  = the iron nail is laid
+branch one nail only
+  > accuse tolley #too-thin
+    + Put two things in front of me
+end branch
+> show mallet to captain
+> show book to captain
+> show bill to captain
+> show twist to captain
+> accuse tolley #named
+  + Eleven men went over the side
+  = the story is named
+branch held out over the water
+  > d
+  > n
+  > d
+  > enter gig
+  > steer east
+  > z
+  > throw nail
+    + The sea has had enough
+end branch
+branch no line yet
+  > ask captain about splice
+    + What would you splice it to?
+end branch
+> d
+> n
+> d
+> board gig
+  + You get into the gig
+> steer east
+branch into the wind
+  > steer south #in-irons
+    + in irons
+  > get out
+    + nothing out there to stand on
+  > steer east
+  > z
+  > z
+    + arrives at the Mark Buoy
+end branch
+> z
+> z
+> z
+> take line #line-taken
+  + two turns of it round your fist
+  = messenger line.location = junior electrician
+> steer west
+> z
+> z
+> z
+> get out
+> u
+> s
+> d
+> sw
+> x pot
+branch too much tar
+  > put tar in pot
+  > put tar in pot
+  > put gum in pot
+  > put gum in pot
+  > put gum in pot
+    + will not take a fifth
+  > heat pot #treacle
+    + runs like treacle
+  > heat pot
+    + Tip it out
+  > empty pot
+    + tip the pot into the slop bucket
+  > add gum
+end branch
+branch all gum
+  > add gum
+  > add gum
+  > heat pot
+    + never melt less than four
+  > add gum
+  > add gum
+  > heat pot #cracked
+    + cracks across
+end branch
+> put gum in pot
+> put gum in pot
+> put gum in pot
+> put tar in pot
+> heat pot #compound-made
+  + That is the compound
+  = the compound pot is molten
+> take pot
+> ne
+> u
+> u
+> ask captain about splice
+  + Ten minutes
+  = the Constant Anne is holding
+branch too slow
+  > listen
+    + The engines have stopped
+  > ask captain about splice
+    + I am holding her now
+  > d
+  > d
+  > e
+  > strip ends
+  > z
+  > z
+  > z
+  > z #time-gone
+    + The joint is lost
+    = the Constant Anne is steaming
+  > w
+  > u
+  > u
+  > z
+  > z
+  > z
+  > ask captain about splice
+    + Ten minutes
+end branch
+> d
+> d
+> e
+branch wrong order
+  > bind ends #bound-first
+    + Strip it first
+  > twist ends
+    + Strip it first
+  > take knife
+  > strip ends
+  > pour compound over ends
+    + Twist the copper first
+  > strip ends
+    + done already
+end branch
+branch no knife
+  > strip ends
+    + You need the jointer's knife
+end branch
+> take knife
+> take yarn
+> strip ends
+  + bright as a new penny
+> twist ends
+  + one wire where there were two
+> pour compound over ends
+  + closes over the copper
+> bind ends #spliced
+  + I'd put my name to that
+  = the story is spliced
+> w
+> n
+> listen to sounder
+> press key
+  ! cable-speaks

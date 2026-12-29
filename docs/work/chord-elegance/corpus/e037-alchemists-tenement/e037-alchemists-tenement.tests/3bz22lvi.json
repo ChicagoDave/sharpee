@@ -1,0 +1,92 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "leave him some way to stay in the room"
+        ],
+        "states": [
+          "the story is ordinary"
+        ]
+      },
+      "command": "threaten mr achterberg",
+      "id": "1mkyoqg4",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "32899mie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "mrkcpx6s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "56fro6e7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2ekne2qf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1zz8e96z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "zle4rn29",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4iyfigj7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "44xcynnp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "21bv8igd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1w4657al",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3v9hzhk2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3rp166nx",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3bz22lvi",
+  "ordinal": 2,
+  "parent": "2ew3labp"
+}

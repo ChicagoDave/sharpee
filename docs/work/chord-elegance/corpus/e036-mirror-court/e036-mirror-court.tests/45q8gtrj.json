@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "3p5mqeh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "flies back where it came from"
+        ]
+      },
+      "command": "drop sentence",
+      "id": "3z418zlg",
+      "type": "turn"
+    }
+  ],
+  "id": "45q8gtrj",
+  "ordinal": 2,
+  "parent": "5kx6hjru"
+}

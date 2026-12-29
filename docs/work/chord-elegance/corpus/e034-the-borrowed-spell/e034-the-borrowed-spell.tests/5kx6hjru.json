@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "command": "take all from trolley",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine rain",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to index",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "do you want to find it"
+        ]
+      },
+      "command": "ask index about key",
+      "id": "2j9u4ew4",
+      "type": "turn"
+    }
+  ],
+  "id": "5kx6hjru",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "w",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "walking on tiptoe."
+        ]
+      },
+      "command": "n",
+      "id": "4p9l5ede",
+      "type": "turn"
+    }
+  ],
+  "id": "216phe2y",
+  "ordinal": 0,
+  "parent": "1qb4frgc"
+}

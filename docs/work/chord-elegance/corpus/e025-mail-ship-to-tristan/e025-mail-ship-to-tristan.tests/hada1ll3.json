@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Post Room",
+          "You've got thin"
+        ]
+      },
+      "command": "east",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A day early"
+        ]
+      },
+      "command": "talk to ruth",
+      "id": "21a1j7t5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I suppose it went astray"
+        ]
+      },
+      "command": "ask ruth about agnes",
+      "id": "2phu0qae",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "CANNOT THEN BE RETURNED"
+        ]
+      },
+      "command": "read notice",
+      "id": "5153rjmr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You've to GIVE it to me"
+        ]
+      },
+      "command": "put pouch on counter",
+      "id": "1061ncvl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "registered pouch"
+        ]
+      },
+      "command": "take pouch",
+      "id": "27bm8twh",
+      "type": "turn"
+    }
+  ],
+  "id": "hada1ll3",
+  "ordinal": 0,
+  "parent": "2dggasvn"
+}

@@ -1,0 +1,170 @@
+{
+  "cards": [
+    {
+      "command": "take ginger",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to tansy",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "iron and damp"
+        ]
+      },
+      "command": "ask tansy for turnscrew",
+      "id": "5t76r1ff",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the brass screw"
+        ],
+        "states": [
+          "the octant is robbed"
+        ]
+      },
+      "command": "strip octant",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the small spring"
+        ]
+      },
+      "command": "strip pedometer",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never happened"
+        ],
+        "states": [
+          "Bligh-Cole is settled"
+        ]
+      },
+      "command": "give ginger to bligh-cole",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What will you leave with me"
+        ]
+      },
+      "command": "ask bligh-cole about watch",
+      "id": "2kw15q1z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You cannot pledge what is not yours"
+        ]
+      },
+      "command": "say almanac",
+      "id": "20peadhz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You will come back for that"
+        ],
+        "states": [
+          "silver-watch.location = assistant"
+        ]
+      },
+      "command": "give pencil case to bligh-cole",
+      "id": "qjmec9b3",
+      "type": "turn"
+    },
+    {
+      "command": "examine watch",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "137pkmc0",
+  "ordinal": 0,
+  "parent": "1wvcvesg"
+}

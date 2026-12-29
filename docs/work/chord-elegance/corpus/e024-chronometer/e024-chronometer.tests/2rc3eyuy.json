@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "369dbie5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "23hm019o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2v41gptn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the sight would be stale"
+        ]
+      },
+      "command": "take sight",
+      "id": "p6ux9b7w",
+      "type": "turn"
+    }
+  ],
+  "id": "2rc3eyuy",
+  "ordinal": 1,
+  "parent": "13poufvn"
+}

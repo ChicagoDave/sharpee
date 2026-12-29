@@ -1,0 +1,202 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "There is no army"
+        ],
+        "states": [
+          "the sealed instructions is known"
+        ]
+      },
+      "command": "read instructions",
+      "id": "1fbw2thv",
+      "type": "turn"
+    },
+    {
+      "command": "take casket",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take honey cake",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to ninian",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not to strangers"
+        ]
+      },
+      "command": "ask ninian about vesper",
+      "id": "3yhp0r1x",
+      "type": "turn"
+    },
+    {
+      "command": "ask ninian about door",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ninian about echoes",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brought up properly"
+        ]
+      },
+      "command": "give honey cake to ninian",
+      "id": "divw0344",
+      "type": "turn"
+    },
+    {
+      "command": "talk to ninian",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ninian about vesper",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ninian about secrets",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ninian about nursery",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ninian about ice",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ninian about himself",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ninian about cheese",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "your own voice"
+        ]
+      },
+      "command": "listen",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "All its ears are cocked"
+        ]
+      },
+      "command": "open door",
+      "id": "5zpk691w",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine robes",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You had better"
+        ]
+      },
+      "command": "take sentence",
+      "id": "170ff8rj",
+      "type": "turn"
+    }
+  ],
+  "id": "5kx6hjru",
+  "ordinal": 0,
+  "parent": "4iq3kyv4"
+}

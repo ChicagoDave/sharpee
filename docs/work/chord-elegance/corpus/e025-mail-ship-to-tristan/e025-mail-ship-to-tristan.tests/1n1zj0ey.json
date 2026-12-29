@@ -1,0 +1,141 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Mail Hold"
+        ]
+      },
+      "command": "fore",
+      "id": "65fxsutn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take pouch",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "square letter"
+        ]
+      },
+      "command": "open pouch",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The Headman, Skerrow"
+        ]
+      },
+      "command": "x long envelope",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never broken a seal"
+        ]
+      },
+      "command": "open long envelope",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "surely we needn't trouble the skipper",
+          "Is it quite usual"
+        ],
+        "notContains": [
+          "That's a Dock Road mark"
+        ]
+      },
+      "command": "aft",
+      "id": "3pjmmdjs",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "before I was talked over"
+        ]
+      },
+      "command": "talk to agnes",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Skipper's Berth"
+        ]
+      },
+      "command": "starboard",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "blue letter"
+        ]
+      },
+      "command": "take blue letter",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one ounce"
+        ]
+      },
+      "command": "weigh blue letter",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is not what the Cape described"
+        ]
+      },
+      "command": "put blue letter in rack",
+      "id": "3jd9oaoc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "blue letter"
+        ]
+      },
+      "command": "take blue letter",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "blue letter"
+        ]
+      },
+      "command": "put blue letter in pouch",
+      "id": "44up1ewv",
+      "type": "turn"
+    }
+  ],
+  "id": "1n1zj0ey",
+  "ordinal": 0,
+  "parent": "216phe2y"
+}

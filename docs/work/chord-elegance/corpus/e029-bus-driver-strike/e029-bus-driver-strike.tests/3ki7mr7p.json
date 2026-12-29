@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "ask kit about fare",
+      "id": "xxze3m5b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine tin",
+      "id": "40afiwcw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine tin",
+      "id": "4addthqh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine tin",
+      "id": "50eju7gx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask kit about fare",
+      "id": "5kt7fdx8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "drops five pence in the tin"
+        ]
+      },
+      "command": "ask kit about fare",
+      "id": "z2ss3kiv",
+      "type": "turn"
+    }
+  ],
+  "id": "3ki7mr7p",
+  "ordinal": 4,
+  "parent": "1qb4frgc"
+}

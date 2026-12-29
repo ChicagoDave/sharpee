@@ -1,0 +1,80 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I have a message about your mail"
+        ]
+      },
+      "command": "call the cape",
+      "id": "2gm7z26c",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Weight, three ounces"
+        ],
+        "states": [
+          "the Cape operator is heard"
+        ]
+      },
+      "command": "ask cape about the letter",
+      "id": "56y2fw4e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I have just told you that"
+        ]
+      },
+      "command": "ask cape about the letter",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "No Penhallow on any list"
+        ]
+      },
+      "command": "ask cape about penhallow",
+      "id": "25a2fwmq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Companionway"
+        ]
+      },
+      "command": "port",
+      "id": "16h2jxda",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Saloon"
+        ]
+      },
+      "command": "fore",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You needn't be polite"
+        ]
+      },
+      "command": "talk to agnes",
+      "id": "194feen9",
+      "type": "turn"
+    }
+  ],
+  "id": "3mnbhhk0",
+  "ordinal": 0,
+  "parent": "2ny5w7td"
+}

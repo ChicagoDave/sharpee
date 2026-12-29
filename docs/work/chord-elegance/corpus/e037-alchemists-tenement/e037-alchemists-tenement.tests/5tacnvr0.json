@@ -1,0 +1,161 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "Felix is at-hand"
+        ]
+      },
+      "command": "give corn to felix",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "command": "examine felix",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask felix about feather",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Felix is human"
+        ]
+      },
+      "command": "talk to felix",
+      "id": "5wpuaoaa",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine felix",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask felix about meeting",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to felix",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask felix for feather",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask felix about feather",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read rota",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have to say hello first"
+        ]
+      },
+      "command": "ask ola about dregs",
+      "id": "3thy09lw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Ola is met"
+        ]
+      },
+      "command": "talk to ola",
+      "id": "5rya8ag3",
+      "type": "turn"
+    },
+    {
+      "command": "ask ola about dregs",
+      "id": "3uew2h4h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read notes",
+      "id": "2j5jjkyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ola about packet",
+      "id": "2e6tp8md",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5tacnvr0",
+  "ordinal": 0,
+  "parent": "nak5zpyk"
+}

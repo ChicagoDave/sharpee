@@ -1,0 +1,182 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Side Deck"
+        ]
+      },
+      "command": "fore",
+      "id": "1fhorg4z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the seas lift her along"
+        ]
+      },
+      "command": "x sea",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "49nt1msp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Anchorage"
+        ]
+      },
+      "command": "down",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Landing Beach",
+          "good shoes full of water"
+        ]
+      },
+      "command": "row ashore",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Boat Shelter"
+        ]
+      },
+      "command": "east",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "AGNES and RUTH"
+        ]
+      },
+      "command": "x blue boat",
+      "id": "4ryevgj3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Landing Beach"
+        ]
+      },
+      "command": "west",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Cliff Path"
+        ]
+      },
+      "command": "north",
+      "id": "4qgi8psm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Settlement"
+        ]
+      },
+      "command": "north",
+      "id": "1fpum2e0",
+      "type": "turn"
+    }
+  ],
+  "id": "2dggasvn",
+  "ordinal": 0,
+  "parent": "1sl83yo3"
+}

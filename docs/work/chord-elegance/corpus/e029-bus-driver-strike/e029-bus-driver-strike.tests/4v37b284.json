@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "command": "open doors",
+      "id": "35hzcbph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "30covtay",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a row of stools"
+        ]
+      },
+      "command": "east",
+      "id": "4u7830e1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "BUSES BACK TODAY"
+        ]
+      },
+      "command": "read paper",
+      "id": "soccoh8l",
+      "type": "turn"
+    }
+  ],
+  "id": "4v37b284",
+  "ordinal": 1,
+  "parent": "5e15xqni"
+}

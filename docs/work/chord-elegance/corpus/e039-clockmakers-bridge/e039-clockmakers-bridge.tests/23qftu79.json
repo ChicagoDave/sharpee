@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "v8webbfz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3ngwkldr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3oc846l3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2moruggr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "51isodds",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask edie about knock",
+      "id": "26twx1tl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "better ears than most"
+        ]
+      },
+      "command": "heard",
+      "id": "53n23oxr",
+      "type": "turn"
+    }
+  ],
+  "id": "23qftu79",
+  "ordinal": 1,
+  "parent": "2ebo8y42"
+}

@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "What would you splice it to?"
+        ]
+      },
+      "command": "ask captain about splice",
+      "id": "626u32i6",
+      "type": "turn"
+    }
+  ],
+  "id": "5n76wjn4",
+  "ordinal": 2,
+  "parent": "d622czhq"
+}

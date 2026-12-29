@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You are the track inspector",
+          "Concourse"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing between"
+        ]
+      },
+      "command": "read diagram",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "we do not discuss mile four"
+        ]
+      },
+      "command": "north",
+      "id": "2st99mq2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on the old handle in the Relay Room"
+        ]
+      },
+      "command": "look",
+      "id": "1tg6lbu2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "before you get to the verb"
+        ]
+      },
+      "command": "ask controller about vesper street",
+      "id": "6b5aphph",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

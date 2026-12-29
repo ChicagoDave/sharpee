@@ -1,0 +1,59 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Strip it first"
+        ]
+      },
+      "command": "bind ends",
+      "id": "5ch0eq4n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Strip it first"
+        ]
+      },
+      "command": "twist ends",
+      "id": "pyrjtsd4",
+      "type": "turn"
+    },
+    {
+      "command": "take knife",
+      "id": "qvypyp0z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "strip ends",
+      "id": "4xnhr5bz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Twist the copper first"
+        ]
+      },
+      "command": "pour compound over ends",
+      "id": "57ofhit3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "done already"
+        ]
+      },
+      "command": "strip ends",
+      "id": "24c38ali",
+      "type": "turn"
+    }
+  ],
+  "id": "2680h6w5",
+  "ordinal": 1,
+  "parent": "3lukissu"
+}

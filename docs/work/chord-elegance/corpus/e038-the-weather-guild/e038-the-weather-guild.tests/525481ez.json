@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "command": "ask bessamy about snow",
+      "id": "3gog89g5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bessamy about hale",
+      "id": "64gv8cjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bessamy about umber",
+      "id": "1qaazc3x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bessamy about tansy",
+      "id": "15j0jrw0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bessamy about storm",
+      "id": "j6mq09um",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask bessamy about beacon",
+      "id": "1njjm4nc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give jar to bessamy",
+      "id": "a4ow2eo3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing in the jar to warm"
+        ]
+      },
+      "command": "warm jar",
+      "id": "1zklmfs1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no free hand"
+        ]
+      },
+      "command": "give form to bessamy",
+      "id": "3q1sae36",
+      "type": "turn"
+    }
+  ],
+  "id": "525481ez",
+  "ordinal": 1,
+  "parent": "216phe2y"
+}

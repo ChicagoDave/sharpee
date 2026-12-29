@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "twice would be a great mistake"
+        ]
+      },
+      "command": "touch dregs",
+      "id": "2yfudohf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "damp patch"
+        ]
+      },
+      "command": "touch dregs",
+      "id": "4ckswagm",
+      "type": "turn"
+    }
+  ],
+  "id": "11revgx8",
+  "ordinal": 1,
+  "parent": "1sl83yo3"
+}

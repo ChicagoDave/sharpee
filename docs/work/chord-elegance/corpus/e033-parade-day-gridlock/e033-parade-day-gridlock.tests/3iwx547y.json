@@ -1,0 +1,162 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "city bus.location = Barrier Lane"
+        ]
+      },
+      "command": "exit",
+      "id": "ai0lw8pz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I like looking people up"
+        ]
+      },
+      "command": "talk to colm",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the back of it"
+        ]
+      },
+      "command": "x clipboard",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I can't tell you the code"
+        ]
+      },
+      "command": "ask colm about code",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "long flat buzz"
+        ]
+      },
+      "command": "type 1234",
+      "id": "3e33f9df",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not your shoulder"
+        ]
+      },
+      "command": "open barrier",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the kind that means it"
+        ]
+      },
+      "command": "south",
+      "id": "ddngnr99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "see for yourself"
+        ]
+      },
+      "command": "ask colm about my name",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "GATE CODE 4471"
+        ]
+      },
+      "command": "x clipboard",
+      "id": "4cu7hwnb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "swings up to the vertical"
+        ],
+        "states": [
+          "the road barrier is raised"
+        ]
+      },
+      "command": "type 4471 on keypad",
+      "id": "1zwku501",
+      "type": "turn"
+    },
+    {
+      "command": "call yvette",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "handed very carefully back"
+        ]
+      },
+      "command": "give box to colm",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "drums, whistles"
+        ]
+      },
+      "command": "south",
+      "id": "329moqwn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is a dragon"
+        ]
+      },
+      "command": "x dragon",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "told something"
+        ]
+      },
+      "command": "x jaw",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3iwx547y",
+  "ordinal": 0,
+  "parent": "32858hoy"
+}

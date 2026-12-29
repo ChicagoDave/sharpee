@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "command": "put limpets in pot",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put dulse in pot",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tallow",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put tallow in pot",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dries into flat dark cakes"
+        ],
+        "states": [
+          "the hard cakes is made"
+        ]
+      },
+      "command": "cook pot",
+      "id": "5tj9himn",
+      "type": "turn"
+    }
+  ],
+  "id": "2ebo8y42",
+  "ordinal": 0,
+  "parent": "5822e9pc"
+}

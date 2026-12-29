@@ -1,0 +1,10 @@
+{
+  "ending": "ship-is-safe",
+  "puzzles": [
+    { "id": "p1", "title": "Mend the clock with parts from other instruments", "mechanism": "machine-with-states", "solve": "clock-going", "wrong": ["wound-broken", "screw-first", "sprung-out"] },
+    { "id": "p2", "title": "Find the hour from the moon and the table", "mechanism": "learned-then-used", "solve": "hour-found", "wrong": ["sight-unlearned", "sight-stale", "wrong-hour"] },
+    { "id": "p3", "title": "Borrow the surgeon's watch", "mechanism": "trade", "solve": "watch-lent", "wrong": ["too-sick", "wrong-pledge"] },
+    { "id": "p4", "title": "Open the captain's desk at the noon he trusts", "mechanism": "combination", "solve": "desk-open", "wrong": ["wrong-noon"] },
+    { "id": "p5", "title": "Steer the passage by the swell", "mechanism": "finding-the-way", "solve": "lagoon-reached", "wrong": ["scraped", "drowned"] }
+  ]
+}

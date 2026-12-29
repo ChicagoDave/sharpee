@@ -1,0 +1,597 @@
+opening
+  + stopping at a floor that has no button
+> look
+  + lit by one tube
+branch laggard
+  > north
+  > talk to dilys
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #too-late
+    + four of them get into lift four
+    - Papers
+    - Dilys comes in
+    ! building-opens
+end branch
+branch condemning
+  > condemn certificate
+    + condemn it again
+  > condemn certificate #boarded-up
+    + waits for the lift
+    ! condemned
+end branch
+branch talk
+  > north
+  > talk to ruthanne
+  > ask ruthanne about the hidden floor #aside
+    + There are forty floors
+  > ask ruthanne about ozzie
+  > ask ruthanne about lindgren
+  > ask ruthanne about the hidden floor
+    + I won't tell you there's nothing there
+  > ask ruthanne about cheese
+  > talk to ruthanne
+  > look
+  > look
+  > ask dilys about the buttons
+    + Never any other order
+  > talk to dilys
+  > ask dilys about the card
+  > down
+  > east
+  > talk to ozzie
+  > z
+  > ask ozzie about ruthanne
+  > ask ozzie about lindgren
+  > ask ozzie about retirement
+  > ask ozzie about the floor
+  > west
+  > goodbye
+  > east
+  > no
+end branch
+branch voice
+  > north
+  > in
+  > x lift voice
+  > talk to voice
+    + Which floor?
+  > thirty-one #said-floor
+    + Floor thirty-one
+    = lift four.location = Thirty-First Floor
+  > out
+  > x hatch
+  > east
+  > x window
+  > west
+  > in
+  > ask voice about the tenant
+    + Floor four
+  > go on
+    + Floor thirty-one
+  > tell me more
+    + Floor nineteen
+  > continue
+  > ask voice about the brake
+  > ask voice about cheese
+    + says the voice
+  > press 12
+    + Dark, and it stays dark
+  > x panel
+  > condemn lift
+  > talk to voice
+  > 28
+  > out
+  > open landing doors
+  > down
+  > x cabinet
+  > open cabinet #cabinet-fast
+    + The hinges have been oiled
+  > north
+  > time
+  > x watch
+  > press 40
+end branch
+branch post
+  > north
+  > in
+  > press 4
+  > out
+  > west
+  > x book
+  > x pigeonholes
+end branch
+> push trolley north #trolley-lobby
+  + push the trolley north
+> push trolley in #trolley-aboard
+  = trolley.location = Lift Car
+> x gauge
+  + The needle stands at 480 kilos
+> press g
+> out
+> east
+> take card
+branch blank
+  > west
+  > down
+  > east
+  > give card to ozzie #empty-card
+    + It's empty
+  > ask ozzie about lead #no-lead
+    + My jumper lead? No.
+end branch
+> sign card
+> x card
+  + it is yours
+> west
+> down
+> west
+> take postcard
+> east
+> east
+> talk to ozzie
+  + stay for the cake
+> yes
+  + That's one, then
+> give card to ozzie #card-given
+  + Somebody noticed
+  = Ozzie is cheered
+> ask ozzie for lead
+> ask ozzie for the drop key
+> ask ozzie about the floor
+> west
+> up
+> in
+> press 27
+> out
+> up
+> up
+> unlock landing doors with drop key
+> open landing doors
+  + The roof of the car is below the sill
+branch no-car
+  > press call button
+  > in
+  > press 4
+  > out
+  > in
+  > press 28
+  > out
+  > look
+  > x landing doors
+  > in
+  > press 4
+  > press 27
+  > press 28
+  > out
+  > enter shaft #fell
+    + a car that is not there
+    ! you-fall
+end branch
+> enter shaft
+  + Car Top
+> press up #dead-box
+  + The box is dead
+> set switch to inspection
+> press up
+> x doors
+> take wedge #wedge-out
+  + It comes out all at once
+  = the wedge is pulled
+branch ceiling
+  > press up
+  > press up
+  > out
+  > press up
+  > press up
+    + Pushing it again would be the last thing you did
+  > press up #crushed
+    + The ceiling does not
+    ! shaft-ceiling
+end branch
+branch left-on-inspection
+  > out
+  > press call button
+  > down
+  > down
+end branch
+> press down
+> set switch to normal
+> out
+> press call button
+> in
+> press 4
+> press 31
+> press 19 #relay-refuses
+  + A relay clacks
+> press 40
+> out
+> up
+branch cold-pull
+  > pull relay #brake-down
+    + BANG
+    = the controller is tripped
+  > down
+  > in
+  > press 4
+    + The brake is down
+  > out
+  > up
+  > turn hand wheel
+    + You wind the brake off
+    = the controller is sound
+  > x relay
+  > x controller
+end branch
+branch roof
+  > up
+end branch
+> set switch to test
+> put lead in terminals
+> pull relay #bypassed
+  + The brake stays up
+  = the controller is bypassed
+> set switch to run
+> down
+> in
+branch wrong-order
+  > press 31
+  > press 4
+  > press 19 #just-nineteen
+    + warm air and soap
+  > out
+  > west
+  > x rail
+end branch
+> press 4
+> press 31
+> press 19 #odd-floor
+  + The doors open on a rug
+  = lift four.location = Unnumbered Landing
+branch stranded
+  > out
+  > z
+  > z
+  > z #left-behind
+    + without you
+  > z
+  > in
+  > west
+  > ask lindgren about the way out
+    + He looks at his shoes
+  > ask lindgren about the lift
+  > east
+  > in
+  > push trolley out
+  > out
+  > push trunk in
+  > x gauge
+    + 200 kilos
+  > out #trunk-alone
+    + without you
+  > west
+  > ask lindgren about the lift
+  > east
+  > push trolley in
+  > x gauge
+    + 600 kilos
+end branch
+branch trolley-only
+  > out
+  > z
+  > z
+  > z #trolley-alone
+    + without you
+end branch
+> out
+> push trunk in
+> out #held
+  + with you outside it
+  = the trunk is proven
+> x sheet
+> west
+> talk to lindgren
+> ask lindgren about the way out
+  + I get about
+> ask lindgren about the voice
+> give postcard to lindgren
+> ask lindgren about the way out
+  + I do not always use the lift
+> x raincoat
+> x wardrobe
+branch wary
+  > look
+  > ask lindgren about the wedge
+  > ask lindgren about the lease
+  > ask lindgren about the trunk
+  > ask lindgren about tea
+  > ask lindgren about the lift
+  > open wardrobe
+  > enter wardrobe
+end branch
+branch gallery
+  > north
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > south
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+end branch
+> push coats
+> south
+> open cabinet #way-out
+  + there is the service stair
+  = the hose cabinet is known
+> south
+> down
+> press call button #too-heavy
+  + TOO HEAVY
+> up
+> north
+> north
+> east
+> in
+> push trunk out
+> in
+> press 40
+> out
+> up
+> down
+> in
+> press g
+> out
+> z
+> z
+> z
+> tell ruthanne about lindgren
+  + Write it down
+  = Ruthanne is plain
+> sign certificate #relay-still-out
+  + The door relay is out
+> in
+> press 40
+> out
+> up
+> push relay
+  = the controller is sound
+> take lead
+> down
+> in
+> press g
+> out
+> x sheet
+> score
+> sign certificate #going-up
+  + Floor twenty-seven and a half
+  ! certified

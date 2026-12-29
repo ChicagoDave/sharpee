@@ -1,0 +1,202 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "1y4q1jkf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5g8utdo8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4qdq4ypg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "dpvuzta4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "f5kb96lo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "yhjsr0a9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2zwfe6gu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ring bell",
+      "id": "2b6cabkn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give form to umber",
+      "id": "2gzrqhtz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "50p5nuhq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4qjckuew",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "36raiopg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3v7a31gb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "14ljsj60",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock case with key",
+      "id": "5ontvus0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open case",
+      "id": "67whvcvw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the parish dial is two"
+        ]
+      },
+      "command": "set parish dial to two",
+      "id": "hb7xl2zz",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "pr7jmjzw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the storm is sulky"
+        ]
+      },
+      "command": "scold storm",
+      "id": "3h5d056j",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "43mbhgdz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2pk6cdrx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4hrbq3uz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not want to come"
+        ],
+        "states": [
+          "the beacon is lit"
+        ]
+      },
+      "command": "light beacon",
+      "id": "1bgp4u71",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1qirdz56",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1nbg5ku7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "wy6yznnd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask storm about party",
+      "id": "5vk1ey8i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "scold storm",
+      "id": "5vw7qq70",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask storm about party",
+      "id": "6256paxf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell storm about long fallow",
+      "ending": "storm-delivered-below",
+      "id": "4p5p30z4",
+      "type": "turn"
+    }
+  ],
+  "id": "5vz1ymcs",
+  "ordinal": 1,
+  "parent": "3xeqkuvz"
+}

@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "command": "show mallet to captain",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show book to captain",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show bill to captain",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show twist to captain",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Eleven men went over the side"
+        ],
+        "states": [
+          "the story is named"
+        ]
+      },
+      "command": "accuse tolley",
+      "id": "40rlvdm2",
+      "type": "turn"
+    }
+  ],
+  "id": "d622czhq",
+  "ordinal": 0,
+  "parent": "247lan12"
+}

@@ -1,0 +1,31 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "59egrqes",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5xpf7qen",
+  "ordinal": 0,
+  "parent": "4qzydy9c"
+}

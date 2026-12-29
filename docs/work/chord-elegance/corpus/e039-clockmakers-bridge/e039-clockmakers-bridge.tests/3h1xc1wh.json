@@ -1,0 +1,135 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "4hk4lj3u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3o4b7pd8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1dpsq16l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1djyqwve",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take anvil",
+      "id": "61nhhg9o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4ppwxitb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "45y4i2c3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "qdqp6bj1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "50cxcxt0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "72ydgh8r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put anvil in trimming box",
+      "id": "1ww1xhte",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "tannab29",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pointing to HEAVY"
+        ]
+      },
+      "command": "x needle",
+      "id": "39yxbwat",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5hzo8s58",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6b3avjjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3u8fjjmz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "gxt7t9eg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "547uhjme",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5qj587i4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "more in the pit than"
+        ]
+      },
+      "command": "pull lever",
+      "id": "689m1mss",
+      "type": "turn"
+    }
+  ],
+  "id": "3h1xc1wh",
+  "ordinal": 1,
+  "parent": "nu1uqxke"
+}

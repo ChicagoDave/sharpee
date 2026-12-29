@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "give steady to threlkeld",
+      "id": "2q1qgv9w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not got eight to spare"
+        ]
+      },
+      "command": "pay fine",
+      "id": "2nl11854",
+      "type": "turn"
+    }
+  ],
+  "id": "3tdlbal5",
+  "ordinal": 2,
+  "parent": "4v5fdynn"
+}

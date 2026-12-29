@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You drive."
+        ]
+      },
+      "command": "north",
+      "id": "4u3bdgv1",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "283589tk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x clock",
+      "id": "1fuhd4z3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take paper",
+      "id": "7b9kv2uy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "BANK TO HOLD DOCK WAGES OVERNIGHT"
+        ]
+      },
+      "command": "read paper",
+      "id": "5upfnc0i",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2tg1tdhn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sitting up in the cab"
+        ]
+      },
+      "command": "sleep",
+      "id": "2k0tdwxg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not through the glass."
+        ]
+      },
+      "command": "ask sal about dot",
+      "id": "21sw03tz",
+      "type": "turn"
+    }
+  ],
+  "id": "e0wkpm2n",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

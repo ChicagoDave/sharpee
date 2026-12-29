@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "n51ghs4q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1wozqbm9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"I said twice,\""
+        ]
+      },
+      "command": "north",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    }
+  ],
+  "id": "1uh8t4u1",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

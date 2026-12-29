@@ -1,0 +1,50 @@
+{
+  "cards": [
+    {
+      "command": "take label",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put label on taped case",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You would not know it from the other one"
+        ],
+        "states": [
+          "taped case.location = trolley"
+        ]
+      },
+      "command": "put taped case on trolley",
+      "id": "1e4y1x5t",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter cab",
+      "id": "5rlw5s3u",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3963ki3f",
+  "ordinal": 0,
+  "parent": "6rm819dc"
+}

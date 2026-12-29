@@ -1,0 +1,342 @@
+opening
+  + You have never driven the 41
+> look
+  + row of green buses
+> enter bus
+branch doors open
+  > north #drove-open
+    + You cannot drive with the doors open
+end branch
+branch sit about
+  > examine dashboard
+    + size of a cartwheel
+  > read plate
+    + HEIGHT 9 FT 11 IN
+  > read route card
+    + has agreed
+  > examine seats
+    + a long back seat
+  > ask stan about detour
+    + Stay on it
+  > ask stan about the wedding
+  > ask stan about the way round
+    + Ask Ollerton
+  > ask stan about fares
+    + the tin says what the waybill says
+  > examine flask
+    + used to be soup
+  > get out
+  > look
+end branch
+branch on foot
+  > out
+  > east
+    + yesterday's strike notice
+  > read notice
+    + all back in Saturday
+  > take sandwich
+  > west
+  > west
+    + brass-barred window
+  > talk to stan
+    + pay in
+  > ask stan about strike
+    + a clock in the canteen
+  > ask stan about main
+    + don't charge for repeats
+  > pay in #no-tin
+    + I can't count what I can't see
+  > east
+  > take tin
+  > west
+  > pay in #paid-in-early
+    + There's a Mrs Tranter
+  > east
+  > pay in
+    + You pay in at Stan's window
+end branch
+> close doors
+> north
+  + a pole and a puddle
+> open doors
+  + Mr Ollerton hauls himself up the step
+> ask ollerton about strike
+> close doors
+> north
+  + packing up in the rain
+> open doors
+  + Mrs Abara pays her five pence
+  + A boy gets on
+  + Visiting's at two
+branch cold
+  > ask abara about emmanuel
+    + I cannot feel my feet
+  > look at abara
+    + her hands under her arms
+  > ask abara about heater
+    + The switch is by you
+end branch
+branch arcade
+  > out
+  > east
+    + Glass overhead
+  > take carnation
+  > west
+  > enter bus
+  > look
+end branch
+branch put him off
+  > ask kit about fare
+    + Are you putting me off
+  > yes #kit-put-off
+    + gets down into the wet
+  > wait
+    - dinner money
+  > read waybill
+    + Tickets sold today: 3
+  > open doors
+    + Kit gets back on
+  > wait
+  > wait
+  > examine tin
+    + 20 pence
+  > ask kit about fare
+    + You heard it go in
+end branch
+branch ignore him
+  > ask kit about fare
+  > examine tin
+  > examine tin
+  > examine tin
+  > ask kit about fare
+  > ask kit about fare
+    + drops five pence in the tin
+end branch
+branch others
+  > talk to kit
+  > talk to tranter
+  > talk to ollerton
+  > ask tranter about basket
+  > ask tranter about seats
+  > ask kit about school
+  > ask abara about kit
+  > look at ollerton
+  > look at kit
+  > look at tranter
+end branch
+> ask abara about seats
+  + The front is Mr Ollerton's
+> turn on heater
+> ask abara about heater
+  + Now it is a bus
+> ask abara about emmanuel
+  + the first Nigerian conductor
+> close doors
+> north
+  + a clock that is four minutes slow
+branch buffet
+  > open doors
+  > out
+  > east
+    + a row of stools
+  > read paper
+    + BUSES BACK TODAY
+end branch
+> open doors
+  + A young man in a hired suit
+  + does go to St Barnabas
+> wait
+  + The whole bus is looking at the front seat
+> ask ollerton about seats #ollerton-shuts-up
+  + He says nothing at all
+> ask colin about seat
+  + sit somewhere else
+> tell colin to sit in the heater seat #wrong-seat
+  + That is my seat, young man
+> tell colin to sit in the side seat
+  + poorly
+> tell kit to sit in the front seat
+  + quite happy where they are
+> tell colin to sit in the back seat #seat-right
+  + the whole bus breathes out
+  = the front seat is kept
+branch silence
+  > ask colin about wedding
+    + Her name's Maureen
+  > wait
+  > wait
+    + What time do you make it
+end branch
+> close doors
+> north
+  + Ding-ding
+branch past the stop
+  > north #missed-the-bell
+    + That was my stop!
+    + I never ran past a bell
+    + They rang!
+  > ask tranter about detour
+    + it's back there
+  > south
+    + Ding-ding
+  > open doors
+    + Ta, love
+end branch
+> open doors #infirmary-stop
+  + Ta, love
+  + A nurse gets on
+  = Mrs Tranter is gone
+> close doors
+> north
+  + Mrs Abara stops with her mouth open
+  + There's a main gone in Cooper's Dip
+> north #tried-the-dip
+  + Cooper's Dip is full of water
+> west #no-leave
+  + without leave from Control
+> ask stan about detour #asked-too-soon
+  + What does Mr Ollerton say?
+> ask ollerton about detour
+  + an old way round
+> ask kit about detour
+  + Whatever she says
+> ask abara about detour
+  + Go round by the moon
+> ask kit about detour
+  + Is there a bridge
+> ask colin about detour
+  + Then yes. Yes!
+> ask dunmore about detour #dunmore-says-no
+  + Give me one good reason
+> tell dunmore about wedding
+  + opens both eyes
+> ask dunmore about detour
+  + Let's have one that isn't
+> ask stan about detour #leave-given
+  + Forty-One has leave
+  = the story is cleared
+> west
+  + cobbled lane
+> north #hit-the-arch
+  + You back out, slowly
+branch look at the arch
+  > open doors
+  > out
+  > north
+    + HEADROOM 9 FT 6 IN
+  > read sign
+    + HEADROOM
+  > south
+  > east
+  > north
+    + No bus will get through that
+  > look at phone box
+end branch
+> west
+  + stone horse trough
+> north #guessed-the-cut
+  + It does not look wide enough for a bus
+> look at gap
+  + You would not swear
+> ask ollerton about the way round
+  + Eight foot nine
+> north #through-the-cut
+  + Barrels stacked three high
+  = the Cooperage Cut is trusted
+> north
+  + A square of wet grass
+> open doors
+  + Colin gets out of the bus
+> wait #colin-wed
+  + The church door swallows him
+> wait
+> look
+  - Colin
+branch porch
+  > out
+  > east
+    + a great deal of confetti
+  > look at confetti
+end branch
+> close doors
+> north
+> ask abara about emmanuel
+> wait
+> wait
+> wait
+> ask abara about emmanuel
+> wait
+> north
+  + Ding-ding
+> open doors
+  + "Bed," says Miss Dunmore
+  = Miss Dunmore is gone
+> close doors
+> north
+  + Ding-ding
+> open doors
+  + This is me
+> close doors
+> north
+  + The terminus
+branch tea
+  > open doors
+  > out
+  > east
+  > buy tea
+    + They'll be running you ragged
+  > drink tea
+  > buy tea
+    + you have not got five pence
+end branch
+> west
+> south
+  + a row of green buses
+branch put him off at the depot
+  > ask kit about fare
+  > yes
+  > open doors
+  > ask kit about fare
+end branch
+branch and leave him there
+  > ask kit about fare
+  > yes
+  > take tin
+  > examine tin
+    + 25 pence
+  > open doors
+  > out
+  > west
+  > pay in
+end branch
+branch short
+  > open doors
+  > take tin
+  > out
+  > west
+  > pay in #five-short
+    + You're five pence short
+  > put coin in tin
+    + drop your own five pence
+  > take coin
+    + the Corporation's five pence now
+  > pay in
+    + signs you off
+    ! shift-over
+end branch
+> ask kit about fare
+> no
+  + He sits very still
+> ask kit about fare
+> ask kit about fare
+> wait
+> examine tin #kit-paid
+  + 30 pence
+> open doors
+> take tin
+> out
+> west
+> pay in #paid-in
+  + It's right
+  = the waybill is settled
+  ! shift-over

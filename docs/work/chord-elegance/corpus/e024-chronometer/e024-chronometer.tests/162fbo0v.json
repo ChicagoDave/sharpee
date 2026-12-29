@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "never been taught what to do with it"
+        ]
+      },
+      "command": "take sight",
+      "id": "4xeh9qe7",
+      "type": "turn"
+    }
+  ],
+  "id": "162fbo0v",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,350 @@
+opening
+  + You are the track inspector
+  + Concourse
+> read diagram
+  + nothing between
+> east
+> north #controller-room
+  + we do not discuss mile four
+> look #nils-speaks
+  + on the old handle in the Relay Room
+> ask controller about vesper street #cut-off
+  + before you get to the verb
+branch early report
+  > ask controller about the crack #no-place
+    + Tell me the place
+end branch
+> south
+> south
+> take flat battery
+> x handlamp
+  + not lit
+> put charged battery in handlamp
+> turn on handlamp
+  = the handlamp is lit
+> read fault book
+  + NO SUCH PLACE
+> north
+> west
+> south
+> enter train
+  + before you have found a seat
+> ask ferhat about the wave #cramp
+  + Cramp
+> ask ferhat about stopping #no-stop
+  + Not without a red signal
+branch quiet carriage
+  > wait
+  > wait
+  > wait
+  > wait
+end branch
+branch signal clear
+  > push bell
+  > wait #waved-past
+    + tiles going by, not tunnel
+  > wait #went-by
+    + stops at Harbour Cross
+end branch
+> out
+> north
+> east
+> east
+> turn handle #handle-red
+  + turns red
+  = the signal handle is danger
+> west
+> west
+> south
+> enter train
+  + "Two on the bell,"
+> push bell
+> wait
+> wait #held
+  + stops at Signal Fifty-One
+> out #got-down
+  + shining red
+  = ines-tollary.location = signal-fifty-one
+branch no lamp
+  > take charged battery
+    + stays where it is
+  > empty handlamp
+  > turn off handlamp
+  > west #shins
+    + bark both shins
+end branch
+> west #tunnel-lit
+  + ribs of iron
+  = the handlamp is lit
+> west
+  + There is a train about
+> listen #singing-in-refuge
+  + The rail is singing
+> north #blown-back
+  + puts you back in the refuge
+> wait
+> wait
+> wait
+> wait
+> listen #wall-in-refuge
+  + a train in the
+> north #on-the-track
+  + This is no place to wait
+branch stood still
+  > wait
+  > wait
+  > wait #killed
+    + You had two warnings
+    ! struck
+end branch
+> north #crossed
+  + VESPER STREET
+  = ines-tollary.location = vesper-street-platform
+> read sign
+> take ticket
+> west
+  + Colette
+> x colette
+  + the bench between herself and you
+> ask colette about crack #guarded
+  + orange coat
+> take lantern #lantern-refused
+  + "No," she says
+> give ticket to colette
+  + You get it back
+> tell colette about reporting #colder
+  + no such place on it by morning
+  = Colette is cold
+> ask colette about station
+  + You know the way out
+> east
+> north
+> open gate #locked
+  + locked
+> south
+> south
+> south
+> south
+> look
+> east
+> east
+> enter train
+> ask ferhat about the wave #confession
+  + Nine years
+  = Ferhat is owned-up
+> push bell
+> wait
+> wait
+> out
+> north
+> take tea
+> drink tea
+  + You had yours at midnight
+branch tea to the wrong man
+  > south
+  > enter train
+  > give tea to ferhat
+  > out
+  > north
+  > look #another-cup
+    + cup of tea
+end branch
+> south
+> enter train
+> push bell
+> wait
+> wait
+> out
+> north
+> east
+> down
+> down
+> ask dot about keys #no-evidence
+  + a place I've no evidence of
+> show ticket to dot #dot-has-ticket
+  + Dot stops humming
+  = Dot is searching
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait #ledger-found
+  + Filed under Lost Umbrellas
+> read ledger
+  + VS 7 is now C 212
+> ask dot about keys
+  + Three, seven or twelve
+branch wrong key
+  > three #three-lent
+    + Dot goes to the cage
+  > ask dot about keys
+  > seven #one-at-a-time
+    + One out, one in
+  > give three key to dot #three-back
+    + its own hook
+  > ask dot about keys
+  > three
+  > up
+  > up
+  > west
+  > south
+  > enter train
+  > push bell
+  > wait
+  > wait
+  > out
+  > west
+  > west
+  > wait
+  > wait
+  > wait
+  > north
+  > north
+  > north
+  > unlock gate with three key #wrong-in-lock
+    + key
+  > open gate
+end branch
+> seven #seven-lent
+  + Dot goes to the cage
+> read seven key
+  + VS 7
+> up
+> up
+> west
+> south
+> enter train
+> push bell
+> wait
+> wait
+> out
+> west
+> west
+> north
+> north
+> west
+> give tea to colette #tea-given
+  + "When the rail sings. Not the wall. The rail."
+  = Colette is warm
+> x colette
+> ask colette about crack
+  + nineteen reports
+> ask colette about reporting
+  + write the name first
+> x pencil lines
+> i
+> east
+> look
+> north
+> unlock gate with seven key #gate-unlocked
+  = the lattice gate is unlocked
+> open gate
+> north
+> x clock
+> east
+> take penny
+> west
+> up
+> down
+> west
+> open desk
+> take order #order-found
+  + order
+> read order
+  + IN THE CARE OF THE RAILWAY
+branch no fault yet
+  > east
+  > south
+  > south
+  > south
+  > south
+  > south
+  > south
+  > south
+  > east
+  > east
+  > enter train
+  > push bell
+  > wait
+  > wait
+  > out
+  > enter train
+  > push bell
+  > wait
+  > wait
+  > out
+  > north
+  > east
+  > north
+  > show order to controller #place-not-a-fault
+    + But a place is not a fault
+    = the story is running
+  > give order to controller
+  > i #still-have-order
+    + closure order
+end branch
+> east
+> south
+> south
+> east
+> x crack
+  + still growing
+> wave lantern #too-late
+  + bang you feel in your teeth
+> swing lantern #swung-at-nothing
+  + empty tunnel
+> wait
+> wait
+> listen #wall-at-end
+  + train in the
+> swing lantern #swung-at-wall
+  + never on this track
+  = the story is running
+> wait
+> listen #rail-at-end
+  + The rail is singing
+> swing lantern #train-halted
+  + scream of brakes
+  = the story is halted
+> swing lantern
+> listen
+> look
+> x ballast train
+> west
+> west
+> ask colette about the trains
+> east
+> south
+> south
+> east
+> east
+> enter train
+> ask ferhat about the wave
+> push bell
+> wait
+> wait
+> out
+> enter train
+> push bell
+> wait
+> wait
+> out
+> north
+> east
+> north #back-to-controller
+> look at panel
+> x tape
+branch told on her
+  > tell controller about colette #told
+    + writes it down
+    = the controller is told
+  > show order to controller #won-without-her
+    + ONE PERSON TO BE REMOVED
+    ! back-on-the-map-without-her
+end branch
+> show order to controller #won
+  + peels off the brown tape
+  = the story is halted
+  ! back-on-the-map

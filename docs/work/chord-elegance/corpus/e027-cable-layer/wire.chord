@@ -1,0 +1,122 @@
+## The Testing Room: what the line says, and the last signal.
+
+define pronouns operator
+  subject they
+  object them
+  possessive their
+  possessive-pronoun theirs
+  reflexive themself
+end pronouns
+
+create the shore operator aka operator
+  a person
+  pronouns operator
+
+  Two thousand miles away, and known to you only as a touch on a key.
+
+create the sounder aka clicks, clicking
+  a thing, singular, scenery
+  in the Testing Room
+  states: unread, heard
+
+  A brass arm over a brass post. When a signal comes, the arm clicks against the post, and a good ear can read it.
+
+  on the player listening
+    phrase lively-clicks when laying
+    phrase leaking-clicks when silent
+    phrase line-is-cut when line-in-two
+    phrase lively-clicks when spliced
+  end on
+
+  after the player listening
+    change the sounder to heard when silent
+  end after
+
+define condition line-in-two: hauled or named
+
+create the cable's end aka cable, wire, table
+  a thing, singular of cables' ends, scenery
+  in the Testing Room
+
+  Two thousand miles, less what is still in the tank, and it finishes here in a brass screw.
+
+create the galvanometer aka spot of light, needle, scale, spot
+  a thing, singular, scenery
+  in the Testing Room
+
+  A mirror on a silk thread, and a spot of light that moves when the smallest current does.
+
+  phrase detail while silent:
+    The spot has swung clean off the right-hand end of the scale. The current is going out, and too much of it.
+  phrase detail while line-in-two:
+    The spot lies dead on zero. There is nothing on the end of the wire but air.
+  phrase detail while spliced:
+    The spot stands just where it ought to.
+
+create the telegraph key aka key
+  a thing, singular, scenery
+  in the Testing Room
+
+  A black knob on a brass lever, worn to the shape of a finger. To send a signal, press it.
+
+  on the player pushing
+    refuse when silent: key-into-leak
+    refuse when line-in-two: key-into-nothing
+    refuse when laying: key-not-now
+    win cable-speaks
+  end on
+
+create the slate aka log, log of faults
+  a thing, singular, scenery, readable
+  in the Testing Room
+
+  Miss Farrow keeps the log of faults here, in chalk, and in a hand like print. It is there to be read.
+
+  on the player reading
+    phrase slate-text
+  end on
+
+  phrase slate-text:
+    FIRST FAULT: MONDAY, MIDDLE WATCH.{br}SECOND FAULT: WEDNESDAY, FORENOON WATCH.{br}THIRD FAULT: TODAY, MORNING WATCH.
+
+create the printed card aka card
+  a thing, singular, scenery, readable
+  in the Instrument Store
+
+  A square of card, printed in capitals, and meant to be read.
+
+  on the player reading
+    phrase printed-text
+  end on
+
+  phrase printed-text:
+    TO TELL ONE FAULT FROM ANOTHER.{br}A BREAK: THE SOUNDER IS QUITE SILENT, AND THE SPOT RESTS AT ZERO.{br}A LEAK: THE CLICKS ARE FAINT AND RUN TOGETHER, AND THE SPOT SWINGS TOO FAR.
+
+define action signalling
+  grammar
+    send [a] signal or message
+    signal [the] shore
+    tap or press [the] key
+  the player must be in the Testing Room: no-key-here
+  refuse when silent: key-into-leak
+  refuse when line-in-two: key-into-nothing
+  refuse when laying: key-not-now
+  win cable-speaks
+
+define phrases en-US
+  lively-clicks:
+    The sounder ticks along, sharp and even. Somebody on shore has a light, quick hand.
+  leaking-clicks:
+    You hold your breath. There are clicks, but faint ones, and they run together like wet ink. Something is getting through, and most of it is going somewhere else.
+  line-is-cut:
+    Nothing at all. The cable is cut, and the other end of it is hanging from a buoy.
+  key-into-leak:
+    You press, and the current runs away into the sea. Nothing answers.
+  key-into-nothing:
+    You press. The wire ends on a bench two rooms away, so nobody hears.
+  key-not-now:
+    Miss Farrow is halfway through the noon test, and moves your hand off the key without looking up.
+  no-key-here:
+    The only key is in the Testing Room.
+  cable-speaks:
+    You press the key: long, short, long, and then your ship's name. Miss Farrow shades the lamp with her hand. The spot of light lies still.{br}{br}Then it moves. It moves left and right and left again, clean as writing, and the sounder begins to speak. CONSTANT ANNE. WE HAVE YOU. WE THOUGHT WE HAD LOST YOU. GO ON.{br}{br}"There they are," says Miss Farrow. She writes it down, with the hour, and turns the page so that you can sign it. Over your head the engines take up their beat, and the drum begins to turn.

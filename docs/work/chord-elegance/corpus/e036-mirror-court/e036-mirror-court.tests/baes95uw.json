@@ -1,0 +1,111 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "your own voice"
+        ]
+      },
+      "command": "listen",
+      "id": "3bihs26k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "looks up at the grille"
+        ]
+      },
+      "command": "give oath to queen",
+      "id": "54nha138",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "takes your arm"
+        ],
+        "states": [
+          "the queen is coming"
+        ]
+      },
+      "command": "invite queen",
+      "id": "5dr83g5n",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2r469uk4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give oath to queen",
+      "id": "xz3lc6sf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "qb7mplwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "kdsq4ehf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1eq5eag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There I am"
+        ]
+      },
+      "command": "give oath to queen",
+      "ending": "oath-spoken",
+      "id": "35vxsbs5",
+      "type": "turn"
+    }
+  ],
+  "id": "baes95uw",
+  "ordinal": 0,
+  "parent": "4lmv55wk"
+}

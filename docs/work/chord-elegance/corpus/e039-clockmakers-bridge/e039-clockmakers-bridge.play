@@ -1,0 +1,615 @@
+opening
+  + BRIDGE STUCK HALF UP
+> look
+  + ambulance wagon is drawn up
+> x stone bottle
+  + cold as a doorstep
+> take bottle
+  + take the stone bottle
+> ask penrose about stethoscope
+  + brings that boy's bottle back hot
+> give bottle to penrose #bottle-cold
+  + It is no use to him cold
+> east #meet-sallow
+  + stuck at ten past six
+> wait
+  + It will be the old wheels
+> x sallow
+  + very clean collar
+  + Thirty years I have kept this bridge
+> wait
+  + no need for you to trouble with the pit
+> wait #cut-in
+  + Never mind the wheels
+  + I am Dr Penrose,
+branch shamed in company
+  > accuse sallow #shamed
+    + his mouth shuts like a till
+    = Mr Sallow is stiff
+  > ask sallow about pit
+    + I have nothing to say to that
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+    = Mr Sallow is guarded
+end branch
+branch asked while held
+  > x sallow #mouth-open
+    + with the next word in it
+end branch
+branch asked for the held line
+  > talk to sallow #held-line
+    + Or it may be the damp
+end branch
+> wait
+  + Or it may be the damp
+> wait
+  + turns toward his office
+branch odd tries
+  > south
+  > east
+  > give spanner to edie
+    + want that yourself
+  > give bottle to edie
+    + not wanted here
+  > give telegram to edie
+  > i
+  > ask edie about ticket
+    + What ticket?
+  > ask edie about pit
+  > east
+  > down
+    + pitch dark
+  > look
+  > down
+  > up
+  > up
+  > west
+  > west
+  > south
+  > x roof
+    + slow drip
+  > take iron block
+  > north
+  > north
+  > attack sallow
+  > west
+  > give iron block to boy
+  > wait
+  > wait
+  > east
+  > east
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > climb ladder
+  > down
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > x river
+    + half of it salt
+end branch
+branch straight to the lever
+  > east
+  > x leaf
+    + too low for a mast
+  > up
+  > pull lever #no-steam
+    + no steam in the pipes
+end branch
+> ask sallow about bridge
+  + Every part drives the next one
+> west
+> wait
+> wait
+> wait
+> wait
+  + gone cold
+> talk to penrose
+  + stone cold
+> ask penrose about sallow
+  + they have not
+> east
+> south
+> west
+> take lantern
+> take small wheel
+> north
+> take new brass
+> south
+> east
+> southwest
+> take bucket
+> fill bucket
+  + leaves a rim of salt
+branch the river in the boiler
+  > northeast
+  > fill bucket from butt #mixed-water
+    + still tastes of salt
+    = the bucket is brackish
+  > south
+  > take steam coal
+  > north
+  > east
+  > put steam coal in firebox
+  > pour bucket into tank
+    + a salty scum rises
+  > light firebox #foamed
+    + You've given her the
+    = the boiler is foaming
+  > x gauge
+    + leaps to sixty
+  > wait
+    + Again
+    = the boiler is idle
+end branch
+> northeast
+> pour out bucket
+  + on the ground
+> fill bucket from butt
+  + sweet rainwater
+> south
+> take slack
+> take steam coal
+> north
+> east
+> talk to edie
+  + You'll be the fitter
+> ask edie about clock
+  + somebody who can light a fire
+> light firebox
+  + With what in it?
+> put slack in firebox
+> light firebox
+  + Not with a dry tank!
+> pour water into tank
+  + rainwater into the feed tank
+branch slack in the fire
+  > light fire with match #smothered
+    + Wet slack!
+    = the boiler is smothered
+  > x gauge
+    + stuck at ten
+  > wait
+    + rakes out the fire
+    = the boiler is idle
+  > west
+  > south
+  > look
+    + shovelful of slack
+end branch
+> take slack
+> put steam coal in firebox
+> light fire
+  + catches along one edge
+> x gauge
+  + The needle is climbing
+> wait
+> wait
+> wait #steam-up
+  + Steam!
+  = the boiler is steaming
+> fill bottle
+  + under the brass cock
+> ask edie about clock
+  + The clock in Sallow's parlour stopped
+> ask edie about knock
+  + Did you hear it, or are you guessing?
+branch claims too much
+  > i heard it #false-claim
+    + You never did
+end branch
+> guessing
+  + that's honest
+> east
+> read plate
+  + must turn AGAINST the engine
+> open valve
+  + the long shaft begins to turn
+  = the steam valve is open
+branch the lever before the train
+  > west
+  > west
+  > north
+  > east
+  > up
+  > pull lever #no-train
+    + a gap in
+end branch
+branch the lever before the bearing
+  > close valve
+  > west
+  > west
+  > north
+  > north
+  > up
+  > open clock
+  > take brass wheel
+  > down
+  > south
+  > south
+  > east
+  > east
+  > up
+  > put brass wheel on frame
+  > put small wheel on frame
+    + Tooth finds tooth
+  > down
+  > open valve
+  > west
+  > west
+  > north
+  > east
+  > up
+  > push lever #knocking
+    + will not take the load
+end branch
+> light lantern
+> down
+  + A long needle
+> east
+> look
+  + the noise is enormous
+> listen
+  + one great roar
+> listen to west bearing #bare-ears
+  + Your bare ears cannot tell
+> west
+> up
+> west
+> west
+> north
+> west
+> give bottle to penrose
+  + hangs her stethoscope round your neck
+> talk to penrose
+  + my stethoscope
+> east
+> south
+> east
+> east
+> down
+> east
+> listen to bearing with stethoscope
+  + a cat that has been fed
+> east
+> listen to middle bearing
+  + squeals, high and thin
+> east
+> listen to east bearing #heard-the-knock
+  + it knocks
+branch she can tell who listened
+  > west
+  > west
+  > west
+  > up
+  > west
+  > ask edie about knock
+  > heard
+    + better ears than most
+end branch
+> put new brass in east bearing #too-soon
+  + Not while the shaft is turning
+> north
+> south
+> west
+> west
+> west
+> up
+> close valve
+  + The flywheel slows
+> down
+> east
+> fit new brass to west bearing #wrong-bearing
+  + There was nothing wrong with it
+> listen to west bearing
+> east
+> east
+> fit new brass to east bearing #bearing-fixed
+  + burnt blue
+  = new brass.location = east bearing
+> take new brass
+  + It is bolted in now
+> west
+> west
+> west
+> up
+> open valve
+> down
+> east
+> east
+> listen to middle bearing
+> east
+> listen to east bearing
+  + low and even as the day it was made
+> north
+> south
+> west
+> west
+> west
+> x needle #needle-light
+  + 0 pounds loaded
+> up
+> close valve
+> up
+> put big wheel on frame #big-wheel
+  + fills the gap in one
+> turn crank #crank-backward
+  + the same way as the engine's
+branch the lever the wrong way round
+  > down
+  > open valve
+  > west
+  > west
+  > north
+  > east
+  > up
+  > pull lever #wrong-way
+    + moves the wrong way
+end branch
+> put small wheel on frame
+  + takes up the whole gap
+> take big wheel
+> put small wheel on frame
+  + not there
+> turn crank #crank-short
+  + does not reach
+> drop big wheel
+> down
+> west
+> west
+> north
+> north
+> ask sallow about pit
+  + too quickly
+branch let him keep his dignity
+  > that you helped
+    + I should like that to be so
+    = Mr Sallow is softened
+  > ask sallow about pit
+    + still say that I helped you
+  > yes
+  > ask sallow about wheel #dignity
+    + It is in my clock
+    = Mr Sallow is confessed
+end branch
+> the truth
+  + Of course you must
+> accuse sallow
+  + You had better see to
+> x sallow
+  + cuff button
+> ask sallow about wheel #asked-about-wheel
+  + fallen in the river
+> ask sallow about clock
+  + Clocks do
+> up
+> x clock
+  + greasy thumbprint
+> open clock
+  + on a loop of string
+> take brass wheel #wheel-found
+  + take the brass wheel
+  = brass wheel.location = fitter
+branch nobody told
+  > down
+  > south
+  > south
+  > west
+  > take anvil
+  > east
+  > east
+  > east
+  > up
+  > put brass wheel on frame
+  > down
+  > open valve
+  > down
+  > down
+  > put anvil in trimming box
+  > up
+  > x needle
+    + 70 pounds loaded
+  > up
+  > west
+  > west
+  > north
+  > west
+  > south
+  > take kerbstone
+  > north
+  > east
+  > south
+  > east
+  > east
+  > down
+  > down
+  > put kerbstone in trimming box
+  > up
+  > x needle #other-hundred
+    + exactly to LEVEL
+  > up
+  > west
+  > west
+  > north
+  > east
+  > up
+  > push lever #wagon-first
+    + meets the far bank
+    = the story is wagon-through
+  > down
+    + The leaf lies flat
+  > up
+  > push lever
+    + PULL to raise
+  > pull lever #silent
+    + slides through with every porthole
+    + his parlour is dark
+    ! bridge-silent
+end branch
+> down
+> south
+> west
+> south
+> read ticket
+  + fourteen shillings
+> north
+> east
+> north
+> give ticket to sallow
+  + You could show it
+> show ticket to sallow #confession
+  + I am glad to have it said
+  = Mr Sallow is confessed
+> ask sallow about report
+  + What will you put in it?
+> that you helped
+  + Late, but I told you
+> x sallow
+  + ten years younger
+> show ticket to sallow
+> accuse sallow
+  + accused himself already
+> south
+> south
+> east
+> show ticket to edie
+  + The old fool
+> ask edie about sallow
+  + He sold her iron
+> east
+> up
+> put brass wheel on frame #train-built
+  + Tooth finds tooth
+  = brass wheel.location = gear frame
+> turn crank
+  + sweet as a watch
+> x frame
+  + Two small wheels
+> down
+> west
+> west
+> south
+> take iron block
+> north
+> north
+> east
+> up
+> x label
+  + PULL to raise
+> pull lever
+  + The engine is stopped
+> down
+> down
+> east
+> talk to tarn
+  + Tell me straight
+> tell tarn about bridge
+  + We'll hold on
+  = Mr Tarn is patient
+> west
+> south
+> south
+> take lead
+  + One of those at a time
+> drop iron block
+> take lead
+> north
+> north
+> up
+> west
+> south
+> east
+> east
+> open valve
+> down
+> down
+> put lead in trimming box
+> x trimming box
+> up
+> x needle
+  + 60 pounds loaded
+> up
+> west
+> west
+> north
+> east
+> up
+> pull lever #lever-light
+  + too heavy for its
+branch far too much
+  > down
+  > west
+  > south
+  > west
+  > take anvil
+  > east
+  > east
+  > east
+  > down
+  > down
+  > put anvil in trimming box
+  > up
+  > x needle
+    + pointing to HEAVY
+  > up
+  > west
+  > west
+  > north
+  > east
+  > up
+  > pull lever #lever-heavy
+    + more in the pit than
+end branch
+> down
+> down
+> south
+> south
+> take iron block
+> north
+> north
+> up
+> west
+> south
+> east
+> east
+> down
+> down
+> put iron block in trimming box
+> up
+> x needle #balanced
+  + exactly to LEVEL
+  = lead pig.location = trimming box
+> up
+> west
+> west
+> north
+> east
+> up
+> pull lever #ship-first
+  + it stands on end
+  = the story is ship-through
+  - up already
+> pull lever
+  + PUSH to lower
+> down
+> down
+> look
+> east
+> look
+> x ship
+> west
+> up
+> up
+> push lever #won
+  + sitting up to watch the wheels
+  + you can hear a
+  ! bridge-honest

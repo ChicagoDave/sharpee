@@ -1,0 +1,99 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "raining in there"
+        ],
+        "states": [
+          "the rain jar is rainy"
+        ]
+      },
+      "command": "put jar on rack",
+      "id": "16k086d0",
+      "type": "turn"
+    },
+    {
+      "command": "take jar",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Any warmer"
+        ]
+      },
+      "command": "warm jar",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cold up here"
+        ]
+      },
+      "command": "north",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "inkwell a little tighter"
+        ]
+      },
+      "command": "west",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Can you?"
+        ],
+        "states": [
+          "the recall form is blank"
+        ]
+      },
+      "command": "give form to hale",
+      "id": "5q0wgpqy",
+      "type": "turn"
+    }
+  ],
+  "id": "1d4iyrf5",
+  "ordinal": 0,
+  "parent": "196y3u2u"
+}

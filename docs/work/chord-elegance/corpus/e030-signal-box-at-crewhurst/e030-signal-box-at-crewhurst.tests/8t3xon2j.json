@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "command": "n",
+      "id": "1smvi64g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "3yp48jol",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "2bhdpodw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3x8s6mc8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "3xihjt12",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "4l4gppeb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "reads the label through twice"
+        ]
+      },
+      "command": "z",
+      "id": "59yhoxvj",
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "64o1s078",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "3q9meoil",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1eie3y3e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "7g9h0ysb",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "8t3xon2j",
+  "ordinal": 1,
+  "parent": "5ni7dfcv"
+}

@@ -1,0 +1,55 @@
+{
+  "cards": [
+    {
+      "command": "look",
+      "id": "3yt0vita",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lindgren about the wedge",
+      "id": "35qhp777",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lindgren about the lease",
+      "id": "5r1t7vuw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lindgren about the trunk",
+      "id": "4qmyuaec",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lindgren about tea",
+      "id": "2k6lf71g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lindgren about the lift",
+      "id": "3z3kvxv0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open wardrobe",
+      "id": "2vqx56kl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter wardrobe",
+      "id": "14covd8h",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "9j9pzjmi",
+  "ordinal": 1,
+  "parent": "61dmo9le"
+}

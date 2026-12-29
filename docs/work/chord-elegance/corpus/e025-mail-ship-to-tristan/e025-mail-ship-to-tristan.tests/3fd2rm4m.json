@@ -1,0 +1,157 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Headman's House"
+        ]
+      },
+      "command": "northeast",
+      "id": "2fheu979",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Sit in the chair"
+        ]
+      },
+      "command": "talk to enoch",
+      "id": "hxdk8l7k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "All sixty-one"
+        ]
+      },
+      "command": "ask enoch about the beach",
+      "id": "3clmakm4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never came up the cliff"
+        ]
+      },
+      "command": "ask enoch about the company",
+      "id": "5k9b3edl",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Settlement"
+        ]
+      },
+      "command": "southwest",
+      "id": "5f9gx55t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Rook House"
+        ]
+      },
+      "command": "west",
+      "id": "3h28cm74",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "aired this week"
+        ]
+      },
+      "command": "x bed",
+      "id": "49vixsel",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Potato Walls"
+        ]
+      },
+      "command": "west",
+      "id": "1bpgutcd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Rook House"
+        ]
+      },
+      "command": "east",
+      "id": "177vem8v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Settlement"
+        ]
+      },
+      "command": "east",
+      "id": "5y06lok6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Chapel"
+        ]
+      },
+      "command": "north",
+      "id": "4q8riipv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "PETER ROOK"
+        ]
+      },
+      "command": "x board",
+      "id": "5bd5bwg0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Burial Ground"
+        ]
+      },
+      "command": "north",
+      "id": "3k665jer",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ships' planking"
+        ]
+      },
+      "command": "x markers",
+      "id": "2ljkb0z2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "can't see any such thing"
+        ]
+      },
+      "command": "x sand",
+      "id": "20a8crxl",
+      "type": "turn"
+    }
+  ],
+  "id": "3fd2rm4m",
+  "ordinal": 1,
+  "parent": "2dggasvn"
+}

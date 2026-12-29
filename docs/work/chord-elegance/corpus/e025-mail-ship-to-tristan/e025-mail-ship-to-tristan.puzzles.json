@@ -1,0 +1,13 @@
+{
+  "ending": "mail-delivered",
+  "puzzles": [
+    { "id": "p1", "title": "Raise the Cape in its half hour", "mechanism": "timed", "solve": "cape-told", "wrong": ["too-early", "too-late"] },
+    { "id": "p2", "title": "Find the letter by weight and postmark", "mechanism": "evidence", "solve": "letter-found", "wrong": ["wrong-letter", "right-mark-wrong-weight", "right-weight-wrong-mark"] },
+    { "id": "p3", "title": "Trim the ketch with the mailbags", "mechanism": "weight-and-balance", "solve": "trimmed", "wrong": ["nose-heavy", "nose-light"] },
+    { "id": "p4", "title": "Put her about", "mechanism": "vehicle", "solve": "about", "wrong": ["no-hand-forward"] },
+    { "id": "p5", "title": "Get Penhallow's own name", "mechanism": "persuasion", "solve": "name-given", "wrong": ["false-name", "no-reason", "form-refused"] }
+  ],
+  "derivedFailures": [
+    { "label": "Agnes Rook · topic ruth · answers agnes-one-moment", "entry": "F22" }
+  ]
+}

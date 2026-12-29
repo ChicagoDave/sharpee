@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "wear glove",
+      "id": "1cazxapn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give glove to corvin",
+      "id": "4r1kud8q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "i",
+      "id": "3spkh8d5",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2m581k0y",
+  "ordinal": 1,
+  "parent": "2gkssw4r"
+}

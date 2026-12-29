@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "44wjvp3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only a voice"
+        ]
+      },
+      "command": "give sentence to ninian",
+      "id": "31znmne2",
+      "type": "turn"
+    }
+  ],
+  "id": "275ac41m",
+  "ordinal": 3,
+  "parent": "5kx6hjru"
+}

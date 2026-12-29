@@ -1,0 +1,306 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "11z45omf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1c37o2mq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5jiwgvpx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5s8r90te",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take anvil",
+      "id": "3cpkxxj0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "67f6dx65",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3tvo4pbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "34eq949q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5dnn4enp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put brass wheel on frame",
+      "id": "5g6qkfa2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "568dmdjf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open valve",
+      "id": "2or0oxja",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5wl3qfh3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3qyrrnk1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put anvil in trimming box",
+      "id": "58ktcxem",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1dk8jhu4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "70 pounds loaded"
+        ]
+      },
+      "command": "x needle",
+      "id": "2xv6nr7c",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2r8uk9jd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "55fq063b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5uavn7xx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2v55lfr5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5st05fol",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4ewtbetr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take kerbstone",
+      "id": "4k7kchcq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1eb62idg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "45j2szwi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4b05aobe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1ej2fpm8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5qvfw7hc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4nttlde4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5wfb9vnw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put kerbstone in trimming box",
+      "id": "b918bjhv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3ocdbzc2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "exactly to LEVEL"
+        ]
+      },
+      "command": "x needle",
+      "id": "2kv6sejz",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4djujpeq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5al3pytx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "qyf3t8u8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "7yxy5kyx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "24x1okyi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4vmfzi13",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "meets the far bank"
+        ],
+        "states": [
+          "the story is wagon-through"
+        ]
+      },
+      "command": "push lever",
+      "id": "6sn0ewat",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The leaf lies flat"
+        ]
+      },
+      "command": "down",
+      "id": "23htaj3i",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1obvoy6e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "PULL to raise"
+        ]
+      },
+      "command": "push lever",
+      "id": "606859x5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "slides through with every porthole",
+          "his parlour is dark"
+        ]
+      },
+      "command": "pull lever",
+      "ending": "bridge-silent",
+      "id": "29arg8ns",
+      "type": "turn"
+    }
+  ],
+  "id": "1cdkn1od",
+  "ordinal": 1,
+  "parent": "3s8chna0"
+}

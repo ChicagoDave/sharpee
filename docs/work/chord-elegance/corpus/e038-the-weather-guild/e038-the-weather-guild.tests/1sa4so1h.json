@@ -1,0 +1,165 @@
+{
+  "cards": [
+    {
+      "command": "talk to hale",
+      "id": "5qbrhwyn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There was no mistake"
+        ],
+        "states": [
+          "Hale is offended"
+        ]
+      },
+      "command": "ask hale about dials",
+      "id": "2ljqv8x0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not believe I am at leisure"
+        ],
+        "states": [
+          "the recall form is blank"
+        ]
+      },
+      "command": "give form to hale",
+      "id": "2dah879s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not discussing the wind"
+        ]
+      },
+      "command": "tell hale about wind",
+      "id": "2dc5w5v5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "handsomely said"
+        ],
+        "states": [
+          "Hale is guarded"
+        ]
+      },
+      "command": "sorry",
+      "id": "2f4salp9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Hale is offended"
+        ]
+      },
+      "command": "scold hale",
+      "id": "4rt0wvpb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "facing you again"
+        ],
+        "states": [
+          "Hale is guarded"
+        ]
+      },
+      "command": "praise hale",
+      "id": "4ui627ed",
+      "type": "turn"
+    },
+    {
+      "command": "praise hale",
+      "id": "67s94skh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show form to hale",
+      "id": "6241co87",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask hale about form",
+      "id": "3ivdueq2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to osk",
+      "id": "2s5j5cd1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask osk about hale",
+      "id": "5ylsfdzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask osk about ink",
+      "id": "2at11b62",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no free hand"
+        ]
+      },
+      "command": "give form to osk",
+      "id": "3tqgxlw8",
+      "type": "turn"
+    },
+    {
+      "command": "x spectacles",
+      "id": "3k9jjqow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x desk",
+      "id": "9vmg4nbu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x letters",
+      "id": "2kh72olj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "throw jar at hale",
+      "id": "3h5733i6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take jar",
+      "id": "2vneeipv",
+      "type": "turn"
+    }
+  ],
+  "id": "1sa4so1h",
+  "ordinal": 1,
+  "parent": "1d4iyrf5"
+}

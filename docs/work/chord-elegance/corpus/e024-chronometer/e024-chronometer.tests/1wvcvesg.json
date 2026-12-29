@@ -1,0 +1,165 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "put down something heavy"
+        ]
+      },
+      "command": "examine halloran",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ]
+      },
+      "command": "take pedometer",
+      "id": "5t2g8bre",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Galley"
+        ]
+      },
+      "command": "north",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "command": "take key and lantern",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "light lantern",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Surgeon's Cabin"
+        ]
+      },
+      "command": "south",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ask me when this room is level"
+        ]
+      },
+      "command": "ask bligh-cole about watch",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Whatever it is, no"
+        ]
+      },
+      "command": "give pencil case to bligh-cole",
+      "id": "4hn9g389",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There may be some in the bread room"
+        ]
+      },
+      "command": "ask bligh-cole about ginger",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock door with key",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bread Room"
+        ]
+      },
+      "command": "south",
+      "id": "39606u5z",
+      "type": "turn"
+    }
+  ],
+  "id": "1wvcvesg",
+  "ordinal": 0,
+  "parent": "13poufvn"
+}

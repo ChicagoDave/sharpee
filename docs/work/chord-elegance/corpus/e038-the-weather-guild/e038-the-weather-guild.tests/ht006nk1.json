@@ -1,0 +1,75 @@
+{
+  "cards": [
+    {
+      "command": "read handbook",
+      "id": "6d8k8mzp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "consult handbook about knots",
+      "id": "5l2ep0mf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "consult handbook about dials",
+      "id": "5lkuazpy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "consult handbook about forms",
+      "id": "6b25vqfm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "consult handbook about beacon",
+      "id": "3gjvgkh5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "consult handbook about soup",
+      "id": "4b91pp8r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing here to fill it with"
+        ]
+      },
+      "command": "fill jar",
+      "id": "5zsezk8n",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "63y9bdo5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The frog looks at you"
+        ]
+      },
+      "command": "fill jar with rain",
+      "id": "1jwpjokp",
+      "type": "turn"
+    },
+    {
+      "command": "x frog",
+      "id": "5l7bs1v2",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "ht006nk1",
+  "ordinal": 1,
+  "parent": "3mnbhhk0"
+}
