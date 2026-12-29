@@ -22,7 +22,7 @@ describe('isMessageCatalog', () => {
   it('accepts version 2, with and without an entry\'s name', () => {
     expect(isMessageCatalog(catalog)).toBe(true);
     const { alias: _alias, ...nameless } = catalog.messages[0];
-    expect(isMessageCatalog({ ...catalog, messages: [{ ...nameless, neverPrints: true }] })).toBe(true);
+    expect(isMessageCatalog({ ...catalog, messages: [nameless] })).toBe(true);
   });
 
   it('refuses version 1, and an entry with no contract', () => {

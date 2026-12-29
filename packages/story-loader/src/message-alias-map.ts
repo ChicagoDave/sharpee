@@ -8,8 +8,7 @@
  * `.story` or in `@sharpee/chord` (Interface Contract 3). It covers every
  * message `lang-en-us` registers, an action's or not (ADR-422 D7), and
  * `message-alias-map.test.ts` keeps it so (D5): a new message without an alias
- * fails the build. A message may go without a
- * name only when the package says it never prints.
+ * fails the build.
  *
  * Public interface: MESSAGE_ALIAS_TO_ACTION_ID, aliasToActionMessageId.
  * Owner context: @sharpee/story-loader (Chord-IR -> platform bindings).

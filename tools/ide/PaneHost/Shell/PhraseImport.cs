@@ -126,7 +126,7 @@ internal static class PhraseImport
                 else wants.Add(new PhraseImportWant(message, of, null));
                 continue;
             }
-            if (message.Alias is null) Skip("Sharpee never prints this phrase, so it cannot be overridden.");
+            if (message.Alias is null) Skip("This phrase has no name, so it cannot be overridden.");
             else if (of is not null && of.Texts.Count != 1) Skip("Your story’s override of it has several texts, and the file holds only one. Change it in the Language tab.");
             else if (of is { Conditional: true }) Skip("Your story’s override of it has a “while”, which the file does not hold. Change it in the Language tab.");
             else if ((of is null ? NewText(entry.Text).Refusal : OverrideSourceEdit.ChangeText(of, 0, entry.Text, source).Refusal) is { } refused) Skip(refused);

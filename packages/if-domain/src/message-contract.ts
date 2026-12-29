@@ -37,8 +37,6 @@ export interface PreviewVoice {
 export interface MessagePlace {
   group: string;
   section: string;
-  /** True for a message Sharpee does not print, so that an override of it would do nothing. */
-  neverPrints?: boolean;
 }
 
 /** The mark a language package gives a variable. There is no default. */

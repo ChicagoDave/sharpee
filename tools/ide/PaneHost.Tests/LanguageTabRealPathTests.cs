@@ -307,21 +307,18 @@ public sealed class LanguageTabRealPathTests : IDisposable
     // ── The filter, the sections and the jump ───────────────────────────────
 
     [Fact]
-    public Task the_filter_shows_every_phrase_as_one_that_prints_and_none_that_never_does() => WithTab(RealHost(), (_, tab) =>
+    public Task the_filter_shows_every_phrase_or_only_the_overridden_ones() => WithTab(RealHost(), (_, tab) =>
     {
-        var all = tab.Package!.Messages;
-        var never = all.Where(m => m.NeverPrints == true).Select(m => m.Id).ToArray();
-        Assert.Empty(never);
+        Assert.Equal(new[] { "All phrases", "Overridden phrases" }, tab.Filter.Items.Cast<string>());
+        OpenEverySection(tab);
+        Assert.Equal(tab.Package!.Messages.Select(m => m.Id), Of<LanguageRow.PackagePhrase>(tab).Select(row => row.Message.Id));
+        Assert.NotEmpty(Of<LanguageRow.StoryPhrase>(tab));
 
-        tab.Filter.SelectedIndex = (int)LanguageFilter.NeverPrints;
+        // This story overrides nothing.
+        tab.Filter.SelectedIndex = (int)LanguageFilter.Overridden;
         OpenEverySection(tab);
         Assert.Empty(Of<LanguageRow.PackagePhrase>(tab));
         Assert.Empty(Of<LanguageRow.StoryPhrase>(tab));
-
-        tab.Filter.SelectedIndex = (int)LanguageFilter.Prints;
-        OpenEverySection(tab);
-        Assert.Equal(all.Select(m => m.Id), Of<LanguageRow.PackagePhrase>(tab).Select(row => row.Message.Id));
-        Assert.DoesNotContain(Of<LanguageRow.PackagePhrase>(tab), row => row.Notes.Any(note => note.Contains("never prints")));
         return Task.CompletedTask;
     });
 

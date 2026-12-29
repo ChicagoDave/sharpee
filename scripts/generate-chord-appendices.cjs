@@ -535,7 +535,7 @@ ${table(['Preset', ...dimensions.map(([name]) => code(name))], presetRows)}`;
 /** Appendix F: every overridable message, grouped by action or by the start of its id, alias beside default text. */
 function buildAppendixF(catalog, chord, pin) {
   invariant(catalog.schemaVersion === 2, `\`sharpee messages\` printed schema ${catalog.schemaVersion}, and this script reads 2`);
-  // The command lists every message. One with no alias never prints, so a story cannot replace it.
+  // A story replaces a message by its alias, so one with no alias is left out.
   const messages = catalog.messages.filter((m) => m.alias !== undefined);
   const groups = new Map();
   for (const message of messages) {

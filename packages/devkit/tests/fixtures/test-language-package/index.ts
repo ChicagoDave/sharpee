@@ -26,7 +26,7 @@ const MESSAGES: Readonly<Record<string, TestMessage>> = {
   'suoni.passo': { name: 'suoni-passo', group: 'Suoni', section: 'Passi', text: 'Tap, tap.', variables: [] },
   'faro.apri.aperto': { name: 'apri-aperto', group: 'Fari', section: 'Apri', text: 'Aperto.', variables: [{ name: 'coso', kind: 'text', required: false }] },
   'faro.prendi.lista': { name: 'prendi-lista', group: 'Fari', section: 'Prendi', text: 'Ecco: {cosi}.', variables: [{ name: 'cosi', kind: 'list', required: true }] },
-  'suoni.muto': { group: 'Suoni', section: 'Passi', text: 'Sss.', variables: [], neverPrints: true },
+  'suoni.muto': { group: 'Suoni', section: 'Passi', text: 'Sss.', variables: [] },
 };
 const SAMPLES: Readonly<Record<string, string>> = { coso: 'lanterna', cosi: 'lanterna e zufolo' };
 
@@ -37,8 +37,8 @@ export const testLanguage: LanguageMessages = {
     languageName: 'Provese',
     getAllMessages: () => new Map(Object.entries(MESSAGES).map(([id, message]) => [id, message.text])),
     describeMessage: (id) => {
-      const { group, section, neverPrints } = MESSAGES[id];
-      return { group, section, ...(neverPrints ? { neverPrints } : {}) };
+      const { group, section } = MESSAGES[id];
+      return { group, section };
     },
     getPreviewVoices: () => [{ id: 'tu', label: 'Tu' }, { id: 'loro', label: 'Loro' }],
     getMessageVariables: (id) => MESSAGES[id].variables,

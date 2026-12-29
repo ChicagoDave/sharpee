@@ -181,7 +181,7 @@ export interface LanguageProvider {
   /**
    * Where a message belongs in a list of all of them.
    * @param id The message identifier
-   * @returns its group and section, and whether it never prints
+   * @returns its group and section
    */
   describeMessage?(id: string): MessagePlace;
 

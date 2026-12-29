@@ -2,8 +2,7 @@
  * message-alias-map.test.ts — ADR-255 D5 completeness pinning, widened by
  * ADR-422 D7 (AC-12). The override alias catalog must be a TOTAL BIJECTION with
  * the messages lang-en-us registers: every one has exactly one alias, and every
- * alias maps to a real id. Only a message the package says never prints may go
- * without one (R-3); any other new message without an alias fails the build.
+ * alias maps to a real id. A new message without an alias fails the build.
  * Also pins the chord names-side set (MESSAGE_OVERRIDE_ALIASES) equal to the
  * loader map's keys (Interface Contract 3: the two sides never drift).
  */
@@ -14,12 +13,12 @@ import { MESSAGE_ALIAS_TO_ACTION_ID, aliasToActionMessageId } from '../src/messa
 
 const language = new EnglishLanguageProvider();
 
-/** What is wrong between a package's messages and the names: the ids that print and have no name, and the names with no message. */
-function faults(registered: Iterable<string>, neverPrints = (id: string) => language.describeMessage(id).neverPrints === true): { unnamed: string[]; stale: string[] } {
+/** What is wrong between a package's messages and the names: the ids that have no name, and the names with no message. */
+function faults(registered: Iterable<string>): { unnamed: string[]; stale: string[] } {
   const live = new Set(registered);
   const named = new Set(Object.values(MESSAGE_ALIAS_TO_ACTION_ID));
   return {
-    unnamed: [...live].filter((id) => !named.has(id) && !neverPrints(id)),
+    unnamed: [...live].filter((id) => !named.has(id)),
     stale: [...named].filter((id) => !live.has(id)),
   };
 }
@@ -28,7 +27,7 @@ describe('every message lang-en-us registers has exactly one alias (ADR-255 D5, 
   const liveIds = [...language.getAllMessages().keys()];
   const mapIds = Object.values(MESSAGE_ALIAS_TO_ACTION_ID);
 
-  it('names every message but the ones that never print, and no message that is not there', () => {
+  it('names every message, and no message that is not there', () => {
     expect(liveIds.length).toBeGreaterThan(750);
     expect(faults(liveIds)).toEqual({ unnamed: [], stale: [] });
   });
@@ -36,12 +35,6 @@ describe('every message lang-en-us registers has exactly one alias (ADR-255 D5, 
   it('is told of a message added without a name, and of one taken away', () => {
     expect(faults([...liveIds, 'npc.waves']).unnamed).toEqual(['npc.waves']);
     expect(faults(liveIds.filter((id) => id !== 'platform.save_completed')).stale).toEqual(['platform.save_completed']);
-  });
-
-  it('is told of a message with no name that starts to print', () => {
-    const waves = [...liveIds, 'npc.waves'];
-    expect(faults(waves, (id) => id === 'npc.waves').unnamed).toEqual([]);
-    expect(faults(waves, () => false).unnamed).toEqual(['npc.waves']);
   });
 
   it('the mapping is injective — no two aliases share a platform id', () => {

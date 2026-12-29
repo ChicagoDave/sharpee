@@ -503,8 +503,8 @@ public sealed record MessageCatalogEntry
     public required string Id { get; init; }
 
     /// <summary>
-    /// The name a story overrides it by (`taking-taken`). Absent when it has none, because it
-    /// never prints.
+    /// The name a story overrides it by (`taking-taken`). Absent when the package gives it
+    /// none.
     /// </summary>
     [JsonPropertyName("alias")]
     public string? Alias { get; init; }
@@ -524,13 +524,6 @@ public sealed record MessageCatalogEntry
     /// <summary>The message's contract: what it is given, and what every text of it must use.</summary>
     [JsonPropertyName("variables")]
     public required IReadOnlyList<MessageVariable> Variables { get; init; }
-
-    /// <summary>
-    /// True when Sharpee does not print it, so that an override would do nothing. Present only
-    /// when true.
-    /// </summary>
-    [JsonPropertyName("neverPrints")]
-    public bool? NeverPrints { get; init; }
 }
 
 /// <summary>One variable of a message's contract.</summary>

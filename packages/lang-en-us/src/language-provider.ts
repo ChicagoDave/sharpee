@@ -566,7 +566,7 @@ export class EnglishLanguageProvider implements ParserLanguageProvider {
    * Where a message belongs in a list of all of them (ADR-422 D1).
    *
    * @param id The message identifier
-   * @returns its group and section, and whether Sharpee never prints it
+   * @returns its group and section
    * @throws when no group takes the id
    */
   describeMessage(id: string): MessagePlace {

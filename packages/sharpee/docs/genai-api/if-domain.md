@@ -578,7 +578,7 @@ export interface LanguageProvider {
     /**
      * Where a message belongs in a list of all of them.
      * @param id The message identifier
-     * @returns its group and section, and whether it never prints
+     * @returns its group and section
      */
     describeMessage?(id: string): MessagePlace;
     /** The voices a preview can be shown in; the first is the one to begin with. */
@@ -675,8 +675,6 @@ export interface PreviewVoice {
 export interface MessagePlace {
     group: string;
     section: string;
-    /** True for a message Sharpee does not print, so that an override of it would do nothing. */
-    neverPrints?: boolean;
 }
 /** The mark a language package gives a variable. There is no default. */
 export type MessageVariableMark = 'required' | 'optional';

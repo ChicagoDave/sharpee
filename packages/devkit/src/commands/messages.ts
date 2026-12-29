@@ -58,7 +58,7 @@ export function buildMessageCatalog({ language, names }: LanguageMessages): Mess
 
   const groups = new Map<string, Map<string, MessageCatalogEntry[]>>();
   for (const [id, template] of texts) {
-    const { group, section, neverPrints } = language.describeMessage(id);
+    const { group, section } = language.describeMessage(id);
     const alias = aliases.get(id);
     const sections = groups.get(group) ?? new Map<string, MessageCatalogEntry[]>();
     groups.set(group, sections);
@@ -69,7 +69,6 @@ export function buildMessageCatalog({ language, names }: LanguageMessages): Mess
       section,
       template,
       variables: [...language.getMessageVariables(id)],
-      ...(neverPrints ? { neverPrints } : {}),
     }]);
   }
 

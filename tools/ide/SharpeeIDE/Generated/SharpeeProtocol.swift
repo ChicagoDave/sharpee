@@ -286,8 +286,8 @@ struct MessageCatalog: Codable, Equatable, Sendable {
 struct MessageCatalogEntry: Codable, Equatable, Sendable {
     /// The message's id in the platform (`if.action.taking.taken`).
     let id: String
-    /// The name a story overrides it by (`taking-taken`). Absent when it has none, because
-    /// it never prints.
+    /// The name a story overrides it by (`taking-taken`). Absent when the package gives it
+    /// none.
     let alias: String?
     /// The group it is listed under (`Actions`).
     let group: String
@@ -297,9 +297,6 @@ struct MessageCatalogEntry: Codable, Equatable, Sendable {
     let template: String
     /// The message's contract: what it is given, and what every text of it must use.
     let variables: [MessageVariable]
-    /// True when Sharpee does not print it, so that an override would do nothing. Present
-    /// only when true.
-    let neverPrints: Bool?
 }
 
 /// One variable of a message's contract.

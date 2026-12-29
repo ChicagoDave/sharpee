@@ -1,6 +1,6 @@
 # Release note entries from the plan for issue 1049
 
-For the next release note. Phase 2 wrote the first entry; later phases add theirs.
+These entries are for the next release note.
 
 ## 275 phrase names are gone
 
@@ -56,5 +56,11 @@ Sharpee never printed these phrases, so an override of one did nothing. The name
 - INSERT COIN IN BOX prints `You insert the coin into the box.` (`inserting-inserted`). PUT COIN IN BOX still prints `putting-put-in`.
 - Getting off a supporter prints `You get off the bench.` (`exiting-exited-from`) instead of `You get out of the bench.`
 - NIBBLE, DEVOUR and MUNCH print a line of their own (`eating-nibbled`, `eating-devoured`, `eating-munched`) when no line about taste, servings or hunger applies.
-- In a story that uses combat, a blessed weapon that hits the undead says so after the blow (`attacking-combat-special-blessed-weapon`).
+- Spiritually blessed weapons announce hits against the undead (`attacking-combat-special-blessed-weapon`).
 - When someone other than the player is killed and drops what they carried, a line says so (`attacking-items-spilled`).
+
+## Chord Ava: the Language tab no longer marks phrases that never print
+
+Every phrase in the list now prints somewhere, so the note "Sharpee never prints this phrase" is gone. The menu of which phrases to list has two choices, "All phrases" and "Overridden phrases".
+
+When this ships, change the help page for the Language tab to match (`website/src/app/chord-writer/language/content.mdx`): take out the paragraph about the note, and two of the four choices in the menu.

@@ -278,7 +278,7 @@ describe('the messages of a language package, and a story\u2019s overrides (ADR-
   };
 
   it('carries each message with its place and its contract', () => {
-    expect(fieldsOf('MessageCatalogEntry')).toEqual(['id', 'alias', 'group', 'section', 'template', 'variables', 'neverPrints']);
+    expect(fieldsOf('MessageCatalogEntry')).toEqual(['id', 'alias', 'group', 'section', 'template', 'variables']);
     expect(fieldsOf('MessageVariable')).toEqual(['name', 'kind', 'required']);
   });
 

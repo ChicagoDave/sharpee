@@ -216,6 +216,8 @@ export interface MessageVariable {
 - **D7.** Of the 210 messages, 176 get a name. No code was found that prints the other 34, so they get none. The tab says so at each message that never prints, and lists the phrases that print and have the same words.
 - **D7, printing.** An override that cannot be printed gives way to the package's own text, with a warning in the log. The engine's own English sentences are removed.
 
+**Note on D7, 2026-12-28** (David, session ea0a61: "yes", to the rulings in `docs/work/archive/never-printed-messages/plan.md`; built in sessions ea0a61, b6721f and f2fa54, issue 1049). Every message the English package registers is printed by platform code. A message that no code prints is deleted, not listed. A closer search found 317 messages that nothing was known to print: 308 were deleted, eight now print, and one printed already. So every message has a name, and the package no longer says that a message never prints. The tab's note about such messages is gone, and so are the filter's two choices, "Phrases that print" and "Phrases that never print". This replaces the second D7 correction above, about the 34 messages with no name.
+
 ## Alternatives not taken
 
 - **Require every variable the package's text uses, or require none.** David: the contract marks each one (D11).

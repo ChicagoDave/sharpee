@@ -32,7 +32,7 @@ export const MESSAGE_CATALOG_SCHEMA_VERSION = 2 as const;
 export interface MessageCatalogEntry {
   /** The message's id in the platform (`if.action.taking.taken`). */
   id: string;
-  /** The name a story overrides it by (`taking-taken`). Absent when it has none, because it never prints. */
+  /** The name a story overrides it by (`taking-taken`). Absent when the package gives it none. */
   alias?: string;
   /** The group it is listed under (`Actions`). */
   group: string;
@@ -42,8 +42,6 @@ export interface MessageCatalogEntry {
   template: string;
   /** The message's contract: what it is given, and what every text of it must use. */
   variables: MessageVariable[];
-  /** True when Sharpee does not print it, so that an override would do nothing. Present only when true. */
-  neverPrints?: boolean;
 }
 
 /** Every message of a language package. */
@@ -114,7 +112,6 @@ function isEntry(value: unknown): boolean {
     isObject(value) &&
     [value.id, value.group, value.section, value.template].every((field) => typeof field === 'string') &&
     (value.alias === undefined || typeof value.alias === 'string') &&
-    (value.neverPrints === undefined || typeof value.neverPrints === 'boolean') &&
     Array.isArray(value.variables) &&
     value.variables.every(isVariable)
   );

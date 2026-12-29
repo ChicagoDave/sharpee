@@ -316,7 +316,7 @@ public sealed class LanguageTabEditRealPathTests : IDisposable
     [Fact]
     public Task a_required_variable_left_out_is_named() => WithScene(null, async scene =>
     {
-        var message = scene.Tab.Package!.Messages.First(m => m.Alias is not null && m.NeverPrints != true && m.Variables.Any(v => v.Required));
+        var message = scene.Tab.Package!.Messages.First(m => m.Alias is not null && m.Variables.Any(v => v.Required));
         await scene.Type(message.Alias!, "Nothing.");
         var required = message.Variables.First(v => v.Required).Name;
         Assert.Contains(scene.Under(message.Alias!), line => line.StartsWith("Every text must use:") && line.Contains(required));

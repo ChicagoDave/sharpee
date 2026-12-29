@@ -26,7 +26,11 @@ Patterns in `lang-en-us` action files are for **documentation/help**, not parsin
 
 **The rules that work out a singular or a plural for matching live there too** (`englishFormRules`, ADR-409 D2). The Chord compiler applies them once, when a story compiles, and refuses an ending they do not cover. They are not `pluralize` and `singularize`, which rendering and the lens use.
 
-**The parser's seat questions, its reply to an unknown verb and its scope refusals are templates here too** (`language-provider.ts`, core messages): `parser.error.unknownVerb`, `missingObject` (+ `.noVerb`), `missingIndirect` (+ `.noVerb`), and the three `scopeViolation.*` ids. Any other parse failure has no message of its own: the parser gives its code, and the engine prints a `core.*` message. The parser hands the engine an id and its bindings (`verb`, `noun`, `slot`); `{capitalize bare verb}` gives a capitalised word. The seat questions and the `scopeViolation.*` lines print through the phrase path, as an action's texts do. `unknownVerb` does not print yet: the command executor drops it, and a `core.*` message prints in its place, so it has no name in Chord. Every other message needs a hand-written name in `packages/story-loader/src/message-alias-map.ts`, an action's or not. `tests/parser-error-templates.test.ts` pins the wording.
+**The parser's seat questions, its reply to an unknown verb and its scope refusals are templates here too** (`language-provider.ts`, core messages): `parser.error.unknownVerb`, `missingObject` (+ `.noVerb`), `missingIndirect` (+ `.noVerb`), and the three `scopeViolation.*` ids. Any other parse failure has no message of its own: the parser gives its code, and the engine prints a `core.*` message. The parser hands the engine an id and its bindings (`verb`, `noun`, `slot`); `{capitalize bare verb}` gives a capitalised word. They all print through the phrase path, as an action's texts do. Every message needs a hand-written name in `packages/story-loader/src/message-alias-map.ts`, an action's or not. `tests/parser-error-templates.test.ts` pins the wording.
+
+## Every Message Prints (ADR-422 D7)
+
+**Every message this package registers is printed by platform code.** Add a message in the same change as the code that prints it. When the last code that prints a message goes, delete the message, with its contract line and its name. There is no list of messages that do not print.
 
 ## The Message Contract (ADR-422 D11)
 

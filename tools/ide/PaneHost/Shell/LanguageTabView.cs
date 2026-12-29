@@ -50,12 +50,6 @@ internal enum LanguageFilter
     /// <summary>The story's and all of the package's.</summary>
     All,
 
-    /// <summary>The package's that Sharpee prints.</summary>
-    Prints,
-
-    /// <summary>The package's that Sharpee never prints.</summary>
-    NeverPrints,
-
     /// <summary>The package's that the story overrides.</summary>
     Overridden,
 }
@@ -89,8 +83,7 @@ internal abstract record LanguageRow
     /// <summary>One of the package's phrases.</summary>
     /// <param name="Message">The message, as the package lists it.</param>
     /// <param name="Preview">How it reads in the voice picked; null until the package has said.</param>
-    /// <param name="SameWords">For a phrase that never prints, the names of those that print and have the same text.</param>
-    public sealed record PackagePhrase(MessageCatalogEntry Message, PhrasePreview? Preview, IReadOnlyList<string> SameWords) : LanguageRow
+    public sealed record PackagePhrase(MessageCatalogEntry Message, PhrasePreview? Preview) : LanguageRow
     {
         /// <summary>The story's override of it; null when the story has none.</summary>
         public ComposeOverride? Override { get; init; }
@@ -175,11 +168,6 @@ internal abstract record LanguageRow
                 }
                 if (Message.Template != Message.Template.Trim(' '))
                     notes.Add("This phrase starts or ends with a space. Chord drops that space, so an override prints without it.");
-                if (Message.NeverPrints == true)
-                {
-                    notes.Add("Sharpee never prints this phrase, so changing it would do nothing."
-                        + (SameWords.Count == 0 ? "" : $" Printed with the same words: {string.Join(", ", SameWords)}."));
-                }
                 return notes;
             }
         }
@@ -202,8 +190,6 @@ internal sealed class LanguageTabView : DockPanel
     private readonly ScrollViewer _scroll;
     private readonly HashSet<(string Group, string Section)> _open = new();
     private IReadOnlyDictionary<string, PhrasePreview> _previews = new Dictionary<string, PhrasePreview>();
-    /// <summary>For each message that never prints, the names of those that print and have the same text.</summary>
-    private IReadOnlyDictionary<string, IReadOnlyList<string>> _sameWords = new Dictionary<string, IReadOnlyList<string>>();
     private readonly AvaloniaList<LanguageRow> _rows = new();
     private PhraseBook? _story;
     private string? _noPackage;
@@ -260,7 +246,7 @@ internal sealed class LanguageTabView : DockPanel
         Search = new TextBox { PlaceholderText = "Find a phrase", MinHeight = 0, Padding = new Thickness(8, 4) };
         AutomationProperties.SetName(Search, "Find a phrase");
         Filter = Picker("Which phrases to list");
-        Filter.ItemsSource = new[] { "All phrases", "Phrases that print", "Phrases that never print", "Overridden phrases" };
+        Filter.ItemsSource = new[] { "All phrases", "Overridden phrases" };
         Filter.SelectedIndex = 0;
         Jump = Picker("Go to a group");
         Jump.PlaceholderText = "Go to…";
@@ -399,9 +385,6 @@ internal sealed class LanguageTabView : DockPanel
         Package = package;
         _noPackage = null;
         _previews = new Dictionary<string, PhrasePreview>();
-        var printed = package.Messages.Where(m => m.NeverPrints != true).ToLookup(m => m.Template, m => m.Alias ?? m.Id);
-        _sameWords = package.Messages.Where(m => m.NeverPrints == true)
-            .ToDictionary(m => m.Id, m => (IReadOnlyList<string>)printed[m.Template].ToArray());
         _filling = true;
         Voices.ItemsSource = package.Voices.Select(voice => voice.Label).ToArray();
         Voices.SelectedIndex = package.Voices.Count > 0 ? 0 : -1;
@@ -654,14 +637,8 @@ internal sealed class LanguageTabView : DockPanel
         }
 
         var listed = package.Messages
-            .Where(m => filter switch
-            {
-                LanguageFilter.All => true,
-                LanguageFilter.Overridden => m.Alias is { } alias && _overrides.ContainsKey(alias),
-                _ => (m.NeverPrints == true) == (filter == LanguageFilter.NeverPrints),
-            })
-            .Select(m => new LanguageRow.PackagePhrase(m, _previews.GetValueOrDefault(m.Id),
-                _sameWords.GetValueOrDefault(m.Id, Array.Empty<string>()))
+            .Where(m => filter == LanguageFilter.All || (m.Alias is { } alias && _overrides.ContainsKey(alias)))
+            .Select(m => new LanguageRow.PackagePhrase(m, _previews.GetValueOrDefault(m.Id))
             {
                 Override = _overrides.GetValueOrDefault(m.Alias ?? ""),
                 OverridePreviews = _overridePreviews.GetValueOrDefault(m.Alias ?? ""),

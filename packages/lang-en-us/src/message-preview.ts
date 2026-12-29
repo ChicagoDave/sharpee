@@ -18,7 +18,6 @@ import {
   type MessagePlace, type MessageVariable, type MessageVariableKind, type NounPhrase, type Phrase, type PhraseList, type PreviewVoice, type RenderContext,
 } from '@sharpee/if-domain';
 import { extractPlainText, type ITextBlock } from '@sharpee/text-blocks';
-import { NEVER_PRINTED } from './message-never-printed.js';
 import type { NarrativeContext } from './perspective/index.js';
 
 const PLACES: ReadonlyArray<readonly [start: string, group: string, section: string]> = [
@@ -44,18 +43,17 @@ const ACTION = 'if.action.';
  * Where a message belongs in a list of all of them.
  *
  * @param id the message id
- * @returns its group and section, and whether Sharpee never prints it
+ * @returns its group and section
  * @throws when no group takes the id, so that a new family is given one
  */
 export function placeOfMessage(id: string): MessagePlace {
-  const never = NEVER_PRINTED.has(id) ? { neverPrints: true } : {};
   if (id.startsWith(ACTION)) {
     const action = id.slice(ACTION.length).split('.')[0].replace(/_/g, ' ');
-    return { group: 'Actions', section: action.charAt(0).toUpperCase() + action.slice(1), ...never };
+    return { group: 'Actions', section: action.charAt(0).toUpperCase() + action.slice(1) };
   }
   const place = PLACES.find(([start]) => id.startsWith(start));
   if (!place) throw new Error(`message preview: \`${id}\` belongs to no group`);
-  return { group: place[1], section: place[2], ...never };
+  return { group: place[1], section: place[2] };
 }
 
 /** The voices a preview can be shown in. */

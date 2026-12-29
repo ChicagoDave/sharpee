@@ -55,11 +55,10 @@ describe('a preview is what the engine prints (AC-4)', () => {
     }]));
   }
 
-  it.each(['you', 'i', 'other'])('for every message that can print, in the voice "%s"', (voice) => {
+  it.each(['you', 'i', 'other'])('for every message, in the voice "%s"', (voice) => {
     const different: string[] = [];
     let compared = 0;
     for (const [id, template] of english.language.getAllMessages()) {
-      if (english.language.describeMessage(id).neverPrints) continue;
       compared += 1;
       const preview = ask(id, template, voice);
       const engine = printed(id, voice);

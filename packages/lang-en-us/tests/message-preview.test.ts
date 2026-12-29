@@ -5,7 +5,6 @@
  */
 import { describe, expect, it } from 'vitest';
 import { EnglishLanguageProvider } from '../src';
-import { NEVER_PRINTED } from '../src/message-never-printed';
 import { placeOfMessage, sampleValues } from '../src/message-preview';
 
 const provider = new EnglishLanguageProvider();
@@ -18,11 +17,9 @@ describe('where each message belongs', () => {
     expect(groups).toEqual(['Actions', 'Characters', 'Sounds', 'Parser', 'System']);
   });
 
-  it('names an action\'s section, and has no message that never prints', () => {
+  it('names an action\'s section', () => {
     expect(provider.describeMessage('if.action.taking_off.no_target')).toMatchObject({ group: 'Actions', section: 'Taking off' });
     expect(provider.describeMessage('if.action.taking.taken')).toEqual({ group: 'Actions', section: 'Taking' });
-    expect(messages.filter(([id]) => provider.describeMessage(id).neverPrints).map(([id]) => id)).toEqual([]);
-    expect([...NEVER_PRINTED]).toEqual([]);
   });
 
   it('refuses a message of a family it does not know', () => {

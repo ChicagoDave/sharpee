@@ -68,8 +68,7 @@
       "group": "Suoni",
       "section": "Passi",
       "template": "Sss.",
-      "variables": [],
-      "neverPrints": true
+      "variables": []
     }
   ]
 }
