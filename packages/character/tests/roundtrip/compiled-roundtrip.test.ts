@@ -164,7 +164,6 @@ describe('ADR-310 Acceptance 1 — round-trip per construct', () => {
       coherence: 'focused',
       lucidity: 'episodic',
       selfModel: 'uncertain',
-      memory: 'lasting',
     });
   });
 

@@ -1,113 +1,70 @@
 /**
- * MemoryTrait: what one actor remembers (ADR-418 D1, D17).
+ * MemoryTrait: what one actor remembers (ADR-418 Amendment 1, A3 and A5).
  *
- * A memory is one actor's record of one thing, person, room or story event.
- * It is not the character model's knowledge, which holds topics. The trait is
- * data only: `MemoryBehavior` makes every change to it, and `RecallBehavior`
- * answers every question about it. `memory-readers.test.ts` fails when any
- * other file reads it.
+ * A memory is one actor's record of one thing, person or room. It is not the
+ * character model's knowledge, which holds topics. The trait is data only:
+ * `MemoryBehavior` makes every change to it, and `RecallBehavior` answers
+ * every question about it. `memory-readers.test.ts` fails when any other
+ * file reads it.
  *
- * The record keeps the turns in which each thing about a subject was perceived,
- * as stretches. So when some turns are blocked or erased, what is left is what
- * the actor had in the others.
- *
- * Public interface: MemoryTrait, IMemoryData, Memory, MemorySubject, MemoryMark,
- * MemoryPlace, SealedTurn, Stretch, memoryKey.
+ * Public interface: MemoryTrait, IMemoryData, Memory, MemoryMark, Remembering.
  * Owner context: `@sharpee/world-model`, memory.
  */
 
 import type { EntityId } from '@sharpee/core';
 import type { ITrait } from '../trait.js';
-import type { Stretch } from './stretches.js';
 
-export type { Stretch };
-
-/** What a memory is of: a thing, person or room, or a story event by its `emit` name. */
-export type MemorySubject =
-  | { kind: 'entity'; id: EntityId }
-  | { kind: 'story-event'; name: string };
-
-/** How a memory came about. The first four are senses; the rest are not. */
+/** What a memory records of how it came about. */
 export type MemoryMark =
   | 'seen'
-  | 'heard'
-  | 'smelled'
-  | 'touched'
-  /** Set by the examining action (D8). */
+  /** Set by the examining action. */
   | 'examined'
-  /** A room the actor has stood in (D16). */
+  /** A room the actor has been in. */
   | 'been-in'
-  /** A room the actor has arrived in by moving (D16). */
-  | 'arrived'
-  /** Stated by the author, by a line or a statement. */
+  /** Given by the author, by a line or a statement. It never fades. */
   | 'given';
 
-/** Where the subject was, and the first and last of the turns in which it was perceived there. */
-export type MemoryPlace = readonly [place: EntityId | null, fromTurn: number, toTurn: number];
-
-/** One actor's record of one subject. */
+/** One actor's record of one thing, person or room. */
 export interface Memory {
-  subject: MemorySubject;
-  /** For each mark, the turns in which it was gained. */
-  marks: Partial<Record<MemoryMark, Stretch[]>>;
-  /** Oldest first. */
-  places: MemoryPlace[];
-  /** A mood word the author attached (D13). */
-  feeling?: string;
-  /** The phrase key of the author's text for REMEMBER (D8). */
-  detail?: string;
-  /** Set for a memory written `lasting`, which never fades (D15). */
-  pinned?: true;
-  /** The turns a statement blocked (D4, D9). A block on the whole memory has no end. Absent when none are. */
-  blocked?: Stretch[];
+  marks: MemoryMark[];
+  /** Where it was last perceived; null when it was in no place, or that is not known. */
+  place: EntityId | null;
+  /** The turn it was last perceived or marked in, or given in when it never was. */
+  turn: number;
 }
 
-/** A turn that a block or an erase already covers, so that it covers what is perceived at the end of the turn too. */
-export interface SealedTurn {
-  turn: number;
-  by: 'block' | 'erase';
-}
+/** How a statement has set an actor's memory: nothing new goes in, or each memory lasts this many turns. */
+export type Remembering = 'stopped' | number;
 
 /** Constructor and save data for {@link MemoryTrait}. */
 export interface IMemoryData {
-  memories?: Record<string, Memory>;
-  witnessing?: boolean;
-  fadingLength?: number;
-  fleetingLength?: number;
-  sealed?: SealedTurn;
+  memories?: Record<EntityId, Memory>;
+  forgotten?: Record<EntityId, Memory>;
+  usualLength?: number;
+  remembering?: Remembering;
 }
 
 /**
- * One actor's memories, and whether it is taking anything in (D10). An actor
- * gets the trait when it first forms or is given a memory.
+ * One actor's memories. An actor gets the trait when it first forms or is
+ * given a memory, or when its memory is set.
  */
 export class MemoryTrait implements ITrait, IMemoryData {
   static readonly type = 'if.trait.memory' as const;
   readonly type = 'if.trait.memory' as const;
 
-  /** By {@link memoryKey}. */
-  memories: Record<string, Memory>;
-  witnessing: boolean;
-  /** The actor's own lengths in turns (D6). Absent, the story's apply. */
-  fadingLength?: number;
-  fleetingLength?: number;
-  sealed?: SealedTurn;
+  /** By the entity remembered, in the order they were formed or brought back. */
+  memories: Record<EntityId, Memory>;
+  /** The memories a statement set aside. Remembering brings them back. */
+  forgotten: Record<EntityId, Memory>;
+  /** How many turns the actor's memories usually last. Absent, they last for good. */
+  usualLength?: number;
+  /** Absent, the actor remembers as usual. */
+  remembering?: Remembering;
 
   constructor(data: IMemoryData = {}) {
     this.memories = data.memories ?? {};
-    this.witnessing = data.witnessing ?? true;
-    if (data.fadingLength !== undefined) this.fadingLength = data.fadingLength;
-    if (data.fleetingLength !== undefined) this.fleetingLength = data.fleetingLength;
-    if (data.sealed !== undefined) this.sealed = data.sealed;
+    this.forgotten = data.forgotten ?? {};
+    if (data.usualLength !== undefined) this.usualLength = data.usualLength;
+    if (data.remembering !== undefined) this.remembering = data.remembering;
   }
-}
-
-/**
- * The key a subject's memory is kept under.
- *
- * @param subject the thing, person, room or story event
- * @returns a key no other subject has
- */
-export function memoryKey(subject: MemorySubject): string {
-  return subject.kind === 'entity' ? `entity:${subject.id}` : `event:${subject.name}`;
 }

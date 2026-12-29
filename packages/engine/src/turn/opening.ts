@@ -54,7 +54,6 @@ export async function runOpeningRoutines(
   routines: readonly OpeningRoutine[]
 ): Promise<TurnResult> {
   const turn = engine.context.currentTurn;
-  engine.impressions.length = 0;
 
   // What `start()` emitted waits in the first turn's events, where the
   // first rendered turn used to find it. The opening owns it now: taken

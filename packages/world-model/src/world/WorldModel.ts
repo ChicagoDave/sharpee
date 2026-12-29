@@ -2144,7 +2144,7 @@ export class WorldModel implements IWorldModel {
     const actor = this.getEntity(actorId);
     if (!actor) return [];
     const here = this.getContainingRoom(actorId)?.id ?? null;
-    const held = new Set(RecallBehavior.heldBy(actor, this).flatMap(({ subject }) => (subject.kind === 'entity' ? [subject.id] : [])));
+    const held = new Set(RecallBehavior.heldBy(actor, this).map(({ subject }) => subject));
     return this.getAllEntities().filter((entity) => {
       if (VisibilityBehavior.isConcealed(entity)) return false;
       if (held.has(entity.id) || this.canSee(actorId, entity.id) || entity.getMinimumScope(here) >= ScopeLevel.REMEMBERED) return true;

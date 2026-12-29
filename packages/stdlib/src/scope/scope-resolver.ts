@@ -88,7 +88,7 @@ export class StandardScopeResolver implements ScopeResolver {
     }
 
     // Out of perception, and remembered or not (ADR-418 D3)
-    return RecallBehavior.recall(actor, { kind: 'entity', id: target.id }, this.world) === 'held'
+    return RecallBehavior.recall(actor, target.id, this.world) === 'held'
       ? ScopeLevel.REMEMBERED
       : ScopeLevel.UNAWARE;
   }

@@ -205,7 +205,7 @@ export function witnessStatement(
     const trait = hearer.get(TraitType.CHARACTER_MODEL) as CharacterModelTrait | undefined;
     if (!trait) continue;
 
-    // One who is not witnessing keeps none of it (ADR-418 D10); the speaker said it all the same.
+    // One who has stopped remembering keeps none of it (ADR-418 A3); the speaker said it all the same.
     const learns = MemoryBehavior.takesIn(hearer);
     if (learns && !trait.knows(topic)) {
       trait.addFact(topic, 'told', 'believes', turn);

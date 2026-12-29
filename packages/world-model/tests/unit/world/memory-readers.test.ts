@@ -63,7 +63,7 @@ describe('memory has one home (ADR-418 D18)', () => {
       ['stdlib/src/a.ts', 'const m = actor.getTrait(MemoryTrait)?.memories;'],
       ['engine/src/b.ts', 'actor.get(TraitType.MEMORY)'],
       ['story-loader/src/c.ts', "actor.get('if.trait.memory')"],
-      ['stdlib/src/d.ts', '// MemoryTrait is read by the home\nRecallBehavior.recall(actor, subject, world)'],
+      ['stdlib/src/d.ts', '// MemoryTrait is read by the home\nRecallBehavior.recall(actor, thing.id, world)'],
     ]);
     expect(strangers(planted)).toEqual(['stdlib/src/a.ts', 'engine/src/b.ts', 'story-loader/src/c.ts']);
   });

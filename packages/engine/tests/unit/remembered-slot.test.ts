@@ -109,7 +109,7 @@ describe('a slot that asks only to be remembered', () => {
     const { world, player, key, visit, fetch } = await stage();
     await visit('examine key');
     expect(await fetch('it')).toBe('brass key');
-    MemoryBehavior.block(player, { subject: { kind: 'entity', id: key.id } }, world);
+    MemoryBehavior.forget(player, key.id);
     const reply = await fetch('it');
     expect(reply).toContain("You can't see any");
     expect(reply).not.toContain('brass');

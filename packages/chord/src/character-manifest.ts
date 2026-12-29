@@ -53,7 +53,7 @@ export interface CharacterManifest {
   faceActs: readonly string[];
   /** Conscience pressure bands in monotonic order (predicate vocabulary, ADR-318 D8). */
   pressureBands: readonly string[];
-  /** The six cognitive dimensions (kebab spelling) and their closed value sets (ADR-310 D4, ADR-418 D5). */
+  /** The five cognitive dimensions (kebab spelling) and their closed value sets (ADR-310 D4). */
   cognitiveDimensions: Readonly<Record<string, readonly string[]>>;
   /** Profile presets (ADR-310 D5 behavioral names) — preset name → dimension (kebab) → value. */
   profilePresets: Readonly<Record<string, Readonly<Record<string, string>>>>;
@@ -84,16 +84,15 @@ export const CHARACTER_MANIFEST: CharacterManifest = {
     "coherence": ["focused", "drifting", "fragmented"],
     "lucidity": ["stable", "fluctuating", "episodic"],
     "self-model": ["intact", "uncertain", "fractured"],
-    "memory": ["lasting", "fading", "fleeting"],
   },
   profilePresets: {
-    "clear-headed": { "perception": "accurate", "belief-formation": "flexible", "coherence": "focused", "lucidity": "stable", "self-model": "intact", "memory": "lasting" },
-    "fixated": { "perception": "accurate", "belief-formation": "resistant", "coherence": "focused", "lucidity": "stable", "self-model": "intact", "memory": "lasting" },
-    "elsewhere": { "perception": "accurate", "belief-formation": "flexible", "coherence": "focused", "lucidity": "episodic", "self-model": "fractured", "memory": "lasting" },
-    "loosened": { "perception": "filtered", "belief-formation": "flexible", "coherence": "drifting", "lucidity": "fluctuating", "self-model": "intact", "memory": "lasting" },
-    "fogged": { "perception": "filtered", "belief-formation": "flexible", "coherence": "drifting", "lucidity": "fluctuating", "self-model": "uncertain", "memory": "lasting" },
-    "braced": { "perception": "filtered", "belief-formation": "rigid", "coherence": "drifting", "lucidity": "episodic", "self-model": "uncertain", "memory": "lasting" },
-    "unmoored": { "perception": "filtered", "belief-formation": "rigid", "coherence": "fragmented", "lucidity": "fluctuating", "self-model": "fractured", "memory": "lasting" },
-    "unquiet": { "perception": "augmented", "belief-formation": "resistant", "coherence": "fragmented", "lucidity": "episodic", "self-model": "uncertain", "memory": "lasting" },
+    "clear-headed": { "perception": "accurate", "belief-formation": "flexible", "coherence": "focused", "lucidity": "stable", "self-model": "intact" },
+    "fixated": { "perception": "accurate", "belief-formation": "resistant", "coherence": "focused", "lucidity": "stable", "self-model": "intact" },
+    "elsewhere": { "perception": "accurate", "belief-formation": "flexible", "coherence": "focused", "lucidity": "episodic", "self-model": "fractured" },
+    "loosened": { "perception": "filtered", "belief-formation": "flexible", "coherence": "drifting", "lucidity": "fluctuating", "self-model": "intact" },
+    "fogged": { "perception": "filtered", "belief-formation": "flexible", "coherence": "drifting", "lucidity": "fluctuating", "self-model": "uncertain" },
+    "braced": { "perception": "filtered", "belief-formation": "rigid", "coherence": "drifting", "lucidity": "episodic", "self-model": "uncertain" },
+    "unmoored": { "perception": "filtered", "belief-formation": "rigid", "coherence": "fragmented", "lucidity": "fluctuating", "self-model": "fractured" },
+    "unquiet": { "perception": "augmented", "belief-formation": "resistant", "coherence": "fragmented", "lucidity": "episodic", "self-model": "uncertain" },
   },
 };

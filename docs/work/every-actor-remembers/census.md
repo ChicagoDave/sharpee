@@ -100,3 +100,7 @@ Phase 4, 2026-12-29. Every place in section 1 that had to change has changed, wi
 A save made before this has the old numbers for a minimum scope, and it loads: the numbers then mean one level less. ADR-418 says old saves are not read, by which it means that no reader converts them.
 
 No line moved in Dungeo's walkthrough, its unit transcripts or the eight test stories.
+
+## 7. After Phase 5, the smaller record
+
+Dungeo's chain, run alone three times: 7.03 s, 7.05 s and 7.00 s for 949 checked commands, or 7.4 ms a command. It was 8.07 s after Phase 4 and 8.66 s before memory. Phase 9 compares its time with this figure. No line moved in the chain, the unit transcripts or the eight test stories.

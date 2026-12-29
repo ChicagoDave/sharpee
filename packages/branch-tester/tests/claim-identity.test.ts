@@ -133,7 +133,7 @@ describe('the identity leaves out exactly what the ignore list names', () => {
 
   it('what an entity of the set remembers, and the turn memory was formed in', () => {
     expect(identityAfter((snapshot) => {
-      snapshot.entities.forEach((row) => row.entity.traits.push({ type: MemoryTrait.type, memories: { 'entity:i01': { places: [['r01', 1, 40]] } } }));
+      snapshot.entities.forEach((row) => row.entity.traits.push({ type: MemoryTrait.type, memories: { i01: { marks: ['seen'], place: 'r01', turn: 40 } } }));
       snapshot.state[MEMORY_TURN_KEY] = 40;
     })).toBe(BASE);
     expect(identityAfter((snapshot) => { snapshot.entities[0].entity.traits.push({ type: 'another', turn: 40 }); })).not.toBe(BASE);

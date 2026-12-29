@@ -41,7 +41,6 @@ import type { SoundDispatcher } from '../sound/index.js';
 import type { Story } from '../install/story.js';
 import type { Player } from '../player.js';
 import type { ActWitnesses } from '../events/act-witnesses.js';
-import type { Impression } from '../events/impressions.js';
 import type { PlatformOperationHost } from './platform-dispatcher.js';
 import type { EngineParser } from '../ports/parser-interface.js';
 import type { SaveRestoreService } from '../session/save-restore-service.js';
@@ -136,10 +135,6 @@ export interface TurnEngine {
   readonly soundBuffer: ISound[];
   /** Who perceived this turn's acts that make a sound: the funnel fills it, the sound stage reads it. */
   readonly actWitnesses: ActWitnesses;
-  /** What happened this turn and is to be remembered: the funnel fills it, the memory step empties it. */
-  readonly impressions: Impression[];
-  /** Whether the story declares an event type as one it raises itself (ADR-405). */
-  isStoryEvent(type: string): boolean;
   readonly soundDispatcher: SoundDispatcher;
   readonly inputModeHandlers: ReadonlyMap<string, InputModeHandler>;
 

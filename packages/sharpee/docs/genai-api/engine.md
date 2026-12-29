@@ -220,8 +220,6 @@ export declare class GameEngine implements StoryEngine {
     private soundBuffer;
     /** Who perceived this turn's acts that make a sound; emptied with the buffer (ADR-401 D4). */
     private readonly actWitnesses;
-    /** What happened this turn and is to be remembered at its end (ADR-418 D14). */
-    private readonly impressions;
     /**
      * Per-turn sound dispatcher (ADR-172 Phase 6). Stateless — owns no
      * per-turn data; the buffer is passed in. Held as a field to leave
@@ -1949,7 +1947,6 @@ import type { SoundDispatcher } from '../sound/index.js';
 import type { Story } from '../install/story.js';
 import type { Player } from '../player.js';
 import type { ActWitnesses } from '../events/act-witnesses.js';
-import type { Impression } from '../events/impressions.js';
 import type { PlatformOperationHost } from './platform-dispatcher.js';
 import type { EngineParser } from '../ports/parser-interface.js';
 import type { SaveRestoreService } from '../session/save-restore-service.js';
@@ -2039,10 +2036,6 @@ export interface TurnEngine {
     readonly soundBuffer: ISound[];
     /** Who perceived this turn's acts that make a sound: the funnel fills it, the sound stage reads it. */
     readonly actWitnesses: ActWitnesses;
-    /** What happened this turn and is to be remembered: the funnel fills it, the memory step empties it. */
-    readonly impressions: Impression[];
-    /** Whether the story declares an event type as one it raises itself (ADR-405). */
-    isStoryEvent(type: string): boolean;
     readonly soundDispatcher: SoundDispatcher;
     readonly inputModeHandlers: ReadonlyMap<string, InputModeHandler>;
     /** The events stored for a turn — the live list, created empty on first ask; append through `storeTurnEvents`. */

@@ -1,7 +1,7 @@
 /**
  * memory-forming.test.ts: everyone remembers each turn, on the real engine
- * with the standard actions (ADR-418 D2, D10, D14, D19, D20; Acceptances 1,
- * 6 to 9 and 14). The only thing written for the test is a plugin that makes
+ * with the standard actions (ADR-418 D2, D19, D20 and Amendment 1;
+ * Acceptances 1 and 6 to 9). The only thing written for the test is a plugin that makes
  * an event happen.
  */
 import { describe, expect, it } from 'vitest';
@@ -9,19 +9,16 @@ import type { ISemanticEvent } from '@sharpee/core';
 import { SOUND_EVENT_TYPES } from '@sharpee/if-domain';
 import {
   ActorTrait, ContainerTrait, Direction, EntityType, HealthTrait, ListenerTrait, MemoryBehavior, RecallBehavior, RoomTrait,
-  type IFEntity, type MemorySubject,
+  type IFEntity,
 } from '@sharpee/world-model';
 import { INPUT_MODE_STATE_KEY } from '../../src/types';
 import { SaveRestoreService } from '../../src/session/save-restore-service';
 import { createMinimalStory, setupTestEngine } from '../test-helpers/setup-test-engine';
 
-const slateFell: MemorySubject = { kind: 'story-event', name: 'slate-fell' };
-const about = (entity: IFEntity): MemorySubject => ({ kind: 'entity', id: entity.id });
-
 /** A hall with the player, a coin and Orrin in it, and a yard to the east with Vey in it. */
 function stage() {
   const { engine, world } = setupTestEngine();
-  engine.installStory({ ...createMinimalStory(), storyEvents: ['slate-fell'] });
+  engine.installStory(createMinimalStory());
   const player = world.playerCharacter;
   player.add(new ContainerTrait());
   const hall = world.getEntity(world.getLocation(player.id)!)!;
@@ -37,7 +34,7 @@ function stage() {
     world.moveEntity(actor.id, (room as IFEntity).id);
     return actor;
   });
-  const recall = (actor: IFEntity, subject: MemorySubject) => RecallBehavior.recall(actor, subject, world);
+  const recall = (actor: IFEntity, thing: IFEntity) => RecallBehavior.recall(actor, thing.id, world);
   /** Have a plugin make these happen on the next turn. */
   const happen = (...events: Omit<ISemanticEvent, 'id' | 'timestamp'>[]) => {
     const waiting = events.map((event, i) => ({ ...event, id: `test-${i}`, timestamp: 1 }));
@@ -54,33 +51,24 @@ describe('the memory step', () => {
     await engine.executeTurn('east');
     expect(world.getLocation(player.id)).toBe(yard.id);
     for (const actor of [player, orrin]) {
-      expect(recall(actor, about(coin))).toBe('held');
-      expect(RecallBehavior.lastPlace(actor, about(coin), world)).toBe(hall.id);
+      expect(recall(actor, coin)).toBe('held');
+      expect(RecallBehavior.lastPlace(actor, coin.id, world)).toBe(hall.id);
     }
-    expect(recall(player, about(vey))).toBe('held');
-    expect(recall(vey, about(player))).toBe('held');
-    expect(recall(vey, about(coin))).toBe('none');
-    expect(recall(orrin, about(vey))).toBe('none');
+    expect(recall(player, vey)).toBe('held');
+    expect(recall(vey, player)).toBe('held');
+    expect(recall(vey, coin)).toBe('none');
+    expect(recall(orrin, vey)).toBe('none');
   });
 
-  it('knows where a thing ended up when it moved in the turn, and what was carried and touched', async () => {
+  it('knows where a thing ended up when it moved in the turn, carried or not', async () => {
     const { engine, world, player, yard, coin, recall } = stage();
     await engine.start();
     await engine.executeTurn('take coin');
-    expect(RecallBehavior.hasMark(player, about(coin), 'touched', world)).toBe(true);
     await engine.executeTurn('east');
     await engine.executeTurn('drop coin');
     await engine.executeTurn('west');
-    expect(recall(player, about(coin))).toBe('held');
-    expect(RecallBehavior.lastPlace(player, about(coin), world)).toBe(yard.id);
-  });
-
-  it('marks a thing touched by TOUCH, for whoever touched it', async () => {
-    const { engine, world, player, coin, orrin } = stage();
-    await engine.start();
-    await engine.executeTurn('touch coin');
-    expect(RecallBehavior.hasMark(player, about(coin), 'touched', world)).toBe(true);
-    expect(RecallBehavior.hasMark(orrin, about(coin), 'touched', world)).toBe(false);
+    expect(recall(player, coin)).toBe('held');
+    expect(RecallBehavior.lastPlace(player, coin.id, world)).toBe(yard.id);
   });
 
   it('counts turns as the engine does, and not for a command that takes none', async () => {
@@ -96,29 +84,29 @@ describe('the memory step', () => {
   it('remembers the first room once the opening is over, before any command', async () => {
     const { engine, player, hall, coin, recall } = stage();
     await engine.start();
-    expect(recall(player, about(coin))).toBe('none');
+    expect(recall(player, coin)).toBe('none');
     await engine.runOpening();
-    expect(recall(player, about(hall))).toBe('held');
-    expect(recall(player, about(coin))).toBe('held');
+    expect(recall(player, hall)).toBe('held');
+    expect(recall(player, coin)).toBe('held');
     expect(engine.getContext().currentTurn).toBe(1);
   });
 });
 
 describe('who forms none', () => {
-  it('is anyone not witnessing, until they are again (Acceptance 7)', async () => {
+  it('is anyone who has stopped remembering, until they start again (Acceptance 7)', async () => {
     const { engine, coin, orrin, player, recall } = stage();
-    MemoryBehavior.setWitnessing(orrin, false);
+    MemoryBehavior.stopRemembering(orrin);
     await engine.start();
     await engine.executeTurn('wait');
-    expect(recall(orrin, about(coin))).toBe('none');
-    expect(recall(player, about(coin))).toBe('held');
-    MemoryBehavior.setWitnessing(orrin, true);
+    expect(recall(orrin, coin)).toBe('none');
+    expect(recall(player, coin)).toBe('held');
+    MemoryBehavior.startRemembering(orrin);
     await engine.executeTurn('wait');
-    expect(recall(orrin, about(coin))).toBe('held');
+    expect(recall(orrin, coin)).toBe('held');
   });
 
   it('is anyone unconscious or dead, and one who wakes still has what they had (D20)', async () => {
-    const { engine, world, hall, coin, orrin, recall, happen } = stage();
+    const { engine, world, hall, coin, orrin, recall } = stage();
     await engine.start();
     await engine.executeTurn('wait');
     const health = orrin.get(HealthTrait)!;
@@ -127,33 +115,16 @@ describe('who forms none', () => {
     for (const points of [1, 0]) {
       health.health = points;
       await engine.executeTurn('wait');
-      expect(recall(orrin, about(bell))).toBe('none');
+      expect(recall(orrin, bell)).toBe('none');
     }
-    happen({ type: 'slate-fell', entities: { location: hall.id }, data: {} });
-    await engine.executeTurn('wait');
-    expect(recall(orrin, slateFell)).toBe('none');
-    expect(recall(orrin, about(coin))).toBe('held');
+    expect(recall(orrin, coin)).toBe('held');
     health.health = 5;
     await engine.executeTurn('wait');
-    expect(recall(orrin, about(bell))).toBe('held');
-    expect(recall(orrin, slateFell)).toBe('none');
+    expect(recall(orrin, bell)).toBe('held');
   });
 });
 
-describe('what happened', () => {
-  it('is remembered by those who perceived a story event, and no other event is (Acceptance 14)', async () => {
-    const { engine, world, hall, player, orrin, vey, recall, happen } = stage();
-    happen({ type: 'slate-fell', entities: { location: hall.id }, data: {} }, { type: 'test.other', entities: { location: hall.id }, data: {} });
-    await engine.start();
-    await engine.executeTurn('wait');
-    for (const actor of [player, orrin]) {
-      expect(recall(actor, slateFell)).toBe('held');
-      expect(RecallBehavior.lastPlace(actor, slateFell, world)).toBe(hall.id);
-      expect(recall(actor, { kind: 'story-event', name: 'test.other' })).toBe('none');
-    }
-    expect(recall(vey, slateFell)).toBe('none');
-  });
-
+describe('a passing sound', () => {
   it('is remembered of a sound\'s source when it was heard fully, and not when it was fainter', async () => {
     const { engine, world, yard, player, recall, happen } = stage();
     player.add(new ListenerTrait());
@@ -168,20 +139,12 @@ describe('what happened', () => {
     happen(heard(bell, 'full'), heard(drum, 'presence-only'));
     await engine.start();
     await engine.executeTurn('wait');
-    expect(RecallBehavior.recalled(player, about(bell), world)).toMatchObject({ marks: new Set(['heard']), lastPlace: yard.id });
-    expect(recall(player, about(drum))).toBe('none');
+    expect(RecallBehavior.recalled(player, bell.id, world)).toEqual({ subject: bell.id, marks: new Set(), lastPlace: yard.id });
+    expect(recall(player, drum)).toBe('none');
   });
 });
 
 describe('what is noted while the turn runs', () => {
-  it('is not kept of a story event the player was said to be absent from', async () => {
-    const { engine, player, recall, happen } = stage();
-    happen({ type: 'slate-fell', entities: {}, data: {}, presence: 'absent' });
-    await engine.start();
-    await engine.executeTurn('wait');
-    expect(recall(player, slateFell)).toBe('none');
-  });
-
   it('has the place it happened in, wherever the thing is by the end of the turn', async () => {
     const { engine, world, player, hall, yard, coin, orrin, happen } = stage();
     player.add(new ListenerTrait());
@@ -195,9 +158,8 @@ describe('what is noted while the turn runs', () => {
     );
     await engine.start();
     await engine.executeTurn('wait');
-    expect(RecallBehavior.lastPlace(player, about(bell), world)).toBe(yard.id);
-    expect(RecallBehavior.hasMark(orrin, about(coin), 'touched', world)).toBe(true);
-    expect(RecallBehavior.lastPlace(orrin, about(coin), world)).toBe(hall.id);
+    expect(RecallBehavior.lastPlace(player, bell.id, world)).toBe(yard.id);
+    expect(RecallBehavior.recalled(orrin, coin.id, world)).toEqual({ subject: coin.id, marks: new Set(), lastPlace: hall.id });
   });
 
   it('gives way to where the thing is seen at the end of the turn', async () => {
@@ -206,34 +168,48 @@ describe('what is noted while the turn runs', () => {
     happen({ type: 'if.event.touched', entities: { actor: orrin.id, target: coin.id, location: hall.id }, data: {} });
     await engine.start();
     await engine.executeTurn('wait');
-    expect(RecallBehavior.lastPlace(orrin, about(coin), world)).toBe(yard.id);
+    expect(RecallBehavior.lastPlace(orrin, coin.id, world)).toBe(yard.id);
   });
 
-  it('is dropped when the turn fails, and does not reach the next one', async () => {
-    const { engine, world, player, coin } = stage();
-    let fail = true;
-    engine.getPluginRegistry().register({ id: 'test.fails', priority: 1, onAfterAction: () => { if (fail) throw new Error('planted'); return []; } });
+  it('is a thing touched and gone by the end of the turn, for whoever touched it and nobody else', async () => {
+    const { engine, world, hall, coin, orrin, vey, recall, happen } = stage();
+    world.moveEntity(coin.id, null);
+    happen({ type: 'if.event.touched', entities: { actor: orrin.id, target: coin.id, location: hall.id }, data: {} });
     await engine.start();
-    await engine.executeTurn('touch coin').catch(() => undefined);
-    fail = false;
     await engine.executeTurn('wait');
-    expect(RecallBehavior.hasMark(player, about(coin), 'seen', world)).toBe(true);
-    expect(RecallBehavior.hasMark(player, about(coin), 'touched', world)).toBe(false);
+    expect(recall(orrin, coin)).toBe('held');
+    expect(recall(vey, coin)).toBe('none');
   });
 
-  it('is not kept by someone who was unconscious or not witnessing when it happened, and came to before the turn ended', async () => {
+  it('stays forgotten when it is forgotten after the touch, and is nobody\'s when it is deleted after it', async () => {
+    for (const [after, state] of [['forgotten', 'forgotten'], ['deleted', 'none']]) {
+      const { engine, world, player, coin, recall } = stage();
+      await engine.start();
+      engine.getPluginRegistry().register({ id: 'test.after', priority: 1, onAfterAction: () => {
+        if (after === 'forgotten') MemoryBehavior.forget(player, coin.id);
+        if (after === 'forgotten') world.moveEntity(coin.id, null);
+        else world.removeEntity(coin.id);
+        return [];
+      } });
+      await engine.executeTurn('touch coin');
+      expect(recall(player, coin), after).toBe(state);
+    }
+  });
+
+  it('is not kept by someone who was unconscious or had stopped remembering when it happened, and came to before the turn ended', async () => {
     for (const [out, back] of [
       [(actor: IFEntity) => { actor.get(HealthTrait)!.health = 1; }, (actor: IFEntity) => { actor.get(HealthTrait)!.health = 5; }],
-      [(actor: IFEntity) => MemoryBehavior.setWitnessing(actor, false), (actor: IFEntity) => MemoryBehavior.setWitnessing(actor, true)],
+      [(actor: IFEntity) => MemoryBehavior.stopRemembering(actor), (actor: IFEntity) => MemoryBehavior.startRemembering(actor)],
     ]) {
-      const { engine, hall, coin, orrin, recall, happen } = stage();
-      happen({ type: 'slate-fell', entities: { location: hall.id }, data: {} });
+      const { engine, world, hall, coin, orrin, recall, happen } = stage();
+      world.moveEntity(coin.id, null);
+      happen({ type: 'if.event.touched', entities: { actor: orrin.id, target: coin.id, location: hall.id }, data: {} });
       engine.getPluginRegistry().register({ id: 'test.wakes', priority: 1, onAfterAction: () => { back(orrin); return []; } });
       out(orrin);
       await engine.start();
       await engine.executeTurn('wait');
-      expect(recall(orrin, slateFell)).toBe('none');
-      expect(recall(orrin, about(coin))).toBe('held');
+      expect(recall(orrin, coin)).toBe('none');
+      expect(recall(orrin, hall)).toBe('held');
     }
   });
 
@@ -258,6 +234,32 @@ describe('what is noted while the turn runs', () => {
   });
 });
 
+describe('over played turns', () => {
+  it('a forgotten thing that is still in view is remembered again at the end of the turn (A4)', async () => {
+    const { engine, player, coin, recall } = stage();
+    await engine.start();
+    await engine.executeTurn('wait');
+    MemoryBehavior.forget(player, coin.id);
+    expect(recall(player, coin)).toBe('forgotten');
+    await engine.executeTurn('wait');
+    expect(recall(player, coin)).toBe('held');
+  });
+
+  it('a memory lasts its number of turns after the player has left, and no longer (Acceptance 4)', async () => {
+    const { engine, player, coin, recall } = stage();
+    MemoryBehavior.setUsualLength(player, 3);
+    await engine.start();
+    await engine.executeTurn('wait');
+    await engine.executeTurn('east');
+    // The turn being played is the second after the coin was last seen.
+    expect(recall(player, coin)).toBe('held');
+    await engine.executeTurn('wait');
+    expect(recall(player, coin)).toBe('held');
+    await engine.executeTurn('wait');
+    expect(recall(player, coin)).toBe('faded');
+  });
+});
+
 describe('in the dark', () => {
   it('someone remembers what they carry and has not seen the room', async () => {
     const { engine, world, player, hall, coin } = stage();
@@ -265,32 +267,31 @@ describe('in the dark', () => {
     world.moveEntity(coin.id, player.id);
     await engine.start();
     await engine.executeTurn('wait');
-    expect(RecallBehavior.recalled(player, about(coin), world)?.marks).toEqual(new Set(['touched']));
-    expect(RecallBehavior.hasMark(player, about(hall), 'seen', world)).toBe(false);
+    expect(RecallBehavior.recalled(player, coin.id, world)?.marks).toEqual(new Set());
+    expect(RecallBehavior.hasMark(player, hall.id, 'seen', world)).toBe(false);
   });
 });
 
 describe('saving, restoring and undoing', () => {
-  it('a save has the memories, a block and a moment, and does not bring back what was erased (Acceptances 6, 9)', async () => {
+  it('a save has the memories, what was forgotten and a length, and none of what came after it (Acceptances 6, 9)', async () => {
     const { engine, world, player, hall, coin, orrin, recall } = stage();
     await engine.start();
     await engine.executeTurn('wait');
-    MemoryBehavior.markMoment('accident', world);
-    MemoryBehavior.block(player, { subject: about(coin) }, world);
-    MemoryBehavior.erase(orrin, { subject: about(coin) }, world);
+    MemoryBehavior.forget(player, coin.id);
+    MemoryBehavior.rememberFor(orrin, 2);
     const service = new SaveRestoreService();
     const save = JSON.parse(JSON.stringify(service.createSaveData(engine)));
-    MemoryBehavior.unblock(player, 'everything', world);
-    MemoryBehavior.markMoment('accident', world);
+    MemoryBehavior.rememberEverything(player, world);
+    MemoryBehavior.startRemembering(orrin);
     await engine.executeTurn('wait');
-    expect(recall(orrin, about(coin))).toBe('held');
+    expect(recall(player, coin)).toBe('held');
 
     service.loadSaveData(save, engine);
-    expect(recall(world.getEntity(player.id)!, about(coin))).toBe('blocked');
-    expect(recall(world.getEntity(player.id)!, about(hall))).toBe('held');
-    expect(recall(world.getEntity(orrin.id)!, about(coin))).toBe('none');
-    expect(RecallBehavior.momentTurn('accident', world)).toBe(2);
+    expect(recall(world.getEntity(player.id)!, coin)).toBe('forgotten');
+    expect(recall(world.getEntity(player.id)!, hall)).toBe('held');
     expect(RecallBehavior.currentTurn(world)).toBe(2);
+    MemoryBehavior.finishTurn(4, world);
+    expect(recall(world.getEntity(orrin.id)!, coin)).toBe('faded');
   });
 
   it('an undo takes back the turn\'s memories', async () => {
@@ -298,11 +299,11 @@ describe('saving, restoring and undoing', () => {
     await engine.start();
     await engine.executeTurn('wait');
     await engine.executeTurn('east');
-    expect(recall(player, about(yard))).toBe('held');
+    expect(recall(player, yard)).toBe('held');
     expect(engine.undo()).toBe(true);
     const again = world.getEntity(player.id)!;
-    expect(recall(again, about(yard))).toBe('none');
-    expect(recall(again, about(vey))).toBe('none');
+    expect(recall(again, yard)).toBe('none');
+    expect(recall(again, vey)).toBe('none');
     expect(RecallBehavior.currentTurn(world)).toBe(engine.getContext().currentTurn);
   });
 
@@ -314,10 +315,10 @@ describe('saving, restoring and undoing', () => {
     engine.switchPlayer(orrin.id);
     await engine.executeTurn('take coin');
     await engine.executeTurn('east');
-    expect(recall(player, about(coin))).toBe('held');
+    expect(recall(player, coin)).toBe('held');
     engine.switchPlayer(player.id);
     await engine.executeTurn('wait');
-    expect(recall(player, about(coin))).toBe('held');
-    expect(recall(orrin, about(coin))).toBe('held');
+    expect(recall(player, coin)).toBe('held');
+    expect(recall(orrin, coin)).toBe('held');
   });
 });

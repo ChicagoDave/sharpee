@@ -129,7 +129,7 @@ describe('the observe sub-step over what each NPC perceived', () => {
       id: 'e6', type: 'if.event.told', timestamp: 0,
       entities: { actor: player.id, target: maid.id, location: kitchen.id }, data: { topic: 'the cellar key' },
     };
-    MemoryBehavior.setWitnessing(cook, false);
+    MemoryBehavior.stopRemembering(cook);
 
     runPhase([cook, maid], [ATTACK_EVENT, told]);
 
@@ -138,7 +138,7 @@ describe('the observe sub-step over what each NPC perceived', () => {
     expect(maids.knows('the player harmed')).toBe(true);
     expect(Object.values(maids.knowledge).map((fact) => fact.source).sort()).toEqual(['told', 'witnessed']);
 
-    MemoryBehavior.setWitnessing(cook, true);
+    MemoryBehavior.startRemembering(cook);
     runPhase([cook, maid], [ATTACK_EVENT, told]);
     expect(Object.values(cooks.knowledge).map((fact) => fact.source).sort()).toEqual(['told', 'witnessed']);
   });

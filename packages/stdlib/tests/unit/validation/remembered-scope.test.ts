@@ -5,7 +5,7 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 import type { LanguageProvider } from '@sharpee/if-domain';
 import {
-  ActorTrait, CharacterModelTrait, EntityType, IdentityTrait, MemoryBehavior, RoomTrait, WorldModel,
+  ActorTrait, EntityType, IdentityTrait, MemoryBehavior, RoomTrait, WorldModel,
   type IFEntity, type IParsedCommand,
 } from '@sharpee/world-model';
 import { IFActions } from '../../../src/actions/constants';
@@ -34,7 +34,7 @@ function make(name: string, type: string, place?: IFEntity): IFEntity {
   if (place) world.moveEntity(entity.id, place.id);
   return entity;
 }
-const sees = (entity: IFEntity) => MemoryBehavior.perceive(player, { kind: 'entity', id: entity.id }, ['seen'], cellar.id, world);
+const sees = (entity: IFEntity) => MemoryBehavior.perceive(player, entity.id, true, cellar.id, world);
 const scopeOf = (entity: IFEntity) => new StandardScopeResolver(world).getScope(player, entity);
 
 /** What `fetch <words>` finds, for a slot that asks for a level. */
@@ -79,30 +79,24 @@ describe('how close a remembered thing is', () => {
     expect(scopeOf(key)).toBe(ScopeLevel.REACHABLE);
   });
 
-  test('is unknown once the memory is blocked or erased, or the thing is hidden', () => {
-    const subject = { kind: 'entity', id: key.id } as const;
+  test('is unknown once the thing is forgotten or hidden', () => {
     sees(key);
-    MemoryBehavior.block(player, { subject }, world);
+    MemoryBehavior.forget(player, key.id);
     expect(scopeOf(key)).toBe(ScopeLevel.UNAWARE);
-    MemoryBehavior.unblock(player, { subject }, world);
+    MemoryBehavior.remember(player, key.id, world);
     expect(scopeOf(key)).toBe(ScopeLevel.REMEMBERED);
     key.get(IdentityTrait)!.concealed = true;
     expect(scopeOf(key)).toBe(ScopeLevel.UNAWARE);
-    key.get(IdentityTrait)!.concealed = false;
-    MemoryBehavior.erase(player, { subject }, world);
-    expect(scopeOf(key)).toBe(ScopeLevel.UNAWARE);
   });
 
-  test('is unknown once the memory has faded, and known again when their memory improves', () => {
-    player.add(new CharacterModelTrait());
-    MemoryBehavior.setQuality(player, 'fading');
-    MemoryBehavior.setLength(player, 'fading', 2);
+  test('is unknown once the memory has faded, and known again when their memory lasts longer', () => {
+    MemoryBehavior.rememberFor(player, 2);
     sees(key);
     MemoryBehavior.finishTurn(2, world);
     expect(scopeOf(key)).toBe(ScopeLevel.REMEMBERED);
     MemoryBehavior.finishTurn(3, world);
     expect(scopeOf(key)).toBe(ScopeLevel.UNAWARE);
-    MemoryBehavior.setQuality(player, 'lasting');
+    MemoryBehavior.startRemembering(player);
     expect(scopeOf(key)).toBe(ScopeLevel.REMEMBERED);
   });
 

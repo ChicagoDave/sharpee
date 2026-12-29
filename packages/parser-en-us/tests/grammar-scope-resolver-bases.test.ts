@@ -98,8 +98,8 @@ describe('GrammarScopeResolver scope bases against a real WorldModel (ADR-273)',
       world.moveEntity(thing.id, cellar.id);
       return thing;
     });
-    for (const seen of [cellar, rope, coin, ring]) MemoryBehavior.perceive(player, { kind: 'entity', id: seen.id }, ['seen'], cellar.id, world);
-    MemoryBehavior.erase(player, { subject: { kind: 'entity', id: coin.id } }, world);
+    for (const seen of [cellar, rope, coin, ring]) MemoryBehavior.perceive(player, seen.id, true, cellar.id, world);
+    MemoryBehavior.forget(player, coin.id);
     ring.add(new IdentityTrait({ name: 'Ring', concealed: true }));
     const ids = idsInScope('remembered');
     for (const [entity, admitted] of [[rope, true], [cellar, true], [rock, true], [key, true], [player, true], [room, true], [lamp, false], [coin, false], [ring, false]] as const) {

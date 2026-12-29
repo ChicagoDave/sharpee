@@ -416,9 +416,10 @@ The two `has` conditions share a row. The language has no word for lasting memor
 
 **A4. What forgetting does.**
 - A memory older than its length is out of reach. It comes back if the length grows, unless the thing was perceived again first. In that case the memory starts afresh from then, and what came before is gone.
-- `forget` sets a memory aside. `remember` brings it back with everything it held.
+- `forget` sets a memory aside. `remember` brings it back with everything it held. `remember everything` does that for all that was forgotten and all that had faded, and none of it fades again.
 - A forgotten thing that is perceived again is remembered from then on. So a thing still in front of the person at the end of the turn is remembered again at once.
 - A memory the author gave, by the line or the statement, never fades. It can be forgotten. This reverses D15's default and removes the pin.
+- A statement does what it says. A story that stops its player from getting on is its author's concern, and Chord does not guard against it. (David, 2026-12-29: "we can't design Chord to challenge every dead end". He added that the IDE might be able to warn.)
 
 **A5. The record.** For each subject: whether it was seen, examined, been in, or given; where it was last perceived; and the last turn it was perceived. Beside the memories, the trait holds those set aside by `forget`, the person's own length, and the setting of A3. Stretches of turns, blocked turns, sealed turns and moments go. The events are `if.event.memory_given`, `if.event.memory_forgotten` and `if.event.memory_changed`. This replaces D4, D9, D17 and the notes on D17.
 

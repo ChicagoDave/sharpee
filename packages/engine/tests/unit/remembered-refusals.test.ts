@@ -37,8 +37,8 @@ async function reply(command: string, remembers: boolean, nextDoor?: string): Pr
   await engine.executeTurn('east');
   if (nextDoor) await engine.executeTurn(nextDoor);
   await engine.executeTurn('west');
-  if (!remembers) MemoryBehavior.erase(player, 'everything', world);
-  expect(RecallBehavior.recall(player, { kind: 'entity', id: key.id }, world)).toBe(remembers ? 'held' : 'none');
+  if (!remembers) MemoryBehavior.forgetEverything(player);
+  expect(RecallBehavior.recall(player, key.id, world)).toBe(remembers ? 'held' : 'forgotten');
   printed.length = 0;
   await engine.executeTurn(command);
   expect(printed.length).toBeGreaterThan(0);

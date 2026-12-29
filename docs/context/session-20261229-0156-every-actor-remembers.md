@@ -2,13 +2,27 @@
 
 ## Goals
 - Review everything built and planned for memory (ADR-418), the Chord syntax above all, and make it smaller if it is too large. David: "I'm a little concerned we've overcooked it".
-- Record the smaller design in the ADR, the listing and the plan, and start Phase 5.
+- Record the smaller design in the ADR, the listing and the plan.
+- Build Phase 5, the smaller memory record, and start Phase 6.
 
 ## Phase Context
-- **Plan**: `docs/work/every-actor-remembers/plan.md`, build ADR-418 (11 phases). Phases 1 to 4 are DONE.
-- **Phase executed**: none. Phase 5, "The memory record becomes the smaller one" (Large), is CURRENT and has no code yet.
-- **Tool calls used**: 70 / 400
-- **Phase outcome**: not started. This session reworked the plan before it.
+- **Plan**: `docs/work/every-actor-remembers/plan.md`, build ADR-418 (11 phases). Phases 1 to 5 are DONE.
+- **Phase executed**: Phase 5, "The memory record becomes the smaller one" (Large). The session flipped it to DONE and advanced the plan.
+- **Tool calls used**: 117 for the whole session, against Phase 5's 400
+- **Phase outcome**: Completed under budget
+- **Out-of-scope changes** (from the Phase 5 flip):
+  - out of scope: docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md
+  - out of scope: docs/architecture/adrs/INDEX.md
+  - out of scope: docs/work/every-actor-remembers/census.md
+  - out of scope: docs/work/every-actor-remembers/listing.md
+  - out of scope: packages/branch-tester/tests/claim-identity.test.ts
+  - out of scope: packages/engine/src/turn/enrich-events.ts
+  - out of scope: packages/engine/src/turn/execute-command.ts
+  - out of scope: packages/engine/src/turn/opening.ts
+  - out of scope: packages/parser-en-us/tests/grammar-scope-resolver-bases.test.ts
+  - out of scope: packages/stdlib/src/scope/scope-resolver.ts
+  - out of scope: packages/world-model/src/world/WorldModel.ts
+  - out of scope: stories/dungeo/src/version.ts
 
 ## Completed
 
@@ -26,7 +40,20 @@
 - **ADR-418, Amendment 1** (A1 to A9), ACCEPTED. A8 lists what is given up. The Summary line is rewritten and `INDEX.md` rebuilt (evidence: `adr-index.sh --check`, 02:20, exit 0).
 - **`listing.md`, section 4**: the approved listing. Sections 2 and 3 stay as a record of the earlier design.
 - **`plan.md`**: Phases 5 to 8 replaced, Phases 9 to 11 corrected, still 11 phases. A new section says which rulings and readings no longer apply.
-- This write added evidence marks to the Demonstrated lines of Phases 1 to 4, which had none.
+- The first write of this summary added evidence marks to the Demonstrated lines of Phases 1 to 4, which had none.
+- These documents were committed as `9a6db0997`. That commit also moved `session-20261228-0315-main.md` to `docs/context/archive/`.
+
+### Phase 5, the smaller record
+- **`MemoryTrait`** holds, for each thing, person or room, the marks (`seen`, `examined`, `been-in`, `given`), the last place and the last turn. Forgotten memories are kept apart. The trait also holds the person's usual length and the current setting: stopped, or a number of turns.
+- **`MemoryBehavior`** has `remember`, `rememberEverything`, `forget`, `forgetEverything`, `stopRemembering`, `rememberFor`, `startRemembering` and `setUsualLength` in place of the earlier author functions. An author's change returns one of three events, none with a message.
+- **The memory dimension is gone** from the character vocabulary, the presets, the manifest generator and Chord's generated manifest. There are five cognitive dimensions again.
+- **Story events are no longer remembered.** Passing touches and sounds are remembered when they happen, not collected until the turn ends.
+- The memory source went from 934 lines to 566 (evidence: counted for this write against `9a6db0997`).
+- **Deleted**: `packages/world-model/src/traits/memory/stretches.ts`, which David approved by name, and `packages/engine/src/events/impressions.ts`. For the second, the session told David his next answer would confirm it unless he said to keep it; he replied with the principle in Key Decision 5 and did not object.
+
+### The review of Phase 5
+- `mutation-verification` read the first version. It found two defects: a touch earlier in the turn undid a later `forget`, and a deleted thing came back the same way.
+- It also found an unclear rule for `remember everything`, a wrong comment and four test gaps. The session fixed all of these, with tests. The review was not run again on the fixed code.
 
 ## Key Decisions
 
@@ -41,12 +68,18 @@ David: "yes, approve Amendment 1 and the listing". Chord gets ten rows of forms:
 The memory dimension with `fading` and `fleeting`, a story-wide length, blocking or erasing past turns, named moments, feelings on memories, memories of story events, and `has heard`, `has smelled` and `has touched`. Each can be added when a story needs it.
 
 ### 4. Go for Phase 5
-David: "yes to all, commit the docs and start Phase 5". This approves the reworked plan, the commit, and deleting `packages/world-model/src/traits/memory/stretches.ts`. The file is still there.
+David: "yes to all, commit the docs and start Phase 5". This approves the reworked plan, the commit, and deleting `packages/world-model/src/traits/memory/stretches.ts`.
+
+### 5. A story's dead ends are its author's concern (ADR-418, Amendment 1, A4)
+David: "the logic of memory is entirely the authors", then "my point is - if the author constructs a story that prevents progress or completion, that's on them and the IDE might be able to warn them, but it's the author's concern - we can't design Chord to challenge every dead end". So a statement does what it says, and Chord adds no guard. `remember everything` brings back all that was forgotten and all that had faded, and none of it fades again.
+
+### 6. Go for Phase 6
+David: "yes, commit Phase 5 and start Phase 6".
 
 ## Next Phase
-- **Phase 5**: "The memory record becomes the smaller one": the trait, `MemoryBehavior` and `RecallBehavior` change to A3 to A5, the memory dimension is taken out, and the turn's memory step stops noting story events.
-- **Tier**: Large (400 tool-call budget)
-- **Entry state**: met. Phases 2 to 4 are DONE and David has given the go and approved the deletion. Phases 5 to 8 are taken in order.
+- **Phase 6**: ""Visited" becomes `been-in` on each actor's memory of a room": the room's shared visited flag goes, and going, looking, the room snapshot, the transcript tester and Dungeo's three commands read the actor's own mark. Chapters are not touched.
+- **Tier**: Medium (250 tool-call budget)
+- **Entry state**: met. Phase 5 is DONE and David has given the go. No code yet.
 
 ## Open Items
 
@@ -61,19 +94,35 @@ David: "yes to all, commit the docs and start Phase 5". This approves the rework
 
 ## Files Modified
 
-**Documents** (4 files):
-- `docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md` - Amendment 1, Summary and Status lines
+**Documents** (5 files):
+- `docs/architecture/adrs/adr-418-every-actor-remembers-what-it-perceives.md` - Amendment 1, then A4's two added rules
 - `docs/architecture/adrs/INDEX.md` - rebuilt
 - `docs/work/every-actor-remembers/listing.md` - section 4
-- `docs/work/every-actor-remembers/plan.md` - Phases 5 to 11, the section on what the amendment changes, evidence marks
+- `docs/work/every-actor-remembers/plan.md` - Phases 5 to 11 reworked, Phase 5 DONE, Phase 6 CURRENT
+- `docs/work/every-actor-remembers/census.md` - section 7, Dungeo's time after Phase 5
+
+**Source** (18 files):
+- `packages/world-model/src/` - `traits/memory/memoryTrait.ts`, `traits/memory/memoryBehavior.ts`, `traits/memory/stretches.ts` (deleted), `traits/character-model/character-vocabulary.ts`, `world/RecallBehavior.ts`, `world/WorldModel.ts`
+- `packages/engine/src/` - `turn/form-memories.ts`, `turn/context.ts`, `turn/enrich-events.ts`, `turn/execute-command.ts`, `turn/opening.ts`, `game-engine.ts`, `events/impressions.ts` (deleted)
+- `packages/character/src/` - `act-detection/act-detection.ts`, `apply-compiled.ts`, `cognitive-presets.ts`
+- `packages/stdlib/src/scope/scope-resolver.ts`
+- `tools/repokit/src/commands/manifest.ts`
+
+**Tests** (13 files): in world-model, engine, character, chord, stdlib, story-loader, parser-en-us and branch-tester. Most of the change is in `memory.test.ts` and `memory-forming.test.ts`.
+
+**Generated** (6 files): `packages/chord/src/character-manifest.ts`, four pages of `packages/sharpee/docs/genai-api/`, and `stories/dungeo/src/version.ts`
 
 ## Notes
 
-**Session duration**: about 25 minutes so far
+**Session duration**: about 45 minutes so far
 
-**Approach**: review first, probe the existing language, settle the wording with David, then write the records. No code changed.
+**Approach**: review first, probe the existing language, settle the wording with David, then write the records and build Phase 5.
 
-**Out of date in the documents, not corrected here**: ADR-418's Status line still says "Nothing is built", though Phases 1 to 4 are. In `plan.md`, readings R10 and R14 name phases by their old numbers: REMEMBER is now Phase 7 (R14 says 6) and the Chord word is Phase 8 (R10 says 7).
+**Known limit**: when one clause on a touch makes the toucher forget the thing and also takes it away, the touch is recorded after the clause and is remembered. It is on Phase 5's Demonstrated line and has no issue.
+
+**Not marked in the plan**: Phase 5's Demonstrated line has no evidence mark yet, because this write was told to change only the summary. The evidence is under Test Coverage Delta.
+
+**Not run**: Chord Ava's tests, which Phase 9 runs.
 
 ---
 
@@ -85,7 +134,7 @@ David: "yes to all, commit the docs and start Phase 5". This approves the rework
 - **Blocker Category**: N/A
 - **Estimated Remaining** (if incomplete): N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: none before this write — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-0156-every-actor-remembers.md`
+- **Commits**: `9a6db0997` — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-0156-every-actor-remembers.md`
 
 ## Dependency/Prerequisite Check
 
@@ -95,17 +144,29 @@ David: "yes to all, commit the docs and start Phase 5". This approves the rework
 ## Architectural Decisions
 
 - ADR-418, Amendment 1: a smaller memory record and ten rows of Chord forms, replacing D4 to D10, D13 to D17 and parts of D20
+- ADR-418, A4: a statement does what it says, and Chord does not guard against dead ends
 - Pattern applied: a clause on a thing replaces a standard action's text, so REMEMBER uses it too
 
 ## Mutation Audit
 
-- Files with state-changing logic modified: none
-- Tests verify actual state mutations (not just events): N/A
+- Files with state-changing logic modified: `memoryBehavior.ts`, `form-memories.ts` and the engine's turn files that call it, `WorldModel.ts`
+- Tests verify actual state mutations (not just events): YES. `memory.test.ts` asserts on the trait and on what `RecallBehavior` answers after each change (evidence: world-model 1,778 and engine 1,015 passed in `test:ci`, finished 2026-12-29 02:34:35, after the last source edit at 02:32:25)
 
 ## Test Coverage Delta
 
-No test changes this session, and no suite or build was run. The approved listing, with its NEW lines taken out and `fetch` asking for `visible`, compiles and plays with no diagnostic (evidence: `take slate`, `d`, `examine key`, `u` on `dist/cli/sharpee.js`, 02:20, exit 0; the probe was compared with section 4 and differs only by the `visible` line).
+- Tests added or renamed: 35 test cases in the diff, with 44 taken out. The smaller design has fewer rules to test.
+- Tests passing on the final code: 14,229 across `test:ci`, and 201 in `test:scripts`. The count before Phase 5 was not taken.
+- Evidence, all from 2026-12-29 and read for this write:
+  - `test:ci`: 74 of 74 tasks, no failure, 02:34:35. Stdlib 2,081 and story-loader 2,039 are among them.
+  - `pnpm test:scripts`: 201 of 201, 02:35:02.
+  - Testing surface: 386 of 386, 02:35:28.
+  - Dungeo's chain: all passed, 02:35:24. It took 7.03, 7.05 and 7.00 seconds.
+  - Dungeo's unit transcripts: 10 failed, 02:35:31. The event log shows this run as "Tests failed". The baseline and every earlier phase also have 10, and no line differs from Phase 4 (issue 818).
+  - `compare.py` on the Phase 4 and Phase 5 outputs, run again at 02:37: no line moved in any of the ten files, so the eight test stories print what they did.
+  - `./repokit` `manifest`, `aliases`, `protocol`, `grammar` and `ebnf` with `--check`, run at 02:37: exit 0 each.
+- Known untested areas: Chord Ava, and the known limit above. The Chord forms of Amendment 1 are not built until Phase 8.
 
 ---
 
 **Progressive update**: checkpoint 2026-12-29 02:21 — the memory design made smaller at David's word, ADR-418 amended, the listing and plan reworked, and Phase 5 about to start
+**Progressive update**: checkpoint 2026-12-29 02:38 — Phase 5 built, reviewed, fixed and DONE; David's rule on dead ends recorded; Phase 6 is CURRENT with no code
