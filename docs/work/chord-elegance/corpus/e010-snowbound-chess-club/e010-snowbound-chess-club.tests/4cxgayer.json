@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "command": "ask vas about tea",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "drink water tonight"
+        ],
+        "states": [
+          "Teodor Vas is warned"
+        ]
+      },
+      "command": "show vial to vas",
+      "id": "5j4q6789",
+      "type": "turn"
+    }
+  ],
+  "id": "4cxgayer",
+  "ordinal": 0,
+  "parent": "4fz9dz1m"
+}

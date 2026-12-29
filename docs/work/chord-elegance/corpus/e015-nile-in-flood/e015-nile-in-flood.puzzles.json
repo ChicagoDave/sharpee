@@ -1,0 +1,120 @@
+{
+  "ending": "twelve-sent",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Work out the height from three gauges",
+      "mechanism": "counting",
+      "solve": "height-worked-out",
+      "wrong": [
+        "unlettered",
+        "too-soon",
+        "fourteen"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Read the number signs and the season signs",
+      "mechanism": "learned-then-used",
+      "solve": "signs-read",
+      "wrong": [
+        "unlettered"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Show which mark is fresh",
+      "mechanism": "evidence",
+      "solve": "chisel-matched",
+      "wrong": [
+        "lower-washed",
+        "wrong-tool",
+        "wrong-mark"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Turn Ipi to telling the truth in public",
+      "mechanism": "persuasion",
+      "solve": "confession",
+      "wrong": [
+        "denied",
+        "frightened",
+        "too-early"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Get the seal of the gauge",
+      "mechanism": "key-and-lock",
+      "solve": "seal-got",
+      "wrong": [
+        "not-sealed",
+        "broken-refused",
+        "door-barred"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "Sitre · topic the river · answers sitre-asks",
+      "entry": "F11"
+    },
+    {
+      "label": "Sitre · topic the river · answers sitre-river",
+      "entry": "F11"
+    },
+    {
+      "label": "Sitre · topic the pole · answers sitre-pole-no",
+      "entry": "F11"
+    },
+    {
+      "label": "Sitre · topic the pole · answers sitre-pole-yes",
+      "entry": "F11"
+    },
+    {
+      "label": "Sitre · topic the crossing",
+      "entry": "F11"
+    },
+    {
+      "label": "Sitre · topic the commission · answers sitre-token",
+      "entry": "F11"
+    },
+    {
+      "label": "Sitre · topic the commission · answers sitre-old-keeper",
+      "entry": "F11"
+    },
+    {
+      "label": "Sitre · topic the old keeper",
+      "entry": "F11"
+    },
+    {
+      "label": "commission · on sealing · refused sealed-already",
+      "entry": "F12"
+    },
+    {
+      "label": "commission · on sealing · refused no-seal",
+      "entry": "F12"
+    },
+    {
+      "label": "commission · on sealing",
+      "entry": "F12"
+    },
+    {
+      "label": "commission · on unsealing · refused nothing-to-unseal",
+      "entry": "F12"
+    },
+    {
+      "label": "commission · on unsealing",
+      "entry": "F12"
+    },
+    {
+      "label": "papyrus · on unsealing · refused nothing-to-unseal",
+      "entry": "F12"
+    },
+    {
+      "label": "papyrus · on unsealing",
+      "entry": "F12"
+    }
+  ]
+}

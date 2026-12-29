@@ -1,0 +1,78 @@
+{
+  "ending": "names-spoken",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Read the ring on the false door",
+      "mechanism": "learned-then-used",
+      "solve": "ring-read",
+      "wrong": [
+        "wrong-king"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Make the offering in its proper form",
+      "mechanism": "custom-and-manners",
+      "solve": "offering-made",
+      "wrong": [
+        "dirty",
+        "bread-first"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Hide in the chapel until night",
+      "mechanism": "timed",
+      "solve": "night",
+      "wrong": [
+        "sent-home",
+        "not-hidden"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Find the slot",
+      "mechanism": "hidden-thing",
+      "solve": "slot-found",
+      "wrong": [
+        "plain-wall",
+        "stone"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Wear the leopard skin to be answered",
+      "mechanism": "disguise",
+      "solve": "answered",
+      "wrong": [
+        "as-a-girl",
+        "sealed"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Let Tia tell the truth",
+      "mechanism": "conscience",
+      "solve": "tia-tells",
+      "wrong": [
+        "tia-lies"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Say the ninth name",
+      "mechanism": "learned-then-used",
+      "solve": "called",
+      "wrong": [
+        "wrong-name"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "beer jar · on pouring · refused not-here",
+      "entry": "F14"
+    }
+  ]
+}

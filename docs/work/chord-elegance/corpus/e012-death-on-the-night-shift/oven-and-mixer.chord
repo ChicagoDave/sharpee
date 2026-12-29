@@ -1,0 +1,269 @@
+## The work of the night: one oven, three batches, and a mixer that will
+## not turn.
+
+define trait batch
+  states: dough, baked
+
+  on the player taking
+    refuse when it is in the oven and the oven is baking: still-pale
+    refuse when it is in the oven and not the player has the long peel: need-the-peel
+    refuse when the driver's emptiness is at least 95: hands-shake
+  end on
+
+  after the player taking
+    phrase tray-drawn when just-drawn
+    change it to baked when just-drawn
+    change the oven to cold when just-drawn
+  end after
+
+  on the player inserting
+    refuse when it is baked and the player is in the Oven Floor: baked-once
+    refuse when it is dough and the player is in the Loading Bay: not-raw
+  end on
+
+  after the player inserting
+    set the oven's minutes to 0 when it is in the oven
+    change the oven to baking when it is in the oven
+    phrase oven-loaded when it is in the oven
+    phrase tray-on-van when it is in the van
+  end after
+end trait
+
+create the Oven Floor
+  a room
+  north to the Table Room
+  west to the Proving Room
+
+  The oven takes up one whole wall, and the room is arranged around keeping her happy. A slate board says what is baked on which night. The passage is east, the table room is north, and the proving room is west.
+
+create the oven aka old oven
+  a container, singular, scenery
+  in the Oven Floor
+  holds 1
+  states, reversible: baking, ready, cold
+  counter minutes starts 5
+  counter burnt
+
+  Brick and iron, built in 1911, with a bell on a clockwork timer. Everybody calls her she.
+
+  phrase detail while the oven is baking:
+    There is a batch in her, and it is not done.
+  phrase detail while the oven is ready:
+    The batch in her is done and wants drawing.
+  phrase detail while the oven is cold:
+    She is hot, and empty.
+
+create the slate board aka board, slate
+  a thing, singular, scenery, readable
+  in the Oven Floor
+
+  MON, tins and baps. TUES, tins and CURRANT BUNS. WED, tins and cobs. THURS, tins, cobs, CARAWAY RYE. FRI, everything, God help us.
+
+create the oven bell aka bell, timer
+  a thing, singular, scenery
+  in the Oven Floor
+
+  You can hear it in the street when it goes.
+
+create the long peel aka peel
+  a thing, singular
+  in the Oven Floor
+
+  Nine feet of ash with a blade on the end, for drawing a batch from the back of the oven.
+
+create the tray of tins aka tins, tin loaves
+  a thing, singular of trays of tins, batch
+  in the oven
+
+  phrase detail while the tray of tins is dough:
+    Tin loaves, still in their tins.
+  phrase detail while the tray of tins is baked:
+    Tin loaves, square and gold, ticking as they cool.
+
+create the tray of cobs aka cobs
+  a thing, singular of trays of cobs, batch
+  in the Proving Room
+
+  phrase detail while the tray of cobs is dough:
+    Cobs, risen and pale, ready for the oven.
+  phrase detail while the tray of cobs is baked:
+    Cobs, brown and split across the top.
+
+create the tray of rye aka rye, rye loaves
+  a thing, singular of trays of rye, batch
+
+  phrase detail while the tray of rye is dough:
+    Rye loaves, dark and close, smelling of caraway. They want baking.
+  phrase detail while the tray of rye is baked:
+    Rye loaves, nearly black, and meant to be.
+
+create the Table Room
+  a room
+  west to the Mixing Room
+
+  A long scrubbed table under a strip light, where dough is cut and shaped. The mixing room is west and the oven is south.
+
+create the scrubbed table aka table, strip light
+  a supporter, singular, scenery
+  in the Table Room
+
+  Sycamore, dished in the middle.
+
+create the Mixing Room
+  a room
+  south to the Proving Room
+
+  A dough mixer the size of a small car stands in the middle of a wet floor. On its side are a lever, a green button and a red button. The table room is east and the proving room is south.
+
+create the dough mixer aka mixer, bowl, dough hook
+  a thing, singular, scenery
+  in the Mixing Room
+  states: jammed, unwinding, clear, mixing
+
+  Grey enamel, with a hook like a bent elbow.
+
+  phrase detail while the dough mixer is jammed:
+    It has stopped with half a rye dough in it. The hook is wound tight round something that is not dough.
+  phrase detail while the dough mixer is unwinding:
+    The hook is walking slowly backwards round an empty circle.
+  phrase detail while the dough mixer is clear:
+    The hook is free.
+  phrase detail while the dough mixer is mixing:
+    It is thumping round with tonight's rye in it.
+
+  on the player switching_on
+    refuse use-the-buttons
+  end on
+
+create the lever
+  a thing, singular, scenery, settable
+  in the Mixing Room
+  states, reversible: forward, middle, reverse
+
+  Three notches: FORWARD, MIDDLE, REVERSE.
+
+  phrase detail while the lever is forward:
+    It is at forward.
+  phrase detail while the lever is middle:
+    It is in the middle.
+  phrase detail while the lever is reverse:
+    It is at reverse.
+
+  on the player setting
+    refuse when the dough mixer is unwinding: not-while-turning
+    refuse when the dough mixer is mixing: not-while-turning
+  end on
+
+  after the player setting to forward
+    change the lever to forward
+  end after
+
+  after the player setting to middle
+    change the lever to middle
+  end after
+
+  after the player setting to reverse
+    change the lever to reverse
+  end after
+
+  on the player pulling, pushing
+    refuse three-notches
+  end on
+
+create the green button aka green
+  a thing, singular, scenery, pushable
+  in the Mixing Room
+
+  START.
+
+  on the player pushing
+    refuse when the breaker is off: button-dead
+    refuse when the dough mixer is unwinding: already-turning
+    refuse when the dough mixer is mixing: already-turning
+    refuse when the lever is middle: motor-hums
+    refuse when the dough mixer is clear and the lever is reverse: nothing-more
+    phrase green-pressed
+  end on
+
+create the red button aka red
+  a thing, singular, scenery, pushable
+  in the Mixing Room
+
+  STOP.
+
+  on the player pushing
+    refuse when the dough mixer is jammed: already-stopped
+    refuse when the dough mixer is clear: already-stopped
+    refuse when the dough mixer is mixing: leave-it-mixing
+    phrase red-pressed
+  end on
+
+define machine kneading
+  role start is the green button
+  role stop is the red button
+  role supply is the breaker
+  starts jammed
+
+  state jammed
+    when pushing the start while the lever is forward: tripped
+    when pushing the start while the lever is reverse: unwinding
+
+  state tripped
+    on enter
+      change the breaker to off
+      phrase fuse-blows
+    end on
+    when switching_on the supply: jammed
+
+  state unwinding
+    on enter
+      change the dough mixer to unwinding
+      move the bunch of keys to the Mixing Room
+      phrase keys-come-up
+    end on
+    when pushing the stop: clear
+
+  state clear
+    on enter
+      change the dough mixer to clear
+    end on
+    when pushing the start while the lever is forward: mixing
+
+  state mixing, terminal
+    on enter
+      change the dough mixer to mixing
+      phrase mixer-runs
+    end on
+end machine
+
+## Rye wants twenty minutes between the bowl and the proving room.
+
+define sequence the rye
+  when the dough mixer becomes mixing
+    phrase rye-begun
+  20 turns later
+    move the tray of rye to the Proving Room
+    phrase rye-proved
+end sequence
+
+create the bunch of keys aka keys, len's keys
+  a thing, singular of bunches of keys
+
+  Len's keys, clotted with dough. There are two big ones, for two doors.
+
+create the Proving Room
+  a room
+
+  Racks, steam, and a heat like a held breath. Len Garside lies along the back wall behind the racks, with his hands folded. Somebody folded them. The oven is east and the mixing room is north.
+
+create the proving racks aka racks, steam
+  a thing, plural of proving rack, scenery
+  in the Proving Room
+
+  Dough rises here because it is warm. That is all the room is for.
+
+create the foreman aka len garside, len, garside, body
+  a supporter, singular, scenery
+  in the Proving Room
+
+  Len Garside, fifty, heavy, and dead some hours. The back of his head is broken, but there is no blood on the tiles under it. He did not die in here. Somebody carried him in, and took trouble over it.

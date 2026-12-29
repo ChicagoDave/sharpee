@@ -1,0 +1,390 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "2vfx0oe9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "bp1vwqrv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "18lahrpk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4it38lgt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask dora about promise",
+      "id": "688mbtt1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "163q7k1i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2kzlbryl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6ckto373",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "buy paddle",
+      "id": "4tg3wzkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "55n5o87s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "43f8g60p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2cuqicxz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4hmncc9x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "buy sandwich",
+      "id": "4ro2cik1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6agva9rq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1uu11d78",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "bseckrjd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5nye8wsm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give sandwich to alf",
+      "id": "3mbiajba",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine desk",
+      "id": "yj9621cr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4m57td88",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "uqgo31t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4xxt589k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "lrhq95mi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "253nj1vj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4hu60kek",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2bwvilhl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3p9eduiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5u9fec6b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4c2hliat",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "34lfxf6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5o6u6l17",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "37r5rj49",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "41wf32d2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine roll-top desk",
+      "id": "5ilo3dna",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "no",
+      "id": "xmmmon9k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1k7wchhv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "sit",
+      "id": "4xpnbw0c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "58rfxxp9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "27kd73du",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4wdjhtv6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "aq10bpv9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "67l2hvzr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3bl2hm71",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4b0e1e8s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2sizj1mr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "15rklkwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "bid",
+      "id": "5mitwp9x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "bid",
+      "id": "1iusgw3a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4737gvvp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4o5mx5k6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1v0yds18",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "hezrl3t1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5xyfniwf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5dtzmlsl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "31f1u6qb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock drawer with key",
+      "id": "ef1fnqms",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open drawer",
+      "id": "3yo7wg1y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull drawer",
+      "id": "5f2o83et",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push panel",
+      "id": "5p2kyn4d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take deed",
+      "id": "3whrlcmt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4qhxf9nm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "without a word"
+        ]
+      },
+      "command": "give deed to dora",
+      "ending": "freehold",
+      "id": "3f1cuaux",
+      "type": "turn"
+    }
+  ],
+  "id": "5f5kqfxv",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

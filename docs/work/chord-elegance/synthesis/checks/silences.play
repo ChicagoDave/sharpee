@@ -1,0 +1,51 @@
+opening
+> look
+branch sight
+  > sight
+end branch
+branch wander
+  > wander
+end branch
+branch gems
+  > touch ruby
+  > touch pearl
+  > score
+end branch
+branch coin
+  > take coin
+  > put coin on tray
+end branch
+branch timer
+  > touch coin
+  > wait
+  > push coin
+  > wait
+  > touch coin
+  > wait
+  > wait
+  > wait
+end branch
+branch cap
+  > take cap
+  > wear cap
+  > inventory
+end branch
+branch dial
+  > set dial to middling
+  > x dial
+  > undo
+  > set dial to high
+  > x dial
+end branch
+branch asking
+  > ask rook about weather
+  > ask rook about choice
+end branch
+branch secret
+  > ask rook about secret
+end branch
+branch talk
+  > talk to rook
+  > talk to rook
+end branch
+> wait

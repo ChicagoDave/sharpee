@@ -1,0 +1,310 @@
+opening
+  + The well was dry
+> look
+  + ring of stones
+branch camp talk
+  > north
+  > talk to tariq
+    + looked at his heels
+  > tell tariq about the first verse
+    + Go and get it from the old man
+  > ask tariq about his memory
+    + What I am told runs out of me
+  > ask tariq about the way
+    + there was a rock, I think
+  > south
+  > east
+  > talk to factor
+    + Three days
+  > ask factor about cloth
+    + somebody had better thank me for it
+  > ask factor about salt
+    + Show me one thing that was his
+  > x board
+  > west
+  > west
+  > drink waterskins
+    + Zaynab's is there before it
+  > ask zaynab about water
+    + 90 measures
+end branch
+> take digging tools
+> take sleeping tent
+> southeast
+> talk to yusuf
+  + tell me to go on
+> ask yusuf about the song
+  + two sisters stand up in an empty place
+> go on
+  + Morning for the outer hand
+> take date baskets
+> northwest
+> west
+> ask zaynab for water
+  + fills the wooden bowl
+> drink bowl
+  + tastes of goat and tar
+  = the wooden bowl is empty
+> ask zaynab for water
+  + You have had this watch's bowl
+> take waterskins
+> east
+> south
+branch overloaded
+  > put waterskins on grey camel
+    + The grey camel bellows
+  > south #too-heavy
+    + one of the camels stays down
+end branch
+branch forgetful
+  > put waterskins on tall camel
+  > south #no-grain
+    + something to dig with
+end branch
+> put waterskins on tall camel
+> put date baskets on tall camel
+> put digging tools on black camel
+> put sleeping tent on black camel
+> put grain sacks on grey camel
+> south #out-of-camp
+  + Black gravel
+  + The caravan comes up behind you
+  = the story is seeking
+branch stone sea
+  > west #lost-in-stones
+    + This is the wrong way
+  > north
+    + This is the wrong way
+  > ask zaynab about water
+  > look
+  > west
+  > west
+  > west
+  > west
+  > look
+  > ask tariq about the way
+    + I could not say
+  > west
+  > west
+  > west
+  > west #water-is-gone
+    + turns the last skin inside out
+    ! water-gone
+end branch
+branch never drink
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    + Your tongue has begun to stick
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    + Your lips have split
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    + The ground tilts
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+    ! thirst-kills
+end branch
+> tell tariq about the first verse
+  + I will not have it long
+> ask tariq about the way
+  + Morning in your face
+> ask yusuf about the second verse
+  + That verse begins in another place
+> east #at-the-sisters
+  + The song has begun to be true
+branch red dune
+  > east #into-the-dune
+    + This is the wrong way
+  > up
+    + one bent tree
+  > x tree
+  > down
+  > west
+end branch
+> south
+  + burns through a sandal
+> ask yusuf about the song
+  + where had we got to
+> go on
+  + the still star at your spine
+> ask zaynab for water
+  + fills the wooden bowl
+branch kindness
+  > ask zaynab for water
+    + There is water in the bowl
+  > give bowl to grey camel
+    + gone in one breath
+    = Zaynab is warmed
+  > ask zaynab about factor
+    + Do not shame him
+end branch
+> drink bowl
+> mount riding camel
+> south
+branch soft crust
+  > z
+  > z
+  > z
+    + A low shore of gravel
+  > steer east
+  > z #in-the-crust
+    + This is the wrong way
+  > look
+  > steer west
+  > z
+end branch
+> look
+  + Salt crust
+> wait
+> wait
+> steer west
+> wait
+> wait
+> wait #across-the-pan
+  + arrives at the Old Woman Tree
+  = player.location = riding camel
+> dismount
+> ask yusuf about the song
+> go on
+  + follow the still star
+> ask zaynab for water
+> drink bowl
+> north
+> down
+> open saddlebag
+> take compass box
+> open box #rings-wrong
+  + The rings are not set right
+> turn outer ring to morning
+> turn middle ring to star
+> turn inner ring to evening
+> open box #box-open
+  + the lid comes up
+  = the compass box is open
+> read slip
+  + dig where it points
+> up
+> south
+> west #dry-river
+  + road of clean sand
+  = player.location = River Mouth
+> north
+branch blind canyon
+  > east #in-the-canyon
+    + This is the wrong way
+  > x wall
+  > west
+end branch
+> north
+> west
+  + painted cattle
+> take seal
+> east
+> north #kneeling
+  + gone down on its knees
+> north
+  + Nine stones stand in a ring
+> x tallest stone
+> ask zaynab about water
+branch shame him
+  > shame factor #factor-is-shamed
+    + face closes like a door
+    = the factor is dug-in
+  > thank factor
+    + It would take a thing he could hold
+  > show seal to factor #seal-shown
+    + He was here
+    = the factor is persuaded
+end branch
+branch he turns back
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z
+  > z #turned-round
+    + turns the string round
+    ! turned-back
+end branch
+> thank factor #factor-thanked
+  + We go on
+  = the factor is persuaded
+> dig northern sand
+  + You need the digging tools
+> take tools
+branch wrong hour
+  > dig western sand #wrong-hole
+    + under it, sand
+  > dig northern sand #too-early
+    + under it, sand
+end branch
+> x stone
+  + no shadow now
+> ask zaynab for water
+> drink bowl
+> z
+> z
+> z
+> z
+> x stone
+  + shorter than it was
+> z
+> z
+> z
+> z
+> x stone
+  + the tip of it rests on the northern sand
+> dig northern sand #planks
+  + the spade knocks on wood
+  = the northern sand is opened
+> down #at-the-water
+  + black, still, and sweet
+  = the story is watered
+> drink water
+  + no end to it
+> east
+> x slabs
+> take slabs
+  + You are a clerk
+> count slabs
+  + Eighteen slabs
+  ! salt-counted

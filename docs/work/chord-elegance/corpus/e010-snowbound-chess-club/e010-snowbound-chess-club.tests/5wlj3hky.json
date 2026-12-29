@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "command": "ask ilse about bar",
+      "id": "5s9gxydo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "wrong person"
+        ]
+      },
+      "command": "warn ilse",
+      "id": "19hz02jg",
+      "type": "turn"
+    },
+    {
+      "command": "show vial to ilse",
+      "id": "2gylbagg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop vial",
+      "id": "3rvpzt46",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Show me"
+        ]
+      },
+      "command": "accuse ilse",
+      "id": "64yf6qqn",
+      "type": "turn"
+    }
+  ],
+  "id": "5wlj3hky",
+  "ordinal": 1,
+  "parent": "5s1x8y1j"
+}

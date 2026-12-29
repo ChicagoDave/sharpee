@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {
+      "command": "wear gloves",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Good morning, Captain Ruiz"
+        ],
+        "states": [
+          "the ship's voice is fooled"
+        ]
+      },
+      "command": "wear helmet",
+      "id": "2slnzktx",
+      "type": "turn"
+    }
+  ],
+  "id": "1sh9xli2",
+  "ordinal": 0,
+  "parent": "2a2dwmul"
+}

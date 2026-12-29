@@ -1,0 +1,195 @@
+## The watch deck: where a caretaker wakes, eats, reads and writes.
+
+create the Waking Room
+  a room
+  north to the Watch Corridor
+
+  A white room the size of a pantry, with one open pod in it and one hook for one coat. The corridor is north.
+
+  on the player sleeping
+    refuse when nell-in-danger: cannot-sleep-hum
+    refuse when wen-undecided: cannot-sleep-wen
+    win the-watch-kept
+  end on
+
+  first time
+    The lid lifts and the cold runs out of it over your feet. You sit up in a white room the size of a pantry. There is one open pod, which is yours, and one hook, for one coat. The corridor is north.
+
+create the open pod aka pod
+  a thing, singular, scenery, enterable
+  in the Waking Room
+
+  Your pod, with the lid up and the shape of you still in the bedding.
+
+  on the player entering
+    refuse when nell-in-danger: cannot-sleep-hum
+    refuse when wen-undecided: cannot-sleep-wen
+    win the-watch-kept
+  end on
+
+define condition nell-in-danger: the middle pod is not steady
+define condition wen-undecided: Wen is not let-go
+
+create the coat hook aka hook
+  a supporter, singular, scenery
+  in the Waking Room
+  holds 1
+
+  A hook with your name on a strip of tape. Under it are the edges of four older strips.
+
+create the Watch Corridor
+  a room
+  west to the Cabin
+  east to the Galley
+  northwest to the Log Room
+  north to the Long Window
+  down to the Fore Spine
+
+  A short bright corridor with a rubber floor. The Cabin is west, the Galley east, the Log Room northwest and the Long Window north. A ladder goes down to the spine, and the Waking Room is south.
+
+create the rubber floor aka floor
+  a thing, singular, scenery
+  in the Watch Corridor
+
+  Four caretakers have worn a pale track down the middle of it. The track is wider than it ought to be.
+
+create the ladder
+  a thing, singular, scenery
+  in the Watch Corridor
+
+  Aluminium rungs, going down into the spine.
+
+create the Cabin
+  a room
+
+  The caretaker's cabin: a bunk, a shelf, and a blanket somebody folded eight years ago. The corridor is back to the east.
+
+create the bunk
+  a supporter, singular, scenery, enterable
+  in the Cabin
+
+  Narrow, and made up tight. Nobody has slept in it since Marguerite.
+
+create the shelf
+  a supporter, singular of shelves, scenery
+  in the Cabin
+
+  Bolted to the wall, with a rail to stop things sliding off if the ship should ever turn.
+
+create the hand lamp aka lamp, torch
+  a thing, singular, light-source, switchable, starts off
+  on the shelf
+
+  A square lamp with a loop for the wrist.
+
+create the grey blanket aka blanket
+  a thing, singular
+  on the bunk
+
+  Wool, and grey, and folded in three.
+
+create the Galley
+  a room
+
+  A table for one, a kettle, and a wall of drawers with the decades stencilled on them. The corridor is west.
+
+create the kettle
+  a thing, singular, scenery
+  in the Galley
+
+  The base of it is warm.
+
+create the galley table aka table
+  a supporter, singular, scenery
+  in the Galley
+
+  A table for one, with one chair. There is a second chair beside it that does not match.
+
+create the second chair aka chair
+  a supporter, singular, scenery, enterable
+  in the Galley
+
+  It has been carried up from somewhere else, and its feet are padded with rag so that it makes no noise.
+
+create the ration drawers aka drawers, wall
+  a thing, plural, scenery
+  in the Galley
+
+  Ten years of meals to a drawer. The one for the decade after yours has been opened and very neatly closed.
+
+create the brown loaf aka loaf, bread
+  a thing, singular of loaves, edible
+  on the galley table
+
+  A caretaker's loaf, baked by the ship on the morning you were woken.
+
+  after the player giving to Osei
+    change Osei to trusting when Osei is found
+    phrase osei-takes-bread
+    remove the brown loaf
+  end after
+
+create the tin cup aka cup
+  a thing, singular, trace
+  on the galley table
+
+  A tin cup with a finger of tea in the bottom.
+
+  phrase tells-you:
+    It is warm. You have been awake for less than an hour, and you have not made tea.
+
+create the Long Window
+  a room
+
+  The one window in the ship. It takes up the whole of the bow, and there is a bench in front of it with room for two. The corridor is south.
+
+  first time
+    You had forgotten this. The whole of the bow is one window, and beyond it are more stars than there is dark to put them in. None of them moves. There is a bench with room for two. The corridor is south.
+
+create the stars aka star
+  a thing, plural, scenery
+  in the Long Window
+
+  One of them is where you are going. It is not one of the bright ones.
+
+create the bench
+  a supporter, singular, scenery, enterable
+  in the Long Window
+
+  The cushion is worn at one end only.
+
+create the Log Room
+  a room
+
+  A desk, a lamp that never goes out, and a brass grille in the wall that plays the voices of the caretakers. The passenger list lies open on the desk. The corridor is southeast.
+
+create the passenger list aka list, names
+  a thing, singular, scenery, readable
+  in the Log Room
+
+  Nineteen hundred names, in no order you can see. The last few have been written over many times.
+
+  on the player reading
+    phrase list-as-found when not Osei is confessed
+    phrase list-with-osei when Osei is confessed
+  end on
+
+define topics for the passenger list
+  about "hana", "hana virtanen", "virtanen": phrase list-hana
+  about "dov", "dov castellan", "castellan": phrase list-dov
+  about "lio", "lio marchetti", "marchetti", "wen": phrase list-marchetti
+  about "nell", "nell achterberg": phrase list-nell
+  about "osei": phrase list-osei
+end topics
+
+create the desk
+  a supporter, singular, scenery
+  in the Log Room
+
+  Steel, with a worn place where wrists go.
+
+create the brass grille aka grille
+  a thing, singular, scenery
+  in the Log Room
+
+  There are four switches under it, one for each caretaker before you. Three have been left off so long that the dust has set. The fourth is Marguerite's.

@@ -1,0 +1,34 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "2prgrbqv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You would have to mean it"
+        ]
+      },
+      "command": "catch train",
+      "id": "42mhcl1o",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "five of them, with a gap"
+        ]
+      },
+      "command": "go to station",
+      "ending": "left-alone",
+      "id": "nsjzoawy",
+      "type": "turn"
+    }
+  ],
+  "id": "1h0668sj",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

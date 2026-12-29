@@ -1,0 +1,179 @@
+## The after end: power, papers, and the brake.
+
+create the Aft Spine
+  a room, humming with level 1
+  west to the Power Room, audible
+  east to the Archive Lobby
+  south to the Helm, audible
+
+  The spine ends in three doors. The Power Room is west, the Archive Lobby east and the Helm south. The rest of the ship is north.
+
+create the Power Room
+  a room, humming with level 1
+
+  A grey board fills one wall, with three breakers on it and one long lever. The spine is east.
+
+create the power board aka board, plate
+  a thing, singular, scenery
+  in the Power Room
+
+  A brass plate says: [strong:BAY NINE COUPLING. TWO LOADS.] Below it are a garden breaker, a heat breaker and a gallery breaker. Beside them is a coupling lever.
+
+define condition garden-only: the garden breaker is off and the heat breaker is on
+define condition heat-only: the garden breaker is on and the heat breaker is off
+define condition nothing-freed: the garden breaker is on and the heat breaker is on
+
+create the garden breaker
+  a thing, singular, scenery, switchable, starts on
+  in the Power Room
+
+  GARDEN LAMPS. ONE LOAD.
+
+  on the player switching_off
+    the gardener machine must be ready-for-night: lamps-are-guarded
+  end on
+
+  after the player switching_off
+    phrase garden-freed
+  end after
+
+create the heat breaker
+  a thing, singular, scenery, switchable, starts on
+  in the Power Room
+
+  HEAT, LOWER DECKS (UNOCCUPIED). ONE LOAD. Somebody has crossed out the word UNOCCUPIED in pencil, and then rubbed the line away.
+
+  on the player switching_off
+    refuse when Osei is in the Empty Decks: somebody-lives-there
+  end on
+
+  after the player switching_off
+    phrase heat-freed
+  end after
+
+create the gallery breaker
+  a thing, singular, scenery, switchable, starts on
+  in the Power Room
+
+  GALLERY THREE. FORTY PODS. TWO LOADS.
+
+  on the player switching_off
+    refuse not-forty-for-one
+  end on
+
+define sound lever-locks
+  heard from afar: Something heavy locks into place, a room or two away.
+end sound
+
+create the coupling lever aka lever
+  a thing, singular, scenery
+  in the Power Room
+
+  As long as your forearm, with a spring behind it.
+
+  on the player pulling
+    refuse when the middle pod is humming-badly: which-pod
+    refuse when the middle pod is steadying: lever-down-already
+    refuse when the middle pod is steady: lever-down-already
+    refuse when nothing-freed: nothing-to-send
+    refuse when garden-only: lever-trips
+    refuse when heat-only: lever-trips
+    change the middle pod to steadying
+    phrase lever-holds
+    play sound lever-locks
+  end on
+
+create the Archive Lobby
+  a room
+  east to the Archive through the archive door
+
+  A bare lobby with a steel door in its east wall. The spine is west.
+
+create the archive door aka steel door
+  a door, singular, openable, lockable with the archive key, starts closed, starts locked
+
+  Steel, with a keyhole and a line of small print: [em:TWO SHALL KEEP IT, AND NEITHER ALONE.]
+
+create the archive key aka whole key
+  a thing, singular
+
+  Two halves pressed into one. The join is so fine you have to feel for it.
+
+create the Archive
+  a room
+
+  Shelves of flat boxes, one to a passenger, each holding what that person could not bear to leave. The lobby is west.
+
+create the flat boxes aka boxes, shelves
+  a thing, plural of flat box, scenery
+  in the Archive
+
+  Nineteen hundred boxes. One stands a little out from the rest, with MARCHETTI, L. on the end of it.
+
+create the Marchetti box
+  a container, singular of Marchetti boxes, scenery, openable, starts closed
+  in the Archive
+
+  A flat grey box. The lid has been lifted before now, by somebody who dusted it afterwards.
+
+create the sealed letter aka letter, envelope
+  a thing, singular
+  in the Marchetti box
+
+  An envelope addressed in green ink: [em:Wen, when we get there. Or before, if you must.] It has not been opened.
+
+  on the player opening, reading
+    refuse not-yours-to-open
+  end on
+
+  on the player giving to Wen
+    refuse when Wen is beside-lio: wen-wont-look
+    refuse when Wen is holding-on: wen-wont-look
+    refuse when Wen is speaking-of-lio: wen-wont-look
+  end on
+
+  after the player giving to Wen
+    change Wen to has-read
+    phrase wen-reads
+  end after
+
+create the pear cutting aka cutting
+  a thing, singular
+  in the Marchetti box
+
+  A twig in wax, labelled with a village and a year.
+
+  after the player giving to the gardener machine
+    phrase gardener-takes-cutting
+  end after
+
+  after the player giving to Wen
+    phrase wen-takes-cutting
+  end after
+
+create the Helm
+  a room
+
+  A round room with one chair, no wheel, and a red handle as long as your arm. The spine is north.
+
+define condition wen-at-the-brake: Wen is in the Helm and Wen is not let-go
+
+create the red handle aka handle, brake, long brake
+  a thing, singular, scenery
+  in the Helm
+
+  [strong:LONG BRAKE. STOPS THE SHIP. WAKES ALL. CANNOT BE UNDONE.]
+
+  on the player pulling
+    refuse when wen-at-the-brake: wen-hand-on-it
+    first time
+      phrase brake-warning
+    second time
+      lose voyage-ended
+  end on
+
+create the helm chair aka chair
+  a supporter, singular, scenery, enterable
+  in the Helm
+
+  A chair for somebody to sit in and be sure.

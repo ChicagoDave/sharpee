@@ -1,0 +1,458 @@
+opening
+  + You were promised ten years of nothing
+  + Waking Room
+> look
+  + one hook for one coat
+> x hook
+> enter pod #too-early
+  + There is a hum in the ship. You get up again.
+> listen
+> north
+  + Watch Corridor
+> x floor
+> west
+> x bunk
+> x shelf
+> take lamp
+  + You take the hand lamp
+> take blanket
+> x blanket
+> east
+> northwest
+> x grille
+> x desk
+> x list
+> read list
+  + The hand is small and careful
+> look up lio in list
+  + a line through it nine years old
+> consult list about osei
+  + There is no such name on it.
+> consult list about hana
+> consult list about dov
+> consult list about nell
+> x marguerite
+> talk to marguerite
+  + did you look at the list before you looked at the people?
+branch she is answered no
+  > no
+    + it took me a year to notice what was wrong with it
+  > ask marguerite about the stranger
+    + In the morning it has been washed.
+  > ask marguerite about the hum
+  > ask marguerite about herself
+  > ask marguerite about the weather
+    + The reel spins
+  > southeast
+  > northwest
+  > talk to marguerite
+    + and waits
+end branch
+> yes
+  + Then you are as bad as I was
+> ask marguerite about the list
+  + The list is not in order of the alphabet
+> ask marguerite about the list
+  + She has just told you that
+> ask marguerite about the list
+  + further along the same reel
+> ask marguerite about lio
+  + I have not known what to write.
+> southeast
+> down
+> west
+  + a thousand people not quite breathing
+> open virtanen drawer #prying
+  + You do not go through a sleeper's things without knowing why.
+  = the Virtanen drawer is closed
+> up
+> east
+> up
+> northwest
+> ask marguerite about the key #key-told
+  + The archive key was cut in two
+  = Marguerite is asked-for-the-key
+> ask marguerite about the key
+  + She has just told you that
+> southeast
+> east
+> x kettle
+> x table
+> x second chair
+> x drawers
+> x cup
+  + you have not made tea
+  = the tin cup is noticed
+> take loaf
+> west
+> north
+  + more stars than there is dark to put them in
+> x stars
+> x bench
+> look
+  + The one window in the ship.
+> south
+> down
+> x handrail
+> listen
+  + thin as a thread
+> west
+> open virtanen drawer
+  + you see a toothed half
+> take toothed half
+> x toothed half
+> join halves #one-half
+  + You need the other half.
+> shout
+  + You find that you cannot raise your voice in here.
+> sing
+> x racks
+> x lights
+> x hana
+> touch hana
+  + You leave the print of your hand on the glass.
+> open virtanen pod
+  + There is no handle on your side.
+> east
+> shout
+  + Your voice goes away down the ship
+> east
+  + Mine was lit and his is dark
+  = Wen is holding-on
+> x wen
+> x gap
+> x empty pod
+> look
+> west
+> wait
+> south
+> listen
+  + like a wet finger on a glass
+  + It is louder here
+> east
+  + You smell it before you see it
+> x pear tree
+> x garden lamps
+> x beans
+> look
+> look
+> x gardener
+> talk to gardener
+  + Mind the beans.
+> ask gardener about osei
+  + I have entered it as weather.
+> ask gardener about god
+  + I do not know that plant
+> ask gardener about the lamps
+  + A plant must have night
+> go on
+  + In the dark it does its sums.
+> tell me more
+  + The tall one said no.
+> go on #night-heard
+  + I would call it good husbandry.
+  = the gardener machine is ready-for-night
+> ask gardener about beans
+> ask gardener about pear
+> ask gardener about wen
+> ask gardener about nell
+> east
+  + for a place nobody has seen
+> x seed drawers
+> take packet
+> x packet
+> west
+> north
+> x bench
+> x pots
+> x tap
+> x tomato
+  + has no use for salt
+> south
+> west
+> down
+> x carpet
+> down
+> x posts
+> x fronts
+> x schoolroom door
+> open schoolroom door
+  + turns it gently back
+> knock on door #held-breath
+  + somebody stops breathing
+  = Osei is hiding
+> west
+  + you do not know the floor
+> turn on lamp
+> x bed
+> x stove
+> x glasses
+  + mended at the hinge with fuse wire
+  + You put the three together and get a person
+> take glasses
+> x glasses
+  - You put the three together
+> east
+> south
+> x fountain
+> x boats
+> north
+> knock on door #osei-found
+  + an old man looks at you as if you were weather
+  = Osei is found
+> knock on door
+  + The door is open.
+> east
+> x osei
+> x desks
+> x books
+> x cot
+branch he is asked before he is greeted
+  > ask osei about the list
+  > talk to osei
+  > no
+  > wait
+    + Will you write me in it?
+  > no
+    = Osei is trusting
+end branch
+> talk to osei
+  + Will you write me in the log?
+branch he is told yes
+  > yes
+    + I have read the rule.
+    = Osei is found
+  > ask osei about lio
+    + He would like you to have asked him something else.
+  > ask osei about the list
+    + Lists are kept forward
+  > ask osei about the heat
+  > ask osei about the log
+    + I would sooner know.
+  > no
+    = Osei is trusting
+end branch
+branch he is given bread
+  > give loaf to osei
+    + two people eat bread in a school
+    = Osei is trusting
+  > i
+end branch
+> no #osei-trusts
+  + I had got ready for a different one.
+  = Osei is trusting
+> ask osei about the log
+  + Do not let us say it twice.
+> ask osei about the list
+  + So that it is nobody's place.
+> ask osei about wen
+> ask osei about the heat
+  + I have a coat.
+> ask osei about nell
+> ask osei about lio
+  + He would like you to have asked him something else.
+> ask osei about boats
+> ask osei about himself
+> ask osei about tea
+> ask osei about the lamps
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> look
+> x osei
+> west
+> up
+> up
+> west
+> listen
+  + It is louder here
+> x castellan pod
+> open castellan drawer
+> take looped half
+> join looped half with lamp
+  + There is nothing for that to join to.
+> join looped half to toothed half #whole-key
+  + You are holding a key.
+> x archive key
+> i
+> west
+> x frost
+> listen
+  + The hum fills the crawlway.
+> west
+> listen
+  + You would have to listen to each.
+> x left pod
+> x right pod
+> listen to left pod
+  + There is a slow tick
+> open left pod #wrong-pod
+  + This is not the one
+  = the left pod is open
+> open middle pod
+  + Close that first.
+> close left pod
+  + stays blue
+> touch middle pod
+  + the print of your hand
+> listen to middle pod
+  + It is this one.
+> open middle pod #nell-found
+  + Nell Achterberg, aged nine, has a week or so.
+  = the middle pod is located
+> x middle pod
+> east
+> listen
+  + It is fainter here
+> east
+> east
+> south
+> west
+> x board
+> pull lever
+  + No breaker is off
+> turn off gallery breaker #not-forty
+  + Your hand will not do it.
+  = the gallery breaker is on
+> turn off garden breaker
+  + One load, free.
+> pull lever #trips
+  + One load is not enough. It wants two.
+  = the middle pod is located
+> turn off heat breaker
+  + the pipes begin to tick
+> pull lever #lever-down
+  + goes all the way over and locks
+  + the garden lamps go down
+  = the middle pod is steadying
+> wait
+  + finds a lower note
+> wait #nell-safe
+  + The hum stops.
+  = the middle pod is steady
+> pull lever
+  + it is holding
+> listen
+  + It is a very good sound.
+> east
+> east
+> x archive door
+> open archive door
+> unlock archive door with toothed half
+> unlock archive door with archive key #archive-unlocked
+  + You unlock the archive door
+  = the archive door is unlocked
+> open archive door
+> east
+> x boxes
+> open marchetti box
+> take letter
+> x letter
+> open letter
+  + It is not addressed to you.
+> take cutting
+> x cutting
+> west
+> west
+> south
+> x handle
+> x helm chair
+> pull handle #handle-held
+  + Wen's hand is on it.
+> ask wen about the brake #too-soon
+  + Both her hands are on the handle now.
+  = Wen is holding-on
+> tell wen to stop #ordered
+  + Don't tell me what I owe them
+  = Wen is holding-on
+> ask wen about lio
+  + Go and tell somebody else what to do.
+> give letter to wen
+  + I don't want paper
+> ask wen about lio
+  + On a hill with no soil.
+branch she is told goodbye in the middle
+  > wait
+  > goodbye
+  > ask wen about nell
+  > wait
+  > wait
+end branch
+branch she is left in the middle
+  > north
+  > wait
+  > wait
+  > south
+  > wait
+  > wait
+  > talk to wen
+  > wait
+  > wait
+    = Wen is softened
+  > ask wen about lio
+end branch
+> wait
+  + It was our whole reason.
+> wait #lio-told
+  + He couldn't go to the shops without leaving a note.
+  = Wen is softened
+> ask wen about the brake
+> give letter to wen #letter-given
+  + She knows the ink
+  = Wen is has-read
+> ask wen about the brake
+  + everybody wakes up
+> wait
+> wait #wen-lets-go
+  + one finger after another
+  = Wen is let-go
+> ask wen about the brake
+  + It's only a handle
+> ask wen about osei
+  + He sat with him?
+> ask wen about nell
+  + I heard a lever go over
+> ask wen about duty
+> ask wen about herself
+> ask wen about lio
+> x wen
+  + Her hands are in her lap, open.
+> give cutting to wen
+  + They searched us.
+branch the brake is pulled
+  > pull handle
+    + If you did it a second time you would mean it.
+  > pull handle
+    + The ship stops for good
+    ! voyage-ended
+end branch
+> north
+> north
+> east #garden-dark
+  + The lamps are down
+> x garden lamps
+  + They tick as they cool.
+> x tomatoes
+> west
+> north
+> up
+> east
+> talk to osei
+  + Caretaker
+> west
+> northwest
+> read list
+  + The last line says OSEI
+> southeast
+> south
+branch sleep will do as well
+  > sleep
+    ! the-watch-kept
+end branch
+> enter pod
+  + putting out the light
+  ! the-watch-kept

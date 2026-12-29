@@ -1,0 +1,80 @@
+{
+  "cards": [
+    {
+      "command": "listen to door 22",
+      "id": "1fs5q3lu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen to door 23",
+      "id": "4ee123cn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock door 23 with pass key",
+      "id": "3mwxmolp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door 23",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Room 23"
+        ],
+        "states": [
+          "arbiter.location = room-23"
+        ]
+      },
+      "command": "north",
+      "id": "1e24bk7k",
+      "type": "turn"
+    },
+    {
+      "command": "take vial",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read card",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x photograph",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1uu5xlvd",
+  "ordinal": 0,
+  "parent": "53oxx7o0"
+}

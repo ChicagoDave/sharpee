@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "raises one finger"
+        ]
+      },
+      "command": "talk to vas",
+      "id": "2ehkzcn9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "raises one finger"
+        ]
+      },
+      "command": "ask vas about bishops",
+      "id": "4vy7ht1h",
+      "type": "turn"
+    }
+  ],
+  "id": "4wwvgfzt",
+  "ordinal": 1,
+  "parent": "bhmn6z4f"
+}

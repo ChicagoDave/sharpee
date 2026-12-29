@@ -1,0 +1,65 @@
+{
+  "cards": [
+    {
+      "command": "light censer",
+      "id": "3ggqnnx6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the west wall is cracked"
+        ]
+      },
+      "command": "examine wall",
+      "id": "n0law3ph",
+      "type": "turn"
+    },
+    {
+      "command": "examine slot",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push block",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2r469uk4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine stranger",
+      "id": "xz3lc6sf",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "517i7mxp",
+  "ordinal": 0,
+  "parent": "4bm44w35"
+}

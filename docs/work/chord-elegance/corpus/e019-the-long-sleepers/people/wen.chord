@@ -1,0 +1,161 @@
+## Wen woke by mistake, and found the pod beside hers dark.
+
+define mood raw like grieving, but darker
+
+create Wen
+  a person, proper, stubborn, listener, hates-orders
+  pronouns she
+  in the Gallery Two
+  mood raw
+  feels devoted to the dark pod
+  states: beside-lio, holding-on, speaking-of-lio, softened, has-read, weighing, let-go
+
+  A small woman in a sleeper's white shift with a caretaker's blanket round her. She has not brushed the frost out of her hair.
+
+  phrase detail while Wen is let-go:
+    Her hands are in her lap, open.
+
+  on every turn while Wen is beside-lio and Wen is here
+    change Wen to holding-on
+    phrase wen-first
+  end on
+
+  after hearing the lever-locks
+    make Wen know the-lever, witnessed
+  end after
+
+  goal to-the-brake, high
+    active when Wen is holding-on
+    act wen-sets-off
+    move to the Helm
+  end goal
+
+define greetings for Wen
+  first time: phrase wen-again
+  on return: phrase wen-again
+end greetings
+
+define conversation lio for Wen, assertive
+  opens when Wen is speaking-of-lio
+  beat: phrase wen-lio-two
+  on parting: phrase wen-lio-parked
+  on resuming: phrase wen-lio-resumed
+  conclusion:
+    change Wen to softened
+    phrase wen-lio-done
+end conversation
+
+define conversation the-brake for Wen, assertive
+  opens when Wen is weighing
+  beat: phrase wen-brake-two
+  conclusion:
+    change Wen to let-go
+    phrase wen-lets-go
+end conversation
+
+define topics for Wen
+  about "lio", "her husband", "husband", "the dark pod", "pears", "the pear tree":
+    refuse when the-scolding is fresh: wen-go-away
+    phrase wen-lio-one when Wen is holding-on
+    phrase wen-lio-after when not Wen is holding-on
+    change Wen to speaking-of-lio when Wen is holding-on
+  about "the brake", "the long brake", "the handle", "the voyage", "the ship", "stopping":
+    refuse when the-scolding is fresh: wen-go-away
+    refuse when Wen is weighing: wen-still-weighing
+    refuse when Wen is let-go: wen-brake-after
+    phrase wen-brake-one when Wen is has-read
+    phrase wen-grips when not Wen is has-read
+    change Wen to weighing when Wen is has-read
+  about "duty", "the others", "orders", "the rules", "the sleepers":
+    phrase wen-orders when not Wen is let-go
+    phrase wen-orders-after when Wen is let-go
+    make Wen know the-scolding, told
+  about "osei", "the old man", "the stranger", "the list":
+    refuse when the-scolding is fresh: wen-go-away
+    phrase wen-osei-not-yet when not Osei is confessed
+    phrase wen-osei when Osei is confessed
+  about "nell", "the hum":
+    phrase wen-heard-the-lever when Wen knows the-lever
+    phrase wen-nell when not Wen knows the-lever
+  about "wen", "herself", "surveying": phrase wen-herself
+end topics
+
+## Giving somebody an order. Most of the ship is asleep and will not mind.
+
+define action ordering
+  grammar
+    tell or order or ask the listener to stop
+    tell or order or ask the listener to let go
+    tell or order or ask the listener to let go of [the] brake
+  the listener must be visible
+  otherwise refuse nobody-to-order
+
+define trait hates-orders
+  on the player ordering
+    make Wen know the-scolding, told
+    phrase wen-orders
+  end on
+end trait
+
+define manner for Wen
+  when Wen is not let-go:
+    beat "She does not look round."
+    beat "Her hand is white on the edge of the blanket."
+end manner
+
+define phrases en-US
+  wen-first:
+    "It's dark," says the woman. "Mine was lit and his is dark. I put my hand on the glass and there isn't anybody." She looks at you for the first time. "You're the caretaker. Then you can tell me where the brake is. No. I remember where it is."
+  wen-sets-off:
+    Wen gets up, with the blanket round her, and goes past you toward the after end of the ship.
+  wen-again:
+    "Still here," says Wen.
+  wen-orders:
+    "Don't tell me what I owe them," says Wen. "Nineteen hundred of them, and he was one, and look what they did with one." Her hand closes harder.
+  wen-orders-after:
+    "I know," says Wen. "I know what I owe them. I'm sitting down."
+  wen-go-away:
+    "Go away," says Wen. "Go and tell somebody else what to do."
+  wen-osei-not-yet:
+    "Somebody did it," says Wen. "Lists don't write themselves."
+  wen-osei:
+    You tell her. She is quiet for so long that the stars seem to have moved. "He sat with him?" says Wen. "All right. He sat with him. I'll want to hear that from him. Not today."
+  wen-nell:
+    "Nine years old," says Wen, and looks at the red handle, and does not say anything else.
+  wen-heard-the-lever:
+    "I heard a lever go over," says Wen. "And then the noise stopped. Was that her?" You say that it was. "Good," says Wen, very low.
+  wen-herself:
+    "I measure land," says Wen. "They had some they wanted measured."
+  wen-lio-one:
+    "He grew pears," says Wen. "On a hill with no soil. Everyone told him. He used to say that a pear doesn't know what everyone told it."
+  wen-lio-two:
+    "I didn't want to come," says Wen. "He did. I said, if we're going to be asleep we may as well be asleep next to each other. It was a joke. It was our whole reason."
+  wen-lio-after:
+    "Lio," says Wen, trying it. "It's a short name. You'd think it would be easy."
+  wen-still-weighing:
+    "I'm thinking," says Wen. "Let me think."
+  wen-brake-after:
+    "It's only a handle," says Wen.
+  nobody-to-order:
+    Nobody here takes orders from a caretaker. Most of them are asleep.
+  wen-lio-parked:
+    "That's right," says Wen. "Talk about something else."
+  wen-lio-resumed:
+    "Lio," says Wen. She had not stopped.
+  wen-lio-done:
+    "Nobody's said his name to me but you," says Wen. She turns round. "He'd have left something. He couldn't go to the shops without leaving a note."
+  wen-wont-look:
+    "I don't want paper," says Wen.
+  wen-reads:
+    She knows the ink before she knows what it is. She reads it standing up, and then she reads it sitting down.{br}
+    "He says to look after the tree if he's late," says Wen.
+  wen-grips:
+    "Don't," says Wen. Both her hands are on the handle now.
+  wen-brake-one:
+    "If I pull it, everybody wakes up," says Wen. "I wanted that. I wanted everybody to have to look at it."
+  wen-brake-two:
+    "And then they'd be awake, and nowhere, and there'd be nineteen hundred people standing where I'm standing." She looks at the envelope. "There's a tree?"
+  wen-takes-cutting:
+    "He never," says Wen. "They searched us." She laughs, and it surprises her.
+  wen-lets-go:
+    Wen takes her hand off the brake. It takes some time, one finger after another, as if each had to be told. "I'll sit here a bit," she says. "Then you can show me the tree."

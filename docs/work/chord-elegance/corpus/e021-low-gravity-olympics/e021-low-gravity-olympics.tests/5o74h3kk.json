@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "lets you down among the beans"
+        ],
+        "states": [
+          "Robin Vale.location = Garden Terrace"
+        ]
+      },
+      "command": "jump",
+      "id": "67u5m2z0",
+      "type": "turn"
+    }
+  ],
+  "id": "5o74h3kk",
+  "ordinal": 1,
+  "parent": "2tjtw9vr"
+}

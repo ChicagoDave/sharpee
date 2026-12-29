@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "fill in a form"
+        ],
+        "notContains": [
+          "iron key"
+        ]
+      },
+      "command": "accuse pauline",
+      "id": "2zo6167k",
+      "type": "turn"
+    }
+  ],
+  "id": "8nqed4vk",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

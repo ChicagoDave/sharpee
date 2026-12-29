@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "very bitter"
+        ]
+      },
+      "command": "drink tea",
+      "ending": "tea-drunk",
+      "id": "4vg6ldfa",
+      "type": "turn"
+    }
+  ],
+  "id": "3a12p9ea",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

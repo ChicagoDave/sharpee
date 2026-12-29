@@ -38,11 +38,15 @@ Build a region or a puzzle at a time, and compile and play each before the next.
 3. Add the turns to `<id>.play`, then `node docs/work/chord-elegance/tools/write-tree.mjs <dir> --show <card or branch>`. Use `--show all` sparingly, because it prints everything. **Read what the game says.** A clean compile proves little.
 4. When something did not go as meant, finish its log entry with the exact words of the compiler or the game.
 
-When Chord cannot say something, log it, then use the best form that works, or change the puzzle and say so. Do not abandon the story. If the game crashes, log it as a platform defect with the steps, and go round it. If one obstacle has taken ten tries, log it and choose another way.
+When Chord cannot say something, log it, then use the best form that works, or change the puzzle and say so. Do not abandon the story.
+
+`docs/work/chord-elegance/confirmed-failures.md` lists failures already understood, K1 onwards. Do not open it until your intent file is finished and you have a first attempt that failed; open it then, before you dig. If your failure is on it, use the way round and write a short entry: the usual heading, then only Kind, Topic, Construct, Found by, `- Known: K7`, First attempt and Final form. If your case differs from its line, write a full entry without `Known` and say how it differs. Spend your effort on what is not on the list.
+
+If the game crashes, log it as a platform defect with the steps, and go round it. If one obstacle has taken ten tries, log it and choose another way.
 
 `./sharpee play <dir>` is there for a quick look, but it is not seeded, so never quote it: make the same turns in a scratch story and quote the seeded run. Two more commands may help: `./sharpee test <dir>` prints the whole report, nouns the player cannot examine included, and `./sharpee messages` lists the platform's messages and their names. A room the player is moved out of within one turn is listed as not entered; ignore that.
 
-Do not run `./repokit`, `pnpm`, `git`, or `./sharpee build` or `register`. Run `./sharpee claim` only if your topics include `tooling/claims`, and then with a time limit (`timeout 60 ...`, or stop it yourself): it can hang.
+Do not run `./repokit`, `pnpm`, `git`, or `./sharpee build` or `register`. Run `./sharpee claim` only if your topics include `tooling/claims`, and then with a time limit (`timeout 60 ...`, or stop it yourself): it can hang. `write-tree.mjs` keeps no claims in the story's own tree, so try them in a scratch copy and log what you learn.
 
 ## 4. The play script
 
@@ -65,7 +69,7 @@ end branch
   ! valley-woken
 ```
 
-`+` is text the output contains, `-` is text it does not, `=` is a Chord condition over declared states, and `!` is the ending reached. `#name` names a card. An `=` line takes a declared state (`the lamp is lit`, `the story is rung`) or a place in the form `lamp.location = cellar`; it cannot take `is in` or start with `not`. A branch forks from the card above it, but never from `opening`: put a turn such as `> look` first. (A fork at the opening makes later branches print stale `phrase detail` lines.) The script's unbranched line is the winning play. Every puzzle has a solving card on it with an `=` line, and at least one wrong attempt with a `+` line. Give a puzzle a state it can be judged by.
+`+` is text the output contains, `-` is text it does not, `=` is a Chord condition over declared states, and `!` is the ending reached. `#name` names a card. An `=` line takes a declared state (`the lamp is lit`, `the story is rung`) or a place in the form `lamp.location = cellar`; it cannot take `is in` or start with `not`. A place is written exactly as the story writes it, capitals included. A branch forks from the card above it, but never from `opening`: put a turn such as `> look` first. (A fork at the opening makes later branches print stale `phrase detail` lines.) The script's unbranched line is the winning play. Every puzzle has a solving card on it with an `=` line, and at least one wrong attempt with a `+` line. Give a puzzle a state it can be judged by.
 
 `<id>.puzzles.json`:
 

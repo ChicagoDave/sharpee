@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "s",
+      "id": "pyrjtsd4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sails off the edge of the map"
+        ],
+        "states": [
+          "the borrowed map is blank"
+        ]
+      },
+      "command": "take bearing",
+      "id": "2sldi8do",
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "qvypyp0z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4xnhr5bz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is the first"
+        ]
+      },
+      "command": "take bearing",
+      "id": "57ofhit3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sails off the edge of the map"
+        ],
+        "states": [
+          "the borrowed map is blank"
+        ]
+      },
+      "command": "take bearing",
+      "id": "24c38ali",
+      "type": "turn"
+    }
+  ],
+  "id": "2680h6w5",
+  "ordinal": 1,
+  "parent": "oj4q5zao"
+}

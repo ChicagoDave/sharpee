@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It's the little one!"
+        ]
+      },
+      "command": "talk to tilde",
+      "id": "1zo4prjr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Get on with you"
+        ]
+      },
+      "command": "praise tilde",
+      "id": "3zwg1gc3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "only dust"
+        ]
+      },
+      "command": "thank tilde",
+      "id": "2r8975ik",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4zwzrw9n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "40zmcw9q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4cerous8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "61k68wfo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "u9e5g81j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask tilde about stair",
+      "id": "1p7qwqyk",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1i1d3okc",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

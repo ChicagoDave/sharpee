@@ -1,0 +1,36 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Something caught your eye"
+        ]
+      },
+      "command": "examine bureau",
+      "id": "1fpum2e0",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "writes a number on her glove"
+        ],
+        "states": [
+          "the walnut bureau is coveted"
+        ]
+      },
+      "command": "no",
+      "id": "5pl970n3",
+      "type": "turn"
+    }
+  ],
+  "id": "62mf81u7",
+  "ordinal": 0,
+  "parent": "1sh9xli2"
+}

@@ -1,0 +1,11 @@
+{
+  "ending": "last-stop",
+  "puzzles": [
+    { "id": "p1", "title": "Keep the oven fed", "mechanism": "timed", "solve": "loaded", "wrong": ["no-peel", "too-soon", "shaky"] },
+    { "id": "p2", "title": "Run the mixer backwards", "mechanism": "machine-with-states", "solve": "unwound", "wrong": ["fuse-blown"] },
+    { "id": "p3", "title": "Which night Benny means", "mechanism": "a-persons-memory", "solve": "two-nights", "wrong": ["wrong-night"] },
+    { "id": "p4", "title": "Compare two aprons", "mechanism": "evidence", "solve": "aprons", "wrong": ["wrong-apron"] },
+    { "id": "p5", "title": "Free Curtis from his promise", "mechanism": "persuasion", "solve": "promise-lifted", "wrong": ["wont-break", "curtis-pressed", "too-frightened"] },
+    { "id": "p6", "title": "Say it to Magda", "mechanism": "evidence", "solve": "told", "wrong": ["no-case", "curtis-accused"] }
+  ]
+}

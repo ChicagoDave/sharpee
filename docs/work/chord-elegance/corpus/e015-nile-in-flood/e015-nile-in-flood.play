@@ -1,0 +1,296 @@
+opening
+  + stopped rising nine days ago
+> look
+> take papyrus
+> take brush
+> take rod
+  + You take
+> take jar
+> open chest
+> take commission
+branch forced the roll
+  > break seal on commission
+    + It was worth more closed
+end branch
+branch opened the roll
+  > read commission
+    + A seal can be broken only once
+  > read commission #roll-broken
+    + It was worth more closed
+    = the commission is loose
+  > north
+  > north
+  > west
+  > show commission to khety #broken-refused
+    + This is a piece of papyrus
+  > east
+  > south
+  > east
+  > enter ferry
+  > ask sitre about the commission #token
+    + presses her own token
+    = the commission is sealed
+end branch
+> down
+> examine upper mark
+  + You cannot read them
+> measure stair
+  + twelve are under water
+  = the stair is taken
+> wash upper mark
+  + The jar is empty
+> down
+> fill jar
+> up
+branch wrong mark
+  > wash lower mark #lower-washed
+    + It is an honest old mark
+    = the lower mark is washed
+    - white as salt
+end branch
+> wash upper mark
+  + white as salt
+> up
+> north
+> north
+> east
+> east
+> north #shod
+  + The inner temple is for bare feet
+> take off sandals
+> north
+> east
+> measure post #unlettered
+  + you cannot read them
+> west
+> west
+> consult flood list about sixteen
+> read list
+branch side rooms
+  > east
+  > south
+  > west
+  > north
+  > examine well
+  > south
+  > west
+  > west
+  > south
+  > examine bins
+end branch
+> examine tablet #numbers-learned
+  + You can read temple numbers now
+  = Henu is numerate
+> east
+> east
+> measure post #post-read
+  + That is eighty-four
+> west
+> north
+> take chisel
+> ask ipi about the mark
+> up
+> examine star table #signs-read
+  + You can read a temple date now
+  = Henu is sky-read
+> down
+> south
+> south
+> west
+> west
+> south
+> south
+> down
+> examine upper mark
+  + dated three weeks from now
+> compare rod with upper mark #wrong-tool
+  + That did not cut anything
+> compare chisel with lower mark #wrong-mark
+  + You cannot see its edges
+> compare chisel with upper mark #chisel-matched
+  + This chisel made this mark
+  = the upper mark is matched
+> up
+> write twelve on papyrus #too-soon
+  + three gauges
+> north
+> east
+> enter ferry
+> measure pole
+> talk to sitre
+  + Is she high this year?
+> high #laughed-at
+  + laughs until the boat rocks
+> ask sitre about the river
+> low
+  = Sitre is frank
+> measure pole #height-worked-out
+  + three hundred and thirty-six
+  = the sounding pole is taken
+branch promised before asking
+  > out
+  > west
+  > north
+  > north
+  > north
+  > look
+  > look
+  > yes #promised
+    = Sehetep is promised
+  > write twelve #hand-refuses
+    + twelve looks like a small, rude number
+end branch
+branch back again
+  > out
+  > enter ferry
+  > talk to sitre
+    + What did you forget?
+  > goodbye
+  > talk to sitre
+  > wait
+  > wait
+  > wait
+  > wait
+  > examine stair
+end branch
+> cross river
+> wait
+> wait
+  + arrives at the Far Bank
+> out
+> west
+> west
+> talk to nebet
+> ask nebet about the seed #heard-the-cost
+  + I've got the seed
+branch the far fields
+  > south
+    + One sack stands
+  > north
+  > east
+  > south
+    + two villages meet
+end branch
+> east
+> east
+> enter ferry
+> cross
+> wait
+> wait
+> go ashore
+> west
+> write fourteen #fourteen
+  + It does not agree with them
+branch late look at the stair
+  > south
+  > down
+  > examine stair
+    + A damp line one finger wide
+end branch
+> north
+> west
+> talk to khety
+> give papyrus to khety #not-sealed
+  + This is not sealed
+> ask khety about the seal
+  + Show me something sealed
+> show commission to khety #hook-got
+  + the seal is yours to fetch
+  = Khety is trusting
+> east
+> north
+> north
+> look
+branch in favour
+  > wait
+  > yes
+    = Sehetep is promised
+  > wait
+  > insult sehetep #chilled
+    + An apology might turn it back
+  > ask sehetep about the number
+    + looking at somebody else
+  > apologize to sehetep #thawed
+    + then nods
+  > ask sehetep about the number #private-word
+    + I will not hear a priest called a liar
+end branch
+> wait
+> no
+  = Sehetep is refused
+> wait
+> open door #door-barred
+  + locked
+> unlock door with hook
+> open door
+> east
+> take seal #seal-got
+  = the seal-room door is open
+> seal papyrus #empty-seal
+  + An empty report under seal is worse than none
+branch the easy number
+  > write sixteen #wrote-sixteen
+    + Nothing you have measured agrees with it
+  > seal papyrus
+    = the papyrus is sealed
+  > west
+  > south
+  > south
+  > west
+  > give papyrus to khety #easy-end
+    + take the seed grain last
+    ! sixteen-sent
+end branch
+> write twelve #height-written
+  + Twelve cubits, you write
+> seal papyrus #sealed
+  + your office's name stands up
+  = the papyrus is sealed
+> write sixteen #too-late
+  + The report is sealed
+> west
+> south
+> south
+> west
+> give papyrus to khety #two-truths
+  + The priests' mark still stands
+> east
+> east
+> east
+> north
+> look
+> ask ipi about the mark #denied
+  + The river god made it
+> threaten ipi #frightened
+  + stops hearing you
+> ask ipi about the mark
+> comfort ipi #comforted
+  + Ipi breathes
+> ask ipi about the seed #too-early
+  + too fast
+> confront ipi with chisel #ipi-shaken
+  = Ipi is shaken
+> ask ipi about the mark
+> ask ipi about the seed #ipi-willing
+  + in front of everyone
+  = Ipi is willing
+> south
+> west
+> west
+> north
+> north
+  + Ipi comes in close behind you
+> wait #confession
+  + I cut the mark on the gauge
+  + The mark is withdrawn
+  = the story is withdrawn
+> wait
+> wait
+> wait
+> ask khety about the number
+  + I heard what the boy said
+> ask sehetep about the number
+  + Send it
+> give papyrus to khety #report-sent
+  + sows her own seed
+  ! twelve-sent

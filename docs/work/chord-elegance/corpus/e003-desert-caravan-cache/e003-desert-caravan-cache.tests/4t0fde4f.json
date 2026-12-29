@@ -1,0 +1,63 @@
+{
+  "cards": [
+    {
+      "command": "z",
+      "id": "62wjgo1f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "44ujo1xg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A low shore of gravel"
+        ]
+      },
+      "command": "z",
+      "id": "1cqjk3mz",
+      "type": "turn"
+    },
+    {
+      "command": "steer east",
+      "id": "4piitf6v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This is the wrong way"
+        ]
+      },
+      "command": "z",
+      "id": "39x7ck7x",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4xwgeyo8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "steer west",
+      "id": "5ao4bod4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "6aokn0o0",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4t0fde4f",
+  "ordinal": 1,
+  "parent": "3iwx547y"
+}

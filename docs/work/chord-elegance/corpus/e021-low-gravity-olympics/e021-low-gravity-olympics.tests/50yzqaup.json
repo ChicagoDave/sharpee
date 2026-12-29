@@ -1,0 +1,21 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You break the tape"
+        ],
+        "states": [
+          "Robin Vale.location = Start Line"
+        ]
+      },
+      "command": "z",
+      "ending": "level-race",
+      "id": "gp7zha87",
+      "type": "turn"
+    }
+  ],
+  "id": "50yzqaup",
+  "ordinal": 0,
+  "parent": "3k4xcet9"
+}

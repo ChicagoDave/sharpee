@@ -1,0 +1,73 @@
+{
+  "ending": "mate",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Walk the king through the cellars",
+      "mechanism": "learned-then-used",
+      "solve": "ice-room",
+      "wrong": [
+        "no-board",
+        "lost-count"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Warn the next victim before six",
+      "mechanism": "timed",
+      "solve": "vas-warned",
+      "wrong": [
+        "no-proof",
+        "wrong-warned",
+        "six-struck"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Find the door the clock is ticking behind",
+      "mechanism": "sound",
+      "solve": "in-23",
+      "wrong": [
+        "woke-moser",
+        "woke-keel"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Show that one hand wrote two sheets",
+      "mechanism": "evidence",
+      "solve": "one-hand",
+      "wrong": [
+        "no-lens",
+        "two-different-hands"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Open the safe on three squares",
+      "mechanism": "combination",
+      "solve": "dial-released",
+      "wrong": [
+        "wrong-square"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "door 21 · on unlocking",
+      "entry": "F15"
+    },
+    {
+      "label": "door 22 · on unlocking",
+      "entry": "F15"
+    },
+    {
+      "label": "carbon copy · on following · refused squares-and-no-board",
+      "entry": "F16"
+    },
+    {
+      "label": "carbon copy · on following · refused no-squares-here",
+      "entry": "F16"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "ending": "freehold",
+  "puzzles": [
+    { "id": "p1", "title": "Match the joiner's mark on four pieces", "mechanism": "evidence", "solve": "maker-named", "wrong": ["one-wren", "a-scratch"] },
+    { "id": "p2", "title": "Get lot forty out from behind the wardrobe", "mechanism": "exchange", "solve": "wardrobe-moved", "wrong": ["crushed", "forty-passed"] },
+    { "id": "p3", "title": "Bluff Fenella into wanting the wrong lot", "mechanism": "persuasion", "solve": "bluffed", "wrong": ["told-her", "said-yes", "fenella-wins"] },
+    { "id": "p4", "title": "Spend no more than the purse holds", "mechanism": "counting", "solve": "bid-five", "wrong": ["spent-up"] },
+    { "id": "p5", "title": "Bid before the hammer falls", "mechanism": "timed", "solve": "hammer-down", "wrong": ["slept"] },
+    { "id": "p6", "title": "Find the drawer behind the drawer", "mechanism": "hidden-thing", "solve": "panel-sprung", "wrong": ["nothing-but-a-drawer"] },
+    { "id": "p7", "title": "Let Dora tell the truth", "mechanism": "conscience", "solve": "dora-tells", "wrong": ["dora-denies"] }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "eight fifty-pence pieces"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "command": "look",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "purse: 8"
+        ]
+      },
+      "command": "examine purse",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

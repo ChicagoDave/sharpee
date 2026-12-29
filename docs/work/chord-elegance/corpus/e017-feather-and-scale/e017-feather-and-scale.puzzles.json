@@ -1,0 +1,16 @@
+{
+  "ending": "true-of-voice",
+  "puzzles": [
+    { "id": "p1", "title": "Let the ferryman finish his story", "mechanism": "conversation", "solve": "ferry-told", "wrong": ["ferry-lost"] },
+    { "id": "p2", "title": "Read the names over the gates and say them", "mechanism": "learned-then-used", "solve": "third-open", "wrong": ["guessed", "gate-shut"] },
+    { "id": "p3", "title": "Be forgiven by the baker", "mechanism": "persuasion", "solve": "forgiven", "wrong": ["rod-seen", "for-what", "flattered"] },
+    { "id": "p4", "title": "Put the boundary stone back", "mechanism": "weight-and-balance", "solve": "stone-back", "wrong": ["six-men"] },
+    { "id": "p5", "title": "Weigh with the true weight", "mechanism": "weight-and-balance", "solve": "true-weight", "wrong": ["false-again"] },
+    { "id": "p6", "title": "Return the widow's seed corn", "mechanism": "weight-and-balance", "solve": "corn-home", "wrong": ["seal-held"] },
+    { "id": "p7", "title": "Become a heron and cross the reeds", "mechanism": "transformation", "solve": "flown", "wrong": ["fell"] },
+    { "id": "p8", "title": "Get the Devourer out of the doorway", "mechanism": "gift", "solve": "devourer-fed", "wrong": ["teeth", "not-bread"] },
+    { "id": "p9", "title": "Give the four denials in order", "mechanism": "ordering", "solve": "denials-stand", "wrong": ["wrong-order"] },
+    { "id": "p10", "title": "Weigh the heart", "mechanism": "weight-and-balance", "solve": "balanced", "wrong": ["eaten"] }
+  ],
+  "derivedFailures": [{ "label": "grain balance · after putting", "entry": "F1" }]
+}

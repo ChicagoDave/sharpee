@@ -1,0 +1,77 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "260q9rbk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1auro50t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4trge3ol",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1x7v27mq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The Foot of the Stair"
+        ]
+      },
+      "command": "down",
+      "id": "2g9zml2r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lose count of the arches"
+        ]
+      },
+      "command": "east",
+      "id": "3nuskuun",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A Vault"
+        ]
+      },
+      "command": "north",
+      "id": "4y4ll8d5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The Foot of the Stair"
+        ]
+      },
+      "command": "west",
+      "id": "4x0xbzry",
+      "type": "turn"
+    },
+    {
+      "command": "follow carbon",
+      "id": "2ol7fizm",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "60war39o",
+  "ordinal": 1,
+  "parent": "1s4tu2kp"
+}

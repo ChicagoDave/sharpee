@@ -1,0 +1,214 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "brown with dried blood"
+        ],
+        "states": [
+          "the queen of the night is shifted"
+        ]
+      },
+      "command": "turn queen",
+      "id": "1ppvkbrj",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I say good evening to her"
+        ]
+      },
+      "command": "north",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "soaked through"
+        ]
+      },
+      "command": "examine coat",
+      "id": "2azf2hv1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dining pavilion"
+        ]
+      },
+      "command": "read notebook",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "command": "take small key",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take press",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open press",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "somebody who knows when flowers open"
+        ],
+        "states": [
+          "the pressed sheet is puzzling"
+        ]
+      },
+      "command": "examine sheet",
+      "id": "6071tvba",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "unlock steel door with small key",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open steel door",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I would be guessing"
+        ]
+      },
+      "command": "set clock to ten",
+      "id": "5u4obe5s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "drops like a stone"
+        ],
+        "states": [
+          "the chart is damning"
+        ]
+      },
+      "command": "push button",
+      "id": "3vm65fli",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not discuss the house"
+        ]
+      },
+      "command": "ask sato about light",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "reads the flowers as I would read a clock"
+        ]
+      },
+      "command": "show press to sato",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "from the warm end to the cool end"
+        ]
+      },
+      "command": "ask sato about light",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "better botanist"
+        ]
+      },
+      "command": "ask sato about voss",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a kind of furniture"
+        ]
+      },
+      "command": "ask sato about lionel",
+      "id": "5x7k58ff",
+      "type": "turn"
+    }
+  ],
+  "id": "1tb60410",
+  "ordinal": 0,
+  "parent": "2zwtuk72"
+}

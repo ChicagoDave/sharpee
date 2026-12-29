@@ -1,0 +1,55 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You will be the visiting ringer"
+        ]
+      },
+      "command": "wait",
+      "id": "3vanobxi",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2p2a9zr1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Everybody heard the fifth"
+        ]
+      },
+      "command": "ask curate about josiah",
+      "id": "3vrwxobw",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "184lpi2m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a train at ten past six"
+        ]
+      },
+      "command": "wait",
+      "id": "4fnwov2p",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "46nndegs",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "42950w6m",
+  "ordinal": 1,
+  "parent": "52u3upyo"
+}

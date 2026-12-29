@@ -1,0 +1,435 @@
+{
+  "cards": [
+    {
+      "command": "wear cap",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take decanter",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sincere round of applause"
+        ]
+      },
+      "command": "east",
+      "id": "5mnffmhp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not that sort of play"
+        ]
+      },
+      "command": "take off cap",
+      "id": "1wgerv3a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "strip of carpet"
+        ],
+        "states": [
+          "player.location = far-wing"
+        ]
+      },
+      "command": "east",
+      "id": "4glbbuka",
+      "type": "turn"
+    },
+    {
+      "command": "take glass",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a thumbprint in greasepaint"
+        ]
+      },
+      "command": "x glass",
+      "id": "3evjg96l",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not hers"
+        ]
+      },
+      "command": "compare glass with pink stick",
+      "id": "45dgiulo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not his"
+        ]
+      },
+      "command": "compare carmine stick with glass",
+      "id": "2mqh30q7",
+      "type": "turn"
+    },
+    {
+      "command": "drop pink stick",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop carmine stick",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open starred door",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The level is right up in the neck"
+        ],
+        "states": [
+          "the gin bottle is noticed"
+        ]
+      },
+      "command": "x gin",
+      "id": "gc38lebn",
+      "type": "turn"
+    },
+    {
+      "command": "take gin",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open green door",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three mirrors"
+        ]
+      },
+      "command": "south",
+      "id": "43n9o8er",
+      "type": "turn"
+    },
+    {
+      "command": "take brick stick",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Roland Thane set this glass down"
+        ],
+        "states": [
+          "the brick stick is matched"
+        ]
+      },
+      "command": "compare glass with brick stick",
+      "id": "4yweqbex",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "little voice from the corner"
+        ]
+      },
+      "command": "talk to roland",
+      "id": "3ywpolqm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I was shot, dear heart"
+        ]
+      },
+      "command": "ask roland about the far wing",
+      "id": "t2xfpk95",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You may keep the scenery"
+        ]
+      },
+      "command": "read letter",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is not your cue"
+        ]
+      },
+      "command": "shake sheet",
+      "id": "1uca3scs",
+      "type": "turn"
+    },
+    {
+      "command": "take thunder slip",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lets it stay"
+        ]
+      },
+      "command": "pin shot slip on board",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "pin thunder slip on board",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pin change slip on board",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's my sheet"
+        ],
+        "states": [
+          "toast-slip.location = cue-board"
+        ]
+      },
+      "command": "pin toast slip on board",
+      "id": "561y7sss",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "had nothing to do at all"
+        ]
+      },
+      "command": "x board",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Folkestone could hear her"
+        ]
+      },
+      "command": "name vivian",
+      "id": "46m1mssk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Full company"
+        ],
+        "states": [
+          "the story is gathered"
+        ]
+      },
+      "command": "name roland",
+      "id": "40rlvdm2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The curtain is down"
+        ]
+      },
+      "command": "north",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not now, Mr Dell",
+          "eleven minutes over"
+        ]
+      },
+      "command": "east",
+      "id": "60lv0m5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "getting lonely"
+        ]
+      },
+      "command": "go on",
+      "id": "2tmt9kx2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not going to be another"
+        ]
+      },
+      "command": "give glass to roland",
+      "id": "4u513qpg",
+      "type": "turn"
+    }
+  ],
+  "id": "1sds09es",
+  "ordinal": 0,
+  "parent": "5ovvqs72"
+}

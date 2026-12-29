@@ -1,0 +1,46 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You unlock"
+        ],
+        "states": [
+          "the Blind Gate is unlocked"
+        ]
+      },
+      "command": "unlock gate with key",
+      "id": "31z6nhid",
+      "type": "turn"
+    },
+    {
+      "command": "open gate",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "score",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "feet on the"
+        ],
+        "notContains": [
+          "lets you out"
+        ]
+      },
+      "command": "north",
+      "ending": "five-seats-filled",
+      "id": "3uew2h4h",
+      "type": "turn"
+    }
+  ],
+  "id": "1ebuavaj",
+  "ordinal": 0,
+  "parent": "66e1twtw"
+}

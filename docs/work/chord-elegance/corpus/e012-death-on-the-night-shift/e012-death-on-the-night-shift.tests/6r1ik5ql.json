@@ -1,0 +1,181 @@
+{
+  "cards": [
+    {
+      "command": "accuse benny",
+      "id": "12dt0dyb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show docket to benny",
+      "id": "3x6t4ngi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask benny about curtis",
+      "id": "2a2wcj6r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "50fdp3tp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5lur7lun",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "7cj1w44t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5p988yah",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "73ny7y00",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3o93k3a1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4v48xttp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "44e811u5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3lmooekb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "55dufwrc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3htrds4e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4c7lzgb0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "q6nfz57l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2l2q62fi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2r42vxo8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5chawm07",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3asovecz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3bi8vqa0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "k452qu13",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3iuxxuow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1op6oedn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "29jnu7dx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask benny about the thump",
+      "id": "4i9jffj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask benny about the thump",
+      "id": "1mczwy4r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask benny about magda",
+      "id": "8di7effx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask benny about shireen",
+      "id": "3wgkq84r",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "6r1ik5ql",
+  "ordinal": 2,
+  "parent": "1hl44egd"
+}

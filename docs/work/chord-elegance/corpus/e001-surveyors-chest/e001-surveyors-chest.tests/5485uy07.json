@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "w",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mabel Crane"
+        ]
+      },
+      "command": "e",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'd like it swept"
+        ]
+      },
+      "command": "talk to mabel",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It doesn't matter"
+        ]
+      },
+      "command": "ask mabel about dog",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    }
+  ],
+  "id": "5485uy07",
+  "ordinal": 0,
+  "parent": "3mnbhhk0"
+}

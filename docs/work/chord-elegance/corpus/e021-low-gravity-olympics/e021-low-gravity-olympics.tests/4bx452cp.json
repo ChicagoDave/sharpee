@@ -1,0 +1,132 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "19oz1nx4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "o5q9ljw2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "42nz3rma",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4eljxy90",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "35kcr5ra",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "21szd8nz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4u8a89ju",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3tr5g5xd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4owjfian",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "2aozrgi0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5hpkovbl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "67deggj1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "33829sul",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "65j2s0ye",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "1ecjccpa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "4izmq20y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5wzr7yny",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5wstda05",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "z",
+      "id": "5pwu0ivw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is not fourteen"
+        ]
+      },
+      "command": "z",
+      "ending": "left-the-track",
+      "id": "1yo8b6gl",
+      "type": "turn"
+    }
+  ],
+  "id": "4bx452cp",
+  "ordinal": 1,
+  "parent": "77iur5t4"
+}

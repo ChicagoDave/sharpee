@@ -1,0 +1,111 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "3eutdgwq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read price list",
+      "id": "38ghjlcn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4t02jnjj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "69ywq1w4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask four about crew",
+      "id": "5q6hc3w8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "told not to wake her"
+        ]
+      },
+      "command": "ask four about mate",
+      "id": "1b5izpz8",
+      "type": "turn"
+    },
+    {
+      "command": "ask four about hatch",
+      "id": "ads54cn8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask four about orders",
+      "id": "3qoy7am7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask four about power",
+      "id": "elnmsfyc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Who wears it is the mate"
+        ]
+      },
+      "command": "ask four about badge",
+      "id": "5i7tiwzb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are not listed"
+        ]
+      },
+      "command": "tell four to follow me",
+      "id": "1r5gfiz4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a little sadly"
+        ]
+      },
+      "command": "salute four",
+      "id": "4txmfq7g",
+      "type": "turn"
+    },
+    {
+      "command": "attack four",
+      "id": "5b0ut72l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no entry"
+        ]
+      },
+      "command": "ask four about lettuce",
+      "id": "43yymy20",
+      "type": "turn"
+    }
+  ],
+  "id": "4e7vfi7v",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

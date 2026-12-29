@@ -1,0 +1,520 @@
+opening
+  + Twenty past two
+> examine docket
+  + TINS. COBS. RYE
+> examine van
+> in
+> take sandwich
+> drive van
+  + Not without all three trays
+> out
+> north
+branch round the outside
+  > south
+  > south
+  > west
+  > examine chair
+  > east
+  > examine tyre marks
+  > east
+  > examine river
+  > north
+  > examine counter
+  > west
+end branch
+> north
+> examine clock
+> west
+> talk to magda
+  + Peel's by the wall
+branch idle
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > west
+  > take cobs #shaky
+    + You need to eat something first
+  > wait #three-burnt
+    ! cold-oven
+end branch
+branch her
+  > ask magda about her apron
+  > ask magda about benny
+  > ask magda about shireen
+  > ask magda about curtis
+  > ask magda about the weather
+  > ask magda about bread
+  > ask her about her apron #her
+  > talk to magda
+  > examine her
+end branch
+branch bare hands
+  > draw tins #no-peel
+    + you like your hands
+end branch
+> examine board
+> take peel
+> ask magda about the loft
+> accuse magda #no-case
+  + when you've got all of it
+> draw tins
+  + bring it out on to your arm
+  = the tray of tins is baked
+> west
+> examine len
+> take len's apron
+  + You take Len's apron
+> take cobs
+> put cobs in oven
+> east
+> put cobs in oven
+  + wind the bell
+  = the oven is baking
+branch pale
+  > draw cobs #too-soon
+    + pale as you are
+end branch
+> put tins in oven
+> north
+> talk to curtis
+> examine curtis
+> ask curtis about len
+branch pressed
+  > lean on curtis
+    + shuts like a till
+  > ask curtis about shireen #curtis-pressed
+    + will not look at you
+  > accuse curtis #curtis-accused
+    + I never touched him
+end branch
+> ask curtis about football
+> ask curtis about shireen #wont-break
+  + have to be the one to let me off
+> examine curtis
+> west
+> examine mixer
+branch fiddling
+  > turn on mixer
+  > pull lever
+  > push red button
+  > set lever to middle
+  > x lever
+    + in the middle
+  > push green button #idling
+    + motor hums
+  > x lever
+  > accuse mixer
+  > compare mixer with lever
+end branch
+branch fuse
+  > push green button #fuse-blown
+    + That was the breaker
+    = the breaker is off
+  > push green button
+    + no power
+  > east
+  > south
+  > east
+  > north
+  > north
+  > north
+  > examine breaker
+  > reset breaker
+    = the breaker is on
+end branch
+> set lever to reverse
+> push green button #unwound
+  + come the keys
+  = the dough mixer is unwinding
+> take keys
+> set lever to forward
+  + have your arm
+> push red button
+> set lever to forward
+> push green button #mixing
+  = the dough mixer is mixing
+branch stay
+  > wait
+  > wait
+  > wait
+  > wait
+  > ask magda about rye
+  > east
+  > south
+  > east
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > examine clock
+end branch
+> east
+> south
+> look
+> draw cobs
+  = the tray of cobs is baked
+> east
+> south
+> south
+> put tins in van
+> put cobs in van
+> examine van
+> eat sandwich
+> north
+> north
+> north
+> north
+> take bun
+> examine basket
+> examine pegs
+> take magda's apron
+> compare len's apron with curtis's apron #wrong-apron
+  + do not tell you anything
+> compare len's apron with magda's apron #aprons
+  + That is rye
+  = Magda's apron is matched
+> examine magda's apron
+> south
+> west
+> look
+> west
+> examine floor
+> east
+> north
+> take caraway tin
+> south
+> talk to benny
+> ask benny about the thump
+branch leave it
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > ask benny about the thump
+    + A great thump
+end branch
+> ask benny about the thump
+> ask benny about the sacks
+> tell benny about wednesday #wrong-night
+  + That'll be it
+> ask benny about the smell
+> show mug to benny
+> show bun to benny
+  + Tuesday
+> show caraway tin to benny #two-nights
+  + The thump was tonight
+  = Old Benny is sorted
+> ask benny about the thump
+branch benny again
+  > east
+  > up
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > down
+  > west
+  > look
+  > east
+  > east
+  > look
+  > talk to benny
+end branch
+branch not him
+  > accuse benny
+  > show docket to benny
+  > ask benny about curtis
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > ask benny about the thump
+  > ask benny about the thump
+  > ask benny about magda
+  > ask benny about shireen
+end branch
+> east
+> east
+> take mug
+branch wireless
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+  > look
+end branch
+> west
+> up
+> examine door
+> unlock office door with keys
+> north
+> open office door
+> north
+> examine order book
+> south
+> west
+> up
+> unlock loft door with keys
+> open loft door
+> up
+> look
+> examine hatch
+> examine sacks
+> examine torn page
+> down
+> east
+> east
+> talk to shireen
+> examine shireen
+> ask shireen about tonight
+> ask shireen about ledger
+> ask shireen about curtis #too-frightened
+  + too frightened
+branch not her
+  > accuse shireen
+  > give tea to shireen
+  > tell shireen about curtis #still-lets-him-off
+    = Shireen is releasing
+end branch
+> ask shireen about len
+> give tea to shireen
+> examine shireen
+> ask shireen about len
+> tell shireen about curtis #let-off
+  + he's let off
+  = Shireen is releasing
+> ask shireen about tonight
+> west
+> down
+> south
+> west
+> west
+> take rye
+> east
+> put rye in oven
+> north
+> tell curtis about shireen #promise-lifted
+  + coming out of the proving room
+  = Curtis is spoken
+> examine docket
+> south
+> look
+branch no word
+  > accuse benny
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > draw rye
+  > east
+  > south
+  > south
+  > put rye in van
+  > in
+  > start van #curtis-taken
+    ! wrong-man
+end branch
+> accuse magda #told
+  + there's no rail
+  = Magda is confessed
+branch too late
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #five
+    ! five-oclock
+end branch
+> ask magda about len
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> wait
+> draw rye
+  = the tray of rye is baked
+> east
+> south
+> south
+> drive van #not-in-cab
+> put rye in van #loaded
+  + clicks home
+  = the tray of rye is baked
+> examine docket
+> drive van
+> in
+> drive van
+  + The bread was on time
+  ! last-stop

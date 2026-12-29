@@ -1,0 +1,159 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "4zk1mzof",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "44ct3mt2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2fywm1r5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "7we500le",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4jr42tmn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "it's 'thon'"
+        ]
+      },
+      "command": "talk to perry",
+      "id": "5q1jzwjc",
+      "type": "turn"
+    },
+    {
+      "command": "examine perry",
+      "id": "18kkn46z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "thons best manners"
+        ]
+      },
+      "command": "show receipts to perry",
+      "id": "3uwtbve9",
+      "type": "turn"
+    },
+    {
+      "command": "examine perry",
+      "id": "1mjq8i6k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine thon",
+      "id": "61yqq4pn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about thon",
+      "id": "3cybpe4x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about ida",
+      "id": "18kl9f6z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about puzzles",
+      "id": "34rbb5kh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about gong",
+      "id": "1ev0d513",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about hatbox",
+      "id": "1867az2l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about bertram",
+      "id": "4gy5o3rf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about lottie",
+      "id": "56r3ocgb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about silas",
+      "id": "4nmdswgk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask perry about pell",
+      "id": "2zcnzsk5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine dictionary",
+      "id": "4jzzk7qi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "252dgb12",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5b5ugfl4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4jv71qil",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine lighthouse",
+      "id": "1qx3q08j",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4c8eqb2s",
+  "ordinal": 1,
+  "parent": "2culwtv2"
+}

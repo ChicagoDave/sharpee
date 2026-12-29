@@ -1,0 +1,30 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "SHUT"
+        ]
+      },
+      "command": "pull lever",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stays where it is put"
+        ],
+        "states": [
+          "the Aft Section is filled"
+        ]
+      },
+      "command": "turn wheel",
+      "id": "64tfwqku",
+      "type": "turn"
+    }
+  ],
+  "id": "52u3upyo",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

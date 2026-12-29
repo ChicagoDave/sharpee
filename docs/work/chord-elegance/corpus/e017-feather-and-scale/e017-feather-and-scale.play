@@ -1,0 +1,316 @@
+opening
+  + It is your heart
+  + smaller than you paid for
+> examine heart
+  + four stones' weight of wrong
+> examine clay servant
+  + Its eyes are shut
+> wake servant #servant-up
+  + "Here I am,"
+  = the clay servant is awake
+> take scarab
+  + You take the scarab
+> take papyrus
+> read papyrus
+  + THE GREY HERON
+> examine paintings
+  + You remember approving the design
+> north
+  + Offering Chapel
+> examine false door
+  + the hand goes west
+> read sign-list
+  + LONG OF KNIVES
+> take true weight
+  + You take the true weight
+> open door
+  + Western Slope
+> west
+  + Dry Wadi
+> take feather
+  + Taken
+> north
+  + Ferry Landing
+> board boat
+  + polished by use
+> talk to ferryman
+  + "Then ask me about crossing
+branch the ferryman interrupted
+  > ask ferryman about crossing
+    + waiting to see if anyone will tell him to go on
+  > ask ferryman about cats #ferry-lost
+    + You had a question of your own
+    = the ferryman is waiting
+  > go on
+    + "Go on with what?"
+  > give scarab to ferryman
+    + I do not take fares
+end branch
+> ask ferryman about crossing
+  + with nothing in her hands
+  = the ferryman is begun
+> go on
+  + eleven days of fever
+> go on #ferry-told
+  + SHE WHO COUNTS
+  = the reed boat is crossed
+branch rowing back
+  > ask ferryman about crossing
+    + rows you back
+    = the reed boat is moored
+  > out
+    + Ferry Landing
+  > board boat
+  > ask ferryman about crossing
+    + He rows you over without a word
+    = the reed boat is crossed
+end branch
+> out
+  + Far Landing
+> north
+  + First Gate
+> north #gate-shut
+  + waiting for you to say what it is called
+branch guessing at the gate
+  > say long of knives #guessed
+    + so you are guessing
+    = the black gate is closed
+  > open gate
+    + It does not move at all
+end branch
+> examine sign
+  + You have seen the sign over the lintel before
+> say long of knives #first-open
+  + the doors swing back
+  = the black gate is open
+> north
+  + Passage of Knives
+> touch knives
+  + You stop.
+> north
+  + Second Gate
+> read sign
+  + The ferryman told you that one
+> say long of knives
+  + not the name of anything here
+> say she who counts #second-open
+  + the doors swing back
+  = the green gate is open
+> north
+  + Hall of Waiting
+> put heart on trial balance #trial
+  + like a bucket down a well
+> take heart
+  + You take the heart
+> talk to hepu #rod-seen
+  + Hepu looks at the rod of office
+branch clumsy words to the baker
+  > drop rod
+  > ask hepu for forgiveness #for-what
+    + "Forgive you for what?"
+    = Hepu is bitter
+  > flatter hepu #flattered
+    + "You taxed it."
+    = Hepu is cold
+  > threaten hepu
+    + "With what?"
+  > ask hepu about oven
+    + "I paid it,"
+  > ask hepu about hatred
+    + It weighs like wet dough
+  > confess
+    + You will have to say it to somebody
+end branch
+branch too heavy to fly
+  > north
+    + Reed Shore
+  > north
+    + A man cannot cross here
+  > be heron #fell
+    + like an anchor
+    = ankhu.location = Reed Shore
+end branch
+> west
+  + Bakehouse That Was
+> examine oven
+  + behind the shelf
+> east
+> drop rod
+  + Dropped
+> confess to hepu
+  + "Well. I am listening."
+  = Hepu is listening
+> talk to hepu
+  + "You have said what you did
+> ask hepu for forgiveness #forgiven
+  + I am so tired of it
+  = Hepu is forgiving
+> talk to hepu
+  + "It's done,"
+> eat loaf
+  + You put it away again
+> east
+  + Street of Accusers
+> south
+  + Moved Field
+> push stone #six-men
+  + It took six men
+  = the boundary stone is misplaced
+> tell servant to move hole
+  + But that is not work
+> tell servant to move stone #stone-back
+  + lowers it into the socket
+  = the boundary stone is restored
+> north
+> east
+  + Threshing Floor
+> take false weight
+> put false weight on balance #false-again
+  + a confident little thump
+  = the grain balance is crooked
+> take false weight
+> put true weight on balance #true-weight
+  + comes level
+  = the grain balance is honest
+> examine heart
+  + one stone's weight
+branch leaving the widow's corn in the granary
+  > west
+  > west
+  > north
+  > be heron
+    = heron.location = Reed Shore
+  > north
+  > east
+  > examine stone
+    + LADY OF THE LAST WORD
+  > west
+  > north
+    + A small blue figure
+  > north
+  > examine sign
+  > say lady of the last word
+  > north
+  > give loaf to devourer
+    = the Devourer is fed
+  > north
+  > ask recorder about mercy
+    + some of them had armies
+  > ask recorder about wrongs
+    + I do not have to be the one
+  > give scarab to recorder
+    + hands it back to you
+  > east
+  > examine roll
+    + A widow's seed corn
+  > west
+  > deny speaking
+  > deny many words
+  > deny silence
+  > deny unfinished business
+    + there is not a lie in it
+  branch the scarab
+    > put scarab on great scale
+    > put heart on great scale
+      + The heart starts to say something
+      = the great scale is hushed
+    > north
+      + Nobody ever comes to collect it
+      ! nobody-answers
+  end branch
+  > put heart on great scale #eaten
+    + "You were very nearly good,"
+    ! heart-eaten
+end branch
+> west
+> north
+  + Granary
+> open bin #seal-held
+  + The cord holds
+  = the sealed bin is closed
+> break seal
+  + goes to crumbs
+> open bin
+  + a sack of seed corn
+> take corn
+> south
+> southeast
+  + Widow's Yard
+> put corn in jar #corn-home
+  + a sound like rain
+  = the storage jar is filled
+> take corn
+  + this is a new experience
+> examine heart
+  + There is nothing in it now but the heart
+> northwest
+> west
+> put heart on trial balance #light-heart
+  + are level
+> take heart
+> north
+  + Reed Shore
+> be heron #flown
+  + the thing under you is air
+  = heron.location = Reed Shore
+> look
+  + None of it looks difficult now
+> north
+  + one green animal lying asleep
+> east
+  + Heron's Islet
+> take nest
+  + You have wings where that would need hands
+> examine stone
+  + LADY OF THE LAST WORD
+> west
+> north
+  + You are a man in linen again
+> north
+  + Third Gate
+> examine gate
+  + when you were a bird
+> say lady of the last word #third-open
+  + the doors swing back
+  = the white gate is open
+> north
+  + Threshold
+> north #teeth
+  + You put the foot back where it was
+  = the Devourer is bored
+> examine devourer
+  + as if she has read you already
+> talk to devourer
+  + They mostly scream
+  = the Devourer is amused
+> ask devourer about food
+  + anything that was made to be eaten
+> give scarab to devourer #not-bread
+  + Did nobody ever make anything to be eaten
+> give loaf to devourer #devourer-fed
+  + She eats the crumbs
+  = the Devourer is fed
+> north
+  + Hall of Two Truths
+> put heart on great scale
+  + "The four denials first,"
+> examine denials
+  + MANY WORDS
+> deny silence #wrong-order
+  + The recorder tears the sheet across
+  = the court sheet is torn
+> deny speaking
+  + You say it
+> deny many words
+  + You say it
+> deny silence
+  + You say it
+> deny unfinished business #denials-stand
+  + there is not a lie in it
+  = the court sheet is finished
+> put heart on great scale #balanced
+  + "True of voice,"
+  = the great scale is level
+> north #home
+  + to show you where there is room to work
+  ! true-of-voice

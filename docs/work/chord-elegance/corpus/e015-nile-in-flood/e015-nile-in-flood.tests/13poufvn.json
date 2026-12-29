@@ -1,0 +1,265 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You can read temple numbers now"
+        ],
+        "states": [
+          "Henu is numerate"
+        ]
+      },
+      "command": "examine tablet",
+      "id": "1sus0hlv",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is eighty-four"
+        ]
+      },
+      "command": "measure post",
+      "id": "1axie9vy",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take chisel",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask ipi about the mark",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can read a temple date now"
+        ],
+        "states": [
+          "Henu is sky-read"
+        ]
+      },
+      "command": "examine star table",
+      "id": "34k0qusj",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "dated three weeks from now"
+        ]
+      },
+      "command": "examine upper mark",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That did not cut anything"
+        ]
+      },
+      "command": "compare rod with upper mark",
+      "id": "w7ewuugw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You cannot see its edges"
+        ]
+      },
+      "command": "compare chisel with lower mark",
+      "id": "31y3043z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "This chisel made this mark"
+        ],
+        "states": [
+          "the upper mark is matched"
+        ]
+      },
+      "command": "compare chisel with upper mark",
+      "id": "3eqcsisj",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three gauges"
+        ]
+      },
+      "command": "write twelve on papyrus",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "enter ferry",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "measure pole",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Is she high this year?"
+        ]
+      },
+      "command": "talk to sitre",
+      "id": "2hp20rjg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "laughs until the boat rocks"
+        ]
+      },
+      "command": "high",
+      "id": "5k2ojnya",
+      "type": "turn"
+    },
+    {
+      "command": "ask sitre about the river",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Sitre is frank"
+        ]
+      },
+      "command": "low",
+      "id": "39606u5z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three hundred and thirty-six"
+        ],
+        "states": [
+          "the sounding pole is taken"
+        ]
+      },
+      "command": "measure pole",
+      "id": "1sif5pp3",
+      "type": "turn"
+    }
+  ],
+  "id": "13poufvn",
+  "ordinal": 0,
+  "parent": "3r6t1j37"
+}

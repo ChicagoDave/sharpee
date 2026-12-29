@@ -1,0 +1,48 @@
+{
+  "cards": [
+    {
+      "command": "ask yusra about cheese",
+      "id": "3pc1mp7w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "My father needed three"
+        ],
+        "states": [
+          "Yusra is at-ease"
+        ]
+      },
+      "command": "praise yusra",
+      "id": "7dn7env7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was only practice"
+        ]
+      },
+      "command": "buy chip",
+      "id": "45oxzjy1",
+      "type": "turn"
+    },
+    {
+      "command": "show chip to yusra",
+      "id": "69deo5db",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask yusra about dunmore",
+      "id": "2x3vbtv0",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5n6uzm4j",
+  "ordinal": 1,
+  "parent": "8wz6fw38"
+}

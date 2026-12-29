@@ -4,27 +4,27 @@ One row per story. Only the main session edits this file. Status: PENDING, WRITI
 
 | Story | Title | Batch | Status | Checker | Entries by kind | Found by reader | Writer's cost | Reader's cost | Lines | Cards |
 |---|---|---|---|---|---|---|---|---|---|---|
-| e001-surveyors-chest | The Surveyor's Chest | a | PENDING | | | | | | | |
-| e002-paper-trail-of-aunt-ida | Aunt Ida's Last Game | a | PENDING | | | | | | | |
-| e003-desert-caravan-cache | The Well of Nine Camels | a | PENDING | | | | | | | |
-| e004-auction-lot-forty | Lot Forty | a | PENDING | | | | | | | |
-| e005-cartographers-children | The Cartographer's Children | a | PENDING | | | | | | | |
-| e006-metal-detector-club | The Saturday Detectorists | a | PENDING | | | | | | | |
+| e001-surveyors-chest | The Surveyor's Chest | a | DONE | passes | 16/2/4/3/12/2/6 | 12 | 43 / 287k / 14.0 | 32 / 218k / 6.1 | 1392 | 229 |
+| e002-paper-trail-of-aunt-ida | Aunt Ida's Last Game | a | DONE | passes | 11/8/4/7/13/2/6 | 14 | 60 / 333k / 16.9 | 34 / 248k / 5.5 | 1734 | 357 |
+| e003-desert-caravan-cache | The Well of Nine Camels | a | DONE | passes | 13/3/7/4/13/1/7 | 10 | 50 / 294k / 14.3 | 34 / 236k / 5.3 | 1251 | 200 |
+| e004-auction-lot-forty | Lot Forty | a | DONE | passes | 10/0/5/8/13/2/7 | 13 | 52 / 333k / 14.9 | 27 / 223k / 4.7 | 1333 | 269 |
+| e005-cartographers-children | The Cartographer's Children | a | DONE | passes | 13/9/3/3/11/1/6 | 15 | 54 / 305k / 14.3 | 39 / 231k / 6.6 | 1518 | 227 |
+| e006-metal-detector-club | The Saturday Detectorists | a | DONE | passes | 13/3/2/6/11/2/6 | 12 | 48 / 262k / 15.1 | 23 / 195k / 4.3 | 1683 | 270 |
 | e007-dinner-at-harrow-lock | Dinner at Harrow Lock | pilot | DONE | passes | 11/5/7/4/12/1/7 | 15 | 56 / 288k / 15.4 | 31 / 230k / 5.0 | 1389 | 240 |
-| e008-the-understudy | The Understudy | a | PENDING | | | | | | | |
-| e009-glasshouse-nine | Glasshouse Nine | a | PENDING | | | | | | | |
-| e010-snowbound-chess-club | Zugzwang | a | PENDING | | | | | | | |
-| e011-the-fifth-bellringer | The Fifth Ringer | a | PENDING | | | | | | | |
-| e012-death-on-the-night-shift | The Night Shift | a | PENDING | | | | | | | |
+| e008-the-understudy | The Understudy | a | DONE | passes | 13/5/5/4/12/1/7 | 15 | 50 / 300k / 15.5 | 28 / 219k / 4.8 | 1487 | 392 |
+| e009-glasshouse-nine | Glasshouse Nine | a | DONE | passes | 10/7/4/4/14/2/7 | 13 | 63 / 319k / 15.8 | 29 / 199k / 5.3 | 1270 | 177 |
+| e010-snowbound-chess-club | Zugzwang | a | DONE | passes | 8/3/2/6/12/3/6 | 10 | 46 / 273k / 13.6 | 26 / 198k / 4.5 | 1164 | 259 |
+| e011-the-fifth-bellringer | The Fifth Ringer | a | DONE | passes | 14/6/2/4/14/3/7 | 19 | 45 / 277k / 13.4 | 37 / 211k / 6.5 | 1587 | 207 |
+| e012-death-on-the-night-shift | The Night Shift | a | DONE | passes | 10/6/7/3/11/2/7 | 12 | 66 / 331k / 17.3 | 33 / 201k / 5.4 | 1444 | 436 |
 | e013-scribe-of-the-silent-tomb | The Silent Tomb | pilot | DONE | passes | 13/5/4/4/8/1/7 | 8 | 44 / 274k / 15.1 | 36 / 227k / 6.3 | 1663 | 186 |
-| e014-the-false-door | The False Door | a | PENDING | | | | | | | |
-| e015-nile-in-flood | The Year of the Low Flood | a | PENDING | | | | | | | |
-| e016-archaeologists-cipher | The Cartouche Forger | a | PENDING | | | | | | | |
-| e017-feather-and-scale | The Weighing | a | PENDING | | | | | | | |
-| e018-airless | Eleven Minutes of Air | a | PENDING | | | | | | | |
-| e019-the-long-sleepers | The Long Sleepers | a | PENDING | | | | | | | |
-| e020-salvage-rights | Salvage Rights | a | PENDING | | | | | | | |
-| e021-low-gravity-olympics | The Lunar Games | a | PENDING | | | | | | | |
+| e014-the-false-door | The False Door | a | DONE | passes | 15/6/5/4/6/1/5 | 12 | 40 / 287k / 13.7 | 28 / 205k / 5.1 | 1490 | 226 |
+| e015-nile-in-flood | The Year of the Low Flood | a | DONE | passes | 11/10/7/5/17/1/6 | 16 | 58 / 305k / 15.9 | 28 / 221k / 4.6 | 1434 | 195 |
+| e016-archaeologists-cipher | The Cartouche Forger | a | DONE | passes | 13/5/2/4/10/3/6 | 12 | 44 / 264k / 13.3 | 31 / 202k / 5.1 | 1523 | 227 |
+| e017-feather-and-scale | The Weighing | a | DONE | passes | 12/5/9/4/14/5/7 | 12 | 77 / 341k / 19.8 | 35 / 242k / 5.1 | 1638 | 150 |
+| e018-airless | Eleven Minutes of Air | a | DONE | passes | 13/5/9/3/9/2/7 | 13 | 51 / 285k / 15.4 | 29 / 202k / 4.5 | 1568 | 244 |
+| e019-the-long-sleepers | The Long Sleepers | a | DONE | passes | 9/5/4/5/12/4/8 | 11 | 62 / 306k / 15.5 | 34 / 230k / 4.7 | 1550 | 299 |
+| e020-salvage-rights | Salvage Rights | a | DONE | passes | 12/9/1/4/10/1/7 | 10 | 42 / 281k / 13.6 | 25 / 189k / 3.7 | 1488 | 452 |
+| e021-low-gravity-olympics | The Lunar Games | a | DONE | passes | 7/5/1/4/11/1/6 | 8 | 55 / 315k / 15.8 | 34 / 201k / 4.0 | 1440 | 477 |
 | e022-first-contact-kitchen | Dinner for the Visitors | b | PENDING | | | | | | | |
 | e023-doldrums | The Doldrums | pilot | DONE | passes | 13/7/5/4/19/2/7 | 14 | 82 / 362k / 20.5 | 42 / 289k / 8.5 | 1412 | 161 |
 | e024-chronometer | The Chronometer | b | PENDING | | | | | | | |
@@ -110,3 +110,4 @@ One row per story. Only the main session edits this file. Status: PENDING, WRITI
 - **e013, 2026-12-29:** the main session renamed the foreman from Paneb to Merneb in every file, the intent file and compile log included, and re-recorded the intent file's hash. The first name was a real person's.
 - **e023:** compile 26 in the compile log is e044's text, copied in by accident through a shared scratch directory. Ignore it and the diff after it.
 - **e028, e044:** their play scripts fork from the opening, which makes later branches print stale `phrase detail` text (e028 F47, reproduced by the main session).
+- **e002, 2026-12-29:** the main session took a real person's name out of one spoken line (`words.chord:332`), and out of the compile log.

@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "follow carbon",
+      "id": "2196ov8c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "follow carbon",
+      "id": "r1zlljxs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "follow carbon",
+      "id": "1pp5x06l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "follow carbon",
+      "id": "3slaxv0q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ice room"
+        ]
+      },
+      "command": "follow carbon",
+      "id": "10omenhh",
+      "type": "turn"
+    },
+    {
+      "command": "follow carbon",
+      "id": "5744kqia",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3m1vxx0s",
+  "ordinal": 1,
+  "parent": "3d8leiya"
+}

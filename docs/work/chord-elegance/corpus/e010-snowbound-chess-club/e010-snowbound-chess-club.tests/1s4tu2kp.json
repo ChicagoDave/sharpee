@@ -1,0 +1,124 @@
+{
+  "cards": [
+    {
+      "command": "take magnifying glass",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take vas scoresheet",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Two different people"
+        ]
+      },
+      "command": "compare official scoresheet with vas scoresheet",
+      "id": "5hercbmc",
+      "type": "turn"
+    },
+    {
+      "command": "drop vas scoresheet",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Under the glass"
+        ],
+        "states": [
+          "the official scoresheet is matched"
+        ]
+      },
+      "command": "compare official scoresheet with brandt scoresheet",
+      "id": "1zgjmjjy",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask amsler about key",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show tea to amsler",
+      "id": "5995dfcn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x lena",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say poison",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "comfort lena",
+      "id": "5e9btiat",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "tell lena about poison",
+      "id": "f2mo94zh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read carbon",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no board to put them on"
+        ]
+      },
+      "command": "follow carbon",
+      "id": "35esxhjg",
+      "type": "turn"
+    }
+  ],
+  "id": "1s4tu2kp",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

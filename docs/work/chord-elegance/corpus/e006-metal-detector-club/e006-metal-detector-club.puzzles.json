@@ -1,0 +1,83 @@
+{
+  "ending": "gwyns-find",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Follow the tone to the Hummock",
+      "mechanism": "sound",
+      "solve": "gwyn-digs",
+      "wrong": [
+        "wet-hole"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Close every gate for Tam",
+      "mechanism": "custom-and-manners",
+      "solve": "unchained",
+      "wrong": [
+        "asked-early",
+        "barred",
+        "careless-end",
+        "asked-with-gate-open"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Dig only for silver",
+      "mechanism": "learned-then-used",
+      "solve": "penny",
+      "wrong": [
+        "dug-iron",
+        "dug-top",
+        "showed-iron"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Whose boots?",
+      "mechanism": "evidence",
+      "solve": "owned-up",
+      "wrong": [
+        "accused-early",
+        "accused-pauline"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Three keys to the cupboard",
+      "mechanism": "key-and-lock",
+      "solve": "cupboard-open",
+      "wrong": [
+        "cupboard-locked",
+        "pressed"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "deep coil · on fitting",
+      "entry": "F16"
+    },
+    {
+      "label": "deep coil · on tying",
+      "entry": "F16"
+    },
+    {
+      "label": "Pauline · on giving",
+      "entry": "F17"
+    },
+    {
+      "label": "Nesta · on giving",
+      "entry": "F17"
+    },
+    {
+      "label": "Reverend Oduya · on giving",
+      "entry": "F17"
+    },
+    {
+      "label": "Tam · on giving",
+      "entry": "F17"
+    }
+  ]
+}

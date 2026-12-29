@@ -1,0 +1,115 @@
+## Benny has two true memories and one night to keep them on.
+
+create Old Benny aka benny
+  a person, proper, accusable
+  pronouns he
+  in the Back Stairs Foot
+  mood content
+  remembers for 12 turns
+  states: muddled, sorted
+  counter rounds
+  counter lull starts 12
+
+  Benny Tranter, thirty-one years on nights, with a broom he made the handle for. His memory is short these days, and he knows it. What you talk to him about will not stay long.
+
+  on the player showing the currant bun
+    make Old Benny know sacks-tuesday, inferred, certain
+    phrase benny-sees-bun
+    change Old Benny to sorted when Old Benny knows thump-tonight
+    phrase benny-sorted when Old Benny knows thump-tonight
+  end on
+
+  on the player showing the caraway tin
+    make Old Benny know thump-tonight, inferred, certain
+    phrase benny-smells-caraway
+    change Old Benny to sorted when Old Benny knows sacks-tuesday
+    phrase benny-sorted when Old Benny knows sacks-tuesday
+  end on
+
+  on the player showing
+    phrase benny-other-story
+  end on
+
+  after the player accusing
+    change feeling toward the driver to neutral
+    phrase benny-accused
+  end after
+
+  on every turn
+    raise Old Benny's lull by 1
+  end on
+
+  on the player talking
+    select stopping
+      phrase benny-hello
+    or
+      phrase benny-knows-you
+    end select
+  end on
+
+  on the player asking
+    phrase benny-shrugs
+  end on
+
+define topics for Old Benny
+  about "the thump", "the noise", "the sack bay", "len", "len garside", "the foreman":
+    phrase benny-thump when Old Benny's lull is at least 12 and not Old Benny knows thump-tonight
+    phrase benny-asked-already when Old Benny's lull is less than 12 and not Old Benny knows thump-tonight
+    phrase benny-thump-tonight when Old Benny knows thump-tonight
+    set Old Benny's lull to 0
+  about "the sacks", "the van", "the green van", "rye":
+    phrase benny-sacks when not Old Benny knows sacks-tuesday
+    phrase benny-sacks-tuesday when Old Benny knows sacks-tuesday
+  about "smell", "baking":
+    phrase benny-on-smells
+  about "monday", "tuesday", "wednesday", "thursday", "friday", "tonight", "last night":
+    phrase benny-agrees
+  about "the night", "which night", "that night":
+    phrase benny-which-night
+  about "magda":
+    phrase benny-on-magda
+  about "curtis":
+    phrase benny-on-curtis
+end topics
+
+define phrases en-US
+  benny-comes-in:
+    Old Benny comes in behind his broom.
+  benny-hello:
+    "Now then," says Benny. "Mind the wet. There was a right thump out of that sack bay, did you hear it? The same night Len was humping sacks to that green van." He leans on the broom. "Tell me if I've said. I lose things if you leave them long."
+  benny-knows-you:
+    "Now then, driver," says Benny.
+  benny-new-face:
+    Benny looks up at you politely. "Are you the new driver?" he says. You have been the driver for six years.
+  benny-shrugs:
+    "I couldn't tell you," says Benny. "I might have been able to once."
+  benny-thump:
+    "A great thump, and then nothing. I went to look and Magda said it was only a sack come down." He frowns at the floor. "It was the night he had the sacks out to the green van. Same night. I think it was the same night. I can smell it, if that's any use."
+  benny-asked-already:
+    "You asked me that just now," says Benny. He is a little hurt. "I'm slow, love. I'm not daft. A thump, in the sack bay."
+  benny-thump-tonight:
+    "Tonight," says Benny. "It was tonight, was the thump. The caraway was out."
+  benny-sacks:
+    "Len, with a sack on each shoulder, going out by the boiler room to a green van. No lights on it. And then that thump. All the one night." He does not sound sure.
+  benny-sacks-tuesday:
+    "Tuesday, that was, with the green van. The buns were on the rack."
+  benny-on-smells:
+    "Buns, when he had the sacks out. Currant buns, hot sugar. And when I heard the thump it was caraway, strong, like when you first have the lid off." He smiles. "Funny night, to have both."
+  benny-agrees:
+    "That'll be it," says Benny at once. "That'll have been the night." He would have said the same whatever you told him.
+  benny-which-night:
+    "They're all the one night, love, when you've done enough of them. Show me something and I might get hold of it."
+  benny-on-magda:
+    "I taught her to plait a loaf when she was sixteen. She has better hands than me."
+  benny-on-curtis:
+    "Good lad. Lets folk in."
+  benny-sees-bun:
+    Benny takes the bun and knocks on it. "Tuesday," he says. "It's only Tuesdays, is buns. They were on the rack when he went by with his sacks." He holds it a bit longer. "So it was Tuesday, was the green van."
+  benny-smells-caraway:
+    You take off the lid. Benny shuts his eyes. "That's Thursday. That's now. She'd just had the lid off it, and I heard him come down." He opens them again. "I heard it come down," he says. "Whatever it was."
+  benny-sorted:
+    He sets the broom against the wall. "They're not the same night, then, are they? The sacks was Tuesday. The thump was tonight. I've been stood here thinking I'd dreamt one of them."
+  benny-other-story:
+    Benny turns it over and tells you about the winter of 1963, when the river froze and they took the bread out on sledges. It is a good story. It has nothing to do with this.
+  benny-accused:
+    He thinks about it, honestly, for longer than you can stand. "I don't think I did," he says. "Did I?" You feel about an inch high.

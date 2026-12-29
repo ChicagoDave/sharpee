@@ -1,0 +1,135 @@
+{
+  "cards": [
+    {
+      "command": "s",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That is the first"
+        ],
+        "states": [
+          "the borrowed map is one-line"
+        ]
+      },
+      "command": "take bearing",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "ehqdj3oi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "2qko8p6j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "5vblyqiv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "3rglqcdr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "stays where he is"
+        ]
+      },
+      "command": "up",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A jackdaw says something short"
+        ]
+      },
+      "command": "listen",
+      "id": "4ryevgj3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The second line goes across"
+        ]
+      },
+      "command": "take bearing",
+      "id": "4ktg8wkq",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "1fpum2e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "e",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "s",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "All three meet on Heron Knoll"
+        ],
+        "states": [
+          "the borrowed map is crossed"
+        ]
+      },
+      "command": "take bearing",
+      "id": "15fa4ws2",
+      "type": "turn"
+    }
+  ],
+  "id": "kut080jl",
+  "ordinal": 0,
+  "parent": "oj4q5zao"
+}

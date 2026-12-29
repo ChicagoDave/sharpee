@@ -1,0 +1,122 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "admires stamina"
+        ]
+      },
+      "command": "no",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "misspelled"
+        ]
+      },
+      "command": "show claim form to thorne",
+      "id": "6at1atv9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "under my papers"
+        ]
+      },
+      "command": "south",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "How democratic"
+        ],
+        "states": [
+          "Captain Thorne is yielding"
+        ]
+      },
+      "command": "show code to thorne",
+      "id": "5v5bg8ww",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take slip",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take payroll",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "fboloztp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to kesh",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the coffee flask is shared"
+        ]
+      },
+      "command": "give flask to kesh",
+      "id": "13c84da9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never walked off with anything"
+        ]
+      },
+      "command": "ask kesh for key",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "my wages are only late"
+        ]
+      },
+      "command": "offer kesh a share",
+      "id": "38bqa0hz",
+      "type": "turn"
+    }
+  ],
+  "id": "3xeqkuvz",
+  "ordinal": 0,
+  "parent": "4okbzdey"
+}

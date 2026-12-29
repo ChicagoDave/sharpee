@@ -1,0 +1,71 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "it took me a year to notice what was wrong with it"
+        ]
+      },
+      "command": "no",
+      "id": "4dn2ajgy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "In the morning it has been washed."
+        ]
+      },
+      "command": "ask marguerite about the stranger",
+      "id": "1d93dnpi",
+      "type": "turn"
+    },
+    {
+      "command": "ask marguerite about the hum",
+      "id": "6chkdbpe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask marguerite about herself",
+      "id": "2jmq5qlj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The reel spins"
+        ]
+      },
+      "command": "ask marguerite about the weather",
+      "id": "565wv838",
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "1z3qlbhp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "2yyenikt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "and waits"
+        ]
+      },
+      "command": "talk to marguerite",
+      "id": "4xhre1yy",
+      "type": "turn"
+    }
+  ],
+  "id": "1f3b7pkr",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,75 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "past three"
+        ],
+        "states": [
+          "the flower bed is small-hours"
+        ]
+      },
+      "command": "sleep",
+      "id": "hxr5sufe",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3h2ieru3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2fw6dssp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pale as a struck match"
+        ]
+      },
+      "command": "examine flower bed",
+      "id": "591ogwiw",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5cfd8cla",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5vgifhss",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "past five"
+        ]
+      },
+      "command": "sleep",
+      "id": "21brujsc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a boat at the gate"
+        ]
+      },
+      "command": "sleep",
+      "ending": "taken-at-six",
+      "id": "1cm01jav",
+      "type": "turn"
+    }
+  ],
+  "id": "2k9ol0tp",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,13 @@
+{
+  "cards": [
+    {
+      "command": "yes",
+      "ending": "claim-withdrawn",
+      "id": "4kh6c925",
+      "type": "turn"
+    }
+  ],
+  "id": "304ju19d",
+  "ordinal": 1,
+  "parent": "4okbzdey"
+}

@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show trimmer to silas",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wake silas",
+      "id": "421q0jr3",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "58e5j2de",
+  "ordinal": 0,
+  "parent": "1uv3n0ez"
+}

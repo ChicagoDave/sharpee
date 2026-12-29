@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "broad and calm as a cow"
+        ]
+      },
+      "command": "read board",
+      "id": "2m3g5rxy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "broad and calm, like a cow"
+        ]
+      },
+      "command": "ask amos about ear",
+      "id": "5lf1gerw",
+      "type": "turn"
+    }
+  ],
+  "id": "1z9e71y6",
+  "ordinal": 0,
+  "parent": "49p0mviz"
+}

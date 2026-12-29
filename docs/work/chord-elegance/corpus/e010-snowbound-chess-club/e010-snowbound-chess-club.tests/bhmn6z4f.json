@@ -1,0 +1,75 @@
+{
+  "cards": [
+    {
+      "command": "turn dial to h5",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "turn dial to d1",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the safe dial is released"
+        ]
+      },
+      "command": "turn dial to g7",
+      "id": "68znyov7",
+      "type": "turn"
+    },
+    {
+      "command": "open safe",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take agreement",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read agreement",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "southeast",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "raises one finger"
+        ]
+      },
+      "command": "ask vas about tea",
+      "id": "22qwagum",
+      "type": "turn"
+    }
+  ],
+  "id": "bhmn6z4f",
+  "ordinal": 0,
+  "parent": "wth73opi"
+}

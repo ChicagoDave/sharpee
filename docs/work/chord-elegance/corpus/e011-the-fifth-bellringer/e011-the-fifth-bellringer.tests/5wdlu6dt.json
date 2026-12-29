@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "5nwlvbsm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "spread below"
+        ]
+      },
+      "command": "east",
+      "id": "6cj5fz6z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a long straight bulge"
+        ]
+      },
+      "command": "examine view",
+      "id": "u6xkmeo7",
+      "type": "turn"
+    }
+  ],
+  "id": "5wdlu6dt",
+  "ordinal": 1,
+  "parent": "6rm819dc"
+}

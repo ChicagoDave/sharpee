@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You may go on"
+        ]
+      },
+      "command": "with respect",
+      "id": "13c84da9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the story is upheld"
+        ]
+      },
+      "command": "give form to judge",
+      "id": "4ami0ml8",
+      "type": "turn"
+    },
+    {
+      "command": "get off line",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "77iur5t4",
+  "ordinal": 0,
+  "parent": "40203oce"
+}

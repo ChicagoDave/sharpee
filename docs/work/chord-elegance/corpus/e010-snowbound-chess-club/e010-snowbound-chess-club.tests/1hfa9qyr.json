@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "1a9a9emz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5676tp24",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x sheets",
+      "id": "2jeli7rh",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1hfa9qyr",
+  "ordinal": 1,
+  "parent": "1uu5xlvd"
+}

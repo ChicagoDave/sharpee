@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "1cazxapn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ned Tull here"
+        ]
+      },
+      "command": "up",
+      "id": "4r1kud8q",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are a stranger in another captain's tower"
+        ]
+      },
+      "command": "pull fifth rope",
+      "id": "m2ugf7r9",
+      "type": "turn"
+    }
+  ],
+  "id": "2m581k0y",
+  "ordinal": 1,
+  "parent": "49p0mviz"
+}

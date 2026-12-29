@@ -1,0 +1,97 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a small wet sigh"
+        ],
+        "states": [
+          "the silver cup is found-by-you"
+        ]
+      },
+      "command": "dig",
+      "id": "2icag9sv",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3dbl0742",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2ifpclmn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5a9stj5f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "39spv1ca",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "38dhg1la",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3ny55uq9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "14wsnzh2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1ovon5fu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1x13b7o2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2xpgo4ym",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open case",
+      "id": "5jadfb6c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "quite peaceful"
+        ]
+      },
+      "command": "put cup in case",
+      "ending": "cup-home",
+      "id": "57o7a5w8",
+      "type": "turn"
+    }
+  ],
+  "id": "4zm1sc0r",
+  "ordinal": 1,
+  "parent": "1gp39tbo"
+}

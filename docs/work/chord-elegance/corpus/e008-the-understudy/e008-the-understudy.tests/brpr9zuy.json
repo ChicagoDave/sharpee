@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "horrible to me"
+        ]
+      },
+      "command": "ask vivian about helena",
+      "id": "2aicb6ro",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closes like a door"
+        ],
+        "states": [
+          "Vivian Lace is denying"
+        ]
+      },
+      "command": "bully vivian",
+      "id": "3bq58jqf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hangs on to it"
+        ]
+      },
+      "command": "comfort vivian",
+      "id": "2pr92mou",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I put salts in her gin"
+        ],
+        "states": [
+          "Vivian Lace is confessed"
+        ]
+      },
+      "command": "ask vivian about the glass",
+      "id": "2e5a3u0l",
+      "type": "turn"
+    }
+  ],
+  "id": "brpr9zuy",
+  "ordinal": 1,
+  "parent": "1gtzr6hw"
+}

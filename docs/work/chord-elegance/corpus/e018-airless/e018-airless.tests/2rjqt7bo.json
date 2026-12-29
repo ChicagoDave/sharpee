@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a minute too late"
+        ],
+        "states": [
+          "the Aft Section is airless"
+        ]
+      },
+      "command": "turn wheel",
+      "id": "iimuop3g",
+      "type": "turn"
+    }
+  ],
+  "id": "2rjqt7bo",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

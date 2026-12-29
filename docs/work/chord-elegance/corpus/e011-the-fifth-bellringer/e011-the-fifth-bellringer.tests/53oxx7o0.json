@@ -1,0 +1,415 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "treble, third, fifth, second, fourth, tenor"
+        ]
+      },
+      "command": "read tower book",
+      "id": "3ra2ae4v",
+      "type": "turn"
+    },
+    {
+      "command": "search coat",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Feet overhead again"
+        ]
+      },
+      "command": "read notebook",
+      "id": "3ltxnbie",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "scuffed raw"
+        ]
+      },
+      "command": "examine fifth rope",
+      "id": "2kpu5nyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ],
+        "states": [
+          "chalky-fibres.location = player"
+        ]
+      },
+      "command": "take fibres",
+      "id": "4e7ec5uh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never used chalk"
+        ]
+      },
+      "command": "show fibres to amos",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "command": "pull treble rope",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull third rope",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull fifth rope",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull second rope",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull fourth rope",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Her second stroke is dead"
+        ],
+        "states": [
+          "the fifth bell is dead-stroked"
+        ]
+      },
+      "command": "pull tenor rope",
+      "id": "35tvcl0b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "clapper with a rag"
+        ]
+      },
+      "command": "tell amos about dead stroke",
+      "id": "3pick602",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ringing Thursday through again"
+        ]
+      },
+      "command": "examine amos",
+      "id": "26ga8rwx",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "scrubbed"
+        ]
+      },
+      "command": "up",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a glove"
+        ]
+      },
+      "command": "examine fifth bell",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Taken"
+        ],
+        "states": [
+          "kid-glove.location = player"
+        ]
+      },
+      "command": "take glove",
+      "id": "isvt5vfg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The tenor has not moved"
+        ]
+      },
+      "command": "take tenor bell",
+      "id": "w1gskd9p",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "well out of reach"
+        ]
+      },
+      "command": "up",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ten feet above the frame"
+        ]
+      },
+      "command": "up",
+      "id": "2330z854",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine violet",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to violet",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She says it to the blackboard"
+        ]
+      },
+      "command": "ask violet about josiah",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "command": "ask violet about josiah",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something I cannot say it to"
+        ]
+      },
+      "command": "ask violet about josiah",
+      "id": "2twkgnnf",
+      "type": "turn"
+    },
+    {
+      "command": "ask violet about glove",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in his pocket the whole morning"
+        ]
+      },
+      "command": "show glove to violet",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I had both"
+        ],
+        "states": [
+          "Violet Marsh is confessed"
+        ]
+      },
+      "command": "show fibres to violet",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2kw15q1z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to lettie",
+      "id": "6dceogh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "chalk to the elbows"
+        ]
+      },
+      "command": "ask lettie about violet",
+      "id": "421q0jr3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bar went quiet"
+        ]
+      },
+      "command": "ask lettie about bells",
+      "id": "fboloztp",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2xjv65ph",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to percy",
+      "id": "5fv21cjy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I nodded"
+        ]
+      },
+      "command": "ask percy about josiah",
+      "id": "49nt1msp",
+      "type": "turn"
+    }
+  ],
+  "id": "53oxx7o0",
+  "ordinal": 0,
+  "parent": "196y3u2u"
+}

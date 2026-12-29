@@ -1,0 +1,72 @@
+## The first two gates, and the hall between them and everything else.
+## A gate can be read only by someone who has met its sign before.
+
+create the Gates
+  a region
+
+create the First Gate
+  a room
+  in the Gates
+  north to the Passage of Knives through the black gate
+  north is blocked while the black gate is closed: gate-wants-its-name
+
+  The wall goes up out of sight and off to both sides. The gate in it is twice the height of a man, two leaves of black wood, with a sign carved over the lintel. The landing is south.
+
+create the black gate aka gate, first gate, sign, lintel, leaves
+  a door, singular, openable, gateway
+
+  Two leaves of black wood, and no handle. Over the lintel is a sign.
+
+  on the player examining
+    phrase first-unread when not the player has examined the sign-list
+    phrase first-read when the player has examined the sign-list
+    make Ankhu remember Long of Knives when the player has examined the sign-list
+  end on
+
+create the Passage of Knives
+  a room
+  in the Gates
+  north to the Second Gate
+
+  A narrow way between two walls, and the walls are lined with knives, set edge outward, from the floor to as high as you can see. There is exactly enough room for a man who has nothing to hide. North, the passage opens out.
+
+create the knives aka blades, walls
+  a thing, plural of knife, scenery
+  in the Passage of Knives
+
+  They are very clean. Somebody sharpens them.
+
+  on the player taking, touching
+    refuse knives-sharp
+  end on
+
+create the Second Gate
+  a room
+  in the Gates
+  north to the Hall of Waiting through the green gate
+  north is blocked while the green gate is closed: gate-wants-its-name
+
+  A second wall, a second gate. The leaves are plated with copper gone green, and the sign over them has been touched up in red. The passage is south.
+
+create the green gate aka gate, second gate, sign, lintel, leaves
+  a door, singular, openable, gateway
+
+  Two leaves of green copper. Over the lintel is a sign.
+
+  on the player examining
+    phrase second-unread when not the ferryman is finished
+    phrase second-read when the ferryman is finished
+    make Ankhu remember She Who Counts when the ferryman is finished
+  end on
+
+define phrases en-US
+  first-unread:
+    Two leaves of black wood, and no handle. The sign over the lintel is a row of upright strokes with points on them. You were a scribe for thirty years, and it is older than anything they taught you. If you had seen it written down somewhere, with its meaning beside it, you could read it.
+  first-read:
+    Two leaves of black wood, and no handle. You have seen the sign over the lintel before, on the wall of your own chapel. It is a row of knives. The gate is called LONG OF KNIVES.
+  second-unread:
+    Two leaves of green copper. The sign over the lintel is an eye above a row of strokes. It is as old as the first one, and you do not know it.
+  second-read:
+    Two leaves of green copper. The sign over the lintel is an eye above a row of strokes. The ferryman told you that one, though it took him long enough. The gate is called SHE WHO COUNTS.
+  knives-sharp:
+    You move a finger toward the nearest one, and it seems to move a little toward your finger. You stop.

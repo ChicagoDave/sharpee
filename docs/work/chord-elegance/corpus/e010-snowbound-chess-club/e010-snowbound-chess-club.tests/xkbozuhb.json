@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You would not swear to it"
+        ]
+      },
+      "command": "compare brandt scoresheet with official scoresheet",
+      "id": "5zjzfvu7",
+      "type": "turn"
+    }
+  ],
+  "id": "xkbozuhb",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

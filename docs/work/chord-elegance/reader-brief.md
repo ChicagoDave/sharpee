@@ -8,9 +8,9 @@ Work from the repository root, `/Users/david/repos/sharpee`. In `docs/work/chord
 - `<id>.story`: what they ended with;
 - `<id>.friction.md`: what they logged;
 - `<id>.compiles.log`: every version the compiler saw. It is long. Read it for constructs that were tried and rewritten;
-- `docs/work/chord-elegance/writer-brief.md`, sections 5 and 6: the entry format, the kinds and the text rules.
+- `docs/work/chord-elegance/writer-brief.md`, sections 3, 5 and 6: known failures, the entry format, the kinds and the text rules.
 
-For whether a plainer form exists, use `docs/work/chord-primer/CHORD-PRIMER.md` and the pages under `website/src/app/chord/guide/`. If a plainer form was there all along, that is a finding about how hard it is to find: log it as `diagnostic-misled` or `two-ways`, and say where it is documented. To see what a turn prints, run `node docs/work/chord-elegance/tools/write-tree.mjs <dir> --show <card or branch>`. Read no other files: not other stories, not the platform's source, and nothing in `docs/work/chord-elegance/synthesis/` or `docs/context/`. Never change the story, the play script or the intent file.
+For whether a plainer form exists, use `docs/work/chord-primer/CHORD-PRIMER.md` and the pages under `website/src/app/chord/guide/`. If a plainer form was there all along, that is a finding about how hard it is to find: log it as `diagnostic-misled` or `two-ways`, and say where it is documented. To see what a turn prints, run `node docs/work/chord-elegance/tools/write-tree.mjs <dir> --show <card or branch>`. `docs/work/chord-elegance/confirmed-failures.md` lists failures already understood. When something you find is on it, add a short entry with `- Known: K<n>`, as section 3 of the writer's brief describes. If the writer logged one in full without naming it, add the `Known` line to the writer's entry. Read no other files: not other stories, not the platform's source, and nothing in `docs/work/chord-elegance/synthesis/` or `docs/context/`. Never change the story, the play script or the intent file.
 
 The best evidence is often one changed line. You may copy the story's directory to `/tmp/elegance/read-<story id>/<story id>/`, change it there, and run the tools on the copy. Mark what you learn that way "scratch copy" in the entry.
 

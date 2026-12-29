@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "drink bowl",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "mount riding camel",
+      "id": "46a16odo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3iwx547y",
+  "ordinal": 0,
+  "parent": "1m1dkbwd"
+}

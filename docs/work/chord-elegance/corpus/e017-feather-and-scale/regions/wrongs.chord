@@ -1,0 +1,306 @@
+## The hall where everyone waits, and the places Ankhu wronged. There are
+## four wrongs. Each is put right in its own room, and the heart is lighter
+## at that moment.
+
+create the Places of Wrong
+  a region
+
+create the Hall of Waiting
+  a room
+  in the Gates
+  west to the Bakehouse That Was
+  east to the Street of Accusers
+  north to the Reed Shore
+
+  A long hall of plain benches, and the dead sit on them in rows with their hands on their knees. Nobody speaks. A small trial balance stands on a post by the wall, for those who would rather know. Doorways lead west and east, the reeds are north, and the green gate is south.
+
+create the dead aka crowd, rows, people, benches
+  a thing, plural of dead one, scenery
+  in the Hall of Waiting
+
+  Farmers, mostly. A few of them look at you, look again, and move along the bench.
+
+create the trial balance aka balance, post, scale
+  a supporter, singular, scenery
+  in the Hall of Waiting
+  holds 1
+
+  A brass hand-scale hung on a post. A brass feather is fixed in one pan. The other pan is empty and worn bright by hopeful people.
+
+create the Bakehouse That Was
+  a room
+  in the Places of Wrong
+
+  You remember this place with a roof. The oven has been broken up for its bricks, and there is a clean square on the floor where the kneading trough used to stand. The hall is east.
+
+create the oven aka bricks
+  a thing, singular, scenery
+  in the Bakehouse That Was
+
+  You valued it at nine measures of barley. He told you that the debt was paid. You found the receipt a year later, in your own hand, behind a shelf, and you put it back behind the shelf.
+
+create the clean square aka floor, trough
+  a thing, singular, scenery
+  in the Bakehouse That Was
+
+  Everything here is dusty but the places you took things from.
+
+create the Street of Accusers
+  a room
+  in the Places of Wrong
+  north to the Granary
+  south to the Moved Field
+  east to the Threshing Floor
+  southeast to the Widow's Yard
+
+  A street of shut doors, and behind every one of them somebody is telling somebody else about you. The granary is north and the threshing floor east. A path goes south to a field, and a lane goes southeast to a yard you would rather not look at. The hall is west.
+
+create the shut doors aka voices, voice
+  a thing, plural, scenery
+  in the Street of Accusers
+
+  You put your ear to one. "And then he smiled," someone is saying.
+
+create the Granary
+  a room
+  in the Places of Wrong
+
+  Whitewashed bins stand along the wall like eggs in a box. They are all empty but one, and that one has your seal on it. The street is south.
+
+create the sealed bin aka bin, bins
+  a container, singular, scenery, openable, starts closed
+  in the Granary
+
+  A mud-brick bin with a wooden hatch. A cord runs across the hatch, and on the cord is a lump of clay with your seal in it.
+
+  on the player opening
+    the clay seal must be broken: seal-holds
+  end on
+
+create the clay seal aka seal, cord, clay
+  a thing, singular, scenery, breakable
+  in the Granary
+
+  It says ANKHU, COLLECTOR, and the date, and WIDOW'S LAST BIN, HELD AGAINST ARREARS. There were no arrears. There was a target.
+
+  after the player breaking
+    phrase seal-snaps
+  end after
+
+create the sack of seed corn aka sack, seed corn, corn, seed, grain
+  a thing, singular of sacks of seed corn, not-for-eating
+  in the sealed bin
+
+  One sack, put by for sowing. A year's field, if it had been sown.
+
+  on the player taking
+    refuse when the storage jar is filled: corn-stays
+  end on
+
+  after the player inserting the storage jar
+    change the storage jar to filled
+    lower the heart's burden by 1
+    phrase corn-returned
+    phrase heart-lighter
+  end after
+
+create the Widow's Yard
+  a room
+  in the Places of Wrong
+
+  A swept yard with a quern in it, and beside the quern a tall jar with nothing in it. Someone has kept it all very clean, since there was nothing else to do. The street is northwest.
+
+create the swept yard aka yard, dust
+  a thing, singular, scenery
+  in the Widow's Yard
+
+  You can see the marks of the broom.
+
+create the quern aka millstone
+  a thing, singular, scenery
+  in the Widow's Yard
+
+  The stone is worn into a saddle by one woman's knees and one woman's hands. It is dry.
+
+create the storage jar aka jar, clay jar
+  a container, singular, scenery
+  in the Widow's Yard
+  states: swept-out, filled
+
+  A tall clay jar with a wide mouth.
+
+  phrase detail while the storage jar is swept-out:
+    It has been wiped out, down to the last grain. You wrote that down at the time. NOTHING REMAINING.
+
+  phrase detail while the storage jar is filled:
+    There is seed corn in it, up to the neck.
+
+create the Threshing Floor
+  a room
+  in the Places of Wrong
+
+  A round floor of beaten earth on a rise, where the wind would be if there were any. Your own grain balance stands in the middle of it, just as you used to set it up. The street is west.
+
+create the beaten earth aka floor, earth, rise
+  a thing, singular of beaten earths, scenery
+  in the Threshing Floor
+
+  It is swept clean. You used to stand just here, with a list.
+
+create the grain balance aka balance, pan, beam, scale
+  a supporter, singular, scenery
+  in the Threshing Floor
+  holds 1
+  states: crooked, honest
+
+  A beam as long as your arm, with a pan for the grain and a pan for the weight.
+
+  after the player putting the false weight
+    phrase false-again
+  end after
+
+create the false weight
+  a thing, singular, not-for-eating
+  on the grain balance
+
+  A stone weight shaped like a sleeping duck, and stamped with the king's mark. It is a very good copy. You had it drilled out and filled with lead, and every farmer in the district put a little more grain in the other pan without knowing why.
+
+create the Moved Field
+  a room
+  in the Places of Wrong
+
+  A strip of black earth beside a dry channel. A boundary stone stands well inside it, and ten paces away there is a square hole in the ground, just the size of the stone. The street is north.
+
+create the black earth aka earth, field, strip, channel, soil
+  a thing, singular of black earths, scenery
+  in the Moved Field
+
+  Good silt, a hand deep. You had it assessed as if it were two.
+
+create the hole aka socket
+  a thing, singular, scenery
+  in the Moved Field
+
+  A square socket, cut for the stone by the present owner's great-grandfather. Nothing has grown in the ten paces between. Nobody was sure whose they were.
+
+create the boundary stone aka stone, marker
+  a thing, singular, scenery, liftable-by-servants
+  in the Moved Field
+  states: misplaced, restored
+
+  A block of limestone as high as your chest, cut with a man's name and the name of his father.
+
+  phrase detail while the boundary stone is misplaced:
+    You had it moved at night, by men who were owed money. It took six of them.
+
+  phrase detail while the boundary stone is restored:
+    It stands in its own socket, and the field is the size it was.
+
+  on the player taking, pushing, pulling, raising
+    refuse when the boundary stone is restored: stone-home
+    refuse stone-too-heavy
+  end on
+
+create the clay servant aka servant, answerer, figure, blue figure, shabti
+  a person, follower, rousable
+  pronouns it
+  in the Burial Chamber
+  states: asleep, awake
+
+  A clay figure in blue glaze, no longer than your forearm, with its arms crossed over two tiny hoes. Such servants are buried with a man to do whatever work he is told to do in the next world. They are called answerers.
+
+  on the player giving
+    refuse servant-carries-nothing
+  end on
+
+  phrase detail while the clay servant is asleep:
+    Its eyes are shut. You suppose that somebody has to wake it.
+
+  phrase detail while the clay servant is awake:
+    Its eyes are open, and it is looking at you the way your own clerks used to, and waiting.
+
+  on going
+    refuse when the clay servant is asleep: servant-asleep
+  end on
+
+define topics for the clay servant
+  about "work", "job", "stone", "boundary stone", "field":
+    phrase servant-asleep when the clay servant is asleep
+    phrase servant-ready when the clay servant is awake
+end topics
+
+define trait rousable
+  on the player rousing
+    refuse when the clay servant is awake: servant-already
+    change the clay servant to awake
+    phrase here-i-am
+  end on
+end trait
+
+define action rousing
+  grammar
+    wake the sleeper
+    wake up the sleeper
+    rouse the sleeper
+    call the sleeper
+  the sleeper must be reachable
+  otherwise refuse not-asleep
+
+define trait liftable-by-servants
+  on the player ordering
+    the player must see the clay servant: nobody-to-ask
+    the clay servant must be awake: servant-asleep
+    it must be misplaced: stone-home
+    change it to restored
+    lower the heart's burden by 1
+    phrase stone-restored
+    phrase heart-lighter
+  end on
+end trait
+
+define action ordering
+  grammar
+    tell or order or ask [the] servant or answerer or shabti to move or lift or set or return or restore or replace or take or carry or push the load
+    tell or order or ask [the] servant or answerer or shabti to put or set back the load
+    tell or order or ask [the] servant or answerer or shabti to put or set or move the load back
+    servant or answerer or shabti move or lift or set or return or restore or replace or take or carry or push the load
+    servant or answerer or shabti put or set back the load
+  otherwise refuse servant-cannot
+
+define phrases en-US
+  seal-holds:
+    The cord holds. You tied it yourself, and your seal is on the knot. Nobody may open that but you, and you were always strict about seals.
+  seal-snaps:
+    The seal of the Collector of the Grain Tax goes to crumbs, and the cord falls off the hatch. It is remarkable how little there was to it.
+  corn-stays:
+    It is in her jar. You leave it there. You notice that this is a new experience.
+  corn-returned:
+    You tip the seed corn into the widow's jar, and it makes a sound like rain. When you look up, there are the prints of two knees in the dust beside the quern.
+  false-again:
+    You set the leaded duck in the pan and the beam comes down with a confident little thump. That was the sound of your whole career. Nothing here is put right by it.
+  true-at-last:
+    You set the honest duck in the pan. The beam dips, and thinks, and comes level. Somewhere behind you a great many people let out their breath.
+  stone-too-heavy:
+    You put your shoulder to it. It took six men to move it, and you were not one of them. You stood by with a lamp.
+  stone-home:
+    The stone is where it belongs.
+  stone-restored:
+    "Here I am," says the servant. It walks up to a stone ten times its own height, puts its little hoes down, and picks the stone up. It carries it ten paces and lowers it into the socket. "Is there more?" it says.
+  heart-lighter:
+    You feel your heart give a turn, like someone settling in bed. It is lighter.
+  not-asleep:
+    Everyone and everything here is as awake as it is going to be.
+  servant-already:
+    It is awake. "Here I am," it says.
+  here-i-am:
+    You speak to it, feeling foolish. The painted eyes open. "Here I am," it says, in a voice like two cups touching. "Tell me the work, and I will do it." It climbs down and stands at your heel.
+  servant-asleep:
+    The clay servant's eyes are shut, and it does nothing.
+  servant-carries-nothing:
+    You hold it out, but there is a hoe in each of its hands, and they are baked on.
+  servant-ready:
+    "Here I am," says the servant. "I lift, I carry, I dig, I water. Tell me to do it, and tell me what."
+  nobody-to-ask:
+    There is nobody here who does what you tell them.
+  servant-cannot:
+    "Here I am," says the servant. It looks the thing over. "But that is not work," it says.

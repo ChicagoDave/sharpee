@@ -1,0 +1,387 @@
+opening
+  + Varrow, October 1884
+  + Carriers' Gate
+> look
+  + The lowest gate in the town wall
+branch leaving
+  > south
+    + You are not leaving before you
+  > attack wall
+    + I don't understand that
+  > x plain
+    + Stubble fields
+end branch
+> north
+  + You had forgotten the noise of the water
+  + Tilde
+> ask tilde about brite
+  + Say good morning to her
+branch tilde
+  > talk to tilde
+    + It's the little one!
+  > praise tilde
+    + Get on with you
+  > thank tilde
+    + only dust
+  > look
+  > look
+  > look
+  > look
+  > look
+  > ask tilde about stair
+end branch
+branch washhouse
+  > north
+    + Stone troughs
+  > x troughs
+    + very cold
+end branch
+> east
+  + hand-lettered card
+> north
+  + Brite is behind the counter
+  + in a frame on the wall, a piece of a map
+branch rude to brite
+  > take green piece
+    + That has a price
+  > give crown to brite #crown-refused
+    + I am not a slot
+    = Brite is cool
+  > insult brite
+    + The door is where you left it
+  > invite brite #brite-wont
+    + Not for that tone
+  > ask brite about map
+    + And what do we say?
+  > nothing
+    + nothing to discuss
+  > sorry
+    + Granted
+  > ask brite about theodolite
+    + It was my affair
+  > invite brite
+    + But I shall not speak
+  > give crown to brite
+    + You give
+  > x green piece
+  > look
+end branch
+branch she brings it herself
+  > talk to brite
+  > invite brite
+  > take green piece
+  > south
+  > west
+  > up
+  > up
+  > east
+  > north
+  > west
+  > give crown to brite
+    + I brought it with me
+    = green piece.location = player
+end branch
+branch greeting late
+  > ask brite about dagny
+  > talk to brite
+  > x brite
+  > talk to brite
+end branch
+branch polite another way
+  > talk to brite
+    + Somebody still says it
+    = Brite is warm
+  > scold brite
+  > x brite
+    + cracked plate
+end branch
+> ask brite about map
+  + And what do we say?
+> please
+  + see what it buys
+  = Brite is warm
+> give crown to brite #green-bought
+  + wraps it, unwraps it
+  = green piece.location = player
+> x green piece
+  + In the corner: B
+branch ansgar goes first
+  > ask brite about ansgar
+    + He would pay a debt if it killed him
+  > south
+  > west
+  > up
+  > up
+  > east
+  > north
+  > east
+  > open desk
+  > take receipt
+  > west
+  > south
+  > west
+  > down
+  > down
+  > west
+  > west
+  > show receipt to ansgar
+    + I'll be at the table
+  > east
+  > east
+  > east
+  > north
+  > show receipt to brite
+    + So somebody lifted the lid
+  > praise brite
+  > invite brite
+    + But I shall not speak
+  > south
+  > west
+  > up
+  > up
+  > east
+  > north
+  > west
+    + Ansgar sits
+  > wait
+  > wait
+  > wait
+  > inventory
+end branch
+> invite brite #brite-asked
+  + But I shall not speak
+  = Brite is bidden
+> look
+  - Brite is behind
+  - a piece of a map
+> south
+> west
+> west
+  + Blocks of pale stone
+> west
+  + Ansgar is bent over the stone
+  + standing up straight
+branch working on ansgar
+  > invite ansgar #ansgar-wont
+    + I'll not sit down with a thief
+    = Ansgar is unforgiving
+  > praise ansgar
+    + meant to be straight
+  > shame ansgar
+    + shuts like a door
+  > take red piece
+  > x headstone
+  > talk to ansgar
+  > ask ansgar about key
+  > ask ansgar about brite
+end branch
+> x ansgar
+  + stone dust to the elbows
+> east
+> east
+> up
+> up
+> west
+  + You can see Colm here
+> ask colm about map
+  + It's safe
+> ask colm about map
+  + somewhere very safe
+> up
+  + You can see a fiddle case here
+branch prying
+  > open case #case-refused
+    + Your hand is on the catch
+    = Colm is guarded
+  > search bed #bed-searched
+    + one sock
+  > search case
+    + The case is shut
+  > open chest
+    + coil of gut
+  > take case
+end branch
+> down
+branch colm unprompted
+  > show black piece to colm
+    + the night after we buried him
+  > wait
+    + in the morning I couldn't remember
+  > wait
+    + the one place I'll never look again
+end branch
+> show black piece to colm #colm-owns-up
+  + I haven't got mine
+  = Colm is owned-up
+> go on
+  + in the morning I couldn't remember
+> go on
+  + the one place I'll never look again
+> up
+> open case
+  + a fiddle
+  - blue piece
+> search case #blue-found
+  + put a hand under the plush
+  = the blue piece is found
+> down
+> show blue piece to colm
+  + Under the lining
+  = Colm is relieved
+> east
+> up
+> up
+> up
+  + You can see Dagny here
+> talk to dagny
+  + I saw the cart
+> tell dagny about the table #dagny-lie
+  + Tell me when they have
+  = Dagny is watching
+branch dagny and the bell
+  > ask dagny about lamp
+    + keep it lit until all five
+  > go on
+    + He meant for the week
+  > wait
+  > ask dagny about map
+  > wait
+  > wait
+end branch
+> down
+> down
+> down
+> east
+> north
+  + Somebody has kept it swept
+> x door frame
+  + ANSGAR 1849
+> east
+> open desk
+  + receipt
+> take receipt
+> read receipt
+  + forty-one visits
+> west
+> west
+  + Brite sits at the long table
+branch wrong order
+  > put green piece on lamp #lines-cross
+    + You lift every piece
+    = green piece.location = player
+  > put black piece on lamp
+    + You lift every piece
+end branch
+> east
+> south
+branch chapel
+  > east
+    + a bench worn
+  > north
+    + You did not see the stone
+  > x stone
+    + SURVEYOR
+end branch
+> west
+> down
+> down
+> west
+> west
+> show receipt to ansgar #receipt-shown
+  + I'll not
+  = Ansgar is indebted
+> wait
+> east
+> east
+> up
+> up
+> east
+> north
+> west
+  + Ansgar sits at the long table
+> wait #same-table
+  + Me first
+  + pushes them down the table to you
+  = Ansgar is reconciled
+> wait
+  + It was never the money
+> put red piece on lamp
+> put green piece on lamp
+branch skipping
+  > put black piece on lamp
+    + You lift every piece
+  > inventory
+end branch
+> put blue piece on lamp
+> east
+> south
+> west
+> up
+> up
+> up
+> wait
+> ask dagny about the table #dagny-gives
+  + a family
+  = Dagny is persuaded
+branch half a key
+  > drop shank
+  > fit handle to shank
+    + Half a key is a paperweight
+end branch
+> fit handle to shank #one-key
+  + It is one key
+  = gate-key.location = player
+> down
+> down
+> down
+> east
+> north
+> west
+> put brown piece on lamp
+> put black piece on lamp #five-are-one
+  + come up together, one map
+  = finished-map.location = player
+> x map
+  + they make a knot
+> east
+> south
+> west
+> up
+> up
+> east
+> north
+> up #stair-turns-round
+  + exactly where you were
+  = the parapet is bare
+> south
+> west
+> put map on parapet #map-fits
+  + your father's joke comes clear
+  = the parapet is charted
+> east
+> north
+> west #wrong-turn
+  + lets you out into the court
+> north
+> up
+  + Fish Landing
+> down
+  + Bee Landing
+> west #stair-walked
+  + a wall with a gate in it
+  = player.location = Head of the Stair
+> open gate #gate-locked
+  + locked
+branch half key at the gate
+  > remember
+  > remember people
+end branch
+> unlock gate with key #gate-unlocked
+  + You unlock
+  = the Blind Gate is unlocked
+> open gate
+> score
+> north
+  + feet on the
+  - lets you out
+  ! five-seats-filled

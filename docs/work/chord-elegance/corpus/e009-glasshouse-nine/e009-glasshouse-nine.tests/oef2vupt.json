@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "On what grounds"
+        ]
+      },
+      "command": "accuse lionel",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    }
+  ],
+  "id": "oef2vupt",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

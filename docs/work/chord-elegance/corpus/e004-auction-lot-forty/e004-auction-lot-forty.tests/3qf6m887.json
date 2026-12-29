@@ -1,0 +1,81 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "mistaken for a bid"
+        ]
+      },
+      "command": "north",
+      "id": "5153rjmr",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "he goes back on the wall"
+        ]
+      },
+      "command": "wait",
+      "id": "27bm8twh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sit down, dear"
+        ]
+      },
+      "command": "bid",
+      "id": "2ai63v3g",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closes an empty purse"
+        ]
+      },
+      "command": "look",
+      "id": "59egrqes",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4wjwsf32",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "who'll give me three"
+        ]
+      },
+      "command": "wait",
+      "id": "3thy09lw",
+      "type": "turn"
+    }
+  ],
+  "id": "3qf6m887",
+  "ordinal": 0,
+  "parent": "3su4er5x"
+}

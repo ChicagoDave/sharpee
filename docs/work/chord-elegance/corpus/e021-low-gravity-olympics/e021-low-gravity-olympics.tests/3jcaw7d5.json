@@ -1,0 +1,296 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "does not stay lent"
+        ]
+      },
+      "command": "ask coach for pocket tool",
+      "id": "33t0wt2j",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "41glzzj7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "fourteen kilos"
+        ]
+      },
+      "command": "read chart",
+      "id": "53cl5yll",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "settles at two"
+        ]
+      },
+      "command": "put lead slug on scales",
+      "id": "42aqo6ot",
+      "type": "turn"
+    },
+    {
+      "command": "put belt on scales",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take belt",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take iron",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lead slug",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put lead slug in belt",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put iron in belt",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "carrying 8 kilos"
+        ]
+      },
+      "command": "wear belt",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have time to read the maker's name"
+        ]
+      },
+      "command": "jump",
+      "id": "311v43v2",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tungsten",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put tungsten in belt",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a good two metres short"
+        ]
+      },
+      "command": "jump",
+      "id": "1vttnwlv",
+      "type": "turn"
+    },
+    {
+      "command": "remove tungsten from belt",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "remove lead slug from belt",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in its own good time"
+        ]
+      },
+      "command": "drop tungsten",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "command": "drop lead",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take steel",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put steel in belt",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take brass",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put brass in belt",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "both heels on the white mark"
+        ],
+        "states": [
+          "Coach Adeyemi is satisfied"
+        ]
+      },
+      "command": "jump",
+      "id": "5kk41j4j",
+      "type": "turn"
+    },
+    {
+      "command": "ask coach for card",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "7nem1e91",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "signed by a witness"
+        ]
+      },
+      "command": "read notice",
+      "id": "3o9iet71",
+      "type": "turn"
+    },
+    {
+      "command": "take form",
+      "id": "6hd3eb8s",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x form",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take sash",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wear sash",
+      "id": "2azf2hv1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3ltxnbie",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2kpu5nyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4166zblw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hard feelings"
+        ]
+      },
+      "command": "z",
+      "id": "46a16odo",
+      "type": "turn"
+    }
+  ],
+  "id": "3jcaw7d5",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,522 @@
+opening
+  + At twelve minutes to nine
+  + the curtain must still go up
+> look #corner
+  + your whole kingdom
+  + Mr Pomfret
+branch the bell goes first
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #early
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #bell-rung
+    + by half past ten
+    ! third-act-bell
+end branch
+branch round the house
+  > accuse vivian
+  > push bell
+    + slaps your hand
+  > south
+  > south
+    + Dustbins
+  > north
+  > west
+  > northwest
+    + Twelve pegs
+  > southeast
+  > north
+  > north
+  > east
+  > north
+    + boiled rabbit
+end branch
+branch roland at home
+  > south
+  > west
+  > up
+  > west
+  > talk to quill
+  > yes
+  > take dress and cap
+  > wear dress
+  > wear cap
+  > east
+  > down
+  > north
+  > north
+  > east
+  > south
+  > east
+  > east
+  > take glass
+  > give glass to roland
+  > south
+  > open green door
+  > south
+    + Roland Thane here
+  > talk to roland
+    + You find me prostrate
+  > take brick stick #his-paint
+    + does not touch another man's paint
+  > ask roland about the glass
+    + I never went near it
+  > ask roland about the letter
+  > threaten roland
+    + shirt front
+  > comfort roland
+    + no comfort
+  > flatter roland
+    = Roland Thane is flattered
+  > flatter roland
+    + no bottom to it
+  > give glass to roland
+    + With nobody watching
+  > drink glass
+    + One leading lady tonight is enough
+  > wash glass
+    + no tap here
+  > fill glass
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #goes-out
+  > wait
+  > wait
+  > north
+  > open starred door
+  > east
+  > x helena
+  > take off dress
+  > west
+  > north
+  > west #stranded
+    + plucking at an invisible apron
+  > wear dress
+  > west #back-again
+    + It's her again
+end branch
+> talk to pomfret #briefing
+  + until the third-act bell
+> ask pomfret about crossing the stage #principle
+  + would not let the Queen across in a coat
+> accuse roland #no-sheet
+  + If it is not on the sheet, it did not happen
+> north #near-wing
+  + four hundred people are looking
+> east #cardigan
+  + by the collar of your cardigan
+> down
+> take toast slip
+> up
+> south
+> pin toast slip on board #toast-first
+  + That does not come next
+> south
+> east
+> take coffee #coffee
+  + Taken
+> west
+> west
+> south
+> talk to archie #archie-merry
+  + Give us a line
+> ask archie about ghost #too-merry
+  + He would tell it better sober
+branch maudlin at the quarter
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > ask archie about ghost #maudlin
+    + There is no getting sense out of him
+    = Archie Dell is maudlin
+  > give coffee to archie #maudlin-steadied
+    = Archie Dell is steady
+end branch
+> give coffee to archie #steadied
+  + shudders from the feet up
+  = Archie Dell is steady
+> ask archie about ghost #ghost-one
+  + right through
+> go on
+  + just been shot
+> tell me more
+  + A dead man walking
+> go on #limerick
+  + gives you a strip of the cue sheet
+  = shot-slip.location = player
+> take carmine stick
+> north
+> west
+> talk to vivian #vivian-first
+  + Is it true I'm to go on
+branch a loud voice
+  > ask vivian about helena
+    + horrible to me
+  > bully vivian #bullied
+    + closes like a door
+    = Vivian Lace is denying
+  > comfort vivian
+    + hangs on to it
+  > ask vivian about the glass #confessed-later
+    + I put salts in her gin
+    = Vivian Lace is confessed
+end branch
+branch her conscience does it
+  > ask vivian about helena
+  > ask vivian about the glass
+  > ask vivian about the glass #unasked
+    + I put salts in her gin
+    = Vivian Lace is confessed
+  > ask vivian about gin
+    + not knowing how much
+end branch
+> ask vivian about helena
+> comfort vivian #confessed
+  + I put salts in her gin
+  = Vivian Lace is confessed
+> take pink stick
+> east
+> up
+> west
+> wear dress #not-lent
+  + Nothing goes off my rail
+> talk to quill #asked
+  + Is Miss Marchant dead?
+branch a lie
+  > no #lied
+    + not what the pipes say
+    = Miss Quill is misled
+  > ask quill about costume #asked-again
+    + I asked you a question first
+  > yes #told-late
+    = Miss Quill is told
+end branch
+> yes #told
+  + Take the parlourmaid
+  = Miss Quill is told
+> ask quill about the drops
+  + I've only been told
+> take dress and cap
+> take change slip
+> wear dress
+branch half a maid
+  > east
+  > down
+  > east
+  > north
+  > north
+  > east #half-maid
+    + half a parlourmaid
+end branch
+> wear cap
+> east
+> down
+> north
+> north
+> take decanter
+> east
+> south
+> east #applause
+  + sincere round of applause
+> take off cap #indecent
+  + not that sort of play
+> east #crossed
+  + strip of carpet
+  = player.location = far-wing
+> take glass
+> x glass #thumbprint
+  + a thumbprint in greasepaint
+> compare glass with pink stick #pink
+  + Not hers
+> compare carmine stick with glass #carmine
+  + Not his
+> drop pink stick
+> drop carmine stick
+> south
+> open starred door
+> east
+> x gin #level
+  + The level is right up in the neck
+  = the gin bottle is noticed
+> take gin
+> west
+> open green door
+> south #number-two
+  + three mirrors
+> take brick stick
+> compare glass with brick stick #brick
+  + Roland Thane set this glass down
+  = the brick stick is matched
+> north
+> west
+> talk to roland #roland
+  + little voice from the corner
+> ask roland about the far wing #alibi
+  + I was shot, dear heart
+> read letter
+  + You may keep the scenery
+> east
+> north
+> west
+> west
+> south
+> up
+> north
+> shake sheet #thunder
+  + That is not your cue
+> take thunder slip
+> south
+> down
+> pin shot slip on board
+  + lets it stay
+> pin thunder slip on board
+> pin change slip on board
+> pin toast slip on board #board-done
+  + That's my sheet
+  = toast-slip.location = cue-board
+> x board
+  + had nothing to do at all
+> name vivian #named-vivian
+  + Folkestone could hear her
+> name roland #named
+  + Full company
+  = the story is gathered
+> north
+  + The curtain is down
+> east #company
+  + Not now, Mr Dell
+  + eleven minutes over
+> go on #held-line
+  + getting lonely
+> give glass to roland #undrunk
+  + not going to be another
+branch she never hears
+  > west
+  > south
+  > south
+  > west
+  > up
+  > north
+  > rinse glass
+  > fill glass
+  > south
+  > down
+  > east
+  > north
+  > north
+  > east
+  > praise roland
+  > toast helena
+  > give glass to roland #sent-home
+    + there is no third act
+    ! house-lights
+end branch
+> show gin to vivian #relieved
+  + Where's the grey silk
+  = Vivian Lace is cleared
+> west
+> south
+> south
+> west
+> up
+> north
+> rinse glass #rinsed
+  + clean as a new one
+  = the wine glass is rinsed
+> fill glass #filled
+  + Cold tea comes up the glass
+  = the wine glass is filled
+> south
+> down
+> east
+> north
+> north
+> east
+> give glass to roland #bluntly
+  + no reason to be gracious
+> accuse roland #accused
+  + not even the time
+  = Roland Thane is stiff
+> give glass to roland #too-stiff
+  + who take that tone
+> praise roland #praised
+  + bit through her glove
+  = Roland Thane is flattered
+> give glass to roland #what-to
+  + what are we drinking to
+> toast helena #toasted
+  + from her own glass
+  = Helena Marchant is toasted
+> give glass to roland #caught
+  + Nobody knew
+  = the story is unmasked
+  ! curtain-up

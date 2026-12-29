@@ -1,0 +1,157 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the clamp holds"
+        ]
+      },
+      "command": "south",
+      "id": "1svy0wfv",
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not doing that without the tender"
+        ]
+      },
+      "command": "south",
+      "id": "37460f76",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lamp",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "switch on lamp",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing you own is shining"
+        ]
+      },
+      "command": "down",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "without a light"
+        ]
+      },
+      "command": "down",
+      "id": "627tic5y",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take flask",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take cell",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put cell in lamp",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the hand lamp is lit"
+        ]
+      },
+      "command": "switch on lamp",
+      "id": "6dk1creu",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "makes the lamp a lamp"
+        ]
+      },
+      "command": "take cell",
+      "id": "194feen9",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

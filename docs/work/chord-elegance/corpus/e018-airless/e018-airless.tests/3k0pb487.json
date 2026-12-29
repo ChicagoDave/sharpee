@@ -1,0 +1,430 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I don't know the verb \"north\""
+        ]
+      },
+      "command": "north",
+      "id": "30se2si7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't know the verb \"s\""
+        ]
+      },
+      "command": "s",
+      "id": "5ceghntw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Fore Spine"
+        ]
+      },
+      "command": "go north",
+      "id": "2nke0dy5",
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "1o1evw0m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The outer door is locked"
+        ]
+      },
+      "command": "ask ship about lock",
+      "id": "mo5tfj1z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "until the captain's code is typed"
+        ]
+      },
+      "command": "ask ship about code",
+      "id": "2c7cmcpb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "eight hundred"
+        ]
+      },
+      "command": "ask ship about stores",
+      "id": "4cm48nxh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "signed out by Okafor"
+        ]
+      },
+      "command": "ask ship about handle",
+      "id": "4itzdqoy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Junior grade"
+        ]
+      },
+      "command": "ask ship about me",
+      "id": "1o44m08b",
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "219pvdue",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "red spark"
+        ]
+      },
+      "command": "starboard",
+      "id": "45yfhxv0",
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "3wk7y9kn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fore",
+      "id": "4xm9ap8m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "long scratches"
+        ]
+      },
+      "command": "examine window",
+      "id": "57u57sv9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "end over end"
+        ],
+        "states": [
+          "gloves.location = Ito"
+        ]
+      },
+      "command": "ask ito for gloves",
+      "id": "jfpclzto",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"No,\" says Ito."
+        ]
+      },
+      "command": "ask ito about leaving",
+      "id": "5059sk8n",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the two holds weighing the same"
+        ]
+      },
+      "command": "ask ito about tumble",
+      "id": "2lpudea0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "postcards"
+        ]
+      },
+      "command": "starboard",
+      "id": "472ouxkm",
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "2w0kni9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "3tg2u1tr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "aft",
+      "id": "41qjofoo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "violet lamps"
+        ]
+      },
+      "command": "up",
+      "id": "50yuy94m",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "69clx9uq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "port",
+      "id": "877k5fuy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then you"
+        ]
+      },
+      "command": "ask bell about captain",
+      "id": "agy3ir6y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "his last ship's"
+        ]
+      },
+      "command": "ask bell about code",
+      "id": "5d0cwqsh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Liner first"
+        ]
+      },
+      "command": "ask bell about suit",
+      "id": "36fseb3b",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Holed"
+        ],
+        "states": [
+          "Captain Ruiz is clear-headed"
+        ]
+      },
+      "command": "tell captain about strike",
+      "id": "5cpbnbp6",
+      "type": "turn"
+    },
+    {
+      "command": "ask bell about ito",
+      "id": "5is867c8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "By hand"
+        ]
+      },
+      "command": "ask captain about orders",
+      "id": "3by8la84",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody junior goes outside"
+        ]
+      },
+      "command": "tell captain about going out",
+      "id": "35lmlgqo",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2r1yaf35",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "450qtng5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You see it go"
+        ],
+        "states": [
+          "Captain Ruiz is adrift"
+        ]
+      },
+      "command": "wait",
+      "id": "4dsj6x60",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "survey course"
+        ]
+      },
+      "command": "ask captain about orders",
+      "id": "199kz290",
+      "type": "turn"
+    },
+    {
+      "command": "ask bell about okafor",
+      "id": "262osnti",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "starboard",
+      "id": "6d4y1vel",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "27ei3f51",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2rrcs4r5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2huvjqkm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4ah1f81x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "pocymu7x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3w3664kf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2jt6a2yf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "46b7db4j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "ecgeg9kp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5yev5a76",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4nsnmge3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3fqqar27",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5qactuup",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2kyrs40i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "r0k5c6ui",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "New aboard?"
+        ]
+      },
+      "command": "port",
+      "id": "i4lgn6zg",
+      "type": "turn"
+    }
+  ],
+  "id": "3k0pb487",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

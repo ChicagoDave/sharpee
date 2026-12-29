@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "2253mvsk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "finger from the rug"
+        ]
+      },
+      "command": "north",
+      "id": "55eimgfk",
+      "type": "turn"
+    }
+  ],
+  "id": "29u1zib4",
+  "ordinal": 2,
+  "parent": "1hl44egd"
+}

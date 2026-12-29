@@ -1,0 +1,111 @@
+{
+  "ending": "beacon-lit",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Climb down the unpowered decks",
+      "mechanism": "light-and-dark",
+      "solve": "lamp-lit",
+      "wrong": [
+        "too-dark"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Be the mate",
+      "mechanism": "disguise",
+      "solve": "badge-obeyed",
+      "wrong": [
+        "not-listed",
+        "badge-carried"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Fly the tender between the airlocks",
+      "mechanism": "vehicle",
+      "solve": "docked-aft",
+      "wrong": [
+        "clamped-tight",
+        "on-foot"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Make Thorne let you pass",
+      "mechanism": "persuasion",
+      "solve": "thorne-yields",
+      "wrong": [
+        "wrong-form"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Hire Kesh away from Thorne",
+      "mechanism": "persuasion",
+      "solve": "kesh-hired",
+      "wrong": [
+        "no-proof",
+        "not-yours"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Restart the reactor in the right order",
+      "mechanism": "machine-with-states",
+      "solve": "reactor-lit",
+      "wrong": [
+        "ignition-first",
+        "magnets-first",
+        "sun-loose"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Have the robot open the mast hatch",
+      "mechanism": "disguise",
+      "solve": "hatch-open",
+      "wrong": [
+        "no-power-yet"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "Boz · on showing",
+      "entry": "F20"
+    },
+    {
+      "label": "Boz · topic home",
+      "entry": "F20"
+    },
+    {
+      "label": "Boz · topic staying · answers boz-on-staying",
+      "entry": "F20"
+    },
+    {
+      "label": "Boz · topic share · answers boz-agrees",
+      "entry": "F20"
+    },
+    {
+      "label": "Boz · topic share · answers boz-agreed-already",
+      "entry": "F20"
+    },
+    {
+      "label": "Boz · topic debt",
+      "entry": "F20"
+    },
+    {
+      "label": "Boz · topic thorne",
+      "entry": "F20"
+    },
+    {
+      "label": "Boz · topic robot",
+      "entry": "F20"
+    },
+    {
+      "label": "Boz · on asking",
+      "entry": "F20"
+    }
+  ]
+}

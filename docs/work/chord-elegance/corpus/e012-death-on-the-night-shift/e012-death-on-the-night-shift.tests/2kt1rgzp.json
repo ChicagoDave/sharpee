@@ -1,0 +1,145 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "1cqihed1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2165obyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2q5xen4g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4dba68oo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask magda about rye",
+      "id": "4i6l2dky",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "68r5aq0z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "44sh46nr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "41wkxyc7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4y5ns8f4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4c8n67za",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "uqc888w3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1qyyblji",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1g3jphd0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "28yzqzxs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "g4r9vxj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2jitczlg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1ddo9lkw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "6ayyxn2w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "mcw8flxo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1u5cufq3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "36w7i0xh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "55wp7orp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine clock",
+      "id": "21qa1x13",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2kt1rgzp",
+  "ordinal": 1,
+  "parent": "26uv1y8h"
+}

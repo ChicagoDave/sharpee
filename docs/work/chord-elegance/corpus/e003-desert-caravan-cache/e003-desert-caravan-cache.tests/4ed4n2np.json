@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "face closes like a door"
+        ],
+        "states": [
+          "the factor is dug-in"
+        ]
+      },
+      "command": "shame factor",
+      "id": "3z2g02rd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It would take a thing he could hold"
+        ]
+      },
+      "command": "thank factor",
+      "id": "3ug8x57y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He was here"
+        ],
+        "states": [
+          "the factor is persuaded"
+        ]
+      },
+      "command": "show seal to factor",
+      "id": "2qqcpcpv",
+      "type": "turn"
+    }
+  ],
+  "id": "4ed4n2np",
+  "ordinal": 1,
+  "parent": "bhmn6z4f"
+}

@@ -1,0 +1,73 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a cup's foot"
+        ]
+      },
+      "command": "examine rings",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take lantern",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "light lantern",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Amos Fell here"
+        ]
+      },
+      "command": "west",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "what your ears are like"
+        ]
+      },
+      "command": "talk to amos",
+      "id": "4egsfc9y",
+      "type": "turn"
+    }
+  ],
+  "id": "49p0mviz",
+  "ordinal": 0,
+  "parent": "1s4tu2kp"
+}

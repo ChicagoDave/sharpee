@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "always the boathouse"
+        ],
+        "states": [
+          "Cousin Bertram is digging"
+        ]
+      },
+      "command": "tell bertram about the lookout",
+      "id": "5mw2oif3",
+      "type": "turn"
+    }
+  ],
+  "id": "3r6t1j37",
+  "ordinal": 0,
+  "parent": "49p0mviz"
+}

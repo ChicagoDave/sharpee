@@ -1,0 +1,64 @@
+{
+  "cards": [
+    {
+      "command": "down",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You cannot read them"
+        ]
+      },
+      "command": "examine upper mark",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "twelve are under water"
+        ],
+        "states": [
+          "the stair is taken"
+        ]
+      },
+      "command": "measure stair",
+      "id": "2vxlm6sn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The jar is empty"
+        ]
+      },
+      "command": "wash upper mark",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fill jar",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1s4tu2kp",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

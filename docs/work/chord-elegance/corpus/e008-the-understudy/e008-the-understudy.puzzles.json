@@ -1,0 +1,12 @@
+{
+  "ending": "curtain-up",
+  "puzzles": [
+    { "id": "p1", "title": "Finish before the third-act bell", "mechanism": "timed", "solve": "caught", "wrong": ["bell-rung"] },
+    { "id": "p2", "title": "Cross the open stage as the parlourmaid", "mechanism": "disguise", "solve": "crossed", "wrong": ["cardigan", "half-maid"] },
+    { "id": "p3", "title": "Match the thumbprint to a stick of greasepaint", "mechanism": "evidence", "solve": "brick", "wrong": ["pink", "carmine"] },
+    { "id": "p4", "title": "Pin the cue sheet in running order", "mechanism": "ordering", "solve": "board-done", "wrong": ["toast-first"] },
+    { "id": "p5", "title": "Name the one who was free", "mechanism": "deduction", "solve": "named", "wrong": ["named-vivian", "no-sheet"] },
+    { "id": "p6", "title": "Clear Vivian's conscience", "mechanism": "conscience", "solve": "relieved", "wrong": ["bullied"] },
+    { "id": "p7", "title": "Make him sip from the same glass", "mechanism": "persuasion", "solve": "caught", "wrong": ["bluntly", "undrunk", "accused"] }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "command": "x watch",
+      "id": "4bmt5w56",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It takes ten minutes"
+        ]
+      },
+      "command": "unlock door 21 with pass key",
+      "id": "20hv8xoa",
+      "type": "turn"
+    },
+    {
+      "command": "x watch",
+      "id": "sw0q7xeh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open door 21",
+      "id": "18dn6fk6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in the bath"
+        ]
+      },
+      "command": "unlock door 22 with pass key",
+      "id": "iykzzwhr",
+      "type": "turn"
+    },
+    {
+      "command": "x watch",
+      "id": "4gsfevaj",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2amviiwx",
+  "ordinal": 1,
+  "parent": "53oxx7o0"
+}

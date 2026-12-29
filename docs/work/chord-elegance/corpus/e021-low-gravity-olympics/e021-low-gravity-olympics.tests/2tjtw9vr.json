@@ -1,0 +1,364 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "Lio is forgiven"
+        ]
+      },
+      "command": "no",
+      "id": "2m0io8un",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "283deoxn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to mags",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask mags about last night",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask mags about washer",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "don't keep secrets"
+        ]
+      },
+      "command": "give form to mags",
+      "id": "3dt95xkd",
+      "type": "turn"
+    },
+    {
+      "command": "take wrench",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4hqkg6xt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x hurdle",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push hurdle",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take bolt",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Six sides into five will not go"
+        ]
+      },
+      "command": "try wrench on bolt",
+      "id": "2sn6mbl9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "will not even start on it"
+        ]
+      },
+      "command": "try pocket tool on bolt",
+      "id": "1vvabv6m",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x scoreboard",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take washer",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give washer to mags",
+      "id": "3c33ddc5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the form nine is witnessed"
+        ]
+      },
+      "command": "give form to mags",
+      "id": "443ouekp",
+      "type": "turn"
+    },
+    {
+      "command": "ask mags about lio",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never seen one before"
+        ]
+      },
+      "command": "show bolt to lio",
+      "id": "69f12ln9",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hears himself"
+        ]
+      },
+      "command": "ask lio for key",
+      "id": "13vi5xy4",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the loose bolt is matched"
+        ]
+      },
+      "command": "try key on bolt",
+      "id": "4i164fk5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Lio is confessed"
+        ]
+      },
+      "command": "show bolt to lio",
+      "id": "5jcd1bf8",
+      "type": "turn"
+    },
+    {
+      "command": "ask lio about hurdles",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6a9ov30q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "qt5nc424",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "handed back to you"
+        ],
+        "states": [
+          "champion's key.location = Robin Vale"
+        ]
+      },
+      "command": "give key to tansy",
+      "id": "3jxyniqo",
+      "type": "turn"
+    },
+    {
+      "command": "ask tansy about tram",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1le74mo7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "settle on the Concourse"
+        ]
+      },
+      "command": "jump",
+      "id": "29bwm7t7",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take off belt",
+      "id": "1fhorg4z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "drop belt",
+      "id": "56qr8s6t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Robin Vale.location = Tram Roof"
+        ]
+      },
+      "command": "jump",
+      "id": "4unidk4y",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "68bd4qrz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "jump",
+      "id": "1751fqqm",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2tjtw9vr",
+  "ordinal": 0,
+  "parent": "3jcaw7d5"
+}

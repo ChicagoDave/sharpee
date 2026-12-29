@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "command": "put waterskins on tall camel",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put date baskets on tall camel",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put digging tools on black camel",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put sleeping tent on black camel",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put grain sacks on grey camel",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Black gravel",
+          "The caravan comes up behind you"
+        ],
+        "states": [
+          "the story is seeking"
+        ]
+      },
+      "command": "south",
+      "id": "1yr9vhgp",
+      "type": "turn"
+    }
+  ],
+  "id": "216phe2y",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

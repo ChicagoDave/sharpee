@@ -1,0 +1,114 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a tin key"
+        ],
+        "states": [
+          "Reverend Oduya is trusting"
+        ]
+      },
+      "command": "no",
+      "id": "5nff56bv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "where they've walked"
+        ]
+      },
+      "command": "ask reverend about the cup",
+      "id": "4olfmt9r",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "tin key"
+        ]
+      },
+      "command": "no",
+      "id": "5j2iylzj",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no blue clay in any of them"
+        ]
+      },
+      "command": "look up blue clay in map",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to tam",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bottom gate's chained"
+        ]
+      },
+      "command": "ask tam about the bottom gate",
+      "id": "4v0i6wws",
+      "type": "turn"
+    }
+  ],
+  "id": "3kfpa0r0",
+  "ordinal": 0,
+  "parent": "2g3sowa3"
+}

@@ -1,0 +1,114 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "A grunt is iron"
+        ],
+        "states": [
+          "Gwyn is cheered"
+        ]
+      },
+      "command": "no",
+      "id": "46a16odo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "holds the mug"
+        ]
+      },
+      "command": "give mug to gwyn",
+      "id": "2zttxvcp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I had a cold"
+        ]
+      },
+      "command": "ask gwyn about the cup",
+      "id": "44up1ewv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You can't prove that"
+        ]
+      },
+      "command": "accuse gwyn",
+      "id": "42bwpvhx",
+      "type": "turn"
+    },
+    {
+      "command": "ask gwyn about boots",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask gwyn about pauline",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "39ynvule",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine hollyhocks",
+      "id": "em4aa0sw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1m6ylik5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to reverend",
+      "id": "2m3qfhzg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Would you have me break it"
+        ]
+      },
+      "command": "ask reverend about the cup",
+      "id": "w1gskd9p",
+      "type": "turn"
+    }
+  ],
+  "id": "2g3sowa3",
+  "ordinal": 0,
+  "parent": "3r6t1j37"
+}

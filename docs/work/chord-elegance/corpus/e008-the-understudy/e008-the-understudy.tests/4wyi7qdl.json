@@ -1,0 +1,42 @@
+{
+  "cards": [
+    {
+      "command": "ask vivian about helena",
+      "id": "4304x4nr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask vivian about the glass",
+      "id": "gm7m9ssa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I put salts in her gin"
+        ],
+        "states": [
+          "Vivian Lace is confessed"
+        ]
+      },
+      "command": "ask vivian about the glass",
+      "id": "58gyf198",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not knowing how much"
+        ]
+      },
+      "command": "ask vivian about gin",
+      "id": "472etzd6",
+      "type": "turn"
+    }
+  ],
+  "id": "4wyi7qdl",
+  "ordinal": 2,
+  "parent": "1gtzr6hw"
+}

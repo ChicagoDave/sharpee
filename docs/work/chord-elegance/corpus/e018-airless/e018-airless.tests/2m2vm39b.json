@@ -1,0 +1,147 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "67fyof53",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3k007w96",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4bkgwsxs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3vnxjk8h",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "183ev7z1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1v86xq6d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3avc1bot",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3uk2uslp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "37b7t26q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "8yy9p6zb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "l3ljk03r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3wc0qap6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2cgs73ah",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4y0avufl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3px1009r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1fz9e6ej",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "tdg7et0f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3n0ynmup",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the bulkhead door slams"
+        ],
+        "states": [
+          "the Aft Section is airless"
+        ]
+      },
+      "command": "wait",
+      "id": "5x8b8dns",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "5uehess5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "that was another minute"
+        ],
+        "states": [
+          "the Aft Section is filled"
+        ]
+      },
+      "command": "turn wheel",
+      "id": "5txkc4pu",
+      "type": "turn"
+    }
+  ],
+  "id": "2m2vm39b",
+  "ordinal": 2,
+  "parent": "52u3upyo"
+}

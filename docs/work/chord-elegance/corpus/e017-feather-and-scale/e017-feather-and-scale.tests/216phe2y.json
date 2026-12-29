@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "with nothing in her hands"
+        ],
+        "states": [
+          "the ferryman is begun"
+        ]
+      },
+      "command": "ask ferryman about crossing",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "eleven days of fever"
+        ]
+      },
+      "command": "go on",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "SHE WHO COUNTS"
+        ],
+        "states": [
+          "the reed boat is crossed"
+        ]
+      },
+      "command": "go on",
+      "id": "l58dcpw3",
+      "type": "turn"
+    }
+  ],
+  "id": "216phe2y",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

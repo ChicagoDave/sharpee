@@ -1,0 +1,18 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "getting rapidly larger"
+        ]
+      },
+      "command": "pull wardrobe",
+      "ending": "wardrobe-falls",
+      "id": "3d8q92z1",
+      "type": "turn"
+    }
+  ],
+  "id": "75hbaj85",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

@@ -1,0 +1,82 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "bronze gong"
+        ]
+      },
+      "command": "north",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "command": "examine stairs",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cream envelope"
+        ]
+      },
+      "command": "east",
+      "id": "2xjvnmfi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cracks like a biscuit"
+        ],
+        "states": [
+          "the story is hunting"
+        ]
+      },
+      "command": "open envelope",
+      "id": "5ptprky6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "PIN it UNDER the right frame"
+        ]
+      },
+      "command": "read letter",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "command": "take white card",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the dark behind each door"
+        ]
+      },
+      "command": "read white card",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You are the last"
+        ]
+      },
+      "command": "talk to tansley",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

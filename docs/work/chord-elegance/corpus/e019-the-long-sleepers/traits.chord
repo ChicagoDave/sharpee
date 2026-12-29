@@ -1,0 +1,145 @@
+## A trace is something left behind by whoever is awake. Each tells you one thing about them.
+
+define trait trace
+  states: overlooked, noticed
+
+  after the player examining
+    change it to noticed
+    phrase tells-you
+    phrase pieces-fit when stranger-known
+  end after
+end trait
+
+define condition stranger-known: the tin cup is noticed and the cut tomato is noticed and the mended glasses is noticed
+define condition stranger-unknown: not stranger-known
+
+## Knocking matters only at a door with somebody behind it.
+
+define action knocking
+  grammar
+    knock on or at the target
+  the target must be reachable
+  otherwise refuse knock-dull
+
+define trait knockable
+  on the player knocking
+    it must be closed: nobody-to-knock-for
+    refuse when stranger-unknown: held-breath
+    change it to open
+    change Osei to found
+    phrase osei-opens
+  end on
+end trait
+
+## The hum. A room's level says how near it is to the failing pod; the caretaker remembers the last level heard.
+
+define trait humming
+  data
+    level: number
+
+  on the player listening
+    phrase hum-gone when hum-over
+    phrase hum-1 when hum-lives and its level is 1
+    phrase hum-2 when hum-lives and its level is 2
+    phrase hum-3 when hum-lives and its level is 3
+    phrase hum-4 when hum-lives and its level is 4
+    phrase hum-5 when hum-lives and its level is 5
+    phrase hum-louder when hum-lives and its level is 2 and the caretaker's last-level is 1
+    phrase hum-louder when hum-lives and its level is 3 and the caretaker's last-level is 1
+    phrase hum-louder when hum-lives and its level is 3 and the caretaker's last-level is 2
+    phrase hum-louder when hum-lives and its level is 4 and the caretaker's last-level is at least 1 and the caretaker's last-level is less than 4
+    phrase hum-louder when hum-lives and its level is 5 and the caretaker's last-level is at least 1 and the caretaker's last-level is less than 5
+    phrase hum-fainter when hum-lives and its level is 1 and the caretaker's last-level is more than 1
+    phrase hum-fainter when hum-lives and its level is 2 and the caretaker's last-level is more than 2
+    phrase hum-fainter when hum-lives and its level is 3 and the caretaker's last-level is more than 3
+    phrase hum-fainter when hum-lives and its level is 4 and the caretaker's last-level is more than 4
+    set the caretaker's last-level to 1 when its level is 1
+    set the caretaker's last-level to 2 when its level is 2
+    set the caretaker's last-level to 3 when its level is 3
+    set the caretaker's last-level to 4 when its level is 4
+    set the caretaker's last-level to 5 when its level is 5
+  end on
+end trait
+
+define condition hum-over: the middle pod is steady
+define condition hum-lives: not hum-over
+
+## Every pod is cold to the touch. Outside Bay Nine a pod's lid is the ship's to open, never a caretaker's.
+
+define trait cold-glass
+  on the player touching
+    phrase cold-to-touch
+  end on
+end trait
+
+define trait shut-lid
+  on the player opening
+    refuse lids-stay-shut
+  end on
+end trait
+
+## A drawer of belongings under a pod. You go into one only when you know why.
+
+define trait belongings
+  on the player opening
+    refuse when no-reason-to-pry: not-without-reason
+  end on
+end trait
+
+define condition no-reason-to-pry: Marguerite is not asked-for-the-key
+
+## The two sound pods in Bay Nine. Opening one lets its warmth out.
+
+define trait sound-pod
+  on the player listening
+    phrase pod-quiet
+  end on
+
+  on the player opening
+    refuse when any leaking-pod: close-that-first
+  end on
+
+  after the player opening
+    phrase warmth-lost
+  end after
+
+  after the player closing
+    phrase warmth-kept
+  end after
+end trait
+
+define condition leaking-pod: it is a sound-pod and it is open
+
+## Joining the halves of the key.
+
+define action joining
+  grammar
+    join or fit [the] halves
+    join or fit the item
+    join or fit the item to or with the partner
+    put [the] halves together
+  refuse when the item is not a key-half: nothing-to-join
+  refuse when the partner is not a key-half: nothing-to-join
+  the player must have the toothed half: other-half-wanted
+  the player must have the looped half: other-half-wanted
+  remove the toothed half
+  remove the looped half
+  move the archive key to the player
+  phrase halves-meet
+
+define trait key-half
+end trait
+
+## Nobody raises their voice in a gallery.
+
+define action shouting
+  grammar
+    shout or yell
+  phrase hush when the player is in the Galleries
+  phrase nobody-hears when not the player is in the Galleries
+
+define action singing
+  grammar
+    sing
+  phrase sung-to when the player is in the Galleries
+  phrase nobody-hears when not the player is in the Galleries

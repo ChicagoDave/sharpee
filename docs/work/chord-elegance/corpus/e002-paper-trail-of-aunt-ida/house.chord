@@ -1,0 +1,434 @@
+## The ground floor.
+
+create the Front Garden
+  a room
+  north to the Hall through the front door
+  south to the Promenade
+
+  Tamarisk and sea-lavender, blown flat, on either side of a tiled path.
+  Spindrift House stands over you to the north, all gables and gutters, with
+  a glass turret on top like the stopper of a decanter. The promenade is
+  south.
+
+create the front door aka brass knocker, knocker
+  a door, singular, openable, starts open
+
+  Sea-green, with a brass knocker in the shape of a question mark.
+
+create the tamarisk aka sea-lavender, lavender, shrubs
+  a thing, singular, scenery
+  in the Front Garden
+
+  Everything in this garden leans the same way, which is inland.
+
+create the glass turret aka turret, gables, gutters, house
+  a thing, singular, scenery
+  in the Front Garden
+
+  The Lookout. Aunt Ida took her tea up there in all weathers and shouted
+  the names of the ships.
+
+create the Hall
+  a room
+  west to the Parlour
+  east to the Library
+  north to the Dining Room
+  up to the First Landing
+
+  A dim, tall hall that smells of beeswax and wet umbrellas. A great bronze
+  gong hangs in a frame at the foot of the stairs, with a notice beside it.
+  The parlour is west, the library east, the dining room north, the front
+  garden south, and the stairs go up.
+
+create the umbrellas aka umbrella, umbrella stand, stand
+  a thing, plural, scenery
+  in the Hall
+
+  Eleven umbrellas and a shrimping net. Lodgers leave them behind, and Ida
+  never threw away a thing that might be asked for.
+
+create the stairs aka stair, staircase, steps
+  a thing, plural of stair, scenery
+  in the Hall, the First Landing and the Upper Landing
+
+  Every tread has its own opinion of you.
+
+create the Parlour
+  a room
+
+  Plush chairs, a coal fire, and a bay window full of grey sea. Over the
+  mantelpiece hangs a green baize board of rowing medals. The hall is east.
+
+create the bay window aka window, sea, grey sea
+  a thing, singular, scenery
+  in the Parlour
+
+  The tide is a long way out and does not look sorry.
+
+create the coal fire aka fire, mantelpiece, chairs, plush chairs
+  a thing, singular, scenery
+  in the Parlour
+
+  A small fire, banked by someone who knows the price of coal.
+
+create the Library
+  a room
+  north to the Conservatory
+
+  Books to the ceiling, most of them swollen with salt air, and a long table
+  cleared for business. The hall is west and a glass door stands open to the
+  conservatory, north.
+
+  after the player entering, once
+    move the envelope to the player
+    phrase tansley-hands-over
+  end after
+
+create the books aka shelves, long table
+  a thing, plural, scenery
+  in the Library
+
+  Timetables, detective novels and tide tables. Ida wrote the murderer's
+  name on the first page of every detective novel, and was wrong on purpose
+  in about a third of them.
+
+create the Conservatory
+  a room
+  east to the Croquet Lawn
+
+  Warm glass, geraniums, and a basket chair drawn up where the sun will be.
+  The library is south, and a garden door leads east to the croquet lawn.
+
+  after the player entering
+    phrase silas-looks-up when Great-Uncle Silas is awake and not Great-Uncle Silas remembers Win
+    phrase silas-nods-to-you when Great-Uncle Silas is awake and Great-Uncle Silas remembers Win
+  end after
+
+create the geraniums aka geranium, glass
+  a thing, plural, scenery
+  in the Conservatory
+
+  Scarlet, leggy and extremely well looked after.
+
+create the basket chair aka chair
+  a supporter, singular, scenery
+  in the Conservatory
+
+  It has taken the shape of one particular old man.
+
+create the Dining Room
+  a room
+  north to the Kitchen
+
+  One long table under a white cloth, laid for dinner by somebody who
+  measures. The hall is south and the kitchen north.
+
+create the dining table aka table, place, places, extra place, cloth, chairs
+  a thing, singular, scenery
+  in the Dining Room
+
+  Seven places. You count the household on your fingers, twice, and get six.
+  The seventh is nearest the kitchen door, with a napkin folded like a boat.
+
+create the napkin aka folded napkin, boat
+  a thing, singular, scenery
+  in the Dining Room
+
+  A herring drifter, down to the little mizzen sail. The folds are soft with
+  years of being made again.
+
+create the Kitchen
+  a room
+  west to the Pantry
+  down to the Cellar
+  east to the Kitchen Yard
+
+  The range ticks, the copper pans shine, and a list of rules in Ida's hand is
+  pinned over the sink. The pantry is west, the yard east, the dining room
+  south, and the cellar steps go down.
+
+create the list of rules aka rules, list, rule list
+  a thing, singular of lists of rules, scenery
+  in the Kitchen
+
+  1. Breakfast at eight.{br}
+  2. No sand above the first floor.{br}
+  3. Riddles are to be answered or conceded, never ignored.{br}
+  4. Nobody is to be asked when they are leaving.
+
+create the range aka pans, copper pans, sink
+  a thing, singular, scenery
+  in the Kitchen
+
+  Black-leaded that morning, like every morning.
+
+create the Pantry
+  a room
+
+  Cold slate shelves, a bowl of eggs, and jars labelled in Mrs Pell's square
+  capitals. The kitchen is east.
+
+create the jars aka jar, eggs, bowl, slate shelves, labels
+  a thing, plural, scenery
+  in the Pantry
+
+  DAMSON 1933. DAMSON 1932. PICKLED THING, IDA'S IDEA, 1929.
+
+create the Cellar
+  a room
+
+  A low brick cellar with a dry floor. Coal on one side, empty bottles on the
+  other, and in the middle a set of neat square holes where somebody has
+  already been digging. The steps go up to the kitchen.
+
+create the square holes aka holes, hole, coal, bottles, bricks
+  a thing, plural, scenery
+  in the Cellar
+
+  Fresh ones. Whoever dug them was in a hurry and wore expensive shoes.
+
+create the Kitchen Yard
+  a room
+  south to the Croquet Lawn
+
+  Washing on a line, a mangle, and a wall with the sea on the other side of
+  it. The kitchen is west and the croquet lawn south.
+
+create the washing aka line, mangle, sheets
+  a thing, singular of washings, scenery
+  in the Kitchen Yard
+
+  Sheets, snapping like signals. Somebody has pegged them in order of size.
+
+create the Croquet Lawn
+  a room
+
+  A small lawn with a pronounced slope toward the sea, which Ida always
+  declared was regulation. One hoop still stands. The yard is north and the
+  conservatory west.
+
+create the croquet hoop aka hoop, slope, croquet
+  a thing, singular, scenery
+  in the Croquet Lawn
+
+  The third hoop, a little crooked. You were six, and you said, quite loudly, "You
+  moved it." You had forgotten the vicar.
+
+## The first floor.
+
+create the First Landing
+  a room
+  north to the Portrait Passage
+  west to Bertram's Room through the blue door
+  east to the Linen Room
+  up to the Upper Landing
+
+  A square landing with a worn red runner. A passage hung with frames leads
+  north, a blue door is west, the linen room is east, and stairs go up and
+  down.
+
+create the red runner aka runner, carpet
+  a thing, singular, scenery
+  in the First Landing
+
+  Worn through on the left, where thirty years of lodgers kept away from the
+  creaking stair.
+
+create the blue door
+  a door, singular
+
+  A visiting card is tucked in the panel: BERTRAM ASHBY, ESQ., SPORTSMAN.
+
+create the Portrait Passage
+  a room
+  north to Ida's Bedroom through the white door
+
+  A narrow passage with one lamp. Five frames hang in a row at the height of
+  your eyes: oak, black, shell, brass, and last a little looking-glass. Each
+  has a brass clip under it, just wide enough for a card. A white door is
+  north and the landing south.
+
+  on every turn while no loose-rhyme, once
+    change the story to settled
+    win house-is-yours
+  end on
+
+create the white door aka Ida's door
+  a door, singular, lockable with the house key, starts locked
+
+  Aunt Ida's door. The china knob is painted with forget-me-nots.
+
+create Bertram's Room
+  a room
+
+  Silk ties over the chair, hair oil on the washstand, and a cabin trunk at the
+  foot of the bed. The landing is east.
+
+create the silk ties aka tie, washstand, hair oil, bed
+  a thing, plural of silk tie, scenery
+  in the Bertram's Room
+
+  Good silk, and the good side turned out. The other side has been darned.
+
+create the Linen Room
+  a room
+
+  Slatted shelves of sheets up to the roof and a smell of lavender. The
+  bottom shelf has a hollow in it about the size of a ten-year-old. The
+  landing is west.
+
+create the linen shelves aka shelves, shelf, sheets, hollow
+  a thing, plural of linen shelf, scenery
+  in the Linen Room
+
+  Crumbs, a pencil stub, and a tally of Tuesdays.
+
+create Ida's Bedroom
+  a room
+  east to the Dressing Room
+
+  A narrow iron bed, a wide window, and nothing out of place. She slept like a
+  soldier and dressed like a parrot. The dressing room is east and the passage
+  south.
+
+create the iron bed aka bed, wide window, window
+  a thing, singular, scenery
+  in the Ida's Bedroom
+
+  Somebody has turned the sheet down, all the same.
+
+create the Dressing Room
+  a room
+
+  Gowns on a rail, shawls on hooks, and a dressing table under a lamp with
+  scarves over it. Three snapshots are stuck round the edge of the glass. The
+  bedroom is west.
+
+create the gowns aka shawls, scarves, rail, lamp
+  a thing, plural, scenery
+  in the Dressing Room
+
+  Every country she lived in, and one or two she only liked the sound of.
+
+create the dressing table aka table
+  a supporter, singular, scenery
+  in the Dressing Room
+
+  Powder, hatpins, and a pack of cards with five aces.
+
+## The top of the house.
+
+create the Upper Landing
+  a room
+  west to the Nursery
+  east to the Box Room
+  north to Perry's Room
+  up to the Attic
+
+  The stairs grow narrower and the ceiling comes down to meet you. The nursery
+  is west, your own box room east, a lodger's room north, and a ladder-stair
+  goes up to the attic.
+
+create the Nursery
+  a room
+
+  A rocking horse with no tail, a doll's house with its front off, and a low
+  window with a cushion. The landing is east.
+
+create the rocking horse aka horse, doll's house, cushion
+  a thing, singular, scenery
+  in the Nursery
+
+  Every room of the doll's house has a small paper person hidden in it.
+
+create the Box Room
+  a room
+
+  Your room: a camp bed among other people's luggage. The least favourite niece
+  has always had the box room. The landing is west.
+
+create the camp bed aka bed, luggage
+  a supporter, singular, scenery
+  in the Box Room
+
+  There is a hot-water bottle in it already. That will be Mrs Pell.
+
+create Perry's Room
+  a room
+
+  Squared paper on every flat surface, a dictionary the size of a paving stone,
+  and a kettle on a gas ring. The landing is south.
+
+create the great dictionary aka dictionary, squared paper, kettle
+  a thing, singular, scenery
+  in the Perry's Room
+
+  Webster's New International, second edition, so new that it creaks. It is
+  open at TH, and "thon" is ringed in green ink.
+
+create the Attic
+  a room
+  up to the Lookout
+
+  Rafters, a water tank, and a dressmaker's dummy wearing a fez. An iron
+  stair spirals up into daylight. The landing is down.
+
+create the dressmaker's dummy aka dummy, fez, tank, rafters
+  a thing, singular of dressmaker's dummies, scenery
+  in the Attic
+
+  Someone small has written SPY on its chest.
+
+create the Lookout
+  a room
+
+  A turret of salt-hazed glass with the whole bay laid out under it: the
+  promenade, the boathouse, and the white stub of the Marram Light on its rock.
+  The floor is narrow boards. The iron stair goes down.
+
+create the Marram Light aka lighthouse, bay, rock
+  a thing, singular, scenery
+  in the Lookout
+
+  It went over to clockwork in 1911. Before that a man lived in it and wound it
+  by hand.
+
+## The shore.
+
+create the Promenade
+  a room
+  south to the Beach
+
+  Shut kiosks, a bandstand under canvas, and a wind that has come straight from
+  Denmark. Spindrift House is north, and steps go down south to the beach.
+
+create the bandstand aka kiosks, kiosk, canvas
+  a thing, singular, scenery
+  in the Promenade
+
+  CLOSED UNTIL WHITSUN, and somebody has added OR LATER.
+
+create the Beach
+  a room
+  east to the Boathouse
+
+  Ribbed sand, a mile of it, and a line of weed where the tide gave up. A
+  tarred boathouse is east, and the promenade north.
+
+create the ribbed sand aka sand, weed, tide
+  a thing, singular, scenery
+  in the Beach
+
+  You knew this sand when you were small enough to be photographed on it.
+
+create the Boathouse
+  a room
+
+  Tar, rope and cold. A skiff lies keel-up on trestles, and the earth floor has
+  been a good deal disturbed. The beach is west.
+
+create the skiff aka trestles, rope, floor, tar
+  a thing, singular of skiffs, scenery
+  in the Boathouse
+
+  Her name is painted on the stern: SECOND HELPING.

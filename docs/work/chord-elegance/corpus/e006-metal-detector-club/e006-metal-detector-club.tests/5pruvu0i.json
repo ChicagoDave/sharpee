@@ -1,0 +1,68 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "e2rkx9ee",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5vgu18ii",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I can't do that"
+        ],
+        "states": [
+          "Reverend Oduya is troubled"
+        ]
+      },
+      "command": "yes",
+      "id": "5m6bo8n2",
+      "type": "turn"
+    },
+    {
+      "command": "ask reverend about key",
+      "id": "1f4qxwk0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "why you would ask"
+        ]
+      },
+      "command": "accuse reverend",
+      "id": "38dd93df",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Would you have me break it"
+        ]
+      },
+      "command": "ask reverend about cup",
+      "id": "2pnk0op1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a tin key"
+        ]
+      },
+      "command": "no",
+      "id": "61s69hsb",
+      "type": "turn"
+    }
+  ],
+  "id": "5pruvu0i",
+  "ordinal": 1,
+  "parent": "2g3sowa3"
+}

@@ -1,0 +1,62 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "From the first again",
+          "broad and calm, like a cow"
+        ]
+      },
+      "command": "third",
+      "id": "8i451k0r",
+      "type": "turn"
+    },
+    {
+      "command": "fourth",
+      "id": "4dvdt736",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "From the first again"
+        ]
+      },
+      "command": "fifth",
+      "id": "ptiglffj",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "47cpk73f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "28mr2x0i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "fourth",
+      "id": "2zurpkfk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a cow"
+        ]
+      },
+      "command": "ask amos about ear",
+      "id": "3u3850dr",
+      "type": "turn"
+    }
+  ],
+  "id": "33mcgvyn",
+  "ordinal": 1,
+  "parent": "1z9e71y6"
+}

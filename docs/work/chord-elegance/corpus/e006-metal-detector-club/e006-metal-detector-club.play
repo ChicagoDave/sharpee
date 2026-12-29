@@ -1,0 +1,397 @@
+opening
+  + nine days
+> look
+> examine note
+  + blue clay
+> examine club rules
+> examine pauline's boots
+> examine reverend oduya's boots
+> examine nesta's boots
+  + soles are quite smooth
+> examine gwyn's boots
+  + bottle top wedged
+> take gwyn's boots
+  + do not leave the porch
+> sweep
+  + beeps at a drain
+> north
+> examine case
+  + no cup
+> talk to pauline
+  + Subscription paid
+> ask pauline about key
+  + No key without silver
+branch accuse pauline
+  > accuse pauline #accused-pauline
+    + fill in a form
+    - iron key
+end branch
+branch pauline topics
+  > give trowel to pauline
+  > give detector to pauline
+  > ask pauline about gwyn
+  > ask pauline about cup
+  > ask pauline about rules
+  > ask pauline about nesta
+  > ask pauline about reverend
+  > ask pauline about gates
+  > ask pauline about tortoise
+  > wait
+  > wait
+  > wait
+  > say goodbye to pauline
+  > talk to pauline
+end branch
+> east
+  + Shall I put the urn on
+branch no tea
+  > no
+    + Suit yourself
+  > talk to nesta
+  > ask nesta about tea
+  > yes
+  > ask nesta about boots
+  > accuse nesta
+    + wish I had the energy
+  > ask nesta about key
+  > ask nesta about gwyn
+  > ask nesta about cup
+end branch
+> yes
+  + red light comes on
+  = the tea urn is on
+> wait
+> wait
+> wait
+> wait
+> take mug
+  + Taken
+> west
+> west
+> open cupboard #cupboard-locked
+  + The top lock holds
+> unlock cupboard with trowel
+  + one at a time
+> unlock top lock with trowel
+  + doesn't fit
+> east
+> south
+> south
+> west
+> talk to gwyn
+  + Do you think they're rubbish
+branch unkind
+  > yes
+    + You did say honestly
+    = Gwyn is hurt
+  > ask gwyn about noises
+    + I only find rubbish
+  > east
+  > south
+  > south
+  > open yard gate
+  > south
+  > close yard gate
+  > east
+  > sweep left furrow
+    + means nothing to you
+  > dig left furrow #dug-iron
+    + half a horseshoe
+  > dig middle furrow #dug-top
+    + turn up a bottle top
+  > dig middle furrow
+    + dug that one
+  > sweep middle furrow
+  > dig
+    + pick a furrow
+  > west
+  > west
+  > examine duck
+  > east
+  > open yard gate
+  > north
+  > close yard gate
+  > north
+  > north
+  > west
+  > ask gwyn about his collection
+    + Nor do I
+    = Gwyn is cheered
+  > ask gwyn about noises
+    + Clear ring, silver
+  > east
+  > north
+  > north
+  > show horseshoe to pauline #showed-iron
+    + We have a skip
+    = Pauline is brisk
+  > show bottle top to pauline
+  > give bottle top to pauline
+end branch
+branch sulk
+  > east
+  > west
+  > no
+  > talk to gwyn
+  > ask gwyn about bottle tops
+    + Nor do I
+end branch
+> no
+  + A grunt is iron
+  = Gwyn is cheered
+> give mug to gwyn
+  + holds the mug
+> ask gwyn about the cup
+  + I had a cold
+> accuse gwyn #accused-early
+  + You can't prove that
+> ask gwyn about boots
+> wait
+> wait
+> ask gwyn about pauline
+> east
+> east
+> examine hollyhocks
+> north
+> talk to reverend
+> ask reverend about the cup
+  + Would you have me break it
+branch press him
+  > wait
+  > wait
+  > yes #pressed
+    + I can't do that
+    = Reverend Oduya is troubled
+  > ask reverend about key
+  > accuse reverend
+    + why you would ask
+  > ask reverend about cup
+    + Would you have me break it
+  > no
+    + a tin key
+end branch
+> no #kept-faith
+  + a tin key
+  = Reverend Oduya is trusting
+> ask reverend about the cup
+  + where they've walked
+> no
+  - tin key
+> east
+> north
+> look up blue clay in map
+  + no blue clay in any of them
+> south
+> west
+> south
+> west
+> south
+> south
+> talk to tam
+> ask tam about the bottom gate #asked-early
+  + Bottom gate's chained
+branch hang about
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > east
+  > examine bales
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > accuse tam
+end branch
+> open yard gate
+> south
+branch careless
+  > east
+    + That's once
+    = the yard gate is closed
+  > west
+  > open yard gate
+  > east #barred
+    + That's twice
+    = Tam is barring
+  > talk to tam
+  > wait
+  > open yard gate
+    + reaches over
+  > sorry
+    + Once more
+    = Tam is easy
+  > open yard gate
+  > south
+  > east #careless-end
+    + Tam does not shout
+    ! off-the-land
+end branch
+> close yard gate
+> sweep
+> east
+> sweep
+> sweep left furrow
+  + A grunt is iron
+> sweep middle furrow
+  + A chirp is a bottle top
+> sweep right furrow
+  + A clear ring is silver
+> dig right furrow #penny
+  + It is a silver penny
+  = the right furrow is dug
+> west
+> open middle gate
+> south
+> close middle gate
+> examine ewes
+branch pen
+  > east
+  > examine bucket
+  > west
+  > close middle gate
+end branch
+> south
+> examine print
+  + a crimped edge
+> open bottom gate
+  + locked
+> north
+> open middle gate
+> north
+> close middle gate
+> open yard gate
+> north
+branch asks too soon
+  > wait
+  > ask tam about bottom gate #asked-with-gate-open
+    + I'll know
+    = the bottom gate is locked
+end branch
+> close yard gate
+> ask tam about the bottom gate #unchained
+  + Bottom gate's open to you
+  = the bottom gate is unlocked
+> north
+> north
+> north
+> north
+> show penny to pauline #brass-key
+  + takes a brass key
+  = Pauline is impressed
+> south
+> south
+> west
+> accuse gwyn #owned-up
+  + one night
+  = Gwyn is owned-up
+branch leave him
+  > no
+  > ask gwyn about coming
+  > yes
+  > give iron key to gwyn
+  > examine gwyn
+end branch
+> yes
+  + his cap falls off
+  = Gwyn is coming
+> ask gwyn about cup
+  + I can't find it
+> east
+> north
+> north
+> west
+> unlock top lock with brass key
+> unlock middle lock with brass key
+  + doesn't fit
+> open cupboard
+  + The middle lock holds
+> unlock middle lock with iron key
+> unlock bottom lock with tin key
+> open cupboard #cupboard-open
+  + deep coil
+  = the steel cupboard is open
+> take coil
+> fit coil to detector
+  + screw on the big one
+  = the detector is deep
+> east
+> south
+> south
+> south
+> south
+> open yard gate
+> south
+> open middle gate
+> south
+> south
+> open bottom gate
+> south
+> sweep
+  + low hum
+> west
+> sweep
+  + sags
+> south
+> sweep
+  + climbs
+> dig #wet-hole
+  + fills with water
+  = the silver cup is buried
+> give trowel to gwyn
+  + when it sings
+> east
+> sweep
+  + climbs
+> east
+> sweep #sings
+  + one high clear note
+  + takes his cap off
+branch dig alone
+  > dig
+    + a small wet sigh
+    = the silver cup is found-by-you
+  > west
+  > north
+  > north
+  > north
+  > north
+  > north
+  > north
+  > north
+  > north
+  > north
+  > open case
+  > put cup in case
+    + quite peaceful
+    ! cup-home
+end branch
+> give trowel to gwyn #gwyn-digs
+  + brings up the Addlestock Cup
+  = the silver cup is found-by-gwyn
+> examine cup
+> give cup to gwyn
+  + Where people can see
+> examine gwyn
+> west
+> north
+> north
+> north
+> north
+> north
+> north
+> north
+> north
+> north
+> open case
+> put cup in case
+  + presses quite hard
+  ! gwyns-find

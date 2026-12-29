@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "command": "take torch",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Founder's Lodge",
+          "Lionel Carrow"
+        ]
+      },
+      "command": "west",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Still at your post"
+        ]
+      },
+      "command": "talk to lionel",
+      "id": "4taxig9t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Keys are your department"
+        ]
+      },
+      "command": "ask lionel about key",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "One does what one can"
+        ]
+      },
+      "command": "thank lionel",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Opens every door in the garden"
+        ]
+      },
+      "command": "ask lionel about key",
+      "id": "bji6ld5g",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

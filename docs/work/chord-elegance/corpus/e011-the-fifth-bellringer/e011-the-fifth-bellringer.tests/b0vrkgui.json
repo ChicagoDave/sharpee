@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "rypdk3di",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5dtdzrl0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "p1f5ype4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "down into the dark"
+        ],
+        "notContains": [
+          "glove"
+        ]
+      },
+      "command": "examine fifth bell",
+      "id": "1tu8bbop",
+      "type": "turn"
+    },
+    {
+      "command": "take glove",
+      "id": "6ixyj1um",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "b0vrkgui",
+  "ordinal": 3,
+  "parent": "196y3u2u"
+}

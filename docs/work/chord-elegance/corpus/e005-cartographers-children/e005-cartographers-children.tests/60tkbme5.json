@@ -1,0 +1,36 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Somebody still says it"
+        ],
+        "states": [
+          "Brite is warm"
+        ]
+      },
+      "command": "talk to brite",
+      "id": "3m99g1ho",
+      "type": "turn"
+    },
+    {
+      "command": "scold brite",
+      "id": "38871wyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "cracked plate"
+        ]
+      },
+      "command": "x brite",
+      "id": "3efq30i1",
+      "type": "turn"
+    }
+  ],
+  "id": "60tkbme5",
+  "ordinal": 4,
+  "parent": "62f7z874"
+}

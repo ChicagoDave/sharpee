@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "asters"
+        ]
+      },
+      "command": "north",
+      "id": "8f3lb1kh",
+      "type": "turn"
+    },
+    {
+      "command": "read card",
+      "id": "57qa5xd0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "his friends in the tower"
+        ]
+      },
+      "command": "examine card",
+      "id": "5ltdcse9",
+      "type": "turn"
+    }
+  ],
+  "id": "2ik3m3bn",
+  "ordinal": 1,
+  "parent": "1s4tu2kp"
+}

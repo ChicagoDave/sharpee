@@ -1,0 +1,94 @@
+## The gardener machine knows plants, and nothing that is not a plant.
+
+create the gardener machine aka gardener, machine
+  a person, singular
+  pronouns it
+  in the Garden
+  mood calm
+  states: guarding-the-lamps, ready-for-night
+
+  A squat machine on soft wheels, with four arms and a watering can. Its paint has been touched up by hand, in three slightly different greens.
+
+  on the player asking
+    phrase only-plants
+  end on
+
+  on every turn while the gardener machine is not here and one chance in 2
+    select cycling
+      the gardener machine goes north
+    or
+      the gardener machine goes south
+    or
+      the gardener machine goes east
+    or
+      the gardener machine goes west
+    end select
+  end on
+
+define manner for the gardener machine
+  when the gardener machine is calm:
+    beat "It turns a pot a quarter turn."
+    beat "It takes one brown leaf off, and puts it in a drawer in its own side."
+    beat "It waters something that does not look dry."
+    voice flat
+end manner
+
+define greetings for the gardener machine
+  first time: phrase gardener-greets
+  on return: phrase gardener-greets-again
+end greetings
+
+define topics for the gardener machine
+  about "beans", "tomatoes", "tomato", "salt": phrase gardener-beans
+  about "pear", "pears", "the pear tree", "lio": phrase gardener-pear
+  about "the old man", "osei", "the stranger", "who lives here", "somebody": phrase gardener-osei
+  about "wen": phrase gardener-wen
+  about "nell", "the hum", "the pod", "the pods", "the sleepers": phrase gardener-sleepers
+end topics
+
+define conversation the-night for the gardener machine, passive
+  about "night", "the lamps", "the garden lamps", "power", "the breaker", "the garden breaker", "light", "brown leaves", "leaves"
+  beat: phrase night-one
+  beat: phrase night-two
+  beat: phrase night-three
+  on resuming: phrase night-resumed
+  conclusion:
+    change the gardener machine to ready-for-night
+    phrase night-done
+end conversation
+
+define phrase only-plants, cycling
+  "I do not know that plant," says the machine.
+or
+  "That does not grow here," says the machine.
+or
+  "If it is dry, water it. If it is wet, wait," says the machine.
+end phrase
+
+define phrases en-US
+  gardener-greets:
+    "Good growing," says the machine. "Mind the beans."
+  gardener-greets-again:
+    "Good growing," says the machine.
+  gardener-beans:
+    "The beans climb. The tomatoes are taken, one in nine, by night," says the machine. "I have entered it as birds."
+  gardener-pear:
+    "The pear was planted by the grower Marchetti before he was stored," says the machine. "It has not dropped a leaf. This is not health."
+  gardener-osei:
+    "There is a tall one that comes when the others are dormant," says the machine. "It waters well. It speaks to the tomatoes. I have entered it as weather."
+  gardener-wen:
+    "Transplanted out of season," says the machine. "Root shock. Do not move it again. Sit by it."
+  gardener-sleepers:
+    "Bulbs," says the machine. "In a cold cellar. One of them is sprouting. That is bad, in a cellar."
+  gardener-takes-cutting:
+    The machine holds the twig up to each of its lamps in turn. "Forty-one years dormant," it says. "Alive." It does not go on with what it was doing for some time.
+  night-one:
+    "A plant must have night," says the machine. It appears to have finished.
+  night-two:
+    "In the dark it does its sums. It counts what it has made and puts it away. These have not had a night in forty-one years. They make, and make, and put nothing away."
+  night-three:
+    "I asked for night. The tall one said no. The tall one said: leave the lamps, please, they are the only thing that is on." It thinks about this. "I had no instruction. I left the lamps."
+  night-resumed:
+    "The night," says the machine, as if you had never stopped talking about it.
+  night-done:
+    "If you have come to put out the lamps," says the machine, "I would call it good husbandry. I would thank you. The breaker is aft."

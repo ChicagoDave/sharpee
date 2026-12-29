@@ -1,0 +1,389 @@
+opening
+  + You are the most junior engineer
+> look
+  + bulkhead door, aft
+branch spent
+  > down
+  > turn wheel
+  > turn wheel
+  > turn wheel
+  > turn wheel
+  > turn wheel
+  > turn wheel
+  > turn wheel
+  > turn wheel
+  > up
+  > port
+  > ask bell about air
+    + Don't ask me again
+  > tell captain about strike
+  > goodbye
+  > ask bell about air
+  > wait
+  > wait
+  > wait
+  > starboard
+  > down
+  > turn wheel
+  > turn wheel
+    + does not count this one
+    ! air-gone
+end branch
+branch early
+  > north
+    + I don't know the verb "north"
+  > s
+    + I don't know the verb "s"
+  > go north #compass-left
+    + Fore Spine
+  > aft
+  > ask ship about lock
+    + The outer door is locked
+  > ask ship about code
+    + until the captain's code is typed
+  > ask ship about stores
+    + eight hundred
+  > ask ship about handle
+    + signed out by Okafor
+  > ask ship about me
+    + Junior grade
+  > fore
+  > starboard
+    + red spark
+  > port
+  > fore
+  > examine window
+    + long scratches
+  > ask ito for gloves
+    + end over end
+    = gloves.location = Ito
+  > ask ito about leaving
+    + "No," says Ito.
+  > ask ito about tumble
+    + the two holds weighing the same
+  > starboard
+    + postcards
+  > port
+  > aft
+  > aft
+  > up
+    + violet lamps
+  > down
+  > port
+  > ask bell about captain
+    + Then you
+  > ask bell about code
+    + his last ship's
+  > ask bell about suit
+    + Liner first
+  > tell captain about strike
+    + Holed
+    = Captain Ruiz is clear-headed
+  > ask bell about ito
+  > ask captain about orders
+    + By hand
+  > tell captain about going out
+    + Nobody junior goes outside
+  > wait
+  > wait
+  > wait
+    + You see it go
+    = Captain Ruiz is adrift
+  > ask captain about orders
+    + survey course
+  > ask bell about okafor
+  > starboard
+  > down
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > up
+  > port
+    + New aboard?
+end branch
+> ask ship about air
+  + 11 minutes, Engineer
+> open bulkhead door #held
+  + lies on zero
+> down
+> read card
+  + AIR GOES WHERE IT CAN
+> examine lever
+  + OPEN
+branch roar
+  > turn wheel
+    + a minute too late
+    = the Aft Section is airless
+end branch
+> pull lever
+  + SHUT
+> turn wheel #air-moved
+  + stays where it is put
+  = the Aft Section is filled
+branch let out
+  > push lever
+    + straight out through
+    = the Aft Section is airless
+end branch
+branch slam
+  > up
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+    + the bulkhead door slams
+    = the Aft Section is airless
+  > down
+  > turn wheel
+    + that was another minute
+    = the Aft Section is filled
+end branch
+> turn tap
+  + That makes 12
+> up
+> open bulkhead door
+  = the bulkhead door is open
+> aft
+  + something is whistling
+> up
+  + You brought air
+> wait
+  + sealant gun
+  = gun.location = Nessa
+> take plate
+> down
+> down
+> examine hole
+  + screaming
+branch gun on hole
+  > put gun on hole
+  > put plate on hole
+end branch
+branch foam alone
+  > seal hole
+    + nothing to
+    = the hole is whistling
+end branch
+branch empties
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+    + nothing here to breathe
+    ! no-air-here
+end branch
+> put plate on hole
+  + claps itself over the hole
+> seal hole with gun #patched
+  + collar of foam
+  = the hole is sealed
+> up
+> examine gauge
+  + STARBOARD HOLD 8
+branch look about
+  > aft
+  > open lab hatch
+    + worked from the Valve Station
+  > aft
+    + quiet
+  > fore
+  > starboard
+  > open inner door
+    + Not rated for the lock
+  > wear suit
+    + burn with cold
+  > type 111
+    + stays red
+  > type 222
+  > type 333
+    + LOCK PURGED
+  > type 296 on keypad
+    + goes green
+end branch
+> starboard
+> take drum
+  + starts to move
+> take core box #one-only
+  + One is all you can steer
+> port
+> port
+> drop drum
+  - The drag
+branch wrong balance
+  > starboard
+  > starboard
+  > take tool chest
+  > port
+  > port
+  > drop tool chest
+    - The drag
+    = the story is tumbling
+  > starboard
+  > examine gauge
+    + PORT HOLD 5
+end branch
+> starboard
+> starboard
+> take core box
+> port
+> port
+> drop core box #steady
+  + The drag in your stomach eases
+  = the story is steady
+> starboard
+> examine gauge
+  + straight up
+> fore
+> fore
+> fore
+> examine ito
+  + heated gloves
+> ask ito about code
+  + in the order he loved them
+> ask ito for gloves
+  + peels the
+  = gloves.location = Nessa
+> aft
+> port
+> read log
+  + good morning
+> examine halcyon
+  + a 2 on her hull
+> examine fulmar
+  + a 9 on her hull
+> examine petrel
+  + a 6 on her hull
+> take helmet
+> starboard
+> aft
+> port
+  + Mind his feet
+> ask captain about code
+  + Four, one, seven
+> starboard
+> starboard
+> starboard
+> aft
+> take liner
+> wear liner
+> fore
+> port
+> port
+branch where is ito
+  > port
+    + Ito
+end branch
+> aft
+> aft
+> starboard
+> type 417 #old-code
+  + stays red
+  = the keypad is holding
+> type 296 #code-in
+  + goes green
+  = the keypad is released
+> wear gloves #bare-wrists
+  + Bare wrists will not do
+> wear suit
+> open inner door
+  + Hands
+branch helmet first
+  > wear helmet
+  > wear gloves
+    + cannot see your wrists
+  > remove helmet
+  > wear gloves
+    + You put on
+end branch
+> wear gloves
+> wear helmet #dressed
+  + Good morning, Captain Ruiz
+  = the ship's voice is fooled
+branch undress
+  > remove suit
+    + come off first
+  > remove liner
+    + under the suit
+  > remove helmet
+  > open inner door
+    + Head
+  > ask ship about me
+    + Junior grade
+end branch
+branch thrown
+  > ask ship about air
+    + Captain
+  > port
+  > fore
+  > port
+  > take core box
+    + begun to turn over again
+  > starboard
+  > aft
+  > starboard
+  > drop core box
+  > open inner door
+  > aft
+  > close inner door
+  > open outer door
+  > out
+    + get smaller
+    ! thrown-off
+end branch
+> open inner door
+> aft
+> open outer door #both-doors
+  + Not while the other door is open
+> close inner door
+> open outer door
+  + one white breath
+> remove helmet #no-air-out-here
+  + You leave it where it is
+> out
+> up
+> turn valve #bare-stub
+  + skins your gloves
+  = the tank valve is shut
+> down
+> fore
+> in
+  + with a hole in it
+> take handle
+> out
+> aft
+> up
+> put handle on valve
+  + The socket drops over the stub
+> turn valve #opened
+  + the whole ship draw breath
+  = the tank valve is open-wide
+  ! tank-opened

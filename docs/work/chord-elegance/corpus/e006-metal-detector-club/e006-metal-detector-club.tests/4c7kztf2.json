@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "hsl3zk34",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2zk80drn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "no",
+      "id": "1x5nwuj9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to gwyn",
+      "id": "4ytpbiu4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nor do I"
+        ]
+      },
+      "command": "ask gwyn about bottle tops",
+      "id": "26zajl58",
+      "type": "turn"
+    }
+  ],
+  "id": "4c7kztf2",
+  "ordinal": 2,
+  "parent": "3r6t1j37"
+}

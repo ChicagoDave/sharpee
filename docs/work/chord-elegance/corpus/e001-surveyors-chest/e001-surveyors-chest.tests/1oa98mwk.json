@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "white line of dried weed"
+        ]
+      },
+      "command": "down",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Orrin Tull here"
+        ]
+      },
+      "command": "west",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I swap"
+        ]
+      },
+      "command": "talk to orrin",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What have you got?"
+        ]
+      },
+      "command": "ask orrin about bearing",
+      "id": "4taxig9t",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

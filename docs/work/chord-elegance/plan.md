@@ -110,6 +110,11 @@ Amish life and the Civil War, slavery included, are written with respect and acc
 
 **D15 — First, second and third person (David, 2026-12-29).** He asked for every perspective, then narrowed it: "we just need a few of the non-standard perspectives and if Chord hasn't raised all three, we table the missing pieces for now". So 94 stories are in the second person, three in the first and three in the third. The engine has a perspective setting (`packages/engine/src/install/narrative/narrative-settings.ts`), and Chord has no way to set it: ADR-243 (`narration: first person`) is OPEN and not built. That gap is tabled. The six writers write their own prose in their person, log the gap once, and do not replace the platform's lines. The report lists it as known and tabled. The pilot has one of each (e013, e028).
 
+**D16 — David's ruling on the pilot (2026-12-29, session e71aad).** He was asked whether he accepts the pilot's method and catalogue, and whether to run Batch A with ten writers at once, giving the writers the confirmed failures and then stopping to see how many findings are new. He answered: "yes, accepted, run Batch A with ten writers".
+- The batches stay at 19 stories, with up to ten writers at once.
+- Writers get `confirmed-failures.md`, to be opened only after the intent file and a failed first attempt. A repeat is a short entry with a `Known` field, and the tally counts repeats apart from the rest.
+- Work stops after Batch A for David to look at how many findings are new. Batch B does not start without his word.
+
 **D10 — The agents.**
 - Writers and readers are general-purpose agents, run in parallel under David's authorization of 2026-12-29: "You can run any number of these in parallel".
 - Each story gets one writer and one reader, never the same agent.
@@ -264,8 +269,8 @@ Phases 1 and 2 do not depend on each other and may run in either order. Phase 3 
 - **Files**: `docs/work/chord-elegance/`, `docs/work/chord-elegance/pilot-review.md` (new)
 - **Exit state**: All five pilot stories pass the checker. Every reader report has been added to its log. David has ruled on the method.
 - **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs --batch pilot` reports all five passing. The Demonstrated line names David's ruling and its date.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e71aad: `node docs/work/chord-elegance/tools/check-story.mjs --batch pilot` gave "5 passing, 0 failures". David ruled on the method the same day: "yes, accepted, run Batch A with ten writers" (D16). [verified: `check-story.mjs --batch pilot` rerun by the summary writer, "5 passing, 0 failures", 2026-12-29 07:26; the ruling is reported by session]
+- **Status**: DONE
 
 ### Phase 4: Batch A — nineteen stories
 - **Tier**: Large
@@ -280,8 +285,8 @@ Phases 1 and 2 do not depend on each other and may run in either order. Phase 3 
 - **Files**: `docs/work/chord-elegance/corpus/`, `docs/work/chord-elegance/ledger.md`, `docs/work/chord-elegance/tallies/` (new)
 - **Exit state**: Every story in the batch is DONE, or BLOCKED with its reason. Every DONE story passes the checker.
 - **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs --batch a` reports every DONE story in the batch passing, and the batch's tally is written.
-- **Demonstrated**: 
-- **Status**: PENDING
+- **Demonstrated**: 2026-12-29, session e71aad: `node docs/work/chord-elegance/tools/check-story.mjs --batch a` gave "19 passing, 0 failures", with no story BLOCKED. The tally is in `tallies/batch-a.md`: 757 problems, 83 of them repeats of a confirmed failure. The platform defects are listed in `batch-a-review.md`. [verified: `check-story.mjs --batch a` rerun by the summary writer, "19 passing, 0 failures", exit 0, 2026-12-29 07:26; the counts match `tallies/batch-a.md`]
+- **Status**: DONE
 
 ### Phase 5: Batch B — nineteen stories
 - **Tier**: Large
@@ -293,7 +298,7 @@ Phases 1 and 2 do not depend on each other and may run in either order. Phase 3 
 - **Exit state**: Every story in the batch is DONE, or BLOCKED with its reason. Every DONE story passes the checker.
 - **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs --batch b` reports every DONE story in the batch passing, and the batch's tally is written.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 6: Batch C — nineteen stories
 - **Tier**: Large

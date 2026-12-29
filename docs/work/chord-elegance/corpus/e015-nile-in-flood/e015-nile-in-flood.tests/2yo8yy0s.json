@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "command": "out",
+      "id": "5y4qbjen",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "101p20bt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1s5hh0nm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1pt6mlm1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "zbgs3q6q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "qh2mdwo4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "26wtvdpl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Sehetep is promised"
+        ]
+      },
+      "command": "yes",
+      "id": "qxb7djid",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "twelve looks like a small, rude number"
+        ]
+      },
+      "command": "write twelve",
+      "id": "4qqsvkve",
+      "type": "turn"
+    }
+  ],
+  "id": "2yo8yy0s",
+  "ordinal": 1,
+  "parent": "13poufvn"
+}

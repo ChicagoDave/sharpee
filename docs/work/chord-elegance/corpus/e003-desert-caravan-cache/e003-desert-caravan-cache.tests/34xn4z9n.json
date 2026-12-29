@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "There is water in the bowl"
+        ]
+      },
+      "command": "ask zaynab for water",
+      "id": "1swof3z1",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "gone in one breath"
+        ],
+        "states": [
+          "Zaynab is warmed"
+        ]
+      },
+      "command": "give bowl to grey camel",
+      "id": "4gcds1sd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do not shame him"
+        ]
+      },
+      "command": "ask zaynab about factor",
+      "id": "33wiu4js",
+      "type": "turn"
+    }
+  ],
+  "id": "34xn4z9n",
+  "ordinal": 1,
+  "parent": "1m1dkbwd"
+}

@@ -1,0 +1,12 @@
+{
+  "ending": "chest-goes-home",
+  "puzzles": [
+    { "id": "p1", "title": "Scrape the silt from Fray's doorstep", "mechanism": "hidden-thing", "solve": "step-clean", "wrong": ["fingers"] },
+    { "id": "p2", "title": "Bring the china dog home to Mabel", "mechanism": "trade", "solve": "dog-home", "wrong": ["wrong-gift"] },
+    { "id": "p3", "title": "Give Orrin tobacco for the second bearing", "mechanism": "trade", "solve": "traded", "wrong": ["wrong-trade"] },
+    { "id": "p4", "title": "Let Pike correct the map", "mechanism": "persuasion", "solve": "pike-talks", "wrong": ["pike-refuses"] },
+    { "id": "p5", "title": "Take the three bearings in order", "mechanism": "ordering", "solve": "spot-fixed", "wrong": ["too-soon", "out-of-turn"] },
+    { "id": "p6", "title": "Get past the constable in a Water Board coat", "mechanism": "disguise", "solve": "past-wren", "wrong": ["turned-back"] },
+    { "id": "p7", "title": "Cross the flat before the sluice opens", "mechanism": "timed", "solve": "knoll", "wrong": ["sunk", "drowned"] }
+  ]
+}

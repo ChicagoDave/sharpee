@@ -1,0 +1,192 @@
+{
+  "cards": [
+    {
+      "command": "up",
+      "id": "9lx79q8e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "5cesgmm7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "196x2uy2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3oaetgl4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "lean ladder",
+      "id": "3ynru8oo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "suev2tmt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open sack",
+      "id": "4idbog58",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take chalice",
+      "id": "2eikh0v9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "v25g9r1f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3773krqr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1mtxp5zn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "4pqpjcqv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "62b76z2i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "33fyomds",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "54tudiif",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "3xruiun6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "6635rd9a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5zyt8vbs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1cbj7hwe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3i8z89ig",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5qhryj7c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It isn't a killing"
+        ]
+      },
+      "command": "show chalice to constable",
+      "id": "5a9xiwhq",
+      "type": "turn"
+    },
+    {
+      "command": "show chalice to constable",
+      "id": "4n1yk2or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "36euinmd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hold it in my hand"
+        ]
+      },
+      "command": "accuse curate",
+      "id": "18p2sxgg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "sighs"
+        ]
+      },
+      "command": "accuse percy",
+      "id": "29hkdurw",
+      "type": "turn"
+    },
+    {
+      "command": "accuse violet",
+      "id": "1ii1nf5a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "That's three"
+        ]
+      },
+      "command": "accuse amos",
+      "ending": "evening-train",
+      "id": "4ss3zzpz",
+      "type": "turn"
+    }
+  ],
+  "id": "5d7ecz0y",
+  "ordinal": 2,
+  "parent": "6rm819dc"
+}

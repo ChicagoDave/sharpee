@@ -1,0 +1,297 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "58le76c7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5s9d7o10",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3lsuq7q7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3xghvzhv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4uj2vxls",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4q9ejm87",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "2l08crgl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "42j61ae1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I gave Miss Ida my word"
+        ]
+      },
+      "command": "ask pell about white door",
+      "id": "69f76dho",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "my word"
+        ]
+      },
+      "command": "ask pell about answers",
+      "id": "1vi62t3x",
+      "type": "turn"
+    },
+    {
+      "command": "ask pell about gong",
+      "id": "3lm5ajgf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pell about ida",
+      "id": "1yefhvfj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pell about bertram",
+      "id": "5fmlzha4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pell about silas",
+      "id": "6j8714yj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pell about lottie",
+      "id": "c554wnor",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pell about perry",
+      "id": "1fx5erxp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2wpq1c4t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3smrcyr9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1x1b6270",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4uwvhpyi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "41yn2jml",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4bqd06xx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5otyedu1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5iyo3usl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5bfct763",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "65xy6tk3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2w6snt1a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "14zqvirg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5mvgxqdy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "16ww7kes",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "50d8fqzi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "30aoxkpi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4mzdnf0g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3h3zgkks",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "30fbt5o4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "2s84ouv7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "5vt2vd5r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "1ga0l56n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1vtdsg2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "68e90931",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine hoop",
+      "id": "2048rzg5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "never met"
+        ]
+      },
+      "command": "west",
+      "id": "1q4sbi8s",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It's gone, my dear"
+        ]
+      },
+      "command": "talk to silas",
+      "id": "5so0w25r",
+      "type": "turn"
+    },
+    {
+      "command": "lottie",
+      "id": "44jqdg7w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The one with the opinions"
+        ]
+      },
+      "command": "winifred",
+      "id": "48f2er4n",
+      "type": "turn"
+    }
+  ],
+  "id": "3g1ccg24",
+  "ordinal": 1,
+  "parent": "1hl44egd"
+}

@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "drop vial",
+      "id": "4wqdws3v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something I can hold"
+        ]
+      },
+      "command": "warn vas",
+      "id": "38bqa0hz",
+      "type": "turn"
+    },
+    {
+      "command": "start clock",
+      "id": "206jygr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask vas about ilse",
+      "id": "2lvkys2o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask vas about 1952",
+      "id": "w5oz3mg6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask vas about roth",
+      "id": "17dq8gg5",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5wbecp7a",
+  "ordinal": 1,
+  "parent": "4fz9dz1m"
+}

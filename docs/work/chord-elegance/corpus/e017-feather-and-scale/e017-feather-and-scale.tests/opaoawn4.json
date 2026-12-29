@@ -1,0 +1,193 @@
+{
+  "cards": [
+    {
+      "command": "west",
+      "id": "599ekbfl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2vjtws7g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "3lsbimk6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "heron.location = Reed Shore"
+        ]
+      },
+      "command": "be heron",
+      "id": "2m6ac7yj",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1nkmb09p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5ihnd7km",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "LADY OF THE LAST WORD"
+        ]
+      },
+      "command": "examine stone",
+      "id": "fe141nga",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "1pfnllj9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A small blue figure"
+        ]
+      },
+      "command": "north",
+      "id": "3jjnfi1h",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1gdizujm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine sign",
+      "id": "68ngs06v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say lady of the last word",
+      "id": "5fg4hcm2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6ae2r9eo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "the Devourer is fed"
+        ]
+      },
+      "command": "give loaf to devourer",
+      "id": "3aiqgk6l",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1rifyy1k",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "some of them had armies"
+        ]
+      },
+      "command": "ask recorder about mercy",
+      "id": "2fm3k3pm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I do not have to be the one"
+        ]
+      },
+      "command": "ask recorder about wrongs",
+      "id": "124dahby",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "hands it back to you"
+        ]
+      },
+      "command": "give scarab to recorder",
+      "id": "br7xjdw9",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3v5zhq97",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A widow's seed corn"
+        ]
+      },
+      "command": "examine roll",
+      "id": "5p9qjos4",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5zadgca1",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "deny speaking",
+      "id": "1ifnmeo9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "deny many words",
+      "id": "433x8mww",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "deny silence",
+      "id": "shu9jo3q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "there is not a lie in it"
+        ]
+      },
+      "command": "deny unfinished business",
+      "id": "44r5ycad",
+      "type": "turn"
+    }
+  ],
+  "id": "opaoawn4",
+  "ordinal": 1,
+  "parent": "39klqzzq"
+}

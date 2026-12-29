@@ -1,0 +1,64 @@
+{
+  "ending": "telegram-torn",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Tell a real spelling from a forged one",
+      "mechanism": "learned-then-used",
+      "solve": "marked",
+      "wrong": [
+        "early",
+        "marksedge",
+        "markvulture"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Prepare the developer and print the plate",
+      "mechanism": "mixing",
+      "solve": "ready",
+      "wrong": [
+        "gravy",
+        "sodafirst"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Use low side light to see fresh tool marks",
+      "mechanism": "light-and-dark",
+      "solve": "raked",
+      "wrong": [
+        "daylight",
+        "flat",
+        "dayledge"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Buy the trial piece without showing why it matters",
+      "mechanism": "trade",
+      "solve": "bought",
+      "wrong": [
+        "nochip",
+        "grab"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Let the Professor find the error himself",
+      "mechanism": "persuasion",
+      "solve": "found",
+      "wrong": [
+        "blurt",
+        "angered",
+        "nobook2"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "dish \u00b7 on emptying",
+      "entry": "F6"
+    }
+  ]
+}

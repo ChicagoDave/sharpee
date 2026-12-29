@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "put waterskins on tall camel",
+      "id": "1yselh5n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something to dig with"
+        ]
+      },
+      "command": "south",
+      "id": "3uhcvckn",
+      "type": "turn"
+    }
+  ],
+  "id": "2xkn0ibd",
+  "ordinal": 2,
+  "parent": "1oa98mwk"
+}

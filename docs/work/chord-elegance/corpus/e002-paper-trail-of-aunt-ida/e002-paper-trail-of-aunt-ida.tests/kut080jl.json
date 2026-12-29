@@ -1,0 +1,159 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "1zphbu3t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "13c84da9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "ONE"
+        ]
+      },
+      "command": "ring gong",
+      "id": "5fv21cjy",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "TWO"
+        ]
+      },
+      "command": "hit gong",
+      "id": "49nt1msp",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "THREE"
+        ]
+      },
+      "command": "ring gong",
+      "id": "ehqdj3oi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "FOUR"
+        ]
+      },
+      "command": "ring gong",
+      "id": "2qko8p6j",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lisbon, Bergen, Smyrna"
+        ],
+        "states": [
+          "the bronze gong is answered"
+        ]
+      },
+      "command": "wait",
+      "id": "34khb1g1",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4igqjft2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A thousand ships"
+        ]
+      },
+      "command": "read yellow card",
+      "id": "5vblyqiv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "laid for dinner"
+        ]
+      },
+      "command": "north",
+      "id": "3rglqcdr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Seven places"
+        ]
+      },
+      "command": "examine table",
+      "id": "5rlw5s3u",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4ryevgj3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "4ktg8wkq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to pell",
+      "id": "4qgi8psm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "aired it"
+        ]
+      },
+      "command": "ask pell about white door",
+      "id": "1fpum2e0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You'd caught her"
+        ],
+        "states": [
+          "the grey card is understood"
+        ]
+      },
+      "command": "ask pell about croquet",
+      "id": "1py64r4a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "because there's seven"
+        ]
+      },
+      "command": "ask pell about table",
+      "id": "21a1j7t5",
+      "type": "turn"
+    }
+  ],
+  "id": "kut080jl",
+  "ordinal": 0,
+  "parent": "1hl44egd"
+}

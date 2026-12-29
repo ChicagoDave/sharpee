@@ -1,0 +1,159 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "makes it a wall"
+        ]
+      },
+      "command": "open safe",
+      "id": "5x7k58ff",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2loegx55",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4wwtynzv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2hp20rjg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "belongs to the ship"
+        ],
+        "states": [
+          "Unit Four is waiting"
+        ]
+      },
+      "command": "east",
+      "id": "3yqcnfbe",
+      "type": "turn"
+    },
+    {
+      "command": "enter tender",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Settle that first"
+        ]
+      },
+      "command": "ask boz about share",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "command": "pull clamp",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "takes people"
+        ]
+      },
+      "command": "west",
+      "id": "1aauxu4y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "will not come back for you"
+        ]
+      },
+      "command": "exit",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing here to step out onto"
+        ]
+      },
+      "command": "exit",
+      "id": "4xrif027",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "r9bbolqo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The clamp bites"
+        ],
+        "states": [
+          "the tender is clamped"
+        ]
+      },
+      "command": "push clamp",
+      "id": "1jry0hba",
+      "type": "turn"
+    },
+    {
+      "command": "exit",
+      "id": "2ztcb8bc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "2twkgnnf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Do you withdraw?"
+        ]
+      },
+      "command": "west",
+      "id": "1fhorg4z",
+      "type": "turn"
+    }
+  ],
+  "id": "4okbzdey",
+  "ordinal": 0,
+  "parent": "2ou7ayyf"
+}

@@ -1,0 +1,84 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "Unit Four is waiting"
+        ]
+      },
+      "command": "tell four to wait",
+      "id": "1pd3kbu6",
+      "type": "turn"
+    },
+    {
+      "command": "tell four to wait",
+      "id": "3loucudi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "does not open that"
+        ]
+      },
+      "command": "tell four to open window",
+      "id": "eosblohl",
+      "type": "turn"
+    },
+    {
+      "command": "talk to four",
+      "id": "14heam5e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It does not lie"
+        ]
+      },
+      "command": "ask four about mate",
+      "id": "4fuyy5i1",
+      "type": "turn"
+    },
+    {
+      "command": "tell four to follow me",
+      "id": "3ap6ft9u",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4tl12dic",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nobody again"
+        ],
+        "states": [
+          "Unit Four is waiting"
+        ]
+      },
+      "command": "take off badge",
+      "id": "5zqxdfbr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "A badge is worn"
+        ]
+      },
+      "command": "north",
+      "id": "uo5bitjt",
+      "type": "turn"
+    }
+  ],
+  "id": "5c8fb102",
+  "ordinal": 1,
+  "parent": "2ou7ayyf"
+}

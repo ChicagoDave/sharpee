@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "a wren in a hedge"
+        ]
+      },
+      "command": "fourth",
+      "id": "65fxsutn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "honey off a spoon"
+        ]
+      },
+      "command": "treble",
+      "id": "1weuvn99",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You've an ear"
+        ],
+        "states": [
+          "Amos Fell is satisfied"
+        ]
+      },
+      "command": "fifth",
+      "id": "3fmc2kdf",
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "2qz58swt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "six pegs and one coat"
+        ]
+      },
+      "command": "up",
+      "id": "2ovnpu1v",
+      "type": "turn"
+    }
+  ],
+  "id": "196y3u2u",
+  "ordinal": 0,
+  "parent": "1z9e71y6"
+}

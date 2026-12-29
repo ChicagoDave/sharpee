@@ -1,0 +1,28 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "If you did it a second time you would mean it."
+        ]
+      },
+      "command": "pull handle",
+      "id": "9fdmny09",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The ship stops for good"
+        ]
+      },
+      "command": "pull handle",
+      "ending": "voyage-ended",
+      "id": "3gh32g5z",
+      "type": "turn"
+    }
+  ],
+  "id": "23c4vg0i",
+  "ordinal": 1,
+  "parent": "1kqtko55"
+}

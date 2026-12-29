@@ -3,7 +3,7 @@
  * are, how `./sharpee` is run, and how a play script and a friction log are read.
  *
  * Public interface: REPO, CORPUS, KINDS, storyFiles, sharpee, sha, compileIr,
- * treeId, readPlay, readFriction, storySource,
+ * treeId, readPlay, readFriction, knownFailures, storySource,
  * storyIdsOfBatch.
  * Owner context: docs/work/chord-elegance (test material; no package uses it).
  */
@@ -221,6 +221,12 @@ export function readFriction(text) {
   });
   for (const one of entries) for (const key of Object.keys(one.fields)) one.fields[key] = one.fields[key].trim();
   return entries;
+}
+
+/** The ids (`K1`, `K2`, …) of the failures listed in confirmed-failures.md. */
+export function knownFailures() {
+  const text = readFileSync(path.resolve(HERE, '../confirmed-failures.md'), 'utf8');
+  return new Set([...text.matchAll(/^\| (K\d+)\b/gm)].map((match) => match[1]));
 }
 
 /**

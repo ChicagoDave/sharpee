@@ -1,0 +1,35 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "3yqcnfbe",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "3dq9oy5p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "three squares"
+        ]
+      },
+      "command": "open safe",
+      "id": "43x3sghs",
+      "type": "turn"
+    }
+  ],
+  "id": "wth73opi",
+  "ordinal": 0,
+  "parent": "1uu5xlvd"
+}

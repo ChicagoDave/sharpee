@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "swears the fifth never stopped"
+        ]
+      },
+      "command": "ask constable about misadventure",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tear this page out"
+        ]
+      },
+      "command": "ask constable about amos",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Yellow gravel"
+        ]
+      },
+      "command": "north",
+      "id": "4taxig9t",
+      "type": "turn"
+    }
+  ],
+  "id": "1qb4frgc",
+  "ordinal": 0,
+  "parent": "1oa98mwk"
+}

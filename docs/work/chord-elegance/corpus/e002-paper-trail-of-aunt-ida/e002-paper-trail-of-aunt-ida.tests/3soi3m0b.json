@@ -1,0 +1,43 @@
+{
+  "cards": [
+    {
+      "command": "goodbye",
+      "id": "13isvp04",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "26lu7eo3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2qv1fltq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to pell",
+      "id": "6kedfuxo",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "64z1ipzc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pell about table",
+      "id": "5tzpqzh6",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3soi3m0b",
+  "ordinal": 2,
+  "parent": "kut080jl"
+}

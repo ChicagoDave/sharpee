@@ -1,0 +1,338 @@
+opening
+  + Hotel Sankt Verena
+> stop clock #clock-stopped
+  + the ticking ends
+  = the board-one clock is halted
+> stop clock
+branch drink
+  > drink tea #drank-it
+    + very bitter
+    ! tea-drunk
+end branch
+branch accuse wrong
+  > west
+  > accuse okafor #wrong-accused
+    + the round begins on time
+    ! wrong-mate
+end branch
+branch amsler unproven
+  > take tea
+  > west
+  > show tea to amsler
+    + glass of cold tea
+  > ask amsler about round
+  > ask amsler about safe
+  > north
+  > tell okafor about poison
+    + I only swap
+  > tell okafor about poison
+  > ask lena about murder
+    + closes the lid
+  > ask lena about father
+    + She does not turn round
+  > x lena
+  > comfort lena
+    + properly this time
+  > tell lena about murder
+    + do you only think it
+  > comfort okafor
+  > ask lena about ilse
+  > south
+  > south
+  > x snow
+  > west
+  > x skis
+  > take wax
+  > east
+  > wait
+  > wait
+  > wait
+  > look
+    + Front Hall
+end branch
+> smell tea
+  + monkshood
+> take tea
+> take official scoresheet
+> x watch
+> north
+> take brandt scoresheet
+branch naked eye
+  > compare brandt scoresheet with official scoresheet #no-lens
+    + You would not swear to it
+end branch
+> take magnifying glass
+> take vas scoresheet
+> compare official scoresheet with vas scoresheet #two-different-hands
+  + Two different people
+> drop vas scoresheet
+> compare official scoresheet with brandt scoresheet #one-hand
+  + Under the glass
+  = the official scoresheet is matched
+> south
+> west
+> ask amsler about key
+> show tea to amsler #key-given
+> north
+> x lena
+> say poison
+> comfort lena #comforted
+> tell lena about poison #copy-given
+> read carbon
+> north
+> follow carbon #no-board
+  + no board to put them on
+branch vault unread
+  > south
+  > south
+  > west
+  > north
+  > down
+    + The Foot of the Stair
+  > east #lost-count
+    + lose count of the arches
+  > north
+    + A Vault
+  > west
+    + The Foot of the Stair
+  > follow carbon
+end branch
+> x plan
+> x game
+> south
+> south
+> west
+> north
+> down
+branch led
+  > follow carbon
+  > follow carbon
+  > follow carbon
+  > follow carbon
+  > follow carbon
+    + ice room
+  > follow carbon
+end branch
+> north
+> east
+> north
+> northeast
+> north #ice-room
+  + The ice room
+  = arbiter.location = vault-f5
+> read letter
+> south
+> southwest
+> south
+> west
+> south
+> up
+> south
+> east
+> up
+> east
+  + balcony
+> west
+> west
+> listen to door 21 #snoring
+branch wrong door
+  > x watch
+  > unlock door 21 with pass key #woke-moser
+    + It takes ten minutes
+  > x watch
+  > open door 21
+  > unlock door 22 with pass key #woke-keel
+    + in the bath
+  > x watch
+end branch
+> listen to door 22 #dripping
+> listen to door 23 #ticking
+> unlock door 23 with pass key #door-23-unlocked
+> open door 23
+> north #in-23
+  + Room 23
+  = arbiter.location = room-23
+> take vial
+> read card
+> south
+> east
+> north
+> x photograph
+branch linen
+  > south
+  > south
+  > x sheets
+end branch
+> south
+> down
+> northwest
+> open safe
+  + three squares
+branch wrong square
+  > turn dial to g7 #wrong-square
+    + runs back to its mark
+  > turn dial to h5
+  > dial H5
+    + runs back
+  > open safe
+  > read register
+  > south
+end branch
+> turn dial to h5
+> turn dial to d1
+> turn dial to g7 #dial-released
+  = the safe dial is released
+> open safe
+> take agreement
+> read agreement
+> southeast
+> east
+> east
+> ask vas about tea #vas-silent
+  + raises one finger
+branch keep trying
+  > talk to vas
+    + raises one finger
+  > ask vas about bishops
+    + raises one finger
+end branch
+> warn vas
+  + raises one finger
+> start clock #vas-moved
+  + Now we can talk
+  = Teodor Vas is free
+branch no proof
+  > drop vial
+  > warn vas #no-proof
+    + something I can hold
+  > start clock
+  > ask vas about ilse
+  > ask vas about 1952
+  > ask vas about roth
+end branch
+branch six strikes
+  > west
+  > west
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #six-struck
+    + one swallow of his tea
+    ! second-game
+end branch
+> ask vas about tea
+> show vial to vas #vas-warned
+  + drink water tonight
+  = Teodor Vas is warned
+branch the kitchen at five
+  > west
+  > west
+  > west
+  > north
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+end branch
+> west
+> west
+> north
+> west
+> ask ilse about roth
+> ask ilse about roth
+> ask ilse about roth
+branch ask her
+  > ask ilse about bar
+  > warn ilse #wrong-warned
+    + wrong person
+  > show vial to ilse
+  > drop vial
+  > accuse ilse
+    + Show me
+end branch
+> show agreement to ilse
+> accuse ilse #accused
+  + lays down her king
+  ! mate

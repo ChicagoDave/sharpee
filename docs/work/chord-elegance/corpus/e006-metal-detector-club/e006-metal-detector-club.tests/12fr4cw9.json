@@ -1,0 +1,91 @@
+{
+  "cards": [
+    {
+      "command": "give trowel to pauline",
+      "id": "5tpl4nhh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "give detector to pauline",
+      "id": "5g9b7dac",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pauline about gwyn",
+      "id": "18k2vm9e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pauline about cup",
+      "id": "22rior13",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pauline about rules",
+      "id": "2x30c6fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pauline about nesta",
+      "id": "68ff34o4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pauline about reverend",
+      "id": "1ytyu2wz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pauline about gates",
+      "id": "634e8d8p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask pauline about tortoise",
+      "id": "54a9z134",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "36s02v7n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "66qr26ws",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2l98rnd9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "say goodbye to pauline",
+      "id": "2miioen3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to pauline",
+      "id": "4kuti1yv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "12fr4cw9",
+  "ordinal": 2,
+  "parent": "3ri129n3"
+}

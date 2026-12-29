@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "command": "put hurdle on mud",
+      "id": "25xyytla",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like porridge"
+        ]
+      },
+      "command": "s",
+      "id": "2cm2wosn",
+      "type": "turn"
+    }
+  ],
+  "id": "26ucsc8r",
+  "ordinal": 4,
+  "parent": "5xpf7qen"
+}

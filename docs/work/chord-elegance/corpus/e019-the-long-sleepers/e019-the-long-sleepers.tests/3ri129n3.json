@@ -1,0 +1,197 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You were promised ten years of nothing",
+          "Waking Room"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "one hook for one coat"
+        ]
+      },
+      "command": "look",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "command": "x hook",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is a hum in the ship. You get up again."
+        ]
+      },
+      "command": "enter pod",
+      "id": "5ur7xn74",
+      "type": "turn"
+    },
+    {
+      "command": "listen",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Watch Corridor"
+        ]
+      },
+      "command": "north",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "command": "x floor",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x bunk",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x shelf",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You take the hand lamp"
+        ]
+      },
+      "command": "take lamp",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "command": "take blanket",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x blanket",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "northwest",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x grille",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x desk",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x list",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The hand is small and careful"
+        ]
+      },
+      "command": "read list",
+      "id": "47669kbt",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a line through it nine years old"
+        ]
+      },
+      "command": "look up lio in list",
+      "id": "4p9l5ede",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no such name on it."
+        ]
+      },
+      "command": "consult list about osei",
+      "id": "4egsfc9y",
+      "type": "turn"
+    },
+    {
+      "command": "consult list about hana",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "consult list about dov",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "consult list about nell",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x marguerite",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "did you look at the list before you looked at the people?"
+        ]
+      },
+      "command": "talk to marguerite",
+      "id": "2qz58swt",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

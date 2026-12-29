@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "things with spines"
+        ]
+      },
+      "command": "east",
+      "id": "2wsvd80k",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bays of compost"
+        ]
+      },
+      "command": "north",
+      "id": "5si8o12v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Clay pots in towers"
+        ]
+      },
+      "command": "west",
+      "id": "4t4pu1bh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Night Garden"
+        ]
+      },
+      "command": "west",
+      "id": "4rdgz97t",
+      "type": "turn"
+    }
+  ],
+  "id": "644gc7ns",
+  "ordinal": 1,
+  "parent": "58e5j2de"
+}

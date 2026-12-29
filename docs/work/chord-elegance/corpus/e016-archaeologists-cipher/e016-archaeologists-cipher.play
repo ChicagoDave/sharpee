@@ -1,0 +1,365 @@
+opening
+  + post rider is in the courtyard
+> look #start
+  + On the drawing table
+> x tracing
+  + the sedge, the vulture and the swallow
+> x swallow
+  + nothing in between
+> take pen
+> mark swallow #early
+  + You could not say why
+> take tracing
+> inventory
+> x purse
+  + 4 piastres
+> south
+  + iron bed
+> read note
+  + somebody will write it for him
+> north
+> east #court
+  + square of hard blue sky
+> talk to girgis
+  + Nobody has it
+> ask girgis about donkey
+  + faster than she looks
+> ask girgis about telegram
+> ask girgis about dunmore
+  + waiting for a joke
+> ask girgis about cheese
+  + I do not read them
+> up
+> x view
+> down
+> north
+> east #study1
+  + arranged around the Professor
+> talk to wick
+  + My dear fellow
+> ask wick about grammar #nobook
+  + page forty
+> x telegram
+> take telegram
+  + he would only write another
+> give purse to wick
+  + You will want that yourself
+> ask wick about tool marks
+  + What marks
+> show tracing to wick
+  + Leave it as it is
+> ask wick about queen
+branch blurted
+  > tell wick about forgery #blurt
+    + You draw, sir. I read.
+    = Professor Aldous Wick is offended
+  > x wick
+    + near the telegram
+  > praise wick #soothe
+    + moustache settles
+    = Professor Aldous Wick is courteous
+  > tell wick about forgery
+  > sorry
+    + moustache settles
+  > tell wick about forgery
+  > tell wick about swallow #sent
+    + very funny letter
+    ! telegram-sent
+end branch
+> west
+> west
+  + onions and cumin
+> take jug
+> take soda
+> west
+> x jug
+branch grit
+  > fill jug from pump
+    + brown with sand
+  > x jug
+  > east
+  > east
+  > south
+  > east
+  > north
+  > pour water into dish #gravy
+    + made gravy
+    = the dish is spoiled
+  > pour pyro
+    + wants emptying
+  > empty dish #rinsed
+    + clean
+    = the dish is clean
+  > pour soda #sodafirst
+    + made gravy
+end branch
+> fill jug
+  + have to say which
+> fill jug from filter jar
+  + It comes up clear
+> take lantern
+> east
+> east
+> south
+> south
+> east
+> north
+> south
+> east
+> north
+> down
+  + except for one corner
+> x corner
+> up
+> south
+> south
+> east #chapel
+  + the king column, the bird column and the wife column
+> x king column
+> x bird column
+> x wife column
+  + Every wife, daughter and goddess
+> mark sedge #marksedge
+  + The king goes first
+> mark vulture #markvulture
+  + face the beginning of the line
+> mark swallow #marked
+  + neat red ring
+  = the tracing is marked
+branch again
+  > mark swallow with pen
+    + would only blur it
+  > mark column
+  > mark wife column
+end branch
+> x tracing
+  + A red ring stands
+> east
+> west
+> west
+> north
+> west
+> west
+> west
+> north
+> south
+> south
+> east #bench
+  + polished by guests
+> talk to mahmoud
+> ask mahmoud about the night
+  + rather not be asked
+> ask mahmoud about the stone
+> ask mahmoud about the night
+  + Ask your own paper
+> give purse to mahmoud
+  + I am not paid for speaking
+> ask mahmoud for key
+  + Show me the reason
+> show tracing to mahmoud #told
+  + with a small light
+  = Reis Mahmoud is unburdened
+> ask mahmoud about dunmore
+> west
+> west #shop
+  + COPY in three languages
+> talk to yusra
+> x chip
+  + no loaf
+> buy chip #nochip
+  + That is not for sale
+> ask yusra about queen
+  + do not know anything
+> take chip #grab
+  + the money goes first
+branch admirer
+  > ask yusra about cheese
+  > praise yusra #admired
+    + My father needed three
+    = Yusra is at-ease
+  > buy chip #bought2
+    + It was only practice
+  > show chip to yusra
+  > ask yusra about dunmore
+end branch
+> buy scarab
+  + You chose the best one
+  = Yusra is at-ease
+> ask yusra about queen
+  + He laughed when he paid me
+> ask yusra about chip
+> buy chip #bought
+  + It was only practice
+  = limestone chip.location = player
+> x purse
+  + 2 piastres
+> north
+> south
+> east
+> north
+> east
+> north
+> east
+> north #dark
+  + porcelain dish
+> look
+> talk to clemence #hurry
+  + Did the Professor send you to hurry me
+branch evasive
+  > ask clemence about wick
+    + Never tell him a thing
+  > ask clemence about water
+  > z #noticed
+  > z
+  > yes #cool
+    + does not take orders
+    = Clemence Hart is cool
+  > ask clemence about stone
+    + I took its picture
+end branch
+> no #warm
+  + Then you may stay
+  = Clemence Hart is friendly
+> ask clemence about soda
+> ask clemence about stone
+  + one small light, very low
+> ask clemence about dunmore
+> x recipe card
+  + The soda LAST
+> develop plate
+> take plate
+> put soda in dish
+  + You could pour it
+> pour water into dish
+> pour sulphite into dish
+> pour pyro into dish
+> pour soda into dish #ready
+  + colour of weak tea
+  = the dish is ready
+> z #p1
+> z
+> z
+> z
+> z
+> z
+> x print #havep
+  + the swallow's tail
+> south
+> south
+  + camp bed
+> x photographs
+> north
+branch impatient
+  > unlock iron door with key
+  > open iron door
+  > east
+  > x stela #daylight
+    + smooth as cream
+    = the stela is smooth
+  > close iron door #dark-mag
+  > look #pitch
+    + dark
+  > light lantern
+  > x stela #flat
+    + smooth and blank
+    = the stela is smooth
+end branch
+branch lecture first
+  > north
+  > z
+  > look
+  > south
+  > west
+  > north
+  > east
+  > show print to wick
+    + On the desk
+  > put print on desk
+  > ask wick about agreement #foundearly
+    + His finger stays where it is
+  > give chip to wick
+  > tell wick about tool marks
+    + What marks
+  > west
+  > south
+  > east
+  > unlock iron door with key
+  > open iron door
+  > east
+  > light lantern
+  > put lantern on ledge
+  > close iron door
+  > x stela #rakedlate
+    + That is a steel chisel
+  > open iron door
+  > west
+  > west
+  > north
+  > east
+  > tell wick about chisel marks #tornlate
+    ! telegram-torn
+end branch
+> unlock iron door with magazine key
+> open iron door
+> east #mag
+  + There is no window
+> light lantern
+> put lantern on ledge
+> x stela #dayledge
+  + smooth as cream
+> close iron door
+> x stela #raked
+  + That is a steel chisel
+  = the stela is raked
+> take stela
+  + eight men and a sledge
+> push stela
+> score
+  + 40 out of 50
+> open door
+> west
+> west
+> north
+> east #study2
+> give chip to wick
+  + I have a paperweight
+> tell wick about tool marks
+  + He is not ready to hear it
+> give print to wick
+  + On the desk
+> ask wick about endings #nobook2
+  + page forty
+> put print on desk
+> x desk
+  + in the middle of it now
+branch angry
+  > show tracing to wick #angered
+    + You draw, sir. I read.
+    = Professor Aldous Wick is offended
+  > ask wick about endings #cooled
+    + not in the humour
+    = Professor Aldous Wick is courteous
+  > show tracing to wick
+  > show tracing to wick #sent2
+    ! telegram-sent
+end branch
+> ask wick about endings #found
+  + His finger stays where it is
+  = Professor Aldous Wick is doubting
+> ask wick about endings
+  + I know about the loaf
+> tell wick about forgery
+  + something more than one slip
+branch marks first
+  > tell wick about tool marks #told-marks
+    + something else from his hand
+    = the stela is reported
+  > give chip to wick #torn2
+    ! telegram-torn
+end branch
+> give chip to wick #haschip
+  + The same slip by the same hand
+> tell wick about tool marks #torn
+  + tears it across
+  = the stela is reported
+  ! telegram-torn

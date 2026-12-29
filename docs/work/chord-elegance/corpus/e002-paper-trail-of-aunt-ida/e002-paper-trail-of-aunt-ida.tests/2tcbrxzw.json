@@ -1,0 +1,78 @@
+{
+  "cards": [
+    {
+      "command": "ask lottie about secrets",
+      "id": "ak8a0ic4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shan't tell you"
+        ]
+      },
+      "command": "no",
+      "id": "304e0ybc",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1fajwtzz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "20fpyxy0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "61rtgn59",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "forty boards"
+        ],
+        "states": [
+          "the loose board is ordinary"
+        ]
+      },
+      "command": "open board",
+      "id": "4nrusruu",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "6lw32e7o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1da5bdnr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "pj17m1yi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "3he29oih",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2tcbrxzw",
+  "ordinal": 1,
+  "parent": "196y3u2u"
+}

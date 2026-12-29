@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the night after we buried him"
+        ]
+      },
+      "command": "show black piece to colm",
+      "id": "1q8orwl8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in the morning I couldn't remember"
+        ]
+      },
+      "command": "wait",
+      "id": "4cxnfw0a",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the one place I'll never look again"
+        ]
+      },
+      "command": "wait",
+      "id": "18lr1ijj",
+      "type": "turn"
+    }
+  ],
+  "id": "1ml01pwu",
+  "ordinal": 1,
+  "parent": "1d4iyrf5"
+}

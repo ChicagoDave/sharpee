@@ -1,0 +1,111 @@
+{
+  "cards": [
+    {
+      "command": "ask lottie about medals",
+      "id": "la3xkjaa",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lottie about bertram",
+      "id": "3qowvrbp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lottie about silas",
+      "id": "4vd5s2gq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lottie about pell",
+      "id": "21g3uzam",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Thon let me"
+        ]
+      },
+      "command": "ask lottie about perry",
+      "id": "1f1xae2l",
+      "type": "turn"
+    },
+    {
+      "command": "ask lottie about ida",
+      "id": "4x70txim",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show white card to lottie",
+      "id": "58d91al6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show key to lottie",
+      "id": "3yi893ge",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I couldn't"
+        ]
+      },
+      "command": "give white card to lottie",
+      "id": "2wgx1x0o",
+      "type": "turn"
+    },
+    {
+      "command": "examine lottie",
+      "id": "4oz6kah4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine her",
+      "id": "58n4p3q8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "frobnicate",
+      "id": "c7u6h96l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "dance",
+      "id": "5rlswjwi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5qstmcj6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine unicorn",
+      "id": "59v7c21m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lottie about whelks",
+      "id": "5hdsc9vr",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1maxa5u2",
+  "ordinal": 3,
+  "parent": "196y3u2u"
+}

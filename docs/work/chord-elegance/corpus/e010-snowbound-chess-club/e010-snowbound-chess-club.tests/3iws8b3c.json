@@ -1,0 +1,191 @@
+{
+  "cards": [
+    {
+      "command": "take tea",
+      "id": "4kon7513",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5xcbc4pp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "glass of cold tea"
+        ]
+      },
+      "command": "show tea to amsler",
+      "id": "52pj14r8",
+      "type": "turn"
+    },
+    {
+      "command": "ask amsler about round",
+      "id": "4hvgc854",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask amsler about safe",
+      "id": "b69rysqz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "173he60g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I only swap"
+        ]
+      },
+      "command": "tell okafor about poison",
+      "id": "18m8fldv",
+      "type": "turn"
+    },
+    {
+      "command": "tell okafor about poison",
+      "id": "505ujkk0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closes the lid"
+        ]
+      },
+      "command": "ask lena about murder",
+      "id": "4smemyet",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "She does not turn round"
+        ]
+      },
+      "command": "ask lena about father",
+      "id": "4s93bfjq",
+      "type": "turn"
+    },
+    {
+      "command": "x lena",
+      "id": "3f9er1sk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "properly this time"
+        ]
+      },
+      "command": "comfort lena",
+      "id": "6bvvceur",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "do you only think it"
+        ]
+      },
+      "command": "tell lena about murder",
+      "id": "17qfp576",
+      "type": "turn"
+    },
+    {
+      "command": "comfort okafor",
+      "id": "27nwe1we",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask lena about ilse",
+      "id": "1wfywduj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1mq6t822",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "20pnkwm6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x snow",
+      "id": "2fypvn9l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "59vxr5bp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "x skis",
+      "id": "tu0bml6m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take wax",
+      "id": "4sk0465c",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5ugvtjrn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "16nyj3lx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3swluwyk",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5rpptf8g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Front Hall"
+        ]
+      },
+      "command": "look",
+      "id": "696he5wn",
+      "type": "turn"
+    }
+  ],
+  "id": "3iws8b3c",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

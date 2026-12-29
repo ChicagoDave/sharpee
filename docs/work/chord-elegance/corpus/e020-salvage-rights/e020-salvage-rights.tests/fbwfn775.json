@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "command": "switch off lamp",
+      "id": "22485c15",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "dark in there"
+        ]
+      },
+      "command": "down",
+      "id": "a0ce54jz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Bunks in tiers"
+        ]
+      },
+      "command": "down",
+      "id": "2rzatqb6",
+      "type": "turn"
+    }
+  ],
+  "id": "fbwfn775",
+  "ordinal": 1,
+  "parent": "awe8z9mw"
+}

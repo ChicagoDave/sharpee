@@ -1,0 +1,124 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "nine days"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "command": "look",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "blue clay"
+        ]
+      },
+      "command": "examine note",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "command": "examine club rules",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine pauline's boots",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine reverend oduya's boots",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "soles are quite smooth"
+        ]
+      },
+      "command": "examine nesta's boots",
+      "id": "5t82y4n7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "bottle top wedged"
+        ]
+      },
+      "command": "examine gwyn's boots",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "do not leave the porch"
+        ]
+      },
+      "command": "take gwyn's boots",
+      "id": "bji6ld5g",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "beeps at a drain"
+        ]
+      },
+      "command": "sweep",
+      "id": "4rb0lgdw",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no cup"
+        ]
+      },
+      "command": "examine case",
+      "id": "1y79amhr",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Subscription paid"
+        ]
+      },
+      "command": "talk to pauline",
+      "id": "1q9m0ion",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "No key without silver"
+        ]
+      },
+      "command": "ask pauline about key",
+      "id": "25a2fwmq",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

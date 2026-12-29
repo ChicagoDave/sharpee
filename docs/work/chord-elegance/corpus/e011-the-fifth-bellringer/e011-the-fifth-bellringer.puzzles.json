@@ -1,0 +1,69 @@
+{
+  "ending": "fifth-rings",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "An ear for bells",
+      "mechanism": "sound",
+      "solve": "an-ear",
+      "wrong": [
+        "wrong-bell"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Ring the change in order",
+      "mechanism": "ordering",
+      "solve": "queens-rung",
+      "wrong": [
+        "clash",
+        "strangers-hands"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "The worn rope",
+      "mechanism": "evidence",
+      "solve": "fibres-taken",
+      "wrong": [
+        "by-daylight"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "The space above the frame",
+      "mechanism": "hidden-thing",
+      "solve": "ladder-up",
+      "wrong": [
+        "no-ladder"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "The captain's certainty",
+      "mechanism": "persuasion",
+      "solve": "amos-doubts",
+      "wrong": [
+        "empty-handed"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "The glove on the clapper",
+      "mechanism": "evidence",
+      "solve": "glove-taken",
+      "wrong": [
+        "unheard-bell"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Percy's ear",
+      "mechanism": "feelings-and-knowledge",
+      "solve": "percys-ear",
+      "wrong": [
+        "mocked"
+      ]
+    }
+  ]
+}

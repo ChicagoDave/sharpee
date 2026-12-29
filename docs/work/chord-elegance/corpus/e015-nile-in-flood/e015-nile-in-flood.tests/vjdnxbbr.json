@@ -1,0 +1,17 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "It was worth more closed"
+        ]
+      },
+      "command": "break seal on commission",
+      "id": "374tapjp",
+      "type": "turn"
+    }
+  ],
+  "id": "vjdnxbbr",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

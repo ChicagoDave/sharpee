@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "families still come"
+        ]
+      },
+      "command": "east",
+      "id": "2z6cuu4x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "pegs and string"
+        ]
+      },
+      "command": "north",
+      "id": "2wbkkg5v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in string"
+        ]
+      },
+      "command": "examine new grave",
+      "id": "1tulrr9f",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Two iron hooks"
+        ]
+      },
+      "command": "east",
+      "id": "64cuert3",
+      "type": "turn"
+    }
+  ],
+  "id": "4eyjtvnf",
+  "ordinal": 1,
+  "parent": "1qb4frgc"
+}

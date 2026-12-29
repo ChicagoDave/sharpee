@@ -1,0 +1,61 @@
+{
+  "cards": [
+    {
+      "command": "ask magda about her apron",
+      "id": "36haypfj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask magda about benny",
+      "id": "20tr1p6l",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask magda about shireen",
+      "id": "5wel9ico",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask magda about curtis",
+      "id": "53mei0u3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask magda about the weather",
+      "id": "3yrk3zh0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask magda about bread",
+      "id": "4sdrrrvr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask her about her apron",
+      "id": "1btnp91v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "talk to magda",
+      "id": "3guxtq8f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine her",
+      "id": "7bv1lvvv",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "1wvk2df6",
+  "ordinal": 2,
+  "parent": "1s4tu2kp"
+}

@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "wait",
+      "id": "1i2n5iyv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5rpdegwq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Go home, girl"
+        ]
+      },
+      "command": "wait",
+      "id": "1nkbsfsk",
+      "type": "turn"
+    }
+  ],
+  "id": "5abwpyd1",
+  "ordinal": 1,
+  "parent": "4zhg2cqp"
+}

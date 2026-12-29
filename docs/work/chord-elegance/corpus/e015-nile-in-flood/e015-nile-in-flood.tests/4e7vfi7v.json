@@ -1,0 +1,67 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "3eutdgwq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "38ghjlcn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4t02jnjj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "69ywq1w4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine well",
+      "id": "5q6hc3w8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1b5izpz8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "ads54cn8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3qoy7am7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "elnmsfyc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine bins",
+      "id": "5i7tiwzb",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4e7vfi7v",
+  "ordinal": 1,
+  "parent": "3r6t1j37"
+}

@@ -1,0 +1,27 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "stays locked until six"
+        ]
+      },
+      "command": "south",
+      "id": "574kky5e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "all quiet"
+        ]
+      },
+      "command": "read shift log",
+      "id": "2rskt67f",
+      "type": "turn"
+    }
+  ],
+  "id": "151tv042",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

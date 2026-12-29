@@ -1,0 +1,47 @@
+{
+  "cards": [
+    {
+      "command": "w",
+      "id": "4xw1ulrb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "4g5ieu4b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "n",
+      "id": "54ehkp1w",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "1l0lb888",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "w",
+      "id": "3k62i045",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'm not taking that"
+        ]
+      },
+      "command": "give dog to orrin",
+      "id": "4vy73ayw",
+      "type": "turn"
+    }
+  ],
+  "id": "xi5uh9zu",
+  "ordinal": 1,
+  "parent": "53oxx7o0"
+}

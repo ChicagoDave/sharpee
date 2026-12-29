@@ -16,12 +16,14 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { CORPUS, KINDS, compileIr, readFriction, sha, sharpee, storyFiles, storyIdsOfBatch, storySource, treeId } from './lib.mjs';
+import { CORPUS, KINDS, compileIr, knownFailures, readFriction, sha, sharpee, storyFiles, storyIdsOfBatch, storySource, treeId } from './lib.mjs';
 
 /** The size every corpus story must reach. */
 export const THRESHOLDS = { rooms: 20, people: 4, objects: 10, puzzles: 5 };
 
 const FRICTION_FIELDS = ['kind', 'topic', 'construct', 'found by', 'wanted', 'first attempt', 'what happened', 'final form', 'cost', 'changed the puzzle'];
+/** What an entry needs when it repeats a failure in confirmed-failures.md. */
+const KNOWN_FIELDS = ['kind', 'topic', 'construct', 'found by', 'first attempt', 'final form'];
 const PRAISE_FIELDS = ['kind', 'topic', 'construct', 'final form'];
 
 /** Every `{kind: 'win'}` phrase key anywhere in the compiled story. */
@@ -154,7 +156,9 @@ export function checkStory(dir, thresholds = THRESHOLDS) {
   if (entries.length === 0) report('friction', 'the friction log has no entries');
   for (const entry of entries) {
     if (!KINDS.includes(entry.fields.kind)) report('friction', `${entry.id}: '${entry.fields.kind}' is not a kind`);
-    const needed = entry.fields.kind === 'read-well' ? PRAISE_FIELDS : FRICTION_FIELDS;
+    const { known } = entry.fields;
+    if (known !== undefined && !knownFailures().has(known)) report('friction', `${entry.id}: '${known}' is not in confirmed-failures.md`);
+    const needed = entry.fields.kind === 'read-well' ? PRAISE_FIELDS : known ? KNOWN_FIELDS : FRICTION_FIELDS;
     needed.filter((field) => !entry.fields[field]).forEach((field) => report('friction', `${entry.id}: no '${field}'`));
   }
   return { id: files.id, counts, problems };

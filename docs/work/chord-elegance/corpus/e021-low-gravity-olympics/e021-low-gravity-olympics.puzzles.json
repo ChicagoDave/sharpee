@@ -1,0 +1,11 @@
+{
+  "ending": "level-race",
+  "puzzles": [
+    { "id": "p1", "title": "Load the belt so a jump lands on the mark", "mechanism": "weight-and-balance", "solve": "ballast-right", "wrong": ["too-light", "too-heavy"] },
+    { "id": "p2", "title": "Find whose tool fits the loosened bolt", "mechanism": "evidence", "solve": "key-fits", "wrong": ["wrench", "square"] },
+    { "id": "p3", "title": "Cross the dome by the roofs", "mechanism": "finding-the-way", "solve": "palm", "wrong": ["sank", "blown"] },
+    { "id": "p4", "title": "Lodge the protest in the exact form", "mechanism": "custom-and-manners", "solve": "upheld", "wrong": ["mags-refuses", "rule-19", "rule-20", "rule-21", "rule-30"] },
+    { "id": "p5", "title": "Be at the line when the gun goes", "mechanism": "timed", "solve": "race", "wrong": ["elsewhere", "no-belt", "no-card", "fell-at-sixth"] }
+  ],
+  "derivedFailures": [{ "label": "ballast belt · after putting", "entry": "F9" }]
+}
