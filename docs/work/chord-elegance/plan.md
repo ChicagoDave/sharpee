@@ -5,6 +5,7 @@
 **Approved**: 2026-12-29, session f393d2: David, "yes, approved, start on Phases 1 to 3", to the plan with the fourteen genres of D14. Work stops at the Phase 3 pilot review.
 **Reviewed**: 2026-12-29, session f393d2, against the references below: no contradiction.
 **Revised**: 2026-12-29, session 185942, after D19 and David's "we're not in a hurry - I want a full examination" (D20). Phases 1 to 5 are unchanged. Phases 6 to 28 are new or moved. David was asked what he meant by "variant stories", with the note that the first reading also approves this revision and starts Phase 6. He answered, session 1a5054: "I actually clarified that several ways, so we covered it". That is read as the first reading and as approval to start Phase 6 (D20). D27 is still his to rule on.
+**Revised**: 2026-12-29, session e84ed0, after David's rulings R9 and R10. He was shown the four changes and answered "yes, change the plan, commit, then the first open trim". D29 holds them. Phases 20 to 22 are rewritten, D27 is settled, and the area phases go on under a stricter rule.
 **Overall scope**: Phases 1 to 5 wrote 43 complete Chord stories, each played to a win, each with a log of where the language got in the way. From Phase 6 on, those stories, the grammar, its change log, the guide and small probe stories are used to examine Chord's syntax form by form: what works, what does not, what is awkward, and what an author who wants a different kind of story is missing. The examination ends in a proposed reduced syntax, written as a complete grammar draft, that is shown line by line to keep every feature built since the language's first design. It is analysis and design. No fixes, no grammar change, and nothing in `packages/` changes.
 **Bounded contexts touched**: N/A — evaluation and design work. Nothing in `packages/` changes; everything this plan writes is under `docs/work/chord-elegance/`.
 **Key domain language**: corpus story, friction entry, natural first attempt, puzzle manifest, reader check, ledger, feature ledger, form, area, verdict, probe story, cross-cutting rule, reduced syntax, paper test.
@@ -17,6 +18,8 @@
 "I want to run a massive elegance test: You will invent 100 stories, each with at least 4 actors; 20 locations; 10 objects, 5 puzzles. You can run any number of these in parallel to be efficient and if we need to run it over multiple sessions."
 
 After Batch B, 2026-12-29: "I don't want fixes - I want to examine the chord syntax, what is working, what is not working, what is awkward, what might be missing for authors to build variant stories - keyword - I want to reduce Chord to the optimal syntax that still provides the features we've developed since June". And, shown a first survey (`syntax-examination.md`): "we're not in a hurry - I want a full examination". How these are read is D20.
+
+On 2026-12-29, after Phase 10: "the goal of this entire exercise is to build stories that collectively implement every Chord feature". And then: "when I said reduce, I meant keep all existing features, but if possible, trim the syntax to the minimum required for an author to use those features - the assumption was that we've been running hard at adding things and I wasn't paying attention to every little detail and now I am". How these are read is D29.
 
 ## How the goal is read (told to David; he may correct it)
 
@@ -132,11 +135,11 @@ Amish life and the Civil War, slavery included, are written with respect and acc
 - **"Variant stories."** Read as stories of different kinds and shapes: genres the corpus has not touched, a story told mostly in conversation, one with several player characters, one in the first person, one where time is the puzzle, and so on. Two other readings are possible: one story that plays in several versions (another player character, another opening, another ending), or text that varies from one playing to the next. Asked on 2026-12-29 (session 1a5054), David said he had already clarified it several ways. His own messages of that day that bear on it are the thirteen genres he added and "every perspective (1st/2nd/3rd person)". So the first reading stands.
 - **"Optimal."** The fewest forms an author has to learn. One way to write each thing, as the grammar log's "one canonical form per concept" already asks. Every form does what its words say, so the compiler refuses what it would otherwise drop. And nothing that read well in the corpus reads worse.
 - **No fixes.** A confirmed failure is evidence of a place where the syntax promises what the platform does not do. None is fixed here.
-- **What happens to the phases.** Phases 1 to 5 stand as written. Batches C, D and E move from Phases 6 to 8 to Phases 20 to 22 and are held (D27). The findings report and the hand-over, Phases 9 and 10 before, become Phases 27 and 28.
+- **What happens to the phases.** Phases 1 to 5 stand as written. Batches C, D and E move from Phases 6 to 8 to Phases 20 to 22 and are held (D27; settled since, see D29). The findings report and the hand-over, Phases 9 and 10 before, become Phases 27 and 28.
 - **When the memory plan comes back.** As planned, Phase 28 hands the pointer back to `docs/work/every-actor-remembers/plan.md`, whose Phase 11 has to finish before that branch lands. The examination will take many sessions. If David would rather finish that Phase 11 and land the memory work first, the pointer goes back to it early, this plan is stamped `**Superseded by**` that plan and stays resumable, and the examination goes on afterwards from where it stopped.
 
 **D21 — Where the examination writes, and what it leaves alone.**
-- Everything it writes goes under `docs/work/chord-elegance/examination/`. The two exceptions are this plan and the findings report, `docs/work/chord-elegance/findings.md`, as before.
+- Everything it writes goes under `docs/work/chord-elegance/examination/`. The two exceptions are this plan and the findings report, `docs/work/chord-elegance/findings.md`, as before. Phases 20 and 21 also write the catalogue, the corpus's new stories, the ledger and the tallies.
 - It never changes `packages/`, `website/`, the repository's stories, or the 43 corpus stories, which stay exactly as written.
 - No grammar change is made. The reduced syntax is a draft that no compiler reads. The grammar log gains no row in this plan: a change gets its row when David approves it for building, in the plan that builds it.
 - No GitHub issue is filed before Phase 28, and then only what David says to file.
@@ -182,7 +185,7 @@ The forms most other areas lean on come first. The ten phases do not depend on o
 - ADR-214's obligation holds: a capability that has a Chord surface today keeps one.
 - The check is made by a tool (`ledger.mjs --walk`, Phase 26), so it is shown and not claimed.
 
-**D27 — Batches C, D and E are held, and what becomes of them is David's choice.**
+**D27 — Batches C, D and E are held, and what becomes of them is David's choice.** Settled on 2026-12-29: about five stories, for the features no story uses (Phases 20 and 21). The rest are not written in this plan. What follows is the choice as it was put.
 - The facts. Five of D14's fourteen genres have no story yet: Amish life, the Civil War, the northern ice, tropical islands and pirates. Science and chemistry has one. None of the thirty other premises is written. New faults are down to about three a story (`batch-b-review.md`).
 - The measured cost. A batch of 19 stories cost about 9.8 million tokens in Batch A and again in Batch B, about 516,000 a story with its reader.
 - The choices:
@@ -192,12 +195,21 @@ The forms most other areas lean on come first. The ten phases do not depend on o
   - (d) Run all 57 now, as first planned. About 29 million tokens.
   - (b) and (c) can go together.
 - Recommended: (b) and (c). Without (b), what is missing for stories of different kinds would rest on no evidence at all for five of the genres David named. A full run in 4.5.0 would mostly meet known faults again. The premises left are best spent testing the reduced syntax once it can be compiled.
-- Until he rules, Phases 20 to 22 stay PENDING and do not start. If he drops them, they are marked ABANDONED with his words. If he cuts them down, Phase 20 is rewritten to his ruling before it starts, and Phases 21 and 22 are marked ABANDONED or carried to the later plan.
+- As it stood until 2026-12-29: until he rules, Phases 20 to 22 stay PENDING and do not start. If he drops them, they are marked ABANDONED with his words. If he cuts them down, Phase 20 is rewritten to his ruling before it starts, and Phases 21 and 22 are marked ABANDONED or carried to the later plan.
 
 **D28 — The examination needs no agents.**
-- Phases 6 to 19 and 23 to 28 are done by the main session. The check on citations that the old Phase 9 gave to a separate agent is a script, `evidence.mjs` (Phase 7).
-- Two places where agents could help are offered to David, not assumed. One is Phase 20, if he chooses (b) or (d); it runs under D10, as Batches A and B did. The other is Phase 25: one agent for each story rewritten on paper, given only the reduced draft and that story, so that the person who designed the syntax is not the one testing it.
+- Phases 6 to 20 and 22 to 28 are done by the main session. The check on citations that the old Phase 9 gave to a separate agent is a script, `evidence.mjs` (Phase 7).
+- Two places where agents could help are offered to David, not assumed. One was the stories of D27. David agreed to them on 2026-12-29, and they are Phase 21, by writers and readers under D10, as Batches A and B were. The other is Phase 25: one agent for each story rewritten on paper, given only the reduced draft and that story, so that the person who designed the syntax is not the one testing it.
 - No measured figure is for a rewrite on paper. The nearest measured figure is a Batch A or Batch B writer, a mean of about 300,000 to 309,000 tokens a story. It is a guide, not a measurement.
+
+**D29 — Every feature stays, and only the syntax is trimmed (David, 2026-12-29, session e84ed0; R9 and R10).** Where this and an earlier decision differ, this one holds.
+- What the platform does for an author is the feature. Having the author write the same thing out by hand does not keep it.
+- A trim is something an author no longer has to write or know in order to use a feature. A verdict of reword, merge or cut has to be one. No new word is proposed as a trim.
+- A form that works badly is noted as left to mend. That is no reason to change its words. That no story used a form is no reason either: it is a gap for Phase 21.
+- Every trim goes to David with its history: who decided the form, when, and what uses it today, in the repository's stories as well as the corpus.
+- The examination never proposes dropping a feature. D26 and Phase 26 record a drop only if David rules one himself.
+- D20's "the compiler refuses what it would otherwise drop" is a fault to mend, and is reported as one.
+- The stories together have to use every feature, each in a turn where it shows. Phase 20 checks it and Phase 21 fills the gaps, before the trimmed syntax is drafted in Phase 24. The draft is then measured against the same table: if every feature has its story, and every story can still be written, nothing was lost.
 
 **D10 — The agents.**
 - Writers and readers are general-purpose agents, run in parallel under David's authorization of 2026-12-29: "You can run any number of these in parallel".
@@ -283,13 +295,13 @@ Phases 1 and 2 do not depend on each other and may run in either order. Phase 3 
 From Phase 6 on (D20):
 - Phases 6 and 7 do not depend on each other. Phase 8 needs Phase 7. Phase 9 needs Phase 8, because it extends Phase 8's tool.
 - The ten area phases, 10 to 19, need Phases 6 to 9, and not one another (D24).
-- Phases 20 to 22 are held for David's ruling (D27). If any of them runs, it runs before Phase 23, so its logs are evidence for the draft.
-- Phase 23 needs the area phases. Phase 24 needs Phase 23, and an answer from David to every question in `rulings.md`, or his word that a question waits.
+- Phase 20 needs the area phases, and Phase 21 needs Phase 20 (D29). Phase 22 is abandoned.
+- Phase 23 needs Phase 21, so that the new stories' logs are evidence for the draft. Phase 24 needs Phase 23, and an answer from David to every question in `rulings.md`, or his word that a question waits.
 - Phases 25 and 26 need Phase 24 and run in that order, because the walk through the ledger takes in what the paper test corrected.
 - Phase 27 needs Phase 26, and Phase 28 needs Phase 27.
 
 **What every area phase delivers (Phases 10 to 19).** Each phase names its area and the matters it has to take in. Beyond those, every area phase delivers the same things:
-- `docs/work/chord-elegance/examination/areas/<area>.md`, with one entry for each form that `forms.json` puts in the area, holding every field of D25, the verdict among them.
+- `docs/work/chord-elegance/examination/areas/<area>.md`, with one entry for each form that `forms.json` puts in the area, holding every field of D25, the verdict among them. The verdict follows D29: a trim gives its history (who decided the form, when, and what uses it today), and what works badly is written as left to mend.
 - A probe under `docs/work/chord-elegance/examination/probes/` (D22) for each form of the area that the census found hardly tried, and wherever a form's behaviour in play is not already shown by the tables of Phases 8 and 9.
 - The area's summary: what works, with its read-well entries; what does not work; what is awkward; what is missing. Each point carries its entry ids and counts.
 - Every friction entry that Phase 7 sorted to the area, cited in the report by its id.
@@ -565,8 +577,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/` (new), `docs/work/chord-elegance/examination/areas/things-and-names.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `things-and-names`. The report is in `docs/work/chord-elegance/examination/areas/things-and-names.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage things-and-names` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/things-and-names.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage things-and-names` listed every form with its verdict and ended "41 forms in things-and-names. 0 problems": 24 kept, 14 reworded, 1 merged, 2 cut (34, 6, 1 and 0 since David's rulings R6, R8 and R10). `evidence.mjs` on the report gave "1 documents, 33 source citations, 48 probe citations, 6 probes played. 0 problems". Six probes were written, which take in the six hardly tried forms of the area. The report was put in front of David at the end of the phase, with the first of its five questions (R4). [verified: `forms.mjs --coverage things-and-names` gave "41 forms in things-and-names. 0 problems", and `evidence.mjs` on the report gave "1 documents, 33 source citations, 48 probe citations, 6 probes played. 0 problems", both exit 0, run by the summary writer 2026-12-29 11:03]
+- **Status**: DONE
 
 ### Phase 11: Clauses and statements — how a story reacts to what happens
 - **Tier**: Large
@@ -574,16 +586,16 @@ From Phase 6 on (D20):
 - **Domain focus**: Clause heads, what a clause binds, and what each statement does in each kind of body
 - **Entry state**: Phases 6 to 9 are DONE. David has seen the report of the area before this one (D23).
 - **Deliverable**: What every area phase delivers (above), for `clauses-and-statements`. The matters it has to take in:
-  - Several statements under one condition, or an "otherwise", which 26 stories logged; and the 456 neighbouring pairs of `… when X` and `… when not X`, and the 241 runs of lines repeating one condition, that the first survey counted. Read against the removal of `if` and `else` on 2026-07-11, and against ADR-289, so that any block form proposed says when its condition is read.
+  - Several statements under one condition, or an "otherwise", which 26 stories logged; and the 456 neighbouring pairs of `… when X` and `… when not X`, and the 241 runs of lines repeating one condition, that the first survey counted. Read against the removal of `if` and `else` on 2026-07-11, and against ADR-289, for what they cost an author. D29 rules out proposing a new block form as a trim, so what is found is put as something missing.
   - The guide's promise that an `on` clause runs before the action commits, against K49 and Phase 9's table of conditions.
   - The confirmed failures about clause bodies: K5, K17, K33, K34, K37, K43, K49, K50, K51, K52, K54, and the others the map puts here.
   - `select` and its arms, `each`, `first time` and the other ordinal blocks, the start and opening blocks (ADR-327, ADR-404), and the acting statement (ADR-329).
-  - The first survey's reductions 1 (one branch) and 2 (any verb in any block).
+  - The first survey's reductions 1 (one branch) and 2 (any verb in any block), each held to D29. The first adds a form, so as it was written it is not a trim.
 - **Files**: `docs/work/chord-elegance/examination/areas/clauses-and-statements.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `clauses-and-statements`. The report is in `docs/work/chord-elegance/examination/areas/clauses-and-statements.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage clauses-and-statements` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/clauses-and-statements.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 12: Conditions — how an author says what is true
 - **Tier**: Large
@@ -725,53 +737,51 @@ From Phase 6 on (D20):
 - **Demonstrated**: 
 - **Status**: PENDING
 
-### Phase 20: Batch C — held for David's ruling (D27)
-- **Tier**: Large
-- **Budget**: 400
-- **Domain focus**: The next nineteen stories in catalogue order, or the smaller set David chooses under D27
-- **Entry state**: Phase 3 is DONE. David has ruled under D27 that this batch runs, and in what form. Until he does, it does not start. If he cuts the batches down, this phase is rewritten to his ruling before it starts. If he drops them, the main session marks it ABANDONED, with his words.
-- **Deliverable**: As in Batch A, for this batch's stories, with the tally in `docs/work/chord-elegance/tallies/batch-c.md` (new).
-- **Files**: `docs/work/chord-elegance/corpus/`, `docs/work/chord-elegance/ledger.md`, `docs/work/chord-elegance/tallies/`
-- **Exit state**: Every story in the batch is DONE, or BLOCKED with its reason. Every DONE story passes the checker.
-- **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs --batch c` reports every DONE story in the batch passing, and the batch's tally is written.
+### Phase 20: The coverage check — a story and a turn for every feature
+- **Tier**: Medium
+- **Budget**: 250
+- **Domain focus**: Which of the 200 features in force the 43 stories use, and where a player can see each one work (D29)
+- **Entry state**: The area phases, 10 to 19, are DONE, so what each form does in play is known.
+- **Deliverable**: `docs/work/chord-elegance/examination/coverage.md` (new) and `docs/work/chord-elegance/tools/coverage.mjs` (new):
+  - One row for each in-force row of the feature ledger: the corpus story that uses it, the line, and the turn of that story's test tree in which it shows. A feature that prints nothing by design, such as a header field, says how else it is seen.
+  - The features with no story, and the features a story uses and nothing in play shows, each in a list of its own. The census of 2026-12-29 gives 22 forms that no corpus story uses, as a first guess.
+  - The tool checks that every in-force row is in the table once, that each cited line holds the feature's form, and that each cited turn prints what is quoted from it. It has fixtures it is known to fail on: a feature left out, a line without the form, and a turn that does not print the words.
+  - The gaps are shared out among five premises for Phase 21, one from each genre that has no story: Amish life, the Civil War, the northern ice, tropical islands and pirates. If five stories cannot hold them, David is given the number first.
+- **Files**: `docs/work/chord-elegance/examination/coverage.md` (new), `docs/work/chord-elegance/tools/coverage.mjs` (new), `docs/work/chord-elegance/tools/coverage.test.mjs` (new), `docs/work/chord-elegance/tools/fixtures/examination/`, `docs/work/chord-elegance/catalogue.json`, `docs/work/chord-elegance/catalogue.md`
+- **Exit state**: Every in-force feature has a row, with a story and a turn, or is on one of the two lists. Every gap is assigned to one of the five premises. David has seen the lists.
+- **Demonstration**: `node docs/work/chord-elegance/tools/coverage.mjs` prints how many features have a story and a turn, how many have none, and no row missing or wrong. `node --test docs/work/chord-elegance/tools/coverage.test.mjs` passes, with each fixture reported.
 - **Demonstrated**: 
 - **Status**: PENDING
 
-### Phase 21: Batch D — held for David's ruling (D27)
+### Phase 21: Five stories for the features no story uses
 - **Tier**: Large
 - **Budget**: 400
-- **Domain focus**: The next nineteen stories in catalogue order
-- **Entry state**: Phase 3 is DONE. David has ruled under D27 that this batch runs. Until he does, it does not start. If he drops it, or cuts the batches down to Phase 20 alone, the main session marks it ABANDONED, with his words, or carries it to the later plan he names.
-- **Deliverable**: As in Batch A, for this batch's stories, with the tally in `docs/work/chord-elegance/tallies/batch-d.md` (new).
-- **Files**: `docs/work/chord-elegance/corpus/`, `docs/work/chord-elegance/ledger.md`, `docs/work/chord-elegance/tallies/`
-- **Exit state**: Every story in the batch is DONE, or BLOCKED with its reason. Every DONE story passes the checker.
-- **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs --batch d` reports every DONE story in the batch passing, and the batch's tally is written.
+- **Domain focus**: The five premises chosen in Phase 20, written in Chord 4.5.0 so that together with the 43 they use every feature
+- **Entry state**: Phase 20 is DONE, and David has seen the gaps and the five premises.
+- **Deliverable**: As in Batch A (Phase 4), for these five stories, by writers and readers under D10. Beyond that, each writer is given the features its story has to use, and each of those has to show in a turn of the story's test tree. A feature that cannot be made to show is logged, and goes to David as a fault. The coverage table is brought up to date, and the tally is in `docs/work/chord-elegance/tallies/coverage-stories.md` (new).
+- **Files**: `docs/work/chord-elegance/corpus/`, `docs/work/chord-elegance/ledger.md`, `docs/work/chord-elegance/tallies/`, `docs/work/chord-elegance/examination/coverage.md`
+- **Exit state**: Every one of the five stories is DONE and passes the checker, or is BLOCKED with its reason. Every in-force feature has a story and a turn, or has been put to David as a fault.
+- **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs` passes for each of the five. `node docs/work/chord-elegance/tools/coverage.mjs` prints no feature without a story but those David has been given as faults.
 - **Demonstrated**: 
 - **Status**: PENDING
 
-### Phase 22: Batch E — held for David's ruling (D27)
-- **Tier**: Large
-- **Budget**: 400
-- **Domain focus**: The last nineteen stories, ending at e100
-- **Entry state**: Phase 3 is DONE. David has ruled under D27 that this batch runs. Until he does, it does not start. If he drops it, or cuts the batches down to Phase 20 alone, the main session marks it ABANDONED, with his words, or carries it to the later plan he names.
-- **Deliverable**: As in Batch A, for this batch's stories, with the tally in `docs/work/chord-elegance/tallies/batch-e.md` (new).
-- **Files**: `docs/work/chord-elegance/corpus/`, `docs/work/chord-elegance/ledger.md`, `docs/work/chord-elegance/tallies/`
-- **Exit state**: Every story in the batch is DONE, or BLOCKED with its reason. Every DONE story passes the checker. The ledger holds 100 rows, none PENDING or WRITING.
-- **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs --batch e` reports every DONE story in the batch passing, and the batch's tally is written.
-- **Demonstrated**: 
-- **Status**: PENDING
+### Phase 22: The other premises — not written in this plan
+- **Tier**: N/A
+- **Domain focus**: The 52 premises that are left when Phase 21 has taken five
+- **Deliverable**: Nothing. David agreed on 2026-12-29 (session e84ed0) to about five stories for the gaps, in place of Batches C, D and E. The premises stay in the catalogue, where a plan that builds the trimmed syntax may take them up as its test (D27, c).
+- **Status**: ABANDONED
 
 ### Phase 23: What is missing for authors who want stories of different kinds
 - **Tier**: Large
 - **Budget**: 400
 - **Domain focus**: What an author who wants a different kind or shape of story cannot write in Chord today, and whether each gap is a missing form or a missing capability
-- **Entry state**: Phases 10 to 19 are DONE. Phases 20 to 22 are DONE, ABANDONED, or carried to a later plan (D27). David has said which reading of "variant stories" he meant (D20).
+- **Entry state**: Phases 10 to 19 are DONE. Phases 20 and 21 are DONE. David has said which reading of "variant stories" he meant (D20).
 - **Deliverable**: `docs/work/chord-elegance/examination/variant-stories.md` (new), opening with the reading of "variant stories" David confirmed or corrected:
   - A table of kinds of story:
     - the fourteen genres of D14, with what each is likely to ask of Chord (the catalogue's own column) and how many corpus stories each has;
     - the genres of the thirty other premises;
     - shapes beyond genre: a story told mostly in conversation; a single room; several player characters; a story told in the first or third person (ADR-243, D15); a story where time is the puzzle (ADR-040, ADR-217); choices instead of a parser (ADR-103); a laid-out page (ADR-354); flashbacks (ADR-319); a story with no score; a story in another language (issue 1044); and any other shape the evidence shows.
-  - For each kind: what it asks of Chord, the forms that carry it today, and what is missing. The evidence is every cannot-be-said entry (180 over the 43 logs, each placed in a kind or under "any story"), the area reports, and any batch run under D27. Each gap is marked as a missing form, a missing platform capability (under ADR-361, every "Chord cannot say this" is a platform request), or decided and not built (an OPEN ADR in `docs/work/chord-elegance/synthesis/known-gaps.md`).
+  - For each kind: what it asks of Chord, the forms that carry it today, and what is missing. The evidence is every cannot-be-said entry (180 over the 43 logs, and those of the five new stories, each placed in a kind or under "any story"), and the area reports. Each gap is marked as a missing form, a missing platform capability (under ADR-361, every "Chord cannot say this" is a platform request), or decided and not built (an OPEN ADR in `docs/work/chord-elegance/synthesis/known-gaps.md`).
   - What David has parked is listed as parked and not planned: stories in several worlds (until 2027), active spirits (issue 1058), author-written extensions (issues 1000 and 1001), and kinds a story would declare for itself.
   - Which gaps the reduced syntax has to leave room for is put to David as questions under D23.
 - **Files**: `docs/work/chord-elegance/examination/variant-stories.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
@@ -788,7 +798,7 @@ From Phase 6 on (D20):
 - **Deliverable**: `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` (new) and `docs/work/chord-elegance/examination/reduced/reduced-syntax.md` (new):
   - The grammar draft is complete, in the notation of `packages/chord/chord.ebnf`. Each production carries a comment naming the verdict or ruling it comes from.
   - The account of it holds:
-    - every change from 4.5.0, form by form: what goes, what merges into what, what is reworded, and anything added because a verdict calls for it, each with its area verdict and David's ruling;
+    - every change from 4.5.0, form by form: what goes, what merges into what, and what is reworded, each with its area verdict and David's ruling;
     - a worked example for each change: the 4.5.0 block from a corpus or repository story, and the same block in the draft, saying turn by turn whatever would play differently;
     - for each change that reverses a recorded decision, the ADR or grammar-log row it reverses;
     - for each change, how an existing story would move to it: by a rule a tool could apply, or by hand (ADR-210);
@@ -829,6 +839,7 @@ From Phase 6 on (D20):
 - **Deliverable**: `docs/work/chord-elegance/examination/reduced/ledger-walk.md` (new):
   - Every in-force row of the feature ledger, with the draft form that carries it and a worked example in the draft, or "dropped", with David's ruling and its date.
   - Each capability that has a Chord surface today is checked to keep one (ADR-214).
+  - Each row is checked against `docs/work/chord-elegance/examination/coverage.md`: the story and turn that show the feature today can still be written in the draft (D29).
   - Any row the walk finds uncarried is either carried by a correction to the draft, recorded with the row that called for it, or put to David under D23. No row is marked dropped without his ruling.
   - The walk, and the draft as corrected, are put in front of David.
 - **Files**: `docs/work/chord-elegance/examination/reduced/ledger-walk.md` (new), `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf`, `docs/work/chord-elegance/examination/reduced/reduced-syntax.md`, `docs/work/chord-elegance/examination/rulings.md`
@@ -865,7 +876,7 @@ From Phase 6 on (D20):
 - **Deliverable**: David's rulings, recorded in `docs/work/chord-elegance/findings.md` and in `docs/work/chord-elegance/examination/rulings.md`, and what follows from them:
   - His rulings on the reduced syntax, as a whole and change by change: approved for building, held, or rejected. And on each fault in Part 2 of the report: file it, add it to an existing issue, drop it, or hold it.
   - Issues are filed with `gh issue create` only for the faults he says to file, each with its Chord code inline. Comments go on the existing issues he names. Each filed number is listed in the report.
-  - If he approves any of the reduced syntax for building, he is asked whether it deserves an ADR. If he says yes, it is written as a DRAFT naming the decisions it would supersede. Building it is a plan of its own, which writes each grammar-log row when he approves that change for building (D21). If he chose (c) under D27, the premises not yet written go to that plan as its test.
+  - If he approves any of the reduced syntax for building, he is asked whether it deserves an ADR. If he says yes, it is written as a DRAFT naming the decisions it would supersede. Building it is a plan of its own, which writes each grammar-log row when he approves that change for building (D21). The premises not yet written go to that plan as its test.
   - `docs/work/chord-elegance/for-every-actor-remembers.md` (new) holds the memory findings for that plan's Phase 11. A line pointing to it goes under that plan's header.
   - After this phase is flipped DONE, three closing steps run, in this order:
     1. `bash ~/.claude/scripts/plan-archive.sh chord-elegance` moves this directory, with the examination, the probes and the corpus, to `docs/work/archive/chord-elegance/`.

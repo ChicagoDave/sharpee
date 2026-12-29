@@ -2,16 +2,18 @@
 
 ## Goals
 - Phase 9 of the Chord elegance plan: find out when a condition is read, how a name is matched, and what arrives when a value is passed.
+- Phase 10: examine the 41 forms for creating, naming and placing things, and put the report in front of David.
+- Change the plan to follow David's rulings on what "reduce" means.
 
 ## Phase Context
 - **Plan**: `docs/work/chord-elegance/plan.md`: examine Chord's syntax form by form and end in a proposed reduced syntax that keeps every feature.
-- **Phase executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large). DONE.
-- **Tool calls used**: 66 / 400 when this summary was written
+- **Phases executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large), and Phase 10, "Things and names — creating things, naming them, and putting them somewhere" (Large). Both DONE.
+- **Tool calls used**: 135 for the session when this was written, over both phases (each has a budget of 400)
 - **Phase outcome**: Completed under budget
 
 ## Completed
 
-### Three more tables
+### Phase 9: three more tables
 `tools/matrix.mjs` now takes `--set conditions`, `--set names` and `--set values`. Each writes small stories, plays them at seed 42 and records what happened. Every pair has an outcome, and every pair that does not do what its words say has a cause.
 
 | Document in `examination/rules/` | Tried | Pairs | Not what the words say |
@@ -20,7 +22,7 @@
 | `names.md` | 37 places, 11 shapes of name | 406 | 47 |
 | `values.md` | 20 ways, 11 values | 206 | 97 |
 
-All three sets were run again for this summary (2026-12-29 10:42): the same counts, exit 0, and identical files.
+All three sets were run again for the first write of this summary (2026-12-29 10:42): the same counts, exit 0, and identical files. The tools have not changed since b0da2b65a.
 
 ### What they show
 Each document ends with its rules (10, 9 and 9), the guide's words where they differ, and what was not tried. The main ones:
@@ -36,31 +38,61 @@ Each document ends with its rules (10, 9 and 9), the guide's words where they di
 - A counter that is passed is read after the body has run, so a later `raise` changes what is printed.
 - Smaller ones: a machine's trigger reads a name with no article as a condition; a hyphen in a `create` line has to be typed by the player; `{number:…}` prints nothing for a value that is no number; a second `with` on `emit` or a trait's settings is not taken, and in two of the five places tried that shows only in play; `raise` and `change` drop what follows their first value.
 
+### Phase 10: the first area report
+`examination/areas/things-and-names.md` covers 41 forms. The verdicts are 34 keep, 6 reword, 1 merge and 0 cut. They were 24, 14, 1 and 2 when the phase closed, and were checked again after R10.
+- **Reword**: `names`, `list-setting`, `singular-plural`, `singular-plural-of`, `proper` and `placement`.
+- **Merge**: `starts in` into `in`.
+- **Cut**: nothing. `attached to` is kept until the replacement that ADR-381 (accepted, not built) decided is built.
+- Six probe stories are in `examination/probes/`: `tn-names`, `tn-where`, `tn-rare`, `tn-common`, `tn-people` and `tn-doors`.
+
+### The plan changed
+David approved the four changes: "yes, change the plan, commit, then the first open trim" (R11).
+- D29 is new: every feature stays, and only the syntax is trimmed. Where an earlier decision differs, D29 holds.
+- D27 is settled. Batches C, D and E are not written.
+- Phase 20 is now a check that every feature in force has a story and a turn where it shows. Phase 21 is five stories for the features that have none. Phase 22 is ABANDONED.
+- Phases 24 and 26 were adjusted to match: the draft adds nothing new, and the walk through the ledger is also checked against the coverage table.
+
 ## Key Decisions
 
-### 1. The three sets have modules of their own
+### 1. What the work is for (R9, R10)
+David: "the goal of this entire exercise is to build stories that collectively implement every Chord feature". And: "when I said reduce, I meant keep all existing features, but if possible, trim the syntax to the minimum required for an author to use those features". So a trim is something an author no longer has to write or know. A form that works badly is noted as left to mend, and its words stay. Every trim goes to him with its history: who decided the form, when, and what uses it.
+
+### 2. Rulings on names and the player (R4 to R8)
+These are rulings on the draft. Nothing is built.
+- **R4**: a list prints the article written on the `create` line, and `proper` goes. This would change ADR-242.
+- **R5**: `a` or `an` means one. After `the`, `some` or no article, a thing or door says `singular` or `plural`. This would change ADR-409.
+- **R6**: `playable` says who may be the player, and the start block says who is. Both stay, as ADR-327 has it.
+- **R7 and R8**: both questions are withdrawn, and `unlisted`, `opens when unlocked` and `closes when switched off` stay as they are.
+
+### 3. Two of the session's own proposals were mistakes
+- It proposed cutting `opens when unlocked`, which ADR-392 D4 decided and which is built. David: "that question is very concerning - that was an older design decision fully implemented".
+- It asked what `unlisted` should mean without telling him that ADR-369 had settled it.
+
+Look up the decision behind a form before proposing to change it. D29 now requires that.
+
+### 4. The three sets have modules of their own
 They are in `matrix-conditions.mjs`, `matrix-names.mjs` and `matrix-values.mjs`, with the table writing they share in `matrix-sheet.mjs`. Their tests are in `matrix-sets.test.mjs`. The plan's deliverable put the fixtures in `matrix.test.mjs`; the phase's Files line was extended to name the new files, and its Demonstrated line says where the tests are.
 
 ## Next Phase
-- **Phase 10**: "Things and names — creating things, naming them, and putting them somewhere". CURRENT, and not started when this was written. It is the first area report.
+- **Phase 11**: "Clauses and statements — how a story reacts to what happens". CURRENT, and not started.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: met. Phases 6 to 9 are DONE.
-- **Start from**: `rules/names.md`. It leaves two things to Phase 10: two things that share a word, and the lists of names and `wears` and `carries`, which it divides among Phases 10, 16 and 18.
-- **To close it**: the report `examination/areas/things-and-names.md` has to have been seen by David.
+- **Entry state**: met. Phases 6 to 9 are DONE, and David has been shown the Phase 10 report.
+- **Before it**: put R12 to David, as he asked ("then the first open trim").
+- **Take care with**: its line about "any block form proposed". Under D29 no new word is proposed as a trim.
 
-David was told the results of the three tables, and answered "commit, then start Phase 10". He did not comment on the tables.
-
-**Waiting on David**:
-1. Should about twelve more stories be written before the reduced syntax is drafted (D27)?
-2. Should Phase 11 of the paused plan, `docs/work/every-actor-remembers/plan.md`, be finished before the examination goes on (D20)?
+**Waiting on David**, one at a time:
+1. R12: should a name work in every place, with or without its article? Recommended: yes.
+2. Should `starts in` be merged into `in`?
+3. Should lists of rooms be written one way?
+4. Should Phase 11 of the paused plan, `docs/work/every-actor-remembers/plan.md`, be finished before the examination goes on (D20)?
 
 ## Open Items
 
 ### Short Term
-- None filed. The plan files no GitHub issue before Phase 28, and then only what David says to file. The faults above are in the three documents and in `examination/matrix/*-causes.json` until then.
+- None filed. The plan files no GitHub issue before Phase 28, and then only what David says to file. The faults above are in the three rules documents, the Phase 10 report and `examination/matrix/*-causes.json` until then.
 
 ### Long Term
-- None filed. Two issues already open are about faults this phase met again: 769 (a `while` on `define phrase` is ignored by a `phrase` statement) and 771 (trait fields). Issue 771 already records two of the faults listed above: a passed value read when the text is printed, and a second `with` on a trait line that is lost. The names and values documents now cite issues 771 and 242 (changed after this summary was written); the faults are new to the friction entries only. Its account of the second `with`, dropped without a word, differs from `values.md`, which has it refused or failing in play.
+- None filed. Two issues already open are about faults this phase met again: 769 (a `while` on `define phrase` is ignored by a `phrase` statement) and 771 (trait fields). Issue 771 already records two of the faults listed above: a passed value read when the text is printed, and a second `with` on a trait line that is lost. The names and values documents now cite issues 771 and 242 (changed after the first write of this summary); the faults are new to the friction entries only. Its account of the second `with`, dropped without a word, differs from `values.md`, which has it refused or failing in play.
 
 ## Files Modified
 
@@ -71,10 +103,13 @@ All under `docs/work/chord-elegance/`:
 - `tools/fixtures/examination/` - new: `matrix-conditions.txt`, `matrix-names.txt`, `matrix-values.txt`
 - `examination/matrix/` - new for each set: templates (`.txt`), `-base.story`, `-causes.json`, `-results.json`
 - `examination/rules/` - new: `conditions.md`, `names.md`, `values.md`
-- `examination/README.md` - the new tables and commands
-- `plan.md` - Phase 9 DONE, Phase 10 CURRENT
+- `examination/areas/things-and-names.md` - new, the Phase 10 report
+- `examination/probes/tn-*/` - new, six probe stories with their scripts and trees
+- `examination/rulings.md` - R4 to R12
+- `examination/README.md` - the new tables and commands, and D29
+- `plan.md` - Phases 9 and 10 DONE, Phase 11 CURRENT, D29, D27, Phases 20 to 22, 24 and 26
 
-Also in the working tree: `docs/context/session-20261229-0937-every-actor-remembers.md`, the last session's summary, to which the session-end hook added its activity log.
+The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change are in the next commit.
 
 ## Notes
 
@@ -82,9 +117,9 @@ Also in the working tree: `docs/context/session-20261229-0937-every-actor-rememb
 
 **Limit of the search for "new"**: a fault is marked new when no friction entry was found that logs it. Another may describe it in other words.
 
-**Session duration**: about 20 minutes to this checkpoint
+**Session duration**: about 40 minutes to this checkpoint
 
-**Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables.
+**Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables. Phase 10 used those tables, the census and six probes.
 
 ---
 
@@ -96,30 +131,35 @@ Also in the working tree: `docs/context/session-20261229-0937-every-actor-rememb
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: none before this write — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
+- **Commits**: b0da2b65a (Phase 9) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
 
 ## Dependency/Prerequisite Check
 
-- **Prerequisites met**: Phase 8's `tools/matrix.mjs`, and the K-numbers and friction entries the causes are matched to
-- **Prerequisites discovered**: None
+- **Prerequisites met**: Phase 8's `tools/matrix.mjs`, and the K-numbers and friction entries the causes are matched to; for Phase 10, the map of forms and the tables of Phases 8 and 9
+- **Prerequisites discovered**: the decision record behind each form has to be read before a change to it is proposed (D29)
 
 ## Architectural Decisions
 
-- None this session
+- No ADR was written or changed.
+- R4 and R5 would change ADR-242 and ADR-409, and R12 would change ADR-369 D3, but only in a later plan that builds them. All three stand until then.
+- ADR-327 D10, ADR-369 (on `unlisted`) and ADR-392 D4 were confirmed.
 
 ## Mutation Audit
 
 - Files with state-changing logic modified: `tools/matrix.mjs` and `tools/matrix-sheet.mjs`, which write the results files and the tables
-- Tests verify actual state mutations (not just events): NO, in part. `matrix-sets.test.mjs` tests that `writeSheet` writes a file and keeps its hand-written part (it calls `writeSheet` twice on one file; passed 2026-12-29 10:42). No test covers the `--set` runs that write the results files.
+- Tests verify actual state mutations (not just events): NO, in part. `matrix-sets.test.mjs` tests that `writeSheet` writes a file and keeps its hand-written part (it calls `writeSheet` twice on one file; passed 2026-12-29 11:02). No test covers the `--set` runs that write the results files.
 - If NO: a test that a `--set` run writes its results file
 
 ## Test Coverage Delta
 
 - Tests added: 9 (counted in `matrix-sets.test.mjs`)
-- Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, 2026-12-29 10:42, after the last change to the tools at 10:39)
+- Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, run again 2026-12-29 11:02, after the last change to the tools at 10:39)
 - Citations: `evidence.mjs` on `examination/rules`, 5 documents, 95 citations, 0 problems, 2026-12-29 10:42
+- Phase 10 report: `forms.mjs --coverage things-and-names`, 41 forms, 0 problems; `evidence.mjs`, 33 source citations, 48 probe citations, 6 probes played, 0 problems; both exit 0, 2026-12-29 11:03
 - Known untested areas: the writing of results files by the `--set` runs
 
 ---
 
 **Progressive update**: checkpoint 2026-12-29 10:43 — first write; Phase 9 done, Phase 10 not started
+
+**Progressive update**: checkpoint 2026-12-29 11:03 — Phase 10 done, R4 to R12 recorded, the plan changed by D29, Phase 11 not started

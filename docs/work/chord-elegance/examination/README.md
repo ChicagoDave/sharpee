@@ -30,15 +30,16 @@ A file that is not there yet has not been made.
 
 These are the plan's decisions D20 to D28, in short. The plan has them in full.
 
-- **What is asked (D20).** The fewest forms an author has to learn, one way to write each thing, every form doing what its words say, and nothing that reads well now reading worse. "Variant stories" are stories of many different kinds.
-- **What this writes (D21).** Only this directory, the plan and `../findings.md`. `packages/`, `website/`, the repository's stories and the 43 corpus stories do not change. No grammar change, no log row, no GitHub issue before Phase 28, and no ADR without asking David.
+- **Every feature stays, and only the syntax is trimmed (D29).** What the platform does for an author is the feature. A trim is something the author no longer has to write or know. What works badly is noted as left to mend. Each trim goes to David with its history.
+- **What is asked (D20).** The fewest forms an author has to learn, one way to write each thing, and nothing that reads well now reading worse. "Variant stories" are stories of many different kinds.
+- **What this writes (D21).** Only this directory, the plan and `../findings.md`; and for Phases 20 and 21 the catalogue, the five new stories, the ledger and the tallies. `packages/`, `website/`, the repository's stories and the 43 corpus stories do not change. No grammar change, no log row, no GitHub issue before Phase 28, and no ADR without asking David.
 - **Probes (D22).** At most five rooms, written by the main session, one directory each with `<id>.story` and `<id>.play`, played through `write-tree.mjs` at seed 42. Output is quoted from that run only.
 - **How David sees it (D23).** Each report goes to him when it is written. A design question goes to him alone, in plain words, with a full code example under each option.
 - **The ten areas (D24).** Things and names; clauses and statements; conditions; states and time; traits and actions; words; places; talking; a person's inner life; the story as a whole. Each form is in exactly one.
 - **A form's entry (D25).** What it is for, what the guide promises, what it does in play, how much it is used, the friction entries about it, what else says the same thing, a verdict (keep, reword, merge, cut), and where its ledger rows go. A row with nowhere to go blocks the cut. A verdict against a recorded decision names the decision.
 - **Keeping every feature (D26).** Every ledger row in force ends in the reduced syntax with an example, or is dropped by a dated ruling of David's. A tool checks it.
-- **Batches C, D and E (D27).** Held until David rules.
-- **Agents (D28).** None, unless David says so for Phase 20 or Phase 25.
+- **More stories (D27, D29).** Phase 20 finds a story and a turn for every feature, and Phase 21 writes about five stories for those that have none.
+- **Agents (D28).** Writers and readers for the stories of Phase 21. None elsewhere, unless David says so for Phase 25.
 
 ## How evidence is written
 
