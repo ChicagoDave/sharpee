@@ -440,6 +440,96 @@ define action testing
 - **Answer**: 2026-12-30, "Yes".
 - **Read as**: it is L227, and the ledger holds 227 features. The same answer closes Phase 18.
 
+## R45 — Kinds of goal, and which of them may use chance
+
+- **Asked**: 2026-12-30, session 79d1b5: when the reason for a goal goes away partway through (K15), does the person stop? The choices were a `while` on the goal's first line, always stopping, or always carrying on.
+- **What comes of it today**: a goal carries on to its last step. `e023` needs its goal to stop, and `e033` needs its goal to carry on. ADR-310 D8 says a goal stops. ADR-145 says it keeps the reading that began it, and also that goals "can be deactivated if conditions change".
+- **On the way**: he answered with kinds of goal in place of a letter. "one is just patrolling, moving from room to room and back or whatever the game allows … we need leeway on patrolling the character to literally jump rooms without any reason"; "a very specific task at that once completed is over and done with and never can be restarted"; and "a character needs to solve a puzzle, acquire objects, or in a more complex goal use emotional tools to push another character towards a desired state". Two more were put to him from the corpus: answering a cue each time it comes (`e026`), and keeping at something while a situation lasts (`e023`). He added the turtle of Enchanter, which acts on the player's behalf.
+- **Then**: "I think all goals need to be deterministic". It was put to him that goals never roll dice, and that random wandering is a habit any goal overrides.
+- **Answer**: 2026-12-30, "Yes, patrol routes would be excluded from determinism. I was thinking the kinds of goals that we give an actor that include a number of commands that we check before we ask the actor to start the goal."
+- **Read as**: the rule against chance is for a goal made of commands that somebody gives a person. Patrolling and wandering may use chance. Whether a person's own goal may was not settled.
+- **Still open**: K15 itself, which now depends on the kind of goal; how each kind is written; and whether the two kinds from the corpus are kinds of their own.
+
+## R46 — The player asks a person to do a list of things
+
+- **Asked**: 2026-12-30, session 79d1b5, after R45, with the turtle.
+- **What comes of it today**: `tod, go east` is not understood, and `tell tod to go east` answers "Tell it where?" (`probes/ws-requests`). Five stories wanted it. ADR-225 decided the comma form and ADR-223 is to receive it. Neither is built.
+- **On the way**: "Maybe it should be request actor instead of order? And then maybe we allow the PC to create an edit a list of commands as a new goal." Then the list is one "that we check before we ask the actor to start the goal", and "I'm not sure how we tell the PC that a goal is nondeterministic".
+- **Proposed**: the person answers in their own voice that they can do it, that they cannot and why, or that they can try and what they are unsure of.
+- **A**: the list is checked against the truth. **B**: it is checked against what the person knows.
+- **Recommended**: B.
+- **Answer**: 2026-12-30, "B".
+- **Read as**: it is a request, which the person may turn down. The player makes a list of commands and can edit it, and it becomes the person's goal. The list is checked against what that person knows before it starts. "I can do that" means as far as they know, so a hidden trap is not given away and may still catch them. This is an addition and not a trim, and needs the platform as well as the grammar. Nothing is built.
+- **Still open**: whether a single request starts at once; how the lines are written; what happens when a step fails on the way; and how fast a person carries out a list.
+
+## R47 — When a requested goal starts, and a clock
+
+- **Asked**: 2026-12-30, session 79d1b5, after R46: whether a single request starts at once and a list waits, or every request waits to be told.
+- **On the way**: "I could see a scenario where the PC has two NPCs start goals in n turns or when the PC shouts or communicates through a radio from another location". So what starts a goal was put to him as a cue: at once, when the player says `begin`, after a time, or on a signal the author names. Then: "I hate turns as a counter - it's one those "IF" fourth wall things, but it's really an author thing...I do want to make sure we include clocks, though they can be defined in any way (1978 Battlestar Gallactica comes to mind)".
+- **What comes of it today**: there is no clock. ADR-040 proposed one and it was not built. `e042` makes one from two counters. Nobody in another room can be spoken to, though one sound can set two people going (`probes/ws-far-talk`).
+- **The form shown**: `define clock ship-time` with `100 centons make a centar`, `each turn takes 2 centons`, `starts at 3 centars and 40 centons` and a `reads` line; and `define clock the-night` with times that have names and no numbers, and `each lasts 12 turns`. A request says `in 10 centons` or `at midnight`.
+- **Answer**: 2026-12-30, "yes".
+- **Read as**: the author names the units or the times and says how long a turn is, and requests, goals, timetables and endings read the clock. The player never hears of turns. With no clock there are no timed requests. An addition and not a trim. Nothing is built, and ADR-325, by which a timer names its turns, was not part of the question.
+- **Told to him and not answered in so many words**: that a request with no cue starts at once, and that the player may use only the signals the author names.
+- **Still open**: speaking to somebody who is elsewhere, by a shout or a radio, which all talking needs.
+
+## R48 — How a person is made to take requests
+
+- **Asked**: 2026-12-30, session 79d1b5, after R47, with Rhea, Dov and two levers that have to be pulled at one moment. The same story with goals the author wrote plays today (`probes/ws-two-levers`).
+- **A**: a goal block, with `active when the player requests it` and `do what the player requested`. **B**: one line, `takes requests, high`.
+- **On the way**: "explain A and B". It was answered that in A the author can put steps of their own before and after the player's, such as coming back to report, and in B cannot.
+- **Recommended**: A.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: a person takes requests by having a goal that holds `do what the player requested`, with a priority like any other. A person with no such goal takes none. Whether they refuse is a clause, `on the player requesting while …`, in the form of R18. A cue may stand before any command in the player's list. Nothing is built.
+- **Shown in the same example and not asked about**: `after anyone pulling`, since a clause today has to name one person; a `signal` line that gives the words for a sound the player may use as a cue; the phrases `request-sure`, `request-doubtful` and `request-impossible`; and the player's `instead`, `forget` and `what will you do?`.
+
+## R49 — When a person's own goal stops partway
+
+- **Asked**: 2026-12-30, session 79d1b5, after R48. It is the question R45 began with (K15), put again with a goal of each of his kinds: Pim's confession, `goal confess, high, once`; Lionel's work on Priya, `goal win-priya-over, medium, repeating while not Priya trusts Lionel Carrow`; and a thief who wanders, and whose goal `stash-the-loot` has the step `move the thief to the Treasure Room`.
+- **What comes of it today**: a goal carries on to its last step. `while` on its first line and `when` on a step are refused. `move the thief to the Treasure Room` in a goal compiles and does nothing, since it is read as his putting himself in the room (`probes/ws-goal-jump`).
+- **Who decided it**: ADR-310 D8 and ADR-145, which do not agree. R42 gave an influence the same `while`.
+- **Answer**: 2026-12-30, "yes, all three read right, record it".
+- **Read as**: `active when` starts a goal, which then carries on to its end, as now. A `while` on the goal's first line makes it last only as long as that is true: it stops partway when it is not, and starts from its first step when it is true again. So a goal that works for a result is `repeating while not` that result. A step may take a `when`. `move <person> to <room>` in a goal puts them there with no way between, and `move to` walks, as now. Wandering stays a trait word, which a goal overrides. No word is added. Nothing is built, and ADR-310 D8 and ADR-145 stand until the plan that builds it.
+- **Settles**: K15, and what R41 left unasked. Answering a cue (`e026`) is `active when`, and keeping at something while it lasts (`e023`) is `while`, so neither needs a form of its own.
+
+## R50 — Speaking to somebody who is elsewhere
+
+- **Asked**: 2026-12-30, session 79d1b5, after R49. He had raised it on the way to R47: "when the PC shouts or communicates through a radio from another location".
+- **What comes of it today**: a person in the next room cannot be spoken to, even through an `audible` exit: "You can't see Tod." (`probes/ws-far-talk`). `e028` and `e033` move the person into the player's room for each call, and the radio of `e029` works only inside the bus.
+- **The form shown**: `shout to tod, pull the lever`, which travels through `audible` exits and needs nothing of the author; and `carries voices to the blue handset` in the block of the red handset.
+- **Answer**: 2026-12-30, "we may expand communication devices, but this is sufficient".
+- **Read as**: yes to both. As shown to him: a shout is heard by whoever is in earshot; a thing that carries voices works both ways while each person has or is beside one end, and only those beside either end hear; and a telephone is the same line on a thing that stays where it is. It serves all talking, and requests with it. More kinds of device may come later. An addition and not a trim. Nothing is built.
+
+## R51 — Paying a score that another thing owns
+
+- **Asked**: 2026-12-30, session 79d1b5, with the Phase 19 report and the green piece of `e005`, whose points are earned in Brite's clause.
+- **What comes of it today**: the plain word is refused (`analysis.unknown-score`), with a suggestion of the same word. `award the high bell's rung` compiles, fails in play and loses the rest of its clause (`probes/ws-award`). 11 stories tried to pay another thing's score.
+- **Who decided it**: David, 2026-07-11 (D12): a score belongs to its owner, so that the goats' `fed` and the rabbits' `fed` are two. Every score in the corpus and in the repository's stories is written so.
+- **A**: always name the owner. **B**: the plain word works when only one thing has that score, and otherwise the owner is named. **C**: as now, with a better message.
+- **Recommended**: B.
+- **Answer**: 2026-12-30, "b".
+- **Read as**: `award fairly-bought` works in any block when one thing alone has a score of that name. When several have, a thing's own comes first, and any other is named with its owner, `award the goats' fed`. It is the rule of R26 for named states. D12 stands: a score still belongs to its owner. Nothing is built.
+
+## R52 — A score on a trait that several things carry
+
+- **Asked**: 2026-12-30, session 79d1b5, after R51, with the five rhyme cards of `e002`.
+- **What comes of it today**: the trait has one score for all its carriers, paid once and counted once in the maximum (K35, `probes/ws-scores`). The guide says that a trait owns "a score every entity composed with it can grant". Four stories met it.
+- **Who decided it**: David, 2026-07-11 (D12) put a score on its owner, a trait among them. Nothing was found there on several carriers.
+- **A**: each thing pays its own. **B**: one for the trait, as now, with the guide put right. **C**: the author says which, with `each`.
+- **Recommended**: A.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: a score on a trait is a score of each thing that carries it. Each pays once, and the maximum counts them all. One prize for a whole set is a score on the story, paid when the set is complete. As told to him, the book's story has two things with `mendable`, worth 5, so its maximum rises by 5 and its ranks need checking when this is built. Nothing is built.
+
+## R53 — Whether the lines under an ending still run
+
+- **Asked**: 2026-12-30, session 79d1b5, after R52, with the doctor of `e007`.
+- **What comes of it today**: every line of the clause runs, those under `win`, `lose` and `kill the player` too (K17, issue 675, `probes/ws-ending`). Three stories met it. More than twenty corpus stories have a line under an ending, and nearly all give it a condition of its own. `e010` has one under `win mate` on purpose.
+- **Who decided it**: nobody. Issue 675 says that there was no ruling.
+- **A**: the clause stops at the ending. **B**: as now, with the guide put right, and Chord Ava may point out a line with no `when` under an ending that has one.
+- **Recommended**: B, since under A such a line would mean "otherwise", which R18 rules out.
+- **Answer**: 2026-12-30, "b".
+- **Read as**: an ending does not stop the clause. Each line says when it applies. The guide's page on endings is to be put right, and so is its example. It settles issue 675 as working as meant; the issue itself is left for Phase 28. Other people who speak or follow after the ending is printed are a fault, and were not part of the question.
+
 ## Waiting
 
 - The memory plan stays paused while the examination goes on (D20). Asked and answered 2026-12-29, session 75dd95: "yes, start Phase 18 and keep the memory plan paused".

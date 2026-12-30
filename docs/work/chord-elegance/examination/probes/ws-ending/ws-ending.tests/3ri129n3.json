@@ -1,0 +1,16 @@
+{
+  "cards": [
+    {
+      "id": "12t0p6p2",
+      "skip": true,
+      "type": "opening"
+    },
+    {
+      "command": "look",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

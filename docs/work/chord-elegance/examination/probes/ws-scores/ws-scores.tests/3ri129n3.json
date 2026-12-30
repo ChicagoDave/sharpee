@@ -1,0 +1,58 @@
+{
+  "cards": [
+    {
+      "id": "12t0p6p2",
+      "skip": true,
+      "type": "opening"
+    },
+    {
+      "command": "score",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "touch high bell",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "score",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "touch low bell",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "score",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push bench",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push bench",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "score",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

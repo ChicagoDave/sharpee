@@ -1,0 +1,7 @@
+## The barn, in a file of its own.
+
+create the Barn
+  a room
+  west to the Hall
+
+  A barn.

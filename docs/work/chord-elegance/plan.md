@@ -735,8 +735,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/whole-story.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `whole-story`. The report is in `docs/work/chord-elegance/examination/areas/whole-story.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage whole-story` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/whole-story.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-30)
+- **Demonstrated**: 2026-12-30, session 79d1b5. `forms.mjs --coverage whole-story`: "21 forms in whole-story. 0 problems". `evidence.mjs` on the report and the rulings: "2 documents, 25 source citations, 38 probe citations, 14 probes played. 0 problems". David answered the report's three questions (R51 to R53) and closed the phase: "COMPLETE". R45 to R50, on goals, requests, clocks and speaking from elsewhere, were ruled in the same session. [verified: `forms.mjs --coverage whole-story` gives 21 forms, 0 problems, and `evidence.mjs` on the report and rulings gives 14 probes played, 0 problems, both re-run by the summary writer 2026-12-30 05:39 CST; David's closing word is as the session reported it]
+- **Status**: DONE
 
 ### Phase 20: The coverage check — a story and a turn for every feature
 - **Tier**: Medium
@@ -752,7 +752,7 @@ From Phase 6 on (D20):
 - **Exit state**: Every in-force feature has a row, with a story and a turn, or is on one of the two lists. Every gap is assigned to one of the five premises. David has seen the lists.
 - **Demonstration**: `node docs/work/chord-elegance/tools/coverage.mjs` prints how many features have a story and a turn, how many have none, and no row missing or wrong. `node --test docs/work/chord-elegance/tools/coverage.test.mjs` passes, with each fixture reported.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-30)
 
 ### Phase 21: Five stories for the features no story uses
 - **Tier**: Large
