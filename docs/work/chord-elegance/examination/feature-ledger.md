@@ -121,12 +121,10 @@ end when
 - Form: `comment-line`, `comment-run`
 - Example:
 ```chord
-
+## Everything below is the winter voice.
 ```
 - Guide: `vocabulary/comments`
 - State: in force
-
-## Everything below is the winter voice.
 
 ### L9 — Several files
 - An author can: split a story over files and have each pasted in where it is named, a pasted file naming others.

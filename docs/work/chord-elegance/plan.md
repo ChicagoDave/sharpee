@@ -751,8 +751,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/coverage.md` (new), `docs/work/chord-elegance/tools/coverage.mjs` (new), `docs/work/chord-elegance/tools/coverage.test.mjs` (new), `docs/work/chord-elegance/tools/fixtures/examination/`, `docs/work/chord-elegance/catalogue.json`, `docs/work/chord-elegance/catalogue.md`
 - **Exit state**: Every in-force feature has a row, with a story and a turn, or is on one of the two lists. Every gap is assigned to one of the five premises. David has seen the lists.
 - **Demonstration**: `node docs/work/chord-elegance/tools/coverage.mjs` prints how many features have a story and a turn, how many have none, and no row missing or wrong. `node --test docs/work/chord-elegance/tools/coverage.test.mjs` passes, with each fixture reported.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-30)
+- **Demonstrated**: 2026-12-30. `node docs/work/chord-elegance/tools/coverage.mjs` prints "201 features in force: 161 with a story and a turn, 7 that print nothing by design, 23 no story uses, 10 used and not seen. 31 stories played" and 0 problems. `node --test docs/work/chord-elegance/tools/*.test.mjs`: 127 pass, 0 fail, `coverage.test.mjs` among them, with each fixture reported by its own rule. The 33 gaps are shared among `e053-snow-school`, `e056-hospital-in-the-church`, `e059-ice-road-sled`, `e068-breadfruit-and-radio` and `e072-ghost-of-the-galleon`. David saw the lists and the premises and said to proceed. [verified: `coverage.mjs` gave the same counts and 0 problems, and `node --test` on the tools gave 127 pass, 0 fail, both run again by the summary writer 2026-12-30 06:02 CST, after the last edit to them; what David saw and said is reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 21: Five stories for the features no story uses
 - **Tier**: Large
@@ -764,7 +764,7 @@ From Phase 6 on (D20):
 - **Exit state**: Every one of the five stories is DONE and passes the checker, or is BLOCKED with its reason. Every in-force feature has a story and a turn, or has been put to David as a fault.
 - **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs` passes for each of the five. `node docs/work/chord-elegance/tools/coverage.mjs` prints no feature without a story but those David has been given as faults.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-30)
 
 ### Phase 22: The other premises — not written in this plan
 - **Tier**: N/A

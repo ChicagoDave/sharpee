@@ -132,3 +132,65 @@ The new faults and the parts of R45 to R48 still open have no issue of their own
 ---
 
 **Progressive update**: checkpoint 2026-12-30 05:40 — Phase 19 closed, with rulings R45 to R53 recorded
+
+## Activity Log (auto-captured)
+```
+[10:11:20] BUILD: Build passed — cd /Users/david/repos/sharpee; npx tsc --noEmit 2>&1 | tail -20
+[10:31:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-goal-jump/ws-goal-jump.play
+[10:31:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-goal-jump/ws-goal-jump.story
+[10:31:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-goal-jump/ws-goal-jump.tests/3ri129n3.json
+[10:31:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-goal-jump/ws-goal-jump.tests/manifest.json
+[10:31:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-requests/ws-requests.play
+[10:31:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-requests/ws-requests.story
+[10:31:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-requests/ws-requests.tests/3ri129n3.json
+[10:31:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-requests/ws-requests.tests/manifest.json
+[10:31:31] EDIT: File edited — docs/work/chord-elegance/examination/rulings.md
+[10:57:09] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[10:57:10] BUILD: Build passed — P=docs/work/chord-elegance/examination/probes/ws-far-talk && mkdir -p $P && cat 
+[10:57:10] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-far-talk/ws-far-talk.story
+[10:57:15] BUILD: Build failed — sed -n 1984,2000p packages/chord/chord.ebnf; grep -n '"play"' -A16 packages/chor
+[10:57:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-far-talk/ws-far-talk.play
+[10:57:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-far-talk/ws-far-talk.tests/3ri129n3.json
+[10:57:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-far-talk/ws-far-talk.tests/manifest.json
+[11:05:00] EDIT: File edited — docs/work/chord-elegance/examination/rulings.md
+[11:05:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-two-levers/ws-two-levers.play
+[11:05:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-two-levers/ws-two-levers.story
+[11:05:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-two-levers/ws-two-levers.tests/3ri129n3.json
+[11:05:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-two-levers/ws-two-levers.tests/manifest.json
+[11:16:07] EDIT: File edited — docs/work/chord-elegance/examination/rulings.md
+[11:17:33] EDIT: File edited — docs/work/chord-elegance/examination/rulings.md
+[11:17:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/inner-life.md
+[11:26:13] EDIT: File edited — docs/work/chord-elegance/examination/rulings.md
+[11:26:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-ending/ws-ending.play
+[11:26:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-ending/ws-ending.story
+[11:26:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-hunger/ws-hunger.play
+[11:26:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-hunger/ws-hunger.story
+[11:26:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-media/ws-media.play
+[11:26:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-media/ws-media.story
+[11:26:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-scores/ws-scores.play
+[11:26:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-scores/ws-scores.story
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-ending/ws-ending.tests/1oa98mwk.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-ending/ws-ending.tests/3ri129n3.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-ending/ws-ending.tests/47lkbfqt.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-ending/ws-ending.tests/manifest.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-hunger/ws-hunger.tests/3ri129n3.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-hunger/ws-hunger.tests/manifest.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-media/ws-media.tests/3ri129n3.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-media/ws-media.tests/manifest.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-scores/ws-scores.tests/3ri129n3.json
+[11:26:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-scores/ws-scores.tests/manifest.json
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-award/ws-award.play
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-award/ws-award.story
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-award/ws-award.tests/3ri129n3.json
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-award/ws-award.tests/manifest.json
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-files/rooms/barn.chord
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-files/ws-files.play
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-files/ws-files.story
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-files/ws-files.tests/3ri129n3.json
+[11:28:21] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/ws-files/ws-files.tests/manifest.json
+[11:29:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/whole-story.md
+[11:38:53] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[11:40:42] EDIT: File changed via Bash — docs/context/session-20261230-0410-every-actor-remembers.md
+[11:41:17] GIT: Git operation — bash $HOME/.claude/scripts/git-commit.sh
+[11:41:23] GIT: Git operation — git push origin every-actor-remembers && git status
+```

@@ -997,7 +997,7 @@ Topics: behavior/conditions, behavior/what-a-clause-can-bind, characters-and-con
 
 ### e053-snow-school — The One-Room School
 
-*amish. a one-room school in a blizzard, 1960s. cosy, brave. Batch c.* The player is the eighteen-year-old teacher. **Told in the second person.**
+*amish. a one-room school in a blizzard, 1960s. cosy, brave. Batch coverage.* The player is the eighteen-year-old teacher. **Told in the second person.**
 
 A blizzard closes in on a schoolhouse with twenty children, one stove and one stranger. The teacher must get everyone through the night.
 
@@ -1054,7 +1054,7 @@ Topics: behavior/topic-tables, characters-and-conversation/conscience, character
 
 ### e056-hospital-in-the-church — The Church at Bethel
 
-*civil-war. a church used as a field hospital, 1864. sombre, compassionate. Batch c.* The player is a volunteer nurse. **Told in the second person.**
+*civil-war. a church used as a field hospital, 1864. sombre, compassionate. Batch coverage.* The player is a volunteer nurse. **Told in the second person.**
 
 Wounded of both armies lie in the same pews. Medicine is short, and one man is under another man's name.
 
@@ -1111,7 +1111,7 @@ Topics: behavior/what-a-clause-can-bind, characters-and-conversation/conscience,
 
 ### e059-ice-road-sled — The Ice Road
 
-*northern-ice. a frozen sea between settlements, imagined north. stark, resourceful. Batch c.* The player is a sled driver. **Told in the second person.**
+*northern-ice. a frozen sea between settlements, imagined north. stark, resourceful. Batch coverage.* The player is a sled driver. **Told in the second person.**
 
 The driver carries fire from the last lit town to one that has gone dark. The ice is moving.
 
@@ -1282,7 +1282,7 @@ Topics: behavior/conditions, characters-and-conversation/conscience, characters-
 
 ### e068-breadfruit-and-radio — Radio Free Lagoon
 
-*tropical-islands. a chain of small islands, 1970s. breezy, political. Batch d.* The player is a volunteer radio announcer. **Told in the second person.**
+*tropical-islands. a chain of small islands, 1970s. breezy, political. Batch coverage.* The player is a volunteer radio announcer. **Told in the second person.**
 
 The island's only radio station runs from a hut. Someone is buying up the beaches, and the announcer can reach everyone, if the transmitter stays up.
 
@@ -1358,7 +1358,7 @@ Topics: characters-and-conversation/conscience, characters-and-conversation/exch
 
 ### e072-ghost-of-the-galleon — The Drowned Crew
 
-*pirates. a sunken galleon and the wreckers' cove, 1740s. spooky, salty. Batch d.* The player is a diver with a brass bell. **Told in the second person.**
+*pirates. a sunken galleon and the wreckers' cove, 1740s. spooky, salty. Batch coverage.* The player is a diver with a brass bell. **Told in the second person.**
 
 The dead crew of the galleon still stand watch, and still think it is the day they sank. They have to be relieved of duty properly.
 

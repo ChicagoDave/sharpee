@@ -21,6 +21,7 @@ Chord's syntax, examined form by form, ending in a proposed reduced syntax that 
 | [`rules/names.md`](rules/names.md) | every place a name is written, in every shape, and whether it finds its thing | Phase 9 |
 | [`rules/values.md`](rules/values.md) | every way a value is passed, and what arrives | Phase 9 |
 | `matrix/` | the templates those five tables are made from, the last run's results, and what each loss is put down to | Phases 8 and 9 |
+| [`coverage.md`](coverage.md) | for every feature, a story and a turn where it shows, or the story of Phase 21 that is to show it | Phase 20 |
 | one report for each area | the examination of that area's forms | Phases 10 to 19 |
 | `probes/<id>/` | small stories written to see what a form does in play | as needed |
 
@@ -68,6 +69,7 @@ Run from the repository root.
 |---|---|
 | `node docs/work/chord-elegance/tools/ledger.mjs` | check the ledger against the grammar log and the grammar |
 | `node docs/work/chord-elegance/tools/ledger.mjs --walk <file> --grammar <file>` | check that a walk of the ledger leaves no feature behind |
+| `node docs/work/chord-elegance/tools/coverage.mjs` | play the stories again and check that every feature has its line and its turn, or is on a list of gaps (about 15 seconds) |
 | `node docs/work/chord-elegance/tools/ebnf.mjs [<file>]` | read a grammar file, count its forms, and report names never defined or never used |
 | `node docs/work/chord-elegance/tools/forms.mjs --check` | check that every production, guide page and friction entry has its one place in the map |
 | `node docs/work/chord-elegance/tools/forms.mjs --census` | count how much each form is used, and write the tables of `census.md` |
