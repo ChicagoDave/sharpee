@@ -204,7 +204,7 @@ The forms most other areas lean on come first. The ten phases do not depend on o
 
 **D29 — Every feature stays, and only the syntax is trimmed (David, 2026-12-29, session e84ed0; R9 and R10).** Where this and an earlier decision differ, this one holds.
 - What the platform does for an author is the feature. Having the author write the same thing out by hand does not keep it.
-- A trim is something an author no longer has to write or know in order to use a feature. A verdict of reword, merge or cut has to be one. No new word is proposed as a trim.
+- A trim is something an author no longer has to write or know in order to use a feature. A verdict of reword, merge or cut has to be one, or a ruling of David's that makes a form friendlier or clearer (R18). The examination proposes no new word as a trim.
 - A form that works badly is noted as left to mend. That is no reason to change its words. That no story used a form is no reason either: it is a gap for Phase 21.
 - Every trim goes to David with its history: who decided the form, when, and what uses it today, in the repository's stories as well as the corpus.
 - The order of what matters is David's (2026-12-29, R18): author-friendly first, then clear, then tight. A form is never argued for because it is shorter, nor against because it takes more lines.
@@ -628,8 +628,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/states-and-time.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `states-and-time`. The report is in `docs/work/chord-elegance/examination/areas/states-and-time.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage states-and-time` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/states-and-time.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage states-and-time` listed every form with its verdict and ended "12 forms in states-and-time. 0 problems": 9 kept, and 3 with something to put to David (since settled by R21 to R24: 9 kept, 3 reworded). `evidence.mjs` on the report gave "1 documents, 8 source citations, 15 probe citations, 2 probes played. 0 problems". Two probes were written, which take in the hardly tried form `chapter-asks`. The report was put in front of David at the end of the phase, with the first question (R21). [verified: `forms.mjs --coverage states-and-time` 12 forms, 0 problems, and `evidence.mjs` on the report 8 source citations, 15 probe citations, 2 probes played, 0 problems, both run again 2026-12-29 19:01]
+- **Status**: DONE
 
 ### Phase 14: Traits and actions — how a story adds verbs and shared behaviour
 - **Tier**: Large
@@ -647,7 +647,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `traits-and-actions`. The report is in `docs/work/chord-elegance/examination/areas/traits-and-actions.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage traits-and-actions` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/traits-and-actions.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 15: Words — where the story's text lives and how it varies
 - **Tier**: Large
@@ -799,7 +799,7 @@ From Phase 6 on (D20):
 - **Deliverable**: `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` (new) and `docs/work/chord-elegance/examination/reduced/reduced-syntax.md` (new):
   - The grammar draft is complete, in the notation of `packages/chord/chord.ebnf`. Each production carries a comment naming the verdict or ruling it comes from.
   - The account of it holds:
-    - every change from 4.5.0, form by form: what goes, what merges into what, and what is reworded, each with its area verdict and David's ruling;
+    - every change from 4.5.0, form by form: what goes, what merges into what, what is reworded, and what David's rulings add (a named `states` line, a stage's length, asking a machine its state, an action's default responses, an indented route), each with its area verdict and David's ruling;
     - a worked example for each change: the 4.5.0 block from a corpus or repository story, and the same block in the draft, saying turn by turn whatever would play differently;
     - for each change that reverses a recorded decision, the ADR or grammar-log row it reverses;
     - for each change, how an existing story would move to it: by a rule a tool could apply, or by hand (ADR-210);

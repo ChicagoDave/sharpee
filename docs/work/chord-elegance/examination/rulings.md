@@ -220,6 +220,46 @@ define action testing
 - **Answer**: 2026-12-29, "yes to are, and keep is working beside it".
 - **Read as**: a thing marked `plural` takes `are` wherever a condition takes `is`, and `is` still works for it. No story has to change.
 
+## R21 — Whether each `states:` line is a fact of its own
+
+- **Asked**: 2026-12-29, session e84ed0, with the Phase 13 report.
+- **What an author writes**: two `states:` lines for two facts about Rook, `easy, angry` and `unsure, convinced`.
+- **What comes of it today**: it compiles, and the two become one list. Rook begins `easy` and not `unsure`, and once he is `convinced` he is neither `easy` nor `angry`. `probes/st-states` plays it. The same goes for a thing's own states beside a trait's (K1), and for the story's.
+- **Who decided it**: no record of a ruling that a thing has one list was found. The log's row D8 of 2026-07-11 gives every thing with a trait that trait's states, beside its own. `states:` came in with the first design, and the rulings of 2026-07-11 are about their order and their names.
+- **What uses it**: 394 lines in the corpus. Eleven stories wanted two facts and gave one up, kept it as a number, or made a word for each pair.
+- **Recommended**: yes.
+- **Answer**: 2026-12-29, "yes, each states line is its own fact though maybe we should let the author name the group?" And then, shown `temper states, reversible: easy, angry` with `Rook's temper is angry`, `change Rook's temper to easy` and `select on Rook's temper`: "temper states reads right, and require names for two or more".
+- **Read as**: a thing may have several `states` lines, and each is a fact of its own. One line needs no name. With two or more, each is named: `temper states: easy, angry`. The name is how the fact is asked about, changed and selected on, and the bare word still works where only one group has it. It holds for a person, a thing, a trait and the story.
+- **Left open**: whether a thing's one `states` line and its trait's one line are two that need names. To be asked with Phase 14, which has traits.
+
+## R22 — How a long wait is written
+
+- **Asked**: 2026-12-29, session e84ed0, after R21, with `define timer final-call` of `e021-low-gravity-olympics`, whose twenty turns are named `twenty` down to `one`.
+- **Proposed**: a name is a stage, and says how long it lasts: `first-call for 5 turns`. A name with no `for` is one turn, as now.
+- **Who decided today's form**: David, 2026-08-23 (ADR-325 D3): a story never says a number about a timer.
+- **What uses it**: 44 timers in the corpus, with 238 named turns, of which 73 have a line to say. Fifteen stories met it.
+- **Answer**: 2026-12-29, "yes - the enumerated list is just bad design".
+- **Read as**: as proposed. The timer still does the counting, and the names still carry the meaning.
+
+## R23 — Whether a machine can be asked what state it is in
+
+- **Asked**: 2026-12-29, session e84ed0, after R22, with `the start sequence` of `e020-salvage-rights`.
+- **What comes of it today**: nothing outside a machine can ask. Thirteen stories copied its state onto a thing.
+- **Who decided it**: no ruling against it was found. ADR-119 and ADR-377 do not speak of reading one from a condition. A timer can be asked, and so can a vehicle's own machine.
+- **Recommended**: yes.
+- **Answer**: 2026-12-29, "yes, let an author ask a machine its state".
+- **Read as**: a machine is asked by its name, `while the start sequence is flowing`, wherever a condition may stand.
+
+## R24 — What to do about a state that means "not yet"
+
+- **Asked**: 2026-12-29, session e84ed0, after R23: whether `states: undug, dug` should be allowed. Twelve stories were refused such a pair and chose a word to get past the rule, among them `resting`, `dusty`, `alone` and `officious`.
+- **Who decided the rule**: David, 2026-07-11 (D9): "a state names what the thing IS, never the absence of another state".
+- **Answer**: 2026-12-29, "undug is not a word".
+- **Asked next**: whether a line `can become dug` would save the author from naming the absence.
+- **Answer**: 2026-12-29, "technically we don't care. I would personally use excavate which reads cleaner, but this is a line we might want leave to the author".
+- **Read as**: what a state is called is the author's choice. The compiler no longer refuses a pair for being a word and its opposite (`analysis.negated-state`), so `states: unexcavated, excavated` compiles. No new line is added. The refusals of `true`, `false`, `yes`, `no` and of pairs the platform keeps, such as `open` and `closed`, were not part of the question and stay. He was told of this reading when it was recorded.
+
 ## Waiting
 
+- Whether a thing's own `states` line and its trait's need names (R21), to be asked in Phase 14.
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).

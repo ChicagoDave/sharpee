@@ -7,11 +7,12 @@
 - Get David's answer to every question of the Phase 10 area.
 - Phase 11: examine the 27 forms for clauses and statements, and put the report in front of David.
 - Phase 12: examine the 15 forms for conditions, put the report in front of David, and get his answer to each of its questions.
+- Phase 13: examine the 12 forms for states and time, put the report in front of David, and get his answer to each of its questions.
 
 ## Phase Context
 - **Plan**: `docs/work/chord-elegance/plan.md`: examine Chord's syntax form by form and end in a proposed reduced syntax that keeps every feature.
-- **Phases executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large), and Phase 10, "Things and names — creating things, naming them, and putting them somewhere" (Large), and Phase 11, "Clauses and statements — how a story reacts to what happens" (Large), and Phase 12, "Conditions — how an author says what is true" (Large). All four DONE.
-- **Tool calls used**: 231 for the session when this was written, over the four phases (each has a budget of 400)
+- **Phases executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large), and Phase 10, "Things and names — creating things, naming them, and putting them somewhere" (Large), and Phase 11, "Clauses and statements — how a story reacts to what happens" (Large), and Phase 12, "Conditions — how an author says what is true" (Large), and Phase 13, "States and time — how a thing changes and how time passes" (Large). All five DONE.
+- **Tool calls used**: 262 for the session when this was written, over the five phases (each has a budget of 400)
 - **Phase outcome**: Completed under budget
 - **Out-of-scope changes**: the flip of Phase 11 reported one:
   - `out of scope: docs/work/chord-elegance/examination/areas/things-and-names.md`. This is the Phase 10 report, changed to record David's rulings; it landed in ed2761c74.
@@ -66,6 +67,14 @@ Each document ends with its rules (10, 9 and 9), the guide's words where they di
 - **Noted as left to mend**: after `or`, a `must` line is dropped without a word (K29); in a story action `refuse when` is tried before every `must`, whatever order they stand in (K47); two conditions that cannot both hold are often not seen to exclude each other.
 - **Noted as missing, not proposed**: counting what a condition holds for, comparing two counters everywhere, adding up, and a refusal that also changes something. Several lines under one condition are still missing in a body that is not a clause; in a clause, R18 gives them.
 
+### Phase 13: the fourth area report
+`examination/areas/states-and-time.md` covers 12 forms. The verdicts are 9 keep and 3 reword, with 0 merge and 0 cut. David has answered all of its questions (R21 to R24).
+- **Reword**: `states` (R21, R24), `timer` (R22) and `machine` (R23).
+- Two probe stories are in `examination/probes/`: `st-states` and `st-time`.
+- **Withdrawn from the first survey**: its reductions 3 (machines and chapters go) and 4 (`define timer` goes). Each of the three is a feature.
+- **Noted as left to mend**: a change back to an earlier state that only play can reach shows the player a failed rule; no guide page teaches counters; `1 turn later` is refused in a sequence; K6, K7, K36 and K55.
+- **Noted as missing, not proposed**: asking whether a thing has got as far as a state, a step that comes round again, moving time on by several turns, and a word for a timer that is running.
+
 ### The plan changed
 David approved the four changes: "yes, change the plan, commit, then the first open trim" (R11).
 - D29 is new: every feature stays, and only the syntax is trimmed. Where an earlier decision differs, D29 holds.
@@ -107,23 +116,30 @@ These are rulings on the draft, and nothing is built. The full record, in David'
 
 **Set aside by David on the way**, so not to be proposed again: a shorter `must` line (`the coin must be here, otherwise refuse no-coin`), a last clause with no situation, `otherwise`, `anything else`, and a block for "a thing with no answer".
 
-### 6. Whose work this is
+### 6. Rulings on states and time (R21 to R24)
+These are rulings on the draft, and nothing is built.
+- **R21**: each `states` line is a fact of its own. One line needs no name; with two or more, each is named: `temper states: easy, angry`. The name is David's idea, and is how the fact is asked about, changed and selected on. Today two lines compile into one list, and one fact wipes out the other.
+- **R22**: a timer's name is a stage and says how long it lasts: `first-call for 5 turns`. A name with no `for` is one turn, as now. David: "the enumerated list is just bad design". This would change ADR-325 D3, his ruling of 2026-08-23.
+- **R23**: a machine can be asked what state it is in, by its name: `while the start sequence is flowing`.
+- **R24**: what a state is called is the author's choice, so the compiler no longer refuses a word and its opposite (`analysis.negated-state` goes). The refusals of `true`, `false`, `yes`, `no` and of pairs the platform keeps, such as `open` and `closed`, stay. This would change his ruling of 2026-07-11 (D9). The session's proposal of a new line, `can become dug`, was set aside.
+
+### 7. Whose work this is
 David, today: "Claude is a code gen tool, but not a designer or author of anything". It is a standing rule: no commit carries a Claude co-author line. The designs and rulings here are David's; the session's part is drafts, checks and proposals. ed2761c74 was amended to take the lines out. b0da2b65a and 8c840f757 still have one, and neither is pushed.
 
-### 7. Two of the session's own proposals were mistakes
+### 8. Two of the session's own proposals were mistakes
 - It proposed cutting `opens when unlocked`, which ADR-392 D4 decided and which is built. David: "that question is very concerning - that was an older design decision fully implemented".
 - It asked what `unlisted` should mean without telling him that ADR-369 had settled it.
 
 Look up the decision behind a form before proposing to change it. D29 now requires that.
 
-### 8. The three sets have modules of their own
+### 9. The three sets have modules of their own
 They are in `matrix-conditions.mjs`, `matrix-names.mjs` and `matrix-values.mjs`, with the table writing they share in `matrix-sheet.mjs`. Their tests are in `matrix-sets.test.mjs`. The plan's deliverable put the fixtures in `matrix.test.mjs`; the phase's Files line was extended to name the new files, and its Demonstrated line says where the tests are.
 
 ## Next Phase
-- **Phase 13**: "States and time — how a thing changes and how time passes": states, counters, machines, timers, sequences, chapters and every-turn clauses. CURRENT, and not started.
+- **Phase 14**: "Traits and actions — how a story adds verbs and shared behaviour": traits and their data, story actions and their grammar lines, and how a thing answers a verb. CURRENT, and not started.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: met. Phases 6 to 9 are DONE, and David has been shown the Phase 12 report.
-- **Take care with**: timers whose length is a list of made-up names. Read that against ADR-325 and David's ruling of 2026-08-23 that counted turns belong to named timers, before anything is put to him. Judge every form by his order: author-friendly, then clear, then tight.
+- **Entry state**: met. Phases 6 to 9 are DONE, and David has been shown the Phase 13 report.
+- **Start from**: R16 (a thing answers the story's own verb in its own block), R18 (one clause for each situation) and R19 (default responses in the action's definition). They already settle part of the area.
 
 **Waiting on David**:
 - Whether Phase 11 of the paused plan, `docs/work/every-actor-remembers/plan.md`, is finished before the examination goes on (D20).
@@ -132,7 +148,7 @@ They are in `matrix-conditions.mjs`, `matrix-names.mjs` and `matrix-values.mjs`,
 ## Open Items
 
 ### Short Term
-- None filed. The plan files no GitHub issue before Phase 28, and then only what David says to file. The faults above are in the three rules documents, the Phase 10, 11 and 12 reports and `examination/matrix/*-causes.json` until then.
+- None filed. The plan files no GitHub issue before Phase 28, and then only what David says to file. The faults above are in the three rules documents, the Phase 10 to 13 reports and `examination/matrix/*-causes.json` until then.
 
 ### Long Term
 - None filed. Two issues already open are about faults this phase met again: 769 (a `while` on `define phrase` is ignored by a `phrase` statement) and 771 (trait fields). Issue 771 already records two of the faults listed above: a passed value read when the text is printed, and a second `with` on a trait line that is lost. The names and values documents now cite issues 771 and 242 (changed after the first write of this summary); the faults are new to the friction entries only. Its account of the second `with`, dropped without a word, differs from `values.md`, which has it refused or failing in play.
@@ -152,21 +168,27 @@ All under `docs/work/chord-elegance/`:
 - `examination/probes/cl-*/` - new, four probe stories with their scripts and trees
 - `examination/areas/conditions.md` - new, the Phase 12 report
 - `examination/probes/cn-*/` - new, two probe stories with their scripts and trees
-- `examination/rulings.md` - R4 to R20
+- `examination/areas/states-and-time.md` - new, the Phase 13 report
+- `examination/probes/st-*/` - new, two probe stories with their scripts and trees
+- `examination/rulings.md` - R4 to R24
 - `examination/README.md` - the new tables and commands, and D29
-- `plan.md` - Phases 9 to 12 DONE, Phase 13 CURRENT, D29 with David's order, D27, Phases 20 to 22, 24 and 26
+- `plan.md` - Phases 9 to 13 DONE, Phase 14 CURRENT, D29 with David's order, D27, Phases 20 to 22, 24 and 26
 
-The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change landed in 8c840f757. R12 to R14 and the changes they made to the Phase 10 report landed in ed2761c74. The Phase 11 report, its four probes, R15 and R16 landed in 1009643e6. The Phase 12 report, its two probes, R17 to R20 and the plan's changes are staged by the next commit.
+The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change landed in 8c840f757. R12 to R14 and the changes they made to the Phase 10 report landed in ed2761c74. The Phase 11 report, its four probes, R15 and R16 landed in 1009643e6. The Phase 12 report, its two probes, and R17 to R20 landed in aa58f5207. The Phase 13 report, its two probes, R21 to R24 and the plan's changes are staged by the next commit.
 
 ## Notes
 
 **Not run**: the platform's test suites. Nothing in `packages/` or `website/` changed.
 
+**Disagreements found when this summary was written, and fixed before the commit**: the Phase 13 report's counts and wording no longer disagree with each other; D29 now lets a reword or merge rest on a ruling of David's that makes a form friendlier or clearer (R18); and Phase 24's list of changes has a place again for what David's rulings add, R21 to R23 among them.
+
+**Left open by R21**: whether a thing with one `states` line and a trait with one of its own counts as two lines that need names. It is recorded in `examination/rulings.md` under "Waiting", to be asked in Phase 14.
+
 **Limit of the search for "new"**: a fault is marked new when no friction entry was found that logs it. Another may describe it in other words.
 
-**Session duration**: about 40 minutes to the second checkpoint at 11:03; the third was at 17:53, the fourth at 18:09 and this one at 18:38
+**Session duration**: about 40 minutes to the second checkpoint at 11:03; the third was at 17:53, the fourth at 18:09, the fifth at 18:38 and this one at 19:01
 
-**Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables. Phases 10 to 12 used those tables, the census and twelve probes.
+**Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables. Phases 10 to 13 used those tables, the census and fourteen probes.
 
 ---
 
@@ -178,17 +200,17 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: b0da2b65a (Phase 9), 8c840f757 (Phase 10 and the plan change), ed2761c74 (R12 to R14), 1009643e6 (Phase 11) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
+- **Commits**: b0da2b65a (Phase 9), 8c840f757 (Phase 10 and the plan change), ed2761c74 (R12 to R14), 1009643e6 (Phase 11), aa58f5207 (Phase 12) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
 
 ## Dependency/Prerequisite Check
 
-- **Prerequisites met**: Phase 8's `tools/matrix.mjs`, and the K-numbers and friction entries the causes are matched to; for Phases 10 to 12, the map of forms and the tables of Phases 8 and 9
+- **Prerequisites met**: Phase 8's `tools/matrix.mjs`, and the K-numbers and friction entries the causes are matched to; for Phases 10 to 13, the map of forms and the tables of Phases 8 and 9
 - **Prerequisites discovered**: the decision record behind each form has to be read before a change to it is proposed (D29)
 
 ## Architectural Decisions
 
 - No ADR was written or changed.
-- R4 and R5 would change ADR-242 and ADR-409, R12 would change ADR-369 D3, R14 would change the bracketed list that came with ADR-215, R15 would change ADR-372 D1 and R16 would change ADR-394 D9, and R17 to R20 would change the grammar-log rows for `must`, `refuse when` and story actions, but only in a later plan that builds them. All stand until then.
+- R4 and R5 would change ADR-242 and ADR-409, R12 would change ADR-369 D3, R14 would change the bracketed list that came with ADR-215, R15 would change ADR-372 D1 and R16 would change ADR-394 D9, and R17 to R20 would change the grammar-log rows for `must`, `refuse when` and story actions, R22 would change ADR-325 D3, and R24 the ruling of 2026-07-11 on state names (D9), but only in a later plan that builds them. All stand until then.
 - ADR-327 D10, ADR-369 (on `unlisted`) and ADR-392 D4 were confirmed.
 
 ## Mutation Audit
@@ -200,11 +222,12 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 ## Test Coverage Delta
 
 - Tests added: 9 (counted in `matrix-sets.test.mjs`)
-- Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, run again 2026-12-29 18:38, after the last change to the tools at 10:39)
+- Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, run again 2026-12-29 19:01, after the last change to the tools at 10:39)
 - Citations: `evidence.mjs` on `examination/rules`, 5 documents, 95 citations, 0 problems, 2026-12-29 10:42
 - Phase 10 report: `forms.mjs --coverage things-and-names`, 41 forms, 0 problems; `evidence.mjs`, 33 source citations, 48 probe citations, 6 probes played, 0 problems; run again 2026-12-29 17:53 after R12 to R14 were folded in, with the same counts
 - Phase 11 report: `forms.mjs --coverage clauses-and-statements`, 27 forms, 0 problems; `evidence.mjs`, 24 source citations, 27 probe citations, 4 probes played, 0 problems; run 2026-12-29 18:08
 - Phase 12 report: `forms.mjs --coverage conditions`, 15 forms, 0 problems; `evidence.mjs`, 10 source citations, 20 probe citations, 2 probes played, 0 problems; run 2026-12-29 18:38
+- Phase 13 report: `forms.mjs --coverage states-and-time`, 12 forms, 0 problems; `evidence.mjs`, 8 source citations, 15 probe citations, 2 probes played, 0 problems; run 2026-12-29 19:01
 - Known untested areas: the writing of results files by the `--set` runs
 
 ---
@@ -218,3 +241,5 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 **Progressive update**: checkpoint 2026-12-29 18:09 — Phase 11 done, R15 and R16 recorded, the co-author rule recorded, Phase 12 not started
 
 **Progressive update**: checkpoint 2026-12-29 18:38 — Phase 12 done, R17 to R20 and David's order recorded, Phase 13 not started
+
+**Progressive update**: checkpoint 2026-12-29 19:01 — Phase 13 done, R21 to R24 recorded, Phase 14 not started
