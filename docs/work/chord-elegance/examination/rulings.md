@@ -230,7 +230,7 @@ define action testing
 - **Recommended**: yes.
 - **Answer**: 2026-12-29, "yes, each states line is its own fact though maybe we should let the author name the group?" And then, shown `temper states, reversible: easy, angry` with `Rook's temper is angry`, `change Rook's temper to easy` and `select on Rook's temper`: "temper states reads right, and require names for two or more".
 - **Read as**: a thing may have several `states` lines, and each is a fact of its own. One line needs no name. With two or more, each is named: `temper states: easy, angry`. The name is how the fact is asked about, changed and selected on, and the bare word still works where only one group has it. It holds for a person, a thing, a trait and the story.
-- **Left open**: whether a thing's one `states` line and its trait's one line are two that need names. To be asked with Phase 14, which has traits.
+- **With a trait**: R26 settles it. A trait's line always has a name, and the thing's own line needs one beside it.
 
 ## R22 — How a long wait is written
 
@@ -259,7 +259,35 @@ define action testing
 - **Answer**: 2026-12-29, "technically we don't care. I would personally use excavate which reads cleaner, but this is a line we might want leave to the author".
 - **Read as**: what a state is called is the author's choice. The compiler no longer refuses a pair for being a word and its opposite (`analysis.negated-state`), so `states: unexcavated, excavated` compiles. No new line is added. The refusals of `true`, `false`, `yes`, `no` and of pairs the platform keeps, such as `open` and `closed`, were not part of the question and stay. He was told of this reading when it was recorded.
 
+## R25 — Whether whatever a command names may answer it, and the room when it names nothing
+
+- **Asked**: 2026-12-29, session e84ed0, with the Phase 14 report.
+- **What an author writes**: `on the player pouring` in the bowl's block, for POUR JAR INTO BOWL; and `on the player hooting` in the yard's, for HOOT.
+- **What comes of it today**: only the first thing named is asked, and a verb that names nothing asks nobody. `probes/tr-verbs` plays both. Nothing warns the author.
+- **Who decided it**: for platform verbs a clause on either thing answers (ADR-372), and the room answers a verb that names nothing, as the guide says. For a story's own verb no ruling was found that only the first is asked.
+- **What uses it**: nine stories met the first, and three the second.
+- **Recommended**: yes. It is R16 carried to whatever the player names.
+- **On the way**: 2026-12-29, "I need the new syntax", since `on the player pouring` in the bowl's block does not say whether it is poured out or into. Then, of a jar of water, "I see a gap - the contents of the jar are not defined": Chord has no liquids until ADR-219 is built, and that is recorded as missing. Then, of a verb `fit`, that a player would type `put cog in orrery`, and an invented verb risks a puzzle of guessing the word. The platform's own verbs come first, and `extend action` adds a wording to one.
+- **The form shown**: `after the player putting the brass cog in the orrery`, in the orrery's block, and `on the player putting anything in the orrery while not holding the brass cog`.
+- **Answer**: 2026-12-29, "yes, that reads right, record it".
+- **Read as**: a clause with two things in it is written as the player types it, with the owner named in its place. It holds for the platform's verbs and for a story's own, whose joining word comes from the action's `grammar`. Either thing may answer. The room answers a verb that names nothing. A clause with one thing in it stays as it is.
+
+## R26 — Whether a trait's `states` line is always named
+
+- **Asked**: 2026-12-29, session e84ed0, after R25. R21 left it open.
+- **Why**: a trait's states sit beside the states of whatever carries it, and beside other traits'. `probes/tr-traits` has a toy with a trait's `slack, tight` and its own `whole, dented`, and denting it made it no longer tight.
+- **Recommended**: yes. The trait's line always carries a name, and the thing's own line needs one when it has a trait with states.
+- **Answer**: 2026-12-29, "yes, a trait's states line always has a name".
+- **Read as**: as recommended: `spring states, reversible: slack, tight` in the trait, changed as `its spring`. A thing with one `states` line and no trait that brings states needs no name. The bare word still works where only one group has it.
+
+## R27 — How one clause for several acts is written, now that the owner is named
+
+- **Asked**: 2026-12-29, session e84ed0, after R26. No answer yet.
+- **Why**: R15 gave `on the player showing, giving the coin`, in Rook's block, before R25 had a clause with two things written as the player types it. By R25 it is `on the player showing the coin to Rook`.
+- **Proposed**: `on the player showing or giving the coin to Rook`.
+- **Who decided the comma**: ADR-368 (David, 2026-10-13). It refused `and` and `or` between acts.
+
 ## Waiting
 
-- Whether a thing's own `states` line and its trait's need names (R21), to be asked in Phase 14.
+- How one clause for several acts is written (R27).
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).

@@ -4,7 +4,7 @@ How a story reacts to what happens. Written in Phase 11, 2026-12-29, for Chord 4
 
 ## In short
 
-The area has 27 forms. 25 are kept, and 2 have a trim that David has agreed to (R15, R16). No feature is dropped, and no new word is proposed.
+The area has 27 forms. 24 are kept, and 3 change by David's rulings (R15, R16, R25). No feature is dropped, and no new word is proposed.
 
 **What works.**
 - `after`, `while`, `once`, a list of acts, a person's own bare head, `each` over a named condition, `every turn`, ordinals and `select cycling`. 24 entries say that they read as meant.
@@ -133,7 +133,7 @@ create a relay
 - Where it is used: 42 corpus stories, 256 lines; 2 repository stories, 5 lines.
 - Friction: e001-F6 (wrong-silently), e002-F16 (said-awkwardly), e004-F22 (said-awkwardly), e005-F44 (wrong-silently), e006-F39 (diagnostic-misled), e007-F33 (wrong-silently), e008-F37 (wrong-silently), e009-F21 (said-awkwardly), e010-F37 (diagnostic-misled), e011-F15 (diagnostic-misled), e012-F26 (said-awkwardly), e012-F43 (two-ways), e013-F9 (wrong-silently), e014-F16 (platform-defect), e017-F27 (wrong-silently), e018-F14 (wrong-silently), e021-F4 (wrong-silently), e021-F7 (said-awkwardly), e022-F17 (diagnostic-misled), e025-F37 (diagnostic-misled), e027-F3 (diagnostic-misled), e028-F8 (diagnostic-misled), e031-F31 (cannot-be-said), e034-F15 (said-awkwardly), e034-F23 (said-awkwardly), e034-F32 (diagnostic-misled), e034-F35 (said-awkwardly), e035-F23 (said-awkwardly), e038-F12 (said-awkwardly), e039-F32 (diagnostic-misled), e039-F39 (two-ways), e040-F8 (cannot-be-said)
 - What else says the same: nothing.
-- Verdict: keep. R12 already lets a name stand here with no article, which most of the nine entries about a misleading message come from. Left to mend: the general refusal beats the named one, and a trait does not read the name (K5). Missing: a word in the body for the other thing (six entries).
+- Verdict: reword. David ruled on 2026-12-29 (R25): the clause is written as the player types it, `after the player putting the brass cog in the orrery`. R12 already lets a name stand here with no article, which most of the nine entries about a misleading message come from. Left to mend: the general refusal beats the named one, and a trait does not read the name (K5). Missing: a word in the body for the other thing (six entries).
 - Ledger rows: L94, L187.
 
 ### `role-tail` — Answering in another role

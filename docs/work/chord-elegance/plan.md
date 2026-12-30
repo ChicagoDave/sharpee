@@ -595,7 +595,7 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/clauses-and-statements.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `clauses-and-statements`. The report is in `docs/work/chord-elegance/examination/areas/clauses-and-statements.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage clauses-and-statements` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/clauses-and-statements.md` reports every quote and citation matching.
-- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage clauses-and-statements` listed every form with its verdict and ended "27 forms in clauses-and-statements. 0 problems": 25 kept, and 2 with a trim to put to David. `evidence.mjs` on the report gave "1 documents, 24 source citations, 27 probe citations, 4 probes played. 0 problems". Four probes were written, which take in the hardly tried forms `role-tail`, `make-wear` and `opening-block`. The first of them does not load, and is reported as a fault. The report was put in front of David at the end of the phase, with the first trim (R15). [verified: `forms.mjs --coverage clauses-and-statements` 27 forms, 0 problems, and `evidence.mjs` on the report 24 source citations, 27 probe citations, 4 probes played, 0 problems, both run again 2026-12-29 18:08]
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage clauses-and-statements` listed every form with its verdict and ended "27 forms in clauses-and-statements. 0 problems": 25 kept, and 2 with a trim to put to David (24 and 3 since R25). `evidence.mjs` on the report gave "1 documents, 24 source citations, 27 probe citations, 4 probes played. 0 problems". Four probes were written, which take in the hardly tried forms `role-tail`, `make-wear` and `opening-block`. The first of them does not load, and is reported as a fault. The report was put in front of David at the end of the phase, with the first trim (R15). [verified: `forms.mjs --coverage clauses-and-statements` 27 forms, 0 problems, and `evidence.mjs` on the report 24 source citations, 27 probe citations, 4 probes played, 0 problems, both run again 2026-12-29 18:08]
 - **Status**: DONE
 
 ### Phase 12: Conditions — how an author says what is true
@@ -646,8 +646,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/traits-and-actions.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `traits-and-actions`. The report is in `docs/work/chord-elegance/examination/areas/traits-and-actions.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage traits-and-actions` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/traits-and-actions.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage traits-and-actions` listed every form with its verdict and ended "16 forms in traits-and-actions. 0 problems": 13 kept, 2 merged into `define-action` by R19, and 1 with something to put to David (12, 2 and 2 since R25 and R26). `evidence.mjs` on the report gave "1 documents, 8 source citations, 17 probe citations, 2 probes played. 0 problems". Two probes were written, which take in the hardly tried form `own-directions`. The report was put in front of David at the end of the phase, with the first question (R25). [verified: `forms.mjs --coverage traits-and-actions` 16 forms, 0 problems, and `evidence.mjs` on the report 8 source citations, 17 probe citations, 2 probes played, 0 problems, both run again 2026-12-29 19:22]
+- **Status**: DONE
 
 ### Phase 15: Words — where the story's text lives and how it varies
 - **Tier**: Large
@@ -665,7 +665,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `words`. The report is in `docs/work/chord-elegance/examination/areas/words.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage words` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/words.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 16: Places — the map, the ways across it, and what carries the player
 - **Tier**: Large
