@@ -1,1 +1,3 @@
 .last-compiled.txt
+# The compile logs are evidence, so they are kept although the root file ignores *.log.
+!corpus/*/*.compiles.log

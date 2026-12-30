@@ -1,0 +1,2442 @@
+intent f31f2a2ac147f650
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,1686 @@
++:::: e068-breadfruit-and-radio.story
++story
++  title: Radio Free Lagoon
++  id: e068-breadfruit-and-radio
++  story-version: 1.0.0
++  ifid: 7C1E54B0-6E2A-4B7B-9E0D-0C68B2F1A068
++  authors:
++    The Lagoon Volunteers
++  description: One hut, one transmitter, three beaches, and a boat at sunset.
++  theme: paper
++  template: browser
++  publish-source: yes
++  auto-assertion: room-description
++  states: silent, transmitting, heard
++  prologue:
++    Nukulei, 1974. In the night the storm went over the islands like a cart with a loose wheel. This morning the sky is washed and innocent, the breadfruit is all over the ground, and Radio Lagoon is off the air.
++
++    It could not have picked a worse day. Mr Sterling's papers go out on the evening boat.
++
++define sound station-hum from "audio/station-hum.wav"
++define sound carrier-hum from "audio/carrier-hum.wav"
++define sound telephone-bell from "audio/telephone-bell.wav"
++define sound breaker-bang from "audio/breaker-bang.wav"
++define image island-chart from "images/island-chart.png"
++define image turtle-stakes from "images/turtle-stakes.png"
++define image breadfruit-stakes from "images/breadfruit-stakes.png"
++define image canoe-stakes from "images/canoe-stakes.png"
++define image clear-sheet from "images/clear-sheet.png"
++
++define ambient station-bed
++define layer turtle-layer
++define layer breadfruit-layer
++define layer canoe-layer
++
++define counter signal
++
++define channel signal-dial
++  mode replace
++  return strength from signal-changed
++end channel
++
++import "regions/station"
++import "regions/village"
++import "regions/shore"
++import "regions/lagoon"
++import "people/sterling"
++import "people/moana"
++import "people/tomasi"
++import "people/fetu"
++import "people/neighbours"
++import "verbs"
++import "the-day"
++
++create the announcer
++  a person
++  playable
++  starts in the Studio
++
++  You are in yesterday's shirt, and in good voice.
++
++before the game starts
++  change the player to the announcer
++end before
++
++when the game starts
++  show-prologue
++  show-banner
++  do-first-look
++end when
++
++:::: people/fetu.chord
++## Granny Fetu, who rings in every hour.
++
++create Granny Fetu aka Fetu, granny, voice
++  a person, proper, unlisted, curious, stubborn, outspoken
++  pronouns she
++  in Granny Fetu's Veranda
++  mood calm
++  states: grumbling, roused, recorded
++
++  on the player examining
++    phrase fetu-on-the-line when the telephone is engaged
++    phrase fetu-in-person when not the telephone is engaged
++  end on
++
++  on the player showing the Breadfruit Beach paper
++    refuse when the telephone is engaged: fetu-cannot-see
++    change Granny Fetu to roused when Granny Fetu is grumbling
++    phrase fetu-sees-paper
++  end on
++
++define greetings for Granny Fetu
++  first time:
++    phrase fetu-hello
++  on return:
++    phrase fetu-again
++end greetings
++
++define conversation the-hourly-news for Granny Fetu, passive
++  about "the news"
++  beat:
++    phrase fetu-beat-hiss
++  beat:
++    phrase fetu-beat-lagoon
++  beat:
++    phrase fetu-beat-man
++  on parting:
++    phrase fetu-parts
++  on resuming:
++    phrase fetu-resumes
++  conclusion:
++    phrase fetu-concludes
++end conversation
++
++define topics for Granny Fetu
++  about "the hiss", "the station", "the radio":
++    phrase fetu-just-said when the-hiss is fresh
++    phrase fetu-on-hiss when not the-hiss is fresh
++  about "the lagoon", "the passage", "the channel":
++    phrase fetu-on-lagoon
++  about "the beaches", "breadfruit beach", "mr sterling", "sterling":
++    phrase fetu-on-beaches
++  about "the goat":
++    phrase fetu-on-goat
++  about "the signature", "the star", "her name":
++    phrase fetu-on-star
++end topics
++
++create the veranda tape aka tape
++  a thing, singular
++
++  A cassette marked GRANNY FETU, HER OWN WORD.
++
++define phrases en-US
++  fetu-on-the-line:
++    You cannot see her. She is a voice in the telephone, and a strong one.
++  fetu-in-person:
++    A very small, very old woman in a very large chair, with the telephone within reach and the field glasses in her lap.
++  fetu-cannot-see:
++    "Are you waving something at the telephone?" says Granny Fetu. "Bring it up here."
++  fetu-sees-paper:
++    Granny Fetu holds the paper at the end of her arm. "That is very pretty writing," she says. "I never learned any. I make a star. And at three o'clock yesterday I was talking to your station about the goat." She gives it back. "Fetch a machine and record me. I have something to say."
++  fetu-hello:
++    "Is that the station?" says Granny Fetu. "I have been ringing since before you were born. You want the news? Ask me for the news."
++  fetu-again:
++    "It's me," says Granny Fetu, who has never needed to say so.
++  fetu-beat-hiss:
++    "First," says Granny Fetu, "your programme is hissing. I sat through ten minutes of it in case it was modern music."
++  fetu-beat-lagoon:
++    "Second. The lagoon has lost its markers," says Granny Fetu. "If you want to know the way across, ask your listeners what they can see. I am a listener."
++  fetu-beat-man:
++    "Third. That man at the Rest House," says Granny Fetu. "He sat at his table yesterday afternoon and wrote, and wrote. All alone. Who was he writing to?"
++  fetu-parts:
++    "We had not finished," says Granny Fetu.
++  fetu-resumes:
++    "Where was I?" says Granny Fetu.
++  fetu-concludes:
++    "That is all the news," says Granny Fetu. "Come up and see me. Bring something to look at."
++  fetu-just-said:
++    "I have just told you that," says Granny Fetu. "Are you writing it down?"
++  fetu-on-hiss:
++    "It goes up and down with the wind," says Granny Fetu. "Like a kettle that cannot make up its mind."
++  fetu-on-lagoon:
++    "Ask everybody at once," says Granny Fetu. "I can see one bit from here. Other people can see other bits."
++  fetu-on-beaches:
++    "Breadfruit Beach is all of us," says Granny Fetu. "I could not sign it away if I wanted to, and I do not want to, and I do not sign."
++  fetu-on-goat:
++    "It was in the church, and the Deacon says it was not," says Granny Fetu. "Look at the floor."
++  fetu-on-star:
++    "I make a star," says Granny Fetu. "It is my name. It is quicker, too."
++
++:::: people/moana.chord
++## Moana, who founded the station.
++
++define mood cool like suspicious
++
++create Moana
++  a person, proper, stubborn, honest
++  pronouns she
++  in the Studio
++  mood anxious
++  feels likes the announcer
++  states: fretting, gathering
++
++  She built the station out of a dead ship's radio and other people's plywood. She has a pencil behind each ear.
++
++  goal fetch-the-elders, high
++    active when transmitting
++    say moana-off-to-the-elders
++    move to the Meeting House
++  end goal
++
++  on every turn while Moana is here
++    change mood to cool when the player has the chrome microphone
++    change mood to content when transmitting and not the player has the chrome microphone
++  end on
++
++define greetings for Moana
++  first time:
++    phrase moana-hello
++  on return:
++    phrase moana-again
++end greetings
++
++define manner for Moana
++  when Moana is anxious:
++    beat "She takes a pencil from behind one ear and puts it behind the other."
++    beat "She looks at the receiver as if it owed her money."
++  when Moana is content:
++    beat "She pats your arm, once, like a stamp on a letter."
++    beat "She is nearly smiling."
++  when Moana is cool:
++    beat "She looks at the chrome microphone, and then at you."
++end manner
++
++define topics for Moana
++  about "the station", "the transmitter", "the hiss":
++    phrase moana-on-hiss when silent
++    phrase moana-on-air when not silent
++  about "mr sterling", "sterling", "the beaches":
++    phrase moana-on-sterling
++  about "the elders", "the meeting":
++    phrase moana-on-elders
++  about "the call", "the call card", "what to say":
++    phrase moana-on-call when not Moana is in the Meeting House
++    phrase moana-gives-card when Moana is in the Meeting House
++    move the call card to the player when Moana is in the Meeting House
++  about "the running order", "the order", "the broadcast":
++    phrase moana-on-order
++  about "the microphone", "the gift":
++    phrase moana-on-gift when the player has the chrome microphone
++    phrase moana-no-gift when not the player has the chrome microphone
++end topics
++
++create the call card
++  a thing, singular, readable
++
++  In Moana's capitals: COME TO THE WHARF NOW. BRING YOUR AUNTIES. NO PAPER LEAVES THIS ISLAND TONIGHT.
++
++define phrases en-US
++  moana-hello:
++    "There you are," says Moana. "We are off the air. Mr Sterling has three beaches in a folder, and I cannot tell one soul about it. Listen to that receiver and tell me what you hear."
++  moana-again:
++    "Yes?" says Moana.
++  moana-off-to-the-elders:
++    "We are on the air!" says Moana. "Good. I am going to the Meeting House, to put the elders on their mats before anyone else gives them roofing iron."
++  moana-on-hiss:
++    "It is the big transmitter, over on Toa," says Moana. "Listen to the receiver. Tomasi wrote down what each noise means, in his notebook. Then tell him which one it is. He is in the shed, pretending to be busy."
++  moana-on-air:
++    "You did that," says Moana. "I heard it come up through the floor."
++  moana-on-sterling:
++    "He is very nice," says Moana. "That is what is wrong with him. A beach here belongs to a family, the dead ones and the ones not born. Find out who has signed what. Then look in the Deacon's book."
++  moana-on-elders:
++    "They will sit when they have heard something worth sitting for," says Moana.
++  moana-on-call:
++    "First the air, then the elders, then we write the call," says Moana. "Find me in the Meeting House when we have a transmitter."
++  moana-gives-card:
++    "The elders have agreed the words," says Moana. "It took them some time to agree on 'now'." She gives you the call card.
++  moana-on-order:
++    "Wake them first," says Moana. "Then somebody they believe. Then the reason. Ask them to move last of all, or they will be out of the door before they know why."
++  moana-on-gift:
++    "That is a lovely microphone," says Moana. "What does he want for it? Give it back."
++  moana-no-gift:
++    "We have a microphone," says Moana. "It has a plaster on, but it is ours."
++
++:::: people/neighbours.chord
++## Ioane on the wharf and the Deacon in the vestry.
++
++create Ioane aka boy
++  a person, proper, curious
++  pronouns he
++  in the Wharf
++  mood cheerful
++
++  Ten years old, barefoot, and in charge of the wharf in every way but officially.
++
++define greetings for Ioane
++  first time:
++    phrase ioane-hello
++  on return:
++    phrase ioane-again
++end greetings
++
++define topics for Ioane
++  about "the parcels", "parcels", "the gifts", "the boat", "the boats":
++    phrase ioane-parcels
++  about "mr sterling", "sterling":
++    phrase ioane-sterling
++  about "the lagoon", "the wreck":
++    phrase ioane-lagoon
++  about "the paddle", "the canoe":
++    phrase ioane-paddle
++end topics
++
++create Deacon Sione aka deacon
++  a person, proper, devout, honest
++  pronouns he
++  in the Vestry
++  mood calm
++
++  A tall man with a patient face and a bucket. He has been washing a floor.
++
++define greetings for Deacon Sione
++  first time:
++    phrase deacon-hello
++  on return:
++    phrase deacon-again
++end greetings
++
++define topics for Deacon Sione
++  about the family book:
++    phrase deacon-book
++  about "the beaches", "land", "the land":
++    phrase deacon-land
++  about "the goat":
++    phrase deacon-goat
++  about "granny fetu", "the star":
++    phrase deacon-star
++end topics
++
++define phrases en-US
++  ioane-hello:
++    "I've counted every parcel since Monday," says Ioane. "Ask me about the parcels."
++  ioane-again:
++    "Nothing's come in," says Ioane. "I'd have seen."
++  ioane-parcels:
++    "Roofing iron for the Captain," says Ioane, on his fingers. "A motor for Tomasi. A bottle of ink for Mr Sterling. Nothing at all for Granny Fetu, and she'd have made him carry it up the hill."
++  ioane-sterling:
++    "He gave me a whistle," says Ioane. "Mum made me give it back."
++  ioane-lagoon:
++    "I can see the wreck from the end here," says Ioane. "The birds are back on it."
++  ioane-paddle:
++    "The paddle's in the Meeting House," says Ioane. "It lives there when it's stormy."
++  deacon-hello:
++    "Good morning," says Deacon Sione. "There was no goat. How can I help you?"
++  deacon-again:
++    "Peace be with you," says Deacon Sione. "Mind the bucket."
++  deacon-book:
++    "Every family, back to the first canoe," says Deacon Sione. "If you have a paper about land, lay it beside the book and compare the two."
++  deacon-land:
++    "Nobody owns a beach by himself, any more than he owns his grandmother," says Deacon Sione.
++  deacon-goat:
++    "What goat?" says Deacon Sione, wringing out his cloth.
++  deacon-star:
++    "She signs with a star," says Deacon Sione. "I have seen it at four weddings, three of them hers."
++
++:::: people/sterling.chord
++## Mr Sterling, who gives things away.
++
++create Mr Sterling aka Sterling, developer
++  a person, proper, very vain, cunning, patrol with route [the Rest House Veranda, the Wharf, the Rest House Veranda, Turtle Beach] and wait-turns 9 and announces-movement true
++  pronouns he
++  in the Rest House Veranda
++  mood content
++  temperament desire over honor
++  honor before anyone
++  states: charming, caught
++  carries the station paper
++
++  A big easy man in a linen suit. He looks at people as if he had just remembered it was their birthday.
++
++  influence charm, active, proximity
++    makes mood content
++    phrase sterling-charms on witnessed
++    phrase sterling-charm-resisted on resisted
++  end influence
++
++  on the player showing the Breadfruit Beach paper
++    phrase sterling-shown-early when not case-made
++    phrase sterling-caught when case-made
++    change Mr Sterling to caught when case-made
++    change mood to angry when case-made
++  end on
++
++  on the player giving the chrome microphone
++    move the chrome microphone to Mr Sterling
++    phrase sterling-takes-back
++  end on
++
++define greetings for Mr Sterling
++  first time:
++    phrase sterling-hello
++    then asks the-gift
++  on return:
++    phrase sterling-again when Mr Sterling is charming
++    phrase sterling-cold when Mr Sterling is caught
++end greetings
++
++define exchange the-gift for Mr Sterling, passive
++  answer "yes", "thank you", "please":
++    move the chrome microphone to the player
++    phrase sterling-gives
++  answer "no", "no thank you":
++    phrase sterling-shrugs
++  on silence:
++    phrase sterling-waits
++end exchange
++
++define topics for Mr Sterling
++  about "the beaches", "beaches", "turtle beach", "canoe beach", "breadfruit beach":
++    phrase sterling-leans when the player has the chrome microphone
++    phrase sterling-on-beaches when not the player has the chrome microphone
++  about "the signatures", "granny fetu", "the forgery", "the papers":
++    phrase sterling-smiles when not case-made
++    phrase sterling-said-enough when case-made
++  about "the microphone", "the gift":
++    phrase sterling-offers when not the player has the chrome microphone
++    phrase sterling-proud when the player has the chrome microphone
++    then asks the-gift when not the player has the chrome microphone
++  about "the station", "the lease", "the hut":
++    phrase sterling-on-station
++    move the station paper to the player
++  about "the weather", "the storm":
++    phrase sterling-storm
++end topics
++
++create the chrome microphone
++  a thing, singular
++
++  American, chrome, with a windshield like a honeycomb. It is far better than anything Radio Lagoon has ever owned.
++
++create the station paper aka lease
++  a thing, singular, readable, signable
++
++  "I give the use of the hut, its plot and its mast to Sterling Coastal, for one dollar a year." There is a line at the bottom for your name.
++
++define phrases en-US
++  sterling-charms:
++    Mr Sterling asks after somebody's mother by name, and gets the name right.
++  sterling-charm-resisted:
++    Mr Sterling's smile goes out, meets nothing, and comes home again.
++  sterling-hello:
++    "The voice of the lagoon!" says Mr Sterling, getting up. "I tell everyone at home about your programme. You ought to have equipment to match it. I have a chrome microphone in my case, brand new. No strings. Will you take it?"
++  sterling-again:
++    "There's that voice," says Mr Sterling.
++  sterling-cold:
++    Mr Sterling looks at his watch and not at you.
++  sterling-gives:
++    "There," says Mr Sterling, and puts the chrome microphone into your hands. "Now we're friends."
++  sterling-shrugs:
++    "The offer keeps," says Mr Sterling, not in the least offended.
++  sterling-waits:
++    Mr Sterling waits, with the case half open and his eyebrows up.
++  sterling-takes-back:
++    Mr Sterling takes the chrome microphone back as if you had handed him a dead fish. "Your choice," he says.
++  sterling-offers:
++    "Still in its box," says Mr Sterling. "Say yes."
++  sterling-proud:
++    "Suits you," says Mr Sterling.
++  sterling-leans:
++    "Beaches!" says Mr Sterling. "Good jobs, a paved road. I thought a friend with a chrome microphone might find something kind to say about it."
++  sterling-on-beaches:
++    "Three hotels, three signatures, everybody happy," says Mr Sterling. "It's all on paper."
++  sterling-smiles:
++    Mr Sterling smiles, and waits for you to show him something. You have nothing in your hand. A man mending a net looks away, to spare you.
++  sterling-said-enough:
++    "I've nothing to say to the radio," says Mr Sterling.
++  sterling-on-station:
++    "You could be on salary," says Mr Sterling, and gives you a paper. "Sign that, and I look after the hut and the mast, and you never have to beg for a valve again."
++  sterling-storm:
++    "Marvellous storm," says Mr Sterling. "We'd build in concrete, of course."
++  sterling-shown-early:
++    "And?" says Mr Sterling pleasantly. "It's a signature. People sign things."
++  sterling-caught:
++    You read it out to him: three o'clock, at the Rest House. Then you read him the log sheet, and the family book. Mr Sterling stops smiling. It takes years off his charm. "I'll be on that boat tonight," he says, "and so will my papers."
++
++:::: people/tomasi.chord
++## Tomasi, who mends things at ground level.
++
++create Tomasi
++  a person, proper, honest, somewhat cowardly, remorseful, follower while tomasi-comes-along
++  pronouns he
++  in the Battery Shed
++  mood anxious
++  temperament duty over desire
++  knows canoe-signature, witnessed, certain
++  burdened by canoe-signature
++  states: puzzling, convinced, eased, confessed
++
++  A thin man of thirty with burnt fingertips and a pocket full of screws.
++
++  phrase detail while Tomasi is anxious:
++    He jumps when the wind bangs the door.
++  phrase detail while Tomasi is cheerful:
++    He is whistling through his teeth.
++
++  on the player showing the Canoe Beach paper
++    phrase tomasi-confesses
++    change Tomasi to confessed
++    change mood to sad
++  end on
++
++  on the player showing the Breadfruit Beach paper
++    phrase tomasi-sees-forgery
++    change Tomasi to confessed
++    change mood to sad
++  end on
++
++define condition tomasi-comes-along: not Tomasi is puzzling and not the player is in the Masthead and not heard
++
++define greetings for Tomasi
++  first time:
++    phrase tomasi-hello
++  on return:
++    phrase tomasi-again
++end greetings
++
++define exchange think-less-of-me for Tomasi, passive
++  answer "no", "of course not", "never":
++    change Tomasi to eased
++    change mood to calm
++    phrase tomasi-eased
++  answer "yes", "a little":
++    phrase tomasi-stung
++  on silence:
++    phrase tomasi-looks-down
++end exchange
++
++define topics for Tomasi
++  about the brass clamp:
++    phrase tomasi-already when not Tomasi is puzzling
++    phrase tomasi-takes-clamp when Tomasi is puzzling
++    move the brass clamp to Tomasi when Tomasi is puzzling
++    change Tomasi to convinced when Tomasi is puzzling
++  about the spare valve:
++    phrase tomasi-not-valve
++  about the spare fuse:
++    phrase tomasi-not-fuse
++  about "the hiss", "the noise", "the fault", "the transmitter":
++    phrase tomasi-on-hiss when silent
++    phrase tomasi-on-air when not silent
++  about "the mast", "heights", "climbing", "the masthead":
++    phrase tomasi-wont-climb
++    then asks think-less-of-me
++  about "canoe beach", "the outboard motor", "the motor", "the signature", "the beaches":
++    phrase tomasi-confesses when tomasi-ready-to-tell
++    phrase tomasi-dodges when not tomasi-ready-to-tell
++    change Tomasi to confessed when tomasi-ready-to-tell
++  about "mr sterling", "sterling":
++    phrase tomasi-on-sterling
++end topics
++
++define condition tomasi-ready-to-tell: Tomasi is eased or Tomasi is confessed or Tomasi is breaking
++
++define phrases en-US
++  tomasi-hello:
++    "I have checked everything I can check from here," says Tomasi. "On the ground, I mean. What does it sound like? Tell me what has gone and I will bring the part."
++  tomasi-again:
++    "Hm?" says Tomasi, from behind a screwdriver.
++  tomasi-already:
++    "I have brought it," says Tomasi. "It only wants somebody to put it on."
++  tomasi-takes-clamp:
++    "The clamp," says Tomasi. He goes a little grey. "At the masthead. Yes. If it swells with the wind, it is the clamp." He puts the brass one in his pocket. "I will come to Toa with you. I will hold the rope."
++  tomasi-not-valve:
++    "A dead valve hisses flat," says Tomasi. "Is it flat? Go and listen again. Listen when the wind blows."
++  tomasi-not-fuse:
++    "A fuse would buzz like a wasp," says Tomasi. "I did not hear a wasp. Go and listen again. Listen when the wind blows."
++  tomasi-on-hiss:
++    "There are three noises it makes," says Tomasi. "I wrote them down in my notebook, in the Record Room. Tell me which part it is: the valve, the fuse or the clamp."
++  tomasi-on-air:
++    "She is on the air," says Tomasi. "Did you hear her? I could hear her in my teeth."
++  tomasi-wont-climb:
++    "I cannot climb it," says Tomasi. He is looking at his shoes. "I am the engineer, and I have never been up that mast. I pay my cousin. He is away." Then, quietly: "Do you think less of me?"
++  tomasi-eased:
++    "No?" says Tomasi. He lets out a long breath. "I will hold that rope as if my mother was on it."
++  tomasi-stung:
++    "Well," says Tomasi. "So do I."
++  tomasi-looks-down:
++    Tomasi turns a screw over and over in his fingers.
++  tomasi-dodges:
++    "I don't know anything about beaches," says Tomasi, much too quickly.
++  tomasi-confesses:
++    "I signed for Canoe Beach," says Tomasi. "He gave me an outboard motor. It was only my name, he said. I have not started the motor once. I cannot stand to hear it."
++  tomasi-sees-forgery:
++    Tomasi reads it twice. "She never wrote that. She cannot have. And if he would do that to her..." He shuts his eyes. "I signed for Canoe Beach. For an outboard motor. I am sorry."
++  tomasi-on-sterling:
++    "He is generous," says Tomasi, unhappily.
++
++:::: regions/lagoon.chord
++## The passages through the reef, and the transmitter island.
++
++create the Inner Lagoon
++  a room
++  east to the Two Palms
++  exits, one-way: north to the Coral Heads, west to the Coral Heads, northeast to the Coral Heads, northwest to the Coral Heads
++
++  Flat, milky water, with haze lying on it. The storm has taken the channel markers, and coral shows brown on every side. Canoe Beach is south.
++
++create the Two Palms
++  a room
++  north to the Old Wreck
++  exits, one-way: east to the Coral Heads, south to the Coral Heads, northeast to the Coral Heads, northwest to the Coral Heads
++
++  A sandbank with two palms on it and nothing else. You came in from the west. In the haze every other way looks much alike.
++
++create the Old Wreck
++  a room
++  northeast to Toa Landing
++  exits, one-way: north to the Coral Heads, east to the Coral Heads, west to the Coral Heads, northwest to the Coral Heads
++
++  The ribs of a copra schooner stand out of the water, with a frigate bird on each. The two palms are south. White water breaks somewhere ahead.
++
++create the frigate birds
++  a thing, plural of frigate bird, scenery
++  in the Old Wreck
++
++  They look down their beaks at your paddling.
++
++create the Coral Heads
++  a room
++
++  Coral, everywhere.
++
++  after the player entering
++    phrase scraped
++    move the player to the Inner Lagoon
++  end after
++
++create Toa Landing
++  a room
++  north to the Transmitter Hut
++
++  A shelf of black rock under ironwood trees. A path goes north to the transmitter hut. The passage back through the reef is southwest.
++
++create the Transmitter Hut
++  a room
++  east to the Mast Foot
++
++  A concrete box with a steel cabinet filling half of it: the transmitter. On its front are a heater switch, a tension lever, a tuning wheel and a meter. A card is screwed to the wall. The landing is south and the mast is east.
++
++create the transmitter aka cabinet
++  a thing, singular, scenery
++  in the Transmitter Hut
++  states, reversible: cold, warming, warm, running
++
++  on the player examining
++    select on the transmitter's state
++      when cold
++        phrase transmitter-cold
++      when warming
++        phrase transmitter-warming
++      when warm
++        phrase transmitter-warm
++      when running
++        phrase transmitter-running
++    end select
++  end on
++
++  on the player listening
++    select on the transmitter's state
++      when cold
++        phrase transmitter-silent
++      when warming
++        phrase transmitter-ticks
++      when warm
++        phrase transmitter-hums
++      when running
++        phrase transmitter-sings
++    end select
++  end on
++
++create the instruction card aka card
++  a thing, singular, readable, scenery
++  in the Transmitter Hut
++
++  "1. HEATERS ON. 2. WAIT till she hums. 3. TENSION LEVER, one good pull. 4. TUNE for the most on the meter. If you pull before she hums, she will bang, and you will jump."
++
++create the heater switch aka heaters, heater
++  a thing, singular of heater switches, scenery, switchable
++  in the Transmitter Hut
++
++  A round switch marked HEATERS.
++
++create the tension lever aka lever
++  a thing, singular, scenery, pullable
++  in the Transmitter Hut
++
++  A red lever marked HIGH TENSION. You throw it by pulling it down.
++
++  on the player pulling
++    phrase lever-thrown
++  end on
++
++create the tuning wheel aka wheel
++  a thing, singular, scenery
++  in the Transmitter Hut
++  states, reversible: low, middling, peak, past
++
++  A bakelite wheel with a pointer. You turn it and watch the meter.
++
++  on the player turning
++    the transmitter must be running: wheel-does-nothing
++    select on the tuning wheel's state
++      when low
++        change the tuning wheel to middling
++        set signal to 60
++        phrase wheel-middling
++      when middling
++        change the tuning wheel to peak
++        set signal to 95
++        phrase wheel-peak
++      when peak
++        change the tuning wheel to past
++        set signal to 60
++        phrase wheel-past
++      when past
++        change the tuning wheel to low
++        set signal to 30
++        phrase wheel-low
++    end select
++    emit signal-changed with strength signal
++  end on
++
++create the meter aka needle
++  a thing, singular, scenery
++  in the Transmitter Hut
++
++  on the player examining
++    phrase meter-reads with amount = signal
++  end on
++
++create the Mast Foot
++  a room
++  up to the Masthead
++  up is blocked while Tomasi is not here: no-rope
++
++  The mast stands in a concrete block, with rungs up one side and a safety rope running over a wheel at the top. The hut is west.
++
++create the mast aka rungs, ladder
++  a thing, singular, scenery
++  in the Mast Foot
++
++  Ninety feet of steel. From here the top seems to lean.
++
++create the safety rope aka rope
++  a thing, singular, scenery
++  in the Mast Foot
++
++  It needs one person on each end.
++
++create the Masthead
++  a room
++
++  The whole chain of islands lies under you like dropped coins. The aerial feeder comes up the mast beside your elbow. The only way is down.
++
++  on the player listening
++    phrase masthead-wind
++      Wind, and under it the feeder tapping on the steel.
++  end on
++
++create the aerial feeder aka feeder
++  a supporter, singular, scenery
++  in the Masthead
++  states: loose, clamped
++  holds 1
++
++  on the player examining
++    phrase feeder-loose when the aerial feeder is loose
++    phrase feeder-clamped when the aerial feeder is clamped
++  end on
++
++  after the player putting the brass clamp
++    change the aerial feeder to clamped
++    phrase clamp-goes-on
++  end after
++
++define timer warm-up for the transmitter
++  glimmering
++    Behind the glass, one by one, the valves begin to glow.
++  glowing
++    The cabinet ticks as it warms.
++end timer
++
++define machine transmitter-works
++  role heaters is the heater switch
++  role tension is the tension lever
++  starts cold
++
++  state cold
++    when switching_on the heaters: warming
++    when pulling the tension: tripped
++
++  state warming
++    on enter
++      change the transmitter to warming
++      restart the transmitter's warm-up
++    end on
++    when the transmitter's warm-up has expired: warm
++    when pulling the tension: tripped
++
++  state warm
++    on enter
++      change the transmitter to warm
++      phrase valves-warm
++    end on
++    when pulling the tension while the aerial feeder is clamped: running
++    when pulling the tension while the aerial feeder is loose: tripped
++
++  state tripped
++    on enter
++      play sound breaker-bang
++      phrase breaker-trips
++      reset the transmitter's warm-up
++      change the heater switch to off
++      change the transmitter to cold
++    end on
++    when switching_on the heaters: warming
++    when pulling the tension: tripped
++
++  state running, terminal
++    on enter
++      change the transmitter to running
++      change the story to transmitting
++      set signal to 30
++      emit signal-changed with strength signal
++      play ambient carrier-hum in station-bed
++      phrase on-the-air
++    end on
++end machine
++
++define phrases en-US
++  scraped:
++    The hull grates on something that does not move. You back off, turn about in the haze, and drift until you know where you are again.
++  no-rope:
++    You get to the fourth rung before your hands remember that nobody is holding the other end of the rope. You climb down again.
++  transmitter-cold:
++    The big transmitter, cold and dark. Behind a glass panel the valves stand in rows like jars in a store.
++  transmitter-warming:
++    The valves are glowing a dull red. It is not humming yet.
++  transmitter-warm:
++    Every valve glows orange, and the cabinet hums.
++  transmitter-running:
++    The transmitter is on the air. The panel is almost too bright to look at.
++  transmitter-silent:
++    Nothing. A sleeping dog makes more noise.
++  transmitter-ticks:
++    It ticks, like a pan on a stove. No hum yet.
++  transmitter-hums:
++    It hums, low and steady and ready.
++  transmitter-sings:
++    It is singing one enormous note, and your fillings are joining in.
++  lever-thrown:
++    You haul the red lever down.
++  wheel-does-nothing:
++    You turn the wheel. The needle does not move. There is nothing to tune until the set is on the air.
++  wheel-low:
++    You turn the wheel all the way round. The needle sinks to 30.
++  wheel-middling:
++    You turn the wheel a notch. The needle climbs to 60.
++  wheel-peak:
++    You turn the wheel a notch. The needle swings up to 95 and stays there, trembling. She has no more to give.
++  wheel-past:
++    You turn the wheel another notch, and it is one too many. The needle falls back to 60.
++  meter-reads:
++    A round glass meter. The needle stands at {amount}.
++  feeder-loose:
++    A cable as thick as your wrist. The clamp that held it has sheared clean through, and every gust knocks it against the steel.
++  feeder-clamped:
++    A cable as thick as your wrist, held tight by a bright new clamp.
++  clamp-goes-on:
++    You close the clamp round the feeder and lean on the bolt until it will not turn. The next gust comes, and nothing knocks.
++  valves-warm:
++    The ticking stops, and a hum comes up through the floor.
++  breaker-trips:
++    BANG. You jump. The breaker has thrown itself out, the glow dies, and the heaters click off.
++  on-the-air:
++    There is no bang. The lights dim, the needle lifts off its stop, and a great soft hum fills the hut. Radio Lagoon is on the air, faintly.
++
++:::: regions/shore.chord
++## The grove and the three beaches.
++
++define trait beachfront
++  states, reversible: free, staked, saved
++end trait
++
++create the Breadfruit Grove
++  a room
++  south to Breadfruit Beach
++
++  Old trees with leaves like open hands. The storm has shaken down enough breadfruit for a wedding. The green is north and the sea south.
++
++create the breadfruit
++  a thing, singular of breadfruits
++  in the Breadfruit Grove
++
++  Green, knobbly, and heavier than it looks.
++
++create Breadfruit Beach
++  a room, beachfront
++  east to Turtle Beach
++  west to Canoe Beach
++
++  A half-moon of white sand under the trees. Turtle Beach is east, Canoe Beach west, and the grove north.
++
++create Turtle Beach
++  a room, beachfront
++
++  A steep, quiet beach, ribbed with old turtle tracks. Breadfruit Beach is west, and a sandy path climbs northeast to the Rest House.
++
++create Canoe Beach
++  a room, beachfront
++  north to the Inner Lagoon
++  north is blocked while not the player has the canoe paddle: no-paddle
++
++  The beach curls round the end of the island here, so that it faces north across the lagoon. Breadfruit Beach is east. The water is north.
++
++create the canoe
++  a thing, singular, scenery
++  in Canoe Beach
++
++  A narrow outrigger canoe with a patched hull. It will carry two and their lunch.
++
++create the turtle stakes
++  a thing, plural of turtle stake, scenery, stakes
++
++  A row of red-topped stakes across the sand, stencilled STERLING COASTAL.
++
++  on the player pulling, taking
++    change Turtle Beach to free
++    move the turtle stakes offstage
++    show image clear-sheet in turtle-layer
++    phrase stakes-up
++  end on
++
++create the breadfruit stakes
++  a thing, plural of breadfruit stake, scenery, stakes
++
++  A row of red-topped stakes across the sand, stencilled STERLING COASTAL.
++
++  on the player pulling, taking
++    change Breadfruit Beach to free
++    move the breadfruit stakes offstage
++    show image clear-sheet in breadfruit-layer
++    phrase stakes-up
++  end on
++
++create the canoe stakes
++  a thing, plural of canoe stake, scenery, stakes
++
++  A row of red-topped stakes across the sand, stencilled STERLING COASTAL.
++
++  on the player pulling, taking
++    change Canoe Beach to free
++    move the canoe stakes offstage
++    show image clear-sheet in canoe-layer
++    phrase stakes-up
++  end on
++
++define trait stakes
++end trait
++
++define phrases en-US
++  no-paddle:
++    The canoe is willing. You have nothing to paddle it with.
++  stakes-up:
++    You pull them up one by one, make a neat bundle, and leave it above the tide line with a stone on top. The beach looks like a beach again.
++
++:::: regions/station.chord
++## The hut: the Studio, the Record Room, the Battery Shed and the Porch.
++
++create the Studio
++  a room
++  east to the Record Room
++  north to the Battery Shed
++  south to the Station Porch
++
++  Radio Lagoon is one plywood room with egg boxes on the walls. The desk holds the station microphone, the telephone and the monitor receiver. A running-order board with four pegs hangs over it, between the log sheet and the wall map. The Record Room is east, the Battery Shed north, and the porch south.
++
++  on the player listening
++    phrase studio-hum
++      Under everything, the hut hums: the batteries, the little standby set, and a fly.
++  end on
++
++create the desk
++  a thing, singular, scenery
++  in the Studio
++
++  Mission-school oak, with ring marks from ten thousand cups of tea.
++
++create the egg boxes
++  a thing, plural of egg box, scenery
++  in the Studio
++
++  Every hen on Nukulei has contributed.
++
++create the station microphone aka old microphone
++  a thing, singular, scenery
++  in the Studio
++
++  It is heavy, dented, and wrapped at the neck with sticking plaster. The standby set behind it reaches about as far as a good shout: the near shore, and any veranda with a radio on it. You could ask listeners what they can see. For the whole chain of islands you would need the big transmitter.
++
++create the standby set
++  a thing, singular, scenery
++  in the Studio
++
++  Half a watt on a good day. It was built for testing, and for asking the village whose goat this is.
++
++create the monitor receiver aka receiver, monitor, radio
++  a thing, singular, scenery
++  in the Studio
++
++  A grey receiver, tuned for ever to the station's own frequency. It tells you what the island hears.
++
++  on the player examining
++    phrase receiver-off-air when silent
++    phrase receiver-on-air when transmitting
++    phrase receiver-on-air when heard
++  end on
++
++  on the player listening
++    phrase hiss-in-the-wind when silent and the aerial feeder is loose
++    phrase hiss-steady when silent and the aerial feeder is clamped
++    phrase receiver-own-voice when transmitting
++    phrase receiver-own-voice when heard
++  end on
++
++create the hiss aka noise, static
++  a thing, singular, scenery
++  in the Studio
++
++  You cannot see a hiss. You could listen to the receiver.
++
++  on the player listening
++    phrase hiss-in-the-wind when silent and the aerial feeder is loose
++    phrase hiss-steady when silent and the aerial feeder is clamped
++    phrase receiver-own-voice when transmitting
++    phrase receiver-own-voice when heard
++  end on
++
++create the telephone aka phone
++  a thing, singular, scenery
++  in the Studio
++  states, reversible: quiet, ringing, engaged
++  counter minutes
++
++  A black telephone on the island's one shared line. You can answer it when it rings, and hang up when you have had enough.
++
++  on every turn while the telephone is quiet
++    raise the telephone's minutes by 1
++    change the telephone to ringing when the telephone's minutes is at least 14
++  end on
++
++  on every turn while the telephone is ringing
++    raise the telephone's minutes by 1
++    play sound telephone-bell
++    phrase telephone-rings when the player is in the Studio
++    phrase telephone-rings-out when the player is in the Station Porch
++    set the telephone's minutes to 0 when the telephone's minutes is at least 19
++    change the telephone to quiet when the telephone's minutes is 0
++  end on
++
++  on every turn while the telephone is engaged and the player is not in the Studio
++    move Granny Fetu to Granny Fetu's Veranda
++    set the telephone's minutes to 0
++    change the telephone to quiet
++  end on
++
++create the wall map aka map, chart
++  a thing, singular, scenery
++  in the Studio
++
++  The whole chain, painted by the school. Nukulei is the big one, with Turtle Beach, Breadfruit Beach and Canoe Beach along its south side. North over the lagoon is Toa, where the transmitter stands.
++
++  after the player examining
++    show image island-chart
++    phrase map-stakes when Turtle Beach is staked
++  end after
++
++create the log sheet aka log
++  a thing, singular, scenery, the-log
++  in the Studio
++  states: unread, telling
++
++  on the player examining, reading
++    phrase log-columns
++  end on
++
++create the first peg
++  a supporter, singular, scenery
++  in the Studio
++  holds 1
++
++  A brass peg. What hangs here goes out first.
++
++create the second peg
++  a supporter, singular, scenery
++  in the Studio
++  holds 1
++
++  A brass peg. What hangs here goes out second.
++
++create the third peg
++  a supporter, singular, scenery
++  in the Studio
++  holds 1
++
++  A brass peg. What hangs here goes out third.
++
++create the last peg aka fourth peg
++  a supporter, singular, scenery
++  in the Studio
++  holds 1
++
++  A brass peg. What hangs here goes out last.
++
++create the running-order board aka board, running order
++  a thing, singular, scenery
++  in the Studio
++
++  A plank with four pegs: first, second, third and last. You hang up whatever is going out, in the order it is going out, and then you broadcast.
++
++create the Record Room
++  a room
++
++  Shelves of records, floor to ceiling, and one small window with a gecko on it. The way back is west.
++
++create the shelves
++  a thing, plural of shelf, scenery
++  in the Record Room
++
++  String bands, hymns, two copies of the same comedian, and a gap where somebody borrowed the waltzes.
++
++create the gecko
++  a thing, singular of geckos, scenery
++  in the Record Room
++
++  It has heard every record you own and has never once applauded.
++
++create the conch recording aka conch, disc
++  a thing, singular
++  in the Record Room
++
++  A ten-inch disc labelled CONCH, GREEN, DAWN. When people here hear a conch they stop what they are doing, and they wait to be told why.
++
++create Tomasi's notebook aka notebook
++  a thing, singular, readable
++  in the Record Room
++
++  An oily exercise book in a careful hand.
++
++  on the player reading, examining
++    phrase notebook-noises
++  end on
++
++create the spares tin aka tin
++  a container, singular, openable, starts closed
++  in the Record Room
++
++  A biscuit tin with SPARES painted on the lid.
++
++create the brass clamp aka clamp
++  a thing, singular
++  in the spares tin
++
++  A new clamp the size of a fist, bright as a trumpet. It holds an aerial feeder to a mast.
++
++create the spare valve aka valve
++  a thing, singular
++  in the spares tin
++
++  A glass valve wrapped in newspaper.
++
++create the spare fuse aka fuse
++  a thing, singular
++  in the spares tin
++
++  A fuse as long as your finger.
++
++create the tape recorder aka recorder
++  a thing, singular
++  in the Record Room
++
++  A cassette recorder with a carrying strap. You can record somebody with it, if they are willing.
++
++create the Battery Shed
++  a room
++
++  A lean-to full of batteries, a workbench, and the smell of acid and solder. The Studio is south.
++
++  on the player listening
++    phrase shed-hum
++      The batteries sing one long low note.
++  end on
++
++create the batteries
++  a thing, plural of battery, scenery
++  in the Battery Shed
++
++  Forty of them, in rows. They run the Studio. They do not run the big transmitter.
++
++create the workbench
++  a thing, singular of workbenches, scenery
++  in the Battery Shed
++
++  Everything on it is in pieces, and every piece is labelled.
++
++create the Station Porch
++  a room
++  south to the Coast Road
++
++  Two steps, a bench, and a sign: RADIO LAGOON, PLEASE WIPE YOUR FEET. The door of the hut is north and the road is south.
++
++create the bench
++  a thing, singular of benches, scenery
++  in the Station Porch
++
++  Guests wait here before they go on the air, and most of them talk themselves out of it.
++
++create the sign
++  a thing, singular, scenery
++  in the Station Porch
++
++  Nobody wipes their feet.
++
++define phrase log-columns, verbatim
++  RADIO LAGOON     LOG SHEET     YESTERDAY
++
++  TIME    CALLER         LINE        SUBJECT
++  12.00   Granny Fetu    telephone   goat in church
++  13.00   Granny Fetu    telephone   same goat
++  14.00   Deacon Sione   in person   denies goat
++  15.00   Granny Fetu    telephone   talked 40 min
++  16.00   Granny Fetu    telephone   talked 10 min
++  17.00   nobody                     storm coming
++end phrase
++
++define phrase telephone-rings, cycling
++  The telephone rings.
++or
++  The telephone goes on ringing.
++end phrase
++
++define phrase hiss-in-the-wind, cycling
++  You put your ear to the receiver. It hisses. Outside the wind gets up and shakes the palms, and the hiss swells with it, crackling. The wind drops, and so does the hiss.
++or
++  You listen again. A gust: the hiss leaps. A lull: it sinks to a whisper. It is keeping time with the wind.
++end phrase
++
++define phrases en-US
++  receiver-off-air:
++    A grey receiver, tuned for ever to the station's own frequency. It is hissing, which is not one of your programmes. You could listen to it.
++  receiver-on-air:
++    A grey receiver, tuned for ever to the station's own frequency. Its green eye is wide open.
++  hiss-steady:
++    The hiss is flat and even now, and the wind makes no difference to it. The aerial is sound. There is simply nothing coming out of it.
++  receiver-own-voice:
++    You hear the hum of your own station, and under it the sound of this very room.
++  telephone-rings-out:
++    Through the door you can hear the telephone ringing.
++  map-stakes:
++    Somebody has been pushing pins into the beaches.
++  notebook-noises:
++    Tomasi has ruled the page into three. "A STEADY HISS, always the same: a valve is dead. A BUZZ like a wasp in a tin: a fuse has blown. A HISS THAT SWELLS WITH THE WIND: the clamp at the masthead has come loose." Under this, smaller: "I hope it is never the third."
++
++:::: regions/village.chord
++## The road, the wharf and the village.
++
++create the Coast Road
++  a room
++  east to the Wharf
++  west to the Village Green
++
++  A white coral road, with fallen fronds across it and hens inspecting the damage. The station is north, the wharf east, the village green west.
++
++create the hens
++  a thing, plural, scenery
++  in the Coast Road
++
++  They regard the storm as a delivery of insects.
++
++create the Wharf
++  a room
++  north to the Trading Store
++  south to the Rest House Veranda
++
++  Tarred planks, a crane, and the place at the end where the evening boat ties up. The Trading Store is north, the Rest House south, and the road west.
++
++  on the player listening
++    phrase wharf-sounds
++      Water slaps the piles. Somewhere out past the reef there is an engine, or there soon will be.
++  end on
++
++create the crane
++  a thing, singular, scenery
++  in the Wharf
++
++  It lifts copra out and crates in.
++
++create the Trading Store
++  a room
++
++  Tinned fish, lamp oil, cloth by the yard, and a counter with nobody at it. A receipt book lies open on the counter. The wharf is south.
++
++create the counter
++  a thing, singular, scenery
++  in the Trading Store
++
++  A bell, a cat's hair, no cat.
++
++create the receipt book aka receipts
++  a thing, singular, readable, scenery
++  in the Trading Store
++
++  on the player reading, examining
++    phrase receipt-lines
++      Three entries, all paid for by MR STERLING, all collected yesterday. "Roofing iron, 20 sheets, for Captain Vili. Outboard motor, for T. at the station. One bottle best ink, for self."
++  end on
++
++create the Rest House Veranda
++  a room
++  east to the Rest House Room
++  east is blocked while Mr Sterling is in the Rest House Veranda: sterling-in-the-way
++  southwest to Turtle Beach
++
++  A long cool veranda with cane chairs. The one bedroom is east. The wharf is north, and a sandy path runs southwest to Turtle Beach.
++
++create the cane chairs
++  a thing, plural of cane chair, scenery
++  in the Rest House Veranda
++
++  The government bought six. The government has never sat in them.
++
++create the Rest House Room
++  a room
++
++  A bed with a mosquito net, a washstand, and a writing table with a bottle of ink on it. The veranda is west.
++
++create the writing table
++  a supporter, singular, scenery
++  in the Rest House Room
++
++  A small table by the window. Whoever sits here has a light hand and expensive ink.
++
++create the ink bottle aka ink, bottle
++  a thing, singular of ink bottles, scenery
++  in the Rest House Room
++
++  Blue-black, and a third gone. That is a lot of signing.
++
++create the folder
++  a container, singular, openable, starts closed
++  on the writing table
++
++  A leather folder stamped STERLING COASTAL.
++
++  on the player examining
++    phrase folder-look
++  end on
++
++create the Turtle Beach paper aka turtle paper
++  a thing, singular, readable, signed-paper
++  in the folder
++
++  An option to buy Turtle Beach. "Signed: Vili Hopoate, Captain." Pinned to it is a note: "roofing iron, 20 sheets."
++
++create the Canoe Beach paper aka canoe paper
++  a thing, singular, readable, signed-paper
++  in the folder
++
++  An option to buy Canoe Beach. "Signed: Tomasi." Pinned to it is a note: "outboard motor."
++
++create the Breadfruit Beach paper aka breadfruit paper
++  a thing, singular, readable, signed-paper
++  in the folder
++
++  An option to buy Breadfruit Beach. "Signed: Fetu, at the Rest House, 3 o'clock yesterday," in a fine sloping hand, in blue-black ink.
++
++create the Village Green
++  a room
++  north to the Meeting House
++  west to the Church
++  south to the Breadfruit Grove
++  up to the Hill Path
++
++  Cropped grass under a mango tree, with houses all round it. The Meeting House is north and the Church west. South is the breadfruit grove, and a path goes up the hill. The coast road is east.
++
++create the mango tree aka mango
++  a thing, singular of mango trees, scenery
++  in the Village Green
++
++  More has been decided under this tree than in the capital.
++
++create the Meeting House
++  a room
++
++  A great roof on posts, open to the breeze, with mats laid ready round the edge. The green is south.
++
++create the mats
++  a thing, plural, scenery
++  in the Meeting House
++
++  Each family has its own place, and everybody knows whose is whose.
++
++create the canoe paddle aka paddle
++  a thing, singular
++  in the Meeting House
++
++  A long ironwood paddle, belonging to whoever needs it.
++
++create the Church
++  a room
++  north to the Vestry
++
++  White walls, blue windows, and a square tower with one bell. The vestry is north and the green is east. There are small muddy hoofprints up the aisle.
++
++create the hoofprints
++  a thing, plural of hoofprint, scenery
++  in the Church
++
++  The goat got as far as the pulpit.
++
++create the Vestry
++  a room
++
++  Hymn books, a kettle, and a tall desk with the family book on it. The church is south.
++
++create the family book
++  a thing, singular, readable, the-family-record
++  in the Vestry
++  states: closed-mouthed, telling
++
++  on the player reading, examining
++    phrase family-book-page
++  end on
++
++  on the player taking
++    refuse family-book-stays
++  end on
++
++create the Hill Path
++  a room
++  up to Granny Fetu's Veranda
++
++  Red earth steps, slippery after the rain. The green is below, and there is a small house above with a very large view.
++
++create Granny Fetu's Veranda
++  a room
++
++  A narrow veranda with a chair, a telephone and a pair of field glasses. The whole lagoon lies below it, and so does everybody's business. The path goes down.
++
++create the field glasses
++  a thing, plural of field glass, scenery
++  in Granny Fetu's Veranda
++
++  Strong enough to read a newspaper on the wharf.
++
++define phrases en-US
++  sterling-in-the-way:
++    Mr Sterling moves his chair a friendly few inches, and is now in front of the bedroom door. "Private papers," he says. "Dull ones."
++  folder-look:
++    A leather folder stamped STERLING COASTAL. It is made to hold three papers, one for each beach.
++  family-book-page:
++    Births, marriages, and who looks after what. "Turtle Beach: the Hopoate family, all branches together. Canoe Beach: the family of the canoe-builders, all together. Breadfruit Beach: the family of Fetu, all together." In red, at the foot: "No one name is enough." Beside the old lady's own entry there is no signature, only a little star.
++  family-book-stays:
++    The Deacon puts one finger on the cover. "It lives here," he says. "Read what you like. Bring your papers to it."
++
++:::: the-day.chord
++## The passing of the day: the stakes, and the evening boat.
++
++define sequence the stakes go in
++  at turn 18
++    change Turtle Beach to staked
++    move the turtle stakes to Turtle Beach
++    show image turtle-stakes in turtle-layer
++    phrase staking-seen when the player is in Turtle Beach
++  50 turns later
++    change Canoe Beach to staked
++    move the canoe stakes to Canoe Beach
++    show image canoe-stakes in canoe-layer
++    phrase staking-seen when the player is in Canoe Beach
++  40 turns later
++    change Breadfruit Beach to staked
++    move the breadfruit stakes to Breadfruit Beach
++    show image breadfruit-stakes in breadfruit-layer
++    phrase staking-seen when the player is in Breadfruit Beach
++end sequence
++
++define sequence the evening boat
++  at turn 170
++    phrase boat-sighted
++  40 turns later
++    phrase boat-ties-up
++  30 turns later
++    lose boat-sails
++end sequence
++
++define phrases en-US
++  staking-seen:
++    Two men from the mainland come down with a bundle of red-topped stakes and knock them in across the sand. They are very polite about it.
++  boat-sighted:
++    Far out, a boat hoots. The evening boat is in sight.
++  boat-ties-up:
++    A bell rings down at the wharf. The evening boat is tying up.
++  boat-sails:
++    The evening boat casts off, with a leather folder in the purser's safe. By the time everybody knows, everybody knows too late.
++
++:::: verbs.chord
++## The story's own verbs, and other words for the ordinary ones.
++
++define trait signed-paper
++  on the player comparing
++    phrase paper-against-book when the other is a the-family-record
++    change the family book to telling when the other is a the-family-record
++    phrase paper-against-log when the other is a the-log and it is the Breadfruit Beach paper
++    change the log sheet to telling when the other is a the-log and it is the Breadfruit Beach paper
++    phrase compare-nothing when not the other is a the-family-record and not the other is a the-log
++  end on
++end trait
++
++define trait the-family-record
++end trait
++
++define trait the-log
++end trait
++
++define trait signable
++  on the player signing
++    lose station-signed-away
++  end on
++end trait
++
++define condition case-made: the family book is telling and the log sheet is telling
++
++define action comparing
++  grammar
++    compare the item with the other
++    compare the item to the other
++    check the item against the other
++  the item must be reachable
++  the other must be reachable
++  otherwise refuse compare-nothing
++
++define action signing
++  grammar
++    sign the item
++  the item must be reachable
++  otherwise refuse nothing-to-sign
++
++define action answering-the-telephone
++  grammar
++    answer [the] telephone or phone
++    pick up [the] telephone or phone
++  the player must be in the Studio: no-telephone
++  the telephone must be ringing: nobody-ringing
++  move Granny Fetu to the Studio
++  change the telephone to engaged
++  phrase fetu-picks-up
++
++define action hanging-up
++  grammar
++    hang up
++    hang up [the] telephone or phone
++    put down [the] telephone or phone
++  the telephone must be engaged: not-on-the-telephone
++  move Granny Fetu to Granny Fetu's Veranda
++  set the telephone's minutes to 0
++  change the telephone to quiet
++  phrase hung-up
++
++define action asking-listeners
++  grammar
++    ask listeners
++    ask listeners about the subject
++    ask listeners what they can see
++  the subject is a topic
++  the player must be in the Studio: no-microphone
++  restart the telephone's sightings
++  phrase listeners-asked
++
++define timer sightings for the telephone
++  granny-sees
++    The standby set crackles, and the first caller is on. "Granny Fetu, on the hill," says Granny Fetu. "From the inside water, with Canoe Beach behind you, I can see dark deep water on the side the sun comes up. It goes as far as the two palms. Everywhere else is brown."
++  ioane-sees
++    "Ioane, on the wharf!" says a small voice. "The birds are on the old wreck. If you were at the two palms you'd have the hill right behind you and the wreck right in front."
++  deacon-sees
++    "Deacon Sione, in the church tower," says a slow voice, out of breath. "From the wreck, the sea is breaking to the north, and it is breaking to the east. Exactly between the two it is smooth, all the way to Toa. That is all I can see. There is no goat up here."
++end timer
++
++define action recording
++  grammar
++    record the speaker
++    tape the speaker
++  the speaker must be reachable
++  the player must have the tape recorder: no-recorder
++  otherwise refuse nothing-to-record
++
++define trait outspoken
++  on the player recording
++    refuse when the telephone is engaged: line-too-poor
++    refuse when it is recorded: recorded-already
++    it must be roused: fetu-not-roused
++    change it to recorded
++    move the veranda tape to the player
++    phrase fetu-recorded
++  end on
++end trait
++
++define action broadcasting
++  grammar
++    broadcast
++    go on air
++    go on the air
++    start the broadcast
++  the player must be in the Studio: no-microphone
++  the tuning wheel must be peak: air-too-weak
++  refuse when not ready-to-go: pegs-not-full
++  phrase air-no-conch when not conch-first
++  phrase air-call-early when conch-first and not call-last
++  phrase air-papers-early when conch-first and call-last and not granny-second
++  change the story to heard when order-right
++  each beachfront-place
++    change the match to saved when order-right
++  end each
++  win beaches-kept when order-right
++
++define condition beachfront-place: it is a beachfront
++define condition conch-first: the conch recording is in the first peg
++define condition call-last: the call card is in the last peg
++define condition granny-second: the veranda tape is in the second peg
++define condition order-right: conch-first and granny-second and the folder is in the third peg and call-last
++
++extend action pulling
++  grammar
++    throw the target
++    haul the target
++    pull up the target
++
++extend action putting
++  grammar
++    hang the item on the supporter
++    fit the item on the supporter
++    fit the item to the supporter
++
++define phrases en-US
++  compare-nothing:
++    You look from one to the other. Neither has anything to say about the other.
++  paper-against-book:
++    You lay the paper beside the family book. One name on the paper; a whole family in the book, and in red at the foot, "No one name is enough." The Deacon reads it over your shoulder and breathes in through his nose.
++  paper-against-log:
++    The paper says Granny Fetu signed at the Rest House at three o'clock yesterday. The log sheet says that at three o'clock yesterday she was on the telephone to this room, and talked for forty minutes. She was not there. Somebody wrote her name for her.
++  nothing-to-sign:
++    There is nowhere on it to sign.
++  station-signed-away:
++    You sign. Mr Sterling's pen is a beautiful pen. By evening there is a padlock on the hut, and by the end of the year there is dance music on the frequency, and nobody ever rings in.
++  no-telephone:
++    The station's telephone is in the Studio.
++  nobody-ringing:
++    You lift the receiver. There is only the line, buzzing. You put it down again.
++  fetu-picks-up:
++    You pick up the telephone. "At last," says Granny Fetu.
++  not-on-the-telephone:
++    You are not on the telephone.
++  hung-up:
++    You put the telephone down. She will ring again within the hour. She always does.
++  no-microphone:
++    You would need the microphone, and that is in the Studio.
++  listeners-asked:
++    You lean in to the old microphone. "This is Radio Lagoon on the little set. If you can hear me and you can see the lagoon, tell me what you see."
++  no-recorder:
++    You have nothing to record with.
++  nothing-to-record:
++    It would make a very quiet programme.
++  line-too-poor:
++    Down this line she sounds like bacon frying. You would have to go up the hill and record her in person.
++  recorded-already:
++    You have her on tape already. She said it properly the first time.
++  fetu-not-roused:
++    "What for?" says Granny Fetu. "I have nothing to say to a machine. Show me something worth being angry about."
++  fetu-recorded:
++    You hold up the recorder. "I am Fetu," says Granny Fetu, very clearly. "I make a star. I did not sign, I was not there, and Breadfruit Beach is not mine to sell. It is all of ours. That is my own word." She looks at the machine. "Is that enough?" It is. You put the tape in your pocket.
++  air-too-weak:
++    From here the signal is a whisper. Half the chain would hear nothing, and the other half would hear half of it. It has to be at its strongest.
++  pegs-not-full:
++    You look at the four pegs. You are not ready: there must be something on every peg, and you must be able to prove every word of it.
++  air-no-conch:
++    You read down the board and off you go. Nobody has stopped to listen. You can hear, through the window, three separate conversations and a hen. You take a breath and wait for the red light to go out. Something has to make them stop first.
++  air-call-early:
++    The conch goes out and the island holds its breath. Then the call goes out too soon, and people are up and off down the road before they know what for. Most of them come back, asking. The call to move has to be the last thing they hear.
++  air-papers-early:
++    The conch goes out and the island holds its breath. Then come dates, and papers, and who wrote what. "Says who?" shouts somebody on the green. They need a voice they believe before they will sit through paper.
++  beaches-kept:
++    The conch sounds from every radio on every veranda, and the islands stop. "I am Fetu," says Granny Fetu. "I make a star." Then you read them the papers, one by one, and who signed, and who could not have. And then you say: come to the wharf, now.{br}
++    They come. They come in canoes and church hats, with aunties and babies, and Tomasi pushes an outboard motor in a barrow. When the evening boat ties up there is no room on the wharf to land so much as an envelope. Mr Sterling gets on it by himself, with an empty case.{br}
++    The telephone is ringing when you get back to the hut. "That was a good programme," says Granny Fetu. "Now. About the goat."
++
++define condition ready-to-go: case-made and the pegs-are-full
+--- compiler
+people/sterling.chord:62:24 error [parse.then-exchange] [people/sterling.chord] Expected an exchange key after `then asks` — a single kebab-case word naming a `define exchange` of the same owner.
+people/sterling.chord:62:24 error [analysis.import-fragment-content] [people/sterling.chord] This import's fragment did not parse into complete declarations.
+verbs.chord:189:1 error [parse.predicate] [verbs.chord] Expected a predicate (is, has, holds, wears) after the subject.
+verbs.chord:189:1 error [analysis.import-fragment-content] [verbs.chord] This import's fragment did not parse into complete declarations.
+regions/village.chord:51:7 error [analysis.duplicate-phrase] Phrase `receipt-book.receipt-lines` is declared twice in en-US.
+verbs.chord:109:3 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+verbs.chord:189:45 error [analysis.unknown-entity] No entity named `pegs-are-full`.
+people/sterling.chord:53:9 error [analysis.duplicate-topic] "beaches" is already declared in this table (line 53) — aliases included, a topic answers in one place.
+people/neighbours.chord:19:9 error [analysis.duplicate-topic] "parcels" is already declared in this table (line 19) — aliases included, a topic answers in one place.
+people/neighbours.chord:47:9 error [analysis.duplicate-topic] "the land" is already declared in this table (line 47) — aliases included, a topic answers in one place.
+regions/lagoon.chord:276:48 error [analysis.unbound-marker] `{amount}` in phrase `meter-reads` is not a declared phrase.
+verbs.chord:101:1 error [analysis.repeats-standard-grammar] `start :broadcast` is already the standard `switching_on` grammar, so this action would take that command from it. To give a thing its own response, write `on the player switching_on` in that thing's block or its trait's. To add new wording, use `extend action switching_on`. To replace the standard action, first remove its shape with `remove from action switching_on`.
+regions/village.chord:188:3 error [analysis.trait-not-declared] Trait `in granny fetu's veranda` is not declared (`define trait in granny fetu's veranda`) and is not a v1 adjective.
+regions/shore.chord:40:3 error [analysis.trait-not-declared] Trait `in canoe beach` is not declared (`define trait in canoe beach`) and is not a v1 adjective.
+people/tomasi.chord:4:60 error [analysis.conditional-composition-unsupported] Conditional composition isn't supported for `follower` — move the condition inside the trait (`on the player <action>` clauses can test it) or split the behavior.
+people/fetu.chord:6:3 error [analysis.trait-not-declared] Trait `in granny fetu's veranda` is not declared (`define trait in granny fetu's veranda`) and is not a v1 adjective.
+compose: e068-breadfruit-and-radio.story failed the load-time gates (16 error(s))
+
+=== compile 2 — exit 0
+--- changed
+@@ -14,2 +14,6 @@
+   states: silent, transmitting, heard
++  on every turn while tomasi-comes-along and not Tomasi is here
++    move Tomasi here
++    phrase tomasi-catches-up
++  end on
+   prologue:
+@@ -76,3 +80,3 @@
+   pronouns she
+-  in Granny Fetu's Veranda
++  in the Granny Fetu's Veranda
+   mood calm
+@@ -129,3 +133,3 @@
+ create the veranda tape aka tape
+-  a thing, singular
++  a thing, singular, programme
+ 
+@@ -174,3 +178,3 @@
+ 
+-define mood cool like suspicious
++define mood cool like suspicious, but darker
+ 
+@@ -235,3 +239,3 @@
+ create the call card
+-  a thing, singular, readable
++  a thing, singular, readable, programme
+ 
+@@ -284,3 +288,3 @@
+ define topics for Ioane
+-  about "the parcels", "parcels", "the gifts", "the boat", "the boats":
++  about "the parcels", "the gifts", "the boat", "the boats":
+     phrase ioane-parcels
+@@ -312,3 +316,3 @@
+     phrase deacon-book
+-  about "the beaches", "land", "the land":
++  about "the beaches", "the land":
+     phrase deacon-land
+@@ -361,3 +365,3 @@
+ 
+-  influence charm, active, proximity
++  influence charm, passive, proximity
+     makes mood content
+@@ -390,4 +394,5 @@
+   answer "yes", "thank you", "please":
++    phrase sterling-proud when the player has the chrome microphone
++    phrase sterling-gives when not the player has the chrome microphone
+     move the chrome microphone to the player
+-    phrase sterling-gives
+   answer "no", "no thank you":
+@@ -399,3 +404,3 @@
+ define topics for Mr Sterling
+-  about "the beaches", "beaches", "turtle beach", "canoe beach", "breadfruit beach":
++  about "the beaches", "turtle beach", "canoe beach", "breadfruit beach":
+     phrase sterling-leans when the player has the chrome microphone
+@@ -408,3 +413,3 @@
+     phrase sterling-proud when the player has the chrome microphone
+-    then asks the-gift when not the player has the chrome microphone
++    then asks the-gift
+   about "the station", "the lease", "the hut":
+@@ -470,3 +475,3 @@
+ create Tomasi
+-  a person, proper, honest, somewhat cowardly, remorseful, follower while tomasi-comes-along
++  a person, proper, honest, somewhat cowardly, remorseful
+   pronouns he
+@@ -545,2 +550,4 @@
+ define phrases en-US
++  tomasi-catches-up:
++    Tomasi comes along behind you.
+   tomasi-hello:
+@@ -854,3 +861,3 @@
+   meter-reads:
+-    A round glass meter. The needle stands at {amount}.
++    A round glass meter. The needle stands at {number:amount}.
+   feeder-loose:
+@@ -908,3 +915,3 @@
+   a thing, singular, scenery
+-  in Canoe Beach
++  in the Canoe Beach
+ 
+@@ -1129,3 +1136,3 @@
+ create the conch recording aka conch, disc
+-  a thing, singular
++  a thing, singular, programme
+   in the Record Room
+@@ -1305,3 +1312,2 @@
+     phrase receipt-lines
+-      Three entries, all paid for by MR STERLING, all collected yesterday. "Roofing iron, 20 sheets, for Captain Vili. Outboard motor, for T. at the station. One bottle best ink, for self."
+   end on
+@@ -1339,4 +1345,4 @@
+ 
+-create the folder
+-  a container, singular, openable, starts closed
++create the folder aka papers
++  a container, singular, programme, openable, starts closed
+   on the writing table
+@@ -1442,3 +1448,3 @@
+   a thing, plural of field glass, scenery
+-  in Granny Fetu's Veranda
++  in the Granny Fetu's Veranda
+ 
+@@ -1447,2 +1453,4 @@
+ define phrases en-US
++  receipt-lines:
++    Three entries, all paid for by MR STERLING, all collected yesterday. "Roofing iron, 20 sheets, for Captain Vili. Outboard motor, for T. at the station. One bottle best ink, for self."
+   sterling-in-the-way:
+@@ -1602,6 +1610,6 @@
+     go on the air
+-    start the broadcast
+   the player must be in the Studio: no-microphone
+   the tuning wheel must be peak: air-too-weak
+-  refuse when not ready-to-go: pegs-not-full
++  refuse when any peg-still-bare: pegs-not-full
++  refuse when case-unproved: cannot-prove
+   phrase air-no-conch when not conch-first
+@@ -1673,3 +1681,5 @@
+   pegs-not-full:
+-    You look at the four pegs. You are not ready: there must be something on every peg, and you must be able to prove every word of it.
++    You look at the four pegs. You are not ready. You want something to wake the island, somebody it believes, the papers themselves, and a call to move, and you want all four hanging up in front of you.
++  cannot-prove:
++    You look at the folder on its peg. If you read those papers out now, Mr Sterling will ask how you know, and you will have to play a record. You have to be able to prove it: against the family book, and against your own log.
+   air-no-conch:
+@@ -1685,2 +1695,6 @@
+ 
+-define condition ready-to-go: case-made and the pegs-are-full
++define condition case-unproved: the family book is closed-mouthed or the log sheet is unread
++define condition peg-still-bare: it is a programme and not it is in the first peg and not it is in the second peg and not it is in the third peg and not it is in the last peg
++
++define trait programme
++end trait
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 3 — exit 1
+--- changed
+@@ -67,8 +67,2 @@
+ end before
+-
+-when the game starts
+-  show-prologue
+-  show-banner
+-  do-first-look
+-end when
+ 
+@@ -482,3 +476,3 @@
+   burdened by canoe-signature
+-  states: puzzling, convinced, eased, confessed
++  states: ashamed, eased, confessed
+ 
+@@ -503,3 +497,3 @@
+ 
+-define condition tomasi-comes-along: not Tomasi is puzzling and not the player is in the Masthead and not heard
++define condition tomasi-comes-along: the hiss is explained and not the player is in the Masthead and not heard
+ 
+@@ -524,10 +518,10 @@
+ define topics for Tomasi
+-  about the brass clamp:
+-    phrase tomasi-already when not Tomasi is puzzling
+-    phrase tomasi-takes-clamp when Tomasi is puzzling
+-    move the brass clamp to Tomasi when Tomasi is puzzling
+-    change Tomasi to convinced when Tomasi is puzzling
+-  about the spare valve:
++  about "the clamp", "the brass clamp", "the loose clamp":
++    phrase tomasi-already when the hiss is explained
++    phrase tomasi-takes-clamp when the hiss is unexplained
++    move the brass clamp to Tomasi when the hiss is unexplained
++    change the hiss to explained
++  about "the valve", "the spare valve", "the dead valve":
+     phrase tomasi-not-valve
+-  about the spare fuse:
++  about "the fuse", "the spare fuse", "the blown fuse":
+     phrase tomasi-not-fuse
+@@ -1026,2 +1020,3 @@
+   in the Studio
++  states: unexplained, explained
+ 
+@@ -1054,3 +1049,3 @@
+     phrase telephone-rings-out when the player is in the Station Porch
+-    set the telephone's minutes to 0 when the telephone's minutes is at least 19
++    set the telephone's minutes to 0 when the telephone's minutes is at least 20
+     change the telephone to quiet when the telephone's minutes is 0
+@@ -1142,3 +1137,3 @@
+ create Tomasi's notebook aka notebook
+-  a thing, singular, readable
++  a thing, singular, proper, readable
+   in the Record Room
+--- compiler
+regions/station.chord:62:11 error [analysis.negated-state] `unexplained` names the absence of `explained`, not a condition of hiss. Name what it IS when not explained — feedable's answer was `hungry`/`content`. A state names what the thing IS, never the absence of another state.
+people/tomasi.chord:55:5 error [analysis.phrase-overlap] `tomasi-already` (line 54) and `tomasi-takes-clamp` can both match the same state — response conditions must be provably exclusive. Split them on a state axis (mood, band, threat, story phase, `feels`) or add a `not`; for deliberate variety, use `or`-separated variants inside one phrase.
+compose: e068-breadfruit-and-radio.story failed the load-time gates (2 error(s))
+
+=== compile 4 — exit 0
+--- changed
+@@ -520,4 +520,4 @@
+     phrase tomasi-already when the hiss is explained
+-    phrase tomasi-takes-clamp when the hiss is unexplained
+-    move the brass clamp to Tomasi when the hiss is unexplained
++    phrase tomasi-takes-clamp when not the hiss is explained
++    move the brass clamp to Tomasi when not the hiss is explained
+     change the hiss to explained
+@@ -1020,3 +1020,3 @@
+   in the Studio
+-  states: unexplained, explained
++  states: mysterious, explained
+ 
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 5 — exit 0
+--- changed
+@@ -72,3 +72,3 @@
+ create Granny Fetu aka Fetu, granny, voice
+-  a person, proper, unlisted, curious, stubborn, outspoken
++  a person, proper, scenery, curious, stubborn, outspoken
+   pronouns she
+@@ -76,2 +76,3 @@
+   mood calm
++  knows the-hiss, witnessed, certain
+   states: grumbling, roused, recorded
+@@ -112,6 +113,8 @@
+ 
++define condition hiss-just-told: the-hiss is fresh or the-hiss is recent
++
+ define topics for Granny Fetu
+   about "the hiss", "the station", "the radio":
+-    phrase fetu-just-said when the-hiss is fresh
+-    phrase fetu-on-hiss when not the-hiss is fresh
++    phrase fetu-just-said when hiss-just-told
++    phrase fetu-on-hiss when not hiss-just-told
+   about "the lagoon", "the passage", "the channel":
+@@ -192,3 +195,4 @@
+     change mood to cool when the player has the chrome microphone
+-    change mood to content when transmitting and not the player has the chrome microphone
++    change mood to anxious when silent and not the player has the chrome microphone
++    change mood to content when not silent and not the player has the chrome microphone
+   end on
+@@ -233,3 +237,3 @@
+ create the call card
+-  a thing, singular, readable, programme
++  a thing, singular, programme
+ 
+@@ -421,3 +425,3 @@
+ create the station paper aka lease
+-  a thing, singular, readable, signable
++  a thing, singular, signable
+ 
+@@ -480,2 +484,4 @@
+ 
++  phrase detail while Tomasi has the brass clamp:
++    The brass clamp makes a square bulge in his pocket.
+   phrase detail while Tomasi is anxious:
+@@ -485,2 +491,7 @@
+ 
++  on the player asking_for the brass clamp
++    move the brass clamp to the player when Tomasi has the brass clamp
++    phrase tomasi-hands-clamp
++  end on
++
+   on the player showing the Canoe Beach paper
+@@ -499,2 +510,14 @@
+ 
++define phrase tomasi-catches-up, cycling
++  Tomasi comes too.
++or
++  nothing
++or
++  Tomasi is a step behind you, thinking.
++or
++  nothing
++or
++  nothing
++end phrase
++
+ define greetings for Tomasi
+@@ -520,2 +543,3 @@
+     phrase tomasi-already when the hiss is explained
++    move the brass clamp to the player when the hiss is explained and Tomasi has the brass clamp
+     phrase tomasi-takes-clamp when not the hiss is explained
+@@ -544,4 +568,2 @@
+ define phrases en-US
+-  tomasi-catches-up:
+-    Tomasi comes along behind you.
+   tomasi-hello:
+@@ -551,3 +573,5 @@
+   tomasi-already:
+-    "I have brought it," says Tomasi. "It only wants somebody to put it on."
++    "I have brought it," says Tomasi. "It only wants somebody to put it on." He holds the clamp out until you take it.
++  tomasi-hands-clamp:
++    Tomasi puts the clamp in your hand and closes your fingers on it.
+   tomasi-takes-clamp:
+@@ -663,3 +687,3 @@
+ create the instruction card aka card
+-  a thing, singular, readable, scenery
++  a thing, singular, scenery
+   in the Transmitter Hut
+@@ -1075,3 +1099,3 @@
+ 
+-  on the player examining, reading
++  on the player examining
+     phrase log-columns
+@@ -1137,3 +1161,3 @@
+ create Tomasi's notebook aka notebook
+-  a thing, singular, proper, readable
++  a thing, singular, proper
+   in the Record Room
+@@ -1142,3 +1166,3 @@
+ 
+-  on the player reading, examining
++  on the player examining
+     phrase notebook-noises
+@@ -1302,6 +1326,6 @@
+ create the receipt book aka receipts
+-  a thing, singular, readable, scenery
++  a thing, singular, scenery
+   in the Trading Store
+ 
+-  on the player reading, examining
++  on the player examining
+     phrase receipt-lines
+@@ -1351,3 +1375,3 @@
+ create the Turtle Beach paper aka turtle paper
+-  a thing, singular, readable, signed-paper
++  a thing, singular, signed-paper
+   in the folder
+@@ -1357,3 +1381,3 @@
+ create the Canoe Beach paper aka canoe paper
+-  a thing, singular, readable, signed-paper
++  a thing, singular, signed-paper
+   in the folder
+@@ -1363,3 +1387,3 @@
+ create the Breadfruit Beach paper aka breadfruit paper
+-  a thing, singular, readable, signed-paper
++  a thing, singular, signed-paper
+   in the folder
+@@ -1418,3 +1442,3 @@
+ create the family book
+-  a thing, singular, readable, the-family-record
++  a thing, singular, the-family-record
+   in the Vestry
+@@ -1422,3 +1446,3 @@
+ 
+-  on the player reading, examining
++  on the player examining
+     phrase family-book-page
+@@ -1441,2 +1465,5 @@
+ 
++  phrase detail while Granny Fetu is here:
++    Granny Fetu is in the chair, with one eye on you and one on the wharf.
++
+ create the field glasses
+@@ -1606,3 +1633,3 @@
+   the player must be in the Studio: no-microphone
+-  the tuning wheel must be peak: air-too-weak
++  refuse when signal is less than 95: air-too-weak
+   refuse when any peg-still-bare: pegs-not-full
+@@ -1624,2 +1651,6 @@
+ 
++extend action examining
++  grammar
++    read the target
++
+ extend action pulling
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 6 — exit 0
+--- changed
+@@ -918,2 +918,5 @@
+   A half-moon of white sand under the trees. Turtle Beach is east, Canoe Beach west, and the grove north.
++
++  phrase detail while Breadfruit Beach is staked:
++    Red-topped stakes run across the sand in a line.
+ 
+@@ -924,2 +927,5 @@
+ 
++  phrase detail while Turtle Beach is staked:
++    Red-topped stakes run across the sand in a line.
++
+ create Canoe Beach
+@@ -930,2 +936,5 @@
+   The beach curls round the end of the island here, so that it faces north across the lagoon. Breadfruit Beach is east. The water is north.
++
++  phrase detail while Canoe Beach is staked:
++    Red-topped stakes run across the sand in a line.
+ 
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 7 — exit 0
+--- changed
+@@ -76,3 +76,2 @@
+   mood calm
+-  knows the-hiss, witnessed, certain
+   states: grumbling, roused, recorded
+@@ -113,4 +112,11 @@
+ 
+-define condition hiss-just-told: the-hiss is fresh or the-hiss is recent
++define timer told-of-the-hiss for Granny Fetu
++  just-said
++  still-warm
++  cooling
++  half-forgotten
++end timer
+ 
++define condition hiss-just-told: Granny Fetu's told-of-the-hiss has started and not Granny Fetu's told-of-the-hiss has expired
++
+ define topics for Granny Fetu
+@@ -119,2 +125,3 @@
+     phrase fetu-on-hiss when not hiss-just-told
++    restart Granny Fetu's told-of-the-hiss
+   about "the lagoon", "the passage", "the channel":
+@@ -123,3 +130,3 @@
+     phrase fetu-on-beaches
+-  about "the goat":
++  about "the goat", "the church":
+     phrase fetu-on-goat
+@@ -156,3 +163,3 @@
+   fetu-resumes:
+-    "Where was I?" says Granny Fetu.
++    "Where was I?" says Granny Fetu. "Yes. The news. Ask me again."
+   fetu-concludes:
+@@ -160,3 +167,3 @@
+   fetu-just-said:
+-    "I have just told you that," says Granny Fetu. "Are you writing it down?"
++    "I told you that a minute ago," says Granny Fetu. "Are you writing it down?"
+   fetu-on-hiss:
+@@ -183,3 +190,2 @@
+   feels likes the announcer
+-  states: fretting, gathering
+ 
+@@ -415,2 +421,4 @@
+     move the station paper to the player
++  about "the stakes":
++    phrase sterling-on-stakes
+   about "the weather", "the storm":
+@@ -462,2 +470,4 @@
+     "You could be on salary," says Mr Sterling, and gives you a paper. "Sign that, and I look after the hut and the mast, and you never have to beg for a valve again."
++  sterling-on-stakes:
++    "Somebody pulls them up," says Mr Sterling. "Somebody with sandy knees." He says it lightly, but he looks at your knees.
+   sterling-storm:
+@@ -491,2 +501,6 @@
+ 
++  on every turn while not silent and not Tomasi is confessed
++    change mood to cheerful
++  end on
++
+   on the player asking_for the brass clamp
+@@ -606,4 +620,10 @@
+ 
++define trait on-the-water
++  after the player entering
++    move the canoe here
++  end after
++end trait
++
+ create the Inner Lagoon
+-  a room
++  a room, on-the-water
+   east to the Two Palms
+@@ -614,3 +634,3 @@
+ create the Two Palms
+-  a room
++  a room, on-the-water
+   north to the Old Wreck
+@@ -621,3 +641,3 @@
+ create the Old Wreck
+-  a room
++  a room, on-the-water
+   northeast to Toa Landing
+@@ -644,3 +664,3 @@
+ create Toa Landing
+-  a room
++  a room, on-the-water
+   north to the Transmitter Hut
+@@ -931,3 +951,3 @@
+ create Canoe Beach
+-  a room, beachfront
++  a room, beachfront, on-the-water
+   north to the Inner Lagoon
+@@ -1396,3 +1416,3 @@
+ create the Breadfruit Beach paper aka breadfruit paper
+-  a thing, singular, signed-paper
++  a thing, singular, signed-paper, dated-paper
+   in the folder
+@@ -1451,3 +1471,3 @@
+ create the family book
+-  a thing, singular, the-family-record
++  a thing, singular, scenery, the-family-record
+   in the Vestry
+@@ -1542,4 +1562,5 @@
+     change the family book to telling when the other is a the-family-record
+-    phrase paper-against-log when the other is a the-log and it is the Breadfruit Beach paper
+-    change the log sheet to telling when the other is a the-log and it is the Breadfruit Beach paper
++    phrase paper-against-log when the other is a the-log and it is a dated-paper
++    change the log sheet to telling when the other is a the-log and it is a dated-paper
++    phrase log-says-nothing when the other is a the-log and not it is a dated-paper
+     phrase compare-nothing when not the other is a the-family-record and not the other is a the-log
+@@ -1548,3 +1569,11 @@
+ 
++define trait dated-paper
++end trait
++
+ define trait the-family-record
++  on the player comparing
++    phrase paper-against-book when the other is a signed-paper
++    change it to telling when the other is a signed-paper
++    phrase compare-nothing when not the other is a signed-paper
++  end on
+ end trait
+@@ -1552,2 +1581,8 @@
+ define trait the-log
++  on the player comparing
++    phrase paper-against-log when the other is a dated-paper
++    change it to telling when the other is a dated-paper
++    phrase log-says-nothing when the other is a signed-paper and not the other is a dated-paper
++    phrase compare-nothing when not the other is a signed-paper
++  end on
+ end trait
+@@ -1644,2 +1679,3 @@
+   refuse when any peg-still-bare: pegs-not-full
++  refuse when papers-missing: folder-empty
+   refuse when case-unproved: cannot-prove
+@@ -1717,2 +1753,6 @@
+     You look at the four pegs. You are not ready. You want something to wake the island, somebody it believes, the papers themselves, and a call to move, and you want all four hanging up in front of you.
++  folder-empty:
++    You open the folder on its peg, and the breadfruit paper is not in it. That is the one you most want to read out.
++  log-says-nothing:
++    There is no time on that paper, so the log sheet cannot argue with it.
+   cannot-prove:
+@@ -1731,2 +1771,3 @@
+ define condition case-unproved: the family book is closed-mouthed or the log sheet is unread
++define condition papers-missing: not the Breadfruit Beach paper is in the folder
+ define condition peg-still-bare: it is a programme and not it is in the first peg and not it is in the second peg and not it is in the third peg and not it is in the last peg
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 0
+--- changed
+@@ -14,2 +14,5 @@
+   states: silent, transmitting, heard
++  on every turn, once
++    play ambient station-hum in station-bed
++  end on
+   on every turn while tomasi-comes-along and not Tomasi is here
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 0
+--- changed
+@@ -1282,8 +1282,2 @@
+   17.00   nobody                     storm coming
+-end phrase
+-
+-define phrase telephone-rings, cycling
+-  The telephone rings.
+-or
+-  The telephone goes on ringing.
+ end phrase
+@@ -1297,2 +1291,4 @@
+ define phrases en-US
++  telephone-rings:
++    The telephone is ringing.
+   receiver-off-air:
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 1
+--- changed
+@@ -168,3 +168,3 @@
+   fetu-concludes:
+-    "That is all the news," says Granny Fetu. "Come up and see me. Bring something to look at."
++    "That is all the news," says Granny Fetu. "Next time, bring me something to look at."
+   fetu-just-said:
+@@ -499,4 +499,4 @@
+     The brass clamp makes a square bulge in his pocket.
+-  phrase detail while Tomasi is anxious:
+-    He jumps when the wind bangs the door.
++  phrase detail while Tomasi is ashamed:
++    He jumps whenever the wind gusts.
+   phrase detail while Tomasi is cheerful:
+@@ -520,3 +520,4 @@
+   on the player showing the Breadfruit Beach paper
+-    phrase tomasi-sees-forgery
++    phrase tomasi-sees-forgery when not Tomasi is confessed
++    phrase tomasi-sees-it-again when Tomasi is confessed
+     change Tomasi to confessed
+@@ -617,2 +618,4 @@
+     Tomasi reads it twice. "She never wrote that. She cannot have. And if he would do that to her..." He shuts his eyes. "I signed for Canoe Beach. For an outboard motor. I am sorry."
++  tomasi-sees-it-again:
++    Tomasi reads it twice. "She never wrote that," he says. "Mine I wrote myself. Read them both out. Say my name."
+   tomasi-on-sterling:
+@@ -624,5 +627,5 @@
+ define trait on-the-water
+-  after the player entering
+-    move the canoe here
+-  end after
++  on every turn while the player is in it
++    move the canoe to it
++  end on
+ end trait
+@@ -650,2 +653,32 @@
+ 
++create the haze
++  a thing, singular, scenery
++  in the Inner Lagoon and the Two Palms
++
++  It is not thick. It is only thick enough.
++
++create the coral
++  a thing, singular, scenery
++  in the Inner Lagoon and the Two Palms
++
++  Brown where it is close, and closer than it looks.
++
++create the palms aka palm trees
++  a thing, plural of palm, scenery
++  in the Two Palms
++
++  They lean together like two people sharing a joke.
++
++create the wreck aka schooner, ribs
++  a thing, singular, scenery
++  in the Old Wreck
++
++  She was carrying copra and a piano. The copra was saved.
++
++create the white water aka breakers
++  a thing, singular, scenery
++  in the Old Wreck
++
++  It is breaking in two places, with a gap between them.
++
+ create the frigate birds
+@@ -781,3 +814,9 @@
+   Ninety feet of steel. From here the top seems to lean.
++
++create the ironwood trees
++  a thing, plural of ironwood tree, scenery
++  in Toa Landing
+ 
++  Toa means ironwood. The trees were here before the name.
++
+ create the safety rope aka rope
+@@ -1458,2 +1497,8 @@
+ 
++create the church tower aka tower, church bell
++  a thing, singular, scenery
++  in the Church
++
++  From the top you can see the outer reef. The Deacon goes up twice a day, and says it is for the bell.
++
+ create the hoofprints
+@@ -1469,2 +1514,8 @@
+ 
++create the kettle
++  a thing, singular, scenery
++  in the Vestry
++
++  Just boiled. It usually is.
++
+ create the family book
+--- compiler
+regions/lagoon.chord:194:3 error [analysis.trait-not-declared] Trait `in toa landing` is not declared (`define trait in toa landing`) and is not a v1 adjective.
+compose: e068-breadfruit-and-radio.story failed the load-time gates (1 error(s))
+
+=== compile 11 — exit 0
+--- changed
+@@ -817,3 +817,3 @@
+   a thing, plural of ironwood tree, scenery
+-  in Toa Landing
++  in the Toa Landing
+ 
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 0
+--- changed
+@@ -1738,2 +1738,5 @@
+   end each
++  show image clear-sheet in turtle-layer when order-right
++  show image clear-sheet in canoe-layer when order-right
++  show image clear-sheet in breadfruit-layer when order-right
+   win beaches-kept when order-right
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 0
+--- changed
+@@ -1009,3 +1009,3 @@
+ create the turtle stakes
+-  a thing, plural of turtle stake, scenery, stakes
++  a thing, plural of turtle stake, scenery
+ 
+@@ -1021,3 +1021,3 @@
+ create the breadfruit stakes
+-  a thing, plural of breadfruit stake, scenery, stakes
++  a thing, plural of breadfruit stake, scenery
+ 
+@@ -1033,3 +1033,3 @@
+ create the canoe stakes
+-  a thing, plural of canoe stake, scenery, stakes
++  a thing, plural of canoe stake, scenery
+ 
+@@ -1043,5 +1043,2 @@
+   end on
+-
+-define trait stakes
+-end trait
+ 
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)
+
+=== compile 14 — exit 0
+--- changed
+@@ -635,3 +635,3 @@
+   east to the Two Palms
+-  exits, one-way: north to the Coral Heads, west to the Coral Heads, northeast to the Coral Heads, northwest to the Coral Heads
++  exits, one-way: north to the Coral Heads, west to the Coral Heads, northeast to the Coral Heads, northwest to the Coral Heads, southeast to the Coral Heads, southwest to the Coral Heads
+ 
+@@ -642,3 +642,3 @@
+   north to the Old Wreck
+-  exits, one-way: east to the Coral Heads, south to the Coral Heads, northeast to the Coral Heads, northwest to the Coral Heads
++  exits, one-way: east to the Coral Heads, south to the Coral Heads, northeast to the Coral Heads, northwest to the Coral Heads, southeast to the Coral Heads, southwest to the Coral Heads
+ 
+@@ -649,3 +649,3 @@
+   northeast to Toa Landing
+-  exits, one-way: north to the Coral Heads, east to the Coral Heads, west to the Coral Heads, northwest to the Coral Heads
++  exits, one-way: north to the Coral Heads, east to the Coral Heads, west to the Coral Heads, northwest to the Coral Heads, southeast to the Coral Heads, southwest to the Coral Heads
+ 
+--- compiler
+compose: Chord 4.5.0 — e068-breadfruit-and-radio.story is gate-clean (--check: IR not emitted)

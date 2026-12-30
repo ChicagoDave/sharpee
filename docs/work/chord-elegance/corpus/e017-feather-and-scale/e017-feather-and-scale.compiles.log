@@ -1,0 +1,2911 @@
+intent f238551235ef5816
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,269 @@
++:::: e017-feather-and-scale.story
++story
++  title: The Weighing
++  id: e017-feather-and-scale
++  story-version: 1.0.0
++  ifid: 3E6B7F0A-51C2-4D8E-9A37-0C4F2B8D6E17
++  authors:
++    Claude
++  description: A dead tax collector, a heavy heart, and a great many doors.
++  prologue:
++    You were Ankhu, Collector of the Grain Tax in the Heron District, and for thirty years no one was pleased to see you. Then you died, in the spring, of a fishbone.{br}
++    Your family did it properly. They paid for the linen and the natron, the priest and the painted box. Now the last footsteps have gone up the shaft, the sand has been poured back in, and you find that you are sitting up.{br}
++    You are holding something in your two hands. It is your heart. It has always been said that hearts are weighed here. You used to weigh things for a living, and you do not like the feel of this one at all.
++
++import "regions/words"
++import "regions/tomb"
++import "regions/river"
++
++create Ankhu aka me, myself, collector
++  a person, proper
++  playable
++  pronouns he
++  starts in the Burial Chamber
++  states, reversible: manlike, feathered
++  carries the heart
++  carries the rod of office
++
++  You are wrapped in good linen, wound by someone who was being paid by the day. You feel no hunger and no cold. You feel your heart, because you are carrying it.
++
++create the heart
++  a thing, singular
++  counter burden starts 4 between 0 and 4
++
++  It is your own heart, the size of your fist, dark as a date. {heart-weight}
++
++  phrase detail while the heart's burden is 4:
++    There are four stones' weight of wrong in it. You could name them without trying: the field, the measure, the grain, the baker.
++
++  phrase detail while the heart's burden is 3:
++    There are three stones' weight of wrong left in it.
++
++  phrase detail while the heart's burden is 2:
++    There are two stones' weight of wrong left in it. You can hold it in one hand now.
++
++  phrase detail while the heart's burden is 1:
++    There is one stone's weight of wrong left in it, lying at the bottom like a pebble in a cup.
++
++  phrase detail while the heart's burden is 0:
++    There is nothing in it now but the heart. It weighs what a bird weighs.
++
++create the rod of office aka rod, staff
++  a thing, singular of rods of office
++
++  An acacia rod banded with copper. For thirty years you had only to lean it against a door. You have not once put it down since they gave it to you, and they buried you holding it.
++
++before the game starts
++  change the player to Ankhu
++end before
++
++:::: regions/river.chord
++## The river between the tomb and the gates.
++
++create the West Bank
++  a region
++
++create the Western Slope
++  a room
++  in the West Bank
++  west to the Dry Wadi
++
++  A hillside of broken stone under a sky the colour of slate. There is no sun in it, and no sign that there was ever going to be one. Behind you, east, is the back of your own false door. A path goes down to the west.
++
++create the Dry Wadi
++  a room
++  in the West Bank
++  north to the Ferry Landing
++
++  A river ran here once and thought better of it. The bed is cracked mud, printed all over with the feet of birds. The slope is east. North, you can smell water.
++
++create the grey feather aka feather
++  a thing, singular
++  in the Dry Wadi
++
++  A long grey feather with a white shaft, dropped by a heron.
++
++create the Ferry Landing
++  a room
++  in the West Bank
++  in to the Ferry while the reed boat is moored
++
++  Black water, perfectly still, with no far side that you can see. A flight of steps goes down into it. The wadi is south.
++
++create the reed boat aka boat, ferry
++  a thing, singular, scenery
++  in the Ferry Landing
++  states: moored, crossed
++
++  A boat of bundled reeds, with an eye painted on its prow. The ferryman sits in it with his back to where he is going.
++
++  on the player entering
++    move the player to the Ferry
++  end on
++
++create the Ferry
++  a room
++  out to the Ferry Landing while the reed boat is moored
++  out to the Far Landing while the reed boat is crossed
++
++  The boat is wider than it looked. There is a bench for the dead, polished by use.
++
++create the ferryman
++  a person
++  pronouns he
++  in the Ferry
++  mood resigned
++
++  He is an old man with a pole. His body faces the bow and his head faces the stern. It does not seem to be an injury.
++
++define conversation long-story for the ferryman, blocking
++  about "the story", "the crossing", "crossing", "the far bank", "the river"
++  opens when the reed boat is moored
++  beat:
++    phrase ferry-one
++  beat:
++    phrase ferry-two
++  conclusion:
++    phrase ferry-three
++    change the reed boat to crossed
++end conversation
++
++define phrases en-US
++  ferry-one:
++    "There was a woman," says the ferryman, "who came to the second gate with nothing in her hands." He stops.
++  ferry-two:
++    "The gate asked her what she had," he says. "She said, a comb, a goat, and eleven days of fever." He stops again.
++  ferry-three:
++    "And the gate said, that's three. And it opened, because that is its name. She Who Counts. The sign is an eye over a row of strokes." He leans on the pole, and you notice that the water has been going by for some time. "Far bank," he says. "Out."
++
++create the Far Landing
++  a room
++
++  Steps go up out of the water, the twins of the steps on the other side. North, a wall crosses the whole world, and there is a gate in it.
++
++:::: regions/tomb.chord
++## The tomb: what the living left for him.
++
++create the Tomb
++  a region
++
++create the Burial Chamber
++  a room
++  in the Tomb
++  north to the Offering Chapel
++
++  first time
++    You are sitting up in your own coffin, and it is smaller than you paid for. The burial chamber is cut from the rock, square and low, and painted with a life you would have liked to lead. There is light, though nothing is giving it. The chapel is north.
++
++  The burial chamber is square and low, and painted with a life you would have liked to lead. The coffin fills the middle of it. The chapel is north.
++
++create the paintings aka painting, life, walls, wall
++  a thing, plural, scenery
++  in the Burial Chamber
++
++  Here you are hunting in the marshes, slim as a reed. Here you are being thanked by farmers. You remember approving the design.
++
++create the coffin aka box, painted box
++  a container, singular, scenery
++  in the Burial Chamber
++
++  It is good cedar on the outside and sycamore where it doesn't show. The eyes painted on its side look at the false door in the next room, so that you will know the way.
++
++create the papyrus aka roll, spell, scroll
++  a thing, singular of papyri, readable with text "THE CHAPTER OF TAKING THE SHAPE OF THE GREY HERON. Let him stand at the water. Let him hold a feather of that bird, and let him say BE HERON. If his heart is light enough he shall go up. If it is not he shall stand there."
++  in the coffin
++
++  It is a roll of spells, bought ready-made, with your name written into the gaps in a different ink. Most of it is hymns. One chapter has a picture of a heron beside it, and looks useful.
++
++create the scarab
++  a thing, singular
++  in the coffin
++
++  A green stone beetle as long as your thumb. A spell is cut into its flat side: O MY HEART, DO NOT STAND UP AGAINST ME. DO NOT MAKE OPPOSITION TO ME BEFORE THE KEEPER OF THE SCALE. Your brother-in-law paid extra for it. He knew you.
++
++create the clay servant aka servant, answerer, figure, shabti
++  a person
++  pronouns it
++  in the Burial Chamber
++  states: asleep, awake
++
++  A clay figure in blue glaze, no longer than your forearm, with its arms crossed over two tiny hoes. Such servants are buried with a man to do whatever work he is told to do in the next world. They are called answerers.
++
++create the Offering Chapel
++  a room
++  in the Tomb
++  west to the Western Slope
++
++  This is the room the living come to, or came to, twice. There is an offering table, and beside it a sign-list cut into the plaster. On the west wall is a false door, carved shut in solid stone, for the use of the dead.
++
++create the offering table aka table
++  a supporter, singular, scenery
++  in the Offering Chapel
++
++  A slab of limestone carved with pictures of bread, in case nobody brought any. Nobody brought any.
++
++create the true weight
++  a thing, singular
++  on the offering table
++
++  A stone weight shaped like a sleeping duck, and stamped with the king's mark. This is the honest one. You kept it on a shelf for thirty years, for when the inspectors came, and your family must have thought you were fond of it.
++
++create the false door aka stone door, door
++  a thing, singular, scenery
++  in the Offering Chapel
++
++  Stone jambs, a stone lintel and a stone roller blind, all cut from one block. No living man could go through it. You put out a hand, and the hand goes west.
++
++  on the player entering, opening
++    move the player to the Western Slope
++    phrase through-the-stone
++  end on
++
++create the sign-list aka list, signs, plaster
++  a thing, singular, scenery, readable
++  in the Offering Chapel
++
++  The plasterer's boy learned his letters on this wall. Down one side are the oldest signs of all, the ones the gods used before they had clerks, and beside each is its meaning. Most have flaked away. You can still make out a row of knives, which means LONG OF KNIVES.
++
++  after the player examining
++    change the sign-list to learned
++  end after
++
++  states: unlearned, learned
++
++define phrases en-US
++  through-the-stone:
++    You walk into the stone. It is like walking into a cold room.
++
++:::: regions/words.chord
++## The names over the gates, and the act of saying them. A name is
++## something a person knows, so each one is remembered or it is not.
++
++define trait gate-name
++  data
++    gate: entity
++
++  on the player naming
++    its gate must be here: name-not-here
++    refuse when its gate is open: name-already-said
++    change its gate to open
++    phrase gate-opens
++  end on
++end trait
++
++define action naming
++  grammar
++    say the name
++    speak the name
++  the name must be remembered
++  otherwise refuse not-a-name
++
++define phrases en-US
++  not-a-name:
++    You say it aloud. It is not the name of anything here.
++  name-not-here:
++    You say it aloud. It is a true name, but not the name of anything here.
++  name-already-said:
++    The gate knows. You need not go on about it.
++  gate-opens:
++    You say the name. It goes into the wood like a key, and the doors swing back without a sound.
+--- compiler
+regions/tomb.chord:88:11 error [analysis.negated-state] `unlearned` names the absence of `learned`, not a condition of sign-list. Name what it IS when not learned — feedable's answer was `hungry`/`content`. A state names what the thing IS, never the absence of another state.
+regions/words.chord:9:22 error [analysis.unknown-value] `here` is not a state or a known trait.
+regions/river.chord:47:3 error [analysis.duplicate-exit] `Ferry` already has a `out` exit (line 46 of regions/river.chord) — a room has one exit per direction. Remove one of the two lines.
+e017-feather-and-scale.story:33:65 error [analysis.unbound-marker] `{heart-weight}` in phrase `heart.description` is not a declared phrase.
+regions/words.chord:16:1 error [analysis.repeats-standard-grammar] `say :name` is already the standard `answering` grammar, so this action would take that command from it. To give a thing its own response, write `on the player answering` in that thing's block or its trait's. To add new wording, use `extend action answering`. To replace the standard action, first remove its shape with `remove from action answering`.
+compose: e017-feather-and-scale.story failed the load-time gates (5 error(s))
+
+=== compile 2 — exit 1
+--- changed
+@@ -33,3 +33,3 @@
+ 
+-  It is your own heart, the size of your fist, dark as a date. {heart-weight}
++  It is your own heart, the size of your fist, dark as a date.
+ 
+@@ -106,4 +106,11 @@
+   out to the Ferry Landing while the reed boat is moored
+-  out to the Far Landing while the reed boat is crossed
+ 
++  passage to the Far Landing
++    grammar
++      out
++      go ashore
++      disembark
++    while the reed boat is crossed
++  end passage
++
+   The boat is wider than it looked. There is a bench for the dead, polished by use.
+@@ -231,3 +238,3 @@
+ 
+-  states: unlearned, learned
++  states: flaking, learned
+ 
+@@ -246,3 +253,3 @@
+   on the player naming
+-    its gate must be here: name-not-here
++    the player must see its gate: name-not-here
+     refuse when its gate is open: name-already-said
+@@ -253,2 +260,6 @@
+ 
++remove from action answering
++  grammar
++    say the response
++
+ define action naming
+--- compiler
+regions/words.chord:16:1 error [analysis.unmatched-removal-pattern] `remove from action answering` — no standard rule matches `grammar`. The action's standard patterns are: `answer :response`, `reply :response`, `respond :response`, `say :response`.
+compose: e017-feather-and-scale.story failed the load-time gates (1 error(s))
+
+=== compile 3 — exit 0
+--- changed
+@@ -261,4 +261,3 @@
+ remove from action answering
+-  grammar
+-    say the response
++  say the response
+ 
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 4 — exit 0
+--- changed
+@@ -90,2 +90,11 @@
+ 
++  passage to the Ferry
++    grammar
++      board or enter the reed boat
++      board or enter the boat
++      board or enter the ferry
++      get in or on or into or onto the boat
++    while the reed boat is moored
++  end passage
++
+   Black water, perfectly still, with no far side that you can see. A flight of steps goes down into it. The wadi is south.
+@@ -99,6 +108,2 @@
+ 
+-  on the player entering
+-    move the player to the Ferry
+-  end on
+-
+ create the Ferry
+@@ -203,2 +208,13 @@
+ 
++  passage to the Western Slope
++    grammar
++      enter or open or push the false door
++      enter or open or push the door
++      enter or open or push false door
++      enter or open or push door
++      go or walk through the false door
++      go or walk through the door
++      go or walk through door
++  end passage
++
+   This is the room the living come to, or came to, twice. There is an offering table, and beside it a sign-list cut into the plaster. On the west wall is a false door, carved shut in solid stone, for the use of the dead.
+@@ -222,8 +238,2 @@
+   Stone jambs, a stone lintel and a stone roller blind, all cut from one block. No living man could go through it. You put out a hand, and the hand goes west.
+-
+-  on the player entering, opening
+-    move the player to the Western Slope
+-    phrase through-the-stone
+-  end on
+-
+ create the sign-list aka list, signs, plaster
+@@ -240,5 +250,2 @@
+ 
+-define phrases en-US
+-  through-the-stone:
+-    You walk into the stone. It is like walking into a cold room.
+ 
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 5 — exit 1
+--- changed
+@@ -17,2 +17,3 @@
+ import "regions/river"
++import "regions/gates"
+ 
+@@ -59,4 +60,85 @@
+ 
++create the Hall of Waiting
++  a room
++
++  Hall.
++
++:::: regions/gates.chord
++## The first two gates, and the hall between them and everything else.
++## A gate can be read only by someone who has met its sign before.
++
++create the Gates
++  a region
++
++create the First Gate
++  a room
++  in the Gates
++  north to the Passage of Knives through the first gate
++  north is blocked while the first gate is closed: gate-wants-its-name
++
++  The wall goes up out of sight and off to both sides. The gate in it is twice the height of a man, two leaves of black wood, with a sign carved over the lintel. The landing is south.
++
++create the first gate aka gate, sign, lintel, doors, knives
++  a door, singular, openable, gateway
++
++  Two leaves of black wood, and no handle. Over the lintel is a sign.
++
++  on the player examining
++    phrase first-unread when not the player has examined the sign-list
++    phrase first-read when the player has examined the sign-list
++    make Ankhu remember Long of Knives when the player has examined the sign-list
++  end on
++
++create the Passage of Knives
++  a room
++  in the Gates
++  north to the Second Gate
++
++  A narrow way between two walls, and the walls are lined with knives, set edge outward, from the floor to as high as you can see. There is exactly enough room for a man who has nothing to hide. North, the passage opens out.
++
++create the knives aka knife, blades, walls
++  a thing, plural, scenery
++  in the Passage of Knives
++
++  They are very clean. Somebody sharpens them.
++
++  on the player taking, touching
++    refuse knives-sharp
++  end on
++
++create the Second Gate
++  a room
++  in the Gates
++  north to the Hall of Waiting through the second gate
++  north is blocked while the second gate is closed: gate-wants-its-name
++
++  A second wall, a second gate. The leaves are plated with copper gone green, and the sign over them has been touched up in red. The passage is south.
++
++create the second gate aka gate, sign, lintel, doors
++  a door, singular, openable, gateway
++
++  Two leaves of green copper. Over the lintel is a sign.
++
++  on the player examining
++    phrase second-unread when not the ferryman is finished
++    phrase second-read when the ferryman is finished
++    make Ankhu remember She Who Counts when the ferryman is finished
++  end on
++
++define phrases en-US
++  first-unread:
++    Two leaves of black wood, and no handle. The sign over the lintel is a row of upright strokes with points on them. You were a scribe for thirty years, and it is older than anything they taught you. If you had seen it written down somewhere, with its meaning beside it, you could read it.
++  first-read:
++    Two leaves of black wood, and no handle. You have seen the sign over the lintel before, on the wall of your own chapel. It is a row of knives. The gate is called LONG OF KNIVES.
++  second-unread:
++    Two leaves of green copper. The sign over the lintel is an eye above a row of strokes. It is as old as the first one, and you do not know it.
++  second-read:
++    Two leaves of green copper. The sign over the lintel is an eye above a row of strokes. The ferryman told you that one, though it took him long enough. The gate is called SHE WHO COUNTS.
++  knives-sharp:
++    You move a finger toward the nearest one, and it seems to move a little toward your finger. You stop.
++
+ :::: regions/river.chord
+-## The river between the tomb and the gates.
++## The river between the tomb and the gates, and the ferryman's story.
++## He begins when he is asked to cross. After that each part waits for
++## someone to tell him to go on, and any other remark loses the thread.
+ 
+@@ -72,2 +154,8 @@
+ 
++create the sky
++  a thing, singular of skies, scenery
++  in the Western Slope and the Dry Wadi and the Ferry Landing and the Far Landing
++
++  It is the colour of a slate that has been wiped.
++
+ create the Dry Wadi
+@@ -79,2 +167,8 @@
+ 
++create the footprints aka prints, print, mud, bed, feet
++  a thing, plural, scenery
++  in the Dry Wadi
++
++  Three toes forward and one back, over and over. A heron has been pacing here, like someone waiting for a decision.
++
+ create the grey feather aka feather
+@@ -94,3 +188,6 @@
+       board or enter the boat
++      board or enter boat
+       board or enter the ferry
++      board or enter ferry
++      get in or on or into or onto boat
+       get in or on or into or onto the boat
+@@ -99,4 +196,16 @@
+ 
+-  Black water, perfectly still, with no far side that you can see. A flight of steps goes down into it. The wadi is south.
++  Black water, perfectly still, with no far side that you can see. A flight of steps goes down into it, and a reed boat is tied at the bottom with somebody sitting in it. The wadi is south.
+ 
++create the river aka black water, water
++  a thing, singular, scenery
++  in the Ferry Landing and the Ferry and the Far Landing
++
++  It is so still that you look for your reflection. There isn't one.
++
++create the steps aka stairs, flight
++  a thing, plural, scenery
++  in the Ferry Landing and the Far Landing
++
++  Limestone, worn in the middle, and all of the wear is in one direction.
++
+ create the reed boat aka boat, ferry
+@@ -115,2 +224,4 @@
+       out
++      exit
++      leave
+       go ashore
+@@ -120,5 +231,27 @@
+ 
+-  The boat is wider than it looked. There is a bench for the dead, polished by use.
++  The boat is wider than it looked. There is a bench for the dead, polished by use. {boat-place}
+ 
+-create the ferryman
++create the bench
++  a thing, singular of benches, scenery
++  in the Ferry
++
++  Everyone who was ever anyone has sat on it, and so has everyone else.
++
++create the pole
++  a thing, singular, scenery
++  in the Ferry
++
++  Twenty cubits of straight wood. You have seen trees like that, but only on lists.
++
++define phrasebook on-the-near-side while the reed boat is moored
++  boat-place:
++    The steps of the west bank are alongside, and you could get out.
++end phrasebook
++
++define phrasebook on-the-far-side while the reed boat is crossed
++  boat-place:
++    The steps of the far bank are alongside, and you could get out.
++end phrasebook
++
++create the ferryman aka boatman
+   a person
+@@ -127,24 +260,64 @@
+   mood resigned
++  states, reversible: waiting, begun, midway, finished
+ 
+-  He is an old man with a pole. His body faces the bow and his head faces the stern. It does not seem to be an injury.
++  He is an old man with a pole. His body faces the bow and his head faces the stern. It does not seem to be an injury. He looks at where people have been.
+ 
+-define conversation long-story for the ferryman, blocking
+-  about "the story", "the crossing", "crossing", "the far bank", "the river"
+-  opens when the reed boat is moored
+-  beat:
+-    phrase ferry-one
+-  beat:
+-    phrase ferry-two
+-  conclusion:
+-    phrase ferry-three
+-    change the reed boat to crossed
+-end conversation
++  on the player asking, telling
++    change the ferryman to waiting when mid-story
++    phrase ferryman-interrupted when not the ferryman is finished
++    phrase ferryman-done when the ferryman is finished
++  end on
+ 
++  on the player talking
++    phrase ferryman-curt when the ferryman is waiting
++    phrase ferryman-interrupted when mid-story
++    change the ferryman to waiting when mid-story
++    phrase ferryman-done when the ferryman is finished
++  end on
++
++define condition mid-story: the ferryman is begun or the ferryman is midway
++
++define topics for the ferryman
++  about "crossing", "the crossing", "crossing the river", "the river", "the far bank", "passage", "the story", "the ferry", "the boat":
++    phrase ferryman-done when the ferryman is finished
++    phrase ferry-one when not the ferryman is finished
++    change the ferryman to begun when not the ferryman is finished
++end topics
++
++define manner for the ferryman
++  when the ferryman is resigned:
++    beat "He spits over the side, on the side he can see."
++    beat "He shifts the pole from one hand to the other."
++end manner
++
++define action prompting while the player is in the Ferry
++  grammar
++    go on
++    continue
++    tell me more
++    yes
++    and then
++  phrase nothing-to-go-on when the ferryman is waiting
++  phrase ferryman-done when the ferryman is finished
++  phrase ferry-three when the ferryman is midway
++  change the reed boat to crossed when the ferryman is midway
++  change the ferryman to finished when the ferryman is midway
++  phrase ferry-two when the ferryman is begun
++  change the ferryman to midway when the ferryman is begun
++
+ define phrases en-US
++  ferryman-curt:
++    "Crossing?" says the ferryman, to the bank behind you. "Then ask me about crossing. Otherwise mind the pole."
++  ferryman-interrupted:
++    "No," says the ferryman. "You had a question of your own. They always do." He settles his head on his shoulders, the wrong way round. "Ask me about crossing, when you would like to hear about crossing."
++  ferryman-done:
++    "I have told it," says the ferryman. "You are across. Get out, and do not count the steps. It puts her in a mood."
++  nothing-to-go-on:
++    "Go on with what?" says the ferryman. "I have not begun. Ask me about crossing."
+   ferry-one:
+-    "There was a woman," says the ferryman, "who came to the second gate with nothing in her hands." He stops.
++    "I row when I talk and I talk when I am heard," says the ferryman. "There was a woman who came to the second gate with nothing in her hands." He stops, and the pole stops. He is waiting to see if anyone will tell him to go on.
+   ferry-two:
+-    "The gate asked her what she had," he says. "She said, a comb, a goat, and eleven days of fever." He stops again.
++    The pole goes in. "The gate asked her what she had," he says. "She said, a comb, a goat, and eleven days of fever." He stops again, in the middle of the river, and waits.
+   ferry-three:
+-    "And the gate said, that's three. And it opened, because that is its name. She Who Counts. The sign is an eye over a row of strokes." He leans on the pole, and you notice that the water has been going by for some time. "Far bank," he says. "Out."
++    "And the gate said, that is three. And it opened, because she had found out its name by it. The sign is an eye above a row of strokes. SHE WHO COUNTS." He leans on the pole, and the boat touches stone. "Far bank," he says. "Nobody ever lets me get to the end."
+ 
+@@ -152,4 +325,6 @@
+   a room
++  in to the Ferry
++  north to the First Gate
+ 
+-  Steps go up out of the water, the twins of the steps on the other side. North, a wall crosses the whole world, and there is a gate in it.
++  Steps go up out of the water, the twins of the steps on the other side. The boat waits below. North, a wall crosses the whole world, and there is a gate in it.
+ 
+@@ -244,12 +419,7 @@
+ 
+-  after the player examining
+-    change the sign-list to learned
+-  end after
+ 
+-  states: flaking, learned
+-
+-
+ :::: regions/words.chord
+-## The names over the gates, and the act of saying them. A name is
+-## something a person knows, so each one is remembered or it is not.
++## Names, and the act of saying them. A name is something a person knows,
++## so each one is remembered or it is not. Reading a gate is what puts its
++## name into Ankhu's head.
+ 
+@@ -267,2 +437,23 @@
+ 
++define trait gateway
++  on the player opening, pushing, attacking
++    refuse gate-wants-its-name
++  end on
++end trait
++
++create Long of Knives
++  a thing, proper, singular of Longs of Knives, gate-name with gate the first gate
++
++  A name.
++
++create She Who Counts
++  a thing, proper, singular of They Who Count, gate-name with gate the second gate
++
++  A name.
++
++create Lady of the Last Word
++  a thing, proper, singular of Ladies of the Last Word, gate-name with gate the third gate
++
++  A name.
++
+ remove from action answering
+@@ -277,10 +468,28 @@
+ 
++define action misnaming
++  grammar
++    say the words
++    speak the words
++  the words takes the rest of the line
++  phrase wrong-name when the player is in the First Gate
++  phrase wrong-name when the player is in the Second Gate
++  phrase wrong-name when the player is in the Third Gate
++  phrase idle-words when not at-a-gate
++
++define condition at-a-gate: the player is in the First Gate or the player is in the Second Gate or the player is in the Third Gate
++
+ define phrases en-US
+   not-a-name:
+-    You say it aloud. It is not the name of anything here.
++    You say it aloud. It is not the name of anything.
+   name-not-here:
+-    You say it aloud. It is a true name, but not the name of anything here.
++    You say it aloud. It is a true name, but it is not the name of anything here.
+   name-already-said:
+-    The gate knows. You need not go on about it.
++    The gate knows its own name. You need not go on about it.
+   gate-opens:
+     You say the name. It goes into the wood like a key, and the doors swing back without a sound.
++  gate-wants-its-name:
++    It does not move at all. It is waiting for you to say what it is called.
++  wrong-name, cycling:
++    The gate considers this. "No," it says, in a voice like a hinge. "And you have not read it, so you are guessing. We get a great many guesses."
++  idle-words:
++    You say it aloud. Nothing here was waiting to hear it.
+--- compiler
+regions/words.chord:71:3 error [parse.phrase-entry] [regions/words.chord] Expected `key: <text>` in the phrases block.
+regions/words.chord:72:5 error [parse.phrase-entry] [regions/words.chord] Expected `key: <text>` in the phrases block.
+regions/words.chord:71:3 error [analysis.import-fragment-content] [regions/words.chord] This import's fragment did not parse into complete declarations.
+regions/gates.chord:15:8 error [analysis.duplicate-entity] An entity named `first gate` is already declared at line 7.
+regions/gates.chord:51:8 error [analysis.duplicate-entity] An entity named `second gate` is already declared at line 43.
+regions/words.chord:53:10 error [analysis.missing-phrase] Phrase `wrong-name` is not declared in en-US.
+regions/words.chord:54:10 error [analysis.missing-phrase] Phrase `wrong-name` is not declared in en-US.
+regions/words.chord:55:10 error [analysis.missing-phrase] Phrase `wrong-name` is not declared in en-US.
+regions/words.chord:55:43 error [analysis.unknown-entity] No entity named `Third Gate`.
+regions/words.chord:58:117 error [analysis.unknown-entity] No entity named `Third Gate`.
+regions/gates.chord:34:12 error [analysis.singular-plural-unsafe-ending] `knives`: write `plural of <its singular>` — the rule cannot tell the other form of `knives`.
+regions/river.chord:141:9 error [analysis.duplicate-topic] "the crossing" is already declared in this table (line 141) — aliases included, a topic answers in one place.
+regions/river.chord:153:1 error [analysis.repeats-standard-grammar] `go on` is already the standard `talking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player talking` in that thing's block or its trait's. To add new wording, use `extend action talking`. To replace the standard action, first remove its shape with `remove from action talking`.
+regions/river.chord:153:1 error [analysis.repeats-standard-grammar] `continue` is already the standard `talking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player talking` in that thing's block or its trait's. To add new wording, use `extend action talking`. To replace the standard action, first remove its shape with `remove from action talking`.
+regions/river.chord:153:1 error [analysis.repeats-standard-grammar] `tell me more` is already the standard `talking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player talking` in that thing's block or its trait's. To add new wording, use `extend action talking`. To replace the standard action, first remove its shape with `remove from action talking`.
+regions/river.chord:153:1 error [analysis.repeats-standard-grammar] `yes` is already the standard `saying_yes` grammar, so this action would take that command from it. To give a thing its own response, write `on the player saying_yes` in that thing's block or its trait's. To add new wording, use `extend action saying_yes`. To replace the standard action, first remove its shape with `remove from action saying_yes`.
+regions/words.chord:34:57 error [analysis.setting-names-no-entity] `third gate` (config `gate`) names no entity.
+compose: e017-feather-and-scale.story failed the load-time gates (17 error(s))
+
+=== compile 6 — exit 1
+--- changed
+@@ -65,2 +65,13 @@
+ 
++create the Third Gate
++  a room
++  north to the Hall of Waiting through the white gate
++
++  Hall.
++
++create the white gate aka gate, third gate, sign, lintel, leaves
++  a door, singular, openable, gateway
++
++  White.
++
+ :::: regions/gates.chord
+--- compiler
+regions/words.chord:71:3 error [parse.phrase-entry] [regions/words.chord] Expected `key: <text>` in the phrases block.
+regions/words.chord:72:5 error [parse.phrase-entry] [regions/words.chord] Expected `key: <text>` in the phrases block.
+regions/words.chord:71:3 error [analysis.import-fragment-content] [regions/words.chord] This import's fragment did not parse into complete declarations.
+regions/gates.chord:15:8 error [analysis.duplicate-entity] An entity named `first gate` is already declared at line 7.
+regions/gates.chord:51:8 error [analysis.duplicate-entity] An entity named `second gate` is already declared at line 43.
+regions/words.chord:53:10 error [analysis.missing-phrase] Phrase `wrong-name` is not declared in en-US.
+regions/words.chord:54:10 error [analysis.missing-phrase] Phrase `wrong-name` is not declared in en-US.
+regions/words.chord:55:10 error [analysis.missing-phrase] Phrase `wrong-name` is not declared in en-US.
+regions/gates.chord:34:12 error [analysis.singular-plural-unsafe-ending] `knives`: write `plural of <its singular>` — the rule cannot tell the other form of `knives`.
+regions/river.chord:141:9 error [analysis.duplicate-topic] "the crossing" is already declared in this table (line 141) — aliases included, a topic answers in one place.
+regions/river.chord:153:1 error [analysis.repeats-standard-grammar] `go on` is already the standard `talking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player talking` in that thing's block or its trait's. To add new wording, use `extend action talking`. To replace the standard action, first remove its shape with `remove from action talking`.
+regions/river.chord:153:1 error [analysis.repeats-standard-grammar] `continue` is already the standard `talking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player talking` in that thing's block or its trait's. To add new wording, use `extend action talking`. To replace the standard action, first remove its shape with `remove from action talking`.
+regions/river.chord:153:1 error [analysis.repeats-standard-grammar] `tell me more` is already the standard `talking` grammar, so this action would take that command from it. To give a thing its own response, write `on the player talking` in that thing's block or its trait's. To add new wording, use `extend action talking`. To replace the standard action, first remove its shape with `remove from action talking`.
+regions/river.chord:153:1 error [analysis.repeats-standard-grammar] `yes` is already the standard `saying_yes` grammar, so this action would take that command from it. To give a thing its own response, write `on the player saying_yes` in that thing's block or its trait's. To add new wording, use `extend action saying_yes`. To replace the standard action, first remove its shape with `remove from action saying_yes`.
+compose: e017-feather-and-scale.story failed the load-time gates (14 error(s))
+
+=== compile 7 — exit 0
+--- changed
+@@ -86,4 +86,4 @@
+   in the Gates
+-  north to the Passage of Knives through the first gate
+-  north is blocked while the first gate is closed: gate-wants-its-name
++  north to the Passage of Knives through the black gate
++  north is blocked while the black gate is closed: gate-wants-its-name
+ 
+@@ -91,3 +91,3 @@
+ 
+-create the first gate aka gate, sign, lintel, doors, knives
++create the black gate aka gate, first gate, sign, lintel, leaves
+   a door, singular, openable, gateway
+@@ -109,4 +109,4 @@
+ 
+-create the knives aka knife, blades, walls
+-  a thing, plural, scenery
++create the knives aka blades, walls
++  a thing, plural of knife, scenery
+   in the Passage of Knives
+@@ -122,4 +122,4 @@
+   in the Gates
+-  north to the Hall of Waiting through the second gate
+-  north is blocked while the second gate is closed: gate-wants-its-name
++  north to the Hall of Waiting through the green gate
++  north is blocked while the green gate is closed: gate-wants-its-name
+ 
+@@ -127,3 +127,3 @@
+ 
+-create the second gate aka gate, sign, lintel, doors
++create the green gate aka gate, second gate, sign, lintel, leaves
+   a door, singular, openable, gateway
+@@ -291,3 +291,3 @@
+ define topics for the ferryman
+-  about "crossing", "the crossing", "crossing the river", "the river", "the far bank", "passage", "the story", "the ferry", "the boat":
++  about "crossing", "crossing the river", "far bank", "passage", "story":
+     phrase ferryman-done when the ferryman is finished
+@@ -303,3 +303,8 @@
+ 
+-define action prompting while the player is in the Ferry
++remove from action talking
++  go on
++  continue
++  tell me more
++
++define action prompting
+   grammar
+@@ -308,4 +313,4 @@
+     tell me more
+-    yes
+     and then
++  the player must be in the Ferry: nobody-mid-story
+   phrase nothing-to-go-on when the ferryman is waiting
+@@ -319,2 +324,4 @@
+ define phrases en-US
++  nobody-mid-story:
++    Nobody here is in the middle of anything.
+   ferryman-curt:
+@@ -455,3 +462,3 @@
+ create Long of Knives
+-  a thing, proper, singular of Longs of Knives, gate-name with gate the first gate
++  a thing, proper, singular of Longs of Knives, gate-name with gate the black gate
+ 
+@@ -460,3 +467,3 @@
+ create She Who Counts
+-  a thing, proper, singular of They Who Count, gate-name with gate the second gate
++  a thing, proper, singular of They Who Count, gate-name with gate the green gate
+ 
+@@ -465,3 +472,3 @@
+ create Lady of the Last Word
+-  a thing, proper, singular of Ladies of the Last Word, gate-name with gate the third gate
++  a thing, proper, singular of Ladies of the Last Word, gate-name with gate the white gate
+ 
+@@ -502,3 +509,3 @@
+     It does not move at all. It is waiting for you to say what it is called.
+-  wrong-name, cycling:
++  wrong-name:
+     The gate considers this. "No," it says, in a voice like a hinge. "And you have not read it, so you are guessing. We get a great many guesses."
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 1
+--- changed
+@@ -18,2 +18,3 @@
+ import "regions/gates"
++import "regions/wrongs"
+ 
+@@ -51,2 +52,16 @@
+ 
++  after the player putting the trial balance
++    phrase trial-four when the heart's burden is 4
++    phrase trial-some when the heart's burden is more than 0 and the heart's burden is less than 4
++    phrase trial-level when the heart's burden is 0
++  end after
++
++define phrases en-US
++  trial-four:
++    You lay your heart in the pan. It goes down like a bucket down a well, and the brass feather flies up and hits the beam. Several people on the benches look at the ceiling.
++  trial-some:
++    You lay your heart in the pan. It still goes down, but slowly, like a man sitting on a chair he does not trust.
++  trial-level:
++    You lay your heart in the pan. The two pans swing, and stop, and are level.
++
+ create the rod of office aka rod, staff
+@@ -60,6 +75,6 @@
+ 
+-create the Hall of Waiting
++create the Reed Shore
+   a room
+ 
+-  Hall.
++  Reeds.
+ 
+@@ -67,3 +82,3 @@
+   a room
+-  north to the Hall of Waiting through the white gate
++  north to the Reed Shore through the white gate
+ 
+@@ -242,4 +257,10 @@
+ 
+-  The boat is wider than it looked. There is a bench for the dead, polished by use. {boat-place}
++  The boat is wider than it looked. There is a bench for the dead, polished by use.
+ 
++  phrase detail while the reed boat is moored:
++    The steps of the west bank are alongside, and you could get out.
++
++  phrase detail while the reed boat is crossed:
++    The steps of the far bank are alongside, and you could get out.
++
+ create the bench
+@@ -256,12 +277,2 @@
+ 
+-define phrasebook on-the-near-side while the reed boat is moored
+-  boat-place:
+-    The steps of the west bank are alongside, and you could get out.
+-end phrasebook
+-
+-define phrasebook on-the-far-side while the reed boat is crossed
+-  boat-place:
+-    The steps of the far bank are alongside, and you could get out.
+-end phrasebook
+-
+ create the ferryman aka boatman
+@@ -387,11 +398,3 @@
+   A green stone beetle as long as your thumb. A spell is cut into its flat side: O MY HEART, DO NOT STAND UP AGAINST ME. DO NOT MAKE OPPOSITION TO ME BEFORE THE KEEPER OF THE SCALE. Your brother-in-law paid extra for it. He knew you.
+-
+-create the clay servant aka servant, answerer, figure, shabti
+-  a person
+-  pronouns it
+-  in the Burial Chamber
+-  states: asleep, awake
+ 
+-  A clay figure in blue glaze, no longer than your forearm, with its arms crossed over two tiny hoes. Such servants are buried with a man to do whatever work he is told to do in the next world. They are called answerers.
+-
+ create the Offering Chapel
+@@ -426,2 +429,9 @@
+ 
++  after the player putting the grain balance
++    change the grain balance to honest
++    lower the heart's burden by 1
++    phrase true-at-last
++    phrase heart-lighter
++  end after
++
+ create the false door aka stone door, door
+@@ -513 +523,277 @@
+     You say it aloud. Nothing here was waiting to hear it.
++
++:::: regions/wrongs.chord
++## The hall where everyone waits, and the places Ankhu wronged. There are
++## four wrongs. Each is put right in its own room, and the heart is lighter
++## at that moment.
++
++create the Places of Wrong
++  a region
++
++create the Hall of Waiting
++  a room
++  in the Gates
++  west to the Bakehouse That Was
++  east to the Street of Accusers
++  north to the Reed Shore
++
++  A long hall of plain benches, and the dead sit on them in rows with their hands on their knees. Nobody speaks. A small trial balance stands on a post by the wall, for those who would rather know. Doorways lead west and east, the reeds are north, and the green gate is south.
++
++create the dead aka crowd, rows, people, benches
++  a thing, plural of dead one, scenery
++  in the Hall of Waiting
++
++  Farmers, mostly. A few of them look at you, look again, and move along the bench.
++
++create the trial balance aka balance, post, scale
++  a supporter, singular, scenery
++  in the Hall of Waiting
++  holds 1
++
++  A brass hand-scale hung on a post. A brass feather is fixed in one pan. The other pan is empty and worn bright by hopeful people.
++
++create the Bakehouse That Was
++  a room
++  in the Places of Wrong
++
++  You remember this place with a roof. The oven has been broken up for its bricks, and there is a clean square on the floor where the kneading trough used to stand. The hall is east.
++
++create the oven aka bricks
++  a thing, singular, scenery
++  in the Bakehouse That Was
++
++  You valued it at nine measures of barley. He told you that the debt was paid. You found the receipt a year later, in your own hand, behind a shelf, and you put it back behind the shelf.
++
++create the clean square aka floor, trough
++  a thing, singular, scenery
++  in the Bakehouse That Was
++
++  Everything here is dusty but the places you took things from.
++
++create the Street of Accusers
++  a room
++  in the Places of Wrong
++  north to the Granary
++  south to the Moved Field
++  east to the Threshing Floor
++  southeast to the Widow's Yard
++
++  A street of shut doors, and behind every one of them somebody is telling somebody else about you. The granary is north and the threshing floor east. A path goes south to a field, and a lane goes southeast to a yard you would rather not look at. The hall is west.
++
++create the shut doors aka voices, voice
++  a thing, plural, scenery
++  in the Street of Accusers
++
++  You put your ear to one. "And then he smiled," someone is saying.
++
++create the Granary
++  a room
++  in the Places of Wrong
++
++  Whitewashed bins stand along the wall like eggs in a box. They are all empty but one, and that one has your seal on it. The street is south.
++
++create the sealed bin aka bin, bins
++  a container, singular, scenery, openable, starts closed
++  in the Granary
++
++  A mud-brick bin with a wooden hatch. A cord runs across the hatch, and on the cord is a lump of clay with your seal in it.
++
++  on the player opening
++    the clay seal must be broken: seal-holds
++  end on
++
++create the clay seal aka seal, cord, clay
++  a thing, singular, scenery, breakable
++  in the Granary
++
++  It says ANKHU, COLLECTOR, and the date, and WIDOW'S LAST BIN, HELD AGAINST ARREARS. There were no arrears. There was a target.
++
++  after the player breaking
++    phrase seal-snaps
++  end after
++
++create the sack of seed corn aka sack, seed corn, corn, seed, grain
++  a thing, singular of sacks of seed corn
++  in the sealed bin
++
++  One sack, put by for sowing. A year's field, if it had been sown.
++
++  on the player taking
++    refuse when the empty jar is filled: corn-stays
++  end on
++
++  after the player inserting the empty jar
++    change the empty jar to filled
++    lower the heart's burden by 1
++    phrase corn-returned
++    phrase heart-lighter
++  end after
++
++create the Widow's Yard
++  a room
++  in the Places of Wrong
++
++  A swept yard with a quern in it, and beside the quern a tall jar with nothing in it. Someone has kept it all very clean, since there was nothing else to do. The street is northwest.
++
++create the quern aka millstone
++  a thing, singular, scenery
++  in the Widow's Yard
++
++  The stone is worn into a saddle by one woman's knees and one woman's hands. It is dry.
++
++create the empty jar aka jar
++  a container, singular, scenery
++  in the Widow's Yard
++  states: swept-out, filled
++
++  A tall clay storage jar.
++
++  phrase detail while the empty jar is swept-out:
++    It has been wiped out, down to the last grain. You wrote that down at the time. NOTHING REMAINING.
++
++  phrase detail while the empty jar is filled:
++    There is seed corn in it, up to the neck.
++
++create the Threshing Floor
++  a room
++  in the Places of Wrong
++
++  A round floor of beaten earth on a rise, where the wind would be if there were any. Your own grain balance stands in the middle of it, just as you used to set it up. The street is west.
++
++create the grain balance aka balance, pan, beam, scale
++  a supporter, singular, scenery
++  in the Threshing Floor
++  holds 1
++  states: crooked, honest
++
++  A beam as long as your arm, with a pan for the grain and a pan for the weight.
++
++create the false weight
++  a thing, singular
++  on the grain balance
++
++  A stone weight shaped like a sleeping duck, and stamped with the king's mark. It is a very good copy. You had it drilled out and filled with lead, and every farmer in the district put a little more grain in the other pan without knowing why.
++
++  after the player putting the grain balance
++    phrase false-again
++  end after
++
++create the Moved Field
++  a room
++  in the Places of Wrong
++
++  A strip of black earth beside a dry channel. A boundary stone stands well inside it, and ten paces away there is a square hole in the ground, just the size of the stone. The street is north.
++
++create the hole aka socket
++  a thing, singular, scenery
++  in the Moved Field
++
++  A square socket, cut for the stone by the present owner's great-grandfather. Nothing has grown in the ten paces between. Nobody was sure whose they were.
++
++create the boundary stone aka stone, marker
++  a thing, singular, scenery, liftable-by-servants
++  in the Moved Field
++  states: misplaced, restored
++
++  A block of limestone as high as your chest, cut with a man's name and the name of his father.
++
++  phrase detail while the boundary stone is misplaced:
++    You had it moved at night, by men who were owed money. It took six of them.
++
++  phrase detail while the boundary stone is restored:
++    It stands in its own socket, and the field is the size it was.
++
++  on the player taking, pushing, pulling, raising
++    refuse when the boundary stone is restored: stone-home
++    refuse stone-too-heavy
++  end on
++
++create the clay servant aka servant, answerer, figure, shabti
++  a person, follower while the clay servant is awake
++  pronouns it
++  in the Burial Chamber
++  states: asleep, awake
++
++  A clay figure in blue glaze, no longer than your forearm, with its arms crossed over two tiny hoes. Such servants are buried with a man to do whatever work he is told to do in the next world. They are called answerers.
++
++  phrase detail while the clay servant is asleep:
++    Its eyes are shut. You suppose that somebody has to wake it.
++
++  phrase detail while the clay servant is awake:
++    Its eyes are open, and it is looking at you the way your own clerks used to, and waiting.
++
++  on the player waking
++    refuse when the clay servant is awake: servant-already
++  end on
++
++  after the player rousing
++    change the clay servant to awake
++    phrase here-i-am
++  end after
++
++define topics for the clay servant
++  about "work", "job", "stone", "boundary stone", "field":
++    phrase servant-asleep when the clay servant is asleep
++    phrase servant-ready when the clay servant is awake
++end topics
++
++define action rousing
++  grammar
++    wake the sleeper
++    wake up the sleeper
++    rouse the sleeper
++    call the sleeper
++  the sleeper must be reachable
++
++define trait liftable-by-servants
++  on the player ordering
++    the clay servant must be here: nobody-to-ask
++    the clay servant must be awake: servant-asleep
++    it must be misplaced: stone-home
++    change it to restored
++    lower the heart's burden by 1
++    phrase stone-restored
++    phrase heart-lighter
++  end on
++end trait
++
++define action ordering
++  grammar
++    tell or order or ask the worker to move or lift or set or return or restore or replace or take or carry or push the load
++    tell or order or ask the worker to put or set back the load
++    tell or order or ask the worker to put or set or move the load back
++  otherwise refuse servant-cannot
++
++define phrases en-US
++  seal-holds:
++    The cord holds. You tied it yourself, and your seal is on the knot. Nobody may open that but you, and you were always strict about seals.
++  seal-snaps:
++    The seal of the Collector of the Grain Tax goes to crumbs, and the cord falls off the hatch. It is remarkable how little there was to it.
++  corn-stays:
++    It is in her jar. You leave it there. You notice that this is a new experience.
++  corn-returned:
++    You tip the seed corn into the widow's jar, and it makes a sound like rain. When you look up, there are the prints of two knees in the dust beside the quern.
++  false-again:
++    You set the leaded duck in the pan and the beam comes down with a confident little thump. That was the sound of your whole career. Nothing here is put right by it.
++  true-at-last:
++    You set the honest duck in the pan. The beam dips, and thinks, and comes level. Somewhere behind you a great many people let out their breath.
++  stone-too-heavy:
++    You put your shoulder to it. It took six men to move it, and you were not one of them. You stood by with a lamp.
++  stone-home:
++    The stone is where it belongs.
++  stone-restored:
++    "Here I am," says the servant. It walks up to a stone ten times its own height, puts its little hoes down, and picks the stone up. It carries it ten paces and lowers it into the socket. "Is there more?" it says.
++  heart-lighter:
++    The heart in your hands gives a turn, like someone settling in bed, and it is lighter.
++  servant-already:
++    It is awake. "Here I am," it says.
++  here-i-am:
++    You speak to it, feeling foolish. The painted eyes open. "Here I am," it says, in a voice like two cups touching. "Tell me the work, and I will do it." It climbs down and stands at your heel.
++  servant-asleep:
++    The clay servant's eyes are shut, and it does nothing.
++  servant-ready:
++    "Here I am," says the servant. "I lift, I carry, I dig, I water. Tell me to do it, and tell me what."
++  nobody-to-ask:
++    There is nobody here who does what you tell them.
++  servant-cannot:
++    "Here I am," says the servant. It looks the thing over. "But that is not work," it says.
+--- compiler
+regions/wrongs.chord:225:30 error [analysis.unknown-value] `here` is not a state of clay servant or a known trait.
+regions/wrongs.chord:237:117 warning [analysis.slot-unused] `the load` is a slot of `ordering` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] load`.
+regions/wrongs.chord:187:13 error [analysis.conditional-composition-unsupported] Conditional composition isn't supported for `follower` — move the condition inside the trait (`on the player <action>` clauses can test it) or split the behavior.
+compose: e017-feather-and-scale.story failed the load-time gates (2 error(s))
+
+=== compile 9 — exit 0
+--- changed
+@@ -711,3 +711,3 @@
+ create the clay servant aka servant, answerer, figure, shabti
+-  a person, follower while the clay servant is awake
++  a person, follower
+   pronouns it
+@@ -726,2 +726,6 @@
+     refuse when the clay servant is awake: servant-already
++  end on
++
++  on going
++    refuse when the clay servant is asleep: servant-asleep
+   end on
+@@ -749,3 +753,3 @@
+   on the player ordering
+-    the clay servant must be here: nobody-to-ask
++    the player must see the clay servant: nobody-to-ask
+     the clay servant must be awake: servant-asleep
+--- compiler
+regions/wrongs.chord:241:117 warning [analysis.slot-unused] `the load` is a slot of `ordering` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] load`.
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 1
+--- changed
+@@ -19,2 +19,5 @@
+ import "regions/wrongs"
++import "regions/baker"
++import "regions/reeds"
++import "regions/court"
+ 
+@@ -58,2 +61,12 @@
+ 
++  after the player putting the great scale
++    phrase heart-level when the heart's burden is 0
++    change the great scale to true when the heart's burden is 0
++    phrase heart-hushed when heart-keeps-quiet
++    change the great scale to hushed when heart-keeps-quiet
++    lose heart-eaten when the heart's burden is more than 0 and not heart-keeps-quiet
++  end after
++
++define condition heart-keeps-quiet: the heart's burden is more than 0 and the scarab is in the great scale
++
+ define phrases en-US
+@@ -75,12 +88,181 @@
+ 
+-create the Reed Shore
+-  a room
++:::: regions/baker.chord
++## Hepu, the baker. He is waiting in the hall like everybody else. He will
++## not hear anything from a man with a rod of office in his hand, and he
++## will not forgive a man who has not said what he did.
+ 
+-  Reeds.
++create Hepu aka baker
++  a person, proper, stubborn, honest, remorseful, wronged-by-ankhu
++  pronouns he
++  in the Hall of Waiting
++  mood resigned
++  temperament honor over desire
++  feels despises Ankhu
++  knows the-receipt, inferred, suspects
++  knows the-hatred, witnessed, certain
++  burdened by the-hatred
++  states, reversible: bitter, cold, listening, forgiving
+ 
++  He is a broad man gone narrow, with old flour in the creases of his hands. He is sitting very upright.
++
++  phrase detail while the player has the rod of office:
++    He is looking at your rod, and not at you.
++
++  phrase detail while Hepu is listening:
++    He is waiting for you to finish, and you have not finished.
++
++  phrase detail while Hepu is forgiving:
++    He looks as though he has put down something heavy.
++
++  on the player asking, telling
++    phrase hepu-nothing-else
++  end on
++
++  on the player talking
++    phrase hepu-rod when the player has the rod of office
++    phrase hepu-listens when hepu-is-open and Hepu is listening
++    phrase hepu-says-little when hepu-is-open and hepu-is-shut
++    phrase hepu-at-peace when hepu-is-open and Hepu is forgiving
++  end on
++
++define condition hepu-is-open: not the player has the rod of office
++define condition hepu-is-shut: Hepu is bitter or Hepu is cold
++
++define manner for Hepu
++  when Hepu is resigned:
++    beat "Hepu rubs at the flour in his palm. It does not come off."
++    beat "Hepu looks along the row of the dead, and back."
++end manner
++
++define topics for Hepu
++  about "receipt", "debt", "oven", "bakery", "bread", "trough":
++    phrase hepu-on-the-debt
++  about "hatred", "hate", "himself", "waiting":
++    phrase hepu-on-hatred
++  about the rod of office:
++    phrase hepu-rod
++end topics
++
++define trait wronged-by-ankhu
++  on the player flattering
++    refuse when the player has the rod of office: hepu-rod
++    refuse when Hepu is forgiving: hepu-at-peace
++    change Hepu to cold
++    phrase hepu-flattered
++  end on
++
++  on the player threatening
++    refuse when Hepu is forgiving: hepu-at-peace
++    change Hepu to cold
++    phrase hepu-threatened
++  end on
++
++  on the player confessing
++    refuse when the player has the rod of office: hepu-rod
++    refuse when Hepu is forgiving: hepu-at-peace
++    change Hepu to listening
++    phrase hepu-hears-it
++  end on
++
++  on the player begging
++    refuse when the player has the rod of office: hepu-rod
++    refuse when Hepu is forgiving: hepu-at-peace
++    Hepu must be listening: hepu-for-what
++    change Hepu to forgiving
++    lower the heart's burden by 1
++    move the loaf to the player
++    phrase hepu-forgives
++    phrase heart-lighter
++  end on
++end trait
++
++define action flattering
++  grammar
++    flatter or praise or compliment the person
++  the person must be visible
++  otherwise refuse no-use-here
++
++define action threatening
++  grammar
++    threaten or bully or menace the person
++    threaten the person with the thing
++  the person must be visible
++  otherwise refuse no-use-here
++
++define action confessing
++  grammar
++    confess to the person
++    confess
++    admit fault to the person
++    tell the person the truth
++  the person must be visible
++  refuse without the person: confess-to-whom
++  otherwise refuse no-use-here
++
++define action begging
++  grammar
++    ask the person for forgiveness or pardon
++    beg the person for forgiveness or pardon
++    beg forgiveness or pardon from or of the person
++    apologize or apologise to the person
++    say sorry to the person
++  the person must be visible
++  otherwise refuse no-use-here
++
++create the loaf aka bread, loaf of bread
++  a thing, singular of loaves, edible
++
++  A round flat loaf, still warm. You have no idea how he did it, in here, out of nothing.
++
++  on the player eating
++    refuse loaf-not-yours
++  end on
++
++define phrases en-US
++  hepu-nothing-else:
++    Hepu shrugs. "I have been sitting here a long time," he says. "I have stopped having opinions."
++  hepu-rod:
++    Hepu looks at the rod of office, and his face shuts. "Collector," he says. That is all he says. It is the voice people use to a rod.
++  hepu-listens:
++    "Well?" says Hepu. "You have said what you did. Is that the end of it?"
++  hepu-says-little:
++    "I know you," says Hepu. "I am waiting to see whether you do."
++  hepu-at-peace:
++    "It's done," says Hepu. "Go on. You have a heart to deliver."
++  hepu-on-the-debt:
++    "I paid it," says Hepu. "I always thought that there was a receipt. I used to lie awake picturing it." He looks at his hands. "You would know better than I would."
++  hepu-on-hatred:
++    "I was never good at it," says Hepu. "I am a baker. But you have to do something, sitting here, and I have been hating you. I will not get past the scale with it either. It weighs like wet dough."
++  hepu-flattered:
++    You tell him that his was the best bread in the district. "It was," says Hepu. "You taxed it." He turns his shoulder to you.
++  hepu-threatened:
++    "With what?" says Hepu. He seems really to want to know. When you can't think of anything, he turns away.
++  hepu-hears-it:
++    You say it to the floor first and then, because that is no good, to him. The debt was paid. You found the receipt a year too late, and you put it back behind the shelf. Hepu does not say anything for a while. "So there was one," he says. He sounds almost pleased. "Well. I am listening."
++  hepu-for-what:
++    "Forgive you for what?" says Hepu. He is not being cruel. He wants to hear you say it.
++  hepu-forgives:
++    You ask him. You find that you do not have a form of words for it, and you ask him anyway.{br}
++    "I am so tired of it," says Hepu, and it takes you a moment to see that he means the hating and not you. "Yes. All right. Yes." He puts his hand inside his shawl and takes out a loaf. "I had been keeping this for somebody I liked," he says. "Take it. There is one down the way who has been hungry longer than I was."
++  no-use-here:
++    That will get you nowhere.
++  confess-to-whom:
++    You will have to say it to somebody.
++  loaf-not-yours:
++    You are dead, and you are not hungry. You used to eat other people's bread quite often without being hungry. You put it away again.
++
++:::: regions/court.chord
++## The court: the last gate, the Devourer, the recorder, the four denials
++## and the great scale.
++
++create the Court
++  a region
++
+ create the Third Gate
+   a room
+-  north to the Reed Shore through the white gate
++  in the Court
++  north to the Threshold through the white gate
++  north is blocked while the white gate is closed: gate-wants-its-name
+ 
+-  Hall.
++  The last wall is limestone, and so white that it is hard to say how near it is. The gate is ivory. The shore is south.
+ 
+@@ -89,4 +271,380 @@
+ 
+-  White.
++  Two leaves of ivory. Over the lintel is a sign.
++
++  on the player examining
++    phrase third-unread when not the heron has examined the standing stone
++    phrase third-read when the heron has examined the standing stone
++    make Ankhu remember Lady of the Last Word when the heron has examined the standing stone
++  end on
++
++create the Threshold
++  a room
++  in the Court
++  north to the Hall of Two Truths
++  north is blocked while not the Devourer is fed: she-shows-her-teeth
++
++  A porch with a floor of black stone, and the floor is scored all over in sets of four. The white gate is south. North is a doorway, and a light in it like the light in a schoolroom.
++
++create the claw marks aka marks, scores, floor
++  a thing, plural of claw mark, scenery
++  in the Threshold
++
++  Somebody has been sharpening something, out of boredom, for about as long as there has been anybody.
++
++define mood peckish like resigned, but darker
++
++create the Devourer aka beast, monster, crocodile
++  a person
++  pronouns she
++  in the Threshold
++  mood peckish
++  states: bored, amused, fed
++
++  She has the head of a crocodile, the front of a lion and the back of a hippopotamus, and she is lying in the doorway like a dog on a hot day.
++
++  phrase detail while the Devourer is bored:
++    One yellow eye is open. She looks as if she has read you already.
++
++  phrase detail while the Devourer is amused:
++    Both eyes are open, and her tail is moving a little.
++
++  phrase detail while the Devourer is fed:
++    She has moved over to the wall, and there are crumbs on her chin.
++
++  influence dread, passive, room
++    phrase dread-felt on witnessed
++  end influence
++
++  after the player giving the loaf
++    remove the loaf
++    change the Devourer to fed
++    phrase she-eats
++  end after
++
++  on the player asking, telling
++    phrase she-yawns when the Devourer is bored
++    phrase she-chats when the Devourer is amused
++    phrase she-digests when the Devourer is fed
++  end on
++
++define greetings for the Devourer
++  first time:
++    phrase she-is-greeted
++    change the Devourer to amused when the Devourer is bored
++  on return:
++    phrase she-nods when not the Devourer is fed
++    phrase she-digests when the Devourer is fed
++end greetings
++
++define topics for the Devourer
++  about "hunger", "food", "eating", "hearts", "heart":
++    phrase she-on-food-bored when the Devourer is bored
++    phrase she-on-food-amused when the Devourer is amused
++    phrase she-digests when the Devourer is fed
++end topics
++
++define manner for the Devourer
++  when the Devourer is peckish:
++    beat "Her tail hits the floor, once."
++    beat "She drags one claw along the stone, slowly, to hear the noise."
++end manner
++
++extend action talking
++  grammar
++    greet the target
++    say hello to the target
++    hello to the target
++
++## What each person of the underworld says to a gift. The loaf is the one
++## thing here that was ever meant to be given.
++
++define trait poor-gift
++  on the player giving
++    refuse when the Devourer is here: not-food
++    refuse when the recorder is here: no-bribes
++    refuse when Hepu is here: hepu-wants-nothing
++    refuse when the ferryman is here: no-fare
++  end on
++end trait
++
++create the Hall of Two Truths
++  a room
++  in the Court
++  east to the Recorder's Alcove
++  north to the Field of Reeds
++  north is blocked while the great scale is waiting: scale-first
++
++  The hall is long and bare and very well lit. The great scale stands in the middle of it, taller than two men, with the feather in one pan. Along the west wall four judges sit in a row, wrapped to the chin, and over their heads the four denials are carved. A door to the north is made of nothing but daylight. The alcove is east and the porch is south.
++
++create the four judges aka judges, judge
++  a thing, plural of judge, scenery
++  in the Hall of Two Truths
++
++  They have the faces of people who have heard it before. They are listening to every word, in order.
++
++create the carved denials aka denials, carving, carvings, inscription, wall
++  a thing, plural of carved denial, scenery, readable
++  in the Hall of Two Truths
++
++  Each soul must DENY four things, one at a time, and each must be true when it is said and stay true afterward.{br}
++  SPEAKING: "I have not spoken before this court."{br}
++  SILENCE: "I have not kept silent. I have said two things at least."{br}
++  UNFINISHED BUSINESS: "I have not left a thing half said, and I will say no more."{br}
++  MANY WORDS: "I have not multiplied words. I have said no more than two things, and this is one."
++
++create the feather of truth aka white feather, ostrich feather, truth
++  a thing, singular of feathers of truth, scenery
++  in the Hall of Two Truths
++
++  A white ostrich feather. It weighs what it has always weighed.
++
++create the door of daylight aka daylight, light
++  a thing, singular of doors of daylight, scenery
++  in the Hall of Two Truths
++
++  You can smell barley.
++
++create the great scale aka scale, balance, pan
++  a supporter, singular, scenery
++  in the Hall of Two Truths
++  holds 2
++  states: waiting, true, hushed
++
++  The beam is cedar and the pans are gold. In one pan is the feather. The other is empty, and at the height of a man's hands.
++
++  on the player putting
++    refuse when the court sheet's next is less than 5: denials-first
++  end on
++
++create the court sheet aka sheet
++  a thing, singular, scenery
++  in the Hall of Two Truths
++  counter next starts 1 between 0 and 5
++
++  A sheet of clean papyrus on the recorder's knee.
++
++create speaking aka i have not spoken, spoken
++  a thing, singular of speakings, scenery, denial with place 1
++  in the Hall of Two Truths
++
++  It is carved over the judges.
++
++  phrase contradiction:
++    "I have not spoken before this court," you say. The recorder reads back to you what you have already said before this court.
++
++create many words aka i have not multiplied words, multiplied words
++  a thing, plural of many word, scenery, denial with place 2
++  in the Hall of Two Truths
++
++  It is carved over the judges.
++
++  phrase contradiction:
++    "I have not multiplied words," you say. The recorder counts what is on the sheet. Either there is nothing yet for this to be one of two, or there is too much.
++
++create silence aka i have not kept silent, kept silent
++  a thing, singular of silences, scenery, denial with place 3
++  in the Hall of Two Truths
++
++  It is carved over the judges.
++
++  phrase contradiction:
++    "I have not kept silent," you say. The recorder looks at a sheet with hardly anything on it.
++
++create unfinished business aka i have not left a thing half said, half said
++  a thing, singular of unfinished businesses, scenery, denial with place 4
++  in the Hall of Two Truths
++
++  It is carved over the judges.
+ 
++  phrase contradiction:
++    "I have not left a thing half said," you say, "and I will say no more." The recorder looks at the denials you have not made yet, and then at you.
++
++define trait denial
++  data
++    place: number
++
++  on the player denying
++    set the court sheet's next to 1 when the court sheet's next is 0
++    phrase contradiction when not the court sheet's next is its place
++    phrase sheet-torn when not the court sheet's next is its place
++    set the court sheet's next to 0 when not the court sheet's next is its place
++    phrase written-down when the court sheet's next is its place
++    raise the court sheet's next by 1 when the court sheet's next is its place
++    phrase court-content when the court sheet's next is 5
++  end on
++end trait
++
++define action denying
++  grammar
++    deny the charge
++    say the charge
++  the charge must be visible
++  otherwise refuse denies-nothing
++
++define pronouns scribe-they
++  subject they
++  object them
++  possessive their
++  possessive-pronoun theirs
++  reflexive themself
++end pronouns
++
++create the recorder aka ibis, scribe, clerk
++  a person, honest
++  pronouns scribe-they
++  in the Hall of Two Truths
++  mood calm
++  never lies
++  answers honestly
++  feels neutral Ankhu
++  knows the-open-wrongs, witnessed, certain
++
++  A tall person in a plain kilt, with the head of an ibis, sitting cross-legged with a sheet on one knee. The pen does not stop.
++
++  on the player asking, telling
++    phrase recorder-writes
++  end on
++
++define conversation court-rules for the recorder, passive
++  about "denials", "rules", "court", "order"
++  beat:
++    phrase rules-one
++  beat:
++    phrase rules-two
++  conclusion:
++    phrase rules-three
++end conversation
++
++define phrasebook stiff-recorder while the recorder feels dislikes toward Ankhu
++  recorder-writes:
++    The recorder writes it down. They do not look up. "Also noted," they say.
++  recorder-heart:
++    "You asked me to write what is not so," says the recorder. "Read the roll in the alcove. I do not have to be the one to tell you."
++end phrasebook
++
++define phrasebook civil-recorder
++  recorder-writes:
++    The recorder writes down what you said, and then writes down that you said it. "Whether it is true is not my end of things," they say.
++  recorder-heart:
++    "The roll in the alcove has every wrong that is still open," says the recorder. "I keep it up to date. People like to know."
++end phrasebook
++
++define topics for the recorder
++  about "wrongs", "heart", "my heart", "roll":
++    phrase recorder-heart
++  about "changing the record", "lying", "changing roll", "a lie", "mercy":
++    change feeling toward Ankhu to dislikes
++    phrase recorder-will-not
++end topics
++
++create the Recorder's Alcove
++  a room
++  in the Court
++
++  Shelves to the ceiling, and on the shelves everyone. One roll lies open on a desk, and your name is at the top of it. The hall is west.
++
++create the shelves aka shelf, rolls
++  a thing, plural of shelf, scenery
++  in the Recorder's Alcove
++
++  You look for the king. He is there, at the same height as everybody else, and his roll is rather long.
++
++create the open roll aka roll, desk, record
++  a thing, singular, scenery, readable
++  in the Recorder's Alcove
++
++  ANKHU, COLLECTOR. Wrongs still open:
++
++  phrase detail while the boundary stone is misplaced:
++    A field made smaller by ten paces.
++
++  phrase detail while the grain balance is crooked:
++    A false weight on the threshing floor.
++
++  phrase detail while the storage jar is swept-out:
++    A widow's seed corn.
++
++  phrase detail while not Hepu is forgiving:
++    A baker.
++
++  phrase detail while the heart's burden is 0:
++    None. (A second hand has added: "Well, well.")
++
++create the Field of Reeds
++  a room
++  in the Court
++
++  Barley, taller than you are, and water running beside it.
++
++  after the player entering
++    win true-of-voice when the great scale is true
++    win nobody-answers when the great scale is hushed
++  end after
++
++define phrases en-US
++  third-unread:
++    Two leaves of ivory. The sign over the lintel is a closed mouth with a line drawn under it. You have never seen it. Only the birds come this way, and you suppose that they know what it means.
++  third-read:
++    Two leaves of ivory. The sign over the lintel is a closed mouth with a line drawn under it. You read that on a stone, when you were a bird. The gate is called LADY OF THE LAST WORD.
++  she-shows-her-teeth:
++    You lift one foot to step over her. She opens her mouth, not very far. You put the foot back where it was.
++  dread-felt:
++    The clay servant gets behind your leg.
++  she-is-greeted:
++    "Good day," you say. The yellow eye comes round to you. "They mostly scream," she says. "Good day." She thinks about it. "Good day. I had forgotten that one."
++  she-nods:
++    "Good day," says the Devourer. "I have been practising."
++  she-yawns:
++    She yawns. You can see a long way in.
++  she-chats:
++    "Is that so?" says the Devourer. "Go on. No, do not go on. Bring me something to eat, and then go on."
++  she-digests:
++    "Mm," says the Devourer, with her eyes shut. "Go in. Go in. Mind the feather."
++  she-on-food-bored:
++    "Hearts," says the Devourer. "It is always hearts. They bring me a bad one, and it tastes of whatever they did." She shuts the eye. "Nobody asks what I like."
++  she-on-food-amused:
++    "Since you ask," says the Devourer, "I have often smelled bread. It comes in on people's clothes. Nobody has ever brought me anything that was made to be eaten."
++  she-eats:
++    You hold out the loaf, a good way in front of you. She takes it out of your hand with her lips, like a horse. She eats it slowly. She eats the crumbs. Then she gets up, one end at a time, and goes and lies down by the wall. The doorway is clear.
++  not-food:
++    She smells it. "Somebody made that to be looked at," says the Devourer, "or weighed, or waved about. Did nobody ever make anything to be eaten?"
++  no-bribes:
++    The recorder writes down what it is and what you hoped to get for it, and hands it back to you.
++  hepu-wants-nothing:
++    "I do not want your things," says Hepu. "Some of them were mine."
++  no-fare:
++    "I do not take fares," says the ferryman. "I take an interest. Hardly anyone does."
++  scale-first:
++    The daylight is quite solid. It will let you through when the scale has had its say.
++  denials-first:
++    The recorder's pen goes up. "The four denials first," they say, "in an order that does not make a liar of you. They are on the wall."
++  denies-nothing:
++    Nobody has accused you of that.
++  written-down:
++    You say it, and the four judges move their heads a very little. The recorder writes it down.
++  sheet-torn:
++    The recorder tears the sheet across, takes a clean one, and waits for you to begin again.
++  court-content:
++    That is the fourth. The recorder reads the sheet through from the top, and there is not a lie in it. "Your heart, please," they say. "On the scale."
++  rules-one:
++    "Four denials," says the recorder. "The words are on the wall. You may say DENY and then the thing you deny."
++  rules-two:
++    "I write whatever is said. But they must hold together. If one of them makes a liar of another, I tear up the sheet. I have torn up a great many sheets."
++  rules-three:
++    "Ask yourself of each one, when would this be true? People never do. They start with the one they are proudest of."
++  recorder-will-not:
++    "I will write down that you asked," says the recorder. "I will not write the other thing. I have never written it for anyone, and some of them had armies." The pen goes on, a little harder than before.
++  true-of-voice:
++    You walk through the daylight. There is barley on the other side, taller than you are, and black water running beside it, and somebody a long way off is singing badly and does not mind who hears.{br}
++    Near the path a woman is on her knees at a quern. She looks up, and she knows you. She thinks about it. Then she moves over, to show you where there is room to work.
++  nobody-answers:
++    You walk through the daylight. There is barley on the other side, taller than you are, and it is yours to the horizon. There are people in the next field. You call out to them, and they look up, and they look at the place where your heart is keeping quiet, and they go on with their work.{br}
++    The harvest is excellent. It always will be. Nobody ever comes to collect it.
++  heart-eaten:
++    You lay your heart in the pan. It goes down slowly, with great dignity, and it does not stop. "Ah," says a voice from the porch. The Devourer comes in, one end at a time. She is quite kind about it. "You were very nearly good," she says, afterward, to nobody.
++  heart-level:
++    You lay your heart in the pan. The beam dips, and rises, and dips, and nobody in the hall breathes, because nobody in the hall has breathed for a very long time. It stops. It is level. "True of voice," says the recorder, and writes it down, and for the first time puts down the pen. The daylight in the north door grows soft.
++  heart-hushed:
++    You lay your heart in the pan beside the scarab. The heart starts to say something. The green beetle says something quieter. The beam comes level, and stays there. The recorder looks at it for a long time. "The scale is level," they write, because it is. They do not say anything else. The daylight in the north door grows soft.
++
+ :::: regions/gates.chord
+@@ -164,3 +722,149 @@
+     You move a finger toward the nearest one, and it seems to move a little toward your finger. You stop.
++
++:::: regions/reeds.chord
++## The reeds. A man can't cross them, and a heron with a heavy heart can't
++## get off the ground. While he is a heron the man is nowhere, and what he
++## was carrying is there with him.
++
++create the Reeds
++  a region
++
++create the Reed Shore
++  a room
++  in the Reeds
++  north to the Deep Reeds
++  north is blocked while Ankhu is manlike: reeds-too-deep
++  south is blocked while Ankhu is feathered: heron-keeps-to-water
++
++  The floor of the hall runs down into mud, and the mud into water, and out of the water come the reeds, green and close and three times your height. They go north as far as there is any north. The hall is south.
++
++  after the player entering
++    change the player to Ankhu when Ankhu is feathered
++    move Ankhu here when Ankhu is feathered
++    phrase man-again when Ankhu is feathered
++    move the heron offstage when Ankhu is feathered
++    change Ankhu to manlike when Ankhu is feathered
++  end after
++
++create the green reeds aka reeds, reed, mud, water
++  a thing, plural of green reed, scenery
++  in the Reed Shore and the Far Shore
++
++  They stand so close together that a snake would have to turn sideways.
++
++create the Deep Reeds
++  a room
++  in the Reeds
++  north to the Far Shore
++  east to the Heron's Islet
++
++  From above, the reeds are one green animal lying asleep, and its breath goes across it in long strokes. You have never been anywhere so quiet or needed so little. There is a bare islet to the east. The mud of one shore is south, and the stones of the other are north.
++
++create the green animal aka reeds, reed, water, breath
++  a thing, singular, scenery
++  in the Deep Reeds
++
++  There are frogs in it. You find that you know exactly where.
++
++create the Heron's Islet
++  a room
++  in the Reeds
++
++  A hump of dry ground with one old nest on it, and a standing stone that every heron since the first has used to clean its bill. There is a sign cut in the stone. The open reeds are west.
++
++create the nest
++  a thing, singular, scenery
++  in the Heron's Islet
++
++  It is a good nest. You would add a stick on the left.
++
++create the standing stone aka stone, sign, carving
++  a thing, singular, scenery, readable
++  in the Heron's Islet
++
++  A closed mouth, cut deep, and a line drawn under it. A picture of the same mouth on a gate is beside it, and beside that some clerk with time on his hands has written the meaning: LADY OF THE LAST WORD.
++
++create the Far Shore
++  a room
++  in the Reeds
++  north to the Third Gate
++  south to the Deep Reeds
++  south is blocked while Ankhu is manlike: reeds-too-deep
++
++  A beach of flat grey stones, each with a hole worn through it. The reeds are south. North, the ground goes up to a last wall.
++
++  after the player entering
++    change the player to Ankhu when Ankhu is feathered
++    move Ankhu here when Ankhu is feathered
++    phrase man-again when Ankhu is feathered
++    move the heron offstage when Ankhu is feathered
++    change Ankhu to manlike when Ankhu is feathered
++  end after
++
++create the grey stones aka stones, pebbles, beach
++  a thing, plural of grey stone, scenery
++  in the Far Shore
++
++  You look through one. You see the other side of it.
++
++create the heron aka me, myself, bird
++  a person
++  playable
++  pronouns it
++  starts in the Heron's Islet
++
++  You are grey and white and mostly neck. You have two very good legs, one spear, and no pockets.
+ 
++  on taking, dropping, putting, inserting, opening, pushing, pulling, giving
++    refuse no-hands
++  end on
++
++  on talking, asking, telling
++    refuse only-a-croak
++  end on
++
++define condition by-the-reeds: the player is in the Reed Shore or the player is in the Far Shore
++define condition heart-can-fly: the heart's burden is at most 2
++
++define action becoming
++  grammar
++    be [a] heron
++    become [a] heron
++    say be [a] heron
++    turn into a heron
++  refuse when Ankhu is feathered: heron-already
++  the player must have the grey feather: no-feather
++  the player must have the heart: no-heart
++  by-the-reeds must be true: not-at-the-water
++  heart-can-fly must be true: too-heavy-to-fly
++  change Ankhu to feathered
++  move the heron here
++  change the player to the heron
++  move Ankhu offstage
++  phrase heron-now
++
++define phrases en-US
++  reeds-too-deep:
++    You go in up to the knees, and then up to the waist, and then a good deal further than that, very quickly. You get back to the shore by holding on to the reeds. A man cannot cross here.
++  heron-keeps-to-water:
++    You take two steps toward the hall. It is dry in there, and there are people. You come back.
++  no-hands:
++    You have wings where that would need hands.
++  only-a-croak:
++    You say it. It comes out as KRAAK.
++  heron-already:
++    You are one. You say so. KRAAK.
++  no-feather:
++    You say the words. You have no feather in your hand, so they are only words.
++  no-heart:
++    You say the words. Nothing happens. You have left your heart somewhere, and there is nobody to change.
++  not-at-the-water:
++    You say the words. Something in your shoulders looks round for water and reeds, and does not find them.
++  too-heavy-to-fly:
++    You say BE HERON, and for one moment you are one. You run along the mud with your wings out, and you do not go up. The heart drags along the ground like an anchor. Then you are a man lying on his face in the mud. There is too much weight in it.
++  heron-now:
++    You hold up the feather and say BE HERON. Your knees change their minds about which way they go. The shore drops, and the thing under you is air.
++  man-again:
++    The stones come up, and your feet take them badly, because they are feet. You are a man in linen again, with your heart in your hands and everything else you were carrying where it was.
++
+ :::: regions/river.chord
+@@ -621,7 +1325,7 @@
+   on the player taking
+-    refuse when the empty jar is filled: corn-stays
++    refuse when the storage jar is filled: corn-stays
+   end on
+ 
+-  after the player inserting the empty jar
+-    change the empty jar to filled
++  after the player inserting the storage jar
++    change the storage jar to filled
+     lower the heart's burden by 1
+@@ -643,3 +1347,3 @@
+ 
+-create the empty jar aka jar
++create the storage jar aka jar, clay jar
+   a container, singular, scenery
+@@ -648,8 +1352,8 @@
+ 
+-  A tall clay storage jar.
++  A tall clay jar with a wide mouth.
+ 
+-  phrase detail while the empty jar is swept-out:
++  phrase detail while the storage jar is swept-out:
+     It has been wiped out, down to the last grain. You wrote that down at the time. NOTHING REMAINING.
+ 
+-  phrase detail while the empty jar is filled:
++  phrase detail while the storage jar is filled:
+     There is seed corn in it, up to the neck.
+@@ -711,3 +1415,3 @@
+ create the clay servant aka servant, answerer, figure, shabti
+-  a person, follower
++  a person, follower, rousable
+   pronouns it
+@@ -724,6 +1428,2 @@
+ 
+-  on the player waking
+-    refuse when the clay servant is awake: servant-already
+-  end on
+-
+   on going
+@@ -732,7 +1432,2 @@
+ 
+-  after the player rousing
+-    change the clay servant to awake
+-    phrase here-i-am
+-  end after
+-
+ define topics for the clay servant
+@@ -743,2 +1438,10 @@
+ 
++define trait rousable
++  on the player rousing
++    refuse when the clay servant is awake: servant-already
++    change the clay servant to awake
++    phrase here-i-am
++  end on
++end trait
++
+ define action rousing
+@@ -750,2 +1453,3 @@
+   the sleeper must be reachable
++  otherwise refuse not-asleep
+ 
+@@ -790,3 +1494,5 @@
+   heart-lighter:
+-    The heart in your hands gives a turn, like someone settling in bed, and it is lighter.
++    You feel your heart give a turn, like someone settling in bed. It is lighter.
++  not-asleep:
++    Everyone and everything here is as awake as it is going to be.
+   servant-already:
+--- compiler
+regions/baker.chord:81:5 error [parse.unknown-statement] [regions/baker.chord] Unknown statement `Hepu` in `on` block.
+regions/baker.chord:110:3 error [parse.action-refusal] [regions/baker.chord] Expected `refuse without <slot>: <phrase-key>`.
+regions/baker.chord:81:5 error [analysis.import-fragment-content] [regions/baker.chord] This import's fragment did not parse into complete declarations.
+regions/reeds.chord:114:3 error [parse.unknown-statement] [regions/reeds.chord] Unknown statement `by-the-reeds` in `action` block.
+regions/reeds.chord:115:3 error [parse.unknown-statement] [regions/reeds.chord] Unknown statement `heart-can-fly` in `action` block.
+regions/reeds.chord:114:3 error [analysis.import-fragment-content] [regions/reeds.chord] This import's fragment did not parse into complete declarations.
+regions/court.chord:157:20 error [analysis.boolean-state] `true` is a boolean literal, not a state — booleans are not part of Chord at any scope. Name what great scale IS in that condition.
+regions/wrongs.chord:241:117 warning [analysis.slot-unused] `the load` is a slot of `ordering` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] load`.
+regions/baker.chord:99:30 warning [analysis.slot-unused] `the thing` is a slot of `threatening` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] thing`.
+regions/baker.chord:108:21 warning [analysis.slot-unused] `the truth` is a slot of `confessing` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] truth`.
+regions/court.chord:214:12 error [analysis.missing-phrase] Phrase `contradiction` is not declared in en-US.
+compose: e017-feather-and-scale.story failed the load-time gates (8 error(s))
+
+=== compile 11 — exit 0
+--- changed
+@@ -35,3 +35,3 @@
+ create the heart
+-  a thing, singular
++  a thing, singular, poor-gift
+   counter burden starts 4 between 0 and 4
+@@ -63,3 +63,3 @@
+     phrase heart-level when the heart's burden is 0
+-    change the great scale to true when the heart's burden is 0
++    change the great scale to level when the heart's burden is 0
+     phrase heart-hushed when heart-keeps-quiet
+@@ -80,3 +80,3 @@
+ create the rod of office aka rod, staff
+-  a thing, singular of rods of office
++  a thing, singular of rods of office, poor-gift
+ 
+@@ -169,3 +169,3 @@
+     refuse when Hepu is forgiving: hepu-at-peace
+-    Hepu must be listening: hepu-for-what
++    it must be listening: hepu-for-what
+     change Hepu to forgiving
+@@ -187,3 +187,2 @@
+     threaten or bully or menace the person
+-    threaten the person with the thing
+   the person must be visible
+@@ -196,5 +195,5 @@
+     admit fault to the person
+-    tell the person the truth
++    tell the person [the] truth
+   the person must be visible
+-  refuse without the person: confess-to-whom
++  refuse without person: confess-to-whom
+   otherwise refuse no-use-here
+@@ -410,3 +409,3 @@
+   holds 2
+-  states: waiting, true, hushed
++  states: waiting, level, hushed
+ 
+@@ -579,3 +578,3 @@
+   after the player entering
+-    win true-of-voice when the great scale is true
++    win true-of-voice when the great scale is level
+     win nobody-answers when the great scale is hushed
+@@ -620,2 +619,4 @@
+     The recorder's pen goes up. "The four denials first," they say, "in an order that does not make a liar of you. They are on the wall."
++  contradiction:
++    The recorder reads that back to you, and it does not hold.
+   denies-nothing:
+@@ -825,4 +826,3 @@
+ 
+-define condition by-the-reeds: the player is in the Reed Shore or the player is in the Far Shore
+-define condition heart-can-fly: the heart's burden is at most 2
++define condition away-from-the-reeds: not (the player is in the Reed Shore or the player is in the Far Shore)
+ 
+@@ -837,4 +837,4 @@
+   the player must have the heart: no-heart
+-  by-the-reeds must be true: not-at-the-water
+-  heart-can-fly must be true: too-heavy-to-fly
++  refuse when away-from-the-reeds: not-at-the-water
++  refuse when the heart's burden is more than 2: too-heavy-to-fly
+   change Ankhu to feathered
+@@ -904,3 +904,3 @@
+ create the grey feather aka feather
+-  a thing, singular
++  a thing, singular, poor-gift
+   in the Dry Wadi
+@@ -1092,3 +1092,3 @@
+ create the papyrus aka roll, spell, scroll
+-  a thing, singular of papyri, readable with text "THE CHAPTER OF TAKING THE SHAPE OF THE GREY HERON. Let him stand at the water. Let him hold a feather of that bird, and let him say BE HERON. If his heart is light enough he shall go up. If it is not he shall stand there."
++  a thing, singular of papyri, poor-gift, readable with text "THE CHAPTER OF TAKING THE SHAPE OF THE GREY HERON. Let him stand at the water. Let him hold a feather of that bird, and let him say BE HERON. If his heart is light enough he shall go up. If it is not he shall stand there."
+   in the coffin
+@@ -1098,3 +1098,3 @@
+ create the scarab
+-  a thing, singular
++  a thing, singular, poor-gift
+   in the coffin
+@@ -1128,3 +1128,3 @@
+ create the true weight
+-  a thing, singular
++  a thing, singular, poor-gift
+   on the offering table
+@@ -1319,3 +1319,3 @@
+ create the sack of seed corn aka sack, seed corn, corn, seed, grain
+-  a thing, singular of sacks of seed corn
++  a thing, singular of sacks of seed corn, poor-gift
+   in the sealed bin
+@@ -1375,3 +1375,3 @@
+ create the false weight
+-  a thing, singular
++  a thing, singular, poor-gift
+   on the grain balance
+--- compiler
+regions/wrongs.chord:241:117 warning [analysis.slot-unused] `the load` is a slot of `ordering` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] load`.
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 0
+--- changed
+@@ -1469,5 +1469,7 @@
+   grammar
+-    tell or order or ask the worker to move or lift or set or return or restore or replace or take or carry or push the load
+-    tell or order or ask the worker to put or set back the load
+-    tell or order or ask the worker to put or set or move the load back
++    tell or order or ask [the] servant or answerer or shabti to move or lift or set or return or restore or replace or take or carry or push the load
++    tell or order or ask [the] servant or answerer or shabti to put or set back the load
++    tell or order or ask [the] servant or answerer or shabti to put or set or move the load back
++    servant or answerer or shabti move or lift or set or return or restore or replace or take or carry or push the load
++    servant or answerer or shabti put or set back the load
+   otherwise refuse servant-cannot
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 0
+--- changed
+@@ -950,2 +950,3 @@
+   out to the Ferry Landing while the reed boat is moored
++  north to the Far Landing while the reed boat is crossed
+ 
+@@ -967,3 +968,3 @@
+   phrase detail while the reed boat is crossed:
+-    The steps of the far bank are alongside, and you could get out.
++    The steps of the far bank are alongside, going up to the north, and you could get out.
+ 
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 14 — exit 0
+--- changed
+@@ -35,3 +35,3 @@
+ create the heart
+-  a thing, singular, poor-gift
++  a thing, singular
+   counter burden starts 4 between 0 and 4
+@@ -80,3 +80,3 @@
+ create the rod of office aka rod, staff
+-  a thing, singular of rods of office, poor-gift
++  a thing, singular of rods of office
+ 
+@@ -120,2 +120,6 @@
+ 
++  on the player giving
++    refuse hepu-wants-nothing
++  end on
++
+   on the player talking
+@@ -316,3 +320,7 @@
+ 
+-  after the player giving the loaf
++  on the player giving
++    refuse not-food
++  end on
++
++  on the player giving the loaf
+     remove the loaf
+@@ -320,3 +328,3 @@
+     phrase she-eats
+-  end after
++  end on
+ 
+@@ -356,14 +364,2 @@
+ 
+-## What each person of the underworld says to a gift. The loaf is the one
+-## thing here that was ever meant to be given.
+-
+-define trait poor-gift
+-  on the player giving
+-    refuse when the Devourer is here: not-food
+-    refuse when the recorder is here: no-bribes
+-    refuse when Hepu is here: hepu-wants-nothing
+-    refuse when the ferryman is here: no-fare
+-  end on
+-end trait
+-
+ create the Hall of Two Truths
+@@ -504,2 +500,6 @@
+     phrase recorder-writes
++  end on
++
++  on the player giving
++    refuse no-bribes
+   end on
+@@ -507,2 +507,3 @@
+ define conversation court-rules for the recorder, passive
++  opens when the player is in the Hall of Two Truths
+   about "denials", "rules", "court", "order"
+@@ -575,3 +576,3 @@
+ 
+-  Barley, taller than you are, and water running beside it.
++  Barley, taller than you are, and black water running beside it, as far as you can see.
+ 
+@@ -613,4 +614,2 @@
+     "I do not want your things," says Hepu. "Some of them were mine."
+-  no-fare:
+-    "I do not take fares," says the ferryman. "I take an interest. Hardly anyone does."
+   scale-first:
+@@ -638,6 +637,6 @@
+   true-of-voice:
+-    You walk through the daylight. There is barley on the other side, taller than you are, and black water running beside it, and somebody a long way off is singing badly and does not mind who hears.{br}
++    You walk through the daylight. Somebody a long way off is singing, badly, and does not mind who hears.{br}
+     Near the path a woman is on her knees at a quern. She looks up, and she knows you. She thinks about it. Then she moves over, to show you where there is room to work.
+   nobody-answers:
+-    You walk through the daylight. There is barley on the other side, taller than you are, and it is yours to the horizon. There are people in the next field. You call out to them, and they look up, and they look at the place where your heart is keeping quiet, and they go on with their work.{br}
++    You walk through the daylight. It is all yours, to the horizon. There are people in the next field. You call out to them, and they look up, and they look at the place where your heart is keeping quiet, and they go on with their work.{br}
+     The harvest is excellent. It always will be. Nobody ever comes to collect it.
+@@ -763,2 +762,5 @@
+ 
++  phrase detail while the clay servant is awake:
++    Something small and blue is wading along the bottom after your shadow.
++
+ create the green animal aka reeds, reed, water, breath
+@@ -769,2 +771,8 @@
+ 
++create the small blue figure aka blue figure
++  a thing, singular, scenery
++  in the Deep Reeds
++
++  Now and then a small blue hand comes up out of the water, holding a hoe.
++
+ create the Heron's Islet
+@@ -904,3 +912,3 @@
+ create the grey feather aka feather
+-  a thing, singular, poor-gift
++  a thing, singular
+   in the Dry Wadi
+@@ -943,3 +951,3 @@
+   in the Ferry Landing
+-  states: moored, crossed
++  states, reversible: moored, crossed
+ 
+@@ -989,2 +997,6 @@
+ 
++  on the player giving
++    refuse no-fare
++  end on
++
+   He is an old man with a pole. His body faces the bow and his head faces the stern. It does not seem to be an injury. He looks at where people have been.
+@@ -1008,5 +1020,21 @@
+   about "crossing", "crossing the river", "far bank", "passage", "story":
+-    phrase ferryman-done when the ferryman is finished
+-    phrase ferry-one when not the ferryman is finished
+-    change the ferryman to begun when not the ferryman is finished
++    select on the ferryman's state
++      when waiting
++        phrase ferry-one
++        change the ferryman to begun
++      when begun
++        phrase ferry-one-again
++      when midway
++        phrase ferry-one-again
++        change the ferryman to begun
++      when finished
++        select on the reed boat's state
++          when moored
++            change the reed boat to crossed
++            phrase rows-over
++          when crossed
++            change the reed boat to moored
++            phrase rows-back
++        end select
++    end select
+ end topics
+@@ -1047,3 +1075,9 @@
+   ferryman-done:
+-    "I have told it," says the ferryman. "You are across. Get out, and do not count the steps. It puts her in a mood."
++    "I have told it," says the ferryman. "Get out, and do not count the steps. It puts her in a mood. If you have left something on the other side, ask me about crossing. People do."
++  ferry-one-again:
++    "From the beginning, then," says the ferryman, not displeased. "A woman. The second gate. Nothing in her hands." He stops, and waits to be told to go on.
++  rows-over:
++    He rows you over without a word. It is a good deal quicker than the first time.
++  rows-back:
++    "Left something behind," says the ferryman. He does not make it a question. He rows you back to the west bank, and now that he has nothing to tell you it hardly takes any time.
+   nothing-to-go-on:
+@@ -1059,3 +1093,14 @@
+   a room
+-  in to the Ferry
++  in to the Ferry, one-way
++
++  passage to the Ferry
++    grammar
++      board or enter the reed boat
++      board or enter the boat
++      board or enter boat
++      board or enter the ferry
++      board or enter ferry
++      get in or on or into or onto boat
++      get in or on or into or onto the boat
++  end passage
+   north to the First Gate
+@@ -1092,4 +1137,4 @@
+ 
+-create the papyrus aka roll, spell, scroll
+-  a thing, singular of papyri, poor-gift, readable with text "THE CHAPTER OF TAKING THE SHAPE OF THE GREY HERON. Let him stand at the water. Let him hold a feather of that bird, and let him say BE HERON. If his heart is light enough he shall go up. If it is not he shall stand there."
++create the papyrus aka spell, scroll
++  a thing, singular of papyri, readable with text "THE CHAPTER OF TAKING THE SHAPE OF THE GREY HERON. Let him stand at the water. Let him hold a feather of that bird, and let him say BE HERON. If his heart is light enough he shall go up. If it is not he shall stand there."
+   in the coffin
+@@ -1099,3 +1144,3 @@
+ create the scarab
+-  a thing, singular, poor-gift
++  a thing, singular
+   in the coffin
+@@ -1129,3 +1174,3 @@
+ create the true weight
+-  a thing, singular, poor-gift
++  a thing, singular
+   on the offering table
+@@ -1220,2 +1265,4 @@
+     The gate knows its own name. You need not go on about it.
++  no-fare:
++    "I do not take fares," says the ferryman. "I take an interest. Hardly anyone does."
+   gate-opens:
+@@ -1320,3 +1367,3 @@
+ create the sack of seed corn aka sack, seed corn, corn, seed, grain
+-  a thing, singular of sacks of seed corn, poor-gift
++  a thing, singular of sacks of seed corn
+   in the sealed bin
+@@ -1376,3 +1423,3 @@
+ create the false weight
+-  a thing, singular, poor-gift
++  a thing, singular
+   on the grain balance
+@@ -1423,2 +1470,6 @@
+ 
++  on the player giving
++    refuse servant-carries-nothing
++  end on
++
+   phrase detail while the clay servant is asleep:
+@@ -1506,2 +1557,4 @@
+     The clay servant's eyes are shut, and it does nothing.
++  servant-carries-nothing:
++    You hold it out, but there is a hoe in each of its hands, and they are baked on.
+   servant-ready:
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 15 — exit 0
+--- changed
+@@ -14,2 +14,9 @@
+ 
++  on every turn while the player is in the Gates and one chance in 5
++    phrase far-sharpening
++  end on
++  on every turn while the player is in the Reeds and one chance in 4
++    phrase wings-overhead
++  end on
++
+ import "regions/words"
+@@ -35,3 +42,3 @@
+ create the heart
+-  a thing, singular
++  a thing, singular, not-for-eating
+   counter burden starts 4 between 0 and 4
+@@ -72,2 +79,6 @@
+ define phrases en-US
++  far-sharpening:
++    Somewhere not far off, somebody is putting an edge on a knife, taking care over it.
++  wings-overhead:
++    Wings go over, low down, and you do not see whose.
+   trial-four:
+@@ -80,3 +91,3 @@
+ create the rod of office aka rod, staff
+-  a thing, singular of rods of office
++  a thing, singular of rods of office, not-for-eating
+ 
+@@ -102,3 +113,2 @@
+   knows the-hatred, witnessed, certain
+-  burdened by the-hatred
+   states, reversible: bitter, cold, listening, forgiving
+@@ -107,2 +117,5 @@
+ 
++  phrase detail while Hepu feels despises Ankhu:
++    He has not once looked you in the face.
++
+   phrase detail while the player has the rod of office:
+@@ -175,2 +188,3 @@
+     change Hepu to forgiving
++    change feeling toward Ankhu to neutral
+     lower the heart's burden by 1
+@@ -320,6 +334,2 @@
+ 
+-  on the player giving
+-    refuse not-food
+-  end on
+-
+   on the player giving the loaf
+@@ -328,2 +338,7 @@
+     phrase she-eats
++  end on
++
++  on the player talking while not the Devourer is bored
++    phrase she-nods when the Devourer is amused
++    phrase she-digests when the Devourer is fed
+   end on
+@@ -363,2 +378,11 @@
+     hello to the target
++
++## Whatever is not food is refused in her doorway. The loaf is the one
++## thing here that was ever meant to be eaten.
++
++define trait not-for-eating
++  on the player giving
++    refuse when the Devourer is here: not-food
++  end on
++end trait
+ 
+@@ -405,3 +429,3 @@
+   holds 2
+-  states: waiting, level, hushed
++  states, reversible: waiting, level, hushed
+ 
+@@ -491,2 +515,3 @@
+   mood calm
++  states: explaining, explained
+   never lies
+@@ -504,2 +529,6 @@
+     refuse no-bribes
++  end on
++
++  on the player talking while the recorder is explained
++    phrase recorder-waits
+   end on
+@@ -515,2 +544,3 @@
+     phrase rules-three
++    change the recorder to explained
+ end conversation
+@@ -591,3 +621,3 @@
+   dread-felt:
+-    The clay servant gets behind your leg.
++    Something in you that is a good deal older than the grain tax gets ready to run.
+   she-is-greeted:
+@@ -628,2 +658,4 @@
+     That is the fourth. The recorder reads the sheet through from the top, and there is not a lie in it. "Your heart, please," they say. "On the scale."
++  recorder-waits:
++    "The rules are as I said," says the recorder. "The words are on the wall."
+   rules-one:
+@@ -740,2 +772,5 @@
+ 
++  phrase detail while Ankhu is feathered:
++    None of it looks difficult now.
++
+   after the player entering
+@@ -744,2 +779,4 @@
+     phrase man-again when Ankhu is feathered
++    phrase servant-wades-out when servant-behind
++    move the clay servant here when servant-behind
+     move the heron offstage when Ankhu is feathered
+@@ -771,8 +808,2 @@
+ 
+-create the small blue figure aka blue figure
+-  a thing, singular, scenery
+-  in the Deep Reeds
+-
+-  Now and then a small blue hand comes up out of the water, holding a hoe.
+-
+ create the Heron's Islet
+@@ -808,2 +839,4 @@
+     phrase man-again when Ankhu is feathered
++    phrase servant-wades-out when servant-behind
++    move the clay servant here when servant-behind
+     move the heron offstage when Ankhu is feathered
+@@ -836,2 +869,4 @@
+ 
++define condition servant-behind: the clay servant is in the Deep Reeds or the clay servant is in the Heron's Islet
++
+ define action becoming
+@@ -874,4 +909,6 @@
+     You hold up the feather and say BE HERON. Your knees change their minds about which way they go. The shore drops, and the thing under you is air.
++  servant-wades-out:
++    A small blue figure walks up out of the water after you, streaming, with its hoes held over its head.
+   man-again:
+-    The stones come up, and your feet take them badly, because they are feet. You are a man in linen again, with your heart in your hands and everything else you were carrying where it was.
++    The ground comes up, and your feet take it badly, because they are feet. You are a man in linen again, with your heart in your hands and everything else you were carrying where it was.
+ 
+@@ -912,3 +949,3 @@
+ create the grey feather aka feather
+-  a thing, singular
++  a thing, singular, not-for-eating
+   in the Dry Wadi
+@@ -1138,9 +1175,9 @@
+ create the papyrus aka spell, scroll
+-  a thing, singular of papyri, readable with text "THE CHAPTER OF TAKING THE SHAPE OF THE GREY HERON. Let him stand at the water. Let him hold a feather of that bird, and let him say BE HERON. If his heart is light enough he shall go up. If it is not he shall stand there."
++  a thing, singular of papyri, not-for-eating
+   in the coffin
+ 
+-  It is a roll of spells, bought ready-made, with your name written into the gaps in a different ink. Most of it is hymns. One chapter has a picture of a heron beside it, and looks useful.
++  It is a roll of spells, bought ready-made, with your name written into the gaps in a different ink. Most of it is hymns. One chapter has a picture of a heron beside it, and looks useful: THE CHAPTER OF TAKING THE SHAPE OF THE GREY HERON. LET HIM STAND BY THE REEDS. LET HIM HOLD A FEATHER OF THAT BIRD, AND LET HIM SAY, BE HERON. IF HIS HEART IS LIGHT ENOUGH HE SHALL GO UP. IF IT IS NOT, HE SHALL STAND THERE.
+ 
+ create the scarab
+-  a thing, singular
++  a thing, singular, not-for-eating
+   in the coffin
+@@ -1174,3 +1211,3 @@
+ create the true weight
+-  a thing, singular
++  a thing, singular, not-for-eating
+   on the offering table
+@@ -1236,2 +1273,10 @@
+ 
++## Whoever reads a thing here has looked at it, and the other way about.
++
++extend action examining
++  grammar
++    read the target
++    peruse the target
++    study the target
++
+ remove from action answering
+@@ -1367,3 +1412,3 @@
+ create the sack of seed corn aka sack, seed corn, corn, seed, grain
+-  a thing, singular of sacks of seed corn
++  a thing, singular of sacks of seed corn, not-for-eating
+   in the sealed bin
+@@ -1422,4 +1467,8 @@
+ 
++  after the player putting the false weight
++    phrase false-again
++  end after
++
+ create the false weight
+-  a thing, singular
++  a thing, singular, not-for-eating
+   on the grain balance
+@@ -1428,6 +1477,2 @@
+ 
+-  after the player putting the grain balance
+-    phrase false-again
+-  end after
+-
+ create the Moved Field
+@@ -1462,3 +1507,3 @@
+ 
+-create the clay servant aka servant, answerer, figure, shabti
++create the clay servant aka servant, answerer, figure, blue figure, shabti
+   a person, follower, rousable
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 16 — exit 0
+--- changed
+@@ -434,3 +434,3 @@
+   on the player putting
+-    refuse when the court sheet's next is less than 5: denials-first
++    the court sheet must be finished: denials-first
+   end on
+@@ -440,3 +440,4 @@
+   in the Hall of Two Truths
+-  counter next starts 1 between 0 and 5
++  states, reversible: clean, torn, finished
++  counter next starts 1 between 1 and 5
+ 
+@@ -485,9 +486,11 @@
+   on the player denying
+-    set the court sheet's next to 1 when the court sheet's next is 0
++    set the court sheet's next to 1 when the court sheet is torn
++    change the court sheet to clean when the court sheet is torn
+     phrase contradiction when not the court sheet's next is its place
+     phrase sheet-torn when not the court sheet's next is its place
+-    set the court sheet's next to 0 when not the court sheet's next is its place
++    change the court sheet to torn when not the court sheet's next is its place
+     phrase written-down when the court sheet's next is its place
+     raise the court sheet's next by 1 when the court sheet's next is its place
+-    phrase court-content when the court sheet's next is 5
++    change the court sheet to finished when the court sheet's next is 5 and the court sheet is clean
++    phrase court-content when the court sheet is finished
+   end on
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 17 — exit 0
+--- changed
+@@ -35,3 +35,2 @@
+   starts in the Burial Chamber
+-  states, reversible: manlike, feathered
+   carries the heart
+@@ -302,4 +301,18 @@
+ 
++  passage to the Hall of Two Truths
++    grammar
++      step or climb or jump or go over devourer
++      step or climb or jump or go over the devourer
++      step or climb or jump or go over her
++    blocked while not the Devourer is fed: she-shows-her-teeth
++  end passage
++
+   A porch with a floor of black stone, and the floor is scored all over in sets of four. The white gate is south. North is a doorway, and a light in it like the light in a schoolroom.
+ 
++create the doorway aka light
++  a thing, singular, scenery
++  in the Threshold
++
++  You can see a long bright room, and the arm of an enormous scale.
++
+ create the claw marks aka marks, scores, floor
+@@ -445,3 +458,3 @@
+ 
+-create speaking aka i have not spoken, spoken
++create speaking aka i have not spoken before this court, i have not spoken
+   a thing, singular of speakings, scenery, denial with place 1
+@@ -454,3 +467,3 @@
+ 
+-create many words aka i have not multiplied words, multiplied words
++create many words aka i have not multiplied words, multiplying words
+   a thing, plural of many word, scenery, denial with place 2
+@@ -463,3 +476,3 @@
+ 
+-create silence aka i have not kept silent, kept silent
++create silence aka i have not kept silent, keeping silent
+   a thing, singular of silences, scenery, denial with place 3
+@@ -472,3 +485,3 @@
+ 
+-create unfinished business aka i have not left a thing half said, half said
++create unfinished business aka i have not left a thing half said, leaving a thing half said
+   a thing, singular of unfinished businesses, scenery, denial with place 4
+@@ -485,3 +498,3 @@
+ 
+-  on the player denying
++  on the player denying, naming
+     set the court sheet's next to 1 when the court sheet is torn
+@@ -501,3 +514,2 @@
+     deny the charge
+-    say the charge
+   the charge must be visible
+@@ -611,2 +623,5 @@
+ 
++  first time
++    Barley, taller than you are, and black water running beside it, as far as you can see.
++
+   after the player entering
+@@ -770,4 +785,4 @@
+   north to the Deep Reeds
+-  north is blocked while Ankhu is manlike: reeds-too-deep
+-  south is blocked while Ankhu is feathered: heron-keeps-to-water
++  north is blocked while the player is Ankhu: reeds-too-deep
++  south is blocked while the player is the heron: heron-keeps-to-water
+ 
+@@ -775,3 +790,3 @@
+ 
+-  phrase detail while Ankhu is feathered:
++  phrase detail while the player is the heron:
+     None of it looks difficult now.
+@@ -779,9 +794,8 @@
+   after the player entering
+-    change the player to Ankhu when Ankhu is feathered
+-    move Ankhu here when Ankhu is feathered
+-    phrase man-again when Ankhu is feathered
++    change the player to Ankhu when the player is the heron
++    move Ankhu here when the player is the heron
++    phrase man-again when the player is the heron
+     phrase servant-wades-out when servant-behind
+     move the clay servant here when servant-behind
+-    move the heron offstage when Ankhu is feathered
+-    change Ankhu to manlike when Ankhu is feathered
++    move the heron offstage when the player is the heron
+   end after
+@@ -834,3 +848,3 @@
+   south to the Deep Reeds
+-  south is blocked while Ankhu is manlike: reeds-too-deep
++  south is blocked while the player is Ankhu: reeds-too-deep
+ 
+@@ -839,9 +853,8 @@
+   after the player entering
+-    change the player to Ankhu when Ankhu is feathered
+-    move Ankhu here when Ankhu is feathered
+-    phrase man-again when Ankhu is feathered
++    change the player to Ankhu when the player is the heron
++    move Ankhu here when the player is the heron
++    phrase man-again when the player is the heron
+     phrase servant-wades-out when servant-behind
+     move the clay servant here when servant-behind
+-    move the heron offstage when Ankhu is feathered
+-    change Ankhu to manlike when Ankhu is feathered
++    move the heron offstage when the player is the heron
+   end after
+@@ -880,3 +893,3 @@
+     turn into a heron
+-  refuse when Ankhu is feathered: heron-already
++  refuse when the player is the heron: heron-already
+   the player must have the grey feather: no-feather
+@@ -885,3 +898,2 @@
+   refuse when the heart's burden is more than 2: too-heavy-to-fly
+-  change Ankhu to feathered
+   move the heron here
+@@ -938,2 +950,8 @@
+ 
++create the hillside aka slope, broken stone, stones, path, false door, back
++  a thing, singular, scenery
++  in the Western Slope
++
++  Loose stone, all sharp, as if it had been broken this morning. From this side the false door is only a square of smoother rock.
++
+ create the Dry Wadi
+@@ -987,2 +1005,8 @@
+   Limestone, worn in the middle, and all of the wear is in one direction.
++
++create the far wall aka wall
++  a thing, singular, scenery
++  in the Far Landing and the First Gate and the Second Gate
++
++  Whitewashed mud brick, and it has been whitewashed lately. It goes as far as you can see to the left, and to the right it does the same.
+ 
+@@ -990,3 +1014,3 @@
+   a thing, singular, scenery
+-  in the Ferry Landing
++  in the Ferry Landing and the Ferry and the Far Landing
+   states, reversible: moored, crossed
+@@ -1436,3 +1460,9 @@
+   A swept yard with a quern in it, and beside the quern a tall jar with nothing in it. Someone has kept it all very clean, since there was nothing else to do. The street is northwest.
++
++create the swept yard aka yard, dust
++  a thing, singular, scenery
++  in the Widow's Yard
+ 
++  You can see the marks of the broom.
++
+ create the quern aka millstone
+@@ -1462,2 +1492,8 @@
+ 
++create the beaten earth aka floor, earth, rise
++  a thing, singular of beaten earths, scenery
++  in the Threshing Floor
++
++  It is swept clean. You used to stand just here, with a list.
++
+ create the grain balance aka balance, pan, beam, scale
+@@ -1486,2 +1522,8 @@
+ 
++create the black earth aka earth, field, strip, channel, soil
++  a thing, singular of black earths, scenery
++  in the Moved Field
++
++  Good silt, a hand deep. You had it assessed as if it were two.
++
+ create the hole aka socket
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 18 — exit 0
+--- changed
+@@ -780,5 +780,18 @@
+   a region
++
++## Solid ground. A heron that comes down on it is a man again.
+ 
++define trait solid-ground
++  after the player entering
++    change the player to Ankhu when the player is the heron
++    move Ankhu here when the player is the heron
++    phrase man-again when the player is the heron
++    phrase servant-wades-out when servant-behind
++    move the clay servant here when servant-behind
++    move the heron offstage when the player is the heron
++  end after
++end trait
++
+ create the Reed Shore
+-  a room
++  a room, solid-ground
+   in the Reeds
+@@ -793,11 +806,2 @@
+ 
+-  after the player entering
+-    change the player to Ankhu when the player is the heron
+-    move Ankhu here when the player is the heron
+-    phrase man-again when the player is the heron
+-    phrase servant-wades-out when servant-behind
+-    move the clay servant here when servant-behind
+-    move the heron offstage when the player is the heron
+-  end after
+-
+ create the green reeds aka reeds, reed, mud, water
+@@ -844,3 +848,3 @@
+ create the Far Shore
+-  a room
++  a room, solid-ground
+   in the Reeds
+@@ -852,11 +856,2 @@
+ 
+-  after the player entering
+-    change the player to Ankhu when the player is the heron
+-    move Ankhu here when the player is the heron
+-    phrase man-again when the player is the heron
+-    phrase servant-wades-out when servant-behind
+-    move the clay servant here when servant-behind
+-    move the heron offstage when the player is the heron
+-  end after
+-
+ create the grey stones aka stones, pebbles, beach
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)
+
+=== compile 19 — exit 0
+--- changed
+@@ -780,18 +780,5 @@
+   a region
+-
+-## Solid ground. A heron that comes down on it is a man again.
+ 
+-define trait solid-ground
+-  after the player entering
+-    change the player to Ankhu when the player is the heron
+-    move Ankhu here when the player is the heron
+-    phrase man-again when the player is the heron
+-    phrase servant-wades-out when servant-behind
+-    move the clay servant here when servant-behind
+-    move the heron offstage when the player is the heron
+-  end after
+-end trait
+-
+ create the Reed Shore
+-  a room, solid-ground
++  a room
+   in the Reeds
+@@ -806,2 +793,11 @@
+ 
++  after the player entering
++    change the player to Ankhu when the player is the heron
++    move Ankhu here when the player is the heron
++    phrase man-again when the player is the heron
++    phrase servant-wades-out when servant-behind
++    move the clay servant here when servant-behind
++    move the heron offstage when the player is the heron
++  end after
++
+ create the green reeds aka reeds, reed, mud, water
+@@ -848,3 +844,3 @@
+ create the Far Shore
+-  a room, solid-ground
++  a room
+   in the Reeds
+@@ -856,2 +852,11 @@
+ 
++  after the player entering
++    change the player to Ankhu when the player is the heron
++    move Ankhu here when the player is the heron
++    phrase man-again when the player is the heron
++    phrase servant-wades-out when servant-behind
++    move the clay servant here when servant-behind
++    move the heron offstage when the player is the heron
++  end after
++
+ create the grey stones aka stones, pebbles, beach
+--- compiler
+compose: Chord 4.5.0 — e017-feather-and-scale.story is gate-clean (--check: IR not emitted)

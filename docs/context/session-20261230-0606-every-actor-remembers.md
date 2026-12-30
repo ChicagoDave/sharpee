@@ -175,3 +175,5 @@ Plan rule: no GitHub issue is filed for this work before Phase 28, so the items 
 ---
 
 **Progressive update**: session completed 2026-12-30 09:18 — Phase 21 closed: five stories written and read, the coverage table brought up to date, and six features recorded as faults
+
+**Progressive update**: 2026-12-30, after the push of bb45ba2cb — David said "Sure" to keeping the 48 stories' compile logs in git. `docs/work/chord-elegance/.gitignore` now lets them in, and they are staged by the next commit.

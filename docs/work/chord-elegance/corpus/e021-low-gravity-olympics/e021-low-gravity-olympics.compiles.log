@@ -1,0 +1,2170 @@
+intent 37d68f22db10f3b7
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,66 @@
++story
++  title: The Lunar Games
++  id: e021-low-gravity-olympics
++  story-version: 1.0.0
++  ifid: 6C0E8D12-4B7A-4F35-9A61-21E05D7C8B21
++  authors:
++    The Chord Corpus
++  description: A hurdles final in one-sixth gravity, and somebody has been at the bolts.
++  states: unprotested, upheld
++  prologue:
++    You are the fastest hurdler in the southern half of a planet. You are not, at the moment, on that planet.
++
++    Tycho Rise is a city under a dome, the Lunar Games are its idea of a party, and the hurdles final is in an hour. You have just taken a practice jump. It began well. It went on for rather a long time, and it ended against a wall.
++
++## The load is what the belt really weighs. It is counted afresh at the end of every turn.
++
++  on every turn
++    set load to 0
++    each slug-on-the-belt
++      raise load by its kilos
++    end each
++  end on
++
++define counter load
++
++define condition slug-on-the-belt: it is a slug and it is in the ballast belt
++
++define trait slug
++  data
++    kilos: number
++end trait
++
++create the Practice Pit
++  a room
++  east to the Ballast Bay
++
++  A pit.
++
++create the Ballast Bay
++  a room
++
++  A bay.
++
++create the ballast belt aka belt
++  a container, singular, wearable
++  holds 3
++  in the Practice Pit
++
++  A belt.
++
++create the iron slug
++  a thing, singular, slug with kilos 6
++  in the Practice Pit
++
++  Iron.
++
++create Robin Vale
++  a person, proper
++  playable
++  starts in the Practice Pit
++
++  You.
++
++before the game starts
++  change the player to Robin Vale
++end before
+--- compiler
+e021-low-gravity-olympics.story:15:1 error [parse.comment-inside-block] Comments are only legal outside blocks, at the top level of the story file.
+compose: e021-low-gravity-olympics.story failed the load-time gates (1 error(s))
+
+=== compile 2 — exit 1
+--- changed
+@@ -14,4 +14,2 @@
+ 
+-## The load is what the belt really weighs. It is counted afresh at the end of every turn.
+-
+   on every turn
+--- compiler
+e021-low-gravity-olympics.story:18:25 error [parse.counter-amount] Expected a non-negative number after `by`.
+compose: e021-low-gravity-olympics.story failed the load-time gates (1 error(s))
+
+=== compile 3 — exit 1
+--- changed
+@@ -16,19 +16,12 @@
+     set load to 0
+-    each slug-on-the-belt
+-      raise load by its kilos
+-    end each
++    raise load by 10 when the player has the tungsten slug
+   end on
+ 
++## The load is every kilo of ballast you are carrying, on the belt or in your hands.
++## It is counted afresh at the end of each turn.
++
+ define counter load
+ 
+-define condition slug-on-the-belt: it is a slug and it is in the ballast belt
+-
+-define trait slug
+-  data
+-    kilos: number
+-end trait
+-
+ create the Practice Pit
+   a room
+-  east to the Ballast Bay
+ 
+@@ -36,6 +29,7 @@
+ 
+-create the Ballast Bay
+-  a room
++create the scales
++  a supporter, singular of scaleses, scenery
++  in the Practice Pit
+ 
+-  A bay.
++  Scales.
+ 
+@@ -48,8 +42,13 @@
+ 
+-create the iron slug
+-  a thing, singular, slug with kilos 6
++create the tungsten slug aka ten slug
++  a thing, singular
+   in the Practice Pit
+ 
+-  Iron.
++  Ten.
+ 
++  on the player examining
++    phrase w with n = load
++      Load is {n}.
++  end on
++
+ create Robin Vale
+--- compiler
+e021-low-gravity-olympics.story:51:16 error [analysis.unbound-marker] `{n}` in phrase `tungsten-slug.w` is not a declared phrase.
+compose: e021-low-gravity-olympics.story failed the load-time gates (1 error(s))
+
+=== compile 4 — exit 1
+--- changed
+@@ -50,3 +50,2 @@
+     phrase w with n = load
+-      Load is {n}.
+   end on
+@@ -60,2 +59,6 @@
+ 
++define phrases en-US
++  w:
++    Load is {n}.
++
+ before the game starts
+--- compiler
+e021-low-gravity-olympics.story:62:14 error [analysis.unbound-marker] `{n}` in phrase `w` is not a declared phrase — did you mean `w`?.
+compose: e021-low-gravity-olympics.story failed the load-time gates (1 error(s))
+
+=== compile 5 — exit 1
+--- changed
+@@ -17,6 +17,11 @@
+     raise load by 10 when the player has the tungsten slug
++    raise load by 6 when the player has the iron slug
++    raise load by 5 when the player has the steel slug
++    raise load by 3 when the player has the brass slug
++    raise load by 2 when the player has the lead slug
+   end on
+ 
+-## The load is every kilo of ballast you are carrying, on the belt or in your hands.
+-## It is counted afresh at the end of each turn.
++## The load is every kilo of ballast you carry, on the belt or in your hands.
++## It is counted afresh at the end of each turn. The lead slug is hollow, so it
++## counts for two and not for the eight stamped on it.
+ 
+@@ -24,13 +29,90 @@
+ 
+-create the Practice Pit
++define condition on-the-mark: load is 14
++define condition laden: load is more than 0
++
++define browser classes
++  scoreboard
++  stamp
++end classes
++
++## The athletes' village.
++
++create the Village
++  a region
++
++create the Practice Pit aka pit
+   a room
++  in the Village
++  east to the Ballast Bay
++  south to the Village Passage
+ 
+-  A pit.
++  A long trough of grey sand under a low roof, with a springboard at this end and a painted white mark in the middle. Beyond the mark is a crash mat, and beyond the mat is a padded wall with a dent in it. The dent is you. The Ballast Bay is east and the village is south.
+ 
+-create the scales
+-  a supporter, singular of scaleses, scenery
++  first time
++    You peel yourself off a padded wall. It has a dent in it now, about your height. Behind you is a long trough of grey sand with a white mark painted across the middle, which is where you were meant to land, and a springboard, which is where you were when things last made sense. The Ballast Bay is east and the village is south.
++
++  on the player jumping
++    the player must wear the ballast belt: jump-no-belt
++    phrase jump-long when load is less than 14
++    phrase jump-short when load is more than 14
++    phrase jump-true when on-the-mark
++    phrase coach-signs when on-the-mark and Coach Adeyemi is waiting
++    move the start card to the player when on-the-mark and Coach Adeyemi is waiting
++    change Coach Adeyemi to satisfied when on-the-mark and Coach Adeyemi is waiting
++  end on
++
++create the white mark aka mark
++  a thing, singular, scenery
+   in the Practice Pit
+ 
+-  Scales.
++  A stripe of white paint across the sand. A hurdler who lands on it is carrying the right ballast.
+ 
++create the padded wall aka wall, dent, padding
++  a thing, singular, scenery
++  in the Practice Pit
++
++  Blue padding, with one dent in the shape of a surprised hurdler.
++
++create the crash mat aka mat
++  a thing, singular, scenery
++  in the Practice Pit
++
++  You passed over it at some height.
++
++create the springboard aka board
++  a thing, singular, scenery
++  in the Practice Pit
++
++  A plain sprung board. On Earth you would hardly trouble it. Stand here and jump.
++
++create the grey sand aka sand, trough
++  a thing, singular of sands, scenery
++  in the Practice Pit
++
++  Moon dust, sieved and washed. It takes its time settling.
++
++create the Ballast Bay aka bay
++  a room
++  in the Village
++
++  Racks of metal slugs line this narrow room, and a pair of scales stands under a chart on the wall. Nobody on the Moon runs without ballast. The Practice Pit is back to the west.
++
++create the racks aka rack, slugs
++  a thing, plural of rack, scenery
++  in the Ballast Bay
++
++  The racks have been picked over by the other finalists. What is left is what is left.
++
++create the wall chart aka chart
++  a thing, singular, scenery, readable with text "HURDLERS, EARTH-BORN: fourteen kilos, on the belt. Three loops, one slug to a loop. HURDLERS, MOON-BORN: nine. A STAMP IS A PROMISE. THE SCALES ARE A FACT."
++  in the Ballast Bay
++
++  A laminated chart of runners, weights and warnings. It is made to be read.
++
++create the scales aka pan
++  a supporter, singular of scaleses, scenery
++  in the Ballast Bay
++
++  A flat steel pan with a needle over it. Put something on it and it tells you the truth.
++
+ create the ballast belt aka belt
+@@ -38,29 +120,615 @@
+   holds 3
+-  in the Practice Pit
++  in the Ballast Bay
+ 
+-  A belt.
++  A broad webbing belt with three loops, each made to hold one metal slug.
+ 
++  after the player wearing
++    phrase belt-worn with total = load
++  end after
++
++define trait slug
++  after the player putting
++    phrase scale-reading
++  end after
++end trait
++
++## Each slug tells the scales its own weight.
++
+ create the tungsten slug aka ten slug
++  a thing, singular, slug
++  in the Ballast Bay
++
++  A dull, dense slug. It is stamped [stamp:TEN].
++
++  phrase scale-reading:
++    The needle swings over and settles at ten.
++
++create the lead slug aka eight slug
++  a thing, singular, slug
++  in the Ballast Bay
++
++  A grey slug, stamped [stamp:EIGHT]. There is a neat plug of filler in the base of it, and the paint over the plug is fresh.
++
++  phrase scale-reading:
++    The needle gives a small, embarrassed twitch and settles at two. A slug stamped eight, and it weighs two. Somebody has drilled it hollow.
++
++create the iron slug aka six slug
++  a thing, singular, slug
++  in the Ballast Bay
++
++  A black slug, stamped [stamp:SIX].
++
++  phrase scale-reading:
++    The needle settles at six.
++
++create the steel slug aka five slug
++  a thing, singular, slug
++  in the Ballast Bay
++
++  A bright slug, stamped [stamp:FIVE].
++
++  phrase scale-reading:
++    The needle settles at five.
++
++create the brass slug aka three slug
++  a thing, singular, slug
++  in the Ballast Bay
++
++  A small yellow slug, stamped [stamp:THREE].
++
++  phrase scale-reading:
++    The needle settles at three.
++
++create the Village Passage aka passage
++  a room
++  in the Village
++  west to the Bunk Cabin
++  east to the Locker Room
++  south to the Refectory
++
++  A round-roofed passage hung with the flags of eleven settlements and one planet. A noticeboard has a pad of forms on a string. Cabins are west, lockers east, food south, and the pit is north.
++
++create the flags aka flag of earth
++  a thing, plural of flag, scenery
++  in the Village Passage
++
++  They hang quite still. There is no wind on the Moon, except where somebody has installed it.
++
++create the noticeboard aka notice, placard
++  a thing, singular, scenery, readable with text "PROTESTS. A protest is made on Form Nine, signed by a witness, with the broken thing and the thing that broke it, by a competitor in a sash, on the white line, politely. By order, Judge Prewitt."
++  in the Village Passage
++
++  Timetables, a lost glove, and one notice in very small, very straight type. It is there to be read.
++
++create the form pad aka pad, string
++  a supporter, singular, scenery
++  in the Village Passage
++
++  A pad on a string. There is one Form Nine left on it. The Games have been very well behaved until now.
++
++create the form nine aka form, protest form
++  a thing, singular of forms nine
++  on the form pad
++  states: blank, witnessed
++
++  A yellow form with a great many boxes. You have filled in yours.
++
++  phrase detail while the form nine is blank:
++    The box marked WITNESS is empty.
++
++  phrase detail while the form nine is witnessed:
++    The box marked WITNESS says "Mags, gear", and has an oily thumbprint in it.
++
++create the Bunk Cabin aka cabin
++  a room
++  in the Village
++
++  Your cabin is the size of a generous cupboard. The bunk has straps, for people who dream energetically. The passage is east.
++
++create the bunk aka straps, bed
++  a thing, singular, scenery
++  in the Bunk Cabin
++
++  You floated off it twice last night before you found out what the straps were for.
++
++create the green sash aka sash, competitor's sash
++  a thing, singular of sashes, wearable
++  in the Bunk Cabin
++
++  A green sash that says EARTH, and under that, smaller, COMPETITOR.
++
++create the towel
+   a thing, singular
+-  in the Practice Pit
++  in the Bunk Cabin
+ 
+-  Ten.
++  A towel from home. It hangs in the air for a moment whenever you let it go, like a well-trained ghost.
+ 
+-  on the player examining
+-    phrase w with n = load
++create the Locker Room aka lockers room
++  a room
++  in the Village
++  north to the Gear Cage
++  south to the Physio Room
++  east to the Athletes' Tunnel
++
++  Benches, hooks, and forty lockers that hum. The Gear Cage is north, the Physio Room is south, the passage is west, and the tunnel to the track runs east.
++
++create the lockers aka locker, benches, hooks
++  a thing, plural of locker, scenery
++  in the Locker Room
++
++  Lio's locker is easy to pick out. It has eleven pictures of Lio on it. You suspect his mother.
++
++create the Physio Room
++  a room
++  in the Village
++
++  A padded table, a skeleton on a stand, and a smell of liniment that has crossed a quarter of a million miles to be here. The Locker Room is north.
++
++create the skeleton aka stand, bones
++  a thing, singular, scenery
++  in the Physio Room
++
++  It wears a finisher's medal and looks pleased about it.
++
++create the padded table aka table
++  a thing, singular, scenery
++  in the Physio Room
++
++  You have spent time on tables like this. You would rather not add to it.
++
++create the liniment
++  a thing, singular of liniments
++  in the Physio Room
++
++  A jar of something orange. The label says FOR EXTERNAL USE, twice.
++
++create the Refectory
++  a room
++  in the Village
++  east to the Concourse
++
++  Long tables under a mural of the first landing. Soup here is served in cups with lids. The passage is north, and the noise of the Concourse comes in from the east.
++
++create the mural
++  a thing, singular, scenery
++  in the Refectory
++
++  Two figures in white suits, bouncing. The artist has given them both running shoes.
++
++create the soup aka cup of soup, cup
++  a thing, singular, edible
++  in the Refectory
++
++  Tomato, in a cup with a lid. Without the lid it would be a different kind of meal.
++
++create the Gear Cage aka cage
++  a room
++  in the Village
++
++  Wire shelves from floor to roof, every item on them tagged in the same square hand. The Locker Room is south.
++
++  after the player entering
++    phrase mags-nearly when Mags is wary
++  end after
++
++create the wire shelves aka shelves, tags
++  a thing, plural of shelf, scenery
++  in the Gear Cage
++
++  Vaulting poles, starting blocks, a crate marked SPARE BOUNCE. Everything has a tag, and one tag has nothing to go with it.
++
++## The track.
++
++create the Track
++  a region
++
++  after the player entering
++    play ambient crowd-murmur when client has sound
++  end after
++
++  after the player leaving
++    stop ambient when client has sound
++  end after
++
++create the Athletes' Tunnel aka tunnel
++  a room
++  in the Track
++  east to the Start Line
++
++  A concrete tunnel, sloping up toward the light. The roof is scuffed with the marks of runners who were excited too early. The lockers are west and the track is east.
++
++create the scuff marks aka scuffs, roof
++  a thing, plural of scuff mark, scenery
++  in the Athletes' Tunnel
++
++  Footprints on the ceiling. You find you are no longer surprised.
++
++create the Start Line
++  a room
++  in the Track
++  east to the Sixth Hurdle
++
++  Eight lanes of red track curve away under the dome, and the whole of Tycho Rise is sitting round them with flags and sandwiches. Your lane is the fourth. A gun waits on the starter's stand. The hurdles go away to the east, and the tunnel is west.
++
++create the crowd aka people, sandwiches
++  a thing, singular, scenery
++  in the Start Line and the Sixth Hurdle and the Finish Arch
++
++  Nine thousand people and one brass band. Whenever they all cheer at once, a few of them leave their seats.
++
++create the starting gun aka gun, starter's stand
++  a thing, singular, scenery
++  in the Start Line
++
++  A small brass pistol on a stand, polished for the occasion.
++
++  on the player taking
++    refuse gun-not-yours
+   end on
+ 
+-create Robin Vale
+-  a person, proper
+-  playable
+-  starts in the Practice Pit
++create the lanes aka lane, red track
++  a thing, plural of lane, scenery
++  in the Start Line
+ 
+-  You.
++  Red, springy, and marked out for a stride three times as long as yours used to be.
+ 
+-define phrases en-US
+-  w:
+-    Load is {n}.
++create the Sixth Hurdle
++  a room
++  in the Track
++  east to the Finish Arch
++
++  The sixth hurdle of ten stands across lane four, as high as your shoulder and a good deal less steady. The start is west and the finish is east.
+ 
+-before the game starts
+-  change the player to Robin Vale
+-end before
++create the hurdle aka crossbar, feet
++  a thing, singular, scenery
++  in the Sixth Hurdle
++  states: loosened, bolted-down
++
++  A white bar on two steel feet.
++
++  phrase detail while the hurdle is loosened:
++    The other hurdles are bolted to the track. This one is resting on it. The bolts have been backed out nearly all the way, and the paint round them is scratched.
++
++  phrase detail while the hurdle is bolted-down:
++    A steward with a spanner has been, and it stands like a church.
++
++  on the player pushing
++    phrase hurdle-rocks when the hurdle is loosened
++    phrase hurdle-stands when the hurdle is bolted-down
++  end on
++
++create the loose bolt aka bolt, bolts
++  a thing, singular
++  in the Sixth Hurdle
++  states: unexplained, matched
++
++  A steel bolt as long as your finger, bright with fresh scratches. The head of it has five sides.
++
++  phrase detail while the loose bolt is matched:
++    Lio's key fits it exactly.
++
++create the Finish Arch aka arch
++  a room
++  in the Track
++  down to the Under the Stands
++
++  An arch of paper flowers over the finishing tape, with a scoreboard above it. The track runs back to the west, and a hatch leads down under the stands.
++
++create the scoreboard
++  a thing, singular, scenery
++  in the Finish Arch
++
++  [scoreboard:LANE 3  LIO  TYCHO RISE   LANE 4  VALE  EARTH].
++
++  phrase detail while unprotested:
++    The two names are the same size, but only one of them has a picture.
++
++  phrase detail while upheld:
++    Under them it now says [scoreboard:FINAL RESET, HURDLE SIX MADE FAST].
++
++create the paper flowers aka flowers, tape, finishing tape
++  a thing, plural of paper flower, scenery
++  in the Finish Arch
++
++  Somebody has written LIO in marigolds. There is a space beside it, which is polite.
++
++create the Under the Stands
++  a room
++  in the Track
++
++  A dim forest of struts under nine thousand pairs of feet. Things that fall between the seats drift down here and lie in the dust. The hatch is above you.
++
++create the struts aka strut, dust, forest
++  a thing, plural of strut, scenery
++  in the Under the Stands
++
++  Dust, wrappers, and a sandwich that is still coming down.
++
++create the lucky washer aka washer
++  a thing, singular
++  in the Under the Stands
++
++  A brass washer on a loop of thread, worn thin by somebody's thumb. A tag on it says GEAR.
++
++## The middle of the dome.
++
++create the Concourse
++  a room
++  south to the Souvenir Arcade
++  up to the Fountain Terrace
++  east is blocked: tansy-turnstile
++
++  The great round floor of the dome, packed with families. A turnstile in the east wall leads to the judges' tower. Steps go up to a terrace, the arcade is south, and the Refectory is west.
++
++create the turnstile
++  a thing, singular, scenery
++  in the Concourse
++
++  Three brass arms, a light that is red, and Tansy.
++
++create the families aka family
++  a thing, plural of family, scenery
++  in the Concourse
++
++  Small children are being thrown much higher than small children should be, and are loving it.
++
++create the Souvenir Arcade aka arcade
++  a room
++
++  Every stall sells the same six things, and four of them are Lio. The Concourse is north.
++
++create the stalls aka stall, posters, poster
++  a thing, plural of stall, scenery
++  in the Souvenir Arcade
++
++  Posters. LIO, CHAMPION, with today's date. They were printed last month.
++
++create the squeaky moon aka moon
++  a thing, singular
++  in the Souvenir Arcade
++
++  A rubber moon with FREE SAMPLE on the far side.
++
++  on the player squeezing
++    phrase moon-squeaks
++  end on
++
++create the paper flag
++  a thing, singular
++  in the Souvenir Arcade
++
++  A flag on a stick. It says HOORAY, which commits you to nothing.
++
++create the Fountain Terrace aka terrace
++  a room
++  north to the Garden Terrace
++  east is blocked: tram-gap
++
++  A fountain throws water up here in slow, fat ropes that take their time coming down. Over the rail to the east, a festival tram has stopped for the crowd, its flat roof level with your knees and twelve metres off. The steps go down, and there are gardens north.
++
++  on the player jumping
++    phrase sank when laden
++    move the player to the Concourse when laden
++    phrase leapt-tram when not laden
++    move the player to the Tram Roof when not laden
++  end on
++
++create the fountain aka water, ropes
++  a thing, singular, scenery
++  in the Fountain Terrace
++
++  You could walk through it between one drop and the next.
++
++create the tram
++  a thing, singular, scenery
++  in the Fountain Terrace
++
++  Yellow, flat-topped, and going nowhere until the parade does. On Earth, twelve metres would be ridiculous.
++
++create the Garden Terrace aka garden
++  a room
++
++  Bean plants climb strings right up to the lights, forty feet of them, because nothing has told them to stop. The Fountain Terrace is south.
++
++create the bean plants aka beans, plants, strings
++  a thing, plural of bean plant, scenery
++  in the Garden Terrace
++
++  Soft landings, both in theory and in practice.
++
++create the Tram Roof
++  a room
++  down to the Concourse, one-way
++  up is blocked: gantry-gap
++  west is blocked: tram-back
++
++  The roof of a festival tram, yellow and gently humming, with a parade stuck in front of it. High above you is a gantry of lamps, about where a third-floor window would be. A ladder goes down to the Concourse.
++
++  on the player jumping
++    phrase sank when laden
++    move the player to the Concourse when laden
++    phrase leapt-gantry when not laden
++    move the player to the Lamp Gantry when not laden
++  end on
++
++create the parade aka parade float
++  a thing, singular, scenery
++  in the Tram Roof
++
++  A papier-mache crater, a choir, and a dog in a helmet.
++
++create the Lamp Gantry aka gantry
++  a room
++  down to the Tram Roof
++  east is blocked: palm-gap
++
++  A catwalk between lamps as big as cartwheels. East across the gap, the bronze statue of the First Runner holds out one enormous hand. In the floor of the gap is the grille of an air vent.
++
++  on the player jumping
++    phrase sank when laden
++    move the player to the Concourse when laden
++    phrase blown-off when not laden and vent-blowing
++    move the player to the Garden Terrace when not laden and vent-blowing
++    phrase leapt-palm when not laden and not vent-blowing
++    move the player to the Statue's Palm when not laden and not vent-blowing
++  end on
++
++create the lamps aka lamp, catwalk
++  a thing, plural of lamp, scenery
++  in the Lamp Gantry
++
++  It is warm up here. Somebody has left a deckchair, but it is folded.
++
++create the bronze statue aka statue, first runner, hand
++  a thing, singular, scenery
++  in the Lamp Gantry and the Statue's Palm
++
++  The First Runner, in bronze, asking the sky for its ticket.
++
++## The vent blows for three turns and rests for three.
++
++define condition vent-blowing: the air vent's gusts is rising or the air vent's gusts is roaring or the air vent's gusts is falling
++
++define timer gusts for the air vent
++  rising
++    The air vent draws a breath and begins to blow, straight up.
++  roaring
++  falling
++  quiet
++    The air vent sighs and stops.
++  still
++  waiting
++end timer
++
++create the air vent aka vent, grille
++  a thing, singular, scenery
++  in the Lamp Gantry
++
++  A grille as wide as a lane. It airs the whole dome, in puffs.
++
++  phrase detail while vent-blowing:
++    It is blowing hard enough to hold up a hat, and somebody's hat is up there now.
++
++  phrase detail while not vent-blowing:
++    Just now it is resting.
++
++  when gusts expires
++    restart gusts
++  end when
++
++create the Statue's Palm aka palm
++  a room
++  east to the Judges' Balcony
++  west is blocked: palm-back
++
++  You are standing in a bronze hand the size of a bandstand. The fingers curl up round you. The tip of the longest one touches a balcony on the judges' tower, to the east.
++
++create the bronze fingers aka fingers, finger
++  a thing, plural of bronze finger, scenery
++  in the Statue's Palm
++
++  Polished by pigeons, until the pigeons were asked to leave.
++
++## The judges' tower.
++
++create the Tower
++  a region
++
++create the Judges' Balcony aka balcony
++  a room
++  in the Tower
++  in to the Judges' Chamber
++
++  A narrow balcony with a very good view of everything you might do wrong. Glass doors lead in. The bronze hand is west.
++
++create the glass doors aka glass door
++  a thing, plural of glass door, scenery
++  in the Judges' Balcony
++
++  Spotless. A small sign asks you to wipe your feet.
++
++create the Judges' Chamber aka chamber
++  a room
++  in the Tower
++  south to the Rules Library
++  down to the Tower Stair
++
++  A panelled room, straight in every line. A desk faces the door, and across the carpet in front of it runs a white line. The library is south, the balcony is out, and a stair goes down.
++
++create the desk aka panels
++  a thing, singular, scenery
++  in the Judges' Chamber
++
++  Three pencils, in order of length.
++
++create the white line aka line
++  a supporter, singular, scenery, enterable
++  in the Judges' Chamber
++
++  A line of white wool let into the carpet, worn a little by the feet of the aggrieved. It is wide enough to stand on.
++
++create the Rules Library aka library
++  a room
++  in the Tower
++
++  One wall of this room is the rules. The other three are the exceptions. The chamber is north.
++
++create the shelves of rules aka exceptions, volumes
++  a thing, plural of shelf of rules, scenery
++  in the Rules Library
++
++  Volume One is called PRELIMINARY REMARKS ON THE WORD "RULE".
++
++create the rule book aka book
++  a thing, singular, readable with text "THE RULES OF THE LUNAR GAMES, SHORTER EDITION. You can look things up in it: the sash, the line, the form, the evidence, respect, the gun."
++  in the Rules Library
++
++  The shorter edition, which still needs both hands.
++
++define topics for the rule book
++  about "the sash", "sashes", "dress": phrase book-sash
++  about "the line", "the white line": phrase book-line
++  about "the form", "form nine", "protests", "protest", "witness": phrase book-form
++  about "evidence", "the evidence", "proof": phrase book-evidence
++  about "respect", "manners": phrase book-respect
++  about "the gun", "starting", "the final": phrase book-gun
++end topics
++
++create the Tower Stair aka stair
++  a room
++  in the Tower
++  up to the Observation Blister
++  down to the Tower Foyer
++
++  A spiral stair that nobody has ever taken one step at a time. The chamber opens off it to the west, the foyer is below, and there is daylight above.
++  
++create the banister
++  a thing, singular, scenery
++  in the Tower Stair
++
++  Worn smooth by judges, when they thought nobody was looking.
++
++create the Observation Blister aka blister
++  a room
++  in the Tower
++
++  A bubble of clear plastic on the very top of the dome. The plain outside is grey and perfectly quiet. The Earth hangs over it, blue and small. The stair is below.
++
++create the earth aka planet, plain
++  a thing, singular, scenery
++  in the Observation Blister
++
++  Everybody you have ever raced, and every track you have ever fallen on, and you could cover it with a sandwich.
++
++create the Tower Foyer aka foyer
++  a room
++  in the Tower
++  west to the Concourse, one-way
++
++  A cool, echoing foyer. The turnstile is west, and it turns outward quite freely. The stair goes up.
++
++create the portrait
++  a thing, singular, scenery
++  in the Tower Foyer
++
++  Judge Prewitt's predecessor, holding a stopwatch. It is ticking.
+--- compiler
+e021-low-gravity-olympics.story:55:44 error [analysis.missing-phrase] Phrase `jump-no-belt` is not declared in en-US.
+e021-low-gravity-olympics.story:56:12 error [analysis.missing-phrase] Phrase `jump-long` is not declared in en-US.
+e021-low-gravity-olympics.story:57:12 error [analysis.missing-phrase] Phrase `jump-short` is not declared in en-US.
+e021-low-gravity-olympics.story:58:12 error [analysis.missing-phrase] Phrase `jump-true` is not declared in en-US.
+e021-low-gravity-olympics.story:59:12 error [analysis.missing-phrase] Phrase `coach-signs` is not declared in en-US.
+e021-low-gravity-olympics.story:59:45 error [analysis.unknown-entity] No entity named `Coach Adeyemi`.
+e021-low-gravity-olympics.story:59:62 error [analysis.unknown-value] `waiting` is not a state or a known trait.
+e021-low-gravity-olympics.story:60:10 error [analysis.unknown-entity] No entity named `start card`.
+e021-low-gravity-olympics.story:60:60 error [analysis.unknown-entity] No entity named `Coach Adeyemi`.
+e021-low-gravity-olympics.story:60:77 error [analysis.unknown-value] `waiting` is not a state or a known trait.
+e021-low-gravity-olympics.story:61:12 error [analysis.unknown-entity] No entity named `Coach Adeyemi`.
+e021-low-gravity-olympics.story:61:5 error [analysis.undeclared-state] `satisfied` is not a state any thing or trait in the story declares.
+e021-low-gravity-olympics.story:61:60 error [analysis.unknown-entity] No entity named `Coach Adeyemi`.
+e021-low-gravity-olympics.story:61:77 error [analysis.unknown-value] `waiting` is not a state or a known trait.
+e021-low-gravity-olympics.story:126:12 error [analysis.missing-phrase] Phrase `belt-worn` is not declared in en-US.
+e021-low-gravity-olympics.story:131:12 error [analysis.missing-phrase] Phrase `scale-reading` is not declared in en-US.
+e021-low-gravity-olympics.story:311:12 error [analysis.missing-phrase] Phrase `mags-nearly` is not declared in en-US.
+e021-low-gravity-olympics.story:311:29 error [analysis.unknown-entity] No entity named `Mags` — did you mean `tags`?.
+e021-low-gravity-olympics.story:326:5 error [analysis.unknown-asset] `crowd-murmur` names no declared asset. Declare it: `define sound crowd-murmur from "<file>"`.
+e021-low-gravity-olympics.story:366:12 error [analysis.missing-phrase] Phrase `gun-not-yours` is not declared in en-US.
+e021-low-gravity-olympics.story:396:12 error [analysis.missing-phrase] Phrase `hurdle-rocks` is not declared in en-US.
+e021-low-gravity-olympics.story:397:12 error [analysis.missing-phrase] Phrase `hurdle-stands` is not declared in en-US.
+e021-low-gravity-olympics.story:459:20 error [analysis.missing-phrase] Phrase `tansy-turnstile` is not declared in en-US.
+e021-low-gravity-olympics.story:493:12 error [analysis.missing-phrase] Phrase `moon-squeaks` is not declared in en-US.
+e021-low-gravity-olympics.story:505:20 error [analysis.missing-phrase] Phrase `tram-gap` is not declared in en-US.
+e021-low-gravity-olympics.story:510:12 error [analysis.missing-phrase] Phrase `sank` is not declared in en-US.
+e021-low-gravity-olympics.story:512:12 error [analysis.missing-phrase] Phrase `leapt-tram` is not declared in en-US.
+e021-low-gravity-olympics.story:542:18 error [analysis.missing-phrase] Phrase `gantry-gap` is not declared in en-US.
+e021-low-gravity-olympics.story:543:20 error [analysis.missing-phrase] Phrase `tram-back` is not declared in en-US.
+e021-low-gravity-olympics.story:548:12 error [analysis.missing-phrase] Phrase `sank` is not declared in en-US.
+e021-low-gravity-olympics.story:550:12 error [analysis.missing-phrase] Phrase `leapt-gantry` is not declared in en-US.
+e021-low-gravity-olympics.story:563:20 error [analysis.missing-phrase] Phrase `palm-gap` is not declared in en-US.
+e021-low-gravity-olympics.story:568:12 error [analysis.missing-phrase] Phrase `sank` is not declared in en-US.
+e021-low-gravity-olympics.story:570:12 error [analysis.missing-phrase] Phrase `blown-off` is not declared in en-US.
+e021-low-gravity-olympics.story:572:12 error [analysis.missing-phrase] Phrase `leapt-palm` is not declared in en-US.
+e021-low-gravity-olympics.story:622:20 error [analysis.missing-phrase] Phrase `palm-back` is not declared in en-US.
+e021-low-gravity-olympics.story:1:1 error [analysis.start-block-missing] This story never says who the player is. Add a `before the game starts` block assigning the role: `change the player to <character>`.
+e021-low-gravity-olympics.story:689:47 error [analysis.missing-phrase] Phrase `book-sash` is not declared in en-US.
+e021-low-gravity-olympics.story:690:46 error [analysis.missing-phrase] Phrase `book-line` is not declared in en-US.
+e021-low-gravity-olympics.story:691:75 error [analysis.missing-phrase] Phrase `book-form` is not declared in en-US.
+e021-low-gravity-olympics.story:692:9 error [analysis.duplicate-topic] "the evidence" is already declared in this table (line 692) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:693:38 error [analysis.missing-phrase] Phrase `book-respect` is not declared in en-US.
+e021-low-gravity-olympics.story:694:52 error [analysis.missing-phrase] Phrase `book-gun` is not declared in en-US.
+e021-low-gravity-olympics.story:700:3 error [analysis.duplicate-exit] `Tower Stair`'s `up` exit leads to `Observation Blister`, but `Judges' Chamber`'s `down to the Tower Stair` (line 654) also makes `up` from `Tower Stair` lead back to `Judges' Chamber`. If that line should not lead back, write it `down to the Tower Stair, one-way`.
+compose: e021-low-gravity-olympics.story failed the load-time gates (44 error(s))
+
+=== compile 6 — exit 1
+--- changed
+@@ -23,2 +23,12 @@
+ 
++  when final-call expires
++    play sound starting-gun
++    play music lunar-anthem when race-ready and client has music
++    phrase lio-at-the-tape when race-ready and Lio is confessed
++    win level-race when race-ready
++    lose no-card when at-the-line and not the player has the start card
++    lose left-the-track when at-the-line and the player has the start card and not ballast-right
++    lose ran-without-you when not at-the-line
++  end when
++
+ ## The load is every kilo of ballast you carry, on the belt or in your hands.
+@@ -29,4 +39,53 @@
+ 
++define sound crowd-murmur from "audio/crowd-murmur.wav"
++define music lunar-anthem from "audio/lunar-anthem.wav"
++
++define sound starting-gun from "audio/starting-gun.wav"
++  heard: The gun cracks, small and sharp.
++  heard from afar: Somewhere under the dome, a gun goes off.
++end sound
++
+ define condition on-the-mark: load is 14
+ define condition laden: load is more than 0
++
++define condition at-the-line: the player is in the Start Line
++define condition ballast-right: the player wears the ballast belt and on-the-mark
++define condition race-ready: at-the-line and ballast-right and the player has the start card
++
++## The gun goes at turn 150, whoever is there. An upheld protest stops that
++## clock and starts a shorter one.
++
++define sequence the hour
++  at turn 60
++    phrase half-gone when unprotested
++  at turn 105
++    phrase nearly-gone when unprotested
++  at turn 135
++    phrase almost-out when unprotested
++  at turn 150
++    lose fell-at-sixth when unprotested and at-the-line
++    lose ran-without-you when unprotested and not at-the-line
++end sequence
++
++define timer final-call
++  sixteen
++  fifteen
++  fourteen
++  thirteen
++  twelve
++  eleven
++  ten
++    The loudspeakers clear their throats. "Hurdlers to the Start Line, please. Ten minutes."
++  nine
++  eight
++  seven
++  six
++  five
++    "Hurdlers to the Start Line," say the loudspeakers. "Five minutes. Belts on."
++  four
++  three
++  two
++    "Hurdlers," say the loudspeakers, rather plainly now, "take your marks."
++  one
++end timer
+ 
+@@ -653,3 +712,3 @@
+   south to the Rules Library
+-  down to the Tower Stair
++  down to the Tower Stair, one-way
+ 
+@@ -691,3 +750,3 @@
+   about "the form", "form nine", "protests", "protest", "witness": phrase book-form
+-  about "evidence", "the evidence", "proof": phrase book-evidence
++  about "the evidence", "proof": phrase book-evidence
+   about "respect", "manners": phrase book-respect
+@@ -699,2 +758,3 @@
+   in the Tower
++  west to the Judges' Chamber, one-way
+   up to the Observation Blister
+@@ -703,3 +763,3 @@
+   A spiral stair that nobody has ever taken one step at a time. The chamber opens off it to the west, the foyer is below, and there is daylight above.
+-  
++
+ create the banister
+@@ -734 +794,548 @@
+   Judge Prewitt's predecessor, holding a stopwatch. It is ticking.
++
++## Fitting a tool to the bolt.
++
++define action fitting
++  grammar
++    fit the tool to the workpiece
++    fit or try or use the tool on the workpiece
++    compare the tool with or to the workpiece
++  the tool must be held
++  the workpiece must be reachable
++  the workpiece must be a five-sided-head: nothing-to-fit
++  otherwise refuse not-a-tool
++
++define trait five-sided-head
++end trait
++
++define trait bolt-turner
++  data
++    socket: one of five-sided, six-sided, square
++
++  on the player fitting
++    phrase socket-five when its socket is five-sided
++    phrase socket-six when its socket is six-sided
++    phrase socket-square when its socket is square
++    change the loose bolt to matched when its socket is five-sided
++  end on
++end trait
++
++create the torque wrench aka wrench
++  a thing, singular of wrenches, bolt-turner with socket six-sided
++  in the Gear Cage
++
++  A long wrench, oiled and tagged. The jaw of it has six sides.
++
++create the pocket tool aka tool
++  a thing, singular, bolt-turner with socket square
++
++  A folding tool with a square socket, a small saw, and a proverb engraved on the handle: A BORROWED TOOL COMES HOME HEAVIER.
++
++create the champion's key aka key
++  a thing, singular, bolt-turner with socket five-sided
++
++  A silver key as long as your hand, with a five-sided socket. It is engraved TO LIO, FROM THE TRACK CREW. The silver round the socket is scratched to the steel.
++
++create the start card aka card
++  a thing, singular
++
++  A stiff white card: LANE FOUR, VALE, EARTH. It is signed "Adeyemi", with a small drawing of a tortoise.
++
++## Coach Adeyemi, who answers in proverbs.
++
++create Coach Adeyemi aka coach, adeyemi
++  a person, proper
++  pronouns she
++  in the Practice Pit
++  carries the pocket tool
++  mood content
++  states: waiting, satisfied
++
++  Coach Adeyemi is seventy, small, and planted on the Moon as firmly as if it had been told about her. She has a clipboard and a proverb for everything.
++
++  phrase detail while Coach Adeyemi is waiting:
++    She is holding your start card, unsigned.
++
++  on the player asking_for the pocket tool
++    refuse when the player has the pocket tool: tool-lent
++    move the pocket tool to the player
++    phrase coach-lends
++  end on
++
++  on the player asking_for the start card
++    phrase coach-card-not-yet when Coach Adeyemi is waiting
++    phrase coach-card-given when Coach Adeyemi is satisfied
++  end on
++
++  on the player asking
++    phrase coach-shrugs
++  end on
++
++define greetings for Coach Adeyemi
++  first time:
++    phrase coach-hello
++  on return:
++    phrase coach-hello-again
++end greetings
++
++define topics for Coach Adeyemi
++  about "ballast", "the belt", "belt", "weight": phrase coach-ballast
++  about "lio": phrase coach-lio
++  about "mags": phrase coach-mags
++  about "the hurdles", "hurdle", "bolt", "the bolts": phrase coach-bolt
++end topics
++
++define conversation the-proverb for Coach Adeyemi, passive
++  about "the jump", "proverbs", "advice", "the fall"
++  beat:
++    phrase proverb-one
++  beat:
++    phrase proverb-two
++  beat:
++    phrase proverb-three
++  conclusion:
++    phrase proverb-four
++end conversation
++
++define manner for Coach Adeyemi
++  when Coach Adeyemi is content:
++    beat "She squares her clipboard."
++    beat "She looks at the dent in the wall, and then, kindly, does not."
++    beat "She taps her pencil on the board, twice."
++end manner
++
++## Lio, who is much too friendly.
++
++create Lio
++  a person, proper, generous, remorseful, patrol with route [the Locker Room, the Village Passage, the Refectory, the Village Passage, the Locker Room, the Athletes' Tunnel]
++  pronouns he
++  in the Locker Room
++  carries the champion's key
++  knows the-loosening, witnessed, certain
++  burdened by the-loosening
++  feels likes the player
++  states: chummy, forgiven, stung, confessed
++
++  Lio is champion of the Moon at two distances and beams as if you had just told him so. He is nineteen. He has a silver key on a cord round his neck and he waves to everybody, including the lockers.
++
++  phrase detail while Lio is confessed:
++    He looks as though somebody has taken a weight off him, which up here is noticeable.
++
++  on the player asking_for the champion's key
++    move the champion's key to the player
++    phrase lio-lends when Lio is not stung
++    phrase lio-lends-sorry when Lio is stung
++  end on
++
++  on the player showing the loose bolt
++    phrase lio-nervous when not the player has the champion's key
++    phrase lio-confesses when the player has the champion's key
++    change Lio to confessed when the player has the champion's key
++  end on
++
++  on the player asking
++    phrase lio-anything
++  end on
++
++define topics for Lio
++  about "last night", "the night", "the hurdles", "hurdle":
++    phrase lio-lies when Lio is not confessed
++    phrase lio-truth when Lio is confessed
++  about "the posters", "poster", "winning": phrase lio-posters
++  about "the key", "key": phrase lio-key
++  about "mags": phrase lio-mags
++end topics
++
++define conversation the-greeting for Lio, assertive
++  opens when Lio is here
++  beat:
++    phrase lio-hello
++    then asks hard-feelings
++  conclusion:
++    phrase lio-relieved when Lio is forgiven
++    phrase lio-wilts when Lio is stung
++    phrase lio-carries-on when Lio is not forgiven and Lio is not stung
++end conversation
++
++define exchange hard-feelings for Lio
++  answer "no", "none", "no hard feelings":
++    change Lio to forgiven
++    phrase lio-no-hard-feelings
++  answer "yes", "some", "plenty":
++    change Lio to stung
++    phrase lio-hard-feelings
++end exchange
++
++## Mags, who saw something.
++
++create Mags
++  a person, proper, honest
++  pronouns she
++  in the Gear Cage
++  mood nervous
++  feels wary of the player
++  knows lio-at-the-hurdles, witnessed, certain
++  states: wary, trusting, signed
++
++  Mags keeps the gear. She has a pencil behind each ear and a loop of bare string round her neck, with nothing on it, which she keeps reaching for.
++
++  after the player giving the lucky washer
++    change Mags to trusting
++    phrase mags-washer
++  end after
++
++  on the player giving the form nine
++    refuse when Mags is wary: mags-wont-sign
++    change the form nine to witnessed
++    phrase mags-signs
++    move the form nine to the player
++  end on
++
++  on the player asking
++    phrase mags-gear
++  end on
++
++  goal tell-what-she-saw, high
++    active when Mags is trusting
++    say mags-saw to the player
++  end goal
++
++define topics for Mags
++  about "last night", "the hurdles", "hurdle", "lio":
++    phrase mags-frightened when Mags is wary
++    phrase mags-saw-again when Mags is not wary
++  about "the washer", "washer", "the string", "string": phrase mags-string
++  about "the wrench", "wrench": phrase mags-wrench
++  about "the form", "form nine", "form", "witness": phrase mags-form
++end topics
++
++define initiative for Mags
++  on silence, when Mags is wary:
++    phrase mags-almost
++end initiative
++
++## Judge Prewitt, who goes by the book.
++
++create Judge Prewitt aka prewitt, judge
++  a person, proper, stubborn
++  pronouns he
++  in the Judges' Chamber
++  never lies
++  never breaks a promise
++  answers honestly
++  temperament duty over desire
++  states: unaddressed, addressed
++
++  Judge Prewitt is long, grey and upright, and appears to have been ruled with a straight edge. He is wearing three watches.
++
++  on the player giving the form nine
++    the player must wear the green sash: rule-sash
++    the player must be in the white line: rule-line
++    Judge Prewitt must be addressed: rule-respect
++    the form nine must be witnessed: rule-witness
++    the player must have the loose bolt: rule-evidence
++    the player must have the champion's key: rule-tool
++    the loose bolt must be matched: rule-fit
++    change the story to upheld
++    change the hurdle to bolted-down
++    start final-call
++    phrase protest-upheld
++  end on
++
++  on the player giving
++    refuse rule-gifts
++  end on
++
++  on the player asking
++    phrase prewitt-no-rule
++  end on
++
++define topics for Judge Prewitt
++  about "the sash", "sash", "dress": phrase prewitt-sash
++  about "the line", "white line": phrase prewitt-line
++  about "the form", "form nine", "form", "protest", "protests": phrase prewitt-form
++  about "the evidence", "evidence", "the bolt", "bolt", "hurdle": phrase prewitt-evidence
++  about "respect", "manners": phrase prewitt-respect
++  about "the gun", "final", "the race": phrase prewitt-gun
++  about "a favour", "please", "mercy", "exception": phrase prewitt-favour
++end topics
++
++define action paying-respect
++  grammar
++    with respect
++    say with respect
++  Judge Prewitt must be here: respect-to-nobody
++  change Judge Prewitt to addressed
++  phrase respect-paid
++
++create Tansy aka steward
++  a person, proper
++  pronouns she
++  in the Concourse
++
++  Tansy is a steward. Her tabard says ASK ME, and she means it.
++
++  on the player asking
++    phrase tansy-shrugs
++  end on
++
++define topics for Tansy
++  about "the tower", "tower", "the turnstile", "turnstile", "judge", "protest": phrase tansy-tower
++  about "the tram", "tram", "roofs", "the terrace": phrase tansy-tram
++  about "lio": phrase tansy-lio
++end topics
++
++extend action jumping
++  grammar
++    jump or leap or hop
++    jump or leap east
++    jump or leap up
++    jump or leap to [the] tram or roof or gantry or statue or palm or hand
++    jump or leap across
++
++override messages en-US
++  dropping-dropped:
++    {capitalize the item} sinks to the floor in its own good time.
++  jumping-jumped:
++    You go up. After a while, having seen the sights, you come down.
++
++define phrase mags-nearly, cycling
++  Mags looks up. "I was going to say," she says, and looks down again. "It doesn't matter."
++or
++  "Oh, it's you," says Mags. "Only I wondered whether, no. Never mind."
++or
++  Mags takes a breath, holds it, and counts some straps instead.
++end phrase
++
++define phrase sank, cycling
++  You jump. With all that ballast on you it is an Earth jump, and it goes as far as an Earth jump goes. You sink past the rail, slowly and with dignity, and settle on the Concourse. A small child applauds.
++or
++  You jump, and the ballast votes against it. Down you go, upright, like a man in a lift. What you carry weighs the same in your hands as it does on your belt.
++end phrase
++
++define phrases en-US
++  jump-no-belt:
++    Coach Adeyemi clears her throat. "The river does not ask the stone to float," she says. "Put on a belt."
++  jump-long:
++    You run, spring, and rise. The mark goes by beneath you. So does the mat. You have time to read the maker's name on the wall before you meet it.{br}"The kite that forgets its string," says Coach Adeyemi, "is litter. More ballast."
++  jump-short:
++    You run, spring, and come straight down again into the sand, a good two metres short of the mark.{br}"Even the elephant," says Coach Adeyemi, "leaves the piano at home. Less ballast."
++  jump-true:
++    You run, spring, and rise, and hang for one long easy moment over the sand. Then you come down with both heels on the white mark.
++  coach-signs:
++    Coach Adeyemi looks at the mark for some time. "The arrow does not boast," she says. She signs your start card and gives it to you. "Fourteen on the belt when the gun goes. Now go and look at those hurdles. The wise goat counts the planks before the bridge."
++  belt-worn:
++    You buckle on the belt. All told, you are carrying {verbatim:total} kilos of honest weight.
++  scale-reading:
++    The needle settles.
++  gun-not-yours:
++    The gun is for starting other people.
++  hurdle-rocks:
++    You put one finger on the crossbar and the whole thing rocks. It would come down with anybody who touched it at speed.
++  hurdle-stands:
++    It does not move at all.
++  tansy-turnstile:
++    "Not before a final, love," says Tansy, and leans on the turnstile. "No athletes in the tower. If you were a pigeon I could do nothing about it."
++  tram-gap:
++    There is nothing that way but twelve metres of air and then a tram. You would have to jump.
++  tram-back:
++    The terrace is higher than the tram, and there is no run-up. The ladder goes down.
++  gantry-gap:
++    There is no ladder to the gantry. You would have to jump.
++  palm-gap:
++    There is a gap, with a vent under it. You would have to jump.
++  palm-back:
++    The fingers curl the wrong way for it. The balcony is east.
++  leapt-tram:
++    You run three steps and jump. The terrace goes away. There is a peaceful interval. Then you come down on the roof of the tram, and somebody inside knocks on the ceiling.
++  leapt-gantry:
++    You bend your knees and go straight up past two rows of windows, wave to a woman watering a fern, and take hold of the gantry rail as it comes by.
++  blown-off:
++    You jump just as the vent is blowing. It lifts you like a paper bag, over the lamps, over the fountain, and lets you down among the beans.
++  leapt-palm:
++    You jump while the vent is resting. The gap goes by underneath, grille and all, and you land on one knee in the middle of a bronze hand.
++  moon-squeaks:
++    It squeaks. On Earth it would not be worth the freight.
++  book-sash:
++    Rule 19. A competitor is a person in a sash. A person not in a sash is a visitor.
++  book-line:
++    Rule 20. Protests are made from the white line. Not near it.
++  book-form:
++    Rule 9. A protest is made on Form Nine, and Form Nine is signed by a witness.
++  book-evidence:
++    Rule 30. The protester brings the thing that was tampered with, and the tool that did it, and shall have tried the one upon the other.
++  book-respect:
++    Rule 21. A protest begins with the words "with respect". The bench does not mind whether they are meant.
++  book-gun:
++    Rule 1. The final is run when the gun goes. An upheld protest moves the gun.
++  half-gone:
++    The loudspeakers chime. "Half an hour to the hurdles final. Half an hour."
++  nearly-gone:
++    The loudspeakers chime. "Fifteen minutes to the hurdles final."
++  almost-out:
++    The loudspeakers chime twice. "Five minutes. Hurdlers to the Start Line, please."
++  nothing-to-fit:
++    There is nothing on that for a tool to turn.
++  not-a-tool:
++    That is not much of a tool.
++  socket-five:
++    You fit the champion's key over the head of the bolt. Five sides meet five sides with a click. The scratches on the one run straight on into the scratches on the other.
++  socket-six:
++    Six sides into five will not go. The wrench slides round the bolt without gripping it.
++  socket-square:
++    The square socket will not even start on it.
++  tool-lent:
++    You have it already.
++  coach-hello:
++    "The early tortoise," says Coach Adeyemi, "finds the hare still looking for his shoes. Ask me about that jump."
++  coach-hello-again:
++    "The bucket returns to the well," says Coach Adeyemi.
++  coach-ballast:
++    "Ask a stamp, get an answer. Ask the scales, get the truth," she says. "The chart is in the Ballast Bay. So are the scales."
++  coach-lio:
++    "The dog that licks every hand," she says, "has eaten something."
++  coach-mags:
++    "She who counts the spoons knows who came to dinner. But she is missing something, and people who are missing something do not talk."
++  coach-bolt:
++    "A loose tooth did not loosen itself. Find the hand that fits the tool, and the tool that fits the tooth."
++  coach-lends:
++    She unfolds it, folds it again, and hands it over. "Water does not stay lent," she says.
++  coach-card-not-yet:
++    "The hen is not signed for before the egg," she says. "Land on the mark."
++  coach-card-given:
++    "The hand that holds the cup asks for the cup," she says. You have your card.
++  coach-shrugs:
++    "On that," says Coach Adeyemi, "the ancestors were busy."
++  proverb-one:
++    "The bird that weighs nothing," says Coach Adeyemi, "goes where the wind has a house."
++  proverb-two:
++    "It means you were too light," she says. "It is a proverb about ballast."
++  proverb-three:
++    "When I say it is about ballast, I mean that it is about ballast. Fourteen kilos. A proverb is a small box with a large label."
++  proverb-four:
++    "I have explained the explanation," she says. "After that comes silence, or lunch."
++  lio-hello:
++    "You're the hurdler from Earth!" says Lio, and shakes your hand with both of his. "I saw the wall. I mean, I saw you. I mean, are there any hard feelings? About the practice fall?"
++  lio-no-hard-feelings:
++    "Oh, brilliant," says Lio. "Anything you want, just ask me for it. Anything at all."
++  lio-hard-feelings:
++    "Right," says Lio. "No. That's fair." He looks at his shoes, which are gold.
++  lio-relieved:
++    Lio hums something. It is his own theme tune.
++  lio-wilts:
++    Lio opens his mouth, shuts it, and straightens somebody's towel.
++  lio-carries-on:
++    "Anyway!" says Lio. "Great to have you up here."
++  lio-lends:
++    "My key? Sure! The track crew gave it to me, it does all the..." He has already put it in your hand when he hears himself. "...the lockers," he says.
++  lio-lends-sorry:
++    "Take it," says Lio. "It's the least I can do." Then he seems to wonder why he said that.
++  lio-nervous:
++    "That's a bolt," says Lio brightly. "I've never seen one before." One hand goes to his key.
++  lio-confesses:
++    You hold up the bolt in one hand and the key in the other. Lio stops smiling. It takes years off him.{br}"They'd printed the posters," he says. "Last month. Every shop in the dome. I only thought, if it wobbled, you'd slow down. I drilled your slug as well." He sits down slowly, as people do here. "I feel sick. Tell the judge. I'd rather you did."
++  lio-anything:
++    "Ask me anything!" says Lio. It is not clear that he knows anything.
++  lio-lies:
++    "Last night? In bed by nine," says Lio. "Fast asleep. Snoring." He has gone pink. "Ask me for something else. Do you want to borrow something?"
++  lio-truth:
++    "I went out with the key and I undid the sixth," says Lio. "Only the sixth. I've felt terrible at every one of the others since."
++  lio-posters:
++    "They're a bit much, aren't they?" says Lio. "It's got today's date on. I haven't even run yet."
++  lio-key:
++    "It's a five-sided one, there's only one like it," says Lio proudly. "You can borrow it if you ask."
++  lio-mags:
++    "Mags is great. She's been a bit quiet today." He frowns. "She lost her washer, the lucky one. She was sitting up in the stands last night, I mean, I expect she was. I was asleep."
++  mags-washer:
++    Mags takes the washer in both hands. She threads it back on the string without looking, as you would put on your own glasses.
++  mags-wont-sign:
++    Mags looks at the form, and at the door, and at the form. "I keep gear," she says. "I don't keep secrets and I don't sign things." Her hand goes to the bare string round her neck.
++  mags-signs:
++    "Witness," reads Mags. "Well, I was one." She takes a pencil from behind one ear, changes her mind, takes the other, and signs. Then she gives you back the form.
++  mags-gear:
++    "I just do the gear," says Mags.
++  mags-saw:
++    "It was Lio," says Mags, all at once. "Last night. I was up in the stands with my sandwich and I saw him at the sixth hurdle with that silver key of his. I dropped my washer, I was so surprised. If you've got a form for it, I'll sign."
++  mags-frightened:
++    "I didn't see anything," says Mags. "I'd lose my job if I'd seen anything. I'd lose my head if it was loose. I've already lost my washer."
++  mags-saw-again:
++    "Lio, at the sixth hurdle, with the silver key," says Mags. "I'd say it to anyone, now."
++  mags-string:
++    "My lucky washer was on that," says Mags. "Brass. I had it last night up in the stands, and then I didn't. It'll have gone down through the seats."
++  mags-wrench:
++    "Take it if you like, it's tagged. Six-sided. Fits everything on the track that I look after." She thinks. "The hurdles aren't mine. The track crew does the hurdles."
++  mags-form:
++    "Form Nine wants a witness," says Mags. "I know what Form Nine wants."
++  mags-almost:
++    "It's only that," says Mags. Then she counts some buckles.
++  rule-sash:
++    "Rule 19," says Judge Prewitt, not looking up. "A competitor is a person in a sash. I see a visitor."
++  rule-line:
++    "Rule 20," says Judge Prewitt. "Protests are made from the white line. You are standing on the carpet."
++  rule-respect:
++    "Rule 21," says Judge Prewitt. "There are two words that come first. They are not 'I want'."
++  rule-witness:
++    "Rule 9," says Judge Prewitt, and turns the form round to show you the empty box. "A witness."
++  rule-evidence:
++    "Rule 30," says Judge Prewitt. "You say that a thing was loosened. Where is the thing?"
++  rule-tool:
++    "Rule 30, second part," says Judge Prewitt. "You have brought the thing that was loosened. Where is the tool that loosened it?"
++  rule-fit:
++    "Rule 30, third part," says Judge Prewitt. "Have you tried the one on the other? Then try it. I have three watches. I can wait."
++  rule-gifts:
++    "Rule 44," says Judge Prewitt, and moves it back across the desk to you with one pencil. "No gifts to the bench."
++  protest-upheld:
++    Judge Prewitt reads the form from top to bottom, and the bolt from end to end. He fits the key to it himself, and there is a click. Then he stands up, which takes some time.{br}"Upheld," he says. He presses a button. Far below, a steward with a spanner starts to run in long slow bounds. "The hurdle will be made fast. The final is reset. You have a quarter of an hour to be at the Start Line, with your card, and with fourteen kilos on your belt. The stairs are there. Good luck is not in the rules, so I have not said it."
++  prewitt-no-rule:
++    "There is no rule about that," says Judge Prewitt, with regret.
++  prewitt-sash:
++    "Rule 19. A competitor wears a sash."
++  prewitt-line:
++    "Rule 20. The white line. Both feet."
++  prewitt-form:
++    "Rule 9. Form Nine, signed by a witness, and given to me."
++  prewitt-evidence:
++    "Rule 30. The thing, and the tool, and the one tried on the other."
++  prewitt-respect:
++    "Rule 21. One begins, 'with respect'. You would be surprised how many people do not get so far."
++  prewitt-gun:
++    "Rule 1. The gun goes when it goes. Only an upheld protest moves it."
++  prewitt-favour:
++    "Rule 3," says Judge Prewitt. "There are no favours. I was once asked for one by my mother. She came fourth."
++  respect-to-nobody:
++    You say it very nicely. There is nobody here who needs it.
++  respect-paid:
++    "With respect," you begin.{br}Judge Prewitt puts down his pencil. "You may go on," he says.
++  tansy-shrugs:
++    "I only do directions," says Tansy.
++  tansy-tower:
++    "Judge Prewitt's up there. Nobody in by this door before a final, but anybody can come out by it. There's a balcony too, if you can think of a way to a balcony."
++  tansy-tram:
++    "It's stuck till the parade moves. The little ones keep jumping on the roof from up on the terrace. You want empty pockets for that."
++  tansy-lio:
++    "Lovely lad," says Tansy. "He gave me a poster. He gave me six."
++  lio-at-the-tape:
++    In lane three, Lio has unpinned the marigolds. He waits until you look, and then he nods, and means it.
++  level-race:
++    You go. Fourteen kilos and not a gram over: ten hurdles come up one after another, and you sail over each like a well-thrown hat. The sixth stands like a church. You and Lio are level at the ninth. At the tenth you hear nine thousand people breathe in, and a few of them leaving their seats.{br}You break the tape by the thickness of a sash. It takes you another forty metres to stop.
++  no-card:
++    "Card?" says the starter. You have no card. The final of the Lunar Games is run past you, in long and lovely bounds, by seven people who do.
++  left-the-track:
++    You go, and at the first hurdle you find out what your ballast weighs. It is not fourteen. You leave lane four in a direction the track does not have, and the judges spend a long time looking for the rule.
++  ran-without-you:
++    Far off, a gun goes, and nine thousand people shout. They have run it without you. Lio wins. It has been on the posters for a month.
++  fell-at-sixth:
++    The gun goes, and so do you. One, two, three, four, five. At the sixth hurdle your heel brushes the bar, and the whole thing comes away and travels with you, end over end, down the track and gently into the band. Nobody is hurt. Lio wins, and cannot look at you.
++
++create Robin Vale
++  a person, proper
++  playable
++  pronouns they
++  starts in the Practice Pit
++
++  You are built for a heavier world. In the mirror of the scoreboard you look like somebody waiting for the floor to come back.
++
++before the game starts
++  change the player to Robin Vale
++  start the air vent's gusts
++end before
+--- compiler
+e021-low-gravity-olympics.story:1034:5 error [parse.unknown-statement] Unknown statement `Judge` in `on` block.
+e021-low-gravity-olympics.story:1067:3 error [parse.unknown-statement] Unknown statement `Judge` in `action` block.
+e021-low-gravity-olympics.story:1027:11 error [analysis.negated-state] `unaddressed` names the absence of `addressed`, not a condition of judge prewitt. Name what it IS when not addressed — feedable's answer was `hungry`/`content`. A state names what the thing IS, never the absence of another state.
+e021-low-gravity-olympics.story:882:9 error [analysis.duplicate-topic] "belt" is already declared in this table (line 882) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:945:9 error [analysis.duplicate-topic] "key" is already declared in this table (line 945) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1007:9 error [analysis.duplicate-topic] "washer" is already declared in this table (line 1007) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1007:9 error [analysis.duplicate-topic] "string" is already declared in this table (line 1007) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1008:9 error [analysis.duplicate-topic] "wrench" is already declared in this table (line 1008) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1009:9 error [analysis.duplicate-topic] "form" is already declared in this table (line 1009) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1054:9 error [analysis.duplicate-topic] "sash" is already declared in this table (line 1054) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1056:9 error [analysis.duplicate-topic] "form" is already declared in this table (line 1056) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1057:9 error [analysis.duplicate-topic] "evidence" is already declared in this table (line 1057) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1057:9 error [analysis.duplicate-topic] "bolt" is already declared in this table (line 1057) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1083:9 error [analysis.duplicate-topic] "tower" is already declared in this table (line 1083) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1083:9 error [analysis.duplicate-topic] "turnstile" is already declared in this table (line 1083) — aliases included, a topic answers in one place.
+e021-low-gravity-olympics.story:1084:9 error [analysis.duplicate-topic] "tram" is already declared in this table (line 1084) — aliases included, a topic answers in one place.
+compose: e021-low-gravity-olympics.story failed the load-time gates (16 error(s))
+
+=== compile 7 — exit 1
+--- changed
+@@ -881,3 +881,3 @@
+ define topics for Coach Adeyemi
+-  about "ballast", "the belt", "belt", "weight": phrase coach-ballast
++  about "ballast", "the belt", "weight": phrase coach-ballast
+   about "lio": phrase coach-lio
+@@ -944,3 +944,3 @@
+   about "the posters", "poster", "winning": phrase lio-posters
+-  about "the key", "key": phrase lio-key
++  about "the key": phrase lio-key
+   about "mags": phrase lio-mags
+@@ -1006,5 +1006,5 @@
+     phrase mags-saw-again when Mags is not wary
+-  about "the washer", "washer", "the string", "string": phrase mags-string
+-  about "the wrench", "wrench": phrase mags-wrench
+-  about "the form", "form nine", "form", "witness": phrase mags-form
++  about "the washer", "the string": phrase mags-string
++  about "the wrench": phrase mags-wrench
++  about "the form", "form nine", "witness": phrase mags-form
+ end topics
+@@ -1026,3 +1026,3 @@
+   temperament duty over desire
+-  states: unaddressed, addressed
++  states: stiff, addressed
+ 
+@@ -1033,3 +1033,3 @@
+     the player must be in the white line: rule-line
+-    Judge Prewitt must be addressed: rule-respect
++    the judge must be addressed: rule-respect
+     the form nine must be witnessed: rule-witness
+@@ -1053,6 +1053,6 @@
+ define topics for Judge Prewitt
+-  about "the sash", "sash", "dress": phrase prewitt-sash
++  about "the sash", "dress": phrase prewitt-sash
+   about "the line", "white line": phrase prewitt-line
+-  about "the form", "form nine", "form", "protest", "protests": phrase prewitt-form
+-  about "the evidence", "evidence", "the bolt", "bolt", "hurdle": phrase prewitt-evidence
++  about "the form", "form nine", "protest", "protests": phrase prewitt-form
++  about "the evidence", "the bolt", "hurdle": phrase prewitt-evidence
+   about "respect", "manners": phrase prewitt-respect
+@@ -1066,3 +1066,3 @@
+     say with respect
+-  Judge Prewitt must be here: respect-to-nobody
++  the judge must be here: respect-to-nobody
+   change Judge Prewitt to addressed
+@@ -1082,4 +1082,4 @@
+ define topics for Tansy
+-  about "the tower", "tower", "the turnstile", "turnstile", "judge", "protest": phrase tansy-tower
+-  about "the tram", "tram", "roofs", "the terrace": phrase tansy-tram
++  about "the tower", "the turnstile", "judge", "protest": phrase tansy-tower
++  about "the tram", "roofs", "the terrace": phrase tansy-tram
+   about "lio": phrase tansy-lio
+--- compiler
+e021-low-gravity-olympics.story:1067:21 error [analysis.unknown-value] `here` is not a state of judge prewitt or a known trait.
+compose: e021-low-gravity-olympics.story failed the load-time gates (1 error(s))
+
+=== compile 8 — exit 0
+--- changed
+@@ -1066,3 +1066,3 @@
+     say with respect
+-  the judge must be here: respect-to-nobody
++  the player must see the judge: respect-to-nobody
+   change Judge Prewitt to addressed
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 0
+--- changed
+@@ -550,3 +550,3 @@
+ 
+-  on the player squeezing
++  on the player pushing
+     phrase moon-squeaks
+@@ -1086,2 +1086,6 @@
+ end topics
++
++extend action pushing
++  grammar
++    squeeze or squeak the target
+ 
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 10 — exit 0
+--- changed
+@@ -48,2 +48,3 @@
+ define condition on-the-mark: load is 14
++define condition slug-in-hand: it is a slug and the player has it and it is not in the ballast belt
+ define condition laden: load is more than 0
+@@ -116,2 +117,3 @@
+     phrase jump-short when load is more than 14
++    phrase hands-full when load is more than 14 and any slug-in-hand
+     phrase jump-true when on-the-mark
+@@ -187,4 +189,8 @@
+ 
++  after the player putting the scales
++    phrase belt-on-scales
++  end after
++
+ define trait slug
+-  after the player putting
++  after the player putting while it is in the scales
+     phrase scale-reading
+@@ -850,2 +856,3 @@
+   carries the pocket tool
++  carries the start card
+   mood content
+@@ -1126,2 +1133,4 @@
+     You run, spring, and come straight down again into the sand, a good two metres short of the mark.{br}"Even the elephant," says Coach Adeyemi, "leaves the piano at home. Less ballast."
++  hands-full:
++    She looks at the spare metal in your hands. "The pocket is also part of the coat," she adds.
+   jump-true:
+@@ -1132,2 +1141,4 @@
+     You buckle on the belt. All told, you are carrying {verbatim:total} kilos of honest weight.
++  belt-on-scales:
++    The needle wobbles and will not say. These scales like one slug at a time.
+   scale-reading:
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 11 — exit 0
+--- changed
+@@ -55,3 +55,3 @@
+ 
+-## The gun goes at turn 150, whoever is there. An upheld protest stops that
++## The gun goes at turn 240, whoever is there. An upheld protest stops that
+ ## clock and starts a shorter one.
+@@ -59,9 +59,9 @@
+ define sequence the hour
+-  at turn 60
++  at turn 120
+     phrase half-gone when unprotested
+-  at turn 105
++  at turn 180
+     phrase nearly-gone when unprotested
+-  at turn 135
++  at turn 220
+     phrase almost-out when unprotested
+-  at turn 150
++  at turn 240
+     lose fell-at-sixth when unprotested and at-the-line
+@@ -71,2 +71,6 @@
+ define timer final-call
++  twenty
++  nineteen
++  eighteen
++  seventeen
+   sixteen
+@@ -194,4 +198,4 @@
+ define trait slug
+-  after the player putting while it is in the scales
+-    phrase scale-reading
++  after the player putting
++    phrase scale-reading when it is in the scales
+   end after
+@@ -362,4 +366,4 @@
+ 
+-create the soup aka cup of soup, cup
+-  a thing, singular, edible
++create the cup of soup aka soup, cup
++  a thing, singular of cups of soup, edible
+   in the Refectory
+@@ -465,3 +469,3 @@
+ create the loose bolt aka bolt, bolts
+-  a thing, singular
++  a thing, singular, five-sided-head
+   in the Sixth Hurdle
+@@ -916,3 +920,3 @@
+ create Lio
+-  a person, proper, generous, remorseful, patrol with route [the Locker Room, the Village Passage, the Refectory, the Village Passage, the Locker Room, the Athletes' Tunnel]
++  a person, proper, generous, remorseful, patrol with route [the Locker Room, the Village Passage, the Refectory, the Village Passage, the Locker Room, the Athletes' Tunnel] and loop true and wait-turns 5 and announces-movement true
+   pronouns he
+@@ -957,3 +961,3 @@
+   opens when Lio is here
+-  beat:
++  beat, when Lio is here:
+     phrase lio-hello
+@@ -1018,2 +1022,9 @@
+ 
++define greetings for Mags
++  first time:
++    phrase mags-hello
++  on return:
++    phrase mags-hello-again
++end greetings
++
+ define initiative for Mags
+@@ -1269,2 +1280,6 @@
+     "Witness," reads Mags. "Well, I was one." She takes a pencil from behind one ear, changes her mind, takes the other, and signs. Then she gives you back the form.
++  mags-hello:
++    "Gear's all tagged," says Mags. "Take what you need. Bring it back." She watches you as if you might ask her something.
++  mags-hello-again:
++    "Still all tagged," says Mags.
+   mags-gear:
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 0
+--- changed
+@@ -49,2 +49,3 @@
+ define condition slug-in-hand: it is a slug and the player has it and it is not in the ballast belt
++define condition at-breaking-point: Lio's pangs is at least 3
+ define condition laden: load is more than 0
+@@ -928,2 +929,3 @@
+   states: chummy, forgiven, stung, confessed
++  counter pangs
+ 
+@@ -952,4 +954,10 @@
+   about "last night", "the night", "the hurdles", "hurdle":
+-    phrase lio-lies when Lio is not confessed
++    raise Lio's pangs by 1
++    phrase lio-lies when Lio is not confessed and not at-breaking-point
++    phrase lio-cracks when Lio is not confessed and at-breaking-point
+     phrase lio-truth when Lio is confessed
++    change Lio to confessed when at-breaking-point
++  about "hard feelings", "the fall", "the practice fall":
++    phrase lio-hello-again
++    then asks hard-feelings
+   about "the posters", "poster", "winning": phrase lio-posters
+@@ -1266,2 +1274,6 @@
+     "Last night? In bed by nine," says Lio. "Fast asleep. Snoring." He has gone pink. "Ask me for something else. Do you want to borrow something?"
++  lio-hello-again:
++    "About the fall," says Lio. "I do want to know. Any hard feelings?"
++  lio-cracks:
++    "In bed by nine," says Lio. "Fast..." He stops. That is the third time you have asked him, and it is the third time he has said it.{br}"No, I wasn't," he says. "I was on the track. I undid the sixth hurdle, and I drilled your slug, and I haven't slept since. They'd printed the posters. Take my key to the judge. Ask me for it, I'll give it to you."
+   lio-truth:
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 0
+--- changed
+@@ -1116,2 +1116,6 @@
+     squeeze or squeak the target
++
++extend action entering
++  grammar
++    stand or step on the portal
+ 
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 14 — exit 1
+--- changed
+@@ -279,3 +279,3 @@
+ create the form nine aka form, protest form
+-  a thing, singular of forms nine
++  a thing, singular of forms nine, paperwork
+   on the form pad
+@@ -724,2 +724,6 @@
+   down to the Tower Stair, one-way
++
++  on the player going while the player is in the white line
++    move the player to the Judges' Chamber
++  end on
+ 
+@@ -739,2 +743,6 @@
+ 
++  on the player entering
++    phrase feet-on-the-line
++  end on
++
+ create the Rules Library aka library
+@@ -1041,2 +1049,7 @@
+ end initiative
++
++define trait paperwork
++end trait
++
++define condition gift-to-the-bench: Judge Prewitt has it and it is not paperwork
+ 
+@@ -1070,5 +1083,8 @@
+ 
+-  on the player giving
+-    refuse rule-gifts
+-  end on
++  after the player giving
++    phrase rule-gifts when any gift-to-the-bench
++    each gift-to-the-bench
++      move the match to the player
++    end each
++  end after
+ 
+@@ -1316,2 +1332,4 @@
+     "It's only that," says Mags. Then she counts some buckles.
++  feet-on-the-line:
++    You put both feet on the white line. It is surprisingly hard to stand still on.
+   rule-sash:
+--- compiler
+e021-low-gravity-olympics.story:1054:72 error [analysis.unknown-value] `paperwork` is not a state or a known trait.
+compose: e021-low-gravity-olympics.story failed the load-time gates (1 error(s))
+
+=== compile 15 — exit 0
+--- changed
+@@ -279,3 +279,3 @@
+ create the form nine aka form, protest form
+-  a thing, singular of forms nine, paperwork
++  a thing, singular of forms nine, protest-form
+   on the form pad
+@@ -1050,6 +1050,6 @@
+ 
+-define trait paperwork
++define trait protest-form
+ end trait
+ 
+-define condition gift-to-the-bench: Judge Prewitt has it and it is not paperwork
++define condition gift-to-the-bench: Judge Prewitt has it and it is not a protest-form
+ 
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 16 — exit 0
+--- changed
+@@ -724,6 +724,2 @@
+   down to the Tower Stair, one-way
+-
+-  on the player going while the player is in the white line
+-    move the player to the Judges' Chamber
+-  end on
+ 
+@@ -1148,2 +1144,4 @@
+     {capitalize the item} sinks to the floor in its own good time.
++  going-not-in-room:
++    You are still standing on the white line. Get off the line first.
+   jumping-jumped:
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 17 — exit 0
+--- changed
+@@ -43,5 +43,2 @@
+ define sound starting-gun from "audio/starting-gun.wav"
+-  heard: The gun cracks, small and sharp.
+-  heard from afar: Somewhere under the dome, a gun goes off.
+-end sound
+ 
+@@ -1381,3 +1378,3 @@
+   level-race:
+-    You go. Fourteen kilos and not a gram over: ten hurdles come up one after another, and you sail over each like a well-thrown hat. The sixth stands like a church. You and Lio are level at the ninth. At the tenth you hear nine thousand people breathe in, and a few of them leaving their seats.{br}You break the tape by the thickness of a sash. It takes you another forty metres to stop.
++    The gun cracks, small and sharp, and you go. Fourteen kilos and not a gram over: ten hurdles come up one after another, and you sail over each like a well-thrown hat. The sixth stands like a church. You and Lio are level at the ninth. At the tenth you hear nine thousand people breathe in, and a few of them leaving their seats.{br}You break the tape by the thickness of a sash. It takes you another forty metres to stop.
+   no-card:
+@@ -1385,3 +1382,3 @@
+   left-the-track:
+-    You go, and at the first hurdle you find out what your ballast weighs. It is not fourteen. You leave lane four in a direction the track does not have, and the judges spend a long time looking for the rule.
++    The gun cracks, and you go, and at the first hurdle you find out what your ballast weighs. It is not fourteen. You leave lane four in a direction the track does not have, and the judges spend a long time looking for the rule.
+   ran-without-you:
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 18 — exit 0
+--- changed
+@@ -175,3 +175,3 @@
+ create the scales aka pan
+-  a supporter, singular of scaleses, scenery
++  a supporter, plural of scale, scenery
+   in the Ballast Bay
+@@ -181,3 +181,3 @@
+ create the ballast belt aka belt
+-  a container, singular, wearable
++  a container, singular, wearable, needed
+   holds 3
+@@ -222,3 +222,3 @@
+ create the iron slug aka six slug
+-  a thing, singular, slug
++  a thing, singular, slug, needed
+   in the Ballast Bay
+@@ -231,3 +231,3 @@
+ create the steel slug aka five slug
+-  a thing, singular, slug
++  a thing, singular, slug, needed
+   in the Ballast Bay
+@@ -240,3 +240,3 @@
+ create the brass slug aka three slug
+-  a thing, singular, slug
++  a thing, singular, slug, needed
+   in the Ballast Bay
+@@ -275,4 +275,4 @@
+ 
+-create the form nine aka form, protest form
+-  a thing, singular of forms nine, protest-form
++create the protest form aka form, form nine
++  a thing, singular, official
+   on the form pad
+@@ -282,6 +282,6 @@
+ 
+-  phrase detail while the form nine is blank:
++  phrase detail while the protest form is blank:
+     The box marked WITNESS is empty.
+ 
+-  phrase detail while the form nine is witnessed:
++  phrase detail while the protest form is witnessed:
+     The box marked WITNESS says "Mags, gear", and has an oily thumbprint in it.
+@@ -301,3 +301,3 @@
+ create the green sash aka sash, competitor's sash
+-  a thing, singular of sashes, wearable
++  a thing, singular of sashes, wearable, needed
+   in the Bunk Cabin
+@@ -345,4 +345,4 @@
+ 
+-create the liniment
+-  a thing, singular of liniments
++create the jar of liniment aka liniment, jar
++  a thing, singular of jars of liniment
+   in the Physio Room
+@@ -365,3 +365,3 @@
+ create the cup of soup aka soup, cup
+-  a thing, singular of cups of soup, edible
++  a thing, singular of cups of soup, drinkable
+   in the Refectory
+@@ -417,2 +417,6 @@
+ 
++  on the player listening
++    phrase crowd-heard
++  end on
++
+   Eight lanes of red track curve away under the dome, and the whole of Tycho Rise is sitting round them with flags and sandwiches. Your lane is the fourth. A gun waits on the starter's stand. The hurdles go away to the east, and the tunnel is west.
+@@ -467,3 +471,3 @@
+ create the loose bolt aka bolt, bolts
+-  a thing, singular, five-sided-head
++  a thing, singular, five-sided-head, needed
+   in the Sixth Hurdle
+@@ -819,2 +823,11 @@
+ 
++## The hurdler cannot give away what the final will need.
++
++define trait needed
++  after the player giving
++    phrase handed-back when Tansy has it or Mags has it or Lio has it or Coach Adeyemi has it
++    move it to the player when Tansy has it or Mags has it or Lio has it or Coach Adeyemi has it
++  end after
++end trait
++
+ define trait five-sided-head
+@@ -846,3 +859,3 @@
+ create the champion's key aka key
+-  a thing, singular, bolt-turner with socket five-sided
++  a thing, singular, bolt-turner with socket five-sided, needed
+ 
+@@ -851,3 +864,3 @@
+ create the start card aka card
+-  a thing, singular
++  a thing, singular, needed
+ 
+@@ -1006,7 +1019,7 @@
+ 
+-  on the player giving the form nine
++  on the player giving the protest form
+     refuse when Mags is wary: mags-wont-sign
+-    change the form nine to witnessed
++    change the protest form to witnessed
+     phrase mags-signs
+-    move the form nine to the player
++    move the protest form to the player
+   end on
+@@ -1043,6 +1056,6 @@
+ 
+-define trait protest-form
++define trait official
+ end trait
+ 
+-define condition gift-to-the-bench: Judge Prewitt has it and it is not a protest-form
++define condition gift-to-the-bench: Judge Prewitt has it and it is not an official
+ 
+@@ -1062,3 +1075,3 @@
+ 
+-  on the player giving the form nine
++  on the player giving the protest form
+     the player must wear the green sash: rule-sash
+@@ -1066,3 +1079,3 @@
+     the judge must be addressed: rule-respect
+-    the form nine must be witnessed: rule-witness
++    the protest form must be witnessed: rule-witness
+     the player must have the loose bolt: rule-evidence
+@@ -1179,2 +1192,4 @@
+     The needle settles.
++  crowd-heard:
++    Nine thousand people, all humming slightly different anthems, and one brass band trying to settle it.
+   gun-not-yours:
+@@ -1367,2 +1382,4 @@
+     "With respect," you begin.{br}Judge Prewitt puts down his pencil. "You may go on," he says.
++  handed-back:
++    It is admired, and handed back to you. "You'll be wanting that."
+   tansy-shrugs:
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 19 — exit 0
+--- changed
+@@ -470,3 +470,3 @@
+ 
+-create the loose bolt aka bolt, bolts
++create the loose bolt aka bolt, bolts, scratches
+   a thing, singular, five-sided-head, needed
+@@ -499,3 +499,3 @@
+ 
+-create the paper flowers aka flowers, tape, finishing tape
++create the paper flowers aka flowers, marigolds, papers, tape, finishing tape
+   a thing, plural of paper flower, scenery
+@@ -511,3 +511,3 @@
+ 
+-create the struts aka strut, dust, forest
++create the struts aka strut, dust, forest, wrappers
+   a thing, plural of strut, scenery
+@@ -517,3 +517,3 @@
+ 
+-create the lucky washer aka washer
++create the lucky washer aka washer, brass washer, thread
+   a thing, singular
+@@ -603,3 +603,3 @@
+ 
+-create the bean plants aka beans, plants, strings
++create the bean plants aka beans, plants, strings, lights
+   a thing, plural of bean plant, scenery
+@@ -1154,2 +1154,4 @@
+     {capitalize the item} sinks to the floor in its own good time.
++  asking-too-far:
++    Judge Prewitt holds up one finger. "From the line one protests," he says. "From the carpet one asks."
+   going-not-in-room:
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)
+
+=== compile 20 — exit 0
+--- changed
+@@ -1099,2 +1099,9 @@
+   end on
++
++define greetings for Judge Prewitt
++  first time:
++    phrase prewitt-hello
++  on return:
++    phrase prewitt-hello-again
++end greetings
+ 
+@@ -1122,2 +1129,3 @@
+   in the Concourse
++  mood cheerful
+ 
+@@ -1129,2 +1137,9 @@
+ 
++define greetings for Tansy
++  first time:
++    phrase tansy-hello
++  on return:
++    phrase tansy-hello
++end greetings
++
+ define topics for Tansy
+@@ -1364,2 +1379,6 @@
+     Judge Prewitt reads the form from top to bottom, and the bolt from end to end. He fits the key to it himself, and there is a click. Then he stands up, which takes some time.{br}"Upheld," he says. He presses a button. Far below, a steward with a spanner starts to run in long slow bounds. "The hurdle will be made fast. The final is reset. You have a quarter of an hour to be at the Start Line, with your card, and with fourteen kilos on your belt. The stairs are there. Good luck is not in the rules, so I have not said it."
++  prewitt-hello:
++    "The bench is sitting," says Judge Prewitt, who is. "You may ask about a rule."
++  prewitt-hello-again:
++    "Still sitting," says Judge Prewitt.
+   prewitt-no-rule:
+@@ -1386,2 +1405,4 @@
+     It is admired, and handed back to you. "You'll be wanting that."
++  tansy-hello:
++    "Lost?" says Tansy hopefully.
+   tansy-shrugs:
+--- compiler
+compose: Chord 4.5.0 — e021-low-gravity-olympics.story is gate-clean (--check: IR not emitted)

@@ -1,0 +1,2860 @@
+intent 624ee7bcd39e30fe
+
+=== compile 1 — exit 1
+--- changed
+@@ -0,0 +1,517 @@
++:::: e027-cable-layer.story
++story
++  title: The Cable Layers
++  id: cable-layers
++  story-version: 1.0.0
++  ifid: 4E1B7B52-90C6-4D0B-8E55-27A3C0E2F027
++  authors:
++    The Chord Elegance Corpus
++  description: A telegraph cable ship in the 1860s, a signal that keeps dying, and a fault that somebody made by hand.
++  states: laying, silent, hauled, named, spliced
++  use expanses
++  use sailing
++  prologue:
++    Nine hundred miles of cable lie behind the Constant Anne, and eleven hundred are still coiled in her tank. Twice this week the signal has died, and twice the hands have hauled back the cable, cut out the bad length and gone on.
++
++    You are the junior electrician. This morning there are not hands enough at the paying-out drum, and they have sent for you.
++
++import "deck"
++import "below"
++import "water"
++import "drum"
++import "wire"
++import "proof"
++import "splice"
++import "people"
++
++create the junior electrician aka junior, electrician, myself
++  a person
++  playable
++  starts in the Drum Platform
++
++  You have a coat with the company's buttons on it, ink on one cuff, and eight months at the work.
++
++before the game starts
++  change the player to the junior electrician
++end before
++
++:::: below.chord
++## Everything under the main deck.
++
++create the Between Decks
++  a region
++
++  on the player listening
++    phrase engines-heard when the Constant Anne is steaming
++    phrase engines-stopped when the Constant Anne is holding
++  end on
++
++create the Lower Passage
++  a room
++  in the Between Decks
++  north to the Testing Room
++  south to the Electricians' Cabin
++  west to the Saloon
++  southwest to the Galley
++  east to the Joint Shop
++
++  A passage lit by one lamp, with a door for every trade. The Testing Room is north, your own cabin south, the Saloon west, the Galley southwest and the Joint Shop east. A ladder goes up to the Main Deck.
++
++create the passage lamp aka lamp
++  a thing, singular, scenery
++  in the Lower Passage
++
++  It swings with the ship, and the shadows swing the other way.
++
++create the Testing Room
++  a room
++  in the Between Decks
++  north to the Instrument Store
++
++  A dark, still room built round one table, so that nothing shakes it. The end of the cable comes in through the wall to a sounder and a key, and a spot of light from the galvanometer lies on a paper scale. A slate hangs by the door. The Instrument Store is north, and the passage is south.
++
++create the Instrument Store
++  a room
++  in the Between Decks
++
++  Shelves of brass and glass, each in its own bed of green cloth. A printed card is pinned to the wall. The Testing Room is south.
++
++create the spare instruments aka shelves, brass, glass
++  a thing, plural, scenery
++  in the Instrument Store
++
++  Two spare galvanometers, a box of mirrors no bigger than a fingernail, and a great many screws.
++
++create the Electricians' Cabin
++  a room
++  in the Between Decks
++
++  Two bunks and a washstand. The upper bunk is yours. The Chief's papers cover the other, and most of the washstand. The passage is north.
++
++create the Chief's papers aka papers, letters, bunks
++  a thing, plural, scenery
++  in the Electricians' Cabin
++
++  Drafts of a letter to the cable makers. The first begins "Sirs, I am astonished". By the fourth he is no longer astonished.
++
++create the Saloon
++  a room
++  in the Between Decks
++
++  One long table with a rail round it, so that dinner stays where it is put. The passage is east.
++
++create the long table aka table
++  a thing, singular, scenery
++  in the Saloon
++
++  Someone has worked out a sum on it in pencil: miles left, divided by miles a day. The answer is well into October.
++
++create the Galley
++  a room
++  in the Between Decks
++
++  Half of the Galley belongs to the cook, and half to the splicers, and there is a line of chalk down the deck to say so. The splicers' half has an iron stove, a chest of gum and a barrel of tar. The passage is northeast.
++
++create the Joint Shop
++  a room
++  in the Between Decks
++  south to the Carpenter's Shop
++  east to the Tank Head
++
++  Every joint in the cable is made here, on one scarred bench under one good lamp. The Carpenter's Shop is south, the Tank Head is east, and the passage is west.
++
++create the Carpenter's Shop
++  a room
++  in the Between Decks
++
++  Sawdust and clean tools. A keg of nails stands under the vice. The Joint Shop is north.
++
++create the vice aka tools, sawdust
++  a thing, singular, scenery
++  in the Carpenter's Shop
++
++  The carpenter is on deck mending a hatch, and has left everything exactly where he can find it.
++
++create the Tank Head
++  a room
++  in the Between Decks
++  down to the Tank Floor
++
++  A gallery round the top of the cable tank. The cable comes up out of the middle and goes away through the roof, one turn after another, without stopping. A ladder goes down inside. The Joint Shop is west.
++
++create the Tank Floor
++  a room
++  in the Between Decks
++
++  You stand on the cable itself, coiled flat from wall to wall and wet to keep it sound. The hands walk round and round here, lifting each turn as the ship draws it away. The only way out is up.
++
++create the coiled cable aka cable, coil
++  a thing, singular, scenery
++  in the Tank Floor
++
++  Seven strands of copper, a thick coat of gum, and iron wire over all. Eleven hundred miles of it are here under your boots.
++
++create the Berth Deck
++  a room
++  in the Between Decks
++  west to the Sail Locker
++  east to the Engine Room
++
++  Hammocks in rows, and sea chests under them. A mess shelf hangs on the wall. The Sail Locker is west, the Engine Room is east, and a ladder goes up to the Foredeck.
++
++create the mess shelf aka shelf
++  a thing, singular, scenery
++  in the Berth Deck
++
++  It holds eleven tin mugs and hangs from two loops of rope. There is not a nail in it.
++
++create the hammocks aka chests, sea chests
++  a thing, plural, scenery
++  in the Berth Deck
++
++  Half of them are full. The hands sleep when they can.
++
++create the Sail Locker
++  a room
++  in the Between Decks
++
++  Spare canvas in rolls, stacked to the beams and seldom moved. It is hard to hear anything in here. The Berth Deck is east.
++
++create the Engine Room
++  a room
++  in the Between Decks
++  down to the Stokehold
++
++  Two great cranks go round in the lamplight, and a man with an oil can walks between them as if they were cows. The Berth Deck is west, and the Stokehold is down.
++
++create the cranks aka engines, engine
++  a thing, plural, scenery
++  in the Engine Room
++
++  They turn at the speed the drum can bear, and no faster.
++
++create the Stokehold
++  a room
++  in the Between Decks
++
++  Heat, coal, and four men stripped to the waist. They nod to you and go on. The way out is up.
++
++create the coal aka furnaces, stokers
++  a thing, singular of coals, scenery
++  in the Stokehold
++
++  Forty tons a day. The stokers say it is the only thing aboard that nobody ever asks about.
++
++define phrases en-US
++  engines-heard:
++    The engines beat, slow and even, somewhere under your feet.
++  engines-stopped:
++    The engines have stopped. You can hear a man cough three rooms away.
++
++:::: deck.chord
++## The open decks, from the bow aft to the stern. The ship heads west, so
++## west is always forward and east is always aft.
++
++create the Weather Decks
++  a region
++
++  on the player listening
++    phrase sea-heard when the Constant Anne is steaming
++    phrase sea-heard-stopped when the Constant Anne is holding
++  end on
++
++create the Bow
++  a room
++  in the Weather Decks
++  east to the Foredeck
++
++  The ship narrows to a point here, and beyond it there is nothing but the grey ocean to the west. The picking-up sheave stands out over the stem, ready for the days when the cable has to come home again. The Foredeck is aft, to the east.
++
++create the picking-up sheave aka wheel
++  a thing, singular, scenery
++  in the Bow
++
++  An iron wheel as tall as you are, grooved to take the cable and bright where the cable has run.
++
++create the Foredeck
++  a room
++  in the Weather Decks
++  east to the Main Deck
++  down to the Berth Deck
++
++  Anchors, coiled hawsers, and a smell of paint. A ladder goes down to the Berth Deck, where the cable hands sleep. The Bow is west, and the Main Deck is aft, to the east.
++
++create the hawsers aka ropes, coils
++  a thing, plural, scenery
++  in the Foredeck
++
++  Rope as thick as your arm, coiled down flat and dry.
++
++create the anchors
++  a thing, plural, scenery
++  in the Foredeck
++
++  Two of them, lashed hard. There are two miles of water under the ship, so they are not much use here.
++
++create the Main Deck
++  a room
++  in the Weather Decks
++  up to the Bridge
++  down to the Lower Passage
++  east to the Drum Platform
++  north to the Boat Station
++
++  The widest part of the ship, with the funnel standing up through the middle of it. The cable runs aft in an iron trough at the height of your knee, up from the tank and away to the drum. The Bridge is up a ladder, the Lower Passage is down one, the Drum Platform is aft to the east, the Foredeck is west, and the boats hang on the north side.
++
++create the funnel
++  a thing, singular, scenery
++  in the Main Deck
++
++  Black, and warm on the side away from the wind.
++
++create the iron trough aka trough
++  a thing, singular, scenery
++  in the Main Deck
++
++  It carries the cable from the hatch to the drum. The iron is worn silver along the bottom.
++
++create the Drum Platform
++  a room
++  in the Weather Decks
++  east to the Stern Sheaves
++
++  The paying-out drum turns here all day and all night, with four turns of cable round it. The drum brake is a long iron lever with three notches, and the dynamometer beside it shows the strain. The Stern Sheaves are aft, to the east, and the Main Deck is west.
++
++create the paying-out drum aka drum
++  a thing, singular, scenery
++  in the Drum Platform
++
++  Six feet of iron, turning slowly. The whole weight of the cable hangs from it, down to the bottom of the sea.
++
++create the dynamometer aka strain gauge, dial
++  a thing, singular, scenery
++  in the Drum Platform
++
++  A weighted wheel rides on the cable and lifts a pointer as the strain grows. The brakesmen watch it the way a cook watches milk.
++
++create the brakesmen aka hands, brakesman
++  a thing, plural of brakesman, scenery
++  in the Drum Platform
++
++  Three men in oilskins who have been doing this since before you could spell "ohm".
++
++create the Stern Sheaves
++  a room
++  in the Weather Decks
++
++  The end of the ship. Three grooved wheels carry the cable out over the rail, and from there it goes down in a long shallow curve and is gone. The only way is back to the Drum Platform, west.
++
++create the stern wheels aka wheels, sheaves
++  a thing, plural of stern wheel, scenery
++  in the Stern Sheaves
++
++  They turn without a sound. The hands grease them every hour.
++
++create the Boat Station
++  a room
++  in the Weather Decks
++  down to Alongside
++
++  The ship's boats hang here in their davits. The gig is down already, made fast at the foot of the side ladder. The Main Deck is south.
++
++  down is blocked while no-call-for-boats: no-boat-yet
++
++create the davits aka boats
++  a thing, plural, scenery
++  in the Boat Station
++
++  Curved iron arms, with a boat slung between each pair.
++
++create the Bridge
++  a room
++  in the Weather Decks
++  east to the Chart Room
++
++  A plank walk from one side of the ship to the other, with a canvas screen to keep the worst of the weather off. The helmsman has the wheel and the telegraph to the engine room. The Chart Room is aft, to the east, and the Main Deck is down the ladder.
++
++create the engine telegraph aka telegraph, ship's wheel, helm
++  a thing, singular, scenery
++  in the Bridge
++
++  A brass dial with a handle. It is not for you to touch.
++
++create the helmsman
++  a thing, singular of helmsmen, scenery
++  in the Bridge
++
++  He looks at the compass, and then at the sea, and then at the compass.
++
++create the Chart Room
++  a room
++  south to the Captain's Cabin
++
++  A table, a lamp on gimbals, and the chart of the whole ocean under glass weights. The Bridge is west, and the Captain's Cabin is south.
++
++create the ocean chart aka chart, map
++  a thing, singular, scenery
++  in the Chart Room
++
++  A pencil line runs out from the shore station, day by day. There are three small crosses on it, one for each time the signal died.
++
++create the Captain's Cabin
++  a room
++
++  A cot, a desk, and a shelf of books held in with a bar. Nothing in the room is out of its place. The Chart Room is north.
++
++create the framed list aka list, names, frame
++  a thing, singular, scenery
++  in the Captain's Cabin
++
++  A list of the ship's company, all sixty-two of them, in the captain's own hand. The cooks and stokers are on it, and so are you.
++
++create the sea aka ocean, water, waves
++  a thing, singular, scenery
++  in the Weather Decks
++  states, reversible: calm, swelling, heavy
++
++  on the player examining
++    select on the sea's state
++      when calm
++        phrase sea-calm
++      when swelling
++        phrase sea-swelling
++      when heavy
++        phrase sea-heavy
++    end select
++  end on
++
++create the Constant Anne aka ship
++  a thing, singular, scenery, proper
++  pronouns she
++  in the Weather Decks
++  states, reversible: steaming, holding
++
++  She was built to carry one thing, and she carries it well. Everyone aboard calls her "she", and complains of her, and will hear nothing said against her.
++
++define condition no-call-for-boats: laying or silent
++
++define phrases en-US
++  sea-heard:
++    The sea goes by, and under it is the slow beat of the engines.
++  sea-heard-stopped:
++    Only the sea. The engines have stopped, and the quiet makes everyone walk softly.
++  sea-calm:
++    The sea is calm. The stern hardly moves, and the cable runs out as fast as the drum will let it. It wants a hard brake.
++  sea-swelling:
++    A long swell is running. The stern lifts and drops, slowly. It wants an easy brake.
++  sea-heavy:
++    The sea is heavy. The stern goes up like a lift and the cable goes tight as a string each time. It wants a slack brake, or something will part.
++  no-boat-yet:
++    The boatswain puts an arm across. "Nobody wants a boat while the cable's running," he says.
++
++:::: drum.chord
++## drum
++
++:::: people.chord
++## The people.
++
++create Miss Farrow
++  a person, proper
++  pronouns she
++  in the Testing Room
++
++  Reads.
++
++:::: proof.chord
++## proof
++
++:::: splice.chord
++## splice
++
++:::: water.chord
++## The gig, and the water between the ship and the mark buoy. The wind is
++## from the south, so the gig can run east and west and cannot go south.
++
++create the Grey Water aka open water
++  an expanse
++  size: 7 by 5
++  wind: from south
++
++  The gig goes up one side of each wave and down the other. The ship lies to the west with the smoke lying flat from her funnel, and the red buoy is to the east.
++
++  landmarks
++    Alongside: 1, 2
++    the Mark Buoy: 5, 2
++  end landmarks
++
++create Alongside
++  a room
++  seen from afar: the long black side of the Constant Anne
++
++  The foot of the side ladder, wet to the third rung. The ship goes up above you like a wall. The Boat Station is up the ladder, and the Mark Buoy is a red speck to the east.
++
++create the Mark Buoy
++  a room
++  seen from afar: a red buoy with a flag on it
++
++  The red buoy rolls and shows its weed. The sea end of the cable hangs under it. The ship is to the west.
++
++create the red buoy aka buoy, flag
++  a thing, singular, scenery
++  in the Mark Buoy
++
++  An iron barrel with a flag on a stick. The sea end of the cable is made fast to the chain below.
++
++create the messenger line aka line, rope
++  a thing, singular
++  in the Mark Buoy
++
++  A light, strong line, and the other end of it is fast to the cable. Take this to the ship and the cable will follow.
++
++  on the player dropping, throwing
++    refuse when afloat: line-not-overboard
++  end on
++
++  after the player taking
++    phrase line-in-hand
++  end after
++
++create the gig
++  a vehicle, singular
++  in Alongside
++  movement: open
++  carries: in
++  drive: player
++  commands: compass, naval
++  stride: 1 unit
++  sight: 6
++
++  A narrow boat with one brown sail and four oars. The boatswain's mate sits forward, and will do what you tell him.
++
++  sailing
++    0 to 44 degrees: stopped
++    45 to 180 degrees: 1 turn
++    calm: stopped
++  end sailing
++
++  on the player exiting
++    refuse when afloat: stay-in-gig
++  end on
++
++extend action steering
++  grammar
++    row the direction
++    sail the direction
++
++define condition afloat: the gig is in the Grey Water or the gig is in the Mark Buoy
++
++define phrases en-US
++  line-not-overboard:
++    You would never find it again. You keep it in your hand.
++  line-in-hand:
++    You take two turns of it round your fist. It goes down over the side of the gig, alive with the weight of the cable.
++  stay-in-gig:
++    There is nothing out there to stand on.
++
++:::: wire.chord
++## wire
+--- compiler
+deck.chord:179:3 error [analysis.pronouns-person-only] `pronouns` is a person line — `Constant Anne` is not a person.
+below.chord:125:12 error [analysis.singular-plural-unsafe-ending] `mess shelf`: write `singular of <its plural>` — the rule cannot tell the other form of `shelf`.
+water.chord:48:1 error [analysis.missing-seen-from-afar] `gig` is a `movement: open` vehicle and can be seen across an expanse and says nothing of how it looks from there — add `seen from afar: <text>`.
+water.chord:48:1 error [analysis.open-not-in-expanse] `gig` is `movement: open` and must start in an expanse — it has no `in` line. Write `in <expanse> at <x>, <y>`.
+water.chord:50:3 error [analysis.trait-not-declared] Trait `in alongside` is not declared (`define trait in alongside`) and is not a v1 adjective.
+compose: e027-cable-layer.story failed the load-time gates (5 error(s))
+
+=== compile 2 — exit 1
+--- changed
+@@ -162,3 +162,3 @@
+ create the mess shelf aka shelf
+-  a thing, singular, scenery
++  a thing, singular of mess shelves, scenery
+   in the Berth Deck
+@@ -389,3 +389,2 @@
+   a thing, singular, scenery, proper
+-  pronouns she
+   in the Weather Decks
+@@ -412,4 +411,100 @@
+ :::: drum.chord
+-## drum
++## The trick at the drum brake. The sea changes every three turns. Each time it
++## changes, the brake is judged against the sea that has just gone by.
++
++create the drum brake aka brake, lever, iron lever
++  a thing, singular, scenery, settable
++  in the Drum Platform
++  states, reversible: easy, slack, hard
++
++  A long iron lever with three notches. They are marked SLACK, EASY and HARD. A card on it says: HARD FOR A CALM, EASY FOR A SWELL, SLACK FOR A HEAVY SEA. SET IT BEFORE THE SEA TURNS.
++
++  phrase detail while the drum brake is easy:
++    It stands at EASY.
++  phrase detail while the drum brake is slack:
++    It stands at SLACK.
++  phrase detail while the drum brake is hard:
++    It stands at HARD.
++
++  on the player setting
++    refuse when not laying: brake-not-yours
++  end on
++
++  after the player setting
++    phrase brake-set
++  end after
++
++define condition brake-right: (the sea is calm and the drum brake is hard) or (the sea is swelling and the drum brake is easy) or (the sea is heavy and the drum brake is slack)
++
++define timer swell for the sea
++  running
++  running-on
++  turning
++    Far out, the look of the sea is changing.
++end timer
++
++define machine trick
++  role brake is the drum brake
++  starts waiting
++
++  state waiting
++    when the player is in the Drum Platform: calm-water
++
++  state calm-water
++    on enter
++      change the sea to calm
++      restart the sea's swell
++      phrase trick-calm
++    end on
++    when the sea's swell has expired while brake-right: long-swell
++    when the sea's swell has expired: snatched
+ 
++  state long-swell
++    on enter
++      change the sea to swelling
++      restart the sea's swell
++      phrase trick-swell
++    end on
++    when the sea's swell has expired while brake-right: heavy-sea
++    when the sea's swell has expired: snatched
++
++  state heavy-sea
++    on enter
++      change the sea to heavy
++      restart the sea's swell
++      phrase trick-heavy
++    end on
++    when the sea's swell has expired while brake-right: relieved
++    when the sea's swell has expired: snatched
++
++  state snatched
++    on enter
++      phrase trick-snatched
++    end on
++    when the player is in the Drum Platform: calm-water
++
++  state relieved, terminal
++    on enter
++      change the sea to swelling
++      change the story to silent
++      phrase trick-relieved
++    end on
++end machine
++
++define phrases en-US
++  brake-not-yours:
++    "We have her now, thank you," says the brakesman, and puts himself between you and the lever.
++  brake-set:
++    The lever drops into its notch, and the note of the drum changes.
++  trick-calm:
++    "You have the brake," says the brakesman. "Watch the sea, and set the brake to suit her: slack, easy or hard." The sea is calm, and the cable is running out too fast.
++  trick-swell:
++    The brakesman nods. The sea has begun to lift: a long swell is coming in under the stern.
++  trick-heavy:
++    "Good," says the brakesman. Now the swell has hardened into a heavy sea, and the pointer on the dynamometer jumps with every wave.
++  trick-snatched:
++    The cable groans on the drum. Three pairs of hands snatch the lever away from you, and slowly the pointer comes down. "Not parted," says the brakesman. "Once more, and look at the sea this time."
++  trick-relieved:
++    The sea eases to a swell again. The brakesman takes the lever out of your hand. "That was a proper trick," he says. "Thank you."{br}{br}Then a boy comes running from the hatch. "The signal's gone!" he shouts. "Miss Farrow wants the junior in the Testing Room!"
++
+ :::: people.chord
+@@ -480,3 +575,3 @@
+   a vehicle, singular
+-  in Alongside
++  in the Grey Water at 1, 2
+   movement: open
+@@ -487,2 +582,3 @@
+   sight: 6
++  seen from afar: the gig, with her brown sail
+ 
+--- compiler
+drum.chord:19:5 error [analysis.negated-requirement] State requirements positively — `refuse when not …` is not a form. Write `<subject> must <predicate>: <phrase-key>` for the requirement; `refuse when` is for hazards that are present.
+compose: e027-cable-layer.story failed the load-time gates (1 error(s))
+
+=== compile 3 — exit 0
+--- changed
+@@ -429,3 +429,3 @@
+   on the player setting
+-    refuse when not laying: brake-not-yours
++    the story must be laying: brake-not-yours
+   end on
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 4 — exit 1
+--- changed
+@@ -12,2 +12,8 @@
+   use sailing
++  when holding expires
++    change the Constant Anne to steaming
++    change the cable ends to raw-ended
++    move the cable ends offstage
++    phrase time-gone
++  end when
+   prologue:
+@@ -29,2 +35,7 @@
+   playable
++  remembers Chief Whitlock
++  remembers Miss Farrow
++  remembers Splicer Doyle
++  remembers Captain Orde
++  remembers Tolley
+   starts in the Drum Platform
+@@ -438,2 +449,4 @@
+ 
++define condition brake-left: not the player is in the Drum Platform
++
+ define timer swell for the sea
+@@ -458,2 +471,3 @@
+     end on
++    when brake-left: walked-off
+     when the sea's swell has expired while brake-right: long-swell
+@@ -467,2 +481,3 @@
+     end on
++    when brake-left: walked-off
+     when the sea's swell has expired while brake-right: heavy-sea
+@@ -476,2 +491,3 @@
+     end on
++    when brake-left: walked-off
+     when the sea's swell has expired while brake-right: relieved
+@@ -485,2 +501,8 @@
+ 
++  state walked-off
++    on enter
++      phrase trick-left
++    end on
++    when the player is in the Drum Platform: calm-water
++
+   state relieved, terminal
+@@ -506,2 +528,4 @@
+     The cable groans on the drum. Three pairs of hands snatch the lever away from you, and slowly the pointer comes down. "Not parted," says the brakesman. "Once more, and look at the sea this time."
++  trick-left:
++    "Junior!" the brakesman shouts after you. "You have the brake! Come back here!"
+   trick-relieved:
+@@ -510,17 +534,747 @@
+ :::: people.chord
+-## The people.
++## The people of the ship.
+ 
+-create Miss Farrow
+-  a person, proper
+-  pronouns she
++create Chief Whitlock aka chief, whitlock
++  a person, proper, very vain, impulsive, loyal, blameless
++  pronouns he
+   in the Testing Room
++  mood calm
++  states: blaming, stung, convinced
+ 
+-  Reads.
++  Broad and grey, in a coat that was good once. He is the best electrician you have ever met, and he knows it.
+ 
+-:::: proof.chord
+-## proof
++  influence certainty, passive, room
++    makes mood nervous
++    phrase chief-booms on witnessed
++  end influence
++
++  goal see-the-fault, medium
++    active when hauled
++    move to the Joint Shop
++  end goal
++
++  goal write-the-letter, high
++    active when Chief Whitlock is stung
++    move to the Electricians' Cabin
++  end goal
++
++define topics for Chief Whitlock
++  about "the fault", "the signal", "the cable", "the makers", "cable makers", "the letter":
++    phrase whitlock-blames when Chief Whitlock is not convinced
++    phrase whitlock-sorry when Chief Whitlock is convinced
++  about "the nail", "nails", "the iron nail":
++    phrase whitlock-no-nails when Chief Whitlock is not convinced
++    phrase whitlock-seen-it when Chief Whitlock is convinced
++  about "miss farrow", "farrow":
++    phrase whitlock-on-farrow
++  about "the operator", "the shore operator":
++    phrase whitlock-on-operator
++end topics
++
++create Miss Farrow aka farrow
++  a person, proper, honest, curious, blameless
++  pronouns she
++  in the Testing Room
++  mood calm
++  feels wary of the junior electrician
++  knows the-reading-of-the-line, witnessed, certain
++  answers honestly
++
++  She sits very straight, with a pencil, and her eyes on the spot of light. She was the quickest hand in a shore office of forty before she came to sea.
++
++  phrase detail while Miss Farrow feels likes the junior electrician:
++    She has put your name in the log beside hers.
++
++define conversation the-dead-line for Miss Farrow
++  opens when silent
++  beat:
++    phrase farrow-begins
++  beat, when the sounder is heard:
++    phrase farrow-asks
++    then asks the-reading
++  conclusion:
++    phrase farrow-waits
++end conversation
++
++define exchange the-reading for Miss Farrow, assertive
++  answer "leak", "a leak", "it is a leak", "it's a leak":
++    change feeling toward the junior electrician to likes
++    change the story to hauled
++    move the faulty length to the Joint Shop
++    phrase farrow-right
++  answer "break", "a break", "it is a break", "it's a break":
++    change feeling toward the junior electrician to wary of
++    phrase farrow-wrong
++    then asks the-reading
++end exchange
++
++define condition line-not-dead: not silent
++define condition chief-listening: Chief Whitlock is here and Chief Whitlock is not convinced
++
++define topics for Miss Farrow
++  about "the signal", "the line", "the reading", "the clicks", "the fault":
++    refuse when line-not-dead: farrow-line-after
++    refuse when the sounder is unheard: farrow-listen-first
++    phrase farrow-asks
++    then asks the-reading
++  about "the makers", "cable makers", "the cable", "the chief", "whitlock":
++    phrase farrow-hedges when chief-listening
++    phrase farrow-frank when not chief-listening
++  about "the operator", "the shore operator", "the shore":
++    phrase farrow-on-operator
++  about "the captain", "orde":
++    phrase farrow-on-orde
++  about "the nail", "nails", "the iron nail":
++    phrase farrow-on-nail
++end topics
++
++create Splicer Doyle aka doyle, splicer
++  a person, proper, loyal, remorseful, blameless
++  pronouns he
++  in the Joint Shop
++  mood calm
++  temperament duty over fear
++  never lies
++  counter weight
++  states: silent-man, unburdened
++  carries the twist of rag
++
++  Small and neat, with burnt fingertips. He has made every joint in this cable.
++
++  phrase detail while heavy-hearted:
++    He keeps starting to say something.
++
++  goal come-clean, high
++    active when Splicer Doyle's weight is at least 3
++    seek the player
++    say doyle-comes-clean to the player
++    give the twist of rag to the player
++    move to the Joint Shop
++  end goal
++
++define condition heavy-hearted: Splicer Doyle's weight is at least 2 and Splicer Doyle has the twist of rag
++
++define topics for Splicer Doyle
++  about "the nail", "nails", "the iron nail", "the fault", "the faulty length":
++    raise Splicer Doyle's weight by 1 when hauled
++    phrase doyle-dodges when Splicer Doyle has the twist of rag
++    phrase doyle-lighter when not Splicer Doyle has the twist of rag
++  about "tolley":
++    raise Splicer Doyle's weight by 1 when hauled
++    phrase doyle-on-tolley
++  about "the makers", "cable makers", "the chief", "whitlock", "the cable":
++    phrase doyle-hedges when Chief Whitlock is not convinced
++    phrase doyle-on-chief when Chief Whitlock is convinced
++  about "the compound", "gum", "tar", "the splice", "the joint", "splicing":
++    phrase doyle-on-compound
++end topics
++
++create Captain Orde aka captain, orde
++  a person, proper, honest, stubborn, blameless, patrol with route [the Bridge, the Chart Room, the Drum Platform]
++  pronouns he
++  in the Bridge
++  mood calm
++  temperament duty over desire
++  never abandons
++  counter case
++
++  Not tall, and never in a hurry. He knows the name of everybody aboard.
++
++define condition line-aboard: the player has the messenger line or the messenger line is in the Joint Shop
++define condition may-stop: named and line-aboard and the Constant Anne is steaming
++define condition no-line-yet: named and not line-aboard
++define condition holding-now: the Constant Anne is holding
++define condition too-soon: laying or silent or hauled
++
++define topics for Captain Orde
++  about "stopping", "stopping the ship", "the ship", "the splice", "splicing", "holding", "ten minutes":
++    refuse when too-soon: orde-not-yet
++    refuse when no-line-yet: orde-wants-line
++    refuse when holding-now: orde-is-holding
++    refuse when spliced: orde-proud
++    change the Constant Anne to holding
++    move the cable ends to the Joint Shop
++    restart holding
++    phrase orde-stops-her
++  about "the weather", "the sea", "october", "autumn":
++    phrase orde-on-weather
++  about "the nail", "nails", "the fault", "proof", "the cable":
++    phrase orde-on-proof
++  about "tolley", "doyle", "miss farrow", "whitlock", "the chief":
++    phrase orde-on-men
++end topics
++
++create Tolley
++  a person, proper, generous, to-blame, patrol with route [the Tank Floor, the Berth Deck]
++  pronouns he
++  in the Tank Floor
++  mood content
++  states: friendly, owned-up
++
++  A big, easy man with a cable hand's shoulders. He always has time to stop and talk.
++
++define topics for Tolley
++  about "the nail", "nails", "the iron nail", "the mallet", "the fault":
++    phrase tolley-on-nails when Tolley is friendly
++    phrase tolley-after when Tolley is owned-up
++  about "the weather", "october", "autumn", "home", "the sea":
++    phrase tolley-on-weather
++  about "doyle":
++    phrase tolley-on-doyle
++end topics
++
++define phrases en-US
++  chief-booms:
++    "Bad cable," the Chief is saying to nobody in particular. Nobody in particular disagrees.
++  whitlock-blames:
++    "The makers," says the Chief. "I said so on Monday, and I said so on Wednesday. Air in the gum. You cannot trust a thing you did not see made."
++  whitlock-sorry:
++    "There is nothing wrong with the cable," says the Chief. "I was wrong, and I have torn up the letter. Do not make me say it twice."
++  whitlock-no-nails:
++    "Nails?" says the Chief. "This is a telegraph, not a henhouse."
++  whitlock-on-farrow:
++    "She reads faster than I do," says the Chief. "Don't tell her."
++  whitlock-on-operator:
++    "Never met them," says the Chief. "They have good manners on a wire. It's more than I have."
++  farrow-begins:
++    "It went at ten past nine," says Miss Farrow, without turning round. "Listen to the sounder. Then I shall ask you what it is, and I should like you to know."
++  farrow-asks:
++    "Well?" says Miss Farrow. "Is it a break, or a leak?"
++  farrow-waits:
++    She waits, with her pencil up.
++  farrow-right:
++    "A leak," says Miss Farrow. "Yes. Eleven miles back, by my figures." She writes it down, and writes your name beside it. Then she rings the bell for the deck.{br}{br}The ship goes astern, and the hands haul the cable in for two hours, until the bad place comes up over the bow. They cut out a yard of it. The sea end goes back over the side on a red buoy, and the yard goes to the bench in the Joint Shop. "Go and see what is in it," says Miss Farrow.
++  farrow-wrong:
++    "If it were a break," says Miss Farrow, "there would be nothing on the sounder at all, and the spot would be at zero. Look at it." She does not say this unkindly, but she does not say it warmly either. "There is a card in the Instrument Store. Try again."
++  farrow-line-after:
++    "You can see what the spot says as well as I can," says Miss Farrow.
++  farrow-listen-first:
++    "Don't guess," says Miss Farrow. "Listen to the sounder first."
++  farrow-hedges:
++    Miss Farrow glances at the Chief. "Mr Whitlock is quite certain that it is the makers," she says, and goes back to her figures.
++  farrow-frank:
++    "Air in the gum fails slowly," says Miss Farrow. "These went all at once. It is not the makers. I have not been asked."
++  farrow-on-operator:
++    "We have talked every day for five weeks, and I have never seen them," says Miss Farrow. "I do not know their name. They send a little fast when they are pleased. If they were in trouble they would not say so themself, but I should hear it."
++  farrow-on-orde:
++    "He walks his rounds," says Miss Farrow. "The bridge, the chart room, the drum. Tell him what you know, and not what you think."
++  farrow-on-nail:
++    "I can tell you how far off it was," says Miss Farrow. "I cannot tell you whose it was. Look for who had the nails, and who was in the tank."
++  doyle-dodges:
++    "I only join it," says Doyle. "What's in it isn't my business." He does not look at you when he says it.
++  doyle-lighter:
++    "I've said it now," says Doyle. "Take them to the captain."
++  doyle-on-tolley:
++    "I went off the ice in the northern ship, four winters back," says Doyle. "It was Tolley came in after me. Nobody else did." He picks up the knife, and puts it down.
++  doyle-hedges:
++    "The Chief says it's the makers," says Doyle. "He'd know."
++  doyle-on-chief:
++    "They made it well enough," says Doyle. "I always thought so."
++  doyle-on-compound:
++    "Three of gum to one of tar," says Doyle, "and use it hot. It's on the card. Strip, twist, pour, bind, and never in any other order."
++  doyle-comes-clean:
++    Doyle has come to find you. "Monday's nail," he says, "and Wednesday's. I cut them out and I said nothing, because I owe a man my life. But there'll be a third, and a fourth. I can't carry it." He holds out a twist of rag.
++  orde-not-yet:
++    "Stop her?" says the captain. "With two miles of cable hanging off the stern? Tell me what is wrong with it first, and who did it. I'll not mend a thing for somebody to break again."
++  orde-wants-line:
++    "What would you splice it to?" says the captain. "Take the gig and bring me the messenger line from the buoy."
++  orde-is-holding:
++    "I am holding her now," says the captain. "Go and splice."
++  orde-stops-her:
++    The captain looks at the sea for some time. Then he puts the engine telegraph to STOP. The beat under your feet slows, and is gone.{br}{br}"Ten minutes," he says. "After that she'll drag, and I must go ahead whether you've done or not. The ends are going to the bench now. Run."
++  orde-proud:
++    "She's under way," says the captain. "Go and see if anyone is there."
++  orde-on-weather:
++    "It will hold through September," says the captain. "I don't mean to be here to see October."
++  orde-on-proof:
++    "Show me what you find," says the captain. "I will look at anything. I will not listen to guesses."
++  orde-on-men:
++    "I'll hear nothing against anybody," says the captain, "unless you can put it in my hand."
++  tolley-on-nails:
++    "Is that what it is?" says Tolley. He says it a little too easily. "Well. Things get into a cable."
++  tolley-after:
++    "I'd have stopped at five," says Tolley. "I'd have stopped, I think."
++  tolley-on-weather:
++    "Lovely now," says Tolley. "You weren't out in the Harrier Bay in October. It goes in a night." He is not smiling. "We ought to turn for home."
++  tolley-on-doyle:
++    "Best hands in the ship," says Tolley. "He'd have been a loss."
+ 
++:::: proof.chord
++## The faulty length, and the things that point to the man who made it.
++
++create the faulty length aka length, fault, faulty cable, cable
++  a thing, singular, scenery
++
++  A yard of cable, cut out and laid on the bench. The iron wire has been parted with great care and closed again.
++
++  on the player examining
++    move the iron nail to the Joint Shop when the iron nail is hidden
++    phrase nail-found when the iron nail is hidden
++    change the iron nail to found
++  end on
++
++create the iron nail
++  a thing, singular
++  states: hidden, found, laid
++
++  A cut nail three inches long, square in the shank, with a carpenter's mark under the head. No cable works ever used it. Somebody drove it.
++
++  on the player showing Captain Orde
++    refuse when the iron nail is laid: seen-that
++    change the iron nail to laid
++    phrase orde-sees-nail
++  end on
++
++  on the player showing Chief Whitlock
++    refuse when Chief Whitlock is convinced: whitlock-seen-it
++    change Chief Whitlock to stung when any onlooker
++    change Chief Whitlock to convinced when no onlooker
++    phrase whitlock-scorns when Chief Whitlock is stung
++    phrase whitlock-looks when Chief Whitlock is convinced
++  end on
++
++  on the player showing Splicer Doyle
++    raise Splicer Doyle's weight by 2
++    phrase doyle-sees-nail
++  end on
++
++define condition onlooker: it is a person and it is not the player and it is not Chief Whitlock and it can see Chief Whitlock
++
++create the carpenter's book aka book, stores book
++  a thing, singular, readable
++  in the Carpenter's Shop
++  states: unshown, laid
++
++  The carpenter writes down everything that leaves his shop. NAILS, THREE-INCH CUT: ONE POUND TO TOLLEY, CABLE HAND, FOR A MESS SHELF. Nobody else has drawn a nail since the ship sailed.
++
++  on the player showing Captain Orde
++    refuse when the carpenter's book is laid: seen-that
++    raise Captain Orde's case by 1
++    change the carpenter's book to laid
++    phrase orde-sees-book
++  end on
++
++create the keg aka nail keg, keg of nails
++  a thing, singular, scenery
++  in the Carpenter's Shop
++
++  Three-inch cut nails, square in the shank, each with the carpenter's mark under the head. The keg has been opened. The carpenter's book will say for whom.
++
++create the watch bill aka bill, list
++  a thing, singular, readable
++  in the Tank Head
++  states: unshown, laid
++
++  Who was in the tank, and when.{br}MONDAY, MIDDLE WATCH: TOLLEY, MERROW.{br}WEDNESDAY, FORENOON WATCH: TOLLEY, HALE.{br}TODAY, MORNING WATCH: TOLLEY, STRICK.
++
++  on the player showing Captain Orde
++    refuse when the watch bill is laid: seen-that
++    raise Captain Orde's case by 1
++    change the watch bill to laid
++    phrase orde-sees-bill
++  end on
++
++create the canvas rolls aka canvas, rolls, sails
++  a thing, plural, scenery
++  in the Sail Locker
++
++  One roll at the back does not lie flat with the rest.
++
++  on the player searching
++    refuse when the muffled mallet is found: canvas-empty
++    move the muffled mallet to the Sail Locker
++    change the muffled mallet to found
++    phrase mallet-found
++  end on
++
++create the muffled mallet aka mallet, hammer
++  a thing, singular
++  states: hidden, found, laid
++
++  A wooden mallet with its head bound up in sailcloth, so that a blow makes no more noise than a cough. The cloth is dented with small square marks.
++
++  on the player showing Captain Orde
++    refuse when the muffled mallet is laid: seen-that
++    raise Captain Orde's case by 1
++    change the muffled mallet to laid
++    phrase orde-sees-mallet
++  end on
++
++create the twist of rag aka twist, rag, doyle's nails
++  a thing, singular of twists of rag
++  states: unshown, laid
++
++  Two square nails in a bit of rag, each with the day scratched on it: Monday, Wednesday.
++
++  on the player showing Captain Orde
++    refuse when the twist of rag is laid: seen-that
++    raise Captain Orde's case by 1
++    change the twist of rag to laid
++    phrase orde-sees-twist
++  end on
++
++define trait blameless
++  on the player accusing
++    phrase orde-asks-proof
++  end on
++end trait
++
++define trait to-blame
++  on the player accusing
++    refuse when settled: already-named
++    the iron nail must be laid: orde-wants-nail
++    refuse when thin-case: orde-wants-more
++    change the story to named
++    change Tolley to owned-up
++    move Tolley here
++    phrase tolley-owns-up
++  end on
++end trait
++
++define condition settled: named or spliced
++define condition thin-case: Captain Orde's case is less than 2
++
++define action accusing
++  grammar
++    accuse or name or blame the suspect
++  the suspect must be remembered
++  the player must see Captain Orde: nobody-to-tell
++  otherwise refuse accuse-a-thing
++
++define phrases en-US
++  nail-found:
++    You bend back the iron wire, strand by strand. Under it, through the gum and hard against the copper, is the head of an iron nail. You work it loose, and it rolls on the bench.
++  seen-that:
++    "I have seen that," says the captain.
++  orde-sees-nail:
++    Captain Orde turns the nail over twice. "This was driven," he says. "In my ship." It is a moment before he goes on. "Bring me two things more that point to the same man, and then give me his name. I'll not have a man condemned on one nail."
++  orde-sees-book:
++    He reads the carpenter's line and puts his finger under it. "A pound of nails for a shelf," he says.
++  orde-sees-bill:
++    He reads the three watches down, and then he reads them again. "One man in all three," he says.
++  orde-sees-mallet:
++    He hits the rail with the mallet. It makes hardly any sound. He gives it back to you as though it were dirty.
++  orde-sees-twist:
++    He unwraps the rag. "Three nails, then. And Doyle knew." He folds it up again. "I'll speak to Doyle myself. He has done right in the end."
++  whitlock-scorns:
++    You hold out the nail. The Chief does not look at it. He looks at who else is looking. "Bad workmanship," he says loudly, "is what comes of buying cable by the ton. Take your rubbish away." His ears are red. "I shall be in the cabin," he says, "writing to the makers."
++  whitlock-looks:
++    There is nobody here but the two of you. The Chief takes the nail and carries it to the light. He is quiet for a long time. "I have written those people six letters," he says at last. "They made a good cable. Go and find who did this. And, junior, that was well seen."
++  whitlock-seen-it:
++    "I know what it is," says the Chief. "Show the captain."
++  doyle-sees-nail:
++    Doyle looks at the nail and then at the bench, and wipes his hands, which are clean. "That's a nail," he says. He does not ask where you found it.
++  canvas-empty:
++    There is only canvas in there now.
++  mallet-found:
++    You put your arm down behind the last roll and touch wood. It is a mallet, and somebody has muffled the head of it.
++  orde-asks-proof:
++    "On what proof?" says the captain. You have none, and he lets you stand there and know it. "A man's name is not a thing to throw about," he says.
++  orde-wants-nail:
++    "For what?" says the captain. "I have seen no harm done yet. If you have found something in that cable, show it to me."
++  orde-wants-more:
++    "It may be so," says the captain. "Put two things in front of me beside that nail, and I'll hear his name. Not before."
++  already-named:
++    "That's done," says the captain.
++  nobody-to-tell:
++    That is a thing to say to the captain, and he is not here.
++  accuse-a-thing:
++    "I can put a man in irons," says the captain. "I cannot do much with that."
++  tolley-owns-up:
++    You say the name. The captain sends for him, and nobody speaks until he comes.{br}{br}Tolley looks at what you have brought. "Yes," he says. "That's me." He does not raise his voice. "I was in the Harrier Bay when she stayed out to finish. October. We finished, too. Eleven men went over the side in one night, and there was a dinner for the directors. I thought, if this one kept failing, she'd have to turn for home while the weather held."{br}{br}The captain takes his time. "You might have come to me," he says. "We turn for home on the last day of September, cable or no cable. It is in my orders, because I wrote it there." Tolley sits down on the deck. "Go to your berth," says the captain, not unkindly.{br}{br}Then he turns to you. "Now mend my cable. Take the gig and bring in the messenger line from the buoy. Melt your compound. When you have both, ask me about stopping, and I will hold her for you as long as I dare."
++
+ :::: splice.chord
+-## splice
++## The compound, the ten minutes, and the splice.
++
++create the gum aka chest of gum, gum chest, chest
++  a thing, singular, scenery
++  in the Galley
++
++  Brown gum in slabs, with an iron measure lying on top. There is always more of it.
++
++create the tar aka barrel of tar, tar barrel, barrel
++  a thing, singular, scenery
++  in the Galley
++
++  Black, thick, and slow, with an iron measure hooked on the rim. There is always more of it.
++
++create the iron stove aka stove, fire
++  a thing, singular, scenery
++  in the Galley
++
++  The splicers' stove is always lit. There is just room on it for one pot.
++
++create the compound pot aka pot, compound, mixture
++  a container, singular, meltable
++  in the Galley
++  states, reversible: raw, molten, stiff, spoiled
++  counter gum
++  counter fill
++
++  An iron pot with a lip and a long handle. It takes four measures and no more.
++
++  phrase detail while the compound pot is molten:
++    The compound in it is brown, smooth and very hot.
++  phrase detail while the compound pot is stiff:
++    The compound in it is good, but it has gone stiff. It wants warming.
++  phrase detail while the compound pot is spoiled:
++    What is in it is no use to anybody. It wants tipping out.
++  phrase detail while part-filled:
++    There is something in the bottom, not melted yet.
++
++  on the player inserting the gum
++    refuse when the compound pot's fill is 4: pot-full
++    raise the compound pot's gum by 1
++    raise the compound pot's fill by 1
++    phrase gum-in
++  end on
++
++  on the player inserting the tar
++    refuse when the compound pot's fill is 4: pot-full
++    raise the compound pot's fill by 1
++    phrase tar-in
++  end on
++
++  on the player emptying
++    refuse when nothing-in-pot: pot-empty
++    change the compound pot to raw
++    set the compound pot's gum to 0
++    set the compound pot's fill to 0
++    reset the compound pot's cooling
++    phrase pot-tipped
++  end on
++
++  when cooling expires
++    change the compound pot to stiff when the compound pot is molten
++    phrase pot-stiffens when the compound pot is stiff and pot-near
++  end when
++
++define condition nothing-in-pot: the compound pot's fill is 0
++define condition part-filled: the compound pot is raw and the compound pot's fill is at least 1
++define condition pot-near: the player can see the compound pot
++define condition good-mix: the compound pot's gum is 3
++define condition too-much-gum: the compound pot's gum is 4
++define condition too-much-tar: the compound pot's gum is less than 3
++
++define timer cooling for the compound pot
++  one
++  two
++  three
++  four
++  five
++  six
++  seven
++  eight
++  nine
++  ten
++  eleven
++  twelve
++  thirteen
++  fourteen
++  fifteen
++  sixteen
++end timer
++
++define trait meltable
++  on the player heating
++    the player must be in the Galley: no-fire-here
++    refuse when nothing-in-pot: pot-empty
++    refuse when the compound pot is spoiled: pot-spoiled-already
++    the compound pot's fill must be 4: pot-not-full
++    change the compound pot to molten when good-mix
++    restart the compound pot's cooling when good-mix
++    change the compound pot to spoiled when not good-mix
++    phrase melt-good when good-mix
++    phrase melt-treacle when too-much-tar
++    phrase melt-cracks when too-much-gum
++  end on
++end trait
++
++define action heating
++  grammar
++    heat or melt or warm or boil the target
++    put the target on [the] stove
++  the target must be reachable
++  otherwise refuse not-for-the-stove
++
++extend action emptying
++  grammar
++    tip out the container
++
++define timer holding
++  one
++    Somewhere above you a boy strikes a bell once for each minute. One.
++  two
++    Two bells.
++  three
++    Three.
++  four
++    Four.
++  five
++    Five. Half the time is gone.
++  six
++    Six.
++  seven
++    Seven. You can feel the ship begin to swing.
++  eight
++    Eight.
++  nine
++    Nine. "Now or not at all," somebody calls down the hatch.
++end timer
++
++define trait jointed
++  states, reversible: raw-ended, stripped, twisted, sealed, bound
++
++  on the player stripping
++    refuse when it is stripped: step-done
++    refuse when it is twisted: step-done
++    refuse when it is sealed: step-done
++    the player must have the jointer's knife: needs-knife
++    change it to stripped
++    phrase ends-stripped
++  end on
++
++  on the player twisting
++    refuse when it is raw-ended: strip-first
++    it must be stripped: step-done
++    change it to twisted
++    phrase ends-twisted
++  end on
++
++  on the player pouring
++    refuse when it is raw-ended: strip-first
++    refuse when it is stripped: twist-first
++    it must be twisted: step-done
++    the player must have the compound pot: needs-compound
++    the compound pot must be molten: compound-not-ready
++    change it to sealed
++    change the compound pot to raw
++    phrase ends-sealed
++  end on
++
++  on the player binding
++    refuse when it is raw-ended: strip-first
++    refuse when it is stripped: twist-first
++    refuse when it is twisted: seal-first
++    the player must have the reel of yarn: needs-yarn
++    change it to bound
++    stop holding
++    change the Constant Anne to steaming
++    change the story to spliced
++    phrase ends-bound
++  end on
++end trait
++
++create the cable ends aka ends, joint, splice, copper
++  a thing, plural, scenery, jointed
+ 
++  The ship's end and the sea end, laid nose to nose in the clamps on the bench.
++
++define action stripping
++  grammar
++    strip or bare or clean the target
++  the target must be reachable
++  otherwise refuse no-use-here
++
++define action twisting
++  grammar
++    twist the target
++    twist the target together
++    join the target
++  the target must be reachable
++  otherwise refuse no-use-here
++
++define action pouring
++  grammar
++    pour the stuff on or over or onto the target
++  the target must be reachable
++  otherwise refuse no-use-here
++
++define action binding
++  grammar
++    bind or wrap the target
++    bind or wrap the target with [the] yarn
++  the target must be reachable
++  otherwise refuse no-use-here
++
++create the splicing bench aka bench, clamps
++  a thing, singular, scenery
++  in the Joint Shop
++
++  Forty years of burns and knife cuts, with a pair of clamps in the middle. Splicer Doyle's card is tacked to the front of it.
++
++create the splicer's card aka card
++  a thing, singular, scenery, readable
++  in the Joint Shop
++
++  FOUR MEASURES TO THE POT: THREE OF GUM TO ONE OF TAR. MELT TOGETHER. USE HOT.{br}THE JOINT: STRIP THE ENDS. TWIST THE COPPER. POUR THE COMPOUND. BIND WITH YARN.
++
++create the jointer's knife aka knife
++  a thing, singular of jointer's knives
++  in the Joint Shop
++
++  Short and hooked, and sharper than it looks.
++
++create the reel of yarn aka yarn, reel
++  a thing, singular of reels of yarn
++  in the Joint Shop
++
++  Tarred yarn, wound tight. It holds the joint while the gum sets.
++
++define phrases en-US
++  pot-full:
++    The pot has its four measures. It will not take a fifth.
++  gum-in:
++    You drop a measure of gum into the pot.
++  tar-in:
++    You let a measure of tar slide into the pot.
++  pot-empty:
++    There is nothing in the pot.
++  pot-tipped:
++    You tip the pot into the slop bucket and wipe it round. It is ready for another go.
++  pot-stiffens:
++    The compound in the pot has gone stiff. It will have to be warmed again on the stove.
++  no-fire-here:
++    You want the stove in the Galley for that.
++  pot-spoiled-already:
++    More heat will not mend it. Tip it out and begin again.
++  pot-not-full:
++    The splicers never melt less than four measures. A thin pot burns.
++  melt-good:
++    The gum slumps, and the tar runs in and is gone. What is left is brown and smooth and pulls into a thread. That is the compound.
++  melt-treacle:
++    It melts, and runs like treacle, and goes on running when you lift the spoon. There is too much tar in it.
++  melt-cracks:
++    It melts, but the drop you let fall on the stove rail sets hard and cracks across. There is not a drop of tar in it.
++  not-for-the-stove:
++    That is not a thing to put on the stove.
++  no-use-here:
++    That would do no good here.
++  step-done:
++    That part is done already.
++  needs-knife:
++    You need the jointer's knife in your hand.
++  needs-compound:
++    You need the pot of compound in your hand.
++  compound-not-ready:
++    The compound in the pot is not hot. It must be melted, and used hot.
++  needs-yarn:
++    You need the reel of yarn in your hand.
++  strip-first:
++    "Strip it first," says Doyle. "You can't join gum to gum."
++  twist-first:
++    "Twist the copper first," says Doyle. "The gum only keeps the sea out."
++  seal-first:
++    "Pour your compound first," says Doyle. "Yarn never kept out water."
++  ends-stripped:
++    You cut back the iron and then the gum, and the copper comes up bright as a new penny.
++  ends-twisted:
++    You lay the seven strands into the other seven and twist, and there is one wire where there were two.
++  ends-sealed:
++    You pour slowly, turning the pot. The compound closes over the copper without a bubble. "That's it," says Doyle, very low.
++  ends-bound:
++    You bind the joint from end to end, and tie it off, and your hands are shaking. Doyle runs his thumb along it. "I'd put my name to that," he says, and he shouts up the hatch.{br}{br}The engines take hold. The joint goes away up through the roof, over the drum and into the sea. There is only one way to find out whether it is good. The key is in the Testing Room.
++  time-gone:
++    Ten. The engines start, and the whole ship leans into it. "Let go!" somebody shouts, and the ends jump out of the clamps and are gone up through the roof. The joint is lost. The sea end is made fast to its line again, and it will all have to be done over, from the captain's leave to the last turn of yarn.
++
+ :::: water.chord
+@@ -612,2 +1366,107 @@
+ :::: wire.chord
+-## wire
++## The Testing Room: what the line says, and the last signal.
++
++define pronouns operator
++  subject they
++  object them
++  possessive their
++  possessive-pronoun theirs
++  reflexive themself
++end pronouns
++
++create the shore operator aka operator
++  a person
++  pronouns operator
++
++  Two thousand miles away, and known to you only as a touch on a key.
++
++define sound lively-clicks
++  heard: The sounder ticks along, sharp and even. Somebody on shore has a light, quick hand.
++end sound
++
++define sound leaking-clicks
++  heard: You hold your breath. There are clicks, but faint ones, and they run together like wet ink. Something is getting through, and most of it is going somewhere else.
++end sound
++
++create the sounder aka clicks, clicking
++  a thing, singular, scenery
++  in the Testing Room
++  states: unheard, heard
++
++  A brass arm over a brass post. When a signal comes, the arm clicks against the post, and a good ear can read it.
++
++  on the player listening
++    play sound lively-clicks when laying
++    play sound leaking-clicks when silent
++    phrase line-is-cut when line-in-two
++    play sound lively-clicks when spliced
++  end on
++
++  after the player listening
++    change the sounder to heard when silent
++  end after
++
++define condition line-in-two: hauled or named
++
++create the galvanometer aka spot of light, needle, scale, spot
++  a thing, singular, scenery
++  in the Testing Room
++
++  A mirror on a silk thread, and a spot of light that moves when the smallest current does.
++
++  phrase detail while silent:
++    The spot has swung clean off the right-hand end of the scale. The current is going out, and too much of it.
++  phrase detail while line-in-two:
++    The spot lies dead on zero. There is nothing on the end of the wire but air.
++  phrase detail while spliced:
++    The spot stands just where it ought to.
++
++create the telegraph key aka key
++  a thing, singular, scenery
++  in the Testing Room
++
++  A black knob on a brass lever, worn to the shape of a finger. To send a signal, press it.
++
++  on the player pushing
++    refuse when silent: key-into-leak
++    refuse when line-in-two: key-into-nothing
++    refuse when laying: key-not-now
++    win cable-speaks
++  end on
++
++create the slate aka log, log of faults
++  a thing, singular, scenery, readable
++  in the Testing Room
++
++  Miss Farrow keeps the log of faults here in chalk.{br}FIRST FAULT: MONDAY, MIDDLE WATCH.{br}SECOND FAULT: WEDNESDAY, FORENOON WATCH.{br}THIRD FAULT: TODAY, MORNING WATCH.
++
++create the printed card aka card
++  a thing, singular, scenery, readable
++  in the Instrument Store
++
++  TO TELL ONE FAULT FROM ANOTHER.{br}A BREAK: THE SOUNDER IS QUITE SILENT, AND THE SPOT RESTS AT ZERO.{br}A LEAK: THE CLICKS ARE FAINT AND RUN TOGETHER, AND THE SPOT SWINGS TOO FAR.
++
++define action signalling
++  grammar
++    send [a] signal or message
++    signal [the] shore
++    tap or press [the] key
++  the player must be in the Testing Room: no-key-here
++  refuse when silent: key-into-leak
++  refuse when line-in-two: key-into-nothing
++  refuse when laying: key-not-now
++  win cable-speaks
++
++define phrases en-US
++  line-is-cut:
++    Nothing at all. The cable is cut, and the other end of it is hanging from a buoy.
++  key-into-leak:
++    You press, and the current runs away into the sea. Nothing answers.
++  key-into-nothing:
++    You press. The wire ends on a bench two rooms away, so nobody hears.
++  key-not-now:
++    Miss Farrow is halfway through the noon test, and moves your hand off the key without looking up.
++  no-key-here:
++    The only key is in the Testing Room.
++  cable-speaks:
++    You press the key: long, short, long, and then your ship's name. Miss Farrow shades the lamp with her hand. The spot of light lies still.{br}{br}Then it moves. It moves left and right and left again, clean as writing, and the sounder begins to speak. CONSTANT ANNE. WE HAVE YOU. WE THOUGHT WE HAD LOST YOU. GO ON.{br}{br}"There they are," says Miss Farrow. She writes it down, with the hour, and turns the page so that you can sign it. Over your head the engines take up their beat, and the drum begins to turn.
+--- compiler
+wire.chord:28:11 error [analysis.negated-state] `unheard` names the absence of `heard`, not a condition of sounder. Name what it IS when not heard — feedable's answer was `hungry`/`content`. A state names what the thing IS, never the absence of another state.
+proof.chord:20:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:26:3 error [analysis.head-actor] `on the player showing Chief Whitlock` — `the player showing Chief` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Whitlock`) — e.g. `on the player Whitlock`.
+proof.chord:34:3 error [analysis.head-actor] `on the player showing Splicer Doyle` — `the player showing Splicer` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Doyle`) — e.g. `on the player Doyle`.
+proof.chord:39:57 error [analysis.unknown-value] `player` is not a state or a known trait.
+proof.chord:48:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:68:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:94:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:107:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+people.chord:66:10 error [analysis.duplicate-answer] "a leak" is already declared in this exchange (line 66) — aliases included, an answer answers in one place.
+people.chord:71:10 error [analysis.duplicate-answer] "a break" is already declared in this exchange (line 71) — aliases included, an answer answers in one place.
+splice.chord:193:1 error [analysis.repeats-standard-grammar] `twist :target` is already the standard `turning` grammar, so this action would take that command from it. To give a thing its own response, write `on the player turning` in that thing's block or its trait's. To add new wording, use `extend action turning`. To replace the standard action, first remove its shape with `remove from action turning`.
+compose: e027-cable-layer.story failed the load-time gates (12 error(s))
+
+=== compile 5 — exit 1
+--- changed
+@@ -599,3 +599,3 @@
+ define exchange the-reading for Miss Farrow, assertive
+-  answer "leak", "a leak", "it is a leak", "it's a leak":
++  answer "leak", "it is a leak", "it's a leak":
+     change feeling toward the junior electrician to likes
+@@ -604,3 +604,3 @@
+     phrase farrow-right
+-  answer "break", "a break", "it is a break", "it's a break":
++  answer "break", "it is a break", "it's a break":
+     change feeling toward the junior electrician to wary of
+@@ -616,3 +616,3 @@
+     refuse when line-not-dead: farrow-line-after
+-    refuse when the sounder is unheard: farrow-listen-first
++    refuse when the sounder is unread: farrow-listen-first
+     phrase farrow-asks
+@@ -840,3 +840,3 @@
+ 
+-define condition onlooker: it is a person and it is not the player and it is not Chief Whitlock and it can see Chief Whitlock
++define condition onlooker: it is a person and it is not playable and it is not Chief Whitlock and it can see Chief Whitlock
+ 
+@@ -1136,3 +1136,3 @@
+ 
+-  on the player twisting
++  on the player turning
+     refuse when it is raw-ended: strip-first
+@@ -1178,9 +1178,6 @@
+ 
+-define action twisting
++extend action turning
+   grammar
+-    twist the target
+     twist the target together
+     join the target
+-  the target must be reachable
+-  otherwise refuse no-use-here
+ 
+@@ -1393,3 +1390,3 @@
+   in the Testing Room
+-  states: unheard, heard
++  states: unread, heard
+ 
+--- compiler
+proof.chord:20:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:26:3 error [analysis.head-actor] `on the player showing Chief Whitlock` — `the player showing Chief` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Whitlock`) — e.g. `on the player Whitlock`.
+proof.chord:34:3 error [analysis.head-actor] `on the player showing Splicer Doyle` — `the player showing Splicer` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Doyle`) — e.g. `on the player Doyle`.
+proof.chord:39:57 error [analysis.unknown-value] `playable` is not a state or a known trait.
+proof.chord:48:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:68:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:94:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:107:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+compose: e027-cable-layer.story failed the load-time gates (8 error(s))
+
+=== compile 6 — exit 1
+--- changed
+@@ -840,3 +840,3 @@
+ 
+-define condition onlooker: it is a person and it is not playable and it is not Chief Whitlock and it can see Chief Whitlock
++define condition onlooker: it is a person and it is not the junior electrician and it is not Chief Whitlock and it can see Chief Whitlock
+ 
+--- compiler
+proof.chord:20:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:26:3 error [analysis.head-actor] `on the player showing Chief Whitlock` — `the player showing Chief` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Whitlock`) — e.g. `on the player Whitlock`.
+proof.chord:34:3 error [analysis.head-actor] `on the player showing Splicer Doyle` — `the player showing Splicer` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Doyle`) — e.g. `on the player Doyle`.
+proof.chord:48:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:68:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:94:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+proof.chord:107:3 error [analysis.head-actor] `on the player showing Captain Orde` — `the player showing Captain` is not the player or a character. A head is `on <who acts> <action>`: the actor first, then the action word (here `Orde`) — e.g. `on the player Orde`.
+compose: e027-cable-layer.story failed the load-time gates (7 error(s))
+
+=== compile 7 — exit 0
+--- changed
+@@ -821,3 +821,3 @@
+ 
+-  on the player showing Captain Orde
++  on the player showing to Captain Orde
+     refuse when the iron nail is laid: seen-that
+@@ -827,3 +827,3 @@
+ 
+-  on the player showing Chief Whitlock
++  on the player showing to Chief Whitlock
+     refuse when Chief Whitlock is convinced: whitlock-seen-it
+@@ -835,3 +835,3 @@
+ 
+-  on the player showing Splicer Doyle
++  on the player showing to Splicer Doyle
+     raise Splicer Doyle's weight by 2
+@@ -849,3 +849,3 @@
+ 
+-  on the player showing Captain Orde
++  on the player showing to Captain Orde
+     refuse when the carpenter's book is laid: seen-that
+@@ -869,3 +869,3 @@
+ 
+-  on the player showing Captain Orde
++  on the player showing to Captain Orde
+     refuse when the watch bill is laid: seen-that
+@@ -895,3 +895,3 @@
+ 
+-  on the player showing Captain Orde
++  on the player showing to Captain Orde
+     refuse when the muffled mallet is laid: seen-that
+@@ -908,3 +908,3 @@
+ 
+-  on the player showing Captain Orde
++  on the player showing to Captain Orde
+     refuse when the twist of rag is laid: seen-that
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 8 — exit 0
+--- changed
+(nothing)
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 9 — exit 1
+--- changed
+@@ -54,2 +54,8 @@
+ 
++create the beat of the engines aka beat
++  a thing, singular of beats of the engines, scenery, loud while the Constant Anne is steaming
++  in the Between Decks
++
++  You feel it through your boots more than you hear it.
++
+   on the player listening
+@@ -227,7 +233,2 @@
+   a region
+-
+-  on the player listening
+-    phrase sea-heard when the Constant Anne is steaming
+-    phrase sea-heard-stopped when the Constant Anne is holding
+-  end on
+ 
+@@ -383,5 +384,10 @@
+ create the sea aka ocean, water, waves
+-  a thing, singular, scenery
++  a thing, singular, scenery, loud
+   in the Weather Decks
+   states, reversible: calm, swelling, heavy
++
++  on the player listening
++    phrase sea-heard when the Constant Anne is steaming
++    phrase sea-heard-stopped when the Constant Anne is holding
++  end on
+ 
+@@ -545,3 +551,3 @@
+ 
+-  influence certainty, passive, room
++  influence certainty, passive, room while Chief Whitlock is not convinced
+     makes mood nervous
+@@ -560,2 +566,9 @@
+ 
++define greetings for Chief Whitlock
++  first time:
++    phrase whitlock-hello
++  on return:
++    phrase whitlock-again
++end greetings
++
+ define topics for Chief Whitlock
+@@ -613,2 +626,9 @@
+ 
++define greetings for Miss Farrow
++  first time:
++    phrase farrow-hello
++  on return:
++    phrase farrow-again
++end greetings
++
+ define topics for Miss Farrow
+@@ -656,2 +676,9 @@
+ 
++define greetings for Splicer Doyle
++  first time:
++    phrase doyle-hello
++  on return:
++    phrase doyle-again
++end greetings
++
+ define topics for Splicer Doyle
+@@ -688,2 +715,9 @@
+ 
++define greetings for Captain Orde
++  first time:
++    phrase orde-hello
++  on return:
++    phrase orde-again
++end greetings
++
+ define topics for Captain Orde
+@@ -715,2 +749,9 @@
+ 
++define greetings for Tolley
++  first time:
++    phrase tolley-hello
++  on return:
++    phrase tolley-again
++end greetings
++
+ define topics for Tolley
+@@ -726,2 +767,22 @@
+ define phrases en-US
++  whitlock-hello:
++    "Junior," says the Chief. "If it is about the signal, I have already told them. It is the makers."
++  whitlock-again:
++    "What now?" says the Chief.
++  farrow-hello:
++    "You are the one from the drum," says Miss Farrow. "Mind the table. It must not shake."
++  farrow-again:
++    "Yes?" says Miss Farrow, with her eyes on the spot of light.
++  doyle-hello:
++    "Mind the iron, it's hot," says Doyle. He looks as if he has not slept.
++  doyle-again:
++    Doyle nods, and looks past you at the bench.
++  orde-hello:
++    "Good morning, junior," says the captain. He knows your name, and uses it. "What have you got to show me?"
++  orde-again:
++    "Well?" says the captain.
++  tolley-hello:
++    "Come down to see where it lives?" says Tolley. "Sit yourself down. It won't bite."
++  tolley-again:
++    "Back again," says Tolley.
+   chief-booms:
+@@ -988,4 +1049,4 @@
+ 
+-create the gum aka chest of gum, gum chest, chest
+-  a thing, singular, scenery
++create the gum aka chest of gum, gum chest, chest, measure of gum
++  a thing, singular, scenery, measured
+   in the Galley
+@@ -994,4 +1055,9 @@
+ 
+-create the tar aka barrel of tar, tar barrel, barrel
+-  a thing, singular, scenery
++  after the player adding
++    raise the compound pot's gum by 1
++    phrase gum-in
++  end after
++
++create the tar aka barrel of tar, tar barrel, barrel, measure of tar
++  a thing, singular, scenery, measured
+   in the Galley
+@@ -1000,2 +1066,6 @@
+ 
++  after the player adding
++    phrase tar-in
++  end after
++
+ create the iron stove aka stove, fire
+@@ -1024,15 +1094,2 @@
+ 
+-  on the player inserting the gum
+-    refuse when the compound pot's fill is 4: pot-full
+-    raise the compound pot's gum by 1
+-    raise the compound pot's fill by 1
+-    phrase gum-in
+-  end on
+-
+-  on the player inserting the tar
+-    refuse when the compound pot's fill is 4: pot-full
+-    raise the compound pot's fill by 1
+-    phrase tar-in
+-  end on
+-
+   on the player emptying
+@@ -1077,2 +1134,18 @@
+ 
++define trait measured
++  on the player adding
++    refuse when the compound pot's fill is 4: pot-full
++    raise the compound pot's fill by 1
++  end on
++end trait
++
++define action adding while the player is in the Galley
++  grammar
++    add the stuff
++    add the stuff to the vessel
++    put the stuff in or into the vessel
++  the stuff must be reachable
++  the player must reach the compound pot: pot-not-here
++  otherwise refuse not-in-the-pot
++
+ define trait meltable
+@@ -1102,4 +1175,10 @@
+     tip out the container
++
++define sound minute-bell
++  heard: Up on deck a bell strikes the minute.
++end sound
+ 
+ define timer holding
++  meanwhile
++    play sound minute-bell
+   one
+@@ -1221,2 +1300,6 @@
+ define phrases en-US
++  not-in-the-pot:
++    Only gum and tar go into that pot.
++  pot-not-here:
++    The pot is not here.
+   pot-full:
+@@ -1379,10 +1462,2 @@
+ 
+-define sound lively-clicks
+-  heard: The sounder ticks along, sharp and even. Somebody on shore has a light, quick hand.
+-end sound
+-
+-define sound leaking-clicks
+-  heard: You hold your breath. There are clicks, but faint ones, and they run together like wet ink. Something is getting through, and most of it is going somewhere else.
+-end sound
+-
+ create the sounder aka clicks, clicking
+@@ -1395,6 +1470,6 @@
+   on the player listening
+-    play sound lively-clicks when laying
+-    play sound leaking-clicks when silent
++    phrase lively-clicks when laying
++    phrase leaking-clicks when silent
+     phrase line-is-cut when line-in-two
+-    play sound lively-clicks when spliced
++    phrase lively-clicks when spliced
+   end on
+@@ -1457,2 +1532,6 @@
+ define phrases en-US
++  lively-clicks:
++    The sounder ticks along, sharp and even. Somebody on shore has a light, quick hand.
++  leaking-clicks:
++    You hold your breath. There are clicks, but faint ones, and they run together like wet ink. Something is getting through, and most of it is going somewhere else.
+   line-is-cut:
+--- compiler
+people.chord:12:38 error [parse.influence-header] [people.chord] Unexpected trailing text in the `influence` header: `while`.
+people.chord:12:38 error [analysis.import-fragment-content] [people.chord] This import's fragment did not parse into complete declarations.
+splice.chord:98:22 warning [analysis.slot-unused] `the vessel` is a slot of `adding` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] vessel`.
+splice.chord:95:1 error [analysis.repeats-standard-grammar] `put :stuff in :vessel` is already the standard `inserting` grammar, so this action would take that command from it. To give a thing its own response, write `on the player inserting` in that thing's block or its trait's. To add new wording, use `extend action inserting`. To replace the standard action, first remove its shape with `remove from action inserting`.
+below.chord:7:55 error [analysis.conditional-composition-unsupported] Conditional composition isn't supported for `loud` — move the condition inside the trait (`on the player <action>` clauses can test it) or split the behavior.
+compose: e027-cable-layer.story failed the load-time gates (4 error(s))
+
+=== compile 10 — exit 1
+--- changed
+(nothing)
+--- compiler
+people.chord:12:38 error [parse.influence-header] [people.chord] Unexpected trailing text in the `influence` header: `while`.
+people.chord:12:38 error [analysis.import-fragment-content] [people.chord] This import's fragment did not parse into complete declarations.
+splice.chord:98:22 warning [analysis.slot-unused] `the vessel` is a slot of `adding` that nothing uses, so it accepts any noun the player types. For the word itself, write `[the] vessel`.
+splice.chord:95:1 error [analysis.repeats-standard-grammar] `put :stuff in :vessel` is already the standard `inserting` grammar, so this action would take that command from it. To give a thing its own response, write `on the player inserting` in that thing's block or its trait's. To add new wording, use `extend action inserting`. To replace the standard action, first remove its shape with `remove from action inserting`.
+below.chord:7:55 error [analysis.conditional-composition-unsupported] Conditional composition isn't supported for `loud` — move the condition inside the trait (`on the player <action>` clauses can test it) or split the behavior.
+compose: e027-cable-layer.story failed the load-time gates (4 error(s))
+
+=== compile 11 — exit 0
+--- changed
+@@ -51,2 +51,9 @@
+ 
++define trait below-decks
++  on the player listening
++    phrase engines-heard when the Constant Anne is steaming
++    phrase engines-stopped when the Constant Anne is holding
++  end on
++end trait
++
+ create the Between Decks
+@@ -55,3 +62,3 @@
+ create the beat of the engines aka beat
+-  a thing, singular of beats of the engines, scenery, loud while the Constant Anne is steaming
++  a thing, singular of beats of the engines, scenery
+   in the Between Decks
+@@ -66,3 +73,3 @@
+ create the Lower Passage
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -83,3 +90,3 @@
+ create the Testing Room
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -90,3 +97,3 @@
+ create the Instrument Store
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -102,3 +109,3 @@
+ create the Electricians' Cabin
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -114,3 +121,3 @@
+ create the Saloon
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -126,3 +133,3 @@
+ create the Galley
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -132,3 +139,3 @@
+ create the Joint Shop
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -140,3 +147,3 @@
+ create the Carpenter's Shop
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -152,3 +159,3 @@
+ create the Tank Head
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -159,3 +166,3 @@
+ create the Tank Floor
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -171,3 +178,3 @@
+ create the Berth Deck
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -191,3 +198,3 @@
+ create the Sail Locker
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -197,3 +204,3 @@
+ create the Engine Room
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -210,3 +217,3 @@
+ create the Stokehold
+-  a room
++  a room, below-decks
+   in the Between Decks
+@@ -231,2 +238,9 @@
+ 
++define trait open-to-the-sea
++  on the player listening
++    phrase sea-heard when the Constant Anne is steaming
++    phrase sea-heard-stopped when the Constant Anne is holding
++  end on
++end trait
++
+ create the Weather Decks
+@@ -235,3 +249,3 @@
+ create the Bow
+-  a room
++  a room, open-to-the-sea
+   in the Weather Decks
+@@ -248,3 +262,3 @@
+ create the Foredeck
+-  a room
++  a room, open-to-the-sea
+   in the Weather Decks
+@@ -268,3 +282,3 @@
+ create the Main Deck
+-  a room
++  a room, open-to-the-sea
+   in the Weather Decks
+@@ -290,3 +304,3 @@
+ create the Drum Platform
+-  a room
++  a room, open-to-the-sea
+   in the Weather Decks
+@@ -315,3 +329,3 @@
+ create the Stern Sheaves
+-  a room
++  a room, open-to-the-sea
+   in the Weather Decks
+@@ -327,3 +341,3 @@
+ create the Boat Station
+-  a room
++  a room, open-to-the-sea
+   in the Weather Decks
+@@ -342,3 +356,3 @@
+ create the Bridge
+-  a room
++  a room, open-to-the-sea
+   in the Weather Decks
+@@ -384,3 +398,3 @@
+ create the sea aka ocean, water, waves
+-  a thing, singular, scenery, loud
++  a thing, singular, scenery
+   in the Weather Decks
+@@ -551,6 +565,5 @@
+ 
+-  influence certainty, passive, room while Chief Whitlock is not convinced
+-    makes mood nervous
+-    phrase chief-booms on witnessed
+-  end influence
++  on every turn while Chief Whitlock is here and Chief Whitlock is blaming and one chance in 3
++    phrase chief-booms
++  end on
+ 
+@@ -766,2 +779,10 @@
+ 
++define phrase chief-booms, cycling
++  "Bad cable," the Chief says to nobody in particular. Nobody in particular disagrees.
++or
++  "Air in the gum," says the Chief, to the room.
++or
++  "Eighty pounds a mile," says the Chief, "and not one honest mile in it."
++end phrase
++
+ define phrases en-US
+@@ -787,4 +808,2 @@
+     "Back again," says Tolley.
+-  chief-booms:
+-    "Bad cable," the Chief is saying to nobody in particular. Nobody in particular disagrees.
+   whitlock-blames:
+@@ -1144,4 +1163,4 @@
+     add the stuff
+-    add the stuff to the vessel
+-    put the stuff in or into the vessel
++    add the stuff to [the] pot or compound or mixture
++    put the stuff in or into [the] pot or compound or mixture
+   the stuff must be reachable
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 12 — exit 0
+--- changed
+@@ -16,2 +16,3 @@
+     move the cable ends offstage
++    restart Captain Orde's pause
+     phrase time-gone
+@@ -46,2 +47,3 @@
+   change the player to the junior electrician
++  start Captain Orde's pause
+ end before
+@@ -90,3 +92,3 @@
+ create the Testing Room
+-  a room, below-decks
++  a room
+   in the Between Decks
+@@ -94,2 +96,6 @@
+ 
++  on the player listening
++    phrase testing-room-quiet
++  end on
++
+   A dark, still room built round one table, so that nothing shakes it. The end of the cable comes in through the wall to a sounder and a key, and a spot of light from the galvanometer lies on a paper scale. A slate hangs by the door. The Instrument Store is north, and the passage is south.
+@@ -229,2 +235,4 @@
+ define phrases en-US
++  testing-room-quiet:
++    It is kept quiet in here for the sake of one thing, and that is the sounder.
+   engines-heard:
+@@ -565,3 +573,3 @@
+ 
+-  on every turn while Chief Whitlock is here and Chief Whitlock is blaming and one chance in 3
++  on every turn while Chief Whitlock is here and Chief Whitlock is blaming and one chance in 5
+     phrase chief-booms
+@@ -682,4 +690,3 @@
+     seek the player
+-    say doyle-comes-clean to the player
+-    give the twist of rag to the player
++    wait for doyle-lighter-now
+     move to the Joint Shop
+@@ -687,2 +694,9 @@
+ 
++  on every turn while doyle-ready and Splicer Doyle is here
++    move the twist of rag to the player
++    phrase doyle-comes-clean
++  end on
++
++define condition doyle-ready: Splicer Doyle's weight is at least 3 and Splicer Doyle has the twist of rag
++define condition doyle-lighter-now: not Splicer Doyle has the twist of rag
+ define condition heavy-hearted: Splicer Doyle's weight is at least 2 and Splicer Doyle has the twist of rag
+@@ -712,3 +726,3 @@
+ create Captain Orde aka captain, orde
+-  a person, proper, honest, stubborn, blameless, patrol with route [the Bridge, the Chart Room, the Drum Platform]
++  a person, proper, honest, stubborn, blameless
+   pronouns he
+@@ -719,2 +733,24 @@
+   counter case
++  states, reversible: on-the-bridge, at-the-charts, by-the-drum
++
++  counter doubts
++
++  on every turn while orde-may-walk
++    select on Captain Orde's state
++      when on-the-bridge
++        change Captain Orde to at-the-charts
++        Captain Orde goes east
++      when at-the-charts
++        change Captain Orde to by-the-drum
++        Captain Orde goes west
++        Captain Orde goes down
++        Captain Orde goes east
++      when by-the-drum
++        change Captain Orde to on-the-bridge
++        Captain Orde goes west
++        Captain Orde goes up
++    end select
++    phrase orde-arrives when Captain Orde is here
++    restart pause
++  end on
+ 
+@@ -732,3 +768,4 @@
+   on return:
+-    phrase orde-again
++    phrase orde-again when Captain Orde's doubts is 0
++    phrase orde-doubts when Captain Orde's doubts is at least 1
+ end greetings
+@@ -754,3 +791,3 @@
+ create Tolley
+-  a person, proper, generous, to-blame, patrol with route [the Tank Floor, the Berth Deck]
++  a person, proper, generous, to-blame
+   pronouns he
+@@ -778,3 +815,62 @@
+ end topics
++
++## The captain walks his rounds, six turns or more at each stop. He does not
++## walk away from the player, and he stays where he is while he holds the ship.
++
++define condition orde-may-walk: Captain Orde's pause has expired and the Constant Anne is steaming and Captain Orde is not here
++
++define timer pause for Captain Orde
++  one
++  two
++  three
++  four
++  five
++  six
++end timer
++
++## Tolley has twelve turns in the tank and twelve in his berth, until he is
++## named. After that he stays in his berth.
++
++define timer spell for Tolley
++  one
++  two
++  three
++  four
++  five
++  six
++  seven
++  eight
++  nine
++  ten
++  eleven
++  twelve
++end timer
++
++define condition spell-over: Tolley's spell has expired and Tolley is friendly
++
++define machine watches
++  starts in-the-tank
++
++  state in-the-tank
++    on enter
++      move Tolley to the Tank Floor
++      restart Tolley's spell
++    end on
++    when Tolley is owned-up: confined
++    when spell-over: in-his-berth
+ 
++  state in-his-berth
++    on enter
++      move Tolley to the Berth Deck
++      restart Tolley's spell
++    end on
++    when Tolley is owned-up: confined
++    when spell-over: in-the-tank
++
++  state confined, terminal
++    on enter
++      move Tolley to the Berth Deck
++    end on
++end machine
++
+ define phrase chief-booms, cycling
+@@ -804,2 +900,6 @@
+     "Well?" says the captain.
++  orde-doubts:
++    "Well?" says the captain. "Something I can hold in my hand, this time?"
++  orde-arrives:
++    Captain Orde comes in on his rounds, and nods to everybody.
+   tolley-hello:
+@@ -855,3 +955,3 @@
+   doyle-comes-clean:
+-    Doyle has come to find you. "Monday's nail," he says, "and Wednesday's. I cut them out and I said nothing, because I owe a man my life. But there'll be a third, and a fourth. I can't carry it." He holds out a twist of rag.
++    Doyle is at your elbow, and he has been getting ready to say this. "Monday's nail," he says, "and Wednesday's. I cut them out and I said nothing, because I owe a man my life. But there'll be a third, and a fourth. I can't carry it." He holds out a twist of rag.
+   orde-not-yet:
+@@ -863,3 +963,3 @@
+   orde-stops-her:
+-    The captain looks at the sea for some time. Then he puts the engine telegraph to STOP. The beat under your feet slows, and is gone.{br}{br}"Ten minutes," he says. "After that she'll drag, and I must go ahead whether you've done or not. The ends are going to the bench now. Run."
++    The captain thinks about it for as long as it takes to breathe twice. Then he gives the order, and a boy runs with it. The beat under your feet slows, and is gone.{br}{br}"Ten minutes," he says. "After that she'll drag, and I must go ahead whether you've done or not. The ends are going to the bench now. Run."
+   orde-proud:
+@@ -927,4 +1027,11 @@
+ 
+-  The carpenter writes down everything that leaves his shop. NAILS, THREE-INCH CUT: ONE POUND TO TOLLEY, CABLE HAND, FOR A MESS SHELF. Nobody else has drawn a nail since the ship sailed.
++  The carpenter writes down everything that leaves his shop. The last page is the one to read.
+ 
++  on the player reading
++    phrase book-text
++  end on
++
++  phrase book-text:
++    NAILS, THREE-INCH CUT: ONE POUND TO TOLLEY, CABLE HAND, FOR A MESS SHELF. Nobody else has drawn a nail since the ship sailed.
++
+   on the player showing to Captain Orde
+@@ -947,4 +1054,11 @@
+ 
+-  Who was in the tank, and when.{br}MONDAY, MIDDLE WATCH: TOLLEY, MERROW.{br}WEDNESDAY, FORENOON WATCH: TOLLEY, HALE.{br}TODAY, MORNING WATCH: TOLLEY, STRICK.
++  A sheet of names, ruled in ink: who was in the tank, and when.
+ 
++  on the player reading
++    phrase bill-text
++  end on
++
++  phrase bill-text:
++    MONDAY, MIDDLE WATCH: TOLLEY, MERROW.{br}WEDNESDAY, FORENOON WATCH: TOLLEY, HALE.{br}TODAY, MORNING WATCH: TOLLEY, STRICK.
++
+   on the player showing to Captain Orde
+@@ -997,2 +1111,3 @@
+   on the player accusing
++    raise Captain Orde's doubts by 1
+     phrase orde-asks-proof
+@@ -1008,3 +1123,2 @@
+     change Tolley to owned-up
+-    move Tolley here
+     phrase tolley-owns-up
+@@ -1304,3 +1418,10 @@
+ 
+-  FOUR MEASURES TO THE POT: THREE OF GUM TO ONE OF TAR. MELT TOGETHER. USE HOT.{br}THE JOINT: STRIP THE ENDS. TWIST THE COPPER. POUR THE COMPOUND. BIND WITH YARN.
++  A square of card, printed in capitals, and meant to be read.
++
++  on the player reading
++    phrase splice-text
++  end on
++
++  phrase splice-text:
++    FOUR MEASURES TO THE POT: THREE OF GUM TO ONE OF TAR. MELT TOGETHER. USE HOT.{br}THE JOINT: STRIP THE ENDS. TWIST THE COPPER. POUR THE COMPOUND. BIND WITH YARN.
+ 
+@@ -1395,3 +1516,3 @@
+ create Alongside
+-  a room
++  a room, proper
+   seen from afar: the long black side of the Constant Anne
+@@ -1437,3 +1558,3 @@
+ 
+-  A narrow boat with one brown sail and four oars. The boatswain's mate sits forward, and will do what you tell him.
++  A narrow boat with one brown sail and four oars. The boatswain's mate sits forward, and will do what you tell him: steer east, or steer west. When you are back at the ship, get out of the gig to climb the ladder.
+ 
+@@ -1445,2 +1566,6 @@
+ 
++  on the player boarding
++    refuse get-in-instead
++  end on
++
+   on the player exiting
+@@ -1448,7 +1573,2 @@
+   end on
+-
+-extend action steering
+-  grammar
+-    row the direction
+-    sail the direction
+ 
+@@ -1457,2 +1577,4 @@
+ define phrases en-US
++  get-in-instead:
++    "Get into the gig, then," says the boatswain's mate, and holds her steady.
+   line-not-overboard:
+@@ -1531,4 +1653,11 @@
+ 
+-  Miss Farrow keeps the log of faults here in chalk.{br}FIRST FAULT: MONDAY, MIDDLE WATCH.{br}SECOND FAULT: WEDNESDAY, FORENOON WATCH.{br}THIRD FAULT: TODAY, MORNING WATCH.
++  Miss Farrow keeps the log of faults here, in chalk, and in a hand like print. It is there to be read.
+ 
++  on the player reading
++    phrase slate-text
++  end on
++
++  phrase slate-text:
++    FIRST FAULT: MONDAY, MIDDLE WATCH.{br}SECOND FAULT: WEDNESDAY, FORENOON WATCH.{br}THIRD FAULT: TODAY, MORNING WATCH.
++
+ create the printed card aka card
+@@ -1537,4 +1666,11 @@
+ 
+-  TO TELL ONE FAULT FROM ANOTHER.{br}A BREAK: THE SOUNDER IS QUITE SILENT, AND THE SPOT RESTS AT ZERO.{br}A LEAK: THE CLICKS ARE FAINT AND RUN TOGETHER, AND THE SPOT SWINGS TOO FAR.
++  A square of card, printed in capitals, and meant to be read.
+ 
++  on the player reading
++    phrase printed-text
++  end on
++
++  phrase printed-text:
++    TO TELL ONE FAULT FROM ANOTHER.{br}A BREAK: THE SOUNDER IS QUITE SILENT, AND THE SPOT RESTS AT ZERO.{br}A LEAK: THE CLICKS ARE FAINT AND RUN TOGETHER, AND THE SPOT SWINGS TOO FAR.
++
+ define action signalling
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 13 — exit 1
+--- changed
+@@ -1565,6 +1565,2 @@
+   end sailing
+-
+-  on the player boarding
+-    refuse get-in-instead
+-  end on
+ 
+@@ -1574,2 +1570,9 @@
+ 
++remove from action boarding
++  board the vehicle
++
++extend action entering
++  grammar
++    board the portal
++
+ define condition afloat: the gig is in the Grey Water or the gig is in the Mark Buoy
+@@ -1577,4 +1580,2 @@
+ define phrases en-US
+-  get-in-instead:
+-    "Get into the gig, then," says the boatswain's mate, and holds her steady.
+   line-not-overboard:
+--- compiler
+water.chord:71:1 error [analysis.removal-target] `remove from action boarding` — no standard action has that name.
+compose: e027-cable-layer.story failed the load-time gates (1 error(s))
+
+=== compile 14 — exit 0
+--- changed
+@@ -1570,5 +1570,2 @@
+ 
+-remove from action boarding
+-  board the vehicle
+-
+ extend action entering
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 15 — exit 0
+--- changed
+@@ -1210,3 +1210,3 @@
+ create the compound pot aka pot, compound, mixture
+-  a container, singular, meltable
++  a thing, singular, meltable
+   in the Galley
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 16 — exit 0
+--- changed
+@@ -381,2 +381,7 @@
+   He looks at the compass, and then at the sea, and then at the compass.
++
++  phrase detail while Captain Orde is at-the-charts:
++    "Captain's at his charts," he says, and tips his head aft.
++  phrase detail while Captain Orde is by-the-drum:
++    "Captain's at the drum," he says.
+ 
+@@ -816,3 +821,3 @@
+ 
+-## The captain walks his rounds, six turns or more at each stop. He does not
++## The captain walks his rounds, four turns or more at each stop. He does not
+ ## walk away from the player, and he stays where he is while he holds the ship.
+@@ -826,4 +831,2 @@
+   four
+-  five
+-  six
+ end timer
+@@ -1226,11 +1229,2 @@
+     There is something in the bottom, not melted yet.
+-
+-  on the player emptying
+-    refuse when nothing-in-pot: pot-empty
+-    change the compound pot to raw
+-    set the compound pot's gum to 0
+-    set the compound pot's fill to 0
+-    reset the compound pot's cooling
+-    phrase pot-tipped
+-  end on
+ 
+@@ -1305,5 +1299,13 @@
+ 
+-extend action emptying
++define action tipping
+   grammar
+-    tip out the container
++    empty or tip or clean [out] [the] pot or compound
++    tip [the] pot out
++  the player must reach the compound pot: pot-not-here
++  refuse when nothing-in-pot: pot-empty
++  change the compound pot to raw
++  set the compound pot's gum to 0
++  set the compound pot's fill to 0
++  reset the compound pot's cooling
++  phrase pot-tipped
+ 
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 17 — exit 1
+--- changed
+@@ -1290,2 +1290,16 @@
+   end on
++
++  on the player pouring
++    the player must see the cable ends: nothing-to-pour-on
++    refuse when the cable ends are raw-ended: strip-first
++    refuse when the cable ends are stripped: twist-first
++    the cable ends must be twisted: step-done
++    the player must have the compound pot: needs-compound
++    the compound pot must be molten: compound-not-ready
++    change the cable ends to sealed
++    change the compound pot to raw
++    set the compound pot's gum to 0
++    set the compound pot's fill to 0
++    phrase ends-sealed
++  end on
+ end trait
+@@ -1312,4 +1326,2 @@
+ define sound minute-bell
+-  heard: Up on deck a bell strikes the minute.
+-end sound
+ 
+@@ -1319,7 +1331,7 @@
+   one
+-    Somewhere above you a boy strikes a bell once for each minute. One.
++    On deck a boy strikes the bell. One minute.
+   two
+-    Two bells.
++    The bell. Two minutes.
+   three
+-    Three.
++    The bell. Three.
+   four
+@@ -1355,13 +1367,2 @@
+     phrase ends-twisted
+-  end on
+-
+-  on the player pouring
+-    refuse when it is raw-ended: strip-first
+-    refuse when it is stripped: twist-first
+-    it must be twisted: step-done
+-    the player must have the compound pot: needs-compound
+-    the compound pot must be molten: compound-not-ready
+-    change it to sealed
+-    change the compound pot to raw
+-    phrase ends-sealed
+   end on
+@@ -1399,4 +1400,5 @@
+   grammar
+-    pour the stuff on or over or onto the target
+-  the target must be reachable
++    pour the stuff
++    pour the stuff on or over or onto [the] ends or joint or splice or copper
++  the stuff must be reachable
+   otherwise refuse no-use-here
+@@ -1446,2 +1448,4 @@
+     The pot is not here.
++  nothing-to-pour-on:
++    There is no joint here to pour it over.
+   pot-full:
+@@ -1499,3 +1503,3 @@
+   time-gone:
+-    Ten. The engines start, and the whole ship leans into it. "Let go!" somebody shouts, and the ends jump out of the clamps and are gone up through the roof. The joint is lost. The sea end is made fast to its line again, and it will all have to be done over, from the captain's leave to the last turn of yarn.
++    Ten minutes. The engines start, and the whole ship leans into it. "Let go!" somebody shouts, and the ends jump out of the clamps and are gone up through the roof. The joint is lost. The sea end is made fast to its line again, and it will all have to be done over, from the captain's leave to the last turn of yarn.
+ 
+--- compiler
+splice.chord:111:32 error [parse.predicate] [splice.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+splice.chord:112:32 error [parse.predicate] [splice.chord] Unknown predicate `are` — expected is, is a, is in, has, holds, wears, feels, knows, remembers, or can see/reach/hear.
+splice.chord:111:32 error [analysis.import-fragment-content] [splice.chord] This import's fragment did not parse into complete declarations.
+splice.chord:111:32 error [analysis.unknown-condition] `are` is not a declared condition or story state.
+splice.chord:112:32 error [analysis.unknown-condition] `are` is not a declared condition or story state.
+compose: e027-cable-layer.story failed the load-time gates (5 error(s))
+
+=== compile 18 — exit 0
+--- changed
+@@ -1293,4 +1293,4 @@
+     the player must see the cable ends: nothing-to-pour-on
+-    refuse when the cable ends are raw-ended: strip-first
+-    refuse when the cable ends are stripped: twist-first
++    refuse when the cable ends is raw-ended: strip-first
++    refuse when the cable ends is stripped: twist-first
+     the cable ends must be twisted: step-done
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 19 — exit 0
+--- changed
+@@ -317,2 +317,8 @@
+   The paying-out drum turns here all day and all night, with four turns of cable round it. The drum brake is a long iron lever with three notches, and the dynamometer beside it shows the strain. The Stern Sheaves are aft, to the east, and the Main Deck is west.
++
++create the running cable aka cable
++  a thing, singular, scenery
++  in the Main Deck, the Drum Platform, the Stern Sheaves and the Tank Head
++
++  As thick as your thumb, and wet from the tank. It has been going past without a stop for three weeks.
+ 
+@@ -484,3 +490,3 @@
+ 
+-define timer swell for the sea
++define timer swell for the drum brake
+   running
+@@ -501,3 +507,3 @@
+       change the sea to calm
+-      restart the sea's swell
++      restart the drum brake's swell
+       phrase trick-calm
+@@ -505,4 +511,4 @@
+     when brake-left: walked-off
+-    when the sea's swell has expired while brake-right: long-swell
+-    when the sea's swell has expired: snatched
++    when the drum brake's swell has expired while brake-right: long-swell
++    when the drum brake's swell has expired: snatched
+ 
+@@ -511,3 +517,3 @@
+       change the sea to swelling
+-      restart the sea's swell
++      restart the drum brake's swell
+       phrase trick-swell
+@@ -515,4 +521,4 @@
+     when brake-left: walked-off
+-    when the sea's swell has expired while brake-right: heavy-sea
+-    when the sea's swell has expired: snatched
++    when the drum brake's swell has expired while brake-right: heavy-sea
++    when the drum brake's swell has expired: snatched
+ 
+@@ -521,3 +527,3 @@
+       change the sea to heavy
+-      restart the sea's swell
++      restart the drum brake's swell
+       phrase trick-heavy
+@@ -525,4 +531,4 @@
+     when brake-left: walked-off
+-    when the sea's swell has expired while brake-right: relieved
+-    when the sea's swell has expired: snatched
++    when the drum brake's swell has expired while brake-right: relieved
++    when the drum brake's swell has expired: snatched
+ 
+@@ -757,5 +763,8 @@
+     end select
+-    phrase orde-arrives when Captain Orde is here
+     restart pause
+   end on
++
++  when Captain Orde moves
++    phrase orde-arrives when Captain Orde is here
++  end when
+ 
+@@ -950,3 +959,3 @@
+   doyle-on-tolley:
+-    "I went off the ice in the northern ship, four winters back," says Doyle. "It was Tolley came in after me. Nobody else did." He picks up the knife, and puts it down.
++    "I went off the ice in the northern ship, four winters back," says Doyle. "It was Tolley came in after me. Nobody else did." He rubs his burnt fingers.
+   doyle-hedges:
+@@ -985,2 +994,15 @@
+ :::: proof.chord
++## Things the ship cannot do without. They are not to be thrown in the sea or
++## given away.
++
++define trait needed
++  on the player throwing
++    refuse when afloat: not-overboard
++  end on
++
++  on the player giving
++    refuse hold-on-to-it
++  end on
++end trait
++
+ ## The faulty length, and the things that point to the man who made it.
+@@ -999,3 +1021,3 @@
+ create the iron nail
+-  a thing, singular
++  a thing, singular, needed
+   states: hidden, found, laid
+@@ -1026,3 +1048,3 @@
+ create the carpenter's book aka book, stores book
+-  a thing, singular, readable
++  a thing, singular, readable, needed
+   in the Carpenter's Shop
+@@ -1053,3 +1075,3 @@
+ create the watch bill aka bill, list
+-  a thing, singular, readable
++  a thing, singular, readable, needed
+   in the Tank Head
+@@ -1087,3 +1109,3 @@
+ create the muffled mallet aka mallet, hammer
+-  a thing, singular
++  a thing, singular, needed
+   states: hidden, found, laid
+@@ -1100,3 +1122,3 @@
+ create the twist of rag aka twist, rag, doyle's nails
+-  a thing, singular of twists of rag
++  a thing, singular of twists of rag, needed
+   states: unshown, laid
+@@ -1141,2 +1163,6 @@
+ define phrases en-US
++  not-overboard:
++    The sea has had enough from this ship already. You keep hold of it.
++  hold-on-to-it:
++    That is yours to look after for now. You could show it instead.
+   nail-found:
+@@ -1213,3 +1239,3 @@
+ create the compound pot aka pot, compound, mixture
+-  a thing, singular, meltable
++  a thing, singular, meltable, needed
+   in the Galley
+@@ -1432,3 +1458,3 @@
+ create the jointer's knife aka knife
+-  a thing, singular of jointer's knives
++  a thing, singular of jointer's knives, needed
+   in the Joint Shop
+@@ -1438,3 +1464,3 @@
+ create the reel of yarn aka yarn, reel
+-  a thing, singular of reels of yarn
++  a thing, singular of reels of yarn, needed
+   in the Joint Shop
+@@ -1540,3 +1566,3 @@
+ create the messenger line aka line, rope
+-  a thing, singular
++  a thing, singular, needed
+   in the Mark Buoy
+@@ -1545,6 +1571,2 @@
+ 
+-  on the player dropping, throwing
+-    refuse when afloat: line-not-overboard
+-  end on
+-
+   after the player taking
+@@ -1583,4 +1605,2 @@
+ define phrases en-US
+-  line-not-overboard:
+-    You would never find it again. You keep it in your hand.
+   line-in-hand:
+@@ -1627,2 +1647,8 @@
+ 
++create the cable's end aka cable, wire, table
++  a thing, singular of cables' ends, scenery
++  in the Testing Room
++
++  Two thousand miles, less what is still in the tank, and it finishes here in a brass screw.
++
+ create the galvanometer aka spot of light, needle, scale, spot
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 20 — exit 0
+--- changed
+@@ -234,2 +234,39 @@
+ 
++create the washstand
++  a thing, singular, scenery
++  in the Electricians' Cabin
++
++  A tin basin and a jug, and a very small piece of soap.
++
++create the first draft aka draft, first letter
++  a thing, singular, readable
++  in the Electricians' Cabin
++
++  The Chief's first letter to the makers, thrown down behind the washstand.
++
++  on the player reading
++    phrase draft-text
++  end on
++
++  phrase draft-text:
++    SIRS, I AM ASTONISHED. YOUR CABLE HAS FAILED TWICE IN ONE WEEK, AND I CAN ONLY SUPPOSE THAT IT WAS MADE BY CHILDREN.
++
++create the gallery rail aka gallery, rail, tank
++  a thing, singular, scenery
++  in the Tank Head
++
++  The tank goes down below it like a well, forty feet across.
++
++create the oil man aka man, oil can, can
++  a thing, singular of oil men, scenery
++  in the Engine Room
++
++  He puts one drop of oil where one drop is wanted, and walks on.
++
++create the great tank aka tank, walls
++  a thing, singular, scenery
++  in the Tank Floor
++
++  Iron walls, sweating with sea water.
++
+ define phrases en-US
+@@ -444,2 +481,38 @@
+ 
++create the ship's ladder aka ladder
++  a thing, singular of ship's ladders, scenery
++  in the Main Deck, the Foredeck, the Bridge, the Lower Passage, the Berth Deck, the Tank Head and the Tank Floor
++
++  Iron rungs, worn hollow in the middle.
++
++create the slung boats aka boats, boat
++  a thing, plural of slung boat, scenery
++  in the Main Deck
++
++  They hang in a row by the Boat Station, on the north side.
++
++create the canvas screen aka screen, canvas
++  a thing, singular, scenery
++  in the Bridge
++
++  It is grey with salt, and hums when the wind is up.
++
++create the chart table aka table, lamp, weights, pencil
++  a thing, singular, scenery
++  in the Chart Room
++
++  The pencil lies in its own groove, and it is sharp.
++
++create the captain's desk aka desk, cot, books, shelf
++  a thing, singular, scenery
++  in the Captain's Cabin
++
++  Tide tables, a Bible, and a book about bees. The cot is made as if nobody ever slept in it.
++
++create the cable sample aka sample, paperweight
++  a thing, singular
++  in the Captain's Cabin
++
++  Two inches of the cable, sawn through and polished for a paperweight. You can see it all at once: copper, gum, iron. There is not a bubble in the gum.
++
+ define condition no-call-for-boats: laying or silent
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 21 — exit 0
+--- changed
+@@ -283,2 +283,12 @@
+ 
++## Sailors say forward and aft, and so may the player.
++
++extend action going
++  grammar
++    go the direction
++    the direction
++  directions
++    west or forward or fore
++    east or aft
++
+ define trait open-to-the-sea
+@@ -740,2 +750,3 @@
+   about "the signal", "the line", "the reading", "the clicks", "the fault":
++    refuse when laying: farrow-nothing-wrong
+     refuse when line-not-dead: farrow-line-after
+@@ -1013,2 +1024,4 @@
+     "If it were a break," says Miss Farrow, "there would be nothing on the sounder at all, and the spot would be at zero. Look at it." She does not say this unkindly, but she does not say it warmly either. "There is a card in the Instrument Store. Try again."
++  farrow-nothing-wrong:
++    "There is nothing wrong with it yet," says Miss Farrow. "I believe they want you at the drum."
+   farrow-line-after:
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
+
+=== compile 22 — exit 0
+--- changed
+@@ -857,3 +857,2 @@
+ define condition line-aboard: the player has the messenger line or the messenger line is in the Joint Shop
+-define condition may-stop: named and line-aboard and the Constant Anne is steaming
+ define condition no-line-yet: named and not line-aboard
+--- compiler
+compose: Chord 4.5.0 — e027-cable-layer.story is gate-clean (--check: IR not emitted)
