@@ -309,6 +309,40 @@ define action testing
 - **Answer**: 2026-12-29, "yes, that reads right, record it".
 - **Read as**: any of a thing's own words may take a `while`, and there may be one for each situation: its description, its presence line, and its words for a trait's line. Each says when it applies. A description with no `while` stands alone, as now.
 
+## R30 — Where a vehicle is, without `otherwise`
+
+- **Asked**: 2026-12-29, session e84ed0, with the Phase 16 report.
+- **What comes of it today**: a `position` block says where a vehicle is by the state of things, and its last row must begin with `otherwise` (`analysis.position-no-otherwise`).
+- **Who decided it**: ADR-366 D5a, October 2026. R18 of today rules out a fallback of any wording.
+- **Proposed**: every row states its situation with `while`, and the `otherwise` row goes. When no row holds, the vehicle stays where it is.
+- **Answer**: 2026-12-29, to `the Well Top while the lever is lowered`: "nope: when the lever is raised: the Well Bottom".
+- **Read as**: the rows keep today's form, `when <condition>: <stop>`, and each states its situation in full. The `otherwise` row goes. That the vehicle stays where it is when no row holds was in the proposal, and his answer did not speak of it.
+
+## R31 — One direction, two places
+
+- **Asked**: 2026-12-29, session e84ed0, after R30, with a ferry whose `out` leads to the bank it is at.
+- **What comes of it today**: the second line is refused (`analysis.duplicate-exit`). Three stories wrote it.
+- **Who decided it**: ADR-360 D3a, 2026-10-08, for two exits written by mistake. `while` on an exit came later, in ADR-378.
+- **Answer**: 2026-12-29, "yes, both read right, record it".
+- **Read as**: a room may have several exits in one direction when each has its own `while`: `out to the Near Bank while the ferry rope is slack`, `out to the Far Bank while the ferry rope is hauled`. Two with no `while` stay an error.
+
+## R32 — Scenery in two regions
+
+- **Asked**: 2026-12-29, session e84ed0, after R31, with one sun `in the Camp and the Road`.
+- **What comes of it today**: a list may name rooms only (`analysis.backdrop-not-room`), and one region may stand alone. Five stories wrote two.
+- **Who decided it**: ADR-374 D2, 2026-10-15. Nothing was found there against a list of regions.
+- **Answer**: 2026-12-29, "yes, that reads right, record it".
+- **Read as**: the list on a piece of scenery may name regions, rooms, or both.
+
+## R33 — When a vehicle arrives
+
+- **Asked**: 2026-12-29, session e84ed0, after R32, with a ferry and `when the ferry arrives at the Island`.
+- **What comes of it today**: no line says it. `when the ferry moves` compiles and never runs, and `on every turn while the ferry is at the Island, once` speaks a turn late. Four stories wanted it.
+- **Who decided it**: nobody. ADR-366 gave vehicles `becomes under way`, and arriving was not taken up. This is an addition, not a trim.
+- **On the way**: "need new syntax", answered by showing the line by itself, in the ferry's block, in the island's block, and with a `while`.
+- **Answer**: 2026-12-29, "yes, that reads right, record it".
+- **Read as**: `when <vehicle> arrives at <place>` … `end when`, in the vehicle's block or the place's, with a `while` if the author wants one. It always names both, and runs on the turn of the arrival, after the platform's own line. Left to mend beside it: `when the ferry moves` should run for a vehicle, and a room's `after the player entering` when the player rides in (K48).
+
 ## Waiting
 
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).

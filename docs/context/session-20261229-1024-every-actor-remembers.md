@@ -10,11 +10,12 @@
 - Phase 13: examine the 12 forms for states and time, put the report in front of David, and get his answer to each of its questions.
 - Phase 14: examine the 16 forms for traits and actions, put the report in front of David, and get his answer to each of its questions.
 - Phase 15: examine the 19 forms for words, put the report in front of David, and get his answer to each of its questions.
+- Phase 16: examine the 27 forms for places, put the report in front of David, and get his answer to each of its questions.
 
 ## Phase Context
 - **Plan**: `docs/work/chord-elegance/plan.md`: examine Chord's syntax form by form and end in a proposed reduced syntax that keeps every feature.
-- **Phases executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large), and Phase 10, "Things and names — creating things, naming them, and putting them somewhere" (Large), and Phase 11, "Clauses and statements — how a story reacts to what happens" (Large), and Phase 12, "Conditions — how an author says what is true" (Large), and Phase 13, "States and time — how a thing changes and how time passes" (Large), and Phase 14, "Traits and actions — how a story adds verbs and shared behaviour" (Large), and Phase 15, "Words — where the story's text lives and how it varies" (Large). All seven DONE. Six of the ten areas are now examined.
-- **Tool calls used**: 342 for the session when this was written, over the seven phases (each has a budget of 400)
+- **Phases executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large), and Phase 10, "Things and names — creating things, naming them, and putting them somewhere" (Large), and Phase 11, "Clauses and statements — how a story reacts to what happens" (Large), and Phase 12, "Conditions — how an author says what is true" (Large), and Phase 13, "States and time — how a thing changes and how time passes" (Large), and Phase 14, "Traits and actions — how a story adds verbs and shared behaviour" (Large), and Phase 15, "Words — where the story's text lives and how it varies" (Large), and Phase 16, "Places — the map, the ways across it, and what carries the player" (Large). All eight DONE. Seven of the ten areas are now examined.
+- **Tool calls used**: 397 for the session when this was written, over the eight phases (each has a budget of 400)
 - **Phase outcome**: Completed under budget
 - **Out-of-scope changes**: the flips of Phases 11 and 15 reported one each:
   - `out of scope: docs/work/chord-elegance/examination/areas/things-and-names.md`. This is the Phase 10 report, changed to record David's rulings; it landed in ed2761c74.
@@ -96,6 +97,15 @@ Each document ends with its rules (10, 9 and 9), the guide's words where they di
 - **Noted as left to mend**: a marker that cannot be filled drops the whole line and says nothing; a `{name}` in prose prints its braces where the guide says it finds a phrasebook's text (six stories); a `while` on a phrase is not read when a statement speaks it (K31); a paragraph that begins with `end` hangs the compiler (K9); no guide page explains the presence phrases.
 - **Noted as missing, not proposed**: choosing by chance and never the same twice running (four stories), a thing's own answer in place of a line of the platform's, a number written as a word, the time of day, and a phrase inside another phrase (issue 303).
 
+### Phase 16: the seventh area report
+`examination/areas/places.md` covers 27 forms. The verdicts are 23 keep and 4 reword, with 0 merge and 0 cut. All four of its questions are answered (R30 to R33).
+- **Reword**: `position` (R30), `exit-while` (R31), `region` (R32) and `vehicle-asks` (R33).
+- Three probe stories are in `examination/probes/`: `pl-map`, `pl-carry` and `pl-sea`.
+- **`pl-map` exits 1 under `./sharpee test`**, and is meant to stay so for now. One derived rule test fails, because what a region says every turn is never printed (K8, which the report cites). Its recorded play passes and its quoted output matches. The other two exit 0.
+- **Noted as left to mend**: K8, which is the heaviest matter in the area; walking into the dark speaks of a grue (ten stories); a vehicle lists the player among its contents, does not describe the place it reaches, and refuses OUT; `when the ferry moves` compiles and never runs; K27, K48, K56 and K59.
+- **Noted as missing, not proposed**: an expanse in a region, scenery in an expanse, crossing an expanse on foot, and steering by a word the player typed.
+- **Used by no corpus story**, so gaps for Phase 21: deadly exits, deadly rooms, room groups, exit tables, landings, a vehicle placed by the state of things, and things that float.
+
 ### The plan changed
 David approved the four changes: "yes, change the plan, commit, then the first open trim" (R11).
 - D29 is new: every feature stays, and only the syntax is trimmed. Where an earlier decision differs, D29 holds.
@@ -156,23 +166,30 @@ These are rulings on the draft, and nothing is built. The answers are quoted in 
 - **R28**: a text names a value where it stands, `{the purse's pence}`, and in a trait by its own name, `{winds-needed}`. No word for its kind is needed. Passing a value with `with` stays for a text that needs it, with two joined by `and`. David called the session's first example for a trait, `It takes {its turns} turns.`, odd.
 - **R29**: any of a thing's own words may take a `while`, one for each situation: `phrase description while the wall mark is washed:`.
 
-### 9. Whose work this is
+### 9. Rulings on places (R30 to R33)
+These are rulings on the draft, and nothing is built. The answers are quoted in `examination/rulings.md`.
+- **R30**: every row of a vehicle's `position` block says when it holds, and the `otherwise` row goes. David put back today's row form in place of the session's: "nope: when the lever is raised: the Well Bottom". It would change ADR-366 D5a.
+- **R31**: a room may have several exits in one direction when each has its own `while`. Two with no `while` stay an error. It would change ADR-360 D3a.
+- **R32**: a piece of scenery may be in several regions, rooms, or both: `in the Camp and the Road`. It would change ADR-374 D2.
+- **R33**: `when the ferry arrives at the Island` is added, in the vehicle's block or the place's. It runs on the turn of the arrival, after the platform's own line. This is an addition and not a trim. David: "need new syntax".
+
+### 10. Whose work this is
 David, today: "Claude is a code gen tool, but not a designer or author of anything". It is a standing rule: no commit carries a Claude co-author line. The designs and rulings here are David's; the session's part is drafts, checks and proposals. ed2761c74 was amended to take the lines out. b0da2b65a and 8c840f757 still have one, and neither is pushed.
 
-### 10. Two of the session's own proposals were mistakes
+### 11. Two of the session's own proposals were mistakes
 - It proposed cutting `opens when unlocked`, which ADR-392 D4 decided and which is built. David: "that question is very concerning - that was an older design decision fully implemented".
 - It asked what `unlisted` should mean without telling him that ADR-369 had settled it.
 
 Look up the decision behind a form before proposing to change it. D29 now requires that.
 
-### 11. The three sets have modules of their own
+### 12. The three sets have modules of their own
 They are in `matrix-conditions.mjs`, `matrix-names.mjs` and `matrix-values.mjs`, with the table writing they share in `matrix-sheet.mjs`. Their tests are in `matrix-sets.test.mjs`. The plan's deliverable put the fixtures in `matrix.test.mjs`; the phase's Files line was extended to name the new files, and its Demonstrated line says where the tests are.
 
 ## Next Phase
-- **Phase 16**: "Places — the map, the ways across it, and what carries the player": rooms, exits, doors, passages, regions and room groups, and vehicles, expanses and sailing. CURRENT, and not started.
+- **Phase 17**: "Talking — how the player and the people talk": topics, greetings, exchanges, conversations, and who speaks when. CURRENT, and not started.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: met. Phases 6 to 9 are DONE, and David has been shown the Phase 15 report.
-- **Start from**: the map of forms for `places`, and the decision behind each form before any change to it is proposed (D29). All but regions were hardly tried by the first survey.
+- **Entry state**: met. Phases 6 to 9 are DONE, and David has been shown the Phase 16 report.
+- **Start from**: the map of forms for `talking`, the matters listed under the phase in the plan, and the decision behind each form before any change to it is proposed (D29).
 
 **Waiting on David**:
 - Whether Phase 11 of the paused plan, `docs/work/every-actor-remembers/plan.md`, is finished before the examination goes on (D20).
@@ -181,7 +198,7 @@ They are in `matrix-conditions.mjs`, `matrix-names.mjs` and `matrix-values.mjs`,
 ## Open Items
 
 ### Short Term
-- None filed. The plan files no GitHub issue before Phase 28, and then only what David says to file. The faults above are in the three rules documents, the Phase 10 to 15 reports and `examination/matrix/*-causes.json` until then.
+- None filed. The plan files no GitHub issue before Phase 28, and then only what David says to file. The faults above are in the three rules documents, the Phase 10 to 16 reports and `examination/matrix/*-causes.json` until then.
 
 ### Long Term
 - None filed. Two issues already open are about faults this phase met again: 769 (a `while` on `define phrase` is ignored by a `phrase` statement) and 771 (trait fields). Issue 771 already records two of the faults listed above: a passed value read when the text is printed, and a second `with` on a trait line that is lost. The names and values documents now cite issues 771 and 242 (changed after the first write of this summary); the faults are new to the friction entries only. Its account of the second `with`, dropped without a word, differs from `values.md`, which has it refused or failing in play.
@@ -207,27 +224,32 @@ All under `docs/work/chord-elegance/`:
 - `examination/probes/tr-*/` - new, two probe stories with their scripts and trees
 - `examination/areas/words.md` - new, the Phase 15 report
 - `examination/probes/wd-*/` - new, two probe stories with their scripts and trees
-- `examination/rulings.md` - R4 to R29
+- `examination/areas/places.md` - new, the Phase 16 report
+- `examination/probes/pl-*/` - new, three probe stories with their scripts and trees
+- `examination/rulings.md` - R4 to R33
 - `examination/README.md` - the new tables and commands, and D29
-- `plan.md` - Phases 9 to 15 DONE, Phase 16 CURRENT, D29 with David's order, D27, Phases 20 to 22, 24 and 26
+- `plan.md` - Phases 9 to 16 DONE, Phase 17 CURRENT, D29 with David's order, D27, Phases 20 to 22, 24 and 26
 
-The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change landed in 8c840f757. R12 to R14 and the changes they made to the Phase 10 report landed in ed2761c74. The Phase 11 report, its four probes, R15 and R16 landed in 1009643e6. The Phase 12 report, its two probes, and R17 to R20 landed in aa58f5207. The Phase 13 report, its two probes, R21 to R24 and the plan's changes landed in e5f451bfa. The Phase 14 report, its two probes, R25 and R26, and the changes they made to the Phase 11 report and the plan landed in ef9544dc3. The Phase 15 report, its two probes, R27 to R29, and the changes to the Phase 11 report and the plan are staged by the next commit.
+The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change landed in 8c840f757. R12 to R14 and the changes they made to the Phase 10 report landed in ed2761c74. The Phase 11 report, its four probes, R15 and R16 landed in 1009643e6. The Phase 12 report, its two probes, and R17 to R20 landed in aa58f5207. The Phase 13 report, its two probes, R21 to R24 and the plan's changes landed in e5f451bfa. The Phase 14 report, its two probes, R25 and R26, and the changes they made to the Phase 11 report and the plan landed in ef9544dc3. The Phase 15 report, its two probes, R27 to R29, and the changes to the Phase 11 report and the plan landed in 22f6f2ae8. The Phase 16 report, its three probes, R30 to R33 and the plan's changes are staged by the next commit.
 
 ## Notes
 
 **Not run**: the platform's test suites. Nothing in `packages/` or `website/` changed.
 
-**Points the rulings leave open**, found when this summary was written:
+**Points the rulings leave open**, found when this summary was written or revised:
 - R25 keeps a clause with one thing in it as it is. So it does not say whether `on the player pouring` in the bowl's block still answers POUR JAR INTO BOWL, which is the case David found unclear.
 - R25 does not say which thing answers when both have a clause that fits, nor how a trait's clause names its owner.
 - R28 does not say what `{winds-needed}` prints when a phrase has the same name as the value. The guide already uses `{weather}` for a phrase.
 - R29 does not say which words are printed when two situations hold at once (R18 has the first from the top for clauses), nor whether a trait's own line is printed when none of the thing's situations holds.
+- R30 does not say where a vehicle is at the start when no row holds, nor which row wins when two hold. That it stays where it is when no row holds was the session's proposal; David's answer corrected the row's form and did not mention it.
+- R31 does not say what happens when two of the conditions hold at once, nor whether one exit with a `while` may stand beside one without. It also needs `while` on an exit through a door, which does not compile today (issue 1022).
+- R33 does not say whether it runs for a vehicle that is at the place when the story begins.
 
 **Limit of the search for "new"**: a fault is marked new when no friction entry was found that logs it. Another may describe it in other words.
 
-**Session duration**: about 40 minutes to the second checkpoint at 11:03; the third was at 17:53, the fourth at 18:09, the fifth at 18:38, the sixth at 19:01, the seventh at 19:22 and this one at 19:38
+**Session duration**: about 40 minutes to the second checkpoint at 11:03; the third was at 17:53, the fourth at 18:09, the fifth at 18:38, the sixth at 19:01, the seventh at 19:22, the eighth at 19:38 and this one at 19:58
 
-**Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables. Phases 10 to 15 used those tables, the census and eighteen probes.
+**Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables. Phases 10 to 16 used those tables, the census and twenty-one probes.
 
 ---
 
@@ -239,17 +261,17 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: b0da2b65a (Phase 9), 8c840f757 (Phase 10 and the plan change), ed2761c74 (R12 to R14), 1009643e6 (Phase 11), aa58f5207 (Phase 12), e5f451bfa (Phase 13), ef9544dc3 (Phase 14) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
+- **Commits**: b0da2b65a (Phase 9), 8c840f757 (Phase 10 and the plan change), ed2761c74 (R12 to R14), 1009643e6 (Phase 11), aa58f5207 (Phase 12), e5f451bfa (Phase 13), ef9544dc3 (Phase 14), 22f6f2ae8 (Phase 15) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
 
 ## Dependency/Prerequisite Check
 
-- **Prerequisites met**: Phase 8's `tools/matrix.mjs`, and the K-numbers and friction entries the causes are matched to; for Phases 10 to 15, the map of forms and the tables of Phases 8 and 9
+- **Prerequisites met**: Phase 8's `tools/matrix.mjs`, and the K-numbers and friction entries the causes are matched to; for Phases 10 to 16, the map of forms and the tables of Phases 8 and 9
 - **Prerequisites discovered**: the decision record behind each form has to be read before a change to it is proposed (D29)
 
 ## Architectural Decisions
 
 - No ADR was written or changed.
-- R4 and R5 would change ADR-242 and ADR-409, R12 would change ADR-369 D3, R14 would change the bracketed list that came with ADR-215, R15 would change ADR-372 D1 and R16 would change ADR-394 D9, and R17 to R20 would change the grammar-log rows for `must`, `refuse when` and story actions, R22 would change ADR-325 D3, and R24 the ruling of 2026-07-11 on state names (D9), and R25 the way ADR-372 D1 writes the other thing, and R27 the comma list of ADR-368, but only in a later plan that builds them. All stand until then.
+- R4 and R5 would change ADR-242 and ADR-409, R12 would change ADR-369 D3, R14 would change the bracketed list that came with ADR-215, R15 would change ADR-372 D1 and R16 would change ADR-394 D9, and R17 to R20 would change the grammar-log rows for `must`, `refuse when` and story actions, R22 would change ADR-325 D3, and R24 the ruling of 2026-07-11 on state names (D9), and R25 the way ADR-372 D1 writes the other thing, and R27 the comma list of ADR-368, and R30 would change ADR-366 D5a, R31 ADR-360 D3a and R32 ADR-374 D2, but only in a later plan that builds them. All stand until then.
 - ADR-327 D10, ADR-369 (on `unlisted`) and ADR-392 D4 were confirmed.
 
 ## Mutation Audit
@@ -261,7 +283,7 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 ## Test Coverage Delta
 
 - Tests added: 9 (counted in `matrix-sets.test.mjs`)
-- Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, run again 2026-12-29 19:38, after the last change to the tools at 10:39)
+- Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, run again 2026-12-29 19:57, after the last change to the tools at 10:39)
 - Citations: `evidence.mjs` on `examination/rules`, 5 documents, 95 citations, 0 problems, 2026-12-29 10:42
 - Phase 10 report: `forms.mjs --coverage things-and-names`, 41 forms, 0 problems; `evidence.mjs`, 33 source citations, 48 probe citations, 6 probes played, 0 problems; run again 2026-12-29 17:53 after R12 to R14 were folded in, with the same counts
 - Phase 11 report: `forms.mjs --coverage clauses-and-statements`, 27 forms, 0 problems; `evidence.mjs`, 24 source citations, 27 probe citations, 4 probes played, 0 problems; run 2026-12-29 18:08
@@ -271,6 +293,8 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 - Phase 14 report: `forms.mjs --coverage traits-and-actions`, 16 forms, 0 problems; `evidence.mjs`, 8 source citations, 17 probe citations, 2 probes played, 0 problems; run 2026-12-29 19:22
 - Phase 11 report again, after R27: `evidence.mjs`, the same counts, 0 problems; run 2026-12-29 19:37
 - Phase 15 report: `forms.mjs --coverage words`, 19 forms, 0 problems; `evidence.mjs`, 12 source citations, 21 probe citations, 2 probes played, 0 problems; run 2026-12-29 19:37
+- Phase 16 report: `forms.mjs --coverage places`, 27 forms, 0 problems; `evidence.mjs`, 19 source citations, 23 probe citations, 3 probes played, 0 problems; run 2026-12-29 19:57
+- Phase 16 probes under `./sharpee test`, run 2026-12-29 about 19:58: `pl-map` exit 1 (1 derived failure, K8), `pl-carry` exit 0, `pl-sea` exit 0
 - Known untested areas: the writing of results files by the `--set` runs
 
 ---
@@ -290,6 +314,8 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 **Progressive update**: checkpoint 2026-12-29 19:22 — Phase 14 done, R25 and R26 recorded, the Phase 11 report now 24 keep and 3 reword, Phase 15 not started
 
 **Progressive update**: checkpoint 2026-12-29 19:38 — Phase 15 done, R27 to R29 recorded, Phase 16 not started
+
+**Progressive update**: checkpoint 2026-12-29 19:58 — Phase 16 done, R30 to R33 recorded, Phase 17 not started
 
 ## Activity Log (auto-captured)
 ```

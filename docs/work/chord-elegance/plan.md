@@ -682,8 +682,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/places.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `places`. The report is in `docs/work/chord-elegance/examination/areas/places.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage places` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/places.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage places` listed every form with its verdict and ended "27 forms in places. 0 problems": 23 kept, and 4 with something to put to David (since settled by R30 to R33). `evidence.mjs` on the report gave "1 documents, 19 source citations, 23 probe citations, 3 probes played. 0 problems". Three probes were written, which take in six of the seven forms no corpus story uses; deadly rooms were not played. The report was put in front of David at the end of the phase, with the first question (R30). [verified: `forms.mjs --coverage places` 27 forms, 0 problems, and `evidence.mjs` on the report 19 source citations, 23 probe citations, 3 probes played, 0 problems, both run again 2026-12-29 19:57]
+- **Status**: DONE
 
 ### Phase 17: Talking — how the player and the people talk
 - **Tier**: Large
@@ -701,7 +701,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `talking`. The report is in `docs/work/chord-elegance/examination/areas/talking.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage talking` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/talking.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 18: A person's inner life — what a person is like, and what moves them
 - **Tier**: Large
@@ -799,7 +799,7 @@ From Phase 6 on (D20):
 - **Deliverable**: `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` (new) and `docs/work/chord-elegance/examination/reduced/reduced-syntax.md` (new):
   - The grammar draft is complete, in the notation of `packages/chord/chord.ebnf`. Each production carries a comment naming the verdict or ruling it comes from.
   - The account of it holds:
-    - every change from 4.5.0, form by form: what goes, what merges into what, what is reworded, and what David's rulings add (a named `states` line, a stage's length, asking a machine its state, an action's default responses, an indented route), each with its area verdict and David's ruling;
+    - every change from 4.5.0, form by form: what goes, what merges into what, what is reworded, and what David's rulings add (a named `states` line, a stage's length, asking a machine its state, an action's default responses, an indented route, a value named in a text, a thing's own words for each situation, several exits in one direction, scenery in several regions, a vehicle's arrival), each with its area verdict and David's ruling;
     - a worked example for each change: the 4.5.0 block from a corpus or repository story, and the same block in the draft, saying turn by turn whatever would play differently;
     - for each change that reverses a recorded decision, the ADR or grammar-log row it reverses;
     - for each change, how an existing story would move to it: by a rule a tool could apply, or by hand (ADR-210);
