@@ -499,3 +499,43 @@ p='docs/c
 [01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-words/wd-words.tests/3ri129n3.json
 [01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-words/wd-words.tests/manifest.json
 ```
+
+## Activity Log (auto-captured)
+```
+[01:28:03] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[01:28:03] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/words.md
+[01:28:25] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[01:39:29] GIT: Git operation — cd /Users/david/repos/sharpee; { echo docs/context/session-20261229-1024-every-a
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-carry/pl-carry.play
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-carry/pl-carry.story
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-carry/pl-carry.tests/3ri129n3.json
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-carry/pl-carry.tests/manifest.json
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-map/pl-map.play
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-map/pl-map.story
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-map/pl-map.tests/3ri129n3.json
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-map/pl-map.tests/manifest.json
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-sea/pl-sea.play
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-sea/pl-sea.story
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-sea/pl-sea.tests/3ri129n3.json
+[01:39:52] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pl-sea/pl-sea.tests/manifest.json
+[01:41:38] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/places.md
+[01:42:03] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[01:42:03] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[01:58:08] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[01:58:53] EDIT: File edited — docs/context/session-20261229-1024-every-actor-remembers.md
+[01:58:58] GIT: Git operation — git status --porcelain --untracked-files=all | cut -c4- > .commit-files && cat >
+[01:59:28] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tk-asking/tk-asking.play
+[01:59:28] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tk-asking/tk-asking.story
+[01:59:28] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tk-asking/tk-asking.tests/3ri129n3.json
+[01:59:28] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tk-asking/tk-asking.tests/manifest.json
+[01:59:28] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tk-pieces/tk-pieces.play
+[01:59:28] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tk-pieces/tk-pieces.story
+[01:59:28] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tk-pieces/tk-pieces.tests/3ri129n3.json
+[01:59:28] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tk-pieces/tk-pieces.tests/manifest.json
+[02:00:40] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/talking.md
+[02:00:58] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[02:00:58] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[02:03:56] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[02:05:26] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh && echo "--- trailer check (betw
+[02:05:30] GIT: Git operation — git push origin every-actor-remembers; git status; git log -1 --format='%H'
+```

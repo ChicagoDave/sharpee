@@ -345,13 +345,38 @@ define action testing
 
 ## R34 — A question asked only when it matters
 
-- **Asked**: 2026-12-29, session e84ed0, with the Phase 17 report. No answer yet.
+- **Asked**: 2026-12-29, session e84ed0, with the Phase 17 report, and again in session 1e9363 with code from `e004` and `e037`.
 - **What comes of it today**: `then asks <key>` takes no `when` (`parse.then-exchange`) and cannot stand in a clause (`parse.then-context`). 17 stories wanted the first and four the second. Inside `select` or `first time` it compiles and then fails in play (K24).
 - **Who decided it**: ADR-320 brought `then asks` in August 2026. Nothing was found there against a `when`.
-- **Proposed**: `then asks the-supper when Alf is hungry`, and `then asks` in a clause of the person's own.
+- **Proposed at first**: `then asks a-favour when wardrobe-in-the-way`, and `then asks for-what` in a clause of the person's own.
+- **On the way**: 2026-12-29, "this breaks my coding rule: then asks". It is the rule given on the way to the ruling on clauses, "too much like if-then-else and we don't do that in Chord". The line was put again with the person's name first, as other lines name who acts (ADR-329).
+- **Answer**: 2026-12-29, "yes, both read right, record it", to `Alf asks a-favour when wardrobe-in-the-way`, in a topic row and in a person's own clause.
+- **Read as**: `<person> asks <question>` puts the question, and takes a `when`. It may stand in a row of talk or in a clause of that person's own. `then asks` goes, and no line of Chord starts with `then`. `then invites`, the softer form, which no story uses, becomes `<person> invites <question>`; he was told so, and his answer did not speak of it. Left to mend beside it: the question inside `select` or `first time` (K24). A ruling on the draft: nothing is built, and ADR-320 stands until the plan that builds it.
+
+## R35 — A piece of a tale that waits to be asked for
+
+- **Asked**: 2026-12-29, session 1e9363, after R34, with the gardener machine of `e019`.
+- **What comes of it today**: a tale moves on by itself, so `wait` brings the next piece as `go on` does. No condition holds a piece until the player asks. Eleven stories wanted it.
+- **Who decided it**: ADR-320 D14, 2026-08-17, from David's requirement that a person carries a tale forward: "Either side can move the conversation; neither must." This is an addition, not a trim.
+- **Answer**: 2026-12-29, "yes, that reads right, record it".
+- **Read as**: `beat, when asked:` holds a piece until the player says `go on` or one of its fellows, or asks about the tale's subject again. A plain `beat:` still comes by itself, and one tale may have both. The conclusion follows by itself after the last piece, as shown to him. Nothing is built.
+
+## R36 — Being told, as against being asked
+
+- **Asked**: 2026-12-29, session 1e9363, after R35, with the Professor and the swallow of `e016`.
+- **What comes of it today**: a topic row begins with `about` and answers ASK and TELL alike. Seven stories wanted them apart.
+- **Who decided it**: ADR-239 D1, 2026-07-18, which left rows for one verb to "a future ratchet conversation, not designed here". This is an addition, not a trim.
+- **Answer**: 2026-12-29, "yes, both read right, record it".
+- **Read as**: `told about "the swallow":` answers TELL, `asked about "the swallow":` answers ASK, and `about` answers both, as now. One subject may have a `told about` row and an `asked about` row. Nothing is built.
+
+## R37 — One situation for all of a person's topics
+
+- **Asked**: 2026-12-29, session 1e9363, after R36, with Mr Lusk of `e004`, who will not talk while he is selling.
+- **What comes of it today**: a topic row that matches answers first, and a clause on asking is never reached (K23). Eight stories copied one condition on to every row. `e002`, `e010` and `e028` have the clause.
+- **Who decided it**: David, 2026-07-18 (ADR-239 D5): a row that matches "fully owns the response", and the clause with no filter answers only what no row matches. This narrows it.
+- **Answer**: 2026-12-29, "yes, it should come first, record it".
+- **Read as**: `on the player asking, telling while <situation>` with a `refuse` under it is read before the person's topics. A clause with no `while` still answers only what no row matches. No word is added; the form is R18's. Nothing is built, and ADR-239 D5 stands until the plan that builds it.
 
 ## Waiting
 
-- A question asked only when it matters (R34).
-- Then: a piece of a tale that waits to be asked for; being told, as against being asked; one situation for all of a person's topics.
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).
