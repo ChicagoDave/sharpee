@@ -343,6 +343,15 @@ define action testing
 - **Answer**: 2026-12-29, "yes, that reads right, record it".
 - **Read as**: `when <vehicle> arrives at <place>` … `end when`, in the vehicle's block or the place's, with a `while` if the author wants one. It always names both, and runs on the turn of the arrival, after the platform's own line. Left to mend beside it: `when the ferry moves` should run for a vehicle, and a room's `after the player entering` when the player rides in (K48).
 
+## R34 — A question asked only when it matters
+
+- **Asked**: 2026-12-29, session e84ed0, with the Phase 17 report. No answer yet.
+- **What comes of it today**: `then asks <key>` takes no `when` (`parse.then-exchange`) and cannot stand in a clause (`parse.then-context`). 17 stories wanted the first and four the second. Inside `select` or `first time` it compiles and then fails in play (K24).
+- **Who decided it**: ADR-320 brought `then asks` in August 2026. Nothing was found there against a `when`.
+- **Proposed**: `then asks the-supper when Alf is hungry`, and `then asks` in a clause of the person's own.
+
 ## Waiting
 
+- A question asked only when it matters (R34).
+- Then: a piece of a tale that waits to be asked for; being told, as against being asked; one situation for all of a person's topics.
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).

@@ -700,8 +700,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/talking.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `talking`. The report is in `docs/work/chord-elegance/examination/areas/talking.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage talking` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/talking.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage talking` listed every form with its verdict and ended "15 forms in talking. 0 problems": 12 kept, and 3 with something to put to David. `evidence.mjs` on the report gave "1 documents, 14 source citations, 19 probe citations, 2 probes played. 0 problems". Two probes were written. The report was put in front of David at the end of the phase, with the first question (R34). [verified: `forms.mjs --coverage talking` 15 forms, 0 problems, and `evidence.mjs` on the report 14 source citations, 18 probe citations, 2 probes played, 0 problems, both run again 2026-12-29 20:02]
+- **Status**: DONE
 
 ### Phase 18: A person's inner life — what a person is like, and what moves them
 - **Tier**: Large
@@ -719,7 +719,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `inner-life`. The report is in `docs/work/chord-elegance/examination/areas/inner-life.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage inner-life` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/inner-life.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 19: The story as a whole — its header, its files, and what frames it
 - **Tier**: Large
