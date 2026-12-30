@@ -1,0 +1,38 @@
+## The passing of the day: the stakes, and the evening boat.
+
+define sequence the stakes go in
+  at turn 18
+    change Turtle Beach to staked
+    move the turtle stakes to Turtle Beach
+    show image turtle-stakes in turtle-layer
+    phrase staking-seen when the player is in Turtle Beach
+  50 turns later
+    change Canoe Beach to staked
+    move the canoe stakes to Canoe Beach
+    show image canoe-stakes in canoe-layer
+    phrase staking-seen when the player is in Canoe Beach
+  40 turns later
+    change Breadfruit Beach to staked
+    move the breadfruit stakes to Breadfruit Beach
+    show image breadfruit-stakes in breadfruit-layer
+    phrase staking-seen when the player is in Breadfruit Beach
+end sequence
+
+define sequence the evening boat
+  at turn 170
+    phrase boat-sighted
+  40 turns later
+    phrase boat-ties-up
+  30 turns later
+    lose boat-sails
+end sequence
+
+define phrases en-US
+  staking-seen:
+    Two men from the mainland come down with a bundle of red-topped stakes and knock them in across the sand. They are very polite about it.
+  boat-sighted:
+    Far out, a boat hoots. The evening boat is in sight.
+  boat-ties-up:
+    A bell rings down at the wharf. The evening boat is tying up.
+  boat-sails:
+    The evening boat casts off, with a leather folder in the purser's safe. By the time everybody knows, everybody knows too late.

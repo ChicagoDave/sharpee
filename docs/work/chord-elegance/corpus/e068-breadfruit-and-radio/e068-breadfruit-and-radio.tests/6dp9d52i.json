@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "take conch",
+      "id": "5nx0fnkh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tape",
+      "id": "45mhvwat",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put conch on second peg",
+      "id": "4kcldt4x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put tape on first peg",
+      "id": "19pvjmcz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody has stopped to listen"
+        ]
+      },
+      "command": "broadcast",
+      "id": "5ek985s3",
+      "type": "turn"
+    }
+  ],
+  "id": "6dp9d52i",
+  "ordinal": 2,
+  "parent": "4kemg1oa"
+}

@@ -1,0 +1,23 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Come on, then"
+        ]
+      },
+      "command": "answer",
+      "id": "3ggqnnx6",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5zz76ejn",
+  "ordinal": 0,
+  "parent": "4jedyvvc"
+}

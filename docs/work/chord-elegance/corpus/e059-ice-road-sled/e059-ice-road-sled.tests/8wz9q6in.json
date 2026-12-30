@@ -1,0 +1,33 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "with nothing in front of it"
+        ]
+      },
+      "command": "east",
+      "id": "44p169ih",
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "4tdj043q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "the sled sits on the ground"
+        ]
+      },
+      "command": "west",
+      "id": "66mrkhlc",
+      "type": "turn"
+    }
+  ],
+  "id": "8wz9q6in",
+  "ordinal": 2,
+  "parent": "20hzwzyq"
+}

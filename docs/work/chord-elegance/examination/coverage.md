@@ -1,6 +1,6 @@
 # A story and a turn for every feature
 
-Every feature in force in [the ledger](feature-ledger.md), with the corpus story that uses it, the line, and the turn where a player can see it work. A feature with no such turn is on one of the two lists at the end, with the story of Phase 21 that is to show it.
+Every feature in force in [the ledger](feature-ledger.md), with the corpus story that uses it, the line, and the turn where a player can see it work. A feature with no such turn is on one of the two lists at the end, with the story that was written to show it and what was found.
 
 `node docs/work/chord-elegance/tools/coverage.mjs` checks this file. It plays the stories again from their stored test trees, and finds:
 
@@ -9,7 +9,9 @@ Every feature in force in [the ledger](feature-ledger.md), with the corpus story
 - a cited turn that does not print what is quoted;
 - a feature listed as used by no story when one uses it.
 
-It does not check that the cited line is what made the turn print those words. That was read by eye, row by row, on 2026-12-30.
+It does not check that the cited line is what made the turn print those words. That was read by eye, row by row, on 2026-12-30. For the rows of the five stories written in Phase 21, nearly every form was also taken out of a copy of the story, and the words or the values sent to the page changed. Not tested that way: the `is breaking` line of L208, and the numbered rooms of L74.
+
+Six of those rows are shown only in part. The part with no effect is a fault, listed in [the tally](../tallies/coverage-stories.md): `template` (L3), `protects` and `except to protect` (L206), `honor` (L207), `burdened by` (L208), every personality word tried but `remorseful` (L197), and `deflect to`, which prints what a plain `phrase` would (L194).
 
 Files are named from `docs/work/chord-elegance/corpus/`. A turn is named by what the player types, and `(opening)` is what is printed before the first command. Where the turn is `none`, the feature prints nothing by design, and the last column says how else it is seen. One turn may show several features, and one feature may be used in many stories: the row gives one place, not the best or the only one.
 
@@ -22,6 +24,9 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 | Row | Feature | Story and line | Turn | What it prints |
 |---|---|---|---|---|
 | L1 | The story header | `e001-surveyors-chest/e001-surveyors-chest.story:1` | `(opening)` | `The Surveyor's Chest` |
+| L3 | Settings for the built game | `e068-breadfruit-and-radio/e068-breadfruit-and-radio.story:9` | none | The page shows it. A published copy opens in the `paper` theme, and one without the line opens in `classic`. The `template` line beside it is ignored by the build, which is a fault. |
+| L4 | Publishing the source | `e068-breadfruit-and-radio/e068-breadfruit-and-radio.story:11` | none | The published game holds the story and its imported files. A copy without the line holds neither. |
+| L226 | What a new test claims | `e068-breadfruit-and-radio/e068-breadfruit-and-radio.story:12` | none | A recorded test shows it. With the line, a recorded `look` claims the room's description. Without it, the recording claims nothing. |
 | L5 | The prologue | `e001-surveyors-chest/e001-surveyors-chest.story:9` | `(opening)` | `The Skelder reservoir drowned the village of Nether Skelder in 1923.` |
 | L6 | Setting the world up before play | `e002-paper-trail-of-aunt-ida/e002-paper-trail-of-aunt-ida.story:53` | `wait` | `Silas's chin sinks into his cardigan. He is asleep.` |
 | L7 | The order of the opening | `e038-the-weather-guild/e038-the-weather-guild.story:31` | `(opening)` | `call the storm back and see it sent on. The Weather Guild` |
@@ -61,7 +66,9 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 | L38 | Containers and surfaces, and how much they hold | `e018-airless/e018-airless.story:780` | `put plate on hole` | `There's no space on the hole.` |
 | L40 | Containers that show what is inside | `e005-cartographers-children/e005-cartographers-children.story:609` | `north` | `In the shop frame you see a green piece.` |
 | L41 | Holders whose contents are not listed | `e031-taxi-in-the-rain/e031-taxi-in-the-rain.story:849` | none | The word leaves something out: whoever has it is not named in the list of who is there. |
+| L42 | People whose things are in reach | `e072-ghost-of-the-galleon/e072-ghost-of-the-galleon.story:543` | `take glass from wat` | `You take the half-hour glass from Wat Penrose.` |
 | L43 | Things that open and lock | `e004-auction-lot-forty/e004-auction-lot-forty.story:877` | `unlock drawer with key` | `You unlock the desk drawer with the brass key.` |
+| L44 | Things that open or close themselves | `e053-snow-school/e053-snow-school.story:1086` | `unlock lock with key` | `and it swings open.` |
 | L45 | Things to wear | `e001-surveyors-chest/e001-surveyors-chest.story:139` | `wear coat` | `You put on the Water Board coat.` |
 | L46 | Food and drink | `e012-death-on-the-night-shift/ground-floor.chord:37` | `eat sandwich` | `You eat the bacon sandwich.` |
 | L47 | Things to read | `e003-desert-caravan-cache/e003-desert-caravan-cache.story:834` | `read slip` | `The paper slip reads: Of the nine, the tallest.` |
@@ -73,6 +80,9 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 | L53 | Things fixed to others | `e004-auction-lot-forty/e004-auction-lot-forty.story:877` | `pull drawer` | `You pull the desk drawer free of the plain desk.` |
 | L54 | Things that break | `e017-feather-and-scale/regions/wrongs.chord:81` | `break seal` | `The clay seal breaks!` |
 | L55 | Lamps | `e009-glasshouse-nine/e009-glasshouse-nine.story:139` | `turn on torch` | `The torch switches on, banishing the darkness.` |
+| L56 | Things that smell or sound | `e053-snow-school/e053-snow-school.story:992` | `smell` | `You smell food nearby.` |
+| L57 | People who see in the dark | `e053-snow-school/e053-snow-school.story:742` | `call amos` | `walk straight to where the matches lie, in the pitch dark` |
+| L58 | Fighting | `e072-ghost-of-the-galleon/e072-ghost-of-the-galleon.story:744` | `attack vane` | `You land a solid blow on Sergeant Vane` |
 | L59 | Guards, wanderers and followers | `e017-feather-and-scale/regions/wrongs.chord:205` | `north` | `The clay servant follows you.` |
 
 ### Rooms, exits and regions
@@ -81,14 +91,19 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 |---|---|---|---|---|
 | L60 | Exits | `e001-surveyors-chest/e001-surveyors-chest.story:176` | `down` | `The old road drops over the edge of the bowl` |
 | L61 | In and out as directions | `e012-death-on-the-night-shift/ground-floor.chord:26` | `in` | `The cab smells of diesel and yesterday's bread.` |
+| L62 | One-way exits | `e059-ice-road-sled/e059-ice-road-sled.story:438` | `north` | `There is no road that way.` |
 | L63 | All of a room's exits on one line | `e005-cartographers-children/e005-cartographers-children.story:468` | `up` | `A landing with a fish carved in the wall.` |
 | L64 | Blocked exits | `e001-surveyors-chest/e001-surveyors-chest.story:152` | `north` | `The valve house is locked, and the humming inside it does not stop for you.` |
 | L65 | Exits that come and go | `e014-the-false-door/e014-the-false-door.story:555` | `west` | `The innermost room.` |
+| L66 | Deadly exits and rooms | `e059-ice-road-sled/e059-ice-road-sled.story:407` | `south` | `then you are in black water with the light going up away from you` |
 | L67 | Exits named by a command | `e024-chronometer/e024-chronometer.story:302` | `over the side` | `Ship's Side The Lodestar's side goes up like a wall` |
 | L69 | Doors | `e005-cartographers-children/e005-cartographers-children.story:114` | `west` | `Blocks of pale stone stand about` |
 | L70 | Things pushed from room to room | `e042-elevator-inspector/e042-elevator-inspector.story:239` | `push trolley north` | `You push the trolley north. Lobby` |
 | L71 | Regions | `e001-surveyors-chest/e001-surveyors-chest.story:44` | `east` | `A slate slides off something, a long way away` |
 | L73 | Entering and leaving a region | `e005-cartographers-children/e005-cartographers-children.story:441` | `south` | `The stair lets you out into the court, where it began.` |
+| L74 | Many rooms alike | `e059-ice-road-sled/e059-ice-road-sled.story:388` | `south` | `White ice, flat as a table` |
+| L75 | A table of exits | `e059-ice-road-sled/e059-ice-road-sled.story:396` | `east` | `Stretch 4` |
+| L76 | Landing in a region | `e059-ice-road-sled/e059-ice-road-sled.story:385` | `look` | `Stretch 1` |
 | L77 | A room's heading | `e010-snowbound-chess-club/e010-snowbound-chess-club.story:719` | `down` | `The Foot of the Stair` |
 | L78 | A different description on the first visit | `e001-surveyors-chest/e001-surveyors-chest.story:88` | `(opening)` | `The bus leaves you at the overlook` |
 | L79 | Dark rooms | `e009-glasshouse-nine/e009-glasshouse-nine.story:454` | `down` | `It is pitch dark down here.` |
@@ -98,6 +113,7 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 | Row | Feature | Story and line | Turn | What it prints |
 |---|---|---|---|---|
 | L80 | Vehicles | `e003-desert-caravan-cache/e003-desert-caravan-cache.story:716` | `wait` | `The riding camel arrives at the Old Woman Tree.` |
+| L81 | A vehicle placed by the state of things | `e072-ghost-of-the-galleon/e072-ghost-of-the-galleon.story:491` | `pull cord` | `The diving bell arrives at the After Hatch.` |
 | L82 | Starting, stopping and sending a vehicle | `e026-whale-road/e026-whale-road.story:768` | `call ahead` | `The Sea-Hind arrives at the Tooth Channel.` |
 | L83 | Asking where a vehicle is | `e024-chronometer/e024-chronometer.story:1174` | `exit` | `There is nothing out there to step onto.` |
 | L84 | Vehicles with rooms inside, and rooms that admit vehicles | `e033-parade-day-gridlock/e033-parade-day-gridlock.story:192` | `west` | `Striped awnings, wet stone, and long tables of fish` |
@@ -127,9 +143,11 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 | L107 | The first time, the second time | `e007-dinner-at-harrow-lock/e007-dinner-at-harrow-lock.story:258` | `ask amory about edmund` | `"Poor fellow. A faint, I expect` |
 | L108 | Doing something to each of a set | `e012-death-on-the-night-shift/e012-death-on-the-night-shift.story:91` | `examine docket` | `There is a tick against` |
 | L109 | Moving a thing | `e001-surveyors-chest/e001-surveyors-chest.story:24` | `w` | `Desmond Pike strolls after you` |
+| L110 | A random room next door | `e053-snow-school/e053-snow-school.story:29` | `wait` | `Small boots hammer out through the south doorway` |
 | L111 | Taking a thing out of the game | `e008-the-understudy/e008-the-understudy.story:941` | `give coffee to archie` | `Archie drinks it down in one` |
 | L112 | Changing a state | `e003-desert-caravan-cache/e003-desert-caravan-cache.story:54` | `east` | `The sun has cleared the haze. It is morning.` |
 | L113 | Setting a value | `e003-desert-caravan-cache/e003-desert-caravan-cache.story:50` | `drink bowl` | `The sun stands. It is noon` |
+| L114 | Dressing someone | `e053-snow-school/e053-snow-school.story:610` | `give coat to esther` | `works Katie's stiff arms into the sleeves` |
 | L115 | Playing someone else | `e017-feather-and-scale/regions/reeds.chord:126` | `be heron` | `The shore drops, and the thing under you is air.` |
 | L116 | Having a person act | `e004-auction-lot-forty/e004-auction-lot-forty.story:258` | `east` | `Fenella Voss drifts out, looking at nobody in particular.` |
 | L117 | Raising an event | `e044-apothecarys-fire/e044-apothecarys-fire.story:296` | `turn up burner` | `The flame burns low and yellow.` |
@@ -202,6 +220,7 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 | L175 | Line breaks and paragraphs | `e002-paper-trail-of-aunt-ida/hunt.chord:52` | `read white card` | `White, in Ida's upright hand:` |
 | L176 | Styled words | `e001-surveyors-chest/e001-surveyors-chest.story:160` | `x siren` | `SIX MINUTES FROM SIREN. CLEAR THE FLAT.` |
 | L177 | Styles of the author's own | `e016-archaeologists-cipher/e016-archaeologists-cipher.story:36` | none | The page draws the style: `x king column` prints the words, and the game's own page has to say how `hieroglyph` looks. |
+| L178 | Text kept exactly as typed | `e068-breadfruit-and-radio/regions/station.chord:258` | `read log sheet` | `15.00 Granny Fetu telephone talked 40 min` |
 | L179 | A thing's own words | `e005-cartographers-children/e005-cartographers-children.story:759` | `praise ansgar` | `"It's a stone," says Ansgar.` |
 | L180 | Coming, going and being there | `e035-hedge-witch-exam/e035-hedge-witch-exam.story:950` | `north` | `A cart is stuck fast across the tor road.` |
 | L181 | Details that come and go | `e001-surveyors-chest/e001-surveyors-chest.story:225` | `x orrin` | `He is caulking the seams of a boat with nothing under it.` |
@@ -221,6 +240,7 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 | L191 | A conversation with a course | `e003-desert-caravan-cache/e003-desert-caravan-cache.story:529` | `ask yusuf about the song` | `Yusuf lifts his chin and sings.` |
 | L192 | A person's manner | `e001-surveyors-chest/e001-surveyors-chest.story:1072` | `talk to wren` | `He makes a note of it, and of the time.` |
 | L193 | What has been talked about | `e019-the-long-sleepers/people/marguerite.chord:31` | `ask marguerite about the list` | `She has just told you that` |
+| L194 | Steering a conversation | `e072-ghost-of-the-galleon/e072-ghost-of-the-galleon.story:1033` | `ask salazar about the captain` | `He turns his back on you.` |
 | L195 | Interrupting | `e008-the-understudy/e008-the-understudy.story:894` | `east` | `"Not now, Mr Dell," says Mr Pomfret.` |
 | L196 | Overhearing | `e005-cartographers-children/e005-cartographers-children.story:866` | `wait` | `You sold his theodolite` |
 
@@ -228,10 +248,18 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 
 | Row | Feature | Story and line | Turn | What it prints |
 |---|---|---|---|---|
+| L197 | Personality | `e056-hospital-in-the-church/e056-hospital-in-the-church.story:499` | `ask dunn about name` | `He cannot look at you.` |
+| L198 | What wins in a person | `e056-hospital-in-the-church/e056-hospital-in-the-church.story:667` | `ask poole about secret` | `He took his coat from a corpse` |
 | L199 | Mood | `e028-last-tram-to-elm-street/e028-last-tram-to-elm-street.story:241` | `talk to moss` | `He looks at the bell cord while he says it.` |
 | L200 | Feelings for others | `e012-death-on-the-night-shift/curtis.chord:26` | `examine curtis` | `He nods when he sees you.` |
 | L201 | What a person knows | `e006-metal-detector-club/e006-metal-detector-club.story:148` | `sweep left furrow` | `Nobody has told you what the noises` |
 | L202 | Learning something in play | `e006-metal-detector-club/e006-metal-detector-club.story:1129` | `sweep left furrow` | `A grunt is iron.` |
+| L203 | What a person believes | `e056-hospital-in-the-church/e056-hospital-in-the-church.story:504` | `ask dunn about name` | `It's Laird. Jesse Laird` |
+| L227 | A line that states a fact | `e056-hospital-in-the-church/e056-hospital-in-the-church.story:1315` | `ask dunn about name` | `He cannot look at you.` |
+| L204 | Gossip | `e056-hospital-in-the-church/e056-hospital-in-the-church.story:310` | `ask poole about army` | `Your orderly tells me it is to be left standing` |
+| L206 | What a person will not do | `e056-hospital-in-the-church/e056-hospital-in-the-church.story:834` | `ask hester about secret` | `Hester Cole gives a small shake of the head` |
+| L207 | Codes and honor | `e056-hospital-in-the-church/e056-hospital-in-the-church.story:79` | `ask agathe about dunn's secret` | `Sister Agathe gives a small shake of the head` |
+| L208 | Conscience | `e056-hospital-in-the-church/e056-hospital-in-the-church.story:1344` | `ask dunn about name` | `and stops. It will not come out again.` |
 | L209 | Influence | `e008-the-understudy/e008-the-understudy.story:963` | `west` | `You can feel Vivian Lace being unhappy from the far side of` |
 | L210 | Goals | `e001-surveyors-chest/e001-surveyors-chest.story:246` | `x packets` | `"Get what you came for and get in," says Orrin.` |
 | L211 | Choosing what a goal says | `e029-bus-driver-strike/e029-bus-driver-strike.story:708` | `north` | `"I was saying," says Mrs Abara.` |
@@ -249,54 +277,27 @@ A row is one thing an author can do, so a row that joins several forms is shown 
 |---|---|---|---|---|
 | L215 | Sounds, music and pictures | `e009-glasshouse-nine/e009-glasshouse-nine.story:34` | none | The page plays it. A run in text prints nothing for a sound file. |
 | L216 | Playing and showing | `e038-the-weather-guild/e038-the-weather-guild.story:45` | none | The page shows it. A run in text prints nothing for a picture. |
+| L217 | Background sounds and picture layers | `e068-breadfruit-and-radio/e068-breadfruit-and-radio.story:36` | none | The page plays it. With the line, the page is sent the hum after the first command; without it, nothing. The map layers are sent in the same way. |
 | L218 | Sounds that people hear | `e023-doldrums/e023-doldrums.story:828` | `z` | `"There," says Pratt.` |
 | L219 | What a sound says | `e009-glasshouse-nine/e009-glasshouse-nine.story:67` | `east` | `Through the glass I can hear the misters running.` |
 | L220 | Sound through an exit | `e009-glasshouse-nine/e009-glasshouse-nine.story:334` | `east` | `Through the glass I can hear the misters running.` |
+| L221 | People who hear far off | `e053-snow-school/e053-snow-school.story:802` | `wait` | `I heard it all the way from the road.` |
+| L222 | The noise of doing things | `e053-snow-school/e053-snow-school.story:10` | `ask esther about katie` | `You hear a faint creak.` |
 | L223 | Asking what someone can hear | `e039-clockmakers-bridge/e039-clockmakers-bridge.story:51` | `up` | `like a hand that forgot what it was raised to ask. "Take your time, but not all of it!" calls a voice from the ship below.` |
+| L224 | Data for the page | `e068-breadfruit-and-radio/e068-breadfruit-and-radio.story:43` | none | The page is sent 30 when the lever is thrown, then 60 and 95. Without the `emit` lines it is sent nothing. |
 | L225 | Asking what the player's screen can do | `e009-glasshouse-nine/e009-glasshouse-nine.story:43` | none | It decides whether the page plays the sound. The test run has a screen with no sound, and prints nothing either way. |
 
 ## Features no story uses
 
-- L3 — Settings for the built game. For `e068-breadfruit-and-radio`: the header picks a theme and a page template. Seen on the page.
-- L4 — Publishing the source. For `e068-breadfruit-and-radio`: the header says that the source ships. Seen in the published game.
-- L226 — What a new test claims. For `e068-breadfruit-and-radio`: the header says what a new test claims. Seen when a command is recorded.
-- L11 — Grammar files. For `e068-breadfruit-and-radio`: a file of nothing but typed commands. It is not a file a story imports, so whether an author can use one at all is what has to be tried.
-- L44 — Things that open or close themselves. For `e053-snow-school`: the coal store opens when it is unlocked.
-- L56 — Things that smell or sound. For `e053-snow-school`: something is smelled, and something heard, through a closed lid.
-- L57 — People who see in the dark. For `e053-snow-school`: one person can see in the dark schoolroom.
-- L58 — Fighting. For `e072-ghost-of-the-galleon`: a fight with one of the dead crew, with health and a weapon.
-- L66 — Deadly exits and rooms. For `e059-ice-road-sled`: a way over thin ice that kills, and a place where doing anything does.
-- L74 — Many rooms alike. For `e059-ice-road-sled`: a run of numbered stretches of ice, all alike.
-- L75 — A table of exits. For `e059-ice-road-sled`: their exits in one table.
-- L76 — Landing in a region. For `e059-ice-road-sled`: where the sled comes in when it is sent to the ice.
-- L81 — A vehicle placed by the state of things. For `e072-ghost-of-the-galleon`: the diving bell hangs at one hatch or the other by the state of its winch.
-- L95 — Answering in another role. For `e059-ice-road-sled`: the load the driver carries answers when the driver is the one who takes something else.
-- L110 — A random room next door. For `e053-snow-school`: the blizzard sends somebody out by any open way.
-- L114 — Dressing someone. For `e053-snow-school`: a child is put into a coat.
-- L178 — Text kept exactly as typed. For `e068-breadfruit-and-radio`: a log sheet set out in columns.
-- L205 — How a person's mind works. For `e056-hospital-in-the-church`: a fevered man's way of seeing and believing.
-- L217 — Background sounds and picture layers. For `e068-breadfruit-and-radio`: the station's hum under everything, and a map with a layer for each beach.
-- L221 — People who hear far off. For `e053-snow-school`: one person hears the bell from any room.
-- L222 — The noise of doing things. For `e053-snow-school`: what the children do in the next room can be heard.
-- L224 — Data for the page. For `e068-breadfruit-and-radio`: the signal's strength, sent to a dial on the page.
-- L227 — A line that states a fact. For `e056-hospital-in-the-church`: the man under a false name says that it is his.
+- L95 — Answering in another role. For `e059-ice-road-sled`: it does not work. In a trait it compiles and the story will not start ("not wired yet"). In a thing's own block the role is ignored. The guide's own example, `on taking anything as the taker`, is a compile error. The story puts the rule on the driver instead.
 
 ## Features a story uses and nothing in play shows
 
-- L42 — People whose things are in reach. `e033-parade-day-gridlock/e033-parade-day-gridlock.story:424`. For `e072-ghost-of-the-galleon`: the courier's telephone has the word, and it is a container. The word is for people: the player takes something a sailor carries.
-- L62 — One-way exits. `e003-desert-caravan-cache/e003-desert-caravan-cache.story:617`. For `e059-ice-road-sled`: 15 stories have one, and no turn was found where a player tries the way back and learns that there is none. A slope of ice that is slid down and not climbed.
-- L194 — Steering a conversation. `e009-glasshouse-nine/e009-glasshouse-nine.story:1043`. For `e072-ghost-of-the-galleon`: four stories use a line of it. Three of the lines say nothing at all, and the fourth, `leave`, is never reached. A dead man turns a question aside, and walks off from another.
-- L197 — Personality. `e001-surveyors-chest/e001-surveyors-chest.story:351`. For `e056-hospital-in-the-church`: 34 stories use the words. `impulsive`, `curious`, `vain` and `paranoid` only weigh on who speaks up, which no turn tells apart, and `remorseful` shows after a false answer, which no story has.
-- L198 — What wins in a person. `e001-surveyors-chest/e001-surveyors-chest.story:356`. For `e056-hospital-in-the-church`: it is read when somebody is asked for a confided secret, and no story has one.
-- L203 — What a person believes. `e014-the-false-door/e014-the-false-door.story:830`. For `e056-hospital-in-the-church`: Ankhu holds the fact, and nothing he says or does reads it.
-- L204 — Gossip. `e008-the-understudy/e008-the-understudy.story:992`. For `e056-hospital-in-the-church`: the news goes to nobody, because nobody else has a `spreads` line.
-- L206 — What a person will not do. `e038-the-weather-guild/e038-the-weather-guild.story:857`. For `e056-hospital-in-the-church`: 32 stories use the lines. They are read when somebody is asked for a confided secret, and no story has one.
-- L207 — Codes and honor. `e009-glasshouse-nine/e009-glasshouse-nine.story:971`. For `e056-hospital-in-the-church`: seven stories have an `honor` line, and none defines a code. The same confided secret would show it.
-- L208 — Conscience. `e002-paper-trail-of-aunt-ida/people.chord:53`. For `e056-hospital-in-the-church`: 22 stories have the line, and nothing in the platform reads it. A false answer has to bring the weight on.
+- L205 — How a person's mind works. `e056-hospital-in-the-church/e056-hospital-in-the-church.story:536`. For `e056-hospital-in-the-church`: Rudd has a profile, and taking it out changes no turn. The reader tried all fifteen words a profile can hold and the eight ready-made profiles, in a story of 98 turns, and none changed a word.
 
 ## The five premises
 
-One from each genre that has no story, chosen because its own puzzles have a use for the features it is given. What each has to show is in the two lists above.
+One from each genre that has no story, chosen because its own puzzles have a use for the features it is given. What each was given to show is in the table and the two lists above.
 
 | Premise | Title | Why it suits what it is given |
 |---|---|---|

@@ -1,0 +1,14 @@
+{
+  "ending": "beaches-kept",
+  "puzzles": [
+    { "id": "p1", "title": "Tell what is wrong from the hiss", "mechanism": "sound", "solve": "clamp-named", "wrong": ["wrong-valve", "wrong-fuse"] },
+    { "id": "p2", "title": "Find the way through the reef", "mechanism": "finding-the-way", "solve": "toa-reached", "wrong": ["scraped", "paddleless"] },
+    { "id": "p3", "title": "Put the transmitter back on the air", "mechanism": "machine-with-states", "solve": "tuned", "wrong": ["banged", "still-loose", "past-peak"] },
+    { "id": "p4", "title": "Trace who has signed what", "mechanism": "evidence", "solve": "case-made", "wrong": ["nothing-found"] },
+    { "id": "p5", "title": "Arrange the broadcast", "mechanism": "ordering", "solve": "heard", "wrong": ["called-early", "nobody-stopped", "says-who"] }
+  ],
+  "derivedFailures": [
+    { "label": "aerial feeder · after putting", "entry": "F21" },
+    { "label": "station paper · on signing", "entry": "F22" }
+  ]
+}

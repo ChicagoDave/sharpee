@@ -530,6 +530,22 @@ define action testing
 - **Answer**: 2026-12-30, "b".
 - **Read as**: an ending does not stop the clause. Each line says when it applies. The guide's page on endings is to be put right, and so is its example. It settles issue 675 as working as meant; the issue itself is left for Phase 28. Other people who speak or follow after the ending is printed are a fault, and were not part of the question.
 
+## R54 — Whether a grammar file is something authors use
+
+- **Asked**: 2026-12-30, session 36043a, in Phase 21, after one was tried in a story.
+- **What comes of it today**: only `repokit grammar` reads a grammar file. A story that imports one compiles, and its commands do nothing.
+- **Who decided it**: ADR-269 made the form for the platform's own grammar.
+- **Recommended**: count it as a platform form and not an author feature, and ask no story to use it.
+- **Answer**: 2026-12-30, "yes, correct L11 and take it off the list".
+- **Read as**: L11 is marked `platform` in the ledger, and is off the list for `e068-breadfruit-and-radio`. The form stays, so the reduced syntax still has to carry it.
+
+## R55 — Six features that do not work, or work in part
+
+- **Asked**: 2026-12-30, session 36043a, at the end of Phase 21, with the six from `tallies/coverage-stories.md`: L95 and L205 whole; `protects` (L206), `honor` (L207), `burdened by` (L208) and `template` (L3) in part.
+- **Recommended**: record them as faults, file them in Phase 28 with the rest, and let Phase 24 ask about each, whether it is built or dropped.
+- **Answer**: 2026-12-30, "Yes".
+- **Read as**: all six are faults. Nothing is filed before Phase 28. The reduced syntax may not drop or keep any of the six without asking him. Nothing is built.
+
 ## Waiting
 
 - The memory plan stays paused while the examination goes on (D20). Asked and answered 2026-12-29, session 75dd95: "yes, start Phase 18 and keep the memory plan paused".

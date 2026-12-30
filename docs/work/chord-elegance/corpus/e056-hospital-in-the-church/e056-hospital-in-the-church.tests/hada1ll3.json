@@ -1,0 +1,93 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "1py64r4a",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "21a1j7t5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2phu0qae",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "27bm8twh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "2ai63v3g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1xbscz5y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "brown as a boot"
+        ]
+      },
+      "command": "boil kettle",
+      "id": "59egrqes",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "full of splinters"
+        ]
+      },
+      "command": "pour kettle",
+      "id": "4wjwsf32",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "f2p2xxjl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3thy09lw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5rya8ag3",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "hada1ll3",
+  "ordinal": 0,
+  "parent": "oyqd4tgj"
+}

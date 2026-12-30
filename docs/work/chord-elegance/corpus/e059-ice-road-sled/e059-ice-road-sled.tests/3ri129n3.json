@@ -1,0 +1,44 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "one live coal in a clay pot"
+        ]
+      },
+      "id": "12t0p6p2",
+      "type": "opening"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "holding a clay pot away from his body"
+        ]
+      },
+      "command": "examine uluk",
+      "id": "43hrapll",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'll come and find the sled"
+        ]
+      },
+      "command": "talk to uluk",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I can't let go of it"
+        ]
+      },
+      "command": "ask uluk about the fire",
+      "id": "5mdfta6s",
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

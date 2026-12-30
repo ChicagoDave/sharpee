@@ -1,0 +1,192 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "f4gh3kgc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open front door",
+      "id": "2uz640hm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5bo0vlsq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "no rail at the end of the porch"
+        ]
+      },
+      "command": "east",
+      "id": "6713c3cj",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "681bo53d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "tall white hat"
+        ]
+      },
+      "command": "west",
+      "id": "1igg7hoh",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Girls Outhouse"
+        ]
+      },
+      "command": "north",
+      "id": "1fwjvrfh",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1qvb019f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Boys Outhouse"
+        ]
+      },
+      "command": "south",
+      "id": "4xbo6989",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "1li2lopg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "warmer here by exactly one horse"
+        ]
+      },
+      "command": "west",
+      "id": "62un32ae",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "more sense than to go out"
+        ]
+      },
+      "command": "examine dolly",
+      "id": "67rguwl4",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2py8dvm2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5j3l4hxz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ball Field"
+        ]
+      },
+      "command": "southwest",
+      "id": "3oatuker",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Open Field",
+          "the world goes"
+        ]
+      },
+      "command": "south",
+      "id": "ldm4f9as",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "57u3fhru",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "School Yard"
+        ]
+      },
+      "command": "west",
+      "id": "62y6zf6y",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5vs4tvw6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "38dw1k35",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "u6w9co9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2wlolsui",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "forty hairbrushes"
+        ]
+      },
+      "command": "in",
+      "id": "5imyulm8",
+      "type": "turn"
+    },
+    {
+      "command": "out",
+      "id": "16u3bh34",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5o7vurr1",
+  "ordinal": 3,
+  "parent": "3ri129n3"
+}

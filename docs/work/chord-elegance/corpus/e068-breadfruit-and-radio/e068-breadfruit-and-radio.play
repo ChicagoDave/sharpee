@@ -1,0 +1,461 @@
+opening
+  + Radio Lagoon is off the air
+> look
+> talk to moana
+  + Listen to that receiver
+> ask moana about the hiss
+> ask moana about sterling
+> examine map
+> listen to receiver #hiss-heard
+  + the hiss swells with it
+> read log sheet #log-read
+  + 15.00   Granny Fetu    telephone   talked 40 min
+> examine board
+branch silent air
+  > broadcast #whisper
+    + the signal is a whisper
+  > sign log sheet
+  > compare log sheet with map
+  > ask listeners about the lagoon
+  > south
+  > south
+  > south
+end branch
+> east
+> read notebook
+  + A HISS THAT SWELLS WITH THE WIND
+> open tin
+> take conch
+> take recorder
+> west
+> answer phone #phone-answered
+  + "At last," says Granny Fetu.
+  = the telephone is engaged
+branch walk off
+  > ask fetu about the goat
+  > south
+  > north
+  > examine telephone
+end branch
+> examine fetu
+> talk to fetu
+> ask fetu about the news
+  + your programme is hissing
+> ask fetu about the news
+  + The lagoon has lost its markers
+> ask fetu about the hiss
+> ask fetu about the hiss
+  + I told you that a minute ago
+> record fetu
+  + bacon frying
+> hang up
+  = the telephone is quiet
+> north
+> talk to tomasi
+branch wrong part
+  > tell tomasi about the valve #wrong-valve
+    + "A dead valve hisses flat,"
+  > tell tomasi about the fuse #wrong-fuse
+    + like a wasp
+  > ask tomasi about canoe beach
+    + much too quickly
+  > south
+  > south
+  > south
+  > west
+  > north
+  > take paddle
+  > south
+  > south
+  > south
+  > west
+  > north
+  > east
+  > north
+  > northeast
+  > north
+  > east
+  > up #no-rope
+    + nobody is holding the other end
+end branch
+> tell tomasi about the clamp #clamp-named
+  + it is the clamp
+  = the hiss is explained
+> ask tomasi about the mast
+  + Do you think less of me?
+branch unkind
+  > yes
+    + "So do I."
+  > ask tomasi about canoe beach
+end branch
+> no
+  = Tomasi is eased
+> ask tomasi about canoe beach
+  + He gave me an outboard motor
+> south
+> ask listeners about the lagoon #asked
+> wait #sighting-one
+  + on the side the sun comes up
+> wait #sighting-two
+  + the wreck right in front
+> wait #sighting-three
+  + Exactly between the two it is smooth
+> south
+> south
+> west
+> north
+branch no paddle
+  > south
+  > south
+  > south
+  > west
+  > north #paddleless
+    + You have nothing to paddle it with
+end branch
+> take paddle
+> south
+> south
+> take breadfruit
+> south
+> west
+> north
+branch wrong water
+  > north #scraped
+    + The hull grates
+  > east
+  > look
+  > northeast
+    + The hull grates
+  > south
+end branch
+> examine canoe
+  + outrigger
+> east
+> north
+> northeast #toa-reached
+  = player.location = Toa Landing
+> north
+> read card
+  + WAIT till she hums
+> turn wheel
+branch too soon
+  > switch on heaters
+    = the transmitter is warming
+  > throw lever #banged
+    + BANG
+    = the transmitter is cold
+  > switch on heaters
+  > wait
+  > listen to transmitter
+  > wait
+  > examine transmitter
+  > throw lever #still-loose
+    + BANG
+end branch
+> east
+> examine tomasi
+> ask tomasi for the clamp
+> up
+> examine feeder
+> listen
+> fit clamp to feeder #clamp-fitted
+  + You close the clamp round the feeder
+  = the aerial feeder is clamped
+> examine feeder
+> down
+> west
+> turn on heaters
+> wait
+> wait
+> wait #humming
+  + a hum comes up through the floor
+  = the transmitter is warm
+> throw lever #on-the-air
+  + Radio Lagoon is on the air, faintly
+  = the transmitter is running
+  = the story is transmitting
+> examine meter
+  + The needle stands at 30.
+> turn wheel
+branch overshoot
+  > turn wheel
+  > turn wheel #past-peak
+    + one too many
+  > turn wheel
+end branch
+> turn wheel #tuned
+  + swings up to 95
+  = the tuning wheel is peak
+> examine meter
+> listen to transmitter
+> south
+> southwest
+> south
+> west
+> south
+> examine stakes
+> pull stakes #canoe-freed
+  + The beach looks like a beach again
+  = Canoe Beach is free
+> east
+> north
+> north
+> north
+> talk to moana
+> ask moana about the running order
+> ask moana about the call
+> south
+> up
+> up
+> look
+> ask fetu about the hiss
+> ask fetu about the news
+> ask fetu about the news
+> ask fetu about the news
+  + That is all the news
+> ask fetu about the star
+> record fetu #not-roused
+  + Show me something worth being angry about
+> down
+> down
+> east
+> east
+> talk to sterling
+  + Will you take it?
+branch gift
+  > yes #gift-taken
+    + Now we're friends
+  > ask sterling about the beaches
+    + something kind to say about it
+  > ask sterling about the station
+  > read station paper
+  branch give it back
+    > give chrome microphone to sterling
+      + "Your choice,"
+    > ask sterling about the beaches
+      + all on paper
+  end branch
+  > west
+  > west
+  > north
+  > ask moana about the gift #cool
+    + looks at the chrome microphone
+  > sign station paper
+    ! station-signed-away
+end branch
+> no
+> ask sterling about the beaches
+> ask sterling about the signatures
+  + to spare you
+branch barred door
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > south
+  > east #barred
+    + Private papers
+  > southwest
+  > look
+  > ask sterling about the stakes
+end branch
+> south
+> east
+> examine ink
+> take folder
+> open folder
+> examine folder
+branch too eager
+  > west
+  > show breadfruit paper to sterling
+    + People sign things
+end branch
+> read breadfruit paper
+  + 3 o'clock yesterday
+> read turtle paper
+> west
+> north
+> talk to ioane
+> ask ioane about the parcels
+> north
+> read receipts
+> south
+> west
+> west
+> west
+> north
+> talk to deacon
+> read family book
+  + No one name is enough
+> compare turtle paper with breadfruit paper #nothing-found
+  + Neither has anything to say about the other
+> compare turtle paper with family book #book-checked
+  = the family book is telling
+> take family book
+  + It lives here
+> south
+> east
+> up
+> up
+> show breadfruit paper to fetu
+  = Granny Fetu is roused
+> record fetu
+  = Granny Fetu is recorded
+> down
+> down
+> show breadfruit paper to tomasi
+> east
+> north
+> north
+> compare turtle paper with log sheet
+> compare breadfruit paper with log sheet #case-made
+  + Somebody wrote her name for her
+  = the log sheet is telling
+  = the family book is telling
+branch show him
+  > put breadfruit paper in folder
+  > south
+  > south
+  > east
+  > show breadfruit paper to sterling #sterling-caught
+    + Mr Sterling stops smiling
+    = Mr Sterling is caught
+  > ask sterling about the signatures
+    + nothing to say to the radio
+end branch
+> put conch on first peg
+> hang tape on second peg
+> put papers on third peg
+branch folder without it
+  > put call card on last peg
+  > broadcast
+    + the breadfruit paper is not in it
+end branch
+> put breadfruit paper in folder
+> put call card on last peg
+branch call too soon
+  > take call card
+  > take tape
+  > put call card on second peg
+  > put tape on last peg
+  > broadcast #called-early
+    + before they know what for
+end branch
+branch no conch
+  > take conch
+  > take tape
+  > put conch on second peg
+  > put tape on first peg
+  > broadcast #nobody-stopped
+    + Nobody has stopped to listen
+end branch
+branch papers first
+  > take papers
+  > take tape
+  > put papers on second peg
+  > put tape on third peg
+  > broadcast #says-who
+    + "Says who?"
+end branch
+branch idle day
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait
+    ! boat-sails
+end branch
+> broadcast #heard
+  + The conch sounds from every radio
+  = the story is heard
+  = Breadfruit Beach is saved
+  ! beaches-kept

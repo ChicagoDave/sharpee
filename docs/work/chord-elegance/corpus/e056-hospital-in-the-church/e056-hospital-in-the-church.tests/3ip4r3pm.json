@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "nothing out of the bark"
+        ],
+        "states": [
+          "Corporal Rudd is feverish"
+        ]
+      },
+      "command": "pour kettle",
+      "id": "5n6m04r7",
+      "type": "turn"
+    }
+  ],
+  "id": "3ip4r3pm",
+  "ordinal": 1,
+  "parent": "oyqd4tgj"
+}

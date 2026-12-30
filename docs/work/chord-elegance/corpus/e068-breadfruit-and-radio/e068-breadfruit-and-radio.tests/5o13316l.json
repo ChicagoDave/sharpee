@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "take call card",
+      "id": "4huauws8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take tape",
+      "id": "b5x9n4ot",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put call card on second peg",
+      "id": "2zj6is51",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put tape on last peg",
+      "id": "5ydt04fs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "before they know what for"
+        ]
+      },
+      "command": "broadcast",
+      "id": "2pnrx94n",
+      "type": "turn"
+    }
+  ],
+  "id": "5o13316l",
+  "ordinal": 1,
+  "parent": "4kemg1oa"
+}

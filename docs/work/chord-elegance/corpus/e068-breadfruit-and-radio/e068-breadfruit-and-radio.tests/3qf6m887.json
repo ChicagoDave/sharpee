@@ -1,0 +1,29 @@
+{
+  "cards": [
+    {
+      "command": "no",
+      "id": "5153rjmr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask sterling about the beaches",
+      "id": "1061ncvl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "to spare you"
+        ]
+      },
+      "command": "ask sterling about the signatures",
+      "id": "27bm8twh",
+      "type": "turn"
+    }
+  ],
+  "id": "3qf6m887",
+  "ordinal": 0,
+  "parent": "2a2dwmul"
+}

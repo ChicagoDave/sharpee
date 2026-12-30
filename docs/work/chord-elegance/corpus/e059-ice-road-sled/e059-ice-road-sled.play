@@ -1,0 +1,376 @@
+opening
+  + one live coal in a clay pot
+> examine uluk
+  + holding a clay pot away from his body
+> talk to uluk
+  + I'll come and find the sled
+> ask uluk about the fire #uluk-grips
+  + I can't let go of it
+branch uluk alone
+  > wait
+  > wait #uluk-speaks-up
+    + It's looking at me
+end branch
+> close pot #pot-shut
+  + The coal goes on glowing in there
+> ask uluk about the fire
+  + Then it is only a pot
+> south
+  + Quay Street
+branch open ride
+  > north
+  > open pot
+  > south
+  > west
+  > talk to tallow
+    + waits to be asked something
+  > ask tallow about the sled
+  > east
+  > east
+  > talk to sessa
+    + closes her hand on nothing
+  > wait
+  > get on sled
+  > west
+  > wait
+  > wait
+  > wait
+  > wait
+  > wait #uluk-riding
+    + It moved
+end branch
+branch no dogs
+  > east
+    + with nothing in front of it
+  > get on sled
+  > west #no-dogs
+    + the sled sits on the ground
+end branch
+> west
+  + talking to one of them
+> talk to keeper
+  + They always want to hear about the ice
+> ask keeper about the team #keeper-asked
+  + She could ask Tallow
+> ask keeper about the ice #keeper-starts
+  + He stops there
+> tell me more #keeper-goes-on
+  + High, like a glass
+> go on
+  + now you sit down when you hear it
+> pat brindle
+  + until you have to move your feet
+> touch smoke
+  + once, and then is somewhere else
+> take goggles
+  + Taken
+> ask tallow about the sled #team-hitched
+  + That's manners
+  = the sled is harnessed
+> east
+> east
+  + Sledge Shed
+  + Uluk
+> wait
+> wait
+  = the sled is harnessed
+branch no staff
+  > take anchor
+  > put anchor on sled
+  > put cask on sled
+  > get on sled
+  > west
+  > south
+  > south
+  > south
+  > south
+  > south
+    + Stretch 3
+  > listen #only-wind
+    + the wind in your own hood
+  > east #dogs-refuse
+    + does not turn
+  > get off sled
+  > north
+    + the dogs would be gone
+  > south #drowned
+    + black water
+end branch
+> give goggles to sessa #sessa-pretends
+  + Those are for old women
+> tell sessa about her eyes
+  + Sessa says nothing for a time
+> give goggles to sessa #staff-given
+  + Where the ice sings, don't go
+  = Sessa is trusting
+> ask sessa about the pan
+  + The pan throws a light sled
+> put cask on sled
+  + You put the oil cask on the sled
+branch light sled
+  > get on sled
+  > west
+  > south
+  > south
+    + Shore Ice
+  > south
+    + Stretch 1
+  > south
+  > south
+  > listen
+  > east
+    + Stretch 4
+  > south #thrown
+    + It skates
+    = sled.location = stretch-1
+  > look #thrown-look
+    + Stretch 1
+    - Stretch 5
+end branch
+> take anchor
+> put anchor on sled
+  + You put the net anchor on the sled
+> take fish
+> examine sled
+  + sits over the back runners
+> get on sled
+> west
+  + The iron anchor sits over the back runners
+> south
+> south
+  + Shore Ice
+  + Sessa
+> south #first-stretch
+  + Stretch 1
+  + Nothing here is different
+> south #second-stretch
+  + Stretch 2
+  + Nothing here is different
+> south #third-stretch
+  + Stretch 3
+  + Nothing here is different
+> south #dogs-sit
+  + Tallow sits down
+> listen #ice-heard
+  + East is thick
+  = the Long Pan is understood
+> east #fourth-stretch
+  + Stretch 4
+> south #held
+  + Stretch 5
+  - It skates
+  = sled.location = stretch-5
+> south #sixth-stretch
+  + Stretch 6
+> south
+  + Ridge Foot
+> up #too-heavy
+  + the sled goes up its own length
+> get off sled
+> take anchor
+> drop anchor
+> get on sled
+> up #over-ridge
+  + You come over the top
+  = sled.location = ridge-top
+> climb slope
+  + The only way is south
+  + Uluk looks once at the slope
+> south #fire-behind
+  + the fire is still in the hut
+> get off sled
+> east
+  + Ridge Hut
+> take tally
+> examine tally
+  + three days ago
+> take fat
+> take peat
+branch open again
+  > open pot
+  > ask uluk about the fire
+    + his fingers have gone
+end branch
+> ask uluk about the fire #pot-given
+  + he opens his fingers
+  = Uluk is unburdened
+> ask uluk about the fire
+  + I'll light nothing
+> west
+> get on sled
+> south #slid-down
+  + there is no more driving to be done
+> north #no-way-back
+  + There is no road that way
+> climb slope #cannot-climb
+  + It is a road in one direction
+> eat fish #fed
+branch robbed
+  > south #robbed
+    + carries your oil back north
+  > south
+    + The dogs could jump it
+  > get off sled
+  > north
+  > east
+    + Dead as nails
+  > show tally to marrow
+    + It was never mine
+  > west
+  > south
+  > lay boards across crack
+  > get on sled
+  > south
+    + Far Lip
+  > south
+  > open pot
+  > close pot
+  > south
+  > south
+    + Harbour Ice
+  > south
+  > get off sled
+  > open pot
+  > down
+  > show pot to ansa
+  > up
+  > west
+  > put wick in lamp
+  > light lamp #dry-lamp
+    + There is no oil under it
+  > east
+  > north #hour
+    + It is a good hour
+    ! one-hour
+end branch
+> get off sled
+> east
+  + Dead as nails
+> take boards
+  + Those stay
+> ask pell about ostrey
+  + she'd have lit something
+> ask marrow about ostrey
+  + pouring oil on a grave
+> ask marrow about the money #marrow-hardens
+  + Marrow's face shuts like a door
+> show tally to marrow #will-not-look
+  + Show it to somebody you respect
+> ask marrow about his trade
+  + Say what you came to say
+> show tally to marrow #marrow-turned
+  + I was paid to bring them oil
+  = Marrow is turned
+> ask marrow about the boards
+  + it needs to be light
+> ask marrow about ostrey
+  + waiting since the autumn
+> west
+branch back again
+  > east #marrow-quiet
+    + by watching Marrow
+    - Dead as nails
+end branch
+  + Marrow's two long boards are lashed
+> get on sled
+> south
+  + Near Lip
+branch floe
+  > get off sled
+  > west #on-the-floe
+    + It was not a step
+  > look #floe-look
+    + It was not a step
+  > wait #floe-death
+    + The floe goes over like a plate
+end branch
+> south #too-wide
+  + The dogs could jump it
+> get off sled
+> lay boards across crack
+  + sixteen feet of spruce
+> get on sled
+> south #edge-drops
+  + It is the cask
+> get off sled
+> drop peat
+> take cask
+> take peat #arms-full
+  + You have no arm to spare
+> open pot #arms-full-pot
+  + You have no arm to spare
+> drop cask
+> take peat
+> get on sled
+> south
+  + Far Lip
+> get off sled
+> north
+  + Two long boards lie side by side
+> take cask
+> south
+> put cask on sled #oil-across
+  = sled.location = far-lip
+  = oil-cask.location = sled
+> get on sled
+> south
+  + It is black in here
+> south #dogs-in-dark
+  + a place that they have not seen
+> open pot
+branch wind
+  > south #wind-low
+    + sinks to a dull red thread
+    = the fire pot is low
+  branch wind out
+    > wait #wind-out
+      + the coal is gone
+      ! fire-lost
+  end branch
+  > close pot
+  > south
+  > open pot
+  > put peat in pot #ember-fed
+    + it is bright again
+    = the fire pot is bright
+end branch
+> look
+  + blue as a vein
+> close pot
+> south #through-the-gap
+  + Wind Gap
+  = the fire pot is bright
+> south
+  + no smoke and no light
+> south
+  + Ostrey Square
+> get off sled
+> down
+> look
+> open pot
+> show coal to ansa
+  + It stays in the pot
+> show pot to ansa #ansa-believes
+  + I kept it dry
+> up
+> west
+  + the same iron cage
+> light lamp #no-wick
+  + A lamp wants a wick
+> put wick in lamp
+> light lamp #no-oil
+  + Fetch the oil first
+> east
+> take cask
+> west
+> pour oil into lamp
+  + slowly, like honey
+> light lamp with pot #lamp-lit
+  + as tall as a child
+  = the Ostrey lamp is lit
+> east
+  + people are coming up out of it
+> north #home
+  + The boats have shadows now
+  + They have seen you
+  ! ostrey-lit

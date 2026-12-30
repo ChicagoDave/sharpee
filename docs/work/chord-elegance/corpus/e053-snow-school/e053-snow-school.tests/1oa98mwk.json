@@ -1,0 +1,207 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "She has already tied on an apron"
+        ]
+      },
+      "command": "examine esther",
+      "id": "3gm6uzyz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "shivering in a thin shawl"
+        ]
+      },
+      "command": "examine katie",
+      "id": "1hj6w1iw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I don't understand that"
+        ]
+      },
+      "command": "attack benuel",
+      "id": "14aqkqpq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "All twenty"
+        ]
+      },
+      "command": "count children",
+      "id": "219auu8i",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "\"Too cold,\" she whispers"
+        ],
+        "states": [
+          "Katie is cold"
+        ]
+      },
+      "command": "ask katie about key",
+      "id": "4lsekc2v",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "If I had her coat I would put it on her",
+          "You hear a faint creak"
+        ]
+      },
+      "command": "ask esther about katie",
+      "id": "1h3hzyga",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "small coat"
+        ]
+      },
+      "command": "south",
+      "id": "2nia6cez",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You smell food nearby"
+        ]
+      },
+      "command": "smell",
+      "id": "27kg3nac",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You hear a kitten"
+        ]
+      },
+      "command": "listen",
+      "id": "4pepnqtb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "faint sounds from inside the dinner hamper"
+        ]
+      },
+      "command": "listen to hamper",
+      "id": "2jaqx5m6",
+      "type": "turn"
+    },
+    {
+      "command": "take coat",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Katie clamps both arms to her sides"
+        ],
+        "states": [
+          "Katie is cold"
+        ]
+      },
+      "command": "give coat to katie",
+      "id": "5vb1oxad",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Katie clamps both arms"
+        ]
+      },
+      "command": "dress katie",
+      "id": "2yqs6ryd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "works Katie's stiff arms into the sleeves"
+        ],
+        "states": [
+          "Katie is warm"
+        ]
+      },
+      "command": "give coat to esther",
+      "id": "slp24lx2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "very small bishop"
+        ]
+      },
+      "command": "examine katie",
+      "id": "mutt40s0",
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "on the flat top of the stove to warm"
+        ]
+      },
+      "command": "put stone on stove",
+      "id": "52xpsbe2",
+      "type": "turn"
+    },
+    {
+      "command": "take scuttle",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take poker",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The heat comes right through"
+        ]
+      },
+      "command": "take stone",
+      "id": "3gawen4f",
+      "type": "turn"
+    }
+  ],
+  "id": "1oa98mwk",
+  "ordinal": 0,
+  "parent": "3ri129n3"
+}

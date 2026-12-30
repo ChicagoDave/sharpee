@@ -1,0 +1,128 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "I'll not listen to that on my deck"
+        ],
+        "states": [
+          "Boatswain Creed is shutting-out"
+        ]
+      },
+      "command": "ask creed about the wreck",
+      "id": "1hcj0o3m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "until he has forgotten what you said"
+        ]
+      },
+      "command": "ask creed about the watch",
+      "id": "4ehizk2q",
+      "type": "turn"
+    },
+    {
+      "command": "ask creed about the word",
+      "id": "3srme4qu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He is not going to hear a word from you"
+        ]
+      },
+      "command": "candlemas",
+      "id": "4ydgwew7",
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "1sg9p7fj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "kxwlgff4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "7yo8pec4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4me7ucgu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "56yrary9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4yzn0kzd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5pf5igvh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "states": [
+          "Boatswain Creed is wary"
+        ]
+      },
+      "command": "up",
+      "id": "cimnud8c",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "in the proper form or not at all"
+        ]
+      },
+      "command": "ask creed about the watch",
+      "id": "447s3jy8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What's the word?"
+        ]
+      },
+      "command": "ask creed about the word",
+      "id": "5sn2qiyb",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Candlemas it is"
+        ]
+      },
+      "command": "candlemas",
+      "id": "1z2rh94d",
+      "type": "turn"
+    }
+  ],
+  "id": "oijl9ont",
+  "ordinal": 1,
+  "parent": "2hqcug3h"
+}

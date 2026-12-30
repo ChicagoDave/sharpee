@@ -1,0 +1,288 @@
+{
+  "cards": [
+    {
+      "command": "east",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He is dying and he knows it"
+        ]
+      },
+      "command": "examine elam",
+      "id": "39ynvule",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a whole powder"
+        ]
+      },
+      "command": "give whole to elam",
+      "id": "em4aa0sw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I'd have a message for him"
+        ]
+      },
+      "command": "talk to elam",
+      "id": "1m6ylik5",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "a drop from the candle"
+        ]
+      },
+      "command": "write message",
+      "id": "2m3qfhzg",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "w1gskd9p",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4olfmt9r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5j2iylzj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nobody was forgotten"
+        ],
+        "states": [
+          "the morphia packet is shared"
+        ]
+      },
+      "command": "count doses",
+      "id": "43vz8k4c",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "5k45b8jh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5x7k58ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Daybreak"
+        ]
+      },
+      "command": "ask pell about army",
+      "id": "2loegx55",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Ten minutes"
+        ]
+      },
+      "command": "ask pell about himself",
+      "id": "4wwtynzv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "strain it well"
+        ]
+      },
+      "command": "ask pell about fever",
+      "id": "2hp20rjg",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "If the provost can read"
+        ]
+      },
+      "command": "ask pell about hester",
+      "id": "3yqcnfbe",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "39606u5z",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "has not lent it"
+        ]
+      },
+      "command": "take cloth",
+      "id": "3dq9oy5p",
+      "type": "turn"
+    },
+    {
+      "command": "take kettle",
+      "id": "43x3sghs",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1aauxu4y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is quiet"
+        ]
+      },
+      "command": "south",
+      "id": "6a9ov30q",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t76r1ff",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4xrif027",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He took his coat from a corpse"
+        ]
+      },
+      "command": "ask poole about secret",
+      "id": "33wwtrs0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Lend?"
+        ]
+      },
+      "command": "ask poole about cloth",
+      "id": "r9bbolqo",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "They will burn it when they go"
+        ]
+      },
+      "command": "ask poole about army",
+      "id": "63b899ny",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "made in 1811"
+        ]
+      },
+      "command": "ask poole about pews",
+      "id": "2ztcb8bc",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Then it can wait"
+        ]
+      },
+      "command": "go on",
+      "id": "2twkgnnf",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "angry at furniture"
+        ]
+      },
+      "command": "go on",
+      "id": "1fhorg4z",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Thank you for hearing it"
+        ]
+      },
+      "command": "go on",
+      "id": "56qr8s6t",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "clear the pews by Sunday"
+        ]
+      },
+      "command": "ask poole about sunday",
+      "id": "68bd4qrz",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not while there is a man in them"
+        ]
+      },
+      "command": "no",
+      "id": "2kw15q1z",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3yfpo4rm",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "5qk6crc0",
+  "ordinal": 0,
+  "parent": "1as8lwh5"
+}

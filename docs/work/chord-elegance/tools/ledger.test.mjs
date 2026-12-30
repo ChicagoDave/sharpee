@@ -49,7 +49,7 @@ test('a row in force that names no production is reported', () => {
   assert.deepEqual(ledgerRules('- Form: `create`', '- Form: the create block'), [['no-production', 'L1']]);
 });
 
-test('a row with no State field is reported, and so is a state that is not one of the three', () => {
+test('a row with no State field is reported, and so is a state that is not one of the four', () => {
   assert.deepEqual(ledgerRules('- State: in force\n', ''), [['missing-field', 'L1']]);
   assert.deepEqual(ledgerRules('- State: in force', '- State: perhaps'), [['state', 'L1']]);
 });
@@ -57,6 +57,14 @@ test('a row with no State field is reported, and so is a state that is not one o
 test('a removal that names no log row and no record, or points at a missing row, is reported', () => {
   assert.deepEqual(ledgerRules('removed: ADR-361. Use L1.', 'removed: long ago.'), [['state', 'L2']]);
   assert.deepEqual(ledgerRules('Use L1.', 'Use L7.'), [['unknown-row', 'L2']]);
+});
+
+test('a platform row needs a record, and a walk still has to carry it', () => {
+  assert.deepEqual(ledgerRules('- State: in force', '- State: platform: ADR-361'), []);
+  assert.deepEqual(ledgerRules('- State: in force', '- State: platform'), [['state', 'L1']]);
+  const ledger = readLedger(plant(sound, '- State: in force', '- State: platform: ADR-361'));
+  const walk = readWalk(plant(fixture('walk.md'), '- Carried by: `create`\n', ''));
+  assert.deepEqual(checkWalk(walk, ledger, against.productions).map((one) => [one.rule, one.at]), [['left-behind', 'L1']]);
 });
 
 test('an id used twice, a missing guide page and a missing record are each reported', () => {

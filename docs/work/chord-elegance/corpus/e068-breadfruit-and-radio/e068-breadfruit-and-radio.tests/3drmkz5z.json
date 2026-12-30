@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "command": "put conch on first peg",
+      "id": "4xdzbeno",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "hang tape on second peg",
+      "id": "1hysyc2n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put papers on third peg",
+      "id": "5dhm15gd",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3drmkz5z",
+  "ordinal": 0,
+  "parent": "3lukissu"
+}

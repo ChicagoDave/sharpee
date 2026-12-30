@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "sinks to a dull red thread"
+        ],
+        "states": [
+          "the fire pot is low"
+        ]
+      },
+      "command": "south",
+      "id": "6137sl7k",
+      "type": "turn"
+    }
+  ],
+  "id": "55br0wxh",
+  "ordinal": 1,
+  "parent": "137pkmc0"
+}

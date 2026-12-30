@@ -1,0 +1,62 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "569howm0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "i3xns21i",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Somebody will have to tell Mrs Dunn"
+        ]
+      },
+      "command": "write name in register",
+      "id": "h0o8rk2e",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Laird, Jesse, of Virginia"
+        ]
+      },
+      "command": "read register",
+      "id": "3722en5a",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "18mll3c7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "dy0aso4x",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Jesse Laird gives his own"
+        ]
+      },
+      "command": "south",
+      "ending": "dawn-at-bethel",
+      "id": "20cwd29f",
+      "type": "turn"
+    }
+  ],
+  "id": "5optlhb2",
+  "ordinal": 0,
+  "parent": "6c0slnvp"
+}

@@ -1,0 +1,96 @@
+{
+  "ending": "morning-come",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Open Katie's fist",
+      "mechanism": "helping",
+      "solve": "katie-dressed",
+      "wrong": [
+        "key-refused",
+        "coat-refused"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Open the frozen coal store",
+      "mechanism": "key-and-lock",
+      "solve": "coal-open",
+      "wrong": [
+        "key-stops",
+        "water-on-lock",
+        "stone-cold-lock"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Free the bell and ring Benuel home",
+      "mechanism": "sound",
+      "solve": "bell-free",
+      "wrong": [
+        "thud"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Count the scholars",
+      "mechanism": "counting",
+      "solve": "twenty-again",
+      "wrong": [
+        "one-short",
+        "count-dark",
+        "unsure-count"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Calm Benuel with the kitten",
+      "mechanism": "smell-and-sound",
+      "solve": "benuel-calm",
+      "wrong": [
+        "rebecca-holds-back",
+        "cannot-get-out"
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "Find the matches in the dark",
+      "mechanism": "light-and-dark",
+      "solve": "amos-sees",
+      "wrong": [
+        "no-matches",
+        "rebecca-blind"
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "Keep a light in the window",
+      "mechanism": "light-and-dark",
+      "solve": "lamp-full",
+      "wrong": [
+        "too-little-oil",
+        "pruitt-evades"
+      ]
+    },
+    {
+      "id": "p8",
+      "title": "Follow the fence to the woodshed",
+      "mechanism": "finding-the-way",
+      "solve": "gap-crossed",
+      "wrong": [
+        "lost",
+        "gap-refused"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "stove · after stoking",
+      "entry": "F23"
+    },
+    {
+      "label": "story · on every-turn",
+      "entry": "F4"
+    }
+  ]
+}

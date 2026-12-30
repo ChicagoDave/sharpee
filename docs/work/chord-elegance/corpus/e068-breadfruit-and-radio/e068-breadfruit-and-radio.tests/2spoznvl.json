@@ -1,0 +1,45 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "The hull grates"
+        ]
+      },
+      "command": "north",
+      "id": "40ygopbt",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "488q88j2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "look",
+      "id": "261fetka",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The hull grates"
+        ]
+      },
+      "command": "northeast",
+      "id": "1d7tet49",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1jpxpsdw",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2spoznvl",
+  "ordinal": 1,
+  "parent": "2tjtw9vr"
+}

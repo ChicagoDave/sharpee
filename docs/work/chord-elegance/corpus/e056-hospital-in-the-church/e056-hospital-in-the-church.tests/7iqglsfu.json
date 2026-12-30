@@ -1,0 +1,37 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Josiah by the arm"
+        ]
+      },
+      "command": "north",
+      "id": "4mpj1exm",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Show it to him"
+        ]
+      },
+      "command": "give pass to hester",
+      "id": "666t8nhw",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You will want that before morning"
+        ]
+      },
+      "command": "give kettle to hester",
+      "id": "5emrld55",
+      "type": "turn"
+    }
+  ],
+  "id": "7iqglsfu",
+  "ordinal": 1,
+  "parent": "5qk6crc0"
+}

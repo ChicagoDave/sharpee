@@ -1,0 +1,20 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "something hums over your head"
+        ],
+        "states": [
+          "Elam Tate is waiting"
+        ]
+      },
+      "command": "south",
+      "id": "a9as5kh3",
+      "type": "turn"
+    }
+  ],
+  "id": "yq1s1dna",
+  "ordinal": 1,
+  "parent": "6do84ixf"
+}

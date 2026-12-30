@@ -128,9 +128,12 @@ export function findsRow(forms, carried) {
   };
 }
 
+/** Whether a ledger row is something an author can do today. */
+const forAuthors = ({ state }) => state !== 'removed' && state !== 'platform';
+
 /**
  * Check that every feature in force is in the document once, and every gap
- * has a premise.
+ * has a premise. A form only the platform uses is not a feature in force.
  * @param {ReturnType<typeof readCoverage>} coverage
  * @param {{id: string, name: string, state: string}[]} features the ledger's rows
  * @param {{id: string, genre: string}[]} stories the catalogue's
@@ -140,7 +143,7 @@ export function checkTable({ shown, gaps }, features, stories) {
   const problems = [];
   const report = (rule, at, message) => problems.push({ rule, at, message });
   const written = [...shown, ...gaps];
-  const inForce = new Map(features.filter((one) => one.state !== 'removed').map((one) => [one.id, one]));
+  const inForce = new Map(features.filter(forAuthors).map((one) => [one.id, one]));
   for (const { id, name } of inForce.values()) {
     const found = written.filter((one) => one.id === id);
     if (!found.length) report('left-out', id, `'${name}' has no row and is on neither list`);
@@ -270,7 +273,7 @@ async function main(argv) {
   const listed = (list) => coverage.gaps.filter((one) => one.list === list).length;
   const premises = new Map();
   for (const { premise } of coverage.gaps) premises.set(premise, (premises.get(premise) ?? 0) + 1);
-  console.log(`${features.filter((one) => one.state !== 'removed').length} features in force: ${seen.length} with a story and a turn, ${coverage.shown.length - seen.length} that print nothing by design, ${listed('unused')} no story uses, ${listed('unseen')} used and not seen. ${played.size} stories played`);
+  console.log(`${features.filter(forAuthors).length} features in force: ${seen.length} with a story and a turn, ${coverage.shown.length - seen.length} that print nothing by design, ${listed('unused')} no story uses, ${listed('unseen')} used and not seen. ${played.size} stories played`);
   console.log(`gaps by premise: ${[...premises].sort().map(([premise, count]) => `${premise} ${count}`).join(', ')}. ${problems.length} problems`);
   return problems.length ? 1 : 0;
 }

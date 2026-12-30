@@ -1,0 +1,39 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "Now we're friends"
+        ]
+      },
+      "command": "yes",
+      "id": "kbnmid86",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "something kind to say about it"
+        ]
+      },
+      "command": "ask sterling about the beaches",
+      "id": "2hu6xgon",
+      "type": "turn"
+    },
+    {
+      "command": "ask sterling about the station",
+      "id": "4zz1cqf5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "read station paper",
+      "id": "3o2xhr5w",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "69tzouy5",
+  "ordinal": 1,
+  "parent": "2a2dwmul"
+}

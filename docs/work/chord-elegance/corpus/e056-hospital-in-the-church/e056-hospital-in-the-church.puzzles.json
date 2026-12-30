@@ -1,0 +1,68 @@
+{
+  "ending": "dawn-at-bethel",
+  "puzzles": [
+    {
+      "id": "p1",
+      "title": "Share out the morphia",
+      "mechanism": "counting",
+      "solve": "shared",
+      "wrong": [
+        "miscounted"
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "Find the false name",
+      "mechanism": "evidence",
+      "solve": "confessed",
+      "wrong": [
+        "accused-dunn"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Keep the peace in the nave",
+      "mechanism": "persuasion",
+      "solve": "peace-kept",
+      "wrong": [
+        "grabbed",
+        "ordered",
+        "unheard"
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "Make a willow-bark draught",
+      "mechanism": "mixing",
+      "solve": "cooled",
+      "wrong": [
+        "cold",
+        "choked"
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "Carry Elam Tate's message through the lines",
+      "mechanism": "custom-and-manners",
+      "solve": "answered",
+      "wrong": [
+        "fired-over",
+        "sealed"
+      ]
+    }
+  ],
+  "derivedFailures": [
+    {
+      "label": "Amos Dunn · topic his name · answers dunn-lies",
+      "entry": "F9"
+    },
+    {
+      "label": "Amos Dunn · topic his name · answers dunn-lies-again",
+      "entry": "F9"
+    },
+    {
+      "label": "Amos Dunn · topic his name · answers dunn-breaks-alone",
+      "entry": "F9"
+    }
+  ]
+}

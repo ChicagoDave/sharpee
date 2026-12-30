@@ -74,7 +74,7 @@ function readEntries(text) {
 }
 
 /** The state word a row's State field opens with, or null. */
-const stateOf = (value) => value?.match(/^(in force|changed|removed)\b/)?.[1] ?? null;
+const stateOf = (value) => value?.match(/^(in force|changed|platform|removed)\b/)?.[1] ?? null;
 const citationsIn = (value) => [...(value ?? '').matchAll(CITATION)].map((match) => ({ date: match[1], words: match[2] }));
 const productionsIn = (value) => [...(value ?? '').matchAll(/`([^`]+)`/g)].map((match) => match[1]);
 
@@ -116,7 +116,7 @@ export function checkLedger({ features, closing }, { log, productions, guide, re
   }
   for (const { id, fields, state } of features) {
     for (const field of FIELDS) if (!fields[field]) report('missing-field', id, `no '${field}' field`);
-    if (fields.state && !state) report('state', id, `'${fields.state}' does not open with in force, changed or removed`);
+    if (fields.state && !state) report('state', id, `'${fields.state}' does not open with in force, changed, platform or removed`);
     if (state && state !== 'in force' && !/\d{4}-\d{2}-\d{2} "|ADR-\d{3}/.test(fields.state)) report('state', id, `${state}, and names neither a log row nor an ADR`);
     citationsIn(fields.source).forEach((one) => cite(id, one));
     citationsIn(fields.state).forEach((one) => cite(id, one));
@@ -196,7 +196,7 @@ function main(argv) {
     }
     const count = (state) => ledger.features.filter((one) => one.state === state).length;
     problems.forEach((one) => console.log(`${one.rule}: ${one.at}: ${one.message}`));
-    console.log(`${ledger.features.length} features: ${count('in force')} in force as first built, ${count('changed')} in force and changed since, ${count('removed')} removed. ${problems.length} problems`);
+    console.log(`${ledger.features.length} features: ${count('in force')} in force as first built, ${count('changed')} in force and changed since, ${count('platform')} for the platform only, ${count('removed')} removed. ${problems.length} problems`);
     return problems.length ? 1 : 0;
   } catch (error) {
     console.error(error.message);

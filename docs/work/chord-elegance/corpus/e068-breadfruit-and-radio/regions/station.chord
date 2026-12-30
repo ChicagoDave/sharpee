@@ -1,0 +1,292 @@
+## The hut: the Studio, the Record Room, the Battery Shed and the Porch.
+
+create the Studio
+  a room
+  east to the Record Room
+  north to the Battery Shed
+  south to the Station Porch
+
+  Radio Lagoon is one plywood room with egg boxes on the walls. The desk holds the station microphone, the telephone and the monitor receiver. A running-order board with four pegs hangs over it, between the log sheet and the wall map. The Record Room is east, the Battery Shed north, and the porch south.
+
+  on the player listening
+    phrase studio-hum
+      Under everything, the hut hums: the batteries, the little standby set, and a fly.
+  end on
+
+create the desk
+  a thing, singular, scenery
+  in the Studio
+
+  Mission-school oak, with ring marks from ten thousand cups of tea.
+
+create the egg boxes
+  a thing, plural of egg box, scenery
+  in the Studio
+
+  Every hen on Nukulei has contributed.
+
+create the station microphone aka old microphone
+  a thing, singular, scenery
+  in the Studio
+
+  It is heavy, dented, and wrapped at the neck with sticking plaster. The standby set behind it reaches about as far as a good shout: the near shore, and any veranda with a radio on it. You could ask listeners what they can see. For the whole chain of islands you would need the big transmitter.
+
+create the standby set
+  a thing, singular, scenery
+  in the Studio
+
+  Half a watt on a good day. It was built for testing, and for asking the village whose goat this is.
+
+create the monitor receiver aka receiver, monitor, radio
+  a thing, singular, scenery
+  in the Studio
+
+  A grey receiver, tuned for ever to the station's own frequency. It tells you what the island hears.
+
+  on the player examining
+    phrase receiver-off-air when silent
+    phrase receiver-on-air when transmitting
+    phrase receiver-on-air when heard
+  end on
+
+  on the player listening
+    phrase hiss-in-the-wind when silent and the aerial feeder is loose
+    phrase hiss-steady when silent and the aerial feeder is clamped
+    phrase receiver-own-voice when transmitting
+    phrase receiver-own-voice when heard
+  end on
+
+create the hiss aka noise, static
+  a thing, singular, scenery
+  in the Studio
+  states: mysterious, explained
+
+  You cannot see a hiss. You could listen to the receiver.
+
+  on the player listening
+    phrase hiss-in-the-wind when silent and the aerial feeder is loose
+    phrase hiss-steady when silent and the aerial feeder is clamped
+    phrase receiver-own-voice when transmitting
+    phrase receiver-own-voice when heard
+  end on
+
+create the telephone aka phone
+  a thing, singular, scenery
+  in the Studio
+  states, reversible: quiet, ringing, engaged
+  counter minutes
+
+  A black telephone on the island's one shared line. You can answer it when it rings, and hang up when you have had enough.
+
+  on every turn while the telephone is quiet
+    raise the telephone's minutes by 1
+    change the telephone to ringing when the telephone's minutes is at least 14
+  end on
+
+  on every turn while the telephone is ringing
+    raise the telephone's minutes by 1
+    play sound telephone-bell
+    phrase telephone-rings when the player is in the Studio
+    phrase telephone-rings-out when the player is in the Station Porch
+    set the telephone's minutes to 0 when the telephone's minutes is at least 20
+    change the telephone to quiet when the telephone's minutes is 0
+  end on
+
+  on every turn while the telephone is engaged and the player is not in the Studio
+    move Granny Fetu to Granny Fetu's Veranda
+    set the telephone's minutes to 0
+    change the telephone to quiet
+  end on
+
+create the wall map aka map, chart
+  a thing, singular, scenery
+  in the Studio
+
+  The whole chain, painted by the school. Nukulei is the big one, with Turtle Beach, Breadfruit Beach and Canoe Beach along its south side. North over the lagoon is Toa, where the transmitter stands.
+
+  after the player examining
+    show image island-chart
+    phrase map-stakes when Turtle Beach is staked
+  end after
+
+create the log sheet aka log
+  a thing, singular, scenery, the-log
+  in the Studio
+  states: unread, telling
+
+  on the player examining
+    phrase log-columns
+  end on
+
+create the first peg
+  a supporter, singular, scenery
+  in the Studio
+  holds 1
+
+  A brass peg. What hangs here goes out first.
+
+create the second peg
+  a supporter, singular, scenery
+  in the Studio
+  holds 1
+
+  A brass peg. What hangs here goes out second.
+
+create the third peg
+  a supporter, singular, scenery
+  in the Studio
+  holds 1
+
+  A brass peg. What hangs here goes out third.
+
+create the last peg aka fourth peg
+  a supporter, singular, scenery
+  in the Studio
+  holds 1
+
+  A brass peg. What hangs here goes out last.
+
+create the running-order board aka board, running order
+  a thing, singular, scenery
+  in the Studio
+
+  A plank with four pegs: first, second, third and last. You hang up whatever is going out, in the order it is going out, and then you broadcast.
+
+create the Record Room
+  a room
+
+  Shelves of records, floor to ceiling, and one small window with a gecko on it. The way back is west.
+
+create the shelves
+  a thing, plural of shelf, scenery
+  in the Record Room
+
+  String bands, hymns, two copies of the same comedian, and a gap where somebody borrowed the waltzes.
+
+create the gecko
+  a thing, singular of geckos, scenery
+  in the Record Room
+
+  It has heard every record you own and has never once applauded.
+
+create the conch recording aka conch, disc
+  a thing, singular, programme
+  in the Record Room
+
+  A ten-inch disc labelled CONCH, GREEN, DAWN. When people here hear a conch they stop what they are doing, and they wait to be told why.
+
+create Tomasi's notebook aka notebook
+  a thing, singular, proper
+  in the Record Room
+
+  An oily exercise book in a careful hand.
+
+  on the player examining
+    phrase notebook-noises
+  end on
+
+create the spares tin aka tin
+  a container, singular, openable, starts closed
+  in the Record Room
+
+  A biscuit tin with SPARES painted on the lid.
+
+create the brass clamp aka clamp
+  a thing, singular
+  in the spares tin
+
+  A new clamp the size of a fist, bright as a trumpet. It holds an aerial feeder to a mast.
+
+create the spare valve aka valve
+  a thing, singular
+  in the spares tin
+
+  A glass valve wrapped in newspaper.
+
+create the spare fuse aka fuse
+  a thing, singular
+  in the spares tin
+
+  A fuse as long as your finger.
+
+create the tape recorder aka recorder
+  a thing, singular
+  in the Record Room
+
+  A cassette recorder with a carrying strap. You can record somebody with it, if they are willing.
+
+create the Battery Shed
+  a room
+
+  A lean-to full of batteries, a workbench, and the smell of acid and solder. The Studio is south.
+
+  on the player listening
+    phrase shed-hum
+      The batteries sing one long low note.
+  end on
+
+create the batteries
+  a thing, plural of battery, scenery
+  in the Battery Shed
+
+  Forty of them, in rows. They run the Studio. They do not run the big transmitter.
+
+create the workbench
+  a thing, singular of workbenches, scenery
+  in the Battery Shed
+
+  Everything on it is in pieces, and every piece is labelled.
+
+create the Station Porch
+  a room
+  south to the Coast Road
+
+  Two steps, a bench, and a sign: RADIO LAGOON, PLEASE WIPE YOUR FEET. The door of the hut is north and the road is south.
+
+create the bench
+  a thing, singular of benches, scenery
+  in the Station Porch
+
+  Guests wait here before they go on the air, and most of them talk themselves out of it.
+
+create the sign
+  a thing, singular, scenery
+  in the Station Porch
+
+  Nobody wipes their feet.
+
+define phrase log-columns, verbatim
+  RADIO LAGOON     LOG SHEET     YESTERDAY
+
+  TIME    CALLER         LINE        SUBJECT
+  12.00   Granny Fetu    telephone   goat in church
+  13.00   Granny Fetu    telephone   same goat
+  14.00   Deacon Sione   in person   denies goat
+  15.00   Granny Fetu    telephone   talked 40 min
+  16.00   Granny Fetu    telephone   talked 10 min
+  17.00   nobody                     storm coming
+end phrase
+
+define phrase hiss-in-the-wind, cycling
+  You put your ear to the receiver. It hisses. Outside the wind gets up and shakes the palms, and the hiss swells with it, crackling. The wind drops, and so does the hiss.
+or
+  You listen again. A gust: the hiss leaps. A lull: it sinks to a whisper. It is keeping time with the wind.
+end phrase
+
+define phrases en-US
+  telephone-rings:
+    The telephone is ringing.
+  receiver-off-air:
+    A grey receiver, tuned for ever to the station's own frequency. It is hissing, which is not one of your programmes. You could listen to it.
+  receiver-on-air:
+    A grey receiver, tuned for ever to the station's own frequency. Its green eye is wide open.
+  hiss-steady:
+    The hiss is flat and even now, and the wind makes no difference to it. The aerial is sound. There is simply nothing coming out of it.
+  receiver-own-voice:
+    You hear the hum of your own station, and under it the sound of this very room.
+  telephone-rings-out:
+    Through the door you can hear the telephone ringing.
+  map-stakes:
+    Somebody has been pushing pins into the beaches.
+  notebook-noises:
+    Tomasi has ruled the page into three. "A STEADY HISS, always the same: a valve is dead. A BUZZ like a wasp in a tin: a fuse has blown. A HISS THAT SWELLS WITH THE WIND: the clamp at the masthead has come loose." Under this, smaller: "I hope it is never the third."

@@ -1,0 +1,54 @@
+{
+  "cards": [
+    {
+      "command": "put breadfruit paper in folder",
+      "id": "3ohhyur4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "57yxzsqz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1xppso1o",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "38emdzzu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Mr Sterling stops smiling"
+        ],
+        "states": [
+          "Mr Sterling is caught"
+        ]
+      },
+      "command": "show breadfruit paper to sterling",
+      "id": "4ofje04f",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "nothing to say to the radio"
+        ]
+      },
+      "command": "ask sterling about the signatures",
+      "id": "6c229l5f",
+      "type": "turn"
+    }
+  ],
+  "id": "1xtzfgal",
+  "ordinal": 1,
+  "parent": "3lukissu"
+}

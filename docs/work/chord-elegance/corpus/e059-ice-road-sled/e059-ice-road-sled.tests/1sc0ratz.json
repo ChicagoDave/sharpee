@@ -1,0 +1,121 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "13c9t3dd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open pot",
+      "id": "66400cnh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5q7byrgi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "29xnwt12",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "waits to be asked something"
+        ]
+      },
+      "command": "talk to tallow",
+      "id": "1yo4iygw",
+      "type": "turn"
+    },
+    {
+      "command": "ask tallow about the sled",
+      "id": "o3gk6d9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "2nlb8pw9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1h9k1ch8",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closes her hand on nothing"
+        ]
+      },
+      "command": "talk to sessa",
+      "id": "3jg64i57",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "27kpugky",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "3yi12l1g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "133k656e",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "344gp326",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "33tnejs2",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1ewo32zc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "4rzw55i0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It moved"
+        ]
+      },
+      "command": "wait",
+      "id": "62fvuzsy",
+      "type": "turn"
+    }
+  ],
+  "id": "1sc0ratz",
+  "ordinal": 1,
+  "parent": "20hzwzyq"
+}

@@ -135,3 +135,23 @@ Plan rule: no GitHub issue is filed for this work before Phase 28, so the items 
 ---
 
 **Progressive update**: session completed 2026-12-30 06:03 — Phase 20 closed: every feature in force has a story and a turn, or a place in one of five new stories
+
+## Activity Log (auto-captured)
+```
+[11:43:22] BUILD: Build passed — cd /Users/david/repos/sharpee; npx tsc --noEmit 2>&1 | tail -20; ls packages/*/t
+[11:50:37] EDIT: File written — docs/work/chord-elegance/tools/coverage.mjs
+[11:50:38] EDIT: File changed via Bash — docs/work/chord-elegance/tools/coverage.mjs
+[11:51:54] EDIT: File changed via Bash — docs/work/chord-elegance/examination/coverage.md
+[11:54:10] EDIT: File changed via Bash — docs/work/chord-elegance/tools/coverage.test.mjs
+[11:54:10] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/coverage.md
+[11:54:44] EDIT: File changed via Bash — docs/work/chord-elegance/catalogue.json
+[11:54:44] EDIT: File changed via Bash — docs/work/chord-elegance/catalogue.md
+[11:54:44] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[11:59:11] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[12:03:19] EDIT: File written — docs/context/session-20261230-0541-every-actor-remembers.md
+[12:03:20] EDIT: File changed via Bash — docs/context/session-20261230-0541-every-actor-remembers.md
+[12:04:27] EDIT: File changed via Bash — docs/work/chord-elegance/examination/feature-ledger.md
+[12:04:44] EDIT: File written — .commit-files
+[12:04:44] EDIT: File written — .commit-msg
+[12:04:49] GIT: Git operation — bash $HOME/.claude/scripts/git-commit.sh --push
+```

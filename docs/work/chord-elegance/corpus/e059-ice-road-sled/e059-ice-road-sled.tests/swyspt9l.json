@@ -1,0 +1,202 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "carries your oil back north"
+        ]
+      },
+      "command": "south",
+      "id": "67yvvbex",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The dogs could jump it"
+        ]
+      },
+      "command": "south",
+      "id": "47voizic",
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "3pfpcbhi",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "22kq59ak",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Dead as nails"
+        ]
+      },
+      "command": "east",
+      "id": "360193v2",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It was never mine"
+        ]
+      },
+      "command": "show tally to marrow",
+      "id": "3ku13d66",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "5inx57nm",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "st7jatyl",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "lay boards across crack",
+      "id": "2qmnno29",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get on sled",
+      "id": "9sdvvln0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Far Lip"
+        ]
+      },
+      "command": "south",
+      "id": "40vfnto1",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4fu79n8f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open pot",
+      "id": "1mh05amf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "close pot",
+      "id": "25om747r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1zr75g11",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Harbour Ice"
+        ]
+      },
+      "command": "south",
+      "id": "tg6neb36",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "6df0xujj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "get off sled",
+      "id": "4hcw4tmb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "open pot",
+      "id": "atsqya6b",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "down",
+      "id": "53cpn5a4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "show pot to ansa",
+      "id": "15mdf4nx",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "4mfybk02",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6aqsbys3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put wick in lamp",
+      "id": "5279z4o4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There is no oil under it"
+        ]
+      },
+      "command": "light lamp",
+      "id": "395n623d",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "1ru82c3n",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is a good hour"
+        ]
+      },
+      "command": "north",
+      "ending": "one-hour",
+      "id": "3uuq795i",
+      "type": "turn"
+    }
+  ],
+  "id": "swyspt9l",
+  "ordinal": 1,
+  "parent": "543ogd8g"
+}

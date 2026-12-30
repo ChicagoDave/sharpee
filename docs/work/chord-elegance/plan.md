@@ -763,8 +763,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/corpus/`, `docs/work/chord-elegance/ledger.md`, `docs/work/chord-elegance/tallies/`, `docs/work/chord-elegance/examination/coverage.md`
 - **Exit state**: Every one of the five stories is DONE and passes the checker, or is BLOCKED with its reason. Every in-force feature has a story and a turn, or has been put to David as a fault.
 - **Demonstration**: `node docs/work/chord-elegance/tools/check-story.mjs` passes for each of the five. `node docs/work/chord-elegance/tools/coverage.mjs` prints no feature without a story but those David has been given as faults.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-30)
+- **Demonstrated**: 2026-12-30, session 36043a: `node docs/work/chord-elegance/tools/check-story.mjs --batch coverage` gave "5 passing, 0 failures", with no story BLOCKED. `node docs/work/chord-elegance/tools/coverage.mjs` printed "200 features in force: 186 with a story and a turn, 12 that print nothing by design, 1 no story uses, 1 used and not seen", and 0 problems. The two are L95 and L205, given to David as faults with four more that work in part, and he answered "Yes" (R55). L11 left the count: it is a platform form (R54). The tally is in `docs/work/chord-elegance/tallies/coverage-stories.md`: 183 problems, 26 of them repeats of a confirmed failure. `node --test` on the tools: 129 pass, 0 fail. [verified: by the summary writer, `check-story.mjs --batch coverage` 5 passing, 0 failures; `coverage.mjs` the same counts, 0 problems, exit 0; `node --test docs/work/chord-elegance/tools/*.test.mjs` 129 pass, 0 fail; the tally's counts read in the file; all 2026-12-30 09:16. David's "Yes" is reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 22: The other premises — not written in this plan
 - **Tier**: N/A
@@ -789,7 +789,7 @@ From Phase 6 on (D20):
 - **Exit state**: Every cannot-be-said entry is cited in `docs/work/chord-elegance/examination/variant-stories.md`, in a kind or under "any story". Every kind has one of these verdicts: carried, carried awkwardly, a missing form, a missing capability, decided and not built, or parked. David has seen the document.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --cited cannot-be-said docs/work/chord-elegance/examination/variant-stories.md` reports every cannot-be-said entry cited. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/variant-stories.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-30)
 
 ### Phase 24: The reduced syntax — a complete grammar draft with worked examples
 - **Tier**: Large

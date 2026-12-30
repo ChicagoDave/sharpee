@@ -1,0 +1,49 @@
+{
+  "cards": [
+    {
+      "command": "take paddle",
+      "id": "2zttxvcp",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "44up1ewv",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5t2g8bre",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take breadfruit",
+      "id": "4cu7hwnb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "35m6780m",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "3pick602",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "26ga8rwx",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2tjtw9vr",
+  "ordinal": 0,
+  "parent": "1sds09es"
+}

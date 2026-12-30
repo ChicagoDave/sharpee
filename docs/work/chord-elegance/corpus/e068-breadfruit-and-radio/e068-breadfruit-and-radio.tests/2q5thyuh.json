@@ -1,0 +1,53 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "the signal is a whisper"
+        ]
+      },
+      "command": "broadcast",
+      "id": "4nbdc6xr",
+      "type": "turn"
+    },
+    {
+      "command": "sign log sheet",
+      "id": "5mtx6ok0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "compare log sheet with map",
+      "id": "30ygvwj7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask listeners about the lagoon",
+      "id": "1lqhmojr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2d7v48e0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1jdwxeor",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1lffq2yf",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "2q5thyuh",
+  "ordinal": 1,
+  "parent": "3ri129n3"
+}

@@ -1,0 +1,74 @@
+{
+  "cards": [
+    {
+      "command": "north",
+      "id": "59n2npy7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Salazar"
+        ]
+      },
+      "command": "east",
+      "id": "3ukyld2y",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "so as not to be asked that",
+          "He turns his back on you."
+        ]
+      },
+      "command": "ask salazar about the captain",
+      "id": "bt565tre",
+      "type": "turn"
+    },
+    {
+      "command": "ask salazar about the weather",
+      "id": "38c5to4r",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "68k6kx3j",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "36oikrxc",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5ufjferf",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "zk01grd4",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "notContains": [
+          "Salazar here"
+        ]
+      },
+      "command": "look",
+      "id": "s9zh4lco",
+      "type": "turn"
+    }
+  ],
+  "id": "2co619qs",
+  "ordinal": 1,
+  "parent": "196y3u2u"
+}

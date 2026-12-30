@@ -1,0 +1,86 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "You've not given me the word"
+        ]
+      },
+      "command": "relieve creed",
+      "id": "1c0wpyyi",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "What's the word?"
+        ]
+      },
+      "command": "talk to creed",
+      "id": "2e6tp8md",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Candlemas it is"
+        ],
+        "states": [
+          "Boatswain Creed is heeding"
+        ]
+      },
+      "command": "candlemas",
+      "id": "2jg7hzg3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Turn the glass"
+        ]
+      },
+      "command": "relieve creed",
+      "id": "60hom90h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "says nothing"
+        ]
+      },
+      "command": "ring bell",
+      "id": "5ytazgv6",
+      "type": "turn"
+    },
+    {
+      "command": "hang clapper in bell",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not till the glass is turned"
+        ]
+      },
+      "command": "ring bell",
+      "id": "4lnxsd14",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "The sand begins to run"
+        ]
+      },
+      "command": "turn glass",
+      "id": "15qchj52",
+      "type": "turn"
+    }
+  ],
+  "id": "67hq95on",
+  "ordinal": 0,
+  "parent": "2hqcug3h"
+}

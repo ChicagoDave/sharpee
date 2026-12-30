@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "states": [
+          "the transmitter is warming"
+        ]
+      },
+      "command": "switch on heaters",
+      "id": "1g6ud1d7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "BANG"
+        ],
+        "states": [
+          "the transmitter is cold"
+        ]
+      },
+      "command": "throw lever",
+      "id": "43fz3ez9",
+      "type": "turn"
+    },
+    {
+      "command": "switch on heaters",
+      "id": "104gszg5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "30ve4qj5",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "listen to transmitter",
+      "id": "5tva9fgd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1cf5x4nr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "examine transmitter",
+      "id": "60ndp3n9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "BANG"
+        ]
+      },
+      "command": "throw lever",
+      "id": "5ogdhwsx",
+      "type": "turn"
+    }
+  ],
+  "id": "5fwbju9k",
+  "ordinal": 1,
+  "parent": "543ogd8g"
+}

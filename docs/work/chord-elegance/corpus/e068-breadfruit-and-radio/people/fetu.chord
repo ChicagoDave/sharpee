@@ -1,0 +1,109 @@
+## Granny Fetu, who rings in every hour.
+
+create Granny Fetu aka Fetu, granny, voice
+  a person, proper, scenery, curious, stubborn, outspoken
+  pronouns she
+  in the Granny Fetu's Veranda
+  mood calm
+  states: grumbling, roused, recorded
+
+  on the player examining
+    phrase fetu-on-the-line when the telephone is engaged
+    phrase fetu-in-person when not the telephone is engaged
+  end on
+
+  on the player showing the Breadfruit Beach paper
+    refuse when the telephone is engaged: fetu-cannot-see
+    change Granny Fetu to roused when Granny Fetu is grumbling
+    phrase fetu-sees-paper
+  end on
+
+define greetings for Granny Fetu
+  first time:
+    phrase fetu-hello
+  on return:
+    phrase fetu-again
+end greetings
+
+define conversation the-hourly-news for Granny Fetu, passive
+  about "the news"
+  beat:
+    phrase fetu-beat-hiss
+  beat:
+    phrase fetu-beat-lagoon
+  beat:
+    phrase fetu-beat-man
+  on parting:
+    phrase fetu-parts
+  on resuming:
+    phrase fetu-resumes
+  conclusion:
+    phrase fetu-concludes
+end conversation
+
+define timer told-of-the-hiss for Granny Fetu
+  just-said
+  still-warm
+  cooling
+  half-forgotten
+end timer
+
+define condition hiss-just-told: Granny Fetu's told-of-the-hiss has started and not Granny Fetu's told-of-the-hiss has expired
+
+define topics for Granny Fetu
+  about "the hiss", "the station", "the radio":
+    phrase fetu-just-said when hiss-just-told
+    phrase fetu-on-hiss when not hiss-just-told
+    restart Granny Fetu's told-of-the-hiss
+  about "the lagoon", "the passage", "the channel":
+    phrase fetu-on-lagoon
+  about "the beaches", "breadfruit beach", "mr sterling", "sterling":
+    phrase fetu-on-beaches
+  about "the goat", "the church":
+    phrase fetu-on-goat
+  about "the signature", "the star", "her name":
+    phrase fetu-on-star
+end topics
+
+create the veranda tape aka tape
+  a thing, singular, programme
+
+  A cassette marked GRANNY FETU, HER OWN WORD.
+
+define phrases en-US
+  fetu-on-the-line:
+    You cannot see her. She is a voice in the telephone, and a strong one.
+  fetu-in-person:
+    A very small, very old woman in a very large chair, with the telephone within reach and the field glasses in her lap.
+  fetu-cannot-see:
+    "Are you waving something at the telephone?" says Granny Fetu. "Bring it up here."
+  fetu-sees-paper:
+    Granny Fetu holds the paper at the end of her arm. "That is very pretty writing," she says. "I never learned any. I make a star. And at three o'clock yesterday I was talking to your station about the goat." She gives it back. "Fetch a machine and record me. I have something to say."
+  fetu-hello:
+    "Is that the station?" says Granny Fetu. "I have been ringing since before you were born. You want the news? Ask me for the news."
+  fetu-again:
+    "It's me," says Granny Fetu, who has never needed to say so.
+  fetu-beat-hiss:
+    "First," says Granny Fetu, "your programme is hissing. I sat through ten minutes of it in case it was modern music."
+  fetu-beat-lagoon:
+    "Second. The lagoon has lost its markers," says Granny Fetu. "If you want to know the way across, ask your listeners what they can see. I am a listener."
+  fetu-beat-man:
+    "Third. That man at the Rest House," says Granny Fetu. "He sat at his table yesterday afternoon and wrote, and wrote. All alone. Who was he writing to?"
+  fetu-parts:
+    "We had not finished," says Granny Fetu.
+  fetu-resumes:
+    "Where was I?" says Granny Fetu. "Yes. The news. Ask me again."
+  fetu-concludes:
+    "That is all the news," says Granny Fetu. "Next time, bring me something to look at."
+  fetu-just-said:
+    "I told you that a minute ago," says Granny Fetu. "Are you writing it down?"
+  fetu-on-hiss:
+    "It goes up and down with the wind," says Granny Fetu. "Like a kettle that cannot make up its mind."
+  fetu-on-lagoon:
+    "Ask everybody at once," says Granny Fetu. "I can see one bit from here. Other people can see other bits."
+  fetu-on-beaches:
+    "Breadfruit Beach is all of us," says Granny Fetu. "I could not sign it away if I wanted to, and I do not want to, and I do not sign."
+  fetu-on-goat:
+    "It was in the church, and the Deacon says it was not," says Granny Fetu. "Look at the floor."
+  fetu-on-star:
+    "I make a star," says Granny Fetu. "It is my name. It is quicker, too."

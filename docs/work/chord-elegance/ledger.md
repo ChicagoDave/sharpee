@@ -56,13 +56,13 @@ One row per story. Only the main session edits this file. Status: PENDING, WRITI
 | e050-quilt-of-names | The Friendship Quilt | c | PENDING | | | | | | | |
 | e051-milk-road | The Milk Road | c | PENDING | | | | | | | |
 | e052-auction-of-the-plain-horses | Haste, Not Speed | c | PENDING | | | | | | | |
-| e053-snow-school | The One-Room School | c | PENDING | | | | | | | |
+| e053-snow-school | The One-Room School | coverage | DONE | passes | 9/8/10/2/9/0/6 | 10 | 72 / 357k / 18.7 | 33 / 238k / 5.7 | 1667 | 482 |
 | e054-pass-to-the-river | A Pass to the River | c | PENDING | | | | | | | |
 | e055-telegraph-at-the-ford | The Wire at Miller's Ford | c | PENDING | | | | | | | |
-| e056-hospital-in-the-church | The Church at Bethel | c | PENDING | | | | | | | |
+| e056-hospital-in-the-church | The Church at Bethel | coverage | DONE | passes | 11/2/6/1/6/3/8 | 6 | 84 / 382k / 22.5 | 42 / 255k / 7.7 | 1890 | 204 |
 | e057-blockade-runner | The Blockade Runner's Pilot | c | PENDING | | | | | | | |
 | e058-divided-orchard | The Divided Farm | c | PENDING | | | | | | | |
-| e059-ice-road-sled | The Ice Road | c | PENDING | | | | | | | |
+| e059-ice-road-sled | The Ice Road | coverage | DONE | passes | 7/10/4/4/14/1/7 | 11 | 66 / 320k / 17.5 | 22 / 199k / 4.9 | 1454 | 213 |
 | e060-glacier-library | The Library in the Glacier | c | PENDING | | | | | | | |
 | e061-winter-court-of-reindeer | The Counting of the Herd | c | PENDING | | | | | | | |
 | e062-seal-hunters-lamp | The Lamp Must Not Go Out | c | PENDING | | | | | | | |
@@ -71,11 +71,11 @@ One row per story. Only the main session edits this file. Status: PENDING, WRITI
 | e065-volcano-choir | The Quiet Mountain | d | PENDING | | | | | | | |
 | e066-castaway-parliament | The Castaways' Parliament | d | PENDING | | | | | | | |
 | e067-pearl-divers-debt | The Pearl Bed | d | PENDING | | | | | | | |
-| e068-breadfruit-and-radio | Radio Free Lagoon | d | PENDING | | | | | | | |
+| e068-breadfruit-and-radio | Radio Free Lagoon | coverage | DONE | passes | 14/7/5/5/12/1/8 | 11 | 73 / 345k / 17.3 | 32 / 220k / 5.1 | 1815 | 342 |
 | e069-articles-of-agreement | The Articles | d | PENDING | | | | | | | |
 | e070-marooned-with-the-map | Half a Map | d | PENDING | | | | | | | |
 | e071-port-of-honest-thieves | Port Honest | d | PENDING | | | | | | | |
-| e072-ghost-of-the-galleon | The Drowned Crew | d | PENDING | | | | | | | |
+| e072-ghost-of-the-galleon | The Drowned Crew | coverage | DONE | passes | 8/7/6/2/7/2/5 | 8 | 57 / 313k / 14.2 | 29 / 203k / 4.8 | 1316 | 224 |
 | e073-mutiny-by-numbers | The Clockwork Buccaneer | d | PENDING | | | | | | | |
 | e074-night-market-debt | The Night Market | d | PENDING | | | | | | | |
 | e075-lighthouse-of-letters | The Dead Letter Office | d | PENDING | | | | | | | |

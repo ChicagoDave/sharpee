@@ -1,0 +1,56 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "pulls the blade in close"
+        ],
+        "states": [
+          "Corporal Hale is bitter"
+        ]
+      },
+      "command": "take scalpel",
+      "id": "4w48bu4m",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It does nothing"
+        ],
+        "states": [
+          "Corporal Hale is bitter"
+        ]
+      },
+      "command": "order hale to stop",
+      "id": "36q13wz3",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I know what they did"
+        ],
+        "states": [
+          "Corporal Hale is bitter"
+        ]
+      },
+      "command": "tell hale about hands",
+      "id": "5p1f28pd",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Nothing to tell"
+        ]
+      },
+      "command": "ask maddox about fire",
+      "id": "3o5lr3ck",
+      "type": "turn"
+    }
+  ],
+  "id": "4t3kom89",
+  "ordinal": 1,
+  "parent": "1oa98mwk"
+}

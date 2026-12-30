@@ -1,0 +1,41 @@
+{
+  "cards": [
+    {
+      "command": "south",
+      "id": "158mm92f",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2u1n5o4q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "56be3kll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "13w5f5ge",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You have nothing to paddle it with"
+        ]
+      },
+      "command": "north",
+      "id": "40xbsupu",
+      "type": "turn"
+    }
+  ],
+  "id": "1rgzy63n",
+  "ordinal": 1,
+  "parent": "1sds09es"
+}

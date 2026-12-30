@@ -1,0 +1,223 @@
+## The story's own verbs, and other words for the ordinary ones.
+
+define trait signed-paper
+  on the player comparing
+    phrase paper-against-book when the other is a the-family-record
+    change the family book to telling when the other is a the-family-record
+    phrase paper-against-log when the other is a the-log and it is a dated-paper
+    change the log sheet to telling when the other is a the-log and it is a dated-paper
+    phrase log-says-nothing when the other is a the-log and not it is a dated-paper
+    phrase compare-nothing when not the other is a the-family-record and not the other is a the-log
+  end on
+end trait
+
+define trait dated-paper
+end trait
+
+define trait the-family-record
+  on the player comparing
+    phrase paper-against-book when the other is a signed-paper
+    change it to telling when the other is a signed-paper
+    phrase compare-nothing when not the other is a signed-paper
+  end on
+end trait
+
+define trait the-log
+  on the player comparing
+    phrase paper-against-log when the other is a dated-paper
+    change it to telling when the other is a dated-paper
+    phrase log-says-nothing when the other is a signed-paper and not the other is a dated-paper
+    phrase compare-nothing when not the other is a signed-paper
+  end on
+end trait
+
+define trait signable
+  on the player signing
+    lose station-signed-away
+  end on
+end trait
+
+define condition case-made: the family book is telling and the log sheet is telling
+
+define action comparing
+  grammar
+    compare the item with the other
+    compare the item to the other
+    check the item against the other
+  the item must be reachable
+  the other must be reachable
+  otherwise refuse compare-nothing
+
+define action signing
+  grammar
+    sign the item
+  the item must be reachable
+  otherwise refuse nothing-to-sign
+
+define action answering-the-telephone
+  grammar
+    answer [the] telephone or phone
+    pick up [the] telephone or phone
+  the player must be in the Studio: no-telephone
+  the telephone must be ringing: nobody-ringing
+  move Granny Fetu to the Studio
+  change the telephone to engaged
+  phrase fetu-picks-up
+
+define action hanging-up
+  grammar
+    hang up
+    hang up [the] telephone or phone
+    put down [the] telephone or phone
+  the telephone must be engaged: not-on-the-telephone
+  move Granny Fetu to Granny Fetu's Veranda
+  set the telephone's minutes to 0
+  change the telephone to quiet
+  phrase hung-up
+
+define action asking-listeners
+  grammar
+    ask listeners
+    ask listeners about the subject
+    ask listeners what they can see
+  the subject is a topic
+  the player must be in the Studio: no-microphone
+  restart the telephone's sightings
+  phrase listeners-asked
+
+define timer sightings for the telephone
+  granny-sees
+    The standby set crackles, and the first caller is on. "Granny Fetu, on the hill," says Granny Fetu. "From the inside water, with Canoe Beach behind you, I can see dark deep water on the side the sun comes up. It goes as far as the two palms. Everywhere else is brown."
+  ioane-sees
+    "Ioane, on the wharf!" says a small voice. "The birds are on the old wreck. If you were at the two palms you'd have the hill right behind you and the wreck right in front."
+  deacon-sees
+    "Deacon Sione, in the church tower," says a slow voice, out of breath. "From the wreck, the sea is breaking to the north, and it is breaking to the east. Exactly between the two it is smooth, all the way to Toa. That is all I can see. There is no goat up here."
+end timer
+
+define action recording
+  grammar
+    record the speaker
+    tape the speaker
+  the speaker must be reachable
+  the player must have the tape recorder: no-recorder
+  otherwise refuse nothing-to-record
+
+define trait outspoken
+  on the player recording
+    refuse when the telephone is engaged: line-too-poor
+    refuse when it is recorded: recorded-already
+    it must be roused: fetu-not-roused
+    change it to recorded
+    move the veranda tape to the player
+    phrase fetu-recorded
+  end on
+end trait
+
+define action broadcasting
+  grammar
+    broadcast
+    go on air
+    go on the air
+  the player must be in the Studio: no-microphone
+  refuse when signal is less than 95: air-too-weak
+  refuse when any peg-still-bare: pegs-not-full
+  refuse when papers-missing: folder-empty
+  refuse when case-unproved: cannot-prove
+  phrase air-no-conch when not conch-first
+  phrase air-call-early when conch-first and not call-last
+  phrase air-papers-early when conch-first and call-last and not granny-second
+  change the story to heard when order-right
+  each beachfront-place
+    change the match to saved when order-right
+  end each
+  show image clear-sheet in turtle-layer when order-right
+  show image clear-sheet in canoe-layer when order-right
+  show image clear-sheet in breadfruit-layer when order-right
+  win beaches-kept when order-right
+
+define condition beachfront-place: it is a beachfront
+define condition conch-first: the conch recording is in the first peg
+define condition call-last: the call card is in the last peg
+define condition granny-second: the veranda tape is in the second peg
+define condition order-right: conch-first and granny-second and the folder is in the third peg and call-last
+
+extend action examining
+  grammar
+    read the target
+
+extend action pulling
+  grammar
+    throw the target
+    haul the target
+    pull up the target
+
+extend action putting
+  grammar
+    hang the item on the supporter
+    fit the item on the supporter
+    fit the item to the supporter
+
+define phrases en-US
+  compare-nothing:
+    You look from one to the other. Neither has anything to say about the other.
+  paper-against-book:
+    You lay the paper beside the family book. One name on the paper; a whole family in the book, and in red at the foot, "No one name is enough." The Deacon reads it over your shoulder and breathes in through his nose.
+  paper-against-log:
+    The paper says Granny Fetu signed at the Rest House at three o'clock yesterday. The log sheet says that at three o'clock yesterday she was on the telephone to this room, and talked for forty minutes. She was not there. Somebody wrote her name for her.
+  nothing-to-sign:
+    There is nowhere on it to sign.
+  station-signed-away:
+    You sign. Mr Sterling's pen is a beautiful pen. By evening there is a padlock on the hut, and by the end of the year there is dance music on the frequency, and nobody ever rings in.
+  no-telephone:
+    The station's telephone is in the Studio.
+  nobody-ringing:
+    You lift the receiver. There is only the line, buzzing. You put it down again.
+  fetu-picks-up:
+    You pick up the telephone. "At last," says Granny Fetu.
+  not-on-the-telephone:
+    You are not on the telephone.
+  hung-up:
+    You put the telephone down. She will ring again within the hour. She always does.
+  no-microphone:
+    You would need the microphone, and that is in the Studio.
+  listeners-asked:
+    You lean in to the old microphone. "This is Radio Lagoon on the little set. If you can hear me and you can see the lagoon, tell me what you see."
+  no-recorder:
+    You have nothing to record with.
+  nothing-to-record:
+    It would make a very quiet programme.
+  line-too-poor:
+    Down this line she sounds like bacon frying. You would have to go up the hill and record her in person.
+  recorded-already:
+    You have her on tape already. She said it properly the first time.
+  fetu-not-roused:
+    "What for?" says Granny Fetu. "I have nothing to say to a machine. Show me something worth being angry about."
+  fetu-recorded:
+    You hold up the recorder. "I am Fetu," says Granny Fetu, very clearly. "I make a star. I did not sign, I was not there, and Breadfruit Beach is not mine to sell. It is all of ours. That is my own word." She looks at the machine. "Is that enough?" It is. You put the tape in your pocket.
+  air-too-weak:
+    From here the signal is a whisper. Half the chain would hear nothing, and the other half would hear half of it. It has to be at its strongest.
+  pegs-not-full:
+    You look at the four pegs. You are not ready. You want something to wake the island, somebody it believes, the papers themselves, and a call to move, and you want all four hanging up in front of you.
+  folder-empty:
+    You open the folder on its peg, and the breadfruit paper is not in it. That is the one you most want to read out.
+  log-says-nothing:
+    There is no time on that paper, so the log sheet cannot argue with it.
+  cannot-prove:
+    You look at the folder on its peg. If you read those papers out now, Mr Sterling will ask how you know, and you will have to play a record. You have to be able to prove it: against the family book, and against your own log.
+  air-no-conch:
+    You read down the board and off you go. Nobody has stopped to listen. You can hear, through the window, three separate conversations and a hen. You take a breath and wait for the red light to go out. Something has to make them stop first.
+  air-call-early:
+    The conch goes out and the island holds its breath. Then the call goes out too soon, and people are up and off down the road before they know what for. Most of them come back, asking. The call to move has to be the last thing they hear.
+  air-papers-early:
+    The conch goes out and the island holds its breath. Then come dates, and papers, and who wrote what. "Says who?" shouts somebody on the green. They need a voice they believe before they will sit through paper.
+  beaches-kept:
+    The conch sounds from every radio on every veranda, and the islands stop. "I am Fetu," says Granny Fetu. "I make a star." Then you read them the papers, one by one, and who signed, and who could not have. And then you say: come to the wharf, now.{br}
+    They come. They come in canoes and church hats, with aunties and babies, and Tomasi pushes an outboard motor in a barrow. When the evening boat ties up there is no room on the wharf to land so much as an envelope. Mr Sterling gets on it by himself, with an empty case.{br}
+    The telephone is ringing when you get back to the hut. "That was a good programme," says Granny Fetu. "Now. About the goat."
+
+define condition case-unproved: the family book is closed-mouthed or the log sheet is unread
+define condition papers-missing: not the Breadfruit Beach paper is in the folder
+define condition peg-still-bare: it is a programme and not it is in the first peg and not it is in the second peg and not it is in the third peg and not it is in the last peg
+
+define trait programme
+end trait

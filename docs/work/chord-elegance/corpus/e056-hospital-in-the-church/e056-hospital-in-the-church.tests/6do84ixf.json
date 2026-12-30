@@ -1,0 +1,233 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "clear and brown"
+        ]
+      },
+      "command": "strain draught",
+      "id": "3uew2h4h",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "You're not Ellen"
+        ],
+        "states": [
+          "Corporal Rudd is cooled"
+        ]
+      },
+      "command": "give draught to rudd",
+      "id": "4o2q7jt7",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "my messmate"
+        ]
+      },
+      "command": "ask rudd about dunn",
+      "id": "2j5jjkyk",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "My name's Jesse Laird"
+        ],
+        "states": [
+          "Amos Dunn is confessed"
+        ]
+      },
+      "command": "show letter to dunn",
+      "id": "5jcd1bf8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "queer thing to hear it out loud"
+        ]
+      },
+      "command": "ask dunn about name",
+      "id": "2e6tp8md",
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "4793dhbb",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "15qchj52",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "3glo9ign",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "5bdw37ik",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Your orderly tells me"
+        ]
+      },
+      "command": "ask poole about army",
+      "id": "42ycdgfn",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Reverend Poole gives a small shake of the head"
+        ]
+      },
+      "command": "ask poole about secret",
+      "id": "1ot88245",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "He goes white"
+        ]
+      },
+      "command": "insult poole",
+      "id": "3ejlkdfv",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "spoken to in that way"
+        ]
+      },
+      "command": "ask poole about cloth",
+      "id": "5u3bhev6",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "lets it go"
+        ]
+      },
+      "command": "apologize to poole",
+      "id": "1g2twkuq",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "My mother worked the hem"
+        ]
+      },
+      "command": "ask poole about cloth",
+      "id": "1kdaumts",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "6aq8yxmh",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "17glvrwu",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "649tdffj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "376a4kow",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "take cloth",
+      "id": "30v4om99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "66mm10fw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "4s0j59or",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "3vti4u2q",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "fzzavjuj",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "1enoj7m0",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "bazuj1zr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "There's manners to it"
+        ]
+      },
+      "command": "ask lund about flag",
+      "id": "1sky2u6x",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "good as a pistol"
+        ]
+      },
+      "command": "ask lund about note",
+      "id": "2vuro8pj",
+      "type": "turn"
+    }
+  ],
+  "id": "6do84ixf",
+  "ordinal": 0,
+  "parent": "hada1ll3"
+}

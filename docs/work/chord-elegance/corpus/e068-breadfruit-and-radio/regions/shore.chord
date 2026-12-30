@@ -1,0 +1,93 @@
+## The grove and the three beaches.
+
+define trait beachfront
+  states, reversible: free, staked, saved
+end trait
+
+create the Breadfruit Grove
+  a room
+  south to Breadfruit Beach
+
+  Old trees with leaves like open hands. The storm has shaken down enough breadfruit for a wedding. The green is north and the sea south.
+
+create the breadfruit
+  a thing, singular of breadfruits
+  in the Breadfruit Grove
+
+  Green, knobbly, and heavier than it looks.
+
+create Breadfruit Beach
+  a room, beachfront
+  east to Turtle Beach
+  west to Canoe Beach
+
+  A half-moon of white sand under the trees. Turtle Beach is east, Canoe Beach west, and the grove north.
+
+  phrase detail while Breadfruit Beach is staked:
+    Red-topped stakes run across the sand in a line.
+
+create Turtle Beach
+  a room, beachfront
+
+  A steep, quiet beach, ribbed with old turtle tracks. Breadfruit Beach is west, and a sandy path climbs northeast to the Rest House.
+
+  phrase detail while Turtle Beach is staked:
+    Red-topped stakes run across the sand in a line.
+
+create Canoe Beach
+  a room, beachfront, on-the-water
+  north to the Inner Lagoon
+  north is blocked while not the player has the canoe paddle: no-paddle
+
+  The beach curls round the end of the island here, so that it faces north across the lagoon. Breadfruit Beach is east. The water is north.
+
+  phrase detail while Canoe Beach is staked:
+    Red-topped stakes run across the sand in a line.
+
+create the canoe
+  a thing, singular, scenery
+  in the Canoe Beach
+
+  A narrow outrigger canoe with a patched hull. It will carry two and their lunch.
+
+create the turtle stakes
+  a thing, plural of turtle stake, scenery
+
+  A row of red-topped stakes across the sand, stencilled STERLING COASTAL.
+
+  on the player pulling, taking
+    change Turtle Beach to free
+    move the turtle stakes offstage
+    show image clear-sheet in turtle-layer
+    phrase stakes-up
+  end on
+
+create the breadfruit stakes
+  a thing, plural of breadfruit stake, scenery
+
+  A row of red-topped stakes across the sand, stencilled STERLING COASTAL.
+
+  on the player pulling, taking
+    change Breadfruit Beach to free
+    move the breadfruit stakes offstage
+    show image clear-sheet in breadfruit-layer
+    phrase stakes-up
+  end on
+
+create the canoe stakes
+  a thing, plural of canoe stake, scenery
+
+  A row of red-topped stakes across the sand, stencilled STERLING COASTAL.
+
+  on the player pulling, taking
+    change Canoe Beach to free
+    move the canoe stakes offstage
+    show image clear-sheet in canoe-layer
+    phrase stakes-up
+  end on
+
+define phrases en-US
+  no-paddle:
+    The canoe is willing. You have nothing to paddle it with.
+  stakes-up:
+    You pull them up one by one, make a neat bundle, and leave it above the tide line with a stone on top. The beach looks like a beach again.

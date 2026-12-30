@@ -9,7 +9,7 @@ Each row gives:
 - **Form**: the names in `packages/chord/chord.ebnf` that carry it today. `none` for a removed form.
 - **Example**: a few lines of it. A removed row shows the old form, which no longer compiles.
 - **Guide**: the page under `website/src/app/chord/guide/` that teaches it. `none` means no page was found that does.
-- **State**: `in force` (as first built), `changed` (in force, altered by the rows named), or `removed` (with what to use now).
+- **State**: `in force` (as first built), `changed` (in force, altered by the rows named), `platform` (only the platform's own files use it, so no story has to show it, and the reduced syntax still has to carry it), or `removed` (with what to use now).
 
 A row is one thing an author can do, so the count depends on where the lines are drawn. Trait words that do one job share a row.
 
@@ -149,7 +149,7 @@ import phrasebook "winter"
 - State: removed: 2026-07-21 "Generalized import". Use L9.
 
 ### L11 — Grammar files
-- An author can: write a file that holds only the typed commands of actions, as the platform's own grammar is written.
+- An author can: do nothing with it. The platform keeps its own typed commands in such a file, and only `repokit grammar` reads one. A story adds a verb with `define action`, and changes the commands of a standard action with `extend action` and `remove from action`.
 - Source: 2026-07-26 "Grammar file"
 - Form: `grammar-file`, `grammar-header`
 - Example:
@@ -161,7 +161,7 @@ define action taking
     take the item
 ```
 - Guide: none
-- State: in force
+- State: platform: ADR-269
 
 ### L12 — Extensions
 - An author can: turn on a part of the platform that a story does not have by default, one line each.
@@ -2765,7 +2765,7 @@ end sound
 - State: in force
 
 ### L221 — People who hear far off
-- An author can: let one person hear through every wall and exit.
+- An author can: let one person hear through walls and exits that carry sound to nobody else, as far as its loudness lasts: a played sound reaches one or two exits, or one closed door.
 - Source: 2026-12-24 "acute-hearing"
 - Form: `composition`
 - Example:
@@ -2855,6 +2855,6 @@ Four names are used in it and never defined: `prose`, `alias`, `field-words` and
 
 **Twenty-seven features in force were never put in the grammar log or the first design.** They are the rows whose source says "no log row" and names no log row beside it. Most came with whole packages: the character model, principles, conversation, scoring, hunger and counters.
 
-**Six features in force have no guide page that was found**: L11, L30, L44, L56, L205 and L207.
+**Five features in force have no guide page that was found**: L30, L44, L56, L205 and L207. L11 has none either, and needs none, since only the platform uses it.
 
 **An example in the grammar log no longer compiles.** `it is pettable`, in the entry of 2026-07-11 on named conditions, is refused today. A story's own trait is tested with `it is a pettable`.

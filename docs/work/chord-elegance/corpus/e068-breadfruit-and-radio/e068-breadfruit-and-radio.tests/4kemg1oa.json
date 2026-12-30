@@ -1,0 +1,19 @@
+{
+  "cards": [
+    {
+      "command": "put breadfruit paper in folder",
+      "id": "2y2xbgke",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "put call card on last peg",
+      "id": "wk33i1m9",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "4kemg1oa",
+  "ordinal": 0,
+  "parent": "3drmkz5z"
+}

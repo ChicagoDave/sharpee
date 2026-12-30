@@ -97,7 +97,7 @@ The area has 21 forms. 20 are kept, and one, `score`, changes by David's rulings
 - Where it is used: 0 corpus stories, 0 lines; 0 repository stories, 0 lines.
 - Friction: none that names it.
 - What else says the same: `define action` and `extend action` in a story.
-- Verdict: keep. It is how the platform keeps its own commands (ADR-269), and an author has no need of it. That no story uses it is right, and Phase 21 should not count it as a gap.
+- Verdict: keep. It is how the platform keeps its own commands (ADR-269), and an author has no need of it. That no story uses it is right, and Phase 21 should not count it as a gap. David agreed on 2026-12-30 (R54). Left to mend: a story that imports one gets no message. The `grammar` line is ignored, and `define action taking` with `hoick the item` makes a new action that does nothing, so `hoick coconut` prints "You can't do that." The imported file may even hold a `create` block, which the same file on its own may not. Tried 2026-12-30, session 36043a.
 - Ledger rows: L11.
 
 ### `use` — Extensions

@@ -54,6 +54,12 @@ test('a row the ledger does not have in force, or calls something else, is repor
   assert.deepEqual(table(plant('| L55 | Lamps', '| L55 | Lanterns')), ['name L55']);
 });
 
+test('a form only the platform uses needs no row, and one written for it is reported', () => {
+  const marked = features.map((one) => (one.id === 'L58' ? { ...one, state: 'platform' } : one));
+  assert.deepEqual(found(checkTable(readCoverage(document), marked, stories)), ['unknown-row L58']);
+  assert.deepEqual(found(checkTable(plant('- L58 — Fighting', '- Fighting'), marked, stories)), []);
+});
+
 test('a gap needs a premise of a genre with no story, one to a genre', () => {
   assert.deepEqual(table(plant('e053-snow-school', 'e001-surveyors-chest')), ['premise L27']);
   assert.deepEqual(table(plant('e053-snow-school', 'e071-port-of-honest-thieves')), ['premise pirates']);

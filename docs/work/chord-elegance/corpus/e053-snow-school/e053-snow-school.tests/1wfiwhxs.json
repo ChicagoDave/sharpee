@@ -1,0 +1,165 @@
+{
+  "cards": [
+    {
+      "assertions": {
+        "contains": [
+          "heaped to the rafters"
+        ]
+      },
+      "command": "east",
+      "id": "5diommo0",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "until the scuttle is full"
+        ]
+      },
+      "command": "fill scuttle",
+      "id": "2t8ydkko",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "like a boot on a barn floor"
+        ],
+        "states": [
+          "the bell is iced"
+        ]
+      },
+      "command": "ring bell",
+      "id": "2zwh91ik",
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "4egsfc9y",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "goes roaring down into the stove",
+          "Benuel is on his feet",
+          "Small boots hammer"
+        ],
+        "states": [
+          "the stove is coaled"
+        ]
+      },
+      "command": "stoke stove",
+      "id": "5j1f8tq9",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2m3g5rxy",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5lf1gerw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "65fxsutn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Benuel does not come back"
+        ]
+      },
+      "command": "wait",
+      "id": "5vvtes0c",
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "1weuvn99",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Somebody is missing"
+        ]
+      },
+      "command": "count children",
+      "id": "4haxceem",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "Not while there is one of us not here"
+        ]
+      },
+      "command": "ask esther about going out",
+      "id": "5eby5bi8",
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "I will not tell them all is well"
+        ]
+      },
+      "command": "ask esther about small ones",
+      "id": "2qz58swt",
+      "type": "turn"
+    },
+    {
+      "command": "south",
+      "id": "2ovnpu1v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "up",
+      "id": "3ra2ae4v",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "closed on the clapper"
+        ]
+      },
+      "command": "examine bell",
+      "id": "2azf2hv1",
+      "type": "turn"
+    }
+  ],
+  "id": "1wfiwhxs",
+  "ordinal": 0,
+  "parent": "lginncwr"
+}

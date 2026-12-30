@@ -1,0 +1,72 @@
+{
+  "cards": [
+    {
+      "command": "give half to rudd",
+      "id": "50bbt1qg",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "6cmyb4ka",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "east",
+      "id": "3v8gelr3",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "not enough left in the paper"
+        ]
+      },
+      "command": "give whole to elam",
+      "id": "4vno0qr0",
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "4uquxsd9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "5690mdrw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "west",
+      "id": "6da6kb9d",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "assertions": {
+        "contains": [
+          "It is not right",
+          "This one is wrong: the gourd.",
+          "This one is wrong: the china cup."
+        ],
+        "notContains": [
+          "This one is wrong: the tin cup."
+        ],
+        "states": [
+          "the morphia packet is undivided",
+          "the gourd is undosed"
+        ]
+      },
+      "command": "count doses",
+      "id": "kpsk7ms1",
+      "type": "turn"
+    }
+  ],
+  "id": "4xexgrfm",
+  "ordinal": 1,
+  "parent": "1as8lwh5"
+}
