@@ -207,6 +207,7 @@ The forms most other areas lean on come first. The ten phases do not depend on o
 - A trim is something an author no longer has to write or know in order to use a feature. A verdict of reword, merge or cut has to be one. No new word is proposed as a trim.
 - A form that works badly is noted as left to mend. That is no reason to change its words. That no story used a form is no reason either: it is a gap for Phase 21.
 - Every trim goes to David with its history: who decided the form, when, and what uses it today, in the repository's stories as well as the corpus.
+- The order of what matters is David's (2026-12-29, R18): author-friendly first, then clear, then tight. A form is never argued for because it is shorter, nor against because it takes more lines.
 - The examination never proposes dropping a feature. D26 and Phase 26 record a drop only if David rules one himself.
 - D20's "the compiler refuses what it would otherwise drop" is a fault to mend, and is reported as one.
 - The stories together have to use every feature, each in a turn where it shows. Phase 20 checks it and Phase 21 fills the gaps, before the trimmed syntax is drafted in Phase 24. The draft is then measured against the same table: if every feature has its story, and every story can still be written, nothing was lost.
@@ -611,8 +612,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/conditions.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `conditions`. The report is in `docs/work/chord-elegance/examination/areas/conditions.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage conditions` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/conditions.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage conditions` listed every form with its verdict and ended "15 forms in conditions. 0 problems": 12 kept, and 3 with a trim to put to David (since settled by R17 to R20: 12 kept, 2 merged into `clause-while`, 1 reworded). `evidence.mjs` on the report gave "1 documents, 10 source citations, 20 probe citations, 2 probes played. 0 problems". Two probes were written. No form of the area is hardly tried. The report was put in front of David at the end of the phase, with the first trim (R17). [verified: `forms.mjs --coverage conditions` 15 forms, 0 problems, and `evidence.mjs` on the report 10 source citations, 20 probe citations, 2 probes played, 0 problems, both run again 2026-12-29 18:38]
+- **Status**: DONE
 
 ### Phase 13: States and time — how a thing changes and how time passes
 - **Tier**: Large
@@ -628,7 +629,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `states-and-time`. The report is in `docs/work/chord-elegance/examination/areas/states-and-time.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage states-and-time` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/states-and-time.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 14: Traits and actions — how a story adds verbs and shared behaviour
 - **Tier**: Large

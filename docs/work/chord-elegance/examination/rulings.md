@@ -149,6 +149,77 @@ Every question the examination put to David, and his answer in his own words. Ne
 - **Answer**: 2026-12-29, "yes, let a thing answer it in its own block".
 - **Read as**: `on the player <verb>` in a thing's own block answers the story's verb as it answers a platform verb. `define action` is as it was. A trait is for what several things share. ADR-394 D9 stands until the plan that builds it.
 
+## R17 — Whether `must` takes whatever a condition takes
+
+- **Asked**: 2026-12-29, session e84ed0, with the Phase 12 report.
+- **What is trimmed**: a second list to learn. What can be asked after `when` can be required with `must`: `the coin must be here`, `the player must know the price`, `Rook's coins must be at least 2`, `the player must have any key-ring`.
+- **Who decided it**: David approved `must` on 2026-07-11, with the tests of that day: `be`, `have`, `hold`, `wear`, `see`, `reach`. Conditions gained `is here` on 2026-07-12, and later numbers, `knows`, `is at` and `remembers`. `must` was not taken along. No record says that it should not be.
+- **What uses it**: `must` is on 341 corpus lines, in 42 stories. Seven stories wrote one of these and were refused, with a message about a missing name or state.
+- **What the player sees**: the author's own refusal, as from any other `must`.
+- **Recommended**: yes.
+- **Answer**: 2026-12-29, "I'm okay with the trim, but the syntax is terrible "the coin must be here: no-coin"".
+- **Read as**: `must` takes whatever a condition takes. How the line is written is to be done better, and is R18.
+
+## R18 — How a requirement and a refusal are written
+
+- **Asked**: 2026-12-29, session e84ed0, after R17.
+- **Why**: in `the coin must be here: no-coin` nothing says that `no-coin` is what is said when the coin is not here. `refuse when the player wears the mitten: no-mitten` has the same colon. Every other line that speaks puts the phrase after its verb: `phrase bell-rings when …`.
+- **A**: `the coin must be here, otherwise refuse no-coin`, and `refuse no-mitten when the player wears the mitten`. All its words are in Chord today: a story action has `otherwise refuse`.
+- **B**: only `refuse no-coin when the coin is not here`. `must` goes, and every line that speaks has one shape. It undoes "one form per polarity" (David, 2026-07-11).
+- **What uses it**: 341 `must` lines and 655 `refuse when` lines in the corpus, and 336 in the repository's stories. Either way a tool could rewrite them.
+- **Recommended**: A.
+- **His own form**: 2026-12-29, "why not: on the player touching while holding the coin". Played that day: `while the player has the coin` on the head works, and the platform's own line answers when it is false. `while holding the coin` is refused, and so is a second clause for the same act (`analysis.duplicate-clause`).
+- **Asked next**: whether his form stands beside `must` or replaces it. The recommendation was beside it, for a list of requirements.
+- **Answer**: 2026-12-29, "I don't like the must have inline "switch statement" - an author has no problem being verbose and pedantic".
+- **Read as**: it replaces the list. Each case is a clause of its own, with its situation on the head and what happens under it. A and B above are set aside. More lines are no cost to an author: a form is judged by whether it reads plainly, and not by its length.
+- **Shown whole, and confirmed**: 2026-12-29, "yeah we're trying to tighten the syntax up, but clarity overrides that and author-friendly is #1".
+- **The form**: one clause for each situation. The first, from the top, whose `while` holds answers; one with no `while` answered the rest of the time as first shown, which he then ruled out (below). `holding` and `wearing` need no name after `the player`. `must … : key` and `refuse when … : key` leave clauses, and `refuse <phrase>` stays. Several lines under one condition are the body of such a clause.
+- **What it settles**: R17, since what can be asked is asked after `while`; and `refuse when not` before a condition with a name, which is `while not case-ready`. It changes the rulings of 2026-07-11 on `must` and of 2026-07-12 on `refuse when`.
+- **No clause is a fallback**: 2026-12-29, "the second "on" block without a filter could be seen as an assumed piece of logic", and then, shown `otherwise on the player touching`, "no "otherwise" - too much like if-then-else and we don't do that in Chord". So every clause beside another for the same act states its own situation in full, `while holding the coin and not wearing the mitten`. A clause that stands alone means every time.
+- **The order for every later question**: author-friendly first, then clear, then tight.
+
+## R19 — How a story's own action says what it needs
+
+- **Asked**: 2026-12-29, session e84ed0, after R18.
+- **Why**: `define action` holds the same lines that R18 takes out of clauses, `the player must be in the Shed: not-here` and `refuse when the coin is dull: too-dull`, and has no clauses.
+- **Proposed**: the action holds clauses in R18's form, `on the player testing while not holding the meter`. What is said when the thing named has no answer needs a wording that states that, in place of `otherwise refuse`: a plain clause, `otherwise` and `anything else` are all ruled out by R18. `grammar` and `the target must be reachable` stay as they are.
+- **Who decided today's form**: David, 2026-07-11 (`must`) and 2026-07-12 (`refuse when` in a body). It is Phase 14's area, and is asked here because it follows from R18.
+- **Asked of the last clause**: "what are we trying to say in the "no answer" block?" It is the line for a thing the story says nothing about.
+- **His idea**: 2026-12-29, "maybe we include default responses in the action definition?"
+- **Read as**: an action carries its stock lines as part of its definition, as a platform verb does, and none of them is a clause. What the action needs of the player stays a clause in R18's form. It was shown to him whole:
+
+```chord
+define action testing
+  grammar
+    test the target
+  the target must be reachable
+
+  default responses
+    nothing named:
+      Test what?
+    out of reach:
+      You can't quite reach {the target}.
+    cannot be tested:
+      There is nothing to test about {the target}.
+
+  on the player testing while not holding the meter
+    refuse no-meter
+  end on
+```
+
+- **Answer**: 2026-12-29, "yes, that's the shape, record it".
+- **What it replaces**: `refuse without <slot>: <key>` (3 corpus lines) and `otherwise refuse <key>` (188). A default left out is said by the platform in its own words. Phase 14 starts from this.
+
+## R20 — Whether a plural thing takes `are`
+
+- **Asked**: 2026-12-29, session e84ed0, after R19.
+- **What it gives an author**: a condition in English. `the pots are in the Yard` for a thing marked `plural`.
+- **Who decided it**: ADR-327 (David, 2026-08-26), which took `it` out of the language, says that the spelling `the mercenaries is aggressive` "becomes ubiquitous rather than occasional". It is written there as a cost, and no reason against `are` is given. `are` is in Chord for the sails of a vehicle (ADR-375 D7).
+- **What uses it**: 345 corpus blocks say `plural`, and 189 more `plural of`. Eleven stories wrote `are` and were refused.
+- **Recommended**: yes.
+- **Answer**: 2026-12-29, "yes to are, and keep is working beside it".
+- **Read as**: a thing marked `plural` takes `are` wherever a condition takes `is`, and `is` still works for it. No story has to change.
+
 ## Waiting
 
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).
