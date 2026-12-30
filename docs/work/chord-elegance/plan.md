@@ -718,8 +718,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/inner-life.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `inner-life`. The report is in `docs/work/chord-elegance/examination/areas/inner-life.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage inner-life` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/inner-life.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-30, session 75dd95: `forms.mjs --coverage inner-life` listed every form with its verdict and ended "19 forms in inner-life. 0 problems": 15 kept, and 4 changed by David's rulings. `evidence.mjs` on the report gave "1 documents, 18 source citations, 30 probe citations, 3 probes played. 0 problems". Three probes were written: `il-secrets`, `il-minds` and `il-goals`. The report's findings were put in front of David on 2026-12-29, and he answered its seven questions, R38 to R44, on 2026-12-30. R44 added L227 to the feature ledger, and `ledger.mjs` gave "227 features" and "0 problems". [verified: the three commands rerun 2026-12-30 03:40 by the summary writer, after the last edit at 03:39, same counts and 0 problems, exit 0; what David saw and answered is reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 19: The story as a whole — its header, its files, and what frames it
 - **Tier**: Large
@@ -736,7 +736,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `whole-story`. The report is in `docs/work/chord-elegance/examination/areas/whole-story.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage whole-story` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/whole-story.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-30)
 
 ### Phase 20: The coverage check — a story and a turn for every feature
 - **Tier**: Medium

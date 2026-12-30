@@ -377,6 +377,69 @@ define action testing
 - **Answer**: 2026-12-29, "yes, it should come first, record it".
 - **Read as**: `on the player asking, telling while <situation>` with a `refuse` under it is read before the person's topics. A clause with no `while` still answers only what no row matches. No word is added; the form is R18's. Nothing is built, and ADR-239 D5 stands until the plan that builds it.
 
+## R38 — Whose mood, and whose feeling
+
+- **Asked**: 2026-12-29 and 2026-12-30, session 75dd95, with the Phase 18 report.
+- **What comes of it today**: `change mood to` and `change feeling toward` mean the owner of the block. In another thing's block they compile, then fail in play, and the rest of the clause is lost (K42). Eight stories wanted to name the person.
+- **Who decided it**: ADR-310 D3, August 2026, which chose one verb, `change`, for a state, a mood and a feeling. Nothing was found there against naming the person. R21 gave a named group of states the same shape: `change Rook's temper to easy`.
+- **On the way**: the first example had a goose turned back into a book by one clause on the goose. 2026-12-29, "I think modeling an animal into an inanimate object requires more", and then 2026-12-30, "You would have two objects, one off stage". So one thing becoming another is two things, one of them offstage, moved with `move … offstage` and `move … here`. Nothing is missing for it.
+- **Answer**: 2026-12-30, "Yes", to `change Pim's mood to calm` and `change Pim's feeling toward the player to trusts`, in any block.
+- **Read as**: a mood and a feeling are changed by naming whose they are, in any block. Whether the line with no name stays for a person's own block was not asked. Left to mend beside it: a mood that drifts off its word on the turn it is set (K2, K3). A ruling on the draft: nothing is built, and ADR-310 D3 stands until the plan that builds it.
+
+## R39 — What a feeling can say
+
+- **Asked**: 2026-12-30, session 75dd95, after R38. It was put first as a trim of wording: `dislikes the rower` in place of `feels dislikes the rower`.
+- **On the way**: 2026-12-30, "dislikes is too binary for feelings towards an actor/event/object".
+- **What comes of it today**: a feeling is one number from -100 to 100 for each target, read as one of eight words. A second `feels` line for the same target is refused (`analysis.feels-duplicate`), a condition holds only for the exact word, and an event cannot be a target.
+- **Who decided it**: ADR-141 (the eight words and their ranges) and ADR-310 D3 (`feels`).
+- **What uses it**: 26 corpus stories, 92 lines; 3 repository stories, 35 lines.
+- **A**: how strong it is, with the words personality has. **B**: more than one feeling at once. **C**: both. In each, a feeling may also be about an event the person knows of.
+- **Recommended**: C.
+- **Answer**: 2026-12-30, "C".
+- **Read as**: a feeling has a strength, a person may hold several toward one target, and the target may be a person, a thing or an event. The code he chose from is written without `feels`, `somewhat dislikes the rower` and `when Skorri dislikes the rower`, and that is taken as the wording. He was told of this reading when it was recorded. It is an addition and not a trim, and needs a change to the platform as well as the grammar. Nothing is built, and ADR-141 and ADR-310 D3 stand until the plan that builds it.
+- **Asked next**: how one feeling among several is changed, with `make Skorri trust the rower`, `make Skorri somewhat dislike the rower` and `make Skorri stop being wary of the wreck`.
+- **Answer**: 2026-12-30, "If dislikes is in the feelings enumeration it's fine".
+- **Read as**: yes. `dislikes` is one of the eight words, and the feelings stay a fixed list. `make <person> <feeling> <target>` adds a feeling or changes its strength and leaves the others alone, and `make <person> stop …` ends one. It takes the place of the feeling half of R38; the mood half stands. As shown to him, `when Skorri dislikes the rower` holds at any strength, and `strongly` stands before a verb where `very` cannot.
+
+## R40 — A goal that changes something
+
+- **Asked**: 2026-12-30, session 75dd95, after R39, with the factor of `e003`, who walks to Zaynab, complains, and is grumbling from then on.
+- **What comes of it today**: `change` is refused as a step (`parse.goal-step`). Nine stories wanted it, and put the change in a clause of its own or in an action made up to hold it.
+- **Who decided it**: ADR-310 D8, August 2026, which lists the steps. No reason was found there for leaving `change` out. This is an addition, not a trim.
+- **Answer**: 2026-12-30, "Yes", to `change the factor to grumbling` as the last step of his goal.
+- **Read as**: `change` is a step of a goal. It happens when the goal reaches it, and takes no turn of its own. As shown to him, the lines of R38 and R39 are steps as well: `change Pim's mood to calm`, `make Skorri trust the rower`. Nothing is built.
+
+## R41 — How often a goal runs
+
+- **Asked**: 2026-12-30, session 75dd95, after R40, with Mr Lindgren's morning (`e042`) and Pim's confession (`e034`).
+- **What comes of it today**: a goal runs once each time its `active when` becomes true. 12 stories wanted one that comes round again, and `e034` one that never does.
+- **Who decided it**: David, 2026-08-16 (ADR-145's amendment), who turned down a goal that loops by default and one that can run only once. That default stands. This is an addition, not a trim.
+- **Answer**: 2026-12-30, "Agreed", to `goal the-morning, low, repeating` and `goal confess, high, once`.
+- **Read as**: a goal may say `repeating` or `once` after its priority. A repeating goal starts another round while its `active when` is true, or always when it has none. A goal with `once` never runs again. With neither word it runs as now. Whether a goal stops in the middle when its `active when` stops being true (K15) was not asked. Nothing is built.
+
+## R42 — An influence that holds only while something is so
+
+- **Asked**: 2026-12-30, session 75dd95, after R41, with Vivian's misery of `e008`.
+- **What comes of it today**: `while` on the first line of an influence is refused (`parse.influence-header`), so an influence never ends while the person is there. Four stories wrote it there, and a fifth on the influence's phrase.
+- **Who decided it**: ADR-310 D9, August 2026. Nothing was found there against a condition. This is an addition, not a trim.
+- **Answer**: 2026-12-30, "Yes", to `influence misery, passive, room while Vivian Lace is not cleared`.
+- **Read as**: an influence may have a `while`. When it stops being true the influence ends for everybody it was on, and its `on expired` line is said. When it is true again, the influence is back. No word is added. Nothing is built.
+
+## R43 — A person seen to lose face
+
+- **Asked**: 2026-12-30, session 75dd95, after R42, with Ansgar owning up in front of Brite (`e005`).
+- **What comes of it today**: `Ansgar admits fault` is refused as a line (`parse.unknown-statement`), and nothing in the platform makes such an act happen (issue 1016). Naming one with `define topic` and asking whether a person knows of it both compile. 12 stories wanted it.
+- **Who decided it**: David, 2026-08-15 (ADR-318 D7), who settled the six acts. The platform was to detect them, and that was not built. This is an addition, not a trim.
+- **Answer**: 2026-12-30, "Yes", to `Ansgar admits fault` as a line in a clause.
+- **Read as**: `<person> <act>` makes one of the six happen, for the player as for anybody else. Those who can see the person come to know of it and can pass it on. It prints nothing. As shown to him, the sixth is written `Mr Sallow is caught lying`. Nothing is built.
+
+## R44 — Adding a line that states a fact to the feature ledger
+
+- **Asked**: 2026-12-30, session 75dd95, after R43. `, claims <fact> is <value>` on a phrase is built and works, and the ledger had no row for it.
+- **On the way**: 2026-12-30, "Need more code", answered with the whole of Dunn and his ledger from `probes/il-secrets`, and what it prints.
+- **Answer**: 2026-12-30, "Yes".
+- **Read as**: it is L227, and the ledger holds 227 features. The same answer closes Phase 18.
+
 ## Waiting
 
-- Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).
+- The memory plan stays paused while the examination goes on (D20). Asked and answered 2026-12-29, session 75dd95: "yes, start Phase 18 and keep the memory plan paused".

@@ -1,0 +1,118 @@
+{
+  "cards": [
+    {
+      "id": "12t0p6p2",
+      "skip": true,
+      "type": "opening"
+    },
+    {
+      "command": "ask tess about the tide",
+      "id": "43hrapll",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask nan about the tide",
+      "id": "3gm6uzyz",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask rook about mood",
+      "id": "2nia6cez",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "touch rook",
+      "id": "2jaqx5m6",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask rook about mood",
+      "id": "4taxig9t",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "5t82y4n7",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "wait",
+      "id": "2yqs6ryd",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask rook about mood",
+      "id": "bji6ld5g",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "push rook",
+      "id": "4rb0lgdw",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask rook about mood",
+      "id": "2vxlm6sn",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "pull rook",
+      "id": "1y79amhr",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask rook about mood",
+      "id": "1q9m0ion",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask rook about me",
+      "id": "25a2fwmq",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "kiss rook",
+      "id": "16h2jxda",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask rook about me",
+      "id": "2t8ydkko",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "north",
+      "id": "194feen9",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask wilf about mood",
+      "id": "47669kbt",
+      "skip": true,
+      "type": "turn"
+    },
+    {
+      "command": "ask hugh about mood",
+      "id": "4p9l5ede",
+      "skip": true,
+      "type": "turn"
+    }
+  ],
+  "id": "3ri129n3"
+}

@@ -2533,6 +2533,19 @@ define mood fearful like anxious, but darker
 - Guide: `characters-and-conversation/feelings-and-knowledge`
 - State: in force
 
+### L227 — A line that states a fact
+- An author can: say what a spoken line claims to be true, so that a person can lie and the lie can weigh on them.
+- Source: no log row; ADR-318 D9. The grammar file names the tag only in a comment
+- Form: `define-phrase`
+- Example:
+```chord
+define phrase dunn-denies, claims the ledger is clean
+  "The books balance to the penny," says Dunn.
+end phrase
+```
+- Guide: none
+- State: in force
+
 ### L204 — Gossip
 - An author can: say what a person passes on, and to whom.
 - Source: no log row; ADR-310
