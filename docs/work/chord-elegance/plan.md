@@ -594,8 +594,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/clauses-and-statements.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `clauses-and-statements`. The report is in `docs/work/chord-elegance/examination/areas/clauses-and-statements.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage clauses-and-statements` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/clauses-and-statements.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage clauses-and-statements` listed every form with its verdict and ended "27 forms in clauses-and-statements. 0 problems": 25 kept, and 2 with a trim to put to David. `evidence.mjs` on the report gave "1 documents, 24 source citations, 27 probe citations, 4 probes played. 0 problems". Four probes were written, which take in the hardly tried forms `role-tail`, `make-wear` and `opening-block`. The first of them does not load, and is reported as a fault. The report was put in front of David at the end of the phase, with the first trim (R15). [verified: `forms.mjs --coverage clauses-and-statements` 27 forms, 0 problems, and `evidence.mjs` on the report 24 source citations, 27 probe citations, 4 probes played, 0 problems, both run again 2026-12-29 18:08]
+- **Status**: DONE
 
 ### Phase 12: Conditions — how an author says what is true
 - **Tier**: Large
@@ -612,7 +612,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `conditions`. The report is in `docs/work/chord-elegance/examination/areas/conditions.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage conditions` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/conditions.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 13: States and time — how a thing changes and how time passes
 - **Tier**: Large

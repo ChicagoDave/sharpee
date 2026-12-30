@@ -126,6 +126,29 @@ Every question the examination put to David, and his answer in his own words. Ne
 - **Read as**: the section is the only way, for all three. The brackets go. Eight stories have a bracketed list today, Fernhill among them. The section ends where its indent does, as `grammar` does in an action.
 - **Who decided the brackets**: the grammar log's row of 2026-07-18 (ADR-215).
 
+## R15 — Whether a list of acts may also name the other thing
+
+- **Asked**: 2026-12-29, session e84ed0, with the Phase 11 report.
+- **What is trimmed**: writing one clause twice. `on the player showing, giving the coin` gives one answer to both acts.
+- **Who decided it**: ADR-368 (David, 2026-10-13) lets a head list its acts, and ADR-372 (David, 2026-10-14) lets a head name the other thing. ADR-372 D1 refused the two on one head. Its record gives no reason.
+- **What uses it**: seven corpus stories tried it and wrote the clause twice. Lists are on 102 corpus lines and the other thing on 256.
+- **What the player sees**: the same as the two clauses give today.
+- **Recommended**: yes.
+- **Answer**: 2026-12-29, "yes".
+- **Read as**: a head may list its acts and name the other thing. ADR-372 stands until the plan that builds it.
+
+## R16 — Whether a thing may answer the story's own verb in its own block
+
+- **Asked**: 2026-12-29, session e84ed0, after R15. He first asked how the verb is defined for the parser, and was shown `define action testing` with its `grammar` lines, played.
+- **What is trimmed**: a trait written for one thing. `on the player testing` stands in the relay's own block, as `on the player taking` does.
+- **Who decided it**: ADR-394 D9 (David, 2026-11-11, "A"). A story action was built to run a thing's `after` clauses and its traits' `on` clauses, and never the thing's own `on`. Such a clause compiled and then failed to load, so the ruling made it a compile error that says what to write. ADR-394's own rule is that a response belongs to the thing that owns it.
+- **What uses it**: 23 corpus stories logged that they had to write a trait for this. By the first survey, 149 of the corpus's 307 traits are carried by one thing.
+- **What the player sees**: the same as the trait gives today.
+- **What building it takes**: a change to the platform and not only to the grammar, because the action has to ask the thing's own clause.
+- **Recommended**: yes.
+- **Answer**: 2026-12-29, "yes, let a thing answer it in its own block".
+- **Read as**: `on the player <verb>` in a thing's own block answers the story's verb as it answers a platform verb. `define action` is as it was. A trait is for what several things share. ADR-394 D9 stands until the plan that builds it.
+
 ## Waiting
 
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).
