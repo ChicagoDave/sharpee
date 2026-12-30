@@ -788,8 +788,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/variant-stories.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: Every cannot-be-said entry is cited in `docs/work/chord-elegance/examination/variant-stories.md`, in a kind or under "any story". Every kind has one of these verdicts: carried, carried awkwardly, a missing form, a missing capability, decided and not built, or parked. David has seen the document.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --cited cannot-be-said docs/work/chord-elegance/examination/variant-stories.md` reports every cannot-be-said entry cited. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/variant-stories.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-30)
+- **Demonstrated**: 2026-12-30, session 124a52. `forms.mjs --cited cannot-be-said` on the document: "211 cannot-be-said entries. 0 problems". `evidence.mjs` on it: "9 source citations, 4 probe citations, 2 probes played. 0 problems". A separate count found each entry under exactly one gap. David was given a summary of the document and its path, and answered R56 with "A". [verified: `forms.mjs --cited cannot-be-said` gave 211 entries, 0 problems, and `evidence.mjs` gave 9 source citations, 4 probe citations, 2 probes played, 0 problems, and a count of the gap list found 78 gaps and 211 entries, none twice, all run again by the summary writer 2026-12-30 10:56 CST, after the last edit at 09:42; what David was given and answered is reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 24: The reduced syntax — a complete grammar draft with worked examples
 - **Tier**: Large
@@ -811,7 +811,7 @@ From Phase 6 on (D20):
 - **Exit state**: `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` has no name used and never defined and no production never reached. Every change in `docs/work/chord-elegance/examination/reduced/reduced-syntax.md` cites its verdict and has a worked example. David has seen the draft.
 - **Demonstration**: `node docs/work/chord-elegance/tools/ebnf.mjs docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` prints the draft's counts, and no undefined or unreached production. `node docs/work/chord-elegance/tools/ebnf.mjs packages/chord/chord.ebnf` prints the 4.5.0 counts that the account compares them with. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/reduced/reduced-syntax.md` reports every citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-30)
 
 ### Phase 25: The reduced syntax tested on paper — four finished stories rewritten in it by hand
 - **Tier**: Large

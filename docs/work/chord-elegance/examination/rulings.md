@@ -546,6 +546,15 @@ define action testing
 - **Answer**: 2026-12-30, "Yes".
 - **Read as**: all six are faults. Nothing is filed before Phase 28. The reduced syntax may not drop or keep any of the six without asking him. Nothing is built.
 
+## R56 — Whether the draft takes in what is missing
+
+- **Asked**: 2026-12-30, session 124a52, with the Phase 23 document. It lists 78 gaps. David's rulings settle 60 of the 211 entries in full and 8 in part. The others are forms or capabilities that Chord lacks and nobody has ruled on.
+- **A**: the draft holds what Chord has and what he has ruled. The gaps are listed beside it, each with the block it would go in, for a later plan.
+- **B**: the most-met gaps are put to him one at a time first, and what he rules goes into the draft.
+- **Recommended**: A. The draft is for trimming what is there (R10), and every new form makes it harder to see whether it kept everything.
+- **Answer**: 2026-12-30, "A".
+- **Read as**: the draft of Phase 24 holds what Chord has and what he has ruled, and no other new form. The gaps of `variant-stories.md` are listed beside it, each with the block it would go in, for a later plan. The same answer closes Phase 23, as the question said it would.
+
 ## Waiting
 
 - The memory plan stays paused while the examination goes on (D20). Asked and answered 2026-12-29, session 75dd95: "yes, start Phase 18 and keep the memory plan paused".

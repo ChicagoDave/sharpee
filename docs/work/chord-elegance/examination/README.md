@@ -23,6 +23,7 @@ Chord's syntax, examined form by form, ending in a proposed reduced syntax that 
 | `matrix/` | the templates those five tables are made from, the last run's results, and what each loss is put down to | Phases 8 and 9 |
 | [`coverage.md`](coverage.md) | for every feature, a story and a turn where it shows, or the story of Phase 21 that is to show it | Phase 20 |
 | one report for each area | the examination of that area's forms | Phases 10 to 19 |
+| [`variant-stories.md`](variant-stories.md) | what authors of different kinds of story cannot write, and what each gap would take | Phase 23 |
 | `probes/<id>/` | small stories written to see what a form does in play | as needed |
 
 A file that is not there yet has not been made.
