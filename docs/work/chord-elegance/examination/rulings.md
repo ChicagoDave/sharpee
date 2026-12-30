@@ -282,12 +282,33 @@ define action testing
 
 ## R27 — How one clause for several acts is written, now that the owner is named
 
-- **Asked**: 2026-12-29, session e84ed0, after R26. No answer yet.
+- **Asked**: 2026-12-29, session e84ed0, after R26.
 - **Why**: R15 gave `on the player showing, giving the coin`, in Rook's block, before R25 had a clause with two things written as the player types it. By R25 it is `on the player showing the coin to Rook`.
 - **Proposed**: `on the player showing or giving the coin to Rook`.
 - **Who decided the comma**: ADR-368 (David, 2026-10-13). It refused `and` and `or` between acts.
+- **Answer**: 2026-12-29, "yes, that reads right, record it and start Phase 15".
+- **Read as**: acts are listed with commas and `or` before the last, `on the player touching, pushing or pulling the hot stove`. A list with commas only still works. It holds with one thing in the clause or two.
+
+## R28 — How a value gets into a sentence
+
+- **Asked**: 2026-12-29, session e84ed0, with the Phase 15 report.
+- **What comes of it today**: a value is given a name where the phrase is spoken, and the text asks for it by that name with a word for its kind, `{number:sum}`. The guide shows `{sum}`, which is refused. Two values joined with `and` lose the whole line.
+- **What uses it**: 72 corpus lines in 23 stories pass a value. Twelve stories met the first trouble and eight the second.
+- **A**: the text names the value itself, `{the purse's pence}`, and nothing is passed.
+- **B**: a value is passed as now, `{sum}` prints it, and two are joined with `and`.
+- **Recommended**: A, and B for a text that several things share.
+- **On the way**: of `It takes {its turns} turns.` in a trait, "this seems odd". Inside a trait the name of the value is enough, `{winds-needed}`, and a value is named for what it holds.
+- **Answer**: 2026-12-29, "yes, both read right, record it".
+- **Read as**: a text names a value where it stands: `{the purse's pence}` anywhere, `{winds-needed}` in the trait that declares it. No word for its kind is needed. Passing a value with `with` stays for a text that needs it, and there `{sum}` prints it and two are joined with `and`.
+
+## R29 — Whether a thing's own words may depend on its situation
+
+- **Asked**: 2026-12-29, session e84ed0, after R28, with `phrase description while the wall mark is washed:` and `phrase present while the queen is seated:`.
+- **What comes of it today**: only `detail` and `present` take a `while`, and `present` only once. Anything else is refused (`analysis.override-gate`). Five stories tried.
+- **Who decided it**: no ruling that it should be so. The log's row Z3b (2026-07-12) says "`while` on prose is never artificially restricted". ADR-376 (David, 2026-10-17, Q-3) takes `phrase description while` for a form already shipped, and the guide's page on expanses teaches it.
+- **Answer**: 2026-12-29, "yes, that reads right, record it".
+- **Read as**: any of a thing's own words may take a `while`, and there may be one for each situation: its description, its presence line, and its words for a trait's line. Each says when it applies. A description with no `while` stands alone, as now.
 
 ## Waiting
 
-- How one clause for several acts is written (R27).
 - Whether the paused memory plan's Phase 11 is finished before the examination goes on (D20).

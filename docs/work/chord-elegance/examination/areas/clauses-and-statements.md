@@ -60,7 +60,7 @@ create the relay
   A relay.
 ```
 
-After, as David ruled. Not built.
+After, as David ruled (R15, R16, R25, R27). Not built.
 
 ```chord
 create Rook
@@ -69,7 +69,7 @@ create Rook
 
   Rook.
 
-  on the player showing, giving the coin
+  on the player showing or giving the coin to Rook
     phrase rook-looks
   end on
 
@@ -123,7 +123,7 @@ create a relay
 - Where it is used: 31 corpus stories, 102 lines; 2 repository stories, 3 lines.
 - Friction: e004-F22 (said-awkwardly), e017-F29 (read-well), e024-F24 (said-awkwardly), e029-F39 (two-ways), e032-F18 (said-awkwardly), e034-F23 (said-awkwardly), e035-F23 (said-awkwardly), e038-F12 (said-awkwardly), e039-F10 (said-awkwardly), e039-F32 (diagnostic-misled)
 - What else says the same: two clauses with one body.
-- Verdict: reword. David ruled on 2026-12-29 (R15): a list of acts may also name the other thing, `on the player showing, giving the coin`. Today it is refused (`parse.head-gerund`) and the message offers `showing, giving, the, coin`. Seven stories met it and wrote the clause twice. ADR-368 made the list and ADR-372 the other noun, each for a head of its own, and ADR-372 refused the two together.
+- Verdict: reword. David ruled on 2026-12-29 (R15): a list of acts may also name the other thing, and (R27) it is written with `or` before the last, `on the player showing or giving the coin to Rook`. Today it is refused (`parse.head-gerund`) and the message offers `showing, giving, the, coin`. Seven stories met it and wrote the clause twice. ADR-368 made the list and ADR-372 the other noun, each for a head of its own, and ADR-372 refused the two together.
 - Ledger rows: L93.
 
 ### `counterpart` — The other noun in a clause head

@@ -664,8 +664,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/areas/words.md` (new), `docs/work/chord-elegance/examination/probes/`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: As every area phase, for `words`. The report is in `docs/work/chord-elegance/examination/areas/words.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage words` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/words.md` reports every quote and citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-29)
+- **Demonstrated**: 2026-12-29, session e84ed0: `forms.mjs --coverage words` listed every form with its verdict and ended "19 forms in words. 0 problems": 16 kept, and 3 with something to put to David (since settled by R28 and R29: 15 kept, 4 reworded). `evidence.mjs` on the report gave "1 documents, 12 source citations, 21 probe citations, 2 probes played. 0 problems". Two probes were written, which take in `verbatim`, which no corpus story uses. The report was put in front of David at the end of the phase, with the first question (R28). [verified: `forms.mjs --coverage words` 19 forms, 0 problems, and `evidence.mjs` on the report 12 source citations, 21 probe citations, 2 probes played, 0 problems, both run again 2026-12-29 19:37]
+- **Status**: DONE
 
 ### Phase 16: Places — the map, the ways across it, and what carries the player
 - **Tier**: Large
@@ -683,7 +683,7 @@ From Phase 6 on (D20):
 - **Exit state**: As every area phase, for `places`. The report is in `docs/work/chord-elegance/examination/areas/places.md`, and David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/forms.mjs --coverage places` prints every form of the area with its verdict, and no form or entry missing. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/areas/places.md` reports every quote and citation matching.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-29)
 
 ### Phase 17: Talking — how the player and the people talk
 - **Tier**: Large

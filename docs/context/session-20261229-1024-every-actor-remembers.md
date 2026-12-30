@@ -9,14 +9,16 @@
 - Phase 12: examine the 15 forms for conditions, put the report in front of David, and get his answer to each of its questions.
 - Phase 13: examine the 12 forms for states and time, put the report in front of David, and get his answer to each of its questions.
 - Phase 14: examine the 16 forms for traits and actions, put the report in front of David, and get his answer to each of its questions.
+- Phase 15: examine the 19 forms for words, put the report in front of David, and get his answer to each of its questions.
 
 ## Phase Context
 - **Plan**: `docs/work/chord-elegance/plan.md`: examine Chord's syntax form by form and end in a proposed reduced syntax that keeps every feature.
-- **Phases executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large), and Phase 10, "Things and names — creating things, naming them, and putting them somewhere" (Large), and Phase 11, "Clauses and statements — how a story reacts to what happens" (Large), and Phase 12, "Conditions — how an author says what is true" (Large), and Phase 13, "States and time — how a thing changes and how time passes" (Large), and Phase 14, "Traits and actions — how a story adds verbs and shared behaviour" (Large). All six DONE.
-- **Tool calls used**: about 300 for the session when this was written, over the six phases (each has a budget of 400)
+- **Phases executed**: Phase 9, "The rules that cut across areas, part two — where a condition is written and when it is read, where a name is written and how it is matched, and how a value is passed" (Large), and Phase 10, "Things and names — creating things, naming them, and putting them somewhere" (Large), and Phase 11, "Clauses and statements — how a story reacts to what happens" (Large), and Phase 12, "Conditions — how an author says what is true" (Large), and Phase 13, "States and time — how a thing changes and how time passes" (Large), and Phase 14, "Traits and actions — how a story adds verbs and shared behaviour" (Large), and Phase 15, "Words — where the story's text lives and how it varies" (Large). All seven DONE. Six of the ten areas are now examined.
+- **Tool calls used**: 342 for the session when this was written, over the seven phases (each has a budget of 400)
 - **Phase outcome**: Completed under budget
-- **Out-of-scope changes**: the flip of Phase 11 reported one:
+- **Out-of-scope changes**: the flips of Phases 11 and 15 reported one each:
   - `out of scope: docs/work/chord-elegance/examination/areas/things-and-names.md`. This is the Phase 10 report, changed to record David's rulings; it landed in ed2761c74.
+  - `out of scope: docs/work/chord-elegance/examination/areas/clauses-and-statements.md`. This is the Phase 11 report, changed to record R27.
 
 ## Completed
 
@@ -54,7 +56,7 @@ Each document ends with its rules (10, 9 and 9), the guide's words where they di
 
 ### Phase 11: the second area report
 `examination/areas/clauses-and-statements.md` covers 27 forms. The verdicts are 24 keep and 3 reword, with 0 merge and 0 cut. They were 25 and 2 until R25. David has answered both of its questions (R15, R16).
-- **Reword**: `verb-list` (R15), `on-clause` (R16) and `counterpart` (R25).
+- **Reword**: `verb-list` (R15, R27), `on-clause` (R16) and `counterpart` (R25).
 - Four probe stories are in `examination/probes/`: `cl-heads`, `cl-role`, `cl-statements` and `cl-choosing`.
 - **A fault found, not filed**: `on the player taking anything as the taker` compiles, and then the story does not load ("not wired yet"). The feature (ledger row L95) was never built past the compiler, so it has never worked in a story. The guide still shows its old spelling, `on taking anything as the taker`, which no longer compiles. It is for Phase 20, not a cut.
 - **Noted as left to mend**: a clause on an act the thing cannot take compiles and never answers; a clause that refuses any gift wins over the one that names the right gift; an ordinal block never runs in a story action or a timer.
@@ -84,6 +86,15 @@ Each document ends with its rules (10, 9 and 9), the guide's words where they di
 - **The Phase 11 report changed with R25**: `counterpart`, the form that names the other thing in a clause, is now reworded. That report stands at 24 keep and 3 reword.
 - **Noted as left to mend**: a trait's clause about entering a room never runs; one trait cannot answer two different people for one verb, and says so only when the story loads; an action with no body and no answer never reaches a thing's `after` clause; `must be held` for a thing that is only near answers that there is no such thing.
 - **Noted as missing, not proposed**: an order given to a person, such as `tom, open the gate` (five stories; ADR-225, decided and not built); a trait field that holds several things (issue 997); a slot for a number or for a sort of thing (issue 934); and liquids. David pointed out the last: Chord cannot say what is in a jar, because ADR-219 is accepted and not built.
+
+### Phase 15: the sixth area report
+`examination/areas/words.md` covers 19 forms. The verdicts are 15 keep and 4 reword, with 0 merge and 0 cut. Both of its questions are answered (R28, R29).
+- **Reword**: `params` and `markers` (R28), and `own-phrase` and `presence-phrases` (R29).
+- Two probe stories are in `examination/probes/`: `wd-words` and `wd-things`. They take in `verbatim`, which no corpus story uses, so it is a gap for Phase 21.
+- **Withdrawn from the first survey**: its reduction 5, one way to hold words. Each way does something the others do not.
+- **Corrected from the first survey**: a trait speaks with a thing's own words on 184 lines in 23 stories, not 700 in all 43.
+- **Noted as left to mend**: a marker that cannot be filled drops the whole line and says nothing; a `{name}` in prose prints its braces where the guide says it finds a phrasebook's text (six stories); a `while` on a phrase is not read when a statement speaks it (K31); a paragraph that begins with `end` hangs the compiler (K9); no guide page explains the presence phrases.
+- **Noted as missing, not proposed**: choosing by chance and never the same twice running (four stories), a thing's own answer in place of a line of the platform's, a number written as a word, the time of day, and a phrase inside another phrase (issue 303).
 
 ### The plan changed
 David approved the four changes: "yes, change the plan, commit, then the first open trim" (R11).
@@ -139,23 +150,29 @@ These are rulings on the draft, and nothing is built. The answers are quoted in 
 - **R26**: a trait's `states` line always has a name: `spring states, reversible: slack, tight`, changed as `its spring`. This settles what R21 left open, and is an exception to R21's "one line needs no name".
 - **Platform verbs come first.** David pointed out that a player would type `put cog in orrery`, and that an invented verb such as `fit` risks a puzzle of guessing the word. `extend action` adds a wording to a platform verb.
 
-### 8. Whose work this is
+### 8. Rulings on lists of acts and on words (R27 to R29)
+These are rulings on the draft, and nothing is built. The answers are quoted in `examination/rulings.md`.
+- **R27**: several acts in one clause are written with `or` before the last: `on the player showing or giving the coin to Rook`. This settles how R15 is written after R25. It would change ADR-368, which refused `or` between acts.
+- **R28**: a text names a value where it stands, `{the purse's pence}`, and in a trait by its own name, `{winds-needed}`. No word for its kind is needed. Passing a value with `with` stays for a text that needs it, with two joined by `and`. David called the session's first example for a trait, `It takes {its turns} turns.`, odd.
+- **R29**: any of a thing's own words may take a `while`, one for each situation: `phrase description while the wall mark is washed:`.
+
+### 9. Whose work this is
 David, today: "Claude is a code gen tool, but not a designer or author of anything". It is a standing rule: no commit carries a Claude co-author line. The designs and rulings here are David's; the session's part is drafts, checks and proposals. ed2761c74 was amended to take the lines out. b0da2b65a and 8c840f757 still have one, and neither is pushed.
 
-### 9. Two of the session's own proposals were mistakes
+### 10. Two of the session's own proposals were mistakes
 - It proposed cutting `opens when unlocked`, which ADR-392 D4 decided and which is built. David: "that question is very concerning - that was an older design decision fully implemented".
 - It asked what `unlisted` should mean without telling him that ADR-369 had settled it.
 
 Look up the decision behind a form before proposing to change it. D29 now requires that.
 
-### 10. The three sets have modules of their own
+### 11. The three sets have modules of their own
 They are in `matrix-conditions.mjs`, `matrix-names.mjs` and `matrix-values.mjs`, with the table writing they share in `matrix-sheet.mjs`. Their tests are in `matrix-sets.test.mjs`. The plan's deliverable put the fixtures in `matrix.test.mjs`; the phase's Files line was extended to name the new files, and its Demonstrated line says where the tests are.
 
 ## Next Phase
-- **Phase 15**: "Words — where the story's text lives and how it varies": phrases, phrase sets, phrasebooks, message overrides, a thing's own phrases, markers and prose. CURRENT, and not started.
+- **Phase 16**: "Places — the map, the ways across it, and what carries the player": rooms, exits, doors, passages, regions and room groups, and vehicles, expanses and sailing. CURRENT, and not started.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: met. Phases 6 to 9 are DONE, and David has been shown the Phase 14 report.
-- **Start from**: `rules/values.md`, since "one way to pass values" (the first survey's reduction 8) was left to this phase; and D29, since a trait that speaks with each thing's own words and `phrase detail while` both read well and must not read worse.
+- **Entry state**: met. Phases 6 to 9 are DONE, and David has been shown the Phase 15 report.
+- **Start from**: the map of forms for `places`, and the decision behind each form before any change to it is proposed (D29). All but regions were hardly tried by the first survey.
 
 **Waiting on David**:
 - Whether Phase 11 of the paused plan, `docs/work/every-actor-remembers/plan.md`, is finished before the examination goes on (D20).
@@ -164,7 +181,7 @@ They are in `matrix-conditions.mjs`, `matrix-names.mjs` and `matrix-values.mjs`,
 ## Open Items
 
 ### Short Term
-- None filed. The plan files no GitHub issue before Phase 28, and then only what David says to file. The faults above are in the three rules documents, the Phase 10 to 14 reports and `examination/matrix/*-causes.json` until then.
+- None filed. The plan files no GitHub issue before Phase 28, and then only what David says to file. The faults above are in the three rules documents, the Phase 10 to 15 reports and `examination/matrix/*-causes.json` until then.
 
 ### Long Term
 - None filed. Two issues already open are about faults this phase met again: 769 (a `while` on `define phrase` is ignored by a `phrase` statement) and 771 (trait fields). Issue 771 already records two of the faults listed above: a passed value read when the text is printed, and a second `with` on a trait line that is lost. The names and values documents now cite issues 771 and 242 (changed after the first write of this summary); the faults are new to the friction entries only. Its account of the second `with`, dropped without a word, differs from `values.md`, which has it refused or failing in play.
@@ -188,26 +205,29 @@ All under `docs/work/chord-elegance/`:
 - `examination/probes/st-*/` - new, two probe stories with their scripts and trees
 - `examination/areas/traits-and-actions.md` - new, the Phase 14 report
 - `examination/probes/tr-*/` - new, two probe stories with their scripts and trees
-- `examination/rulings.md` - R4 to R26
+- `examination/areas/words.md` - new, the Phase 15 report
+- `examination/probes/wd-*/` - new, two probe stories with their scripts and trees
+- `examination/rulings.md` - R4 to R29
 - `examination/README.md` - the new tables and commands, and D29
-- `plan.md` - Phases 9 to 14 DONE, Phase 15 CURRENT, D29 with David's order, D27, Phases 20 to 22, 24 and 26
+- `plan.md` - Phases 9 to 15 DONE, Phase 16 CURRENT, D29 with David's order, D27, Phases 20 to 22, 24 and 26
 
-The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change landed in 8c840f757. R12 to R14 and the changes they made to the Phase 10 report landed in ed2761c74. The Phase 11 report, its four probes, R15 and R16 landed in 1009643e6. The Phase 12 report, its two probes, and R17 to R20 landed in aa58f5207. The Phase 13 report, its two probes, R21 to R24 and the plan's changes landed in e5f451bfa. The Phase 14 report, its two probes, R25 and R26, and the changes they made to the Phase 11 report and the plan are staged by the next commit.
+The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change landed in 8c840f757. R12 to R14 and the changes they made to the Phase 10 report landed in ed2761c74. The Phase 11 report, its four probes, R15 and R16 landed in 1009643e6. The Phase 12 report, its two probes, and R17 to R20 landed in aa58f5207. The Phase 13 report, its two probes, R21 to R24 and the plan's changes landed in e5f451bfa. The Phase 14 report, its two probes, R25 and R26, and the changes they made to the Phase 11 report and the plan landed in ef9544dc3. The Phase 15 report, its two probes, R27 to R29, and the changes to the Phase 11 report and the plan are staged by the next commit.
 
 ## Notes
 
 **Not run**: the platform's test suites. Nothing in `packages/` or `website/` changed.
 
 **Points the rulings leave open**, found when this summary was written:
-- How one clause for several acts is written, now that R25 names the owner in its place, is recorded in `examination/rulings.md` as open question R27. Not answered yet.
 - R25 keeps a clause with one thing in it as it is. So it does not say whether `on the player pouring` in the bowl's block still answers POUR JAR INTO BOWL, which is the case David found unclear.
 - R25 does not say which thing answers when both have a clause that fits, nor how a trait's clause names its owner.
+- R28 does not say what `{winds-needed}` prints when a phrase has the same name as the value. The guide already uses `{weather}` for a phrase.
+- R29 does not say which words are printed when two situations hold at once (R18 has the first from the top for clauses), nor whether a trait's own line is printed when none of the thing's situations holds.
 
 **Limit of the search for "new"**: a fault is marked new when no friction entry was found that logs it. Another may describe it in other words.
 
-**Session duration**: about 40 minutes to the second checkpoint at 11:03; the third was at 17:53, the fourth at 18:09, the fifth at 18:38, the sixth at 19:01 and this one at 19:22
+**Session duration**: about 40 minutes to the second checkpoint at 11:03; the third was at 17:53, the fourth at 18:09, the fifth at 18:38, the sixth at 19:01, the seventh at 19:22 and this one at 19:38
 
-**Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables. Phases 10 to 14 used those tables, the census and sixteen probes.
+**Approach**: templates and a tool first, with fixtures it must report as faulty; then the tables; then the rules, written by hand from the tables. Phases 10 to 15 used those tables, the census and eighteen probes.
 
 ---
 
@@ -219,17 +239,17 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 - **Blocker Category**: N/A
 - **Estimated Remaining**: N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: b0da2b65a (Phase 9), 8c840f757 (Phase 10 and the plan change), ed2761c74 (R12 to R14), 1009643e6 (Phase 11), aa58f5207 (Phase 12), e5f451bfa (Phase 13) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
+- **Commits**: b0da2b65a (Phase 9), 8c840f757 (Phase 10 and the plan change), ed2761c74 (R12 to R14), 1009643e6 (Phase 11), aa58f5207 (Phase 12), e5f451bfa (Phase 13), ef9544dc3 (Phase 14) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261229-1024-every-actor-remembers.md`
 
 ## Dependency/Prerequisite Check
 
-- **Prerequisites met**: Phase 8's `tools/matrix.mjs`, and the K-numbers and friction entries the causes are matched to; for Phases 10 to 14, the map of forms and the tables of Phases 8 and 9
+- **Prerequisites met**: Phase 8's `tools/matrix.mjs`, and the K-numbers and friction entries the causes are matched to; for Phases 10 to 15, the map of forms and the tables of Phases 8 and 9
 - **Prerequisites discovered**: the decision record behind each form has to be read before a change to it is proposed (D29)
 
 ## Architectural Decisions
 
 - No ADR was written or changed.
-- R4 and R5 would change ADR-242 and ADR-409, R12 would change ADR-369 D3, R14 would change the bracketed list that came with ADR-215, R15 would change ADR-372 D1 and R16 would change ADR-394 D9, and R17 to R20 would change the grammar-log rows for `must`, `refuse when` and story actions, R22 would change ADR-325 D3, and R24 the ruling of 2026-07-11 on state names (D9), and R25 the way ADR-372 D1 writes the other thing, but only in a later plan that builds them. All stand until then.
+- R4 and R5 would change ADR-242 and ADR-409, R12 would change ADR-369 D3, R14 would change the bracketed list that came with ADR-215, R15 would change ADR-372 D1 and R16 would change ADR-394 D9, and R17 to R20 would change the grammar-log rows for `must`, `refuse when` and story actions, R22 would change ADR-325 D3, and R24 the ruling of 2026-07-11 on state names (D9), and R25 the way ADR-372 D1 writes the other thing, and R27 the comma list of ADR-368, but only in a later plan that builds them. All stand until then.
 - ADR-327 D10, ADR-369 (on `unlisted`) and ADR-392 D4 were confirmed.
 
 ## Mutation Audit
@@ -241,7 +261,7 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 ## Test Coverage Delta
 
 - Tests added: 9 (counted in `matrix-sets.test.mjs`)
-- Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, run again 2026-12-29 19:22, after the last change to the tools at 10:39)
+- Tests passing before: 109 (118 less the 9 added) → after: 118 (evidence: `node --test docs/work/chord-elegance/tools/*.test.mjs`, 118 pass, 0 fail, run again 2026-12-29 19:38, after the last change to the tools at 10:39)
 - Citations: `evidence.mjs` on `examination/rules`, 5 documents, 95 citations, 0 problems, 2026-12-29 10:42
 - Phase 10 report: `forms.mjs --coverage things-and-names`, 41 forms, 0 problems; `evidence.mjs`, 33 source citations, 48 probe citations, 6 probes played, 0 problems; run again 2026-12-29 17:53 after R12 to R14 were folded in, with the same counts
 - Phase 11 report: `forms.mjs --coverage clauses-and-statements`, 27 forms, 0 problems; `evidence.mjs`, 24 source citations, 27 probe citations, 4 probes played, 0 problems; run 2026-12-29 18:08
@@ -249,6 +269,8 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 - Phase 13 report: `forms.mjs --coverage states-and-time`, 12 forms, 0 problems; `evidence.mjs`, 8 source citations, 15 probe citations, 2 probes played, 0 problems; run 2026-12-29 19:01
 - Phase 11 report again, after R25: the same counts, 0 problems; run 2026-12-29 19:22
 - Phase 14 report: `forms.mjs --coverage traits-and-actions`, 16 forms, 0 problems; `evidence.mjs`, 8 source citations, 17 probe citations, 2 probes played, 0 problems; run 2026-12-29 19:22
+- Phase 11 report again, after R27: `evidence.mjs`, the same counts, 0 problems; run 2026-12-29 19:37
+- Phase 15 report: `forms.mjs --coverage words`, 19 forms, 0 problems; `evidence.mjs`, 12 source citations, 21 probe citations, 2 probes played, 0 problems; run 2026-12-29 19:37
 - Known untested areas: the writing of results files by the `--set` runs
 
 ---
@@ -266,3 +288,159 @@ The Phase 9 files landed in b0da2b65a. The Phase 10 files and the plan change la
 **Progressive update**: checkpoint 2026-12-29 19:01 — Phase 13 done, R21 to R24 recorded, Phase 14 not started
 
 **Progressive update**: checkpoint 2026-12-29 19:22 — Phase 14 done, R25 and R26 recorded, the Phase 11 report now 24 keep and 3 reword, Phase 15 not started
+
+**Progressive update**: checkpoint 2026-12-29 19:38 — Phase 15 done, R27 to R29 recorded, Phase 16 not started
+
+## Activity Log (auto-captured)
+```
+[16:25:41] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20
+[16:26:55] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[16:28:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/conditions-base.story
+[16:28:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/conditions.txt
+[16:29:42] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/conditions-results.json
+[16:29:42] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rules/conditions.md
+[16:29:42] EDIT: File changed via Bash — docs/work/chord-elegance/tools/matrix-conditions.mjs
+[16:29:42] EDIT: File changed via Bash — docs/work/chord-elegance/tools/matrix-sheet.mjs
+[16:29:42] EDIT: File changed via Bash — docs/work/chord-elegance/tools/matrix.mjs
+[16:32:16] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/names-base.story
+[16:33:57] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/names-results.json
+[16:33:57] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/names.txt
+[16:33:57] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rules/names.md
+[16:33:57] EDIT: File changed via Bash — docs/work/chord-elegance/tools/matrix-names.mjs
+[16:35:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/values-base.story
+[16:35:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/values-results.json
+[16:35:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/values.txt
+[16:35:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rules/values.md
+[16:35:20] EDIT: File changed via Bash — docs/work/chord-elegance/tools/matrix-values.mjs
+[16:38:31] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/conditions-causes.json
+[16:38:31] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/names-causes.json
+[16:38:31] EDIT: File changed via Bash — docs/work/chord-elegance/examination/matrix/values-causes.json
+[16:39:25] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/matrix-conditions.txt
+[16:39:25] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/matrix-names.txt
+[16:39:25] EDIT: File changed via Bash — docs/work/chord-elegance/tools/fixtures/examination/matrix-values.txt
+[16:39:25] EDIT: File changed via Bash — docs/work/chord-elegance/tools/matrix-sets.test.mjs
+[16:40:48] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[16:41:15] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[16:44:41] GIT: Git operation — cd /Users/david/repos/sharpee && python3 -I - <<'E'
+p='docs/context/session-2026
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-common/tn-common.play
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-common/tn-common.story
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-common/tn-common.tests/3ri129n3.json
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-common/tn-common.tests/manifest.json
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-names/tn-names.play
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-names/tn-names.story
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-names/tn-names.tests/3ri129n3.json
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-names/tn-names.tests/manifest.json
+[16:45:34] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-people/tn-people.play
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-people/tn-people.story
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-people/tn-people.tests/3ri129n3.json
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-people/tn-people.tests/manifest.json
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-rare/tn-rare.play
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-rare/tn-rare.story
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-rare/tn-rare.tests/3ri129n3.json
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-rare/tn-rare.tests/manifest.json
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-where/tn-where.play
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-where/tn-where.story
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-where/tn-where.tests/3ri129n3.json
+[16:45:35] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-where/tn-where.tests/manifest.json
+[16:48:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/things-and-names.md
+[16:48:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-doors/tn-doors.play
+[16:48:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-doors/tn-doors.story
+[16:48:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-doors/tn-doors.tests/3ri129n3.json
+[16:48:20] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tn-doors/tn-doors.tests/manifest.json
+[16:48:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[16:49:07] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[17:01:50] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[17:04:01] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[17:05:09] GIT: Git operation — { echo docs/context/session-20261229-1024-every-actor-remembers.md; echo docs/wo
+[23:36:39] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/things-and-names.md
+[23:36:39] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[23:50:08] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[23:54:10] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[23:54:35] EDIT: File written — .commit-files
+[23:54:35] EDIT: File written — .commit-msg
+[23:54:37] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[23:55:13] BUILD: Build failed — cd /Users/david/repos/sharpee/docs/work/chord-elegance/examination; mk(){ mkdir 
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-choosing/cl-choosing.play
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-choosing/cl-choosing.story
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-choosing/cl-choosing.tests/3ri129n3.json
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-choosing/cl-choosing.tests/manifest.json
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-heads/cl-heads.play
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-heads/cl-heads.story
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-heads/cl-heads.tests/3ri129n3.json
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-heads/cl-heads.tests/manifest.json
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-statements/cl-statements.play
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-statements/cl-statements.story
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-statements/cl-statements.tests/3ri129n3.json
+[23:55:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-statements/cl-statements.tests/manifest.json
+[23:55:33] TEST: Tests ran (status unverified) — cd /Users/david/repos/sharpee; E=docs/work/chord-elegance/examination; python3 -
+[23:55:33] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-role/cl-role.play
+[23:55:33] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-role/cl-role.story
+[23:55:33] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-role/cl-role.tests/3ri129n3.json
+[23:55:33] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cl-role/cl-role.tests/manifest.json
+[23:56:36] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/clauses-and-statements.md
+[23:56:55] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[23:56:55] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[00:05:11] GIT: Git operation — cd /Users/david/repos/sharpee; S=/private/tmp/claude-501/s/565719766862/scratchp
+[00:09:39] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[00:10:08] EDIT: File written — .commit-files
+[00:10:08] EDIT: File written — .commit-msg
+[00:10:09] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[00:10:41] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cn-asks/cn-asks.play
+[00:10:41] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cn-asks/cn-asks.story
+[00:10:41] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cn-asks/cn-asks.tests/3ri129n3.json
+[00:10:41] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cn-asks/cn-asks.tests/manifest.json
+[00:10:41] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cn-requires/cn-requires.play
+[00:10:41] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cn-requires/cn-requires.story
+[00:10:41] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cn-requires/cn-requires.tests/3ri129n3.json
+[00:10:41] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/cn-requires/cn-requires.tests/manifest.json
+[00:11:23] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/conditions.md
+[00:11:39] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[00:11:39] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[00:39:19] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[00:39:50] EDIT: File written — .commit-files
+[00:39:50] EDIT: File written — .commit-msg
+[00:39:52] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[00:40:11] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/st-states/st-states.play
+[00:40:11] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/st-states/st-states.story
+[00:40:11] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/st-states/st-states.tests/3ri129n3.json
+[00:40:11] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/st-states/st-states.tests/manifest.json
+[00:40:11] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/st-time/st-time.play
+[00:40:11] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/st-time/st-time.story
+[00:40:11] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/st-time/st-time.tests/3ri129n3.json
+[00:40:11] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/st-time/st-time.tests/manifest.json
+[00:40:45] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/states-and-time.md
+[00:41:01] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[00:41:01] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[01:02:20] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[01:03:18] GIT: Git operation — cat > /private/tmp/claude-501/s/565719766862/scratchpad/fix.py <<'EOF'
+p='docs/c
+[01:03:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tr-traits/tr-traits.play
+[01:03:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tr-traits/tr-traits.story
+[01:03:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tr-traits/tr-traits.tests/3ri129n3.json
+[01:03:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tr-traits/tr-traits.tests/manifest.json
+[01:03:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tr-verbs/tr-verbs.play
+[01:03:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tr-verbs/tr-verbs.story
+[01:03:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tr-verbs/tr-verbs.tests/3ri129n3.json
+[01:03:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/tr-verbs/tr-verbs.tests/manifest.json
+[01:04:13] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/traits-and-actions.md
+[01:04:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[01:04:29] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[01:18:24] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/clauses-and-statements.md
+[01:23:32] EDIT: File changed via Bash — docs/context/session-20261229-1024-every-actor-remembers.md
+[01:24:20] EDIT: File edited — docs/context/session-20261229-1024-every-actor-remembers.md
+[01:24:21] EDIT: File edited — docs/context/session-20261229-1024-every-actor-remembers.md
+[01:24:21] EDIT: File written — .commit-files
+[01:24:21] EDIT: File written — .commit-msg
+[01:24:23] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[01:27:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/areas/clauses-and-statements.md
+[01:27:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-things/wd-things.play
+[01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-things/wd-things.story
+[01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-things/wd-things.tests/3ri129n3.json
+[01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-things/wd-things.tests/manifest.json
+[01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-words/wd-words.play
+[01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-words/wd-words.story
+[01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-words/wd-words.tests/3ri129n3.json
+[01:27:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/wd-words/wd-words.tests/manifest.json
+```
