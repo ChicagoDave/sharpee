@@ -1,6 +1,6 @@
 # The reduced syntax
 
-A draft, written in Phase 24, 2026-12-30. No compiler reads it, and nothing in it is built. The grammar is [`reduced-chord.ebnf`](reduced-chord.ebnf). It is Chord 4.5.0 with David's rulings R4 to R66 applied and nothing else (R56). The rulings are in [`rulings.md`](../rulings.md), and the area reports in [`areas/`](../areas/).
+A draft, written in Phase 24, 2026-12-30. No compiler reads it, and nothing in it is built. The grammar is [`reduced-chord.ebnf`](reduced-chord.ebnf). It is Chord 4.5.0 with David's rulings R4 to R66 and R69 to R81 applied and nothing else (R56). The rulings are in [`rulings.md`](../rulings.md), and the area reports in [`areas/`](../areas/).
 
 What "reduced" means is R10: keep the features, and trim what an author has to write or know to use them. The order for every choice is author-friendly first, then clear, then tight (R18).
 
@@ -153,7 +153,29 @@ The draft:
 - **Reverses**: ADR-368, which refused `or` between acts, and ADR-372 D1, which refused a list of acts beside the other thing.
 - **How a story moves**: a tool for the wording, since the block says which thing is the owner. By hand to join two clauses into one.
 
-### 6. A thing answers the story's own verb in its own block
+### 6. An act is written as the player types it, with no underscore
+
+- **Verdict**: clauses-and-statements, `counterpart` (reword). **Ruling**: R75.
+
+Chord 4.5.0:
+
+```chord docs/work/chord-elegance/corpus/e042-elevator-inspector/e042-elevator-inspector.story:1163
+  on the player asking_for the jumper lead
+    phrase ozzie-no-lead when Ozzie is gloomy
+```
+
+The draft:
+
+```chord
+  on the player asking Ozzie for the jumper lead while Ozzie is gloomy
+    phrase ozzie-no-lead
+```
+
+- **In play**: the same. ASK OZZIE ABOUT THE LEAD goes to Ozzie's topics and never to this clause. The rest of the clause becomes clauses of their own, and is left out here.
+- **Reverses**: the names of the platform's acts.
+- **How a story moves**: a tool.
+
+### 7. A thing answers the story's own verb in its own block
 
 - **Verdict**: clauses-and-statements, `on-clause`; traits-and-actions, `define-action` (reword). **Ruling**: R16, R25.
 
@@ -188,9 +210,9 @@ create the cold box
 - **Reverses**: ADR-394 D9.
 - **How a story moves**: by hand. A tool could point out every trait that one thing carries.
 
-### 7. Each situation is a clause of its own
+### 8. Each reason is a clause of its own
 
-- **Verdict**: conditions, `must`, `refuse-when` (merge into `clause-while`). **Ruling**: R17, R18.
+- **Verdict**: conditions, `must`, `refuse-when` (merge into `clause-while`). **Ruling**: R17, R18, R69.
 
 Chord 4.5.0:
 
@@ -207,20 +229,20 @@ The draft:
   on the player pouring or filling while not holding the rain jar
     refuse nothing-to-pour
 
-  on the player pouring or filling while holding the rain jar and the rain jar is not rainy
+  on the player pouring or filling while the rain jar is not rainy
     refuse jar-not-rain
 
-  on the player pouring or filling while holding the rain jar and the rain jar is rainy and it is filled
+  on the player pouring or filling while it is filled
     refuse beacon-full
 ```
 
-- **In play**: the same refusals, in the same cases. The rest of the clause, which fills the thing, becomes a fourth and is left out here. Each clause states its whole situation, so none depends on the ones above it. `holding` and `wearing` mean the one who acts.
+- **In play**: the same refusals, in the same cases. The clauses are read from the top and the first that holds answers, so each states only its own reason. The rest of the clause, which fills the thing, becomes a last clause, `while it is not filled`, and is left out here. No clause is a default: each of them has its `while` (R77). `holding` and `wearing` mean the one who acts. The order can be the puzzle itself: R69 has the babel fish as its example. To tell everything that is wrong at once, an author puts lines with `when` in one clause.
 - **Reverses**: the rulings of 2026-07-11 on `must` and of 2026-07-12 on `refuse when`.
-- **How a story moves**: a tool can write the clauses out, one for each line and one for the rest of the body. By hand to make them read well.
+- **How a story moves**: a tool, one clause for each line and one for the rest of the body.
 
-### 8. What a story's own action needs, and what it says by default
+### 9. What a story's own action needs, and what it says by default
 
-- **Verdict**: traits-and-actions, `define-action` (reword), `refuse-without`, `otherwise-refuse` (merge). **Ruling**: R19.
+- **Verdict**: traits-and-actions, `define-action` (reword), `refuse-without`, `otherwise-refuse` (merge). **Ruling**: R19, R71.
 
 Chord 4.5.0:
 
@@ -245,15 +267,15 @@ define action mending
       Mend what?
     out of reach:
       You can't quite reach {the target}.
-    cannot be mended:
-      There is nothing the matter with {the target}.
+    no answer:
+      phrase nothing-to-mend
 ```
 
-- **In play**: as now for a thing with no answer, apart from the words. The first two lines replace the platform's own.
-- **Reverses**: `refuse without` and `otherwise refuse`, and the rulings of change 7 as they apply to an action.
-- **How a story moves**: a tool moves the phrase under its heading. A `must` or `refuse when` in an action becomes a clause, as in change 7.
+- **In play**: as now for a thing with no answer. The first two lines replace the platform's own. Under each heading stands a phrase, which other actions may use too, or plain text.
+- **Reverses**: `refuse without` and `otherwise refuse`, and the rulings on `must` and `refuse when` as they apply to an action.
+- **How a story moves**: a tool moves the phrase under its heading. A `must` or `refuse when` in an action becomes a clause, as in "Each reason is a clause of its own".
 
-### 9. A trait may answer for the person who acts
+### 10. A trait may answer for the person who acts
 
 - **Verdict**: clauses-and-statements, `role-tail` (keep). **Ruling**: R57.
 
@@ -277,7 +299,7 @@ define trait short-armed
 - **Reverses**: design §2.2, for the words `anything as the taker`, which never worked.
 - **How a story moves**: no story uses the role words.
 
-### 10. A plural thing takes `are`
+### 11. A plural thing takes `are`
 
 - **Verdict**: conditions, `is-state` (reword). **Ruling**: R20.
 
@@ -304,7 +326,31 @@ The draft:
 - **Reverses**: the spelling ADR-327 accepted. `is` still works.
 - **How a story moves**: no story has to change. A tool could, for things marked `plural`.
 
-### 11. Each `states` line is a fact of its own
+### 12. `not` stands where English puts it
+
+- **Verdict**: conditions, `and-or-not`, `has-holds-wears` (keep). **Ruling**: R72.
+
+Chord 4.5.0:
+
+```chord docs/work/chord-elegance/corpus/e009-glasshouse-nine/e009-glasshouse-nine.story:506
+
+  on the player examining
+    phrase sheet-flowers when not the player has examined the brass plate
+    phrase sheet-hour when the player has examined the brass plate
+```
+
+The draft:
+
+```chord
+  on the player examining while the player has not examined the brass plate
+    phrase sheet-flowers
+```
+
+- **In play**: the same.
+- **Reverses**: nothing. `not` before the whole condition still works.
+- **How a story moves**: no story has to change. A tool could, on 119 lines of the corpus.
+
+### 13. Each `states` line is a fact of its own
 
 - **Verdict**: states-and-time, `states`; traits-and-actions, `define-trait` (reword). **Ruling**: R21, R26.
 
@@ -331,7 +377,7 @@ The draft:
 - **Reverses**: no ruling against it was found. In a trait the line always has a name.
 - **How a story moves**: no story with one line has to change. A trait's line needs a name, which a tool could make from the trait's. By hand to split one list into two facts.
 
-### 12. What a state is called is the author's choice
+### 14. What a state is called is the author's choice
 
 - **Verdict**: states-and-time, `states` (reword). **Ruling**: R24.
 
@@ -355,7 +401,7 @@ create the belt book
 - **Reverses**: D9 of 2026-07-11, "never the absence of another state".
 - **How a story moves**: no story has to change.
 
-### 13. A stage of a timer says how long it lasts
+### 15. A stage of a timer says how long it lasts
 
 - **Verdict**: states-and-time, `timer` (reword). **Ruling**: R22.
 
@@ -406,7 +452,7 @@ define timer final-call
 - **Reverses**: ADR-325 D3, that a story never says a number about a timer.
 - **How a story moves**: no story has to change. A tool could join empty turns to the stage before them.
 
-### 14. A machine can be asked its state
+### 16. A machine can be asked its state
 
 - **Verdict**: states-and-time, `machine` (reword). **Ruling**: R23.
 
@@ -439,7 +485,7 @@ The draft:
 - **Reverses**: no ruling against it was found.
 - **How a story moves**: no story has to change. By hand to take the copies out.
 
-### 15. A text names a value where it stands
+### 17. A text names a value where it stands
 
 - **Verdict**: words, `params`, `markers` (reword). **Ruling**: R28.
 
@@ -466,7 +512,7 @@ define phrases en-US
 - **Reverses**: the `with … with …` of the grammar, for a phrase.
 - **How a story moves**: a tool for the second `with`. By hand to name the value in the text.
 
-### 16. A thing's own words may depend on its situation
+### 18. A thing's own words may depend on its situation
 
 - **Verdict**: words, `own-phrase`, `presence-phrases` (reword). **Ruling**: R29.
 
@@ -499,7 +545,7 @@ create the Ostrey Harbour
 - **Reverses**: no ruling against it was found. ADR-376 takes the form for one already shipped.
 - **How a story moves**: no story has to change.
 
-### 17. A vehicle placed by the state of things
+### 19. A vehicle placed by the state of things
 
 - **Verdict**: places, `position` (reword). **Ruling**: R30.
 
@@ -524,7 +570,7 @@ The draft:
 - **Reverses**: ADR-366 D5a, that the last row begins with `otherwise`.
 - **How a story moves**: a tool, by writing the other rows' conditions out with `not`.
 
-### 18. One direction, two places
+### 20. One direction, two places
 
 - **Verdict**: places, `exit-while` (reword). **Ruling**: R31.
 
@@ -560,7 +606,7 @@ create the Ferry
 - **Reverses**: ADR-360 D3a.
 - **How a story moves**: no story has to change.
 
-### 19. Scenery in several regions
+### 21. Scenery in several regions
 
 - **Verdict**: places, `region` (reword). **Ruling**: R32.
 
@@ -580,7 +626,7 @@ The draft:
 - **Reverses**: ADR-374 D2.
 - **How a story moves**: no story has to change.
 
-### 20. When a vehicle arrives
+### 22. When a vehicle arrives
 
 - **Verdict**: places, `vehicle-asks` (reword). **Ruling**: R33.
 
@@ -607,7 +653,7 @@ The draft:
 - **Reverses**: nothing. It is an addition.
 - **How a story moves**: by hand.
 
-### 21. A question asked only when it matters
+### 23. A question asked only when it matters
 
 - **Verdict**: talking, `then-asks` (reword). **Ruling**: R34.
 
@@ -628,7 +674,7 @@ The draft:
 - **Reverses**: ADR-320, for `then asks` and `then invites`.
 - **How a story moves**: a tool: the block says whose topics they are.
 
-### 22. A piece of a tale that waits to be asked for
+### 24. A piece of a tale that waits to be asked for
 
 - **Verdict**: talking, `conversation` (reword). **Ruling**: R35.
 
@@ -664,7 +710,7 @@ define conversation the-bricks for Wilf, passive
 - **Reverses**: nothing. It is an addition to ADR-320 D14.
 - **How a story moves**: no story has to change.
 
-### 23. Being told, as against being asked
+### 25. Being told, as against being asked
 
 - **Verdict**: talking, `topics` (reword). **Ruling**: R36.
 
@@ -692,7 +738,98 @@ The draft:
 - **Reverses**: nothing. ADR-239 D1 left it for later.
 - **How a story moves**: no story has to change.
 
-### 24. One situation for all of a person's topics
+### 26. A topic refused only some of the time
+
+- **Verdict**: talking, `topics` (reword). **Ruling**: R70.
+
+Chord 4.5.0:
+
+```chord docs/work/chord-elegance/corpus/e025-mail-ship-to-tristan/e025-mail-ship-to-tristan.story:812
+  about "the letter", "letters", "the mail", "the message", "the posting", "the sender", "the telegram":
+    refuse when the-wire is fresh: cape-said-that
+    refuse when the-wire is recent: cape-said-that
+    make the Cape operator know the-wire, told, certain
+    change the Cape operator to heard
+    change the long envelope to singled-out when the long envelope is in the wire rack
+    phrase cape-on-the-letter
+```
+
+The draft:
+
+```chord
+  about "the letter", "letters", "the mail", "the message" while the-wire is fresh or the-wire is recent:
+    refuse cape-said-that
+
+  about "the letter", "letters", "the mail", "the message" while the-wire is not fresh and the-wire is not recent:
+    make the Cape operator know the-wire, told, certain
+    change the Cape operator to heard
+    change the long envelope to singled-out when the long envelope is in the wire rack
+    phrase cape-on-the-letter
+```
+
+- **In play**: the same. Three of the subject's words are left out here. The rows on one subject are read from the top, as clauses are.
+- **Reverses**: the rulings on `must` and `refuse when`, as they apply to a row.
+- **How a story moves**: a tool.
+
+### 27. What a person says when no topic covers it
+
+- **Verdict**: talking, `topics` (reword). **Ruling**: R80, R81.
+
+Chord 4.5.0:
+
+```chord docs/work/chord-elegance/corpus/e020-salvage-rights/e020-salvage-rights.story:937
+  on the player asking
+    phrase boz-shrugs
+  end on
+```
+
+The draft:
+
+```chord
+  default responses
+    no answer:
+      phrase boz-shrugs
+```
+
+- **In play**: the same. A person with no such block says "I don't know anything about {the topic}."
+- **Reverses**: ADR-239 D5, by which a clause on asking with no `while` answers what no topic does.
+- **How a story moves**: a tool, for a person who has topics.
+
+### 28. An answer or a greeting that depends on the situation
+
+- **Verdict**: talking, `exchange`, `greetings` (keep). **Ruling**: R78.
+
+Chord 4.5.0:
+
+```chord docs/work/chord-elegance/corpus/e042-elevator-inspector/e042-elevator-inspector.story:1365
+  answer "ground", "g", "ground floor":
+    phrase voice-ground when fit-to-run
+    phrase voice-will-not when not fit-to-run
+    change lift four to idle
+    stop dwell
+    move lift four to the Lobby when fit-to-run
+```
+
+The draft:
+
+```chord
+  answer "ground", "g", "ground floor" while fit-to-run:
+    phrase voice-ground
+    change lift four to idle
+    stop dwell
+    move lift four to the Lobby
+
+  answer "ground", "g", "ground floor" while not fit-to-run:
+    phrase voice-will-not
+    change lift four to idle
+    stop dwell
+```
+
+- **In play**: the same. A greeting takes one in the same way, `first time while Moss is worried:`.
+- **Reverses**: nothing was found against it.
+- **How a story moves**: no story has to change.
+
+### 29. One situation for all of a person's topics
 
 - **Verdict**: talking, `topics` (reword). **Ruling**: R37.
 
@@ -729,7 +866,7 @@ define topics for Teodor Vas
 - **Reverses**: ADR-239 D5, in part.
 - **How a story moves**: no story has to change. By hand to take the copies out.
 
-### 25. Whose mood it is
+### 30. Whose mood it is
 
 - **Verdict**: inner-life, `mood` (reword). **Ruling**: R38.
 
@@ -755,7 +892,7 @@ The draft:
 - **Reverses**: ADR-310 D3, in part.
 - **How a story moves**: a tool: the block says whose mood it is.
 
-### 26. What a feeling can say
+### 31. What a feeling can say
 
 - **Verdict**: inner-life, `feels` (reword). **Ruling**: R39, R63.
 
@@ -781,7 +918,7 @@ The draft:
 - **Reverses**: ADR-141, for one feeling on one scale, and ADR-310 D3.
 - **How a story moves**: a tool.
 
-### 27. Goals that change something, come round again, or stop
+### 32. Goals that change something, come round again, or stop
 
 - **Verdict**: inner-life, `goal` (reword). **Ruling**: R40, R41, R49.
 
@@ -820,7 +957,7 @@ The draft:
 - **Reverses**: ADR-310 D8 and ADR-145, for what stops a goal.
 - **How a story moves**: no story has to change.
 
-### 28. An influence that holds only while something is so
+### 33. An influence that holds only while something is so
 
 - **Verdict**: inner-life, `influence` (reword). **Ruling**: R42.
 
@@ -843,7 +980,7 @@ The draft:
 - **Reverses**: nothing. ADR-310 D9 is silent on it.
 - **How a story moves**: no story has to change.
 
-### 29. Losing face is a line
+### 34. Losing face is a line
 
 - **Verdict**: inner-life, `code-honor` (keep). **Ruling**: R43.
 
@@ -869,7 +1006,7 @@ The draft:
 - **Reverses**: ADR-318 D7, in part: the platform was to detect the six acts, and that was not built.
 - **How a story moves**: no story has to change.
 
-### 30. The plain name of a score
+### 35. The plain name of a score
 
 - **Verdict**: whole-story, `score` (reword). **Ruling**: R51, R52.
 
@@ -897,7 +1034,7 @@ create Brite
 - **Reverses**: nothing for the name. D12 stands. For a trait, the way it was built.
 - **How a story moves**: no story has to change for the name. By hand for a trait's score, because the maximum and the ranks move.
 
-### 31. No profile, no `protects`, no `honor`
+### 36. No profile, no `protects`, no `honor`
 
 - **Verdict**: inner-life, `profile`, `principles`, `code-honor` (keep in the report, changed by the rulings). **Ruling**: R58, R59, R60.
 
@@ -935,7 +1072,7 @@ The draft:
 - **Reverses**: ADR-310 D4; ADR-318 D5 for `protects`, D4 for `protects` and `except to protect`, and D7 apart from the six acts.
 - **How a story moves**: a tool deletes the lines, and every `temperament` that weighs `honor`.
 
-### 32. A burden from before the story
+### 37. A burden from before the story
 
 - **Verdict**: inner-life, `burdened` (keep). **Ruling**: R61.
 
@@ -955,7 +1092,7 @@ The draft:
 - **Reverses**: nothing. It is what ADR-318 D8 says.
 - **How a story moves**: by hand, wherever a row asks whether a person with a burden is `clear`: 22 stories of the corpus have the line.
 
-### 33. No block has an `end` line
+### 38. No block has an `end` line
 
 - **Verdict**: rules/block-endings.md, which left it to David. **Ruling**: R66.
 
@@ -997,7 +1134,7 @@ The draft:
 
 Nothing in 4.5.0 does these, so there is only the block in the draft.
 
-**A clock** (R47, R64, R65). `states-and-time`; an addition. The elevator inspector counts hours and minutes by hand:
+**A clock** (R47, R64, R65, R73, R74, R79). `states-and-time`; an addition. The elevator inspector counts hours and minutes by hand:
 
 ```chord docs/work/chord-elegance/corpus/e042-elevator-inspector/e042-elevator-inspector.story:39
 define counter hour starts 4
@@ -1009,17 +1146,24 @@ In the draft:
 
 ```chord
 define clock building-time
-  60 minutes make an hour
   each turn takes 1 minute
-  starts at 4 hours and 40 minutes
+  starts at 4:40am
   status line: HH:MM
 
-define phrasebook small-hours while building-time is before 6 hours
+define phrasebook small-hours while building-time is before 6:00am
   sky:
     The sky is black, and the rain comes out of it sideways.
+
+define phrasebook first-light while building-time is from 6:00am until 7:00am
+  sky:
+    There is a grey line along the river. It is still raining.
+
+define sequence the chimes
+  at 6:00am
+    phrase chime-six
 ```
 
-It keeps the time the counters do. The status line shows `04:40` in place of the turn count, and would go on showing the turn count without that line. In a sentence the author names the figures, `{the building-time's minutes}`.
+It keeps the time the counters do. `is at` a time holds on the one turn the clock reaches it (R73), and a range says both its ends. A time may be written `6:00pm`, `18:00` or `1800` (R74). The status line shows `04:40` in place of the turn count, and without that line would go on showing the turn count. In a sentence the author names the figures, `{the building-time's minutes}`. `{the building-time}` prints the whole time, in the form its start is written in: `4:40am` here, and `1600` or `16:00` on a clock that starts that way (R79). `is after 7:00am` leaves out seven o'clock itself, so "seven or later" is `is not before 7:00am`.
 
 Wherever Chord takes a number of turns, a story with a clock may write a length of time instead. This timer is made up for the example:
 
@@ -1029,7 +1173,7 @@ define timer tea-break
   poured for 2 turns
 ```
 
-A clock may also have times with names and no numbers, `each lasts 12 turns`, and is asked in the same words, `is at midnight`.
+A clock may have units of its own, `100 centons make a centar`, and times such as `3 centars and 40 centons`. It may also have times with names and no numbers, `each lasts 12 turns`, and is asked in the same words, `is at midnight`.
 
 **A person who takes requests** (R46 to R48). `inner-life`, `goal`; an addition. Today `tod, go east` is not understood, as `probes/ws-requests` shows.
 
@@ -1092,8 +1236,8 @@ define action testing
   the target must be reachable
 
   default responses
-    cannot be tested:
-      There is nothing to test about {the target}.
+    no answer:
+      phrase nothing-to-test
 
 create the Motor Room
   a room
@@ -1168,7 +1312,7 @@ before the game starts
   change the player to Wren
 ```
 
-It should play as the scene does today, turn for turn, apart from the author's own default line. The gain is in what is gone: the trait made for one relay, the relay's copy of the machine's state, one of the empty names in the timer, `proper`, and the `end` lines. It is 63 lines against 76, not counting blank ones.
+It should play as the scene does today, turn for turn. The gain is in what is gone: the trait made for one relay, the relay's copy of the machine's state, one of the empty names in the timer, `proper`, and the `end` lines. It is 63 lines against 76, not counting blank ones.
 
 ## The rules from the five tables, as they hold in the draft
 
@@ -1178,7 +1322,7 @@ The tables are of 4.5.0. The draft has not been run, so this says what its rules
 
 **[Names](../rules/names.md).** One rule holds everywhere: a name is written with its article or without it, and means the same (R12). The one place where the article says something is the `create` line, where it is what a list prints (R4, R5). *Still to mend, and no change of words*: a room as an arm of `select on`, a capitalised name in a trait's field, and a topic that names something out of sight.
 
-**[Conditions](../rules/conditions.md).** One rule for what can be asked: whatever may stand after `while` may stand after `when`, and there is no second list for `must` (R17, R18). One rule for a refusal: its situation is on the head of its clause, and is asked before the act. *Where one rule does not hold*: `while` on a clause and `when` on a line in its body are still asked at two moments, before the act and after it. The first decides whether the clause answers, and the second belongs to a line that runs once the act is done. An exit is asked before the player goes and a room after, which is what their words say.
+**[Conditions](../rules/conditions.md).** One rule for what can be asked: whatever may stand after `while` may stand after `when`, and there is no second list for `must` (R17, R18). One rule for a refusal: its reason is on the head of its clause, and is asked before the act. One rule for several clauses in a block, `on` or `after`: the first from the top that holds runs, and none of them is a default (R69, R76, R77). *Where one rule does not hold*: `while` on a clause and `when` on a line in its body are still asked at two moments, before the act and after it. The first decides whether the clause answers, and the second belongs to a line that runs once the act is done. An exit is asked before the player goes and a room after, which is what their words say.
 
 **[Values](../rules/values.md).** One rule for a text: it names the value where it stands (R28). One rule for joining two: `and`, everywhere. *Still to mend*: a trait's field takes a value of the wrong type, and a counter moves only by a number written on the line, which is gap G48.
 
@@ -1190,14 +1334,15 @@ Counted by `ebnf.mjs` on both grammars. The lines of a `create` block are the al
 
 | | 4.5.0 | Draft |
 |---|---|---|
-| Productions | 222 | 235 |
+| Productions | 222 | 236 |
 | Top-level blocks | 38 | 37 |
-| Lines in a `create` block | 51 | 54 |
+| Lines in a `create` block | 51 | 55 |
 | Statements | 50 | 47 |
-| Predicates | 32 | 34 |
+| Predicates | 32 | 40 |
 | Names undefined or never reached | 5 | 0 |
 
 - **The statement count makes the draft look smaller than it is.** The `change` lines and the feeling lines are in productions of their own, because a goal uses them too, and the tool counts each such production once.
+- **The predicate count grew mostly by R72.** The tool counts `does not have`, `does not know` and their fellows one by one.
 - **More productions is partly bookkeeping.** Names the old file used and never defined are defined, and some long productions are split.
 - **What went**: every `end` line, `define profile`, `define honor`, `import phrasebook` (already gone from the language), `must`, `refuse when`, `refuse without`, `otherwise refuse`, the role tail, the bracketed list, `then asks`, `then invites`, `change feeling`, `feels`, `protects`, `honor before`, and `otherwise` in a `position` block.
 - **What came**: `define clock`, `default responses`, `arrives at`, `carries voices to`, the `route` section, the six acts of losing face, `make <person> <feeling>`, `told about` and `asked about`, `beat, when asked`, and the new words of a goal.

@@ -2,7 +2,7 @@
    Reduced Chord: a DRAFT grammar
    ==========================================================================
    No compiler reads this. It is the grammar of Chord 4.5.0
-   (packages/chord/chord.ebnf) with David's rulings R4 to R66 applied
+   (packages/chord/chord.ebnf) with David's rulings R4 to R66 and R69 to R81 applied
    (docs/work/chord-elegance/examination/rulings.md), and nothing else (R56).
    The account of it is reduced-syntax.md, in this directory.
 
@@ -25,9 +25,56 @@
        none prints with none (R4). `a` and `an` mean one; a thing or door
        created with `the`, `some` or no article says `singular` or `plural`
        (R5).
-     - When several clauses answer one act, each states its own situation in
-       full, and the first from the top whose `while` holds answers. No clause
-       is a fallback (R18).
+     - Every kind but a person, a room and a region counts as a thing for this.
+     - In a sentence, a name created with `a`, `an` or `some` takes "the", and
+       a name created with none takes none. A room's heading prints no article,
+       as in 4.5.0.
+     - In a trait, `it` stands for the owner in a clause's head, `after the
+       player putting it in the wire rack`.
+     - When several `on` clauses answer one act, or several `after` clauses
+       react to one, they are read from the top and the first whose `while`
+       holds is the one that runs. Each states only its own reason, and every
+       one of them has its `while`, the last included: none is a default. A
+       clause with no `while` stands alone and means every time (R18, R69,
+       R76, R77). Clauses stand beside each other only
+       when they are for one act on the same things. `setting to noon`,
+       `setting to six` and plain `setting` are three acts, and so are showing
+       the captain the form and showing the captain the book. An exit and its
+       `is blocked` lines are not beside each other.
+     - That is the rule inside one block. Between blocks it is as in 4.5.0
+       (ADR-118). A story's own action asks its own clauses first, before its
+       topic rows. Then the thing's own block is asked, and then each of its
+       traits in the order they are listed; `, before <trait>` or `, after
+       <trait>` changes that order. Every refusal, in whichever block, is
+       asked before any clause does its work, and one refusal stops them all.
+       With no refusal each block runs its own one clause.
+     - Every `on every turn` clause whose `while` holds runs.
+     - The rows on one subject, the answers to a question, the rows of a
+       greeting, the lines of a machine's state, phrasebooks and
+       a thing's descriptions with `while` are read from the top as well. Every
+       `phrase detail` whose `while` holds is printed, as in 4.5.0. Two
+       rows are on one subject for each word that both of them list.
+     - `while` on an `on` clause is asked before the act, so a machine is asked
+       the state it was in before the act moved it. Whatever can be asked its
+       state can be selected on, a machine included.
+     - An action with no clauses of its own may hold bare lines, which are what
+       it does every time no thing answers. Beside clauses there are no bare
+       lines: what the action does is a clause too, with its `while` (R77).
+     - In a goal's `say to` list with more than one entry, every entry has its
+       `when` (R77).
+     - `about` answers a look-up in a book as well, as in 4.5.0.
+     - When no topic of a person covers what is asked, the default response of
+       asking is said: "I don't know anything about {the topic}." (R80). A person
+       with `default responses` of their own says that instead (R81).
+     - Where the words of a clause can be read in two ways, the longest name of
+       an act that the story or the platform has is the act (R75).
+     - In a text, the name of a value comes before a thing's other names.
+     - A range of time ends when the clock reaches its second time (R74). A
+       vehicle arrives when it comes to be at the place, however it got there
+       (R33).
+     - A line sees what the lines above it did, as in 4.5.0.
+     - A goal with neither `repeating` nor `once` runs once each time its
+       `active when` becomes true, as in 4.5.0 (R41).
      - No block has an `end` line. Every block ends where its indent does. A
        line that says only `or`, at the indent of the line that opened the
        block, carries it on with another wording (R66).
@@ -355,13 +402,13 @@ on-clause    = ( "on" | "after" ) clause-form
                >>> { statement } ;
 
 (* clauses-and-statements: every-turn (keep). A clause with two things is written as the player
-   types it, the owner named in its place, and the joining word comes from the action's grammar
+   types it, the owner named in its place, and the joining words are any of the action's grammar
    (R25, R15). With no actor the act is the owner's own, in a person's block or in a trait a
    person carries (R57). `to WORD` is the value of a `setting`. The role tail, `anything as the
    taker`, goes (R57). An `on` clause in a thing's own block answers the story's verbs too (R16),
    and one on asking or telling with a `while` is read before the topics (R37). *)
 clause-form  = [ actor ] acts [ "to" WORD ]
-             | [ actor ] acts clause-thing [ WORD clause-thing ]
+             | [ actor ] acts clause-thing [ WORD { WORD } clause-thing ]
              | "hearing" ARTICLE WORD
              | "hearing" phrase-key
              | "every" "turn" ;
@@ -371,9 +418,9 @@ actor        = "the" "player"
              | name ;
 
 (* clauses-and-statements: verb-list (reword). Acts are listed with commas and `or` before the
-   last (R27). *)
+   last (R27). An act of two words has no underscore, `looking under`, `saying sorry` (R75). *)
 acts         = gerund { "," gerund } [ [ "," ] "or" gerund ] ;
-gerund       = WORD ;
+gerund       = WORD { WORD } ;
 clause-thing = "anything" | name ;
 
 (* clauses-and-statements: clause-once, clause-order (keep) *)
@@ -400,7 +447,7 @@ create       = "create" name [ aka-words ] NL
                >>> { create-line } ;
 
 (* things-and-names: aka (keep) *)
-aka-words    = "aka" name { "," name } ;
+aka-words    = "aka" ( name | NUMBER ) { "," ( name | NUMBER ) } ;
 
 (* things-and-names: person-pronouns, wears-carries, playable (keep); words: first-visit (keep);
    places: exit, blocked-exit, deadly-exit (keep); inner-life: principles, code-honor, burdened
@@ -450,6 +497,7 @@ create-line  = "pronouns" WORD NL
              | interrupts-line
              | influence-block
              | goal-block
+             | default-responses
              | temperament-line
              | "answers" "honestly" NL
              | never-line
@@ -616,7 +664,12 @@ define-timer = "define" "timer" WORD [ "for" name ] NL
 
 (* New (R47): a clock with units, or one whose times have names. A
    condition asks it with `is at`, `is before` or `is after` (R64). With `status line:` the time stands in place
-   of the turn count, and without it the turn count stays (R65). *)
+   of the turn count, and without it the turn count stays (R65).
+   `is at` holds on the one turn that reaches or passes the time (R73). The clock moves before
+   the `on every turn` clauses run. A range is `from 6:00am until
+   7:00am`. A time is written `6:00pm`, `18:00` or `1800`, and a clock with no units of its own
+   has hours and minutes (R74). A clock prints its time in the
+   form its start is written in, `1600`, `16:00` or `4:00pm` (R79). *)
 define-clock = "define" "clock" WORD NL
                >>> { clock-line } ;
 clock-line   = NUMBER WORD "make" ( "a" | "an" ) WORD NL
@@ -625,7 +678,9 @@ clock-line   = NUMBER WORD "make" ( "a" | "an" ) WORD NL
              | "status" "line" ":" rest-of-line NL
              | WORD NL
              | "each" "lasts" NUMBER ( "turn" | "turns" ) NL ;
-clock-time   = NUMBER WORD { "and" NUMBER WORD } | WORD ;
+clock-time   = TIME | NUMBER WORD { "and" NUMBER WORD } | WORD ;
+TIME         = digit [ digit ] ":" digit digit [ "am" | "pm" ]
+             | digit digit digit digit ;
 duration     = NUMBER ( "turn" | "turns" ) | NUMBER WORD { "and" NUMBER WORD } ;
 
 (* states-and-time: timer (reword). A name is a stage and may say how long it lasts, `first-call
@@ -726,7 +781,8 @@ exit         = DIRECTION "to" ( name | "outside" )
 (* things-and-names: kinds, platform-trait, starts-state, wearable, switches-power, prices,
    attached (keep); things-and-names: singular-plural-of (reword). things-and-names:
    singular-plural, singular-plural-of, proper (reword). `proper` goes (R4), `singular` is asked
-   for only where the article does not tell, and `singular of` never (R5). A name needs no
+   for only where the article does not tell, and `singular of` may be
+   written and is never asked for (R5). A name needs no
    article (R12). STRENGTH stands before a word of personality. *)
 composition  = ( ARTICLE KIND-NOUN | [ STRENGTH ] WORD )
                [ "with" setting { "and" setting } ]
@@ -828,12 +884,13 @@ token          = WORD | NUMBER | STRING ;
 (* traits-and-actions: define-action (reword). What the action needs is in clauses, and its stock
    lines are its default responses (R19). Whatever a command names may answer it, and the room
    when it names nothing (R25). *)
-define-action  = "define" "action" WORD [ "while" condition ] NL >>> { action-line } ;
+define-action  = "define" "action" WORD { WORD } [ "while" condition ] NL >>> { action-line } ;
 
 (* traits-and-actions: define-action (reword); traits-and-actions: grammar-lines, slot-type,
    slot-reach, own-directions (keep). traits-and-actions: refuse-without, otherwise-refuse
    (merge). Default responses take the place of `refuse without` and `otherwise refuse`, and
-   clauses the place of `must` and `refuse when` (R19). `the <slot> must be <level>` stays (R19). *)
+   clauses the place of `must` and `refuse when` (R19). `no answer` is said when nothing in the story
+   answers, and a phrase or plain text may stand under each heading (R71). `the <slot> must be <level>` stays (R19). *)
 action-line    = "grammar" NL >>> { pattern-line }
                | "the" WORD "must" "be" WORD NL
                | "the" WORD "takes" "the" "rest" "of" "the" "line" NL
@@ -846,21 +903,22 @@ action-line    = "grammar" NL >>> { pattern-line }
                | "phrases" LOCALE NL >>> { phrase-entry }
                | statement ;
 default-responses = "default" "responses" NL
-                 >>> { response-case ":" NL >>> prose-paragraph } ;
+                 >>> { response-case ":" NL
+                       >>> ( prose-paragraph | "phrase" phrase-key NL ) } ;
 response-case  = "nothing" "named"
                | "out" "of" "reach"
-               | "cannot" "be" WORD ;
+               | "no" "answer" ;
 
 (* traits-and-actions: grammar-lines (keep) *)
 pattern-line   = pattern [ "→" token { token } ] NL
                  { "means" WORD WORD NL } ;
 
 (* traits-and-actions: extend-action (keep) *)
-extend-action  = "extend" "action" WORD NL >>> { action-line } ;
+extend-action  = "extend" "action" WORD { WORD } NL >>> { action-line } ;
 
 (* traits-and-actions: remove-from-action (keep) *)
 remove-from-action
-               = "remove" "from" "action" WORD NL
+               = "remove" "from" "action" WORD { WORD } NL
                  >>> { pattern NL } ;
 
 
@@ -943,8 +1001,11 @@ define-topics  = "define" "topics" "for" name NL
                  >>> { topic-row } ;
 
 (* talking: topics (reword). `told about` answers TELL, `asked about` answers ASK, and `about`
-   answers both (R36). *)
-topic-row      = ( "about" | "told" "about" | "asked" "about" ) topic-key ":"
+   answers both (R36).
+   Rows on one subject each have a
+   `while`, and the first that holds answers (R70, R77). *)
+topic-row      = ( "about" | "told" "about" | "asked" "about" ) topic-key
+                 [ "while" condition ] ":"
                  ( statement | NL >>> { statement } ) ;
 
 (* talking: topics (reword) *)
@@ -964,8 +1025,8 @@ manner-row     = "when" condition ":" NL
 define-greetings = "define" "greetings" "for" name NL
                    >>> { greeting-row } ;
 
-(* talking: greetings (keep) *)
-greeting-row   = greeting-head ":" ( statement
+(* talking: greetings (keep). A row may have a `while` (R78). *)
+greeting-row   = greeting-head [ "while" condition ] ":" ( statement
                                    | NL >>> { statement } ) ;
 
 (* talking: greetings (keep) *)
@@ -987,8 +1048,8 @@ define-exchange = "define" "exchange" WORD "for" name
                   [ "," strength-word ] NL
                   >>> { exchange-row } ;
 
-(* talking: exchange (keep) *)
-exchange-row   = exchange-head ":" ( statement
+(* talking: exchange (keep). A row may have a `while` (R78). *)
+exchange-row   = exchange-head [ "while" condition ] ":" ( statement
                                    | NL >>> { statement } ) ;
 
 (* talking: exchange (keep) *)
@@ -1209,7 +1270,8 @@ unary        = "not" unary
    expanse-asks, sailing (keep); talking: concluded, recency (keep); inner-life: feels (reword);
    inner-life: knows, memory (keep). `are` works wherever `is` does, for a thing marked `plural`
    (R20). `when Skorri dislikes the rower` holds at any strength (R39). `the start sequence is
-   flowing` asks a machine (R23), and `Rook's temper is angry` a named group (R21). *)
+   flowing` asks a machine (R23), and `Rook's temper is angry` a named group (R21). `not`
+   stands where English puts it, and still works before the whole condition (R72). *)
 predicate    = ( "is" | "are" ) [ "not" ] ( ( "a" | "an" ) WORD { WORD }
                               | "in" name
                               | "here"
@@ -1224,20 +1286,22 @@ predicate    = ( "is" | "are" ) [ "not" ] ( ( "a" | "an" ) WORD { WORD }
                                 ( name | NUMBER "," NUMBER )
                               | "at" name
                               | ( "at" | "before" | "after" ) clock-time
+                              | "from" clock-time "until" clock-time
                               | "in" "irons"
                               | "heading" ( DIRECTION
                                           | NUMBER "degrees" )
                               | word-compare NUMBER
                               | value-expr )
              | "has" [ "not" ] ( "started" | "expired" )
-             | "has" ( "seen" | "examined" ) name
+             | "has" [ "not" ] ( "seen" | "examined" ) name
              | "remembers" name
              | ( "has" | "holds" | "wears" ) name
              | FEELING name
              | ( "is" | "are" ) [ "not" ] ATTITUDE name
              | "knows" name
              | "was" "discussed"
-             | "can" ( "see" | "reach" | "hear" ) name
+             | ( "can" | "cannot" ) ( "see" | "reach" | "hear" ) name
+             | ( "does" | "do" ) "not" ( "have" | "hold" | "wear" | "know" | "remember" ) name
              | compare-op NUMBER ;
 
 (* talking: recency (keep) *)
@@ -1250,7 +1314,7 @@ word-compare = "at" "least" | "more" "than" | "at" "most" | "less" "than" ;
 compare-op   = ">=" | ">" | "<=" | "<" ;
 
 (* states-and-time: counters (keep) *)
-counter-ref  = WORD | "its" WORD | name "'s" WORD ;
+counter-ref  = [ ARTICLE ] WORD | "its" WORD | name "'s" WORD ;
 
 (* conditions: possession (keep) *)
 value-expr   = NUMBER | STRING
@@ -1263,4 +1327,4 @@ value-expr   = NUMBER | STRING
 name         = [ ARTICLE ] WORD { WORD } [ NUMBER ] ;
 
 (* things-and-names: names (reword) *)
-ARTICLE      = "the" | "a" | "an" ;
+ARTICLE      = "the" | "a" | "an" | "some" ;

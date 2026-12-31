@@ -829,8 +829,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/paper-tests/` (new), `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf`, `docs/work/chord-elegance/examination/reduced/reduced-syntax.md`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: Four stories are rewritten whole in `docs/work/chord-elegance/examination/paper-tests/`. Every sentence of their intent files is matched to reduced lines or recorded as not carried. Every gap is corrected in the draft or put to David.
 - **Demonstration**: `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/paper-tests/` reports every cited 4.5.0 line matching its source. `node docs/work/chord-elegance/tools/ebnf.mjs docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` still reports no undefined or unreached production after the corrections. The Demonstrated line names the four stories, their lines before and after, the gaps found, and how each was settled.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-31)
+- **Demonstrated**: 2026-12-31, session 58cdca. Four stories were rewritten whole by four agents (R68), in non-blank lines: `e009-glasshouse-nine` 997 to 944, `e020-salvage-rights` 1,195 to 1,146, `e025-mail-ship-to-tristan` 1,278 to 1,227, `e042-elevator-inspector` 1,650 to 1,605. The first pass gave 92 findings, and the second and third gave 16 more rows; `paper-tests/README.md` says what became of each, and none is open. They were settled by David's rulings R69 to R81, by what 4.5.0 already does (`probes/pt-prints`), or as corrections to the draft; some are noted as the price of a ruling. `paper-tests/intents.md` sets the 175 items of the four intent files beside their lines; two small things in `e020` are not carried, and 4.5.0 does not carry them either. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/paper-tests docs/work/chord-elegance/examination/reduced docs/work/chord-elegance/examination/rulings.md` printed "8 documents, 177 source citations, 19 probe citations, 12 probes played. 0 problems". `ebnf.mjs` on the draft printed "236 productions, 37 top-level blocks, 47 statements, 40 predicates, 0 problems". `node --test` on the tools: 129 pass, 0 fail. No compiler reads the draft, so the rewrites were checked by script and by reading, and not played. [verified: rerun by the summary writer 2026-12-31 04:20 CST: `ebnf.mjs` on the draft 236/37/47/40, 0 problems; `evidence.mjs` on `paper-tests/` alone 130 source citations, 5 probe citations, 1 probe played, 0 problems; the four last line counts match. The full `evidence.mjs` run, the 129 tests, the 175 intent items and David's answers are reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 26: The feature ledger walked line by line against the reduced syntax
 - **Tier**: Large
@@ -847,7 +847,7 @@ From Phase 6 on (D20):
 - **Exit state**: Every in-force row of `docs/work/chord-elegance/examination/feature-ledger.md` is carried by a form of the draft, or dropped by a ruling with its date, and every form the walk names is in the draft grammar. David has seen the walk.
 - **Demonstration**: `node docs/work/chord-elegance/tools/ledger.mjs --walk docs/work/chord-elegance/examination/reduced/ledger-walk.md --grammar docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` prints how many rows are carried and how many dropped, with no row left with neither and no form missing from the draft.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-31)
 
 ### Phase 27: The findings put together
 - **Tier**: Large

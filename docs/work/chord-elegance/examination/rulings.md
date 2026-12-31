@@ -667,6 +667,151 @@ define action testing
 - **Answer**: 2026-12-31, "COMPLETE, then commit".
 - **Read as**: the draft is accepted as it stands. The changes were not gone through one by one. Nothing is built, and every ADR it reverses stands until the plan that builds it.
 
+## R68 — Who rewrites the four stories
+
+- **Asked**: 2026-12-31, session 58cdca, after Phase 24 (D28).
+- **A**: four agents, one story each, with only the draft and the story. **B**: the main session.
+- **Recommended**: A, since the draft has to make sense to somebody who was not in the discussions.
+- **Answer**: 2026-12-31, "use four agents, one story each, and start Phase 25".
+- **Read as**: A. The main session picks the stories, since he named none, and checks each rewrite against its intent file.
+
+## R69 — How much each clause has to say when an act can fail for several reasons
+
+- **Asked**: 2026-12-31, session 58cdca, in Phase 25. All four paper tests met it. In `e042-elevator-inspector` the nine requirements for signing became ten clauses with 54 conditions (`paper-tests/e042-elevator-inspector/notes.md`, P3).
+- **A**: as R18, each clause states its whole situation. **B**: each clause states only its own reason; they are read from the top and the first that holds answers; a last clause with no `while` is what the act does when none of them did. **C**: as B, and the last clause names its situation too.
+- **What was found on the way**: of the 512 situations those nine requirements make, A, B and C choose the same clause in all 512. The repeated conditions change nothing.
+- **Recommended**: B.
+- **On the way**: 2026-12-31, "I need to visualize this problem", answered with a page that shows the three. Then "the explanation seems to say the result will list many things where one thing is needed", answered that the author writes many under A and the player reads one line under any of them. Then "Ah - the author may _want_ the list, like the babelfish puzzle". He was shown that puzzle under B, and a second kind of list, everything that is wrong told at once, as lines with `when` in one clause.
+- **Answer**: 2026-12-31, "yes, record it with the babel fish example".
+- **The example**, made up and not built:
+
+```chord
+create the dispenser button
+  a thing, singular, scenery, pushable
+
+  on the player pushing while the gown is not on the hook
+    phrase fish-through-the-hole
+
+  on the player pushing while the towel is not on the drain
+    phrase fish-down-the-drain
+
+  on the player pushing while the satchel is not in front-of-panel
+    phrase fish-swept-up
+
+  on the player pushing while the mail is not on the satchel
+    phrase fish-snatched-from-the-air
+
+  on the player pushing
+    phrase fish-in-your-ear
+    move the babel fish to the player
+```
+
+- **Read as**: B. The order of the clauses is part of what they say. Separate clauses tell the first thing that is so, and lines with `when` in one clause tell everything that is so. It narrows R18: a clause no longer states its situation "in full", and a clause with no `while` may stand last, beside others. R18 stands in the rest: there is no `otherwise`, and `must … : key` and `refuse when … : key` stay out of clauses. Which clause is asked first when they stand in a thing, in its trait and in an action was not part of the question.
+
+## R70 — A topic refused only some of the time
+
+- **Asked**: 2026-12-31, session 58cdca, after R69, with the radio operator of `e025-mail-ship-to-tristan`.
+- **What comes of it today**: `refuse when … : key` in a topic row, on 104 lines in 19 corpus stories. R18 took it out of clauses, and the draft had nothing for a row (`paper-tests/e025-mail-ship-to-tristan/notes.md`, P1 and P6).
+- **A**: a row takes a `while`, as a clause does. Rows on one subject are read from the top and the first that holds answers.
+- **B**: `refuse` takes a `when`, as `phrase` does.
+- **Recommended**: A. The cost is that the subject's words are written twice.
+- **Answer**: 2026-12-31, "a".
+- **Read as**: A, for `about`, `told about` and `asked about`, in a person's topics and in an action's. A last row on the subject may have no `while`, as in R69. Nothing is built.
+
+## R71 — What an action says when nothing answers
+
+- **Asked**: 2026-12-31, session 58cdca, after R70, with `praising` of `e009-glasshouse-nine`. All four paper tests met it.
+- **Why**: under R19 the heading was `cannot be praised`, which is false where the person was praised and it did nothing. And the text had no name, so nothing could translate it, override it or use it twice.
+- **A**: the heading is `no answer`, and a phrase may stand under it. **B**: as R19.
+- **Recommended**: A.
+- **Answer**: 2026-12-31, "use no answer, with a phrase under it".
+- **Read as**: A. `no answer:` takes the place of `cannot be <verb>:`, for every verb. Under any of the three headings stands `phrase <name>` or, as in R19, plain text. It is said when nothing in the story answers the command, a typed word that no topic row lists included. The rest of R19 stands.
+
+## R72 — Where "not" stands with has, knows and the like
+
+- **Asked**: 2026-12-31, session 58cdca, after R71, with the pressed sheet of `e009-glasshouse-nine`. Three paper tests met it.
+- **What comes of it today**: `is not` is taken, and with `has`, `knows` and the like `not` stands before the whole sentence, `not the player has examined the brass plate`. 119 corpus lines in 38 stories have it.
+- **A**: as English does, `the player has not examined`, `does not have`, `does not know`, `cannot reach`, with `not` in front still working. **B**: as now.
+- **Recommended**: A. It is a second way to say the same thing, and it is new wording, which R56 leaves to him.
+- **Answer**: 2026-12-31, "a".
+- **Read as**: A: `has not seen`, `has not examined`; `does not have`, `hold`, `wear`, `know`, `remember`; `cannot see`, `reach`, `hear`; and `do not` for a plural thing, after R20. The same for a feeling, `does not trust the rower`, was not asked, and is not in the draft. Nothing is built.
+
+## R73 — A time on a clock is a moment
+
+- **Asked**: 2026-12-31, session 58cdca, after R72, with the sky and the opening of the building in `e042-elevator-inspector`: whether `is at 6 hours` means six exactly, or the whole hour.
+- **Recommended**: the whole hour.
+- **Answer**: 2026-12-31, "when someone sets a time, it only happens at the moment of transition, not "any time the hour is true" - if the deadline set is 6pm, then that is specifically 6:00pm or military 1800. If the author means to allow a trigger for a range of time, they need to specify that".
+- **Read as**: against the recommendation. `is at` a time holds on one turn, the turn on which the clock reaches that time. When a turn is long enough to pass over it, that is the turn that passes it, since the transition happened in it. A range of time is said as a range.
+- **Told to him with the question, and not spoken of**: that the clock moves before the story's `every turn` clauses run, and that a condition may ask for one figure, `the building-time's minutes`. Both are in the draft.
+- **Left open here, and settled by R74**: how a range is written, and whether a time may be written `6:00pm` or `18:00`.
+
+## R74 — How a time and a range of time are written
+
+- **Asked**: 2026-12-31, session 58cdca, after R73, with the clock of `e042-elevator-inspector` written out: `starts at 4:40am`, `while building-time is from 6:00am until 7:00am`, a sequence with `at 6:00am`, and `when building-time is at 8:00am`.
+- **Told to him with it**: that `6:00pm` and `18:00` both work; that a clock with no units of its own has hours and minutes; that made-up units and named times stay, and take the same range; and that `1800` with no colon was left out, since it looks like any other number.
+- **Answer**: 2026-12-31, "yes, that reads right, record it, but an author may actually want to use military time".
+- **Read as**: as shown, and `1800` is a time as well. Four figures are a time only where a time is expected, after `at`, `before`, `after`, `from`, `until` and `starts at`, on a clock with hours and minutes. The status line may show `HH:MM` or `HHMM`. A range holds from its first time until the clock reaches the second. Nothing is built.
+
+## R75 — An act whose name is two words
+
+- **Asked**: 2026-12-31, session 58cdca, after R74, with `asking_for the jumper lead` of `e042-elevator-inspector`. Three paper tests had to guess at it.
+- **What comes of it today**: some acts have an underscore, `asking_for`, `looking_under`, `taking_off`, `saying_sorry`. `asking_for` is on 23 lines in 15 corpus stories.
+- **A**: no underscores, the words the player types, `asking Ozzie for the jumper lead`, `looking under the settle`, `saying sorry`. **B**: the underscore stays.
+- **Recommended**: A. It carries R25 to every act.
+- **Answer**: 2026-12-31, "no underscores, write it as the player types it".
+- **Read as**: A, for the platform's acts and a story's own, in a clause's head and in `define action saying sorry`. The joining word is part of the act, so a clause on asking somebody *for* a thing never answers asking *about* it, which goes to the topics. Nothing is built.
+
+## R76 — Whether one `after` clause runs, or every one that holds
+
+- **Asked**: 2026-12-31, session 58cdca, after the second pass of the paper tests, with Ozzie's leaving card in `e042-elevator-inspector`. Two rewriters met it (`e042` P28, `e025` P27).
+- **What comes of it today**: 4.5.0 refuses a second clause for one act in one block (`analysis.duplicate-clause`), so no story relies on either. The draft had said that every one runs, which nobody had ruled.
+- **A**: the first that holds runs, as with `on`. **B**: every one that holds runs.
+- **Recommended**: A.
+- **Answer**: 2026-12-31, "a".
+- **Read as**: A, inside one block. As told to him, a thing and each of its traits still react separately, and every `on every turn` clause that holds runs. Two separate things that follow one act are lines with `when` in one clause.
+
+## R77 — No default beside others, again
+
+- **Asked**: 2026-12-31, session 58cdca, after R76: whether an answer to a question and a greeting take a `while`, as a topic row does. The example had a second row with no `while`, for a lift that is not fit to run.
+- **Answer**: 2026-12-31, "I don't like default definitions and I've stated this clearly".
+- **Read as**: R18 holds without the exception that R69 made. A clause or a row that stands beside another for the same thing always has its `while`, the last one too. One that stands alone means every time.
+- **What it changes**: the last clause with no `while` goes, in R69, R70 and R76. The rest of those rulings stands: the clauses are read from the top, and each states only its own reason. The last states its own as the others do. In the babel fish example it is `on the player pushing while the mail is on the satchel`, and in the certificate `while Ruthanne is plain`. Ozzie's second clause says `while the leaving card is blank`, and the second row on the letter says when the message is no longer fresh.
+- **Two more places it reaches**, by the same reading: bare lines in an action that has clauses of its own, which become a clause with a `while`; and the last entry of a goal's `say to` list, which takes a `when`. He was told of both.
+- **What it does not touch**: `no answer` in an action's default responses, which is his own form (R19, R71).
+- **Not answered**: whether answers and greetings take a `while`.
+
+## R78 — A `while` on an answer and on a greeting
+
+- **Asked**: 2026-12-31, session 58cdca, after R77, put again with every row stating its own situation, `answer "ground", "g" while fit-to-run:` and `while not fit-to-run:`.
+- **What comes of it today**: neither takes one (`e042` P30, `e001-F10` for a greeting). In `e042-elevator-inspector` seven answers ask the same thing 21 times.
+- **Recommended**: yes, so that clauses, topics, answers and greetings follow one rule.
+- **Answer**: 2026-12-31, "yes, let answers and greetings take a while".
+- **Read as**: an answer, and any row of a greeting, may have a `while`. By R77, rows for the same words each have one. They are read from the top. Nothing is built.
+
+## R79 — How an afternoon hour is printed
+
+- **Asked**: 2026-12-31, session 58cdca, after the third pass of the paper tests: whether four in the afternoon prints as 4 or 16 when a text names a clock's hours (`e025` P26).
+- **A**: the way the author writes the clock's start decides it. **B**: always 0 to 23.
+- **Recommended**: A.
+- **Answer**: 2026-12-31, ""four in the afternoon" is 1600 military time or 4:00pm".
+- **Read as**: A. A clock that starts at `1505` prints `1600`, one that starts at `15:05` prints `16:00`, and one that starts at `3:05pm` prints `4:00pm`. A text that names the clock, `{the ship-time}`, prints the whole time so. `{the ship-time's hours}` is 16 on the first two and 4 on the third. A `status line:` with a pattern of its own prints by that pattern. He was told of this reading.
+
+## R80 — What a person says about something no topic covers
+
+- **Asked**: 2026-12-31, session 58cdca, after R79. Today it is a plain clause on asking, `on the player asking` with `phrase boz-shrugs`, which answers only when no topic does (ADR-239 D5). R77 leaves no room for it, and no `while` can say it (`e020` P22, `e042` P1).
+- **Shown to him**: a `no answer` row in the person's topics, or no such line at all.
+- **Answer**: 2026-12-31, "this should be a default response, "I don't know anything about {the topic}."".
+- **Read as**: it is a default response of asking, in the form of R19 and R71, and not a clause or a row of topics. With nothing written by the author, the person says "I don't know anything about {the topic}." A clause on asking with no `while` no longer stands behind the topics.
+- **Not settled by it**: whether one person may have a default response of their own.
+
+## R81 — A default response of one person's own
+
+- **Asked**: 2026-12-31, session 58cdca, after R80, with Boz of `e020-salvage-rights`.
+- **A**: a person's block may hold `default responses`, with `no answer:` under it, as an action does. **B**: everybody says the same line.
+- **Recommended**: A.
+- **Answer**: 2026-12-31, "yes, let a person have their own default response".
+- **Read as**: A. It takes the place of the line of R80 for that person. `no answer` is the only heading that means anything for a person. Nothing is built.
+
 ## Waiting
 
 - The memory plan stays paused while the examination goes on (D20). Asked and answered 2026-12-29, session 75dd95: "yes, start Phase 18 and keep the memory plan paused".
