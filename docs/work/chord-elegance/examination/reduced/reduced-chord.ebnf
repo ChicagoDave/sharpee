@@ -1,0 +1,1266 @@
+(* ==========================================================================
+   Reduced Chord: a DRAFT grammar
+   ==========================================================================
+   No compiler reads this. It is the grammar of Chord 4.5.0
+   (packages/chord/chord.ebnf) with David's rulings R4 to R66 applied
+   (docs/work/chord-elegance/examination/rulings.md), and nothing else (R56).
+   The account of it is reduced-syntax.md, in this directory.
+
+   The comment above each production says where it comes from: the area report
+   and form in ../areas/, that form's verdict in brackets, and the ruling where
+   there is one. "As in 4.5.0" means that the words are unchanged.
+   "Record" marks a form the 4.5.0 parser reads and its grammar file leaves
+   out. "OPEN" marks wording that David was not asked about.
+
+   Notation, as in chord.ebnf:
+     UPPER      = token class          "quoted" = literal word
+     [ x ]      = optional             { x }    = zero or more
+     x | y      = alternatives
+     NL         = end of source line
+     >>>        = an indented block follows
+
+   Rules that EBNF cannot show:
+     - A name is written with its article or without one, on any line (R12).
+     - The article on the `create` line is what a list prints, and a name with
+       none prints with none (R4). `a` and `an` mean one; a thing or door
+       created with `the`, `some` or no article says `singular` or `plural`
+       (R5).
+     - When several clauses answer one act, each states its own situation in
+       full, and the first from the top whose `while` holds answers. No clause
+       is a fallback (R18).
+     - No block has an `end` line. Every block ends where its indent does. A
+       line that says only `or`, at the indent of the line that opened the
+       block, carries it on with another wording (R66).
+   ========================================================================== *)
+
+
+(* ---- Tokens and prose -------------------------------------------------- *)
+
+(* Token. *)
+WORD    = letter { letter | digit | "'" | "-" | "_" } ;
+
+(* Token. *)
+NUMBER  = digit { digit } { "." digit { digit } } ;
+
+(* Token. *)
+STRING  = '"' any-except-'"' '"' ;
+
+(* words: markers (reword). A value is named where it stands, `{the purse's pence}`, and in a
+   trait by its own name, `{winds-needed}` (R28). `content` is every marker of 4.5.0. 4.5.0
+   defines this and never reaches it. *)
+MARKER  = "{" ( value-expr | content ) "}" ;
+
+(* Token. *)
+LOCALE  = WORD ;
+
+(* Token. *)
+rest-of-line    = any-except-NL ;
+
+(* words: prose (keep). As in 4.5.0, with the markers shown. *)
+prose-line      = ( MARKER | any-except-NL ) { MARKER | any-except-NL } NL ;
+
+(* words: prose (keep). As in 4.5.0. *)
+prose-paragraph = prose-line { prose-line } ;
+
+(* words: inline-prose (keep) *)
+inline-prose    = >>> prose-paragraph ;
+
+
+(* ---- Files, comments, claims ------------------------------------------- *)
+
+(* whole-story: comments (keep). As in 4.5.0. *)
+comment-line = "##" rest-of-line NL ;
+
+(* whole-story: comments (keep) *)
+comment-run  = comment-line { comment-line } ;
+
+(* whole-story: header (keep). As in 4.5.0. *)
+story-file   = [ comment-run ] [ story-header ] { declaration | comment-run } ;
+
+(* whole-story: grammar-file (keep). Kept for the platform's own commands (R54). *)
+grammar-file   = [ comment-run ] grammar-header
+                 { define-action | import-line | comment-run } ;
+
+(* whole-story: grammar-file (keep) *)
+grammar-header = "grammar" STRING NL ;
+
+(* whole-story: import (keep). Record: the form in force since 2026-07-21, not in chord.ebnf. *)
+import-line  = "import" STRING NL ;
+
+(* whole-story: claims (keep) *)
+claims-file  = [ comment-run ] claims-block { comment-run } ;
+
+(* whole-story: claims (keep) *)
+claims-block = "claims" NL
+                 >>> { needs-line } claim-decl { claim-decl } ;
+
+(* whole-story: claims (keep). As in 4.5.0. *)
+needs-line   = "needs" ( "rooms" | "things" ) ":" name { "," [ "and" ] name } NL
+             | "needs" "verbs" ":" verb-phrase { "," verb-phrase } NL ;
+
+(* whole-story: claims (keep) *)
+verb-phrase  = WORD { WORD } ;
+
+(* whole-story: claims (keep) *)
+claim-decl   = "claim" rest-of-line NL
+                 >>> claim-predicate { needs-line } ;
+
+(* whole-story: claims (keep) *)
+claim-predicate = "the" "story" "ends" "in" WORD NL
+                | "the" "story" "has" "ended" NL
+                | name "was" "asked" "about" STRING NL
+                | name "has" "been" WORD NL
+                | condition NL ;
+
+
+(* ---- The story header -------------------------------------------------- *)
+
+(* whole-story: header (keep) *)
+story-header = "story" NL
+               >>> { states-line | score-line | story-on-clause | use-line
+                   | use-phrasebook-line
+                   | timer-clause
+                   | meta-field } ;
+
+(* whole-story: header (keep). whole-story: publish-source, auto-assertion (keep). Record: the
+   last two fields are read by the parser and are not in chord.ebnf. *)
+meta-field   = "title" ":" rest-of-line NL
+             | "id" ":" rest-of-line NL
+             | "story-version" ":" rest-of-line NL
+             | "ifid" ":" rest-of-line NL
+             | name-list-field | prose-field
+             | client-config-field
+             | "publish-source" ":" ( "yes" | "no" ) NL
+             | "auto-assertion" ":" ( "all-emitted-text" | "room-description"
+                                    | "room-name-and-description" ) NL ;
+
+(* whole-story: client-config (keep). As in 4.5.0. `template:` picks a layout from the
+   `.templates` file of ADR-354 and waits for it to be built (R62). *)
+client-config-field
+             = ( "client" | "theme" | "template"
+               | "default-theme" | "storage-prefix" ) ":" rest-of-line NL
+             | "themes" ":" rest-of-line NL ;
+
+(* whole-story: header (keep) *)
+name-list-field = ( "authors" | "testers" ) ":" [ rest-of-line ] NL
+                  { >>> rest-of-line NL } ;
+
+(* whole-story: header (keep) *)
+prose-field  = ( "prologue" | "description" ) ":" [ rest-of-line ] NL
+               { >>> rest-of-line NL } ;
+
+(* whole-story: use (keep) *)
+use-line     = use-scoring-line | use-hunger-line | use-plain-line ;
+
+(* whole-story: use (keep) *)
+use-plain-line = "use" WORD [ announce-suffix ] NL ;
+
+(* whole-story: ranks (keep) *)
+use-scoring-line = "use" "scoring" [ announce-suffix ] NL
+               >>> { rank-line } ;
+
+(* whole-story: announce (keep) *)
+announce-suffix = "," "announce"
+                  ( "all" | "collapsed" | "combined" | "silent" ) ;
+
+(* whole-story: hunger (keep) *)
+use-hunger-line = "use" "hunger" [ announce-suffix ] NL
+               >>> { hunger-grows-line
+                   | meter-rung-line
+                   | hunger-fatal-line } ;
+
+(* whole-story: hunger (keep) *)
+hunger-grows-line = "grows" NUMBER "each" "turn" NL ;
+
+(* whole-story: hunger (keep) *)
+meter-rung-line = WORD "at" NUMBER [ "says" WORD ] NL ;
+
+(* whole-story: hunger (keep) *)
+hunger-fatal-line = "fatal" "at" NUMBER NL ;
+
+(* whole-story: ranks (keep) *)
+rank-line    = "rank" STRING "at" NUMBER [ "says" WORD ] NL ;
+
+(* clauses-and-statements: story-every-turn (keep) *)
+story-on-clause = on-clause ;
+
+
+(* ---- Top-level blocks -------------------------------------------------- *)
+
+(* The list of top-level blocks. `define profile` goes (R58), `define honor` goes (R60), `define
+   clock` is new (R47). Record: `import "<file>"` replaced `import phrasebook` on 2026-07-21. *)
+declaration  = create | start-block | opening-block
+             | define-condition | define-phrase | define-phrases
+             | define-trait | define-action
+             | define-sequence
+             | define-counter
+             | define-timer | define-clock
+             | define-chapters
+             | define-browser-classes
+             | define-machine
+             | define-fact
+             | define-mood | define-personality
+             | define-temperament | define-code
+             | define-topic
+             | define-asset | define-channel
+             | define-family-channel
+             | define-topics
+             | define-manner | define-greetings
+             | define-exchange | define-initiative
+             | define-conversation
+             | define-pronouns
+             | define-phrasebook
+             | override-message | override-messages
+             | extend-action | remove-from-action
+             | import-line ;
+
+(* words: override-message (keep). As in 4.5.0. *)
+override-message    = "override" "message" ALIAS
+                      [ "," ( STRATEGY | "verbatim" ) ] NL
+                      >>> prose-paragraph { "or" NL >>> prose-paragraph } ;
+
+(* words: override-message (keep). As in 4.5.0. *)
+override-messages   = "override" "messages" LOCALE NL
+                      >>> { ALIAS ":" NL >>> prose-paragraph } ;
+
+(* Token. *)
+ALIAS               = WORD ;
+
+(* words: phrasebook (keep) *)
+define-phrasebook   = "define" "phrasebook" WORD [ "while" condition ] NL
+                      >>> { phrasebook-entry } ;
+
+(* words: phrasebook (keep) *)
+phrasebook-entry    = WORD [ "," STRATEGY | "," "verbatim" ] ":" NL
+                      >>> prose-paragraph { "or" NL >>> prose-paragraph } ;
+
+(* words: phrasebook (keep) *)
+use-phrasebook-line = "use" "phrasebook" WORD [ "while" condition ] NL ;
+
+
+(* ---- Lines of a thing -------------------------------------------------- *)
+
+(* states-and-time: states (reword). Each line is a fact of its own. One line needs no name; with
+   two or more, or beside a trait that has states, each is named, `temper states: easy, angry`
+   (R21, R26). What a state is called is the author's choice (R24). *)
+states-line  = [ WORD ] "states" [ "," "reversible" ] ":" WORD { "," WORD } NL ;
+
+(* whole-story: score (reword). A score on a trait is a score of each thing that carries it
+   (R52). *)
+score-line   = "score" WORD "worth" NUMBER NL ;
+
+(* things-and-names: holds (keep) *)
+holds-line   = "holds" NUMBER NL ;
+
+(* things-and-names: opens-closes-when (keep) *)
+opens-when-line = "opens" "when" "unlocked" NL ;
+
+(* things-and-names: opens-closes-when (keep) *)
+closes-when-line = "closes" "when" "switched" "off" NL ;
+
+(* things-and-names: food-drink (keep) *)
+servings-line = "servings" NUMBER NL ;
+
+
+(* ---- Vehicles, expanses, sailing --------------------------------------- *)
+
+(* places: vehicle, rooms-aboard, expanse, sailing (keep)
+   `pace` takes turns or time (R65). *)
+vehicle-line = "movement" ":" ( "none" | "line" | "streets"
+                              | "compass" | "flight"
+                              | "open" ) NL
+             | "carries" ":" ( "in" | "on" ) NL
+             | "drive" ":" ( "state" | "control" | "player" ) NL
+             | "commands" ":" WORD { "," WORD } NL
+             | "stops" ":" name { "," name } NL
+             | "direction" ":" ( "both" | "one-way" ) NL
+             | "pace" ":" duration NL
+             | "destinations" ":" name { "," name } NL
+             | "aboard" ":" name { "," name } NL
+             | "boarded" "through" ":" name NL
+             | "stride" ":" NUMBER ( "unit" | "units" ) NL
+             | sight-line
+             | seen-from-afar-line
+             | "sails" ":" WORD { "," WORD } NL
+             | "sails" "start" ":" WORD NL
+             | sailing-block ;
+
+(* places: sailing (keep) *)
+sailing-block = "sailing" NL
+              >>> { NUMBER "to" NUMBER "degrees" ":" sailing-cells NL
+                  | "calm" ":" sailing-pace NL } ;
+
+(* places: sailing (keep) *)
+sailing-cells = sailing-pace
+              | WORD sailing-pace { "," WORD sailing-pace } ;
+
+(* places: sailing (keep)
+   Turns or time (R65). *)
+sailing-pace = duration | "stopped" ;
+
+(* places: sight (keep) *)
+sight-line   = "sight" ":" NUMBER NL ;
+
+(* places: sight (keep) *)
+seen-from-afar-line = "seen" "from" "afar" ":" rest-of-line NL ;
+
+(* places: expanse, sailing (keep)
+   `drift` takes turns or time (R65). *)
+expanse-line = "size" ":" NUMBER "by" NUMBER NL
+             | "visibility" ":" NUMBER NL
+             | "wind" ":" ( "from" ( DIRECTION | NUMBER "degrees" )
+                          | "calm" ) NL
+             | "drift" ":" "1" "unit" "every" duration NL ;
+
+(* places: expanse (keep) *)
+landmarks-block = "landmarks" NL
+                >>> { name ":" NUMBER "," NUMBER NL } ;
+
+(* places: admits (keep) *)
+admits-line  = "admits" ":" admits-list NL ;
+
+(* New (R50): a radio, a speaking tube or a telephone. *)
+carries-voices-line = "carries" "voices" "to" name NL ;
+
+(* things-and-names: list-setting (reword). One room to a line (R14). *)
+route-section = ( "route" | "allowed-rooms" | "forbidden-rooms" ) NL
+               >>> { name NL } ;
+
+(* places: admits (keep) *)
+admits-list  = admits-word { "," admits-word } ;
+
+(* places: admits (keep) *)
+admits-word  = name | "pushing" ;
+
+(* places: pushing (keep) *)
+pushing-block = "pushing" NL
+               >>> { ( "between" name "and" name | "from" name "to" name ) NL } ;
+
+(* places: position (reword). Each row says when. The `otherwise` row goes, and with no row true
+   the vehicle stays where it is (R30). *)
+position-block = "position" NL
+               >>> { "when" condition ":" name NL } ;
+
+(* states-and-time: counters (keep) *)
+counter-line = "counter" WORD [ "starts" NUMBER ]
+                         [ "between" NUMBER "and" NUMBER ] NL ;
+
+
+(* ---- Clauses ----------------------------------------------------------- *)
+
+(* clauses-and-statements: on-clause (reword); clauses-and-statements: after-clause (keep) *)
+on-clause    = ( "on" | "after" ) clause-form
+               [ "while" condition | "during" WORD ]
+               { "," clause-modifier } NL
+               >>> { statement } ;
+
+(* clauses-and-statements: every-turn (keep). A clause with two things is written as the player
+   types it, the owner named in its place, and the joining word comes from the action's grammar
+   (R25, R15). With no actor the act is the owner's own, in a person's block or in a trait a
+   person carries (R57). `to WORD` is the value of a `setting`. The role tail, `anything as the
+   taker`, goes (R57). An `on` clause in a thing's own block answers the story's verbs too (R16),
+   and one on asking or telling with a `while` is read before the topics (R37). *)
+clause-form  = [ actor ] acts [ "to" WORD ]
+             | [ actor ] acts clause-thing [ WORD clause-thing ]
+             | "hearing" ARTICLE WORD
+             | "hearing" phrase-key
+             | "every" "turn" ;
+
+(* clauses-and-statements: clause-actor (keep) *)
+actor        = "the" "player"
+             | name ;
+
+(* clauses-and-statements: verb-list (reword). Acts are listed with commas and `or` before the
+   last (R27). *)
+acts         = gerund { "," gerund } [ [ "," ] "or" gerund ] ;
+gerund       = WORD ;
+clause-thing = "anything" | name ;
+
+(* clauses-and-statements: clause-once, clause-order (keep) *)
+clause-modifier = "once"
+             | ( "before" | "after" ) WORD ;
+
+(* clauses-and-statements: start-block (keep). The story names the player here (R6). *)
+start-block  = "before" "the" "game" "starts" NL >>> { statement } ;
+
+(* clauses-and-statements: opening-block (keep) *)
+opening-block   = "when" "the" "game" "starts" NL
+                  >>> { opening-routine NL } ;
+
+(* clauses-and-statements: opening-block (keep) *)
+opening-routine = "show-prologue"
+                | "show-banner"
+                | "do-first-look" ;
+
+
+(* ---- Creating things --------------------------------------------------- *)
+
+(* things-and-names: create (keep). The article is printed as written (R4). *)
+create       = "create" name [ aka-words ] NL
+               >>> { create-line } ;
+
+(* things-and-names: aka (keep) *)
+aka-words    = "aka" name { "," name } ;
+
+(* things-and-names: person-pronouns, wears-carries, playable (keep); words: first-visit (keep);
+   places: exit, blocked-exit, deadly-exit (keep); inner-life: principles, code-honor, burdened
+   (keep). inner-life: burdened, principles, code-honor (keep). New: `arrives at` (R33), `carries
+   voices to` (R50), the `route` section (R14). `protects` and `honor before` go (R59, R60). A
+   person `burdened by` a topic starts `burdened` (R61). Record: `never` is a line of a person,
+   and chord.ebnf has it only inside a comment. *)
+create-line  = "pronouns" WORD NL
+             | states-line
+             | score-line
+             | counter-line
+             | holds-line
+             | servings-line
+             | opens-when-line | closes-when-line
+             | vehicle-line
+             | admits-line
+             | carries-voices-line
+             | route-section
+             | position-block
+             | pushing-block
+             | expanse-line
+             | sight-line | seen-from-afar-line
+             | landmarks-block
+             | composition { "," composition } NL
+             | "playable" NL
+             | placement NL
+             | "wears" name NL
+             | "carries" name NL
+             | landing-line
+             | room-group
+             | exit-table
+             | exit exit-marks
+               [ "admits" admits-list ] [ "while" condition ] NL
+             | exits-line
+             | passage-block
+             | DIRECTION "is" "blocked" [ "while" condition ] ":" phrase-key NL
+             | DIRECTION "is" "deadly" ":" phrase-key NL
+             | phrase-override
+             | room-name-block
+             | "first" "time" NL >>> prose-paragraph
+             | on-clause
+             | timer-clause | move-clause | arrive-clause
+             | mood-line | feeling-line | knows-line | thinks-line
+             | remembers-line
+             | spreads-line
+             | resists-line
+             | interrupts-line
+             | influence-block
+             | goal-block
+             | temperament-line
+             | "answers" "honestly" NL
+             | never-line
+             | "burdened" "by" name NL
+             | "code" WORD NL
+             | prose-paragraph ;
+
+
+(* ---- A person's inner life --------------------------------------------- *)
+
+(* inner-life: mood (reword) *)
+mood-line    = "mood" WORD NL ;
+
+(* inner-life: feels (reword). `feels` goes. A feeling has a strength, a person may hold several
+   toward one target, and the target may be a person, a thing or an event (R39).
+   The three that are not verbs take `is` (R63). *)
+feeling-line = [ STRENGTH ] FEELING name NL
+             | "is" [ STRENGTH ] ATTITUDE name NL ;
+FEELING      = "despises" | "hates" | "dislikes" | "likes" | "trusts" ;
+ATTITUDE     = "wary" "of" | "devoted" "to" | "neutral" "toward" ;
+STRENGTH     = "slightly" | "somewhat" | "very" | "extremely" | "strongly" ;
+
+(* inner-life: knows (keep) *)
+knows-line   = "knows" name { "," WORD } NL ;
+
+(* inner-life: memory (keep)
+   Turns or time (R65). *)
+remembers-line = "remembers" "for" duration NL
+               | "remembers" name NL ;
+
+(* inner-life: thinks (keep) *)
+thinks-line  = "thinks" name "is" name { "," WORD } NL ;
+
+(* inner-life: spreads (keep) *)
+spreads-line = "spreads" "nothing" NL
+             | "spreads" [ topic-list ] [ "chatty" ] "to" WORD
+               [ "," "except" name-ref-list ] NL ;
+
+(* inner-life: spreads (keep) *)
+topic-list   = name { ( "," | "and" ) name } ;
+
+(* inner-life: spreads (keep) *)
+name-ref-list = name { "," [ "and" ] name | "and" name } ;
+
+(* inner-life: resists (keep) *)
+resists-line = "resists" WORD [ "," "except" "from" name ] NL ;
+
+(* inner-life: influence (reword). An influence may have a `while` (R42). *)
+influence-block = "influence" WORD { "," WORD } [ "while" condition ] NL
+               >>> { influence-line } ;
+
+(* inner-life: influence (reword) *)
+influence-line = "clouds" "focus" NL
+             | "makes" WORD WORD NL
+             | "phrase" phrase-key "on"
+               ( "witnessed" | "resisted" | "expired" ) NL ;
+
+(* inner-life: thinks (keep) *)
+define-fact  = "define" "fact" name NL
+               >>> { name-ref-list NL } ;
+
+(* inner-life: mood (reword) *)
+define-mood  = "define" "mood" WORD "like" WORD
+               [ "," "but" WORD ] NL ;
+
+(* inner-life: personality (keep) *)
+define-personality = "define" "personality" WORD NL ;
+
+(* inner-life: temperament (keep) *)
+temperament-line = "temperament" WORD [ "with" force-pair { "and" force-pair } ]
+                   [ "while" WORD ] NL
+             | "temperament" force-pair { "and" force-pair }
+               [ "while" WORD ] NL ;
+
+(* inner-life: temperament (keep). The forces are fear, desire, duty and love. `honor` is no
+   longer one (R60). *)
+force-pair   = WORD "over" WORD ;
+
+(* inner-life: principles (keep). `except to protect` goes (R59). *)
+never-line   = "never" WORD { WORD } [ "," "except" scope-ref ] NL ;
+
+(* inner-life: principles (keep). Kept for the `except` of a `never` line (R59). *)
+scope-ref    = "anyone" | name ;
+
+(* inner-life: temperament (keep) *)
+define-temperament = "define" "temperament" WORD NL
+               >>> { force-pair NL } ;
+
+(* inner-life: code-honor (keep). `protects` goes (R59). *)
+define-code  = "define" "code" WORD NL
+               >>> { never-line | "answers" "honestly" NL } ;
+
+(* inner-life: define-topic (keep). As in 4.5.0. *)
+define-topic = "define" "topic" WORD WORD { WORD } "as" WORD NL ;
+
+
+(* ---- Goals ------------------------------------------------------------- *)
+
+(* inner-life: goal (reword). How often it runs (R41). With a `while` it lasts only as long as
+   that is true (R49). *)
+goal-block   = "goal" WORD "," priority-word [ "," ( "repeating" | "once" ) ]
+               [ "while" condition ] NL
+               >>> { goal-line } ;
+
+(* inner-life: goal (reword). A step may take a `when`, and `move <person> to` puts them there
+   with no way between (R49). `change` is a step (R40), and so are the feelings (R39). The last
+   named step does the player's list (R46, R48). *)
+goal-line    = "active" "when" ( condition | "the" "player" "requests" "it" ) NL
+             | goal-step [ stmt-when ] NL
+             | "say" [ "to" name ] ":" NL >>> { say-entry } ;
+goal-step    = "seek" name [ "in" name ]
+             | "acquire" name
+             | "wait" "for" condition
+             | "move" "to" name
+             | "move" name "to" name
+             | "act" phrase-key
+             | "say" phrase-key [ "to" name ]
+             | "give" name "to" name
+             | "drop" name [ "in" name ]
+             | change-act
+             | feeling-act
+             | "do" "what" "the" "player" "requested"
+             | verb-words ;
+
+(* inner-life: say-list (keep) *)
+say-entry    = ( "phrase" phrase-key
+               | "hold" "their" "tongue" )
+               [ stmt-when ] NL ;
+
+(* talking: interrupts (keep) *)
+interrupts-line = "interrupts" name [ "while" condition ]
+                  ( NL
+                  | ":" NL >>> "phrase" phrase-key NL ) ;
+
+(* talking: priority (keep) *)
+priority-word = "critical" | "high" | "medium" | "low" ;
+
+(* words: browser-classes (keep) *)
+define-browser-classes = "define" "browser" "classes" NL
+                  >>> { rest-of-line NL } ;
+
+
+(* ---- Chapters and timers ----------------------------------------------- *)
+
+(* states-and-time: chapters (keep) *)
+define-chapters = "define" "chapters" NL
+                  >>> { chapter-row } ;
+
+(* states-and-time: chapters (keep) *)
+chapter-row  = WORD "-" rest-of-line NL
+               >>> [ prose-paragraph ]
+               "begins" "when" chapter-trigger NL ;
+
+(* states-and-time: chapters (keep) *)
+chapter-trigger = "the" "game" "starts"
+             | "the" "player" "visits" name
+               "for" "the" "first" "time"
+             | value-expr "expires"
+             | name "becomes" WORD ;
+
+(* states-and-time: timer (reword) *)
+define-timer = "define" "timer" WORD [ "for" name ] NL
+               >>> { timer-line } ;
+
+(* New (R47): a clock with units, or one whose times have names. A
+   condition asks it with `is at`, `is before` or `is after` (R64). With `status line:` the time stands in place
+   of the turn count, and without it the turn count stays (R65). *)
+define-clock = "define" "clock" WORD NL
+               >>> { clock-line } ;
+clock-line   = NUMBER WORD "make" ( "a" | "an" ) WORD NL
+             | "each" "turn" "takes" NUMBER WORD NL
+             | "starts" "at" clock-time NL
+             | "status" "line" ":" rest-of-line NL
+             | WORD NL
+             | "each" "lasts" NUMBER ( "turn" | "turns" ) NL ;
+clock-time   = NUMBER WORD { "and" NUMBER WORD } | WORD ;
+duration     = NUMBER ( "turn" | "turns" ) | NUMBER WORD { "and" NUMBER WORD } ;
+
+(* states-and-time: timer (reword). A name is a stage and may say how long it lasts, `first-call
+   for 5 turns`. With no `for` it is one turn (R22).
+   The length is in turns or in time (R65). *)
+timer-line   = WORD [ "for" duration ] NL [ >>> prose-paragraph ]
+             | "meanwhile" [ "," "one" "chance" "in" NUMBER ] NL
+               >>> { statement }
+             | "interrupted" "one" "chance" "in" NUMBER NL ;
+
+(* states-and-time: timer-expires (keep) *)
+timer-clause = "when" value-expr "expires"
+               [ [ "," ] "while" condition ] NL
+               >>> { statement } ;
+
+(* states-and-time: when-moves (keep) *)
+move-clause  = "when" value-expr "moves"
+               [ [ "," ] "while" condition ] NL
+               >>> { statement } ;
+
+(* places: vehicle-asks (reword). New (R33): in the vehicle's block or the place's, and it always
+   names both. *)
+arrive-clause = "when" name "arrives" "at" name [ [ "," ] "while" condition ] NL
+               >>> { statement } ;
+
+
+(* ---- Places ------------------------------------------------------------ *)
+
+(* places: landing (keep) *)
+landing-line = "landing" name NL
+             | "landing" "," LANDING-STRATEGY ":" name-ref-list NL ;
+
+(* places: landing (keep) *)
+LANDING-STRATEGY = "randomly" | "cycling" | "stopping" ;
+
+(* words: own-phrase (reword). Any of a thing's own words may take a `while`, one for each
+   situation (R29). The words are unchanged; the compiler's refusals go. *)
+phrase-override = "phrase" phrase-key
+                  [ "," STRATEGY ] [ "while" condition ] ":" NL
+                  variant { "or" NL variant } ;
+
+(* words: room-name (keep) *)
+room-name-block = "room" "name" [ "while" condition ] ":" NL
+                  >>> prose-paragraph ;
+
+(* places: room-group (keep) *)
+room-group   = "rooms" stem NUMBER "to" NUMBER [ aka-words ] NL >>> { group-line } ;
+
+(* places: room-group (keep) *)
+stem         = WORD { WORD | NUMBER } ;
+
+(* places: room-group (keep) *)
+group-line   = composition { "," composition } NL
+             | admits-line
+             | room-name-block
+             | "first" "time" NL >>> prose-paragraph
+             | prose-paragraph ;
+
+(* places: exit-marks (keep) *)
+exit-marks   = [ "," "one-way" ] [ "," "audible" ]
+             | "," "audible" "," "one-way" ;
+
+(* places: exit-table (keep) *)
+exit-table   = "exits" exit-marks NL >>> exit-row { exit-row } ;
+
+(* places: exit-table (keep) *)
+exit-row     = name ":" exit { "," exit } NL ;
+
+(* places: exits-line (keep) *)
+exits-line   = "exits" exit-marks ":" exit { "," exit } NL ;
+
+(* places: passage (keep) *)
+passage-block = "passage" "to" ( name | "outside" ) [ "through" name ] NL
+              >>> "grammar" NL
+                  >>> passage-pattern NL { passage-pattern NL }
+                  { passage-line } ;
+
+(* places: passage (keep) *)
+passage-pattern = passage-elem { passage-elem } ;
+
+(* places: passage (keep) *)
+passage-elem = WORD { "or" WORD } | "[" WORD { "or" WORD } "]" ;
+
+(* places: passage (keep) *)
+passage-line = "while" condition NL
+             | "audible" NL
+             | "blocked" [ "while" condition ] ":" phrase-key NL
+             | "deadly" ":" phrase-key NL ;
+
+(* places: exit (keep). A direction may be written several times when each line has its own
+   `while` (R31). *)
+exit         = DIRECTION "to" ( name | "outside" )
+               [ "through" name ] ;
+
+
+(* ---- What a thing is, and where ---------------------------------------- *)
+
+(* things-and-names: kinds, platform-trait, starts-state, wearable, switches-power, prices,
+   attached (keep); things-and-names: singular-plural-of (reword). things-and-names:
+   singular-plural, singular-plural-of, proper (reword). `proper` goes (R4), `singular` is asked
+   for only where the article does not tell, and `singular of` never (R5). A name needs no
+   article (R12). STRENGTH stands before a word of personality. *)
+composition  = ( ARTICLE KIND-NOUN | [ STRENGTH ] WORD )
+               [ "with" setting { "and" setting } ]
+               [ "while" condition ]
+             | "costs" NUMBER WORD
+             | "powered" "by" name
+               { "and" name }
+             | "attached" "to" name
+             | ( "plural" | "singular" ) "of" WORD { WORD }
+             | "wearable" "on" ARTICLE WORD { WORD }
+             | "starts" STATE-INIT ;
+
+(* things-and-names: starts-state (keep) *)
+STATE-INIT   = "locked" | "unlocked" | "closed" | "open"
+             | "off" | "on" | "broken"
+             | "lit" | "unlit" ;
+
+(* things-and-names: kinds (keep) *)
+KIND-NOUN    = "thing" | "room" | "door" | "person"
+             | "container" | "supporter" | "region"
+             | "vehicle"
+             | "expanse" ;
+
+(* things-and-names: settings (keep). A bracketed list goes: `with route` stands alone and the
+   rooms have a section (R14). *)
+setting      = name
+             | WORD { WORD } [ NUMBER | STRING | WORD | name ] ;
+
+(* things-and-names: placement (reword); things-and-names: placement-many, starts-in (keep). No
+   article is needed (R12). A list may name rooms, regions or both (R32). `starts in` and `in` do
+   the same, and both stay (R13). *)
+placement    = ( "in" | "on" ) name [ "at" NUMBER "," NUMBER ]
+             | "in" name { "," name } "and" name
+             | "starts" "in" name ;
+
+(* places: exit (keep) *)
+DIRECTION    = "north" | "south" | "east" | "west"
+             | "northeast" | "northwest" | "southeast" | "southwest"
+             | "up" | "down"
+             | "in" | "out" ;
+
+
+(* ---- Conditions and phrases -------------------------------------------- *)
+
+(* conditions: define-condition (keep) *)
+define-condition = "define" "condition" WORD ":" condition NL ;
+
+(* words: define-phrase (keep). inner-life: claims-tag (keep). words: verbatim, phrase-while
+   (keep). Record: `claims` is read by the parser and is not in chord.ebnf (R44). *)
+define-phrase    = "define" "phrase" phrase-key { "," phrase-mark } [ "while" condition ] NL
+                   >>> variant { "or" NL >>> variant } ;
+phrase-mark      = STRATEGY | "verbatim" | "claims" name "is" name ;
+
+(* words: define-phrase (keep) *)
+variant          = prose-paragraph ;
+
+(* words: define-phrases (keep) *)
+define-phrases   = "define" "phrases" LOCALE NL >>> { phrase-entry } ;
+
+(* words: define-phrases (keep) *)
+phrase-entry     = phrase-key ":" NL prose-paragraph ;
+
+(* traits-and-actions: grammar-lines (keep) *)
+pattern          = pattern-elem { pattern-elem } ;
+
+(* traits-and-actions: grammar-lines (keep) *)
+pattern-elem     = plain-elem | "[" plain-elem "]"
+                 | "[" "the" "]" ;
+
+(* traits-and-actions: grammar-lines (keep) *)
+plain-elem       = WORD { "or" WORD } | "the" WORD ;
+
+(* words: strategy (keep) *)
+STRATEGY        = "randomly" | "cycling" | "stopping" | "sticky" | "first-time" ;
+
+
+(* ---- Traits and actions ------------------------------------------------ *)
+
+(* traits-and-actions: define-trait (reword) *)
+define-trait   = "define" "trait" WORD NL
+                 >>> { trait-line } ;
+
+(* traits-and-actions: define-trait (reword); traits-and-actions: trait-data (keep). A trait's
+   `states` line always has a name (R26). *)
+trait-line     = "data" NL >>> { trait-field }
+               | WORD "states" [ "," "reversible" ] ":" WORD { "," WORD } NL
+               | score-line
+               | "phrases" LOCALE NL >>> { phrase-entry }
+               | on-clause ;
+
+(* traits-and-actions: trait-data (keep). As in 4.5.0, whose file uses the last two names and
+   never defines them. *)
+trait-field    = field-words ":" [ "optional" ]
+                 ( "entity" | "number" | "name" | "one" "of" WORD { "," WORD } )
+                 [ "," "starts" token ] NL ;
+field-words    = WORD { WORD } ;
+token          = WORD | NUMBER | STRING ;
+
+(* traits-and-actions: define-action (reword). What the action needs is in clauses, and its stock
+   lines are its default responses (R19). Whatever a command names may answer it, and the room
+   when it names nothing (R25). *)
+define-action  = "define" "action" WORD [ "while" condition ] NL >>> { action-line } ;
+
+(* traits-and-actions: define-action (reword); traits-and-actions: grammar-lines, slot-type,
+   slot-reach, own-directions (keep). traits-and-actions: refuse-without, otherwise-refuse
+   (merge). Default responses take the place of `refuse without` and `otherwise refuse`, and
+   clauses the place of `must` and `refuse when` (R19). `the <slot> must be <level>` stays (R19). *)
+action-line    = "grammar" NL >>> { pattern-line }
+               | "the" WORD "must" "be" WORD NL
+               | "the" WORD "takes" "the" "rest" "of" "the" "line" NL
+               | "the" WORD "is" ( "an" | "a" ) WORD NL
+               | "directions" NL >>> { WORD { "or" WORD } NL }
+               | default-responses
+               | on-clause
+               | score-line
+               | topic-row
+               | "phrases" LOCALE NL >>> { phrase-entry }
+               | statement ;
+default-responses = "default" "responses" NL
+                 >>> { response-case ":" NL >>> prose-paragraph } ;
+response-case  = "nothing" "named"
+               | "out" "of" "reach"
+               | "cannot" "be" WORD ;
+
+(* traits-and-actions: grammar-lines (keep) *)
+pattern-line   = pattern [ "→" token { token } ] NL
+                 { "means" WORD WORD NL } ;
+
+(* traits-and-actions: extend-action (keep) *)
+extend-action  = "extend" "action" WORD NL >>> { action-line } ;
+
+(* traits-and-actions: remove-from-action (keep) *)
+remove-from-action
+               = "remove" "from" "action" WORD NL
+                 >>> { pattern NL } ;
+
+
+(* ---- Sequences, counters, machines ------------------------------------- *)
+
+(* states-and-time: sequence (keep) *)
+define-sequence= "define" "sequence" WORD { WORD } NL
+                 >>> { sequence-step } ;
+
+(* states-and-time: counters (keep) *)
+define-counter = "define" "counter" WORD [ "starts" NUMBER ]
+                          [ "between" NUMBER "and" NUMBER ] NL ;
+
+(* states-and-time: machine (reword) *)
+define-machine = "define" "machine" WORD { WORD } NL
+                 >>> { "role" WORD "is" name NL
+                     | "starts" WORD NL
+                     | machine-state } ;
+
+(* states-and-time: machine (reword). A machine is asked its state by its name (R23), in
+   `predicate`. *)
+machine-state  = "state" WORD [ "," "terminal" ] NL
+                 >>> { machine-when | machine-on } ;
+
+(* states-and-time: machine (reword) *)
+machine-when   = "when" machine-trigger [ "while" condition ] ":" WORD NL ;
+
+(* states-and-time: machine (reword) *)
+machine-trigger= "event" phrase-key
+               | WORD name
+               | WORD
+               | condition ;
+
+(* states-and-time: machine (reword) *)
+machine-on     = ( "on" "enter" | "on" "exit" ) NL
+                 >>> { statement } ;
+
+
+(* ---- Sounds, pictures, channels ---------------------------------------- *)
+
+(* whole-story: assets, world-sounds (keep) *)
+define-asset   = "define" ( "sound" | "image" | "music" )
+                 WORD "from" STRING NL
+               | "define" "sound" WORD NL
+               | "define" "sound" WORD [ "from" STRING ] NL
+                 >>> { sound-line } ;
+
+(* whole-story: world-sounds (keep) *)
+sound-line     = "heard" ":" rest-of-line NL
+               | "heard" "from" "afar" ":" rest-of-line NL ;
+
+(* whole-story: family-channel (keep) *)
+define-family-channel
+             = "define" ( "ambient" | "layer" ) WORD NL ;
+
+(* whole-story: channel (keep) *)
+define-channel = "define" "channel" WORD NL
+                 >>> { "mode" ( "replace" | "append" | "event" ) NL
+                     | "gated" "by" WORD NL
+                     | "return" channel-return "from" WORD NL
+                       [ channel-record-body ] } ;
+
+(* whole-story: channel (keep) *)
+channel-return = WORD | STRING | "phrase" WORD
+               | "record" ;
+
+(* whole-story: channel (keep) *)
+channel-record-body
+             = >>> { channel-record-member } ;
+
+(* whole-story: channel (keep) *)
+channel-record-member
+             = WORD [ "list" "of" ] channel-return NL ;
+
+
+(* ---- Talking ----------------------------------------------------------- *)
+
+(* talking: topics (reword) *)
+define-topics  = "define" "topics" "for" name NL
+                 >>> { topic-row } ;
+
+(* talking: topics (reword). `told about` answers TELL, `asked about` answers ASK, and `about`
+   answers both (R36). *)
+topic-row      = ( "about" | "told" "about" | "asked" "about" ) topic-key ":"
+                 ( statement | NL >>> { statement } ) ;
+
+(* talking: topics (reword) *)
+topic-key      = name
+               | STRING { "," STRING } ;
+
+(* talking: manner (keep) *)
+define-manner  = "define" "manner" "for" name NL
+                 >>> { manner-row } ;
+
+(* talking: manner (keep) *)
+manner-row     = "when" condition ":" NL
+                 >>> { "beat" STRING NL
+                     | "voice" WORD NL } ;
+
+(* talking: greetings (keep) *)
+define-greetings = "define" "greetings" "for" name NL
+                   >>> { greeting-row } ;
+
+(* talking: greetings (keep) *)
+greeting-row   = greeting-head ":" ( statement
+                                   | NL >>> { statement } ) ;
+
+(* talking: greetings (keep) *)
+greeting-head  = "first" "time"
+               | "on" "return" [ "," absence-words ]
+               | "asked" repetition-words
+               | "on" "leaving" ;
+
+(* talking: greetings (keep) *)
+absence-words  = "again" "so" "soon"
+               | "after" "a" "while"
+               | "after" "days" ;
+
+(* talking: asked-again (keep) *)
+repetition-words = "once" | "again" | "many" "times" ;
+
+(* talking: exchange (keep) *)
+define-exchange = "define" "exchange" WORD "for" name
+                  [ "," strength-word ] NL
+                  >>> { exchange-row } ;
+
+(* talking: exchange (keep) *)
+exchange-row   = exchange-head ":" ( statement
+                                   | NL >>> { statement } ) ;
+
+(* talking: exchange (keep) *)
+exchange-head  = "answer" topic-key
+               | "on" "silence"
+               | "on" WORD ;
+
+(* talking: strength (keep) *)
+strength-word  = "passive" | "assertive" | "blocking" ;
+
+(* talking: initiative (keep) *)
+define-initiative = "define" "initiative" "for" name NL
+                    >>> { initiative-row } ;
+
+(* talking: initiative (keep) *)
+initiative-row = occasion-head [ "," priority-word ]
+                 [ "," "when" condition ]
+                 ":" ( statement | NL >>> { statement } ) ;
+
+(* talking: initiative (keep) *)
+occasion-head  = "on" "an" "open" "floor"
+               | "on" "silence"
+               | "when" "the" "subject" "changes"
+               | "on" WORD ;
+
+(* talking: conversation (reword) *)
+define-conversation = "define" "conversation" WORD "for" name
+                      [ "," strength-word ]
+                      [ "," priority-word ] NL
+                      >>> { conversation-row } ;
+
+(* talking: conversation (reword). `beat, when asked:` waits until the player asks (R35). *)
+conversation-row = "about" topic-key NL
+                 | "opens" "when" condition NL
+                 | "beat" [ "," "when" ( "asked" | condition ) ] ":"
+                   ( statement | NL >>> { statement } )
+                 | "on" transition-word ":"
+                   ( statement | NL >>> { statement } )
+                 | "conclusion" ":"
+                   ( statement | NL >>> { statement } ) ;
+
+(* talking: conversation (reword) *)
+transition-word = "parting" | "resuming" | "refusing" ;
+
+(* traits-and-actions: define-pronouns (keep) *)
+define-pronouns = "define" "pronouns" WORD NL
+                  >>> { PRONOUN-CASE WORD NL } ;
+
+(* traits-and-actions: define-pronouns (keep) *)
+PRONOUN-CASE    = "subject" | "object" | "possessive"
+                | "possessive-pronoun" | "reflexive" ;
+
+(* states-and-time: sequence (keep) *)
+sequence-step  = step-anchor NL >>> { statement } ;
+
+(* states-and-time: sequence (keep); places: expanse-asks (keep)
+   A length of time, or a time of the clock, may stand where a number of turns does (R65). *)
+step-anchor    = "at" "turn" NUMBER
+               | "at" clock-time
+               | duration "later"
+               | "when" name "becomes" ( WORD | "under" "way" )
+               | "when" name "comes" "into" "sight" ;
+
+
+(* ---- Statements -------------------------------------------------------- *)
+
+(* clauses-and-statements: phrase-statement, emit, set, change-state, move, make-wear, acting,
+   remove, timer-verbs, change-player (keep); conditions: refuse (keep); states-and-time:
+   counters (keep); places: send (keep); talking: steering (keep); inner-life: mood, feels
+   (reword); inner-life: knows, memory (keep); whole-story: score (reword); whole-story:
+   win-lose, kill (keep). talking: then-asks (reword). inner-life: mood, feels (reword).
+   conditions: must, refuse-when (merge). `must` and `refuse when` leave (R18). One `change`
+   serves a state, a named group of states and a mood, `change Pim's mood to calm` (R21, R38). A
+   feeling is changed with `make` (R39). `<person> asks` takes the place of `then asks` (R34).
+   The six acts are lines an author writes (R43). `award` takes the plain word where one thing
+   has that score (R51). The lines under an ending still run (R53). *)
+statement    = "refuse" phrase-key [ params ] NL
+             | "phrase" phrase-key [ params ] [ stmt-when ] NL [ inline-prose ]
+             | "emit" phrase-key
+               [ "with" emit-field { "and" emit-field } ]
+               [ stmt-when ] NL
+             | media-statement
+             | "set" value-expr "to" value-expr [ stmt-when ] NL
+             | change-act [ stmt-when ] NL
+             | feeling-act [ stmt-when ] NL
+             | name FACE-ACT [ stmt-when ] NL
+             | "move" name ( "to" place | "here" | "offstage" )
+               [ stmt-when ] NL
+             | "make" name "know" name { "," WORD }
+               [ stmt-when ] NL
+             | "make" name ( "remember" | "forget" )
+               ( "everything" | name ) [ stmt-when ] NL
+             | "make" name
+               ( "remember" "for" duration
+               | ( "stop" | "start" ) "remembering" )
+               [ stmt-when ] NL
+             | "make" name ( "wear" | "take" "off" ) name
+               [ stmt-when ] NL
+             | timer-verb value-expr
+               [ "heading" ( DIRECTION | NUMBER "degrees" ) ]
+               [ stmt-when ] NL
+             | "send" name "to" ( name | NUMBER "," NUMBER )
+               [ stmt-when ] NL
+             | "kill" "the" "player" [ phrase-key ] [ stmt-when ] NL
+               [ >>> prose-paragraph ]
+             | name verb-words [ stmt-when ] NL
+             | "remove" name [ stmt-when ] NL
+             | "award" value-expr [ "," "once" ] [ stmt-when ] NL
+             | ( "raise" | "lower" ) counter-ref "by" NUMBER
+               [ stmt-when ] NL
+             | "win" [ WORD ] [ stmt-when ] NL
+             | "lose" [ WORD ] [ stmt-when ] NL
+             | name ( "asks" | "invites" ) WORD [ stmt-when ] NL
+             | "deflect" "to" ( name | STRING ) NL
+             | "leave" NL
+             | "hold" "their" "tongue" NL
+             | select-on | select-strategy | ordinal-block | each-block ;
+change-act   = "change" "the" "player" "to" name
+             | "change" value-expr "to" WORD ;
+feeling-act  = "make" name [ STRENGTH ] FEELING-VERB name
+             | "make" name [ STRENGTH ] ATTITUDE name
+             | "make" name "stop" ( FEELING-ENDING | "being" ATTITUDE ) name ;
+FEELING-VERB = "despise" | "hate" | "dislike" | "like" | "trust" ;
+FEELING-ENDING = "despising" | "hating" | "disliking" | "liking" | "trusting" ;
+FACE-ACT     = "backs" "down" | "shows" "fear" | "admits" "fault" | "pleads"
+             | "accepts" "insult" | "is" "caught" "lying" ;
+
+(* conditions: when-suffix (keep) *)
+stmt-when    = "when" condition ;
+
+(* clauses-and-statements: timer-verbs (keep) *)
+timer-verb   = "start" | "stop" | "restart" | "reset" | "interrupt" ;
+
+(* clauses-and-statements: move (keep) *)
+place        = name
+             | name "'s" "location" | "its" "location"
+             | "a" "random" "adjacent" "room" ;
+
+(* clauses-and-statements: acting (keep) *)
+verb-words   = WORD { WORD | name } ;
+
+(* The name of a phrase. *)
+phrase-key   = WORD ;
+
+(* words: params (reword). Two values are joined with `and`, and `{sum}` prints one (R28). *)
+params       = "with" param { "and" param } ;
+param        = WORD { WORD } "=" value-expr ;
+
+(* clauses-and-statements: emit (keep) *)
+emit-field   = WORD { WORD } emit-value ;
+
+(* clauses-and-statements: emit (keep) *)
+emit-value   = NUMBER | STRING
+             | "[" [ emit-value { "," emit-value } ] "]"
+             | "{" [ emit-field { "," emit-field } ] "}"
+             | value-expr ;
+
+(* whole-story: media (keep) *)
+media-statement
+             = "play" "sound" WORD [ stmt-when ] NL
+             | "play" "music" WORD [ "looping" ] [ stmt-when ] NL
+             | "play" "ambient" WORD [ "in" WORD ]
+               [ stmt-when ] NL
+             | "stop" "music" [ stmt-when ] NL
+             | "stop" "ambient" [ "in" WORD ]
+               [ stmt-when ] NL
+             | "show" "image" WORD [ "in" WORD ] [ stmt-when ] NL
+             | "hide" "image" [ stmt-when ] NL
+             | "transition" WORD [ stmt-when ] NL
+             | "clear" [ stmt-when ] NL ;
+
+(* clauses-and-statements: select-on (keep) *)
+select-on    = "select" "on" value-expr NL
+               >>> { "when" WORD NL >>> { statement } } ;
+
+(* clauses-and-statements: select-strategy (keep) *)
+select-strategy = "select" STRATEGY NL
+               >>> { statement } { "or" NL >>> { statement } } ;
+
+(* clauses-and-statements: ordinal (keep) *)
+ordinal-block = ORDINAL "time" NL >>> { statement } ;
+
+(* clauses-and-statements: ordinal (keep) *)
+ORDINAL      = "first" | "second" | "third" | "fourth" | "fifth"
+             | "sixth" | "seventh" | "eighth" | "ninth" | "tenth" ;
+
+(* clauses-and-statements: each (keep) *)
+each-block   = "each" WORD NL
+               >>> { statement } ;
+
+
+(* ---- Conditions, predicates, values ------------------------------------ *)
+
+(* conditions: and-or-not (keep) *)
+condition    = and-expr { "or" and-expr } ;
+
+(* conditions: and-or-not (keep) *)
+and-expr     = unary { "and" unary } ;
+
+(* conditions: and-or-not, chance, any-no (keep); states-and-time: story-states, chapter-asks
+   (keep); talking: asked-again, recency (keep); whole-story: client-has (keep). `holding` and
+   `wearing` need no name in a clause's `while`, and mean the one who acts (R18). *)
+unary        = "not" unary
+             | "(" condition ")"
+             | "one" "chance" "in" NUMBER
+             | "client" "has" WORD
+             | ( "any" | "no" ) WORD
+             | "the" "subject" "changes"
+             | "asked" repetition-words
+             | ( "during" | "before" | "after" ) WORD
+             | ( "holding" | "wearing" ) name
+             | WORD
+             | "the" "story" "is" [ "not" ] WORD
+             | value-expr predicate ;
+
+(* conditions: is-a, is-in, has-holds-wears, can-perceive, compare (keep); conditions: is-state
+   (reword); states-and-time: timer-asks (keep); places: vehicle-asks (reword); places:
+   expanse-asks, sailing (keep); talking: concluded, recency (keep); inner-life: feels (reword);
+   inner-life: knows, memory (keep). `are` works wherever `is` does, for a thing marked `plural`
+   (R20). `when Skorri dislikes the rower` holds at any strength (R39). `the start sequence is
+   flowing` asks a machine (R23), and `Rook's temper is angry` a named group (R21). *)
+predicate    = ( "is" | "are" ) [ "not" ] ( ( "a" | "an" ) WORD { WORD }
+                              | "in" name
+                              | "here"
+                              | recency-word
+                              | "concluded"
+                              | "under" "way"
+                              | "in" "sight"
+                              | "close" "by"
+                              | "in" "the" "distance"
+                              | "on" "the" "horizon"
+                              | "within" NUMBER "of"
+                                ( name | NUMBER "," NUMBER )
+                              | "at" name
+                              | ( "at" | "before" | "after" ) clock-time
+                              | "in" "irons"
+                              | "heading" ( DIRECTION
+                                          | NUMBER "degrees" )
+                              | word-compare NUMBER
+                              | value-expr )
+             | "has" [ "not" ] ( "started" | "expired" )
+             | "has" ( "seen" | "examined" ) name
+             | "remembers" name
+             | ( "has" | "holds" | "wears" ) name
+             | FEELING name
+             | ( "is" | "are" ) [ "not" ] ATTITUDE name
+             | "knows" name
+             | "was" "discussed"
+             | "can" ( "see" | "reach" | "hear" ) name
+             | compare-op NUMBER ;
+
+(* talking: recency (keep) *)
+recency-word = "fresh" | "recent" | "stale" ;
+
+(* conditions: compare (keep) *)
+word-compare = "at" "least" | "more" "than" | "at" "most" | "less" "than" ;
+
+(* conditions: compare (keep) *)
+compare-op   = ">=" | ">" | "<=" | "<" ;
+
+(* states-and-time: counters (keep) *)
+counter-ref  = WORD | "its" WORD | name "'s" WORD ;
+
+(* conditions: possession (keep) *)
+value-expr   = NUMBER | STRING
+             | "the" "match"
+             | "its" field-words
+             | name [ "'s" field-words ]
+             | WORD { WORD } ;
+
+(* things-and-names: names (reword) *)
+name         = [ ARTICLE ] WORD { WORD } [ NUMBER ] ;
+
+(* things-and-names: names (reword) *)
+ARTICLE      = "the" | "a" | "an" ;

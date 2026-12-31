@@ -810,8 +810,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/reduced/` (new), `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` (new), `docs/work/chord-elegance/examination/reduced/reduced-syntax.md` (new), `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` has no name used and never defined and no production never reached. Every change in `docs/work/chord-elegance/examination/reduced/reduced-syntax.md` cites its verdict and has a worked example. David has seen the draft.
 - **Demonstration**: `node docs/work/chord-elegance/tools/ebnf.mjs docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` prints the draft's counts, and no undefined or unreached production. `node docs/work/chord-elegance/tools/ebnf.mjs packages/chord/chord.ebnf` prints the 4.5.0 counts that the account compares them with. `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/reduced/reduced-syntax.md` reports every citation matching.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-30)
+- **Demonstrated**: 2026-12-31, session 58cdca: `node docs/work/chord-elegance/tools/ebnf.mjs docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` printed "235 productions, 37 top-level blocks, 47 statements, 34 predicates, 0 problems". The same on `packages/chord/chord.ebnf` printed "222 productions, 38 top-level blocks, 50 statements, 32 predicates, 5 problems". `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/reduced/reduced-syntax.md` printed "39 source citations, 2 probe citations, 2 probes played. 0 problems". `node --test` on the tools: 129 pass, 0 fail. The account has 33 changes with a 4.5.0 block beside each, and three additions that have none. David ruled on R57 to R66 on the way, and on the whole draft answered "COMPLETE, then commit" (R67); the changes were not gone through one by one. No compiler reads the draft, so its examples were checked by eye only. [verified: rerun by the summary writer 2026-12-31 01:07 CST, after the last edit to the draft at 01:03: `ebnf.mjs` 235/37/47/34 with 0 problems on the draft and 222/38/50/32 with 5 on 4.5.0; `evidence.mjs` 39 source citations, 2 probes played, 0 problems; `node --test` 129 pass, 0 fail. David's answers and the check by eye are as the session reports them]
+- **Status**: DONE
 
 ### Phase 25: The reduced syntax tested on paper — four finished stories rewritten in it by hand
 - **Tier**: Large
@@ -830,7 +830,7 @@ From Phase 6 on (D20):
 - **Exit state**: Four stories are rewritten whole in `docs/work/chord-elegance/examination/paper-tests/`. Every sentence of their intent files is matched to reduced lines or recorded as not carried. Every gap is corrected in the draft or put to David.
 - **Demonstration**: `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/examination/paper-tests/` reports every cited 4.5.0 line matching its source. `node docs/work/chord-elegance/tools/ebnf.mjs docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` still reports no undefined or unreached production after the corrections. The Demonstrated line names the four stories, their lines before and after, the gaps found, and how each was settled.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-31)
 
 ### Phase 26: The feature ledger walked line by line against the reduced syntax
 - **Tier**: Large

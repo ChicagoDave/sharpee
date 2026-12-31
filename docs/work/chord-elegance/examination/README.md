@@ -24,6 +24,7 @@ Chord's syntax, examined form by form, ending in a proposed reduced syntax that 
 | [`coverage.md`](coverage.md) | for every feature, a story and a turn where it shows, or the story of Phase 21 that is to show it | Phase 20 |
 | one report for each area | the examination of that area's forms | Phases 10 to 19 |
 | [`variant-stories.md`](variant-stories.md) | what authors of different kinds of story cannot write, and what each gap would take | Phase 23 |
+| [`reduced/`](reduced/) | the draft of the reduced syntax: its grammar, `reduced-chord.ebnf`, and the account of every change, `reduced-syntax.md` | Phase 24 |
 | `probes/<id>/` | small stories written to see what a form does in play | as needed |
 
 A file that is not there yet has not been made.

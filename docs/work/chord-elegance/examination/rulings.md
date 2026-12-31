@@ -555,6 +555,118 @@ define action testing
 - **Answer**: 2026-12-30, "A".
 - **Read as**: the draft of Phase 24 holds what Chord has and what he has ruled, and no other new form. The gaps of `variant-stories.md` are listed beside it, each with the block it would go in, for a later plan. The same answer closes Phase 23, as the question said it would.
 
+## R57 — Answering in another role (L95)
+
+- **Asked**: 2026-12-30, session 58cdca, at the start of Phase 24, as the first of the six faults of R55.
+- **What comes of it today**: `anything as the taker` in a trait compiles and the story will not start. In a thing's own block the role words are ignored. No story uses it. `on taking` in the driver's own block of `e059-ice-road-sled` works, and a trait may not say it.
+- **A**: the role words go, and a trait may hold a clause that names no actor, `on taking`, which answers for whoever carries the trait. A tool answers by R25, `on the player lighting anything with the fire pot`.
+- **B**: the role words stay and are built.
+- **C**: the role words go and nothing is added.
+- **Recommended**: A.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: A. The draft has no role tail. L95 is kept by two forms: the clause with no actor, now legal in a trait, and the clause of R25. Neither is built.
+
+## R58 — How a person's mind works (L205)
+
+- **Asked**: 2026-12-30, session 58cdca, after R57, as the second of the six faults of R55.
+- **What comes of it today**: `define profile` and `cognitive-profile` compile and change nothing the player reads (`e056-F3`). The Alderman has six lines of it, all `clear-headed`, the default. No guide page describes them.
+- **Who decided it**: ADR-310 D4.
+- **A**: both forms go. A state chooses between the author's own phrases, as `e056-hospital-in-the-church` already does for Rudd.
+- **B**: both stay as written, to be built. What he imagines and what brings him round would need forms Chord lacks, which wait by R56.
+- **Recommended**: A.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: A. The draft has neither form, and L205 is dropped as a feature. This reverses ADR-310 D4 for Chord. The six lines in The Alderman and the block in `e056-hospital-in-the-church` are taken out when a story moves.
+
+## R59 — Whom a person protects (part of L206)
+
+- **Asked**: 2026-12-30, session 58cdca, after R58, as the third of the six faults of R55.
+- **What comes of it today**: `protects` and `except to protect` compile and do nothing (`e022-F31`, `e056-F5`). `packages/character/src/arbiter/scope.ts:62` answers that `except to protect` never lifts a principle, and nothing asks about `protects`. Five corpus stories and The Alderman have `protects`; `e056` alone has `except to protect`.
+- **Who decided it**: ADR-318 D4 and D5.
+- **A**: both go. The person protected answers in their own block, `on the player attacking` with `refuse when Hobart is here: hobart-steps-in`.
+- **B**: both stay, to be built, once it is decided what counts as danger and what the protector does.
+- **Recommended**: A.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: A. The draft has neither. `never` stays, with its other `except`. This reverses ADR-318 D5 for `protects`, and D4 for `protects` and `except to protect`.
+
+## R60 — A person's honor (part of L207)
+
+- **Asked**: 2026-12-30, session 58cdca, after R59, as the fourth of the six faults of R55.
+- **What comes of it today**: `honor before` and `define honor` compile and change nothing (`e056-F34`, `e038-F24`). `packages/character/src/arbiter/force-feeds.ts:145` reads a list of face-acts that nothing fills (issue 1016). Seven corpus stories and The Alderman have an `honor` line; none has `define honor`.
+- **Who decided it**: ADR-318 D7.
+- **A**: both go, and `honor` leaves the words `temperament` weighs. The six acts stay as lines an author writes (R43), and a topic row's `when` says who must be out of the room.
+- **B**: both stay, to be built, so that a person holds back from such a line while somebody in scope is there.
+- **Recommended**: A. By R43 the author makes the act happen, and under B a line could be written and quietly not happen.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: A. The draft has neither form, and no `honor` in `temperament`. `define code` stays. This reverses ADR-318 D7 apart from the six acts. The ten `temperament honor over` lines in the stories go when a story moves.
+
+## R61 — A burden from before the story (part of L208)
+
+- **Asked**: 2026-12-30, session 58cdca, after R60, as the fifth of the six faults of R55.
+- **What comes of it today**: `burdened by` compiles, is stored on the person, and nothing reads it (K11). 22 corpus stories and The Alderman have it. The three bands themselves work, by lies marked `claims`.
+- **Who decided it**: ADR-318 D8: "Pre-story guilt is initial state".
+- **A**: it stays as written, and the person starts `burdened`, as the ADR says.
+- **B**: as A, and each asking about that topic adds weight.
+- **C**: it goes, and the author keeps a state or a counter.
+- **Recommended**: A. What it should do is already decided. B is new behavior, which waits by R56.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: A. The form is in the draft unchanged. Nothing is built. By the numbers in `packages/character/src/arbiter/pressure.ts` (read, not played), Dunn of `e056-hospital-in-the-church` would break on the third asking and not the fourth, and `dunn-lies` would never be said. B is listed beside the draft for a later plan. The guide page on conscience promises B in part, and has to stop.
+
+## R62 — The page template (part of L3)
+
+- **Asked**: 2026-12-30, session 58cdca, after R61, as the last of the six faults of R55.
+- **What comes of it today**: any name compiles, and the browser build warns and uses its own page (`packages/devkit/src/standalone/browser-core.ts`). `theme:` works. One corpus story has the line.
+- **Who decided it**: David, 2026-09-22 (ADR-354 D4): `template:` picks a layout from the story's `.templates` file. Not built; issue 503 holds it for discussion.
+- **A**: the field stays, with ADR-354's meaning, and a name with no layout behind it is an error.
+- **B**: the field is left out until ADR-354 is built.
+- **Recommended**: A.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: A. The field is in the draft unchanged, marked as waiting for ADR-354. This settles the six faults of R55: L95 is kept in other forms (R57), L205, `protects`, `except to protect` and `honor` go (R58 to R60), `burdened by` and `template:` stay (R61, R62).
+
+## R63 — How a feeling is written when it is not a verb
+
+- **Asked**: 2026-12-30, session 58cdca, after R62, while the grammar draft was written. R39 took `feels` away, and three of the eight feelings are not verbs: `wary of`, `devoted to` and `neutral`.
+- **A**: the words stand alone, `wary of Hale`.
+- **B**: they take `is`, `is wary of Hale`, `is very devoted to the Guild`.
+- **Recommended**: B.
+- **Answer**: 2026-12-30, "b".
+- **Read as**: B. `dislikes Hale` and `is wary of Hale` are each a sentence about the person, and a condition has the same words, `when Osk is wary of Hale`. A change was shown to him both as `make Osk wary of Hale` and as `make Osk be wary of Hale`; the draft has the first. `neutral` is written `is neutral toward Hale`, which he was not shown.
+
+## R64 — How a story asks a clock the time
+
+- **Asked**: 2026-12-30, session 58cdca, after R63, with the hand-made clock of `e042-elevator-inspector`. R47 settled how a clock is set up and not how a condition reads it.
+- **A**: words of time, `is at 8 hours`, `is before 6 hours`, `is after`, and the same for named times, `is at midnight`.
+- **B**: the number words Chord has, `is at least 8 hours`, `is less than 6 hours`. Named times could be asked only with `is`.
+- **Recommended**: A.
+- **Answer**: 2026-12-30, "a".
+- **Read as**: A, wherever a condition may stand. What stands after a clock's `reads` was not asked.
+
+## R65 — Turns or time, in the status line and in the story
+
+- **Asked**: 2026-12-31, session 58cdca, after R64: what stands after a clock's `reads`, which R47 showed and the record did not keep.
+- **On the way**: 2026-12-31, "some games may just want HH:MM in the status line and only inline references to time as defined by the author". He was then shown `status line: HH:MM` as a line of the clock, no `reads`, and the time in place of the turn count.
+- **Answer**: 2026-12-31, "the author should be able to use turns or time in the status line and turns or time in story logic".
+- **Read as**: the author chooses, in both places.
+  - `reads` goes. A clock with a `status line:` shows the time there, in place of the turn count. A clock without one leaves the turn count, as now. `HH:MM` pads its numbers, and a clock with other units writes its own format.
+  - Prose tells the time only where the author writes it, `{the building-time's minutes}`.
+  - Wherever Chord takes a number of turns, a story with a clock may write a length of time: `first-call for 5 minutes`, `30 minutes later`, `remembers for 2 hours`. A sequence may also say `at 8 hours` beside `at turn 20`. Turns work everywhere, as now, with a clock or without.
+- He was told of this reading when it was recorded. Nothing is built.
+
+## R66 — How every block ends
+
+- **Asked**: 2026-12-31, session 58cdca, after R65, with the influence of Hale in `e038-the-weather-guild`.
+- **What comes of it today**: 41 kinds of block have an `end` line and 36 end with their indent, and nothing about a block says which (`rules/block-endings.md`). The compiler caught every `end` line that was left out.
+- **Who decided it**: ADR-359 D10 recorded the mixture and left open whether to make one rule, and which.
+- **A**: leave it. **B**: no block has an `end` line, and the indent ends everything. **C**: every block has one.
+- **Recommended**: B. The cost is that a long clause no longer shows where it closes.
+- **Answer**: 2026-12-31, "b".
+- **Read as**: B, for every block, the claims block among them. A line that says only `or`, at the indent of the line that opened a block, still carries that block on with another wording. That follows from the ruling and was not put to him separately. Nothing is built.
+
+## R67 — The draft as a whole
+
+- **Asked**: 2026-12-31, session 58cdca, after R66: whether the draft is right as a whole, with its account and its 33 changes, so that Phase 24 can close.
+- **Answer**: 2026-12-31, "COMPLETE, then commit".
+- **Read as**: the draft is accepted as it stands. The changes were not gone through one by one. Nothing is built, and every ADR it reverses stands until the plan that builds it.
+
 ## Waiting
 
 - The memory plan stays paused while the examination goes on (D20). Asked and answered 2026-12-29, session 75dd95: "yes, start Phase 18 and keep the memory plan paused".

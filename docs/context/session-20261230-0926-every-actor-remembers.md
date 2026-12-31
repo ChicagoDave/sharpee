@@ -126,3 +126,25 @@ The plan asks that David has seen the document. The session reports that he was 
 ---
 
 **Progressive update**: session completed 2026-12-30 10:57 — Phase 23 closed: 211 entries sorted into 78 gaps, two probes written, R56 recorded, one new fault noted
+
+## Activity Log (auto-captured)
+```
+[15:27:12] BUILD: Build passed — npx tsc --noEmit 2>&1 | tail -20
+[15:28:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/vs-parlour/vs-parlour.play
+[15:28:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/vs-parlour/vs-parlour.story
+[15:28:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/vs-parlour/vs-parlour.tests/3ri129n3.json
+[15:28:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/vs-parlour/vs-parlour.tests/manifest.json
+[15:28:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/vs-two-leads/vs-two-leads.play
+[15:28:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/vs-two-leads/vs-two-leads.story
+[15:28:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/vs-two-leads/vs-two-leads.tests/3ri129n3.json
+[15:28:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/vs-two-leads/vs-two-leads.tests/manifest.json
+[15:31:18] EDIT: File changed via Bash — docs/work/chord-elegance/examination/variant-stories.md
+[15:31:46] EDIT: File changed via Bash — docs/context/session-20261230-0927-every-actor-remembers.md
+[15:31:46] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[15:31:46] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[15:42:40] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[16:55:51] EDIT: File changed via Bash — docs/context/session-20261230-0926-every-actor-remembers.md
+[16:58:12] EDIT: File written — .commit-files
+[16:58:12] EDIT: File written — .commit-msg
+[16:58:16] GIT: Git operation — bash $HOME/.claude/scripts/git-commit.sh --push
+```
