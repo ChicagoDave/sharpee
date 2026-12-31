@@ -1,6 +1,6 @@
 # The reduced syntax
 
-A draft, written in Phase 24, 2026-12-30. No compiler reads it, and nothing in it is built. The grammar is [`reduced-chord.ebnf`](reduced-chord.ebnf). It is Chord 4.5.0 with David's rulings R4 to R66 and R69 to R81 applied and nothing else (R56). The rulings are in [`rulings.md`](../rulings.md), and the area reports in [`areas/`](../areas/).
+A draft, written in Phase 24, 2026-12-30. No compiler reads it, and nothing in it is built. The grammar is [`reduced-chord.ebnf`](reduced-chord.ebnf). It is Chord 4.5.0 with David's rulings R4 to R66 and R69 to R84 applied and nothing else (R56). The rulings are in [`rulings.md`](../rulings.md), and the area reports in [`areas/`](../areas/).
 
 What "reduced" means is R10: keep the features, and trim what an author has to write or know to use them. The order for every choice is author-friendly first, then clear, then tight (R18).
 
@@ -8,8 +8,8 @@ What "reduced" means is R10: keep the features, and trim what an author has to w
 
 - **The draft is not a smaller grammar.** It takes forms away and adds others that David ruled for. The counts are under "The size".
 - **What gets smaller is what an author has to know.** A name works anywhere with or without its article. A thing answers any verb in its own block. `must`, `refuse when`, `otherwise refuse`, `refuse without`, `proper`, `then asks`, the role words and every `end` line are gone.
-- **One feature goes whole and two in part, each by a ruling:** how a person's mind works (L205, R58), whom a person protects (part of L206, R59), and honor (part of L207, R60). None of them did anything in play. Every other feature of the ledger has a form in the draft.
-- **No point of wording is open.**
+- **One feature goes whole and three in part, each by a ruling:** how a person's mind works (L205, R58), whom a person protects (part of L206, R59), honor (part of L207, R60), and asking whether one thing fits a named condition (part of L128, R82). The first three did nothing in play. The last worked, and the author writes the condition out instead. Every other feature of the ledger has a form in the draft.
+- **No point of wording is open.** The walk of the feature ledger, [`ledger-walk.md`](ledger-walk.md), found three, and R82 to R84 settle them.
 
 Under "How a story moves", "a tool" means that a rule could rewrite it without knowing what the author meant, and "by hand" means that it could not.
 
@@ -328,7 +328,7 @@ The draft:
 
 ### 12. `not` stands where English puts it
 
-- **Verdict**: conditions, `and-or-not`, `has-holds-wears` (keep). **Ruling**: R72.
+- **Verdict**: conditions, `and-or-not`, `has-holds-wears` (keep). **Ruling**: R72, R84.
 
 Chord 4.5.0:
 
@@ -346,7 +346,7 @@ The draft:
     phrase sheet-flowers
 ```
 
-- **In play**: the same.
+- **In play**: the same. A feeling takes it too, `while Priya does not trust Lionel Carrow`, which holds when she does not trust him at any strength.
 - **Reverses**: nothing. `not` before the whole condition still works.
 - **How a story moves**: no story has to change. A tool could, on 119 lines of the corpus.
 
@@ -1130,6 +1130,26 @@ The draft:
 - **Reverses**: nothing. ADR-359 D10 left it open.
 - **How a story moves**: a tool, for every story. It takes the lines out.
 
+### 39. A thing is asked about where it was put
+
+- **Verdict**: conditions, `is-in` (keep in the report, changed by the ruling). **Ruling**: R83.
+
+Chord 4.5.0:
+
+```chord docs/work/chord-elegance/corpus/e016-archaeologists-cipher/e016-archaeologists-cipher.story:588
+define condition raking-light: the lantern is lit and the lantern is in the low ledge and the iron door is closed
+```
+
+The draft:
+
+```chord
+define condition raking-light: the lantern is lit and the lantern is on the low ledge and the iron door is closed
+```
+
+- **In play**: the same. `is on` asks about a surface, and `is in` about a room, a region or a container.
+- **Reverses**: no ruling against it was found. The guide says that `is in` tests location.
+- **How a story moves**: a tool, since the kind of the thing says which word it takes.
+
 ### Forms with no 4.5.0 block to set beside them
 
 Nothing in 4.5.0 does these, so there is only the block in the draft.
@@ -1222,6 +1242,8 @@ The draft has these, because the parser reads them. They are not changes to the 
 - `publish-source:` and `auto-assertion:` in the header.
 - `, claims <fact> is <value>` on a phrase (R44).
 - `never …` as a line of a person, which the file has only inside a comment.
+- `deadly: <phrase>` as a line of a room, where doing anything kills. The draft had left it out too, until Phase 26.
+- `&` in a name, and a list of rooms joined with `and` throughout. The same.
 - A word of strength before a personality word, `very honest`.
 - `alias`, `token`, `field-words` and `prose`, which the file uses and never defines.
 
@@ -1336,16 +1358,16 @@ Counted by `ebnf.mjs` on both grammars. The lines of a `create` block are the al
 |---|---|---|
 | Productions | 222 | 236 |
 | Top-level blocks | 38 | 37 |
-| Lines in a `create` block | 51 | 55 |
+| Lines in a `create` block | 51 | 56 |
 | Statements | 50 | 47 |
-| Predicates | 32 | 40 |
+| Predicates | 32 | 42 |
 | Names undefined or never reached | 5 | 0 |
 
 - **The statement count makes the draft look smaller than it is.** The `change` lines and the feeling lines are in productions of their own, because a goal uses them too, and the tool counts each such production once.
 - **The predicate count grew mostly by R72.** The tool counts `does not have`, `does not know` and their fellows one by one.
 - **More productions is partly bookkeeping.** Names the old file used and never defined are defined, and some long productions are split.
-- **What went**: every `end` line, `define profile`, `define honor`, `import phrasebook` (already gone from the language), `must`, `refuse when`, `refuse without`, `otherwise refuse`, the role tail, the bracketed list, `then asks`, `then invites`, `change feeling`, `feels`, `protects`, `honor before`, and `otherwise` in a `position` block.
-- **What came**: `define clock`, `default responses`, `arrives at`, `carries voices to`, the `route` section, the six acts of losing face, `make <person> <feeling>`, `told about` and `asked about`, `beat, when asked`, and the new words of a goal.
+- **What went**: every `end` line, `define profile`, `define honor`, `import phrasebook` (already gone from the language), `must`, with its `must be any` (R82), `refuse when`, `refuse without`, `otherwise refuse`, the role tail, the bracketed list, `then asks`, `then invites`, `change feeling`, `feels`, `protects`, `honor before`, and `otherwise` in a `position` block.
+- **What came**: `define clock`, `is on` for a surface, `default responses`, `arrives at`, `carries voices to`, the `route` section, the six acts of losing face, `make <person> <feeling>`, `told about` and `asked about`, `beat, when asked`, and the new words of a goal.
 
 ## What is missing, and where it would go
 

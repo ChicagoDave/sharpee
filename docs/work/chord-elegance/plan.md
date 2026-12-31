@@ -846,8 +846,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/examination/reduced/ledger-walk.md` (new), `docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf`, `docs/work/chord-elegance/examination/reduced/reduced-syntax.md`, `docs/work/chord-elegance/examination/rulings.md`
 - **Exit state**: Every in-force row of `docs/work/chord-elegance/examination/feature-ledger.md` is carried by a form of the draft, or dropped by a ruling with its date, and every form the walk names is in the draft grammar. David has seen the walk.
 - **Demonstration**: `node docs/work/chord-elegance/tools/ledger.mjs --walk docs/work/chord-elegance/examination/reduced/ledger-walk.md --grammar docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` prints how many rows are carried and how many dropped, with no row left with neither and no form missing from the draft.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-31)
+- **Demonstrated**: 2026-12-31, session 52dcc2: `node docs/work/chord-elegance/tools/ledger.mjs --walk docs/work/chord-elegance/examination/reduced/ledger-walk.md --grammar docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf` printed 227 features, 26 of them removed, and 0 problems: of the 201 in force, 200 are carried and one (L205) is dropped by R58. `tools/draft-parse.mjs`, made for this phase, read all 200 examples and the 522 blocks of the four paper tests with the draft grammar, 0 problems. `evidence.mjs` found 0 problems in 379 source citations, and the plan's tools pass 135 of 135 tests. The walk put three lost forms back (L30, L34, L66) and led to R82, R83 and R84. David accepted the walk and the corrected draft: "yes". Nothing was played. [verified: rerun by the summary writer 2026-12-31 05:44 CST, after the last edit to the walk, the draft and the rulings at 05:38: `ledger.mjs --walk` 227 features, 26 removed, 0 problems; `draft-parse.mjs` 200 examples, and 128, 124, 142 and 128 blocks of the four paper tests (522), 0 problems; `evidence.mjs` 10 documents, 379 source citations, 0 problems; `node --test` 135 pass, 0 fail. David's answers are reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 27: The findings put together
 - **Tier**: Large
@@ -867,7 +867,7 @@ From Phase 6 on (D20):
 - **Exit state**: `docs/work/chord-elegance/findings.md` is written. Every citation and quote in it matches its source, and its totals match the tally over every log. David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/findings.md` reports no citation or quote failing. The totals printed by `node docs/work/chord-elegance/tools/tally.mjs --all` match the report's.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-31)
 
 ### Phase 28: David's rulings, issues for what he says to file, and the pointer handed back
 - **Tier**: Medium

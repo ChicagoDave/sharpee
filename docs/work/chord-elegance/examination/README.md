@@ -26,6 +26,7 @@ Chord's syntax, examined form by form, ending in a proposed reduced syntax that 
 | [`variant-stories.md`](variant-stories.md) | what authors of different kinds of story cannot write, and what each gap would take | Phase 23 |
 | [`reduced/`](reduced/) | the draft of the reduced syntax: its grammar, `reduced-chord.ebnf`, and the account of every change, `reduced-syntax.md` | Phase 24 |
 | [`paper-tests/`](paper-tests/) | four finished stories rewritten whole in the draft, and what that found | Phase 25 |
+| [`reduced/ledger-walk.md`](reduced/ledger-walk.md) | every feature of the ledger, with the draft form that carries it and an example, or the ruling that drops it | Phase 26 |
 | `probes/<id>/` | small stories written to see what a form does in play | as needed |
 
 A file that is not there yet has not been made.
@@ -72,6 +73,7 @@ Run from the repository root.
 |---|---|
 | `node docs/work/chord-elegance/tools/ledger.mjs` | check the ledger against the grammar log and the grammar |
 | `node docs/work/chord-elegance/tools/ledger.mjs --walk <file> --grammar <file>` | check that a walk of the ledger leaves no feature behind |
+| `node docs/work/chord-elegance/tools/draft-parse.mjs --walk <file> --grammar <file>` | read every example of a walk with a grammar file, and check that it uses the forms its row names. `--story <file>` reads a whole story |
 | `node docs/work/chord-elegance/tools/coverage.mjs` | play the stories again and check that every feature has its line and its turn, or is on a list of gaps (about 15 seconds) |
 | `node docs/work/chord-elegance/tools/ebnf.mjs [<file>]` | read a grammar file, count its forms, and report names never defined or never used |
 | `node docs/work/chord-elegance/tools/forms.mjs --check` | check that every production, guide page and friction entry has its one place in the map |

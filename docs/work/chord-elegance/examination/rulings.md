@@ -812,6 +812,34 @@ create the dispenser button
 - **Answer**: 2026-12-31, "yes, let a person have their own default response".
 - **Read as**: A. It takes the place of the line of R80 for that person. `no answer` is the only heading that means anything for a person. Nothing is built.
 
+## R82 — Whether one thing fits a named condition
+
+- **Asked**: 2026-12-31, session 52dcc2, in Phase 26, with the sign-group of `e016-archaeologists-cipher`. The walk of the feature ledger found it (L128): 4.5.0 has `it must be any taught-sign: no-reason-yet`, R18 took `must` away, and the draft had nothing in its place.
+- **Who decided today's form**: David, 2026-07-12, in the grammar log's row on the each package.
+- **What uses it**: one line of the corpus, no story of the repository, and the guide's page on requirements.
+- **A**: `while it is not a taught-sign`, as a trait is asked about. **B**: `while it is not any taught-sign`. **C**: it goes, and the author writes the condition out.
+- **Recommended**: A at first, and C in the end.
+- **On the way**: his own form, "can we do this: on the player marking while it has no taught-sign". It was answered that `has` asks what a thing holds. A was put again with another name for the condition, `known-mistake`: "that did not make it better".
+- **Answer**: 2026-12-31, "yes, write the condition out, record it".
+- **Read as**: C. `on the player marking while the player has not examined its lesson`. `define condition` stays, and so do `any`, `no` and `each` with a condition's name. The guide's page on requirements has to stop teaching `must be any`. Nothing is built.
+- **Said on the way, and not asked**: that the draft has no `has no key-ring`, for whether somebody holds any thing of a kind.
+
+## R83 — Whether a thing is on a surface
+
+- **Asked**: 2026-12-31, session 52dcc2, in Phase 26, after R82, with the lantern of `e016-archaeologists-cipher`. A thing is placed `on the low ledge` and asked about `in the low ledge`, and `is on the low ledge` is refused (`e016-F38`, `e044-F50`). The babel fish example of R69 says `is not on the hook`, which the draft could not read.
+- **A**: `is on` works for a surface, and `is in` still works there. **B**: `is on` is the only way to ask about a surface, and `is in` is for rooms, regions and containers. **C**: as now.
+- **Recommended**: A, since no story has to change under it.
+- **Answer**: 2026-12-31, "b".
+- **Read as**: B. A thing is asked about with the word it is placed with, and each word is refused for the other sort of holder. A vehicle takes the word of its own `carries:` line, `the player is on the bicycle`; that follows from the ruling and was not asked. A tool can rewrite a story, because the kind of the thing says which word it takes. Nothing is built.
+
+## R84 — `does not` with a feeling
+
+- **Asked**: 2026-12-31, session 52dcc2, in Phase 26, after R83, with Lionel's goal of R49. R72 gave `does not` to `have`, `hold`, `wear`, `know` and `remember`, and left feelings unasked.
+- **A**: `while Priya does not trust Lionel Carrow`, for the five feelings that are verbs. **B**: feelings keep `not` in front.
+- **Recommended**: A.
+- **Answer**: 2026-12-31, "yes, let does not work with feelings too".
+- **Read as**: A, for `despise`, `hate`, `dislike`, `like` and `trust`, and `do not` for a plural thing. `not Priya trusts Lionel Carrow` still works. Since `trusts` holds at any strength (R39), `does not trust` holds when there is none. `is not wary of` was in the draft already. Nothing is built.
+
 ## Waiting
 
 - The memory plan stays paused while the examination goes on (D20). Asked and answered 2026-12-29, session 75dd95: "yes, start Phase 18 and keep the memory plan paused".

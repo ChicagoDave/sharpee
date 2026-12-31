@@ -2,7 +2,7 @@
    Reduced Chord: a DRAFT grammar
    ==========================================================================
    No compiler reads this. It is the grammar of Chord 4.5.0
-   (packages/chord/chord.ebnf) with David's rulings R4 to R66 and R69 to R81 applied
+   (packages/chord/chord.ebnf) with David's rulings R4 to R66 and R69 to R84 applied
    (docs/work/chord-elegance/examination/rulings.md), and nothing else (R56).
    The account of it is reduced-syntax.md, in this directory.
 
@@ -72,6 +72,9 @@
      - A range of time ends when the clock reaches its second time (R74). A
        vehicle arrives when it comes to be at the place, however it got there
        (R33).
+     - A thing is asked about with the word it is placed with: `is on` a
+       surface, `is in` a room, a region or a container, and neither for the
+       other (R83).
      - A line sees what the lines above it did, as in 4.5.0.
      - A goal with neither `repeating` nor `once` runs once each time its
        `active when` becomes true, as in 4.5.0 (R41).
@@ -83,8 +86,9 @@
 
 (* ---- Tokens and prose -------------------------------------------------- *)
 
-(* Token. *)
-WORD    = letter { letter | digit | "'" | "-" | "_" } ;
+(* Token. Record: `&` is a word of a name, `the Sandler & Sons` (issue 361). The 4.5.0 lexer reads
+   it, and chord.ebnf does not have it. *)
+WORD    = letter { letter | digit | "'" | "-" | "_" } | "&" ;
 
 (* Token. *)
 NUMBER  = digit { digit } { "." digit { digit } } ;
@@ -454,7 +458,8 @@ aka-words    = "aka" ( name | NUMBER ) { "," ( name | NUMBER ) } ;
    (keep). inner-life: burdened, principles, code-honor (keep). New: `arrives at` (R33), `carries
    voices to` (R50), the `route` section (R14). `protects` and `honor before` go (R59, R60). A
    person `burdened by` a topic starts `burdened` (R61). Record: `never` is a line of a person,
-   and chord.ebnf has it only inside a comment. *)
+   and chord.ebnf has it only inside a comment; and `deadly: <phrase>` is a line of a room, where
+   doing anything kills (ADR-227), and chord.ebnf leaves it out. *)
 create-line  = "pronouns" WORD NL
              | states-line
              | score-line
@@ -485,6 +490,7 @@ create-line  = "pronouns" WORD NL
              | passage-block
              | DIRECTION "is" "blocked" [ "while" condition ] ":" phrase-key NL
              | DIRECTION "is" "deadly" ":" phrase-key NL
+             | "deadly" ":" phrase-key NL
              | phrase-override
              | room-name-block
              | "first" "time" NL >>> prose-paragraph
@@ -812,10 +818,11 @@ setting      = name
              | WORD { WORD } [ NUMBER | STRING | WORD | name ] ;
 
 (* things-and-names: placement (reword); things-and-names: placement-many, starts-in (keep). No
-   article is needed (R12). A list may name rooms, regions or both (R32). `starts in` and `in` do
+   article is needed (R12). A list may name rooms, regions or both (R32), joined with commas, with
+   `and`, or with both, as the 4.5.0 parser reads it. `starts in` and `in` do
    the same, and both stay (R13). *)
 placement    = ( "in" | "on" ) name [ "at" NUMBER "," NUMBER ]
-             | "in" name { "," name } "and" name
+             | "in" name-ref-list
              | "starts" "in" name ;
 
 (* places: exit (keep) *)
@@ -1271,9 +1278,12 @@ unary        = "not" unary
    inner-life: knows, memory (keep). `are` works wherever `is` does, for a thing marked `plural`
    (R20). `when Skorri dislikes the rower` holds at any strength (R39). `the start sequence is
    flowing` asks a machine (R23), and `Rook's temper is angry` a named group (R21). `not`
-   stands where English puts it, and still works before the whole condition (R72). *)
+   stands where English puts it, and still works before the whole condition (R72), and so for a feeling, `Priya does not trust
+   Lionel` (R84). `is on` asks
+   about a surface, and `is in` about a room, a region or a container (R83). *)
 predicate    = ( "is" | "are" ) [ "not" ] ( ( "a" | "an" ) WORD { WORD }
                               | "in" name
+                              | "on" name
                               | "here"
                               | recency-word
                               | "concluded"
@@ -1301,7 +1311,8 @@ predicate    = ( "is" | "are" ) [ "not" ] ( ( "a" | "an" ) WORD { WORD }
              | "knows" name
              | "was" "discussed"
              | ( "can" | "cannot" ) ( "see" | "reach" | "hear" ) name
-             | ( "does" | "do" ) "not" ( "have" | "hold" | "wear" | "know" | "remember" ) name
+             | ( "does" | "do" ) "not" ( "have" | "hold" | "wear" | "know" | "remember"
+                                       | FEELING-VERB ) name
              | compare-op NUMBER ;
 
 (* talking: recency (keep) *)

@@ -204,3 +204,55 @@ Commit 727fd4a78 also holds automatic activity-log lines in `docs/context/sessio
 **Progressive update**: session completed 2026-12-31 01:10 — terminal status set, the Phase 24 commit named, and the open question for Phase 25 (D28) recorded with its two choices
 **Progressive update**: checkpoint 2026-12-31 04:20 — the session went on after its terminal write: Phase 25 closed with four stories rewritten, R68 to R81 recorded, the draft corrected, and Phase 26 made current
 **Progressive update**: session completed 2026-12-31 04:22 — terminal status set, the source of R75, R78 and R81 confirmed, and the `does not trust` question placed in Phase 26
+
+## Activity Log (auto-captured)
+```
+[17:02:52] BUILD: Build passed — find . -maxdepth 3 -name tsconfig.json -not -path '*/node_modules/*' | head -5; 
+[17:04:30] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[20:08:24] EDIT: File changed via Bash — docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf
+[20:44:08] BUILD: Build passed — cat > /private/tmp/claude-501/s/181657432453/scratchpad/account.py <<'E'
+import 
+[20:44:22] EDIT: File changed via Bash — docs/work/chord-elegance/examination/reduced/reduced-syntax.md
+[20:45:01] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[07:06:18] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[07:07:55] EDIT: File written — docs/context/session-20261230-1058-every-actor-remembers.md
+[07:07:55] EDIT: File changed via Bash — docs/context/session-20261230-1058-every-actor-remembers.md
+[07:08:32] EDIT: File edited — docs/context/session-20261230-1058-every-actor-remembers.md
+[07:08:32] EDIT: File written — .commit-files
+[07:08:33] EDIT: File written — .commit-msg
+[07:08:34] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh
+[07:10:04] EDIT: File changed via Bash — docs/context/session-20261230-1058-every-actor-remembers.md
+[07:10:34] EDIT: File written — .commit-files
+[07:10:34] EDIT: File written — .commit-msg
+[07:10:38] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+[07:14:42] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[07:18:03] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/e009-glasshouse-nine/e009-glasshouse-nine.reduced.story
+[07:18:36] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/e020-salvage-rights/e020-salvage-rights.reduced.story
+[07:19:05] BUILD: Build passed — mkdir -p /Users/david/repos/sharpee/docs/work/chord-elegance/examination/paper-t
+[07:19:05] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/e025-mail-ship-to-tristan/e025-mail-ship-to-tristan.reduced.story
+[07:19:10] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/e009-glasshouse-nine/notes.md
+[07:20:00] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/e042-elevator-inspector/e042-elevator-inspector.reduced.story
+[07:20:03] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/e020-salvage-rights/notes.md
+[07:20:29] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/e025-mail-ship-to-tristan/notes.md
+[07:21:19] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/e042-elevator-inspector/notes.md
+[07:52:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf
+[07:52:07] EDIT: File changed via Bash — docs/work/chord-elegance/examination/reduced/reduced-syntax.md
+[07:54:04] BUILD: Build passed — cd /Users/david/repos/sharpee/docs/work/chord-elegance && python3 - <<'E'
+import
+[07:55:17] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/README.md
+[08:26:09] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pt-prints/pt-prints.play
+[08:26:09] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pt-prints/pt-prints.story
+[08:26:09] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pt-prints/pt-prints.tests/3ri129n3.json
+[08:26:09] EDIT: File changed via Bash — docs/work/chord-elegance/examination/probes/pt-prints/pt-prints.tests/manifest.json
+[08:28:18] BUILD: Build passed — cd /private/tmp/claude-501/s/181657432453/scratchpad
+T=/Users/david/repos/sharpe
+[09:49:53] BUILD: Build passed — python3 - <<'E'
+import re,glob
+p='examination/rulings.md'; s=open(p).read()
+new=
+[10:19:32] EDIT: File changed via Bash — docs/work/chord-elegance/examination/paper-tests/intents.md
+[10:20:05] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[10:20:14] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[10:22:12] EDIT: File changed via Bash — docs/context/session-20261230-1058-every-actor-remembers.md
+[10:23:36] GIT: Git operation — { printf '%s\n' docs/context/session-20261230-1058-every-actor-remembers.md docs
+```
