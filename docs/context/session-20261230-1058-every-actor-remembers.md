@@ -6,7 +6,7 @@
 ## Phase Context
 - **Plan**: `docs/work/chord-elegance/plan.md`: examine Chord's syntax form by form and end in a proposed reduced syntax that keeps every feature.
 - **Phase executed**: Phase 24, "The reduced syntax — a complete grammar draft with worked examples" (Large). DONE.
-- **Tool calls used**: 87 / 400 when this was written, counting calls made by agents. The state file now names Phase 25, because the session had already advanced the plan.
+- **Tool calls used**: 115 / 400 when this was written, counting calls made by agents. The state file now names Phase 25, because the session had already advanced the plan.
 - **Phase outcome**: Completed under budget
 - **Out-of-scope changes**:
   - out of scope: docs/work/chord-elegance/examination/README.md
@@ -32,7 +32,7 @@ The draft is not a smaller grammar. What shrinks is what an author has to know.
 The tool counts the draft's statements a little low, because some of them share a production with the lines of a goal.
 
 ### Checks
-Run by the summary writer, 2026-12-31 01:07 CST, after the last edit to the draft at 01:03:
+Run by the summary writer, 2026-12-31 01:09 CST, after the last edit to the draft at 01:03:
 - `ebnf.mjs` on the draft: 235 productions, 37 blocks, 47 statements, 34 predicates, 0 problems. On `packages/chord/chord.ebnf`: 222, 38, 50, 32, and 5 problems.
 - `evidence.mjs` on `reduced-syntax.md`: 39 source citations, 2 probes played, 0 problems.
 - `evidence.mjs` on `rulings.md`: 3 source citations, 11 probes played, 0 problems.
@@ -63,14 +63,16 @@ David answered "COMPLETE, then commit". The 33 changes were not gone through one
 ## Next Phase
 - **Phase 25**: "The reduced syntax tested on paper — four finished stories rewritten in it by hand": rewrite four finished corpus stories of different kinds whole, and record every place the draft cannot carry them. CURRENT since 2026-12-31, not started.
 - **Tier**: Large (400 tool-call budget)
-- **Entry state**: Phase 24 is DONE. David still has to say whether the main session or agents do the rewrites (D28).
+- **Entry state**: Phase 24 is DONE. The other entry condition is not met: David has not yet said who does the rewrites (D28, below under Waiting on David).
 
 ## Open Items
 
 Plan rule: no GitHub issue is filed for this work before Phase 28, so the items below without a number have none.
 
 ### Waiting on David
-- Who does the rewrites of Phase 25 (D28).
+- Who does the four rewrites of Phase 25 (D28). This is needed before the phase starts. David was asked and has not answered [reported by session, unverified]:
+  - A: four agents, one story each, with only the draft to go by. Recommended, because whoever designed the syntax is then not the one testing it.
+  - B: the main session.
 - Whether to take the Claude co-author line off b0da2b65a and 8c840f757. Both are pushed, and the recommendation is to leave them. Carried over.
 
 ### Short Term
@@ -102,11 +104,11 @@ Plan rule: no GitHub issue is filed for this work before Phase 28, so the items 
 **Records** (1 file):
 - `docs/work/chord-elegance/plan.md` - Phase 24 DONE with its evidence, Phase 25 CURRENT
 
-`docs/context/session-20261230-0926-every-actor-remembers.md` also shows as changed. It belongs to session 124a52, and only lines of the automatic activity log were added. It goes in the same commit.
+`docs/context/session-20261230-0926-every-actor-remembers.md` also shows as changed. It belongs to session 124a52, and only lines of the automatic activity log were added. It was committed in 727fd4a78, which also moved the summary of 2026-12-29 23:03 into `docs/context/archive/`.
 
 ## Notes
 
-**Session duration**: from 10:58 CST on 2026-12-30 to about 01:07 on 2026-12-31. The event log has no entries between 14:45 and 01:06, so the time worked is not known.
+**Session duration**: from 10:58 CST on 2026-12-30 to about 01:10 on 2026-12-31. The event log has no entries between 14:45 and 01:06, so the time worked is not known.
 
 **Approach**: put the open faults to David one at a time, write the grammar and then the account, and ask about wording where the draft needed it.
 
@@ -117,17 +119,17 @@ Plan rule: no GitHub issue is filed for this work before Phase 28, so the items 
 ## Session Metadata
 
 - **Session**: 58cdca
-- **Status**: IN-FLIGHT
+- **Status**: COMPLETE (unverified: David's answers R57 to R67, which are recorded as the session reported them)
 - **Blocker** (if any): N/A
 - **Blocker Category**: N/A
 - **Estimated Remaining** (if incomplete): N/A
 - **Rollback Safety**: safe to revert
-- **Commits**: none before this write — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261230-1058-every-actor-remembers.md`
+- **Commits**: 727fd4a78 (Phase 24) — this write is staged by the next commit (rule 18); its hash is in `git log -- docs/context/session-20261230-1058-every-actor-remembers.md`
 
 ## Dependency/Prerequisite Check
 
 - **Prerequisites met**: Phase 23 was DONE, and David answered each of the six faults of R55 before the draft dropped or kept it.
-- **Prerequisites discovered**: None
+- **Prerequisites discovered**: Phase 25 cannot start until David answers D28.
 
 ## Architectural Decisions
 
@@ -143,8 +145,9 @@ Plan rule: no GitHub issue is filed for this work before Phase 28, so the items 
 
 ## Test Coverage Delta
 
-- No test changes this session. The tools' own suite passes 129 of 129 (run by the summary writer, 2026-12-31 01:07 CST).
+- No test changes this session. The tools' own suite passes 129 of 129 (run by the summary writer, 2026-12-31 01:09 CST).
 
 ---
 
 **Progressive update**: checkpoint 2026-12-31 01:07 — Phase 24 closed: the draft grammar and its account written, R57 to R67 recorded, Phase 25 made current
+**Progressive update**: session completed 2026-12-31 01:10 — terminal status set, the Phase 24 commit named, and the open question for Phase 25 (D28) recorded with its two choices
