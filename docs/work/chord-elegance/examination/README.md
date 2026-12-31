@@ -2,9 +2,11 @@
 
 Chord's syntax, examined form by form, ending in a proposed reduced syntax that keeps every feature. The plan is [`../plan.md`](../plan.md), Phases 6 to 28. This is analysis and design: nothing here is built, and no compiler reads the draft it ends in.
 
+**The examination is complete, 2026-12-31.** What it found is put together in [`../findings.md`](../findings.md): the syntax, the faults, the findings about memory, and the limits. What is left is Phase 28, David's ruling on each change and each fault.
+
 ## Where to start
 
-1. Read the plan's phase marked CURRENT.
+1. Read [`../findings.md`](../findings.md), and the plan's phase marked CURRENT.
 2. Read [`rulings.md`](rulings.md) for what David has decided and what waits on him.
 3. Run the checks below. What they report as missing is what is left to do.
 
@@ -28,6 +30,9 @@ Chord's syntax, examined form by form, ending in a proposed reduced syntax that 
 | [`paper-tests/`](paper-tests/) | four finished stories rewritten whole in the draft, and what that found | Phase 25 |
 | [`reduced/ledger-walk.md`](reduced/ledger-walk.md) | every feature of the ledger, with the draft form that carries it and an example, or the ruling that drops it | Phase 26 |
 | `probes/<id>/` | small stories written to see what a form does in play | as needed |
+| [`../findings.md`](../findings.md) | the report: what the examination found, and every fault, matched to what is already known | Phase 27 |
+| [`../synthesis/fault-grouping.md`](../synthesis/fault-grouping.md) | every fault with the friction entries it rests on | Phase 27 |
+| [`../synthesis/known-gaps.md`](../synthesis/known-gaps.md) | the open issues and unbuilt decisions the faults are matched to | Phases 1 and 27 |
 
 A file that is not there yet has not been made.
 
@@ -88,4 +93,5 @@ Run from the repository root.
 | `node docs/work/chord-elegance/tools/matrix.mjs --set endings` | compile every block with its ending changed, and write that table |
 | `node docs/work/chord-elegance/tools/matrix.mjs --set conditions` | change what each condition asks about at four moments, and write that table (about 10 seconds; `names` and `values` are the same) |
 | `node docs/work/chord-elegance/tools/matrix.mjs --set conditions --place <id> --column <id> --show` | play one pair, and show its stories and answers; `--redraw` writes the table again from the last run |
+| `node docs/work/chord-elegance/tools/faults.mjs --report docs/work/chord-elegance/findings.md` | check that every fault entry of the logs is in one row of the grouping, and that the report has the same table |
 | `node --test docs/work/chord-elegance/tools/*.test.mjs` | test the tools |

@@ -154,3 +154,27 @@ Plan rule: no GitHub issue is filed for this work before Phase 28, so the items 
 
 **Progressive update**: checkpoint 2026-12-31 05:45 — Phase 26 closed: the ledger walked, the draft corrected, R82 to R84 recorded, and Phase 27 made current
 **Progressive update**: session completed 2026-12-31 05:58 — terminal status set, the source of David's answers confirmed, and the paper tests searched for `is in` said of a surface
+
+## Activity Log (auto-captured)
+```
+[10:33:07] BUILD: Build passed — grep -nE '^\*\*Plan Status|CURRENT|^### Phase 26|^## Phase 26' docs/work/chord-e
+[10:33:10] BUILD: Build passed — head -30 tsconfig.json; npx tsc --noEmit 2>&1 | tail -20
+[10:33:24] BUILD: Build failed — cat > /private/tmp/claude-501/s/471717502747/scratchpad/tsc-all.sh <<'EOF'
+cd /U
+[10:36:43] EDIT: File written — docs/work/chord-elegance/tools/draft-parse.mjs
+[10:36:46] EDIT: File changed via Bash — docs/work/chord-elegance/tools/draft-parse.mjs
+[10:37:37] EDIT: File changed via Bash — docs/work/chord-elegance/examination/reduced/reduced-chord.ebnf
+[10:39:48] BUILD: Build failed — cat > /private/tmp/claude-501/s/471717502747/scratchpad/walk1.src <<'E'
+@L1 | st
+[10:40:09] EDIT: File changed via Bash — docs/work/chord-elegance/examination/reduced/ledger-walk.md
+[10:41:36] EDIT: File changed via Bash — docs/work/chord-elegance/examination/README.md
+[10:41:36] EDIT: File changed via Bash — docs/work/chord-elegance/examination/reduced/reduced-syntax.md
+[10:41:36] EDIT: File changed via Bash — docs/work/chord-elegance/tools/draft-parse.test.mjs
+[10:55:02] EDIT: File changed via Bash — docs/work/chord-elegance/examination/rulings.md
+[11:42:59] EDIT: File changed via Bash — docs/work/chord-elegance/plan.md
+[11:44:39] BUILD: Build passed — cd /Users/david/repos/sharpee; cat packages/map-editor/tsconfig.json; git log --
+[11:45:15] EDIT: File changed via Bash — docs/context/session-20261231-0432-every-actor-remembers.md
+[11:59:23] EDIT: File written — .commit-files
+[11:59:23] EDIT: File written — .commit-msg
+[11:59:27] GIT: Git operation — bash /Users/david/.claude/scripts/git-commit.sh --push
+```

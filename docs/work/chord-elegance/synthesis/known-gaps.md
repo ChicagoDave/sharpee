@@ -1,6 +1,8 @@
-# Known gaps, 2026-12-29
+# Known gaps, 2026-12-31
 
-Used only when the findings are put together. Writers and readers do not read it. Issues about Chord Ava and the VS Code extension are left out.
+First written on 2026-12-29 (Phase 1), and gone through again on 2026-12-31 (Phase 27). Used only when the findings are put together. Writers and readers do not read it. Issues about Chord Ava and the VS Code extension are left out.
+
+**What changed since 2026-12-29:** nothing in the first list. The searches of Phase 1 (the labels "Other: Chord language" and "Other: Chord tests", and the titles holding "Chord", "sharpee test", "sharpee play", "sharpee claim" or "story-loader") were run over all 407 open issues. All 115 of the first list are still open under the same titles. The searches find one more that is not about an IDE, 799, on the width of listings in the Chord manual's PDF, which bears on nothing here. The index still has 48 OPEN ADRs, the same as then. A second list is added below: open issues those searches do not find, which the grouped faults match or stand near.
 
 ## Open issues
 
@@ -119,6 +121,33 @@ Used only when the findings are put together. Writers and readers do not read it
 - #1057: Language tab help page: take out the never-prints note and two filter choices when the next Chord Ava ships
 - #1061: ADR-418 memory: three branches in story-loader have no test
 - #1062: Chord: `must be remembered` added to a standard action by extend action compiles, and the action still refuses a thing out of sight
+
+## Open issues the first searches do not find
+
+Found by reading the titles of all 407 open issues against the faults in [`fault-grouping.md`](fault-grouping.md).
+
+- #242: Entity topics silently fall through to the generic ask reply when the topic entity is out of scope
+- #347: ADR-320 D10 unbuilt: conversations with several NPCs in one scene — the runtime opens and grips pairs only
+- #564: Phrase templates are parsed and bound at render time; typos surface only as console warnings mid-turn
+- #592: branch-tester derived runner: room-consulted intransitive verbs, held-thing arranging, and closed containers skip or fail reactions it could reach
+- #594: Inventory list drops the article after the first item ("a route card, tram token")
+- #601: NPC movement bypasses traversal gates: NPCs walk through closed doors and blocked exits
+- #604: out in a vehicle's boarding room is not rewritten to the to-outside exit; exit and disembark are (ADR-366 D7)
+- #606: A define sequence runs once per story, so a repeated voyage cannot be narrated by its becomes-under-way anchor (ADR-366 D5d)
+- #607: A vehicle's own narration is sourced at the vehicle's room, so riders in its rooms aboard never see it (ADR-366 D7, ADR-328 D3)
+- #618: On the turn the player role moves, presence is tagged for the old player but prose renders for the new one
+- #665: talking reads a pre-ADR-320 `customProperties.conversation` surface that no story sets
+- #760: Putting a container in itself prints a blank turn; and a room lists the player among the contents of the thing they are sitting on
+- #761: Inventory lists drop articles and the final 'and' ("a hat, cap"); a readable thing with no text prints "The notice reads:" and nothing after it
+- #795: A silent phrase marker at the end of a description leaves a trailing space
+- #815: Role hand-over on a turn that moves the player prints the wrong room heading and "can sees"
+- #1000: A TypeScript extension package has no entry point, no grammar tier, and loses its trait classes on restore
+- #1010: stdlib: asking, asking for, telling, talking, showing and throwing require the same location, not the same room
+- #1015: after hearing <phrase-key> stays silent for lines said outside a modeled conversation
+- #1032: stdlib: "show me to alice" prints a blank reply (no text for showing.cant_take_self)
+- #1037: derived rule tests: arranging a state writes a word the entity does not declare
+- #1056: INSERT or PUT of a held thing in yourself prints "already in the" and the player's name
+- #1059: "You can't see any it here.": a story command quotes a pronoun back as a noun
 
 ## Decisions not yet built
 

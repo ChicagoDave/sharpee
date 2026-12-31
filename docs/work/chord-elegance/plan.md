@@ -866,8 +866,8 @@ From Phase 6 on (D20):
 - **Files**: `docs/work/chord-elegance/findings.md` (new), `docs/work/chord-elegance/synthesis/known-gaps.md`, `docs/work/chord-elegance/examination/README.md`
 - **Exit state**: `docs/work/chord-elegance/findings.md` is written. Every citation and quote in it matches its source, and its totals match the tally over every log. David has seen it.
 - **Demonstration**: `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/findings.md` reports no citation or quote failing. The totals printed by `node docs/work/chord-elegance/tools/tally.mjs --all` match the report's.
-- **Demonstrated**: 
-- **Status**: CURRENT (since 2026-12-31)
+- **Demonstrated**: 2026-12-31, session 156de7: `node docs/work/chord-elegance/tools/evidence.mjs docs/work/chord-elegance/findings.md` printed 5 source citations, 2 probe citations, 1 probe played, 0 problems. `node docs/work/chord-elegance/tools/tally.mjs --all` printed 48 stories, 1854 problems, 202 of them repeats and 1652 not, and the seven counts by kind that the report has. `tools/faults.mjs --report`, made for this phase with `synthesis/fault-grouping.md`, printed 284 faults, 260 met by a story, 653 entries placed, 213 marked new, 0 problems. The plan's tools pass 140 of 140 tests. The known gaps were gone through again over 407 open issues and 48 OPEN ADRs. David was shown the report in summary, with its limits, and accepted it: "yes". [verified: rerun by the summary writer 2026-12-31 07:08 to 07:10 CST, after the last edit to the report at 06:12: `evidence.mjs` 5 source citations, 2 probe citations, 1 probe played, 0 problems; `tally.mjs --all` 48 stories, 1854 problems, 202 repeats, 1652 not, and the same seven counts by kind; `faults.mjs --report docs/work/chord-elegance/findings.md` 284 faults, 260 met by a story, 653 entries placed, 213 new, 0 problems; `node --test` 140 pass, 0 fail. The counts of open issues and OPEN ADRs, and David's answer, are reported by session, unverified]
+- **Status**: DONE
 
 ### Phase 28: David's rulings, issues for what he says to file, and the pointer handed back
 - **Tier**: Medium
@@ -887,4 +887,4 @@ From Phase 6 on (D20):
 - **Exit state**: Every change of the reduced syntax and every fault in `docs/work/chord-elegance/findings.md` has David's ruling, and every filed issue is listed there with its number. The note for the paused plan is written. After the flip, the closing steps have run, and the next session starts on the memory plan's Phase 11.
 - **Demonstration**: The report shows a ruling beside every change and every fault. Each filed issue number opens with `gh issue view`.
 - **Demonstrated**: 
-- **Status**: PENDING
+- **Status**: CURRENT (since 2026-12-31)
